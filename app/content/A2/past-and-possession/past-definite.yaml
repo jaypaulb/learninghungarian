@@ -1,0 +1,141 @@
+id: a2-past-definite
+title: "The past tense (definite)"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the definite past (olvastam, olvastad, olvasta…)
+  - Choose olvasott vs olvasta from the object, as in the present
+  - Notice that the 'I' form is the same in both conjugations (láttam)
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a2-past-indefinite, a2-definite-conjugation]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the past tense, definite conjugation"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), past tense, definite conjugation"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), past tense"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The definite/indefinite choice you learned for the present works the
+        same way in the past. A definite object (a/az + noun, a name, ezt/azt)
+        takes the definite endings: 'Olvasott egy könyvet' (he/she read a
+        book) but 'Olvasta a könyvet' (he/she read THE book). The past marker
+        is -t-, or a linking vowel + -tt- in some verbs, and its form can
+        differ between the two conjugations: olvasott (indefinite) but
+        olvasta (definite). Front-vowel verbs use -tem, -ted, -te, -tük,
+        -tétek, -ték: nézte (he/she watched it). lát (see) gives láttam,
+        látta, but not every verb ending in -t works like this (tanít →
+        tanítottam, I taught), so learn the past of each verb.
+  - type: table
+    payload:
+      headers: ["Person", "olvas — indefinite past", "olvas — definite past"]
+      rows:
+        - ["én", "olvastam", "olvastam"]
+        - ["te", "olvastál", "olvastad"]
+        - ["ő", "olvasott", "olvasta"]
+        - ["mi", "olvastunk", "olvastuk"]
+        - ["ti", "olvastatok", "olvastátok"]
+        - ["ők", "olvastak", "olvasták"]
+  - type: callout
+    payload:
+      text: >-
+        In the past, the 'I' form is identical in both conjugations:
+        'Láttam egy filmet' (I saw a film) and 'Láttam a filmet' (I saw the
+        film). Every other person differs, so for te, ő, mi, ti and ők you
+        still have to check whether the object is definite.
+  - type: example
+    payload:
+      hungarian: "Láttad a filmet? — Igen, tegnap láttam."
+      english: "Did you see the film? — Yes, I saw it yesterday."
+srsItems:
+  - id: "grammar:past-definite"
+    payload: { front: "he/she read a book vs he/she read THE book", back: "olvasott egy könyvet / olvasta a könyvet — definite past endings -ta/-te" }
+  - id: "vocab:lat"
+    payload: { front: "lát", back: "to see (láttam = I saw)" }
+  - id: "vocab:olvas"
+    payload: { front: "olvas", back: "to read (olvasok / olvasom)" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:past-definite", "vocab:olvas"]
+    payload:
+      prompt: "Anna ___ a könyvet. (Anna read the book.)"
+      options: ["olvasott", "olvasta"]
+      correct: "olvasta"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:past-definite"]
+    payload:
+      prompt: "'Láttam egy filmet' (I saw a film) and 'Láttam a filmet' (I saw the film) use the same verb form. Why?"
+      options:
+        - "In the past, the 'I' form is the same in both conjugations"
+        - "Because film is always a definite object"
+        - "Because láttam is an irregular verb"
+      correctIndex: 0
+  - id: ex3
+    type: card_flip
+    srs: ["grammar:past-definite"]
+    payload: { front: "olvasott / olvasta", back: "he/she read (something) / he/she read it (a definite object)" }
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:lat"]
+    payload:
+      prompt: "Láttad a filmet? — Igen, ___. (Did you see the film? — Yes, I saw it. Verb: lát)"
+      answer: "láttam"
+      translation: "Did you see the film? — Yes, I saw it."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:lat", "grammar:past-definite"]
+    payload:
+      prompt: "A gyerekek ___ a filmet. (The children saw the film. Verb: lát)"
+      answer: "látták"
+      translation: "The children saw the film."
+  - id: ex6
+    type: transform
+    srs: ["grammar:past-definite"]
+    payload:
+      instruction: "Make the object definite: replace 'egy' with the right article and adjust the verb. Keep the word order."
+      prompt: "Tegnap olvastunk egy újságot."
+      answer: "Tegnap olvastuk az újságot."
+      translation: "Yesterday we read a newspaper. → Yesterday we read the newspaper."
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:lat", "grammar:past-definite"]
+    payload:
+      intro: "Two friends talk about a film (informal). Fill each gap with a past form of lát (see)."
+      gaps:
+        - before: "A: Láttad az új magyar filmet? B: Igen, tegnap"
+          answer: "láttam"
+          after: "."
+          translation: "Have you seen the new Hungarian film? — Yes, I saw it yesterday."
+        - before: "A: És Péter? B: Ő is"
+          answer: "látta"
+          after: "."
+          translation: "And Péter? — He saw it too."
+        - before: "A: Mi még nem"
+          answer: "láttuk"
+          after: "."
+          translation: "We haven't seen it yet."
+  - id: ex8
+    type: listening
+    srs: ["vocab:lat"]
+    payload:
+      audioText: "Láttuk a filmet."
+      mode: transcribe
+      answer: "Láttuk a filmet."
+      hint: "Type the sentence you hear (three words)."
+      translation: "We saw the film."
+  - id: ex9
+    type: speaking
+    srs: ["vocab:olvas", "grammar:past-definite"]
+    payload:
+      promptText: "Olvastam a könyvet."
+      expected: "Olvastam a könyvet."
+      translation: "I read the book."

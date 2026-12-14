@@ -1,0 +1,152 @@
+id: a2-shopping-money
+title: "Shopping & money: prices and paying"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Ask the price with 'Mennyibe kerül?'
+  - Read prices in hundreds of forints (száz to ezer)
+  - Keep noun and verb singular after a number (két kiló alma … kerül)
+  - Buy something at a market stall and pay
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a1-numbers, a2-food-restaurant]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on numerals and on the accusative case"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on numerals and the accusative"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To ask a price, say 'Mennyibe kerül?' (How much does it cost?) and
+        add the thing: 'Mennyibe kerül a kenyér?' (How much is the bread?)
+        For several things, the verb goes plural: 'Mennyibe kerülnek ezek a
+        táskák?' (How much are these bags?) Hungarian prices are in forints
+        (Ft), usually in the hundreds or thousands.
+  - type: table
+    payload:
+      headers: ["Number", "Hungarian"]
+      rows:
+        - ["100", "száz"]
+        - ["200", "kétszáz"]
+        - ["300", "háromszáz"]
+        - ["400", "négyszáz"]
+        - ["500", "ötszáz"]
+        - ["600", "hatszáz"]
+        - ["700", "hétszáz"]
+        - ["800", "nyolcszáz"]
+        - ["900", "kilencszáz"]
+        - ["1000", "ezer"]
+  - type: table
+    payload:
+      headers: ["Hungarian", "English"]
+      rows:
+        - ["bolt", "shop"]
+        - ["piac", "market"]
+        - ["kiló", "kilo (egy kiló alma = a kilo of apples)"]
+        - ["olcsó / drága", "cheap / expensive"]
+        - ["kártyával", "by card"]
+        - ["készpénzzel", "in cash"]
+        - ["Még valamit?", "Anything else?"]
+        - ["Tessék.", "Here you are."]
+  - type: callout
+    payload:
+      text: >-
+        After a number or a measure, the noun stays singular, so the verb
+        does too: 'Mennyibe kerül két kiló alma?' (How much are two kilos of
+        apples?), never 'kerülnek'. A plural subject takes 'kerülnek',
+        whether it is stated (ezek a táskák — these bags) or understood
+        (Mennyibe kerülnek? — How much do they cost?).
+  - type: example
+    payload:
+      hungarian: "Mennyibe kerül egy kiló alma?"
+      english: "How much is a kilo of apples?"
+srsItems:
+  - id: "vocab:mennyibe-kerul"
+    payload: { front: "Mennyibe kerül?", back: "How much does it cost? (plural: Mennyibe kerülnek?)" }
+  - id: "vocab:olcso"
+    payload: { front: "olcsó", back: "cheap (opposite: drága)" }
+  - id: "vocab:draga"
+    payload: { front: "drága", back: "expensive" }
+  - id: "vocab:otszaz"
+    payload: { front: "ötszáz", back: "five hundred (500)" }
+  - id: "grammar:singular-after-measure"
+    payload: { front: "How much are two kilos of apples?", back: "Mennyibe kerül két kiló alma? — after a number the noun stays singular, so the verb is singular too" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:mennyibe-kerul"]
+    payload:
+      prompt: "'Mennyibe kerül?' means:"
+      options: ["How much does it cost?", "Where is the shop?", "What would you like?"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:singular-after-measure"]
+    payload:
+      prompt: "Mennyibe kerül két kiló ___? (How much are two kilos of apples?)"
+      options: ["alma", "almák", "almát"]
+      correct: "alma"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:mennyibe-kerul"]
+    payload:
+      prompt: "Mennyibe ___ ezek a táskák? (How much are these bags?)"
+      options: ["kerülnek", "kerül"]
+      correct: "kerülnek"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:olcso", "vocab:draga"]
+    payload: { front: "olcsó / drága", back: "cheap / expensive" }
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:otszaz"]
+    payload:
+      prompt: "Egy kiló alma ___ forint. (A kilo of apples is 500 forints.)"
+      answer: "ötszáz"
+      hint: "Write the number as a word: öt + száz."
+      translation: "A kilo of apples is 500 forints."
+  - id: ex6
+    type: transform
+    srs: ["vocab:mennyibe-kerul"]
+    payload:
+      instruction: "Make it plural (this bag -> these bags) and adjust the verb. Keep the word order."
+      prompt: "Mennyibe kerül ez a táska?"
+      answer: "Mennyibe kerülnek ezek a táskák"
+      translation: "How much is this bag? -> How much are these bags?"
+  - id: ex7
+    type: dialogue
+    payload:
+      intro: "At a market stall (formal). A = customer, B = seller. One kilo of apples costs 400 forints. Write numbers as Hungarian words, not digits."
+      gaps:
+        - before: "A: Jó napot kívánok! Mennyibe "
+          answer: "kerül"
+          after: " egy kiló alma?"
+          translation: "Good day! How much is a kilo of apples?"
+        - before: "B: Négyszáz forint. A: Akkor kérek két kiló "
+          answer: "almát"
+          after: "."
+          translation: "Four hundred forints. — Then I'd like two kilos of apples."
+        - before: "B: Tessék. Még valamit? A: Nem, köszönöm. B: Akkor "
+          answer: "nyolcszáz"
+          after: " forint lesz."
+          translation: "Here you are. Anything else? — No, thank you. — Then that will be eight hundred forints."
+  - id: ex8
+    type: listening
+    payload:
+      audioText: "A kenyér hatszáz forint."
+      mode: meaning
+      options: ["The bread is 600 forints.", "The bread is 6000 forints.", "The bread is 60 forints."]
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:mennyibe-kerul"]
+    payload:
+      promptText: "Mennyibe kerül egy kiló alma?"
+      expected: "Mennyibe kerül egy kiló alma?"
+      translation: "How much is a kilo of apples?"

@@ -1,0 +1,141 @@
+id: a2-possession
+title: "Possession: my, your, his, our…"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Add the possessive endings for all six persons (házam, házad, háza…)
+  - Say 'Anna's car' with the owner + his/her form (Anna autója)
+  - Say 'I have…' with van + a possessed noun (Van egy kutyám)
+skills: [reading, writing, listening, speaking]
+minutes: 35
+prerequisites: [a1-family]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on nouns: possessive suffixes"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), possessive suffixes"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), possessive suffixes"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In Hungarian, 'my', 'your', 'his' are endings on the THING owned, and
+        the noun usually keeps its article: a házam (my house), az autóm (my
+        car). A final -a or -e lengthens before the ending: kutya (dog) →
+        kutyám (my dog). To say 'Anna's car', leave the owner unchanged and
+        give the thing the his/her ending: Anna autója. To say 'I have…', use
+        van + the possessed noun: Van egy kutyám (I have a dog).
+  - type: table
+    payload:
+      headers: ["Owner", "ház (house)", "kert (garden)", "autó (car)"]
+      rows:
+        - ["my", "házam", "kertem", "autóm"]
+        - ["your (te)", "házad", "kerted", "autód"]
+        - ["his / her", "háza", "kertje", "autója"]
+        - ["our", "házunk", "kertünk", "autónk"]
+        - ["your (ti)", "házatok", "kertetek", "autótok"]
+        - ["their", "házuk", "kertjük", "autójuk"]
+  - type: callout
+    payload:
+      text: >-
+        Regular words ending in a vowel take -ja/-je for his/her (autója).
+        After a consonant it can be -a/-e (háza) OR -ja/-je (kertje), with
+        no rule you can rely on, and some nouns change their stem (ló →
+        lova, his/her horse), so learn each word's his/her form. It never
+        shows gender: háza = his house OR her house.
+  - type: example
+    payload:
+      hungarian: "Ez a mi házunk, és ez a kertünk."
+      english: "This is our house, and this is our garden."
+srsItems:
+  - id: "grammar:possessive-suffixes"
+    payload: { front: "my / your / his-her / our / your (pl.) / their house", back: "házam / házad / háza / házunk / házatok / házuk" }
+  - id: "grammar:possessor-construction"
+    payload: { front: "Anna's car", back: "Anna autója — the owner is unchanged, the thing takes the his/her ending" }
+  - id: "vocab:kutya"
+    payload: { front: "kutya", back: "dog (kutyám = my dog)" }
+  - id: "vocab:haz"
+    payload: { front: "ház", back: "house" }
+  - id: "vocab:kert"
+    payload: { front: "kert", back: "garden" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:possessive-suffixes", "vocab:haz"]
+    payload:
+      prompt: "'a házunk' means…"
+      options: ["our house", "my house", "their house"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:possessive-suffixes"]
+    payload:
+      prompt: "Ez a ___. (This is my house.)"
+      options: ["házam", "házad", "háza"]
+      correct: "házam"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:possessor-construction"]
+    payload:
+      prompt: "Anna ___ piros. (Anna's car is red.)"
+      options: ["autója", "autóm", "autód"]
+      correct: "autója"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:kutya"]
+    payload:
+      prompt: "Van egy ___. (I have a dog. kutya = dog)"
+      answer: "kutyám"
+      translation: "I have a dog."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:kert", "grammar:possessor-construction"]
+    payload:
+      prompt: "Péter ___ nagy. (Péter's garden is big. kert = garden, see the table)"
+      answer: "kertje"
+      translation: "Péter's garden is big."
+  - id: ex6
+    type: transform
+    srs: ["grammar:possessive-suffixes", "vocab:haz"]
+    payload:
+      instruction: "Change 'my' to 'our'. Keep the word order."
+      prompt: "A házam nagy."
+      answer: "A házunk nagy."
+      translation: "My house is big. → Our house is big."
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:kutya", "grammar:possessive-suffixes"]
+    payload:
+      intro: "Looking at family photos (informal)."
+      gaps:
+        - before: "A: Ki ez? B: Ez a"
+          answer: "bátyám"
+          after: "."
+          translation: "Who is this? — This is my older brother."
+        - before: "A: És ez a"
+          answer: "kutyája"
+          after: "?"
+          translation: "And is this his dog?"
+        - before: "B: Nem, ez a mi"
+          answer: "kutyánk"
+          after: "! A neve Bodri."
+          translation: "No, this is our dog! Its name is Bodri."
+  - id: ex8
+    type: listening
+    payload:
+      audioText: "A nővérem Budapesten lakik."
+      mode: meaning
+      options: ["My older sister lives in Budapest.", "Your older sister lives in Budapest.", "My younger sister lives in Budapest."]
+      correctIndex: 0
+      translation: "My older sister lives in Budapest."
+  - id: ex9
+    type: speaking
+    srs: ["grammar:possessive-suffixes"]
+    payload:
+      promptText: "Ez a mi házunk."
+      expected: "Ez a mi házunk."
+      translation: "This is our house."

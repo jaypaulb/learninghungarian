@@ -1,0 +1,137 @@
+id: a2-modal-verbs
+title: "Can, want, must: tud, akar, kell"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the infinitive with -ni (tanulni, dolgozni, úszni)
+  - Say what you can and want to do with tud and akar + infinitive
+  - Say what you must do with kell and a personal infinitive (dolgoznom kell)
+  - Decline an invitation politely with a reason
+skills: [reading, writing, listening, speaking]
+minutes: 35
+prerequisites: [a1-present-tense, a2-negation]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the infinitive and on auxiliary verbs (tud, akar, kell)"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the infinitive and the personal infinitive"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        'Can' and 'want' are ordinary verbs: tud (can) and akar (want),
+        conjugated like any other verb and followed by an infinitive.
+        Many infinitives are the verb stem + -ni: tanul -> tanulni (to
+        learn), beszél -> beszélni (to speak), and many -ik verbs drop -ik
+        first: dolgozik -> dolgozni (to work), úszik -> úszni (to swim).
+        Some verbs need a linking vowel (mond -> mondani, to say) and some
+        are irregular, so learn each infinitive with its verb.
+        'Tudok úszni.' (I can swim.) 'Enni akarok.' (I want to eat.)
+        Tud also works with a language adverb: 'Tudsz magyarul?' (Can you
+        speak Hungarian?)
+  - type: table
+    payload:
+      headers: ["Person", "tud (can)", "akar (want)", "kell (must) + dolgozni"]
+      rows:
+        - ["én", "tudok", "akarok", "dolgoznom kell"]
+        - ["te", "tudsz", "akarsz", "dolgoznod kell"]
+        - ["ő / ön", "tud", "akar", "dolgoznia kell"]
+        - ["mi", "tudunk", "akarunk", "dolgoznunk kell"]
+        - ["ti", "tudtok", "akartok", "dolgoznotok kell"]
+        - ["ők / önök", "tudnak", "akarnak", "dolgozniuk kell"]
+  - type: callout
+    payload:
+      text: >-
+        In this present-tense construction, kell stays the same for every
+        person. The person goes on the infinitive instead:
+        'Dolgoznom kell.' (I have to work.) 'Dolgoznod kell.' (You have to
+        work.) Two irregular infinitives to learn now: eszik -> enni (to
+        eat), iszik -> inni (to drink).
+  - type: example
+    payload:
+      hungarian: "Nem tudok jönni, dolgoznom kell."
+      english: "I can't come, I have to work."
+srsItems:
+  - id: "vocab:tud"
+    payload: { front: "tud", back: "can / be able to (tudok úszni = I can swim)" }
+  - id: "vocab:akar"
+    payload: { front: "akar", back: "to want (akarok enni = I want to eat)" }
+  - id: "vocab:kell"
+    payload: { front: "kell", back: "must / have to (dolgoznom kell = I have to work)" }
+  - id: "vocab:dolgozik"
+    payload: { front: "dolgozik", back: "to work (dolgozom = I work)" }
+  - id: "grammar:kell-personal-infinitive"
+    payload: { front: "I have to work. (Hungarian)", back: "Dolgoznom kell — in the present, kell stays the same for every person; the infinitive takes the person ending (-nom, -nod, -nia …)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:tud"]
+    payload:
+      prompt: "'Tudok úszni.' means:"
+      options: ["I can swim.", "I want to swim.", "I have to swim."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:kell-personal-infinitive", "vocab:dolgozik"]
+    payload:
+      prompt: "Holnap ___ kell. (I have to work tomorrow.)"
+      options: ["dolgoznom", "dolgozom", "dolgozok"]
+      correct: "dolgoznom"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:tud"]
+    payload:
+      prompt: "___ magyarul? (Can you speak Hungarian? — informal)"
+      options: ["Tudsz", "Tudok", "Tud"]
+      correct: "Tudsz"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:akar"]
+    payload: { front: "akar", back: "to want (akarok, akarsz, akar …)" }
+  - id: ex5
+    type: fill_blank
+    payload:
+      prompt: "Nem tudok ___. (I can't swim.)"
+      answer: "úszni"
+      hint: "úszik loses -ik, then + -ni"
+      translation: "I can't swim."
+  - id: ex6
+    type: transform
+    srs: ["vocab:tud"]
+    payload:
+      instruction: "Change the subject from 'I' to 'you' (informal). Keep the word order."
+      prompt: "Tudok úszni."
+      answer: "Tudsz úszni"
+      translation: "I can swim. -> You can swim."
+  - id: ex7
+    type: dialogue
+    payload:
+      intro: "Two friends make plans (informal throughout). Fill each gap with one word. In the first gap, use the 'I' form of the infinitive (like dolgoznom)."
+      gaps:
+        - before: "A: Szia! Ma este moziba megyünk. Jössz? B: Sajnos nem tudok. Ma este "
+          answer: "tanulnom"
+          after: " kell."
+          translation: "Hi! We're going to the cinema this evening. Are you coming? — Unfortunately I can't. I have to study this evening."
+        - before: "A: Kár. És holnap? B: Holnap el "
+          answer: "tudok"
+          after: " jönni!"
+          translation: "Pity. And tomorrow? — Tomorrow I can make it! (el tudok jönni = I can come along)"
+  - id: ex8
+    type: listening
+    srs: ["vocab:akar"]
+    payload:
+      audioText: "Nem akarok ma dolgozni."
+      mode: meaning
+      options: ["I don't want to work today.", "I can't work today.", "I don't have to work today."]
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["grammar:kell-personal-infinitive"]
+    payload:
+      promptText: "Nem tudok jönni, dolgoznom kell."
+      expected: "Nem tudok jönni, dolgoznom kell."
+      translation: "I can't come, I have to work."

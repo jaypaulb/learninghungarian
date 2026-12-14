@@ -1,0 +1,172 @@
+id: a2-review
+title: "A2 review: a weekend in Szeged"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Tell a short story in the past - where you went, how, and what happened
+  - Choose definite or indefinite verb forms in the present and the past
+  - Order food, talk about prices, the weather and health in one conversation
+  - Use possessives and modal verbs in context
+skills: [reading, writing, listening, speaking]
+minutes: 35
+prerequisites:
+  - a2-food-restaurant
+  - a2-shopping-money
+  - a2-modal-verbs
+  - a2-past-indefinite
+  - a2-past-definite
+  - a2-possession
+  - a2-transport-travel
+  - a2-weather-seasons
+  - a2-health-body
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), review units"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), past tense and definite conjugation"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Time to put A2 together. Paul spent the weekend in Szeged, and on
+        Monday his friend Anna asks him about it. To follow and join in, you
+        need almost everything from this tier: the past tense, 'to' places,
+        ordering, prices, possessives, modal verbs, the weather and what
+        hurts.
+  - type: table
+    payload:
+      headers: ["You want to…", "Hungarian", "English"]
+      rows:
+        - ["say where you went", "Szegedre mentem.", "I went to Szeged."]
+        - ["say how", "Vonattal mentem.", "I went by train."]
+        - ["say where you were", "Szegeden voltam.", "I was in Szeged."]
+        - ["order / ask for the bill", "Kérek egy halászlét. / Kérem a számlát!", "A fish soup, please. / The bill, please!"]
+        - ["ask a price (past)", "Mennyibe került?", "How much did it cost?"]
+        - ["talk about what's yours", "Az autóm nagyon régi.", "My car is very old."]
+        - ["say what you can't / must do", "Nem tudok jönni, dolgoznom kell.", "I can't come, I have to work."]
+        - ["describe the weather (past)", "Szép idő volt, sütött a nap.", "The weather was nice, the sun was shining."]
+        - ["say what hurt", "Fájt a fejem.", "My head hurt."]
+  - type: callout
+    payload:
+      text: >-
+        The one question to ask before every verb with an object: is the
+        object definite (a/az, a name, a possessed thing)? It decides the
+        ending in the present (Kérek egy kávét / Kérem a számlát) and in the
+        past (Péter kért egy levest / Péter kérte a levest). In the past, the
+        'I' form is the same in both conjugations: kértem.
+  - type: example
+    payload:
+      hungarian: "Szombaton vonattal mentem Szegedre. Szép idő volt, és egy étteremben halászlét kértem."
+      english: "On Saturday I went to Szeged by train. The weather was nice, and in a restaurant I ordered fish soup."
+srsItems:
+  - id: "vocab:hetvege"
+    payload: { front: "hétvége", back: "weekend (hétvégén = at the weekend)" }
+  - id: "grammar:past-megy"
+    payload: { front: "I went (megy, past)", back: "mentem — megy has the irregular past stem ment-" }
+  - id: "grammar:kerek-vs-kerem"
+    payload: { front: "A beer, please. / The bill, please. (which form of kér?)", back: "Kérek egy sört (indefinite: egy) / Kérem a számlát (definite: a/az)" }
+  - id: "grammar:past-definite"
+    payload: { front: "he/she read a book vs he/she read THE book", back: "olvasott egy könyvet / olvasta a könyvet — definite past endings -ta/-te" }
+  - id: "grammar:possessive-suffixes"
+    payload: { front: "my / your / his-her / our / your (pl.) / their house", back: "házam / házad / háza / házunk / házatok / házuk" }
+  - id: "vocab:kell"
+    payload: { front: "kell", back: "must / have to (dolgoznom kell = I have to work)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:past-megy"]
+    payload:
+      prompt: "'Szegedre mentem' means:"
+      options: ["I went to Szeged.", "I'm going to Szeged.", "I was in Szeged."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:kerek-vs-kerem"]
+    payload:
+      prompt: "___ a számlát! (The bill, please!)"
+      options: ["Kérem", "Kérek"]
+      correct: "Kérem"
+  - id: ex3
+    type: dropdown
+    payload:
+      prompt: "Tegnap ___ Szegeden. (Yesterday I was in Szeged.)"
+      options: ["voltam", "vagyok", "volt"]
+      correct: "voltam"
+  - id: ex4
+    type: dropdown
+    srs: ["grammar:past-definite"]
+    payload:
+      prompt: "Péter ___ a levest. (Péter ordered the soup.)"
+      options: ["kérte", "kért", "kérem"]
+      correct: "kérte"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:possessive-suffixes"]
+    payload:
+      prompt: "Ez az ___. (This is my car. — one word: the 'my' form of autó)"
+      answer: "autóm"
+      translation: "This is my car."
+  - id: ex6
+    type: transform
+    srs: ["grammar:past-megy"]
+    payload:
+      instruction: "Put it in the past. Change only the verb."
+      prompt: "Vonattal megyek Szegedre."
+      answer: "Vonattal mentem Szegedre"
+      translation: "I'm going to Szeged by train. -> I went to Szeged by train."
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:hetvege", "vocab:kell"]
+    payload:
+      intro: "Monday morning. Anna asks Paul about his weekend in Szeged (informal)."
+      gaps:
+        - before: "Anna: Szia, Paul! Hol voltál hétvégén? Paul: Szegeden"
+          answer: "voltam"
+          after: "."
+          translation: "Hi Paul! Where were you at the weekend? — I was in Szeged."
+        - before: "Anna: Autóval mentél? Paul: Nem, vonattal"
+          answer: "mentem"
+          after: ". Az autóm nagyon régi."
+          translation: "Did you go by car? — No, I went (megy, past) by train. My car is very old."
+        - before: "Anna: Milyen idő volt? Paul: Szép, sütött a"
+          answer: "nap"
+          after: "."
+          translation: "What was the weather like? — Nice, the sun was shining."
+        - before: "Anna: Mit kértél az étteremben? Paul: Egy halászlét. Nagyon finom"
+          answer: "volt"
+          after: "!"
+          translation: "What did you order at the restaurant? — A fish soup. It was very delicious!"
+        - before: "Anna: Mennyibe"
+          answer: "került"
+          after: "? Paul: Háromezer forintba."
+          translation: "How much did it cost? — Three thousand forints."
+        - before: "Anna: És vasárnap? Paul: Sajnos fájt a"
+          answer: "fejem"
+          after: "."
+          translation: "And on Sunday? — Unfortunately my head hurt."
+        - before: "Anna: Szerdán tudsz jönni moziba? Paul: Sajnos nem tudok,"
+          answer: "dolgoznom"
+          after: "kell."
+          translation: "Can you come to the cinema on Wednesday? — Unfortunately I can't, I have to work."
+  - id: ex8
+    type: listening
+    payload:
+      audioText: "Szombaton vonattal mentem Szegedre, és szép idő volt."
+      mode: meaning
+      options:
+        - "On Saturday I went to Szeged by train, and the weather was nice."
+        - "On Saturday I'm going to Szeged by train, and the weather is nice."
+        - "On Sunday I went to Szeged by car, and the weather was bad."
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:hetvege"]
+    payload:
+      promptText: "Hétvégén Szegeden voltam, és szép idő volt."
+      expected: "Hétvégén Szegeden voltam, és szép idő volt."
+      translation: "At the weekend I was in Szeged, and the weather was nice."

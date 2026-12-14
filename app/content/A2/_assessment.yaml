@@ -1,10 +1,11 @@
-# A2 milestone assessment (core grammar so far; extended as A2 grows).
+# A2 milestone assessment: covers all four A2 modules.
 id: a2-assessment
 tier: A2
-title: "A2 checkpoint — Core grammar II"
+title: "A2 checkpoint"
 description: >-
-  Definite vs indefinite conjugation, negation, place cases, and time.
-version: 2
+  Conjugation, negation, place and time, ordering and prices, modals, the past,
+  possession, travel and health.
+version: 3
 exercises:
   - id: q1
     type: dropdown
@@ -27,7 +28,7 @@ exercises:
   - id: q4
     type: transform
     payload:
-      instruction: "Negate it"
+      instruction: "Negate it (leave out the pronoun)"
       prompt: "Tanulok."
       answer: "Nem tanulok"
       translation: "I study. -> I don't study."
@@ -46,7 +47,7 @@ exercises:
   - id: q7
     type: fill_blank
     payload:
-      prompt: "Ismered Annát? — Igen, ___."
+      prompt: "Ismered Annát? — Igen, ___. (one verb)"
       answer: "ismerem"
       translation: "Do you know Anna? — Yes, I know her."
   - id: q8
@@ -55,3 +56,45 @@ exercises:
       words: ["Nem", "kávét", "kérek,", "hanem", "teát"]
       answer: "Nem kávét kérek, hanem teát"
       translation: "I'd like tea, not coffee."
+  - id: q9
+    type: dropdown
+    payload:
+      prompt: "___ a számlát! (The bill, please.)"
+      options: ["Kérem", "Kérek"]
+      correct: "Kérem"
+  - id: q10
+    type: fill_blank
+    payload:
+      prompt: "Ma dolgoznom ___. (I have to work today: use the form of kell.)"
+      answer: "kell"
+      translation: "Ma dolgoznom kell. — I have to work today."
+  - id: q11
+    type: mcq
+    payload:
+      prompt: "'I was at home yesterday':"
+      options: ["Tegnap otthon voltam.", "Tegnap otthon vagyok.", "Tegnap otthon voltál."]
+      correctIndex: 0
+  - id: q12
+    type: mcq
+    payload:
+      prompt: "'My car':"
+      options: ["az autóm", "az autód", "az autója"]
+      correctIndex: 0
+  - id: q13
+    type: dropdown
+    payload:
+      prompt: "Holnap London___ megyek. (Tomorrow I'm going to London.)"
+      options: ["-ba", "-ban"]
+      correct: "-ba"
+  - id: q14
+    type: mcq
+    payload:
+      prompt: "'My head hurts':"
+      options: ["Fáj a fejem.", "Fáj a fejed.", "Fáj a fejet."]
+      correctIndex: 0
+  - id: q15
+    type: mcq
+    payload:
+      prompt: "'How much does it cost?':"
+      options: ["Mennyibe kerül?", "Mikor indul?", "Hova mész?"]
+      correctIndex: 0

@@ -1,0 +1,149 @@
+id: a2-past-indefinite
+title: "The past tense (indefinite)"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the past tense with the -t- / -tt- marker (tanultam, olvasott)
+  - Use the he/she form correctly - tanult but olvasott
+  - Say what you did yesterday, including the irregular mentem (I went)
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a1-present-tense, a2-time]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the past tense"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), past tense"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), past tense"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has ONE past tense. It covers 'I studied', 'I was studying'
+        and 'I have studied'. The past marker is -t- (sometimes -tt-), placed
+        between the verb stem and the personal ending: tanul (study) →
+        tanultam (I studied). The endings follow vowel harmony, just like
+        the present. Common irregulars: van → volt (voltam = I was),
+        megy → ment (mentem = I went). Regular -ik verbs drop the -ik and
+        take the past endings: dolgozik → dolgoztam (I worked). A few common
+        -ik verbs are irregular and are learned separately.
+  - type: table
+    payload:
+      headers: ["Person", "tanul (study)", "beszél (speak)", "olvas (read)"]
+      rows:
+        - ["én", "tanultam", "beszéltem", "olvastam"]
+        - ["te", "tanultál", "beszéltél", "olvastál"]
+        - ["ő", "tanult", "beszélt", "olvasott"]
+        - ["mi", "tanultunk", "beszéltünk", "olvastunk"]
+        - ["ti", "tanultatok", "beszéltetek", "olvastatok"]
+        - ["ők", "tanultak", "beszéltek", "olvastak"]
+  - type: callout
+    payload:
+      text: >-
+        Watch the he/she form. It has no personal ending, just the marker:
+        tanult = he/she studied. Verbs like tanul, beszél, kér use a plain
+        -t in every person (tanult, beszélt, kért). Verbs like olvas, néz,
+        dolgozik add -ott/-ett/-ött in the he/she form only (olvasott,
+        nézett, dolgozott) and keep plain -t- elsewhere (olvastam, néztem).
+        A third group has vowel + -tt in every person (fut → futottam,
+        futott). The verb's last letter is only a tendency (hall → hallott),
+        so learn each verb's he/she past.
+  - type: example
+    payload:
+      hungarian: "Tegnap moziba mentem."
+      english: "Yesterday I went to the cinema."
+srsItems:
+  - id: "grammar:past-indefinite"
+    payload: { front: "I studied / he studied / he read", back: "tanultam / tanult / olvasott — the he/she form is often plain -t (tanult, beszélt), often -ott/-ett/-ött (olvasott, nézett); learn it for each verb" }
+  - id: "grammar:past-megy"
+    payload: { front: "I went (megy, past)", back: "mentem — megy has the irregular past stem ment-" }
+  - id: "vocab:tegnap"
+    payload: { front: "tegnap", back: "yesterday" }
+  - id: "vocab:tanul"
+    payload: { front: "tanul", back: "to learn (stem; tanulok = I learn)" }
+  - id: "vocab:dolgozik"
+    payload: { front: "dolgozik", back: "to work (dolgozom = I work)" }
+  - id: "vocab:beszel"
+    payload: { front: "beszél", back: "to speak (stem; beszélek = I speak)" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:past-indefinite", "vocab:tanul"]
+    payload:
+      prompt: "Tegnap ___. (Yesterday I studied.)"
+      options: ["tanultam", "tanulok", "tanult"]
+      correct: "tanultam"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:past-indefinite"]
+    payload:
+      prompt: "'Péter olvasott.' Who read, and when?"
+      options: ["Péter read (in the past)", "Péter is reading (now)", "I read (in the past)"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:past-indefinite"]
+    payload:
+      prompt: "Anna tegnap este ___. (Anna read yesterday evening.)"
+      options: ["olvasott", "olvast", "olvastam"]
+      correct: "olvasott"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:dolgozik", "vocab:tegnap"]
+    payload:
+      prompt: "Tegnap sokat ___. (Yesterday I worked a lot. Verb: dolgozik)"
+      answer: "dolgoztam"
+      translation: "Yesterday I worked a lot."
+  - id: ex5
+    type: transform
+    srs: ["vocab:beszel", "grammar:past-indefinite"]
+    payload:
+      instruction: "Put the sentence into the past tense. Keep the person and the word order."
+      prompt: "Magyarul beszélek."
+      answer: "Magyarul beszéltem."
+      translation: "I speak Hungarian. → I spoke Hungarian."
+  - id: ex6
+    type: sentence_build
+    srs: ["grammar:past-megy", "vocab:tegnap"]
+    payload:
+      words: ["mentem", "Tegnap", "moziba"]
+      answer: "Tegnap moziba mentem"
+      translation: "Yesterday I went to the cinema."
+  - id: ex7
+    type: dialogue
+    srs: ["grammar:past-indefinite", "grammar:past-megy"]
+    payload:
+      intro: "Two friends on Monday (informal)."
+      gaps:
+        - before: "A: Szia! Mit csináltál tegnap? B: Délelőtt"
+          answer: "dolgoztam"
+          after: "."
+          translation: "Hi! What did you do yesterday? — Before noon I worked."
+        - before: "A: És délután? B: Magyarul"
+          answer: "tanultam"
+          after: "."
+          translation: "And in the afternoon? — I studied Hungarian."
+        - before: "A: És este? B: Moziba"
+          answer: "mentem"
+          after: "."
+          translation: "And in the evening? — I went to the cinema."
+  - id: ex8
+    type: listening
+    srs: ["vocab:tanul"]
+    payload:
+      audioText: "Tegnap magyarul tanultunk."
+      mode: meaning
+      options: ["Yesterday we studied Hungarian.", "Today we are studying Hungarian.", "Yesterday I studied Hungarian."]
+      correctIndex: 0
+      translation: "Yesterday we studied Hungarian."
+  - id: ex9
+    type: speaking
+    srs: ["grammar:past-megy"]
+    payload:
+      promptText: "Tegnap este moziba mentünk."
+      expected: "Tegnap este moziba mentünk."
+      translation: "Yesterday evening we went to the cinema."

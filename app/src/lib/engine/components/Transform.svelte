@@ -21,7 +21,7 @@
     <input
       bind:value
       onkeydown={(e) => e.key === 'Enter' && check()}
-      class="w-72 rounded-md border border-slate-300 px-3 py-1"
+      class="w-72 min-w-0 rounded-md border border-slate-300 px-3 py-1"
       aria-label="transformed sentence"
     />
     <button onclick={check} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">Check</button>

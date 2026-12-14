@@ -91,12 +91,18 @@ curl -f https://magyarul.nyolc.cc/health
 
 ## 6. Upgrade
 
-Bump `NYOLC_TAG` in `hal:~/docker/.env` (CI publishes `latest`, `sha-*`, and
-`v*` tags), then:
+GitHub Actions is disabled (cost not approved), so the image is built locally
+and copied to HAL. From a clean checkout of `main`:
 
 ```bash
-ssh hal 'cd ~/docker && DOCKER_HOST= docker-compose -f docker-compose-hal2020.yml pull nyolc && DOCKER_HOST= docker-compose -f docker-compose-hal2020.yml up -d nyolc'
+IMG=ghcr.io/jaypaulb/learninghungarian
+docker build --label org.opencontainers.image.revision=$(git rev-parse HEAD) -t $IMG:latest app
+ssh hal "DOCKER_HOST= docker tag $IMG:latest $IMG:previous"   # rollback point
+docker save $IMG:latest | ssh hal 'DOCKER_HOST= docker load'
+ssh hal 'cd ~/docker && DOCKER_HOST= docker-compose -f docker-compose-hal2020.yml up -d --pull never nyolc'
 ```
+
+Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
 ## 7. Backup
 

@@ -1,0 +1,151 @@
+id: a2-weather-seasons
+title: "Weather & seasons: Milyen idő van?"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Ask about and describe the weather (Milyen idő van?)
+  - Say the temperature (Húsz fok van)
+  - Name the seasons and say 'in spring / summer / autumn / winter'
+  - Say how YOU feel (fázom) versus what the weather is (hideg van)
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [a2-transport-travel]
+sources:
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), time adverbs (tavasszal, nyáron, ősszel, télen)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), weather and seasons"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), weather expressions"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian weather talk is built on verbs, usually placed first: Süt a
+        nap (the sun is shining — literally 'shines the sun'), Esik az eső
+        (it's raining — 'falls the rain'). For temperature and general
+        conditions, learn the whole phrase with van (is): Hideg van (it's
+        cold), Húsz fok van (it's twenty degrees). Hungarian needs no word
+        for the English 'it'; in quick follow-ups a repeated van can be
+        left out (Hideg van, mínusz öt fok). Note that
+        idő means both 'weather' and 'time'.
+  - type: table
+    payload:
+      headers: ["Hungarian", "English"]
+      rows:
+        - ["Milyen idő van?", "What's the weather like?"]
+        - ["Szép idő van. / Rossz idő van.", "The weather is nice. / The weather is bad."]
+        - ["Süt a nap.", "The sun is shining."]
+        - ["Esik az eső.", "It's raining."]
+        - ["Esik a hó.", "It's snowing."]
+        - ["Fúj a szél.", "The wind is blowing."]
+        - ["Hideg van. / Meleg van.", "It's cold. / It's warm."]
+        - ["Húsz fok van.", "It's twenty degrees."]
+        - ["Mínusz öt fok van.", "It's minus five degrees."]
+  - type: table
+    payload:
+      headers: ["Season", "'in' that season (learn these four)", "Example"]
+      rows:
+        - ["tavasz (spring)", "tavasszal", "Tavasszal sokat esik az eső. (In spring it rains a lot.)"]
+        - ["nyár (summer)", "nyáron", "Nyáron meleg van. (In summer it's warm.)"]
+        - ["ősz (autumn)", "ősszel", "Ősszel fúj a szél. (In autumn the wind blows.)"]
+        - ["tél (winter)", "télen", "Télen esik a hó. (In winter it snows.)"]
+  - type: callout
+    payload:
+      text: >-
+        'I'm cold' is NOT 'hideg vagyok'. Hideg van describes the weather.
+        For how your own body feels, say Fázom (I'm cold) or Melegem van
+        (I'm hot).
+  - type: example
+    payload:
+      hungarian: "Nyáron meleg van, és sokat úszunk a Balatonban."
+      english: "In summer it's warm, and we swim a lot in Lake Balaton."
+srsItems:
+  - id: "vocab:ido"
+    payload: { front: "idő", back: "weather — also 'time' (Milyen idő van? = What's the weather like?)" }
+  - id: "vocab:eso"
+    payload: { front: "eső", back: "rain (esik az eső = it's raining)" }
+  - id: "grammar:season-forms"
+    payload: { front: "in spring / in summer / in autumn / in winter", back: "tavasszal / nyáron / ősszel / télen" }
+  - id: "grammar:im-cold"
+    payload: { front: "I'm cold (how you feel)", back: "Fázom. — 'Hideg van' is the weather; never 'hideg vagyok'" }
+  - id: "grammar:plural-after-numbers"
+    payload: { front: "three houses (Hungarian)", back: "három ház — singular after numbers!" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:eso"]
+    payload:
+      prompt: "'Esik az eső' means:"
+      options: ["It's raining.", "It's snowing.", "The sun is shining."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:im-cold"]
+    payload:
+      prompt: "Ma ___. (I'm cold today.)"
+      options: ["fázom", "hideg vagyok", "hideg van"]
+      correct: "fázom"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:plural-after-numbers"]
+    payload:
+      prompt: "Húsz fok ___. (It's twenty degrees.)"
+      options: ["van", "vannak", "vagyok"]
+      correct: "van"
+  - id: ex4
+    type: card_flip
+    srs: ["grammar:season-forms"]
+    payload: { front: "tavasszal / nyáron / ősszel / télen", back: "in spring / in summer / in autumn / in winter" }
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:ido"]
+    payload:
+      prompt: "Milyen ___ van? (What's the weather like?)"
+      answer: "idő"
+      translation: "What's the weather like?"
+  - id: ex6
+    type: transform
+    srs: ["grammar:season-forms"]
+    payload:
+      instruction: "Say 'in spring' (one word)."
+      prompt: "tavasz"
+      answer: "Tavasszal"
+      translation: "spring -> in spring"
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:eso"]
+    payload:
+      intro: "Anna phones her friend Péter, who is in Debrecen (informal)."
+      gaps:
+        - before: "A: Szia, Péter! Milyen idő van Debrecenben? B: Rossz idő van. Esik az"
+          answer: "eső"
+          after: ", és fúj a szél. És Budapesten?"
+          translation: "Hi Péter! What's the weather like in Debrecen? — Bad. It's raining and the wind is blowing. And in Budapest?"
+        - before: "A: Itt szép idő van, süt a"
+          answer: "nap"
+          after: "."
+          translation: "Here the weather is nice, the sun is shining."
+        - before: "A: Huszonöt"
+          answer: "fok"
+          after: "van."
+          translation: "It's twenty-five degrees."
+  - id: ex8
+    type: listening
+    payload:
+      audioText: "Ma hideg van, mínusz öt fok."
+      mode: meaning
+      options:
+        - "Today it's cold, minus five degrees."
+        - "Today it's warm, twenty-five degrees."
+        - "Tomorrow it's cold, minus five degrees."
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    payload:
+      promptText: "Télen hideg van, és esik a hó."
+      expected: "Télen hideg van, és esik a hó."
+      translation: "In winter it's cold, and it snows."

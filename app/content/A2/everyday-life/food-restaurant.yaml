@@ -1,0 +1,140 @@
+id: a2-food-restaurant
+title: "Food & ordering in a restaurant"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Name common food and drink on a Hungarian menu
+  - Order with 'Kérek egy …-t' (indefinite object)
+  - Ask for the bill with 'Kérem a számlát' (definite object)
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a1-accusative, a2-definite-conjugation]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the accusative case and on definite vs indefinite conjugation"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the accusative and the definite conjugation"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Ordering in Hungarian is one verb: kér (to ask for). The waiter asks
+        'Mit kér?' (What would you like? — formal), and you answer with the
+        thing you want in the accusative: 'Kérek egy sört.' (A beer, please.)
+        Everything from the menu takes the -t ending you already know.
+  - type: table
+    payload:
+      headers: ["Hungarian", "English", "As object (-t)"]
+      rows:
+        - ["étlap", "menu", "étlapot"]
+        - ["leves", "soup", "levest"]
+        - ["főétel", "main course", "főételt"]
+        - ["desszert", "dessert", "desszertet"]
+        - ["kenyér", "bread", "kenyeret (é shortens to e)"]
+        - ["víz", "water", "vizet (í shortens to i)"]
+        - ["sör", "beer", "sört"]
+        - ["bor", "wine", "bort"]
+        - ["számla", "bill", "számlát"]
+        - ["pincér", "waiter", "pincért"]
+  - type: callout
+    payload:
+      text: >-
+        Kérek or kérem? It depends on the object. An ordinary noun with
+        'egy' (a/an), or a bare food or drink noun, normally takes the
+        indefinite form: 'Kérek egy sört.' (A beer, please.) A noun with
+        'a/az' (the) takes the definite form: 'Kérem a számlát!' (The bill,
+        please!) Same verb, the definite conjugation from the previous
+        module.
+  - type: example
+    payload:
+      hungarian: "Egy gulyáslevest és egy pohár vizet kérek."
+      english: "A goulash soup and a glass of water, please."
+  - type: example
+    payload:
+      hungarian: "Kérem a számlát!"
+      english: "The bill, please!"
+srsItems:
+  - id: "vocab:etlap"
+    payload: { front: "étlap", back: "menu (as object: étlapot)" }
+  - id: "vocab:viz"
+    payload: { front: "víz", back: "water (as object: vizet)" }
+  - id: "vocab:szamla"
+    payload: { front: "számla", back: "bill / check (Kérem a számlát! = The bill, please!)" }
+  - id: "grammar:kerek-vs-kerem"
+    payload: { front: "A beer, please. / The bill, please. (which form of kér?)", back: "Kérek egy sört (indefinite: egy) / Kérem a számlát (definite: a/az)" }
+exercises:
+  - id: ex1
+    type: mcq
+    payload:
+      prompt: "The waiter asks 'Mit kér?'. What does it mean?"
+      options: ["What would you like?", "How much is it?", "Where are you going?"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:kerek-vs-kerem", "vocab:szamla"]
+    payload:
+      prompt: "___ a számlát! (The bill, please!)"
+      options: ["Kérem", "Kérek"]
+      correct: "Kérem"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:viz"]
+    payload:
+      prompt: "Kérek egy pohár ___. (A glass of water, please.)"
+      options: ["vizet", "vízet", "vízt"]
+      correct: "vizet"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:etlap"]
+    payload: { front: "étlap", back: "menu (Kérem az étlapot! = The menu, please!)" }
+  - id: ex5
+    type: fill_blank
+    payload:
+      prompt: "Kérek egy ___. (A beer, please.)"
+      answer: "sört"
+      hint: "sör + the accusative -t"
+      translation: "A beer, please."
+  - id: ex6
+    type: transform
+    srs: ["grammar:kerek-vs-kerem"]
+    payload:
+      instruction: "Make the object definite (the menu) and adjust the verb. Keep the word order."
+      prompt: "Kérek egy étlapot."
+      answer: "Kérem az étlapot"
+      translation: "I'd like a menu. -> The menu, please."
+  - id: ex7
+    type: dialogue
+    payload:
+      intro: "At a restaurant in the evening. A = guest, B = waiter (formal throughout). Fill each gap with one word. The last gap is a present-tense form of kér (ask for)."
+      gaps:
+        - before: "B: Jó estét kívánok! Mit kér? A: Jó estét! Egy gulyáslevest és egy pohár "
+          answer: "vizet"
+          after: " kérek."
+          translation: "Good evening! What would you like? — Good evening! A goulash soup and a glass of water, please."
+        - before: "B: Sajnos ma nincs gulyásleves, csak bableves. A: Jó, akkor egy "
+          answer: "bablevest"
+          after: " kérek."
+          translation: "Unfortunately there's no goulash soup today, only bean soup. — OK, then a bean soup, please."
+        - before: "A: Köszönöm, nagyon finom. "
+          answer: "Kérem"
+          after: " a számlát!"
+          translation: "Thank you, it's very delicious. The bill, please!"
+  - id: ex8
+    type: listening
+    srs: ["vocab:viz"]
+    payload:
+      audioText: "Kérek egy kávét és egy pohár vizet."
+      mode: meaning
+      options: ["A coffee and a glass of water, please.", "A tea and a glass of wine, please.", "The bill and a coffee, please."]
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:szamla"]
+    payload:
+      promptText: "Kérem a számlát!"
+      expected: "Kérem a számlát!"
+      translation: "The bill, please!"

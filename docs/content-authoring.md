@@ -10,7 +10,7 @@ started), including everything the MoE reviews and production caught.
 YAML in app/content/  ──►  npm run audio:generate  ──►  npm run content:import
       │                        (Piper TTS → MP3)          (validate + upsert to Postgres)
       ▼
-  MoE validation (Codex cross-check)  ──►  status: reviewed  ──►  PR → merge → CI → HAL
+  MoE validation (Codex cross-check)  ──►  status: reviewed  ──►  merge → local image build → HAL
 ```
 
 Content ships **inside the Docker image**. A deploy is atomic: code + schema +
@@ -189,7 +189,7 @@ npm run test:unit           # includes import idempotency + audio manifest check
 cd .. && docker compose up --build -d && cd app && npm run test:e2e
 
 git add app/content app/static/audio && git commit  # audio MP3s are committed
-# PR → merge → CI builds image → on HAL: dc pull nyolc && dc up -d nyolc
+# merge, then build and ship the image locally (no GitHub Actions): docs/runbooks/hal-deploy.md §6
 ```
 
 **TTS prerequisites** (one-time per machine): `pipx install piper-tts`, then

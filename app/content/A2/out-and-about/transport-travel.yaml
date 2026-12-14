@@ -1,0 +1,159 @@
+id: a2-transport-travel
+title: "Transport & travel: where to, how, and a ticket"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Conjugate the irregular verb megy (to go)
+  - Say where you are going with Hova? and -ba/-be, -ra/-re
+  - Say how you travel (busszal, vonattal, gyalog)
+  - Buy a train ticket at the station
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a2-location-cases, a2-possession]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases (-ba/-be, -ra/-re) and the irregular verb megy"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), travel and transport"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), travel dialogues"
+blocks:
+  - type: table
+    payload:
+      headers: ["Person", "megy (to go) — irregular"]
+      rows:
+        - ["én", "megyek"]
+        - ["te", "mész"]
+        - ["ő", "megy"]
+        - ["mi", "megyünk"]
+        - ["ti", "mentek"]
+        - ["ők", "mennek"]
+  - type: table
+    payload:
+      headers: ["Hol? (where?)", "Hova? (where to?)", "English"]
+      rows:
+        - ["Budapesten", "Budapestre", "in / to Budapest"]
+        - ["Szegeden", "Szegedre", "in / to Szeged"]
+        - ["Londonban", "Londonba", "in / to London"]
+        - ["a városban", "a városba", "in / to the town"]
+        - ["az állomáson", "az állomásra", "at / to the station"]
+  - type: table
+    payload:
+      headers: ["Hungarian", "English"]
+      rows:
+        - ["busszal", "by bus (busz)"]
+        - ["villamossal", "by tram (villamos)"]
+        - ["metróval", "by metro (metró)"]
+        - ["vonattal", "by train (vonat)"]
+        - ["autóval", "by car (autó)"]
+        - ["gyalog", "on foot"]
+        - ["Egy jegyet kérek Szegedre.", "A ticket to Szeged, please. (jegy = ticket)"]
+        - ["Csak oda, vagy oda-vissza?", "Single, or return? (ticket machines say egy útra = single, menettérti = return)"]
+        - ["Mikor indul a vonat?", "When does the train leave? (indul = departs)"]
+        - ["Tíz órakor.", "At ten o'clock."]
+  - type: callout
+    payload:
+      text: >-
+        'To' mirrors 'in'. A place that takes -on/-en/-ön for 'in' takes
+        -ra/-re for 'to' (Budapesten → Budapestre); a place that takes
+        -ban/-ben takes -ba/-be (Londonban → Londonba). When you name the
+        destination, use the 'to' form: 'Londonba megyek' (I'm going to
+        London). The 'in' form only says where an action happens. The 'by
+        bus' forms are the -val/-vel ending from the vowel-harmony lesson
+        (the v copies the last consonant: busz → busszal) — learn them as
+        set phrases for now.
+  - type: example
+    payload:
+      hungarian: "Holnap reggel vonattal megyek Szegedre."
+      english: "Tomorrow morning I'm going to Szeged by train."
+srsItems:
+  - id: "vocab:megy"
+    payload: { front: "megy", back: "to go — irregular (megyek, mész, megy, megyünk, mentek, mennek)" }
+  - id: "vocab:hova"
+    payload: { front: "hova?", back: "where to? (hol? = where?)" }
+  - id: "grammar:hova-endings"
+    payload: { front: "to Budapest / to London", back: "BudapestRE but LondonBA — 'to' mirrors 'in': -on/-en → -ra/-re, -ban/-ben → -ba/-be" }
+  - id: "vocab:vonat"
+    payload: { front: "vonat", back: "train (vonattal = by train)" }
+  - id: "vocab:jegy"
+    payload: { front: "jegy", back: "ticket (egy jegyet kérek = a ticket, please)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:hova"]
+    payload:
+      prompt: "'Hova mész?' means:"
+      options: ["Where are you going?", "Where are you?", "When are you going?"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:hova-endings"]
+    payload:
+      prompt: "Holnap Budapest___ megyek. (Tomorrow I'm going to Budapest.)"
+      options: ["-re", "-en", "-be"]
+      correct: "-re"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:hova-endings"]
+    payload:
+      prompt: "London___ megyünk. (We're going to London.)"
+      options: ["-ba", "-ban", "-ra"]
+      correct: "-ba"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:vonat"]
+    payload: { front: "busszal / vonattal / gyalog", back: "by bus / by train / on foot" }
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:megy"]
+    payload:
+      prompt: "Hova mentek? — Budapestre ___. (Where are you all going? — We're going to Budapest.)"
+      answer: "megyünk"
+      translation: "Where are you all going? — We're going to Budapest."
+  - id: ex6
+    type: transform
+    srs: ["grammar:hova-endings"]
+    payload:
+      instruction: "Change 'in Debrecen' to 'to Debrecen'. Answer with the place word only."
+      prompt: "Debrecenben"
+      answer: "Debrecenbe"
+      translation: "in Debrecen -> to Debrecen"
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:jegy"]
+    payload:
+      intro: "Buying a train ticket at the station (formal)."
+      gaps:
+        - before: "B: Jó napot kívánok! Egy jegyet kérek"
+          answer: "Szegedre"
+          after: "."
+          translation: "Good day! A ticket to Szeged, please."
+        - before: "A: Csak oda, vagy oda-vissza? B:"
+          answer: "Oda-vissza"
+          after: ", kérem."
+          translation: "Single, or return? — Return (there and back), please."
+        - before: "B: Köszönöm. Mikor"
+          answer: "indul"
+          after: "a vonat? A: Tíz órakor."
+          translation: "Thank you. When does the train depart? — At ten o'clock."
+  - id: ex8
+    type: listening
+    srs: ["vocab:vonat"]
+    payload:
+      audioText: "Holnap reggel vonattal megyek Debrecenbe."
+      mode: meaning
+      options:
+        - "Tomorrow morning I'm going to Debrecen by train."
+        - "Tomorrow morning I'm going to Debrecen by bus."
+        - "This morning I'm working in Debrecen."
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:jegy"]
+    payload:
+      promptText: "Egy jegyet kérek Szegedre."
+      expected: "Egy jegyet kérek Szegedre."
+      translation: "A ticket to Szeged, please."

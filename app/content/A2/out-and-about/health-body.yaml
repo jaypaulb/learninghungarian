@@ -1,0 +1,150 @@
+id: a2-health-body
+title: "Health & the body: Fáj a fejem"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-14"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Name the main body parts
+  - Say what hurts with fáj + 'my' (Fáj a fejem)
+  - Describe common symptoms (lázas vagyok, köhögök)
+  - Get through a short doctor's visit in the formal register
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [a2-weather-seasons, a2-possession]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive suffixes"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), the body and health"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), at the doctor's"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To say something hurts, Hungarian makes the body part the subject
+        and usually puts fáj (hurts) first: Fáj a fejem — literally 'hurts
+        the head-my'. The ending is the 'my' ending from the possession
+        lesson. Watch two stems that change: torok → a torkom, kéz → a kezem.
+  - type: table
+    payload:
+      headers: ["Body part", "'my …'", "English"]
+      rows:
+        - ["fej", "a fejem", "head"]
+        - ["szem", "a szemem", "eye(s)"]
+        - ["fül", "a fülem", "ear(s)"]
+        - ["torok", "a torkom", "throat"]
+        - ["fog", "a fogam", "tooth"]
+        - ["hát", "a hátam", "back"]
+        - ["has", "a hasam", "stomach, belly"]
+        - ["kéz", "a kezem", "hand(s)"]
+        - ["láb", "a lábam", "leg(s), foot/feet"]
+  - type: table
+    payload:
+      headers: ["Hungarian", "English"]
+      rows:
+        - ["Beteg vagyok.", "I'm ill."]
+        - ["Lázas vagyok.", "I have a fever."]
+        - ["Náthás vagyok.", "I have a cold."]
+        - ["Köhögök.", "I'm coughing. (köhög = to cough)"]
+        - ["Rosszul vagyok.", "I feel unwell."]
+        - ["Mi a panasza?", "What's the problem? (doctor to patient, formal)"]
+        - ["gyógyszer", "medicine (as an object: gyógyszert)"]
+  - type: callout
+    payload:
+      text: >-
+        Body parts that come in pairs usually stay singular, even for the
+        pair: Fáj a szemem means 'my eye hurts' OR 'my eyes hurt', and Kék a
+        szeme means 'she has blue eyes'. Also, láb covers both leg and foot.
+  - type: example
+    payload:
+      hungarian: "Jó napot kívánok, doktor úr! Fáj a torkom, és lázas vagyok."
+      english: "Good day, doctor! My throat hurts, and I have a fever."
+srsItems:
+  - id: "vocab:faj"
+    payload: { front: "fáj", back: "to hurt (fáj a fejem = my head hurts)" }
+  - id: "vocab:fej"
+    payload: { front: "fej", back: "head (a fejem = my head)" }
+  - id: "vocab:torok"
+    payload: { front: "torok", back: "throat (a torkom = my throat)" }
+  - id: "vocab:lazas"
+    payload: { front: "lázas", back: "feverish (lázas vagyok = I have a fever)" }
+  - id: "grammar:paired-body-parts"
+    payload: { front: "my eyes hurt (Hungarian)", back: "Fáj a szemem. — paired body parts usually stay singular" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:faj"]
+    payload:
+      prompt: "'Fáj a fejem' means:"
+      options: ["My head hurts.", "My stomach hurts.", "I have a fever."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:torok"]
+    payload:
+      prompt: "Fáj a ___. (My throat hurts.)"
+      options: ["torkom", "torokom", "torok"]
+      correct: "torkom"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:paired-body-parts"]
+    payload:
+      prompt: "Fáj a ___. (My eyes hurt.)"
+      options: ["szemem", "szemeim", "szem"]
+      correct: "szemem"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:fej"]
+    payload: { front: "fej / szem / fül / torok", back: "head / eye / ear / throat" }
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:lazas"]
+    payload:
+      prompt: "___ vagyok. (I have a fever.)"
+      answer: "Lázas"
+      translation: "I have a fever."
+  - id: ex6
+    type: transform
+    srs: ["vocab:faj"]
+    payload:
+      instruction: "Say 'My back hurts', talking about your own back. A full sentence starting with Fáj."
+      prompt: "hát (back)"
+      answer: "Fáj a hátam"
+      translation: "My back hurts."
+  - id: ex7
+    type: dialogue
+    payload:
+      intro: "At the doctor's (formal register on both sides)."
+      gaps:
+        - before: "Orvos: Jó napot! Mi a panasza? Beteg: Fáj a"
+          answer: "torkom"
+          after: ", és lázas vagyok."
+          translation: "Doctor: Good day! What's the problem? Patient: My throat hurts, and I have a fever."
+        - before: "Orvos: Köhög is? Beteg: Igen,"
+          answer: "köhögök"
+          after: "."
+          translation: "Are you coughing too? — Yes, I'm coughing."
+        - before: "Orvos: Rendben. Felírok egy"
+          answer: "gyógyszert"
+          after: ". Beteg: Köszönöm szépen!"
+          translation: "All right. I'll prescribe you a medicine (gyógyszer). — Thank you very much!"
+  - id: ex8
+    type: listening
+    payload:
+      audioText: "Fáj a hasam, és rosszul vagyok."
+      mode: meaning
+      options:
+        - "My stomach hurts, and I feel unwell."
+        - "My back hurts, and I feel unwell."
+        - "My stomach hurts, and I have a fever."
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:lazas"]
+    payload:
+      promptText: "Fáj a fejem, és lázas vagyok."
+      expected: "Fáj a fejem, és lázas vagyok."
+      translation: "My head hurts, and I have a fever."
