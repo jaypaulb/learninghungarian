@@ -76,7 +76,7 @@ Traefik watches the rules directory and reloads automatically.
 ## 4. Start
 
 ```bash
-ssh hal 'cd ~/docker && DOCKER_HOST= docker-compose -f docker-compose-hal2020.yml up -d nyolc'
+ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc'
 ```
 
 Migrations run automatically on container start (entrypoint runs
@@ -99,7 +99,7 @@ IMG=ghcr.io/jaypaulb/learninghungarian
 docker build --label org.opencontainers.image.revision=$(git rev-parse HEAD) -t $IMG:latest app
 ssh hal "DOCKER_HOST= docker tag $IMG:latest $IMG:previous"   # rollback point
 docker save $IMG:latest | ssh hal 'DOCKER_HOST= docker load'
-ssh hal 'cd ~/docker && DOCKER_HOST= docker-compose -f docker-compose-hal2020.yml up -d --pull never nyolc'
+ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d --pull never nyolc'
 ```
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
