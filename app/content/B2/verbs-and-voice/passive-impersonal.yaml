@@ -1,0 +1,175 @@
+id: b2-passive-impersonal
+title: "Saying it without a 'who': passive and impersonal"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Turn an English passive into the Hungarian 'they' form (Kinyitották az ablakot)
+  - Use doer-less partner verbs such as kezdődik and kinyílik
+  - Describe a state with -va/-ve + van (zárva van, le van foglalva)
+  - Read -ható/-hető words and lehet + infinitive on signs, notices and announcements
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-subjunctive]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on derivational suffixes, the adverbial participle (-va/-ve) and the -ható/-hető adjective"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), passive, medio-passive verbs and impersonal constructions"
+  - "ECL Language Examination System: Handbook for Candidates and Language Teachers (eclexam.eu), reading and listening comprehension (announcements and short public texts)"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Everyday Hungarian rarely uses a true passive verb. Where English says 'is done'
+        or 'was done', Hungarian picks one of five tools. 1) The 'they' form,
+        with no subject: 'Itt angolul is beszélnek' (English is spoken here
+        too), 'Kinyitották az ablakot' (The window was opened). The object
+        keeps its -t. 2) A partner verb with no doer, where the thing itself
+        is the subject: kezd → kezdődik (start), befejez → befejeződik (end),
+        kinyit → kinyílik (open), eltör → eltörik (break). Many end in
+        -ódik/-ődik; learn the others as pairs. 3) -va/-ve
+        + van for a state: nyitva van (is open), zárva van (is closed), le
+        van foglalva (is reserved), meg van írva (is written). In a plain
+        positive sentence a prefix moves in front of van; when negated it stays
+        on the -va/-ve word, and present-tense van becomes nincs: 'Az asztal nincs lefoglalva' (The table is not
+        reserved). 4) -ható/-hető means 'can be …-ed': látható
+        (visible), kapható (on sale), elérhető (available). 5) lehet or kell
+        + infinitive: 'Itt nem lehet dohányozni' (No smoking here), 'A
+        jegyet érvényesíteni kell' (The ticket must be validated). Notices
+        and announcements are full of these. Old legal texts have a true
+        passive in -(t)atik/-(t)etik; you only need to recognise it.
+  - type: table
+    payload:
+      headers: ["English", "Hungarian", "Tool"]
+      rows:
+        - ["The window was opened (by someone).", "Kinyitották az ablakot.", "'they' form"]
+        - ["The window opened.", "Kinyílt az ablak.", "verb with no doer"]
+        - ["The window is open.", "Az ablak nyitva van.", "-va/-ve + van"]
+        - ["The table is reserved.", "Az asztal le van foglalva.", "prefix + van + -va/-ve"]
+        - ["The film starts at eight.", "A film nyolc órakor kezdődik.", "-ódik/-ődik verb"]
+        - ["Tickets are on sale at the box office.", "Jegyek a pénztárban kaphatók.", "-ható/-hető"]
+        - ["Smoking is not allowed here.", "Itt nem lehet dohányozni.", "lehet + infinitive"]
+        - ["They say it will rain.", "Azt mondják, hogy esni fog.", "'they' form"]
+  - type: callout
+    payload:
+      text: >-
+        Don't build the English passive out of van. 'The window was opened'
+        is 'Kinyitották az ablakot': a 'they' verb, and the window stays the
+        object with -t. Use van only for a state that is the result: 'Az
+        ablak nyitva van' (The window is open).
+  - type: example
+    payload:
+      hungarian: "A múzeum hétfőn zárva van, kedden újra látogatható."
+      english: "The museum is closed on Monday; it can be visited again on Tuesday."
+  - type: example
+    payload:
+      hungarian: "A jegyek a pénztárban és online is megvásárolhatók."
+      english: "Tickets can be bought at the box office and online."
+srsItems:
+  - id: "grammar:passive-they-form"
+    payload: { front: "The window was opened. (nobody named)", back: "Kinyitották az ablakot. — 'they' form, the object keeps -t" }
+  - id: "grammar:odik-verbs"
+    payload: { front: "The film starts at eight.", back: "A film nyolc órakor kezdődik. — kezd (start something) / kezdődik (start)" }
+  - id: "grammar:va-ve-state"
+    payload: { front: "The table is reserved.", back: "Az asztal le van foglalva. — prefix + van + -va/-ve" }
+  - id: "grammar:hato-heto"
+    payload: { front: "visible / on sale (on signs)", back: "látható / kapható — -ható/-hető = can be …-ed" }
+  - id: "grammar:nem-lehet-infinitive"
+    payload: { front: "Smoking is not allowed here.", back: "Itt nem lehet dohányozni. — lehet + infinitive" }
+  - id: "vocab:zarva"
+    payload: { front: "zárva", back: "closed (zárva van = is closed)" }
+  - id: "vocab:nyitva"
+    payload: { front: "nyitva", back: "open (nyitva van = is open)" }
+  - id: "vocab:azt-mondjak"
+    payload: { front: "azt mondják, hogy", back: "they say / people say that" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:passive-they-form"]
+    payload:
+      prompt: "'Itt angolul is beszélnek' means:"
+      options:
+        - "English is spoken here too."
+        - "You must speak English here."
+        - "I speak English here too."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:odik-verbs"]
+    payload:
+      prompt: "A film nyolc órakor ___. (The film starts at eight.)"
+      options: ["kezdődik", "kezdi"]
+      correct: "kezdődik"
+  - id: ex3
+    type: card_flip
+    srs: ["grammar:hato-heto"]
+    payload: { front: "látható", back: "visible, can be seen (-ható/-hető = can be …-ed)" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:va-ve-state"]
+    payload:
+      prompt: "Az asztal le van ___. (The table is reserved. — verb: foglal)"
+      answer: "foglalva"
+      translation: "The table is reserved."
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:nem-lehet-infinitive"]
+    payload:
+      prompt: "Itt nem ___ dohányozni. (Smoking is not allowed here. — one word: the verb meaning 'it is possible')"
+      answer: "lehet"
+      translation: "Smoking is not allowed here."
+  - id: ex6
+    type: sentence_build
+    srs: ["grammar:hato-heto"]
+    payload:
+      words: ["kaphatók.", "pénztárban", "Jegyek", "a"]
+      answer: "Jegyek a pénztárban kaphatók."
+      translation: "Tickets are on sale at the box office."
+  - id: ex7
+    type: transform
+    srs: ["grammar:passive-they-form"]
+    payload:
+      instruction: "Someone opened the window, but you don't know who. Rewrite with the 'they' form of kinyit in the past. Start with the verb."
+      prompt: "Kinyílt az ablak."
+      answer: "Kinyitották az ablakot."
+      translation: "The window opened. → Someone opened the window."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:zarva", "vocab:azt-mondjak", "grammar:va-ve-state"]
+    payload:
+      intro: "Paul and Anna plan their evening (informal)."
+      gaps:
+        - before: "Paul: Nyitva van ma a posta? Anna: Nem, ma"
+          answer: "zárva"
+          after: "van."
+          translation: "Is the post office open today? — No, it's closed today. (zár, no prefix)"
+        - before: "Paul: Kár. És az időjárás? Anna: Azt"
+          answer: "mondják"
+          after: ", hogy holnap esni fog."
+          translation: "Pity. And the weather? — They say it will rain tomorrow. (mond, present tense)"
+        - before: "Paul: Lefoglaltad az asztalt az étteremben? Anna: Igen, le van"
+          answer: "foglalva"
+          after: "nyolc órára."
+          translation: "Did you reserve the table at the restaurant? — Yes, it's reserved for eight o'clock."
+  - id: ex9
+    type: listening
+    srs: ["grammar:nem-lehet-infinitive"]
+    payload:
+      audioText: "Felhívjuk figyelmüket, hogy az üzletben csak kártyával lehet fizetni."
+      mode: meaning
+      options:
+        - "Please note that in the shop you can only pay by card."
+        - "Please note that in the shop you cannot pay by card."
+        - "Please note that the shop only opens on Monday."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:zarva", "grammar:va-ve-state"]
+    payload:
+      promptText: "A posta vasárnap zárva van."
+      expected: "A posta vasárnap zárva van."
+      translation: "The post office is closed on Sunday."

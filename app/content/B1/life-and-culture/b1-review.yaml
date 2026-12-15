@@ -1,0 +1,186 @@
+id: b1-review
+title: "B1 review: a weekend in Pécs"
+version: 1
+position: 4
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Tell a connected story about a trip - who you went with, how, and what happened
+  - Compare places and add detail with relative clauses (aki, ami, ahol)
+  - Say what you would do, what you will do, and tell others what to do
+  - Say who something is for with -nak/-nek
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-news-current-events]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), review units"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the conditional, the imperative, the future with fog, the dative and instrumental cases, comparison of adjectives, relative clauses"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "ECL Hungarian exam specification (ecl-exams.org), B1 writing and speaking task types"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Time to put B1 together. Paul spent the weekend in Pécs with Anna,
+        visiting his friend Gábor. On Monday he tells the story to his
+        colleague Péter. To follow him, and to tell a story like this
+        yourself, you need the whole B1 toolkit: -val/-vel (with, by),
+        comparatives with mint, relative clauses with aki and ahol, the dative
+        -nak/-nek, the imperative, the conditional and the future with fog.
+  - type: table
+    payload:
+      headers: ["You want to…", "Hungarian", "English"]
+      rows:
+        - ["say who with and how", "Annával vonattal utaztunk Pécsre.", "Anna and I travelled to Pécs by train."]
+        - ["compare", "Pécs kisebb, mint Budapest.", "Pécs is smaller than Budapest."]
+        - ["add who or where", "Gábor, aki Pécsen lakik / egy étterem, ahol ebédeltünk", "Gábor, who lives in Pécs / a restaurant where we had lunch"]
+        - ["say who it was for", "Anyámnak küldtem egy képeslapot.", "I sent my mother a postcard."]
+        - ["tell people what to do", "Maradjatok még!", "Stay a bit longer! (to two or more people)"]
+        - ["say what you would do", "Ha nem kellene dolgoznom, szívesen maradnék.", "If I didn't have to work, I'd happily stay."]
+        - ["talk about the future", "Tavasszal újra el fogunk menni.", "We'll go again in the spring."]
+  - type: callout
+    payload:
+      text: >-
+        Pick the relative word by its meaning and its job in its own clause:
+        aki for a person (Gábor, aki ott lakik), ami for a thing (a képeslap,
+        ami az asztalon van; in careful writing also amely), and ahol when it
+        means 'where' (az étterem, ahol ebédeltünk). A place that is not a
+        'where' takes ami: a város, ami tetszik (the town I like). Like nouns,
+        these words can take case endings (amit, akivel). A comma separates the
+        relative clause from the main clause; one set inside the main clause
+        has a comma on both sides.
+  - type: example
+    payload:
+      hungarian: "Pénteken Annával vonattal utaztunk Pécsre. Pécs kisebb, mint Budapest, de szerintem nyugodtabb."
+      english: "On Friday Anna and I travelled to Pécs by train. Pécs is smaller than Budapest, but I think it's calmer."
+  - type: example
+    payload:
+      hungarian: "Ha nem kellene dolgoznom, szívesen maradnék még. Tavasszal újra el fogunk menni."
+      english: "If I didn't have to work, I'd happily stay longer. We'll go again in the spring."
+srsItems:
+  - id: "vocab:kepeslap"
+    payload: { front: "képeslap", back: "postcard" }
+  - id: "vocab:vonat"
+    payload: { front: "vonat", back: "train (vonattal = by train)" }
+  - id: "vocab:aki"
+    payload: { front: "aki", back: "who (relative: a nő, aki ott áll = the woman who is standing there)" }
+  - id: "vocab:ahol"
+    payload: { front: "ahol", back: "where (relative: a város, ahol élek = the town where I live)" }
+  - id: "vocab:gyere"
+    payload: { front: "gyere", back: "come! (to a friend; formal: jöjjön)" }
+  - id: "grammar:mint-comparison"
+    payload: { front: "Budapest is bigger than Szeged.", back: "Budapest nagyobb, mint Szeged. (comma before mint)" }
+  - id: "grammar:conditional-if"
+    payload: { front: "If I had time, I would go to the cinema.", back: "Ha lenne időm, elmennék moziba — both halves in the conditional" }
+  - id: "grammar:fog-future"
+    payload: { front: "I'm going to work. (fog + infinitive)", back: "Dolgozni fogok — fogok, fogsz, fog, fogunk, fogtok, fognak + -ni" }
+  - id: "grammar:dative-nak-nek"
+    payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — -nak for back-vowel words, -nek for front-vowel words (mixed words like papír usually take -nak: papírnak; a few front-vowel words do too: hídnak); a final -a/-e lengthens" }
+  - id: "grammar:instrumental-assimilation"
+    payload: { front: "by bus / with Péter / by hand", back: "busszal / Péterrel / kézzel — after a consonant the v of -val/-vel turns into that consonant" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:conditional-if"]
+    payload:
+      prompt: "'Ha nem kellene dolgoznom, szívesen maradnék.' means:"
+      options:
+        - "If I didn't have to work, I'd happily stay."
+        - "I don't have to work, so I'm happy to stay."
+        - "If I have to work, I won't stay."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:aki"]
+    payload:
+      prompt: "Gábor, ___ Pécsen lakik, várt minket az állomáson. (Gábor, who lives in Pécs, was waiting for us at the station.)"
+      options: ["aki", "ami", "ahol"]
+      correct: "aki"
+  - id: ex3
+    type: fill_blank
+    srs: ["grammar:dative-nak-nek", "vocab:kepeslap"]
+    payload:
+      prompt: "___ küldtem egy képeslapot. (I sent my mother a postcard. One word: anyám + the dative ending)"
+      answer: "Anyámnak"
+      translation: "I sent my mother a postcard."
+  - id: ex4
+    type: transform
+    payload:
+      instruction: "Gábor tells Paul and Anna (two people, ti) to stay. Answer with the imperative only."
+      prompt: "marad (to stay)"
+      answer: "Maradjatok"
+      translation: "Stay!"
+  - id: ex5
+    type: sentence_build
+    srs: ["grammar:conditional-if"]
+    payload:
+      words: ["Ha", "nem", "kellene", "dolgoznom,", "szívesen", "maradnék."]
+      answer: "Ha nem kellene dolgoznom, szívesen maradnék."
+      translation: "If I didn't have to work, I'd happily stay."
+  - id: ex6
+    type: sentence_build
+    srs: ["vocab:ahol"]
+    payload:
+      words: ["Egy", "kis", "étteremben", "ebédeltünk,", "ahol", "nagyon", "finom", "volt", "a", "halászlé."]
+      answer: "Egy kis étteremben ebédeltünk, ahol nagyon finom volt a halászlé."
+      translation: "We had lunch in a small restaurant where the fish soup was very good."
+  - id: ex7
+    type: transform
+    srs: ["grammar:fog-future"]
+    payload:
+      instruction: "Put it in the future with fog. The preverb el- comes off and goes in front of fog: el + fog + infinitive. Put the new verb phrase where elmegyünk was and keep every other word in place."
+      prompt: "Tavasszal újra elmegyünk Pécsre."
+      answer: "Tavasszal újra el fogunk menni Pécsre."
+      translation: "We're going to Pécs again in the spring. → We will go to Pécs again in the spring."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:vonat", "grammar:instrumental-assimilation", "grammar:mint-comparison", "vocab:aki", "grammar:dative-nak-nek", "grammar:fog-future", "vocab:gyere"]
+    payload:
+      intro: "Monday morning. Paul's colleague Péter asks about his weekend (informal)."
+      gaps:
+        - before: "Péter: Szia, Paul! Hol voltál hétvégén? Paul: Pécsen. Annával"
+          answer: "vonattal"
+          after: "utaztunk."
+          translation: "Hi Paul! Where were you at the weekend? — In Pécs. Anna and I went by train. (Gap: vonat + -val/-vel.)"
+        - before: "Péter: Milyen Pécs? Paul: Kisebb,"
+          answer: "mint"
+          after: "Budapest, de szerintem nyugodtabb."
+          translation: "What's Pécs like? — Smaller than Budapest, but I think it's calmer."
+        - before: "Péter: Hol aludtatok? Paul: A barátomnál, Gábornál,"
+          answer: "aki"
+          after: "ott lakik."
+          translation: "Where did you stay? — With my friend Gábor, who lives there."
+        - before: "Péter: Vettél valamit? Paul: Igen, egy képeslapot az"
+          answer: "anyámnak"
+          after: "."
+          translation: "Did you buy anything? — Yes, a postcard for my mother. (Gap: anyám + the dative ending.)"
+        - before: "Péter: Visszamész még Pécsre? Paul: Igen, tavasszal újra el"
+          answer: "fogunk"
+          after: "menni."
+          translation: "Are you going back to Pécs? — Yes, we'll go again in the spring."
+        - before: "Péter: Én is szívesen"
+          answer: "mennék"
+          after: "! Paul: Akkor gyere velünk!"
+          translation: "I'd love to go too! — Then come with us! (Gap: megy in the conditional, no preverb.)"
+  - id: ex9
+    type: listening
+    srs: ["grammar:mint-comparison"]
+    payload:
+      audioText: "Pécs kisebb, mint Budapest, de szerintem nyugodtabb és szebb."
+      mode: meaning
+      options:
+        - "Pécs is smaller than Budapest, but I think it's calmer and nicer."
+        - "Pécs is bigger than Budapest, and I think it's calmer."
+        - "Budapest is smaller than Pécs, but I think it's nicer."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:conditional-if"]
+    payload:
+      promptText: "Ha nem kellene dolgoznom, szívesen maradnék."
+      expected: "Ha nem kellene dolgoznom, szívesen maradnék."
+      translation: "If I didn't have to work, I'd happily stay."

@@ -1,0 +1,166 @@
+id: b1-instrumental
+title: "With and by: the instrumental -val/-vel"
+version: 1
+position: 4
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Add -val/-vel after a vowel and double the last consonant after a consonant (busszal, kézzel, Péterrel)
+  - Say who you are with (accompaniment) and how you travel or do something (means)
+  - Use the pronoun forms velem, veled, vele, velünk, veletek, velük
+  - Use -val/-vel with találkozik (meet) and beszél (talk)
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-dative]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the instrumental case and assimilation of -val/-vel"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system and consonant assimilation"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), verbs and their cases"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), arranging to meet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        You already know 'vonattal' (by train) from A2. That -val/-vel ending
+        is the instrumental, and it does two jobs: WITH whom (Annával = with
+        Anna) and BY what means (busszal = by bus, kézzel = by hand). The
+        question words are Kivel? (with whom?) and Mivel? (with what? by
+        what?). After a vowel the ending is -val or -vel by vowel harmony,
+        and a final -a/-e lengthens: autó → autóval, kávé → kávéval, Anna →
+        Annával. Some verbs simply take this case: találkozik valakivel (meet
+        someone) and beszél valakivel (talk to someone). 'Találkoztam Annával'
+        means 'I met Anna'; there is no -t on Anna.
+  - type: table
+    payload:
+      headers: ["Word", "+ -val / -vel", "English"]
+      rows:
+        - ["autó", "autóval", "by car (after a vowel: -val)"]
+        - ["Anna", "Annával", "with Anna (final -a lengthens)"]
+        - ["vonat", "vonattal", "by train (v → t: tt)"]
+        - ["kéz", "kézzel", "by hand (v → z: zz)"]
+        - ["Péter", "Péterrel", "with Péter (v → r: rr)"]
+        - ["busz", "busszal", "by bus (sz → ssz)"]
+        - ["Kovács", "Kováccsal", "with Kovács (cs → ccs)"]
+        - ["én / te / ő", "velem / veled / vele", "with me / you / him-her"]
+        - ["mi / ti / ők", "velünk / veletek / velük", "with us / you (pl.) / them"]
+  - type: callout
+    payload:
+      text: >-
+        After a consonant the v of -val/-vel disappears and the last
+        consonant doubles: busz → busszal, never 'buszval'. In a two-letter
+        consonant (sz, cs, gy, ny…) you double only the first letter: ssz,
+        ccs. An ordinary word that already ends in a double consonant keeps
+        just the two: toll (pen) → tollal. (Names keep all three, with a
+        hyphen: Mariann-nal.)
+  - type: example
+    payload:
+      hungarian: "Busszal megyek dolgozni, mert nincs autóm."
+      english: "I go to work by bus because I haven't got a car."
+  - type: example
+    payload:
+      hungarian: "Beszélhetnék veled egy percre?"
+      english: "Could I talk to you for a minute?"
+srsItems:
+  - id: "grammar:instrumental-assimilation"
+    payload: { front: "by bus / with Péter / by hand", back: "busszal / Péterrel / kézzel — after a consonant the v of -val/-vel turns into that consonant" }
+  - id: "grammar:instrumental-pronouns"
+    payload: { front: "with me, you, him/her, us, you (pl.), them", back: "velem, veled, vele, velünk, veletek, velük" }
+  - id: "grammar:talalkozik-val"
+    payload: { front: "I met Anna (which ending on Anna?)", back: "Találkoztam Annával — találkozik takes -val/-vel, never -t" }
+  - id: "vocab:talalkozik"
+    payload: { front: "találkozik", back: "to meet (találkozik valakivel = to meet someone)" }
+  - id: "vocab:beszel"
+    payload: { front: "beszél", back: "to speak (stem; beszélek = I speak)" }
+  - id: "vocab:vonat"
+    payload: { front: "vonat", back: "train (vonattal = by train)" }
+  - id: "vocab:busz"
+    payload: { front: "busz", back: "bus (busszal = by bus)" }
+  - id: "vocab:kez"
+    payload: { front: "kéz", back: "hand (kézzel = by hand)" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:instrumental-assimilation", "vocab:vonat"]
+    payload:
+      prompt: "Vonat___ megyek Pécsre. (I'm going to Pécs by train.)"
+      options: ["-tal", "-val", "-tel"]
+      correct: "-tal"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:instrumental-assimilation"]
+    payload:
+      prompt: "Which form means 'with Péter'?"
+      options: ["Péterrel", "Péterval", "Péterel"]
+      correctIndex: 0
+  - id: ex3
+    type: card_flip
+    srs: ["grammar:instrumental-pronouns"]
+    payload: { front: "velem, veled, vele, velünk, veletek, velük", back: "with me, you, him/her, us, you (plural), them" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:instrumental-pronouns"]
+    payload:
+      prompt: "Péter, jössz ___ moziba? (Péter, are you coming to the cinema with me? — one word, the short pronoun form)"
+      answer: "velem"
+      translation: "Péter, are you coming to the cinema with me?"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:talalkozik-val", "vocab:talalkozik"]
+    payload:
+      prompt: "Tegnap találkoztam Anná___. (Yesterday I met Anna. — the ending only)"
+      answer: "val"
+      translation: "Yesterday I met Anna."
+  - id: ex6
+    type: transform
+    srs: ["grammar:instrumental-assimilation", "vocab:busz"]
+    payload:
+      instruction: "Answer with the means of transport only, one word."
+      prompt: "Mivel mész dolgozni? (busz)"
+      answer: "Busszal"
+      translation: "How do you get to work? — By bus."
+  - id: ex7
+    type: transform
+    srs: ["grammar:instrumental-assimilation", "vocab:beszel"]
+    payload:
+      instruction: "Answer with the person only."
+      prompt: "Kivel beszéltél telefonon? (Kovács úr)"
+      answer: "Kovács úrral"
+      translation: "Who did you talk to on the phone? — With Mr Kovács."
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:instrumental-pronouns", "vocab:talalkozik", "vocab:vonat"]
+    payload:
+      intro: "Anna phones Paul about the weekend (informal). Fill each gap with one word: a short pronoun form in gaps 1 and 3, the -val/-vel form of vonat in gap 2."
+      gaps:
+        - before: "Anna: Szia, Paul! Szombaton találkozom Péterrel. Jössz"
+          answer: "velünk"
+          after: "? Paul: Szívesen! Hol találkoztok?"
+          translation: "Hi Paul! On Saturday I'm meeting Péter. Are you coming with us? — Gladly! Where are you meeting?"
+        - before: "Anna: Siófokon, a Balatonnál. Mivel jössz? Paul: Nincs autóm, ezért"
+          answer: "vonattal"
+          after: "jövök."
+          translation: "In Siófok, at Lake Balaton. How are you getting there? — I haven't got a car, so I'm coming by train."
+        - before: "Paul: Hozhatom a kutyámat is? Anna: Persze, gyere"
+          answer: "vele"
+          after: "!"
+          translation: "Can I bring my dog too? — Of course, come with him!"
+  - id: ex9
+    type: listening
+    srs: ["vocab:kez", "grammar:instrumental-assimilation"]
+    payload:
+      audioText: "Kézzel írtam a levelet."
+      mode: transcribe
+      answer: "Kézzel írtam a levelet."
+      hint: "Type the sentence you hear (four words)."
+      translation: "I wrote the letter by hand."
+  - id: ex10
+    type: speaking
+    srs: ["vocab:talalkozik", "grammar:talalkozik-val"]
+    payload:
+      promptText: "Szombaton találkozom Annával."
+      expected: "Szombaton találkozom Annával."
+      translation: "On Saturday I'm meeting Anna."

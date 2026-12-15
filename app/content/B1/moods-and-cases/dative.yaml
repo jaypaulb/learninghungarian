@@ -1,0 +1,165 @@
+id: b1-dative
+title: "To and for someone: the dative -nak/-nek"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the dative with -nak/-nek by vowel harmony, lengthening a final -a/-e (Annának)
+  - Use the pronoun forms nekem, neked, neki, nekünk, nektek, nekik
+  - Say who you give, tell, show or buy something to or for (ad, mond, megmutat, vesz)
+  - Keep the -t on the thing and -nak/-nek on the person in the same sentence
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-imperative]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the dative case and personal pronouns with case endings"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), verbs and their cases"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), giving and buying presents"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        When you give, tell, show, send, write or buy something TO or FOR a
+        person, that person takes the dative ending: usually -nak after
+        back-vowel words and -nek after front-vowel words (a few words break
+        the pattern, such as férfinak). There are only these two forms:
+        a tanárnak (to the teacher), a gyereknek (to the child), Péternek (to
+        Péter). A final -a or -e lengthens before the ending, just as before
+        -t: Anna → Annának, kutya → kutyának. With pronouns Hungarian uses a
+        set of its own words built on nek-, shown in the table. The formal
+        'you' is Önnek (Önöknek for several people). The verbs you will meet
+        most are ad (give), mond (say, tell), megmutat (show), vesz (buy),
+        ír (write) and küld (send).
+  - type: table
+    payload:
+      headers: ["Person", "Dative", "Example", "English"]
+      rows:
+        - ["én", "nekem", "Adsz nekem egy pohár vizet?", "Will you give me a glass of water?"]
+        - ["te", "neked", "Vettem neked valamit.", "I bought you something."]
+        - ["ő", "neki", "Mit mondtál neki?", "What did you tell him/her?"]
+        - ["mi", "nekünk", "Megmutatja nekünk a lakást.", "He/she is showing us the flat."]
+        - ["ti", "nektek", "Írok nektek egy e-mailt.", "I'll write you (all) an email."]
+        - ["ők", "nekik", "Küldök nekik egy képet.", "I'll send them a picture."]
+  - type: callout
+    payload:
+      text: >-
+        English lets the person look like the object: 'I give Anna the
+        book'. Hungarian never does. The thing given takes -t, the person
+        takes -nak/-nek: 'Annának adom a könyvet', never 'Annát adom'. Ask
+        two questions: WHAT do I give (-t)? and TO WHOM (-nak/-nek)?
+  - type: example
+    payload:
+      hungarian: "Holnap van Anna születésnapja, ezért vettem neki egy könyvet."
+      english: "Tomorrow is Anna's birthday, so I bought her a book."
+  - type: example
+    payload:
+      hungarian: "Mondd meg Péternek, hogy később jövök."
+      english: "Tell Péter I'm coming later."
+srsItems:
+  - id: "grammar:dative-nak-nek"
+    payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — usually -nak after back vowels, -nek after front vowels; a final -a/-e lengthens" }
+  - id: "grammar:dative-pronouns"
+    payload: { front: "to/for me, you, him/her, us, you (pl.), them", back: "nekem, neked, neki, nekünk, nektek, nekik" }
+  - id: "grammar:dative-not-object"
+    payload: { front: "I'm giving Anna the book (which word takes -t?)", back: "Annának adom a könyvet — the thing takes -t, the person takes -nak/-nek" }
+  - id: "vocab:ad"
+    payload: { front: "ad", back: "to give (adok / adom; adtam = I gave)" }
+  - id: "vocab:mond"
+    payload: { front: "mond", back: "to say, to tell (mondd meg neki = tell him/her)" }
+  - id: "vocab:megmutat"
+    payload: { front: "megmutat", back: "to show (megmutatom neked = I'll show you)" }
+  - id: "vocab:vesz"
+    payload: { front: "vesz", back: "to buy (vettem = I bought)" }
+  - id: "vocab:szuletesnap"
+    payload: { front: "születésnap", back: "birthday" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:dative-nak-nek", "vocab:vesz"]
+    payload:
+      prompt: "Ezt a virágot anyám___ vettem. (I bought this flower for my mother.)"
+      options: ["-nak", "-nek"]
+      correct: "-nak"
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:dative-nak-nek", "vocab:ad"]
+    payload:
+      prompt: "Péter___ adom a kulcsot. (I'm giving the key to Péter.)"
+      options: ["-nak", "-nek"]
+      correct: "-nek"
+  - id: ex3
+    type: mcq
+    srs: ["grammar:dative-pronouns", "vocab:mond"]
+    payload:
+      prompt: "In 'Mondd meg neki, hogy később jövök' (Tell ... I'm coming later), 'neki' means:"
+      options: ["to him/her", "to me", "to them"]
+      correctIndex: 0
+  - id: ex4
+    type: card_flip
+    srs: ["grammar:dative-pronouns"]
+    payload: { front: "nekem, neked, neki, nekünk, nektek, nekik", back: "to/for me, you, him/her, us, you (plural), them" }
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:dative-pronouns", "vocab:vesz"]
+    payload:
+      prompt: "Anna, ___ vettem ezt a könyvet. (Anna, I bought this book for you. — one word, the short pronoun form)"
+      answer: "neked"
+      translation: "Anna, I bought this book for you."
+  - id: ex6
+    type: transform
+    srs: ["grammar:dative-nak-nek", "grammar:dative-not-object"]
+    payload:
+      instruction: "Answer with the person only, in the dative."
+      prompt: "Kinek adod a könyvet? (Anna)"
+      answer: "Annának"
+      translation: "Who are you giving the book to? — To Anna."
+  - id: ex7
+    type: transform
+    srs: ["grammar:dative-pronouns", "vocab:ad"]
+    payload:
+      instruction: "Replace the name with the short dative pronoun form. Keep the word order."
+      prompt: "Péternek adom a kulcsot."
+      answer: "Neki adom a kulcsot."
+      translation: "I'm giving the key to Péter. → I'm giving the key to him."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:szuletesnap", "vocab:vesz", "vocab:mond"]
+    payload:
+      intro: "Anna and Paul plan a surprise for Péter's birthday (informal). Fill each gap with one dative word: gap 1 the name Péter, gaps 2 and 3 short pronoun forms."
+      gaps:
+        - before: "Anna: Paul, mit veszel"
+          answer: "Péternek"
+          after: "a születésnapjára? Paul: Egy könyvet. Szeret olvasni."
+          translation: "Paul, what are you buying Péter for his birthday? — A book. He likes reading."
+        - before: "Anna: Jó ötlet! És"
+          answer: "nekem"
+          after: "mit veszel? Paul: A te születésnapod csak decemberben lesz!"
+          translation: "Good idea! And what are you buying me? — Your birthday isn't until December!"
+        - before: "Anna: Igazad van. És Péter tudja? Paul: Nem, ne mondd meg"
+          answer: "neki"
+          after: "!"
+          translation: "You're right. And does Péter know? — No, don't tell him!"
+  - id: ex9
+    type: listening
+    srs: ["vocab:vesz", "grammar:dative-nak-nek"]
+    payload:
+      audioText: "Vettem egy virágot anyámnak."
+      mode: meaning
+      options:
+        - "I bought a flower for my mother."
+        - "My mother bought me a flower."
+        - "I gave my mother a flower."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:megmutat", "grammar:dative-pronouns"]
+    payload:
+      promptText: "Megmutatom neked a lakást."
+      expected: "Megmutatom neked a lakást."
+      translation: "I'll show you the flat."

@@ -1,0 +1,177 @@
+id: b2-academic-professional
+title: "Presentations and meetings"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Open a short presentation and say what it is about
+  - Guide listeners with signposting words (először, másodszor, végül, összefoglalva)
+  - "Take part in a meeting: ask to speak, agree and disagree politely"
+  - Give a short formal summary
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-formal-informal]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), work and formal communication"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes and word order in negation"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking tasks (presenting and discussing a topic)"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Paul now gives presentations and sits in meetings in Hungarian. Formal
+        speech at work leans on a small set of fixed phrases. Open by
+        thanking people and naming your topic with szeretnék (I'd like to),
+        which is softer than akarok (I want to). Guide your listeners with
+        először (first), másodszor (second), aztán (then), végül (finally)
+        and összefoglalva (to sum up). In a meeting, ask to speak with
+        'Szeretnék hozzászólni', and when you disagree, acknowledge the other
+        view before giving your own.
+  - type: table
+    payload:
+      headers: ["You want to…", "Hungarian", "English"]
+      rows:
+        - ["open", "Jó napot kívánok! Köszönöm, hogy eljöttek.", "Good afternoon. Thank you for coming."]
+        - ["name the topic", "Ma a projektünkről szeretnék beszélni.", "Today I'd like to talk about our project."]
+        - ["give the first point", "Először a célokat mutatom be.", "First, I'll present the goals."]
+        - ["give the second point", "Másodszor az eredményekről beszélek.", "Second, I'll talk about the results."]
+        - ["give the last point", "Végül a következő lépéseket ismertetem.", "Finally, I'll outline the next steps."]
+        - ["sum up", "Összefoglalva: a projekt jól halad.", "To sum up: the project is going well."]
+        - ["invite questions", "Van valakinek kérdése?", "Does anyone have a question?"]
+        - ["ask to speak", "Szeretnék hozzászólni.", "I'd like to say something."]
+        - ["agree", "Ezzel egyetértek.", "I agree with that."]
+        - ["disagree politely", "Értem, amit mond, de én másképp látom.", "I understand what you're saying, but I see it differently."]
+        - ["doubt politely", "Nem biztos, hogy ez a legjobb megoldás.", "I'm not sure this is the best solution."]
+  - type: callout
+    payload:
+      text: >-
+        The first part of egyetért (to agree), egyet, separates and moves
+        behind the verb in ordinary negation: 'Egyetértek' (I agree) but 'Nem
+        értek egyet' (I don't agree), and 'Ebben nem teljesen értek egyet' (I
+        don't entirely agree with this). For an ordinary 'I don't agree', say
+        'Nem értek egyet', not 'Nem egyetértek'.
+  - type: example
+    payload:
+      hungarian: "Először a célokat mutatom be, aztán az eredményekről beszélek."
+      english: "First I'll present the goals, then I'll talk about the results."
+  - type: example
+    payload:
+      hungarian: "Összefoglalva: a projekt jól halad, de több időre van szükségünk."
+      english: "To sum up: the project is going well, but we need more time."
+srsItems:
+  - id: "vocab:eloszor"
+    payload: { front: "először", back: "first, firstly" }
+  - id: "vocab:masodszor"
+    payload: { front: "másodszor", back: "secondly" }
+  - id: "vocab:vegul"
+    payload: { front: "végül", back: "finally, in the end" }
+  - id: "vocab:osszefoglalva"
+    payload: { front: "összefoglalva", back: "to sum up, in summary" }
+  - id: "vocab:egyetert"
+    payload: { front: "egyetért", back: "to agree (nem értek egyet = I don't agree)" }
+  - id: "vocab:hozzaszol"
+    payload: { front: "Szeretnék hozzászólni.", back: "I'd like to say something (in a meeting or discussion)." }
+  - id: "grammar:polite-disagreement"
+    payload: { front: "I understand what you're saying, but I see it differently. (formal)", back: "Értem, amit mond, de én másképp látom." }
+  - id: "grammar:szeretnek-beszelni"
+    payload: { front: "Today I'd like to talk about our project.", back: "Ma a projektünkről szeretnék beszélni." }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:osszefoglalva"]
+    payload:
+      prompt: "Which word tells listeners that the presentation is ending?"
+      options: ["Összefoglalva", "Először", "Másodszor"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:eloszor"]
+    payload:
+      prompt: "___ a célokat mutatom be. (First, I'll present the goals.)"
+      options: ["Először", "Végül", "Összefoglalva"]
+      correct: "Először"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:egyetert"]
+    payload:
+      prompt: "Ebben nem teljesen ___. (I don't entirely agree with this.)"
+      options: ["értek egyet", "egyetértek"]
+      correct: "értek egyet"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:hozzaszol"]
+    payload:
+      front: "Szeretnék hozzászólni."
+      back: "I'd like to say something (in a meeting or discussion)."
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:szeretnek-beszelni"]
+    payload:
+      prompt: "Ma a projektünkről ___ beszélni. (Today I'd like to talk about our project.)"
+      answer: "szeretnék"
+      hint: "one word: the I-form conditional of szeret (to like)"
+      translation: "Today I'd like to talk about our project."
+  - id: ex6
+    type: transform
+    srs: ["vocab:egyetert"]
+    payload:
+      instruction: "Make it negative with nem. Write the full sentence, without adding a subject pronoun."
+      prompt: "Egyetértek."
+      answer: "Nem értek egyet"
+      translation: "I agree. -> I don't agree."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:polite-disagreement"]
+    payload:
+      words: ["Értem,", "amit", "mond,", "de", "én", "másképp", "látom."]
+      answer: "Értem, amit mond, de én másképp látom."
+      translation: "I understand what you're saying, but I see it differently."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:eloszor", "vocab:osszefoglalva", "vocab:egyetert"]
+    payload:
+      intro: "A project meeting. Kovács Péter chairs, Paul presents, and his colleague Anna comments. Everyone speaks formally. Fill each gap with one word, exactly as this lesson teaches it."
+      gaps:
+        - before: "Kovács Péter: Jó napot kívánok! Köszönöm, hogy"
+          answer: "eljöttek"
+          after: ". Paul, kérem, kezdje el!"
+          translation: "Good afternoon! Thank you (all) for coming. Paul, please begin."
+        - before: "Paul: Köszönöm."
+          answer: "Először"
+          after: "a célokat mutatom be, aztán az eredményeket."
+          translation: "Thank you. First I'll present the goals, then the results."
+        - before: "Paul: Összefoglalva: a projekt jól halad, de több időre van"
+          answer: "szükségünk"
+          after: "."
+          translation: "To sum up: the project is going well, but we need more time."
+        - before: "Anna: Értem, amit mond, de ebben nem teljesen értek"
+          answer: "egyet"
+          after: "."
+          translation: "I understand what you're saying, but I don't entirely agree with this."
+        - before: "Kovács Péter: Van valakinek még"
+          answer: "kérdése"
+          after: "?"
+          translation: "Does anyone have any more questions?"
+  - id: ex9
+    type: listening
+    srs: ["vocab:vegul"]
+    payload:
+      audioText: "Végül a következő lépéseket ismertetem."
+      mode: meaning
+      options:
+        - "Finally, I'll outline the next steps."
+        - "First, I'll present the goals."
+        - "To sum up, the project is going well."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:osszefoglalva"]
+    payload:
+      promptText: "Összefoglalva: a projekt jól halad."
+      expected: "Összefoglalva: a projekt jól halad."
+      translation: "To sum up: the project is going well."

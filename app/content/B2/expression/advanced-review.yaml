@@ -1,0 +1,175 @@
+id: b2-advanced-review
+title: "B2 review: a broken radiator"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Put verbal prefixes in the right place (after nem, after a question word, with tud)
+  - Use the subjunctive in hogy-clauses of requests and wishes, and for formal requests (várjon, hívjon fel)
+  - Say what 'people' do with the impersonal 'they' form and describe states with -va/-ve
+  - Join clauses with relative words such as ahol
+  - Keep the register (te or Ön) right in writing and on the phone
+  - Check yourself against the B2 can-do list
+skills: [reading, writing, listening, speaking]
+minutes: 35
+prerequisites: [b2-debate-argumentation]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), general background for the B2 grammar reviewed here"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes, the subjunctive (imperative) and relative clauses"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 task types"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Time to put B2 together. Paul's radiator has stopped working in
+        January, and he has to phone his landlord, Kovács úr, whom he always
+        addresses formally. To handle the call you need almost everything
+        from this tier: prefixes that move, the subjunctive for requests, the
+        impersonal 'they' form, longer sentences and the right register.
+        Work through the exercises, then read the can-do list at the end and
+        be honest with yourself.
+  - type: example
+    payload:
+      hungarian: "Jó napot kívánok, Kovács úr! A fűtés nem működik. Meg tudná nézni?"
+      english: "Hello, Mr Kovács! The heating isn't working. Could you have a look at it?"
+  - type: example
+    payload:
+      hungarian: "A boltot nyolckor nyitják, de vasárnap zárva van."
+      english: "The shop opens at eight, but it's closed on Sunday."
+  - type: callout
+    payload:
+      text: >-
+        The one B2 habit to check in every sentence: where is the prefix?
+        In a neutral statement it sits on the verb: 'Felhívtam Annát.' It moves
+        behind the verb after nem ('Nem hívtam fel Annát'), after a question
+        word such as mikor ('Mikor hívtad fel?'), after a stressed (focused)
+        phrase just before the verb ('A jövő héten javítják meg': next week,
+        not now) and in a command ('Hívd fel!'). With a helper verb such as tud, the prefix jumps in front of
+        the helper: 'Meg tudná nézni?' (prefix + tud + infinitive). After nem
+        it stays on the infinitive: 'Nem tudná megnézni?'
+  - type: table
+    payload:
+      headers: ["Can-do: I can…", "Example", "English"]
+      rows:
+        - ["put a prefix in the right place", "Nem írtam meg a levelet.", "I haven't written the letter."]
+        - ["ask for something with the subjunctive", "Azt kérem, hogy hívjon fel.", "Please call me. (formal)"]
+        - ["say what people do, nobody named", "Ezt hogy mondják magyarul?", "How do you say this in Hungarian?"]
+        - ["describe a state", "A bolt zárva van.", "The shop is closed."]
+        - ["build a longer sentence", "Ez az a ház, ahol lakom.", "This is the house where I live."]
+        - ["choose te or Ön and keep it", "Várj egy kicsit! / Kérem, várjon egy percet!", "Wait a bit! / Please wait a minute."]
+        - ["give and defend an opinion", "Igaz, hogy drágább, de sokkal kényelmesebb.", "It's true that it's more expensive, but it's much more comfortable."]
+        - ["enjoy a poem and a pun", "Szabadság, szerelem! / A vár vár.", "Liberty, love! / The castle is waiting."]
+srsItems:
+  - id: "grammar:prefix-after-nem"
+    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — after nem the prefix goes behind the verb" }
+  - id: "grammar:subjunctive-after-hogy"
+    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — a hogy-clause after want / ask for (kér) / need → subjunctive" }
+  - id: "grammar:imperative-on"
+    payload: { front: "Come in, please. (formal, Ön)", back: "Jöjjön be, kérem — the Ön command uses the 3rd-person imperative" }
+  - id: "grammar:passive-they-form"
+    payload: { front: "The window was opened. (nobody named)", back: "Kinyitották az ablakot. — 'they' form, the object keeps -t" }
+  - id: "vocab:zarva"
+    payload: { front: "zárva", back: "closed (zárva van = is closed)" }
+  - id: "vocab:ahol"
+    payload: { front: "ahol", back: "where (relative: a város, ahol élek = the town where I live)" }
+  - id: "vocab:viszonthallasra"
+    payload: { front: "viszonthallásra", back: "goodbye (on the phone, formal)" }
+  - id: "grammar:prefix-with-tud"
+    payload: { front: "Could you have a look at it? (megnéz, formal)", back: "Meg tudná nézni? — in a plain sentence the prefix jumps in front of tud: prefix + tud + infinitive (but: Nem tudná megnézni?)" }
+exercises:
+  - id: ex1
+    type: mcq
+    payload:
+      prompt: "You are writing to a landlord you have never met. Which opening fits?"
+      options: ["Tisztelt Kovács Úr!", "Szia, Kovács!", "Helló, Kovács úr!"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:prefix-after-nem"]
+    payload:
+      prompt: "Nem ___ fel Annát. (I didn't call Anna.)"
+      options: ["hívtam", "felhívtam"]
+      correct: "hívtam"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:subjunctive-after-hogy"]
+    payload:
+      prompt: "Anna azt mondja, hogy ___ egy kicsit. (Anna says you should wait a bit.)"
+      options: ["várj", "vársz", "vártál"]
+      correct: "várj"
+  - id: ex4
+    type: dropdown
+    srs: ["vocab:ahol"]
+    payload:
+      prompt: "Ez az a ház, ___ lakom. (This is the house where I live.)"
+      options: ["ahol", "amit", "aki"]
+      correct: "ahol"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:passive-they-form"]
+    payload:
+      prompt: "Ezt hogy ___ magyarul?"
+      answer: "mondják"
+      translation: "How do you say this in Hungarian?"
+      hint: "one word: the 'they' form of mond (definite, because of ezt)"
+  - id: ex6
+    type: transform
+    srs: ["grammar:prefix-after-nem"]
+    payload:
+      instruction: "Negate the action (I didn't write it), not 'the letter'. Start with nem and keep the other words."
+      prompt: "Megírtam a levelet."
+      answer: "Nem írtam meg a levelet"
+      translation: "I wrote the letter. -> I didn't write the letter."
+  - id: ex7
+    type: transform
+    srs: ["grammar:imperative-on"]
+    payload:
+      instruction: "Make it formal (Ön). Change only the verb."
+      prompt: "Várj egy percet!"
+      answer: "Várjon egy percet"
+      translation: "Wait a minute! (to a friend -> to someone you address formally)"
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:prefix-with-tud", "grammar:subjunctive-after-hogy", "grammar:passive-they-form", "vocab:viszonthallasra"]
+    payload:
+      intro: "Paul phones his landlord, Kovács úr, about the heating. Both use the formal Ön."
+      gaps:
+        - before: "Paul: Jó napot kívánok, Kovács úr! A fűtés nem működik. Meg tudná"
+          answer: "nézni"
+          after: "?"
+          translation: "Hello, Mr Kovács! The heating isn't working. Could you have a look (megnéz) at it?"
+        - before: "Kovács úr: Persze, holnap reggel átmegyek. Paul: Köszönöm. Azt kérem, hogy"
+          answer: "hívjon"
+          after: "fel előtte."
+          translation: "Of course, I'll come over tomorrow morning. — Thank you. Please call me (felhív) beforehand."
+        - before: "Kovács úr: Rendben. A liftet egyébként a jövő héten"
+          answer: "javítják"
+          after: "meg."
+          translation: "All right. By the way, the lift is being repaired (megjavít) next week. (lit. they repair the lift; 'a jövő héten' is stressed before the verb, so meg- moves behind it)"
+        - before: "Paul: Nagyszerű, köszönöm szépen."
+          answer: "Viszonthallásra"
+          after: "!"
+          translation: "Great, thank you very much. Goodbye! (the formal goodbye used on the phone)"
+  - id: ex9
+    type: listening
+    srs: ["vocab:zarva", "grammar:passive-they-form"]
+    payload:
+      audioText: "A boltot nyolckor nyitják, de vasárnap zárva van."
+      mode: meaning
+      options:
+        - "The shop opens at eight, but it's closed on Sunday."
+        - "The shop closes at eight, but it's open on Sunday."
+        - "The shop opens at eight on Sunday too."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:prefix-with-tud"]
+    payload:
+      promptText: "Meg tudná mondani, hol van a posta?"
+      expected: "Meg tudná mondani, hol van a posta?"
+      translation: "Could you tell me where the post office is?"

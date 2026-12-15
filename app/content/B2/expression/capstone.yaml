@@ -1,0 +1,215 @@
+id: b2-capstone
+title: "Capstone: renting a flat in Pécs"
+version: 1
+position: 4
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - View a flat and ask about size, rent, utilities, pets and moving in
+  - Phone back to accept, ask a favour and arrange the contract
+  - Keep the formal register (Ön) through a long conversation
+  - Understand the key facts about a flat when you hear them
+  - Use prefixes, the subjunctive and the conditional together in real speech
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-advanced-review]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), housing and everyday transactions"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking task types (the role play here is course practice, not an ECL task format)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), formal conversation"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        This is the B2 capstone: guided practice that pulls the whole tier
+        into one real situation. Paul wants to rent a flat in Pécs. He phones about an ad, views the flat with the
+        owner, Szabó Éva, and two days later calls back to say yes. Éva is
+        older and they have never met, so the whole conversation is formal.
+        You will need questions, numbers, the conditional (kivenném = I'd
+        take it), the subjunctive (azt kérem, hogy…) and prefixes that move.
+        Do the dialogues aloud if you can.
+  - type: table
+    payload:
+      headers: ["Phrase", "English"]
+      rows:
+        - ["Még kiadó a lakás?", "Is the flat still for rent?"]
+        - ["Hány négyzetméteres a lakás?", "How many square metres is the flat?"]
+        - ["Hányadik emeleten van?", "Which floor is it on?"]
+        - ["Mennyi a bérleti díj?", "How much is the rent?"]
+        - ["A közös költség benne van az árban?", "Is the service charge included in the price?"]
+        - ["Szabad kutyát tartani?", "Am I allowed to keep a dog?"]
+        - ["Mikor lehet beköltözni?", "When can I move in?"]
+        - ["Meg tudná mutatni a fürdőszobát?", "Could you show me the bathroom?"]
+  - type: example
+    payload:
+      hungarian: "Jó napot kívánok! A hirdetés miatt hívom. Még kiadó a lakás?"
+      english: "Hello! I'm calling about the ad. Is the flat still for rent?"
+  - type: example
+    payload:
+      hungarian: "Kivenném a lakást, de lenne egy kérdésem a kaucióval kapcsolatban."
+      english: "I'd like to take the flat, but I have a question about the deposit."
+  - type: callout
+    payload:
+      text: >-
+        Once you start with Ön, stay there. When Ön is the subject, the verb
+        is 3rd-person singular (Meg tudná mutatni? Ön mit gondol?). When 'you'
+        is the object, the verb agrees with the real subject: 'A hirdetés
+        miatt hívom' (I'm calling you about the ad). Every command is the formal one
+        (Jöjjön be!, Kérdezzen!), and the goodbye is Viszontlátásra in person
+        or Viszonthallásra on the phone. Switch to te only if the other person
+        suggests it: 'Tegeződjünk!' (Let's say te).
+srsItems:
+  - id: "vocab:kiado"
+    payload: { front: "kiadó", back: "to let, for rent (in ads: kiadó lakás)" }
+  - id: "vocab:berleti-dij"
+    payload: { front: "bérleti díj", back: "rent, rental fee (paid monthly in this dialogue)" }
+  - id: "vocab:rezsi"
+    payload: { front: "rezsi", back: "utilities: gas, electricity, water, heating" }
+  - id: "vocab:kaucio"
+    payload: { front: "kaució", back: "deposit (kéthavi kaució = a deposit of two months' rent)" }
+  - id: "vocab:szerzodes"
+    payload: { front: "szerződés", back: "contract (szerződést köt = make a contract; aláírja a szerződést = signs the contract)" }
+  - id: "vocab:bekoltozik"
+    payload: { front: "beköltözik", back: "to move in (Mikor lehet beköltözni? = When can I move in?)" }
+  - id: "vocab:emelet"
+    payload: { front: "emelet", back: "floor, storey (a harmadik emeleten = on the third floor)" }
+  - id: "grammar:formal-could-you"
+    payload: { front: "Could you show me the bathroom? (formal, Ön)", back: "Meg tudná mutatni a fürdőszobát? — tudná = 3rd-person singular definite conditional (definite because of a fürdőszobát); with no object: Tudna segíteni?" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:formal-could-you"]
+    payload:
+      prompt: "Éva is older and you have never met. How do you ask her to show you the bathroom?"
+      options:
+        - "Meg tudná mutatni a fürdőszobát?"
+        - "Meg tudnád mutatni a fürdőszobát?"
+        - "Mutasd meg a fürdőszobát!"
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:kaucio"]
+    payload:
+      prompt: "Kéthavi ___ kérek. (I ask for a deposit of two months' rent.)"
+      options: ["kauciót", "kaució"]
+      correct: "kauciót"
+  - id: ex3
+    type: fill_blank
+    srs: ["vocab:emelet"]
+    payload:
+      prompt: "Hányadik emeleten van a lakás? — A ___."
+      answer: "harmadikon"
+      translation: "Which floor is the flat on? — On the third."
+      hint: "one word: 'third' + the 'on' ending"
+  - id: ex4
+    type: sentence_build
+    srs: ["vocab:kaucio"]
+    payload:
+      words: ["kérdésem", "a", "kaucióval", "Lenne", "kapcsolatban.", "egy"]
+      answer: "Lenne egy kérdésem a kaucióval kapcsolatban."
+      translation: "I have a question about the deposit."
+      hint: "Rebuild the sentence from the lesson example: the word with the full stop comes last."
+  - id: ex5
+    type: dialogue
+    srs: ["vocab:berleti-dij", "vocab:rezsi", "vocab:bekoltozik", "vocab:szerzodes"]
+    payload:
+      intro: "Paul views a flat in Pécs. The owner, Szabó Éva, shows him round. Both use the formal Ön."
+      gaps:
+        - before: "Éva: Jó napot kívánok! Ön Paul? Paul: Igen, jó napot kívánok! Tegnap én"
+          answer: "telefonáltam"
+          after: "a lakás miatt."
+          translation: "Hello! Are you Paul? — Yes, hello! I was the one who phoned (telefonál) about the flat yesterday."
+        - before: "Éva: Jöjjön be! Ez a nappali, ez pedig a hálószoba. Paul: Szép világos. Hány"
+          answer: "négyzetméteres"
+          after: "a lakás?"
+          translation: "Come in! This is the living room, and this is the bedroom. — Nice and bright. How many square metres is the flat? (use the adjective: négyzetméter + -es)"
+        - before: "Éva: Ötvenöt. Paul: És mennyi a bérleti"
+          answer: "díj"
+          after: "?"
+          translation: "Fifty-five. — And how much is the rent? (bérleti díj, no possessive ending)"
+        - before: "Éva: Havi százhúszezer forint, plusz a rezsi. Paul: A közös költség benne van az"
+          answer: "árban"
+          after: "?"
+          translation: "A hundred and twenty thousand forints a month, plus utilities. — Is the service charge included in the price (ár)?"
+        - before: "Éva: Igen, benne van. Paul: Szabad kutyát"
+          answer: "tartani"
+          after: "? Kicsi és nagyon csendes."
+          translation: "Yes, it is. — Am I allowed to keep a dog? It's small and very quiet. (tart: plain infinitive, no personal ending)"
+        - before: "Éva: Ha kicsi és csendes, nem bánom. Paul: Nagyszerű! Mikor lehet"
+          answer: "beköltözni"
+          after: "?"
+          translation: "If it's small and quiet, I don't mind. — Great! When can I move in? (beköltözik: plain infinitive, no personal ending)"
+        - before: "Éva: Január elsejétől. Kéthavi kauciót kérek, és egy évre kötünk"
+          answer: "szerződést"
+          after: "."
+          translation: "From the first of January. I ask for a deposit of two months' rent, and we make a contract (one word: szerződés) for one year."
+  - id: ex6
+    type: dialogue
+    srs: ["vocab:kaucio", "vocab:szerzodes"]
+    payload:
+      intro: "Two days later Paul phones Éva back. Still formal."
+      gaps:
+        - before: "Paul: Jó napot kívánok, Paul vagyok. A lakás miatt"
+          answer: "hívom"
+          after: "."
+          translation: "Hello, this is Paul. I'm calling you (hív) about the flat."
+        - before: "Éva: Á, jó napot! Döntött már? Paul: Igen, kivenném a lakást. De lenne egy"
+          answer: "kérdésem"
+          after: "."
+          translation: "Ah, hello! Have you decided? — Yes, I'd like to take the flat. But I have a question."
+        - before: "Éva: Tessék, kérdezzen! Paul: Kifizethetném a kauciót két"
+          answer: "részletben"
+          after: "?"
+          translation: "Go ahead, ask! — Could I pay the deposit in two instalments (részlet)?"
+        - before: "Éva: Igen, de azt kérem, hogy az első részletet még ebben a hónapban"
+          answer: "fizesse"
+          after: "ki."
+          translation: "Yes, but I ask you to pay (fizet) the first instalment this month."
+        - before: "Paul: Természetesen. Mikor"
+          answer: "írjuk"
+          after: "alá a szerződést?"
+          translation: "Of course. When shall we sign (aláír, present tense) the contract?"
+        - before: "Éva: Pénteken délután, ha Önnek is"
+          answer: "megfelel"
+          after: "."
+          translation: "On Friday afternoon, if that suits (megfelel) you too."
+        - before: "Paul: Tökéletes. Akkor pénteken"
+          answer: "találkozunk"
+          after: ". Viszonthallásra!"
+          translation: "Perfect. Then we'll meet (találkozik) on Friday. Goodbye!"
+  - id: ex7
+    type: listening
+    srs: ["vocab:berleti-dij"]
+    payload:
+      audioText: "Mennyi a bérleti díj?"
+      mode: transcribe
+      answer: "Mennyi a bérleti díj?"
+  - id: ex8
+    type: listening
+    srs: ["vocab:emelet"]
+    payload:
+      audioText: "A lakás a harmadik emeleten van, de sajnos nincs lift."
+      mode: meaning
+      options:
+        - "The flat is on the third floor, but unfortunately there's no lift."
+        - "The flat is on the third floor, and luckily there's a lift."
+        - "The flat is on the ground floor, so there's no need for a lift."
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["vocab:kiado"]
+    payload:
+      promptText: "Szeretném kivenni a lakást, ha még kiadó."
+      expected: "Szeretném kivenni a lakást, ha még kiadó."
+      translation: "I'd like to rent the flat, if it's still available."
+  - id: ex10
+    type: speaking
+    srs: ["grammar:formal-could-you"]
+    payload:
+      promptText: "Meg tudná mutatni a fürdőszobát?"
+      expected: "Meg tudná mutatni a fürdőszobát?"
+      translation: "Could you show me the bathroom?"

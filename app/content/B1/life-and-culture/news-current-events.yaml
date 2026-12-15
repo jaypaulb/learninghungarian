@@ -1,0 +1,170 @@
+id: b1-news-current-events
+title: "Local news and giving your opinion"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Read a short local news item about the weather, transport, a festival or sport
+  - Give a simple opinion with szerintem and úgy gondolom, hogy…
+  - Agree and disagree (egyetértek, nem értek egyet, igazad van)
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-hungarian-traditions]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes (preverbs) and word order with nem; subordinate clauses with hogy"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), position of verbal particles in negation"
+  - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Local news in Hungarian is short and predictable: the weather
+        (időjárás: meleg, eső, fok), transport (a villamos nem jár, the tram
+        isn't running; pótlóbusz, replacement bus), a festival (fesztivál, a
+        főtéren, in the main square) or a sports result (a csapat nyert, the
+        team won). Read for who, what, when and where first. Then say what you
+        think. A simple pattern is to start the statement with 'Szerintem'
+        (in my opinion). 'Úgy gondolom' (I think) takes a comma and usually
+        'hogy' (that), which can be dropped: Úgy gondolom, (hogy) ez jó hír.
+        To react to someone else, agree or disagree.
+  - type: table
+    payload:
+      headers: ["Phrase", "English", "Example"]
+      rows:
+        - ["Szerintem…", "In my opinion…, I think…", "Szerintem ez jó hír. — I think this is good news."]
+        - ["Úgy gondolom, hogy…", "I think that…", "Úgy gondolom, hogy ez jó hír. — I think that this is good news."]
+        - ["Egyetértek (veled).", "I agree (with you).", "Egyetértek, a jegy drága. — I agree, the ticket is expensive."]
+        - ["Nem értek egyet.", "I don't agree.", "Nem értek egyet, a busz is jó. — I don't agree, the bus is fine too."]
+        - ["Igazad van.", "You're right.", "Igazad van, ez rossz hír. — You're right, this is bad news."]
+        - ["Nem vagyok benne biztos.", "I'm not sure about that.", "Nem vagyok benne biztos, hogy jó ötlet. — I'm not sure it's a good idea."]
+  - type: callout
+    payload:
+      text: >-
+        Egyetért (agree) has a preverb, egyet-. In a plain statement it stays
+        attached: Egyetértek. After nem it moves behind the verb: Nem értek
+        egyet (I don't agree), not 'nem egyetértek'. The person you agree with
+        takes -val/-vel: Egyetértek veled.
+  - type: example
+    payload:
+      hungarian: "Hétfőtől két hétig nem jár a villamos a belvárosban. Helyette pótlóbuszok járnak."
+      english: "From Monday, the tram won't run in the city centre for two weeks. Replacement buses will run instead."
+  - type: example
+    payload:
+      hungarian: "Szerintem a fesztivál jó ötlet. — Egyetértek, de a jegy túl drága."
+      english: "I think the festival is a good idea. — I agree, but the ticket is too expensive."
+srsItems:
+  - id: "vocab:hir"
+    payload: { front: "hír", back: "news item (a hírek = the news)" }
+  - id: "vocab:idojaras"
+    payload: { front: "időjárás", back: "weather (as in a forecast)" }
+  - id: "vocab:potlobusz"
+    payload: { front: "pótlóbusz", back: "replacement bus (when the tram or train isn't running)" }
+  - id: "vocab:csapat"
+    payload: { front: "csapat", back: "team" }
+  - id: "vocab:szerintem"
+    payload: { front: "szerintem", back: "in my opinion (szerinted? = what do you think?)" }
+  - id: "vocab:egyetert"
+    payload: { front: "egyetért", back: "to agree (nem értek egyet = I don't agree)" }
+  - id: "grammar:nem-ertek-egyet"
+    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem the prefix egyet- moves behind the verb" }
+  - id: "grammar:ugy-gondolom-hogy"
+    payload: { front: "I think (that) this is good news. (two ways)", back: "Szerintem ez jó hír. / Úgy gondolom, (hogy) ez jó hír. — úgy gondolom takes a comma, usually with hogy" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:potlobusz", "vocab:hir"]
+    payload:
+      prompt: "Read the news: 'Hétfőtől két hétig nem jár a villamos a belvárosban. Helyette pótlóbuszok járnak.' What does it say?"
+      options:
+        - "For two weeks from Monday, replacement buses run instead of the tram in the city centre."
+        - "From Monday the tram runs every two weeks."
+        - "On Monday the buses don't run in the city centre."
+      correctIndex: 0
+  - id: ex2
+    type: mcq
+    srs: ["vocab:idojaras"]
+    payload:
+      prompt: "'Hétvégén meleg lesz, szombaton akár harminc fok is lehet.' This news item is about:"
+      options: ["the weather", "a sports result", "a festival"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:szerintem", "grammar:ugy-gondolom-hogy"]
+    payload:
+      prompt: "___ ez jó hír. (In my opinion this is good news.)"
+      options: ["Szerintem", "Úgy gondolom"]
+      correct: "Szerintem"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:potlobusz"]
+    payload:
+      front: "pótlóbusz"
+      back: "replacement bus (when the tram or train isn't running)"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:ugy-gondolom-hogy"]
+    payload:
+      prompt: "Úgy gondolom, ___ a fesztivál jó ötlet. (I think that the festival is a good idea.)"
+      answer: "hogy"
+      hint: "Fill in the word for 'that'."
+      translation: "I think that the festival is a good idea."
+  - id: ex6
+    type: transform
+    srs: ["grammar:nem-ertek-egyet", "vocab:egyetert"]
+    payload:
+      instruction: "Make it negative: say you don't agree. Use three words; do not add a subject pronoun."
+      prompt: "Egyetértek."
+      answer: "Nem értek egyet."
+      translation: "I agree. → I don't agree."
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:csapat"]
+    payload:
+      words: ["A", "helyi", "csapat", "megnyerte", "a", "vasárnapi", "meccset."]
+      answer: "A helyi csapat megnyerte a vasárnapi meccset."
+      translation: "The local team won Sunday's match."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:hir", "vocab:szerintem", "grammar:nem-ertek-egyet"]
+    payload:
+      intro: "Anna and Paul talk about the local news (informal)."
+      gaps:
+        - before: "Anna: Olvastad a híreket? Két hétig nem jár a"
+          answer: "villamos"
+          after: "a belvárosban."
+          translation: "Have you read the news? The tram isn't running in the city centre for two weeks."
+        - before: "Paul: Igen. Szerintem ez nagyon rossz"
+          answer: "hír"
+          after: ", mert villamossal járok munkába."
+          translation: "Yes. I think that's really bad news, because I go to work by tram."
+        - before: "Anna: Nem értek"
+          answer: "egyet"
+          after: ". A pótlóbusz is elég gyors."
+          translation: "I don't agree. The replacement bus is quite fast too."
+        - before: "Paul:"
+          answer: "Igazad"
+          after: "van. És legalább szombaton kezdődik a fesztivál!"
+          translation: "You're right. And at least the festival starts on Saturday!"
+  - id: ex9
+    type: listening
+    srs: ["vocab:hir"]
+    payload:
+      audioText: "Szombaton kezdődik a nyári zenei fesztivál a város főterén."
+      mode: meaning
+      options:
+        - "The summer music festival starts on Saturday in the town's main square."
+        - "The summer music festival ended on Saturday."
+        - "On Saturday there is a football match in the main square."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:szerintem"]
+    payload:
+      promptText: "Szerintem ez jó hír."
+      expected: "Szerintem ez jó hír."
+      translation: "I think this is good news."

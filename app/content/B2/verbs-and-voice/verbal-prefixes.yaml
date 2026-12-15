@@ -1,0 +1,156 @@
+id: b2-verbal-prefixes
+title: "Verbal prefixes: direction, completion and word order"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Recognise the common direction prefixes (be-, ki-, fel-, le-, át-, vissza-, el-) on megy
+  - Use meg- and el- to present an action as completed (olvas / elolvas, ír / megír)
+  - Move the prefix behind the verb after nem and after a question word like mikor
+  - Put the prefix in front of fog in the future (el fogom olvasni), and keep it on the infinitive after nem
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-review]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbal prefixes (preverbs) and their position"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), verbal particles and word order"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), verbal prefixes"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Many Hungarian verbs carry a short prefix that changes their meaning.
+        Some give a direction: megy (go) becomes bemegy (go in), kimegy (go
+        out), felmegy (go up), lemegy (go down), átmegy (go across),
+        visszamegy (go back) and elmegy (go away, leave). Others, above all
+        meg- and el-, present the action as reaching its end point: olvas
+        means 'read, be reading', elolvas means 'read to the end'; ír is
+        'write', megír is 'write something to completion'. Tense and context
+        tell you whether the end has actually been reached: 'Elolvastam a
+        könyvet' says you finished it, 'Elolvasom a könyvet' says you will.
+        'Olvastam a könyvet' does not say whether you finished. In a plain
+        statement the prefix is written together with the verb. In ordinary negation
+        with nem, or after a stressed question word like mikor, the prefix goes behind the
+        verb. A helper verb works differently: with fog (and also akar, tud)
+        the prefix normally jumps in front of the helper, unless nem or a
+        question word already stands there. The table shows the pattern.
+  - type: table
+    payload:
+      headers: ["Situation", "Hungarian", "English"]
+      rows:
+        - ["plain statement", "Elolvasom a könyvet.", "I'll read the book (to the end)."]
+        - ["with nem", "Nem olvasom el a könyvet.", "I won't read the book."]
+        - ["with a question word (mikor)", "Mikor olvasod el a könyvet?", "When will you read the book?"]
+        - ["future with fog", "El fogom olvasni a könyvet.", "I'm going to read the book."]
+        - ["fog with nem", "Nem fogom elolvasni a könyvet.", "I'm not going to read the book."]
+        - ["fog with a question word", "Mikor fogod elolvasni a könyvet?", "When are you going to read the book?"]
+  - type: callout
+    payload:
+      text: >-
+        In ordinary negation the prefix jumps behind the verb: 'Nem olvastam
+        el a könyvet' (I didn't finish the book), not 'nem elolvastam' (that
+        order appears only in a contrast, such as 'not read but wrote'). With fog
+        it is the other way round: the prefix goes in front of fog ('El fogom
+        olvasni'). When nem or a question word comes before fog, the prefix
+        stays on the infinitive ('Nem fogom elolvasni', 'Mikor fogod
+        elolvasni?').
+  - type: example
+    payload:
+      hungarian: "Olvastam a könyvet, de még nem olvastam el."
+      english: "I was reading the book, but I haven't finished it yet."
+  - type: example
+    payload:
+      hungarian: "Paul bement a boltba, Anna pedig kint várt rá."
+      english: "Paul went into the shop, and Anna waited for him outside."
+srsItems:
+  - id: "grammar:prefix-perfective"
+    payload: { front: "I read the whole book (finished it).", back: "Elolvastam a könyvet. — el-/meg- present the action as completed" }
+  - id: "grammar:prefix-after-nem"
+    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — in ordinary negation the prefix goes behind the verb" }
+  - id: "grammar:prefix-with-fog"
+    payload: { front: "I'm going to read the book. (with fog)", back: "El fogom olvasni a könyvet. — the prefix goes in front of fog" }
+  - id: "vocab:olvas"
+    payload: { front: "olvas", back: "to read (olvasok / olvasom)" }
+  - id: "vocab:elolvas"
+    payload: { front: "elolvas", back: "to read to the end, finish reading" }
+  - id: "vocab:megir"
+    payload: { front: "megír", back: "to write something to completion, get something written" }
+  - id: "vocab:bemegy"
+    payload: { front: "bemegy", back: "to go in (kimegy = to go out)" }
+  - id: "vocab:visszamegy"
+    payload: { front: "visszamegy", back: "to go back, return" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:prefix-perfective", "vocab:elolvas"]
+    payload:
+      prompt: "'Elolvastam a könyvet' means:"
+      options:
+        - "I read the whole book (I finished it)."
+        - "I was reading the book."
+        - "I'm going to read the book."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:bemegy"]
+    payload:
+      prompt: "Paul ___ a boltba. (Paul goes into the shop.)"
+      options: ["bemegy", "kimegy", "felmegy"]
+      correct: "bemegy"
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:megir"]
+    payload: { front: "ír / megír", back: "to write, be writing / to write something to completion" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:prefix-after-nem", "vocab:elolvas"]
+    payload:
+      prompt: "Nem olvastam ___ a könyvet. (I didn't finish reading the book. — one word: the prefix of elolvas)"
+      answer: "el"
+      translation: "I didn't finish reading the book."
+  - id: ex5
+    type: sentence_build
+    srs: ["grammar:prefix-after-nem", "vocab:megir"]
+    payload:
+      words: ["meg", "az", "Nem", "e-mailt.", "írtam"]
+      answer: "Nem írtam meg az e-mailt."
+      translation: "I haven't written the email."
+  - id: ex6
+    type: transform
+    srs: ["grammar:prefix-after-nem"]
+    payload:
+      instruction: "Make it negative by putting nem at the start. Put the prefix straight after the verb."
+      prompt: "Elolvastam a levelet."
+      answer: "Nem olvastam el a levelet."
+      translation: "I read the letter. → I didn't read the letter (to the end)."
+  - id: ex7
+    type: transform
+    srs: ["grammar:prefix-with-fog"]
+    payload:
+      instruction: "Put it in the future with fog. Use neutral word order, starting with the prefix. Do not add a subject pronoun; keep 'a könyvet' at the end."
+      prompt: "Elolvasom a könyvet."
+      answer: "El fogom olvasni a könyvet."
+      translation: "I'll read the book. → I'm going to read the book."
+  - id: ex8
+    type: listening
+    srs: ["vocab:visszamegy"]
+    payload:
+      audioText: "Mikor mész vissza Pécsre?"
+      mode: meaning
+      options:
+        - "When are you going back to Pécs?"
+        - "When did you come back from Pécs?"
+        - "Why are you going to Pécs?"
+      correctIndex: 0
+  - id: ex9
+    type: speaking
+    srs: ["grammar:prefix-after-nem", "vocab:olvas"]
+    payload:
+      promptText: "Még nem olvastam el a könyvet."
+      expected: "Még nem olvastam el a könyvet."
+      translation: "I haven't finished the book yet."

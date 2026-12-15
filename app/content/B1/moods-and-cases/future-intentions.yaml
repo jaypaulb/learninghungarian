@@ -1,0 +1,170 @@
+id: b1-future-intentions
+title: "Future plans and intentions"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Talk about future plans with the present tense and a time word
+  - Form the future with fog + infinitive and put fog in the right place
+  - Say what you would like or plan to do with szeretnék and tervezem
+  - Describe a short plan for the weekend
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [a2-review]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: expressing the future"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), plans and the future"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), making plans"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has no special future ending. Most of the time you use the
+        present tense with a time word: holnap (tomorrow), jövő héten (next
+        week), jövőre (next year), nyáron (in summer), ma este (tonight).
+        'Holnap Szegedre megyek' means 'Tomorrow I'm going to Szeged'. There
+        is also a real future: fog + infinitive. fog takes the personal
+        endings and the main verb stays in the -ni form. In a neutral
+        sentence the infinitive usually comes before fog (Dolgozni fogok),
+        but a verb prefix or a goal can take that place instead: El fogok
+        menni. Moziba fogok menni. With a definite object fog takes definite
+        endings: fogom, fogod, fogja, fogjuk, fogjátok, fogják (Meg fogom
+        csinálni — I'm going to do it). In a negative, nem goes straight
+        before fog; a question word or question phrase, or a stressed phrase,
+        also goes straight before fog. The infinitive then comes after fog:
+        Nem fogok dolgozni. Mit fogsz csinálni? Milyen filmet fogsz nézni?
+        To say what you want or plan, use szeretnék + infinitive (I
+        would like to) or 'Azt tervezem, hogy…' (I'm planning to…).
+  - type: table
+    payload:
+      headers: ["Person", "fog (indefinite)", "Example", "English"]
+      rows:
+        - ["én", "fogok", "Dolgozni fogok.", "I'm going to work."]
+        - ["te", "fogsz", "Mit fogsz csinálni?", "What are you going to do?"]
+        - ["ő / Ön", "fog", "Esni fog.", "It's going to rain."]
+        - ["mi", "fogunk", "Nem fogunk főzni.", "We're not going to cook."]
+        - ["ti", "fogtok", "Hol fogtok lakni?", "Where are you going to live?"]
+        - ["ők / Önök", "fognak", "Késni fognak.", "They're going to be late."]
+  - type: callout
+    payload:
+      text: >-
+        Don't reach for fog for every 'will'. When a time word already says it
+        is the future, Hungarians usually just use the present: 'Holnap
+        Szegedre megyek' is more common than 'Holnap Szegedre fogok menni',
+        although both are correct. fog is typical for predictions (Esni fog —
+        it's going to rain), promises and emphasis, or when there is no time
+        word.
+  - type: example
+    payload:
+      hungarian: "Holnap esni fog az eső, ezért nem megyünk a Balatonra."
+      english: "It's going to rain tomorrow, so we're not going to Lake Balaton."
+  - type: example
+    payload:
+      hungarian: "Azt tervezem, hogy jövőre Pécsre költözöm."
+      english: "I'm planning to move to Pécs next year."
+srsItems:
+  - id: "grammar:present-for-future"
+    payload: { front: "Tomorrow I'm going to Szeged. (no fog needed)", back: "Holnap Szegedre megyek — the present tense + a time word is usually enough" }
+  - id: "grammar:fog-future"
+    payload: { front: "I'm going to work. (fog + infinitive)", back: "Dolgozni fogok — fogok, fogsz, fog, fogunk, fogtok, fognak + -ni (definite object: fogom, fogod, fogja…)" }
+  - id: "grammar:fog-word-order"
+    payload: { front: "I'm not going to work. / What are you going to do?", back: "Nem fogok dolgozni. / Mit fogsz csinálni? — nem, or the question word or phrase, goes straight before fog, and the infinitive after it" }
+  - id: "vocab:jovo-heten"
+    payload: { front: "jövő héten", back: "next week" }
+  - id: "vocab:jovore"
+    payload: { front: "jövőre", back: "next year" }
+  - id: "vocab:szeretnek"
+    payload: { front: "szeretnék", back: "I would like (to) — szeretnék menni = I'd like to go" }
+  - id: "vocab:tervez"
+    payload: { front: "tervez", back: "to plan (Azt tervezem, hogy… = I'm planning to…)" }
+  - id: "vocab:holnap"
+    payload: { front: "holnap", back: "tomorrow" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:present-for-future", "vocab:holnap"]
+    payload:
+      prompt: "'Holnap Szegedre megyek' means:"
+      options: ["Tomorrow I'm going to Szeged.", "Yesterday I went to Szeged.", "I'm in Szeged today."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:fog-future", "vocab:jovo-heten"]
+    payload:
+      prompt: "Jövő héten Pécsen ___ dolgozni. (Next week I'm going to work in Pécs.)"
+      options: ["fogok", "fogsz", "fog"]
+      correct: "fogok"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:fog-word-order"]
+    payload:
+      prompt: "Mit ___ csinálni nyáron? (What are you going to do in summer? — to a friend)"
+      options: ["fogsz", "fogok", "fog"]
+      correct: "fogsz"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:jovo-heten", "vocab:jovore"]
+    payload: { front: "jövő héten / jövőre", back: "next week / next year" }
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:fog-word-order"]
+    payload:
+      prompt: "Ma este nem ___ főzni. (Tonight I'm not going to cook. — one word: a form of fog)"
+      answer: "fogok"
+      translation: "Tonight I'm not going to cook."
+  - id: ex6
+    type: transform
+    srs: ["grammar:fog-future", "grammar:fog-word-order"]
+    payload:
+      instruction: "Rewrite with fog + infinitive. Keep nem at the start."
+      prompt: "Nem dolgozom."
+      answer: "Nem fogok dolgozni."
+      translation: "I'm not working. → I'm not going to work."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:fog-word-order"]
+    payload:
+      words: ["dolgozni.", "fogok", "Szombaton", "nem"]
+      answer: "Szombaton nem fogok dolgozni."
+      translation: "On Saturday I'm not going to work."
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:present-for-future", "grammar:fog-future", "vocab:szeretnek"]
+    payload:
+      intro: "Anna asks Paul about his weekend plans (informal). Fill each gap with one word: gap 1 the present of megy (no prefix), gap 2 a form of fog, gap 3 the 'I'd like' form of szeret."
+      gaps:
+        - before: "Anna: Mit csinálsz hétvégén? Paul: Szombaton Pécsre"
+          answer: "megyek"
+          after: "."
+          translation: "What are you doing at the weekend? — On Saturday I'm going (megy) to Pécs."
+        - before: "Anna: És vasárnap? Paul: Vasárnap pihenni"
+          answer: "fogok"
+          after: ". Nem fogok dolgozni!"
+          translation: "And on Sunday? — On Sunday I'm going to rest. I'm not going to work!"
+        - before: "Anna: Jövő héten"
+          answer: "szeretnék"
+          after: "moziba menni. Jössz?"
+          translation: "Next week I'd like to go to the cinema. Are you coming?"
+  - id: ex9
+    type: listening
+    srs: ["vocab:tervez", "vocab:jovore"]
+    payload:
+      audioText: "Azt tervezem, hogy jövőre Pécsre költözöm."
+      mode: meaning
+      options:
+        - "I'm planning to move to Pécs next year."
+        - "I moved to Pécs last year."
+        - "I'd like to visit Pécs next week."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:szeretnek"]
+    payload:
+      promptText: "Nyáron a Balatonra szeretnék menni."
+      expected: "Nyáron a Balatonra szeretnék menni."
+      translation: "In summer I'd like to go to Lake Balaton."

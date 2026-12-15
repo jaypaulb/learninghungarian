@@ -1,0 +1,121 @@
+# B1 milestone assessment: covers all three B1 modules.
+id: b1-assessment
+tier: B1
+title: "B1 checkpoint"
+description: >-
+  The future with fog, the conditional and the imperative, the dative,
+  instrumental and place endings, comparing, relative clauses, work, home,
+  free time, holidays and the news.
+version: 1
+exercises:
+  - id: q1
+    type: mcq
+    payload:
+      prompt: "'Happy name day!':"
+      options: ["Boldog névnapot!", "Boldog névnap!", "Boldog névnapon!"]
+      correctIndex: 0
+  - id: q2
+    type: dropdown
+    payload:
+      prompt: "Programozó___ dolgozom egy szegedi cégnél. (I work as a programmer at a company in Szeged.)"
+      options: ["-ként", "-ban", "-t"]
+      correct: "-ként"
+  - id: q3
+    type: dropdown
+    payload:
+      prompt: "A bicikli a ház ___ van. (The bike is behind the house.)"
+      options: ["mögött", "előtt", "mellett"]
+      correct: "mögött"
+  - id: q4
+    type: dropdown
+    payload:
+      prompt: "___ küldtem egy képeslapot. (I sent my mother a postcard.)"
+      options: ["Anyámnak", "Anyámat", "Anyámmal"]
+      correct: "Anyámnak"
+  - id: q5
+    type: dropdown
+    payload:
+      prompt: "___ megyek dolgozni, mert nincs autóm. (I go to work by bus because I haven't got a car.)"
+      options: ["Busszal", "Buszval", "Buszt"]
+      correct: "Busszal"
+  - id: q6
+    type: mcq
+    payload:
+      prompt: "'Tomorrow I'm going to the doctor':"
+      options: ["Holnap orvoshoz megyek.", "Holnap orvosba megyek.", "Holnap orvosnál megyek."]
+      correctIndex: 0
+  - id: q7
+    type: dropdown
+    payload:
+      prompt: "Pécs ___, mint Budapest. (Pécs is smaller than Budapest.)"
+      options: ["kisebb", "kicsibb", "a legkisebb"]
+      correct: "kisebb"
+  - id: q8
+    type: mcq
+    payload:
+      prompt: "'I don't agree':"
+      options: ["Nem értek egyet.", "Értek nem egyet.", "Egyetértek nem."]
+      correctIndex: 0
+  - id: q9
+    type: dropdown
+    payload:
+      prompt: "A film, ___ tegnap láttam, nagyon jó volt. (The film I saw yesterday was very good.)"
+      options: ["amit", "ami", "aki"]
+      correct: "amit"
+  - id: q10
+    type: fill_blank
+    payload:
+      prompt: "Ráérsz szombaton? — Sajnos nem érek ___. (Are you free on Saturday? — Unfortunately I'm not. One word.)"
+      answer: "rá"
+      translation: "Are you free on Saturday? — Unfortunately I'm not free."
+  - id: q11
+    type: fill_blank
+    payload:
+      prompt: "Mit ___ csinálni nyáron? (What are you going to do in summer? — to a friend. One word: a form of fog.)"
+      answer: "fogsz"
+      translation: "What are you going to do in summer?"
+  - id: q12
+    type: transform
+    payload:
+      instruction: "Change the command from te to Ön. Keep the same verb (jön) and change only the verb."
+      prompt: "Gyere be!"
+      answer: "Jöjjön be!"
+      translation: "Come in! (to a friend -> formal)"
+  - id: q13
+    type: transform
+    payload:
+      instruction: "Make the request softer: put hozol in the conditional. Keep the te form, add no prefix and change nothing else."
+      prompt: "Hozol egy pohár vizet?"
+      answer: "Hoznál egy pohár vizet?"
+      translation: "Will you bring a glass of water? -> Would you bring a glass of water?"
+  - id: q14
+    type: sentence_build
+    payload:
+      words: ["reggel", "ahova", "Ez", "megyek.", "az", "kávézó,", "minden", "a"]
+      answer: "Ez az a kávézó, ahova minden reggel megyek."
+      translation: "This is the café I go to every morning."
+  - id: q15
+    type: dialogue
+    payload:
+      intro: "Anna invites Paul to Péter's (informal). Fill each gap with one word; the translation tells you which word to use."
+      gaps:
+        - before: "Anna: Szia, Paul! Szombaton Péterhez megyünk. Jössz"
+          answer: "velünk"
+          after: "?"
+          translation: "Hi Paul! On Saturday we're going to Péter's. Are you coming with us? (the short, everyday pronoun for 'with us', not the emphatic form)"
+        - before: "Paul: Szívesen! Mit vigyek? Anna: Péter szereti a bort. Vegyél"
+          answer: "neki"
+          after: "egy üveg bort!"
+          translation: "I'd love to! What shall I bring? — Péter likes wine. Buy him a bottle of wine! (the short, everyday dative pronoun for 'to/for him', not the emphatic form)"
+        - before: "Paul: Jó ötlet. Mivel megyünk? Anna: Péter Szegeden lakik, ezért"
+          answer: "vonattal"
+          after: "megyünk."
+          translation: "Good idea. How are we getting there? — Péter lives in Szeged, so we're going by train. (vonat with the instrumental 'by' ending)"
+        - before: "Anna: Este nem"
+          answer: "fogunk"
+          after: "hazajönni, Péternél alszunk."
+          translation: "We're not going to come home in the evening; we're sleeping at Péter's. (a form of fog)"
+        - before: "Paul: Kár, hogy hétfőn dolgozom. Ha nem kellene dolgoznom, szívesen"
+          answer: "maradnék"
+          after: "még egy napot."
+          translation: "Pity I'm working on Monday. If I didn't have to work, I'd happily stay (marad) another day."

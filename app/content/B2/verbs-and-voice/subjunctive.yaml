@@ -1,0 +1,176 @@
+id: b2-subjunctive
+title: "The subjunctive after hogy, and wishes"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the subjunctive of common verbs (menjek, jöjjön, várjon, olvasson)
+  - Use the subjunctive after hogy with wanting, asking and needing (akar, szeretné, kér, fontos)
+  - Tell indicative and subjunctive apart after hogy (Mondta, hogy jön / Mondta, hogy jöjjek)
+  - Express a wish with bárcsak and the conditional (Bárcsak itt lennél!)
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-verbal-prefixes]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on the imperative/subjunctive and its use in subordinate clauses"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), imperative/subjunctive mood and complement clauses"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), the imperative"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian uses one verb form both for commands (Gyere! — Come!) and
+        for 'someone should do something' after hogy. English says 'I want
+        you to come'; Hungarian says 'Azt akarom, hogy gyere' (literally: I
+        want that you come). Use it after wanting, asking and telling someone
+        to do something (akar, szeretné, kér, mond as an order), after
+        'fontos, hogy' and 'szükséges, hogy' (it's important / necessary
+        that) when they say what should happen, not state a fact, and for purpose: 'Azért jöttem, hogy segítsek' (I came to
+        help). The marker is -j-: várjon, menjen. It merges with -s, -sz and
+        -z (olvas → olvasson, néz → nézzen), and -ít verbs add -s instead
+        (segít → segítsen). jön is irregular: jöjjön, and for te and ti the
+        everyday forms are gyere and gyertek (the regular jöjj, jöjjél and jöjjetek
+        are also correct; gyere and gyertek are usual in direct invitations). The te form of most verbs also has a longer
+        version (várj or várjál, menj or menjél). The table shows the
+        indefinite forms; with a definite object the verb takes definite
+        endings, as in the present tense: 'Olvass egy könyvet!' (Read a
+        book!) but 'Olvasd el a könyvet!' (Read the book!), and formal
+        'töltse ki' (fill it in). Everyday wishes use the same form: 'Legyen
+        szép napod!' (Have a nice day!). For 'I wish… / if only…' use
+        bárcsak with the conditional: 'Bárcsak itt lennél!' (I wish you were
+        here!).
+  - type: table
+    payload:
+      headers: ["Person (indefinite forms)", "megy", "jön", "vár", "olvas"]
+      rows:
+        - ["én", "menjek", "jöjjek", "várjak", "olvassak"]
+        - ["te", "menj", "gyere", "várj", "olvass"]
+        - ["ő / Ön", "menjen", "jöjjön", "várjon", "olvasson"]
+        - ["mi", "menjünk", "jöjjünk", "várjunk", "olvassunk"]
+        - ["ti", "menjetek", "gyertek", "várjatok", "olvassatok"]
+        - ["ők / Önök", "menjenek", "jöjjenek", "várjanak", "olvassanak"]
+  - type: callout
+    payload:
+      text: >-
+        After hogy, look at what the main verb means, not at hogy itself. A
+        fact or a report takes the ordinary (indicative) verb: 'Mondta, hogy
+        jön' (He said he's coming). A wish, request or order takes the
+        subjunctive: 'Mondta, hogy jöjjek' (He told me to come). Same mond,
+        same hogy; the meaning decides.
+  - type: example
+    payload:
+      hungarian: "Azt akarom, hogy gyere velem a koncertre."
+      english: "I want you to come to the concert with me."
+  - type: example
+    payload:
+      hungarian: "Kérem, hogy töltse ki ezt a nyomtatványt."
+      english: "Please fill in this form."
+srsItems:
+  - id: "grammar:subjunctive-after-hogy"
+    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — want/ask/need + hogy → subjunctive" }
+  - id: "grammar:hogy-indicative-vs-subjunctive"
+    payload: { front: "He said he's coming. / He told me to come.", back: "Mondta, hogy jön. / Mondta, hogy jöjjek." }
+  - id: "grammar:subjunctive-forms"
+    payload: { front: "that I should go / that he should come / that you (formal) should wait", back: "hogy menjek / hogy jöjjön / hogy várjon" }
+  - id: "grammar:barcsak-conditional"
+    payload: { front: "I wish you were here!", back: "Bárcsak itt lennél! — bárcsak takes the conditional" }
+  - id: "vocab:gyere"
+    payload: { front: "gyere", back: "come! (te form of jön; gyertek = come, you all)" }
+  - id: "vocab:fontos"
+    payload: { front: "fontos", back: "important (fontos, hogy… = it's important that…)" }
+  - id: "vocab:barcsak"
+    payload: { front: "bárcsak", back: "if only, I wish" }
+  - id: "vocab:akar"
+    payload: { front: "akar", back: "to want (akarok enni = I want to eat)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:hogy-indicative-vs-subjunctive"]
+    payload:
+      prompt: "Which sentence means 'He told me to come'?"
+      options:
+        - "Mondta, hogy jöjjek."
+        - "Mondta, hogy jövök."
+        - "Mondta, hogy jön."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:subjunctive-after-hogy", "vocab:akar", "vocab:gyere"]
+    payload:
+      prompt: "Azt akarom, hogy ___ velem. (I want you to come with me.)"
+      options: ["gyere", "jössz"]
+      correct: "gyere"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:hogy-indicative-vs-subjunctive"]
+    payload:
+      prompt: "Tudom, hogy holnap ___. (I know you're coming tomorrow.)"
+      options: ["jössz", "gyere"]
+      correct: "jössz"
+  - id: ex4
+    type: card_flip
+    srs: ["grammar:barcsak-conditional", "vocab:barcsak"]
+    payload: { front: "Bárcsak itt lennél!", back: "I wish you were here! (bárcsak + conditional)" }
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:subjunctive-forms"]
+    payload:
+      prompt: "Anna azt kéri, hogy ___ a boltba. (Anna is asking me to go to the shop. — the 'I' form of megy, no prefix)"
+      answer: "menjek"
+      translation: "Anna is asking me to go to the shop."
+  - id: ex6
+    type: fill_blank
+    srs: ["grammar:subjunctive-forms", "grammar:subjunctive-after-hogy"]
+    payload:
+      prompt: "Kérem, hogy ___ egy percet. (Please wait a minute. — formal, to one person, verb: vár)"
+      answer: "várjon"
+      translation: "Please wait a minute."
+  - id: ex7
+    type: transform
+    srs: ["grammar:hogy-indicative-vs-subjunctive", "grammar:subjunctive-forms"]
+    payload:
+      instruction: "Paul said this to you. Report it: start with 'Paul azt mondta, hogy', put holnap straight after hogy, and use the 'I' form of jön, without a prefix."
+      prompt: "Gyere holnap!"
+      answer: "Paul azt mondta, hogy holnap jöjjek."
+      translation: "Come tomorrow! → Paul told me to come tomorrow."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:gyere", "grammar:subjunctive-after-hogy", "vocab:barcsak"]
+    payload:
+      intro: "Anna invites Paul to her birthday party (informal)."
+      gaps:
+        - before: "Anna: Paul, azt szeretném, hogy"
+          answer: "gyere"
+          after: "el szombaton a születésnapomra."
+          translation: "Paul, I'd like you to come to my birthday party on Saturday. (use the irregular te form of jön that starts with gy-)"
+        - before: "Paul: Szívesen! Mit vigyek? Anna: Semmit. Szólj Péternek is, hogy"
+          answer: "jöjjön"
+          after: "el!"
+          translation: "Gladly! What shall I bring? — Nothing. Tell Péter to come too! (jön)"
+        - before: "Paul: Rendben. Kár, hogy Kati Londonban van. Anna: Igen, bárcsak itt"
+          answer: "lenne"
+          after: "!"
+          translation: "OK. It's a pity Kati is in London. — Yes, I wish she were here! (conditional of lesz)"
+  - id: ex9
+    type: listening
+    srs: ["vocab:fontos"]
+    payload:
+      audioText: "Fontos, hogy holnap időben érkezz."
+      mode: meaning
+      options:
+        - "It's important that you arrive on time tomorrow."
+        - "It's important that I arrive on time tomorrow."
+        - "You arrived on time yesterday, and that was important."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:subjunctive-after-hogy", "vocab:gyere"]
+    payload:
+      promptText: "Azt akarom, hogy gyere velem."
+      expected: "Azt akarom, hogy gyere velem."
+      translation: "I want you to come with me."

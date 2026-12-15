@@ -1,0 +1,170 @@
+id: b1-other-cases
+title: "Where, where to, where from: the place grid, plus -ért and -ig"
+version: 1
+position: 5
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Choose the right place ending by asking hol? (where?), hova? (where to?) or honnan? (where from?)
+  - Sort places into three families (inside, surface/Hungarian town, person) and keep the same family for all three questions while the relationship stays the same
+  - Use the person family (-nál/-nél, -hoz/-hez/-höz, -tól/-től) for people's homes and the doctor's
+  - Use -ért (for, to fetch; for a price) and -ig (until, as far as), including hétfőtől péntekig
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-instrumental]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases and the cases -ért and -ig"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), place and direction"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), getting around town"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian usually says 'in', 'to' and 'from' with case endings rather
+        than with separate words like English prepositions. A place answers
+        one of three questions: hol? (where?), hova? (where to?) or honnan?
+        (where from?), and takes the matching ending from one of three
+        families. First decide the family. Inside a space (a building, a
+        room, most countries and foreign cities) usually takes the -ban
+        family. A surface, most Hungarian towns and Hungary itself
+        (Magyarországon) usually take the -on family; learn each place name
+        with its ending. A few places take -on by habit: a piacon (at the
+        market), a postán (at the post office). After a vowel this ending is
+        just -n, and a final -a or -e lengthens: posta → postán. A person is
+        the -nál family: Péternél (at Péter's), az orvosnál (at the
+        doctor's). For the same relationship, keep the same family for all
+        three questions: a boltban, a boltba, a boltból (in, into, out of the
+        shop); a boltnál (by the shop) is a different relationship. Two
+        more endings have only one form each: -ért means 'for' (to fetch, or
+        for a price: kenyérért, ezer forintért) and -ig means 'until' or 'as
+        far as' (péntekig, Szegedig). -tól/-től and -ig often pair up:
+        hétfőtől péntekig (from Monday to Friday).
+  - type: table
+    payload:
+      headers: ["Family", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
+      rows:
+        - ["Inside: buildings, rooms, most countries and foreign cities", "-ban / -ben: a boltban, a kertben", "-ba / -be: a boltba, a kertbe", "-ból / -ből: a boltból, a kertből"]
+        - ["Surface; most Hungarian towns; Magyarország", "-n / -on / -en / -ön: a postán, Szegeden, a földön", "-ra / -re: Szegedre, a földre", "-ról / -ről: Szegedről, a földről"]
+        - ["A person (or right next to a thing)", "-nál / -nél: az orvosnál, Péternél", "-hoz / -hez / -höz: az orvoshoz, Péterhez, Györgyhöz", "-tól / -től: az orvostól, Pétertől"]
+  - type: callout
+    payload:
+      text: >-
+        For being at, going to or coming from someone's place, people take
+        the person family, never the inside one. 'I'm
+        going to the doctor' is 'Orvoshoz megyek', not 'orvosba'; 'at Anna's'
+        is 'Annánál', and 'from Anna's' is 'Annától'. Ask first: is it a
+        person or a place?
+  - type: example
+    payload:
+      hungarian: "Az orvostól jövök, és most Péterhez megyek."
+      english: "I'm coming from the doctor's, and now I'm going to Péter's."
+  - type: example
+    payload:
+      hungarian: "A bolt hétfőtől péntekig, reggel nyolctól este hatig van nyitva."
+      english: "The shop is open Monday to Friday, from eight in the morning until six in the evening."
+srsItems:
+  - id: "vocab:honnan"
+    payload: { front: "honnan?", back: "where from? (hol? = where?, hova? = where to?)" }
+  - id: "vocab:hova"
+    payload: { front: "hova?", back: "where to? (hol? = where?)" }
+  - id: "grammar:honnan-endings"
+    payload: { front: "from the shop / from Szeged / from the doctor's", back: "a boltBÓL / SzegedRŐL / az orvosTÓL — 'from' mirrors 'in': -ban → -ból, -on → -ról, -nál → -tól" }
+  - id: "grammar:person-nal-hoz-tol"
+    payload: { front: "at Péter's / to Péter's / from Péter's", back: "Péternél / Péterhez / Pétertől — at/to/from someone's place, people take the -nál family" }
+  - id: "grammar:ert-for"
+    payload: { front: "I'm going to the shop for bread (to fetch it)", back: "Elmegyek a boltba kenyérért — -ért = for (to fetch; for a price), one form only" }
+  - id: "grammar:ig-until"
+    payload: { front: "from Monday to Friday", back: "hétfőtől péntekig — -ig = until / as far as, one form only" }
+  - id: "vocab:orvos"
+    payload: { front: "orvos", back: "doctor" }
+  - id: "vocab:bolt"
+    payload: { front: "bolt", back: "shop (a boltban = in the shop)" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:person-nal-hoz-tol", "vocab:orvos"]
+    payload:
+      prompt: "Holnap ___ megyek. (Tomorrow I'm going to the doctor.)"
+      options: ["orvoshoz", "orvosba", "orvosra"]
+      correct: "orvoshoz"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:person-nal-hoz-tol"]
+    payload:
+      prompt: "'Péternél vagyok' means:"
+      options: ["I'm at Péter's.", "I'm going to Péter's.", "I'm coming from Péter's."]
+      correctIndex: 0
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:honnan", "vocab:hova"]
+    payload: { front: "hol? / hova? / honnan?", back: "where? / where to? / where from?" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:honnan-endings"]
+    payload:
+      prompt: "Szeged___ jöttem vonattal. (I came from Szeged by train. — the ending only)"
+      answer: "ről"
+      translation: "I came from Szeged by train."
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:ert-for", "vocab:bolt"]
+    payload:
+      prompt: "Elmegyek a boltba kenyér___. (I'm going to the shop for bread. — the ending only)"
+      answer: "ért"
+      translation: "I'm going to the shop for bread."
+  - id: ex6
+    type: fill_blank
+    srs: ["grammar:ig-until"]
+    payload:
+      prompt: "Péntek___ dolgozom, utána szabadságra megyek. (I'm working until Friday, then I'm going on holiday. — the ending only)"
+      answer: "ig"
+      translation: "I'm working until Friday, then I'm going on holiday."
+  - id: ex7
+    type: transform
+    srs: ["grammar:person-nal-hoz-tol", "grammar:honnan-endings"]
+    payload:
+      instruction: "Answer 'Honnan jössz most?' with the same person, in the 'from' form. Answer with the name only."
+      prompt: "Hol voltál? — Annánál. Honnan jössz most?"
+      answer: "Annától"
+      translation: "Where were you? — At Anna's. Where are you coming from now? — From Anna's."
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:person-nal-hoz-tol", "vocab:orvos", "vocab:hova"]
+    payload:
+      intro: "Anna meets Paul in the street (informal). Fill each gap with one word, with no possessive ending: gap 1 orvos, gap 2 patika (Paul is going inside to buy medicine, so use the inside family), gap 3 the name Péter."
+      gaps:
+        - before: "Anna: Szia, Paul! Honnan jössz? Paul: Az"
+          answer: "orvostól"
+          after: "jövök, fáj a hátam."
+          translation: "Hi Paul! Where are you coming from? — From the doctor's, my back hurts."
+        - before: "Anna: Jaj! És most hova mész? Paul: A"
+          answer: "patikába"
+          after: ", aztán haza."
+          translation: "Oh no! And where are you going now? — To the pharmacy (patika), then home."
+        - before: "Anna: Este Péternél vacsorázunk. Jössz te is? Paul: Persze! Hétkor megyek"
+          answer: "Péterhez"
+          after: "."
+          translation: "We're having dinner at Péter's this evening. Are you coming too? — Sure! I'll go to Péter's at seven."
+  - id: ex9
+    type: listening
+    srs: ["grammar:ig-until", "vocab:bolt"]
+    payload:
+      audioText: "A bolt hétfőtől péntekig van nyitva."
+      mode: meaning
+      options:
+        - "The shop is open from Monday to Friday."
+        - "The shop is closed from Monday to Friday."
+        - "The shop is open until Monday."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:honnan-endings", "vocab:bolt"]
+    payload:
+      promptText: "Most jövök haza a boltból."
+      expected: "Most jövök haza a boltból."
+      translation: "I'm just coming home from the shop."

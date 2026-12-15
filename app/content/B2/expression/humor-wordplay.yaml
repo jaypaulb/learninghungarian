@@ -1,0 +1,174 @@
+id: b2-humor-wordplay
+title: "Humour and wordplay"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Get puns built on words with two meanings (vár, nyúl, ír, fél)
+  - Hear the difference between near-homophones such as megy and meggy
+  - Recognise Hungarian understatement (Nem rossz., Elmegy., Megvagyok.)
+  - Follow and join in a short joke dialogue
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b2-literature-poetry]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), pronunciation: vowel and consonant length"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), everyday spoken Hungarian"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has many short words with two unrelated meanings, and
+        Hungarians love to put both in one sentence. 'A vár vár' sounds like
+        nonsense until you know that vár is both 'castle' and 'waits': the
+        castle is waiting. Gentle humour also lives in understatement. Ask a
+        Hungarian how they are and you may hear 'Megvagyok' (I'm getting by).
+        Praise often comes as 'Nem rossz' (not bad): depending on context and
+        delivery it can mean anything from 'OK' to 'really good'. About
+        something clearly good, it is understated praise.
+  - type: table
+    payload:
+      headers: ["Word", "Meaning 1", "Meaning 2", "Pun", "English"]
+      rows:
+        - ["vár", "castle", "waits", "A vár vár.", "The castle is waiting."]
+        - ["nyúl", "rabbit", "reaches (for)", "A nyúl a répáért nyúl.", "The rabbit reaches for the carrot."]
+        - ["ír", "Irish (person)", "writes", "Az ír ír.", "The Irish person is writing."]
+        - ["fél", "half", "is afraid", "Fél órája félek.", "I've been afraid for half an hour."]
+  - type: example
+    payload:
+      hungarian: "A nyúl a répáért nyúl."
+      english: "The rabbit reaches for the carrot. (nyúl = rabbit, and nyúl = reaches)"
+  - type: example
+    payload:
+      hungarian: "Félsz a kutyától? — Csak egy kicsit. Fél órája ülök a fán."
+      english: "Are you afraid of the dog? — Only a little. I've been sitting in the tree for half an hour. (understatement, plus fél = afraid / half)"
+  - type: callout
+    payload:
+      text: >-
+        Length changes the word. megy (goes) has a short gy, meggy (sour
+        cherry) a long one. Vowels change too: kerek is 'round' but kérek is
+        'I'd like', and é is not just a longer e but a different, closer
+        sound, near the 'ay' in 'say' without the glide. Puns
+        play with these pairs, but in normal speech hold the long sounds long,
+        or 'Kérek egy kiló meggyet' (a kilo of sour cherries, please) will
+        get you a puzzled look.
+srsItems:
+  - id: "vocab:var"
+    payload: { front: "vár", back: "castle; also: to wait (A vár vár. = The castle is waiting.)" }
+  - id: "vocab:nyul"
+    payload: { front: "nyúl", back: "rabbit; also: to reach (for something)" }
+  - id: "vocab:ir"
+    payload: { front: "ír", back: "to write; also: Irish (Az ír ír. = The Irish person is writing.)" }
+  - id: "vocab:fel-half-afraid"
+    payload: { front: "fél", back: "half; also: to be afraid (fél a kutyától = is afraid of the dog)" }
+  - id: "vocab:meggy"
+    payload: { front: "meggy", back: "sour cherry (long gy — not megy, goes)" }
+  - id: "vocab:megvagyok"
+    payload: { front: "megvagyok", back: "I'm getting by, I'm OK (modest answer to Hogy vagy?)" }
+  - id: "grammar:understatement-nem-rossz"
+    payload: { front: "It was really good. (understated, with a smile, about something clearly good)", back: "Nem volt rossz. — understatement: in a clearly positive context, 'not bad' means 'good'; context and delivery decide how strong the praise is" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:var"]
+    payload:
+      prompt: "'A vár vár.' means:"
+      options: ["The castle is waiting.", "The castle, the castle.", "Wait, wait!"]
+      correctIndex: 0
+  - id: ex2
+    type: mcq
+    srs: ["grammar:understatement-nem-rossz"]
+    payload:
+      prompt: "After a great concert, Anna smiles and says 'Nem volt rossz.' She means:"
+      options:
+        - "It was really good."
+        - "It was bad."
+        - "She didn't go."
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:meggy"]
+    payload:
+      prompt: "Kérek egy kiló ___. (A kilo of sour cherries, please.)"
+      options: ["meggyet", "megyek"]
+      correct: "meggyet"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:nyul"]
+    payload:
+      prompt: "A nyúl a répáért ___."
+      answer: "nyúl"
+      translation: "The rabbit reaches for the carrot."
+      hint: "the same word as the animal's name, now as a verb"
+  - id: ex5
+    type: card_flip
+    srs: ["vocab:ir"]
+    payload:
+      front: "Az ír ír."
+      back: "The Irish person is writing. — ír = Irish (person) and ír = writes"
+  - id: ex6
+    type: fill_blank
+    srs: ["vocab:megvagyok"]
+    payload:
+      prompt: "Hogy vagy? — ___."
+      answer: "Megvagyok"
+      translation: "How are you? — I'm getting by."
+      hint: "one word: meg- + 'I am', the modest answer from this lesson"
+  - id: ex7
+    type: transform
+    srs: ["vocab:fel-half-afraid"]
+    payload:
+      instruction: "Put it in the past. Change only the verb."
+      prompt: "Péter fél a kutyától."
+      answer: "Péter félt a kutyától"
+      translation: "Péter is afraid of the dog. -> Péter was afraid of the dog."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:var", "vocab:meggy", "vocab:fel-half-afraid", "grammar:understatement-nem-rossz"]
+    payload:
+      intro: "Paul and Anna spend a day in Eger (informal). Each joke is explained in the translation."
+      hint: "One word per gap."
+      gaps:
+        - before: "Anna: Siess, Paul! A vár"
+          answer: "vár"
+          after: "!"
+          translation: "Hurry up, Paul! The castle is waiting! (vár = castle and waits)"
+        - before: "Paul: Jó, jó, de előbb kérek egy"
+          answer: "meggyes"
+          after: "pitét."
+          translation: "OK, OK, but first I'd like a sour-cherry pie."
+        - before: "Anna: Milyen a pite? Paul:"
+          answer: "Elmegy"
+          after: ". Már a harmadikat eszem."
+          translation: "How's the pie? — It'll do (el- + 'goes'). I'm already on my third. (understatement: he loves it)"
+        - before: "Anna: Paul, félsz a kutyától? Paul: Csak egy kicsit."
+          answer: "Fél"
+          after: "órája ülök a fán."
+          translation: "Paul, are you afraid of the dog? — Only a little. I've been sitting in the tree for half an hour. (fél = afraid / half)"
+        - before: "Anna: Tetszett a vár? Paul: Nem volt"
+          answer: "rossz"
+          after: ". Csak háromszáz fotót csináltam."
+          translation: "Did you like the castle? — It wasn't bad. I only took three hundred photos. (understatement: he loved it)"
+  - id: ex9
+    type: listening
+    payload:
+      audioText: "Félsz a kutyától? Csak egy kicsit. Fél órája ülök a fán."
+      mode: meaning
+      options:
+        - "Are you afraid of the dog? — Only a little. I've been sitting in the tree for half an hour."
+        - "Is the dog afraid of you? — A little. It has been under the tree for half an hour."
+        - "Do you like the dog? — Very much. I walk it for half an hour every day."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:var"]
+    payload:
+      promptText: "A vár vár ránk."
+      expected: "A vár vár ránk."
+      translation: "The castle is waiting for us."

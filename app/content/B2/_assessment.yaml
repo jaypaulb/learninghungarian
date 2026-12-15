@@ -1,0 +1,121 @@
+# B2 milestone assessment: covers all three B2 modules.
+id: b2-assessment
+tier: B2
+title: "B2 checkpoint"
+description: >-
+  Verbal prefixes, impersonal and passive meanings, the subjunctive, joined
+  sentences, te and Ön, meetings and debate, sayings, poetry and puns, and a
+  formal phone call about a flat.
+version: 1
+exercises:
+  - id: q1
+    type: mcq
+    payload:
+      prompt: "'Hogy vagy? — Megvagyok.' The answer means:"
+      options: ["I'm getting by.", "I'm very well, thanks.", "I'm tired."]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    payload:
+      prompt: "'Kutyából nem lesz szalonna' means:"
+      options: ["A bad character won't change.", "Act while you have the chance.", "Don't criticise a present."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    payload:
+      prompt: "In Petőfi's line 'E kettő kell nekem', 'e kettő' means:"
+      options: ["these two (literary for 'ez a kettő')", "each of the two", "the second one"]
+      correctIndex: 0
+  - id: q4
+    type: dropdown
+    payload:
+      prompt: "Tisztelt Kovács Úr! … ___: Paul Smith (the closing of a formal email)"
+      options: ["Üdvözlettel", "Üdv", "Puszi"]
+      correct: "Üdvözlettel"
+  - id: q5
+    type: dropdown
+    payload:
+      prompt: "A múzeum hétfőn ___ van. (The museum is closed on Monday.)"
+      options: ["zárva", "zárja", "zárt"]
+      correct: "zárva"
+  - id: q6
+    type: dropdown
+    payload:
+      prompt: "___ esett az eső, elmentünk sétálni. (Although it was raining, we went for a walk.)"
+      options: ["Bár", "Mert", "Ezért"]
+      correct: "Bár"
+  - id: q7
+    type: dropdown
+    payload:
+      prompt: "Azt akarom, hogy holnap időben ___. (I want you to arrive on time tomorrow. — to a friend)"
+      options: ["érkezz", "érkezel", "érkeztél"]
+      correct: "érkezz"
+  - id: q8
+    type: mcq
+    payload:
+      prompt: "'I'm going to read the book (to the end)':"
+      options: ["El fogom olvasni a könyvet.", "Fogom elolvasni a könyvet.", "El olvasni fogom a könyvet."]
+      correctIndex: 0
+  - id: q9
+    type: fill_blank
+    payload:
+      prompt: "Itt angolul is ___. (English is spoken here too. — one word: the 'they' form of beszél)"
+      answer: "beszélnek"
+      translation: "English is spoken here too."
+  - id: q10
+    type: dropdown
+    payload:
+      prompt: "Igaz, hogy a falu csendesebb, ___ a városban több a munkalehetőség. (It's true that the village is quieter, but there are more job opportunities in the city.)"
+      options: ["de", "mert", "ezért"]
+      correct: "de"
+  - id: q11
+    type: dropdown
+    payload:
+      prompt: "Elnézést, szeretnék ___. (Excuse me, I'd like to say something. — in a meeting)"
+      options: ["hozzászólni", "hozzászokni", "elköszönni"]
+      correct: "hozzászólni"
+  - id: q12
+    type: transform
+    payload:
+      instruction: "Make it formal: replace köszi with köszönöm and use the formal 'your'. Change nothing else."
+      prompt: "Köszi az üzenetedet."
+      answer: "Köszönöm az üzenetét."
+      translation: "Thanks for your message. (to a friend -> formal)"
+  - id: q13
+    type: transform
+    payload:
+      instruction: "Make it negative by putting nem at the start. Put the separated prefix straight after the verb and keep the other words unchanged."
+      prompt: "Felhívtam Annát."
+      answer: "Nem hívtam fel Annát."
+      translation: "I called Anna. -> I didn't call Anna."
+  - id: q14
+    type: sentence_build
+    payload:
+      words: ["ki", "ezt", "Kérem,", "nyomtatványt.", "hogy", "töltse", "a"]
+      answer: "Kérem, hogy töltse ki ezt a nyomtatványt."
+      translation: "Please fill in this form."
+  - id: q15
+    type: dialogue
+    payload:
+      intro: "Paul phones Szabó Éva about her flat in Pécs. They have never met, so both use the formal Ön. The translation tells you which word to use."
+      gaps:
+        - before: "Paul: Jó napot kívánok! A hirdetés miatt"
+          answer: "hívom"
+          after: "."
+          translation: "Hello! I'm calling you (hív) about the ad."
+        - before: "Éva: Jó napot! A lakás még kiadó. Paul: Meg"
+          answer: "tudná"
+          after: "mutatni holnap?"
+          translation: "Hello! The flat is still for rent. — Could you show it to me tomorrow? (tud, formal, conditional)"
+        - before: "Éva: Persze. Kérem, hogy délután háromkor"
+          answer: "jöjjön"
+          after: "."
+          translation: "Of course. Please come (jön) at three in the afternoon."
+        - before: "Paul: Rendben. És a fűtés jól működik? Éva: Igen, tavaly"
+          answer: "javították"
+          after: "meg."
+          translation: "All right. And does the heating work well? — Yes, it was repaired last year. (lit. they repaired it: the 'they' form of megjavít)"
+        - before: "Paul: Nagyszerű, köszönöm. Akkor holnap találkozunk."
+          answer: "Viszonthallásra"
+          after: "!"
+          translation: "Great, thank you. See you tomorrow, then. Goodbye! (one word: the telephone goodbye built on hall, hear)"

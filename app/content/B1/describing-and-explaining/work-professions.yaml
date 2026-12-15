@@ -1,0 +1,172 @@
+id: b1-work-professions
+title: "Work and professions"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Name common jobs and the places people do them
+  - Say what you do with 'Mérnök vagyok' (normally no article) and -ként (as)
+  - Follow and take part in a formal job interview
+  - Write a short polite request to a colleague with the conditional
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-relative-clauses]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), work and the workplace"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the essive-formal case -ként and the conditional"
+  - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking and writing tasks"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Work is a favourite small-talk topic and a standard exam task. To
+        ask what someone does, say 'Mivel foglalkozol?' (informal) or 'Mivel
+        foglalkozik?' (formal). To answer, name the job with vagyok, or say
+        what you work as with -ként: 'Programozóként dolgozom' (I work as a
+        programmer). Where you work takes the cases you know: egy cégnél (at a
+        company), egy kórházban (in a hospital), egy irodában (in an office).
+        Useful words: kolléga (colleague), főnök (boss), megbeszélés
+        (meeting), fizetés (salary), önéletrajz (CV). The interview in this
+        lesson is formal (Ön): start formally unless the other person offers
+        te. With colleagues, follow what your workplace does; Anna and Péter
+        use te, and a request in the conditional sounds polite: 'Elküldenéd a
+        jelentést?' (Could you send the report?).
+  - type: table
+    payload:
+      headers: ["Job", "English", "Where they work"]
+      rows:
+        - ["orvos", "doctor", "kórházban (in a hospital)"]
+        - ["ápoló", "nurse", "kórházban (in a hospital)"]
+        - ["tanár", "teacher", "iskolában (in a school)"]
+        - ["eladó", "shop assistant", "boltban (in a shop)"]
+        - ["szakács", "cook, chef", "étteremben (in a restaurant)"]
+        - ["könyvelő", "accountant", "irodában (in an office)"]
+        - ["mérnök", "engineer", "egy cégnél (at a company)"]
+        - ["programozó", "programmer", "egy cégnél (at a company)"]
+  - type: callout
+    payload:
+      text: >-
+        When you simply say what your job is, Hungarian normally leaves out
+        the article: 'Mérnök vagyok' (I'm an engineer), 'Anna tanár' (Anna is
+        a teacher). English needs 'a/an' here; Hungarian does not, so do not
+        translate it as 'Egy mérnök vagyok'.
+  - type: example
+    payload:
+      hungarian: "Mérnökként dolgozom egy budapesti cégnél."
+      english: "I work as an engineer at a company in Budapest."
+  - type: example
+    payload:
+      hungarian: "Szia, Péter! Elküldenéd nekem a jelentést péntekig? Hétfőn megbeszélésünk van a főnökkel. Köszönöm!\nAnna"
+      english: "Hi Péter! Could you send me the report by Friday? We have a meeting with the boss on Monday. Thanks!\nAnna"
+srsItems:
+  - id: "vocab:dolgozik"
+    payload: { front: "dolgozik", back: "to work (dolgozom = I work)" }
+  - id: "vocab:mernok"
+    payload: { front: "mérnök", back: "engineer" }
+  - id: "vocab:orvos"
+    payload: { front: "orvos", back: "doctor" }
+  - id: "vocab:kollega"
+    payload: { front: "kolléga", back: "colleague" }
+  - id: "vocab:fonok"
+    payload: { front: "főnök", back: "boss" }
+  - id: "vocab:ceg"
+    payload: { front: "cég", back: "company (egy cégnél = at a company)" }
+  - id: "vocab:megbeszeles"
+    payload: { front: "megbeszélés", back: "meeting" }
+  - id: "grammar:profession-no-article"
+    payload: { front: "I'm an engineer.", back: "Mérnök vagyok. — normally no egy when you simply state your job" }
+  - id: "grammar:kent-as"
+    payload: { front: "I work as a programmer.", back: "Programozóként dolgozom. — -ként = as" }
+  - id: "grammar:polite-request-conditional"
+    payload: { front: "Could you send me the report? (to a colleague, te)", back: "Elküldenéd nekem a jelentést?" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:profession-no-article"]
+    payload:
+      prompt: "What is the neutral way to state your job: 'I'm a teacher'?"
+      options: ["Tanár vagyok.", "Egy tanár vagyok.", "Tanárt vagyok."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:kent-as", "vocab:mernok"]
+    payload:
+      prompt: "Mérnök___ dolgozom egy budapesti cégnél. (I work as an engineer at a company in Budapest.)"
+      options: ["-ként", "-ben", "-et"]
+      correct: "-ként"
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:dolgozik"]
+    payload: { front: "Mivel foglalkozol?", back: "What do you do (for a living)? — informal; formal: Mivel foglalkozik?" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:kent-as"]
+    payload:
+      prompt: "Péter ___ dolgozik egy étteremben. (Péter works as a cook in a restaurant. Word: szakács. Use -ként.)"
+      answer: "szakácsként"
+      translation: "Péter works as a cook in a restaurant."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:orvos"]
+    payload:
+      prompt: "Az orvos egy ___ dolgozik. (The doctor works in a hospital. Word: kórház)"
+      answer: "kórházban"
+      translation: "The doctor works in a hospital."
+  - id: ex6
+    type: transform
+    srs: ["grammar:polite-request-conditional", "vocab:kollega"]
+    payload:
+      instruction: "Make the order to a colleague a polite question: put elküld itself into the te-form conditional, add no other verb, do not add the question particle -e, and keep the other words in order."
+      prompt: "Küldd el nekem a jelentést!"
+      answer: "Elküldenéd nekem a jelentést?"
+      translation: "Send me the report! → Could you send me the report?"
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:polite-request-conditional"]
+    payload:
+      words: ["Elküldenéd", "a", "jelentést", "péntekig?"]
+      answer: "Elküldenéd a jelentést péntekig?"
+      translation: "Could you send the report by Friday?"
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:dolgozik", "vocab:ceg"]
+    payload:
+      intro: "Paul has a job interview at a company in Budapest (formal, Ön). Fill the gaps with: dolgozom, érdekesebb, ahol."
+      gaps:
+        - before: "Interjúztató: Jó napot kívánok! Mivel foglalkozik jelenleg? Paul: Jó napot kívánok! Programozóként"
+          answer: "dolgozom"
+          after: " egy szegedi cégnél."
+          translation: "Good afternoon! What do you do at the moment? — Good afternoon! I work as a programmer at a company in Szeged."
+        - before: "Interjúztató: Miért szeretne nálunk dolgozni? Paul: Mert ez a munka"
+          answer: "érdekesebb"
+          after: ", mint a mostani."
+          translation: "Why would you like to work for us? — Because this job is more interesting than my current one."
+        - before: "Interjúztató: Milyen munkát keres? Paul: Olyan munkát,"
+          answer: "ahol"
+          after: " csapatban dolgozhatok."
+          translation: "What kind of work are you looking for? — Work where I can be part of a team."
+  - id: ex9
+    type: listening
+    srs: ["vocab:dolgozik"]
+    payload:
+      audioText: "Könyvelő vagyok, egy irodában dolgozom."
+      mode: meaning
+      options:
+        - "I'm an accountant and I work in an office."
+        - "I'm a teacher and I work in a school."
+        - "I'm looking for a job in an office."
+      correctIndex: 0
+      translation: "I'm an accountant; I work in an office."
+  - id: ex10
+    type: speaking
+    srs: ["grammar:kent-as", "vocab:mernok"]
+    payload:
+      promptText: "Mérnökként dolgozom egy budapesti cégnél."
+      expected: "Mérnökként dolgozom egy budapesti cégnél."
+      translation: "I work as an engineer at a company in Budapest."

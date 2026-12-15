@@ -1,0 +1,173 @@
+id: b1-hungarian-traditions
+title: "Hungarian traditions and holidays"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Know the main Hungarian holidays and customs and when they happen
+  - Wish people well at holidays and on name days
+  - Say when something happens (karácsonykor, augusztus huszadikán, nyáron)
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-hobbies-leisure]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), holidays and customs"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the accusative and time expressions"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), festivals and greetings"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The Hungarian year has a few big moments. On 6 December the Mikulás
+        visits children. Karácsony (Christmas) is celebrated mainly on the
+        evening of 24 December, szenteste (Christmas Eve), when the family
+        decorates the tree and opens presents, traditionally brought by the
+        Jézuska (little Jesus). Szilveszter (New Year's Eve) is a party night,
+        and on újév (New Year's Day) many people eat lentils, which are said to
+        bring money. At húsvét (Easter) comes the locsolkodás. On 20 August,
+        Szent István day, Hungary remembers its first king and the founding of
+        the state. Name days (névnap) are widely celebrated too: check which
+        date a person celebrates, since name-day calendars vary. In summer
+        much of the country heads to the Balaton, the 'magyar tenger'
+        (Hungarian sea).
+  - type: table
+    payload:
+      headers: ["Holiday", "When", "What happens / what you say"]
+      rows:
+        - ["Mikulás", "6 December", "Children put their cleaned boots in the window the evening before; the Mikulás fills them with sweets."]
+        - ["karácsony", "24–26 December", "Family dinner and presents on szenteste (24 December). Boldog karácsonyt! (Happy Christmas!)"]
+        - ["szilveszter / újév", "31 December / 1 January", "Parties at midnight; lentils on New Year's Day. Boldog új évet! (Happy New Year!)"]
+        - ["húsvét", "spring, Sunday and Monday", "Locsolkodás on Easter Monday: boys and men sprinkle girls and women with perfume or water (traditionally water), say a short poem and get a painted egg. Kellemes húsvéti ünnepeket! (Happy Easter!)"]
+        - ["Szent István napja", "20 August", "National holiday for the founding of the state; fireworks over the Danube in Budapest."]
+        - ["névnap", "a date in the name-day calendar (calendars vary)", "Like a small birthday: flowers or chocolate. Boldog névnapot! (Happy name day!)"]
+        - ["a Balaton", "summer", "Swimming, holidays by the lake, lángos (fried dough) on the beach."]
+  - type: callout
+    payload:
+      text: >-
+        Holiday wishes end in -t: Boldog karácsonyt!, Boldog új évet!, Boldog
+        névnapot! The wish is the object of an unspoken 'kívánok' (I wish),
+        so it takes the accusative. Say the full sentence and you hear why:
+        Boldog névnapot kívánok!
+  - type: example
+    payload:
+      hungarian: "Karácsonykor az egész család együtt van, és szenteste kapjuk az ajándékokat."
+      english: "At Christmas the whole family is together, and we get the presents on Christmas Eve."
+  - type: example
+    payload:
+      hungarian: "Augusztus huszadikán Budapesten nagy tűzijáték van a Duna fölött."
+      english: "On 20 August there is a big firework display over the Danube in Budapest."
+srsItems:
+  - id: "vocab:karacsony"
+    payload: { front: "karácsony", back: "Christmas (karácsonykor = at Christmas)" }
+  - id: "vocab:husvet"
+    payload: { front: "húsvét", back: "Easter (húsvétkor = at Easter)" }
+  - id: "vocab:nevnap"
+    payload: { front: "névnap", back: "name day (Boldog névnapot! = Happy name day!)" }
+  - id: "vocab:unnep"
+    payload: { front: "ünnep", back: "holiday, celebration (Kellemes ünnepeket! = Happy holidays!)" }
+  - id: "vocab:ajandek"
+    payload: { front: "ajándék", back: "present, gift" }
+  - id: "vocab:locsolkodas"
+    payload: { front: "locsolkodás", back: "Easter Monday custom: sprinkling girls with perfume or water" }
+  - id: "grammar:wishes-accusative"
+    payload: { front: "Happy Christmas! / Happy name day! (why the -t?)", back: "Boldog karácsonyt! / Boldog névnapot! — the wish is the object of an unspoken kívánok (I wish)" }
+  - id: "grammar:kor-festivals"
+    payload: { front: "at Christmas / at Easter", back: "karácsonykor / húsvétkor — -kor has one form, no vowel harmony" }
+exercises:
+  - id: ex1
+    type: mcq
+    payload:
+      prompt: "When do Hungarian children put their boots in the window for the Mikulás?"
+      options:
+        - "On the evening of 5 December"
+        - "On Christmas Eve"
+        - "On New Year's Eve"
+      correctIndex: 0
+  - id: ex2
+    type: mcq
+    srs: ["vocab:locsolkodas", "vocab:husvet"]
+    payload:
+      prompt: "What happens at the locsolkodás on Easter Monday?"
+      options:
+        - "Boys sprinkle girls with perfume or water and get a painted egg."
+        - "Families eat lentils to bring money."
+        - "Children put their boots in the window."
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:wishes-accusative"]
+    payload:
+      prompt: "Boldog ___! (Happy New Year!)"
+      options: ["új évet", "új év"]
+      correct: "új évet"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:nevnap"]
+    payload:
+      front: "névnap"
+      back: "name day: a day linked to your first name in the Hungarian name-day calendar, celebrated like a small birthday"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:nevnap", "grammar:wishes-accusative"]
+    payload:
+      prompt: "Boldog ___! (Happy name day!)"
+      answer: "névnapot"
+      translation: "Happy name day!"
+  - id: ex6
+    type: transform
+    srs: ["grammar:kor-festivals", "vocab:husvet"]
+    payload:
+      instruction: "Say 'at Easter' instead of 'at Christmas'. Change only the first word."
+      prompt: "Karácsonykor az egész család együtt van."
+      answer: "Húsvétkor az egész család együtt van."
+      translation: "At Christmas the whole family is together. → At Easter the whole family is together."
+  - id: ex7
+    type: dialogue
+    srs: ["vocab:unnep"]
+    payload:
+      intro: "Paul asks Anna about August (informal). For 'holiday' use the short word, not a compound."
+      gaps:
+        - before: "Paul: Miért nem dolgozik senki augusztus huszadikán? Anna: Mert nemzeti"
+          answer: "ünnep"
+          after: "van, Szent István napja."
+          translation: "Why is nobody working on 20 August? — Because it's a national holiday, Saint Stephen's day."
+        - before: "Paul: Mit csinálnak az emberek? Anna: Este Budapesten nagy"
+          answer: "tűzijáték"
+          after: "van a Duna fölött."
+          translation: "What do people do? — In the evening there's a big firework display over the Danube in Budapest."
+        - before: "Paul: És te mit csinálsz nyáron? Anna: Nyaralni megyek a"
+          answer: "Balatonra"
+          after: "."
+          translation: "And what are you doing in the summer? — I'm going on holiday to the Balaton. (Gap: Balaton + -ra/-re.)"
+        - before: "Paul: Mit eszel ott? Anna: Természetesen"
+          answer: "lángost"
+          after: "!"
+          translation: "What do you eat there? — Lángos, of course!"
+  - id: ex8
+    type: sentence_build
+    srs: ["vocab:unnep", "grammar:wishes-accusative"]
+    payload:
+      words: ["Kellemes", "karácsonyi", "ünnepeket", "és", "boldog", "új", "évet!"]
+      answer: "Kellemes karácsonyi ünnepeket és boldog új évet!"
+      translation: "Merry Christmas and a happy New Year!"
+  - id: ex9
+    type: listening
+    srs: ["vocab:nevnap"]
+    payload:
+      audioText: "Boldog névnapot kívánok!"
+      mode: transcribe
+      answer: "Boldog névnapot kívánok!"
+      hint: "Type the sentence you hear (three words)."
+      translation: "I wish you a happy name day!"
+  - id: ex10
+    type: speaking
+    srs: ["vocab:husvet", "vocab:unnep"]
+    payload:
+      promptText: "Kellemes húsvéti ünnepeket!"
+      expected: "Kellemes húsvéti ünnepeket!"
+      translation: "Happy Easter!"

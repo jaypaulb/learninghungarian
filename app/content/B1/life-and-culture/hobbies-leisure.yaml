@@ -1,0 +1,172 @@
+id: b1-hobbies-leisure
+title: "Hobbies, free time and invitations"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Talk about hobbies, sport, music and films with szeret + infinitive
+  - Invite someone and make plans (Van kedved…? Ráérsz…?)
+  - Accept an invitation and decline one politely
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-housing-home]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the infinitive and possessive suffixes"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), free time and invitations"
+  - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking task types"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To say what you like doing, use szeret + an infinitive (-ni):
+        'Szeretek úszni' (I like swimming). Useful verbs: sportol (do sport),
+        úszik (swim), fut (run), kirándul (go hiking, go on an outing), zenét
+        hallgat (listen to music), gitározik (play the guitar), filmet néz
+        (watch a film), olvas (read). To invite a friend, ask 'Ráérsz…?' (Are
+        you free…?) or 'Van kedved…?' (Do you feel like…?) followed by an
+        infinitive. Accept with 'Szívesen!' (I'd love to!) or 'Jó ötlet!'
+        (Good idea!). To decline politely, say sorry, give thanks and offer
+        another time.
+  - type: table
+    payload:
+      headers: ["You want to…", "Hungarian", "English"]
+      rows:
+        - ["say what you like doing", "Szeretek úszni és kirándulni.", "I like swimming and hiking."]
+        - ["ask if someone is free", "Ráérsz szombaton este?", "Are you free on Saturday evening?"]
+        - ["invite", "Van kedved moziba menni?", "Do you feel like going to the cinema?"]
+        - ["accept", "Szívesen! / Jó ötlet!", "I'd love to! / Good idea!"]
+        - ["decline politely", "Sajnos nem érek rá, de köszönöm a meghívást.", "Unfortunately I'm not free, but thanks for the invitation."]
+        - ["say you don't feel like it", "Ma nincs kedvem.", "I don't feel like it today."]
+        - ["fix the plan", "Találkozzunk hétkor a mozi előtt!", "Let's meet at seven in front of the cinema!"]
+  - type: callout
+    payload:
+      text: >-
+        'Kedv' (mood, wish) is a noun, so 'feel like' is built with a
+        possessive ending, not a verb ending: van kedvem (I feel like it), van
+        kedved (you feel like it), van kedve (he/she feels like it). The
+        negative uses nincs (or the longer nincsen), never 'nem van': Nincs kedvem futni (I don't
+        feel like running).
+  - type: example
+    payload:
+      hungarian: "Szabadidőmben szeretek úszni, és hétvégén gyakran kirándulok."
+      english: "In my free time I like swimming, and at weekends I often go hiking."
+  - type: example
+    payload:
+      hungarian: "Van kedved szombaton moziba menni? — Sajnos nem érek rá, de köszönöm!"
+      english: "Do you feel like going to the cinema on Saturday? — Unfortunately I'm not free, but thanks!"
+srsItems:
+  - id: "vocab:szabadido"
+    payload: { front: "szabadidő", back: "free time (szabadidőmben = in my free time)" }
+  - id: "vocab:kirandul"
+    payload: { front: "kirándul", back: "to go hiking, go on an outing" }
+  - id: "vocab:raer"
+    payload: { front: "ráér", back: "to be free, have time (Ráérsz? = Are you free?)" }
+  - id: "vocab:szivesen"
+    payload: { front: "szívesen", back: "gladly; I'd love to; you're welcome" }
+  - id: "vocab:meghivas"
+    payload: { front: "meghívás", back: "invitation (köszönöm a meghívást = thanks for the invitation)" }
+  - id: "grammar:van-kedved"
+    payload: { front: "Do you feel like going to the cinema? / I don't feel like it.", back: "Van kedved moziba menni? / Nincs kedvem. — kedv + possessive ending + infinitive" }
+  - id: "grammar:szeret-infinitive"
+    payload: { front: "I like swimming.", back: "Szeretek úszni. — szeret + infinitive (-ni)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:van-kedved"]
+    payload:
+      prompt: "'Van kedved moziba menni?' means:"
+      options:
+        - "Do you feel like going to the cinema?"
+        - "Have you got a cinema ticket?"
+        - "Did you go to the cinema?"
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:van-kedved"]
+    payload:
+      prompt: "Sajnos ma nincs ___. (Unfortunately I don't feel like it today.)"
+      options: ["kedvem", "kedved", "kedve"]
+      correct: "kedvem"
+  - id: ex3
+    type: mcq
+    srs: ["vocab:meghivas", "vocab:raer"]
+    payload:
+      prompt: "Which reply politely declines an invitation?"
+      options:
+        - "Sajnos nem érek rá, de köszönöm a meghívást."
+        - "Szívesen, jó ötlet!"
+        - "Igen, ráérek."
+      correctIndex: 0
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:raer"]
+    payload:
+      front: "ráér"
+      back: "to be free, have time (Ráérsz szombaton? = Are you free on Saturday?)"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:szeret-infinitive"]
+    payload:
+      prompt: "Szeretek ___. (I like swimming. Use the infinitive of úszik.)"
+      answer: "úszni"
+      translation: "I like swimming."
+  - id: ex6
+    type: transform
+    srs: ["grammar:van-kedved"]
+    payload:
+      instruction: "Make it negative: say 'I don't feel like running.' Change only the first word; use the short form, not nincsen."
+      prompt: "Van kedvem futni."
+      answer: "Nincs kedvem futni."
+      translation: "I feel like running. → I don't feel like running."
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:meghivas"]
+    payload:
+      words: ["Köszönöm", "a", "meghívást,", "de", "sajnos", "nem", "érek", "rá."]
+      answer: "Köszönöm a meghívást, de sajnos nem érek rá."
+      translation: "Thanks for the invitation, but unfortunately I'm not free."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:raer", "grammar:van-kedved", "vocab:szivesen", "vocab:kirandul"]
+    payload:
+      intro: "Anna phones Paul to make plans for the weekend (informal)."
+      gaps:
+        - before: "Anna: Szia, Paul! Ráérsz szombaton este? Paul: Igen,"
+          answer: "ráérek"
+          after: ". Miért?"
+          translation: "Hi Paul! Are you free on Saturday evening? — Yes, I'm free. Why? (Gap: one word, a form of ráér.)"
+        - before: "Anna: Van egy jó koncert a parkban. Van"
+          answer: "kedved"
+          after: "eljönni?"
+          translation: "There's a good concert in the park. Do you feel like coming along?"
+        - before: "Paul: Szívesen! Mikor kezdődik? Anna: Nyolc"
+          answer: "órakor"
+          after: ". Találkozzunk fél nyolckor a bejáratnál!"
+          translation: "I'd love to! When does it start? — At eight o'clock. Let's meet at half past seven at the entrance!"
+        - before: "Paul: Rendben. És vasárnap van kedved kirándulni? Anna: Sajnos vasárnap nem érek"
+          answer: "rá"
+          after: ", de köszönöm! Majd legközelebb."
+          translation: "OK. And do you feel like going hiking on Sunday? — Unfortunately I'm not free on Sunday, but thanks! Next time."
+  - id: ex9
+    type: listening
+    srs: ["vocab:kirandul", "vocab:szivesen"]
+    payload:
+      audioText: "Sajnos szombaton nem érek rá, de vasárnap szívesen kirándulok veled."
+      mode: meaning
+      options:
+        - "Unfortunately I'm not free on Saturday, but I'd love to go hiking with you on Sunday."
+        - "I'm free on Saturday, but not on Sunday."
+        - "On Saturday I'm going hiking with you, but on Sunday I'm busy."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:van-kedved"]
+    payload:
+      promptText: "Van kedved szombaton moziba menni?"
+      expected: "Van kedved szombaton moziba menni?"
+      translation: "Do you feel like going to the cinema on Saturday?"

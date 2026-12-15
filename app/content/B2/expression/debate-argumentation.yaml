@@ -1,0 +1,175 @@
+id: b2-debate-argumentation
+title: "Giving and defending an opinion"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Give an opinion with szerintem and support it with mert
+  - Agree and disagree (egyetértek / nem értek egyet) with egyet- in the right place
+  - Concede a point with 'Igaz, hogy…, de…' and 'Ebben igazad van, de…'
+  - Weigh two sides with egyrészt…, másrészt… and give an example with például
+  - Hold a short friendly debate on an everyday topic
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-humor-wordplay]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), expressing opinions"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking: discussion and expressing opinion"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes and word order"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In the B2 speaking exam, and at any Hungarian dinner table, you will
+        be asked what you think and why. The pattern is simple: give your
+        view (Szerintem… = In my opinion…), give a reason (mert… = because…)
+        and an example (Például… = For example…). When the other person has a
+        point, admit it before you push back: 'Igaz, hogy…, de…' (It's true
+        that…, but…) or 'Ebben igazad van, de…' (You're right about that,
+        but…). The topics here are friendly ones: city or village, bike or
+        car, office or home.
+  - type: table
+    payload:
+      headers: ["To…", "Hungarian", "English"]
+      rows:
+        - ["give an opinion", "Szerintem… / Úgy gondolom, hogy…", "In my opinion… / I think that…"]
+        - ["agree", "Egyetértek veled.", "I agree with you."]
+        - ["disagree", "Nem értek egyet veled. / Én másképp látom.", "I don't agree with you. / I see it differently."]
+        - ["concede", "Igaz, hogy…, de… / Ebben igazad van, de…", "It's true that…, but… / You're right about that, but…"]
+        - ["weigh both sides", "Egyrészt…, másrészt…", "On the one hand…, on the other hand…"]
+        - ["give an example", "Például…", "For example…"]
+  - type: example
+    payload:
+      hungarian: "Szerintem a városban jobb élni, mert minden közel van."
+      english: "In my opinion it's better to live in the city, because everything is close by."
+  - type: example
+    payload:
+      hungarian: "Igaz, hogy a falu csendesebb, de a városban több a munkalehetőség."
+      english: "It's true that the village is quieter, but there are more job opportunities in the city."
+  - type: callout
+    payload:
+      text: >-
+        In egyetért (agree), egyet- behaves like a verbal prefix. In a plain statement it stays
+        in front: 'Egyetértek veled.' After nem it moves behind the verb:
+        'Nem értek egyet veled.' For an ordinary 'I don't agree', don't say
+        'Nem egyetértek'. And you agree
+        WITH someone: veled (with you), Annával (with Anna).
+srsItems:
+  - id: "vocab:szerintem"
+    payload: { front: "szerintem", back: "in my opinion (szerinted? = what do you think?)" }
+  - id: "vocab:egyetert"
+    payload: { front: "egyetért", back: "to agree (nem értek egyet = I don't agree)" }
+  - id: "grammar:nem-ertek-egyet"
+    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem, egyet- (prefix-like) moves behind the verb" }
+  - id: "grammar:igaz-hogy-de"
+    payload: { front: "It's true that it's more expensive, but it's much more comfortable.", back: "Igaz, hogy drágább, de sokkal kényelmesebb." }
+  - id: "vocab:igazad-van"
+    payload: { front: "Ebben igazad van.", back: "You're right about that." }
+  - id: "vocab:egyreszt-masreszt"
+    payload: { front: "egyrészt…, másrészt…", back: "on the one hand…, on the other hand…" }
+  - id: "vocab:peldaul"
+    payload: { front: "például", back: "for example" }
+  - id: "vocab:mert"
+    payload: { front: "mert", back: "because (normally after the main clause)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:szerintem"]
+    payload:
+      prompt: "'Szerintem a biciklizés egészséges.' means:"
+      options:
+        - "In my opinion cycling is healthy."
+        - "According to my doctor, cycling is healthy."
+        - "I don't think cycling is healthy."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:nem-ertek-egyet", "vocab:egyetert"]
+    payload:
+      prompt: "Nem ___ veled. (I don't agree with you.)"
+      options: ["értek egyet", "egyetértek"]
+      correct: "értek egyet"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:egyetert"]
+    payload:
+      prompt: "Egyetértek ___. (I agree with you. — informal)"
+      options: ["veled", "téged", "neked"]
+      correct: "veled"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:egyreszt-masreszt"]
+    payload:
+      prompt: "Egyrészt a biciklizés egészséges, ___ olcsóbb, mint az autózás."
+      answer: "másrészt"
+      translation: "On the one hand cycling is healthy, on the other hand it's cheaper than driving."
+      hint: "Complete the pair egyrészt … másrészt."
+  - id: ex5
+    type: card_flip
+    srs: ["vocab:igazad-van"]
+    payload:
+      front: "Ebben igazad van, de…"
+      back: "You're right about that, but…"
+  - id: ex6
+    type: transform
+    srs: ["grammar:nem-ertek-egyet"]
+    payload:
+      instruction: "Make it negative. Start with nem, keep the other words and put Annával last."
+      prompt: "Egyetértek Annával."
+      answer: "Nem értek egyet Annával"
+      translation: "I agree with Anna. -> I don't agree with Anna."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:igaz-hogy-de"]
+    payload:
+      words: ["de", "Igaz,", "kényelmesebb.", "hogy", "sokkal", "drágább,"]
+      answer: "Igaz, hogy drágább, de sokkal kényelmesebb."
+      translation: "It's true that it's more expensive, but it's much more comfortable."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:mert", "vocab:egyetert", "vocab:igazad-van", "vocab:peldaul", "grammar:igaz-hogy-de"]
+    payload:
+      intro: "Anna and Paul argue, in a friendly way, about working from home (informal)."
+      gaps:
+        - before: "Anna: Szerinted jobb otthonról dolgozni? Paul: Igen,"
+          answer: "mert"
+          after: "így nem kell utaznom."
+          translation: "Do you think it's better to work from home? — Yes, because (the everyday word from this lesson) this way I don't have to commute."
+        - before: "Anna: Nem értek"
+          answer: "egyet"
+          after: "veled. Az irodában könnyebb együtt dolgozni."
+          translation: "I don't agree with you. In the office it's easier to work together."
+        - before: "Paul: Ebben igazad"
+          answer: "van"
+          after: ", de otthon nyugodtabban dolgozom."
+          translation: "You're right about that, but at home I work more calmly."
+        - before: "Anna: Mondj egy"
+          answer: "példát"
+          after: "!"
+          translation: "Give me an example!"
+        - before: "Paul: Például nincs zaj, és senki nem zavar. Anna: Igaz, hogy otthon csendesebb,"
+          answer: "de"
+          after: "nekem hiányoznak a kollégák."
+          translation: "For example, there's no noise and nobody disturbs me. — It's true that it's quieter at home, but I miss my colleagues. (complete the pattern Igaz, hogy…, ___…)"
+  - id: ex9
+    type: listening
+    payload:
+      audioText: "Igaz, hogy a biciklizés lassabb, de olcsóbb és egészségesebb."
+      mode: meaning
+      options:
+        - "It's true that cycling is slower, but it's cheaper and healthier."
+        - "Cycling is faster, cheaper and healthier."
+        - "It's true that cycling is cheaper, but it's slower and more dangerous."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:szerintem", "vocab:mert"]
+    payload:
+      promptText: "Szerintem a városban jobb élni, mert minden közel van."
+      expected: "Szerintem a városban jobb élni, mert minden közel van."
+      translation: "In my opinion it's better to live in the city, because everything is close by."

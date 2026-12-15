@@ -1,0 +1,180 @@
+id: b2-formal-informal
+title: "Formal and informal: te or Ön?"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Choose between te (informal) and Ön (formal) and use the matching verb form
+  - Open and close an email at the right level (Szia, Kedves, Tisztelt, Üdvözlettel)
+  - Greet and say goodbye formally and informally (Szia vs Jó napot kívánok, Viszontlátásra)
+  - Rewrite an informal message as a formal email, and back again
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b2-idioms]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), personal pronouns and forms of address"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), formal and informal communication, writing emails"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 writing tasks (formal and informal letters)"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has two broad ways to address someone. With friends,
+        family, children and many colleagues you use te (tegeződés) and the
+        'you' verb forms. In more distant or formal situations you use the
+        third-person verb forms: singular ('he/she') with Ön, plural ('they')
+        with Önök for several people; this lesson uses Ön as the formal default. You will also hear maga,
+        another non-informal 'you' that is common in speech but can sound too
+        familiar or even rude, so learn it for recognition only. Who gets te
+        depends on the relationship and on local habit (many workplaces use
+        te for everyone), so follow the other person's lead. Ön takes the same verb form as 'he/she', so 'How
+        are you?' is 'Hogy vagy?' informally but 'Hogy van?' formally. Polite
+        requests usually use the conditional: 'Tudna segíteni?' (Could you
+        help?). In emails, Szia, Anna! is for friends; Kedves Anna! is
+        friendly but polite, and Kedves Kovács Úr! also suits a formal reader
+        you already know; Tisztelt Kovács Úr! or, to an unknown reader,
+        Tisztelt Hölgyem/Uram! is formal. A formal email closes with
+        Üdvözlettel (Kind regards) and your full name.
+  - type: table
+    payload:
+      headers: ["Situation", "Informal (te)", "Formal (Ön)"]
+      rows:
+        - ["Hello", "Szia! (to several people: Sziasztok!)", "Jó napot kívánok!"]
+        - ["How are you?", "Hogy vagy?", "Hogy van?"]
+        - ["Do you speak English?", "Beszélsz angolul?", "Beszél angolul?"]
+        - ["Could you help?", "Tudnál segíteni?", "Tudna segíteni?"]
+        - ["When are you free?", "Mikor érsz rá?", "Mikor ér rá?"]
+        - ["Thanks for your message.", "Köszi az üzenetedet.", "Köszönöm az üzenetét."]
+        - ["Email opening", "Szia, Anna!", "Tisztelt Kovács Úr! / Tisztelt Hölgyem/Uram!"]
+        - ["Email closing", "Üdv, Paul (casual) / Puszi, Anna (kisses: family and close friends only)", "Üdvözlettel: Paul Smith"]
+        - ["Goodbye", "Szia!", "Viszontlátásra!"]
+  - type: callout
+    payload:
+      text: >-
+        Ön is 'you', but its verb is the 'he/she' form: 'Ön beszél angolul?'
+        (Do you speak English?), never 'Ön beszélsz'. The same goes for
+        'your': the formal 'your message' is üzenete (the his/her form), not
+        üzeneted. As an object it takes -t: 'Köszönöm az üzenetét', not 'az
+        üzenetedet'. Ön itself is often left out: 'Beszél angolul?'
+  - type: example
+    payload:
+      hungarian: "Szia, Anna! Ráérsz holnap délután? Beszélnünk kell a projektről."
+      english: "Hi Anna! Are you free tomorrow afternoon? We need to talk about the project."
+  - type: example
+    payload:
+      hungarian: "Tisztelt Kovács Úr! Lenne ideje holnap délután egy rövid megbeszélésre?"
+      english: "Dear Mr Kovács, would you have time for a short meeting tomorrow afternoon?"
+srsItems:
+  - id: "vocab:szia"
+    payload: { front: "szia", back: "hi / bye (informal)" }
+  - id: "vocab:jo-napot-kivanok"
+    payload: { front: "jó napot kívánok", back: "good day (formal greeting, fuller and more polite than jó napot)" }
+  - id: "vocab:tisztelt"
+    payload: { front: "Tisztelt Kovács Úr!", back: "Dear Mr Kovács, (formal email opening)" }
+  - id: "vocab:kedves"
+    payload: { front: "Kedves Anna!", back: "Dear Anna, (friendly but polite email opening)" }
+  - id: "vocab:udvozlettel"
+    payload: { front: "üdvözlettel", back: "kind regards (formal email closing)" }
+  - id: "vocab:viszontlatasra"
+    payload: { front: "viszontlátásra", back: "goodbye (formal)" }
+  - id: "grammar:on-verb-form"
+    payload: { front: "How are you? (formal vs informal)", back: "Hogy van? (Ön: he/she verb form) / Hogy vagy? (te)" }
+  - id: "grammar:tudna"
+    payload: { front: "Could you help? (formal / informal)", back: "Tudna segíteni? / Tudnál segíteni?" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:tisztelt"]
+    payload:
+      prompt: "You are emailing a company's customer service and don't know who will read it. Which opening fits?"
+      options: ["Tisztelt Hölgyem/Uram!", "Szia!", "Kedves Anna!"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:on-verb-form"]
+    payload:
+      prompt: "Elnézést, ___ angolul? (Excuse me, do you speak English? — to a stranger)"
+      options: ["beszél", "beszélsz"]
+      correct: "beszél"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:tudna"]
+    payload:
+      prompt: "Jó napot kívánok! ___ segíteni? (Good day! Could you help me?)"
+      options: ["Tudna", "Tudnál", "Tudsz"]
+      correct: "Tudna"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:kedves"]
+    payload:
+      front: "Kedves Anna!"
+      back: "Dear Anna, (friendly but polite email opening)"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:on-verb-form"]
+    payload:
+      prompt: "Jó napot kívánok! Hogy ___? (Good day! How are you? — formal)"
+      answer: "van"
+      hint: "one word: the Ön form of 'to be'"
+      translation: "Good day! How are you?"
+  - id: ex6
+    type: transform
+    srs: ["grammar:on-verb-form"]
+    payload:
+      instruction: "Make it formal (Ön). Change only the verb."
+      prompt: "Mikor érsz rá?"
+      answer: "Mikor ér rá"
+      translation: "When are you free?"
+  - id: ex7
+    type: transform
+    srs: ["grammar:tudna"]
+    payload:
+      instruction: "Make it informal (te). Change only the verb."
+      prompt: "Tudna holnap kettőkor jönni?"
+      answer: "Tudnál holnap kettőkor jönni"
+      translation: "Could you come tomorrow at two?"
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:tisztelt", "vocab:udvozlettel"]
+    payload:
+      intro: "Paul texted Anna: 'Szia, Anna! Köszi az üzenetedet. Holnap nem tudok bemenni. Pénteken ráérsz? Üdv, Paul'. Now he writes the same to his manager, Kovács Péter, as a formal email. Fill each gap with one formal (Ön) word. For the third gap, use the formal conditional of ráér (to be free)."
+      gaps:
+        - before: ""
+          answer: "Tisztelt"
+          after: "Kovács Úr!"
+          translation: "Dear Mr Kovács, (formal opening)"
+        - before: "Köszönöm az"
+          answer: "üzenetét"
+          after: ". Holnap sajnos nem tudok bemenni az irodába."
+          translation: "Thank you for your message (formal 'your'). Unfortunately I can't come into the office tomorrow."
+        - before: "Pénteken"
+          answer: "ráérne"
+          after: "?"
+          translation: "Would you be free on Friday? (formal, conditional)"
+        - before: ""
+          answer: "Üdvözlettel"
+          after: ": Paul Smith"
+          translation: "Kind regards, Paul Smith"
+  - id: ex9
+    type: listening
+    srs: ["vocab:jo-napot-kivanok"]
+    payload:
+      audioText: "Jó napot kívánok! Elnézést, tudna segíteni?"
+      mode: meaning
+      options:
+        - "Good day! Excuse me, could you help me?"
+        - "Hi! Sorry, can you come over?"
+        - "Goodbye! Thank you for your help."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:jo-napot-kivanok", "vocab:viszontlatasra"]
+    payload:
+      promptText: "Köszönöm szépen, viszontlátásra!"
+      expected: "Köszönöm szépen, viszontlátásra!"
+      translation: "Thank you very much, goodbye!"

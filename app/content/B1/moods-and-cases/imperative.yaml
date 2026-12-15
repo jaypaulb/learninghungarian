@@ -1,0 +1,167 @@
+id: b1-imperative
+title: "The imperative: commands and requests"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Give informal and formal commands (gyere / jöjjön, menj / menjen)
+  - Choose the definite or indefinite imperative (nézz / nézd meg)
+  - Ask politely with legyen szíves and kérem
+  - Tell someone not to do something with ne
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-conditional]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the imperative"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), mood: the imperative"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), instructions and requests"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The imperative gives commands, instructions and requests. Add -j to
+        the stem, then a personal ending: várj (wait!, to a friend), várjon
+        (wait!, formal), várjunk (let's wait). In regular stems ending in -s,
+        -sz or -z the j merges and doubles the consonant: olvas → olvass, néz
+        → nézz. A few common verbs have irregular stems instead: visz →
+        vigyél, jön → gyere, megy → menj (see the table). Some
+        verbs ending in -t change too (segít → segíts, fizet → fizess), so
+        learn them as you meet them. With a definite object the te form ends
+        in -d: Nézd meg a képet! (Look at the picture!). A verbal prefix moves
+        after the verb: Gyere be! (Come in!), Üljön le! (Sit down!). For
+        'don't', put ne before the verb: Ne várj! (Don't wait!). To soften a
+        command, add kérem (please, formal) or kérlek (please, informal), or
+        start with Legyen szíves… (Would you be so kind…). You will also hear
+        longer te forms such as várjál and nézzed; they mean the same.
+  - type: table
+    payload:
+      headers: ["Verb", "te — indefinite", "te — definite", "Ön — indefinite", "Ön — definite"]
+      rows:
+        - ["vár (wait)", "várj", "várd", "várjon", "várja"]
+        - ["néz (look)", "nézz", "nézd", "nézzen", "nézze"]
+        - ["olvas (read)", "olvass", "olvasd", "olvasson", "olvassa"]
+        - ["visz (take, carry)", "vigyél", "vidd", "vigyen", "vigye"]
+        - ["jön (come)", "gyere", "—", "jöjjön", "—"]
+        - ["megy (go)", "menj", "—", "menjen", "—"]
+  - type: callout
+    payload:
+      text: >-
+        With someone you call Ön (a customer, a doctor, an official), use
+        the formal imperative, which looks like the 3rd person: Jöjjön be!
+        Üljön le! Várjon! The te forms Gyere be! Ülj le! Várj! sound abrupt to
+        a stranger. Kérem or legyen szíves makes a command polite, but it does
+        not change the verb form.
+  - type: example
+    payload:
+      hungarian: "Szia, Anna! Gyere be, és ülj le!"
+      english: "Hi Anna! Come in and sit down!"
+  - type: example
+    payload:
+      hungarian: "Legyen szíves, várjon egy percet."
+      english: "Please wait a minute."
+srsItems:
+  - id: "grammar:imperative-te"
+    payload: { front: "Wait! / Look! / Read! (to a friend)", back: "várj / nézz / olvass — -j, which doubles -s, -sz, -z in regular stems" }
+  - id: "grammar:imperative-on"
+    payload: { front: "Come in, please. (formal, Ön)", back: "Jöjjön be, kérem — the Ön command uses the 3rd-person imperative" }
+  - id: "grammar:imperative-definite"
+    payload: { front: "Look at this picture! (to a friend)", back: "Nézd meg ezt a képet! — definite te ending -d" }
+  - id: "grammar:imperative-ne"
+    payload: { front: "Don't worry! (formal)", back: "Ne aggódjon! — ne + imperative" }
+  - id: "vocab:gyere"
+    payload: { front: "gyere", back: "come! (to a friend; formal: jöjjön)" }
+  - id: "vocab:menj"
+    payload: { front: "menj", back: "go! (to a friend; formal: menjen)" }
+  - id: "vocab:legyen-szives"
+    payload: { front: "legyen szíves", back: "please / would you be so kind (formal; to a friend: légy szíves)" }
+  - id: "vocab:kerem"
+    payload: { front: "kérem", back: "please (formal); to a friend: kérlek" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:imperative-on"]
+    payload:
+      prompt: "'Üljön le, kérem.' Who would you say this to?"
+      options: ["A customer or a stranger (formal)", "A close friend", "Your little brother"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:gyere"]
+    payload:
+      prompt: "Szia, Anna! ___ be! (Come in! — to a friend)"
+      options: ["Gyere", "Jöjjön", "Jön"]
+      correct: "Gyere"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:imperative-definite"]
+    payload:
+      prompt: "___ meg ezt a képet! (Look at this picture! — to a friend)"
+      options: ["Nézd", "Nézz"]
+      correct: "Nézd"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:legyen-szives"]
+    payload: { front: "legyen szíves", back: "please / would you be so kind (formal; to a friend: légy szíves)" }
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:imperative-ne"]
+    payload:
+      prompt: "Ne ___! Minden rendben lesz. (Don't worry! Everything will be fine. — formal, to a patient. Verb: aggódik, everyday -jon/-jen form)"
+      answer: "aggódjon"
+      translation: "Don't worry! Everything will be fine."
+  - id: ex6
+    type: transform
+    srs: ["vocab:menj", "grammar:imperative-on"]
+    payload:
+      instruction: "Change the command from te to Ön. Change only the verb."
+      prompt: "Menj egyenesen!"
+      answer: "Menjen egyenesen!"
+      translation: "Go straight on! (to a friend → formal)"
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:legyen-szives", "grammar:imperative-on"]
+    payload:
+      words: ["várjon", "percet.", "Legyen", "egy", "szíves,"]
+      answer: "Legyen szíves, várjon egy percet."
+      translation: "Please wait a minute."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:kerem", "grammar:imperative-on", "grammar:imperative-ne"]
+    payload:
+      intro: "Paul arrives at a doctor's surgery (formal Ön). Each gap is one formal imperative. Verbs: mond (tell), ül (sit), felejt (forget)."
+      gaps:
+        - before: "Recepciós: Jó napot! Legyen szíves,"
+          answer: "mondja"
+          after: "meg a nevét."
+          translation: "Receptionist: Good afternoon! Please tell me your name."
+        - before: "Paul: Paul Smith vagyok. Recepciós: Köszönöm. Kérem,"
+          answer: "üljön"
+          after: "le, az orvos mindjárt jön."
+          translation: "I'm Paul Smith. — Thank you. Please sit down, the doctor is coming soon."
+        - before: "Recepciós: És ne"
+          answer: "felejtse"
+          after: "el a kártyáját!"
+          translation: "And don't forget your card!"
+  - id: ex9
+    type: listening
+    srs: ["vocab:gyere", "grammar:imperative-te"]
+    payload:
+      audioText: "Gyere be, és ülj le!"
+      mode: meaning
+      options:
+        - "Come in and sit down!"
+        - "Don't come in, wait outside!"
+        - "He's coming in and sitting down."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:legyen-szives"]
+    payload:
+      promptText: "Legyen szíves, segítsen!"
+      expected: "Legyen szíves, segítsen!"
+      translation: "Please help me!"

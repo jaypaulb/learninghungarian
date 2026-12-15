@@ -1,0 +1,175 @@
+id: b2-idioms
+title: "Idioms and sayings"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Understand nine common Hungarian idioms and proverbs, both literally and in real use
+  - Recognise and use an idiom in a short everyday conversation
+  - Conjugate the verb inside a saying, and keep a proverb's usual wording
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b2-complex-sentences]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), everyday expressions"
+  - "ECL Hungarian exam specification (ecl-exams.org), B2 reading and speaking tasks"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarians use proverbs (közmondás) and sayings (szólás) all the time,
+        in conversation, in the news and in exam texts. You don't need
+        hundreds: a handful of very common ones will help you understand
+        people and sound natural. For each one, learn what it says word for
+        word and what it really means. Several have a close English partner;
+        others don't, and a literal translation would only confuse your
+        listener.
+  - type: table
+    payload:
+      headers: ["Hungarian", "Word for word", "What it means"]
+      rows:
+        - ["Nem esik messze az alma a fájától.", "The apple doesn't fall far from its tree.", "Children are like their parents."]
+        - ["egy követ fúj (valakivel)", "blows one stone (with someone)", "to be in it together, usually against someone"]
+        - ["rossz fát tesz a tűzre", "puts bad wood on the fire", "to be up to no good, to get up to mischief"]
+        - ["Kutyából nem lesz szalonna.", "A dog won't turn into bacon.", "A person of bad character won't reform (a leopard can't change its spots); disparaging when said about someone."]
+        - ["Addig üsd a vasat, amíg meleg.", "Strike the iron while it is hot.", "Act while you have the chance."]
+        - ["Ajándék lónak ne nézd a fogát.", "Don't look at a gift horse's teeth.", "Don't criticise a present."]
+        - ["Kéz kezet mos.", "Hand washes hand.", "One favour gets another; usually disapproving: people covering for each other or trading questionable favours."]
+        - ["Nincs kolbászból a kerítés.", "The fence isn't made of sausage.", "Life is not easy there either; the streets aren't paved with gold."]
+        - ["Lassan járj, tovább érsz.", "Walk slowly, you'll get further.", "More haste, less speed."]
+  - type: callout
+    payload:
+      text: >-
+        A saying built around a verb conjugates like any verb: egy követ fúj
+        becomes 'Egy követ fújnak' (they're in it together), and rossz fát
+        tesz a tűzre becomes 'Rossz fát tettek a tűzre' (they got up to
+        mischief). A proverb that is a full sentence (Kéz kezet mos, Kutyából
+        nem lesz szalonna) has a usual wording: learn that first and don't
+        swap its words freely. Some proverbs have established variants (Az
+        alma nem esik messze a fájától is as common as Nem esik messze az
+        alma a fájától), and speakers adapt them to the situation: Ott sincs
+        kolbászból a kerítés (The fence isn't made of sausage there either).
+  - type: example
+    payload:
+      hungarian: "Péter is orvos, mint az apja. Nem esik messze az alma a fájától."
+      english: "Péter is a doctor too, like his father. The apple doesn't fall far from the tree."
+  - type: example
+    payload:
+      hungarian: "Ne bízz bennük, egy követ fújnak."
+      english: "Don't trust them, they're in it together."
+srsItems:
+  - id: "vocab:alma-fajatol"
+    payload: { front: "Nem esik messze az alma a fájától.", back: "The apple doesn't fall far from the tree (children are like their parents)." }
+  - id: "vocab:egy-kovet-fuj"
+    payload: { front: "egy követ fúj", back: "to be in it together, usually against someone (lit. blows one stone)" }
+  - id: "vocab:rossz-fat-tesz"
+    payload: { front: "rossz fát tesz a tűzre", back: "to be up to no good (lit. puts bad wood on the fire)" }
+  - id: "vocab:kutyabol-szalonna"
+    payload: { front: "Kutyából nem lesz szalonna.", back: "A person of bad character won't reform; disparaging (lit. a dog won't turn into bacon)." }
+  - id: "vocab:addig-usd-a-vasat"
+    payload: { front: "Addig üsd a vasat, amíg meleg.", back: "Strike while the iron is hot." }
+  - id: "vocab:ajandek-lonak"
+    payload: { front: "Ajándék lónak ne nézd a fogát.", back: "Don't look a gift horse in the mouth." }
+  - id: "vocab:kez-kezet-mos"
+    payload: { front: "Kéz kezet mos.", back: "One hand washes the other: favours traded, usually disapproving (lit. hand washes hand)." }
+  - id: "vocab:kolbasz-kerites"
+    payload: { front: "Nincs kolbászból a kerítés.", back: "Life isn't easy there either (lit. the fence isn't made of sausage)." }
+  - id: "vocab:lassan-jarj"
+    payload: { front: "Lassan járj, tovább érsz.", back: "More haste, less speed (lit. walk slowly, you'll get further)." }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:alma-fajatol"]
+    payload:
+      prompt: "You say 'Nem esik messze az alma a fájától' when…"
+      options:
+        - "a child is very like their parent"
+        - "someone acted too late"
+        - "two people are secretly working together"
+      correctIndex: 0
+  - id: ex2
+    type: card_flip
+    srs: ["vocab:rossz-fat-tesz"]
+    payload:
+      front: "rossz fát tesz a tűzre"
+      back: "to be up to no good (lit. puts bad wood on the fire)"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:ajandek-lonak"]
+    payload:
+      prompt: "Ajándék lónak ne nézd a ___! (Don't look a gift horse in the mouth!)"
+      options: ["fogát", "lábát", "szemét"]
+      correct: "fogát"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:addig-usd-a-vasat"]
+    payload:
+      prompt: "Addig üsd a vasat, amíg ___. (Strike while the iron is hot.)"
+      answer: "meleg"
+      hint: "one word, as in the proverb: 'warm, hot'"
+      translation: "Strike the iron while it is hot."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:kutyabol-szalonna"]
+    payload:
+      prompt: "Kutyából nem lesz ___. (A leopard can't change its spots.)"
+      answer: "szalonna"
+      hint: "one word: 'bacon'"
+      translation: "A dog won't turn into bacon."
+  - id: ex6
+    type: transform
+    srs: ["vocab:rossz-fat-tesz"]
+    payload:
+      instruction: "Put the sentence in the past. Change only the verb."
+      prompt: "A gyerekek rossz fát tesznek a tűzre."
+      answer: "A gyerekek rossz fát tettek a tűzre"
+      translation: "The children are up to no good. -> The children got up to mischief."
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:lassan-jarj"]
+    payload:
+      words: ["Lassan", "járj,", "tovább", "érsz."]
+      answer: "Lassan járj, tovább érsz."
+      translation: "More haste, less speed."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:alma-fajatol", "vocab:kez-kezet-mos", "vocab:kolbasz-kerites"]
+    payload:
+      intro: "Anna and Paul chat over coffee (informal). Paul answers each time with a saying, worded exactly as in this lesson's table."
+      gaps:
+        - before: "Anna: Péter is tanár lett, mint az apja. Paul: Nem esik messze az alma a"
+          answer: "fájától"
+          after: "."
+          translation: "Péter became a teacher too, like his father. — The apple doesn't fall far from the tree."
+        - before: "Anna: Az igazgató barátja kapta meg a szerződést. Paul: Persze, kéz kezet"
+          answer: "mos"
+          after: "."
+          translation: "The director's friend got the contract. — Of course, one hand washes the other."
+        - before: "Anna: Azt hittem, Londonban minden könnyebb. Paul: Ott sincs kolbászból a"
+          answer: "kerítés"
+          after: "."
+          translation: "I thought everything was easier in London. — The streets aren't paved with gold there either."
+  - id: ex9
+    type: listening
+    srs: ["vocab:egy-kovet-fuj"]
+    payload:
+      audioText: "Ne bízz bennük, egy követ fújnak."
+      mode: meaning
+      options:
+        - "Don't trust them, they're in it together."
+        - "Don't trust them, they're always late."
+        - "Trust them, they work very hard."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:kutyabol-szalonna"]
+    payload:
+      promptText: "Kutyából nem lesz szalonna."
+      expected: "Kutyából nem lesz szalonna."
+      translation: "A leopard can't change its spots."

@@ -1,0 +1,166 @@
+id: b1-relative-clauses
+title: "Relative clauses: the person who, the place where"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Link a clause to a person with aki and to a thing with ami or amely
+  - Use ahol, ahova and amikor for place, direction and time
+  - Put the relative word in the case of its own clause (amit for the object)
+  - Define things with the az, aki / az, amit pattern
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-comparatives-superlatives]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on pronouns: relative pronouns"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), relative clauses"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), describing people and things"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Relative words let you say exactly who or what you mean: 'the woman
+        who…', 'the town where…'. Most are question words with a- in front:
+        ki → aki (who, for people), mi → ami (which, that, for things), hol →
+        ahol (where), hova → ahova (where to, also spelt ahová), mikor →
+        amikor (when). amely also means 'which, that'; it is more formal and
+        is used after a noun, mostly in writing. When az, minden or valami
+        stands for a thing, use ami, not amely: 'minden, ami itt van'
+        (everything that is here); for a person, use aki. Commas separate the
+        relative clause from the main clause, with a comma on both sides when
+        it sits in the middle. To define something, point with az first: 'A pék az,
+        aki kenyeret süt' (a baker is someone who bakes bread). The verb
+        after amit takes the indefinite ending: 'a film, amit Anna látott'.
+  - type: table
+    payload:
+      headers: ["Question word", "Relative word", "Example", "English"]
+      rows:
+        - ["ki?", "aki", "a nő, aki ott áll", "the woman who is standing there"]
+        - ["mi?", "ami", "minden, ami itt van", "everything that is here"]
+        - ["mely?", "amely", "a ház, amely a sarkon van", "the house that is on the corner"]
+        - ["hol?", "ahol", "a város, ahol élek", "the town where I live"]
+        - ["hova?", "ahova", "a bolt, ahova megyek", "the shop I'm going to"]
+        - ["mikor?", "amikor", "a nap, amikor megérkeztünk", "the day when we arrived"]
+        - ["mit?", "amit", "a film, amit láttam", "the film (that) I saw"]
+  - type: callout
+    payload:
+      text: >-
+        The relative word takes the ending of its role in its OWN clause,
+        not in the main sentence. In 'A film, amit láttam, jó volt' (the film
+        I saw was good), the film is the subject of 'jó volt', but inside
+        'amit láttam' it is what I saw, the object, so it is amit, not ami.
+  - type: example
+    payload:
+      hungarian: "Ez az a kávézó, ahova minden reggel megyek."
+      english: "This is the café I go to every morning."
+  - type: example
+    payload:
+      hungarian: "Az, amit tegnap mondtál, nagyon fontos volt."
+      english: "What you said yesterday was very important."
+srsItems:
+  - id: "vocab:aki"
+    payload: { front: "aki", back: "who (relative: a nő, aki ott áll = the woman who is standing there)" }
+  - id: "vocab:ami"
+    payload: { front: "ami", back: "which, that (relative, for things: minden, ami itt van)" }
+  - id: "vocab:amely"
+    payload: { front: "amely", back: "which, that (more formal than ami, used after a noun)" }
+  - id: "vocab:ahol"
+    payload: { front: "ahol", back: "where (relative: a város, ahol élek = the town where I live)" }
+  - id: "vocab:ahova"
+    payload: { front: "ahova", back: "where to (relative, also spelt ahová: a bolt, ahova megyek = the shop I'm going to)" }
+  - id: "vocab:amikor"
+    payload: { front: "amikor", back: "when (a nap, amikor megérkeztünk = the day when we arrived)" }
+  - id: "grammar:relative-amit"
+    payload: { front: "the film (that) I saw", back: "a film, amit láttam — amit = ami + -t, because it is the object in its own clause" }
+  - id: "grammar:az-aki-definition"
+    payload: { front: "A baker is someone who bakes bread.", back: "A pék az, aki kenyeret süt." }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["vocab:aki"]
+    payload:
+      prompt: "A nő, ___ ott áll, a tanárom. (The woman who is standing there is my teacher.)"
+      options: ["aki", "ami", "ahol"]
+      correct: "aki"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:relative-amit"]
+    payload:
+      prompt: "Which word completes 'A film, ___ tegnap láttam, nagyon jó volt.' (The film I saw yesterday was very good.)"
+      options: ["amit", "ami", "aki", "amikor"]
+      correctIndex: 0
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:amely"]
+    payload: { front: "a ház, amely a sarkon van", back: "the house that is on the corner — amely is the more formal 'which, that', used after a noun" }
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:ahol"]
+    payload:
+      prompt: "Szeged az a város, ___ Paul tavaly dolgozott. (Szeged is the town where Paul worked last year. Use the relative word made from hol.)"
+      answer: "ahol"
+      translation: "Szeged is the town where Paul worked last year."
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:amikor"]
+    payload:
+      prompt: "A tél az az évszak, ___ hideg van. (Winter is the season when it's cold. Use the relative word made from mikor.)"
+      answer: "amikor"
+      translation: "Winter is the season when it's cold."
+  - id: ex6
+    type: transform
+    srs: ["vocab:ahova"]
+    payload:
+      instruction: "Join the two sentences: replace 'ide' with ahova, put it right after the comma, and keep the other words in order."
+      prompt: "Ez az a kávézó. Minden reggel ide megyek."
+      answer: "Ez az a kávézó, ahova minden reggel megyek."
+      translation: "This is the café. I go here every morning. → This is the café I go to every morning."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:az-aki-definition", "vocab:aki"]
+    payload:
+      words: ["A", "pék", "az,", "aki", "kenyeret", "süt."]
+      answer: "A pék az, aki kenyeret süt."
+      translation: "A baker is someone who bakes bread."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:aki", "grammar:relative-amit"]
+    payload:
+      intro: "Paul and Anna are at a party (informal). Fill each gap with aki or amit."
+      gaps:
+        - before: "Paul: Ki az a férfi,"
+          answer: "aki"
+          after: " az ablaknál áll? Anna: Ő Péter, az új kollégám."
+          translation: "Who's the man standing by the window? — That's Péter, my new colleague."
+        - before: "Paul: És milyen a könyv,"
+          answer: "amit"
+          after: " tegnap hozott?"
+          translation: "And what's the book he brought yesterday like?"
+        - before: "Anna: Nagyon jó. Ez a legjobb könyv,"
+          answer: "amit"
+          after: " idén olvastam."
+          translation: "Very good. It's the best book I've read this year."
+  - id: ex9
+    type: listening
+    srs: ["grammar:relative-amit"]
+    payload:
+      audioText: "Az, amit mondtál, igaz."
+      mode: meaning
+      options:
+        - "What you said is true."
+        - "Who said that is true?"
+        - "You said where it is."
+      correctIndex: 0
+      translation: "What you said is true."
+  - id: ex10
+    type: speaking
+    srs: ["vocab:ahol"]
+    payload:
+      promptText: "Ez az a város, ahol élek."
+      expected: "Ez az a város, ahol élek."
+      translation: "This is the town where I live."

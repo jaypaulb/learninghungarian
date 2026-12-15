@@ -1,0 +1,174 @@
+id: b2-literature-poetry
+title: "A short poem: Petőfi's 'Szabadság, szerelem!'"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Read and understand a complete short poem by Petőfi Sándor
+  - Notice rhyme at the ends of lines (szerelem / nekem, szél / mesél)
+  - Recognise the literary form e (= ez a) and the prefix variant föl- (= fel-)
+  - See how a poem builds parallel lines and puts key words at line ends
+  - Talk briefly about a poem you like
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b2-academic-professional]
+sources:
+  - "Petőfi Sándor: Szabadság, szerelem! (1847), public domain"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), demonstratives and verbal prefixes"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), texts and literature"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Petőfi Sándor (1823–1849) is one of Hungary's best-known poets, and
+        his six-line poem 'Szabadság, szerelem!' (Liberty, love!) is one of
+        the most widely known Hungarian poems. It is short enough to learn by heart. Look at three
+        things. Rhyme: the lines end in matching sounds (szerelem / nekem,
+        életet / szerelmemet). Parallel lines: lines 3–4 and 5–6 have the same
+        shape (for X I sacrifice Y). Word order for effect: lines 3 and 5 begin
+        with the contrasting purposes, Szerelmemért (for my love) and
+        Szabadságért (for liberty); the sacrificed objects fill the short
+        lines 4 and 6, az életet (life) and szerelmemet (my love), whose
+        endings rhyme.
+  - type: example
+    payload:
+      hungarian: "Szabadság, szerelem! E kettő kell nekem. Szerelmemért föláldozom az életet, szabadságért föláldozom szerelmemet."
+      english: "Liberty, love! These two are what I need. For my love I sacrifice my life; for liberty I sacrifice my love. (Petőfi Sándor, 1847)"
+  - type: table
+    payload:
+      headers: ["Line", "Literal meaning", "Note"]
+      rows:
+        - ["Szabadság, szerelem!", "Liberty, love!", "two nouns, no verb: a cry"]
+        - ["E kettő kell nekem.", "These two are needed to me.", "e = ez a (literary); kell nekem = I need"]
+        - ["Szerelmemért föláldozom", "For my love I sacrifice", "szerelem + -m + -ért; föl- = fel-"]
+        - ["Az életet,", "the life,", "definite object → föláldozom"]
+        - ["Szabadságért föláldozom", "For liberty I sacrifice", "same shape as line 3"]
+        - ["Szerelmemet.", "my love.", "rhymes with életet"]
+  - type: example
+    payload:
+      hungarian: "Hull a levél, fúj a szél, az ősz halkan mesél."
+      english: "The leaves are falling, the wind is blowing, autumn quietly tells its tales. (Original lines written for this lesson, not a quotation.)"
+  - type: callout
+    payload:
+      text: >-
+        'E kettő' is a literary form you should recognise but not copy into
+        everyday speech: it means 'ez a kettő' (these two), and in normal
+        speech you say 'ez a kávé', not 'e kávé'. föl- is different: it is
+        simply another accepted form of the prefix fel-, in speech and in
+        writing: föláldoz = feláldoz (sacrifice). Use either.
+srsItems:
+  - id: "vocab:szabadsag"
+    payload: { front: "szabadság", back: "freedom, liberty (also: holiday leave from work)" }
+  - id: "vocab:szerelem"
+    payload: { front: "szerelem", back: "love (romantic); szerelmem = my love" }
+  - id: "vocab:vers"
+    payload: { front: "vers", back: "poem" }
+  - id: "vocab:kolto"
+    payload: { front: "költő", back: "poet" }
+  - id: "vocab:felaldoz"
+    payload: { front: "feláldoz", back: "to sacrifice (accepted variant: föláldoz, as in Petőfi)" }
+  - id: "grammar:e-literary"
+    payload: { front: "these two (literary form, as in Petőfi)", back: "e kettő — e is the literary form of 'ez a' before a noun" }
+  - id: "grammar:rhyme-line-end"
+    payload: { front: "Which word rhymes with szél?", back: "mesél (Hull a levél, fúj a szél, az ősz halkan mesél.)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:szabadsag", "vocab:szerelem"]
+    payload:
+      prompt: "'Szabadság, szerelem! E kettő kell nekem.' means:"
+      options:
+        - "Liberty, love! These two are what I need."
+        - "Liberty, love! I need neither of them."
+        - "Liberty or love! I need one of the two."
+      correctIndex: 0
+  - id: ex2
+    type: mcq
+    srs: ["grammar:rhyme-line-end"]
+    payload:
+      prompt: "Which word rhymes with 'szél' (wind)?"
+      options: ["mesél", "szép", "szó"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:felaldoz"]
+    payload:
+      prompt: "Szabadságért ___ szerelmemet. (For liberty I sacrifice my love.)"
+      options: ["föláldozom", "föláldozok"]
+      correct: "föláldozom"
+      hint: "szerelmemet (my love) is a possessed object, so it is definite."
+  - id: ex4
+    type: card_flip
+    srs: ["grammar:e-literary"]
+    payload:
+      front: "E kettő kell nekem."
+      back: "These two are what I need. — e = ez a (literary)"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:szerelem"]
+    payload:
+      prompt: "Szabadság, szerelem! E kettő kell ___."
+      answer: "nekem"
+      translation: "Liberty, love! These two are what I need."
+      hint: "one word, 'to me' — it rhymes with szerelem"
+  - id: ex6
+    type: transform
+    srs: ["vocab:felaldoz"]
+    payload:
+      instruction: "Rewrite the line using the alternative prefix fel- instead of föl-. Change only that word."
+      prompt: "Szerelmemért föláldozom az életet."
+      answer: "Szerelmemért feláldozom az életet"
+      translation: "For my love I sacrifice my life."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:rhyme-line-end"]
+    payload:
+      words: ["fúj", "a", "levél,", "Hull", "a", "szél."]
+      answer: "Hull a levél, fúj a szél."
+      translation: "The leaves are falling, the wind is blowing."
+      hint: "Rebuild the line exactly as in the lesson example."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:vers", "vocab:kolto"]
+    payload:
+      intro: "Anna shows Paul a poem on her phone (informal)."
+      hint: "One word per gap."
+      gaps:
+        - before: "Anna: Ismered ezt a verset? Paul: Igen, Petőfi Sándor"
+          answer: "írta"
+          after: "."
+          translation: "Do you know this poem? — Yes, Sándor Petőfi wrote (ír, no prefix) it."
+        - before: "Anna: Melyik sor tetszik a legjobban? Paul: Az utolsó két sor: Szabadságért föláldozom"
+          answer: "szerelmemet"
+          after: "."
+          translation: "Which line do you like best? — The last two lines: For liberty I sacrifice my love."
+        - before: "Anna: Szerinted mit jelent? Paul: Hogy a szabadság még a szerelemnél is"
+          answer: "fontosabb"
+          after: "."
+          translation: "What do you think it means? — That liberty is even more important (fontos) than love."
+        - before: "Anna: Te is írsz verseket? Paul: Csak rövideket. Hull a levél, fúj a"
+          answer: "szél"
+          after: "..."
+          translation: "Do you write poems too? — Only short ones. The leaves are falling, the wind is blowing..."
+  - id: ex9
+    type: listening
+    payload:
+      audioText: "Hull a levél, fúj a szél, az ősz halkan mesél."
+      mode: meaning
+      options:
+        - "The leaves are falling, the wind is blowing, autumn quietly tells its tales."
+        - "The letter has arrived, the wind has stopped, autumn is loud."
+        - "The leaves are green, the sun is shining, summer is coming."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:szabadsag", "vocab:szerelem"]
+    payload:
+      promptText: "Szabadság, szerelem! E kettő kell nekem."
+      expected: "Szabadság, szerelem! E kettő kell nekem."
+      translation: "Liberty, love! These two are what I need."

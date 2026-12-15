@@ -1,0 +1,169 @@
+id: b2-complex-sentences
+title: "Complex sentences: although, because, so, if"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Link two ideas with reason, result and contrast words (mert, mivel, ezért, bár, habár, viszont, ugyanakkor)
+  - Order events with time clauses (amíg, miután, mielőtt)
+  - Build 'that' clauses with hogy, and use the definite verb form when the hogy clause is the object (Tudom, hogy...)
+  - Make conditions with ha ... akkor and stress a reason with azért ..., mert
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-passive-impersonal]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on conjunctions and subordinate clauses"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), subordination and complement clauses"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), linking sentences"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        At B2 you stop speaking in short, separate sentences and start joining
+        them: although it was raining, we went out; I'm staying at home
+        because I'm ill; if the sun shines, we'll go to Balaton. Hungarian
+        does this with linking words. Words such as bár, mert, mivel, hogy
+        and ha open their clause; a few, such as viszont, can also come later
+        in it: Anna dolgozik, Péter viszont pihen (Anna is working, whereas
+        Péter is resting). One rule English speakers forget: Hungarian
+        normally separates clauses with a comma, so in sentences like these
+        there is a comma before hogy (that) and mert (because) too. The comma marks where one clause ends
+        and the next begins: when the subordinate clause comes first, the
+        comma goes after it (Bár esett az eső, elmentünk sétálni). Mert
+        normally follows the main clause; mivel (since, as) can open the
+        sentence.
+  - type: table
+    payload:
+      headers: ["Word", "Meaning", "Example"]
+      rows:
+        - ["bár / habár", "although", "Bár esett az eső, elmentünk sétálni. (Although it was raining, we went for a walk.)"]
+        - ["mivel", "since, as (reason first)", "Mivel beteg vagyok, ma otthon maradok. (As I'm ill, I'm staying at home today.)"]
+        - ["mert", "because", "Otthon maradok, mert beteg vagyok. (I'm staying at home because I'm ill.)"]
+        - ["ezért", "so, therefore", "Beteg vagyok, ezért otthon maradok. (I'm ill, so I'm staying at home.)"]
+        - ["viszont", "however, on the other hand", "A lakás kicsi, viszont nagyon olcsó. (The flat is small, but on the other hand it's very cheap.)"]
+        - ["ugyanakkor", "at the same time, yet", "A munka nehéz, ugyanakkor érdekes. (The work is hard, yet interesting.)"]
+        - ["ha ..., akkor ...", "if ..., then ...", "Ha holnap süt a nap, akkor lemegyünk a Balatonra. (If the sun shines tomorrow, we'll go down to Balaton.)"]
+        - ["amíg", "while", "Amíg főzöl, én megterítek. (While you cook, I'll set the table.)"]
+        - ["miután", "after", "Miután megvacsoráztunk, elmosogattam. (After we had dinner, I washed up.)"]
+        - ["mielőtt", "before", "Mielőtt elmegyek, felhívlak. (Before I leave, I'll call you.)"]
+        - ["hogy", "that", "Anna azt mondta, hogy késik. (Anna said that she's running late.)"]
+        - ["azért ..., mert ...", "the reason ... is that ...", "Azért tanulok magyarul, mert Magyarországon élek. (I'm learning Hungarian because I live in Hungary.)"]
+  - type: callout
+    payload:
+      text: >-
+        When a hogy clause is the object of the verb, it stands for an
+        understood azt (that, as object), so the verb takes the definite form:
+        Tudom, hogy... (I know that...), Látom, hogy... (I see that...),
+        Remélem, hogy... (I hope that...). Not 'Tudok, hogy'. Many verbs say
+        the azt out loud: Azt mondta, hogy... (He/she said that...). Not every
+        hogy clause is an object: Örülök, hogy jössz (I'm glad you're coming)
+        keeps the ordinary form, because örül takes no object. And with an
+        indefinite pointer word the verb stays indefinite: Annyit tudok, hogy
+        holnap jön (All I know is that he's coming tomorrow).
+  - type: example
+    payload:
+      hungarian: "Bár fáradt voltam, elmentem Anna születésnapjára, mert megígértem neki."
+      english: "Although I was tired, I went to Anna's birthday party, because I had promised her."
+  - type: example
+    payload:
+      hungarian: "Tudom, hogy sokat dolgozol, ezért nem akarlak zavarni."
+      english: "I know you work a lot, so I don't want to disturb you."
+srsItems:
+  - id: "vocab:bar"
+    payload: { front: "bár", back: "although (also: habár)" }
+  - id: "vocab:mert"
+    payload: { front: "mert", back: "because (normally after the main clause)" }
+  - id: "vocab:ezert"
+    payload: { front: "ezért", back: "so, therefore" }
+  - id: "vocab:viszont"
+    payload: { front: "viszont", back: "however, on the other hand" }
+  - id: "vocab:miutan"
+    payload: { front: "miután", back: "after (+ a clause)" }
+  - id: "vocab:mielott"
+    payload: { front: "mielőtt", back: "before (+ a clause)" }
+  - id: "grammar:hogy-definite"
+    payload: { front: "I know that... (tud + a hogy clause)", back: "Tudom, hogy... — a hogy clause as object (an understood azt) takes the definite form" }
+  - id: "grammar:azert-mert"
+    payload: { front: "I'm learning Hungarian because I live in Hungary. (stress the reason)", back: "Azért tanulok magyarul, mert Magyarországon élek." }
+  - id: "grammar:ha-akkor"
+    payload: { front: "If the sun shines tomorrow, (then) we'll go to Balaton.", back: "Ha holnap süt a nap, akkor lemegyünk a Balatonra." }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:bar"]
+    payload:
+      prompt: "'Bár esett az eső, elmentünk sétálni.' What does bár mean here?"
+      options: ["although", "because", "so", "after"]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:mert"]
+    payload:
+      prompt: "Otthon maradok, ___ beteg vagyok. (I'm staying at home because I'm ill.)"
+      options: ["mert", "ezért", "bár"]
+      correct: "mert"
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:ezert"]
+    payload:
+      prompt: "Beteg vagyok, ___ otthon maradok. (I'm ill, so I'm staying at home.)"
+      options: ["mert", "ezért", "mielőtt"]
+      correct: "ezért"
+  - id: ex4
+    type: dropdown
+    srs: ["grammar:hogy-definite"]
+    payload:
+      prompt: "___, hogy Anna holnap jön. (I know that Anna is coming tomorrow.)"
+      options: ["Tudom", "Tudok"]
+      correct: "Tudom"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:miutan"]
+    payload:
+      prompt: "___ megvacsoráztunk, elmosogattam. (After we had dinner, I washed up.)"
+      answer: "Miután"
+      hint: "one word: the everyday word for 'after' from this lesson"
+      translation: "After we had dinner, I washed up."
+  - id: ex6
+    type: card_flip
+    srs: ["vocab:viszont"]
+    payload:
+      front: "A lakás kicsi, viszont nagyon olcsó."
+      back: "The flat is small, but on the other hand it's very cheap."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:azert-mert"]
+    payload:
+      words: ["Azért", "tanulok", "magyarul,", "mert", "Magyarországon", "élek."]
+      answer: "Azért tanulok magyarul, mert Magyarországon élek."
+      translation: "I'm learning Hungarian because I live in Hungary."
+  - id: ex8
+    type: transform
+    srs: ["grammar:ha-akkor"]
+    payload:
+      instruction: "Join the two sentences with ha ..., akkor ... Keep the words and their order."
+      prompt: "Holnap süt a nap. Lemegyünk a Balatonra."
+      answer: "Ha holnap süt a nap, akkor lemegyünk a Balatonra"
+      translation: "If the sun shines tomorrow, then we'll go down to Balaton."
+  - id: ex9
+    type: listening
+    payload:
+      audioText: "Amíg Anna főz, Paul megteríti az asztalt."
+      mode: meaning
+      options:
+        - "While Anna is cooking, Paul sets the table."
+        - "After Anna cooked, Paul set the table."
+        - "Before Anna cooks, Paul sets the table."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:mielott"]
+    payload:
+      promptText: "Mielőtt elmegyek, felhívlak."
+      expected: "Mielőtt elmegyek, felhívlak."
+      translation: "Before I leave, I'll call you."

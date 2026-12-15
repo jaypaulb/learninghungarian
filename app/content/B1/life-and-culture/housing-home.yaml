@@ -1,0 +1,180 @@
+id: b1-housing-home
+title: "Housing and the home"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Name the rooms of a flat and common furniture
+  - Read a short flat-to-let advertisement
+  - Ask about renting a flat on the phone (rent, utilities, viewing)
+  - Say where things are with postpositions (alatt, mellett, mögött…) and -n/-on/-en/-ön
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-work-professions]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), postpositions and the superessive case (-on/-en/-ön)"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), postpositions"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Paul is looking for a flat. A Hungarian flat is counted in rooms
+        without the kitchen and bathroom: a 'kétszobás lakás' (two-room flat)
+        has two rooms, typically a living room (nappali) and a bedroom
+        (hálószoba), plus a konyha (kitchen) and a fürdőszoba (bathroom). In the ads you will see 'kiadó'
+        (to let, for rent), 'albérlet' (a rented flat), 'bútorozott'
+        (furnished), 'erkélyes' (with a balcony), 'bérleti díj' (rent),
+        'rezsi' (utilities: gas, electricity, water, heating) and 'kaució'
+        (deposit). Once you have moved in, you need to say where things are.
+        Hungarian does this with postpositions: short words that come after
+        the noun.
+  - type: table
+    payload:
+      headers: ["Word", "Meaning", "Example"]
+      rows:
+        - ["alatt", "under", "az asztal alatt — under the table"]
+        - ["fölött", "above, over", "a kanapé fölött — above the sofa"]
+        - ["mellett", "next to", "az ágy mellett — next to the bed"]
+        - ["mögött", "behind", "az ajtó mögött — behind the door"]
+        - ["előtt", "in front of", "a ház előtt — in front of the house"]
+        - ["között", "between", "a két ablak között — between the two windows"]
+        - ["-n / -on / -en / -ön", "on (a surface)", "a kanapén, az asztalon, a szekrényen, a földön — on the sofa, on the table, on the wardrobe, on the floor"]
+  - type: callout
+    payload:
+      text: >-
+        The place postpositions in this table are separate words that come
+        AFTER the noun, and the noun takes no ending: az ágy alatt (under the
+        bed), a szekrény mögött (behind the wardrobe). They never change for
+        vowel harmony. 'On' is different: it is a suffix. After a vowel it is
+        usually just -n, and a final -a/-e lengthens (a kanapén, a lámpán);
+        a few nouns change their stem (tó → tavon). Otherwise it follows vowel harmony: asztalon,
+        szekrényen, földön.
+  - type: example
+    payload:
+      hungarian: "Albérletet keresek a belvárosban, egy kétszobás lakást erkéllyel."
+      english: "I'm looking for a rented flat in the city centre, a two-room flat with a balcony."
+  - type: example
+    payload:
+      hungarian: "A kanapé a nappaliban van, az ablak mellett. A macska az ágy alatt alszik."
+      english: "The sofa is in the living room, next to the window. The cat is sleeping under the bed."
+srsItems:
+  - id: "vocab:lakas"
+    payload: { front: "lakás", back: "flat, apartment" }
+  - id: "vocab:alberlet"
+    payload: { front: "albérlet", back: "rented flat (albérletben lakom = I live in a rented flat)" }
+  - id: "vocab:kiado"
+    payload: { front: "kiadó", back: "to let, for rent (in ads: kiadó lakás)" }
+  - id: "vocab:rezsi"
+    payload: { front: "rezsi", back: "utilities: gas, electricity, water, heating" }
+  - id: "vocab:nappali"
+    payload: { front: "nappali", back: "living room" }
+  - id: "vocab:szekreny"
+    payload: { front: "szekrény", back: "wardrobe, cupboard" }
+  - id: "grammar:postpositions-place"
+    payload: { front: "under / next to / behind the bed", back: "az ágy alatt / mellett / mögött — these postpositions come after the noun, which takes no ending" }
+  - id: "grammar:surface-on"
+    payload: { front: "on the sofa / on the table / on the wardrobe / on the floor", back: "a kanapén / az asztalon / a szekrényen / a földön — usually just -n after a vowel (final -a/-e becomes -á/-é), otherwise -on/-en/-ön by vowel harmony" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:kiado", "vocab:rezsi"]
+    payload:
+      prompt: "Read the ad: 'Kiadó lakás Pécsen! Kétszobás, bútorozott, erkélyes lakás a belvárosban, a harmadik emeleten. Bérleti díj: havi 180 000 Ft + rezsi.' Which statement is true?"
+      options:
+        - "The flat is furnished and has a balcony."
+        - "The utilities are included in the rent."
+        - "The flat is on the ground floor."
+        - "The flat is for sale."
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:postpositions-place"]
+    payload:
+      prompt: "A macska az ágy ___ alszik. (The cat is sleeping under the bed.)"
+      options: ["alatt", "mellett", "mögött"]
+      correct: "alatt"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:surface-on"]
+    payload:
+      prompt: "A könyvek a ___ vannak. (The books are on the shelf.)"
+      options: ["polcon", "polcen", "polcön"]
+      correct: "polcon"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:kiado", "vocab:lakas"]
+    payload:
+      front: "kiadó lakás"
+      back: "flat to let, flat for rent (in ads)"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:postpositions-place"]
+    payload:
+      prompt: "A tévé a két ablak ___ van. (The TV is between the two windows.)"
+      answer: "között"
+      hint: "Use the form given in the table."
+      translation: "The TV is between the two windows."
+  - id: ex6
+    type: transform
+    srs: ["grammar:postpositions-place"]
+    payload:
+      instruction: "Replace 'mellett' (next to) with the word for 'behind'. Change nothing else."
+      prompt: "A bicikli a ház mellett van."
+      answer: "A bicikli a ház mögött van."
+      translation: "The bike is next to the house. → The bike is behind the house."
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:alberlet"]
+    payload:
+      words: ["Albérletet", "keresek", "a", "belvárosban."]
+      answer: "Albérletet keresek a belvárosban."
+      translation: "I'm looking for a rented flat in the city centre."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:kiado", "vocab:rezsi", "vocab:szekreny", "vocab:lakas"]
+    payload:
+      intro: "Paul phones the landlord (főbérlő) about the ad. They are strangers, so both use the formal register. Fill each gap with one word from this bank: díj, kiadó, lakást, rezsi, szekrény."
+      gaps:
+        - before: "Paul: Jó napot kívánok! A hirdetés miatt hívom. Még"
+          answer: "kiadó"
+          after: "a lakás?"
+          translation: "Good afternoon! I'm calling about the ad. Is the flat still for rent?"
+        - before: "Főbérlő: Igen, még kiadó. Paul: Mennyi a bérleti"
+          answer: "díj"
+          after: "?"
+          translation: "Yes, it's still for rent. — How much is the rent?"
+        - before: "Főbérlő: Havi száznyolcvanezer forint, plusz a"
+          answer: "rezsi"
+          after: "."
+          translation: "A hundred and eighty thousand forints a month, plus utilities."
+        - before: "Paul: Bútorozott a lakás? Főbérlő: Igen, a hálószobában van egy nagy ágy és egy"
+          answer: "szekrény"
+          after: "."
+          translation: "Is the flat furnished? — Yes, in the bedroom there is a big bed and a wardrobe."
+        - before: "Paul: Mikor nézhetem meg a"
+          answer: "lakást"
+          after: "?"
+          translation: "When can I view the flat?"
+  - id: ex9
+    type: listening
+    srs: ["grammar:surface-on"]
+    payload:
+      audioText: "A kulcs az asztalon van."
+      mode: transcribe
+      answer: "A kulcs az asztalon van."
+      hint: "Type the sentence you hear (five words)."
+      translation: "The key is on the table."
+  - id: ex10
+    type: speaking
+    srs: ["vocab:nappali", "grammar:postpositions-place"]
+    payload:
+      promptText: "A kanapé a nappaliban van, az ablak mellett."
+      expected: "A kanapé a nappaliban van, az ablak mellett."
+      translation: "The sofa is in the living room, next to the window."

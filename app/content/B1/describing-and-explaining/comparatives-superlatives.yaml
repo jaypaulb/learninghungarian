@@ -1,0 +1,170 @@
+id: b1-comparatives-superlatives
+title: "Comparing things: bigger, the biggest"
+version: 1
+position: 0
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the comparative with -bb, including jobb, több and kevesebb
+  - Compare two things with mint (Budapest nagyobb, mint Szeged)
+  - Form the superlative with a leg- + comparative (a legnagyobb)
+  - Say 'just as' and 'not as … as' with ugyanolyan and annyira
+  - Describe a change with egyre + comparative (egyre drágább)
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-other-cases]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on adjectives: comparative and superlative"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), comparison of adjectives"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), comparing and describing"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Paul and Anna are looking at flats in Pécs, so there is a lot of
+        comparing to do. The comparative ending is -bb. With most vowel-final
+        adjectives it goes straight on (olcsó → olcsóbb), and a final -a or -e becomes -á or -é
+        (drága → drágább, fekete → feketébb). After a consonant a linking
+        vowel comes first: -abb or -ebb (gyors → gyorsabb, kedves →
+        kedvesebb), and nagy takes -obb (nagyobb). Some common adjectives
+        are irregular and simply have to be learnt, for example szép → szebb, kicsi →
+        kisebb, jó → jobb, sok → több.
+        'Than' is mint, with a comma before it: 'Budapest nagyobb, mint
+        Szeged.' You will also hear -nál/-nél instead: 'nagyobb Szegednél'.
+        'Just as' is ugyanolyan … mint, 'not as … as' is nem annyira … mint,
+        and egyre + comparative means 'more and more': 'Egyre drágább
+        minden' (everything is getting more and more expensive). Adverbs
+        compare too: jól (well) → jobban (better).
+  - type: table
+    payload:
+      headers: ["Adjective", "Comparative", "Superlative", "English"]
+      rows:
+        - ["nagy", "nagyobb", "a legnagyobb", "big — bigger — the biggest"]
+        - ["kicsi", "kisebb", "a legkisebb", "small"]
+        - ["szép", "szebb", "a legszebb", "beautiful"]
+        - ["olcsó", "olcsóbb", "a legolcsóbb", "cheap"]
+        - ["drága", "drágább", "a legdrágább", "expensive"]
+        - ["jó", "jobb", "a legjobb", "good — better — the best"]
+        - ["sok", "több", "a legtöbb", "much, many — more — the most"]
+        - ["kevés", "kevesebb", "a legkevesebb", "little, few — less, fewer — the least, the fewest"]
+  - type: callout
+    payload:
+      text: >-
+        For the adjectives in this lesson, the superlative is built on the
+        comparative, not on the plain adjective: leg- + nagyobb = legnagyobb, leg- + jobb = legjobb. There
+        is no 'a legnagy' or 'a legjó'. Before a noun it normally takes the
+        article: 'a legjobb étterem' (the best restaurant).
+  - type: example
+    payload:
+      hungarian: "Ez a lakás nagyobb, mint az enyém, de drágább is."
+      english: "This flat is bigger than mine, but it's more expensive too."
+  - type: example
+    payload:
+      hungarian: "Szerintem Pécs a legszebb város Magyarországon."
+      english: "I think Pécs is the most beautiful town in Hungary."
+srsItems:
+  - id: "grammar:comparative-bb"
+    payload: { front: "bigger / more beautiful / better (nagy, szép, jó)", back: "nagyobb / szebb / jobb — comparative ending -bb" }
+  - id: "grammar:superlative-leg"
+    payload: { front: "the biggest / the best", back: "a legnagyobb / a legjobb — leg- + comparative" }
+  - id: "grammar:mint-comparison"
+    payload: { front: "Budapest is bigger than Szeged.", back: "Budapest nagyobb, mint Szeged. (comma before mint)" }
+  - id: "grammar:nem-annyira-mint"
+    payload: { front: "It isn't as expensive as I thought.", back: "Nem annyira drága, mint gondoltam." }
+  - id: "vocab:nagy"
+    payload: { front: "nagy", back: "big" }
+  - id: "vocab:tobb"
+    payload: { front: "több", back: "more (sok → több → a legtöbb)" }
+  - id: "vocab:ugyanolyan"
+    payload: { front: "ugyanolyan", back: "just the same, just as (ugyanolyan drága, mint = just as expensive as)" }
+  - id: "vocab:egyre"
+    payload: { front: "egyre", back: "more and more (+ comparative: egyre drágább)" }
+exercises:
+  - id: ex1
+    type: dropdown
+    srs: ["grammar:comparative-bb", "grammar:mint-comparison", "vocab:nagy"]
+    payload:
+      prompt: "Budapest ___, mint Szeged. (Budapest is bigger than Szeged.)"
+      options: ["nagy", "nagyobb", "a legnagyobb"]
+      correct: "nagyobb"
+  - id: ex2
+    type: mcq
+    srs: ["grammar:superlative-leg"]
+    payload:
+      prompt: "Which is 'the best' in Hungarian?"
+      options: ["a legjobb", "a legjó", "a legjóbb"]
+      correctIndex: 0
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:tobb"]
+    payload: { front: "több / kevesebb", back: "more / less, fewer — the comparatives of sok and kevés" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:comparative-bb"]
+    payload:
+      prompt: "A vonat ___, mint a busz. (The train is faster than the bus. Adjective: gyors)"
+      answer: "gyorsabb"
+      translation: "The train is faster than the bus."
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:superlative-leg"]
+    payload:
+      prompt: "Szerintem ez a ___ étterem Szegeden. (I think this is the best restaurant in Szeged. Adjective: jó)"
+      answer: "legjobb"
+      translation: "I think this is the best restaurant in Szeged."
+  - id: ex6
+    type: transform
+    srs: ["grammar:comparative-bb", "grammar:mint-comparison"]
+    payload:
+      instruction: "Compare Anna with Paul in the short pattern: Anna + comparative, then a comma, mint and Paul."
+      prompt: "Anna magas. (Paul)"
+      answer: "Anna magasabb, mint Paul."
+      translation: "Anna is tall. → Anna is taller than Paul."
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:ugyanolyan"]
+    payload:
+      words: ["A", "második", "lakás", "ugyanolyan", "drága,", "mint", "az", "első."]
+      answer: "A második lakás ugyanolyan drága, mint az első."
+      translation: "The second flat is just as expensive as the first."
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:comparative-bb", "grammar:nem-annyira-mint", "vocab:egyre"]
+    payload:
+      intro: "Paul and Anna talk about two flats in Pécs (informal). Fill the gaps with: nagyobb, annyira, egyre."
+      gaps:
+        - before: "Anna: Melyik lakás tetszik jobban? Paul: A második, mert"
+          answer: "nagyobb"
+          after: ", mint az első."
+          translation: "Which flat do you like better? — The second one, because it's bigger than the first."
+        - before: "Anna: És az ára? Paul: Nem"
+          answer: "annyira"
+          after: " drága, mint gondoltam."
+          translation: "And the price? — It isn't as expensive as I thought."
+        - before: "Anna: Jó, mert a lakások Pécsen is"
+          answer: "egyre"
+          after: " drágábbak."
+          translation: "Good, because flats in Pécs are getting more and more expensive too."
+  - id: ex9
+    type: listening
+    srs: ["vocab:egyre"]
+    payload:
+      audioText: "Egyre jobban beszélek magyarul."
+      mode: meaning
+      options:
+        - "I speak Hungarian better and better."
+        - "I speak Hungarian better than you."
+        - "I speak Hungarian best of all."
+      correctIndex: 0
+      translation: "I speak Hungarian better and better."
+  - id: ex10
+    type: speaking
+    srs: ["grammar:superlative-leg", "vocab:nagy"]
+    payload:
+      promptText: "Budapest a legnagyobb magyar város."
+      expected: "Budapest a legnagyobb magyar város."
+      translation: "Budapest is the biggest Hungarian city."

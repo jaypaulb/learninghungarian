@@ -1,0 +1,167 @@
+id: b1-conditional
+title: "The conditional: would, could and polite requests"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-15"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - Form the conditional — tell he/she -na/-ne (indefinite) from -ná/-né (definite) and use the table for the other persons
+  - Make polite requests with tudna, lehetne and the conditional of kér
+  - Say what you would do if something were true, with ha (if)
+  - Use the short conditionals lenne, menne and jönne
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-future-intentions]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the conditional"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), mood: the conditional"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), polite requests and the conditional"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The conditional is how Hungarian says 'would' and 'could', and it is
+        the polite way to ask for things. 'He/she would' ends in -na/-ne
+        (olvasna, nézne); with a definite object it is -ná/-né (olvasná,
+        nézné). The other persons are in the table. Verbs ending in -ít, and
+        most verbs ending in two consonants, add a linking vowel: mondana,
+        segítene (but áll → állna). Some
+        common verbs have a short stem: lenne (would be), menne (would go),
+        jönne (would come), venne (would buy). You will also hear volna for
+        lenne; this lesson sticks to lenne. For requests, tudna + infinitive
+        means 'could you…?' (formal; to a friend: tudnál), and lehetne means
+        'would it be possible…?'. For something unreal, put both halves of a
+        ha (if) sentence in the conditional: Ha lenne időm, elmennék moziba.
+        For a real possibility, the present is the usual choice: Ha holnap esik, otthon
+        maradok (If it rains tomorrow, I'll stay at home).
+  - type: table
+    payload:
+      headers: ["Person", "olvas — indefinite", "olvas — definite", "néz — indefinite", "néz — definite"]
+      rows:
+        - ["én", "olvasnék", "olvasnám", "néznék", "nézném"]
+        - ["te", "olvasnál", "olvasnád", "néznél", "néznéd"]
+        - ["ő / Ön", "olvasna", "olvasná", "nézne", "nézné"]
+        - ["mi", "olvasnánk", "olvasnánk", "néznénk", "néznénk"]
+        - ["ti", "olvasnátok", "olvasnátok", "néznétek", "néznétek"]
+        - ["ők / Önök", "olvasnának", "olvasnák", "néznének", "néznék"]
+  - type: callout
+    payload:
+      text: >-
+        The everyday indefinite 'I' form ends in -nék, even in back-vowel
+        verbs: tudnék, olvasnék, szeretnék. -nám/-ném is the definite 'I'
+        form: Kérném a számlát (I'd like the bill). 'Tudnák' does not mean 'I
+        could': it means 'they could (do it)'.
+  - type: example
+    payload:
+      hungarian: "Elnézést, tudna segíteni?"
+      english: "Excuse me, could you help me?"
+  - type: example
+    payload:
+      hungarian: "Ha lenne időm, elmennék moziba."
+      english: "If I had time, I would go to the cinema."
+srsItems:
+  - id: "grammar:conditional-indefinite"
+    payload: { front: "I would read / you would read / he would read", back: "olvasnék / olvasnál / olvasna — the indefinite 'I' form ends in -nék" }
+  - id: "grammar:conditional-definite"
+    payload: { front: "I'd like the bill. (polite, conditional of kér)", back: "Kérném a számlát — definite 'I' form -nám/-ném" }
+  - id: "grammar:conditional-if"
+    payload: { front: "If I had time, I would go to the cinema.", back: "Ha lenne időm, elmennék moziba — both halves in the conditional" }
+  - id: "vocab:szeretnek"
+    payload: { front: "szeretnék", back: "I would like (to) — szeretnék menni = I'd like to go" }
+  - id: "vocab:lenne"
+    payload: { front: "lenne", back: "would be (ha lenne időm = if I had time)" }
+  - id: "vocab:lehetne"
+    payload: { front: "lehetne", back: "would it be possible / could (Lehetne kérni…? = Could I have…?)" }
+  - id: "vocab:tudna-segiteni"
+    payload: { front: "tudna segíteni", back: "could you help (formal; to a friend: tudnál segíteni)" }
+  - id: "vocab:segit"
+    payload: { front: "segít", back: "to help (segítenél? = would you help?)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:szeretnek"]
+    payload:
+      prompt: "'Szeretnék egy kávét' means:"
+      options: ["I'd like a coffee.", "I like coffee.", "I wanted a coffee."]
+      correctIndex: 0
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:tudna-segiteni"]
+    payload:
+      prompt: "Elnézést, ___ segíteni? (Excuse me, could you help? — formal, to a stranger)"
+      options: ["tudna", "tudnál", "tudnék"]
+      correct: "tudna"
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:lenne"]
+    payload: { front: "lenne / menne / jönne", back: "would be / would go / would come" }
+  - id: ex4
+    type: fill_blank
+    srs: ["grammar:conditional-indefinite", "grammar:conditional-if"]
+    payload:
+      prompt: "Ha sok pénzem lenne, ___ egy házat a Balatonnál. (… I would buy a house by Lake Balaton. Verb: vesz, no prefix)"
+      answer: "vennék"
+      translation: "If I had a lot of money, I would buy a house by Lake Balaton."
+  - id: ex5
+    type: transform
+    srs: ["grammar:conditional-indefinite", "vocab:segit"]
+    payload:
+      instruction: "Make the request softer: put the verb in the conditional. Keep the te form."
+      prompt: "Segítesz?"
+      answer: "Segítenél?"
+      translation: "Will you help? → Would you help?"
+  - id: ex6
+    type: transform
+    srs: ["grammar:conditional-definite"]
+    payload:
+      instruction: "Make it more polite: put the verb in the conditional. Change only the verb."
+      prompt: "Kérem a számlát."
+      answer: "Kérném a számlát."
+      translation: "The bill, please. → I'd like the bill, please."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:conditional-if", "vocab:lenne"]
+    payload:
+      words: ["elmennék", "időm,", "moziba.", "Ha", "lenne"]
+      answer: "Ha lenne időm, elmennék moziba."
+      translation: "If I had time, I would go to the cinema."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:tudna-segiteni", "vocab:segit", "grammar:conditional-indefinite"]
+    payload:
+      intro: "Anna is moving flat and asks Paul for help (informal). Every gap is one verb in the conditional, with no prefix: gap 1 tud, gap 2 segít, gap 3 hoz."
+      gaps:
+        - before: "Anna: Szia, Paul! Holnap költözöm."
+          answer: "Tudnál"
+          after: "segíteni?"
+          translation: "Hi Paul! I'm moving tomorrow. Could you help?"
+        - before: "Paul: Délelőtt dolgozom, de délután szívesen"
+          answer: "segítenék"
+          after: "."
+          translation: "I'm working in the morning, but in the afternoon I'd be happy to help."
+        - before: "Anna: Szuper!"
+          answer: "Hoznál"
+          after: "néhány dobozt is?"
+          translation: "Great! Would you bring (hoz) a few boxes too?"
+  - id: ex9
+    type: listening
+    srs: ["grammar:conditional-if"]
+    payload:
+      audioText: "Ha szép idő lenne, kirándulnánk."
+      mode: meaning
+      options:
+        - "If the weather were nice, we would go on a trip."
+        - "If the weather is nice, we'll go on a trip."
+        - "The weather was nice, so we went on a trip."
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:lehetne"]
+    payload:
+      promptText: "Lehetne kérni egy pohár vizet?"
+      expected: "Lehetne kérni egy pohár vizet?"
+      translation: "Could I have a glass of water, please?"
