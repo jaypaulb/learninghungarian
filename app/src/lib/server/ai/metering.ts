@@ -3,6 +3,8 @@ import { aiUsage } from '$lib/server/db/schema';
 import { and, eq, sql } from 'drizzle-orm';
 
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT ?? 100);
+// Whole-site ceiling per day, so a public launch cannot run up an unbounded API bill.
+const GLOBAL_DAILY_LIMIT = Number(process.env.AI_GLOBAL_DAILY_LIMIT ?? 2000);
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -17,6 +19,11 @@ export async function checkQuota(userId: string): Promise<{ used: number; limit:
     await db.select().from(aiUsage).where(and(eq(aiUsage.userId, userId), eq(aiUsage.day, today())))
   )[0];
   const used = row?.requests ?? 0;
+  const [{ total }] = await db
+    .select({ total: sql<number>`coalesce(sum(${aiUsage.requests}), 0)` })
+    .from(aiUsage)
+    .where(eq(aiUsage.day, today()));
+  if (Number(total) >= GLOBAL_DAILY_LIMIT) throw new QuotaError('the tutor has reached its daily limit for everyone; try again tomorrow');
   if (used >= DAILY_LIMIT) throw new QuotaError(`daily AI limit reached (${DAILY_LIMIT})`);
   return { used, limit: DAILY_LIMIT };
 }

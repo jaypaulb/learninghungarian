@@ -8,7 +8,7 @@
   };
 </script>
 
-<main class="mx-auto max-w-4xl p-8">
+<main class="mx-auto max-w-4xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">Feedback triage</h1>
   <p class="text-sm text-slate-500">

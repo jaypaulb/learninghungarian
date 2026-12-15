@@ -22,7 +22,7 @@
   const passed = $derived(correct / Math.max(1, data.exercises.length) >= 0.8);
 </script>
 
-<main class="mx-auto max-w-3xl p-8">
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
   {#if data.assessment.description}<p class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}

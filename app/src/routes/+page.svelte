@@ -3,14 +3,14 @@
   const m = $derived(data.momentum);
 </script>
 
-<main class="mx-auto max-w-3xl p-8">
-  <h1 class="text-2xl font-bold text-teal-700">Learning Hungarian</h1>
-  <p class="mt-1 text-slate-600">Zero to B2, magyarul.</p>
+<svelte:head><title>Magyarul: learn Hungarian, free, zero to B2</title></svelte:head>
 
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if m}
+    <h1 class="text-3xl font-bold tracking-tight text-teal-700">Szia! Welcome back.</h1>
     <section class="mt-6 rounded-xl bg-white p-6 shadow-md" data-testid="momentum">
       {#if m.next}
-        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <p class="text-sm font-semibold text-slate-600">
           {m.started ? 'Continue where you left off' : 'Kezdjük! (Let’s begin!)'}
         </p>
         <a
@@ -37,18 +37,27 @@
         {/if}
       </div>
     </section>
-  {/if}
-
-  <nav class="mt-6 flex gap-3">
-    <a href="/learn" class="rounded-md border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Curriculum</a>
-    <a href="/review" class="rounded-md border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Review</a>
-    <a href="/tutor" class="rounded-md border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Tutor</a>
-  </nav>
-
-  {#if data.user}
-    <p class="mt-6 text-sm text-slate-600">
-      Signed in as <span class="font-semibold">{data.user.email}</span> ·
-      <a href="/account" class="text-teal-700 hover:underline">Your account</a>
+  {:else}
+    <h1 class="max-w-xl text-4xl font-bold leading-tight tracking-tight text-teal-700 md:text-5xl">
+      Hungarian, from zero to B2. Free.
+    </h1>
+    <p class="mt-4 max-w-xl text-lg text-slate-700">
+      A complete course you can finish in your evenings: short lessons, a word you can hear on every
+      line, spaced repetition that brings words back just before you forget them, and a tutor for
+      the questions lessons don’t answer.
     </p>
+    <p class="mt-6">
+      <a
+        href="/learn"
+        class="inline-block rounded-md bg-teal-700 px-6 py-3 text-base font-semibold text-white hover:bg-teal-800"
+        >Start with lesson 1 &rarr;</a
+      >
+      <span class="ml-3 text-sm text-slate-600">Kezdjük! (Let’s begin!)</span>
+    </p>
+    <ul class="mt-10 max-w-xl space-y-4 text-slate-700">
+      <li><strong class="text-slate-900">All four skills.</strong> Reading, writing, listening and speaking, with feedback that tells you why an answer missed (“right word, check the accents”).</li>
+      <li><strong class="text-slate-900">Honest labels.</strong> Every lesson says how it was checked. Today that means drafted by AI and cross-checked by a second model, not yet by a native speaker.</li>
+      <li><strong class="text-slate-900">Built for the B2 exam.</strong> The path runs from the alphabet to the level the Hungarian residency exam asks for.</li>
+    </ul>
   {/if}
 </main>

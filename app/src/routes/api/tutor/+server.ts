@@ -10,6 +10,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (
     !Array.isArray(history) ||
     history.length === 0 ||
+    history.length > 30 ||
     !history.every(
       (m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.length <= 4000
     )

@@ -1,26 +1,33 @@
-# Learning Hungarian
+# Magyarul: learn Hungarian, free, zero to B2
 
-This repository documents and supports a journey to learn the Hungarian language, using GitHub Pages for publishing interactive lessons and resources.
+A complete Hungarian course as a web app: structured lessons from the alphabet to B2, nine exercise types, spaced repetition, audio on every Hungarian line, speaking practice and an AI tutor. Live at https://magyarul.nyolc.cc.
 
-## Project Structure
-- **Landing Page:** `index.md` introduces the project and links to the first lesson.
-- **Lessons:** Each lesson is a separate page. Interactive lessons (like vowel sounds) are in `/docs` as standalone HTML files.
-- **Posts:** The `_posts` directory is reserved for blog-style updates or additional content.
-- **Configuration:** `_config.yml` uses the `minima` theme. The site builds from the root directory.
+Lessons are drafted by an AI model and cross-checked by a second model. A native speaker has not reviewed them yet; each lesson carries an honest status label and a "Suggest a correction" form.
 
-## How to Add a New Lesson
-1. **Create a new Markdown or HTML file** in the root or `/docs` directory.
-2. **Add a link to the new lesson** on the landing page (`index.md`) or in the navigation section.
-3. **For interactive content**, use standalone HTML in `/docs`.
-4. **Commit and push** your changes. GitHub Pages will automatically rebuild the site.
+## What is here
 
-## Contributing
-- Fork the repository and submit a pull request for new lessons, corrections, or improvements.
-- Please follow the existing structure and keep navigation up to date.
+- `app/`: the SvelteKit app (Postgres, Drizzle, Tailwind), tests (vitest and Playwright) and the lesson content in `app/content/<tier>/<module>/*.yaml`.
+- `docs/content-authoring.md`: how to write and validate lessons.
+- `docs/runbooks/hal-deploy.md`: how it is built and shipped.
+- `PRODUCT.md`, `DESIGN.md`: who it is for and how it should look and sound.
+- The root `index.md`, `_layouts/`, `lessons/` and `docs/*.html` are the original static GitHub Pages site, kept live at https://jaypaulb.github.io/learninghungarian/.
 
-## Live Site
-[https://jaypaulb.github.io/learninghungarian/](https://jaypaulb.github.io/learninghungarian/)
+## Run it locally
 
----
+```bash
+docker run --rm -d --name pg-dev -e POSTGRES_USER=hungarian -e POSTGRES_PASSWORD=hungarian \
+  -e POSTGRES_DB=hungarian -p 5433:5432 postgres:16
+cd app && npm ci
+export DATABASE_URL=postgres://hungarian:hungarian@localhost:5433/hungarian DEV_USER_EMAIL=you@example.com
+npm run db:migrate && npm run content:import && npm run dev
+```
 
-*This project is ongoing and will expand with more lessons and features over time!*
+Tests: `npm run test:unit`, and `npm run test:e2e` against a running build (`docker compose up --build`). CI is not used; everything runs locally.
+
+## Status
+
+Content is complete from A1 to B2. Sign-in is currently handled by a gateway in front of the app (`X-Forwarded-User`); an in-app Google sign-in is the planned replacement before an open public launch.
+
+## Licence
+
+See `LICENSE`.

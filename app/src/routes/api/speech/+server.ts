@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { getDb } from '$lib/server/db';
 import { exercises } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
-import { transcribe, resolveSttProvider } from '$lib/server/speech/stt';
+import { transcribe } from '$lib/server/speech/stt';
 import { classifyAnswer } from '$lib/engine/validate';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 
@@ -26,9 +26,12 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   // Mock provider (tests) gets the expected text only when the client asks
   // for a "pass" simulation; otherwise a fixed wrong transcript.
   const mockWanted = form?.get('mockTranscript');
-  const result = await transcribe(audio, typeof mockWanted === 'string' ? mockWanted : undefined);
+  const result = await transcribe(audio, typeof mockWanted === 'string' ? mockWanted : undefined).catch((e) => {
+    console.error('speech error:', e);
+    throw error(503, 'Speech checking is unavailable right now.');
+  });
 
   const grade = classifyAnswer(result.transcript, expected);
   await recordAttempt(locals.user.id, exerciseId, grade);
-  return json({ transcript: result.transcript, result: grade, provider: resolveSttProvider() });
+  return json({ transcript: result.transcript, result: grade, provider: result.provider });
 };

@@ -25,6 +25,7 @@ services:
       ORIGIN: http://localhost:3000
       # deterministic AI for local dev/e2e
       AI_PROVIDER: ${AI_PROVIDER:-mock}
+      STT_PROVIDER: mock
     depends_on:
       db:
         condition: service_healthy
