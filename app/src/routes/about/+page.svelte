@@ -1,0 +1,48 @@
+<svelte:head><title>About, privacy and data · Magyarul</title></svelte:head>
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <h1 class="text-2xl font-bold text-teal-700">About, privacy and data</h1>
+
+  <section class="mt-6 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">What this is</h2>
+    <p>
+      Magyarul is a free Hungarian course from the alphabet to B2, built as a personal project. It
+      is open source, so you can read how it works and suggest changes.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">How the lessons were made</h2>
+    <p>
+      Lessons are drafted by an AI model, then checked line by line by a second, independent model
+      against published grammars. That catches many errors, not all. No native speaker has reviewed
+      them yet. Each lesson lists its sources, and “Suggest a correction” on any lesson goes straight
+      to the author. When a correction is confirmed, the lesson’s label moves from “AI-drafted,
+      provisional” to “community-verified”.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>Your email address, to identify your account.</li>
+      <li>Your progress: which lessons you opened, completed, and the result of each answer.</li>
+      <li>Your review schedule for each word.</li>
+      <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
+    </ul>
+    <p>
+      We do not sell data, show ads or track you across other sites. You can download everything we
+      hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 hover:underline">account page</a>.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">The tutor and speaking practice</h2>
+    <p>
+      Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
+      don’t put anything private in one. When you practise speaking, your recording is turned into
+      text by a speech model running on this site’s own server. The recording is not kept; only the
+      result is saved. The tutor is limited per person and per day.
+    </p>
+  </section>
+</main>

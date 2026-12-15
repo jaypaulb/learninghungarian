@@ -21,9 +21,11 @@
   };
 </script>
 
-<main class="mx-auto max-w-3xl p-8">
+<svelte:head><title>{data.lesson.title} · Magyarul</title></svelte:head>
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>
-  <div class="mt-2 flex items-center gap-3">
+  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
     <h1 class="text-2xl font-bold text-teal-700">{data.lesson.title}</h1>
     <span class="rounded-full px-2 py-0.5 text-xs {statusLabel[data.lesson.status].cls}"
       >{statusLabel[data.lesson.status].text}</span
@@ -36,10 +38,10 @@
     </ul>
   {/if}
 
-  <div class="mt-6 space-y-4 rounded-xl bg-white p-6 shadow-md">
+  <div class="mt-6 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     {#each data.blocks as block}
       {#if block.type === 'prose'}
-        <p class="text-slate-700">{(block.payload as { text: string }).text}</p>
+        <p class="text-base leading-relaxed text-slate-700">{(block.payload as { text: string }).text}</p>
       {:else if block.type === 'example'}
         {@const ex = block.payload as { hungarian: string; english: string; audioUrl?: string }}
         <div class="flex items-start gap-3 rounded-md bg-slate-50 p-3">
@@ -50,7 +52,7 @@
           </div>
         </div>
       {:else if block.type === 'callout'}
-        <div class="rounded-md border-l-4 border-teal-600 bg-teal-50 p-3 text-sm text-slate-700">
+        <div class="rounded-lg bg-teal-50 p-4 text-sm leading-relaxed text-slate-800 ring-1 ring-teal-200">
           {(block.payload as { text: string }).text}
         </div>
       {:else if block.type === 'table'}

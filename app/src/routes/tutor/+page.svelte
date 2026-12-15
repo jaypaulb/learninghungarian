@@ -43,7 +43,9 @@
   }
 </script>
 
-<main class="mx-auto flex h-[calc(100vh-2rem)] max-w-3xl flex-col p-4 md:p-8">
+<svelte:head><title>Tutor · Magyarul</title></svelte:head>
+
+<main class="mx-auto flex h-[calc(100dvh-8rem)] max-w-3xl flex-col p-4 md:p-8">
   <div class="flex items-center justify-between">
     <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
   </div>

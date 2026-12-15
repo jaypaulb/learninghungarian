@@ -11,6 +11,8 @@ export interface SttResult {
 export function resolveSttProvider(): 'whisper' | 'mock' {
   if (process.env.STT_PROVIDER === 'mock') return 'mock';
   if (process.env.STT_BASE_URL) return 'whisper';
+  // A production server without a speech backend must fail, not accept any client-supplied transcript.
+  if (process.env.NODE_ENV === 'production') throw new Error('STT_BASE_URL is not configured');
   return 'mock';
 }
 

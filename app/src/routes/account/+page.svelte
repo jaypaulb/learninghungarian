@@ -3,7 +3,9 @@
   let confirming = $state(false);
 </script>
 
-<main class="mx-auto max-w-3xl p-8">
+<svelte:head><title>Your account · Magyarul</title></svelte:head>
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Back</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">Your account</h1>
 
