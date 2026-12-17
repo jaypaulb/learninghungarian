@@ -8,7 +8,7 @@ import { sql } from 'drizzle-orm';
 
 function runImport(contentDir: string) {
   return execFileSync('node', ['scripts/import-content.js'], {
-    env: { ...process.env, CONTENT_DIR: contentDir },
+    env: { ...process.env, CONTENT_DIR: contentDir, IMPORT_DRAFTS: '1' },
     encoding: 'utf8'
   });
 }

@@ -13,6 +13,6 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 ## Rules
 
 - Never use GitHub Actions (cost not approved). Build and test locally; confirm Actions is disabled before pushing.
-- Bump a lesson's `version` on any content change once it has been imported anywhere real; run `npm run audio:generate` before `npm run content:import`.
+- Bump a lesson's `version` on any content change once it has been imported anywhere real; run `npm run audio:generate` before `npm run content:import`. Draft lessons (the `a1-smoke-test` fixture the e2e tests use) are only imported when `IMPORT_DRAFTS=1`, which `npm run content:import` sets; the production entrypoint does not, so they never ship.
 - Sign-in is a gateway header (`X-Forwarded-User`) today; an in-app Google sign-in is the planned replacement before an open public launch.
 - Commits: Conventional Commits (`feat(lessons): ...`).

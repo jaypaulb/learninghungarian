@@ -76,6 +76,8 @@ for (const tierDir of readdirSync(CONTENT_DIR).sort()) {
       if (!parsed.success) {
         throw new Error(`${lessonFile}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
       }
+      // Draft lessons (the pipeline smoke-test fixture) are never published; dev and tests opt in.
+      if (parsed.data.status === 'draft' && !process.env.IMPORT_DRAFTS) continue;
       lessons.push({ ...parsed.data, moduleId: mod.id, file: lessonFile });
     }
   }

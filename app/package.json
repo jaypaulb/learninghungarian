@@ -14,7 +14,7 @@
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
-    "content:import": "node scripts/import-content.js",
+    "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "audio:generate": "node scripts/generate-audio.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
