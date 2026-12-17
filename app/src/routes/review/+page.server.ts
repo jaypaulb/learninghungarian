@@ -1,9 +1,9 @@
-import { error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { dueSrsItems } from '$lib/server/progress/record-attempt';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) throw error(401, 'Not signed in');
+  if (!locals.user) throw redirect(303, '/login');
   const due = await dueSrsItems(locals.user.id);
   return {
     due: due.rows.map((r) => ({

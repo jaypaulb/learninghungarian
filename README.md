@@ -26,7 +26,7 @@ Tests: `npm run test:unit`, and `npm run test:e2e` against a running build (`doc
 
 ## Status
 
-Content is complete from A1 to B2. Sign-in is currently handled by a gateway in front of the app (`X-Forwarded-User`); an in-app Google sign-in is the planned replacement before an open public launch.
+Content is complete from A1 to B2. Accounts are email and password, handled in the app (scrypt hashes, `session` cookie). There is no email sending, so no password reset yet; `app/scripts/set-password.mjs` sets a password by hand.
 
 ## Licence
 

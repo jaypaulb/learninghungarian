@@ -1,0 +1,84 @@
+import { test, expect } from '@playwright/test';
+
+// No X-Forwarded-User here: these specs exercise the real sign-up / sign-in flow.
+const email = () => `e2e-acct-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
+const PW = 'correct horse battery';
+
+test('sign up, stay signed in, sign out, sign in again', async ({ page }) => {
+  const e = email();
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.waitForURL('**/learn');
+  await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
+
+  await page.goto('/account');
+  await expect(page.getByText(e)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL('**/');
+  await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await page.goto('/account');
+  await page.waitForURL('**/login');
+
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL('**/learn');
+  await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
+});
+
+test('progress is saved per account and survives a new session', async ({ page, request }) => {
+  const e = email();
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.waitForURL('**/learn');
+  const res = await page.request.post('/api/attempts', { data: { exerciseId: 'a1-alphabet-ex1', result: 'correct' } });
+  expect(res.ok()).toBeTruthy();
+  const exp = await (await page.request.get('/account/export')).json();
+  expect(exp.exerciseProgress.length).toBeGreaterThan(0);
+  expect(JSON.stringify(exp)).not.toContain('scrypt');
+});
+
+test('wrong password, short password and duplicate email are refused', async ({ page }) => {
+  const e = email();
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill('short');
+  await page.getByLabel('Password').evaluate((el) => el.removeAttribute('minlength')); // reach the server-side check
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await expect(page.getByRole('alert')).toContainText('at least 8');
+
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.waitForURL('**/learn');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await expect(page.getByRole('alert')).toContainText('already registered');
+
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(e);
+  await page.getByLabel('Password').fill('not the password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('alert')).toContainText('not right');
+});
+
+test('admin email cannot be claimed through sign-up', async ({ page }) => {
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill('jaypaulb@gmail.com');
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await expect(page.getByRole('alert')).toContainText('already registered');
+});
+
+test('anonymous lesson shows the save-progress prompt', async ({ page }) => {
+  await page.goto('/learn/a1-alphabet');
+  await expect(page.getByText('your answers are not saved')).toBeVisible();
+});

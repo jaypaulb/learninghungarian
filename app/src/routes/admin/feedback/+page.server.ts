@@ -5,12 +5,10 @@ import { feedback, users } from '$lib/server/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { resolveFeedback } from '$lib/server/feedback/outcome';
 
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? 'jaypaulb@gmail.com')
-  .split(',')
-  .map((s) => s.trim().toLowerCase());
+import { isAdminEmail } from '$lib/server/feedback/admin';
 
 function requireAdmin(user: { email: string } | null) {
-  if (!user || !ADMIN_EMAILS.includes(user.email.toLowerCase())) {
+  if (!user || !isAdminEmail(user.email)) {
     throw error(403, 'Admins only');
   }
 }

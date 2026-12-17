@@ -5,8 +5,9 @@ import { test, expect } from '@playwright/test';
 const asJay = { 'X-Forwarded-User': 'e2e-jay@example.com' };
 
 test('account page requires identity', async ({ request }) => {
-  const anon = await request.get('/account');
-  expect(anon.status()).toBe(401);
+  const anon = await request.get('/account', { maxRedirects: 0 });
+  expect(anon.status()).toBe(303);
+  expect(anon.headers()['location']).toContain('/login');
 });
 
 test('account page shows the forwarded identity', async ({ request }) => {

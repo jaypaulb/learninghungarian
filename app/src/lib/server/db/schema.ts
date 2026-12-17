@@ -24,10 +24,21 @@ export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: text('email').notNull().unique(),
   displayName: text('display_name'),
+  // scrypt hash (see auth/password.ts); null for accounts created before in-app sign-up
+  passwordHash: text('password_hash'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });
 
 export type User = typeof users.$inferSelect;
+
+// Browser sessions. The cookie holds a random token; only its sha256 is stored.
+export const sessions = pgTable('sessions', {
+  id: text('id').primaryKey(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull()
+});
 
 // ---------------------------------------------------------------------------
 // Tier-aware content model (SP1 Plan 3). Stable text IDs (author-chosen

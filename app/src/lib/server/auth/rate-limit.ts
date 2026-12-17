@@ -1,0 +1,14 @@
+// shortcut: in-memory per process (single container), resets on restart; move to Postgres if we ever run >1 replica.
+const hits = new Map<string, number[]>();
+
+/** True if this key has used up `max` attempts in the last `windowMs`. Call tooMany() then record() on failure. */
+export function tooMany(key: string, max = 8, windowMs = 15 * 60_000): boolean {
+  if (process.env.AUTH_RATE_LIMIT === 'off') return false; // e2e runs only
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
+  hits.set(key, recent);
+  return recent.length >= max;
+}
+export function record(key: string): void {
+  hits.set(key, [...(hits.get(key) ?? []), Date.now()]);
+}

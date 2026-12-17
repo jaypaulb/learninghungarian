@@ -1,0 +1,32 @@
+import { eq } from 'drizzle-orm';
+import { getDb } from '$lib/server/db';
+import { users, type User } from '$lib/server/db/schema';
+import { hashPassword, PASSWORD_MAX, PASSWORD_MIN } from './password';
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const cleanEmail = (v: FormDataEntryValue | null) => String(v ?? '').trim().toLowerCase();
+
+export function emailError(email: string): string | null {
+  return email.length <= 254 && EMAIL.test(email) ? null : 'Enter a valid email address.';
+}
+export function passwordError(pw: string): string | null {
+  if (pw.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters.`;
+  if (pw.length > PASSWORD_MAX) return `Use at most ${PASSWORD_MAX} characters.`;
+  return null;
+}
+
+export async function findByEmail(email: string): Promise<User | undefined> {
+  return (await getDb().select().from(users).where(eq(users.email, email)))[0];
+}
+
+/** Creates a user, or returns null if the email is taken (unique constraint, race-safe). */
+export async function createUser(email: string, password: string): Promise<User | null> {
+  const passwordHash = await hashPassword(password);
+  const rows = await getDb()
+    .insert(users)
+    .values({ email, passwordHash })
+    .onConflictDoNothing({ target: users.email })
+    .returning();
+  return rows[0] ?? null;
+}

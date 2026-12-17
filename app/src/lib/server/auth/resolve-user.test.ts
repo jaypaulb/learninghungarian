@@ -13,9 +13,12 @@ import { getOrCreateUserByEmail } from './user-repo';
 import { resolveUser } from './resolve-user';
 import type { RequestEvent } from '@sveltejs/kit';
 
+vi.mock('./session', () => ({ COOKIE: 'session', userForSession: vi.fn(async () => null) }));
+
 function eventWithHeaders(headers: Record<string, string>): RequestEvent {
   return {
-    request: new Request('https://magyarul.nyolc.cc/', { headers })
+    request: new Request('https://magyarul.nyolc.cc/', { headers }),
+    cookies: { get: () => undefined }
   } as unknown as RequestEvent;
 }
 
@@ -31,6 +34,13 @@ describe('resolveUser', () => {
     const user = await resolveUser(eventWithHeaders({ 'X-Forwarded-User': 'Jay@Example.COM' }));
     expect(user?.email).toBe('jay@example.com');
     expect(getOrCreateUserByEmail).toHaveBeenCalledWith('jay@example.com');
+  });
+
+  it('ignores a forged X-Forwarded-User in production', async () => {
+    process.env.NODE_ENV = 'production';
+    const user = await resolveUser(eventWithHeaders({ 'X-Forwarded-User': 'admin@example.com' }));
+    expect(user).toBeNull();
+    expect(getOrCreateUserByEmail).not.toHaveBeenCalled();
   });
 
   it('returns null without header in production', async () => {

@@ -30,6 +30,9 @@ services:
     environment:
       TZ: $TZ
       PORT: 3000
+      # real client IP for sign-in rate limits (Traefik appends the peer to X-Forwarded-For)
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: 1
       DATABASE_URL: "postgres://nyolc:${NYOLC_PG_PASSWORD}@postgresql:5432/nyolc?sslmode=disable"
       ORIGIN: ${NYOLC_BASE_URL}
       # AI tutor backend: Ollama by default; setting NYOLC_ANTHROPIC_API_KEY

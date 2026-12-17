@@ -48,11 +48,11 @@
     </p>
     <p class="mt-6">
       <a
-        href="/learn"
+        href="/signup"
         class="inline-block rounded-md bg-teal-700 px-6 py-3 text-base font-semibold text-white hover:bg-teal-800"
-        >Start with lesson 1 &rarr;</a
+        >Create a free account &rarr;</a
       >
-      <span class="ml-3 text-sm text-slate-600">Kezdjük! (Let’s begin!)</span>
+      <a href="/learn" class="ml-3 text-sm font-semibold text-teal-700 hover:underline">or look around first</a>
     </p>
     <ul class="mt-10 max-w-xl space-y-4 text-slate-700">
       <li><strong class="text-slate-900">All four skills.</strong> Reading, writing, listening and speaking, with feedback that tells you why an answer missed (“right word, check the accents”).</li>

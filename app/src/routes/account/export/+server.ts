@@ -14,7 +14,7 @@ export const GET: RequestHandler = async ({ locals }) => {
   const db = getDb();
   const body = {
     exportedAt: new Date().toISOString(),
-    user: locals.user,
+    user: { id: locals.user.id, email: locals.user.email, displayName: locals.user.displayName, createdAt: locals.user.createdAt },
     lessonProgress: await db
       .select()
       .from(lessonProgress)

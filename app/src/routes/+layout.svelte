@@ -35,11 +35,13 @@
         >
       {/each}
       <div role="group" aria-label="Speaker voice" class="ml-1 flex overflow-hidden rounded-md border border-teal-200 text-xs">
-        {#each [['f', 'Female voice'], ['m', 'Male voice']] as [v, label]}
+        {#each [['f', 'Female'], ['m', 'Male']] as [v, label]}
           <button
             type="button"
             onclick={() => voice.set(v as Voice)}
             aria-pressed={$voice === v}
+            aria-label="{label} voice"
+            title="{label} voice"
             class="whitespace-nowrap px-2 py-2 text-slate-600 hover:bg-teal-50 aria-pressed:bg-teal-700 aria-pressed:text-white"
             >{label}</button
           >
@@ -47,6 +49,12 @@
       </div>
       {#if data?.user}
         <a href="/account" class="rounded-md px-2.5 py-2 text-slate-600 hover:bg-teal-50 hover:text-teal-800">Account</a>
+        <form method="POST" action="/logout">
+          <button class="rounded-md px-2.5 py-2 text-slate-600 hover:bg-teal-50 hover:text-teal-800">Sign out</button>
+        </form>
+      {:else}
+        <a href="/login" class="rounded-md px-2.5 py-2 text-slate-600 hover:bg-teal-50 hover:text-teal-800">Sign in</a>
+        <a href="/signup" class="rounded-md bg-teal-700 px-3 py-2 text-white hover:bg-teal-800">Create account</a>
       {/if}
     </nav>
   </div>

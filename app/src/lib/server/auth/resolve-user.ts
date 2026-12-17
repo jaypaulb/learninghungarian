@@ -1,21 +1,20 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import type { User } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from './user-repo';
+import { COOKIE, userForSession } from './session';
 
 /**
- * Identity seam (SP1 Plan 2). Gated-testing implementation: trust the
- * X-Forwarded-User email asserted by HAL's traefik-forward-auth gate
- * (chain-oauth, whitelisted). Swapped for an in-app Google OAuth flow +
- * session table at public launch — callers only ever see locals.user.
+ * Identity seam: callers only ever see locals.user.
  *
- * Dev fallback: with no gate in front (local dev), DEV_USER_EMAIL
- * provides an identity; it is ignored when NODE_ENV=production.
+ * Production: the session cookie only. The X-Forwarded-User header is NOT trusted
+ * there (anyone could forge it once the gateway is gone).
+ * Dev and tests (NODE_ENV != production): X-Forwarded-User, then DEV_USER_EMAIL,
+ * provision a user by email so specs need no sign-in dance.
  */
 export async function resolveUser(event: RequestEvent): Promise<User | null> {
-  let email = event.request.headers.get('x-forwarded-user');
-  if (!email && process.env.NODE_ENV !== 'production') {
-    email = process.env.DEV_USER_EMAIL ?? null;
-  }
-  if (!email) return null;
-  return getOrCreateUserByEmail(email.toLowerCase());
+  const fromSession = await userForSession(event.cookies.get(COOKIE));
+  if (fromSession) return fromSession;
+  if (process.env.NODE_ENV === 'production') return null;
+  const email = event.request.headers.get('x-forwarded-user') ?? process.env.DEV_USER_EMAIL ?? null;
+  return email ? getOrCreateUserByEmail(email.toLowerCase()) : null;
 }
