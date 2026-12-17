@@ -45,4 +45,13 @@
       result is saved. The tutor is limited per person and per day.
     </p>
   </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">The voices</h2>
+    <p>
+      The spoken audio is synthetic, made with ElevenLabs. You can switch between a female and a male
+      voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
+      on stress or rhythm, so treat them as a guide, not a native speaker.
+    </p>
+  </section>
 </main>

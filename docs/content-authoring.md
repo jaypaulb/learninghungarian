@@ -8,7 +8,7 @@ started), including everything the MoE reviews and production caught.
 
 ```
 YAML in app/content/  ──►  npm run audio:generate  ──►  npm run content:import
-      │                        (Piper TTS → MP3)          (validate + upsert to Postgres)
+      │                        (ElevenLabs TTS → MP3)          (validate + upsert to Postgres)
       ▼
   MoE validation (Codex cross-check)  ──►  status: reviewed  ──►  merge → local image build → HAL
 ```
@@ -179,7 +179,7 @@ docker run --rm -d --name pg-dev -e POSTGRES_USER=hungarian \
 cd app && export DATABASE_URL=postgres://hungarian:hungarian@localhost:5433/hungarian
 
 # author YAML, then:
-npm run audio:generate      # needs piper + the hu_HU voice (see below) + ffmpeg
+npm run audio:generate      # needs ELEVENLABS_API_KEY + ffmpeg
 npm run db:migrate && npm run content:import   # schema-validates everything
 npm run test:unit           # includes import idempotency + audio manifest checks
 
@@ -192,9 +192,7 @@ git add app/content app/static/audio && git commit  # audio MP3s are committed
 # merge, then build and ship the image locally (no GitHub Actions): docs/runbooks/hal-deploy.md §6
 ```
 
-**TTS prerequisites** (one-time per machine): `pipx install piper-tts`, then
-download `hu_HU-anna-medium.onnx` (+ `.json`) from
-https://huggingface.co/rhasspy/piper-voices into `~/.local/share/piper-voices/`.
+**TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/audio-lib.mjs` (one female, one male, `eleven_v3`). Each string costs its character count per voice.
 
 ## Pedagogy guardrails
 

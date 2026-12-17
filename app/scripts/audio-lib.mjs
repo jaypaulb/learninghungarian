@@ -5,16 +5,22 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-export const VOICE = 'hu_HU-anna-medium';
+// Two ElevenLabs voices (eleven_v3), one file per voice under static/audio/<f|m>/.
+// The id is voice-independent so the client can swap f<->m in a URL.
+export const VOICES = {
+  f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
+  m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' }
+};
+export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
 export function audioId(text) {
-  return createHash('sha1').update(`${VOICE}:${text.trim()}`).digest('hex').slice(0, 20);
+  return createHash('sha1').update(text.trim()).digest('hex').slice(0, 20);
 }
 
 /** @param {string} text */
 export function audioUrlFor(text) {
-  return `/audio/${audioId(text)}.mp3`;
+  return `/audio/f/${audioId(text)}.mp3`; // default (female) voice; the client swaps to /m/
 }
 
 /** Every Hungarian string in the content tree that needs audio. */

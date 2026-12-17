@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { voice, forVoice } from '$lib/voice';
   let { src, label = 'Play audio' }: { src: string; label?: string } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
@@ -17,7 +18,7 @@
 
 <audio
   bind:this={audio}
-  {src}
+  src={forVoice(src, $voice)}
   preload="metadata"
   onplay={() => (playing = true)}
   onended={() => (playing = false)}

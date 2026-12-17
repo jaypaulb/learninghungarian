@@ -17,9 +17,10 @@ import { existsSync } from 'node:fs';
 const AUDIO_DIR = process.env.AUDIO_DIR ?? 'static/audio';
 function withAudio(text, context) {
   const url = audioUrlFor(text);
-  const file = join(AUDIO_DIR, url.split('/').pop());
-  if (!existsSync(file)) {
-    throw new Error(`${context}: missing audio for "${text}" — run npm run audio:generate`);
+  for (const dir of ['f', 'm']) {
+    if (!existsSync(join(AUDIO_DIR, dir, url.split('/').pop()))) {
+      throw new Error(`${context}: missing ${dir} audio for "${text}" — run npm run audio:generate`);
+    }
   }
   return url;
 }

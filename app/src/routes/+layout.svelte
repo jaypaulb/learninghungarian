@@ -1,6 +1,9 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/stores';
+  import { onMount } from 'svelte';
+  import { voice, restoreVoice, type Voice } from '$lib/voice';
+  onMount(restoreVoice);
   let { children, data } = $props();
   const links = [
     { href: '/learn', label: 'Curriculum' },
@@ -22,7 +25,7 @@
 <header class="border-b border-stone-200 bg-white/80">
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 md:px-8 md:py-3">
     <a href="/" class="text-lg font-bold tracking-tight text-teal-700">magyarul</a>
-    <nav aria-label="Main" class="flex items-center gap-1 text-sm font-semibold">
+    <nav aria-label="Main" class="flex flex-wrap items-center gap-1 text-sm font-semibold">
       {#each links as l}
         <a
           href={l.href}
@@ -31,6 +34,17 @@
           >{l.label}</a
         >
       {/each}
+      <div role="group" aria-label="Speaker voice" class="ml-1 flex overflow-hidden rounded-md border border-teal-200 text-xs">
+        {#each [['f', 'Female voice'], ['m', 'Male voice']] as [v, label]}
+          <button
+            type="button"
+            onclick={() => voice.set(v as Voice)}
+            aria-pressed={$voice === v}
+            class="whitespace-nowrap px-2 py-2 text-slate-600 hover:bg-teal-50 aria-pressed:bg-teal-700 aria-pressed:text-white"
+            >{label}</button
+          >
+        {/each}
+      </div>
       {#if data?.user}
         <a href="/account" class="rounded-md px-2.5 py-2 text-slate-600 hover:bg-teal-50 hover:text-teal-800">Account</a>
       {/if}

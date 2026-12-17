@@ -5,10 +5,10 @@ import { describe, it, expect } from 'vitest';
 import { audioId, audioUrlFor, collectAudioStrings } from '../../../../scripts/audio-lib.mjs';
 
 describe('audio pipeline', () => {
-  it('audioId is deterministic and voice-scoped', () => {
+  it('audioId is deterministic and trimmed', () => {
     expect(audioId('szia')).toBe(audioId('  szia ')); // trimmed
     expect(audioId('szia')).not.toBe(audioId('szió'));
-    expect(audioUrlFor('szia')).toBe(`/audio/${audioId('szia')}.mp3`);
+    expect(audioUrlFor('szia')).toBe(`/audio/f/${audioId('szia')}.mp3`);
   });
 
   it('collects Hungarian strings only: examples, vocab fronts, card fronts, listening audioText', () => {

@@ -35,3 +35,16 @@ test('audio file is actually served', async ({ page, request }) => {
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('audio');
 });
+
+test('voice toggle switches audio between female and male files and is remembered', async ({ page }) => {
+  await page.goto('/learn/a1-alphabet');
+  const audio = page.locator('[data-exercise-id="a1-alphabet-ex8"] audio');
+  await expect(audio).toHaveAttribute('src', /\/audio\/f\//);
+  await page.getByRole('button', { name: 'Male voice', exact: true }).click();
+  await expect(audio).toHaveAttribute('src', /\/audio\/m\//);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Male voice', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(audio).toHaveAttribute('src', /\/audio\/m\//);
+  const res = await page.request.get((await audio.getAttribute('src'))!);
+  expect(res.status()).toBe(200);
+});
