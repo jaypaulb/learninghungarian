@@ -1,5 +1,5 @@
 // Set (or create) an account password from the command line, for accounts that predate
-// in-app sign-up or for a forgotten password (there is no email reset).
+// in-app sign-up. Forgotten passwords normally go through /forgot and /admin/resets instead.
 //   printf '%s' "$PW" | node scripts/set-password.mjs someone@example.com
 // The password is read from stdin so it never lands in shell history or `ps`.
 import { randomBytes, scryptSync } from 'node:crypto';

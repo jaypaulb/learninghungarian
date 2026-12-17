@@ -40,6 +40,15 @@ export const sessions = pgTable('sessions', {
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull()
 });
 
+// Forgot-password requests. No email is sent: the admin sets a new password at /admin/resets
+// and replies to the address, which is what proves the requester owns it.
+export const passwordResets = pgTable('password_resets', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  email: text('email').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  handledAt: timestamp('handled_at', { withTimezone: true })
+});
+
 // ---------------------------------------------------------------------------
 // Tier-aware content model (SP1 Plan 3). Stable text IDs (author-chosen
 // slugs) everywhere so user progress survives re-imports; content_version

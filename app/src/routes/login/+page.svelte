@@ -33,5 +33,6 @@
     {#if form?.error}<p role="alert" class="text-sm text-red-700">{form.error}</p>{/if}
     <button class="w-full rounded-md bg-teal-700 px-4 py-2.5 font-semibold text-white hover:bg-teal-800">Sign in</button>
   </form>
-  <p class="mt-4 text-sm text-slate-600">New here? <a href="/signup" class="text-teal-700 underline">Create an account</a></p>
+  <p class="mt-4 text-sm text-slate-600"><a href="/forgot" class="text-teal-700 underline">Forgot your password?</a></p>
+  <p class="mt-2 text-sm text-slate-600">New here? <a href="/signup" class="text-teal-700 underline">Create an account</a></p>
 </main>

@@ -25,7 +25,7 @@
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
-      <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We do not email you, so there is no password reset yet.</li>
+      <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer.</li>
       <li>Your review schedule for each word.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>

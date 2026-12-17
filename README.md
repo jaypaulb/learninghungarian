@@ -26,7 +26,7 @@ Tests: `npm run test:unit`, and `npm run test:e2e` against a running build (`doc
 
 ## Status
 
-Content is complete from A1 to B2. Accounts are email and password, handled in the app (scrypt hashes, `session` cookie). There is no email sending, so no password reset yet; `app/scripts/set-password.mjs` sets a password by hand.
+Content is complete from A1 to B2. Accounts are email and password, handled in the app (scrypt hashes, `session` cookie). There is no email sending: a forgotten password goes through the `/forgot` form, and the admin sets a new one at `/admin/resets` and emails it by hand (`app/scripts/set-password.mjs` does the same from the command line). There is no Google sign-in, on purpose.
 
 ## Licence
 
