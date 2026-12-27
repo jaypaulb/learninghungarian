@@ -16,6 +16,10 @@
     "test:e2e": "node scripts/private-network.mjs playwright test",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "audio:generate": "node scripts/generate-audio.mjs",
+    "audio:verify": "node scripts/audio-manifest.mjs verify",
+    "audio:pack": "node scripts/audio-bundles.mjs pack",
+    "audio:push": "node scripts/audio-bundles.mjs push",
+    "audio:pull": "node scripts/audio-bundles.mjs pull",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push"

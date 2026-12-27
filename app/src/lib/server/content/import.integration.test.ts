@@ -30,7 +30,7 @@ async function snapshot() {
 }
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
-describe.skipIf(!process.env.DATABASE_URL)('content import', () => {
+describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }, () => {
   it('imports the repo content and is idempotent', async () => {
     const out1 = runImport('content');
     expect(out1).toContain('Content import OK');
@@ -50,6 +50,28 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', () => {
     const lessonPath = join(dir, 'A1/foundation/smoke-test.yaml');
     writeFileSync(lessonPath, readFileSync(lessonPath, 'utf8').replace('Hogy vagy?', 'Mi újság?'));
     expect(() => runImport(dir)).toThrow(/drift guard|bump 'version:'/s);
+  });
+
+  it('imports changed skill tags without a version bump', async () => {
+    runImport('content');
+    const dir = mkdtempSync(join(tmpdir(), 'content-retag-'));
+    cpSync('content', dir, { recursive: true });
+    const lessonPath = join(dir, 'A1/foundation/smoke-test.yaml');
+    writeFileSync(
+      lessonPath,
+      readFileSync(lessonPath, 'utf8')
+        .replace('defaultSkills: [greetings]', 'defaultSkills: [pronouns]') // ex1 takes the default
+        .replace('skills: [to-be]', 'skills: [family]') // ex5 has its own
+    );
+    const tags = async () =>
+      (
+        await getDb().execute(sql`SELECT tag FROM exercise_tags
+          WHERE exercise_id IN ('a1-smoke-test-ex1', 'a1-smoke-test-ex5') ORDER BY exercise_id`)
+      ).rows.map((r) => r.tag);
+    expect(runImport(dir)).toContain('Content import OK');
+    expect(await tags()).toEqual(['pronouns', 'family']);
+    runImport('content');
+    expect(await tags()).toEqual(['greetings', 'to-be']);
   });
 
   it('rejects invalid exercise payloads with a useful error', async () => {

@@ -20,6 +20,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive suffixes"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), the body and health"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), at the doctor's"
+defaultSkills: [health-body]
 blocks:
   - type: prose
     payload:
@@ -82,6 +83,7 @@ exercises:
       options: ["My head hurts.", "My stomach hurts.", "I have a fever."]
       correctIndex: 0
   - id: ex2
+    skills: [health-body, possessive-endings]
     type: dropdown
     srs: ["vocab:torok"]
     payload:
@@ -89,6 +91,7 @@ exercises:
       options: ["torkom", "torokom", "torok"]
       correct: "torkom"
   - id: ex3
+    skills: [health-body, possessive-endings]
     type: dropdown
     srs: ["grammar:paired-body-parts"]
     payload:
@@ -107,6 +110,7 @@ exercises:
       answer: "Lázas"
       translation: "I have a fever."
   - id: ex6
+    skills: [health-body, possessive-endings]
     type: transform
     srs: ["vocab:faj"]
     payload:

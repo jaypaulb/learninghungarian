@@ -20,6 +20,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on conjunctions and subordinate clauses"
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), subordination and complement clauses"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), linking sentences"
+defaultSkills: [complex-sentences]
 blocks:
   - type: prose
     payload:
@@ -115,6 +116,7 @@ exercises:
       options: ["mert", "ezért", "mielőtt"]
       correct: "ezért"
   - id: ex4
+    skills: [complex-sentences, definite-vs-indefinite]
     type: dropdown
     srs: ["grammar:hogy-definite"]
     payload:

@@ -21,6 +21,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), expressing opinions"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking: discussion and expressing opinion"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes and word order"
+defaultSkills: [opinions]
 blocks:
   - type: prose
     payload:
@@ -88,6 +89,7 @@ exercises:
         - "I don't think cycling is healthy."
       correctIndex: 0
   - id: ex2
+    skills: [opinions, negation]
     type: dropdown
     srs: ["grammar:nem-ertek-egyet", "vocab:egyetert"]
     payload:
@@ -95,6 +97,7 @@ exercises:
       options: ["értek egyet", "egyetértek"]
       correct: "értek egyet"
   - id: ex3
+    skills: [opinions, instrumental]
     type: dropdown
     srs: ["vocab:egyetert"]
     payload:
@@ -102,6 +105,7 @@ exercises:
       options: ["veled", "téged", "neked"]
       correct: "veled"
   - id: ex4
+    skills: [opinions, complex-sentences]
     type: fill_blank
     srs: ["vocab:egyreszt-masreszt"]
     payload:
@@ -116,6 +120,7 @@ exercises:
       front: "Ebben igazad van, de…"
       back: "You're right about that, but…"
   - id: ex6
+    skills: [opinions, negation]
     type: transform
     srs: ["grammar:nem-ertek-egyet"]
     payload:
@@ -124,6 +129,7 @@ exercises:
       answer: "Nem értek egyet Annával"
       translation: "I agree with Anna. -> I don't agree with Anna."
   - id: ex7
+    skills: [opinions, complex-sentences]
     type: sentence_build
     srs: ["grammar:igaz-hogy-de"]
     payload:
@@ -157,6 +163,7 @@ exercises:
           after: "nekem hiányoznak a kollégák."
           translation: "For example, there's no noise and nobody disturbs me. — It's true that it's quieter at home, but I miss my colleagues. (complete the pattern Igaz, hogy…, ___…)"
   - id: ex9
+    skills: [opinions, complex-sentences]
     type: listening
     payload:
       audioText: "Igaz, hogy a biciklizés lassabb, de olcsóbb és egészségesebb."
