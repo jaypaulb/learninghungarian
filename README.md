@@ -36,4 +36,4 @@ Content is complete from A1 to B2. Accounts are email and password, handled in t
 
 ## Licence
 
-See `LICENSE`.
+See `LICENSE`. Outside sources are credited in [NOTICE.md](NOTICE.md); what may and must not be used is in [docs/licences.md](docs/licences.md).
