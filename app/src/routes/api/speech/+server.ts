@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm';
 import { transcribe } from '$lib/server/speech/stt';
 import { classifyAnswer } from '$lib/engine/validate';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
+import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024; // ~15s of opus is plenty for a phrase
 
@@ -18,6 +19,18 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     throw error(400, 'expected multipart { audio, exerciseId }');
   }
   if (audio.size === 0 || audio.size > MAX_AUDIO_BYTES) throw error(400, 'audio must be 1 byte - 2MB');
+
+  const ms = form?.get('ms');
+  const event = readEventOptions(
+    {
+      eventId: form?.get('eventId'),
+      accountId: form?.get('accountId'),
+      occurredAt: form?.get('occurredAt'),
+      answer: form?.get('answer'),
+      ms: ms ? Number(ms) : null
+    },
+    locals.user.id
+  );
 
   const ex = (await getDb().select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
@@ -32,6 +45,6 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   });
 
   const grade = classifyAnswer(result.transcript, expected);
-  await recordAttempt(locals.user.id, exerciseId, grade);
+  await recordAttempt(locals.user.id, exerciseId, grade, event);
   return json({ transcript: result.transcript, result: grade, provider: result.provider });
 };

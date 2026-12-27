@@ -86,12 +86,12 @@ export const exerciseTypes = Object.keys(exercisePayloads);
 export const exerciseSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/, 'exercise id must be kebab-case'),
-    type: z.enum(exerciseTypes),
+    type: z.enum(/** @type {[string, ...string[]]} */ (exerciseTypes)),
     srs: z.array(z.string()).default([]),
     payload: z.unknown()
   })
   .superRefine((ex, ctx) => {
-    const result = exercisePayloads[ex.type].safeParse(ex.payload);
+    const result = exercisePayloads[/** @type {keyof typeof exercisePayloads} */ (ex.type)].safeParse(ex.payload);
     if (!result.success) {
       for (const issue of result.error.issues) {
         ctx.addIssue({

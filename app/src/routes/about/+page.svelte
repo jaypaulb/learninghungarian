@@ -25,14 +25,15 @@
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
-      <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset.</li>
-      <li>Your progress: which lessons you opened, completed, and the result of each answer.</li>
+      <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
+      <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word.</li>
+      <li>Any preferences you set for your account.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 hover:underline">account page</a>.
+      hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
     </p>
   </section>
 
@@ -52,6 +53,10 @@
       The spoken audio is synthetic, made with ElevenLabs. You can switch between a female and a male
       voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
+    </p>
+    <p>
+      The other sources the course is built on, and their licences, are on the
+      <a href="/credits" class="text-teal-700 underline">credits page</a>.
     </p>
   </section>
 </main>
