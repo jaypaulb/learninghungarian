@@ -41,6 +41,8 @@ finish() {
   done
   if [ "$code" = 0 ]; then
     [ "$fast" = 0 ] && printf '\nPASSED\n' || printf '\nPASSED (fast: the browser steps were not run)\n'
+  elif [ "$code" = 130 ] || [ "$code" = 143 ]; then
+    printf '\nINTERRUPTED: this run proves nothing. Run it again.\n'
   else
     printf '\nFAILED: the first error is above the summary.\n'
   fi
