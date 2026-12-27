@@ -29,6 +29,7 @@ services:
       # deterministic AI for local dev/e2e
       AI_PROVIDER: ${AI_PROVIDER:-mock}
       STT_PROVIDER: mock
+      PUBLIC_FEATURES: ${PUBLIC_FEATURES:-}
     depends_on:
       db:
         condition: service_healthy

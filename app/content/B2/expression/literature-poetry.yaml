@@ -21,6 +21,7 @@ sources:
   - "Petőfi Sándor: Szabadság, szerelem! (1847), public domain"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), demonstratives and verbal prefixes"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), texts and literature"
+defaultSkills: [literature]
 blocks:
   - type: prose
     payload:
@@ -95,6 +96,7 @@ exercises:
       options: ["mesél", "szép", "szó"]
       correctIndex: 0
   - id: ex3
+    skills: [literature, definite-vs-indefinite]
     type: dropdown
     srs: ["vocab:felaldoz"]
     payload:

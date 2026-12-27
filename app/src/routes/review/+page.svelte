@@ -36,19 +36,19 @@
       Nothing due. Szép munka, come back later! 🎉
     </p>
   {:else}
-    <p class="mt-1 text-sm text-slate-500">
+    <p class="mt-1 text-sm text-text-muted">
       {data.due.length - index} due. Recall each word, then tap the card to check yourself.
     </p>
     <button
       onclick={() => (flipped = !flipped)}
       class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
-      aria-label="flip review card"
     >
+      <span class="sr-only">flip review card:</span>
       {#if flipped}
         {current.payload.back}
       {:else}
         {current.payload.front}
-        <span class="mt-1 block text-xs font-normal text-slate-500">tap to reveal</span>
+        <span class="mt-1 block text-xs font-normal text-text-muted">tap to reveal</span>
       {/if}
     </button>
     {#if current.payload.audioUrl}

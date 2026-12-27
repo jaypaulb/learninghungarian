@@ -19,6 +19,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings with case endings, and the dative possessor"
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), possession and the case system"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about what people have"
+defaultSkills: [possessive-with-cases]
 blocks:
   - type: prose
     payload:
@@ -88,6 +89,7 @@ exercises:
       options: ["táskámba", "táskámban"]
       correct: "táskámban"
   - id: ex3
+    skills: [dative]
     type: dropdown
     srs: ["grammar:anna-has-a-dog"]
     payload:
@@ -115,6 +117,7 @@ exercises:
       answer: "lakásában"
       translation: "There was a party in Paul's flat on Saturday."
   - id: ex7
+    skills: [dative]
     type: transform
     srs: ["grammar:anna-has-a-dog"]
     payload:

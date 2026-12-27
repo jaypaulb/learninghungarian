@@ -18,6 +18,7 @@ prerequisites: [b2-literature-poetry]
 sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), texts and literature"
   - "Czigány, Lóránt: The Oxford History of Hungarian Literature (Oxford University Press), Petőfi, Ady, Móricz and József Attila"
+defaultSkills: [literature]
 blocks:
   - type: prose
     payload:
@@ -112,6 +113,7 @@ exercises:
       front: "novella"
       back: "short story (a false friend: a novel is regény)"
   - id: ex5
+    skills: [literature, possessive-endings]
     type: fill_blank
     srs: ["vocab:regeny"]
     payload:
@@ -119,6 +121,7 @@ exercises:
       answer: "regénye"
       translation: "One of Zsigmond Móricz's well-known novels is Be Faithful Unto Death."
   - id: ex6
+    skills: [literature, place-cases]
     type: fill_blank
     srs: ["vocab:versszak"]
     payload:

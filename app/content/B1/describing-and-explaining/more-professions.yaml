@@ -19,6 +19,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), work and the workplace"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), word formation and the case -ként"
+defaultSkills: [work-and-jobs]
 blocks:
   - type: prose
     payload:
@@ -171,6 +172,7 @@ exercises:
       answer: "kertész"
       translation: "music → musician, garden → gardener"
   - id: ex6
+    skills: [work-and-jobs, essive-formal]
     type: fill_blank
     srs: ["vocab:fodrasz"]
     payload:
@@ -178,6 +180,7 @@ exercises:
       answer: "fodrászként"
       translation: "My older sister works as a hairdresser."
   - id: ex7
+    skills: [work-and-jobs, essive-formal]
     type: transform
     srs: ["vocab:ujsagiro"]
     payload:
@@ -212,6 +215,7 @@ exercises:
       options: ["My dentist isn't working tomorrow.", "My lawyer isn't working tomorrow.", "My dentist didn't work yesterday."]
       correctIndex: 0
   - id: ex10
+    skills: [work-and-jobs, essive-formal]
     type: speaking
     srs: ["vocab:fordito"]
     payload:
