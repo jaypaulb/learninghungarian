@@ -18,13 +18,26 @@
   </p>
 
   {#each data.tiers as tier}
-    <section class="mt-8">
+    {@const all = tier.modules.flatMap((m) => m.lessons)}
+    {@const done = all.filter((l) => l.progress === 'completed').length}
+    <section class="mt-8 scroll-mt-4" id={tier.tier}>
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-slate-700">{tier.tier}</h2>
         {#if tier.assessmentId}
           <a href="/assess/{tier.assessmentId}" class="rounded-md border border-teal-700 px-3 py-1 text-sm font-semibold text-teal-700 hover:bg-teal-50">{tier.tier} checkpoint</a>
         {/if}
       </div>
+      {#if data.user}
+        <div class="mt-2 flex items-center gap-3 text-sm text-slate-600">
+          <progress
+            class="h-2 flex-1 appearance-none overflow-hidden rounded-full border-0 bg-stone-200 [&::-moz-progress-bar]:bg-teal-700 [&::-webkit-progress-bar]:bg-stone-200 [&::-webkit-progress-value]:bg-teal-700"
+            value={done}
+            max={all.length}
+            aria-label="{tier.tier} lessons completed"
+          ></progress>
+          <span>{done}/{all.length} lessons done</span>
+        </div>
+      {/if}
       {#each tier.modules as mod}
         <div class="mt-4 rounded-xl bg-white p-6 shadow-md">
           <h3 class="text-lg font-semibold text-slate-700">{mod.title}</h3>
@@ -37,11 +50,14 @@
                   {#if lesson.progress === 'completed'}<span class="ml-1 text-emerald-600" title="completed">✓<span class="sr-only">completed</span></span>
                   {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-amber-500" title="in progress">…<span class="sr-only">in progress</span></span>{/if}
                 </span>
-                {#if lesson.status !== 'reviewed'}
-                  <span class="rounded-full px-2 py-0.5 text-xs {statusLabel[lesson.status].cls}"
-                    >{statusLabel[lesson.status].text}</span
-                  >
-                {/if}
+                <span class="flex shrink-0 items-center gap-2 text-xs text-slate-600">
+                  {#if lesson.status !== 'reviewed'}
+                    <span class="rounded-full px-2 py-0.5 {statusLabel[lesson.status].cls}"
+                      >{statusLabel[lesson.status].text}</span
+                    >
+                  {/if}
+                  {#if lesson.estimatedMinutes}<span>{lesson.estimatedMinutes} min</span>{/if}
+                </span>
               </li>
             {/each}
           </ul>

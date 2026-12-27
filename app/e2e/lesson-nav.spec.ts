@@ -23,3 +23,13 @@ test('last lesson points back to the curriculum', async ({ page }) => {
   await page.goto(lastHref!);
   await expect(page.getByTestId('next-lesson')).toContainText('Back to curriculum');
 });
+
+test('breadcrumb leads back to the level, which shows progress and lesson times', async ({ page }) => {
+  await page.goto('/learn/b1-dative');
+  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'B1' }).click();
+  await page.waitForURL('**/learn#B1');
+  const level = page.locator('section#B1');
+  await expect(level.getByRole('progressbar', { name: 'B1 lessons completed' })).toBeVisible();
+  await expect(level.getByText(/^0\/\d+ lessons done$/)).toBeVisible();
+  await expect(level.getByText(/^\d+ min$/).first()).toBeVisible();
+});
