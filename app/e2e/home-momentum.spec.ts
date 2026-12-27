@@ -11,9 +11,9 @@ test('fresh learner gets the Kezdjük start hero', async ({ page }) => {
   await expect(page.getByTestId('continue')).toBeVisible();
 });
 
-test('after an attempt the hero flips to Continue', async ({ page, request }) => {
+test('after an attempt the hero flips to Continue', async ({ page, request, baseURL }) => {
   await request.post('/api/attempts', {
-    headers: { Origin: 'http://localhost:3000' },
+    headers: { Origin: baseURL! },
     data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
   });
   await page.goto('/');
