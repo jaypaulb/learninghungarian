@@ -1,9 +1,11 @@
+import type { SelfGrade } from './scheduler';
+
 /**
  * Made once, when the learner answers. The server stores an event id once per user.
  * `accountId` is the account the answer was given in, if any. The browser may hold another account's
  * session by the time the event is sent; the server then refuses it. Store it with the event.
  */
-export type AnswerEvent = { eventId: string; occurredAt: string; accountId?: string };
+export type AnswerEvent = { eventId: string; occurredAt: string; accountId?: string; selfGraded?: SelfGrade };
 
 export const newAnswerEvent = (accountId?: string): AnswerEvent => ({
   accountId,

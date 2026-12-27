@@ -5,39 +5,40 @@ import {
   lessonProgress,
   exerciseSrsItems,
   lessons,
-  userSrsState
+  srsItems
 } from '$lib/server/db/schema';
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
-import { sm2, qualityFor, nextDue, type SrsState } from '$lib/engine/sm2';
+import { PRACTISES, ratingFor } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
 import { logEvent, type EventOptions, type EventSource } from './attempt-log';
+import { scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 
 /**
  * Record one attempt: aggregate exercise progress (first_result immutable),
- * recompute lesson completion, and advance SM-2 state for linked SRS items.
+ * recompute lesson completion, and review the cards of linked SRS items.
  * Returns false, and changes nothing, if this user's `eventId` is already stored.
  */
 export async function recordAttempt(
   userId: string,
   exerciseId: string,
   result: AnswerClass,
-  { source, ...event }: EventOptions & { source?: EventSource } = {}
+  { source, selfGraded, ...event }: EventOptions & { source?: EventSource } = {}
 ): Promise<boolean> {
   const db = getDb();
   const ex = (await db.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
 
   return db.transaction(async (tx) => {
-    const isNew = await logEvent(tx, userId, {
+    const stored = await logEvent(tx, userId, {
       ...event,
       exerciseId,
       result,
       source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
     });
-    if (!isNew) return false;
+    if (!stored) return false;
     await updateSkills(tx, userId, exerciseId, result);
 
     // -- exercise aggregate --------------------------------------------------
@@ -98,48 +99,20 @@ export async function recordAttempt(
     // -- SRS advance -----------------------------------------------------------
     const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
     const skill = lesson.skillTags[0] ?? 'reading';
-    const modality = 'text';
-    const direction = ex.type === 'card_flip' ? 'recognition' : 'production';
-    const quality = qualityFor(result, ex.type === 'card_flip');
+    const { modality, direction } = PRACTISES[ex.type] ?? { modality: 'text', direction: 'production' };
+    const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
 
     const linked = await tx
-      .select({ srsItemId: exerciseSrsItems.srsItemId })
+      .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
       .from(exerciseSrsItems)
+      .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
       .where(eq(exerciseSrsItems.exerciseId, exerciseId));
 
-    for (const { srsItemId } of linked) {
-      const key = and(
-        eq(userSrsState.userId, userId),
-        eq(userSrsState.srsItemId, srsItemId),
-        eq(userSrsState.skill, skill),
-        eq(userSrsState.modality, modality),
-        eq(userSrsState.direction, direction)
-      );
-      const prevRow = (await tx.select().from(userSrsState).where(key))[0];
-      const prev: SrsState = prevRow
-        ? { ease: prevRow.ease, intervalDays: prevRow.intervalDays, reps: prevRow.reps, lapses: prevRow.lapses }
-        : { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 };
-      const next = sm2(prev, quality);
-      const due = nextDue(new Date(), next.intervalDays);
-      if (prevRow) {
-        await tx
-          .update(userSrsState)
-          .set({ ease: next.ease, intervalDays: next.intervalDays, reps: next.reps, lapses: next.lapses, dueAt: due })
-          .where(key);
-      } else {
-        await tx.insert(userSrsState).values({
-          userId,
-          srsItemId,
-          skill,
-          modality,
-          direction,
-          ease: next.ease,
-          intervalDays: next.intervalDays,
-          reps: next.reps,
-          lapses: next.lapses,
-          dueAt: due
-        });
-      }
+    for (const { srsItemId, payload } of linked) {
+      // Grammar items have nothing to play in review, so they stay text cards.
+      const audible = !!(payload as { audioUrl?: string }).audioUrl;
+      const key = { skill, modality: audible ? modality : 'text', direction };
+      await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
     }
     return true;
   });
