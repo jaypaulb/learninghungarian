@@ -82,3 +82,19 @@ test('anonymous lesson shows the save-progress prompt', async ({ page }) => {
   await page.goto('/learn/a1-alphabet');
   await expect(page.getByText('your answers are not saved')).toBeVisible();
 });
+
+for (const path of ['/signup', '/login', '/forgot']) {
+  test(`${path} keeps an email typed before the scripts load`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((r) => (release = r));
+    await page.route('**/_app/**/*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: 'commit' });
+    await page.getByLabel('Email').fill('early@example.com');
+    release();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByLabel('Email')).toHaveValue('early@example.com');
+  });
+}

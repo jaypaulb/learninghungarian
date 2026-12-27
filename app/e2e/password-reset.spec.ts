@@ -14,7 +14,7 @@ test('forgot password: request, admin sets a new one, user signs in with it', as
   // asks for a reset; answer is the same shape for any address
   await page.goto('/login');
   await page.getByRole('link', { name: 'Forgot your password?' }).click();
-  await page.waitForLoadState('networkidle'); // fill before hydration gets wiped by the controlled value
+  await page.waitForURL('**/forgot'); // the sign-in page has an Email field too
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Ask for a new password' }).click();
   await expect(page.getByTestId('forgot-sent')).toBeVisible();
