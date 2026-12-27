@@ -3,10 +3,15 @@
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
+  import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
   import { MENU, MORE, isCurrent } from '$lib/features';
   onMount(restoreVoice);
   let { children, data } = $props();
+  onMount(() => {
+    startAnalytics();
+    reportSignup(!!data.user);
+  });
 
   const path = $derived($page.url.pathname);
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));

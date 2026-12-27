@@ -1,6 +1,7 @@
 <script lang="ts">
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import { track, EVENTS } from '$lib/analytics';
 
   let { data } = $props();
   let index = $state(0);
@@ -10,6 +11,7 @@
 
   function grade(knewIt: boolean) {
     const item = current!;
+    if (index === 0) track(EVENTS.reviewSession);
     // Not awaited: retries must not hold up the next card.
     sendAnswer('/api/review', {
       srsItemId: item.srsItemId,

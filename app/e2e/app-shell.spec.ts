@@ -25,7 +25,7 @@ async function startApp(features: string, cwd = APP): Promise<{ url: string; app
   });
   const url = `http://localhost:${port}`;
   const env = { ...process.env, NODE_ENV: 'test', HOST: '127.0.0.1', PORT: String(port), ORIGIN: url, PUBLIC_FEATURES: features };
-  for (const name of ['DEV_USER_EMAIL', 'ADMIN_EMAILS', 'SMTP_PASS']) delete (env as NodeJS.ProcessEnv)[name];
+  for (const name of ['DEV_USER_EMAIL', 'ADMIN_EMAILS', 'SMTP_PASS', 'PUBLIC_UMAMI_URL', 'PUBLIC_UMAMI_SITE_ID']) delete (env as NodeJS.ProcessEnv)[name];
   const app = spawn(process.execPath, ['build'], { cwd, env, stdio: ['ignore', 'ignore', 'inherit'] });
   await expect.poll(() => fetch(`${url}/health`).then((r) => r.status, () => 0), { timeout: 20_000 }).toBe(200);
   return { url, app };
