@@ -53,5 +53,9 @@
       voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
     </p>
+    <p>
+      The other sources the course is built on, and their licences, are on the
+      <a href="/credits" class="text-teal-700 underline">credits page</a>.
+    </p>
   </section>
 </main>
