@@ -70,7 +70,7 @@ exercises: [...]         # practice, see below
 | type | payload | use for |
 |---|---|---|
 | `prose` | `{ text }` | explanation paragraphs |
-| `table` | `{ headers: [], rows: [[]] }` | conjugations, vocab lists, endings |
+| `table` | `{ headers: [], rows: [[]], audioColumns?: [0] }` | conjugations, vocab lists, endings. Every cell in an `audioColumns` column (0-based) **gets an audio button**, so those cells must be plain Hungarian |
 | `example` | `{ hungarian, english }` | model sentences — **gets a 🔉 audio button automatically** |
 | `callout` | `{ text }` | the ONE trap/rule the learner must not miss |
 

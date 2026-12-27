@@ -1,6 +1,7 @@
 <script lang="ts">
   import { voice, forVoice } from '$lib/voice';
-  let { src, label = 'Play audio' }: { src: string; label?: string } = $props();
+  // compact: icon only and no preloading, for tables with dozens of buttons
+  let { src, label = 'Play audio', compact = false }: { src: string; label?: string; compact?: boolean } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
   let failed = $state(false);
@@ -19,7 +20,7 @@
 <audio
   bind:this={audio}
   src={forVoice(src, $voice)}
-  preload="metadata"
+  preload={compact ? 'none' : 'metadata'}
   onplay={() => (playing = true)}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}
@@ -38,6 +39,6 @@
     type="button"
   >
     <span>{playing ? '🔊' : '🔉'}</span>
-    <span class="text-xs font-semibold">{playing ? 'playing' : 'play'}</span>
+    {#if !compact}<span class="text-xs font-semibold">{playing ? 'playing' : 'play'}</span>{/if}
   </button>
 {/if}

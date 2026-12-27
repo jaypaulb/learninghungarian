@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { classifySequence, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { classifySequence, scrambledOrder, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
   let { payload, onResult }: { payload: { words: string[]; answer: string; translation?: string }; onResult?: (r: AnswerClass) => void } = $props();
 
@@ -7,7 +7,11 @@
   let placed = $state<number[]>([]);
   let result = $state<AnswerClass | null>(null);
 
-  const available = $derived(payload.words.map((w, i) => ({ w, i })).filter(({ i }) => !placed.includes(i)));
+  const available = $derived(
+    scrambledOrder(payload.words, payload.answer)
+      .filter((i) => !placed.includes(i))
+      .map((i) => ({ w: payload.words[i], i }))
+  );
 
   function place(i: number) {
     placed = [...placed, i];

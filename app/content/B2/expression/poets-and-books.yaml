@@ -1,0 +1,167 @@
+id: b2-poets-and-books
+title: "Poets, writers and talking about books"
+version: 1
+position: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Recognise Petőfi, Ady, József Attila and Móricz and what they are known for"
+  - "Use basic words for literature (versszak, rím, hasonlat, regény)"
+  - "Say what a book or poem is about with szól + -ról/-ről"
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-literature-poetry]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), texts and literature"
+  - "Czigány, Lóránt: The Oxford History of Hungarian Literature (Oxford University Press), Petőfi, Ady, Móricz and József Attila"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Petőfi is one of several poets every Hungarian meets at school. Two more
+        names come up constantly. Ady Endre changed Hungarian poetry at the
+        start of the 20th century with his volume Új versek (New Poems, 1906).
+        József Attila wrote about poverty, love and loneliness between the two
+        world wars; Hungarian Poetry Day (a magyar költészet napja) is on his
+        birthday, 11 April.
+  - type: table
+    payload:
+      headers: ["Writer", "Lived", "Known for"]
+      audioColumns: [0]
+      rows:
+        - ["Petőfi Sándor", "1823–1849", "Nemzeti dal (National Song), a poem of the 1848 revolution; Szabadság, szerelem!"]
+        - ["Ady Endre", "1877–1919", "Új versek (New Poems), modern symbolist poetry"]
+        - ["József Attila", "1905–1937", "Tiszta szívvel (With a Pure Heart); Születésnapomra (For My Birthday)"]
+        - ["Móricz Zsigmond", "1879–1942", "prose: Légy jó mindhalálig (Be Faithful Unto Death), a novel about a schoolboy"]
+  - type: callout
+    payload:
+      text: >-
+        In Hungarian the family name comes first. József Attila's family name is
+        József and Attila is his given name, even though József is also a common
+        given name.
+  - type: prose
+    payload:
+      text: >-
+        To talk about what you read, you need a few nouns and one verb: szól (be
+        about) with -ról/-ről. 'Miről szól?' (What is it about?) 'Egy kisfiúról
+        szól' (It's about a little boy).
+  - type: table
+    payload:
+      headers: ["Word", "English"]
+      audioColumns: [0]
+      rows:
+        - ["versszak", "stanza, verse"]
+        - ["sor", "line"]
+        - ["rím", "rhyme"]
+        - ["hasonlat", "simile (a comparison, often with mint: fehér, mint a hó, white as snow)"]
+        - ["metafora", "metaphor"]
+        - ["regény", "novel"]
+        - ["novella", "short story"]
+        - ["író", "writer"]
+  - type: example
+    payload:
+      hungarian: "Ez a regény egy kisfiúról szól."
+      english: "This novel is about a little boy."
+srsItems:
+  - id: "vocab:versszak"
+    payload: { front: "versszak", back: "stanza, verse" }
+  - id: "vocab:rim"
+    payload: { front: "rím", back: "rhyme" }
+  - id: "vocab:hasonlat"
+    payload: { front: "hasonlat", back: "simile (a comparison, often with mint)" }
+  - id: "vocab:regeny"
+    payload: { front: "regény", back: "novel" }
+  - id: "vocab:novella"
+    payload: { front: "novella", back: "short story" }
+  - id: "vocab:kolto"
+    payload: { front: "költő", back: "poet" }
+  - id: "vocab:vers"
+    payload: { front: "vers", back: "poem" }
+  - id: "grammar:mirol-szol"
+    payload: { front: "What is it about? — It's about a little boy.", back: "Miről szól? — Egy kisfiúról szól. (szól + -ról/-ről)" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: []
+    payload:
+      prompt: "Hungarian Poetry Day is on whose birthday?"
+      options: ["Ady Endre", "József Attila", "Petőfi Sándor"]
+      correctIndex: 1
+  - id: ex2
+    type: mcq
+    srs: []
+    payload:
+      prompt: "Who published Új versek (New Poems) in 1906?"
+      options: ["Ady Endre", "Móricz Zsigmond", "Petőfi Sándor"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:hasonlat"]
+    payload:
+      prompt: "'Fehér, mint a hó.' Ez egy ___. ('White as snow.' This is a simile.)"
+      options: ["metafora", "hasonlat"]
+      correct: "hasonlat"
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:novella"]
+    payload:
+      front: "novella"
+      back: "short story (a false friend: a novel is regény)"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:regeny"]
+    payload:
+      prompt: "Móricz Zsigmond egyik ismert ___ a Légy jó mindhalálig. (One of Zsigmond Móricz's well-known novels is Be Faithful Unto Death. — regény + 'his')"
+      answer: "regénye"
+      translation: "One of Zsigmond Móricz's well-known novels is Be Faithful Unto Death."
+  - id: ex6
+    type: fill_blank
+    srs: ["vocab:versszak"]
+    payload:
+      prompt: "Ez a vers három ___ áll. (This poem consists of three stanzas. — versszak + 'out of')"
+      answer: "versszakból"
+      translation: "This poem consists of three stanzas."
+  - id: ex7
+    type: sentence_build
+    srs: ["grammar:mirol-szol", "vocab:regeny"]
+    payload:
+      words: ["Ez", "a", "regény", "egy", "kisfiúról", "szól."]
+      answer: "Ez a regény egy kisfiúról szól."
+      translation: "This novel is about a little boy."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:regeny", "grammar:mirol-szol", "vocab:kolto"]
+    payload:
+      intro: "Anna sees Paul with a book (informal). One word per gap: 1. regény + the object ending -t, 2. the verb 'be about', he/she/it form, 3. költő + 'my'."
+      gaps:
+        - before: "Anna: Mit olvasol? Paul: Egy"
+          answer: "regényt"
+          after: ", Móricz Zsigmondtól."
+          translation: "What are you reading? — A novel, by Zsigmond Móricz."
+        - before: "Anna: És miről"
+          answer: "szól"
+          after: "? Paul: Egy kisfiúról, aki Debrecenben tanul."
+          translation: "And what is it about? — A little boy who studies in Debrecen."
+        - before: "Anna: Verseket is olvasol? Paul: Igen, József Attila a kedvenc"
+          answer: "költőm"
+          after: "."
+          translation: "Do you read poems too? — Yes, Attila József is my favourite poet. (költő + my)"
+  - id: ex9
+    type: listening
+    srs: ["vocab:rim", "vocab:vers"]
+    payload:
+      audioText: "Ebben a versben nagyon szépek a rímek."
+      mode: "meaning"
+      options: ["The stanzas in this poem are very long.", "The similes in this novel are very beautiful.", "The rhymes in this poem are very beautiful."]
+      correctIndex: 2
+  - id: ex10
+    type: speaking
+    srs: ["grammar:mirol-szol"]
+    payload:
+      promptText: "Ez a regény egy kisfiúról szól."
+      expected: "Ez a regény egy kisfiúról szól."
+      translation: "This novel is about a little boy."

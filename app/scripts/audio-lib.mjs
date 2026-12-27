@@ -31,6 +31,7 @@ export function collectAudioStrings(contentDir) {
   const addFromLesson = (doc) => {
     for (const b of doc.blocks ?? []) {
       if (b.type === 'example' && b.payload?.hungarian) texts.add(b.payload.hungarian.trim());
+      if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.add(row[c].trim());
     }
     for (const s of doc.srsItems ?? []) {
       // Only vocab fronts are Hungarian; grammar fronts are English prompts.

@@ -1,18 +1,17 @@
 id: b1-dative
 title: "To and for someone: the dative -nak/-nek"
-version: 2
+version: 3
 position: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-27"
+  validatedOn: "2026-12-15"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Form the dative with -nak/-nek by vowel harmony, lengthening a final -a/-e (Annának)
   - Use the pronoun forms nekem, neked, neki, nekünk, nektek, nekik
   - Say who you give, tell, show or buy something to or for (ad, mond, megmutat, vesz)
-  - Say who has something (Annának van egy kutyája)
   - Keep the -t on the thing and -nak/-nek on the person in the same sentence
 skills: [reading, writing, listening, speaking]
 minutes: 25
@@ -62,20 +61,6 @@ blocks:
     payload:
       hungarian: "Mondd meg Péternek, hogy később jövök."
       english: "Tell Péter I'm coming later."
-  - type: prose
-    payload:
-      text: >-
-        The dative has a second job: it names the owner. You know 'Van egy
-        kutyám' (I have a dog). To say WHO has something, or to stress it, put
-        the owner in the dative; the thing owned keeps its possessive ending.
-  - type: table
-    payload:
-      headers: ["Hungarian", "English"]
-      rows:
-        - ["Nekem van egy kutyám.", "I have a dog. (stress on I)"]
-        - ["Annának van egy kutyája.", "Anna has a dog."]
-        - ["Péternek nincs autója.", "Péter hasn't got a car."]
-        - ["Kinek van tolla?", "Who has a pen?"]
 srsItems:
   - id: "grammar:dative-nak-nek"
     payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — usually -nak after back vowels, -nek after front vowels; a final -a/-e lengthens" }

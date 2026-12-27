@@ -1,0 +1,166 @@
+id: b2-sayings
+title: "Sayings to fit into your own sentences"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Understand fifteen common sayings, word for word and in real use"
+  - "Change the verb and the possessive ending of a saying to match the person (töröm a fejem)"
+  - "Use a saying in an informal conversation about work"
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b2-proverbs]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
+  - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Unlike a proverb, a saying is a piece you fit into your own sentence. In
+        the table, valaki (someone) and valami (something) mark the place where
+        you put the person or thing: 'lovat ad valaki alá' becomes 'lovat ad
+        Péter alá'. One saying has a story in it: the szűr was a long felt coat
+        worn by herdsmen, and by tradition an unwelcome suitor found his coat
+        put outside the door. Hence 'kitették a szűrét' (they sent him packing).
+  - type: table
+    payload:
+      headers: ["Saying", "Word for word", "What it means"]
+      audioColumns: [0]
+      rows:
+        - ["Itt van a kutya elásva.", "This is where the dog is buried.", "This is the heart of the matter."]
+        - ["töri a fejét valamin", "breaks his/her head (over something)", "to rack your brains"]
+        - ["kiteszi valakinek a szűrét", "puts out (someone's) felt coat", "to send someone packing"]
+        - ["kihúzza a gyufát valakinél", "pulls out the match (with someone)", "to push your luck and make someone angry"]
+        - ["fűbe harap", "bites into the grass", "to die, to bite the dust (slangy, not for condolences)"]
+        - ["lógatja az orrát", "hangs his/her nose", "to be down in the dumps"]
+        - ["falra hányt borsó", "peas thrown at a wall", "words that have no effect on the listener"]
+        - ["kakukktojás", "a cuckoo's egg", "the odd one out"]
+        - ["eső után köpönyeg", "a cloak after the rain", "a remedy or precaution that comes too late"]
+        - ["egy füst alatt", "under one smoke", "in one go, while you're at it"]
+        - ["lovat ad valaki alá", "gives a horse under (someone)", "to egg someone on"]
+        - ["nagy fába vágja a fejszéjét", "drives his/her axe into a big tree", "to take on something very difficult or ambitious"]
+        - ["se füle, se farka", "it has neither ear nor tail", "it makes no sense"]
+        - ["szemet huny valami fölött", "closes an eye (over something)", "to turn a blind eye"]
+        - ["a fellegekben jár", "walks in the clouds", "to have your head in the clouds"]
+  - type: callout
+    payload:
+      text: >-
+        When a saying has a noun with a his/her ending that points back to the
+        subject, two things change with the person: the verb AND that ending.
+        Töröm a fejem (I'm racking my brains), töröd a fejed (you are), töri a
+        fejét (he/she is).
+  - type: example
+    payload:
+      hungarian: "Egész nap ezen töröm a fejem."
+      english: "I've been racking my brains over this all day."
+srsItems:
+  - id: "vocab:itt-van-a-kutya-elasva"
+    payload: { front: "Itt van a kutya elásva.", back: "This is the heart of the matter. (This is where the dog is buried.)" }
+  - id: "grammar:tori-a-fejet"
+    payload: { front: "I'm / you're / he's racking my / your / his brains", back: "töröm a fejem / töröd a fejed / töri a fejét" }
+  - id: "vocab:kihuzza-a-gyufat"
+    payload: { front: "kihúzza a gyufát", back: "to push your luck and make someone angry" }
+  - id: "vocab:logatja-az-orrat"
+    payload: { front: "lógatja az orrát", back: "to be down in the dumps" }
+  - id: "vocab:falra-hanyt-borso"
+    payload: { front: "falra hányt borsó", back: "words that have no effect on the listener" }
+  - id: "vocab:kakukktojas"
+    payload: { front: "kakukktojás", back: "the odd one out" }
+  - id: "vocab:egy-fust-alatt"
+    payload: { front: "egy füst alatt", back: "in one go, while you're at it" }
+  - id: "vocab:nagy-faba-vagja-a-fejszejet"
+    payload: { front: "nagy fába vágja a fejszéjét", back: "to take on something very difficult or ambitious" }
+  - id: "vocab:se-fule-se-farka"
+    payload: { front: "se füle, se farka", back: "it makes no sense" }
+  - id: "vocab:szemet-huny"
+    payload: { front: "szemet huny valami fölött", back: "to turn a blind eye to something" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:itt-van-a-kutya-elasva"]
+    payload:
+      prompt: "'Itt van a kutya elásva' means:"
+      options: ["I'm sad about my dog.", "It's too late now.", "This is the heart of the matter."]
+      correctIndex: 2
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:tori-a-fejet"]
+    payload:
+      prompt: "Napok óta töröm a ___. (I've been racking my brains for days.)"
+      options: ["fejem", "fejed"]
+      correct: "fejem"
+  - id: ex3
+    type: mcq
+    srs: ["vocab:kakukktojas"]
+    payload:
+      prompt: "Alma, körte, répa, szilva: három gyümölcs, egy zöldség. Melyik a kakukktojás? (Three fruits, one vegetable. Which is the odd one out?)"
+      options: ["az alma", "a répa", "a szilva"]
+      correctIndex: 1
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:kihuzza-a-gyufat"]
+    payload:
+      front: "kihúzza a gyufát"
+      back: "to push your luck and make someone angry (pulls out the match)"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:logatja-az-orrat"]
+    payload:
+      prompt: "Miért lógatod az ___? (Why are you down in the dumps? — orr + 'your', the short form without -at)"
+      answer: "orrod"
+      translation: "Why are you down in the dumps?"
+  - id: ex6
+    type: dropdown
+    srs: ["vocab:egy-fust-alatt"]
+    payload:
+      prompt: "Ha bemegyek a városba, egy ___ alatt elmegyek a postára is. (If I go into town, I'll go to the post office too while I'm at it.)"
+      options: ["tűz", "füst"]
+      correct: "füst"
+  - id: ex7
+    type: transform
+    srs: ["vocab:nagy-faba-vagja-a-fejszejet"]
+    payload:
+      instruction: "Change 'I' to 'we'. Keep the word order, the past tense and the final -et, and don't add a pronoun."
+      prompt: "Nagy fába vágtam a fejszémet."
+      answer: "Nagy fába vágtuk a fejszénket."
+      translation: "I've taken on something very difficult. → We've taken on something very difficult."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:falra-hanyt-borso", "vocab:kihuzza-a-gyufat", "vocab:se-fule-se-farka"]
+    payload:
+      intro: "Anna and Paul talk about a colleague (informal). Complete each saying with exactly one word, as in the table."
+      gaps:
+        - before: "Anna: Háromszor szóltam neki, de nem figyel. Paul: Az csak falra hányt"
+          answer: "borsó"
+          after: "."
+          translation: "I've told him three times, but he doesn't listen. — It's like talking to a wall."
+        - before: "Anna: Ma megint elkésett, és a főnök nagyon mérges. Paul: Most aztán kihúzta a"
+          answer: "gyufát"
+          after: "!"
+          translation: "He was late again today, and the boss is very angry. — Now he's really done it!"
+        - before: "Anna: És te érted a jelentését? Paul: Nem, se füle, se"
+          answer: "farka"
+          after: "."
+          translation: "And do you understand his report? — No, it makes no sense at all."
+  - id: ex9
+    type: listening
+    srs: ["vocab:szemet-huny"]
+    payload:
+      audioText: "A főnök szemet hunyt a hiba fölött."
+      mode: "meaning"
+      options: ["The boss turned a blind eye to the mistake.", "The boss was angry about the mistake.", "The boss made a mistake."]
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["grammar:tori-a-fejet"]
+    payload:
+      promptText: "Egész nap ezen töröm a fejem."
+      expected: "Egész nap ezen töröm a fejem."
+      translation: "I've been racking my brains over this all day."

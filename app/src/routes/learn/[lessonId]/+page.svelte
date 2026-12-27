@@ -71,12 +71,12 @@
           {(block.payload as { text: string }).text}
         </div>
       {:else if block.type === 'table'}
-        {@const t = block.payload as { headers: string[]; rows: string[][] }}
+        {@const t = block.payload as { headers: string[]; rows: string[][]; audio?: (string | null)[][] }}
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead><tr>{#each t.headers as h}<th class="border-b border-slate-200 p-2 text-left font-semibold text-slate-600">{h}</th>{/each}</tr></thead>
             <tbody>
-              {#each t.rows as row}<tr>{#each row as cell}<td class="border-b border-slate-100 p-2 text-slate-700">{cell}</td>{/each}</tr>{/each}
+              {#each t.rows as row, r}<tr>{#each row as cell, c}{@const src = t.audio?.[r][c]}<td class="border-b border-slate-100 p-2 text-slate-700">{#if src}<span class="flex items-center gap-2"><AudioButton {src} label="Hear {cell}" compact /><span lang="hu">{cell}</span></span>{:else}{cell}{/if}</td>{/each}</tr>{/each}
             </tbody>
           </table>
         </div>

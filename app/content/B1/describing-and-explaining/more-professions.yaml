@@ -1,0 +1,220 @@
+id: b1-more-professions
+title: "More professions: who does what?"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Recognise about fifty more job names and say the ones that matter to you"
+  - "See how job names are built (fordít → fordító, zene → zenész)"
+  - "Say what you and your family do, with -ként where it fits"
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-work-professions]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), work and the workplace"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), word formation and the case -ként"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        People will answer 'Mivel foglalkozol?' (What do you do?) with many
+        different jobs. Many names can be worked out. Some are built from a verb
+        with -ó/-ő: fordít (translate) → fordító (translator), takarít (clean) →
+        takarító (cleaner). Others are built from a noun with -s, -ász or -ész:
+        posta → postás, kert (garden) → kertész, zene (music) → zenész. Don't
+        learn all three tables at once: pick the jobs you, your family and your
+        friends do. First, health, teaching and the office:
+  - type: table
+    payload:
+      headers: ["Job", "English"]
+      audioColumns: [0]
+      rows:
+        - ["fogorvos", "dentist"]
+        - ["állatorvos", "vet"]
+        - ["gyógyszerész", "pharmacist"]
+        - ["mentőtiszt", "paramedic"]
+        - ["pszichológus", "psychologist"]
+        - ["gyógytornász", "physiotherapist"]
+        - ["óvónő", "nursery teacher, woman"]
+        - ["tolmács", "interpreter"]
+        - ["fordító", "translator"]
+        - ["kutató", "researcher"]
+        - ["könyvtáros", "librarian"]
+        - ["titkár", "secretary"]
+        - ["ügyvéd", "lawyer"]
+        - ["közgazdász", "economist"]
+        - ["igazgató", "director"]
+        - ["vállalkozó", "entrepreneur"]
+        - ["ügyintéző", "administrator, clerk"]
+        - ["értékesítő", "sales representative"]
+  - type: prose
+    payload:
+      text: >-
+        Trades, food and everyday services:
+  - type: table
+    payload:
+      headers: ["Job", "English"]
+      audioColumns: [0]
+      rows:
+        - ["villanyszerelő", "electrician"]
+        - ["vízvezeték-szerelő", "plumber"]
+        - ["asztalos", "carpenter, joiner"]
+        - ["kőműves", "bricklayer"]
+        - ["festő", "painter"]
+        - ["autószerelő", "car mechanic"]
+        - ["szabó", "tailor"]
+        - ["pincér", "waiter"]
+        - ["pék", "baker"]
+        - ["cukrász", "confectioner"]
+        - ["hentes", "butcher"]
+        - ["recepciós", "receptionist"]
+        - ["fodrász", "hairdresser"]
+        - ["kozmetikus", "beautician"]
+        - ["takarító", "cleaner"]
+        - ["postás", "postal worker"]
+        - ["pénztáros", "cashier"]
+        - ["idegenvezető", "tour guide"]
+  - type: prose
+    payload:
+      text: >-
+        Transport, safety, the arts, technology and the land:
+  - type: table
+    payload:
+      headers: ["Job", "English"]
+      audioColumns: [0]
+      rows:
+        - ["sofőr", "driver"]
+        - ["pilóta", "pilot"]
+        - ["rendőr", "police officer"]
+        - ["tűzoltó", "firefighter"]
+        - ["katona", "soldier"]
+        - ["újságíró", "journalist"]
+        - ["színész", "actor"]
+        - ["zenész", "musician"]
+        - ["fényképész", "photographer"]
+        - ["író", "writer"]
+        - ["építész", "architect"]
+        - ["grafikus", "graphic designer"]
+        - ["rendszergazda", "system administrator"]
+        - ["gazda", "farmer"]
+        - ["kertész", "gardener"]
+  - type: callout
+    payload:
+      text: >-
+        Most Hungarian job names are gender-neutral. Some also have a form for a
+        woman ending in -nő (nő = woman): tanár → tanárnő. Do not add it to
+        every job; learn the forms you hear.
+  - type: example
+    payload:
+      hungarian: "A nővérem fodrászként dolgozik."
+      english: "My older sister works as a hairdresser."
+srsItems:
+  - id: "vocab:fogorvos"
+    payload: { front: "fogorvos", back: "dentist" }
+  - id: "vocab:ugyved"
+    payload: { front: "ügyvéd", back: "lawyer" }
+  - id: "vocab:villanyszerelo"
+    payload: { front: "villanyszerelő", back: "electrician" }
+  - id: "vocab:vizvezetek-szerelo"
+    payload: { front: "vízvezeték-szerelő", back: "plumber" }
+  - id: "vocab:pek"
+    payload: { front: "pék", back: "baker" }
+  - id: "vocab:fodrasz"
+    payload: { front: "fodrász", back: "hairdresser" }
+  - id: "vocab:tuzolto"
+    payload: { front: "tűzoltó", back: "firefighter" }
+  - id: "vocab:ujsagiro"
+    payload: { front: "újságíró", back: "journalist" }
+  - id: "vocab:fordito"
+    payload: { front: "fordító", back: "translator" }
+  - id: "vocab:kertesz"
+    payload: { front: "kertész", back: "gardener" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:vizvezetek-szerelo", "vocab:villanyszerelo"]
+    payload:
+      prompt: "Water is dripping from the kitchen tap. Who do you call?"
+      options: ["villanyszerelő", "vízvezeték-szerelő", "autószerelő"]
+      correctIndex: 1
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:pek"]
+    payload:
+      prompt: "A ___ kenyeret süt. (The baker bakes bread.)"
+      options: ["hentes", "pék"]
+      correct: "pék"
+  - id: ex3
+    type: mcq
+    srs: ["vocab:fordito"]
+    payload:
+      prompt: "'Fordít' means 'to translate'. What is a translator?"
+      options: ["fordító", "fordítás", "fordítani"]
+      correctIndex: 0
+  - id: ex4
+    type: card_flip
+    srs: ["vocab:tuzolto"]
+    payload:
+      front: "tűzoltó"
+      back: "firefighter (tűz = fire, olt = put out)"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:kertesz"]
+    payload:
+      prompt: "zene → zenész, kert → ___ (gardener)"
+      answer: "kertész"
+      translation: "music → musician, garden → gardener"
+  - id: ex6
+    type: fill_blank
+    srs: ["vocab:fodrasz"]
+    payload:
+      prompt: "A nővérem ___ dolgozik. (My older sister works as a hairdresser. — fodrász + 'as')"
+      answer: "fodrászként"
+      translation: "My older sister works as a hairdresser."
+  - id: ex7
+    type: transform
+    srs: ["vocab:ujsagiro"]
+    payload:
+      instruction: "Say the same thing with -ként, in two words. Start with the job and end with dolgozom."
+      prompt: "Újságíró vagyok."
+      answer: "Újságíróként dolgozom."
+      translation: "I'm a journalist. → I work as a journalist."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:ugyved"]
+    payload:
+      intro: "Paul asks Anna about her family (informal). Fill each gap with one job from the tables."
+      gaps:
+        - before: "Paul: Mivel foglalkozik az édesapád? Anna: Autókat javít, ő"
+          answer: "autószerelő"
+          after: "."
+          translation: "What does your father do? — He repairs cars, he's a car mechanic."
+        - before: "Paul: És az édesanyád? Anna: Egy nagy könyvtárban dolgozik, ő"
+          answer: "könyvtáros"
+          after: "."
+          translation: "And your mother? — She works in a big library, she's a librarian."
+        - before: "Paul: És a bátyád? Anna: Jogot tanult, most"
+          answer: "ügyvéd"
+          after: "egy budapesti irodában."
+          translation: "And your older brother? — He studied law, now he's a lawyer at an office in Budapest."
+  - id: ex9
+    type: listening
+    srs: ["vocab:fogorvos"]
+    payload:
+      audioText: "A fogorvosom holnap nem dolgozik."
+      mode: "meaning"
+      options: ["My dentist isn't working tomorrow.", "My lawyer isn't working tomorrow.", "My dentist didn't work yesterday."]
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:fordito"]
+    payload:
+      promptText: "Fordítóként dolgozom egy budapesti cégnél."
+      expected: "Fordítóként dolgozom egy budapesti cégnél."
+      translation: "I work as a translator at a company in Budapest."

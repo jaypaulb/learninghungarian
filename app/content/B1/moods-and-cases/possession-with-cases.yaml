@@ -1,0 +1,157 @@
+id: b1-possession-with-cases
+title: "In my bag, at my friend's: possession plus cases"
+version: 1
+position: 6
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Put a place ending after a possessive ending (a táskámban, a barátomnál)"
+  - "Lengthen the final vowel of the his/her form before an ending (lakása → lakásában)"
+  - "Say who has something with the dative (Annának van egy kutyája)"
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b1-other-cases]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings with case endings, and the dative possessor"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), possession and the case system"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about what people have"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        You can already say 'my flat' (a lakásom) and 'in the flat' (a
+        lakásban). To say 'in my flat', stack the two endings. The order is
+        fixed: noun + owner + place. So lakás (flat) → lakásom (my flat) →
+        lakásomban (in my flat).
+  - type: table
+    payload:
+      headers: ["English", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
+      audioColumns: [1, 2, 3]
+      rows:
+        - ["in / into / out of my flat", "a lakásomban", "a lakásomba", "a lakásomból"]
+        - ["in / into / out of your flat (te)", "a lakásodban", "a lakásodba", "a lakásodból"]
+        - ["in / into / out of his / her flat", "a lakásában", "a lakásába", "a lakásából"]
+        - ["at / to / from my friend's", "a barátomnál", "a barátomhoz", "a barátomtól"]
+  - type: callout
+    payload:
+      text: >-
+        A final -a or -e of the his/her form lengthens before the place ending,
+        just as it does in ordinary nouns: lakása (his/her flat) → lakásában (in
+        his/her flat), kertje (his/her garden) → kertjében (in his/her garden).
+  - type: prose
+    payload:
+      text: >-
+        The dative has a second job: it names the owner. You know 'Van egy
+        kutyám' (I have a dog). To say WHO has something, or to stress it, put
+        the owner in the dative. The thing owned keeps its possessive ending.
+  - type: table
+    payload:
+      headers: ["Hungarian", "English"]
+      audioColumns: [0]
+      rows:
+        - ["Nekem van egy kutyám.", "I have a dog. (stress on I)"]
+        - ["Annának van egy kutyája.", "Anna has a dog."]
+        - ["Péternek nincs autója.", "Péter hasn't got a car."]
+        - ["Kinek van tolla?", "Who has a pen?"]
+srsItems:
+  - id: "grammar:in-my-bag"
+    payload: { front: "in my bag / in your bag (te)", back: "a táskámban / a táskádban (noun + owner + place)" }
+  - id: "grammar:in-his-her-flat"
+    payload: { front: "in his / her flat", back: "a lakásában (lakása → lakásá- before the ending)" }
+  - id: "grammar:at-my-friends"
+    payload: { front: "at / to / from my friend's", back: "a barátomnál / a barátomhoz / a barátomtól" }
+  - id: "grammar:anna-has-a-dog"
+    payload: { front: "Anna has a dog.", back: "Annának van egy kutyája. (owner in the dative)" }
+  - id: "vocab:taska"
+    payload: { front: "táska", back: "bag" }
+  - id: "vocab:barat"
+    payload: { front: "barát", back: "friend" }
+  - id: "vocab:kulcs"
+    payload: { front: "kulcs", back: "key" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["grammar:in-my-bag"]
+    payload:
+      prompt: "'a lakásomban' means:"
+      options: ["in the flat", "in my flat", "into my flat"]
+      correctIndex: 1
+  - id: ex2
+    type: dropdown
+    srs: ["grammar:in-my-bag", "vocab:kulcs", "vocab:taska"]
+    payload:
+      prompt: "A kulcs a ___ van. (The key is in my bag.)"
+      options: ["táskámba", "táskámban"]
+      correct: "táskámban"
+  - id: ex3
+    type: dropdown
+    srs: ["grammar:anna-has-a-dog"]
+    payload:
+      prompt: "___ van egy kutyája. (Anna has a dog.)"
+      options: ["Anna", "Annának"]
+      correct: "Annának"
+  - id: ex4
+    type: card_flip
+    srs: ["grammar:at-my-friends", "vocab:barat"]
+    payload:
+      front: "a barátomnál"
+      back: "at my friend's"
+  - id: ex5
+    type: fill_blank
+    srs: ["grammar:at-my-friends", "vocab:barat"]
+    payload:
+      prompt: "Este elmegyek a ___. (In the evening I'm going to my friend's. — barátom + the 'to a person' ending)"
+      answer: "barátomhoz"
+      translation: "In the evening I'm going to my friend's."
+  - id: ex6
+    type: fill_blank
+    srs: ["grammar:in-his-her-flat"]
+    payload:
+      prompt: "Szombaton buli volt Paul ___. (There was a party in Paul's flat on Saturday. — lakása + 'in')"
+      answer: "lakásában"
+      translation: "There was a party in Paul's flat on Saturday."
+  - id: ex7
+    type: transform
+    srs: ["grammar:anna-has-a-dog"]
+    payload:
+      instruction: "Say that Péter has it, not Anna. Change only the name."
+      prompt: "Annának van egy autója."
+      answer: "Péternek van egy autója."
+      translation: "Anna has a car. → Péter has a car."
+  - id: ex8
+    type: dialogue
+    srs: ["grammar:in-my-bag", "grammar:anna-has-a-dog", "vocab:kulcs"]
+    payload:
+      intro: "Paul can't find his key (informal). One word per gap: 1. in your bag (táska), 2. in your flat (lakás), 3. Péter as the owner."
+      gaps:
+        - before: "Paul: Anna, nem találom a kulcsomat! Anna: Nézd meg a"
+          answer: "táskádban"
+          after: "!"
+          translation: "Anna, I can't find my key! — Look in your bag! (táska + your + in)"
+        - before: "Paul: Ott nincs. Talán a te"
+          answer: "lakásodban"
+          after: "hagytam tegnap."
+          translation: "It isn't there. Maybe I left it in your flat yesterday. (lakás + your + in)"
+        - before: "Anna: Nem baj,"
+          answer: "Péternek"
+          after: "is van kulcsa a lakásodhoz."
+          translation: "Never mind, Péter has a key to your flat too. (Péter + dative)"
+  - id: ex9
+    type: listening
+    srs: ["grammar:at-my-friends", "vocab:barat"]
+    payload:
+      audioText: "A barátomtól jövök."
+      mode: "meaning"
+      options: ["I'm going to my friend's.", "I'm at my friend's.", "I'm coming from my friend's."]
+      correctIndex: 2
+  - id: ex10
+    type: speaking
+    srs: ["grammar:in-my-bag", "vocab:taska"]
+    payload:
+      promptText: "A kulcs a táskámban van."
+      expected: "A kulcs a táskámban van."
+      translation: "The key is in my bag."
