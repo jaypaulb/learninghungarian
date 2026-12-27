@@ -140,8 +140,10 @@ Only packages labelled `schema` do this, and they are merged one at a time.
 A table that stores anything about a user:
 
 - has a `user_id` column with `onDelete: 'cascade'`;
-- is registered in `app/src/lib/server/db/user-data.ts`, either exported or excluded with a reason (package G06 creates that file);
+- is registered in `app/src/lib/server/db/user-data.ts`, as exported (with its columns), excluded with a reason, or kept with a reason. `user-data.integration.test.ts` fails if a table is missing or its delete rule does not match. A column you add to an exported table is only exported once you list it there;
 - is described in the privacy section of the About page.
+
+A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { AnswerClass } from '$lib/engine/validate';
+  import { newAnswerEvent, type AnswerEvent } from './send-answer';
   import FillBlank from './components/FillBlank.svelte';
   import Mcq from './components/Mcq.svelte';
   import Dropdown from './components/Dropdown.svelte';
@@ -10,7 +11,7 @@
   import Listening from './components/Listening.svelte';
   import Speaking from './components/Speaking.svelte';
 
-  let { exercise, onResult }: { exercise: { id: string; type: string; payload: unknown }; onResult?: (exerciseId: string, r: AnswerClass) => void } = $props();
+  let { exercise, onResult }: { exercise: { id: string; type: string; payload: unknown }; onResult?: (exerciseId: string, r: AnswerClass, event: AnswerEvent) => void } = $props();
 
   const components: Record<string, unknown> = {
     fill_blank: FillBlank,
@@ -23,13 +24,14 @@
     listening: Listening
   };
   // Speaking is special-cased: it posts to /api/speech itself, so it needs
-  // the exercise id, and its attempt recording happens server-side.
+  // the exercise id. It reports the event it sent there, so the same answer
+  // arriving again at /api/attempts is not counted twice.
 
   // $derived: must track the prop, not capture its initial value —
   // positional reuse across navigations otherwise pairs an old component
   // type with a new payload.
   const Component = $derived(components[exercise.type] as typeof FillBlank | undefined);
-  const report = (r: AnswerClass) => onResult?.(exercise.id, r);
+  const report = (r: AnswerClass, event = newAnswerEvent()) => onResult?.(exercise.id, r, event);
 </script>
 
 <div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
