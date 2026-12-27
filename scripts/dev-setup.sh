@@ -30,8 +30,8 @@ need() { # need <command> <install command>
 need git        "sudo apt-get install -y git"
 need gh         "sudo apt-get install -y gh"
 need docker     "sudo apt-get install -y docker.io && sudo usermod -aG docker \$USER   (then sign in again)"
-need node       "nvm install 22"
-need npm        "nvm install 22"
+need node       "nvm install 24"
+need npm        "nvm install 24"
 need python3    "sudo apt-get install -y python3"
 need ffmpeg     "sudo apt-get install -y ffmpeg"
 need shellcheck "sudo apt-get install -y shellcheck"
@@ -45,9 +45,8 @@ If sudo answers \"no new privileges\", put this in front of the command instead 
 fi
 
 case "$(node -p 'process.versions.node.split(".")[0]')" in
-  22) ;;
-  24) echo "WARNING  Node 24 works, but the project still targets Node 22. npm will print an EBADENGINE warning." ;;
-  *) die "Node $(node -v) is not supported. Install Node 22: nvm install 22 && nvm use 22" ;;
+  24) ;;
+  *) die "Node $(node -v) is not supported. Install Node 24: nvm install 24 && nvm use 24" ;;
 esac
 gh auth token >/dev/null 2>&1 || die "gh is not signed in. Run: gh auth login"
 docker info >/dev/null 2>&1 || die "Docker is not running, or you may not use it. Run: docker info

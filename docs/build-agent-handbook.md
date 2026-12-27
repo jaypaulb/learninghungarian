@@ -14,7 +14,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 
 | Need | Tool | Install |
 |---|---|---|
-| App | Node 22 and npm (Node 24 works, with a warning) | `nvm install 22` |
+| App | Node 24 and npm | `nvm install 24` |
 | Database | Docker, for one Postgres 16 container that all worktrees share | `sudo apt-get install -y docker.io`. `dev-setup.sh` creates the container. |
 | App dependencies | npm packages | `dev-setup.sh` runs `npm ci` |
 | Database tests | `DATABASE_URL`, migrations, content with drafts | `dev-setup.sh` does all three |
