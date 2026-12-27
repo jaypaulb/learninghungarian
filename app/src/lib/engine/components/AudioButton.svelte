@@ -1,7 +1,7 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
-  // compact: icon only and no preloading, for tables with dozens of buttons
+  // compact: icon only, for tables with dozens of buttons
   let { src, label = 'Play audio', compact = false }: { src: string; label?: string; compact?: boolean } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
@@ -23,7 +23,7 @@
 <audio
   bind:this={audio}
   src={withBase(forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
-  preload={compact ? 'none' : 'metadata'}
+  preload="none"
   onplay={() => (playing = true)}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}

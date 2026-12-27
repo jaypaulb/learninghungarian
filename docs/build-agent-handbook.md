@@ -281,7 +281,31 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
 
 ## Public pages
 
-*Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.
+A public page is one a visitor can open without signing in and that search engines should find. Do all four.
+
+1. **Sitemap.** Add one file, `app/src/lib/server/seo/sources/<name>.ts`. `/sitemap.xml` finds it by itself:
+
+   ```ts
+   import { registerSitemapSource } from '../sitemap';
+
+   registerSitemapSource('stories', async () => (await publishedStories()).map((s) => ({ path: `/read/${s.id}` })));
+   ```
+
+   `lastmod` (`2026-12-31`) is optional. List published things only. Addresses of an area that is switched off are left out for you.
+
+2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
+
+   ```svelte
+   <Meta title="{data.story.title} · Magyarul" description={data.story.summary} path="/read/{data.story.id}" />
+   ```
+
+   Also takes `image` (default `/og-default.png`), `jsonLd` (structured data, without `@context`) and `noindex`. A private or placeholder page uses `Meta` with `noindex`.
+
+3. **Budget.** In the page's browser test, as a visitor: `await page.goto(path); await expectWithinBudget(page);` (`./helpers/perf`). Under 200 kB of compressed JavaScript and fewer than 25 requests. If it fails, make the page lighter; never raise the budget. Load nothing before it is needed (audio is `preload="none"`).
+
+4. **Accessibility.** An `expectNoA11yViolations` test tagged `@a11y` (see "Adding a test").
+
+`scripts/lighthouse.sh <path>` prints Lighthouse's four scores from the running test stack. Release packages use it.
 
 ## The pull request
 

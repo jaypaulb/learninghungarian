@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { form } = $props();
 </script>
 
-<svelte:head><title>Sign in · Magyarul</title></svelte:head>
+<Meta title="Sign in · Magyarul" description="Sign in to Magyarul to keep your Hungarian lesson progress and review words." path="/login" />
 
 <main class="mx-auto max-w-sm px-4 py-12 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Sign in</h1>

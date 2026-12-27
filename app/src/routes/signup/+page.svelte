@@ -1,9 +1,10 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { noteSignup } from '$lib/analytics';
   let { form } = $props();
 </script>
 
-<svelte:head><title>Create an account · Magyarul</title></svelte:head>
+<Meta title="Create an account · Magyarul" description="Create a free Magyarul account to save your Hungarian lesson progress and review words." path="/signup" />
 
 <main class="mx-auto max-w-sm px-4 py-12 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Create an account</h1>
