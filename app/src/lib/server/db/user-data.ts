@@ -8,6 +8,7 @@ import {
   feedback,
   lessonProgress,
   passwordResets,
+  reviewLog,
   sessions,
   userSettings,
   userSrsState,
@@ -68,7 +69,23 @@ export const USER_DATA: UserDataEntry[] = [
     'intervalDays',
     'dueAt',
     'reps',
-    'lapses'
+    'lapses',
+    'stability',
+    'difficulty',
+    'fsrsState',
+    'lastReviewAt',
+    'scheduler'
+  ]),
+  exported('reviewLog', reviewLog, [
+    'srsItemId',
+    'skill',
+    'modality',
+    'direction',
+    'rating',
+    'eventId',
+    'reviewedAt',
+    'elapsedDays',
+    'scheduledDays'
   ]),
   exported('feedback', feedback, [
     'id',

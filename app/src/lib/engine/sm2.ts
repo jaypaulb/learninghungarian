@@ -1,4 +1,5 @@
 /**
+ * No longer used by the app: scheduler.ts replaced it. Delete it once no row has scheduler `sm2`.
  * SM-2 spaced-repetition scheduler (pure). Quality 0-5; below 3 is a lapse.
  * Answer-class mapping lives beside it so the whole pipeline is testable.
  */

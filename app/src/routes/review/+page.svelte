@@ -1,5 +1,8 @@
 <script lang="ts">
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
+  import GradeButtons from '$lib/engine/components/GradeButtons.svelte';
+  import type { AnswerClass } from '$lib/engine/validate';
+  import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
   import { track, EVENTS } from '$lib/analytics';
 
@@ -8,16 +11,26 @@
   let flipped = $state(false);
 
   const current = $derived(data.due[index] ?? null);
+  // An audio card asks by ear: the word itself shows only after the flip.
+  const byEar = $derived(current?.modality === 'audio' && !!current.payload.audioUrl);
+  const shown = $derived.by(() => {
+    if (!current) return '';
+    const { front, back } = current.payload;
+    if (byEar) return flipped ? `${front} = ${back}` : 'Listen: what does it mean?';
+    return flipped ? back : front;
+  });
 
-  function grade(knewIt: boolean) {
+  function grade(result: AnswerClass, selfGraded?: SelfGrade) {
     const item = current!;
     if (index === 0) track(EVENTS.reviewSession);
     // Not awaited: retries must not hold up the next card.
     sendAnswer('/api/review', {
       srsItemId: item.srsItemId,
       skill: item.skill,
+      modality: item.modality,
       direction: item.direction,
-      result: knewIt ? 'correct' : 'wrong',
+      result,
+      selfGraded,
       ...newAnswerEvent(data.user?.id)
     });
     flipped = false;
@@ -36,18 +49,16 @@
       Nothing due. Szép munka, come back later! 🎉
     </p>
   {:else}
-    <p class="mt-1 text-sm text-slate-500">
+    <p class="mt-1 text-sm text-slate-600">
       {data.due.length - index} due. Recall each word, then tap the card to check yourself.
     </p>
     <button
       onclick={() => (flipped = !flipped)}
       class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
-      aria-label="flip review card"
+      aria-label="flip review card: {shown}"
     >
-      {#if flipped}
-        {current.payload.back}
-      {:else}
-        {current.payload.front}
+      {shown}
+      {#if !flipped}
         <span class="mt-1 block text-xs font-normal text-slate-500">tap to reveal</span>
       {/if}
     </button>
@@ -57,10 +68,7 @@
       </div>
     {/if}
     {#if flipped}
-      <div class="mt-4 flex justify-center gap-3">
-        <button onclick={() => grade(false)} class="min-h-11 rounded-md border border-red-300 px-4 py-2.5 text-sm text-red-700 hover:bg-red-50">Didn't know</button>
-        <button onclick={() => grade(true)} class="min-h-11 rounded-md border border-emerald-300 px-4 py-2.5 text-sm text-emerald-700 hover:bg-emerald-50">Knew it</button>
-      </div>
+      <div class="mt-4"><GradeButtons onGrade={grade} /></div>
     {/if}
   {/if}
 </main>
