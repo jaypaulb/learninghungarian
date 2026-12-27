@@ -12,7 +12,7 @@ export const GET: RequestHandler = async ({ locals }) => {
   const body = {
     exportedAt: new Date().toISOString(),
     user: { id: locals.user.id, email: locals.user.email, displayName: locals.user.displayName, createdAt: locals.user.createdAt },
-    ...(await exportUserData(locals.user.id))
+    ...(await exportUserData(locals.user))
   };
   return json(body, {
     headers: { 'Content-Disposition': 'attachment; filename="my-data-magyarul-nyolc-cc.json"' }

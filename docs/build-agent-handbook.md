@@ -143,6 +143,8 @@ A table that stores anything about a user:
 - is registered in `app/src/lib/server/db/user-data.ts`, as exported (with its columns), excluded with a reason, or kept with a reason. `user-data.integration.test.ts` fails if a table is missing or its delete rule does not match. A column you add to an exported table is only exported once you list it there;
 - is described in the privacy section of the About page.
 
+A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
+
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:

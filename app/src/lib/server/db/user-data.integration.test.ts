@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { eq, getTableName, sql } from 'drizzle-orm';
 import type { Cookies } from '@sveltejs/kit';
 import { getDb } from './index';
-import { feedback, sessions, users, type User } from './schema';
+import { feedback, passwordResets, sessions, users, type User } from './schema';
 import { USER_DATA, type UserDataEntry } from './user-data';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { hashPassword } from '$lib/server/auth/password';
 import { createSession } from '$lib/server/auth/session';
 import { recordUsage } from '$lib/server/ai/metering';
@@ -15,8 +15,11 @@ import { GET } from '../../../routes/account/export/+server';
 
 type UserReference = { table: string; rule: string };
 
-/** What is wrong between the foreign keys that point at `users` and the list. */
-function problems(references: UserReference[], list: UserDataEntry[]): string[] {
+/**
+ * What is wrong between the database and the list. `references` are the foreign keys that point at
+ * `users`, `emailTables` the other tables with a column for an email address.
+ */
+function problems(references: UserReference[], emailTables: string[], list: UserDataEntry[]): string[] {
   const entries = new Map(list.map((entry) => [getTableName(entry.table), entry]));
   const found = references.flatMap(({ table, rule }) => {
     const entry = entries.get(table);
@@ -24,8 +27,15 @@ function problems(references: UserReference[], list: UserDataEntry[]): string[] 
     const expected = 'keep' in entry ? 'SET NULL' : 'CASCADE';
     return rule === expected ? [] : [`${table}: the delete rule is ${rule}, but its USER_DATA entry needs ${expected}`];
   });
+  for (const table of emailTables) {
+    const entry = entries.get(table);
+    if (!entry) found.push(`${table} holds an email address but is not in USER_DATA (src/lib/server/db/user-data.ts)`);
+    else if (!('byEmail' in entry)) found.push(`${table} has no foreign key to users, so its USER_DATA entry needs byEmail`);
+  }
   for (const table of entries.keys()) {
-    if (!references.some((r) => r.table === table)) found.push(`${table} is in USER_DATA but has no foreign key to users`);
+    if (!emailTables.includes(table) && !references.some((r) => r.table === table)) {
+      found.push(`${table} is in USER_DATA but has no foreign key to users`);
+    }
   }
   return found;
 }
@@ -42,23 +52,46 @@ describe.skipIf(!process.env.DATABASE_URL)('user-data registry', () => {
         ORDER BY 1`)
     ).rows;
 
-  it('lists every table that refers to users, with a matching delete rule', async () => {
-    expect(problems(await readReferences(), USER_DATA)).toEqual([]);
+  const readEmailTables = async () =>
+    (
+      await getDb().execute<{ table: string }>(sql`
+        SELECT DISTINCT c.table_name AS table
+        FROM information_schema.columns c
+        JOIN information_schema.tables t USING (table_schema, table_name)
+        WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE'
+          AND c.column_name ILIKE '%email%' AND c.table_name <> 'users'`)
+    ).rows.map((r) => r.table);
+  /** Tables with a foreign key to users are covered by that, also when they hold an address. */
+  const readDatabase = async () => {
+    const references = await readReferences();
+    const emailTables = (await readEmailTables()).filter((table) => !references.some((r) => r.table === table));
+    return { references, emailTables };
+  };
+
+  it('lists every table that refers to users or holds an email address, with a matching delete rule', async () => {
+    const { references, emailTables } = await readDatabase();
+    expect(emailTables).toContain('password_resets');
+    expect(problems(references, emailTables, USER_DATA)).toEqual([]);
   });
 
   it('notices a missing table, a wrong delete rule and a stale entry', async () => {
-    const references = await readReferences();
+    const { references, emailTables } = await readDatabase();
     const without = (table: unknown) => USER_DATA.filter((entry) => entry.table !== table);
 
     for (const { table } of USER_DATA) {
-      expect(problems(references, without(table))).toEqual([expect.stringContaining(`${getTableName(table)} refers to users`)]);
+      const name = getTableName(table);
+      const why = emailTables.includes(name) ? 'holds an email address' : 'refers to users';
+      expect(problems(references, emailTables, without(table))).toEqual([expect.stringContaining(`${name} ${why}`)]);
     }
+    expect(problems(references, emailTables, [...without(passwordResets), { table: passwordResets, exclude: 'test' }])).toEqual([
+      'password_resets has no foreign key to users, so its USER_DATA entry needs byEmail'
+    ]);
     const kept = [...without(feedback), { table: feedback, keep: 'test' }];
-    expect(problems(references, kept)).toEqual(['feedback: the delete rule is CASCADE, but its USER_DATA entry needs SET NULL']);
+    expect(problems(references, emailTables, kept)).toEqual(['feedback: the delete rule is CASCADE, but its USER_DATA entry needs SET NULL']);
     const setNull = references.map((r) => (r.table === 'feedback' ? { ...r, rule: 'SET NULL' } : r));
-    expect(problems(setNull, kept)).toEqual([]);
-    expect(problems(setNull, USER_DATA)).toEqual(['feedback: the delete rule is SET NULL, but its USER_DATA entry needs CASCADE']);
-    expect(problems(references.filter((r) => r.table !== 'feedback'), USER_DATA)).toEqual([
+    expect(problems(setNull, emailTables, kept)).toEqual([]);
+    expect(problems(setNull, emailTables, USER_DATA)).toEqual(['feedback: the delete rule is SET NULL, but its USER_DATA entry needs CASCADE']);
+    expect(problems(references.filter((r) => r.table !== 'feedback'), emailTables, USER_DATA)).toEqual([
       'feedback is in USER_DATA but has no foreign key to users'
     ]);
   });
@@ -82,6 +115,9 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     const other = await getOrCreateUserByEmail(`export-other-${randomUUID()}@example.com`);
     await recordAttempt(other.id, exerciseId as string, 'wrong', { answerText: 'their answer' });
 
+    const handledAt = new Date();
+    await getDb().insert(passwordResets).values([{ email: user.email, handledAt }, { email: other.email }]);
+
     const text = await download(user);
     const body = JSON.parse(text);
     expect(Object.keys(body)).toEqual([
@@ -90,6 +126,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
       ...USER_DATA.flatMap((entry) => ('export' in entry ? [entry.section] : []))
     ]);
     expect(body.aiUsage).toEqual([expect.objectContaining({ requests: 1, inputTokens: 11, outputTokens: 22 })]);
+    expect(body.resetRequests).toEqual([{ createdAt: expect.any(String), handledAt: handledAt.toISOString() }]);
     expect(body.settings).toEqual([{ data: { reviewCap: 12 } }]);
     expect(body.exerciseProgress).toEqual([expect.objectContaining({ userId: id, exerciseId, attempts: 1 })]);
     expect(body.attemptLog).toEqual([
@@ -99,5 +136,37 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     expect(token).not.toBe('');
     for (const secret of [passwordHash, token, session.id]) expect(text).not.toContain(secret);
     expect(text).not.toMatch(/password|session|token"/i);
+  });
+});
+
+describe.skipIf(!process.env.DATABASE_URL)('account deletion', () => {
+  const requests = (email: string) => getDb().select().from(passwordResets).where(eq(passwordResets.email, email));
+
+  it('removes the reset requests of that address, handled or not, and no others', async () => {
+    const [user, other] = [
+      await getOrCreateUserByEmail(`delete-${randomUUID()}@example.com`),
+      await getOrCreateUserByEmail(`delete-other-${randomUUID()}@example.com`)
+    ];
+    const noAccount = `delete-none-${randomUUID()}@example.com`;
+    await getDb()
+      .insert(passwordResets)
+      .values([{ email: user.email }, { email: user.email, handledAt: new Date() }, { email: other.email }, { email: noAccount }]);
+
+    await deleteUserById(user.id);
+    expect(await requests(user.email)).toEqual([]);
+    expect(await requests(other.email)).toHaveLength(1);
+    expect(await requests(noAccount)).toHaveLength(1);
+  });
+
+  it('is all or nothing: if the reset requests cannot be deleted, the account stays', async () => {
+    const user = await getOrCreateUserByEmail(`delete-fail-${randomUUID()}@example.com`);
+    const broken: UserDataEntry = { table: passwordResets, byEmail: sql`no_such_column` as never, exclude: 'test' };
+    USER_DATA.push(broken);
+    try {
+      await expect(deleteUserById(user.id)).rejects.toThrow('no_such_column');
+    } finally {
+      USER_DATA.pop();
+    }
+    expect((await getOrCreateUserByEmail(user.email)).id).toBe(user.id);
   });
 });
