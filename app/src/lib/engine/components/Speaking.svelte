@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -7,7 +9,7 @@
     payload,
     exerciseId,
     onResult
-  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass) => void } = $props();
+  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
 
   let phase = $state<'idle' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'error'>('idle');
   let transcript = $state('');
@@ -43,16 +45,21 @@
 
   async function upload(blob: Blob) {
     try {
+      // /api/speech records the answer; reporting it with the same event keeps it counted once.
+      const event = newAnswerEvent($page.data.user?.id);
       const form = new FormData();
       form.append('audio', blob, 'speech.webm');
       form.append('exerciseId', exerciseId);
+      form.append('eventId', event.eventId);
+      form.append('occurredAt', event.occurredAt);
+      if (event.accountId) form.append('accountId', event.accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       transcript = data.transcript;
       result = data.result;
       phase = 'done';
-      onResult?.(data.result);
+      onResult?.(data.result, event);
     } catch {
       phase = 'error';
     }

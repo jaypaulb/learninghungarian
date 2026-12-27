@@ -1,5 +1,6 @@
 import { getDb } from '$lib/server/db';
 import { users, type User } from '$lib/server/db/schema';
+import { USER_DATA } from '$lib/server/db/user-data';
 import { eq } from 'drizzle-orm';
 
 /**
@@ -19,6 +20,13 @@ export async function getOrCreateUserByEmail(email: string): Promise<User> {
   return existing[0];
 }
 
+/** Deletes the account and everything in USER_DATA: by foreign key, or here for rows matched by email address. */
 export async function deleteUserById(id: string): Promise<void> {
-  await getDb().delete(users).where(eq(users.id, id));
+  await getDb().transaction(async (tx) => {
+    const [user] = await tx.delete(users).where(eq(users.id, id)).returning({ email: users.email });
+    if (!user) return;
+    for (const entry of USER_DATA) {
+      if ('byEmail' in entry && entry.byEmail) await tx.delete(entry.table).where(eq(entry.byEmail, user.email));
+    }
+  });
 }
