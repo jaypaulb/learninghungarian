@@ -18,6 +18,7 @@ prerequisites: [a1-accusative, a2-definite-conjugation]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the accusative case and on definite vs indefinite conjugation"
   - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the accusative and the definite conjugation"
+defaultSkills: [food-ordering]
 blocks:
   - type: prose
     payload:
@@ -74,6 +75,7 @@ exercises:
       options: ["What would you like?", "How much is it?", "Where are you going?"]
       correctIndex: 0
   - id: ex2
+    skills: [food-ordering, definite-vs-indefinite]
     type: dropdown
     srs: ["grammar:kerek-vs-kerem", "vocab:szamla"]
     payload:
@@ -81,6 +83,7 @@ exercises:
       options: ["Kérem", "Kérek"]
       correct: "Kérem"
   - id: ex3
+    skills: [food-ordering, accusative]
     type: dropdown
     srs: ["vocab:viz"]
     payload:
@@ -92,6 +95,7 @@ exercises:
     srs: ["vocab:etlap"]
     payload: { front: "étlap", back: "menu (Kérem az étlapot! = The menu, please!)" }
   - id: ex5
+    skills: [food-ordering, accusative]
     type: fill_blank
     payload:
       prompt: "Kérek egy ___. (A beer, please.)"
@@ -99,6 +103,7 @@ exercises:
       hint: "sör + the accusative -t"
       translation: "A beer, please."
   - id: ex6
+    skills: [food-ordering, definite-vs-indefinite]
     type: transform
     srs: ["grammar:kerek-vs-kerem"]
     payload:

@@ -19,6 +19,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
   - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings"
+defaultSkills: [idioms]
 blocks:
   - type: prose
     payload:
@@ -90,6 +91,7 @@ exercises:
       options: ["I'm sad about my dog.", "It's too late now.", "This is the heart of the matter."]
       correctIndex: 2
   - id: ex2
+    skills: [idioms, possessive-endings]
     type: dropdown
     srs: ["grammar:tori-a-fejet"]
     payload:
@@ -110,6 +112,7 @@ exercises:
       front: "kihúzza a gyufát"
       back: "to push your luck and make someone angry (pulls out the match)"
   - id: ex5
+    skills: [idioms, possessive-endings]
     type: fill_blank
     srs: ["vocab:logatja-az-orrat"]
     payload:
@@ -124,6 +127,7 @@ exercises:
       options: ["tűz", "füst"]
       correct: "füst"
   - id: ex7
+    skills: [idioms, possessive-endings]
     type: transform
     srs: ["vocab:nagy-faba-vagja-a-fejszejet"]
     payload:

@@ -21,6 +21,7 @@ sources:
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the essive-formal case -ként and the conditional"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking and writing tasks"
+defaultSkills: [work-and-jobs]
 blocks:
   - type: prose
     payload:
@@ -94,6 +95,7 @@ exercises:
       options: ["Tanár vagyok.", "Egy tanár vagyok.", "Tanárt vagyok."]
       correctIndex: 0
   - id: ex2
+    skills: [essive-formal]
     type: dropdown
     srs: ["grammar:kent-as", "vocab:mernok"]
     payload:
@@ -105,6 +107,7 @@ exercises:
     srs: ["vocab:dolgozik"]
     payload: { front: "Mivel foglalkozol?", back: "What do you do (for a living)? — informal; formal: Mivel foglalkozik?" }
   - id: ex4
+    skills: [essive-formal]
     type: fill_blank
     srs: ["grammar:kent-as"]
     payload:
@@ -112,6 +115,7 @@ exercises:
       answer: "szakácsként"
       translation: "Péter works as a cook in a restaurant."
   - id: ex5
+    skills: [work-and-jobs, inessive-superessive]
     type: fill_blank
     srs: ["vocab:orvos"]
     payload:
@@ -119,6 +123,7 @@ exercises:
       answer: "kórházban"
       translation: "The doctor works in a hospital."
   - id: ex6
+    skills: [conditional]
     type: transform
     srs: ["grammar:polite-request-conditional", "vocab:kollega"]
     payload:
@@ -127,6 +132,7 @@ exercises:
       answer: "Elküldenéd nekem a jelentést?"
       translation: "Send me the report! → Could you send me the report?"
   - id: ex7
+    skills: [conditional]
     type: sentence_build
     srs: ["grammar:polite-request-conditional"]
     payload:
@@ -164,6 +170,7 @@ exercises:
       correctIndex: 0
       translation: "I'm an accountant; I work in an office."
   - id: ex10
+    skills: [essive-formal]
     type: speaking
     srs: ["grammar:kent-as", "vocab:mernok"]
     payload:

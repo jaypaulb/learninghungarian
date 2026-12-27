@@ -109,7 +109,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     const [session] = await getDb().select().from(sessions).where(eq(sessions.userId, id));
     await recordUsage(id, 11, 22);
     await setSetting(id, 'reviewCap', 12);
-    const { id: exerciseId } = (await getDb().execute(sql`SELECT id FROM exercises WHERE lesson_id IS NOT NULL LIMIT 1`)).rows[0];
+    const { id: exerciseId } = (await getDb().execute(sql`SELECT id FROM exercises WHERE lesson_id IS NOT NULL ORDER BY id LIMIT 1`)).rows[0];
     await recordAttempt(id, exerciseId as string, 'correct', { answerText: 'my answer' });
 
     const other = await getOrCreateUserByEmail(`export-other-${randomUUID()}@example.com`);

@@ -10,6 +10,7 @@ import {
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { sm2, qualityFor, nextDue, type SrsState } from '$lib/engine/sm2';
+import { updateSkills } from './skills';
 import { logEvent, type EventOptions, type EventSource } from './attempt-log';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
@@ -37,6 +38,7 @@ export async function recordAttempt(
       source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
     });
     if (!isNew) return false;
+    await updateSkills(tx, userId, exerciseId, result);
 
     // -- exercise aggregate --------------------------------------------------
     const existing = (

@@ -15,6 +15,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | Piper voices (anna, berta, imre) | CC0 | None. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
+| Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
 | ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used

@@ -19,6 +19,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the infinitive and possessive suffixes"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), free time and invitations"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking task types"
+defaultSkills: [invitations]
 blocks:
   - type: prose
     payload:
@@ -109,6 +110,7 @@ exercises:
       front: "ráér"
       back: "to be free, have time (Ráérsz szombaton? = Are you free on Saturday?)"
   - id: ex5
+    skills: [invitations, modal-verbs]
     type: fill_blank
     srs: ["grammar:szeret-infinitive"]
     payload:
@@ -116,6 +118,7 @@ exercises:
       answer: "úszni"
       translation: "I like swimming."
   - id: ex6
+    skills: [invitations, negation]
     type: transform
     srs: ["grammar:van-kedved"]
     payload:

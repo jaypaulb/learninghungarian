@@ -1,11 +1,11 @@
 // The registry of content types. Each type owns some top-level folders of content/:
 // the importer and audio discovery only look there, through this list.
 // How to add one: docs/content-authoring.md, "Adding a content type".
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 
 /**
@@ -65,6 +65,29 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
 
 const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+/** The skill tags of content/skills.yaml. */
+export function loadSkills(/** @type {string} */ contentDir) {
+  const file = join(contentDir, 'skills.yaml');
+  if (!existsSync(file)) return [];
+  const skills = skillsSchema.parse(loadYaml(file));
+  const ids = new Set(skills.map((s) => s.id));
+  if (ids.size !== skills.length) throw new Error(`${file}: duplicate skill id`);
+  return skills;
+}
+
+/** Replaces the tags of these exercises, in two statements: one per exercise slows the import too much. */
+async function writeTags(
+  /** @type {import('pg').PoolClient} */ client,
+  /** @type {Map<string, string[]>} */ tagsById
+) {
+  const rows = [...tagsById].flatMap(([id, tags]) => [...new Set(tags)].map((tag) => ({ id, tag })));
+  await client.query('DELETE FROM exercise_tags WHERE exercise_id = ANY($1)', [[...tagsById.keys()]]);
+  await client.query('INSERT INTO exercise_tags (exercise_id, tag) SELECT * FROM unnest($1::text[], $2::text[])', [
+    rows.map((r) => r.id),
+    rows.map((r) => r.tag)
+  ]);
+}
+
 /** @type {ContentType} */
 const course = {
   name: 'course',
@@ -115,10 +138,22 @@ const course = {
         exerciseIds.add(globalId);
       }
 
+    const known = new Set(loadSkills(contentDir).map((s) => s.id));
+    const tagged = [
+      ...lessons.map((l) => ({ at: l.file, tags: [...(l.defaultSkills ?? []), ...l.exercises.flatMap((ex) => ex.skills ?? [])] })),
+      ...assessments.map((a) => ({ at: a.id, tags: a.exercises.flatMap((ex) => ex.skills ?? []) }))
+    ];
+    for (const { at, tags } of tagged) {
+      const bad = tags.find((tag) => !known.has(tag));
+      if (bad !== undefined) throw new Error(`${at}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+    }
+
     return { modules, lessons, assessments, exerciseCount: exerciseIds.size };
   },
 
   async importAll(client, { modules, lessons, assessments, exerciseCount }) {
+    /** @type {Map<string, string[]>} */
+    const tagsById = new Map();
     for (const m of modules) {
       await client.query(
         `INSERT INTO modules (id, tier, title, description, position)
@@ -129,7 +164,9 @@ const course = {
     }
 
     for (const l of lessons) {
-      const hash = contentHash({ blocks: l.blocks, exercises: l.exercises, srsItems: l.srsItems });
+      // Skill tags change nothing the learner sees, so they stay out of the hash: tagging needs no version bump.
+      const hashed = l.exercises.map((/** @type {{ skills?: string[] }} */ { skills, ...ex }) => ex);
+      const hash = contentHash({ blocks: l.blocks, exercises: hashed, srsItems: l.srsItems });
       const existing = await client.query(
         'SELECT content_version, provenance FROM lessons WHERE id=$1',
         [l.id]
@@ -198,6 +235,7 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
         );
+        tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
         await client.query('DELETE FROM exercise_srs_items WHERE exercise_id=$1', [globalId]);
         for (const srsId of ex.srs) {
           await client.query(
@@ -226,8 +264,11 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
         );
+        tagsById.set(globalId, ex.skills ?? []);
       }
     }
+
+    await writeTags(client, tagsById);
 
     // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
     const repoLessonIds = lessons.map((/** @type {{ id: string }} */ l) => l.id);
