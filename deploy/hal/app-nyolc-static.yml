@@ -1,0 +1,26 @@
+# Copy target on hal: ~/docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
+# Sends /audio/ and /img/ of the site to the file server (nyolc-static.yml), ahead
+# of the app's router in app-nyolc.yml. Keep the middlewares the same as that
+# router's, so the files are never more open than the site: if it has moved to
+# other middlewares on the host, use those here.
+http:
+  routers:
+    nyolc-static-rtr:
+      rule: 'Host(`magyarul.{{env "DOMAINNAME_1"}}`) && (PathPrefix(`/audio/`) || PathPrefix(`/img/`))'
+      priority: 1000
+      entryPoints:
+        - websecure-external
+        - websecure-internal
+      middlewares:
+        - middlewares-rate-limit
+        - middlewares-nyolc-headers # defined in app-nyolc.yml
+        - middlewares-oauth
+      service: nyolc-static-svc
+      tls:
+        certResolver: dns-cloudflare
+
+  services:
+    nyolc-static-svc:
+      loadBalancer:
+        servers:
+          - url: "http://nyolc-static:80"

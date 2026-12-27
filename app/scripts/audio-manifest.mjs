@@ -1,0 +1,117 @@
+// The audio manifest (app/audio-manifest.json) says which clips exist, so the
+// files themselves can live outside git. Load, add to, save and verify it here.
+//   npm run audio:verify   every entry is on disk with its checksum, and no clip lacks an entry
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { audioId, audioUrlFor, VOICE_KEYS } from './audio-lib.mjs';
+
+/**
+ * @typedef {{ voice: string, sha256: string, bundle?: string, source?: string, author?: string,
+ *             licence?: string, sourceUrl?: string }} Clip
+ *   `bundle` is only set when it differs from the entry's (a voice added later);
+ *   the last four are for recordings that are not generated.
+ * @typedef {{ text: string, chars: number, bundle: string, files: Clip[] }} Entry
+ * @typedef {Record<string, Entry>} Manifest
+ */
+
+export const MANIFEST_PATH = process.env.AUDIO_MANIFEST ?? 'audio-manifest.json';
+export const AUDIO_DIR = process.env.AUDIO_DIR ?? 'static/audio';
+/** The bundle of the clips committed to this repository: never packed or pulled. */
+export const GIT_BUNDLE = 'in-git';
+/** Bundle names become file names and release tags. */
+export const BUNDLE_NAME = /^[a-z0-9][a-z0-9-]*$/;
+
+/** @returns {Manifest} */
+export function loadManifest(path = MANIFEST_PATH) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+/** Sorted, so that two branches adding clips merge cleanly. */
+export function saveManifest(/** @type {Manifest} */ manifest, path = MANIFEST_PATH) {
+  const sorted = Object.fromEntries(
+    Object.keys(manifest).sort().map((id) => [id, { ...manifest[id], files: [...manifest[id].files].sort((a, b) => a.voice.localeCompare(b.voice)) }])
+  );
+  writeFileSync(`${path}.tmp`, `${JSON.stringify(sorted, null, 1)}\n`);
+  renameSync(`${path}.tmp`, path);
+}
+
+export function sha256File(/** @type {string} */ path) {
+  return createHash('sha256').update(readFileSync(path)).digest('hex');
+}
+
+export const clipName = (/** @type {string} */ voice, /** @type {string} */ id) => `${voice}/${id}.mp3`;
+
+export const bundleOf = (/** @type {Entry} */ entry, /** @type {Clip} */ clip) => clip.bundle ?? entry.bundle;
+
+export function hasVoice(/** @type {Manifest} */ manifest, /** @type {string} */ id, /** @type {string} */ voice) {
+  return Boolean(manifest[id]?.files.some((f) => f.voice === voice));
+}
+
+/**
+ * Add or replace one clip.
+ * @param {Manifest} manifest
+ * @param {{ text: string, bundle: string } & Clip} clip
+ */
+export function addClip(manifest, { text, bundle, ...clip }) {
+  if (!VOICE_KEYS.includes(clip.voice)) throw new Error(`unknown voice "${clip.voice}" (see audio-lib.mjs)`);
+  if (!BUNDLE_NAME.test(bundle)) throw new Error(`bad bundle name "${bundle}": use a-z, 0-9 and -`);
+  const spoken = text.trim();
+  const entry = (manifest[audioId(spoken)] ??= { text: spoken, chars: spoken.length, bundle, files: [] });
+  entry.files = [...entry.files.filter((f) => f.voice !== clip.voice), { ...clip, ...(bundle !== entry.bundle && { bundle }) }];
+}
+
+/**
+ * The address of the clip for `text`, or an error that names it. Only the manifest is
+ * read: the file need not be on this machine.
+ * @param {Manifest} manifest
+ * @param {string} text
+ * @param {'paired' | 'single'} kind single takes the `n` clip, or the pair if another type made one
+ * @param {string} context
+ */
+export function requireAudio(manifest, text, kind, context) {
+  const id = audioId(text);
+  if (kind === 'single' && hasVoice(manifest, id, 'n')) return audioUrlFor(text, 'n');
+  const missing = ['f', 'm'].filter((voice) => !hasVoice(manifest, id, voice));
+  if (!missing.length) return audioUrlFor(text, 'f');
+  const voices = kind === 'single' ? 'n' : missing.join(' and ');
+  throw new Error(`${context}: missing ${voices} audio for "${text}" (id ${id}) in ${MANIFEST_PATH} — run npm run audio:generate`);
+}
+
+/** Every problem between the manifest and the files in `dir`; empty when they agree. */
+export function verifyManifest(/** @type {Manifest} */ manifest, dir = AUDIO_DIR) {
+  /** @type {string[]} */
+  const problems = [];
+  const listed = new Set();
+  for (const [id, entry] of Object.entries(manifest)) {
+    if (audioId(entry.text) !== id) problems.push(`${id}: not the id of "${entry.text}"`);
+    if (entry.chars !== entry.text.length) problems.push(`${id}: chars is ${entry.chars}, the text has ${entry.text.length}`);
+    for (const clip of entry.files) {
+      const name = clipName(clip.voice, id);
+      listed.add(name);
+      if (!VOICE_KEYS.includes(clip.voice)) problems.push(`${name}: unknown voice`);
+      if (!BUNDLE_NAME.test(bundleOf(entry, clip))) problems.push(`${name}: bad bundle name`);
+      if ((clip.source || clip.sourceUrl) && !(clip.author && clip.licence)) problems.push(`${name}: a recording needs author and licence`);
+      if (!existsSync(join(dir, name))) problems.push(`${name}: file missing ("${entry.text}")`);
+      else if (sha256File(join(dir, name)) !== clip.sha256) problems.push(`${name}: checksum differs ("${entry.text}")`);
+    }
+  }
+  for (const found of /** @type {string[]} */ (readdirSync(dir, { recursive: true }))) {
+    if (found.endsWith('.mp3') && !listed.has(found)) problems.push(`${found}: no manifest entry`);
+  }
+  return problems;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] !== 'verify') throw new Error('usage: audio-manifest.mjs verify');
+  const manifest = loadManifest();
+  const problems = verifyManifest(manifest);
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    console.error(`Audio verify FAILED: ${problems.length} problem(s). Missing files: npm run audio:pull`);
+    process.exit(1);
+  }
+  const clips = Object.values(manifest).reduce((n, e) => n + e.files.length, 0);
+  console.log(`Audio verify OK: ${Object.keys(manifest).length} texts, ${clips} clips.`);
+}

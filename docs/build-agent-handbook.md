@@ -127,7 +127,7 @@ No test may call a real service or need a key.
 
 Later packages add the language service and spoken replies. Each must come with a mock that is used when the service's address is not set, and a row in this table.
 
-Audio and images are not mocked. The app serves them from `app/static/`.
+Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`; the importer only needs `app/audio-manifest.json`.
 
 ## Adding a content type
 

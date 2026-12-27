@@ -13,8 +13,9 @@ YAML in app/content/  ──►  npm run audio:generate  ──►  npm run cont
   MoE validation (Codex cross-check)  ──►  status: reviewed  ──►  merge → local image build → HAL
 ```
 
-Content ships **inside the Docker image**. A deploy is atomic: code + schema +
-content + audio move together. The importer runs on container start.
+Content ships **inside the Docker image**: code, schema, content and the audio
+manifest move together. The importer runs on container start. Audio files live
+outside git (see [Audio](#audio)).
 
 ## Directory layout
 
@@ -41,7 +42,9 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 | `folders` | The top-level folders of `app/content/` it claims. |
 | `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
 | `importAll(client, docs)` | Writes the documents. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
-| `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes both voices, `single` only the default (`f`) voice. |
+| `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes the `f` and `m` voices, `single` only the `n` voice, which is never swapped. |
+
+In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, context)` from `audio-manifest.mjs`. It fails the import when the manifest lacks the clip. A `single` use of a text that another type made `paired` gets the pair.
 
 For versioned content call `guardVersion(kind, id, version, hash, previous)` before writing, with `hash` from `contentHash(...)` and `previous` as `{ version, hash }` read from the database (or `undefined` for new content). Read YAML with `loadYaml(path)`. All three are exported by `content-types.mjs`.
 
@@ -135,7 +138,8 @@ case are ignored.
    "nyolc" as "Dolz". Sentences transcribe near-perfectly.
 3. **Every Hungarian string that needs audio must be generated before import**
    — run `npm run audio:generate` after adding content; the importer
-   hard-fails on missing audio files (no silent dead speaker buttons).
+   hard-fails on a clip missing from `app/audio-manifest.json` (no silent dead
+   speaker buttons).
 4. **Exact-match traps:** free-response answers (`transform`, `fill_blank`)
    must have exactly one defensible answer. "Answer with the place phrase
    only:" style instructions prevent full-sentence alternatives being marked
@@ -194,7 +198,8 @@ scripts/dev-setup.sh
 source scripts/dev-env.sh && cd app
 
 # author YAML, then:
-npm run audio:generate      # needs ELEVENLABS_API_KEY + ffmpeg
+npm run audio:generate -- --bundle <name>   # needs ELEVENLABS_API_KEY + ffmpeg
+npm run audio:push -- <name>                # upload the new clips
 npm run content:import      # schema-validates everything
 npm run test:unit           # includes import idempotency + audio manifest checks
 
@@ -203,11 +208,48 @@ npm run test:unit           # includes import idempotency + audio manifest check
 # full check, including the browser tests:
 cd .. && scripts/verify.sh
 
-git add <each file by name> && git commit  # audio MP3s are committed
+git add <each file by name> && git commit  # includes audio-manifest.json, never new MP3s
 # merge, then build and ship the image locally (no GitHub Actions): docs/runbooks/hal-deploy.md §6
 ```
 
-**TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/audio-lib.mjs` (one female, one male, `eleven_v3`). Each string costs its character count per voice.
+## Audio
+
+Audio files live **outside git**. `app/audio-manifest.json` (committed) says which
+clips exist: per text its id, characters, bundle and, per voice, a checksum.
+
+- A clip's address is `/audio/<voice>/<id>.mp3`; the id is the hash of the text.
+- Voices: `f` and `m` are the paired default voices, which the visitor switches
+  between. `n` is **single-voice** audio that is never swapped. Extra voices
+  (`piper-anna`, `piper-berta`, `piper-imre`, `commons`) have their own keys.
+  The list is in `app/scripts/audio-lib.mjs`.
+- The clips of bundle `in-git` are the ones committed before this change. New
+  MP3s are ignored by git.
+- A voice added later to a text that has other clips keeps its own `bundle` on
+  the file.
+- A recording that is not generated also carries `source`, `author`, `licence`
+  and `sourceUrl` on its file entry (see [licences.md](licences.md)).
+
+Run from `app/`:
+
+| Command | What it does |
+|---|---|
+| `npm run audio:generate -- --dry-run` | Prints the clips and characters needed and the allowance. |
+| `npm run audio:generate -- --bundle <name>` | Generates what the manifest lacks into bundle `<name>`. `--limit <chars>` caps what is sent. |
+| `npm run audio:generate -- --trim` | Cuts the noisy tail off single-word clips and updates their checksums. |
+| `npm run audio:push -- <name>` | Packs the bundle and uploads it to the private repository `jaypaulb/learninghungarian-assets`. `audio:pack` only makes the archive in `dist-audio/`. |
+| `npm run audio:pull` | Downloads every bundle in the manifest whose files are not on disk. |
+| `npm run audio:verify` | Every clip is on disk with its checksum, and no MP3 is unlisted. Run before a release. |
+
+Use a new bundle name for each batch: a push replaces that release's archive.
+Push before you merge, or nobody else can get the clips. Never make a bundle public.
+
+**Quota guard.** Before it sends anything, `audio:generate` reads the month's
+allowance from ElevenLabs and refuses to start if this run would take use past
+`AUDIO_QUOTA_SHARE` of the limit (default 0.8).
+
+**Cost per character.** MEASURED
+
+**TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/audio-lib.mjs` (`eleven_v3`; `n` uses the same speaker as `f`). Single words have their tail trimmed; anything with a space is left as generated.
 
 ## Pedagogy guardrails
 
