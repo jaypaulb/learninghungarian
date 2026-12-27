@@ -104,6 +104,21 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
+## Language service (when a feature needs it)
+
+`deploy/hal/nyolc-nlp.yml` runs HuSpaCy and hunspell on the internal network only.
+Build it here and copy it over, as for the app:
+
+```bash
+docker build -t nyolc-nlp:latest services/nlp
+docker save nyolc-nlp:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-nlp.yml hal:~/docker/compose/hal2020/nyolc-nlp.yml
+```
+
+Include `compose/$HOSTNAME/nyolc-nlp.yml` as in section 3, set
+`NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in `~/docker/.env`, copy the current
+`nyolc.yml` across, and start both services.
+
 ## 7. Backup
 
 ```bash

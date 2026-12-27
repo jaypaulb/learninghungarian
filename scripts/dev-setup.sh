@@ -3,6 +3,7 @@
 # safe when several worktrees run it at the same moment.
 #   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
+#   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -13,11 +14,14 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
-case "${1:-}" in
-  '') ;;
-  --reset-db) reset=1 ;;
-  *) die "unknown option '$1'. Usage: scripts/dev-setup.sh [--reset-db]" ;;
-esac
+with_nlp=0
+for option in "$@"; do
+  case "$option" in
+    --reset-db) reset=1 ;;
+    --with-nlp) with_nlp=1 ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-nlp]" ;;
+  esac
+done
 
 # ---- tools ----
 step "Checking tools"
@@ -107,6 +111,17 @@ fi
 flock -u 9
 exec 9>&-
 
+# ---- language service ----
+if [ "$with_nlp" = 1 ]; then
+  step "Language service (the first build downloads about 700 MB)"
+  LH_NLP_PORT="${LH_NLP_PORT:-$((LH_PORT + 5000))}" docker compose -p "lh-nlp-$LH_SLUG" \
+    -f docker-compose.yml -f docker-compose.nlp-local.yml up -d --build --wait nlp ||
+    die "the language service did not start. Look at: docker logs lh-nlp-$LH_SLUG-nlp-1
+If the port is taken, choose another: LH_NLP_PORT=8950 scripts/dev-setup.sh --with-nlp"
+  # shellcheck source=scripts/dev-env.sh
+  source scripts/dev-env.sh
+fi
+
 # ---- app ----
 cd app
 step "npm ci"
@@ -126,5 +141,6 @@ cat <<MSG
 Setup finished.
   Database: $LH_DB (container pg-dev, port 5433)
   Port:     $LH_PORT ($ORIGIN)
+  Language: ${NLP_BASE_URL:-mock (start the service with --with-nlp)}
 Next: scripts/verify.sh
 MSG

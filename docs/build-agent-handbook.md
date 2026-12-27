@@ -68,10 +68,11 @@ systemd-run --user --pipe --wait --quiet --collect sudo -n apt-get install -y sh
 
 4. Read every file under "Read first" in the issue.
 
-When the package is merged, remove what you made. The first two lines apply to every worktree, the last only to one you made yourself:
+When the package is merged, remove what you made. The first three lines apply to every worktree, the last only to one you made yourself:
 
 ```bash
 scripts/test-stack.sh down
+source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
 source scripts/dev-env.sh && docker exec pg-dev dropdb -U hungarian --if-exists --force "$LH_DB"
 cd .. && git worktree remove lh-<package id>
 ```
@@ -84,6 +85,8 @@ Run these from the root of your worktree.
 |---|---|
 | `scripts/dev-setup.sh` | Brings everything up to date. Run it again after merging `main`. |
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
+| `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
+| `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
@@ -124,8 +127,9 @@ No test may call a real service or need a key.
 | AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
+| Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
 
-Later packages add the language service and spoken replies. Each must come with a mock that is used when the service's address is not set, and a row in this table.
+Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`.
 

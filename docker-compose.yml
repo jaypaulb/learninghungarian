@@ -35,5 +35,12 @@ services:
     ports:
       - '3000:3000'
 
+  # Language service (lemmas, grammar tags, spelling). Only with `--profile nlp`.
+  # No published port: docker-compose.nlp-local.yml adds one for development.
+  nlp:
+    build: ./services/nlp
+    profiles: [nlp]
+    mem_limit: 3g
+
 volumes:
   pgdata:

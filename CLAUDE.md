@@ -5,6 +5,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 ## Layout
 
 - `app/`: SvelteKit + Postgres (Drizzle) + Tailwind. Tests: vitest and Playwright. Run `scripts/dev-setup.sh` once, then `scripts/verify.sh` (`--fast` skips the browser steps). It starts the app in test mode on this worktree's own port and database; the `docker compose` stack cannot run the browser tests.
+- `services/nlp/`: Python language service (HuSpaCy lemmas and tags, hunspell spelling); the app calls it through `app/src/lib/server/nlp/client.ts`.
 - `app/content/<tier>/<module>/*.yaml`: lessons (A1 to B2) and `app/content/<tier>/_assessment.yaml` checkpoints. Audio is generated with ElevenLabs (two voices, `f/` and `m/`; the site lets visitors choose) and committed in `app/static/audio/`. Needs `ELEVENLABS_API_KEY`; `npm run audio:generate` skips files that exist.
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `docs/content-authoring.md`: how to write and validate lessons (Codex cross-check before `status: reviewed`).
