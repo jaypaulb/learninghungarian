@@ -1,0 +1,40 @@
+# Umami — cookie-less visit counting for magyarul, served at stats.<domain>.
+#
+# Copy target on hal: ~/docker/compose/hal2020/umami.yml
+# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
+# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker:
+#
+#   include:
+#     - compose/$HOSTNAME/umami.yml
+#
+# Database: hal's existing shared `postgresql` service (an `umami` database
+# and role of its own; see bootstrap-umami-db.sql).
+#
+# Required env in ~/docker/.env:
+#   UMAMI_PG_PASSWORD=<random hex>
+#   UMAMI_APP_SECRET=<random hex>
+#
+# Deliberately no `ports:` block — Traefik-only access via t3_proxy.
+
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    container_name: umami
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    profiles: ["apps", "all"]
+    networks: [default, t3_proxy]
+    environment:
+      TZ: $TZ
+      DATABASE_URL: "postgresql://umami:${UMAMI_PG_PASSWORD}@postgresql:5432/umami"
+      APP_SECRET: ${UMAMI_APP_SECRET}
+      DISABLE_TELEMETRY: 1
+      DISABLE_UPDATES: 1
+    labels:
+      - "diun.enable=true"
+      - "dashboard.enabled=true"
+      - "dashboard.port=3000"
+      - "dashboard.icon=sh-umami"
+      - "dashboard.category=Apps"
+      - "dashboard.description=Visit counting for magyarul"
+    # DOCKER-LABELS-PLACEHOLDER

@@ -161,3 +161,39 @@ ssh hal 'DOCKER_HOST= docker exec postgresql psql -U "$POSTGRES_USER" -d postgre
 ```
 
 - [ ] Restore drill performed on: ____ (result: ____)
+
+## 9. Visit counting (Umami)
+
+Done by a release, once. The app counts nothing until both variables in step 5
+are set.
+
+1. Secrets. `openssl rand -hex 24` twice; add to `hal:~/docker/.env` as
+   `UMAMI_PG_PASSWORD` and `UMAMI_APP_SECRET`.
+2. Database: put the real password into a copy of
+   `deploy/hal/bootstrap-umami-db.sql`, run it as in section 2, delete the copy.
+3. Stack files, then add `- compose/$HOSTNAME/umami.yml` above the placeholder
+   marker in `docker-compose-hal2020.yml`:
+
+   ```bash
+   scp deploy/hal/umami.yml hal:~/docker/compose/hal2020/umami.yml
+   scp deploy/hal/app-umami.yml hal:~/docker/appdata/traefik3/rules/hal2020/app-umami.yml
+   ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d umami'
+   ```
+
+4. Open `https://stats.<domain>` (behind the Google sign-in). Sign in as `admin`
+   with Umami's documented first password and **change it at once**. Add the
+   website `magyarul.<domain>` and copy its website ID.
+5. In `hal:~/docker/.env` set, then install the new `nyolc.yml` (section 3) and
+   recreate `nyolc` (section 4):
+
+   ```
+   NYOLC_UMAMI_URL=https://stats.<domain>
+   NYOLC_UMAMI_SITE_ID=<website ID>
+   ```
+
+6. Verify, signed out of Google (a private window):
+   `curl -f https://stats.<domain>/script.js` answers, `https://stats.<domain>/`
+   asks for sign-in, and a visit to the site shows up in the dashboard.
+
+To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
+Back up with `pg_dump -U umami umami`, as in section 7.

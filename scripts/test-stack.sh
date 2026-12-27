@@ -65,9 +65,9 @@ Choose a free port and use it for every command, for example:
   cd app
   npm run build
   # Not passed on: DEV_USER_EMAIL would sign every visitor in, ADMIN_EMAILS would change
-  # who is an admin, and SMTP_PASS would send real email.
+  # who is an admin, SMTP_PASS would send real email, and PUBLIC_UMAMI_* would count test visits.
   # HOST: this mode trusts a header for sign-in, so it must not be reachable from the network.
-  env -u DEV_USER_EMAIL -u ADMIN_EMAILS -u SMTP_PASS NODE_ENV=test HOST=127.0.0.1 \
+  env -u DEV_USER_EMAIL -u ADMIN_EMAILS -u SMTP_PASS -u PUBLIC_UMAMI_URL -u PUBLIC_UMAMI_SITE_ID NODE_ENV=test HOST=127.0.0.1 \
     nohup node build >"$LOG_FILE" 2>&1 </dev/null &
   pid=$!
   echo "$pid" >"$PID_FILE"
