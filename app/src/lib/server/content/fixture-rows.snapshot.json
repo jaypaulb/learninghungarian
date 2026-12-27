@@ -1,0 +1,204 @@
+{
+  "lessons": [
+    {
+      "r": {
+        "id": "a1-smoke-test",
+        "title": "Pipeline smoke test",
+        "status": "draft",
+        "sources": [
+          "internal: pipeline test content, not real instruction"
+        ],
+        "position": 0,
+        "module_id": "a1-foundation",
+        "objectives": [
+          "Prove the content pipeline end-to-end"
+        ],
+        "provenance": {
+          "contentHash": "52a9213bc35c2289"
+        },
+        "skill_tags": [
+          "reading"
+        ],
+        "prerequisites": [],
+        "content_version": 2,
+        "estimated_minutes": null
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "r": {
+        "id": "a1-smoke-test-ex1",
+        "type": "fill_blank",
+        "payload": {
+          "answer": "Szia",
+          "prompt": "___! Hogy vagy?",
+          "translation": "Hi! How are you?"
+        },
+        "position": 0,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex2",
+        "type": "mcq",
+        "payload": {
+          "prompt": "What does 'szia' mean?",
+          "options": [
+            "hello (informal)",
+            "goodbye (formal)",
+            "thank you"
+          ],
+          "correctIndex": 0
+        },
+        "position": 1,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex3",
+        "type": "card_flip",
+        "payload": {
+          "back": "hi / bye (informal)",
+          "front": "szia",
+          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3"
+        },
+        "position": 2,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex4",
+        "type": "dropdown",
+        "payload": {
+          "prompt": "Jó ___! (Good morning!)",
+          "correct": "reggelt",
+          "options": [
+            "reggelt",
+            "estét",
+            "éjszakát"
+          ]
+        },
+        "position": 3,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex5",
+        "type": "sentence_build",
+        "payload": {
+          "words": [
+            "Én",
+            "tanár",
+            "vagyok"
+          ],
+          "answer": "Én tanár vagyok",
+          "translation": "I am a teacher."
+        },
+        "position": 4,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex6",
+        "type": "transform",
+        "payload": {
+          "answer": "Szia",
+          "prompt": "Jó napot kívánok!",
+          "instruction": "Make it informal",
+          "translation": "Formal greeting -> informal greeting"
+        },
+        "position": 5,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    },
+    {
+      "r": {
+        "id": "a1-smoke-test-ex7",
+        "type": "dialogue",
+        "payload": {
+          "gaps": [
+            {
+              "after": "! Hogy vagy?",
+              "answer": "Szia",
+              "before": "A:",
+              "translation": "Hi! How are you?"
+            },
+            {
+              "after": ", köszönöm.",
+              "answer": "vagyok",
+              "before": "B: Jól",
+              "translation": "I'm well, thanks."
+            }
+          ],
+          "intro": "Complete the mini-dialogue."
+        },
+        "position": 6,
+        "lesson_id": "a1-smoke-test",
+        "assessment_id": null,
+        "content_version": 2,
+        "payload_schema_version": 1
+      }
+    }
+  ],
+  "content_blocks": [
+    {
+      "r": {
+        "type": "prose",
+        "payload": {
+          "text": "This is a smoke-test lesson. If you can read this on the site, the content pipeline (YAML -> import -> Postgres -> render) works."
+        },
+        "position": 0,
+        "lesson_id": "a1-smoke-test"
+      }
+    },
+    {
+      "r": {
+        "type": "example",
+        "payload": {
+          "english": "Hi!",
+          "audioUrl": "/audio/f/4f2bcb73c6ff5a988112.mp3",
+          "hungarian": "Szia!"
+        },
+        "position": 1,
+        "lesson_id": "a1-smoke-test"
+      }
+    }
+  ],
+  "srs_items": [
+    {
+      "r": {
+        "id": "vocab:szia",
+        "kind": "vocab",
+        "payload": {
+          "back": "hi / bye (informal)",
+          "front": "szia",
+          "audioUrl": "/audio/f/baf778b6e154518530e8.mp3"
+        }
+      }
+    }
+  ]
+}
