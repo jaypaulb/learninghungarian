@@ -247,7 +247,11 @@ Push before you merge, or nobody else can get the clips. Never make a bundle pub
 allowance from ElevenLabs and refuses to start if this run would take use past
 `AUDIO_QUOTA_SHARE` of the limit (default 0.8).
 
-**Cost per character.** MEASURED
+**Cost per character.** Measured on 2026-12-28: one `eleven_v3` request of 100
+characters was charged **48 credits** (ElevenLabs request history; the month's
+`character_count` also rose by 48, about half a minute later). So one character
+did not cost one credit on this plan. It is one measurement, so the guard still
+counts one per character, which overestimates and therefore stops early.
 
 **TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/audio-lib.mjs` (`eleven_v3`; `n` uses the same speaker as `f`). Single words have their tail trimmed; anything with a space is left as generated.
 
