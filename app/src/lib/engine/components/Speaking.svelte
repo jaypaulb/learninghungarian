@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores';
+  import { invalidateAll } from '$app/navigation';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
@@ -11,7 +12,7 @@
     onResult
   }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
 
-  let phase = $state<'idle' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'error'>('idle');
+  let phase = $state<'idle' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
   let transcript = $state('');
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
@@ -54,6 +55,8 @@
       form.append('occurredAt', event.occurredAt);
       if (event.accountId) form.append('accountId', event.accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
+      if (res.status === 401) return void (phase = 'signin');
+      if (res.status === 409) await invalidateAll(); // another account is signed in now
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       transcript = data.transcript;
@@ -95,6 +98,8 @@
     <p class="mt-2 text-sm text-amber-700">Your browser doesn't support recording here.</p>
   {:else if phase === 'denied'}
     <p class="mt-2 text-sm text-amber-700">Microphone permission was blocked. Allow it in the address bar and try again.</p>
+  {:else if phase === 'signin'}
+    <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
   {:else if phase === 'error'}
     <p class="mt-2 text-sm text-red-600">Couldn't check that. Try again!</p>
   {/if}

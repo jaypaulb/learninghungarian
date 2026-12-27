@@ -1,5 +1,6 @@
 <script lang="ts">
   import { MENU, MORE } from '$lib/features';
+  import { clearGuest } from '$lib/guest-progress';
   let { data } = $props();
 
   const row = 'flex min-h-14 items-center justify-between gap-4 px-5 py-3 font-semibold hover:bg-action-tint hover:text-action-hover';
@@ -26,7 +27,7 @@
     <li><a href="/about" class={row}>About, privacy and data</a></li>
     {#if data.user}
       <li>
-        <form method="POST" action="/logout"><button class="{row} w-full">Sign out</button></form>
+        <form method="POST" action="/logout" onsubmit={clearGuest}><button class="{row} w-full">Sign out</button></form>
       </li>
     {/if}
   </ul>

@@ -24,125 +24,136 @@ export async function recordAttempt(
   userId: string,
   exerciseId: string,
   result: AnswerClass,
-  { source, ...event }: EventOptions & { source?: EventSource } = {}
+  options: AttemptOptions = {}
 ): Promise<boolean> {
-  const db = getDb();
-  const ex = (await db.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
+  return getDb().transaction((tx) => recordAttemptIn(tx, userId, exerciseId, result, options));
+}
+
+type AttemptOptions = EventOptions & { source?: EventSource };
+type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
+
+/** `recordAttempt` inside a transaction of the caller's, so that many answers are stored together. */
+export async function recordAttemptIn(
+  tx: Tx,
+  userId: string,
+  exerciseId: string,
+  result: AnswerClass,
+  { source, ...event }: AttemptOptions = {}
+): Promise<boolean> {
+  const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
 
-  return db.transaction(async (tx) => {
-    const isNew = await logEvent(tx, userId, {
-      ...event,
-      exerciseId,
-      result,
-      source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
-    });
-    if (!isNew) return false;
-    await updateSkills(tx, userId, exerciseId, result);
+  const isNew = await logEvent(tx, userId, {
+    ...event,
+    exerciseId,
+    result,
+    source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
+  });
+  if (!isNew) return false;
+  await updateSkills(tx, userId, exerciseId, result);
 
-    // -- exercise aggregate --------------------------------------------------
-    const existing = (
-      await tx
-        .select()
-        .from(exerciseProgress)
-        .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)))
-    )[0];
-    if (existing) {
-      const best = RANK[result] > RANK[existing.bestResult] ? result : existing.bestResult;
-      await tx
-        .update(exerciseProgress)
-        .set({ bestResult: best, attempts: existing.attempts + 1, lastAttemptAt: new Date() })
-        .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)));
-    } else {
-      await tx.insert(exerciseProgress).values({
-        userId,
-        exerciseId,
-        firstResult: result,
-        bestResult: result
-      });
-    }
-
-    // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
-    if (!ex.lessonId) return true;
-    const lessonExercises = await tx
-      .select({ id: exercises.id })
-      .from(exercises)
-      .where(eq(exercises.lessonId, ex.lessonId!));
-    const attempted = await tx
-      .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
-      .from(exerciseProgress)
-      .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
-      .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
-    const complete = attempted.length >= lessonExercises.length;
-    const firstAccuracy =
-      attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
-
+  // -- exercise aggregate --------------------------------------------------
+  const existing = (
     await tx
-      .insert(lessonProgress)
-      .values({
-        userId,
-        lessonId: ex.lessonId!,
+      .select()
+      .from(exerciseProgress)
+      .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)))
+  )[0];
+  if (existing) {
+    const best = RANK[result] > RANK[existing.bestResult] ? result : existing.bestResult;
+    await tx
+      .update(exerciseProgress)
+      .set({ bestResult: best, attempts: existing.attempts + 1, lastAttemptAt: new Date() })
+      .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)));
+  } else {
+    await tx.insert(exerciseProgress).values({
+      userId,
+      exerciseId,
+      firstResult: result,
+      bestResult: result
+    });
+  }
+
+  // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
+  if (!ex.lessonId) return true;
+  const lessonExercises = await tx
+    .select({ id: exercises.id })
+    .from(exercises)
+    .where(eq(exercises.lessonId, ex.lessonId!));
+  const attempted = await tx
+    .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
+    .from(exerciseProgress)
+    .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
+    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
+  const complete = attempted.length >= lessonExercises.length;
+  const firstAccuracy =
+    attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
+
+  await tx
+    .insert(lessonProgress)
+    .values({
+      userId,
+      lessonId: ex.lessonId!,
+      status: complete ? 'completed' : 'in_progress',
+      firstAccuracy,
+      lastVisitedAt: new Date()
+    })
+    .onConflictDoUpdate({
+      target: [lessonProgress.userId, lessonProgress.lessonId],
+      set: {
         status: complete ? 'completed' : 'in_progress',
         firstAccuracy,
         lastVisitedAt: new Date()
-      })
-      .onConflictDoUpdate({
-        target: [lessonProgress.userId, lessonProgress.lessonId],
-        set: {
-          status: complete ? 'completed' : 'in_progress',
-          firstAccuracy,
-          lastVisitedAt: new Date()
-        }
-      });
-
-    // -- SRS advance -----------------------------------------------------------
-    const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
-    const skill = lesson.skillTags[0] ?? 'reading';
-    const modality = 'text';
-    const direction = ex.type === 'card_flip' ? 'recognition' : 'production';
-    const quality = qualityFor(result, ex.type === 'card_flip');
-
-    const linked = await tx
-      .select({ srsItemId: exerciseSrsItems.srsItemId })
-      .from(exerciseSrsItems)
-      .where(eq(exerciseSrsItems.exerciseId, exerciseId));
-
-    for (const { srsItemId } of linked) {
-      const key = and(
-        eq(userSrsState.userId, userId),
-        eq(userSrsState.srsItemId, srsItemId),
-        eq(userSrsState.skill, skill),
-        eq(userSrsState.modality, modality),
-        eq(userSrsState.direction, direction)
-      );
-      const prevRow = (await tx.select().from(userSrsState).where(key))[0];
-      const prev: SrsState = prevRow
-        ? { ease: prevRow.ease, intervalDays: prevRow.intervalDays, reps: prevRow.reps, lapses: prevRow.lapses }
-        : { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 };
-      const next = sm2(prev, quality);
-      const due = nextDue(new Date(), next.intervalDays);
-      if (prevRow) {
-        await tx
-          .update(userSrsState)
-          .set({ ease: next.ease, intervalDays: next.intervalDays, reps: next.reps, lapses: next.lapses, dueAt: due })
-          .where(key);
-      } else {
-        await tx.insert(userSrsState).values({
-          userId,
-          srsItemId,
-          skill,
-          modality,
-          direction,
-          ease: next.ease,
-          intervalDays: next.intervalDays,
-          reps: next.reps,
-          lapses: next.lapses,
-          dueAt: due
-        });
       }
+    });
+
+  // -- SRS advance -----------------------------------------------------------
+  const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
+  const skill = lesson.skillTags[0] ?? 'reading';
+  const modality = 'text';
+  const direction = ex.type === 'card_flip' ? 'recognition' : 'production';
+  const quality = qualityFor(result, ex.type === 'card_flip');
+
+  const linked = await tx
+    .select({ srsItemId: exerciseSrsItems.srsItemId })
+    .from(exerciseSrsItems)
+    .where(eq(exerciseSrsItems.exerciseId, exerciseId));
+
+  for (const { srsItemId } of linked) {
+    const key = and(
+      eq(userSrsState.userId, userId),
+      eq(userSrsState.srsItemId, srsItemId),
+      eq(userSrsState.skill, skill),
+      eq(userSrsState.modality, modality),
+      eq(userSrsState.direction, direction)
+    );
+    const prevRow = (await tx.select().from(userSrsState).where(key))[0];
+    const prev: SrsState = prevRow
+      ? { ease: prevRow.ease, intervalDays: prevRow.intervalDays, reps: prevRow.reps, lapses: prevRow.lapses }
+      : { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 };
+    const next = sm2(prev, quality);
+    const due = nextDue(new Date(), next.intervalDays);
+    if (prevRow) {
+      await tx
+        .update(userSrsState)
+        .set({ ease: next.ease, intervalDays: next.intervalDays, reps: next.reps, lapses: next.lapses, dueAt: due })
+        .where(key);
+    } else {
+      await tx.insert(userSrsState).values({
+        userId,
+        srsItemId,
+        skill,
+        modality,
+        direction,
+        ease: next.ease,
+        intervalDays: next.intervalDays,
+        reps: next.reps,
+        lapses: next.lapses,
+        dueAt: due
+      });
     }
-    return true;
-  });
+  }
+  return true;
 }
 
 /** Touch last-visited (lesson page load). */

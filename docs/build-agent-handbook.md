@@ -152,6 +152,8 @@ A table that holds an email address instead of a `user_id` (because the address 
 
 An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
+Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. A sign-out form clears them with `onsubmit={clearGuest}`; give a new one the same. What the browser keeps is described on the About page.
+
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:

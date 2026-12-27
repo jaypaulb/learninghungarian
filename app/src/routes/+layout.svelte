@@ -6,6 +6,8 @@
   import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
   import { MENU, MORE, isCurrent } from '$lib/features';
+  import GuestMerge from '$lib/GuestMerge.svelte';
+  import { clearGuest } from '$lib/guest-progress';
   onMount(restoreVoice);
   let { children, data } = $props();
   onMount(() => {
@@ -95,7 +97,7 @@
       </div>
       {#if data?.user}
         <a href="/account" class="{quiet} hidden md:block">Account</a>
-        <form method="POST" action="/logout" class="hidden md:block">
+        <form method="POST" action="/logout" onsubmit={clearGuest} class="hidden md:block">
           <button class="{quiet} whitespace-nowrap">Sign out</button>
         </form>
       {:else}
@@ -107,6 +109,7 @@
 </header>
 
 <div id="main">
+  <GuestMerge userId={data.user?.id} />
   {@render children()}
 </div>
 

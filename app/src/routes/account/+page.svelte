@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { clearGuest } from '$lib/guest-progress';
   let { data } = $props();
   let confirming = $state(false);
 </script>
@@ -38,7 +39,7 @@
           >Delete my account</button
         >
       {:else}
-        <form method="POST" action="?/delete">
+        <form method="POST" action="?/delete" onsubmit={clearGuest}>
           <button
             type="submit"
             class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"

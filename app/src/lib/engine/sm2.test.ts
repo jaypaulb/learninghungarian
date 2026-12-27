@@ -25,6 +25,12 @@ describe('sm2', () => {
     expect(s3.intervalDays).toBeGreaterThan(6 * 2); // ease ~2.6
   });
 
+  it('never schedules more than a year ahead, however often a card is answered', () => {
+    let s = INITIAL_SRS;
+    for (let i = 0; i < 1000; i++) s = sm2(s, 5);
+    expect(s.intervalDays).toBe(365);
+  });
+
   it('failure resets reps and interval, counts a lapse, drops ease', () => {
     const grown = sm2(sm2(INITIAL_SRS, 5), 5);
     const failed = sm2(grown, 1);

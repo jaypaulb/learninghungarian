@@ -123,6 +123,13 @@ test('an answer is dropped when another account signs in before it is sent again
   expect(body.attemptLog).toEqual([]);
   expect(body.exerciseProgress).toEqual([]);
   expect(sent).toBe(2);
+
+  // the page has read its data again, so the next answer is made for the second account
+  await page.waitForLoadState('networkidle');
+  const stored = page.waitForResponse((r) => r.url().endsWith('/api/attempts') && r.ok());
+  await ex.getByRole('button', { name: 'Check' }).click();
+  await stored;
+  expect((await exported(page.request)).attemptLog).toHaveLength(1);
 });
 
 test('bad event fields are refused', async ({ page, baseURL }) => {

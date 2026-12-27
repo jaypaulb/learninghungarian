@@ -39,6 +39,25 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Without an account</h2>
+    <p>
+      When you answer exercises without signing in, your browser keeps a list of them on your device:
+      which exercise, whether the answer was right, nearly right (accents) or wrong, when you gave it,
+      and a random number that stops it being counted twice. What you typed is not kept. The list
+      holds at most 2,000 answers, and the oldest go first. Your browser also notes, until you close
+      the tab, that you have been invited to create an account. We do not receive the list while you are
+      signed out. Visits are still counted, as described below.
+    </p>
+    <p>
+      The list is sent to us only when you create an account or sign in on this device. A new account,
+      or one with no answers yet, gets it straight away. An account that already has answers asks you
+      first, and you can add the list or discard it. Once added or discarded, or when you sign out or
+      delete your account, it is removed from your device. Clearing your browser’s data for this site
+      removes it too.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">Counting visits</h2>
     <p>
       To see whether changes help, we count visits with Umami, which runs on this project’s own
