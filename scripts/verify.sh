@@ -7,6 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh
 source scripts/dev-env.sh
+# Tests use the mock, even when dev-env.sh found a running language service.
+unset NLP_BASE_URL
 
 steps=(setup types unit stack browser a11y)
 fast=0

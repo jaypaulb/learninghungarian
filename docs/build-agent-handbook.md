@@ -129,6 +129,8 @@ No test may call a real service or need a key.
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
 
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL`, so tests always use the mock. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL` after sourcing `dev-env.sh`.
+
 Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`.

@@ -1,7 +1,12 @@
+import json
+from concurrent.futures import ThreadPoolExecutor
+from itertools import product
+
 import pytest
 from fastapi.testclient import TestClient
 
-from app import MAX_CHARS, MAX_WORDS, app
+import app as service
+from app import MAX_CHARS, MAX_WORD_CHARS, MAX_WORDS, app
 
 
 @pytest.fixture(scope="module")
@@ -67,6 +72,11 @@ def test_text_limit(client):
     assert client.post("/analyze", json={"text": "a " * (MAX_CHARS // 2)}).status_code == 200
 
 
+def test_text_with_a_lone_surrogate(client):
+    response = client.post("/analyze", content=json.dumps({"text": "\ud800"}), headers={"content-type": "application/json"})
+    assert response.status_code == 422
+
+
 def test_spell(client):
     words = ["házakban", "olvasom", "hazzakban", "xqzt", "hazzakban"]
     assert client.post("/spell", json={"words": words}).json() == {"unknown": ["hazzakban", "xqzt"]}
@@ -75,3 +85,40 @@ def test_spell(client):
 
 def test_spell_limit(client):
     assert client.post("/spell", json={"words": ["ház"] * (MAX_WORDS + 1)}).status_code == 413
+
+
+@pytest.mark.parametrize("word", ["a" * (MAX_WORD_CHARS + 1), "ház\nxqzt", "ház\r", "a\tb", "a\x00", "a\u2028b", "\ud800"])
+def test_spell_rejects_bad_words(client, word):
+    # sent as raw JSON: the lone surrogate cannot be encoded as UTF-8
+    body = json.dumps({"words": ["ház", word]})
+    assert client.post("/spell", content=body, headers={"content-type": "application/json"}).status_code == 422
+
+
+def test_spell_accepts_the_longest_word(client):
+    assert client.post("/spell", json={"words": ["a" * MAX_WORD_CHARS]}).status_code == 200
+
+
+def test_new_words_do_not_grow_the_model(client):
+    # made-up words, different in every batch
+    stems = ("".join(letters) for letters in product("bdgklmnprstvz", repeat=4))
+
+    def batch():
+        analyze(client, " ".join(f"{next(stems)}okban" for _ in range(500)))
+
+    batch()  # the first request may fill caches that stay
+    size = len(service.nlp.vocab.strings)
+    for _ in range(3):
+        batch()
+    assert len(service.nlp.vocab.strings) == size
+
+
+def test_overlapping_requests(client):
+    # a different number of repeats each, so that the requests do not finish in step
+    cases = [(" ".join([text] * (1 + i % 7)), lemmas) for i, (text, lemmas) in enumerate(GOLD * 4)]
+    expected = [analyze(client, text) for text, _ in cases]
+    with ThreadPoolExecutor(16) as pool:
+        got = list(pool.map(lambda case: analyze(client, case[0]), cases))
+    assert got == expected
+    for sentences, (_, lemmas) in zip(got, cases):
+        found = {t["text"]: t["lemma"] for s in sentences for t in s["tokens"]}
+        assert {word: found.get(word) for word in lemmas} == lemmas
