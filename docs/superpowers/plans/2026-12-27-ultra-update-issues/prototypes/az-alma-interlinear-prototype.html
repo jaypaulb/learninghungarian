@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Az alma (the apple) - reading prototype</title>
+<style>
+body{font:17px/1.4 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#faf8f4;color:#222}
+.s{background:#fff;border:1px solid #e4dfd5;border-radius:10px;padding:12px;margin:10px 0}
+button{font:inherit;cursor:pointer}
+.w{display:inline-flex;flex-direction:column;align-items:center;background:none;border:0;padding:2px 6px;vertical-align:top;color:inherit}
+.hu{font-size:24px}.hu b{font-weight:400;color:#b4461e}
+.g{font-size:13px;color:#666;min-height:18px}
+.hid .g{visibility:hidden}.hid{border-bottom:2px dotted #bbb}
+.tools button,.bar button{font-size:13px;border:1px solid #ccc;border-radius:6px;background:#fff;padding:4px 10px;margin:4px 4px 0 0}
+.en{color:#1d5c8a;margin-top:6px}
+</style>
+<h1>Az alma <small>(the apple)</small></h1>
+<p>Read each line using the English under the words. <b style="color:#b4461e">Orange</b> parts are endings stuck onto a word. After you have met a word 3 times, its English hides itself: guess, then tap to check. Then read the whole story again.</p>
+<div class="bar"><button id="all">Show all English</button><button id="none">Hide all English</button></div>
+<div id="story"></div>
+<script>
+// word = "stem+ending/stem+ending"; punctuation is added after the slash part with ~
+const S=[
+["Ez/this Anna/Anna~.","This is Anna."],
+["Anna/Anna itthon/at-home van/is~.","Anna is at home."],
+["Ez/this a/the ház/house~.","This is the house."],
+["Anna/Anna a/the ház+ban/house+in van/is~.","Anna is in the house."],
+["Anna/Anna a/the konyhá+ban/kitchen+in van/is~.","Anna is in the kitchen."],
+["A/the konyhá+ban/kitchen+in van/there-is egy/a asztal/table~.","There is a table in the kitchen."],
+["Az/the asztal+on/table+on van/there-is egy/an alma/apple~.","There is an apple on the table."],
+["Anna/Anna éhes/hungry~.","Anna is hungry."],
+["Anna/Anna eszik/eats egy/an almá+t/apple+(object)~.","Anna eats an apple."],
+["Az/the alma/apple finom/tasty~.","The apple is tasty."],
+["Péter/Peter is/also itthon/at-home van/is~.","Peter is at home too."],
+["Péter/Peter nincs/is-not a/the konyhá+ban/kitchen+in~.","Peter is not in the kitchen."],
+["Péter/Peter a/the kert+ben/garden+in van/is~.","Peter is in the garden."],
+["A/the kert+ben/garden+in van/there-is egy/a kutya/dog~.","There is a dog in the garden."],
+["A/the kutya/dog is/also éhes/hungry~.","The dog is hungry too."],
+["– Anna/Anna~, hol/where van/is az/the alma/apple~?","\"Anna, where is the apple?\""],
+["– Az/the alma/apple nincs/is-not itt/here~.","\"The apple isn't here.\""],
+["– Hol/where van/is~?","\"Where is it?\""],
+["– A/the has+am+ban/stomach+my+in~!","\"In my stomach!\""],
+["A/the kutya/dog szomorú/sad~.","The dog is sad."]];
+// meanings that are the same word count together
+const same={az:"a","konyhá":"konyha","almá":"alma","ben":"ban"};
+const key=h=>{const k=h.split("+")[0].toLowerCase();return same[k]||k};
+const seen={},story=document.getElementById("story");
+const voice=()=>window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith("hu"));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+for(const [line,en] of S){
+  const s=el("div","s"),said=[];
+  for(const tok of line.split(" ")){
+    if(tok==="–"){s.append("– ");continue}
+    const [body,p=""]=tok.split("~"),[h,g]=body.split("/");
+    const k=key(h);seen[k]=(seen[k]||0)+1;
+    const w=el("button","w"+(seen[k]>3?" hid":"")),hu=el("span","hu");
+    h.split("+").forEach((part,i)=>hu.append(i?el("b","",part):part));
+    hu.append(p);
+    w.append(hu,el("span","g",g.replaceAll("+"," + ")));
+    w.onclick=()=>w.classList.toggle("hid");
+    s.append(w);said.push(h.replaceAll("+","")+p);
+  }
+  const tools=el("div","tools"),m=el("button","","Sentence in English"),t=el("div","en",en);
+  t.hidden=true;m.onclick=()=>t.hidden=!t.hidden;
+  const a=el("button","","Listen");
+  a.onclick=()=>{const v=voice();if(!v){a.textContent="No Hungarian voice on this device";return}
+    const u=new SpeechSynthesisUtterance(said.join(" "));u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)};
+  tools.append(m,a);s.append(tools,t);story.append(s);
+}
+voice();
+const set=h=>document.querySelectorAll(".w").forEach(w=>w.classList.toggle("hid",h));
+document.getElementById("all").onclick=()=>set(false);
+document.getElementById("none").onclick=()=>set(true);
+console.assert(document.querySelectorAll(".s").length===S.length&&!story.textContent.includes("undefined"),"story render failed");
+</script>

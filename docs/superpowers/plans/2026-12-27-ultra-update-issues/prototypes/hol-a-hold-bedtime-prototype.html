@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hol a hold? (Where is the moon?)</title>
+<style>
+body{font:17px/1.4 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#faf8f4;color:#222}
+.s{background:#fff;border:1px solid #e4dfd5;border-radius:10px;padding:12px;margin:10px 0}
+button{font:inherit;cursor:pointer}
+.w{display:inline-flex;flex-direction:column;align-items:center;background:none;border:0;padding:2px 6px;vertical-align:top;color:inherit}
+.hu{font-size:24px}.hu b{font-weight:400;color:#b4461e}
+.g{font-size:13px;color:#666;min-height:18px}
+.hid .g{visibility:hidden}.hid{border-bottom:2px dotted #bbb}
+.tools button,.bar button{font-size:13px;border:1px solid #ccc;border-radius:6px;background:#fff;padding:4px 10px;margin:4px 4px 0 0}
+.en{color:#1d5c8a;margin-top:6px}
+</style>
+<h1>Hol a hold? <small>(Where is the moon?)</small></h1><p>A bedtime story to read aloud to a small child. Do the animal noises.</p>
+<p>Read each line using the English under the words. <b style="color:#b4461e">Orange</b> parts are endings stuck onto a word. After you have met a word 3 times, its English hides itself: guess, then tap to check. Then read the whole story again.</p>
+<div class="bar"><button id="all">Show all English</button><button id="none">Hide all English</button></div>
+<div id="story"></div>
+<script>
+// word = "stem+ending/stem+ending"; punctuation is added after the slash part with ~
+const S=[["Este/evening van/it-is~.", "It is evening."], ["Péter/Péter nem/not alszik/sleeps~.", "Péter is not sleeping."], ["Péter/Péter kinéz/looks-out az/the ablak+on/window+through~.", "Péter looks out of the window."], ["– Hol/where a/the hold/moon~?", "\"Where is the moon?\""], ["Nincs/there-is-no hold/moon~!", "No moon!"], ["A/the kutya/dog alszik/sleeps~.", "The dog is asleep."], ["– Kutya/dog~, hol/where a/the hold/moon~?", "\"Dog, where is the moon?\""], ["– Vau/woof~! Nem/not tudom/I-know~.", "\"Woof! I don't know.\""], ["– Gyere/come~, keressük/let's-search meg/(and-find)~!", "\"Come on, let's find it!\""], ["A/the macska/cat mosakszik/is-washing~.", "The cat is having a wash."], ["– Macska/cat~, hol/where a/the hold/moon~?", "\"Cat, where is the moon?\""], ["– Miau/meow~! Nem/not tudom/I-know~.", "\"Meow! I don't know.\""], ["– Gyere/come~, keressük/let's-search meg/(and-find)~!", "\"Come on, let's find it!\""], ["A/the béka/frog ül/sits a/the tó+nál/pond+by~.", "The frog is sitting by the pond."], ["– Béka/frog~, hol/where a/the hold/moon~?", "\"Frog, where is the moon?\""], ["– Brekeke/ribbit~! A/the hold/moon a/the tó+ban/pond+in van/is~!", "\"Ribbit! The moon is in the pond!\""], ["Péter/Péter néz/looks~. A/the kutya/dog néz/looks~. A/the macska/cat néz/looks~.", "Péter looks. The dog looks. The cat looks."], ["A/the hold/moon a/the tó+ban/pond+in van/is~!", "The moon IS in the pond!"], ["– Hopp/hup~! – A/the béka/frog beugrik/jumps-in a/the tó+ba/pond+into~.", "\"Hup!\" The frog jumps into the pond."], ["Csobb/splash~!", "SPLASH!"], ["Nincs/there-is-no hold/moon~!", "No moon!"], ["– Jaj/oh-no~, béka/frog~! – mondja/says a/the kutya/dog~.", "\"Oh no, frog!\" says the dog."], ["– Jaj/oh-no~, béka/frog~! – mondja/says a/the macska/cat~.", "\"Oh no, frog!\" says the cat."], ["Péter/Péter vár/waits~.", "Péter waits."], ["A/the víz/water lassan/slowly megnyugszik/settles~.", "The water slowly goes still."], ["Péter/Péter felnéz/looks-up~.", "Péter looks up."], ["A/the hold/moon az/the ég+en/sky+in van/is~!", "The moon is in the sky!"], ["– Hát/well itt/here vagy/you-are~, hold/moon~!", "\"So THERE you are, moon!\""], ["A/the kutya/dog ásít/yawns~. A/the macska/cat ásít/yawns~.", "The dog yawns. The cat yawns."], ["Péter/Péter is/too ásít/yawns~.", "Péter yawns too."], ["– Jó/good éjt/night~, hold/moon~.", "\"Good night, moon.\""], ["– Jó/good éjt/night~, Péter/Péter~.", "\"Good night, Péter.\""]];
+// meanings that are the same word count together
+const same={az:"a","konyhá":"konyha","almá":"alma","ben":"ban"};
+const key=(h,g)=>{const k=h.split("+")[0].toLowerCase();return (same[k]||k)+"/"+g.split("+")[0]};
+const seen={},story=document.getElementById("story");
+const voice=()=>window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith("hu"));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+for(const [line,en] of S){
+  const s=el("div","s"),said=[];
+  for(const tok of line.split(" ")){
+    if(tok==="–"){s.append("– ");continue}
+    const [body,p=""]=tok.split("~"),[h,g]=body.split("/");
+    const k=key(h,g);seen[k]=(seen[k]||0)+1;
+    const w=el("button","w"+(seen[k]>3?" hid":"")),hu=el("span","hu");
+    h.split("+").forEach((part,i)=>hu.append(i?el("b","",part):part));
+    hu.append(p);
+    w.append(hu,el("span","g",g.replaceAll("+"," + ")));
+    w.onclick=()=>w.classList.toggle("hid");
+    s.append(w);said.push(h.replaceAll("+","")+p);
+  }
+  const tools=el("div","tools"),m=el("button","","Sentence in English"),t=el("div","en",en);
+  t.hidden=true;m.onclick=()=>t.hidden=!t.hidden;
+  const a=el("button","","Listen");
+  a.onclick=()=>{const v=voice();if(!v){a.textContent="No Hungarian voice on this device";return}
+    const u=new SpeechSynthesisUtterance(said.join(" "));u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)};
+  tools.append(m,a);s.append(tools,t);story.append(s);
+}
+voice();
+const set=h=>document.querySelectorAll(".w").forEach(w=>w.classList.toggle("hid",h));
+document.getElementById("all").onclick=()=>set(false);
+document.getElementById("none").onclick=()=>set(true);
+console.assert(document.querySelectorAll(".s").length===S.length&&!story.textContent.includes("undefined"),"story render failed");
+</script>

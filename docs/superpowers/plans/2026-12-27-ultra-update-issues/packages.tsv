@@ -1,0 +1,104 @@
+id	title	deps	size	model	flags
+G01	Build-agent handbook, setup script and isolated test stack		M	sonnet	
+G02	Move the runtime to Node 24	G01	S	sonnet	
+G03	"Tutor says ""unavailable"" in production when no AI is configured"	G01	S	sonnet	
+G04	Correct the residency-exam claim in site copy and the tutor prompt	G01	S	sonnet	needs-jaypaul
+G05	Content-type registry for the importer and audio discovery	G01	M	sonnet	
+G06	Answer event log with idempotent events, and the user-data registry test	G01	M	sonnet	schema
+G07	App shell: navigation, Today page frame, design tokens, feature switches	G01	L	opus	
+G08	Progress for visitors without an account, merged at sign-up	G06	M	sonnet	
+G09	Visit analytics and event names	G01	S	sonnet	
+G10	Audio store outside git: manifest, single-voice folder, quota guard, static file service	G05,G12	L	sonnet	
+G11	Audio quality check by speech round trip	G10	M	sonnet	
+G12	Credits page and per-item attribution rules	G01	S	sonnet	
+G13	Hungarian AI benchmark and model comparison	G01	M	opus	
+G14	AI routing per task with an atomic monthly budget	G03,G13	M	sonnet	schema
+G15	Search foundation: sitemap registry, page metadata, performance budget	G07	M	sonnet	
+G16	Fix the copyright line in LICENSE and choose the content licence	G12	S	sonnet	needs-jaypaul
+L0	Release phase 0	G01,G02,G03,G05,G06,G07,G08,G09,G10,G11,G12,G13,G14,G15	S	sonnet	release,needs-jaypaul
+W01	Language service (HuSpaCy and hunspell)	G01	M	sonnet	
+W02	Dictionary import from Wiktionary with canonical tags	G05,G12	L	sonnet	schema
+W03	Frequency ranks and level word lists	W01,W02	M	sonnet	
+W04	Word look-up API with ambiguity handling	W01,W02	M	sonnet	
+W05	Ending explainer with a measured gold set	W04	L	opus	
+W06	Tap-any-word popover	W04,W05,G07	M	sonnet	
+W07	Example sentence corpus with per-sentence attribution	W01,W02,W03,G12	M	sonnet	schema
+W08	Dictionary pages and search	W03,W06,W07,G15	M	sonnet	
+W09	Table component and conjugation pages	W08	M	sonnet	
+W10	Known-words record and personal review deck	W06,G06	M	sonnet	schema
+W11	Content checks (content:qa)	W01,W04,G05	M	sonnet	
+W12	Dictionary audio for headwords and examples, with a coverage report	W03,W07,G10,G11	M	sonnet	schema
+L1	Release phase 1	L0,W01,W02,W03,W04,W05,W06,W07,W08,W09,W10,W11,W12	S	sonnet	release,needs-jaypaul
+R01	Story content type, validator and level gate	G05,W03,W04	L	opus	schema
+R02	Story reader: interlinear and tap-to-gloss modes	R01,W06,W10,G15	L	sonnet	schema
+R03	Sentence-by-sentence audio with highlighting	R02,G10	M	sonnet	schema
+R04	Library page	R02	M	sonnet	
+R05	Native review queue, reviewer role and coverage report	R01,G07,G06	M	sonnet	schema
+R06	Story authoring tool and guide	R01,W11,G10,G11	M	sonnet	
+R07	Illustration pipeline	G10	M	sonnet	
+R08	Story pilot: 10 stories and a throughput report	R06,R03,R05	M	opus	content
+R09	A1 stories: 32	R08	L	opus	content
+R10	Bedtime series: 10 illustrated stories	R08,R07	M	opus	content
+R11	A2 stories, batch 1: 25	R08	L	opus	content
+R12	A2 stories, batch 2: 25	R11	L	opus	content
+R13	Real-life dialogues: 30	R08	L	opus	content
+R14	B1 stories, batch 1: 25 including 18 exam-topic readers	R08,E01	L	opus	content,schema
+R15	B1 stories, batch 2: 25	R14	L	opus	content
+R16	B2 stories: 30 including retold classics	R08	L	opus	content
+R17	Dictation and shadowing	R03	M	sonnet	
+R18	Paste your own text	R02,W01	M	sonnet	
+R19	Comprehension questions and story words to review	R02,W10	M	sonnet	
+L2	Release phase 2	L1,R01,R02,R03,R04,R05,R06,R07,R08,R09,R17,R18,R19	S	sonnet	release,needs-jaypaul
+P01	FSRS scheduler with state conversion	G02,G06	M	opus	schema
+P02	Exercise tags and learner skill model	G06	M	sonnet	schema
+P03	Drill framework (sentence frames and fillers) and Practice hub	G05,G07,W04,P02,G15	L	sonnet	schema
+P04	Case and vowel-harmony drills	P03,W11	M	opus	content
+P05	Conjugation and definite-or-indefinite drills	P03,W11	M	opus	content
+P06	Numbers, times, dates and prices by ear	P03,G10,G11	M	sonnet	
+P07	Verbal prefix and word-order drill banks	P03,W11	M	opus	content
+P08	Minimal-pair listening	P03,G10,R05,G11	M	sonnet	needs-jaypaul
+P09	Review upgrade: sentence gaps, audio cards, daily cap	P01,W07,W12	M	sonnet	schema
+P10	Grammar guide page type	G05,G07,G15,P03	M	sonnet	schema
+P11	Grammar guide pilot: 8 topics	P10,W11,G10,G11	M	opus	content
+P12	Grammar guide batch 1: 24 topics	P11	L	opus	content
+P13	Grammar guide batch 2: 24 topics	P12	L	opus	content
+P14	Grammar guide batch 3: 24 topics	P13	L	opus	content
+P15	Placement test and can-do list	P02	M	sonnet	
+P16	Today session composer with resumable lessons	P01,P02,R04,G07	M	sonnet	schema
+L3	Release phase 3	L2,P01,P02,P03,P04,P05,P06,P07,P08,P09,P10,P11,P12,P15,P16	S	sonnet	release,needs-jaypaul
+S01	Speech services: Piper for replies and a Whisper model test	G01	M	sonnet	
+S02	Explain-this tutor and level from progress	G14,P02	M	sonnet	
+S03	Conversation scenario engine	G05,G14,S01,G06	L	sonnet	schema
+S04	30 conversation scenarios	S03,W11	L	opus	content
+S05	Writing lab with exam-criteria feedback	G14,P02,W01,E01,G06	L	sonnet	schema
+L4	Release phase 4	L3,S01,S02,S03,S04,S05	S	sonnet	release,needs-jaypaul
+E01	Exam research pack	G01	M	opus	
+E02	Timed exam engine	E01,G05,G06,G07	L	sonnet	schema
+E03	Cultural knowledge exam track	E02,R14	L	opus	content
+E04	ECL-format papers at A2	E02,G10,W11,R07,G11	L	opus	content
+E05	ECL-format papers at B1	E04	L	opus	content
+E06	ECL-format papers at B2	E05	L	opus	content
+E07	Writing module for mock exams	E02,S05	M	sonnet	
+E08	Speaking module for mock exams	E02,S03,R07	M	sonnet	
+E09	Study planner and exam pages	E01,P16,G15	M	sonnet	
+L5	Release phase 5	L4,E01,E02,E03,E04,E05,E06,E07,E08,E09	S	sonnet	release,needs-jaypaul
+X01	Installable app with offline reading and queued answers	G08,G10,R03	L	opus	
+X02	Habit, progress statistics and retention report	G06,P16	M	sonnet	schema
+X03	Anki, print and data exports	W02,W07,P09,G12	M	sonnet	
+X04	Passkeys, recovery codes and sign-up protection	G01,G06	M	opus	schema
+X05	Operations: backups, monitoring, rate limits, caching, load test	G09,G10,L5	M	sonnet	
+X06	Lesson deepening: links, practise-more and missing speaking tasks	P04,P05,P06,P07,P14,R09,R12,R13,R15,R16,S04	M	opus	content
+X07	Accessibility audit by hand	L5	M	sonnet	
+X08	Launch kit, public changelog and reviewer recruitment drafts	X05,G15	S	sonnet	
+L6	Release phase 6	L5,X01,X02,X03,X04,X05,X06,X07,X08,R10,R11,R12,R13,R15,R16,P13,P14	S	sonnet	release,needs-jaypaul
+Z01	Podcast feed of story audio	R03,L6	S	sonnet	stretch
+Z02	Pronunciation research spike	S01,L6	L	opus	stretch
+Z03	Pronunciation feedback in speaking exercises	Z02,L6	M	sonnet	stretch
+Z04	Class mode for teachers	X02,L6	L	sonnet	stretch
+Z05	Instruction in German, Ukrainian and Russian	P14,L6	L	opus	stretch
+Z06	Store wrappers	X01,L6	M	sonnet	stretch,needs-jaypaul
+Z07	C1 track	P14,L6	L	opus	stretch,content
+Z08	Citizenship exam track	E03,L6	L	opus	stretch,content
+Z09	Dark theme	G07,L6	M	sonnet	stretch
+Z10	Word-by-word read-along highlighting	R03,L6	M	sonnet	stretch
+Z11	Offline reviews	X01,P01,L6	L	opus	stretch
