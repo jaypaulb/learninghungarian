@@ -1,4 +1,4 @@
-import { test as base, type Page, type Request } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
@@ -19,23 +19,9 @@ export const test = base.extend({
   page: async ({ page }, use) => {
     const goto = page.goto.bind(page);
     page.goto = async (url, options) => {
-      if (options?.waitUntil) return goto(url, options);
-      // Chromium drops every open request when a network interface comes or goes, which happens when
-      // anyone on this machine starts or stops a container. The page's scripts are then lost, so
-      // load it again. Only for that error: any other failed script must still fail the test.
-      for (let attempt = 1; ; attempt++) {
-        let onFailed = (_: Request) => {};
-        const dropped = new Promise<'dropped'>((resolve) => {
-          onFailed = (r) => void (r.failure()?.errorText === 'net::ERR_NETWORK_CHANGED' && resolve('dropped'));
-        });
-        page.on('requestfailed', onFailed);
-        try {
-          const response = await goto(url, options);
-          if ((await Promise.race([waitForHydration(page), dropped])) !== 'dropped' || attempt === 3) return response;
-        } finally {
-          page.off('requestfailed', onFailed);
-        }
-      }
+      const response = await goto(url, options);
+      if (!options?.waitUntil) await waitForHydration(page);
+      return response;
     };
     await use(page);
   }
