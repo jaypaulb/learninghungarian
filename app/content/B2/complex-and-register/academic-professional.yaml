@@ -20,6 +20,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), work and formal communication"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes and word order in negation"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking tasks (presenting and discussing a topic)"
+defaultSkills: [meetings]
 blocks:
   - type: prose
     payload:
@@ -117,6 +118,7 @@ exercises:
       hint: "one word: the I-form conditional of szeret (to like)"
       translation: "Today I'd like to talk about our project."
   - id: ex6
+    skills: [meetings, negation]
     type: transform
     srs: ["vocab:egyetert"]
     payload:

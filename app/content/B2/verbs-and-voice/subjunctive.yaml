@@ -20,6 +20,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on the imperative/subjunctive and its use in subordinate clauses"
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), imperative/subjunctive mood and complement clauses"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), the imperative"
+defaultSkills: [subjunctive]
 blocks:
   - type: prose
     payload:
@@ -113,6 +114,7 @@ exercises:
       options: ["jössz", "gyere"]
       correct: "jössz"
   - id: ex4
+    skills: [conditional]
     type: card_flip
     srs: ["grammar:barcsak-conditional", "vocab:barcsak"]
     payload: { front: "Bárcsak itt lennél!", back: "I wish you were here! (bárcsak + conditional)" }

@@ -45,6 +45,10 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 
 For versioned content call `guardVersion(kind, id, version, hash, previous)` before writing, with `hash` from `contentHash(...)` and `previous` as `{ version, hash }` read from the database (or `undefined` for new content). Read YAML with `loadYaml(path)`. All three are exported by `content-types.mjs`.
 
+## Skill tags
+
+`app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
+
 ## Module file (`_module.yaml`)
 
 ```yaml

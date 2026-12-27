@@ -19,6 +19,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), everyday expressions"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 reading and speaking tasks"
+defaultSkills: [idioms]
 blocks:
   - type: prose
     payload:
@@ -84,6 +85,7 @@ srsItems:
     payload: { front: "Lassan járj, tovább érsz.", back: "More haste, less speed (lit. walk slowly, you'll get further)." }
 exercises:
   - id: ex1
+    skills: [proverbs]
     type: mcq
     srs: ["vocab:alma-fajatol"]
     payload:
@@ -100,6 +102,7 @@ exercises:
       front: "rossz fát tesz a tűzre"
       back: "to be up to no good (lit. puts bad wood on the fire)"
   - id: ex3
+    skills: [proverbs]
     type: dropdown
     srs: ["vocab:ajandek-lonak"]
     payload:
@@ -107,6 +110,7 @@ exercises:
       options: ["fogát", "lábát", "szemét"]
       correct: "fogát"
   - id: ex4
+    skills: [proverbs]
     type: fill_blank
     srs: ["vocab:addig-usd-a-vasat"]
     payload:
@@ -115,6 +119,7 @@ exercises:
       hint: "one word, as in the proverb: 'warm, hot'"
       translation: "Strike the iron while it is hot."
   - id: ex5
+    skills: [proverbs]
     type: fill_blank
     srs: ["vocab:kutyabol-szalonna"]
     payload:
@@ -123,6 +128,7 @@ exercises:
       hint: "one word: 'bacon'"
       translation: "A dog won't turn into bacon."
   - id: ex6
+    skills: [idioms, past-tense]
     type: transform
     srs: ["vocab:rossz-fat-tesz"]
     payload:
@@ -131,6 +137,7 @@ exercises:
       answer: "A gyerekek rossz fát tettek a tűzre"
       translation: "The children are up to no good. -> The children got up to mischief."
   - id: ex7
+    skills: [proverbs]
     type: sentence_build
     srs: ["vocab:lassan-jarj"]
     payload:
@@ -167,6 +174,7 @@ exercises:
         - "Trust them, they work very hard."
       correctIndex: 0
   - id: ex10
+    skills: [proverbs]
     type: speaking
     srs: ["vocab:kutyabol-szalonna"]
     payload:

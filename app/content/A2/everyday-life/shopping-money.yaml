@@ -19,6 +19,7 @@ prerequisites: [a1-numbers, a2-food-restaurant]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on numerals and on the accusative case"
   - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on numerals and the accusative"
+defaultSkills: [shopping]
 blocks:
   - type: prose
     payload:
@@ -86,6 +87,7 @@ exercises:
       options: ["How much does it cost?", "Where is the shop?", "What would you like?"]
       correctIndex: 0
   - id: ex2
+    skills: [plural-after-numbers]
     type: dropdown
     srs: ["grammar:singular-after-measure"]
     payload:
@@ -93,6 +95,7 @@ exercises:
       options: ["alma", "almák", "almát"]
       correct: "alma"
   - id: ex3
+    skills: [shopping, plural]
     type: dropdown
     srs: ["vocab:mennyibe-kerul"]
     payload:
@@ -104,6 +107,7 @@ exercises:
     srs: ["vocab:olcso", "vocab:draga"]
     payload: { front: "olcsó / drága", back: "cheap / expensive" }
   - id: ex5
+    skills: [shopping, numbers]
     type: fill_blank
     srs: ["vocab:otszaz"]
     payload:
@@ -112,6 +116,7 @@ exercises:
       hint: "Write the number as a word: öt + száz."
       translation: "A kilo of apples is 500 forints."
   - id: ex6
+    skills: [shopping, plural]
     type: transform
     srs: ["vocab:mennyibe-kerul"]
     payload:
@@ -137,6 +142,7 @@ exercises:
           after: " forint lesz."
           translation: "Here you are. Anything else? — No, thank you. — Then that will be eight hundred forints."
   - id: ex8
+    skills: [shopping, numbers]
     type: listening
     payload:
       audioText: "A kenyér hatszáz forint."

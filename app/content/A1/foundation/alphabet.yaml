@@ -17,6 +17,7 @@ minutes: 20
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), ch. 1 (alphabet & pronunciation)"
   - "MagyarOK A1 (Szita/Pelcz), unit 1"
+defaultSkills: [pronunciation]
 blocks:
   - type: prose
     payload:
@@ -91,6 +92,7 @@ exercises:
       options: ["gy", "ny", "ty"]
       correct: "gy"
   - id: ex4
+    skills: [numbers, pronunciation]
     type: card_flip
     srs: ["vocab:nyolc"]
     payload: { front: "nyolc", back: "eight (8) — pronounced 'nyolts'" }
@@ -101,6 +103,7 @@ exercises:
       options: ["vowel length", "word stress", "a question"]
       correctIndex: 0
   - id: ex6
+    skills: [vocabulary]
     type: fill_blank
     srs: ["vocab:es"]
     payload:
@@ -114,6 +117,7 @@ exercises:
       options: ["first syllable", "last syllable", "it varies"]
       correctIndex: 0
   - id: ex8
+    skills: [numbers, pronunciation]
     type: listening
     srs: ["vocab:nyolc"]
     payload:
@@ -123,6 +127,7 @@ exercises:
       hint: "One word. Remember: ny is a single letter."
       translation: "eight"
   - id: ex9
+    skills: [greetings]
     type: listening
     payload:
       audioText: "szia"
@@ -130,6 +135,7 @@ exercises:
       options: ["hi (informal)", "thank you", "goodbye (formal)"]
       correctIndex: 0
   - id: ex10
+    skills: [numbers, pronunciation]
     type: speaking
     srs: ["vocab:nyolc"]
     payload:

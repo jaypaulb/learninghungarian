@@ -18,6 +18,7 @@ prerequisites: [a1-nouns-articles]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §3 (adjectives)"
   - "MagyarOK A1 (Szita/Pelcz), unit 3-4"
+defaultSkills: [adjectives]
 blocks:
   - type: table
     payload:
@@ -57,6 +58,7 @@ exercises:
       options: ["olcsó", "régi", "rossz"]
       correctIndex: 0
   - id: ex2
+    skills: [adjectives, plural]
     type: dropdown
     srs: ["grammar:adjective-agreement"]
     payload:
