@@ -49,6 +49,8 @@ services:
       PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}
       # speech-to-text (speaking exercises)
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
+      # language service (nyolc-nlp.yml), e.g. http://nyolc-nlp:8001
+      NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
       # feedback -> PII-free GitHub issues (empty = skipped-with-log)

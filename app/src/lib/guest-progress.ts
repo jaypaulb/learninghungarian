@@ -1,11 +1,12 @@
 // Answers given without an account, kept in this browser until the learner creates one or signs in.
 // The About page says what is stored here: change it together with this file.
 import type { AnswerClass } from '$lib/engine/validate';
+import type { SelfGrade } from '$lib/engine/scheduler';
 
 export const GUEST_KEY = 'lh.guest.v1';
 export const GUEST_CAP = 2000;
 
-export type GuestEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: string };
+export type GuestEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: string; selfGraded?: SelfGrade };
 
 // Storage can be blocked or full, and its content can be anything: never let that break a lesson.
 export function guestEvents(): GuestEvent[] {
@@ -18,7 +19,8 @@ export function guestEvents(): GuestEvent[] {
         typeof e?.exerciseId === 'string' &&
         ['correct', 'accent', 'wrong'].includes(e.result) &&
         typeof e.eventId === 'string' &&
-        typeof e.occurredAt === 'string'
+        typeof e.occurredAt === 'string' &&
+        [undefined, 'hard', 'easy'].includes(e.selfGraded)
     );
   } catch {
     return [];
@@ -34,8 +36,8 @@ function save(events: GuestEvent[]) {
   }
 }
 
-export function addGuestEvent({ exerciseId, result, eventId, occurredAt }: GuestEvent) {
-  save([...guestEvents(), { exerciseId, result, eventId, occurredAt }]);
+export function addGuestEvent({ exerciseId, result, eventId, occurredAt, selfGraded }: GuestEvent) {
+  save([...guestEvents(), { exerciseId, result, eventId, occurredAt, selfGraded }]);
 }
 
 /** Removes only these, so that an answer another tab added in the meantime stays. */

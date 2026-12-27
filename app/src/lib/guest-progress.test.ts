@@ -15,9 +15,14 @@ describe('guest progress', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('keeps only the four event fields', () => {
+  it('keeps only the event fields', () => {
     addGuestEvent({ ...event(1), accountId: undefined, answer: 'typed text' } as GuestEvent);
     expect(guestEvents()).toEqual([event(1)]);
+  });
+
+  it('keeps how a flashcard was graded', () => {
+    addGuestEvent({ ...event(1), selfGraded: 'easy' });
+    expect(guestEvents()[0].selfGraded).toBe('easy');
   });
 
   it('drops the oldest beyond the cap', () => {

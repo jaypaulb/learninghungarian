@@ -15,7 +15,8 @@ const body = z.object({
         occurredAt: z
           .string()
           .datetime({ offset: true })
-          .refine((s) => Number.isFinite(Date.parse(s)))
+          .refine((s) => Number.isFinite(Date.parse(s))),
+        selfGraded: z.enum(['hard', 'easy']).optional()
       })
     )
     .max(GUEST_CAP)

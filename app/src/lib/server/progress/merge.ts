@@ -3,8 +3,9 @@ import { getDb } from '$lib/server/db';
 import { exerciseProgress, exercises } from '$lib/server/db/schema';
 import type { AnswerClass } from '$lib/engine/validate';
 import { recordAttemptIn } from './record-attempt';
+import type { SelfGrade } from '$lib/engine/scheduler';
 
-export type MergeEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: Date };
+export type MergeEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: Date; selfGraded?: SelfGrade };
 
 /** Whether this account has any answer of its own. Opening a lesson does not count. */
 export async function hasProgress(userId: string): Promise<boolean> {
