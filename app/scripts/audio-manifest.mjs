@@ -23,9 +23,23 @@ export const GIT_BUNDLE = 'in-git';
 /** Bundle names become file names and release tags. */
 export const BUNDLE_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
-/** @returns {Manifest} */
+/**
+ * Ids, voices and bundle names become file paths and release tags, so every one is
+ * checked here, before anything touches the file system.
+ * @returns {Manifest}
+ */
 export function loadManifest(path = MANIFEST_PATH) {
-  return JSON.parse(readFileSync(path, 'utf8'));
+  const manifest = /** @type {Manifest} */ (JSON.parse(readFileSync(path, 'utf8')));
+  for (const [id, entry] of Object.entries(manifest)) {
+    const bad = (/** @type {string} */ what) => new Error(`${path}: ${what} in entry ${JSON.stringify(id)}`);
+    if (!/^[0-9a-f]{20}$/.test(id)) throw bad('bad id');
+    for (const clip of entry.files) {
+      if (!VOICE_KEYS.includes(clip.voice)) throw bad(`unknown voice ${JSON.stringify(clip.voice)}`);
+      const bundle = bundleOf(entry, clip);
+      if (typeof bundle !== 'string' || !BUNDLE_NAME.test(bundle)) throw bad(`bad bundle name ${JSON.stringify(bundle)}`);
+    }
+  }
+  return manifest;
 }
 
 /** Sorted, so that two branches adding clips merge cleanly. */

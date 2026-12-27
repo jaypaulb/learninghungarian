@@ -1,8 +1,8 @@
 # Copy target on hal: ~/docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
 # Sends /audio/ and /img/ of the site to the file server (nyolc-static.yml), ahead
-# of the app's router in app-nyolc.yml. Keep the middlewares the same as that
-# router's, so the files are never more open than the site: if it has moved to
-# other middlewares on the host, use those here.
+# of the app's router. AT RELEASE this router must use the same middlewares as the
+# app's router on the host, whatever those are then: copy that list, including any
+# sign-in chain. The list below is only the part that is not about who may read.
 http:
   routers:
     nyolc-static-rtr:
@@ -14,7 +14,6 @@ http:
       middlewares:
         - middlewares-rate-limit
         - middlewares-nyolc-headers # defined in app-nyolc.yml
-        - middlewares-oauth
       service: nyolc-static-svc
       tls:
         certResolver: dns-cloudflare

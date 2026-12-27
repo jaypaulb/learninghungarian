@@ -131,8 +131,8 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 scp deploy/hal/app-nyolc-static.yml hal:docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
 ```
 
-Check the middlewares in `app-nyolc-static.yml` against the live app router
-before copying it. Then verify (a byte range must answer 206):
+Before copying it, make the middlewares in `app-nyolc-static.yml` the same as
+the live app router's, whatever they are at that time. Then verify (a byte range must answer 206):
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio/f/<a clip id>.mp3

@@ -249,7 +249,13 @@ Push before you merge, or nobody else can get the clips. Never make a bundle pub
 
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past
-`AUDIO_QUOTA_SHARE` of the limit (default 0.8).
+`AUDIO_QUOTA_SHARE` of the limit (default 0.8). **Run one generation at a
+time:** two runs spend from the same allowance and neither guard sees the other.
+
+**After a failure.** A paid download stays in `app/dist-audio/raw/` until its
+clip is in the manifest, and the next run uses it. A request whose outcome is
+unknown (server error, lost connection) is not retried, because it may have been
+charged; check the ElevenLabs history, then run again.
 
 **Cost per character.** Measured on 2026-12-28: one `eleven_v3` request of 100
 characters was charged **48 credits** (ElevenLabs request history; the month's
