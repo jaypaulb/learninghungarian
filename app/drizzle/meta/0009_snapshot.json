@@ -1,5 +1,5 @@
 {
-  "id": "503667ca-7fca-4a98-a1bb-22b7e791b15e",
+  "id": "9cff0e3b-235a-448d-be01-2936c26d93c0",
   "prevId": "b9601299-71f4-46e5-bc5e-8e18c39dd8be",
   "version": "7",
   "dialect": "postgresql",
@@ -467,6 +467,53 @@
           "columns": [
             "exercise_id",
             "srs_item_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.exercise_tags": {
+      "name": "exercise_tags",
+      "schema": "",
+      "columns": {
+        "exercise_id": {
+          "name": "exercise_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "exercise_tags_exercise_id_exercises_id_fk": {
+          "name": "exercise_tags_exercise_id_exercises_id_fk",
+          "tableFrom": "exercise_tags",
+          "tableTo": "exercises",
+          "columnsFrom": [
+            "exercise_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "exercise_tags_exercise_id_tag_pk": {
+          "name": "exercise_tags_exercise_id_tag_pk",
+          "columns": [
+            "exercise_id",
+            "tag"
           ]
         }
       },
@@ -954,122 +1001,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.review_log": {
-      "name": "review_log",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "bigserial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "srs_item_id": {
-          "name": "srs_item_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "skill": {
-          "name": "skill",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "modality": {
-          "name": "modality",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "direction": {
-          "name": "direction",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "rating": {
-          "name": "rating",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reviewed_at": {
-          "name": "reviewed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "elapsed_days": {
-          "name": "elapsed_days",
-          "type": "real",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "scheduled_days": {
-          "name": "scheduled_days",
-          "type": "real",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "review_log_user_id_users_id_fk": {
-          "name": "review_log_user_id_users_id_fk",
-          "tableFrom": "review_log",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "review_log_srs_item_id_srs_items_id_fk": {
-          "name": "review_log_srs_item_id_srs_items_id_fk",
-          "tableFrom": "review_log",
-          "tableTo": "srs_items",
-          "columnsFrom": [
-            "srs_item_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "review_log_user_id_event_id_srs_item_id_unique": {
-          "name": "review_log_user_id_event_id_srs_item_id_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "event_id",
-            "srs_item_id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.sessions": {
       "name": "sessions",
       "schema": "",
@@ -1186,6 +1117,78 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.user_skill_state": {
+      "name": "user_skill_state",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correct": {
+          "name": "correct",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score": {
+          "name": "score",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "user_skill_state_user_id_users_id_fk": {
+          "name": "user_skill_state_user_id_users_id_fk",
+          "tableFrom": "user_skill_state",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "user_skill_state_user_id_tag_pk": {
+          "name": "user_skill_state_user_id_tag_pk",
+          "columns": [
+            "user_id",
+            "tag"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.user_srs_state": {
       "name": "user_srs_state",
       "schema": "",
@@ -1254,37 +1257,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": 0
-        },
-        "stability": {
-          "name": "stability",
-          "type": "real",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "difficulty": {
-          "name": "difficulty",
-          "type": "real",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "fsrs_state": {
-          "name": "fsrs_state",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "last_review_at": {
-          "name": "last_review_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "scheduler": {
-          "name": "scheduler",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'sm2'"
         }
       },
       "indexes": {},

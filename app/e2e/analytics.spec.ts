@@ -103,7 +103,7 @@ test('sign-up and review are counted, a rejected sign-up is not', async ({ page 
   });
   expect(res.ok()).toBeTruthy();
   await page.goto(`${origin}/review`);
-  await page.getByLabel('flip review card').click();
+  await page.getByRole('button', { name: 'flip review card' }).click();
   await page.getByRole('button', { name: 'Knew it' }).click();
   await expect.poll(umami.names).toEqual(['signup', 'review_session']);
 

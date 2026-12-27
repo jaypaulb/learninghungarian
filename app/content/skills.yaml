@@ -1,0 +1,218 @@
+# Grammar points and topics that exercises train. An exercise names them in `skills`, or takes its
+# lesson's `defaultSkills`. `lesson` is where the point is taught. Never rename an id: learners' scores use it.
+- id: pronunciation
+  name: "Sounds and spelling"
+  level: A1
+  lesson: a1-alphabet
+- id: vowel-harmony
+  name: "Vowel harmony"
+  level: A1
+  lesson: a1-vowel-harmony
+- id: numbers
+  name: "Numbers"
+  level: A1
+  lesson: a1-numbers
+- id: greetings
+  name: "Greetings and polite phrases"
+  level: A1
+  lesson: a1-greetings
+- id: pronouns
+  name: "Personal pronouns"
+  level: A1
+  lesson: a1-pronouns-questions
+- id: question-words
+  name: "Question words"
+  level: A1
+  lesson: a1-pronouns-questions
+- id: to-be
+  name: "The verb 'to be'"
+  level: A1
+  lesson: a1-verb-to-be
+- id: articles
+  name: "Articles"
+  level: A1
+  lesson: a1-nouns-articles
+- id: plural-after-numbers
+  name: "Singular after numbers"
+  level: A1
+  lesson: a1-nouns-articles
+- id: vocabulary
+  name: "Everyday words"
+  level: A1
+  lesson: a1-nouns-articles
+- id: plural
+  name: "Plural nouns"
+  level: A1
+  lesson: a1-nouns-articles
+- id: accusative
+  name: "The accusative (-t)"
+  level: A1
+  lesson: a1-accusative
+- id: present-tense
+  name: "Present tense (indefinite)"
+  level: A1
+  lesson: a1-present-tense
+- id: adjectives
+  name: "Adjectives"
+  level: A1
+  lesson: a1-adjectives
+- id: family
+  name: "Family words"
+  level: A1
+  lesson: a1-family
+- id: definite-vs-indefinite
+  name: "Definite or indefinite verb forms"
+  level: A2
+  lesson: a2-definite-conjugation
+- id: inessive-superessive
+  name: "In, on and at (where something is)"
+  level: A2
+  lesson: a2-location-cases
+- id: direction-endings
+  name: "Where to (-ba, -be, -ra, -re)"
+  level: A2
+  lesson: a2-transport-travel
+- id: negation
+  name: "Negation (nem, nincs, sincs)"
+  level: A2
+  lesson: a2-negation
+- id: time-expressions
+  name: "Saying when"
+  level: A2
+  lesson: a2-time
+- id: food-ordering
+  name: "Food and ordering"
+  level: A2
+  lesson: a2-food-restaurant
+- id: modal-verbs
+  name: "Can, want and must, with the infinitive"
+  level: A2
+  lesson: a2-modal-verbs
+- id: shopping
+  name: "Shopping and prices"
+  level: A2
+  lesson: a2-shopping-money
+- id: travel
+  name: "Transport and travel"
+  level: A2
+  lesson: a2-transport-travel
+- id: weather
+  name: "Weather and seasons"
+  level: A2
+  lesson: a2-weather-seasons
+- id: health-body
+  name: "Health and the body"
+  level: A2
+  lesson: a2-health-body
+- id: past-tense
+  name: "Past tense"
+  level: A2
+  lesson: a2-past-indefinite
+- id: possessive-endings
+  name: "Possessive endings"
+  level: A2
+  lesson: a2-possession
+- id: comparison
+  name: "Comparative and superlative"
+  level: B1
+  lesson: b1-comparatives-superlatives
+- id: work-and-jobs
+  name: "Work and jobs"
+  level: B1
+  lesson: b1-work-professions
+- id: essive-formal
+  name: "'As' something (-ként)"
+  level: B1
+  lesson: b1-work-professions
+- id: relative-clauses
+  name: "Relative clauses"
+  level: B1
+  lesson: b1-relative-clauses
+- id: invitations
+  name: "Free time and invitations"
+  level: B1
+  lesson: b1-hobbies-leisure
+- id: home
+  name: "Home and housing"
+  level: B1
+  lesson: b1-housing-home
+- id: postpositions
+  name: "Postpositions (under, next to, behind)"
+  level: B1
+  lesson: b1-housing-home
+- id: holidays-culture
+  name: "Holidays, customs and visiting"
+  level: B1
+  lesson: b1-hungarian-traditions
+- id: opinions
+  name: "News and opinions"
+  level: B1
+  lesson: b1-news-current-events
+- id: conditional
+  name: "The conditional"
+  level: B1
+  lesson: b1-conditional
+- id: dative
+  name: "The dative (-nak, -nek)"
+  level: B1
+  lesson: b1-dative
+- id: future
+  name: "Talking about the future"
+  level: B1
+  lesson: b1-future-intentions
+- id: imperative
+  name: "Commands and requests"
+  level: B1
+  lesson: b1-imperative
+- id: instrumental
+  name: "With and by (-val, -vel)"
+  level: B1
+  lesson: b1-instrumental
+- id: place-cases
+  name: "From where, to whom, for and until"
+  level: B1
+  lesson: b1-other-cases
+- id: possessive-with-cases
+  name: "Possessive forms with case endings"
+  level: B1
+  lesson: b1-possession-with-cases
+- id: meetings
+  name: "Presentations and meetings"
+  level: B2
+  lesson: b2-academic-professional
+- id: complex-sentences
+  name: "Linking clauses (because, although, if)"
+  level: B2
+  lesson: b2-complex-sentences
+- id: formality
+  name: "Formal and informal address"
+  level: B2
+  lesson: b2-formal-informal
+- id: idioms
+  name: "Idioms and sayings"
+  level: B2
+  lesson: b2-idioms
+- id: proverbs
+  name: "Proverbs"
+  level: B2
+  lesson: b2-proverbs
+- id: wordplay
+  name: "Humour and wordplay"
+  level: B2
+  lesson: b2-humor-wordplay
+- id: literature
+  name: "Poetry and books"
+  level: B2
+  lesson: b2-literature-poetry
+- id: passive-impersonal
+  name: "Saying it without a 'who'"
+  level: B2
+  lesson: b2-passive-impersonal
+- id: subjunctive
+  name: "The subjunctive after hogy"
+  level: B2
+  lesson: b2-subjunctive
+- id: verbal-prefix-position
+  name: "Verbal prefixes and where they go"
+  level: B2
+  lesson: b2-verbal-prefixes

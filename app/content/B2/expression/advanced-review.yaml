@@ -22,6 +22,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), general background for the B2 grammar reviewed here"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes, the subjunctive (imperative) and relative clauses"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 task types"
+defaultSkills: [formality]
 blocks:
   - type: prose
     payload:
@@ -115,6 +116,7 @@ exercises:
       options: ["Tisztelt Kovács Úr!", "Szia, Kovács!", "Helló, Kovács úr!"]
       correctIndex: 0
   - id: ex2
+    skills: [verbal-prefix-position]
     type: dropdown
     srs: ["grammar:prefix-after-nem"]
     payload:
@@ -122,6 +124,7 @@ exercises:
       options: ["hívtam", "felhívtam"]
       correct: "hívtam"
   - id: ex3
+    skills: [subjunctive]
     type: dropdown
     srs: ["grammar:subjunctive-after-hogy"]
     payload:
@@ -129,6 +132,7 @@ exercises:
       options: ["várj", "vársz", "vártál"]
       correct: "várj"
   - id: ex4
+    skills: [relative-clauses]
     type: dropdown
     srs: ["vocab:ahol"]
     payload:
@@ -136,6 +140,7 @@ exercises:
       options: ["ahol", "amit", "aki"]
       correct: "ahol"
   - id: ex5
+    skills: [passive-impersonal]
     type: fill_blank
     srs: ["grammar:passive-they-form"]
     payload:
@@ -144,6 +149,7 @@ exercises:
       translation: "How do you say this in Hungarian?"
       hint: "one word: the 'they' form of mond (definite, because of ezt)"
   - id: ex6
+    skills: [verbal-prefix-position]
     type: transform
     srs: ["grammar:prefix-after-nem"]
     payload:
@@ -152,6 +158,7 @@ exercises:
       answer: "Nem írtam meg a levelet"
       translation: "I wrote the letter. -> I didn't write the letter."
   - id: ex7
+    skills: [formality, imperative]
     type: transform
     srs: ["grammar:imperative-on"]
     payload:
@@ -160,6 +167,7 @@ exercises:
       answer: "Várjon egy percet"
       translation: "Wait a minute! (to a friend -> to someone you address formally)"
   - id: ex8
+    skills: [formality, subjunctive, verbal-prefix-position]
     type: dialogue
     srs: ["grammar:prefix-with-tud", "grammar:subjunctive-after-hogy", "grammar:passive-they-form", "vocab:viszonthallasra"]
     payload:
@@ -182,6 +190,7 @@ exercises:
           after: "!"
           translation: "Great, thank you very much. Goodbye! (the formal goodbye used on the phone)"
   - id: ex9
+    skills: [passive-impersonal]
     type: listening
     srs: ["vocab:zarva", "grammar:passive-they-form"]
     payload:

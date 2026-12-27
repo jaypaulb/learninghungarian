@@ -17,7 +17,7 @@ for (const [button, rating] of [["Didn't know", 1], ['Hard', 2], ['Knew it', 3],
   test(`"${button}" on the review page is rating ${rating}`, async ({ page }) => {
     await fail(page, 'a1-smoke-test-ex1');
     await page.goto('/review');
-    await page.getByLabel('flip review card').click();
+    await page.getByRole('button', { name: 'flip review card' }).click();
     const graded = page.waitForResponse((r) => r.url().endsWith('/api/review') && r.ok());
     await page.getByRole('button', { name: button }).click();
     await graded;
@@ -42,7 +42,7 @@ test('a flashcard in a lesson offers the four grades too', async ({ page }) => {
 test('an audio card asks by ear and shows the word after the flip', { tag: '@a11y' }, async ({ page }) => {
   await fail(page, 'a1-alphabet-ex10'); // a speaking exercise, for nyolc
   await page.goto('/review');
-  const card = page.getByLabel('flip review card');
+  const card = page.getByRole('button', { name: 'flip review card' });
   await expect(card).toContainText('Listen');
   await expect(card).not.toContainText('nyolc');
   await expect(page.getByRole('button', { name: 'Hear the word' })).toBeVisible();
@@ -61,7 +61,7 @@ test('an audio card asks by ear and shows the word after the flip', { tag: '@a11
 test('/review is accessible with the four grades showing', { tag: '@a11y' }, async ({ page }) => {
   await fail(page, 'a1-smoke-test-ex1');
   await page.goto('/review');
-  await page.getByLabel('flip review card').click();
+  await page.getByRole('button', { name: 'flip review card' }).click();
   await expect(page.getByRole('button', { name: 'Easy' })).toBeVisible();
   await expectNoA11yViolations(page);
   await shots(page, 'P01', 'review-grades');

@@ -9,6 +9,7 @@ import {
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { PRACTISES, ratingFor } from '$lib/engine/scheduler';
+import { updateSkills } from './skills';
 import { logEvent, type EventOptions, type EventSource } from './attempt-log';
 import { scheduleReview } from './schedule-review';
 
@@ -37,6 +38,7 @@ export async function recordAttempt(
       source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
     });
     if (!stored) return false;
+    await updateSkills(tx, userId, exerciseId, result);
 
     // -- exercise aggregate --------------------------------------------------
     const existing = (

@@ -299,3 +299,31 @@ export const reviewLog = pgTable(
   },
   (t) => [unique().on(t.userId, t.eventId, t.srsItemId)]
 );
+
+// The skill tags of an exercise (content/skills.yaml), replaced on every import.
+export const exerciseTags = pgTable(
+  'exercise_tags',
+  {
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercises.id, { onDelete: 'cascade' }),
+    tag: text('tag').notNull()
+  },
+  (t) => [primaryKey({ columns: [t.exerciseId, t.tag] })]
+);
+
+// How well a learner does on each skill tag; every recorded exercise answer updates it.
+export const userSkillState = pgTable(
+  'user_skill_state',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    tag: text('tag').notNull(),
+    attempts: integer('attempts').notNull(),
+    correct: integer('correct').notNull(),
+    score: real('score').notNull(), // weighted average of recent answers, 0 to 1
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.tag] })]
+);

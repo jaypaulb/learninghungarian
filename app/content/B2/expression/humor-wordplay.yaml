@@ -20,6 +20,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), pronunciation: vowel and consonant length"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), everyday spoken Hungarian"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+defaultSkills: [wordplay]
 blocks:
   - type: prose
     payload:
@@ -121,6 +122,7 @@ exercises:
       translation: "How are you? — I'm getting by."
       hint: "one word: meg- + 'I am', the modest answer from this lesson"
   - id: ex7
+    skills: [wordplay, past-tense]
     type: transform
     srs: ["vocab:fel-half-afraid"]
     payload:
