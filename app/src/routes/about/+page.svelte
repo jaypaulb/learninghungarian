@@ -39,6 +39,21 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Counting visits</h2>
+    <p>
+      To see whether changes help, we count visits with Umami, which runs on this project’s own
+      server, so nothing goes to another company. It sets no cookies. It records the page opened,
+      the site you came from, your browser, system, screen size, language and country. Your IP
+      address is used to work out the country and to tell visits apart, and is not stored.
+    </p>
+    <p>
+      It also counts a few actions: creating an account, starting and finishing a lesson (with the
+      lesson’s name), and starting a review. These never include your email address, an account
+      number or anything you typed. If your browser sends “Do Not Track”, nothing is counted.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">The tutor and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
