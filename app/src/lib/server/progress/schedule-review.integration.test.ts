@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
@@ -175,7 +176,8 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
       await getDb().execute<{ id: string; srs: string; skill: string }>(
         sql`SELECT e.id, x.srs_item_id AS srs, l.skill_tags->>0 AS skill FROM exercises e
             JOIN exercise_srs_items x ON x.exercise_id = e.id JOIN lessons l ON l.id = e.lesson_id
-            WHERE e.type = 'listening' LIMIT 1`
+            JOIN srs_items s ON s.id = x.srs_item_id
+            WHERE e.type = 'listening' AND s.payload ? 'audioUrl' LIMIT 1`
       )
     ).rows[0];
     const userId = await newUser();
@@ -187,6 +189,51 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
     expect(rows).toHaveLength(2);
     expect(rows.find((c) => c.modality === 'text')).toEqual(before);
     expect(rows.find((c) => c.modality === 'audio')).toMatchObject({ skill, direction: 'production', scheduler: 'fsrs', reps: 1 });
+  });
+
+  it('makes an audio card only for an item that has audio', async () => {
+    const userId = await newUser();
+    await recordAttempt(userId, 'b2-passive-impersonal-ex9', 'correct'); // listening, a grammar item
+    await recordAttempt(userId, 'b2-passive-impersonal-ex10', 'correct'); // speaking, a word and a grammar item
+    expect((await cards(userId)).map((c) => [c.srsItemId, c.modality]).sort()).toEqual([
+      ['grammar:nem-lehet-infinitive', 'text'],
+      ['grammar:va-ve-state', 'text'],
+      ['vocab:zarva', 'audio']
+    ]);
+  });
+
+  it('can be rolled back with the SQL in the runbook', async () => {
+    const section = readFileSync('../docs/runbooks/hal-deploy.md', 'utf8').split('### Rolling back the FSRS release')[1];
+    const statements = section.match(/<<'SQL'\nBEGIN;\n([\s\S]*?)COMMIT;\nSQL\n/)![1];
+
+    const userId = await oldLearner();
+    await grade(userId, { srsItemId: item.overdue, result: 'correct' });
+    await recordAttempt(userId, 'a1-smoke-test-ex3', 'correct'); // a recognition card
+    await recordAttempt(userId, 'b2-passive-impersonal-ex10', 'wrong'); // vocab:zarva has an audio card only
+    const alone = await card(userId, 'vocab:zarva');
+    const sibling = { ...alone, srsItemId: item.mature, ...KEY, modality: 'audio' };
+    await getDb().insert(userSrsState).values(sibling); // beside an old text card
+    const before = await cards(userId);
+
+    // In a transaction that is undone: the statements are for every learner, also those of other tests.
+    const undo = new Error('undo');
+    await getDb()
+      .transaction(async (tx) => {
+        const read = () =>
+          tx.select().from(userSrsState).where(eq(userSrsState.userId, userId)).orderBy(asc(userSrsState.srsItemId));
+        const cleared = { modality: 'text', scheduler: 'sm2', stability: null, difficulty: null, fsrsState: null, lastReviewAt: null };
+        const expected = before
+          .filter((c) => !(c.srsItemId === item.mature && c.modality === 'audio'))
+          .map((c) => ({ ...c, ...cleared }));
+        await tx.execute(sql.raw(statements));
+        expect(await read()).toEqual(expected);
+        await tx.execute(sql.raw(statements)); // again
+        expect(await read()).toEqual(expected);
+        throw undo;
+      })
+      .catch((e) => {
+        if (e !== undo) throw e;
+      });
   });
 
   it('never goes back in time for an answer that arrives late', async () => {

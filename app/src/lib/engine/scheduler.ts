@@ -11,6 +11,8 @@ import type { AnswerClass } from './validate';
 
 const DAY_MS = 864e5;
 const TARGET_RETENTION = 0.9;
+// Learners work towards an exam: a word not seen for years is as good as dropped.
+const MAX_INTERVAL_DAYS = 365;
 const model = FSRS6Model.create({
   config: { weights: FSRS6_DEFAULT_WEIGHTS, enableShortTerm: true, numRelearningSteps: 0 }
 });
@@ -27,7 +29,8 @@ export function ratingFor(result: AnswerClass, selfGraded?: SelfGrade): ReviewRa
 }
 
 /**
- * What each exercise type practises. Rows of user_srs_state from before FSRS all say `text`, also
+ * What each exercise type practises. An item without audio gets a text card all the same (see
+ * record-attempt.ts). Rows of user_srs_state from before FSRS all say `text`, also
  * those that listening and speaking exercises wrote. They mix both kinds of practice, cannot be
  * separated after the fact, and stay as they are.
  */
@@ -100,7 +103,7 @@ export function schedule(card: CardState, rating: ReviewRating, now: Date): { ca
   });
   const wrong = rating === Rating.Again;
   // A wrong answer is due again at once, until the learner knows it.
-  const intervalDays = wrong ? 0 : model.nextInterval({ stability, difficulty }, TARGET_RETENTION);
+  const intervalDays = wrong ? 0 : Math.min(MAX_INTERVAL_DAYS, model.nextInterval({ stability, difficulty }, TARGET_RETENTION));
   return {
     card: {
       stability,

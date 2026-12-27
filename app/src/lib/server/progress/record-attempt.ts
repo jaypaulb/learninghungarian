@@ -4,7 +4,8 @@ import {
   exerciseProgress,
   lessonProgress,
   exerciseSrsItems,
-  lessons
+  lessons,
+  srsItems
 } from '$lib/server/db/schema';
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
@@ -102,12 +103,15 @@ export async function recordAttempt(
     const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
 
     const linked = await tx
-      .select({ srsItemId: exerciseSrsItems.srsItemId })
+      .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
       .from(exerciseSrsItems)
+      .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
       .where(eq(exerciseSrsItems.exerciseId, exerciseId));
 
-    for (const { srsItemId } of linked) {
-      const key = { skill, modality, direction };
+    for (const { srsItemId, payload } of linked) {
+      // Grammar items have nothing to play in review, so they stay text cards.
+      const audible = !!(payload as { audioUrl?: string }).audioUrl;
+      const key = { skill, modality: audible ? modality : 'text', direction };
       await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
     }
     return true;

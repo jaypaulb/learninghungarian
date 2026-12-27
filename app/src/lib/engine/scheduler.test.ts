@@ -64,7 +64,7 @@ describe('convertFromSm2', () => {
   it('keeps an endless interval within what FSRS accepts', () => {
     const card = convertFromSm2(sm2Row({ intervalDays: 90000, reps: 14 }));
     expect(card.stability).toBe(36500);
-    expect(schedule(card, 3, now).card.intervalDays).toBe(36500);
+    expect(schedule(card, 3, now).card.intervalDays).toBe(365);
   });
 });
 
@@ -83,15 +83,27 @@ describe('schedule', () => {
     expect(schedule(card, 3, dueAt).card).toMatchObject({ intervalDays: 1, reps: 1, lapses: 1 });
   });
 
-  it('gives a converted card at least its old interval after "good", for any ease, on time or late', () => {
+  it('gives a converted card at least its old interval after "good" (up to the ceiling), for any ease, on time or late', () => {
     for (const intervalDays of [1, 6, 15.6, 41.3, 97.3, 365, 3000]) {
       for (const ease of [1.3, 1.9, 2.5, 3.2]) {
         for (const late of [0, 1, 20, 400]) {
           const dueAt = new Date(now.getTime() - late * DAY);
           const next = schedule(convertFromSm2(sm2Row({ intervalDays, ease, dueAt })), 3, now);
-          expect(next.card.intervalDays, `${intervalDays} d, ease ${ease}, ${late} d late`).toBeGreaterThanOrEqual(intervalDays);
+          expect(next.card.intervalDays, `${intervalDays} d, ease ${ease}, ${late} d late`).toBeGreaterThanOrEqual(
+            Math.min(intervalDays, 365)
+          );
         }
       }
+    }
+  });
+
+  it('never waits longer than a year, and still tracks how well the card is known', () => {
+    const mature = convertFromSm2(sm2Row({ intervalDays: 585, reps: 8 }));
+    for (const rating of [2, 3, 4] as const) {
+      const { card, dueAt } = schedule(mature, rating, now);
+      expect(card.intervalDays).toBe(365);
+      expect(card.stability).toBeGreaterThan(585);
+      expect(dueAt).toEqual(new Date(now.getTime() + 365 * DAY));
     }
   });
 
