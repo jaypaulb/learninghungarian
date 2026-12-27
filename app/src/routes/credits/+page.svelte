@@ -10,6 +10,7 @@
     { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
+    { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
     { name: 'ElevenLabs', use: 'Spoken audio served on this site', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
   ];
 </script>

@@ -1,4 +1,5 @@
 import { test, expect, waitForHydration } from './helpers/test';
+import { ADMIN_EMAIL } from './helpers/admin';
 
 const email = `e2e-reset-${Date.now()}@example.com`;
 
@@ -20,7 +21,7 @@ test('forgot password: request, admin sets a new one, user signs in with it', as
   await expect(page.getByTestId('forgot-sent')).toBeVisible();
 
   // admin sets the password
-  const adminCtx = await browser.newContext({ extraHTTPHeaders: { 'X-Forwarded-User': 'jaypaulb@gmail.com' } });
+  const adminCtx = await browser.newContext({ extraHTTPHeaders: { 'X-Forwarded-User': ADMIN_EMAIL } });
   const ap = await adminCtx.newPage();
   await ap.goto('/admin/resets');
   await waitForHydration(ap);
