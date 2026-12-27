@@ -14,8 +14,9 @@
     try {
       audio.currentTime = 0;
       await audio.play();
-    } catch {
-      failed = true; // loud, not silent: show the user playback failed
+    } catch (e) {
+      // AbortError: a voice change swapped the file before it started. Nothing failed.
+      if ((e as Error).name !== 'AbortError') failed = true; // loud, not silent
     }
   }
 </script>
@@ -27,6 +28,7 @@
   onplay={() => (playing = true)}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}
+  onemptied={() => (playing = false)}
   onerror={() => (failed = true)}
 ></audio>
 {#if failed}

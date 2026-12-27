@@ -298,10 +298,20 @@ A public page is one a visitor can open without signing in and that search engin
    ```ts
    import { registerSitemapSource } from '../sitemap';
 
-   registerSitemapSource('stories', async () => (await publishedStories()).map((s) => ({ path: `/read/${s.id}` })));
+   registerSitemapSource('stories', {
+     under: '/read',
+     count: () => countPublishedStories(),
+     page: async (offset, limit) => (await publishedStories(offset, limit)).map((s) => ({ path: `/read/${s.id}` }))
+   });
    ```
 
-   `lastmod` (`2026-12-31`) is optional. List published things only. Addresses of an area that is switched off are left out for you.
+   A source gives three things. A child file of a large sitemap loads only its own source, so none of them may load everything:
+
+   - `under`: the address its pages are under. While that area is switched off, neither function is called.
+   - `count()`: how many addresses, counted in the database (`select count(*)`), not by loading the rows.
+   - `page(offset, limit)`: that slice, with `.offset()` and `.limit()` in the query and an `orderBy` on a unique column.
+
+   Both functions must use the same filter, and list published things only. `lastmod` (`2026-12-31`) is optional.
 
 2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
 

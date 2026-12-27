@@ -2,16 +2,24 @@ import { isSwitchedOff } from '$lib/features';
 
 /** One public address. `path` starts with `/`; `lastmod` is a date such as 2026-12-31. */
 export type SitemapEntry = { path: string; lastmod?: string };
-type Source = () => SitemapEntry[] | Promise<SitemapEntry[]>;
+
+export type SitemapSource = {
+  /** The address its pages are under, such as `/read`. While that area is off, nothing is loaded. */
+  under: string;
+  /** How many addresses there are, without loading them. */
+  count: () => number | Promise<number>;
+  /** At most `limit` of them from `offset`, in an order that does not change between calls. */
+  page: (offset: number, limit: number) => SitemapEntry[] | Promise<SitemapEntry[]>;
+};
 
 /** Above this many addresses /sitemap.xml becomes an index (the protocol's limit is 50,000). */
 export const MAX_URLS = 40_000;
 
-const sources = new Map<string, Source>();
+const sources = new Map<string, SitemapSource>();
 
 /** Call this from a file in ./sources/, which /sitemap.xml loads by itself. */
-export function registerSitemapSource(name: string, fn: Source) {
-  sources.set(name, fn);
+export function registerSitemapSource(name: string, source: SitemapSource) {
+  sources.set(name, source);
 }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -32,25 +40,27 @@ const urlset = (origin: string, entries: SitemapEntry[]) =>
  * Null when there is no such child.
  */
 export async function sitemap(origin: string, source: string | null = null, page = 1, max = MAX_URLS) {
-  const all = await Promise.all(
-    [...sources].map(async ([name, fn]) => ({
-      name,
-      // An area that is switched off answers 404, so it is never listed.
-      entries: (await fn()).filter((e) => !isSwitchedOff(e.path))
-    }))
-  );
+  const live = [...sources].filter(([, s]) => !isSwitchedOff(s.under));
+  const load = async (s: SitemapSource, offset: number) =>
+    // Checked per address too, in case a source lists pages outside its `under`.
+    (await s.page(offset, max)).filter((e) => !isSwitchedOff(e.path));
 
   if (source !== null) {
-    const entries = all.find((s) => s.name === source)?.entries.slice((page - 1) * max, page * max);
-    return entries?.length ? urlset(origin, entries) : null;
+    const found = live.find(([name]) => name === source)?.[1];
+    const offset = (page - 1) * max;
+    // The count comes first, so that a made-up page number never reaches the database.
+    if (!found || !Number.isInteger(page) || page < 1 || offset >= (await found.count())) return null;
+    return urlset(origin, await load(found, offset));
   }
 
-  const entries = all.flatMap((s) => s.entries);
-  if (entries.length <= max) return urlset(origin, entries);
+  const counts = await Promise.all(live.map(([, s]) => s.count()));
+  if (counts.reduce((a, b) => a + b, 0) <= max) {
+    return urlset(origin, (await Promise.all(live.map(([, s]) => load(s, 0)))).flat());
+  }
   return xml(
     'sitemapindex',
-    all.flatMap(({ name, entries }) =>
-      Array.from({ length: Math.ceil(entries.length / max) }, (_, i) => {
+    live.flatMap(([name], n) =>
+      Array.from({ length: Math.ceil(counts[n] / max) }, (_, i) => {
         const url = new URL('/sitemap.xml', origin);
         url.searchParams.set('source', name);
         url.searchParams.set('page', String(i + 1));
