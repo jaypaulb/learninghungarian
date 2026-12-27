@@ -18,6 +18,7 @@ prerequisites: [a1-verb-to-be]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2 (pronouns), §9 (interrogatives)"
   - "MagyarOK A1 (Szita/Pelcz), unit 2"
+defaultSkills: [pronouns]
 blocks:
   - type: table
     payload:
@@ -67,6 +68,7 @@ exercises:
       options: ["he or she (no gender)", "only he", "only she"]
       correctIndex: 0
   - id: ex2
+    skills: [question-words]
     type: dropdown
     srs: ["vocab:hol"]
     payload:
@@ -74,6 +76,7 @@ exercises:
       options: ["Hol", "Ki", "Mikor"]
       correct: "Hol"
   - id: ex3
+    skills: [question-words]
     type: fill_blank
     srs: ["vocab:ki"]
     payload:
@@ -81,6 +84,7 @@ exercises:
       answer: "Ki"
       translation: "Who is this? — He is Péter."
   - id: ex4
+    skills: [to-be]
     type: mcq
     srs: ["grammar:pronoun-drop"]
     payload:
@@ -94,16 +98,19 @@ exercises:
       options: ["ön", "te", "ti"]
       correctIndex: 0
   - id: ex6
+    skills: [question-words]
     type: sentence_build
     payload:
       words: ["Miért", "tanulsz", "magyarul"]
       answer: "Miért tanulsz magyarul"
       translation: "Why are you learning Hungarian?"
   - id: ex7
+    skills: [question-words]
     type: card_flip
     srs: ["vocab:mi-what"]
     payload: { front: "mi?", back: "what? — careful: 'mi' also means 'we'" }
   - id: ex8
+    skills: [greetings]
     type: listening
     payload:
       audioText: "Hogy vagy?"

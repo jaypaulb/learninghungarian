@@ -52,6 +52,20 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', () => {
     expect(() => runImport(dir)).toThrow(/drift guard|bump 'version:'/s);
   });
 
+  it('imports changed skill tags without a version bump', async () => {
+    runImport('content');
+    const dir = mkdtempSync(join(tmpdir(), 'content-retag-'));
+    cpSync('content', dir, { recursive: true });
+    const lessonPath = join(dir, 'A1/foundation/smoke-test.yaml');
+    writeFileSync(lessonPath, readFileSync(lessonPath, 'utf8').replace('defaultSkills: [greetings]', 'defaultSkills: [pronouns]'));
+    const tag = async () =>
+      (await getDb().execute(sql`SELECT tag FROM exercise_tags WHERE exercise_id = 'a1-smoke-test-ex1'`)).rows;
+    expect(runImport(dir)).toContain('Content import OK');
+    expect(await tag()).toEqual([{ tag: 'pronouns' }]);
+    runImport('content');
+    expect(await tag()).toEqual([{ tag: 'greetings' }]);
+  });
+
   it('rejects invalid exercise payloads with a useful error', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'content-invalid-'));
     cpSync('content', dir, { recursive: true });

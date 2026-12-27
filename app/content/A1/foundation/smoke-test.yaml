@@ -10,6 +10,7 @@ objectives:
 skills: [reading]
 sources:
   - "internal: pipeline test content, not real instruction"
+defaultSkills: [greetings]
 blocks:
   - type: prose
     payload:
@@ -52,6 +53,7 @@ exercises:
       options: ["reggelt", "estét", "éjszakát"]
       correct: "reggelt"
   - id: ex5
+    skills: [to-be]
     type: sentence_build
     payload:
       words: ["Én", "tanár", "vagyok"]

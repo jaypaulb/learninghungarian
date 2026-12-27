@@ -10,6 +10,7 @@ import {
   passwordResets,
   sessions,
   userSettings,
+  userSkillState,
   userSrsState,
   type User
 } from './schema';
@@ -70,6 +71,7 @@ export const USER_DATA: UserDataEntry[] = [
     'reps',
     'lapses'
   ]),
+  exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
     'id',
     'userId',

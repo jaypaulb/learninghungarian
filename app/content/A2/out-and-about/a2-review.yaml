@@ -29,6 +29,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), review units"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), past tense and definite conjugation"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+defaultSkills: [past-tense]
 blocks:
   - type: prose
     payload:
@@ -78,6 +79,7 @@ srsItems:
     payload: { front: "kell", back: "must / have to (dolgoznom kell = I have to work)" }
 exercises:
   - id: ex1
+    skills: [past-tense, direction-endings]
     type: mcq
     srs: ["grammar:past-megy"]
     payload:
@@ -85,6 +87,7 @@ exercises:
       options: ["I went to Szeged.", "I'm going to Szeged.", "I was in Szeged."]
       correctIndex: 0
   - id: ex2
+    skills: [food-ordering, definite-vs-indefinite]
     type: dropdown
     srs: ["grammar:kerek-vs-kerem"]
     payload:
@@ -92,12 +95,14 @@ exercises:
       options: ["Kérem", "Kérek"]
       correct: "Kérem"
   - id: ex3
+    skills: [past-tense, to-be]
     type: dropdown
     payload:
       prompt: "Tegnap ___ Szegeden. (Yesterday I was in Szeged.)"
       options: ["voltam", "vagyok", "volt"]
       correct: "voltam"
   - id: ex4
+    skills: [past-tense, definite-vs-indefinite]
     type: dropdown
     srs: ["grammar:past-definite"]
     payload:
@@ -105,6 +110,7 @@ exercises:
       options: ["kérte", "kért", "kérem"]
       correct: "kérte"
   - id: ex5
+    skills: [possessive-endings]
     type: fill_blank
     srs: ["grammar:possessive-suffixes"]
     payload:
@@ -112,6 +118,7 @@ exercises:
       answer: "autóm"
       translation: "This is my car."
   - id: ex6
+    skills: [past-tense, travel]
     type: transform
     srs: ["grammar:past-megy"]
     payload:
@@ -154,6 +161,7 @@ exercises:
           after: "kell."
           translation: "Can you come to the cinema on Wednesday? — Unfortunately I can't, I have to work."
   - id: ex8
+    skills: [past-tense, travel]
     type: listening
     payload:
       audioText: "Szombaton vonattal mentem Szegedre, és szép idő volt."
@@ -164,6 +172,7 @@ exercises:
         - "On Sunday I went to Szeged by car, and the weather was bad."
       correctIndex: 0
   - id: ex9
+    skills: [past-tense, weather]
     type: speaking
     srs: ["vocab:hetvege"]
     payload:

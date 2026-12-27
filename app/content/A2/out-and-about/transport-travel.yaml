@@ -20,6 +20,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases (-ba/-be, -ra/-re) and the irregular verb megy"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), travel and transport"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), travel dialogues"
+defaultSkills: [travel]
 blocks:
   - type: table
     payload:
@@ -89,6 +90,7 @@ exercises:
       options: ["Where are you going?", "Where are you?", "When are you going?"]
       correctIndex: 0
   - id: ex2
+    skills: [travel, direction-endings]
     type: dropdown
     srs: ["grammar:hova-endings"]
     payload:
@@ -96,6 +98,7 @@ exercises:
       options: ["-re", "-en", "-be"]
       correct: "-re"
   - id: ex3
+    skills: [travel, direction-endings]
     type: dropdown
     srs: ["grammar:hova-endings"]
     payload:
@@ -107,6 +110,7 @@ exercises:
     srs: ["vocab:vonat"]
     payload: { front: "busszal / vonattal / gyalog", back: "by bus / by train / on foot" }
   - id: ex5
+    skills: [travel, present-tense]
     type: fill_blank
     srs: ["vocab:megy"]
     payload:
@@ -114,6 +118,7 @@ exercises:
       answer: "megyünk"
       translation: "Where are you all going? — We're going to Budapest."
   - id: ex6
+    skills: [travel, direction-endings]
     type: transform
     srs: ["grammar:hova-endings"]
     payload:
@@ -151,6 +156,7 @@ exercises:
         - "This morning I'm working in Debrecen."
       correctIndex: 0
   - id: ex9
+    skills: [travel, accusative]
     type: speaking
     srs: ["vocab:jegy"]
     payload:

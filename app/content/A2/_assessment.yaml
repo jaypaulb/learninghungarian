@@ -8,24 +8,28 @@ description: >-
 version: 3
 exercises:
   - id: q1
+    skills: [definite-vs-indefinite]
     type: dropdown
     payload:
       prompt: "___ egy könyvet. (I'm reading a book.)"
       options: ["Olvasok", "Olvasom"]
       correct: "Olvasok"
   - id: q2
+    skills: [definite-vs-indefinite]
     type: dropdown
     payload:
       prompt: "___ a könyvet. (I'm reading the book.)"
       options: ["Olvasom", "Olvasok"]
       correct: "Olvasom"
   - id: q3
+    skills: [negation]
     type: mcq
     payload:
       prompt: "'There is no coffee':"
       options: ["Nincs kávé.", "Nem kávé.", "Nem van kávé."]
       correctIndex: 0
   - id: q4
+    skills: [negation]
     type: transform
     payload:
       instruction: "Negate it (leave out the pronoun)"
@@ -33,66 +37,77 @@ exercises:
       answer: "Nem tanulok"
       translation: "I study. -> I don't study."
   - id: q5
+    skills: [inessive-superessive]
     type: dropdown
     payload:
       prompt: "Budapest___ élek, London___ dolgozom."
       options: ["-en / -ban", "-ban / -en", "-en / -en"]
       correct: "-en / -ban"
   - id: q6
+    skills: [time-expressions]
     type: mcq
     payload:
       prompt: "'On Sunday':"
       options: ["vasárnap", "vasárnapon", "vasárnapban"]
       correctIndex: 0
   - id: q7
+    skills: [definite-vs-indefinite]
     type: fill_blank
     payload:
       prompt: "Ismered Annát? — Igen, ___. (one verb)"
       answer: "ismerem"
       translation: "Do you know Anna? — Yes, I know her."
   - id: q8
+    skills: [negation]
     type: sentence_build
     payload:
       words: ["Nem", "kávét", "kérek,", "hanem", "teát"]
       answer: "Nem kávét kérek, hanem teát"
       translation: "I'd like tea, not coffee."
   - id: q9
+    skills: [definite-vs-indefinite, food-ordering]
     type: dropdown
     payload:
       prompt: "___ a számlát! (The bill, please.)"
       options: ["Kérem", "Kérek"]
       correct: "Kérem"
   - id: q10
+    skills: [modal-verbs]
     type: fill_blank
     payload:
       prompt: "Ma dolgoznom ___. (I have to work today: use the form of kell.)"
       answer: "kell"
       translation: "Ma dolgoznom kell. — I have to work today."
   - id: q11
+    skills: [past-tense, to-be]
     type: mcq
     payload:
       prompt: "'I was at home yesterday':"
       options: ["Tegnap otthon voltam.", "Tegnap otthon vagyok.", "Tegnap otthon voltál."]
       correctIndex: 0
   - id: q12
+    skills: [possessive-endings]
     type: mcq
     payload:
       prompt: "'My car':"
       options: ["az autóm", "az autód", "az autója"]
       correctIndex: 0
   - id: q13
+    skills: [direction-endings, travel]
     type: dropdown
     payload:
       prompt: "Holnap London___ megyek. (Tomorrow I'm going to London.)"
       options: ["-ba", "-ban"]
       correct: "-ba"
   - id: q14
+    skills: [health-body, possessive-endings]
     type: mcq
     payload:
       prompt: "'My head hurts':"
       options: ["Fáj a fejem.", "Fáj a fejed.", "Fáj a fejet."]
       correctIndex: 0
   - id: q15
+    skills: [shopping]
     type: mcq
     payload:
       prompt: "'How much does it cost?':"

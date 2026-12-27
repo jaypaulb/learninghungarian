@@ -21,6 +21,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), housing and everyday transactions"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking task types (the role play here is course practice, not an ECL task format)"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), formal conversation"
+defaultSkills: [home, formality]
 blocks:
   - type: prose
     payload:
@@ -81,6 +82,7 @@ srsItems:
     payload: { front: "Could you show me the bathroom? (formal, Ön)", back: "Meg tudná mutatni a fürdőszobát? — tudná = 3rd-person singular definite conditional (definite because of a fürdőszobát); with no object: Tudna segíteni?" }
 exercises:
   - id: ex1
+    skills: [formality, conditional]
     type: mcq
     srs: ["grammar:formal-could-you"]
     payload:
@@ -91,6 +93,7 @@ exercises:
         - "Mutasd meg a fürdőszobát!"
       correctIndex: 0
   - id: ex2
+    skills: [home, accusative]
     type: dropdown
     srs: ["vocab:kaucio"]
     payload:
@@ -98,6 +101,7 @@ exercises:
       options: ["kauciót", "kaució"]
       correct: "kauciót"
   - id: ex3
+    skills: [home, numbers]
     type: fill_blank
     srs: ["vocab:emelet"]
     payload:
@@ -106,6 +110,7 @@ exercises:
       translation: "Which floor is the flat on? — On the third."
       hint: "one word: 'third' + the 'on' ending"
   - id: ex4
+    skills: [home, conditional]
     type: sentence_build
     srs: ["vocab:kaucio"]
     payload:
@@ -182,6 +187,7 @@ exercises:
           after: ". Viszonthallásra!"
           translation: "Perfect. Then we'll meet (találkozik) on Friday. Goodbye!"
   - id: ex7
+    skills: [home]
     type: listening
     srs: ["vocab:berleti-dij"]
     payload:
@@ -189,6 +195,7 @@ exercises:
       mode: transcribe
       answer: "Mennyi a bérleti díj?"
   - id: ex8
+    skills: [home]
     type: listening
     srs: ["vocab:emelet"]
     payload:
@@ -200,6 +207,7 @@ exercises:
         - "The flat is on the ground floor, so there's no need for a lift."
       correctIndex: 0
   - id: ex9
+    skills: [home, conditional, verbal-prefix-position]
     type: speaking
     srs: ["vocab:kiado"]
     payload:
@@ -207,6 +215,7 @@ exercises:
       expected: "Szeretném kivenni a lakást, ha még kiadó."
       translation: "I'd like to rent the flat, if it's still available."
   - id: ex10
+    skills: [formality, conditional]
     type: speaking
     srs: ["grammar:formal-could-you"]
     payload:

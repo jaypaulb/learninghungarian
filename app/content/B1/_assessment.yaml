@@ -9,72 +9,84 @@ description: >-
 version: 1
 exercises:
   - id: q1
+    skills: [holidays-culture]
     type: mcq
     payload:
       prompt: "'Happy name day!':"
       options: ["Boldog névnapot!", "Boldog névnap!", "Boldog névnapon!"]
       correctIndex: 0
   - id: q2
+    skills: [essive-formal]
     type: dropdown
     payload:
       prompt: "Programozó___ dolgozom egy szegedi cégnél. (I work as a programmer at a company in Szeged.)"
       options: ["-ként", "-ban", "-t"]
       correct: "-ként"
   - id: q3
+    skills: [postpositions]
     type: dropdown
     payload:
       prompt: "A bicikli a ház ___ van. (The bike is behind the house.)"
       options: ["mögött", "előtt", "mellett"]
       correct: "mögött"
   - id: q4
+    skills: [dative]
     type: dropdown
     payload:
       prompt: "___ küldtem egy képeslapot. (I sent my mother a postcard.)"
       options: ["Anyámnak", "Anyámat", "Anyámmal"]
       correct: "Anyámnak"
   - id: q5
+    skills: [instrumental]
     type: dropdown
     payload:
       prompt: "___ megyek dolgozni, mert nincs autóm. (I go to work by bus because I haven't got a car.)"
       options: ["Busszal", "Buszval", "Buszt"]
       correct: "Busszal"
   - id: q6
+    skills: [direction-endings]
     type: mcq
     payload:
       prompt: "'Tomorrow I'm going to the doctor':"
       options: ["Holnap orvoshoz megyek.", "Holnap orvosba megyek.", "Holnap orvosnál megyek."]
       correctIndex: 0
   - id: q7
+    skills: [comparison]
     type: dropdown
     payload:
       prompt: "Pécs ___, mint Budapest. (Pécs is smaller than Budapest.)"
       options: ["kisebb", "kicsibb", "a legkisebb"]
       correct: "kisebb"
   - id: q8
+    skills: [opinions, negation]
     type: mcq
     payload:
       prompt: "'I don't agree':"
       options: ["Nem értek egyet.", "Értek nem egyet.", "Egyetértek nem."]
       correctIndex: 0
   - id: q9
+    skills: [relative-clauses]
     type: dropdown
     payload:
       prompt: "A film, ___ tegnap láttam, nagyon jó volt. (The film I saw yesterday was very good.)"
       options: ["amit", "ami", "aki"]
       correct: "amit"
   - id: q10
+    skills: [invitations]
     type: fill_blank
     payload:
       prompt: "Ráérsz szombaton? — Sajnos nem érek ___. (Are you free on Saturday? — Unfortunately I'm not. One word.)"
       answer: "rá"
       translation: "Are you free on Saturday? — Unfortunately I'm not free."
   - id: q11
+    skills: [future]
     type: fill_blank
     payload:
       prompt: "Mit ___ csinálni nyáron? (What are you going to do in summer? — to a friend. One word: a form of fog.)"
       answer: "fogsz"
       translation: "What are you going to do in summer?"
   - id: q12
+    skills: [imperative]
     type: transform
     payload:
       instruction: "Change the command from te to Ön. Keep the same verb (jön) and change only the verb."
@@ -82,6 +94,7 @@ exercises:
       answer: "Jöjjön be!"
       translation: "Come in! (to a friend -> formal)"
   - id: q13
+    skills: [conditional]
     type: transform
     payload:
       instruction: "Make the request softer: put hozol in the conditional. Keep the te form, add no prefix and change nothing else."
@@ -89,12 +102,14 @@ exercises:
       answer: "Hoznál egy pohár vizet?"
       translation: "Will you bring a glass of water? -> Would you bring a glass of water?"
   - id: q14
+    skills: [relative-clauses]
     type: sentence_build
     payload:
       words: ["reggel", "ahova", "Ez", "megyek.", "az", "kávézó,", "minden", "a"]
       answer: "Ez az a kávézó, ahova minden reggel megyek."
       translation: "This is the café I go to every morning."
   - id: q15
+    skills: [invitations]
     type: dialogue
     payload:
       intro: "Anna invites Paul to Péter's (informal). Fill each gap with one word; the translation tells you which word to use."

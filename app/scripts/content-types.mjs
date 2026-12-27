@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { audioId, audioUrlFor } from './audio-lib.mjs';
 
 /**
@@ -70,6 +70,27 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
 
 const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+/** The skill tags of content/skills.yaml. */
+export function loadSkills(/** @type {string} */ contentDir) {
+  const file = join(contentDir, 'skills.yaml');
+  if (!existsSync(file)) return [];
+  const skills = skillsSchema.parse(loadYaml(file));
+  const ids = new Set(skills.map((s) => s.id));
+  if (ids.size !== skills.length) throw new Error(`${file}: duplicate skill id`);
+  return skills;
+}
+
+async function writeTags(
+  /** @type {import('pg').PoolClient} */ client,
+  /** @type {string} */ exerciseId,
+  /** @type {string[]} */ tags
+) {
+  await client.query('DELETE FROM exercise_tags WHERE exercise_id=$1', [exerciseId]);
+  for (const tag of new Set(tags)) {
+    await client.query('INSERT INTO exercise_tags (exercise_id, tag) VALUES ($1,$2)', [exerciseId, tag]);
+  }
+}
+
 /** @type {ContentType} */
 const course = {
   name: 'course',
@@ -120,6 +141,16 @@ const course = {
         exerciseIds.add(globalId);
       }
 
+    const known = new Set(loadSkills(contentDir).map((s) => s.id));
+    const tagged = [
+      ...lessons.map((l) => ({ at: l.file, tags: [...(l.defaultSkills ?? []), ...l.exercises.flatMap((ex) => ex.skills ?? [])] })),
+      ...assessments.map((a) => ({ at: a.id, tags: a.exercises.flatMap((ex) => ex.skills ?? []) }))
+    ];
+    for (const { at, tags } of tagged) {
+      const bad = tags.find((tag) => !known.has(tag));
+      if (bad) throw new Error(`${at}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+    }
+
     return { modules, lessons, assessments, exerciseCount: exerciseIds.size };
   },
 
@@ -134,7 +165,9 @@ const course = {
     }
 
     for (const l of lessons) {
-      const hash = contentHash({ blocks: l.blocks, exercises: l.exercises, srsItems: l.srsItems });
+      // Skill tags change nothing the learner sees, so they stay out of the hash: tagging needs no version bump.
+      const hashed = l.exercises.map((/** @type {{ skills?: string[] }} */ { skills, ...ex }) => ex);
+      const hash = contentHash({ blocks: l.blocks, exercises: hashed, srsItems: l.srsItems });
       const existing = await client.query(
         'SELECT content_version, provenance FROM lessons WHERE id=$1',
         [l.id]
@@ -203,6 +236,7 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
         );
+        await writeTags(client, globalId, ex.skills ?? l.defaultSkills ?? []);
         await client.query('DELETE FROM exercise_srs_items WHERE exercise_id=$1', [globalId]);
         for (const srsId of ex.srs) {
           await client.query(
@@ -231,6 +265,7 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
         );
+        await writeTags(client, globalId, ex.skills ?? []);
       }
     }
 

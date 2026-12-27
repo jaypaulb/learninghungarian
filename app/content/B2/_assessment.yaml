@@ -9,72 +9,84 @@ description: >-
 version: 1
 exercises:
   - id: q1
+    skills: [wordplay]
     type: mcq
     payload:
       prompt: "'Hogy vagy? — Megvagyok.' The answer means:"
       options: ["I'm getting by.", "I'm very well, thanks.", "I'm tired."]
       correctIndex: 0
   - id: q2
+    skills: [proverbs]
     type: mcq
     payload:
       prompt: "'Kutyából nem lesz szalonna' means:"
       options: ["A bad character won't change.", "Act while you have the chance.", "Don't criticise a present."]
       correctIndex: 0
   - id: q3
+    skills: [literature]
     type: mcq
     payload:
       prompt: "In Petőfi's line 'E kettő kell nekem', 'e kettő' means:"
       options: ["these two (literary for 'ez a kettő')", "each of the two", "the second one"]
       correctIndex: 0
   - id: q4
+    skills: [formality]
     type: dropdown
     payload:
       prompt: "Tisztelt Kovács Úr! … ___: Paul Smith (the closing of a formal email)"
       options: ["Üdvözlettel", "Üdv", "Puszi"]
       correct: "Üdvözlettel"
   - id: q5
+    skills: [passive-impersonal]
     type: dropdown
     payload:
       prompt: "A múzeum hétfőn ___ van. (The museum is closed on Monday.)"
       options: ["zárva", "zárja", "zárt"]
       correct: "zárva"
   - id: q6
+    skills: [complex-sentences]
     type: dropdown
     payload:
       prompt: "___ esett az eső, elmentünk sétálni. (Although it was raining, we went for a walk.)"
       options: ["Bár", "Mert", "Ezért"]
       correct: "Bár"
   - id: q7
+    skills: [subjunctive]
     type: dropdown
     payload:
       prompt: "Azt akarom, hogy holnap időben ___. (I want you to arrive on time tomorrow. — to a friend)"
       options: ["érkezz", "érkezel", "érkeztél"]
       correct: "érkezz"
   - id: q8
+    skills: [future, verbal-prefix-position]
     type: mcq
     payload:
       prompt: "'I'm going to read the book (to the end)':"
       options: ["El fogom olvasni a könyvet.", "Fogom elolvasni a könyvet.", "El olvasni fogom a könyvet."]
       correctIndex: 0
   - id: q9
+    skills: [passive-impersonal]
     type: fill_blank
     payload:
       prompt: "Itt angolul is ___. (English is spoken here too. — one word: the 'they' form of beszél)"
       answer: "beszélnek"
       translation: "English is spoken here too."
   - id: q10
+    skills: [complex-sentences, opinions]
     type: dropdown
     payload:
       prompt: "Igaz, hogy a falu csendesebb, ___ a városban több a munkalehetőség. (It's true that the village is quieter, but there are more job opportunities in the city.)"
       options: ["de", "mert", "ezért"]
       correct: "de"
   - id: q11
+    skills: [meetings]
     type: dropdown
     payload:
       prompt: "Elnézést, szeretnék ___. (Excuse me, I'd like to say something. — in a meeting)"
       options: ["hozzászólni", "hozzászokni", "elköszönni"]
       correct: "hozzászólni"
   - id: q12
+    skills: [formality]
     type: transform
     payload:
       instruction: "Make it formal: replace köszi with köszönöm and use the formal 'your'. Change nothing else."
@@ -82,6 +94,7 @@ exercises:
       answer: "Köszönöm az üzenetét."
       translation: "Thanks for your message. (to a friend -> formal)"
   - id: q13
+    skills: [verbal-prefix-position, negation]
     type: transform
     payload:
       instruction: "Make it negative by putting nem at the start. Put the separated prefix straight after the verb and keep the other words unchanged."
@@ -89,12 +102,14 @@ exercises:
       answer: "Nem hívtam fel Annát."
       translation: "I called Anna. -> I didn't call Anna."
   - id: q14
+    skills: [subjunctive, verbal-prefix-position]
     type: sentence_build
     payload:
       words: ["ki", "ezt", "Kérem,", "nyomtatványt.", "hogy", "töltse", "a"]
       answer: "Kérem, hogy töltse ki ezt a nyomtatványt."
       translation: "Please fill in this form."
   - id: q15
+    skills: [formality, home]
     type: dialogue
     payload:
       intro: "Paul phones Szabó Éva about her flat in Pécs. They have never met, so both use the formal Ön. The translation tells you which word to use."

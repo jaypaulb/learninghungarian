@@ -18,6 +18,7 @@ prerequisites: [b2-idioms]
 sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
   - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
+defaultSkills: [proverbs]
 blocks:
   - type: prose
     payload:

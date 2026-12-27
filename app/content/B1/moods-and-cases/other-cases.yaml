@@ -21,6 +21,7 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), place and direction"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), getting around town"
+defaultSkills: [place-cases]
 blocks:
   - type: prose
     payload:
@@ -86,6 +87,7 @@ srsItems:
     payload: { front: "bolt", back: "shop (a boltban = in the shop)" }
 exercises:
   - id: ex1
+    skills: [place-cases, direction-endings]
     type: dropdown
     srs: ["grammar:person-nal-hoz-tol", "vocab:orvos"]
     payload:

@@ -21,6 +21,7 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), postpositions"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
+defaultSkills: [home]
 blocks:
   - type: prose
     payload:
@@ -94,6 +95,7 @@ exercises:
         - "The flat is for sale."
       correctIndex: 0
   - id: ex2
+    skills: [home, postpositions]
     type: dropdown
     srs: ["grammar:postpositions-place"]
     payload:
@@ -101,6 +103,7 @@ exercises:
       options: ["alatt", "mellett", "mögött"]
       correct: "alatt"
   - id: ex3
+    skills: [home, inessive-superessive]
     type: dropdown
     srs: ["grammar:surface-on"]
     payload:
@@ -114,6 +117,7 @@ exercises:
       front: "kiadó lakás"
       back: "flat to let, flat for rent (in ads)"
   - id: ex5
+    skills: [home, postpositions]
     type: fill_blank
     srs: ["grammar:postpositions-place"]
     payload:
@@ -122,6 +126,7 @@ exercises:
       hint: "Use the form given in the table."
       translation: "The TV is between the two windows."
   - id: ex6
+    skills: [home, postpositions]
     type: transform
     srs: ["grammar:postpositions-place"]
     payload:
@@ -163,6 +168,7 @@ exercises:
           after: "?"
           translation: "When can I view the flat?"
   - id: ex9
+    skills: [home, inessive-superessive]
     type: listening
     srs: ["grammar:surface-on"]
     payload:
@@ -172,6 +178,7 @@ exercises:
       hint: "Type the sentence you hear (five words)."
       translation: "The key is on the table."
   - id: ex10
+    skills: [home, postpositions]
     type: speaking
     srs: ["vocab:nappali", "grammar:postpositions-place"]
     payload:

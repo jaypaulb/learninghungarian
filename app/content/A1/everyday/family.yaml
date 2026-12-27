@@ -18,6 +18,7 @@ prerequisites: [a1-verb-to-be]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.4 (possessive, intro)"
   - "MagyarOK A1 (Szita/Pelcz), unit 5"
+defaultSkills: [family]
 blocks:
   - type: table
     payload:
@@ -61,6 +62,7 @@ exercises:
       options: ["younger sister", "older sister", "mother"]
       correctIndex: 0
   - id: ex2
+    skills: [family, possessive-endings]
     type: fill_blank
     srs: ["vocab:anya"]
     payload:
