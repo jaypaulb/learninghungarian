@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyAnswer, classifySequence, normalize, stripDiacritics } from './validate';
+import { classifyAnswer, classifySequence, normalize, scrambledOrder, stripDiacritics } from './validate';
 
 describe('normalize', () => {
   it('trims, lowercases, collapses whitespace', () => {
@@ -72,5 +72,17 @@ describe('classifySequence', () => {
   });
   it('missing accents in tiles degrade to accent-class', () => {
     expect(classifySequence(['en', 'tanar', 'vagyok'], 'én tanár vagyok')).toBe('accent');
+  });
+});
+
+describe('scrambledOrder', () => {
+  const show = (words: string[]) => scrambledOrder(words, words.join(' ')).map((i) => words[i]);
+  it('keeps every tile but never shows the answer', () => {
+    const words = ['Minden', 'jó,', 'ha', 'a', 'vége', 'jó.'];
+    expect(show(words).sort()).toEqual([...words].sort());
+    expect(show(words)).not.toEqual(words);
+  });
+  it('reverses when the alphabetical order is the answer', () => {
+    expect(show(['Anna', 'Paul', 'vagy'])).toEqual(['vagy', 'Paul', 'Anna']);
   });
 });
