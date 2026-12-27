@@ -248,7 +248,7 @@ One issue, one worktree, one branch, one pull request. New pull requests start f
 
    It must print `false`. If it prints `true`, or fails, stop and report.
 
-4. Stage files by name, commit with a Conventional Commit message, for example `feat(reader): interlinear story reader`, and push.
+4. Stage files by name, commit with a Conventional Commit message, for example `feat(reader): interlinear story reader`, and push with `git push -u origin HEAD`. A plain `git push` does not work the first time, because the new branch still follows `main`.
 5. Open the pull request against `main`:
    - the title is a Conventional Commit;
    - the body starts with `Closes #<issue>`;
