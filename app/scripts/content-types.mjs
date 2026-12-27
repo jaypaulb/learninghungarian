@@ -80,15 +80,17 @@ export function loadSkills(/** @type {string} */ contentDir) {
   return skills;
 }
 
+/** Replaces the tags of these exercises, in two statements: one per exercise slows the import too much. */
 async function writeTags(
   /** @type {import('pg').PoolClient} */ client,
-  /** @type {string} */ exerciseId,
-  /** @type {string[]} */ tags
+  /** @type {Map<string, string[]>} */ tagsById
 ) {
-  await client.query('DELETE FROM exercise_tags WHERE exercise_id=$1', [exerciseId]);
-  for (const tag of new Set(tags)) {
-    await client.query('INSERT INTO exercise_tags (exercise_id, tag) VALUES ($1,$2)', [exerciseId, tag]);
-  }
+  const rows = [...tagsById].flatMap(([id, tags]) => [...new Set(tags)].map((tag) => ({ id, tag })));
+  await client.query('DELETE FROM exercise_tags WHERE exercise_id = ANY($1)', [[...tagsById.keys()]]);
+  await client.query('INSERT INTO exercise_tags (exercise_id, tag) SELECT * FROM unnest($1::text[], $2::text[])', [
+    rows.map((r) => r.id),
+    rows.map((r) => r.tag)
+  ]);
 }
 
 /** @type {ContentType} */
@@ -155,6 +157,8 @@ const course = {
   },
 
   async importAll(client, { modules, lessons, assessments, exerciseCount }) {
+    /** @type {Map<string, string[]>} */
+    const tagsById = new Map();
     for (const m of modules) {
       await client.query(
         `INSERT INTO modules (id, tier, title, description, position)
@@ -236,7 +240,7 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
         );
-        await writeTags(client, globalId, ex.skills ?? l.defaultSkills ?? []);
+        tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
         await client.query('DELETE FROM exercise_srs_items WHERE exercise_id=$1', [globalId]);
         for (const srsId of ex.srs) {
           await client.query(
@@ -265,9 +269,11 @@ const course = {
              payload_schema_version=$5, payload=$6, content_version=$7`,
           [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
         );
-        await writeTags(client, globalId, ex.skills ?? []);
+        tagsById.set(globalId, ex.skills ?? []);
       }
     }
+
+    await writeTags(client, tagsById);
 
     // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
     const repoLessonIds = lessons.map((/** @type {{ id: string }} */ l) => l.id);

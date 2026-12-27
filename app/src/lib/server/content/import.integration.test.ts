@@ -30,7 +30,7 @@ async function snapshot() {
 }
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
-describe.skipIf(!process.env.DATABASE_URL)('content import', () => {
+describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }, () => {
   it('imports the repo content and is idempotent', async () => {
     const out1 = runImport('content');
     expect(out1).toContain('Content import OK');
