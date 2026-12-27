@@ -1,12 +1,12 @@
 id: b1-work-professions
 title: "Work and professions"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Name common jobs and the places people do them
@@ -64,6 +64,26 @@ blocks:
     payload:
       hungarian: "Szia, Péter! Elküldenéd nekem a jelentést péntekig? Hétfőn megbeszélésünk van a főnökkel. Köszönöm!\nAnna"
       english: "Hi Péter! Could you send me the report by Friday? We have a meeting with the boss on Monday. Thanks!\nAnna"
+  - type: prose
+    payload:
+      text: >-
+        People will answer 'Mivel foglalkozol?' with many different jobs. Use
+        the table below as a reference list and learn the ones you, your family
+        and your friends do. Most Hungarian job names are gender-neutral. Some also have a form
+        for a woman ending in -nő (tanárnő, a female teacher).
+  - type: table
+    payload:
+      headers: ["Field", "Jobs"]
+      rows:
+        - ["Health", "fogorvos (dentist), állatorvos (vet), gyógyszerész (pharmacist), mentőtiszt (paramedic), pszichológus (psychologist), gyógytornász (physiotherapist)"]
+        - ["Teaching and research", "óvónő (nursery teacher, woman), tolmács (interpreter), fordító (translator), kutató (researcher), könyvtáros (librarian)"]
+        - ["Office and business", "titkár (secretary), ügyvéd (lawyer), közgazdász (economist), igazgató (director), vállalkozó (entrepreneur), ügyintéző (administrator, clerk), értékesítő (sales representative)"]
+        - ["Trades", "villanyszerelő (electrician), vízvezeték-szerelő (plumber), asztalos (carpenter, joiner), kőműves (bricklayer), festő (painter), autószerelő (car mechanic), varrónő (seamstress)"]
+        - ["Food and hospitality", "pincér (waiter), pék (baker), cukrász (confectioner), hentes (butcher), recepciós (receptionist)"]
+        - ["Services", "fodrász (hairdresser), kozmetikus (beautician), takarító (cleaner), postás (postal worker), pénztáros (cashier), idegenvezető (tour guide)"]
+        - ["Transport and safety", "sofőr (driver), pilóta (pilot), rendőr (police officer), tűzoltó (firefighter), katona (soldier)"]
+        - ["Arts and media", "újságíró (journalist), színész (actor), zenész (musician), fényképész (photographer), író (writer)"]
+        - ["Technology, building and land", "építész (architect), grafikus (graphic designer), rendszergazda (system administrator), gazda (farmer), kertész (gardener)"]
 srsItems:
   - id: "vocab:dolgozik"
     payload: { front: "dolgozik", back: "to work (dolgozom = I work)" }

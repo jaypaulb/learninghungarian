@@ -9,6 +9,10 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const db = getDb();
   const lesson = (await db.select().from(lessons).where(eq(lessons.id, params.lessonId)))[0];
   if (!lesson) throw error(404, 'Lesson not found');
+  const [module] = await db
+    .select({ tier: modules.tier, title: modules.title })
+    .from(modules)
+    .where(eq(modules.id, lesson.moduleId));
   if (locals.user) await touchLesson(locals.user.id, lesson.id);
 
   // Prev/next in curriculum order (tier, module position, lesson position) —
@@ -40,8 +44,10 @@ export const load: PageServerLoad = async ({ params, locals }) => {
       title: lesson.title,
       objectives: lesson.objectives,
       status: lesson.status,
+      minutes: lesson.estimatedMinutes,
       sources: lesson.sources
     },
+    module,
     blocks,
     exercises: exs,
     prev,

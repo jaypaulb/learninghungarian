@@ -24,12 +24,19 @@
 <svelte:head><title>{data.lesson.title} · Magyarul</title></svelte:head>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>
+  <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
+    <ol class="flex flex-wrap items-center gap-x-2">
+      <li><a href="/learn" class="text-teal-700 hover:underline">Curriculum</a></li>
+      <li><span aria-hidden="true" class="mr-2">/</span><a href="/learn#{data.module.tier}" class="text-teal-700 hover:underline">{data.module.tier}</a></li>
+      <li><span aria-hidden="true" class="mr-2">/</span>{data.module.title}</li>
+    </ol>
+  </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
     <h1 class="text-2xl font-bold text-teal-700">{data.lesson.title}</h1>
     <span class="rounded-full px-2 py-0.5 text-xs {statusLabel[data.lesson.status].cls}"
       >{statusLabel[data.lesson.status].text}</span
     >
+    {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
 
   {#if !data.user}
@@ -89,7 +96,7 @@
     </div>
   {/if}
 
-  <nav class="mt-8 flex items-center justify-between gap-4">
+  <nav aria-label="Lessons" class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}
       <a href="/learn/{data.prev.id}" class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" data-testid="prev-lesson"
         >&larr; {data.prev.title}</a
