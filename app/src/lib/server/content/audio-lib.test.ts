@@ -3,6 +3,11 @@ import { describe, it, expect } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { audioId, audioUrlFor, collectAudio, collectAudioStrings } from '../../../../scripts/audio-lib.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import { loadManifest, requireAudio, verifyManifest } from '../../../../scripts/audio-manifest.mjs';
+
+type Manifest = Record<string, { bundle: string; files: { bundle?: string }[] }>;
 
 describe('audio pipeline', () => {
   it('audioId is deterministic and trimmed', () => {
@@ -23,12 +28,21 @@ describe('audio pipeline', () => {
     expect(texts.find((t: string) => t.includes('in the house /'))).toBeUndefined();
   });
 
-  it('every collected string has a generated file in the manifest', async () => {
-    const { readFileSync } = await import('node:fs');
-    const manifest = JSON.parse(readFileSync('static/audio/manifest.json', 'utf8'));
-    for (const text of collectAudioStrings('content')) {
-      expect(manifest[text], `missing audio for "${text}"`).toBeDefined();
+  it('every collected string has its voices in the manifest', () => {
+    const manifest = loadManifest();
+    for (const { text, voices } of collectAudio('content')) {
+      expect(() => requireAudio(manifest, text, voices, 'test')).not.toThrow();
     }
+  });
+
+  it('the committed clips match the manifest, and none is unlisted', () => {
+    const committed = Object.fromEntries(
+      Object.entries(loadManifest() as Manifest)
+        .map(([id, e]) => [id, { ...e, files: e.files.filter((f) => (f.bundle ?? e.bundle) === 'in-git') }] as const)
+        .filter(([, e]) => e.files.length)
+    );
+    // clips of pulled bundles may be on disk: they are npm run audio:verify's job
+    expect(verifyManifest(committed as any).filter((p: string) => !p.endsWith('no manifest entry'))).toEqual([]);
   });
 
   it('keeps single-voice strings single unless another type pairs them', () => {

@@ -104,6 +104,43 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
+## 6.5 Audio and image files
+
+`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a volume;
+the app image still contains `static/`, so the site works without it. **Once it
+is in place, copy the files before every release**, or new clips answer 404.
+
+On the workstation, from `app/` (`audio:pull` needs `gh` with access to the
+private assets repository):
+
+```bash
+npm run audio:pull
+npm run audio:verify          # must pass: every clip present, with its checksum
+ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
+rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
+[ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/
+```
+
+First time only, after the copy above:
+
+```bash
+scp deploy/hal/nyolc-static.nginx.conf hal:docker/appdata/nyolc-static/nginx.conf
+scp deploy/hal/nyolc-static.yml hal:docker/compose/hal2020/nyolc-static.yml
+# add "- compose/$HOSTNAME/nyolc-static.yml" to the include list, as in section 3
+ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc-static'
+scp deploy/hal/app-nyolc-static.yml hal:docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
+```
+
+Before copying it, make the middlewares in `app-nyolc-static.yml` the same as
+the live app router's, whatever they are at that time. Then verify (a byte range must answer 206):
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio/f/<a clip id>.mp3
+```
+
+To go back, delete `app-nyolc-static.yml` from the rules directory: the app
+serves the files again.
+
 ## 7. Backup
 
 ```bash

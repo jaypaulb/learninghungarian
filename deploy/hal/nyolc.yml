@@ -36,6 +36,8 @@ services:
       XFF_DEPTH: 1
       DATABASE_URL: "postgres://nyolc:${NYOLC_PG_PASSWORD}@postgresql:5432/nyolc?sslmode=disable"
       ORIGIN: ${NYOLC_BASE_URL}
+      # serve audio from another address; empty = this site
+      PUBLIC_AUDIO_BASE_URL: ${NYOLC_AUDIO_BASE_URL:-}
       # AI tutor backend: Ollama by default; setting NYOLC_ANTHROPIC_API_KEY
       # in ~/docker/.env upgrades to Claude automatically (adapter logic).
       AI_BASE_URL: ${NYOLC_AI_BASE_URL:-}

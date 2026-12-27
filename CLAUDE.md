@@ -5,7 +5,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 ## Layout
 
 - `app/`: SvelteKit + Postgres (Drizzle) + Tailwind. Tests: vitest and Playwright. Run `scripts/dev-setup.sh` once, then `scripts/verify.sh` (`--fast` skips the browser steps). It starts the app in test mode on this worktree's own port and database; the `docker compose` stack cannot run the browser tests.
-- `app/content/<tier>/<module>/*.yaml`: lessons (A1 to B2) and `app/content/<tier>/_assessment.yaml` checkpoints. Audio is generated with ElevenLabs (two voices, `f/` and `m/`; the site lets visitors choose) and committed in `app/static/audio/`. Needs `ELEVENLABS_API_KEY`; `npm run audio:generate` skips files that exist.
+- `app/content/<tier>/<module>/*.yaml`: lessons (A1 to B2) and `app/content/<tier>/_assessment.yaml` checkpoints. Audio is generated with ElevenLabs (two voices, `f/` and `m/`, which visitors choose between; `n/` for single-voice audio) and listed in `app/audio-manifest.json`. New MP3s stay out of git, in bundles on a private assets repository. Needs `ELEVENLABS_API_KEY`; `npm run audio:generate` skips clips in the manifest (see `docs/content-authoring.md`, "Audio").
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `docs/content-authoring.md`: how to write and validate lessons (Codex cross-check before `status: reviewed`).
 - `docs/runbooks/hal-deploy.md`: build locally and ship to hal.
@@ -14,6 +14,6 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 ## Rules
 
 - Never use GitHub Actions (cost not approved). Build and test locally; confirm Actions is disabled before pushing.
-- Bump a lesson's `version` on any content change once it has been imported anywhere real; run `npm run audio:generate` before `npm run content:import`. Draft lessons (the `a1-smoke-test` fixture the e2e tests use) are only imported when `IMPORT_DRAFTS=1`, which `npm run content:import` sets; the production entrypoint does not, so they never ship.
+- Bump a lesson's `version` on any content change once it has been imported anywhere real; run `npm run audio:generate -- --bundle <name>` before `npm run content:import`. Draft lessons (the `a1-smoke-test` fixture the e2e tests use) are only imported when `IMPORT_DRAFTS=1`, which `npm run content:import` sets; the production entrypoint does not, so they never ship.
 - Accounts are in-app: email + password (scrypt) with a `session` cookie, no email sending. Forgot password = public `/forgot` form that stores a request; the admin opens `/admin/resets`, clicks "New password" (random, shown once) and emails it by hand to the address (`app/scripts/set-password.mjs` is the CLI route). No Google/OAuth sign-in by decision (Jaypaul does not want to manage a Google Cloud client). `X-Forwarded-User` / `DEV_USER_EMAIL` are honoured only outside production (tests and dev); never trust the header in production. Admin addresses (`ADMIN_EMAILS`) cannot be registered through the form.
 - Commits: Conventional Commits (`feat(lessons): ...`).
