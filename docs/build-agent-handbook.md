@@ -129,6 +129,10 @@ Later packages add the language service and spoken replies. Each must come with 
 
 Audio and images are not mocked. The app serves them from `app/static/`.
 
+## Adding a content type
+
+New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
+
 ## Adding a migration
 
 Only packages labelled `schema` do this, and they are merged one at a time.
