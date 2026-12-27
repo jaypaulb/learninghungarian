@@ -6,11 +6,11 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
-import { audioId, audioUrlFor } from './audio-lib.mjs';
+import { loadManifest, requireAudio } from './audio-manifest.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
- *   paired: both voices; single: the default (f) voice only.
+ *   paired: the f and m voices; single: the n voice only.
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -48,18 +48,13 @@ export function guardVersion(kind, id, version, hash, previous) {
   }
 }
 
-// Audio enrichment: deterministic URL from the Hungarian text; the file must
-// exist in static/audio (run `npm run audio:generate`) or the import fails —
-// no silent 404s in lessons.
-const AUDIO_DIR = process.env.AUDIO_DIR ?? 'static/audio';
+// Audio enrichment: deterministic URL from the Hungarian text; the clip must be in
+// the audio manifest (run `npm run audio:generate`) or the import fails — no silent
+// 404s in lessons. The file itself need not be on this machine.
+/** @type {import('./audio-manifest.mjs').Manifest | undefined} */
+let manifest;
 function withAudio(/** @type {string} */ text, /** @type {string} */ context) {
-  const url = audioUrlFor(text);
-  for (const dir of ['f', 'm']) {
-    if (!existsSync(join(AUDIO_DIR, dir, `${audioId(text)}.mp3`))) {
-      throw new Error(`${context}: missing ${dir} audio for "${text}" — run npm run audio:generate`);
-    }
-  }
-  return url;
+  return requireAudio((manifest ??= loadManifest()), text, 'paired', context);
 }
 function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
   if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };

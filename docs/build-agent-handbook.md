@@ -134,7 +134,7 @@ No test may call a real service or need a key.
 
 Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
-Audio and images are not mocked. The app serves them from `app/static/`.
+Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
 
 ## Adding a content type
 

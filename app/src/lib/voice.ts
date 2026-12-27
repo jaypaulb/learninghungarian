@@ -15,3 +15,6 @@ export function restoreVoice() {
 
 /** Audio URLs are stored for the female voice (/audio/f/..); swap the folder for the chosen voice. */
 export const forVoice = (src: string, v: Voice) => src.replace('/audio/f/', `/audio/${v}/`);
+
+/** PUBLIC_AUDIO_BASE_URL, when set, serves audio from elsewhere; empty means this site. */
+export const withBase = (src: string, base = '') => base.replace(/\/+$/, '') + src;
