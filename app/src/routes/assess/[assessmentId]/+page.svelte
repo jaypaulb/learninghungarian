@@ -1,19 +1,16 @@
 <script lang="ts">
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
 
   let { data } = $props();
 
   // First result per exercise counts — assessment scoring is first-attempt.
   let results = $state<Record<string, AnswerClass>>({});
 
-  function record(exerciseId: string, result: AnswerClass) {
+  function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     if (!(exerciseId in results)) results[exerciseId] = result;
-    fetch('/api/attempts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ exerciseId, result })
-    }).catch(() => {});
+    sendAnswer('/api/attempts', { exerciseId, result, ...event });
   }
 
   const answered = $derived(Object.keys(results).length);

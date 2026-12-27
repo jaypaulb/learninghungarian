@@ -1,0 +1,113 @@
+import { eq } from 'drizzle-orm';
+import type { PgColumn, PgTable } from 'drizzle-orm/pg-core';
+import { getDb } from '$lib/server/db';
+import {
+  aiUsage,
+  attemptLog,
+  exerciseProgress,
+  feedback,
+  lessonProgress,
+  passwordResets,
+  sessions,
+  userSettings,
+  userSrsState,
+  type User
+} from './schema';
+
+type UserTable = PgTable & { userId: PgColumn };
+type EmailTable = PgTable & { email: PgColumn };
+
+export type UserDataEntry =
+  /** In the account export, as `section`. Deleted with the account. */
+  | { table: UserTable; section: string; export: string[] }
+  /** The same, for a table without a user reference: its rows belong to whoever has the address in `byEmail`. */
+  | { table: PgTable; byEmail: PgColumn; section: string; export: string[] }
+  /** Not in the export, for this reason. Deleted with the account. */
+  | { table: PgTable; byEmail?: PgColumn; exclude: string }
+  /** Survives account deletion, with the user reference set to null, for this reason. */
+  | { table: PgTable; keep: string };
+
+// These two let the compiler check the column names.
+type ColumnNames<T extends PgTable> = (keyof T['_']['columns'] & string)[];
+const exported = <T extends UserTable>(section: string, table: T, columns: ColumnNames<T>): UserDataEntry => ({
+  table,
+  section,
+  export: columns
+});
+const exportedByEmail = <T extends EmailTable>(section: string, table: T, columns: ColumnNames<T>): UserDataEntry => ({
+  table,
+  byEmail: table.email,
+  section,
+  export: columns
+});
+
+/**
+ * Every table that refers to a user or holds an email address. user-data.integration.test.ts fails if
+ * one is missing or its delete rule does not match. Rows matched `byEmail` have no foreign key to
+ * delete them, so deleteUserById does it from this list. A column added to an exported table is only
+ * exported once it is listed here. Never list a password hash, a session token or any other sign-in
+ * secret.
+ */
+export const USER_DATA: UserDataEntry[] = [
+  exported('lessonProgress', lessonProgress, ['userId', 'lessonId', 'status', 'firstAccuracy', 'lastVisitedAt']),
+  exported('exerciseProgress', exerciseProgress, [
+    'userId',
+    'exerciseId',
+    'firstResult',
+    'bestResult',
+    'attempts',
+    'lastAttemptAt'
+  ]),
+  exported('srs', userSrsState, [
+    'userId',
+    'srsItemId',
+    'skill',
+    'modality',
+    'direction',
+    'ease',
+    'intervalDays',
+    'dueAt',
+    'reps',
+    'lapses'
+  ]),
+  exported('feedback', feedback, [
+    'id',
+    'userId',
+    'lessonId',
+    'exerciseId',
+    'contentVersion',
+    'message',
+    'consentContact',
+    'status',
+    'githubIssue',
+    'createdAt'
+  ]),
+  exported('attemptLog', attemptLog, [
+    'eventId',
+    'exerciseId',
+    'source',
+    'result',
+    'ref',
+    'answerText',
+    'durationMs',
+    'occurredAt',
+    'receivedAt'
+  ]),
+  exported('settings', userSettings, ['data']),
+  exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens']),
+  // No foreign key: a reset can be requested for an address that has no account.
+  exportedByEmail('resetRequests', passwordResets, ['createdAt', 'handledAt']),
+  { table: sessions, exclude: 'holds sign-in secrets' }
+];
+
+/** The rows of every exported table that belong to this user, by section. */
+export async function exportUserData(user: Pick<User, 'id' | 'email'>): Promise<Record<string, unknown[]>> {
+  const sections: Record<string, unknown[]> = {};
+  for (const entry of USER_DATA) {
+    if (!('export' in entry)) continue;
+    const columns = Object.fromEntries(entry.export.map((c) => [c, (entry.table as unknown as Record<string, PgColumn>)[c]]));
+    const mine = 'byEmail' in entry ? eq(entry.byEmail, user.email) : eq(entry.table.userId, user.id);
+    sections[entry.section] = await getDb().select(columns).from(entry.table).where(mine);
+  }
+  return sections;
+}

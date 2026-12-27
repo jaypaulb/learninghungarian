@@ -10,19 +10,34 @@ import {
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { sm2, qualityFor, nextDue, type SrsState } from '$lib/engine/sm2';
+import { logEvent, type EventOptions, type EventSource } from './attempt-log';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 
 /**
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and advance SM-2 state for linked SRS items.
+ * Returns false, and changes nothing, if this user's `eventId` is already stored.
  */
-export async function recordAttempt(userId: string, exerciseId: string, result: AnswerClass) {
+export async function recordAttempt(
+  userId: string,
+  exerciseId: string,
+  result: AnswerClass,
+  { source, ...event }: EventOptions & { source?: EventSource } = {}
+): Promise<boolean> {
   const db = getDb();
   const ex = (await db.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
 
-  await db.transaction(async (tx) => {
+  return db.transaction(async (tx) => {
+    const isNew = await logEvent(tx, userId, {
+      ...event,
+      exerciseId,
+      result,
+      source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
+    });
+    if (!isNew) return false;
+
     // -- exercise aggregate --------------------------------------------------
     const existing = (
       await tx
@@ -46,7 +61,7 @@ export async function recordAttempt(userId: string, exerciseId: string, result: 
     }
 
     // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
-    if (!ex.lessonId) return;
+    if (!ex.lessonId) return true;
     const lessonExercises = await tx
       .select({ id: exercises.id })
       .from(exercises)
@@ -124,6 +139,7 @@ export async function recordAttempt(userId: string, exerciseId: string, result: 
         });
       }
     }
+    return true;
   });
 }
 
