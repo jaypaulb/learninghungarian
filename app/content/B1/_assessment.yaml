@@ -44,7 +44,7 @@ exercises:
       options: ["Busszal", "Buszval", "Buszt"]
       correct: "Busszal"
   - id: q6
-    skills: [direction-endings]
+    skills: [place-cases]
     type: mcq
     payload:
       prompt: "'Tomorrow I'm going to the doctor':"
@@ -109,7 +109,7 @@ exercises:
       answer: "Ez az a kávézó, ahova minden reggel megyek."
       translation: "This is the café I go to every morning."
   - id: q15
-    skills: [invitations]
+    skills: [instrumental, dative, future, conditional]
     type: dialogue
     payload:
       intro: "Anna invites Paul to Péter's (informal). Fill each gap with one word; the translation tells you which word to use."

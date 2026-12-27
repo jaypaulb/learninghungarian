@@ -57,13 +57,21 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
     const dir = mkdtempSync(join(tmpdir(), 'content-retag-'));
     cpSync('content', dir, { recursive: true });
     const lessonPath = join(dir, 'A1/foundation/smoke-test.yaml');
-    writeFileSync(lessonPath, readFileSync(lessonPath, 'utf8').replace('defaultSkills: [greetings]', 'defaultSkills: [pronouns]'));
-    const tag = async () =>
-      (await getDb().execute(sql`SELECT tag FROM exercise_tags WHERE exercise_id = 'a1-smoke-test-ex1'`)).rows;
+    writeFileSync(
+      lessonPath,
+      readFileSync(lessonPath, 'utf8')
+        .replace('defaultSkills: [greetings]', 'defaultSkills: [pronouns]') // ex1 takes the default
+        .replace('skills: [to-be]', 'skills: [family]') // ex5 has its own
+    );
+    const tags = async () =>
+      (
+        await getDb().execute(sql`SELECT tag FROM exercise_tags
+          WHERE exercise_id IN ('a1-smoke-test-ex1', 'a1-smoke-test-ex5') ORDER BY exercise_id`)
+      ).rows.map((r) => r.tag);
     expect(runImport(dir)).toContain('Content import OK');
-    expect(await tag()).toEqual([{ tag: 'pronouns' }]);
+    expect(await tags()).toEqual(['pronouns', 'family']);
     runImport('content');
-    expect(await tag()).toEqual([{ tag: 'greetings' }]);
+    expect(await tags()).toEqual(['greetings', 'to-be']);
   });
 
   it('rejects invalid exercise payloads with a useful error', async () => {

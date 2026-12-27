@@ -89,7 +89,7 @@ exercises:
       options: ["táskámba", "táskámban"]
       correct: "táskámban"
   - id: ex3
-    skills: [possessive-with-cases, dative]
+    skills: [dative]
     type: dropdown
     srs: ["grammar:anna-has-a-dog"]
     payload:
@@ -117,7 +117,7 @@ exercises:
       answer: "lakásában"
       translation: "There was a party in Paul's flat on Saturday."
   - id: ex7
-    skills: [possessive-with-cases, dative]
+    skills: [dative]
     type: transform
     srs: ["grammar:anna-has-a-dog"]
     payload:

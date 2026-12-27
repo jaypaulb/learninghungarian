@@ -99,6 +99,7 @@ exercises:
       answer: "Magyarul tanulok és beszélek"
       translation: "I'm learning and speaking Hungarian."
   - id: ex7
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:beszel"]
     payload: { front: "beszél", back: "to speak (beszélek, beszélsz, beszél…)" }

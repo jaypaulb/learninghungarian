@@ -52,14 +52,14 @@ exercises:
       answer: "negyvenöt"
       translation: "45, written as one word"
   - id: q7
-    skills: [numbers, accusative]
+    skills: [numbers]
     type: dropdown
     payload:
       prompt: "___ kávét kérek. (I'd like two coffees — usual neutral form.)"
       options: ["Két", "Kettő"]
       correct: "Két"
   - id: q8
-    skills: [numbers, to-be]
+    skills: [numbers]
     type: sentence_build
     payload:
       words: ["Huszonnyolc", "éves", "vagyok"]

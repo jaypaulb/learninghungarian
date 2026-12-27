@@ -84,7 +84,7 @@ export const exercisePayloads = {
 export const exerciseTypes = Object.keys(exercisePayloads);
 
 // Ids from content/skills.yaml; the content type checks that they exist.
-const skillTags = z.array(z.string()).min(1).optional();
+const skillTags = z.array(z.string().min(1)).min(1).optional();
 
 export const exerciseSchema = z
   .object({

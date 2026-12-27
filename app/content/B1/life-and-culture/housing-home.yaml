@@ -178,7 +178,6 @@ exercises:
       hint: "Type the sentence you hear (five words)."
       translation: "The key is on the table."
   - id: ex10
-    skills: [home, postpositions]
     type: speaking
     srs: ["vocab:nappali", "grammar:postpositions-place"]
     payload:

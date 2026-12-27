@@ -33,6 +33,7 @@ srsItems:
     payload: { front: "éves", back: "years old (huszonnyolc éves vagyok)" }
 exercises:
   - id: ex1
+    skills: [greetings, to-be]
     type: dialogue
     payload:
       intro: "Meeting a neighbour."
@@ -59,7 +60,7 @@ exercises:
       answer: "Harmincnyolc éves vagyok"
       translation: "I am 38 years old (number as one word)."
   - id: ex3
-    skills: [to-be, family]
+    skills: [family]
     type: sentence_build
     payload:
       words: ["A", "feleségem", "magyar", "és", "magyarul", "tanulok"]
@@ -72,7 +73,7 @@ exercises:
       options: ["Viszontlátásra!", "Szia!", "Jó reggelt!"]
       correctIndex: 0
   - id: ex5
-    skills: [numbers, to-be]
+    skills: [numbers]
     type: listening
     payload:
       audioText: "Harmincnyolc éves vagyok."
@@ -80,7 +81,7 @@ exercises:
       options: ["I am 38 years old.", "I am 28 years old.", "I am 48 years old."]
       correctIndex: 0
   - id: ex6
-    skills: [family, present-tense]
+    skills: [family]
     type: speaking
     payload:
       promptText: "Magyarul tanulok, és a feleségem magyar."

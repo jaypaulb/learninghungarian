@@ -87,7 +87,6 @@ srsItems:
     payload: { front: "bolt", back: "shop (a boltban = in the shop)" }
 exercises:
   - id: ex1
-    skills: [place-cases, direction-endings]
     type: dropdown
     srs: ["grammar:person-nal-hoz-tol", "vocab:orvos"]
     payload:

@@ -82,7 +82,7 @@ srsItems:
     payload: { front: "Could you show me the bathroom? (formal, Ön)", back: "Meg tudná mutatni a fürdőszobát? — tudná = 3rd-person singular definite conditional (definite because of a fürdőszobát); with no object: Tudna segíteni?" }
 exercises:
   - id: ex1
-    skills: [formality, conditional]
+    skills: [formality]
     type: mcq
     srs: ["grammar:formal-could-you"]
     payload:
@@ -110,7 +110,7 @@ exercises:
       translation: "Which floor is the flat on? — On the third."
       hint: "one word: 'third' + the 'on' ending"
   - id: ex4
-    skills: [home, conditional]
+    skills: [home]
     type: sentence_build
     srs: ["vocab:kaucio"]
     payload:
@@ -207,7 +207,7 @@ exercises:
         - "The flat is on the ground floor, so there's no need for a lift."
       correctIndex: 0
   - id: ex9
-    skills: [home, conditional, verbal-prefix-position]
+    skills: [home]
     type: speaking
     srs: ["vocab:kiado"]
     payload:
@@ -215,7 +215,7 @@ exercises:
       expected: "Szeretném kivenni a lakást, ha még kiadó."
       translation: "I'd like to rent the flat, if it's still available."
   - id: ex10
-    skills: [formality, conditional]
+    skills: [formality]
     type: speaking
     srs: ["grammar:formal-could-you"]
     payload:

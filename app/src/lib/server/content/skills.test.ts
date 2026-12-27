@@ -25,11 +25,14 @@ describe('skill tags', () => {
     }
   });
 
-  it('rejects a tag that is not in skills.yaml', () => {
+  it.each([
+    ['acusative', /unknown skill tag "acusative"/],
+    ['""', /defaultSkills/]
+  ])('rejects the tag %s', (tag, message) => {
     const dir = mkdtempSync(join(tmpdir(), 'content-skill-'));
     cpSync('content', dir, { recursive: true });
     const lesson = join(dir, 'A1/everyday/accusative.yaml');
-    writeFileSync(lesson, readFileSync(lesson, 'utf8').replace('defaultSkills: [accusative]', 'defaultSkills: [acusative]'));
-    expect(() => discover(dir)).toThrow(/unknown skill tag "acusative"/);
+    writeFileSync(lesson, readFileSync(lesson, 'utf8').replace('defaultSkills: [accusative]', `defaultSkills: [${tag}]`));
+    expect(() => discover(dir)).toThrow(message);
   });
 });

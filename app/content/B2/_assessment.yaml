@@ -72,7 +72,7 @@ exercises:
       answer: "beszélnek"
       translation: "English is spoken here too."
   - id: q10
-    skills: [complex-sentences, opinions]
+    skills: [complex-sentences]
     type: dropdown
     payload:
       prompt: "Igaz, hogy a falu csendesebb, ___ a városban több a munkalehetőség. (It's true that the village is quieter, but there are more job opportunities in the city.)"
@@ -109,7 +109,7 @@ exercises:
       answer: "Kérem, hogy töltse ki ezt a nyomtatványt."
       translation: "Please fill in this form."
   - id: q15
-    skills: [formality, home]
+    skills: [formality]
     type: dialogue
     payload:
       intro: "Paul phones Szabó Éva about her flat in Pécs. They have never met, so both use the formal Ön. The translation tells you which word to use."

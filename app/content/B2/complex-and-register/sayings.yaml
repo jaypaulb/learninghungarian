@@ -162,7 +162,6 @@ exercises:
       options: ["The boss turned a blind eye to the mistake.", "The boss was angry about the mistake.", "The boss made a mistake."]
       correctIndex: 0
   - id: ex10
-    skills: [idioms, possessive-endings]
     type: speaking
     srs: ["grammar:tori-a-fejet"]
     payload:

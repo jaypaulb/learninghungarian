@@ -96,6 +96,7 @@ exercises:
       answer: "Kérek egy kávét"
       translation: "I'd like a coffee."
   - id: ex7
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:konyv"]
     payload: { front: "könyv", back: "book (accusative: könyvet)" }

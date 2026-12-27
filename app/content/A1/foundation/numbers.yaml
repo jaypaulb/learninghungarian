@@ -83,7 +83,6 @@ exercises:
       answer: "huszonnyolc"
       translation: "28 = huszon + nyolc, one word"
   - id: ex4
-    skills: [numbers, accusative]
     type: dropdown
     srs: ["grammar:ketto-vs-ket"]
     payload:
@@ -125,7 +124,6 @@ exercises:
       hint: "Watch the long vowels."
       translation: "three"
   - id: ex10
-    skills: [numbers, accusative]
     type: speaking
     srs: ["vocab:harom"]
     payload:

@@ -103,6 +103,7 @@ exercises:
       options: ["vowel length", "word stress", "a question"]
       correctIndex: 0
   - id: ex6
+    skills: [vocabulary]
     type: fill_blank
     srs: ["vocab:es"]
     payload:

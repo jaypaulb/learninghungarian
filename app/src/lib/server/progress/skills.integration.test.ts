@@ -31,17 +31,17 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
 
   it('scores each tag of an answered exercise, newest answer weighted 0.2', async () => {
     const userId = await newUser();
-    const exercise = 'a1-numbers-ex4'; // numbers, accusative
+    const exercise = 'a1-adjectives-ex2'; // adjectives, plural
     await recordAttempt(userId, exercise, 'correct');
     expect(await state(userId)).toEqual([
-      { tag: 'accusative', attempts: 1, correct: 1, score: 1 },
-      { tag: 'numbers', attempts: 1, correct: 1, score: 1 }
+      { tag: 'adjectives', attempts: 1, correct: 1, score: 1 },
+      { tag: 'plural', attempts: 1, correct: 1, score: 1 }
     ]);
     await recordAttempt(userId, exercise, 'wrong'); // 0.8
     await recordAttempt(userId, exercise, 'accent'); // 0.8 * 0.8 + 0.2 * 0.7
-    const [accusative] = await state(userId);
-    expect(accusative).toMatchObject({ attempts: 3, correct: 1 });
-    expect(accusative.score).toBeCloseTo(0.78, 5);
+    const [adjectives] = await state(userId);
+    expect(adjectives).toMatchObject({ attempts: 3, correct: 1 });
+    expect(adjectives.score).toBeCloseTo(0.78, 5);
   });
 
   it('counts a repeated event once', async () => {

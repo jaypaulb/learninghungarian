@@ -88,7 +88,7 @@ exercises:
       answer: "almák"
       translation: "apple -> apples (final -a lengthens)"
   - id: ex5
-    skills: [numbers, plural-after-numbers]
+    skills: [plural-after-numbers]
     type: mcq
     srs: ["grammar:plural-after-numbers"]
     payload:
@@ -96,7 +96,6 @@ exercises:
       options: ["három ház", "három házak", "házak három"]
       correctIndex: 0
   - id: ex6
-    skills: [articles, accusative]
     type: fill_blank
     payload:
       prompt: "Kérek ___ kávét. (I'd like a coffee.)"
@@ -108,6 +107,7 @@ exercises:
     srs: ["vocab:alma"]
     payload: { front: "alma", back: "apple" }
   - id: ex8
+    skills: [vocabulary]
     type: listening
     srs: ["vocab:etterem"]
     payload:

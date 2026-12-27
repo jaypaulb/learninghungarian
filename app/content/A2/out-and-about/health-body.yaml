@@ -76,7 +76,6 @@ srsItems:
     payload: { front: "my eyes hurt (Hungarian)", back: "Fáj a szemem. — paired body parts usually stay singular" }
 exercises:
   - id: ex1
-    skills: [health-body, possessive-endings]
     type: mcq
     srs: ["vocab:faj"]
     payload:
@@ -137,7 +136,6 @@ exercises:
           after: ". Beteg: Köszönöm szépen!"
           translation: "All right. I'll prescribe you a medicine (gyógyszer). — Thank you very much!"
   - id: ex8
-    skills: [health-body, possessive-endings]
     type: listening
     payload:
       audioText: "Fáj a hasam, és rosszul vagyok."
@@ -148,7 +146,6 @@ exercises:
         - "My stomach hurts, and I have a fever."
       correctIndex: 0
   - id: ex9
-    skills: [health-body, possessive-endings]
     type: speaking
     srs: ["vocab:lazas"]
     payload:

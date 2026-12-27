@@ -150,7 +150,7 @@ const course = {
     ];
     for (const { at, tags } of tagged) {
       const bad = tags.find((tag) => !known.has(tag));
-      if (bad) throw new Error(`${at}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+      if (bad !== undefined) throw new Error(`${at}: unknown skill tag "${bad}" (see content/skills.yaml)`);
     }
 
     return { modules, lessons, assessments, exerciseCount: exerciseIds.size };
