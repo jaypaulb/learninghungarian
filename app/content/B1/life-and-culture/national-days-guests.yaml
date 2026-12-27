@@ -1,0 +1,165 @@
+id: b1-national-days-guests
+title: "National days, famous names and being a guest"
+version: 1
+position: 3
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Know what Hungary remembers on 15 March and 23 October"
+  - "Recognise some famous Hungarians and Budapest landmarks"
+  - "Say the right thing as a guest: on arriving, at the table and when you thank your host"
+skills: [reading, writing, listening, speaking]
+minutes: 30
+prerequisites: [b1-hungarian-traditions]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), holidays and customs"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), visiting people"
+  - "Kontler, László: A History of Hungary (Palgrave Macmillan), 1848 and 1956"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Besides 20 August there are two more national holidays, both about
+        revolutions (forradalom): 15 March (1848) and 23 October (1956). The
+        table also lists people and places you will hear named again and again.
+  - type: table
+    payload:
+      headers: ["Name", "What it is"]
+      audioColumns: [0]
+      rows:
+        - ["március tizenötödike", "15 March, national holiday: the 1848 revolution against Habsburg rule. People wear a kokárda (a red, white and green rosette)."]
+        - ["október huszonharmadika", "23 October, national holiday: the 1956 revolution against Soviet-backed rule. The republic was also proclaimed on this day in 1989."]
+        - ["Mátyás király", "King Matthias (ruled 1458–1490), the just king of many folk tales"]
+        - ["Széchenyi István", "19th-century reformer who promoted the building of the Lánchíd"]
+        - ["Liszt Ferenc", "composer and pianist (Franz Liszt); Budapest's airport is named after him"]
+        - ["Puskás Ferenc", "the most famous Hungarian footballer; the national stadium bears his name"]
+        - ["a Lánchíd", "the Chain Bridge, the first permanent bridge between Buda and Pest (1849)"]
+        - ["az Országház", "the Parliament building on the Danube in Budapest"]
+        - ["a budai vár", "Buda Castle, on the hill above the river"]
+  - type: prose
+    payload:
+      text: >-
+        If you are invited to someone's home, bring flowers, chocolate or a
+        bottle of wine; bouquets usually have an odd number of flowers. Many
+        hosts expect you to take off your shoes at the door, so watch what they
+        do, or ask. Look the others in the eye when you drink a toast.
+  - type: table
+    payload:
+      headers: ["Hungarian", "English", "When"]
+      audioColumns: [0]
+      rows:
+        - ["Köszönöm a meghívást!", "Thank you for the invitation!", "when you arrive"]
+        - ["Levegyem a cipőmet?", "Shall I take off my shoes?", "at the door"]
+        - ["Jó étvágyat!", "Enjoy your meal!", "before eating"]
+        - ["Egészségünkre!", "Cheers! (to our health)", "when you drink a toast together"]
+        - ["Nagyon finom volt!", "It was delicious!", "after the meal"]
+  - type: callout
+    payload:
+      text: >-
+        Egészségedre (to one friend) and Egészségére (to someone you call Ön)
+        mean 'to your health'. You say them as a toast, but a host also says
+        them when a guest gives thanks for the meal: 'Köszönöm, nagyon finom
+        volt!' 'Egészségedre!' There it means 'You're welcome'.
+srsItems:
+  - id: "vocab:forradalom"
+    payload: { front: "forradalom", back: "revolution" }
+  - id: "vocab:kokarda"
+    payload: { front: "kokárda", back: "rosette in the national colours, worn on 15 March" }
+  - id: "vocab:meghivas"
+    payload: { front: "meghívás", back: "invitation (köszönöm a meghívást = thanks for the invitation)" }
+  - id: "vocab:jo-etvagyat"
+    payload: { front: "Jó étvágyat!", back: "Enjoy your meal!" }
+  - id: "vocab:egeszsegedre"
+    payload: { front: "Egészségedre!", back: "Cheers! / You're welcome (after a meal) — to one friend; formal: Egészségére!" }
+  - id: "vocab:levegyem-a-cipomet"
+    payload: { front: "Levegyem a cipőmet?", back: "Shall I take off my shoes?" }
+  - id: "vocab:lanchid"
+    payload: { front: "Lánchíd", back: "the Chain Bridge in Budapest" }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: []
+    payload:
+      prompt: "What does Hungary remember on 15 March?"
+      options: ["the founding of the state", "the 1956 revolution", "the 1848 revolution"]
+      correctIndex: 2
+  - id: ex2
+    type: mcq
+    srs: ["vocab:levegyem-a-cipomet"]
+    payload:
+      prompt: "You arrive at a friend's flat and see a row of shoes by the door. What do you ask?"
+      options: ["Levegyem a cipőmet?", "Jó étvágyat!", "Egészségünkre!"]
+      correctIndex: 0
+  - id: ex3
+    type: dropdown
+    srs: ["vocab:forradalom"]
+    payload:
+      prompt: "___ huszonharmadikán az 1956-os forradalomra emlékezünk. (On 23 October we remember the 1956 revolution.)"
+      options: ["Március", "Október"]
+      correct: "Október"
+  - id: ex4
+    type: mcq
+    srs: ["vocab:lanchid"]
+    payload:
+      prompt: "Which bridge did Széchenyi István help to bring about?"
+      options: ["a Szabadság híd (Liberty Bridge)", "a Lánchíd (Chain Bridge)", "az Erzsébet híd (Elisabeth Bridge)"]
+      correctIndex: 1
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:jo-etvagyat"]
+    payload:
+      prompt: "Kész a vacsora. Jó ___! (Dinner's ready. Enjoy your meal! — one word)"
+      answer: "étvágyat"
+      translation: "Dinner's ready. Enjoy your meal!"
+  - id: ex6
+    type: transform
+    srs: ["vocab:egeszsegedre"]
+    payload:
+      instruction: "You are with someone you call Ön. Make the toast formal by changing only the ending. Answer in one word."
+      prompt: "Egészségedre!"
+      answer: "Egészségére!"
+      translation: "Cheers! (informal → formal, to one person)"
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:lanchid"]
+    payload:
+      words: ["A", "Lánchíd", "összeköti", "Budát", "és", "Pestet."]
+      answer: "A Lánchíd összeköti Budát és Pestet."
+      translation: "The Chain Bridge connects Buda and Pest."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:meghivas", "vocab:levegyem-a-cipomet", "vocab:jo-etvagyat", "vocab:egeszsegedre"]
+    payload:
+      intro: "Paul comes to dinner at Anna's (informal). One word per gap: 1. meghívás + the object ending -t, 2. what you wish people before eating, 3. the informal toast, which is also the reply when a guest gives thanks for the meal."
+      gaps:
+        - before: "Paul: Szia, Anna! Köszönöm a"
+          answer: "meghívást"
+          after: "! Levegyem a cipőmet?"
+          translation: "Hi Anna! Thanks for the invitation! Shall I take off my shoes?"
+        - before: "Anna: Igen, köszi. Gyere, kész a vacsora! Jó"
+          answer: "étvágyat"
+          after: "!"
+          translation: "Yes, thanks. Come on, dinner's ready! Enjoy your meal!"
+        - before: "Paul: Köszönöm, nagyon finom volt! Anna:"
+          answer: "Egészségedre"
+          after: "!"
+          translation: "Thank you, it was delicious! — You're welcome! (the reply after a meal, to one friend)"
+  - id: ex9
+    type: listening
+    srs: ["vocab:kokarda"]
+    payload:
+      audioText: "Március tizenötödikén sokan kokárdát viselnek."
+      mode: "meaning"
+      options: ["On 23 October many people wear a rosette.", "On 15 March many people wear a rosette.", "On 15 March many people drink a toast."]
+      correctIndex: 1
+  - id: ex10
+    type: speaking
+    srs: ["vocab:meghivas"]
+    payload:
+      promptText: "Köszönöm a meghívást, nagyon finom volt!"
+      expected: "Köszönöm a meghívást, nagyon finom volt!"
+      translation: "Thank you for the invitation, it was delicious!"

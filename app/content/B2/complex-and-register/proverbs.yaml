@@ -1,0 +1,155 @@
+id: b2-proverbs
+title: "More proverbs: whole sentences to recognise"
+version: 1
+position: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus"
+  validatedBy: "codex (OpenAI), two review passes"
+  validatedOn: "2026-12-27"
+  moeVerdict: "pass-with-fixes"
+objectives:
+  - "Understand eleven more common proverbs, word for word and in real use"
+  - "Complete a well-known proverb from its opening"
+  - "Answer a friend with a fitting proverb"
+skills: [reading, writing, listening, speaking]
+minutes: 25
+prerequisites: [b2-idioms]
+sources:
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
+  - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        These proverbs are full sentences with a fairly fixed wording, so learn
+        each one as a whole. Speakers often say only the first half and let you
+        finish it in your head. Some carry history: 'Több is veszett Mohácsnál'
+        looks back to the battle of Mohács in 1526, a crushing defeat by the
+        Ottoman army, and is used to say that today's loss is small by
+        comparison.
+  - type: table
+    payload:
+      headers: ["Proverb", "Word for word", "What it means"]
+      audioColumns: [0]
+      rows:
+        - ["Több is veszett Mohácsnál.", "More was lost at Mohács.", "It's not the end of the world."]
+        - ["Nem zörög a haraszt, ha a szél nem fújja.", "Dry leaves don't rustle if the wind doesn't blow them.", "There's no smoke without fire."]
+        - ["Aki korán kel, aranyat lel.", "Whoever gets up early finds gold.", "The early bird catches the worm."]
+        - ["Sok lúd disznót győz.", "Many geese beat a pig.", "There is strength in numbers."]
+        - ["Aki másnak vermet ás, maga esik bele.", "Whoever digs a pit for others falls into it themselves.", "Plots against others backfire."]
+        - ["Lassú víz partot mos.", "Slow water washes away the bank.", "Quiet persistence gets results. Also said of quiet people who turn out to be up to something."]
+        - ["Jobb ma egy veréb, mint holnap egy túzok.", "Better a sparrow today than a bustard tomorrow.", "A bird in the hand is worth two in the bush."]
+        - ["Minden jó, ha a vége jó.", "Everything is good if its end is good.", "All's well that ends well."]
+        - ["Szegény embert még az ág is húzza.", "Even the branch pulls at a poor man.", "Misfortune hits those who already have little."]
+        - ["Aki korpa közé keveredik, megeszik a disznók.", "Whoever gets mixed in with the bran is eaten by the pigs.", "Keep bad company and you will suffer for it."]
+        - ["Az ördög nem alszik.", "The devil doesn't sleep.", "You can't be too careful."]
+  - type: callout
+    payload:
+      text: >-
+        Many proverbs start with aki (whoever) and have no separate word for
+        'he' or 'she' in the second half: 'Aki korán kel, aranyat lel' (Whoever
+        gets up early finds gold). When aki is the subject, its own verb is in
+        the he/she form; the main verb agrees with its own subject, as in
+        'megeszik a disznók' (the pigs eat him).
+srsItems:
+  - id: "vocab:tobb-is-veszett-mohacsnal"
+    payload: { front: "Több is veszett Mohácsnál.", back: "It's not the end of the world. (More was lost at Mohács.)" }
+  - id: "vocab:nem-zorog-a-haraszt"
+    payload: { front: "Nem zörög a haraszt, ha a szél nem fújja.", back: "There's no smoke without fire." }
+  - id: "vocab:aki-koran-kel"
+    payload: { front: "Aki korán kel, aranyat lel.", back: "The early bird catches the worm." }
+  - id: "vocab:sok-lud-disznot-gyoz"
+    payload: { front: "Sok lúd disznót győz.", back: "There is strength in numbers." }
+  - id: "vocab:jobb-ma-egy-vereb"
+    payload: { front: "Jobb ma egy veréb, mint holnap egy túzok.", back: "A bird in the hand is worth two in the bush." }
+  - id: "vocab:minden-jo-ha-a-vege-jo"
+    payload: { front: "Minden jó, ha a vége jó.", back: "All's well that ends well." }
+  - id: "vocab:szegeny-embert-az-ag-is-huzza"
+    payload: { front: "Szegény embert még az ág is húzza.", back: "Misfortune hits those who already have little." }
+  - id: "vocab:korpa-koze-keveredik"
+    payload: { front: "Aki korpa közé keveredik, megeszik a disznók.", back: "Keep bad company and you will suffer for it." }
+  - id: "vocab:az-ordog-nem-alszik"
+    payload: { front: "Az ördög nem alszik.", back: "You can't be too careful." }
+exercises:
+  - id: ex1
+    type: mcq
+    srs: ["vocab:tobb-is-veszett-mohacsnal"]
+    payload:
+      prompt: "When do you say 'Több is veszett Mohácsnál'?"
+      options: ["to celebrate a big win", "to comfort someone after a small loss", "to warn someone about a liar"]
+      correctIndex: 1
+  - id: ex2
+    type: dropdown
+    srs: ["vocab:nem-zorog-a-haraszt"]
+    payload:
+      prompt: "Nem zörög a haraszt, ha a ___ nem fújja. (There's no smoke without fire.)"
+      options: ["víz", "szél"]
+      correct: "szél"
+  - id: ex3
+    type: card_flip
+    srs: ["vocab:sok-lud-disznot-gyoz"]
+    payload:
+      front: "Sok lúd disznót győz."
+      back: "There is strength in numbers. (Many geese beat a pig.)"
+  - id: ex4
+    type: fill_blank
+    srs: ["vocab:aki-koran-kel"]
+    payload:
+      prompt: "Aki korán kel, ___ lel. (The early bird catches the worm.)"
+      answer: "aranyat"
+      translation: "The early bird catches the worm. (Whoever gets up early finds gold.)"
+  - id: ex5
+    type: fill_blank
+    srs: ["vocab:jobb-ma-egy-vereb"]
+    payload:
+      prompt: "Jobb ma egy ___, mint holnap egy túzok. (A bird in the hand is worth two in the bush.)"
+      answer: "veréb"
+      translation: "A bird in the hand is worth two in the bush."
+  - id: ex6
+    type: mcq
+    srs: ["vocab:korpa-koze-keveredik"]
+    payload:
+      prompt: "Péter's new friends got him into trouble. Which proverb fits?"
+      options: ["Minden jó, ha a vége jó.", "Aki korán kel, aranyat lel.", "Aki korpa közé keveredik, megeszik a disznók."]
+      correctIndex: 2
+  - id: ex7
+    type: sentence_build
+    srs: ["vocab:minden-jo-ha-a-vege-jo"]
+    payload:
+      words: ["Minden", "jó,", "ha", "a", "vége", "jó."]
+      answer: "Minden jó, ha a vége jó."
+      translation: "All's well that ends well."
+  - id: ex8
+    type: dialogue
+    srs: ["vocab:tobb-is-veszett-mohacsnal", "vocab:aki-koran-kel", "vocab:az-ordog-nem-alszik"]
+    payload:
+      intro: "Anna and Paul chat (informal). Paul always has a proverb ready, worded as in the table."
+      gaps:
+        - before: "Anna: Elveszett az esernyőm. Paul: Ne szomorkodj, több is veszett"
+          answer: "Mohácsnál"
+          after: "!"
+          translation: "I've lost my umbrella. — Don't be sad, it's not the end of the world!"
+        - before: "Anna: Hatkor keltem, és már mindennel kész vagyok. Paul: Aki korán"
+          answer: "kel"
+          after: ", aranyat lel."
+          translation: "I got up at six and I've already finished everything. — The early bird catches the worm."
+        - before: "Anna: Bezárjam az ajtót? Csak öt percre megyünk el. Paul: Zárd be, az"
+          answer: "ördög"
+          after: "nem alszik."
+          translation: "Shall I lock the door? We're only going out for five minutes. — Lock it, you can't be too careful."
+  - id: ex9
+    type: listening
+    srs: ["vocab:szegeny-embert-az-ag-is-huzza"]
+    payload:
+      audioText: "Szegény embert még az ág is húzza."
+      mode: "meaning"
+      options: ["Misfortune hits those who already have little.", "Quiet persistence gets results.", "Plots against others backfire."]
+      correctIndex: 0
+  - id: ex10
+    type: speaking
+    srs: ["vocab:minden-jo-ha-a-vege-jo"]
+    payload:
+      promptText: "Minden jó, ha a vége jó."
+      expected: "Minden jó, ha a vége jó."
+      translation: "All's well that ends well."

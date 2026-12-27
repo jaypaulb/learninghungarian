@@ -1,12 +1,12 @@
 id: b1-other-cases
 title: "Where, where to, where from: the place grid, plus -ért and -ig"
-version: 2
+version: 3
 position: 5
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-27"
+  validatedOn: "2026-12-15"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Choose the right place ending by asking hol? (where?), hova? (where to?) or honnan? (where from?)
@@ -14,7 +14,7 @@ objectives:
   - Use the person family (-nál/-nél, -hoz/-hez/-höz, -tól/-től) for people's homes and the doctor's
   - Use -ért (for, to fetch; for a price) and -ig (until, as far as), including hétfőtől péntekig
 skills: [reading, writing, listening, speaking]
-minutes: 35
+minutes: 30
 prerequisites: [b1-instrumental]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases and the cases -ért and -ig"
@@ -67,21 +67,6 @@ blocks:
     payload:
       hungarian: "A bolt hétfőtől péntekig, reggel nyolctól este hatig van nyitva."
       english: "The shop is open Monday to Friday, from eight in the morning until six in the evening."
-  - type: prose
-    payload:
-      text: >-
-        Place endings also go on words that already have a possessive ending.
-        The order is fixed: noun + owner + place. So lakás (flat) → lakásom (my
-        flat) → lakásomban (in my flat). A final -a or -e of the his/her form
-        lengthens as usual: lakása → lakásában.
-  - type: table
-    payload:
-      headers: ["English", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
-      rows:
-        - ["in / into / out of my flat", "a lakásomban", "a lakásomba", "a lakásomból"]
-        - ["in / into / out of your flat (te)", "a lakásodban", "a lakásodba", "a lakásodból"]
-        - ["in / into / out of his / her flat", "a lakásában", "a lakásába", "a lakásából"]
-        - ["at / to / from my friend's", "a barátomnál", "a barátomhoz", "a barátomtól"]
 srsItems:
   - id: "vocab:honnan"
     payload: { front: "honnan?", back: "where from? (hol? = where?, hova? = where to?)" }

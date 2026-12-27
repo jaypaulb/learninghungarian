@@ -16,6 +16,8 @@ describe('audio pipeline', () => {
     expect(texts).toContain('nyolc'); // vocab front + listening
     expect(texts).toContain('Szia! Anna vagyok. Angol vagyok, és tanár vagyok.'); // example
     expect(texts).toContain('a házban'); // listening audioText
+    expect(texts).toContain('gyógytornász'); // table cell in an audioColumns column
+    expect(texts).not.toContain('physiotherapist'); // other table columns stay silent
     // grammar fronts are English prompts — never synthesized
     expect(texts.find((t: string) => t.includes('How many?'))).toBeUndefined();
     expect(texts.find((t: string) => t.includes('in the house /'))).toBeUndefined();

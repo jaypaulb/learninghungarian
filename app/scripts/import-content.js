@@ -145,6 +145,12 @@ try {
       if (l.blocks[i].type === 'example' && payload.hungarian) {
         payload = { ...payload, audioUrl: withAudio(payload.hungarian, `${l.file} block ${i}`) };
       }
+      if (l.blocks[i].type === 'table' && payload.audioColumns) {
+        const audio = payload.rows.map((row) =>
+          row.map((cell, c) => (payload.audioColumns.includes(c) ? withAudio(cell, `${l.file} block ${i}`) : null))
+        );
+        payload = { ...payload, audio };
+      }
       await client.query(
         'INSERT INTO content_blocks (lesson_id, position, type, payload) VALUES ($1,$2,$3,$4)',
         [l.id, i, l.blocks[i].type, JSON.stringify(payload)]
