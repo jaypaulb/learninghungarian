@@ -16,7 +16,7 @@
       skill: item.skill,
       direction: item.direction,
       result: knewIt ? 'correct' : 'wrong',
-      ...newAnswerEvent()
+      ...newAnswerEvent(data.user?.id)
     });
     flipped = false;
     index += 1;

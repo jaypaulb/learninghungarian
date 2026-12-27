@@ -40,8 +40,8 @@ describe('sendAnswer', () => {
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
-  it('does not repeat a refused request', async () => {
-    fetchMock.mockResolvedValue(new Response('', { status: 401 }));
+  it.each([400, 401, 409, 429])('does not repeat a refused request (%i)', async (status) => {
+    fetchMock.mockResolvedValue(new Response('', { status }));
     await send();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });

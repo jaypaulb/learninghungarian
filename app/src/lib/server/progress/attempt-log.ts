@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import type { getDb } from '$lib/server/db';
@@ -8,6 +9,10 @@ type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 type NewEvent = typeof attemptLog.$inferInsert;
 export type EventSource = NewEvent['source'];
 
+/**
+ * What a client says about one answer. It is self-reported: a learner can invent ids, results and
+ * times for their own account, so never treat an event as proof (statistics, streaks, exams).
+ */
 export type EventOptions = {
   eventId?: string;
   occurredAt?: Date;
@@ -18,17 +23,36 @@ export type EventOptions = {
 const MAX_AGE_MS = 30 * 864e5;
 const MAX_ANSWER = 500;
 
+/**
+ * The optional event fields of a request body:
+ * - `eventId`: made on the device, once per answer
+ * - `accountId`: the account the answer was given in; another account must not store it
+ * - `occurredAt`: when it was given, ISO 8601
+ * - `answer`: what was answered
+ * - `ms`: how long it took
+ */
 const wire = z.object({
   eventId: z.string().uuid().nullish(),
-  occurredAt: z.string().datetime({ offset: true }).nullish(),
+  accountId: z.string().uuid().nullish(),
+  // zod accepts offsets such as +99:99, which are not a time
+  occurredAt: z
+    .string()
+    .datetime({ offset: true })
+    .refine((s) => Number.isFinite(Date.parse(s)))
+    .nullish(),
   answer: z.string().nullish(),
   ms: z.number().int().min(0).max(2147483647).nullish() // a Postgres integer
 });
 
-/** The optional event fields of a request body, or null if one of them is not valid. */
-export function parseEventOptions(body: unknown): EventOptions | null {
+/** Reads those fields for the signed-in user. Throws 400 if one is not valid, 409 if the answer is another account's. */
+export function readEventOptions(body: unknown, userId: string): EventOptions {
   const { success, data } = wire.safeParse(body);
-  if (!success) return null;
+  if (!success) {
+    throw error(400, 'eventId and accountId must be UUIDs, occurredAt an ISO date, answer a string, ms a whole number');
+  }
+  if (data.accountId && data.accountId.toLowerCase() !== userId) {
+    throw error(409, { code: 'wrong_account', message: 'This answer was given in another account.' });
+  }
   return {
     eventId: data.eventId ?? undefined,
     occurredAt: data.occurredAt ? new Date(data.occurredAt) : undefined,

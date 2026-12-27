@@ -1,7 +1,12 @@
-/** Made once, when the learner answers. The server stores an event id once per user. */
-export type AnswerEvent = { eventId: string; occurredAt: string };
+/**
+ * Made once, when the learner answers. The server stores an event id once per user.
+ * `accountId` is the account the answer was given in, if any. The browser may hold another account's
+ * session by the time the event is sent; the server then refuses it. Store it with the event.
+ */
+export type AnswerEvent = { eventId: string; occurredAt: string; accountId?: string };
 
-export const newAnswerEvent = (): AnswerEvent => ({
+export const newAnswerEvent = (accountId?: string): AnswerEvent => ({
+  accountId,
   eventId: crypto.randomUUID(),
   occurredAt: new Date().toISOString()
 });
@@ -10,7 +15,8 @@ const RETRIES = 3;
 
 /**
  * Post an answer in the background. If the request fails it is sent again with the same event, so
- * an answer that did arrive is not counted twice. A refusal (4xx) is final.
+ * an answer that did arrive is not counted twice. A refusal is final (4xx, such as
+ * 409 when another account is signed in now): the answer is dropped.
  */
 export async function sendAnswer(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
   for (let retry = 0; ; retry++) {

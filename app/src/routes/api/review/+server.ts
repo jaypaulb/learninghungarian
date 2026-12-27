@@ -4,7 +4,7 @@ import { getDb } from '$lib/server/db';
 import { userSrsState } from '$lib/server/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { sm2, qualityFor, nextDue, type SrsState } from '$lib/engine/sm2';
-import { logEvent, parseEventOptions } from '$lib/server/progress/attempt-log';
+import { logEvent, readEventOptions } from '$lib/server/progress/attempt-log';
 
 /** Grade a due SRS item from the review session (self-graded card). */
 export const POST: RequestHandler = async ({ locals, request }) => {
@@ -13,8 +13,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (!body?.srsItemId || !['correct', 'wrong'].includes(body.result)) {
     throw error(400, 'expected { srsItemId, skill, direction, result }');
   }
-  const event = parseEventOptions(body);
-  if (!event) throw error(400, 'eventId must be a UUID, occurredAt an ISO date, answer a string, ms a whole number');
+  const event = readEventOptions(body, locals.user.id);
   const userId = locals.user.id;
   const skill = body.skill ?? 'reading';
   const direction = body.direction ?? 'recognition';

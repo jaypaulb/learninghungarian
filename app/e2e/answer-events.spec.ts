@@ -77,10 +77,60 @@ test('a review of an unknown card stores nothing', async ({ page }) => {
   expect((await exported(page.request)).attemptLog).toEqual([]);
 });
 
+test('every address refuses an answer that was given in another account', async ({ page, baseURL }) => {
+  const answer = {
+    exerciseId: 'a1-smoke-test-ex1',
+    srsItemId: 'vocab:szia',
+    result: 'correct',
+    accountId: '00000000-0000-4000-8000-000000000000'
+  };
+  const responses = [
+    await page.request.post('/api/attempts', { data: answer }),
+    await page.request.post('/api/review', { data: answer }),
+    await page.request.post('/api/speech', {
+      headers: { Origin: baseURL! },
+      multipart: {
+        audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.from([1, 2, 3]) },
+        exerciseId: 'a1-alphabet-ex10',
+        accountId: answer.accountId
+      }
+    })
+  ];
+  for (const res of responses) {
+    expect(res.status()).toBe(409);
+    expect((await res.json()).code).toBe('wrong_account');
+  }
+  expect((await exported(page.request)).attemptLog).toEqual([]);
+});
+
+test('an answer is dropped when another account signs in before it is sent again', async ({ page, context }, info) => {
+  let sent = 0;
+  await page.route('**/api/attempts', async (route) => {
+    sent += 1;
+    if (sent > 1) return route.continue();
+    await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-events-second-${info.testId}-${Date.now()}@example.com` });
+    await route.abort();
+  });
+  await page.goto('/learn/a1-smoke-test');
+  const ex = page.locator('[data-exercise-id="a1-smoke-test-ex1"]');
+  const refused = page.waitForResponse((r) => r.url().endsWith('/api/attempts') && r.status() === 409);
+  await ex.getByLabel('answer').fill('szia');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  await refused;
+
+  const body = await exported(page.request); // the second account
+  expect(body.user.email).toContain('second');
+  expect(body.attemptLog).toEqual([]);
+  expect(body.exerciseProgress).toEqual([]);
+  expect(sent).toBe(2);
+});
+
 test('bad event fields are refused', async ({ page, baseURL }) => {
   const answer = { exerciseId: 'a1-smoke-test-ex1', srsItemId: 'vocab:szia', result: 'correct', eventId: 'nope' };
   for (const path of ['/api/attempts', '/api/review']) {
     expect((await page.request.post(path, { data: answer })).status()).toBe(400);
+    const badTime = { ...answer, eventId: undefined, occurredAt: '2026-12-27T12:00:00+99:99' };
+    expect((await page.request.post(path, { data: badTime })).status()).toBe(400);
   }
   const speech = await page.request.post('/api/speech', {
     headers: { Origin: baseURL! },

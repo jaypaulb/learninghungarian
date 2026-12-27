@@ -1,16 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { clampOccurredAt, parseEventOptions } from './attempt-log';
+import { clampOccurredAt, readEventOptions } from './attempt-log';
 
+const userId = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 const eventId = '3f2b8c1e-5a77-4c0e-9d53-0a1b2c3d4e5f';
 
-describe('parseEventOptions', () => {
+describe('readEventOptions', () => {
   it('accepts a body without event fields, so old callers keep working', () => {
-    expect(parseEventOptions({ exerciseId: 'x', result: 'correct' })).toEqual({});
-    expect(parseEventOptions({ eventId: null, occurredAt: null, answer: null, ms: null })).toEqual({});
+    expect(readEventOptions({ exerciseId: 'x', result: 'correct' }, userId)).toEqual({});
+    expect(readEventOptions({ eventId: null, accountId: null, occurredAt: null, answer: null, ms: null }, userId)).toEqual({});
   });
 
   it('reads every field', () => {
-    expect(parseEventOptions({ eventId, occurredAt: '2026-12-27T10:00:00.000Z', answer: 'szia', ms: 1200 })).toEqual({
+    const body = { eventId, accountId: userId, occurredAt: '2026-12-27T10:00:00.000Z', answer: 'szia', ms: 1200 };
+    expect(readEventOptions(body, userId)).toEqual({
       eventId,
       occurredAt: new Date('2026-12-27T10:00:00.000Z'),
       answerText: 'szia',
@@ -22,7 +24,9 @@ describe('parseEventOptions', () => {
     { eventId: 'not-a-uuid' },
     { eventId: '' },
     { eventId: 7 },
+    { accountId: 'me' },
     { occurredAt: 'yesterday' },
+    { occurredAt: '2026-12-27T12:00:00+99:99' },
     { occurredAt: 1798412020408 },
     { answer: 5 },
     { ms: -1 },
@@ -30,7 +34,13 @@ describe('parseEventOptions', () => {
     { ms: NaN },
     { ms: 2 ** 31 }
   ])('refuses %j', (body) => {
-    expect(parseEventOptions(body)).toBeNull();
+    expect(() => readEventOptions(body, userId)).toThrow(expect.objectContaining({ status: 400 }));
+  });
+
+  it('refuses an answer that was given in another account', () => {
+    expect(() => readEventOptions({ eventId, accountId: eventId }, userId)).toThrow(
+      expect.objectContaining({ status: 409, body: expect.objectContaining({ code: 'wrong_account' }) })
+    );
   });
 });
 

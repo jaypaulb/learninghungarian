@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import type { AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from './send-answer';
   import FillBlank from './components/FillBlank.svelte';
@@ -31,7 +32,7 @@
   // positional reuse across navigations otherwise pairs an old component
   // type with a new payload.
   const Component = $derived(components[exercise.type] as typeof FillBlank | undefined);
-  const report = (r: AnswerClass, event = newAnswerEvent()) => onResult?.(exercise.id, r, event);
+  const report = (r: AnswerClass, event = newAnswerEvent($page.data.user?.id)) => onResult?.(exercise.id, r, event);
 </script>
 
 <div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>

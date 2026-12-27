@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
@@ -45,12 +46,13 @@
   async function upload(blob: Blob) {
     try {
       // /api/speech records the answer; reporting it with the same event keeps it counted once.
-      const event = newAnswerEvent();
+      const event = newAnswerEvent($page.data.user?.id);
       const form = new FormData();
       form.append('audio', blob, 'speech.webm');
       form.append('exerciseId', exerciseId);
       form.append('eventId', event.eventId);
       form.append('occurredAt', event.occurredAt);
+      if (event.accountId) form.append('accountId', event.accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
