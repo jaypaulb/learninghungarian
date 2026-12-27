@@ -1,6 +1,8 @@
 <script lang="ts">
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
 
+  import { track, EVENTS } from '$lib/analytics';
+
   let { data } = $props();
   let index = $state(0);
   let flipped = $state(false);
@@ -9,6 +11,7 @@
 
   async function grade(knewIt: boolean) {
     const item = current!;
+    if (index === 0) track(EVENTS.reviewSession);
     await fetch('/api/review', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
