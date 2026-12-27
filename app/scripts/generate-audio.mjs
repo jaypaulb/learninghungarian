@@ -6,7 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, rmSync, readdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { collectAudioStrings, audioId, VOICES, MODEL } from './audio-lib.mjs';
+import { collectAudio, audioId, VOICES, MODEL } from './audio-lib.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const OUT_DIR = 'static/audio';
@@ -50,13 +50,14 @@ if (process.argv.includes('--trim')) {
   process.exit(0);
 }
 
-const texts = collectAudioStrings(CONTENT_DIR);
+const strings = collectAudio(CONTENT_DIR);
 const manifest = {};
 let generated = 0;
 const jobs = [];
 for (const [dir, voice] of Object.entries(VOICES)) {
   mkdirSync(join(OUT_DIR, dir), { recursive: true });
-  for (const text of texts) {
+  for (const { text, voices } of strings) {
+    if (voices === 'single' && dir !== 'f') continue;
     const id = audioId(text);
     manifest[text] = `${id}.mp3`;
     if (!existsSync(join(OUT_DIR, dir, `${id}.mp3`))) jobs.push({ dir, voice, text, id });
@@ -84,4 +85,4 @@ const queue = [...jobs];
 await Promise.all(Array.from({ length: 4 }, async () => { for (let j; (j = queue.shift()); ) await run(j); }));
 
 writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
-console.log(`Audio OK: ${texts.length} strings x ${Object.keys(VOICES).length} voices, ${generated} newly generated.`);
+console.log(`Audio OK: ${strings.length} strings, ${Object.keys(VOICES).length} voices, ${generated} newly generated.`);

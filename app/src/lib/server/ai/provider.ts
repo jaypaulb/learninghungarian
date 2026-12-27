@@ -4,7 +4,7 @@
  *  - anthropic       — activates when ANTHROPIC_API_KEY is set (best quality)
  *  - openai-compat   — any OpenAI-compatible /v1/chat endpoint (Ollama on HAL;
  *                      free, self-hosted default)
- *  - mock            — deterministic, for tests
+ *  - mock            — deterministic, for tests; never a silent fallback in production
  */
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -22,12 +22,32 @@ export interface ChatResult {
 // observed on HAL) before generating.
 const TIMEOUT_MS = 120_000;
 
+export class AiUnavailableError extends Error {
+  readonly reason = 'not_configured';
+  constructor() {
+    super('no AI provider is configured');
+    this.name = 'AiUnavailableError';
+  }
+}
+
 export function resolveProvider(): 'anthropic' | 'openai-compat' | 'mock' {
   const forced = process.env.AI_PROVIDER;
   if (forced === 'anthropic' || forced === 'openai-compat' || forced === 'mock') return forced;
   if (process.env.ANTHROPIC_API_KEY) return 'anthropic';
   if (process.env.AI_BASE_URL) return 'openai-compat';
+  // A real learner must never get the canned test reply.
+  if (process.env.NODE_ENV === 'production') throw new AiUnavailableError();
   return 'mock';
+}
+
+export function aiAvailable(): boolean {
+  try {
+    resolveProvider();
+    return true;
+  } catch (e) {
+    if (e instanceof AiUnavailableError) return false;
+    throw e;
+  }
 }
 
 export async function chat(messages: ChatMessage[], opts?: { maxTokens?: number }): Promise<ChatResult> {

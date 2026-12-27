@@ -1,0 +1,16 @@
+# Notice
+
+Outside sources used by Magyarul. The same list is shown on the site at [/credits](https://magyarul.nyolc.cc/credits). Some are in use today; others are for features still being built. The rules for using them are in [docs/licences.md](docs/licences.md).
+
+| Source | Used for | Licence | Link |
+|---|---|---|---|
+| Wiktionary, via kaikki.org | Dictionary | CC BY-SA and GFDL | https://kaikki.org/dictionary/Hungarian/ |
+| HuSpaCy model | Language service | CC BY-SA 4.0 | https://github.com/huspacy/huspacy |
+| hunspell-hu | Spelling checks | GPL, LGPL or MPL | https://github.com/LibreOffice/dictionaries/tree/master/hu_HU |
+| FrequencyWords (OpenSubtitles) | Word frequency ranks | CC BY-SA 4.0 | https://github.com/hermitdave/FrequencyWords |
+| Tatoeba | Example sentences, and their audio where allowed | Text CC BY 2.0 FR, credited to each author; audio set by each contributor | https://tatoeba.org |
+| Wikimedia Commons recordings | Audio for single words and sound pairs, where allowed | Set per file | https://commons.wikimedia.org |
+| Piper voices (anna, berta, imre) | Speech made while the site is used, and extra voices for sound pairs | CC0 | https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU |
+| ts-fsrs | Review scheduler | MIT | https://github.com/open-spaced-repetition/ts-fsrs |
+| Plots of works by Benedek Elek and Móra Ferenc | Stories retold in new words; no file is copied | Public domain | https://mek.oszk.hu |
+| ElevenLabs | Spoken audio served on the site | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |
