@@ -187,6 +187,7 @@ def epic_body(pkgs, state, plan_url, folder_url):
         "",
         "## How to run this",
         "",
+        "0. **Merge the plan pull request #85 first.** It puts the master plan, the package list and the reader prototypes on `main`, where the packages expect to find them.",
         f"1. **Start with {ref(state, 'G01')} (G01), alone.** It creates the handbook, the setup script and the test stack that every other package uses.",
         "2. **Then work by waves.** Every package in a wave can run at the same time as the others in it, once the packages it is blocked by are closed. Each issue lists what blocks it; GitHub shows the same under \"Blocked by\".",
         "3. **One package, one agent, one worktree, one pull request.** The rules are at the bottom of every issue.",

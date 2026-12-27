@@ -2,6 +2,8 @@
 
 Date: 2026-12-27. Status: final after two review rounds. Owner: Jaypaul.
 
+Tracked on GitHub as the epic [#86](https://github.com/jaypaulb/learninghungarian/issues/86), with one sub-issue per phase and one per package. `issue-map.json` beside `packages.tsv` maps each package id to its issue number.
+
 Hungarian words in this document are written as `magyar szó` (english meaning).
 
 ## 1. Summary

@@ -1,0 +1,1399 @@
+{
+  "E01": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 7421,
+    "id": 7318415968,
+    "number": 168,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/168"
+  },
+  "E02": {
+    "blocked_by": [
+      "E01",
+      "G05",
+      "G06",
+      "G07"
+    ],
+    "body_len": 8316,
+    "id": 7318416406,
+    "number": 169,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/169"
+  },
+  "E03": {
+    "blocked_by": [
+      "E02",
+      "R14"
+    ],
+    "body_len": 7143,
+    "id": 7318416914,
+    "number": 170,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/170"
+  },
+  "E04": {
+    "blocked_by": [
+      "E02",
+      "G10",
+      "W11",
+      "R07",
+      "G11"
+    ],
+    "body_len": 6588,
+    "id": 7318417368,
+    "number": 171,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/171"
+  },
+  "E05": {
+    "blocked_by": [
+      "E04"
+    ],
+    "body_len": 4884,
+    "id": 7318417841,
+    "number": 172,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/172"
+  },
+  "E06": {
+    "blocked_by": [
+      "E05"
+    ],
+    "body_len": 5157,
+    "id": 7318418304,
+    "number": 173,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/173"
+  },
+  "E07": {
+    "blocked_by": [
+      "E02",
+      "S05"
+    ],
+    "body_len": 5857,
+    "id": 7318418790,
+    "number": 174,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/174"
+  },
+  "E08": {
+    "blocked_by": [
+      "E02",
+      "S03",
+      "R07"
+    ],
+    "body_len": 6243,
+    "id": 7318419210,
+    "number": 175,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/175"
+  },
+  "E09": {
+    "blocked_by": [
+      "E01",
+      "P16",
+      "G15"
+    ],
+    "body_len": 6478,
+    "id": 7318419681,
+    "number": 176,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/176"
+  },
+  "EPIC": {
+    "body_len": 5490,
+    "id": 7318379984,
+    "number": 86,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/86"
+  },
+  "G01": {
+    "blocked_by": [],
+    "body_len": 11132,
+    "id": 7318383933,
+    "number": 95,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/95"
+  },
+  "G02": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 5317,
+    "id": 7318384315,
+    "number": 96,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/96"
+  },
+  "G03": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 6871,
+    "id": 7318384771,
+    "number": 97,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/97"
+  },
+  "G04": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 6401,
+    "id": 7318385225,
+    "number": 98,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/98"
+  },
+  "G05": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 7153,
+    "id": 7318385695,
+    "number": 99,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/99"
+  },
+  "G06": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 9400,
+    "id": 7318386110,
+    "number": 100,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/100"
+  },
+  "G07": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 8029,
+    "id": 7318386537,
+    "number": 101,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/101"
+  },
+  "G08": {
+    "blocked_by": [
+      "G06"
+    ],
+    "body_len": 6786,
+    "id": 7318386971,
+    "number": 102,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/102"
+  },
+  "G09": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 6470,
+    "id": 7318387392,
+    "number": 103,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/103"
+  },
+  "G10": {
+    "blocked_by": [
+      "G05",
+      "G12"
+    ],
+    "body_len": 10911,
+    "id": 7318387838,
+    "number": 104,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/104"
+  },
+  "G11": {
+    "blocked_by": [
+      "G10"
+    ],
+    "body_len": 6984,
+    "id": 7318388295,
+    "number": 105,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/105"
+  },
+  "G12": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 5828,
+    "id": 7318388743,
+    "number": 106,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/106"
+  },
+  "G13": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 8524,
+    "id": 7318389189,
+    "number": 107,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/107"
+  },
+  "G14": {
+    "blocked_by": [
+      "G03",
+      "G13"
+    ],
+    "body_len": 7825,
+    "id": 7318389636,
+    "number": 108,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/108"
+  },
+  "G15": {
+    "blocked_by": [
+      "G07"
+    ],
+    "body_len": 7428,
+    "id": 7318390029,
+    "number": 109,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/109"
+  },
+  "G16": {
+    "blocked_by": [
+      "G12"
+    ],
+    "body_len": 5686,
+    "id": 7318390471,
+    "number": 110,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/110"
+  },
+  "L0": {
+    "blocked_by": [
+      "G01",
+      "G02",
+      "G03",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15"
+    ],
+    "body_len": 6560,
+    "id": 7318390867,
+    "number": 111,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-G": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/111"
+  },
+  "L1": {
+    "blocked_by": [
+      "L0",
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08",
+      "W09",
+      "W10",
+      "W11",
+      "W12"
+    ],
+    "body_len": 6242,
+    "id": 7318396694,
+    "number": 124,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/124"
+  },
+  "L2": {
+    "blocked_by": [
+      "L1",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R17",
+      "R18",
+      "R19"
+    ],
+    "body_len": 6187,
+    "id": 7318405066,
+    "number": 144,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/144"
+  },
+  "L3": {
+    "blocked_by": [
+      "L2",
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P15",
+      "P16"
+    ],
+    "body_len": 6069,
+    "id": 7318412753,
+    "number": 161,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/161"
+  },
+  "L4": {
+    "blocked_by": [
+      "L3",
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "body_len": 6424,
+    "id": 7318415539,
+    "number": 167,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/167"
+  },
+  "L5": {
+    "blocked_by": [
+      "L4",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09"
+    ],
+    "body_len": 5777,
+    "id": 7318420157,
+    "number": 177,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-E": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/177"
+  },
+  "L6": {
+    "blocked_by": [
+      "L5",
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07",
+      "X08",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R15",
+      "R16",
+      "P13",
+      "P14"
+    ],
+    "body_len": 6624,
+    "id": 7318424024,
+    "number": 186,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/186"
+  },
+  "P01": {
+    "blocked_by": [
+      "G02",
+      "G06"
+    ],
+    "body_len": 8826,
+    "id": 7318405536,
+    "number": 145,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/145"
+  },
+  "P02": {
+    "blocked_by": [
+      "G06"
+    ],
+    "body_len": 7115,
+    "id": 7318406017,
+    "number": 146,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/146"
+  },
+  "P03": {
+    "blocked_by": [
+      "G05",
+      "G07",
+      "W04",
+      "P02",
+      "G15"
+    ],
+    "body_len": 7987,
+    "id": 7318406463,
+    "number": 147,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/147"
+  },
+  "P04": {
+    "blocked_by": [
+      "P03",
+      "W11"
+    ],
+    "body_len": 6451,
+    "id": 7318406911,
+    "number": 148,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/148"
+  },
+  "P05": {
+    "blocked_by": [
+      "P03",
+      "W11"
+    ],
+    "body_len": 6409,
+    "id": 7318407361,
+    "number": 149,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/149"
+  },
+  "P06": {
+    "blocked_by": [
+      "P03",
+      "G10",
+      "G11"
+    ],
+    "body_len": 6332,
+    "id": 7318407798,
+    "number": 150,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/150"
+  },
+  "P07": {
+    "blocked_by": [
+      "P03",
+      "W11"
+    ],
+    "body_len": 6367,
+    "id": 7318408263,
+    "number": 151,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/151"
+  },
+  "P08": {
+    "blocked_by": [
+      "P03",
+      "G10",
+      "R05",
+      "G11"
+    ],
+    "body_len": 7627,
+    "id": 7318408690,
+    "number": 152,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/152"
+  },
+  "P09": {
+    "blocked_by": [
+      "P01",
+      "W07",
+      "W12"
+    ],
+    "body_len": 6718,
+    "id": 7318409160,
+    "number": 153,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/153"
+  },
+  "P10": {
+    "blocked_by": [
+      "G05",
+      "G07",
+      "G15",
+      "P03"
+    ],
+    "body_len": 7012,
+    "id": 7318409675,
+    "number": 154,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/154"
+  },
+  "P11": {
+    "blocked_by": [
+      "P10",
+      "W11",
+      "G10",
+      "G11"
+    ],
+    "body_len": 5809,
+    "id": 7318410106,
+    "number": 155,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/155"
+  },
+  "P12": {
+    "blocked_by": [
+      "P11"
+    ],
+    "body_len": 5506,
+    "id": 7318410563,
+    "number": 156,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/156"
+  },
+  "P13": {
+    "blocked_by": [
+      "P12"
+    ],
+    "body_len": 5238,
+    "id": 7318411008,
+    "number": 157,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/157"
+  },
+  "P14": {
+    "blocked_by": [
+      "P13"
+    ],
+    "body_len": 5550,
+    "id": 7318411439,
+    "number": 158,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/158"
+  },
+  "P15": {
+    "blocked_by": [
+      "P02"
+    ],
+    "body_len": 6871,
+    "id": 7318411896,
+    "number": 159,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/159"
+  },
+  "P16": {
+    "blocked_by": [
+      "P01",
+      "P02",
+      "R04",
+      "G07"
+    ],
+    "body_len": 7657,
+    "id": 7318412335,
+    "number": 160,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-P": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/160"
+  },
+  "PHASE-E": {
+    "body_len": 2373,
+    "id": 7318382642,
+    "number": 92,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/92"
+  },
+  "PHASE-G": {
+    "body_len": 2715,
+    "id": 7318380435,
+    "number": 87,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/87"
+  },
+  "PHASE-P": {
+    "body_len": 3371,
+    "id": 7318381758,
+    "number": 90,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/90"
+  },
+  "PHASE-R": {
+    "body_len": 3466,
+    "id": 7318381304,
+    "number": 89,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/89"
+  },
+  "PHASE-S": {
+    "body_len": 1784,
+    "id": 7318382204,
+    "number": 91,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/91"
+  },
+  "PHASE-W": {
+    "body_len": 2660,
+    "id": 7318380855,
+    "number": 88,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/88"
+  },
+  "PHASE-X": {
+    "body_len": 3296,
+    "id": 7318383087,
+    "number": 93,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/93"
+  },
+  "PHASE-Z": {
+    "body_len": 2022,
+    "id": 7318383532,
+    "number": 94,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:EPIC": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/94"
+  },
+  "R01": {
+    "blocked_by": [
+      "G05",
+      "W03",
+      "W04"
+    ],
+    "body_len": 10277,
+    "id": 7318397098,
+    "number": 125,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/125"
+  },
+  "R02": {
+    "blocked_by": [
+      "R01",
+      "W06",
+      "W10",
+      "G15"
+    ],
+    "body_len": 7848,
+    "id": 7318397519,
+    "number": 126,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/126"
+  },
+  "R03": {
+    "blocked_by": [
+      "R02",
+      "G10"
+    ],
+    "body_len": 6441,
+    "id": 7318397968,
+    "number": 127,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/127"
+  },
+  "R04": {
+    "blocked_by": [
+      "R02"
+    ],
+    "body_len": 6238,
+    "id": 7318398428,
+    "number": 128,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/128"
+  },
+  "R05": {
+    "blocked_by": [
+      "R01",
+      "G07",
+      "G06"
+    ],
+    "body_len": 8521,
+    "id": 7318398864,
+    "number": 129,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/129"
+  },
+  "R06": {
+    "blocked_by": [
+      "R01",
+      "W11",
+      "G10",
+      "G11"
+    ],
+    "body_len": 8070,
+    "id": 7318399293,
+    "number": 130,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/130"
+  },
+  "R07": {
+    "blocked_by": [
+      "G10"
+    ],
+    "body_len": 6649,
+    "id": 7318399698,
+    "number": 131,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/131"
+  },
+  "R08": {
+    "blocked_by": [
+      "R06",
+      "R03",
+      "R05"
+    ],
+    "body_len": 6510,
+    "id": 7318400104,
+    "number": 132,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/132"
+  },
+  "R09": {
+    "blocked_by": [
+      "R08"
+    ],
+    "body_len": 5349,
+    "id": 7318400572,
+    "number": 133,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/133"
+  },
+  "R10": {
+    "blocked_by": [
+      "R08",
+      "R07"
+    ],
+    "body_len": 5557,
+    "id": 7318401015,
+    "number": 134,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/134"
+  },
+  "R11": {
+    "blocked_by": [
+      "R08"
+    ],
+    "body_len": 4951,
+    "id": 7318401433,
+    "number": 135,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/135"
+  },
+  "R12": {
+    "blocked_by": [
+      "R11"
+    ],
+    "body_len": 4653,
+    "id": 7318401860,
+    "number": 136,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/136"
+  },
+  "R13": {
+    "blocked_by": [
+      "R08"
+    ],
+    "body_len": 6041,
+    "id": 7318402250,
+    "number": 137,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/137"
+  },
+  "R14": {
+    "blocked_by": [
+      "R08",
+      "E01"
+    ],
+    "body_len": 5765,
+    "id": 7318402673,
+    "number": 138,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/138"
+  },
+  "R15": {
+    "blocked_by": [
+      "R14"
+    ],
+    "body_len": 4810,
+    "id": 7318403072,
+    "number": 139,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/139"
+  },
+  "R16": {
+    "blocked_by": [
+      "R08"
+    ],
+    "body_len": 5261,
+    "id": 7318403480,
+    "number": 140,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/140"
+  },
+  "R17": {
+    "blocked_by": [
+      "R03"
+    ],
+    "body_len": 6256,
+    "id": 7318403854,
+    "number": 141,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/141"
+  },
+  "R18": {
+    "blocked_by": [
+      "R02",
+      "W01"
+    ],
+    "body_len": 5875,
+    "id": 7318404281,
+    "number": 142,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/142"
+  },
+  "R19": {
+    "blocked_by": [
+      "R02",
+      "W10"
+    ],
+    "body_len": 5699,
+    "id": 7318404660,
+    "number": 143,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-R": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/143"
+  },
+  "S01": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 7441,
+    "id": 7318413227,
+    "number": 162,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/162"
+  },
+  "S02": {
+    "blocked_by": [
+      "G14",
+      "P02"
+    ],
+    "body_len": 6965,
+    "id": 7318413687,
+    "number": 163,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/163"
+  },
+  "S03": {
+    "blocked_by": [
+      "G05",
+      "G14",
+      "S01",
+      "G06"
+    ],
+    "body_len": 8222,
+    "id": 7318414154,
+    "number": 164,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/164"
+  },
+  "S04": {
+    "blocked_by": [
+      "S03",
+      "W11"
+    ],
+    "body_len": 6124,
+    "id": 7318414615,
+    "number": 165,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/165"
+  },
+  "S05": {
+    "blocked_by": [
+      "G14",
+      "P02",
+      "W01",
+      "E01",
+      "G06"
+    ],
+    "body_len": 7811,
+    "id": 7318415066,
+    "number": 166,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-S": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/166"
+  },
+  "W01": {
+    "blocked_by": [
+      "G01"
+    ],
+    "body_len": 8043,
+    "id": 7318391318,
+    "number": 112,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/112"
+  },
+  "W02": {
+    "blocked_by": [
+      "G05",
+      "G12"
+    ],
+    "body_len": 9286,
+    "id": 7318391742,
+    "number": 113,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/113"
+  },
+  "W03": {
+    "blocked_by": [
+      "W01",
+      "W02"
+    ],
+    "body_len": 7442,
+    "id": 7318392161,
+    "number": 114,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/114"
+  },
+  "W04": {
+    "blocked_by": [
+      "W01",
+      "W02"
+    ],
+    "body_len": 7159,
+    "id": 7318392662,
+    "number": 115,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/115"
+  },
+  "W05": {
+    "blocked_by": [
+      "W04"
+    ],
+    "body_len": 7694,
+    "id": 7318393085,
+    "number": 116,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/116"
+  },
+  "W06": {
+    "blocked_by": [
+      "W04",
+      "W05",
+      "G07"
+    ],
+    "body_len": 6824,
+    "id": 7318393553,
+    "number": 117,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/117"
+  },
+  "W07": {
+    "blocked_by": [
+      "W01",
+      "W02",
+      "W03",
+      "G12"
+    ],
+    "body_len": 7188,
+    "id": 7318393993,
+    "number": 118,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/118"
+  },
+  "W08": {
+    "blocked_by": [
+      "W03",
+      "W06",
+      "W07",
+      "G15"
+    ],
+    "body_len": 7080,
+    "id": 7318394451,
+    "number": 119,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/119"
+  },
+  "W09": {
+    "blocked_by": [
+      "W08"
+    ],
+    "body_len": 6842,
+    "id": 7318394888,
+    "number": 120,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/120"
+  },
+  "W10": {
+    "blocked_by": [
+      "W06",
+      "G06"
+    ],
+    "body_len": 7299,
+    "id": 7318395345,
+    "number": 121,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/121"
+  },
+  "W11": {
+    "blocked_by": [
+      "W01",
+      "W04",
+      "G05"
+    ],
+    "body_len": 7530,
+    "id": 7318395811,
+    "number": 122,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/122"
+  },
+  "W12": {
+    "blocked_by": [
+      "W03",
+      "W07",
+      "G10",
+      "G11"
+    ],
+    "body_len": 7421,
+    "id": 7318396260,
+    "number": 123,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-W": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/123"
+  },
+  "X01": {
+    "blocked_by": [
+      "G08",
+      "G10",
+      "R03"
+    ],
+    "body_len": 7797,
+    "id": 7318420588,
+    "number": 178,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/178"
+  },
+  "X02": {
+    "blocked_by": [
+      "G06",
+      "P16"
+    ],
+    "body_len": 7514,
+    "id": 7318420994,
+    "number": 179,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/179"
+  },
+  "X03": {
+    "blocked_by": [
+      "W02",
+      "W07",
+      "P09",
+      "G12"
+    ],
+    "body_len": 7020,
+    "id": 7318421448,
+    "number": 180,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/180"
+  },
+  "X04": {
+    "blocked_by": [
+      "G01",
+      "G06"
+    ],
+    "body_len": 7737,
+    "id": 7318421869,
+    "number": 181,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/181"
+  },
+  "X05": {
+    "blocked_by": [
+      "G09",
+      "G10",
+      "L5"
+    ],
+    "body_len": 8027,
+    "id": 7318422338,
+    "number": 182,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/182"
+  },
+  "X06": {
+    "blocked_by": [
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P14",
+      "R09",
+      "R12",
+      "R13",
+      "R15",
+      "R16",
+      "S04"
+    ],
+    "body_len": 7265,
+    "id": 7318422760,
+    "number": 183,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/183"
+  },
+  "X07": {
+    "blocked_by": [
+      "L5"
+    ],
+    "body_len": 6757,
+    "id": 7318423143,
+    "number": 184,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/184"
+  },
+  "X08": {
+    "blocked_by": [
+      "X05",
+      "G15"
+    ],
+    "body_len": 6756,
+    "id": 7318423606,
+    "number": 185,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-X": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/185"
+  },
+  "Z01": {
+    "blocked_by": [
+      "R03",
+      "L6"
+    ],
+    "body_len": 5626,
+    "id": 7318424495,
+    "number": 187,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/187"
+  },
+  "Z02": {
+    "blocked_by": [
+      "S01",
+      "L6"
+    ],
+    "body_len": 6382,
+    "id": 7318424965,
+    "number": 188,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/188"
+  },
+  "Z03": {
+    "blocked_by": [
+      "Z02",
+      "L6"
+    ],
+    "body_len": 5210,
+    "id": 7318425429,
+    "number": 189,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/189"
+  },
+  "Z04": {
+    "blocked_by": [
+      "X02",
+      "L6"
+    ],
+    "body_len": 5368,
+    "id": 7318425877,
+    "number": 190,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/190"
+  },
+  "Z05": {
+    "blocked_by": [
+      "P14",
+      "L6"
+    ],
+    "body_len": 5283,
+    "id": 7318426307,
+    "number": 191,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/191"
+  },
+  "Z06": {
+    "blocked_by": [
+      "X01",
+      "L6"
+    ],
+    "body_len": 4944,
+    "id": 7318426736,
+    "number": 192,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/192"
+  },
+  "Z07": {
+    "blocked_by": [
+      "P14",
+      "L6"
+    ],
+    "body_len": 4724,
+    "id": 7318427161,
+    "number": 193,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/193"
+  },
+  "Z08": {
+    "blocked_by": [
+      "E03",
+      "L6"
+    ],
+    "body_len": 4953,
+    "id": 7318427592,
+    "number": 194,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/194"
+  },
+  "Z09": {
+    "blocked_by": [
+      "G07",
+      "L6"
+    ],
+    "body_len": 4921,
+    "id": 7318428061,
+    "number": 195,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/195"
+  },
+  "Z10": {
+    "blocked_by": [
+      "R03",
+      "L6"
+    ],
+    "body_len": 5064,
+    "id": 7318428458,
+    "number": 196,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/196"
+  },
+  "Z11": {
+    "blocked_by": [
+      "X01",
+      "P01",
+      "L6"
+    ],
+    "body_len": 5083,
+    "id": 7318428912,
+    "number": 197,
+    "plan_url": "https://github.com/jaypaulb/learninghungarian/blob/83ab0f972f78cf35a1beca60bcc7b01ed5554a6e/docs/superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md",
+    "sub:PHASE-Z": true,
+    "url": "https://github.com/jaypaulb/learninghungarian/issues/197"
+  }
+}
