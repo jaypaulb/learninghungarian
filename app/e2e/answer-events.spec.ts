@@ -57,7 +57,7 @@ test('an answer whose reply got lost is sent again and counted once', async ({ p
 test('a review grade sent twice moves the schedule once', async ({ page }) => {
   await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
   await page.goto('/review');
-  await page.getByLabel('flip review card').click();
+  await page.getByRole('button', { name: 'flip review card' }).click();
   const graded = answered(page, '/api/review');
   await page.getByRole('button', { name: 'Knew it' }).click();
   const grade = (await graded).request().postDataJSON();

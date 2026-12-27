@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { destinationsFor, isCurrent, menuFor } from './features';
+import { destinationsFor, isCurrent, isSwitchedOff, menuFor } from './features';
 
 const menu = (features?: string) => {
   const { primary, overflow } = menuFor(destinationsFor(features));
@@ -28,5 +28,20 @@ describe('isCurrent', () => {
     expect(isCurrent('/read', '/reading-list')).toBe(false);
     expect(isCurrent('/', '/')).toBe(true);
     expect(isCurrent('/', '/learn')).toBe(false);
+  });
+});
+
+describe('isSwitchedOff', () => {
+  const off = (path: string, features = '') => isSwitchedOff(path, destinationsFor(features));
+
+  it('covers an area and everything under it, however the address is written', () => {
+    for (const path of ['/read', '/read/', '/read/a-story', '/%72ead', '/%72ead/a-story']) {
+      expect(off(path), path).toBe(true);
+      expect(off(path, 'read'), path).toBe(false);
+    }
+  });
+
+  it('leaves everything else alone', () => {
+    for (const path of ['/', '/learn/a1-alphabet', '/reading-list', '/more', '/%']) expect(off(path), path).toBe(false);
   });
 });

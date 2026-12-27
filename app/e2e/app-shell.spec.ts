@@ -1,16 +1,22 @@
-import { spawn, type ChildProcess } from 'node:child_process';
+import { execFile, spawn, type ChildProcess } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer, type AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import type { Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
+const APP = fileURLToPath(new URL('..', import.meta.url));
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 800 };
 
 // PUBLIC_FEATURES is read when the app starts, so each setting tested here gets its own copy of
 // the built app. The shared test stack has whatever scripts/dev-env.sh switches on.
-async function startApp(features: string): Promise<{ url: string; app: ChildProcess }> {
+async function startApp(features: string, cwd = APP): Promise<{ url: string; app: ChildProcess }> {
   const port = await new Promise<number>((resolve) => {
     const probe = createServer().listen(0, '127.0.0.1', () => {
       const { port } = probe.address() as AddressInfo;
@@ -20,7 +26,7 @@ async function startApp(features: string): Promise<{ url: string; app: ChildProc
   const url = `http://localhost:${port}`;
   const env = { ...process.env, NODE_ENV: 'test', HOST: '127.0.0.1', PORT: String(port), ORIGIN: url, PUBLIC_FEATURES: features };
   for (const name of ['DEV_USER_EMAIL', 'ADMIN_EMAILS', 'SMTP_PASS']) delete (env as NodeJS.ProcessEnv)[name];
-  const app = spawn(process.execPath, ['build'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
+  const app = spawn(process.execPath, ['build'], { cwd, env, stdio: ['ignore', 'ignore', 'inherit'] });
   await expect.poll(() => fetch(`${url}/health`).then((r) => r.status, () => 0), { timeout: 20_000 }).toBe(200);
   return { url, app };
 }
@@ -111,6 +117,60 @@ test.describe('read and practice switched on', () => {
       await expectNoA11yViolations(page);
     }
     expect((await request.get(`${site.url}/dictionary`)).status()).toBe(404);
+  });
+});
+
+// No area with a switch has routes yet, so this builds a copy of the app that has some.
+test.describe('an area whose routes exist', () => {
+  const PATHS = ['/read', '/read/a-story', '/%72ead', '/read/a-story/data'];
+  let copy: string;
+  test.beforeAll(async () => {
+    test.setTimeout(120_000);
+    copy = mkdtempSync(join(tmpdir(), 'lh-switches-'));
+    for (const name of ['src', 'package.json', 'tsconfig.json', 'svelte.config.js', 'vite.config.ts', 'tailwind.config.js', 'postcss.config.js']) {
+      cpSync(join(APP, name), join(copy, name), { recursive: true });
+    }
+    symlinkSync(join(APP, 'node_modules'), join(copy, 'node_modules'));
+    // The app imports a few modules from scripts/.
+    cpSync(join(APP, 'scripts'), join(copy, 'scripts'), { recursive: true });
+    const read = join(copy, 'src/routes/read');
+    rmSync(read, { recursive: true, force: true });
+    mkdirSync(join(read, '[story]/data'), { recursive: true });
+    // Without a server load, so the browser can open them without asking the server.
+    writeFileSync(join(read, '+page.svelte'), '<h1>All stories</h1>');
+    writeFileSync(join(read, '[story]/+page.svelte'), '<h1>One story</h1>');
+    writeFileSync(join(read, '[story]/data/+server.ts'), "export const GET = () => new Response('data');");
+    await promisify(execFile)(process.execPath, [join(APP, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: copy });
+  });
+  test.afterAll(() => rmSync(copy, { recursive: true, force: true }));
+
+  test('answers 404 at every depth while it is off, also for links followed in the browser', async ({ page, request }) => {
+    const { url, app } = await startApp('', copy);
+    try {
+      for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(404);
+      for (const path of PATHS.slice(0, 2)) {
+        await page.goto(`${url}/about`);
+        await page.getByRole('main').evaluate((main, href) => {
+          const link = Object.assign(document.createElement('a'), { href, textContent: 'to an area that is off' });
+          main.prepend(link);
+        }, path);
+        await page.getByRole('link', { name: 'to an area that is off' }).click();
+        await expect(page.getByRole('heading', { name: 'We can’t find that page' })).toBeVisible();
+      }
+    } finally {
+      app.kill();
+    }
+  });
+
+  test('answers at every depth once it is on', async ({ page, request }) => {
+    const { url, app } = await startApp('read', copy);
+    try {
+      for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(200);
+      await page.goto(`${url}/read/a-story`);
+      await expect(page.getByRole('heading', { name: 'One story' })).toBeVisible();
+    } finally {
+      app.kill();
+    }
   });
 });
 

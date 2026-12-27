@@ -39,7 +39,9 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
 
 ## Typography
 
-- **Inter**, weights 400/600/700 (loaded via app CSS).
+- **Inter**, weights 400/600/700. One variable font, served from this site (`app/src/fonts/`, Latin and
+  Latin Extended, declared in `app.css`), so no visitor's browser asks a third party for it. System
+  fonts show until it has loaded.
 - Hungarian diacritics rule: exercise-critical Hungarian ≥ 1rem, never
   tighten letter-spacing below normal; ő/ö and ű/ü must be distinguishable.
 - Hierarchy: page title `text-2xl font-bold`, section `text-lg font-semibold`,
@@ -65,11 +67,11 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
     when something is left over. It closes on Escape, on a click outside and after a choice.
 - **Feature switches** (`app/src/lib/features.ts`): the list of areas and their labels. Today, Learn,
   Review and Tutor are always on; the others appear only when named in `PUBLIC_FEATURES`. The menu
-  never links to an area that is off, and its address answers 404. An area that is on but has no route
+  never links to an area that is off, and its address and everything under it answer 404 (`app/src/hooks.ts`). An area that is on but has no route
   yet shows a plain "not built yet" page.
-- **Today cards** (`/`, signed in): one panel holding an ordered list of next steps, from the array
-  that `load` returns (`TodayCard` in `app/src/lib/today.ts`). The first gets the solid button, the
-  rest outlined ones. Not a grid of tiles.
+- **Today cards** (`/`, signed in): one panel holding an ordered list of next steps. Each
+  card is a file in `app/src/lib/server/today/cards/`; a card whose area is switched off is left out.
+  The first gets the solid button, the rest outlined ones. Not a grid of tiles.
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion

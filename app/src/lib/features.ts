@@ -15,8 +15,10 @@ const AREAS = [
   { id: 'write', href: '/write', label: 'Write', hu: 'Írás', alwaysOn: false },
   { id: 'exams', href: '/exams', label: 'Exams', hu: 'Vizsgák', alwaysOn: false },
   { id: 'review', href: '/review', label: 'Review', hu: 'Ismétlés', alwaysOn: true },
-  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'Tanár', alwaysOn: true }
-];
+  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true }
+] as const;
+
+export type AreaId = (typeof AREAS)[number]['id'];
 
 export function destinationsFor(publicFeatures = '') {
   const on = publicFeatures.split(',').map((s) => s.trim().toLowerCase());
@@ -37,3 +39,13 @@ export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
 
 export const isCurrent = (href: string, pathname: string) =>
   pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+
+/** True for an area that is not switched on, and for every address under it. */
+export function isSwitchedOff(pathname: string, destinations = DESTINATIONS) {
+  try {
+    pathname = decodeURI(pathname); // SvelteKit decodes before it looks for a route: /%72ead is /read
+  } catch {
+    return false; // malformed: SvelteKit answers 400 itself
+  }
+  return destinations.some((d) => !d.enabled && isCurrent(d.href, pathname));
+}

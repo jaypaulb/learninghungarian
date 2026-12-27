@@ -1,0 +1,43 @@
+import { getDb } from '$lib/server/db';
+import { DESTINATIONS, type AreaId, type Destination } from '$lib/features';
+
+export type TodayCard = {
+  title: string;
+  /** The link's text: what the learner opens. */
+  action: string;
+  href: string;
+};
+
+/** What each file in ./cards exports as its default. How to add one: docs/build-agent-handbook.md. */
+export type TodayCardSource = {
+  /** The area the card links to. While that is switched off, the card is not loaded or shown. */
+  area: AreaId;
+  /** Lowest first. The first card shown gets the large button. */
+  order: number;
+  /** Null when there is nothing for this learner to do. */
+  load: (db: ReturnType<typeof getDb>, userId: string) => Promise<TodayCard | null>;
+};
+
+/** Cards by id, which is the file's name. Equal orders are settled by id. */
+export function pickSources(sources: Record<string, TodayCardSource>, destinations: Destination[] = DESTINATIONS) {
+  return Object.entries(sources)
+    .map(([id, source]) => ({ id, ...source }))
+    .filter((s) => destinations.some((d) => d.id === s.area && d.enabled))
+    .sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
+}
+
+const files = import.meta.glob<TodayCardSource>('./cards/*.ts', { eager: true, import: 'default' });
+const SOURCES = Object.fromEntries(
+  Object.entries(files).map(([path, source]) => [path.slice('./cards/'.length, -'.ts'.length), source])
+);
+
+export async function todayCards(userId: string) {
+  const db = getDb();
+  const cards = await Promise.all(
+    pickSources(SOURCES).map(async ({ id, load }) => {
+      const card = await load(db, userId);
+      return card && { id, ...card };
+    })
+  );
+  return cards.filter((card) => card !== null);
+}

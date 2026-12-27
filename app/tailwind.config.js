@@ -1,3 +1,5 @@
+import defaultTheme from 'tailwindcss/defaultTheme';
+
 // The values are in src/app.css; DESIGN.md says what each one is for.
 const v = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 
@@ -18,7 +20,7 @@ export default {
         error: { DEFAULT: v('error'), tint: v('error-tint') },
         info: { strong: v('info-strong'), tint: v('info-tint') }
       },
-      fontFamily: { sans: ['Inter', 'sans-serif'] }
+      fontFamily: { sans: ['Inter', ...defaultTheme.fontFamily.sans] }
     }
   },
   plugins: []

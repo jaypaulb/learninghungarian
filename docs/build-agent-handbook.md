@@ -107,6 +107,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Test mode.** The stack is the built app with `NODE_ENV=test`. In that mode a request with the header `X-Forwarded-User: someone@example.com` is signed in as that person, and the account is created if needed. Production ignores the header, and must keep ignoring it. The stack listens only on this machine.
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
+- **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
@@ -242,7 +243,7 @@ await shots(page, 'R03', 'story'); // docs/screens/R03/story-390.png and story-1
 
 ## Switching on an area of the menu
 
-The main areas (Read, Practice, Dictionary and so on) and their labels are in `app/src/lib/features.ts`. An area that is not always on stays out of the menu, and its address answers 404, until its name is in the environment variable `PUBLIC_FEATURES`, for example `PUBLIC_FEATURES=read,practice`.
+The main areas (Read, Practice, Dictionary and so on) and their labels are in `app/src/lib/features.ts`. An area that is not always on stays out of the menu, and its address and everything under it (`/read`, `/read/<story>`) answer 404 even when the routes exist, until its name is in the environment variable `PUBLIC_FEATURES`, for example `PUBLIC_FEATURES=read,practice`.
 
 The package that builds an area:
 
@@ -252,7 +253,31 @@ The package that builds an area:
 
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 
-The switch only hides an area's own page. Its pages below that (`/read/<story>`) and its API answer whenever they exist.
+The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
+
+## Adding a Today card
+
+The cards on the signed-in home page are files that the page finds by itself. Add one file and change nothing shared:
+
+1. Create `app/src/lib/server/today/cards/<id>.ts`. The file's name is the card's id. Its default export says which area it belongs to, where it goes and how to load it:
+
+   ```ts
+   import type { TodayCardSource } from '..';
+
+   export default {
+     area: 'read',
+     order: 30,
+     async load(db, userId) {
+       const story = await nextStory(db, userId);
+       return story && { title: 'A story at your level', action: story.title, href: `/read/${story.id}` };
+     }
+   } satisfies TodayCardSource;
+   ```
+
+2. `area` is an id from `app/src/lib/features.ts`, and the card must link into that area. While the area is switched off, the card is neither loaded nor shown.
+3. `order` sorts the cards, lowest first, and the first one shown gets the large button. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
+4. `load` returns `null` when there is nothing for this learner to do.
+5. Test it in your own browser spec: the card is `page.getByTestId('card-<id>')`.
 
 ## Public pages
 

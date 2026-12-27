@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -38,7 +39,7 @@ test.describe('signed-in pages', () => {
 });
 
 test.describe('admin pages', () => {
-  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': 'jaypaulb@gmail.com' } });
+  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': ADMIN_EMAIL } });
 
   // One open row on each page, so that their buttons and fields are checked too.
   test('/admin/feedback has no serious accessibility violations', { tag: '@a11y' }, async ({ page, request, baseURL }) => {

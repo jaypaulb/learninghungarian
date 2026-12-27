@@ -6,7 +6,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if data.today}
-    {@const { cards, completed, total, due } = data.today}
+    {@const { cards, completed, total } = data.today}
     <h1 class="text-3xl font-bold tracking-tight text-action">Szia! Welcome back.</h1>
     <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label="Next up" data-testid="momentum">
       {#if completed >= total}
@@ -30,7 +30,7 @@
       </ol>
       <div class="flex flex-wrap gap-2 text-sm">
         <span class="rounded-full bg-success-tint px-3 py-1 text-success-strong">{completed}/{total} lessons done</span>
-        {#if due === 0}
+        {#if !cards.some((card) => card.id === 'review')}
           <span class="rounded-full bg-line px-3 py-1 text-text-muted">review queue clear</span>
         {/if}
       </div>
