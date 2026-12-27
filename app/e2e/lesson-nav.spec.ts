@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-nav-${Date.now()}@example.com` } });
 

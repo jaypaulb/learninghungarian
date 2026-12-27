@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // The local compose stack has no forward-auth in front, so we assert the
 // gate contract directly: identity comes from X-Forwarded-User.

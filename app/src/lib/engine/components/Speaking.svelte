@@ -62,10 +62,10 @@
 <div>
   <div class="flex items-center gap-3">
     {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label="Hear the model pronunciation" />{/if}
-    <p class="text-sm font-semibold text-slate-500">🎤 Say it out loud:</p>
+    <p class="text-sm font-semibold text-slate-600">🎤 Say it out loud:</p>
   </div>
   <p class="mt-1 text-lg font-semibold text-slate-700" lang="hu">{payload.promptText}</p>
-  {#if payload.translation}<p class="text-sm italic text-slate-500">{payload.translation}</p>{/if}
+  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
 
   <div class="mt-2 flex items-center gap-3">
     {#if phase === 'idle' || phase === 'done' || phase === 'error'}
@@ -77,13 +77,13 @@
         ■ Stop
       </button>
     {:else if phase === 'uploading'}
-      <span class="text-sm text-slate-500">checking your pronunciation…</span>
+      <span class="text-sm text-slate-600">checking your pronunciation…</span>
     {/if}
     {#if result && phase === 'done'}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
   </div>
 
   {#if phase === 'done' && transcript}
-    <p class="mt-2 text-sm text-slate-500">I heard: <span class="font-semibold text-slate-700">{transcript}</span></p>
+    <p class="mt-2 text-sm text-slate-600">I heard: <span class="font-semibold text-slate-700">{transcript}</span></p>
   {:else if phase === 'unsupported'}
     <p class="mt-2 text-sm text-amber-700">Your browser doesn't support recording here.</p>
   {:else if phase === 'denied'}

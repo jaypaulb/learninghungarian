@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, waitForHydration } from './helpers/test';
 
 const learner = `e2e-fb-${Date.now()}@example.com`;
 
@@ -14,6 +14,7 @@ test('admin triages a submission end-to-end', async ({ browser }) => {
   const learnerCtx = await browser.newContext({ extraHTTPHeaders: { 'X-Forwarded-User': learner } });
   const lp = await learnerCtx.newPage();
   await lp.goto('/learn/a1-greetings');
+  await waitForHydration(lp);
   await lp.getByRole('button', { name: /Suggest a correction/ }).click();
   await lp.getByLabel(/What's wrong/).fill('E2E triage test suggestion.');
   await lp.getByRole('button', { name: 'Send' }).click();
@@ -26,6 +27,7 @@ test('admin triages a submission end-to-end', async ({ browser }) => {
   });
   const ap = await adminCtx.newPage();
   await ap.goto('/admin/feedback');
+  await waitForHydration(ap);
   const row = ap.getByTestId('feedback-row').filter({ hasText: 'E2E triage test suggestion.' }).first();
   await expect(row).toBeVisible();
   await row.getByRole('button', { name: 'Accept' }).click();

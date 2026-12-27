@@ -1,0 +1,289 @@
+# Build-agent handbook
+
+For anyone, person or agent, who builds a package of the Magyarul update. Read it before you change anything. If it disagrees with the code, the code is right: say so on your issue.
+
+## What the project is
+
+Magyarul is a free Hungarian course from zero to B2, a SvelteKit and Postgres web app at https://magyarul.nyolc.cc. The app is in `app/`, and its lessons are YAML files in `app/content/`.
+Read [README.md](../README.md), then [CLAUDE.md](../CLAUDE.md). Before touching the interface, also read [PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md).
+What is being built and why is in the [master plan](superpowers/specs/2026-12-27-magyarul-ultra-update-master-plan.md). Each package is one GitHub issue.
+
+## Tools to install
+
+`scripts/dev-setup.sh` checks the tools every package needs and prints the install command for anything missing. The scripts are written for Linux.
+
+| Need | Tool | Install |
+|---|---|---|
+| App | Node 22 and npm (Node 24 works, with a warning) | `nvm install 22` |
+| Database | Docker, for one Postgres 16 container that all worktrees share | `sudo apt-get install -y docker.io`. `dev-setup.sh` creates the container. |
+| App dependencies | npm packages | `dev-setup.sh` runs `npm ci` |
+| Database tests | `DATABASE_URL`, migrations, content with drafts | `dev-setup.sh` does all three |
+| Browser tests | Playwright's Chromium and Firefox | `dev-setup.sh` installs them. If a browser reports missing system libraries: `cd app && sudo npx playwright install-deps` |
+| Scripts | git, python3, shellcheck, curl, `ss`, `flock` | `sudo apt-get install -y git python3 shellcheck curl iproute2 util-linux` |
+| Audio | ffmpeg | `sudo apt-get install -y ffmpeg` |
+| Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
+| GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
+| Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
+| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper per its release notes |
+| Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
+| Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
+| Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
+
+**If `sudo` says "no new privileges"**, your shell is not allowed to use it directly. Put this in front of the command instead of `sudo`:
+
+```bash
+systemd-run --user --pipe --wait --quiet --collect sudo -n apt-get install -y shellcheck
+```
+
+**Secrets.** Most packages need none. When one does, read it from the password store (the `secret` skill) straight into an environment variable, in the same command that uses it. Never print, log, commit or paste it.
+
+## Starting a package
+
+1. Check that every issue under "Blocked by" is closed. If one is open, stop.
+2. Get a branch in your own worktree. Never work in the primary checkout. The branch is named `type/short-description`, with a type from feat, fix, docs, style, refactor, perf, test, build or chore.
+
+   **You were given a worktree** (your working directory is already one, made for you). Do not make another:
+
+   ```bash
+   git fetch origin && git switch -c <branch> origin/main
+   ```
+
+   **You were not.** Make one next to the primary checkout:
+
+   ```bash
+   git fetch origin
+   git worktree add ../lh-<package id> -b <branch> origin/main
+   cd ../lh-<package id>
+   ```
+
+   `git rev-parse --git-dir` tells you which you have: a path containing `/worktrees/` is a worktree, and plain `.git` is the primary checkout.
+
+3. Set up, then prove that everything passes before you change anything:
+
+   ```bash
+   scripts/dev-setup.sh && scripts/verify.sh
+   ```
+
+   If this fails on a branch with no changes, report it on your issue and stop.
+
+4. Read every file under "Read first" in the issue.
+
+When the package is merged, remove what you made. The first two lines apply to every worktree, the last only to one you made yourself:
+
+```bash
+scripts/test-stack.sh down
+source scripts/dev-env.sh && docker exec pg-dev dropdb -U hungarian --if-exists --force "$LH_DB"
+cd .. && git worktree remove lh-<package id>
+```
+
+## Daily commands
+
+Run these from the root of your worktree.
+
+| Command | What it does |
+|---|---|
+| `scripts/dev-setup.sh` | Brings everything up to date. Run it again after merging `main`. |
+| `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
+| `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
+| `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
+| `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
+| `source scripts/dev-env.sh` | Puts this worktree's settings in your shell. Needed before any `npm` command that uses the database or the browser. |
+
+With `source scripts/dev-env.sh` done, and from `app/`:
+
+| Command | What it does |
+|---|---|
+| `npm run dev -- --port "$PORT"` | The app with live reload, signed in as `dev@example.com`. Not at the same time as the test stack: they share the port. |
+| `npm run test:unit -- src/lib/engine` | Some of the unit tests. |
+| `npm run test:e2e -- lesson.spec.ts` | One browser test file, against a running test stack. |
+| `npm run content:import` | Checks and imports the lessons, including drafts. |
+
+The browser tests use the built app, so run `scripts/test-stack.sh up` again after you change the app.
+
+## How the test stack works
+
+- **Your own database and port.** `scripts/dev-env.sh` takes the first 8 hex characters of the sha1 of your worktree's path. The database is `lh_<those characters>`, inside the shared container `pg-dev` on port 5433. The port is between 3100 and 3899. Never stop or remove `pg-dev`, because other agents are using it.
+- **If the port is taken**, `test-stack.sh` stops and says so. Choose a free one and use it for every command: `export LH_PORT=3950`.
+- **Test mode.** The stack is the built app with `NODE_ENV=test`. In that mode a request with the header `X-Forwarded-User: someone@example.com` is signed in as that person, and the account is created if needed. Production ignores the header, and must keep ignoring it. The stack listens only on this machine.
+- **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
+- **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
+- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
+- **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
+- **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
+- **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
+- **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
+
+`docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
+
+### Outside services are mocked
+
+No test may call a real service or need a key.
+
+| Service | How it is mocked | What the mock answers |
+|---|---|---|
+| AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
+| Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
+| Email | The stack removes `SMTP_PASS` | Nothing is sent |
+
+Later packages add the language service and spoken replies. Each must come with a mock that is used when the service's address is not set, and a row in this table.
+
+Audio and images are not mocked. The app serves them from `app/static/`.
+
+## Adding a migration
+
+Only packages labelled `schema` do this, and they are merged one at a time.
+
+1. Edit `app/src/lib/server/db/schema.ts`. Only add. Never drop or rename anything that is on `main`.
+2. Run `source scripts/dev-env.sh && cd app && npm run db:generate`. Commit the new files in `app/drizzle/`, including those in `app/drizzle/meta/`. Do not edit them by hand.
+3. Run `scripts/dev-setup.sh` to apply it.
+
+A table that stores anything about a user:
+
+- has a `user_id` column with `onDelete: 'cascade'`;
+- is registered in `app/src/lib/server/db/user-data.ts`, either exported or excluded with a reason (package G06 creates that file);
+- is described in the privacy section of the About page.
+
+**Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
+
+```bash
+git fetch origin && git merge origin/main
+```
+
+If `app/drizzle/` conflicts:
+
+1. Take `main`'s copy of that folder, which also deletes the files you generated:
+
+   ```bash
+   git rm -rfq --cached app/drizzle && rm -r app/drizzle
+   git checkout origin/main -- app/drizzle
+   ```
+
+2. Resolve any conflict in `schema.ts`, keeping both changes.
+3. Generate yours again: `source scripts/dev-env.sh && (cd app && npm run db:generate)`.
+4. Your old migration may already be applied to your database, so recreate it, then check everything:
+
+   ```bash
+   scripts/dev-setup.sh --reset-db && scripts/verify.sh
+   ```
+
+5. Stage the files by name and finish the merge with `git commit`.
+
+`verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
+
+## Adding a test
+
+New logic gets a test.
+
+| What | Where |
+|---|---|
+| Pure code | `*.test.ts` beside the code |
+| Database code | `*.integration.test.ts` beside the code |
+| Anything a visitor can see | `app/e2e/<name>.spec.ts` |
+
+For a browser test:
+
+```ts
+import { test, expect } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+
+// A new address on every run: the database keeps what earlier runs did.
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-stories-${Date.now()}@example.com` } });
+
+test('a story opens', async ({ page }) => {
+  await page.goto('/stories');
+  await expect(page.getByRole('heading', { name: 'Stories' })).toBeVisible();
+});
+
+test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/stories');
+  await expectNoA11yViolations(page);
+});
+```
+
+- Import `test` from `./helpers/test`, not from Playwright. Its `page.goto` waits until the page's scripts are attached. Without that, a click can be lost, and the test fails now and then on a busy machine.
+- For a page you open with `browser.newContext()`, call `waitForHydration(page)` after `goto`.
+- Leave the header out to test as a visitor.
+- When a test posts to the app with `request.post`, add the header `Origin: baseURL`, using Playwright's `baseURL`. Never write a port in a test.
+- Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
+- Wait for something visible or for a response. Do not add a fixed delay.
+- Never use `test.skip`. `verify.sh` fails on it.
+
+## Screenshots
+
+Anything visible gets a picture at 390 px and 1280 px wide, committed and shown in the pull request. Call the helper in a browser test, once the page shows what you want:
+
+```ts
+import { shots } from './helpers/screens';
+
+await shots(page, 'R03', 'story'); // docs/screens/R03/story-390.png and story-1280.png
+```
+
+- A picture that already exists is **kept**, so that your test run does not change other packages' pictures. After you change your page, retake yours by naming your spec: `npm run test:e2e -- stories.spec.ts --update-snapshots`.
+- Look at each picture before you commit it.
+- To show one in a pull request, use its address on your branch: `https://raw.githubusercontent.com/jaypaulb/learninghungarian/<commit>/docs/screens/<package id>/<name>-390.png`.
+
+## Hungarian text
+
+- Follow [content-authoring.md](content-authoring.md). It has the lesson format, the traps already found and the review by a second model.
+- Bump a lesson's `version` whenever its content changes. The importer refuses changed content with an old version.
+- Never set `community_verified`. Only a native speaker's review can.
+- Do not invent Hungarian in code or tests. Reuse text that has been reviewed.
+- The project owner does not read Hungarian. In issues, pull requests and reports write it as `magyar szó` (english meaning).
+
+## Public pages
+
+*Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.
+
+## The pull request
+
+One issue, one worktree, one branch, one pull request. New pull requests start from `.github/pull_request_template.md`.
+
+1. Do exactly the package. Fix small problems in files you are already changing, and list them under "Also fixed". List anything bigger under "Needs a new issue", and do not start it.
+2. Merge `main` into your branch, run `scripts/dev-setup.sh`, then `scripts/verify.sh`. It must pass.
+3. Check that GitHub Actions is off, **before every push**:
+
+   ```bash
+   gh api repos/jaypaulb/learninghungarian/actions/permissions --jq .enabled
+   ```
+
+   It must print `false`. If it prints `true`, or fails, stop and report.
+
+4. Stage files by name, commit with a Conventional Commit message, for example `feat(reader): interlinear story reader`, and push with `git push -u origin HEAD`. A plain `git push` does not work the first time, because the new branch still follows `main`.
+5. Open the pull request against `main`:
+   - the title is a Conventional Commit;
+   - the body starts with `Closes #<issue>`;
+   - it contains the summary that `verify.sh` printed, and the screenshots;
+   - it ends with the issue's "Done when" list, each item ticked with its evidence.
+6. Do not merge it yourself unless you were told to.
+
+## Never
+
+- Never run, enable or re-run GitHub Actions. Its cost is not approved.
+- Never use `git add .` or `--no-verify`, and never rebase, amend a pushed commit or force-push.
+- Never deploy or connect to the production host. Each phase ends with a release package, which needs the owner's go-ahead.
+- Never put a key, password, token, email address or host detail in code, commits, logs, issues or pull requests. The repository is public. In tests use `@example.com` addresses.
+- Never make production trust `X-Forwarded-User`, import drafts or use a mock.
+- Never drop or rename a column or table that is on `main`.
+- Never touch the root `index.md`, `_layouts/`, `lessons/` or `docs/*.html`. They are the old site.
+- Never stop or remove `pg-dev`, or another worktree's database.
+- Never skip, delete or loosen a test to make `verify.sh` pass.
+
+## When something fails
+
+Stop. Do not retry the same thing more than once, do not widen the task, and do not guess. Comment on your issue:
+
+```markdown
+**Blocked: <one line>**
+
+What I ran: `<command>`, on commit <sha>
+
+Raw error:
+
+    <the first error, not only the last lines; remove any secret>
+
+Likely cause: <what you think, and whether you checked it or are assuming it>
+
+Proposal: <what you would do next, or the question you need answered>
+
+State of the work: <branch, what is pushed, what is not>
+```

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 test('curriculum page lists imported content with status badge', async ({ request }) => {
   const res = await request.get('/learn', {

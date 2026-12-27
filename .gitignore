@@ -38,3 +38,7 @@ Thumbs.db
 
 # Drizzle migrations are source, not data dumps - exempt from *.sql
 !app/drizzle/*.sql
+
+# scripts/test-stack.sh
+.lh-test-stack.pid
+.lh-test-stack.log

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // Local stack runs AI_PROVIDER=mock — deterministic replies.
 test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-tutor-${Date.now()}@example.com` } });

@@ -5,6 +5,8 @@
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
   let failed = $state(false);
+  // The spoken name starts with the visible text, so voice control finds the button (WCAG 2.5.3).
+  const text = $derived(playing ? 'playing' : 'play');
 
   async function play() {
     if (!audio) return;
@@ -34,11 +36,11 @@
     class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-teal-200 px-2 text-teal-700 transition-colors {playing
       ? 'animate-pulse bg-teal-200'
       : 'bg-teal-50 hover:bg-teal-100'}"
-    aria-label={label}
+    aria-label={compact ? label : `${text}: ${label}`}
     title={label}
     type="button"
   >
     <span>{playing ? '🔊' : '🔉'}</span>
-    {#if !compact}<span class="text-xs font-semibold">{playing ? 'playing' : 'play'}</span>{/if}
+    {#if !compact}<span class="text-xs font-semibold">{text}</span>{/if}
   </button>
 {/if}

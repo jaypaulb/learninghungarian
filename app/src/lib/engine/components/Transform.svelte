@@ -14,9 +14,9 @@
 </script>
 
 <div>
-  <p class="text-sm font-semibold text-slate-500">{payload.instruction}</p>
+  <p class="text-sm font-semibold text-slate-600">{payload.instruction}</p>
   <p class="mt-1 text-slate-700">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-500">{payload.translation}</p>{/if}
+  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
   <div class="mt-2 flex items-center gap-3">
     <input
       bind:value
@@ -29,7 +29,7 @@
   <div class="mt-2 flex items-center gap-3">
     {#if result}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
     {#if result && result !== 'correct'}
-      <button onclick={() => (revealed = true)} class="text-sm text-slate-500 hover:underline">Show answer</button>
+      <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
     {/if}
     {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
   </div>

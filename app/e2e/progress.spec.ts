@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // One user across the whole file; steps build on each other. Unique per run:
 // the dev stack's pgdata volume persists, so a fixed email would arrive with

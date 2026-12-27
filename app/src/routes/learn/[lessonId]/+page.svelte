@@ -63,7 +63,7 @@
           {#if ex.audioUrl}<AudioButton src={ex.audioUrl} label="Hear it spoken" />{/if}
           <div>
             <p class="font-semibold text-slate-700" lang="hu">{ex.hungarian}</p>
-            <p class="text-sm italic text-slate-500">{ex.english}</p>
+            <p class="text-sm italic text-slate-600">{ex.english}</p>
           </div>
         </div>
       {:else if block.type === 'callout'}
@@ -117,8 +117,8 @@
 
   {#if data.lesson.sources.length > 0}
     <footer class="mt-8 border-t border-slate-200 pt-4">
-      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500">Sources</h3>
-      <ul class="mt-1 text-xs text-slate-500">
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">Sources</h3>
+      <ul class="mt-1 text-xs text-slate-600">
         {#each data.lesson.sources as source}<li>{source}</li>{/each}
       </ul>
     </footer>

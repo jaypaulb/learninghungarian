@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, waitForHydration } from './helpers/test';
 
 const email = `e2e-reset-${Date.now()}@example.com`;
 
@@ -23,6 +23,7 @@ test('forgot password: request, admin sets a new one, user signs in with it', as
   const adminCtx = await browser.newContext({ extraHTTPHeaders: { 'X-Forwarded-User': 'jaypaulb@gmail.com' } });
   const ap = await adminCtx.newPage();
   await ap.goto('/admin/resets');
+  await waitForHydration(ap);
   const row = ap.getByTestId('reset-row').filter({ hasText: email }).first();
   await row.getByRole('button', { name: 'New password' }).click();
   const fresh = (await ap.getByTestId('reset-password').textContent())!.trim();

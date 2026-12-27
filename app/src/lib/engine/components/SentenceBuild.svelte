@@ -28,13 +28,13 @@
 </script>
 
 <div>
-  {#if payload.translation}<p class="text-sm italic text-slate-500">{payload.translation}</p>{/if}
-  <div class="mt-2 min-h-10 rounded-md border border-dashed border-slate-300 p-2" aria-label="your sentence">
+  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <div class="mt-2 min-h-10 rounded-md border border-dashed border-slate-300 p-2" role="group" aria-label="your sentence">
     {#each placed as i}
       <button onclick={() => unplace(i)} class="mr-1 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-sm text-white">{payload.words[i]}</button>
     {/each}
   </div>
-  <div class="mt-2 flex flex-wrap gap-2" aria-label="word tiles">
+  <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="word tiles">
     {#each available as { w, i }}
       <button onclick={() => place(i)} class="min-h-9 rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">{w}</button>
     {/each}

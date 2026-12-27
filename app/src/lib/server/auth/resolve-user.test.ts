@@ -23,6 +23,10 @@ function eventWithHeaders(headers: Record<string, string>): RequestEvent {
 }
 
 const originalEnv = { ...process.env };
+// scripts/dev-env.sh exports DEV_USER_EMAIL.
+beforeEach(() => {
+  delete process.env.DEV_USER_EMAIL;
+});
 afterEach(() => {
   process.env.NODE_ENV = originalEnv.NODE_ENV;
   delete process.env.DEV_USER_EMAIL;

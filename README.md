@@ -8,21 +8,27 @@ Lessons are drafted by an AI model and cross-checked by a second model. A native
 
 - `app/`: the SvelteKit app (Postgres, Drizzle, Tailwind), tests (vitest and Playwright) and the lesson content in `app/content/<tier>/<module>/*.yaml`.
 - `docs/content-authoring.md`: how to write and validate lessons.
+- `docs/build-agent-handbook.md`: how to set up, test and open a pull request.
 - `docs/runbooks/hal-deploy.md`: how it is built and shipped.
 - `PRODUCT.md`, `DESIGN.md`: who it is for and how it should look and sound.
 - The root `index.md`, `_layouts/`, `lessons/` and `docs/*.html` are the original static GitHub Pages site, kept live at https://jaypaulb.github.io/learninghungarian/.
 
 ## Run it locally
 
+You need git, `gh`, Docker, Node 22, npm, python3, ffmpeg and shellcheck. The setup script checks for them and prints the install command for anything missing.
+
 ```bash
-docker run --rm -d --name pg-dev -e POSTGRES_USER=hungarian -e POSTGRES_PASSWORD=hungarian \
-  -e POSTGRES_DB=hungarian -p 5433:5432 postgres:16
-cd app && npm ci
-export DATABASE_URL=postgres://hungarian:hungarian@localhost:5433/hungarian DEV_USER_EMAIL=you@example.com
-npm run db:migrate && npm run content:import && npm run dev
+scripts/dev-setup.sh     # shared Postgres container, this checkout's own database, packages, content, test browsers
+scripts/verify.sh        # every check: types, unit and database tests, browser tests, accessibility
 ```
 
-Tests: `npm run test:unit`, and `npm run test:e2e` against a running build (`docker compose up --build`). CI is not used; everything runs locally.
+To work on the app with live reload:
+
+```bash
+source scripts/dev-env.sh && cd app && npm run dev -- --port "$PORT"
+```
+
+Each checkout gets its own database and port, worked out from its path, so several can run at once. `scripts/verify.sh --fast` skips the browser steps, and `scripts/test-stack.sh up|down|status` runs the app that the browser tests use. CI is not used; everything runs locally. `docs/build-agent-handbook.md` explains all of it, and the rules for contributing a change.
 
 ## Status
 

@@ -49,7 +49,7 @@
       class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
       placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"
     ></textarea>
-    <label class="mt-2 flex items-center gap-2 text-xs text-slate-500">
+    <label class="mt-2 flex items-center gap-2 text-xs text-slate-600">
       <input type="checkbox" bind:checked={consent} />
       You may email me the outcome of this suggestion (uses your sign-in address).
     </label>
