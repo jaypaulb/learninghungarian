@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
+import { exportUserData } from '$lib/server/db/user-data';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { dueSrsItems, recordAttempt } from './record-attempt';
 import { scheduleReview } from './schedule-review';
@@ -234,6 +235,16 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
       .catch((e) => {
         if (e !== undo) throw e;
       });
+  });
+
+  it('is exported in the order of the reviews', async () => {
+    const userId = await newUser();
+    const eventIds = Array.from({ length: 12 }, () => randomUUID());
+    for (const eventId of eventIds) await recordAttempt(userId, EX, 'correct', { eventId });
+    const sections = await exportUserData({ id: userId, email: 'nobody@example.com' });
+    for (const log of ['reviewLog', 'attemptLog']) {
+      expect((sections[log] as { eventId: string }[]).map((r) => r.eventId)).toEqual(eventIds);
+    }
   });
 
   it('never goes back in time for an answer that arrives late', async () => {

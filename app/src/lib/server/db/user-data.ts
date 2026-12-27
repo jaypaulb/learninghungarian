@@ -126,7 +126,12 @@ export async function exportUserData(user: Pick<User, 'id' | 'email'>): Promise<
     if (!('export' in entry)) continue;
     const columns = Object.fromEntries(entry.export.map((c) => [c, (entry.table as unknown as Record<string, PgColumn>)[c]]));
     const mine = 'byEmail' in entry ? eq(entry.byEmail, user.email) : eq(entry.table.userId, user.id);
-    sections[entry.section] = await getDb().select(columns).from(entry.table).where(mine);
+    const { id } = entry.table as unknown as { id?: PgColumn }; // the logs count up, so this is the order of arrival
+    sections[entry.section] = await getDb()
+      .select(columns)
+      .from(entry.table)
+      .where(mine)
+      .orderBy(...(id ? [id] : []));
   }
   return sections;
 }
