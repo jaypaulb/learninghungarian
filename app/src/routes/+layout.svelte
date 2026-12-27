@@ -2,9 +2,14 @@
   import '../app.css';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
+  import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
   onMount(restoreVoice);
   let { children, data } = $props();
+  onMount(() => {
+    startAnalytics();
+    reportSignup(!!data.user);
+  });
   const links = [
     { href: '/learn', label: 'Curriculum' },
     { href: '/review', label: 'Review' },

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { noteSignup } from '$lib/analytics';
   let { form } = $props();
 </script>
 
@@ -7,7 +8,7 @@
 <main class="mx-auto max-w-sm px-4 py-12 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Create an account</h1>
   <p class="mt-2 text-sm text-slate-600">Free. Just an email and a password, so your progress and review words are saved. If you forget it, use "Forgot your password?" on the sign-in page and the site owner will email you a new one by hand.</p>
-  <form method="POST" class="mt-6 space-y-4">
+  <form method="POST" onsubmit={noteSignup} class="mt-6 space-y-4">
     <label class="block text-sm font-semibold text-slate-700">
       Email
       <input
