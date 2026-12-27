@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { ADMIN_EMAIL } from './helpers/admin';
 
 // No X-Forwarded-User here: these specs exercise the real sign-up / sign-in flow.
 const email = () => `e2e-acct-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
@@ -72,7 +73,7 @@ test('wrong password, short password and duplicate email are refused', async ({ 
 
 test('admin email cannot be claimed through sign-up', async ({ page }) => {
   await page.goto('/signup');
-  await page.getByLabel('Email').fill('jaypaulb@gmail.com');
+  await page.getByLabel('Email').fill(ADMIN_EMAIL);
   await page.getByLabel('Password').fill(PW);
   await page.getByRole('button', { name: 'Create an account' }).click();
   await expect(page.getByRole('alert')).toContainText('already registered');

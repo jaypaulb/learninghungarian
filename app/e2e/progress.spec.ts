@@ -35,7 +35,7 @@ test('review shows due items and grades them', async ({ request, page }) => {
     data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
   });
   await page.goto('/review');
-  await page.getByLabel('flip review card').click();
+  await page.getByRole('button', { name: 'flip review card' }).click();
   await page.getByRole('button', { name: 'Knew it' }).click();
   await expect(page.getByTestId('review-done')).toBeVisible();
 });
