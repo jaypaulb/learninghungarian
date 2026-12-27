@@ -21,9 +21,9 @@ test('speaking exercise records, uploads, and grades', async ({ page }) => {
   await expect(ex).toContainText('MOCK_TRANSCRIPT'); // wrong-path transcript shown honestly
 });
 
-test('speech api grades correct pronunciation via mock pass-through', async ({ request }) => {
+test('speech api grades correct pronunciation via mock pass-through', async ({ request, baseURL }) => {
   const res = await request.post('/api/speech', {
-    headers: { Origin: 'http://localhost:3000' },
+    headers: { Origin: baseURL! },
     multipart: {
       audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.from([1, 2, 3]) },
       exerciseId: 'a1-alphabet-ex10',
@@ -36,9 +36,9 @@ test('speech api grades correct pronunciation via mock pass-through', async ({ r
   expect(body.provider).toBe('mock');
 });
 
-test('speech api accent-classifies near misses', async ({ request }) => {
+test('speech api accent-classifies near misses', async ({ request, baseURL }) => {
   const res = await request.post('/api/speech', {
-    headers: { Origin: 'http://localhost:3000' },
+    headers: { Origin: baseURL! },
     multipart: {
       audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.from([1, 2, 3]) },
       exerciseId: 'a1-numbers-ex10',

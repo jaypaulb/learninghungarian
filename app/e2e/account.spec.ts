@@ -24,10 +24,10 @@ test('export returns the user data as JSON attachment', async ({ request }) => {
   expect(body.user.email).toBe('e2e-jay@example.com');
 });
 
-test('delete removes the account and identity re-provisions', async ({ request }) => {
+test('delete removes the account and identity re-provisions', async ({ request, baseURL }) => {
   const before = await (await request.get('/account/export', { headers: asJay })).json();
   const del = await request.post('/account?/delete', {
-    headers: { ...asJay, Origin: 'http://localhost:3000' },
+    headers: { ...asJay, Origin: baseURL! },
     form: {},
     maxRedirects: 0
   });
