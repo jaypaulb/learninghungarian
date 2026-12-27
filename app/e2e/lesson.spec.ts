@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // Real browser interactions against the containerized stack.
 test.use({ extraHTTPHeaders: { 'X-Forwarded-User': 'e2e-lesson@example.com' } });
@@ -35,8 +35,9 @@ test('mcq: picking right and wrong options', async ({ page }) => {
 
 test('card flip: flip and self-grade', async ({ page }) => {
   const ex = page.locator('[data-exercise-id="a1-smoke-test-ex3"]');
-  await ex.getByLabel('flip card').click();
-  await expect(ex.getByLabel('flip card')).toContainText('hi / bye');
+  const card = ex.getByRole('button', { name: 'flip card' });
+  await card.click();
+  await expect(card).toContainText('hi / bye');
   await ex.getByRole('button', { name: 'Knew it' }).click();
   await expect(ex.getByTestId('feedback')).toContainText('Saved');
 });

@@ -17,7 +17,7 @@
 </script>
 
 <div>
-  {#if payload.intro}<p class="text-sm italic text-slate-500">{payload.intro}</p>{/if}
+  {#if payload.intro}<p class="text-sm italic text-slate-600">{payload.intro}</p>{/if}
   <ol class="mt-2 space-y-3">
     {#each payload.gaps as gap, i}
       <li class="text-slate-700">
@@ -31,7 +31,7 @@
         {gap.after}
         <button onclick={() => check(i)} class="ml-2 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800">Check</button>
         {#if results[i]}<span class="ml-2 text-sm" role="status" data-testid="feedback-{i}">{FEEDBACK[results[i]!]}</span>{/if}
-        {#if gap.translation}<p class="text-xs italic text-slate-500">{gap.translation}</p>{/if}
+        {#if gap.translation}<p class="text-xs italic text-slate-600">{gap.translation}</p>{/if}
       </li>
     {/each}
   </ol>

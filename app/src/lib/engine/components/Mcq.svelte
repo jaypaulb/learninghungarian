@@ -15,7 +15,7 @@
 
 <div>
   <p class="text-slate-700">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-500">{payload.translation}</p>{/if}
+  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
   <div class="mt-2 flex flex-wrap gap-2">
     {#each payload.options as option, i}
       <button

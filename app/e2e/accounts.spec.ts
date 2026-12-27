@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // No X-Forwarded-User here: these specs exercise the real sign-up / sign-in flow.
 const email = () => `e2e-acct-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;

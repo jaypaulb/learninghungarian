@@ -171,24 +171,23 @@ Cover every module in the tier. No `listening`/`speaking` in checkpoints yet
 ## Workflow — from idea to production
 
 ```bash
-git checkout -b feature/content-<batch-name>
+git switch -c feat/content-<batch-name> origin/main
 
-# local dev DB
-docker run --rm -d --name pg-dev -e POSTGRES_USER=hungarian \
-  -e POSTGRES_PASSWORD=hungarian -e POSTGRES_DB=hungarian -p 5433:5432 postgres:16
-cd app && export DATABASE_URL=postgres://hungarian:hungarian@localhost:5433/hungarian
+# this worktree's own database and settings (docs/build-agent-handbook.md)
+scripts/dev-setup.sh
+source scripts/dev-env.sh && cd app
 
 # author YAML, then:
 npm run audio:generate      # needs ELEVENLABS_API_KEY + ffmpeg
-npm run db:migrate && npm run content:import   # schema-validates everything
+npm run content:import      # schema-validates everything
 npm run test:unit           # includes import idempotency + audio manifest checks
 
 # MoE gate (step 3 above), fix, bump versions, set reviewed
 
-# full check in the real container:
-cd .. && docker compose up --build -d && cd app && npm run test:e2e
+# full check, including the browser tests:
+cd .. && scripts/verify.sh
 
-git add app/content app/static/audio && git commit  # audio MP3s are committed
+git add <each file by name> && git commit  # audio MP3s are committed
 # merge, then build and ship the image locally (no GitHub Actions): docs/runbooks/hal-deploy.md §6
 ```
 

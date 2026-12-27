@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 test('health endpoint reports ok against the running stack', async ({ request }) => {
   const response = await request.get('/health');

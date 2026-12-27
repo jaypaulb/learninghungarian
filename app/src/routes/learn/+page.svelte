@@ -65,6 +65,6 @@
       {/each}
     </section>
   {:else}
-    <p class="mt-8 text-slate-500">No content imported yet.</p>
+    <p class="mt-8 text-slate-600">No content imported yet.</p>
   {/each}
 </main>

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 // Fake mic (silence) + mock STT on the local stack. The mock provider
 // returns MOCK_TRANSCRIPT unless the request carries mockTranscript — the
@@ -6,7 +6,8 @@ import { test, expect } from '@playwright/test';
 // the API contract test covers the correct path.
 test.use({
   extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${Date.now()}@example.com` },
-  launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
+  // launchOptions here replace the ones in playwright.config.ts, so --mute-audio is repeated.
+  launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
 });
 
 test('speaking exercise records, uploads, and grades', async ({ page }) => {
