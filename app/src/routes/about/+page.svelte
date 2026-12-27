@@ -27,7 +27,7 @@
     <ul class="list-disc space-y-1 pl-5">
       <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Any preferences you set for your account.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
