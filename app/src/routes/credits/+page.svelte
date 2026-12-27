@@ -1,0 +1,50 @@
+<script lang="ts">
+  // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).
+  const sources = [
+    { name: 'Wiktionary, via kaikki.org', use: 'Dictionary', licence: 'CC BY-SA and GFDL', url: 'https://kaikki.org/dictionary/Hungarian/' },
+    { name: 'HuSpaCy model', use: 'Language service', licence: 'CC BY-SA 4.0', url: 'https://github.com/huspacy/huspacy' },
+    { name: 'hunspell-hu', use: 'Spelling checks', licence: 'GPL, LGPL or MPL', url: 'https://github.com/LibreOffice/dictionaries/tree/master/hu_HU' },
+    { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks', licence: 'CC BY-SA 4.0', url: 'https://github.com/hermitdave/FrequencyWords' },
+    { name: 'Tatoeba', use: 'Example sentences, and their audio where allowed', licence: 'Text CC BY 2.0 FR, credited to each author; audio set by each contributor', url: 'https://tatoeba.org' },
+    { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
+    { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
+    { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
+    { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
+    { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
+    { name: 'ElevenLabs', use: 'Spoken audio served on this site', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
+  ];
+</script>
+
+<svelte:head>
+  <title>Credits · Magyarul</title>
+  <meta name="description" content="The outside sources Magyarul uses, what each is used for, and its licence." />
+</svelte:head>
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
+  <p class="mt-4 leading-relaxed">
+    Magyarul is built on other people’s work. Köszönjük! (thank you). Some of these sources are in use
+    today; others are for features still being built.
+  </p>
+
+  <table class="mt-6 w-full border-collapse text-left text-xs sm:text-sm">
+    <thead>
+      <tr class="border-b border-stone-300 text-slate-800">
+        <th scope="col" class="py-2 pr-2">Source</th>
+        <th scope="col" class="py-2 pr-2">Used for</th>
+        <th scope="col" class="py-2 pr-2">Licence</th>
+        <th scope="col" class="py-2">Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      {#each sources as s}
+        <tr class="border-b border-stone-200 align-top">
+          <th scope="row" class="py-2 pr-2 font-semibold">{s.name}</th>
+          <td class="py-2 pr-2">{s.use}</td>
+          <td class="py-2 pr-2">{s.licence}</td>
+          <td class="py-2"><a href={s.url} class="text-teal-700 underline">Visit<span class="sr-only"> {s.name}</span></a></td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</main>

@@ -14,7 +14,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 
 | Need | Tool | Install |
 |---|---|---|
-| App | Node 22 and npm (Node 24 works, with a warning) | `nvm install 22` |
+| App | Node 24 and npm | `nvm install 24` |
 | Database | Docker, for one Postgres 16 container that all worktrees share | `sudo apt-get install -y docker.io`. `dev-setup.sh` creates the container. |
 | App dependencies | npm packages | `dev-setup.sh` runs `npm ci` |
 | Database tests | `DATABASE_URL`, migrations, content with drafts | `dev-setup.sh` does all three |
@@ -107,6 +107,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Test mode.** The stack is the built app with `NODE_ENV=test`. In that mode a request with the header `X-Forwarded-User: someone@example.com` is signed in as that person, and the account is created if needed. Production ignores the header, and must keep ignoring it. The stack listens only on this machine.
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
+- **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
@@ -129,6 +130,10 @@ Later packages add the language service and spoken replies. Each must come with 
 
 Audio and images are not mocked. The app serves them from `app/static/`.
 
+## Adding a content type
+
+New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
+
 ## Adding a migration
 
 Only packages labelled `schema` do this, and they are merged one at a time.
@@ -140,8 +145,14 @@ Only packages labelled `schema` do this, and they are merged one at a time.
 A table that stores anything about a user:
 
 - has a `user_id` column with `onDelete: 'cascade'`;
-- is registered in `app/src/lib/server/db/user-data.ts`, either exported or excluded with a reason (package G06 creates that file);
+- is registered in `app/src/lib/server/db/user-data.ts`, as exported (with its columns), excluded with a reason, or kept with a reason. `user-data.integration.test.ts` fails if a table is missing or its delete rule does not match. A column you add to an exported table is only exported once you list it there;
 - is described in the privacy section of the About page.
+
+A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
+
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+
+A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
 
@@ -229,6 +240,44 @@ await shots(page, 'R03', 'story'); // docs/screens/R03/story-390.png and story-1
 - Never set `community_verified`. Only a native speaker's review can.
 - Do not invent Hungarian in code or tests. Reuse text that has been reviewed.
 - The project owner does not read Hungarian. In issues, pull requests and reports write it as `magyar szó` (english meaning).
+
+## Switching on an area of the menu
+
+The main areas (Read, Practice, Dictionary and so on) and their labels are in `app/src/lib/features.ts`. An area that is not always on stays out of the menu, and its address and everything under it (`/read`, `/read/<story>`) answer 404 even when the routes exist, until its name is in the environment variable `PUBLIC_FEATURES`, for example `PUBLIC_FEATURES=read,practice`.
+
+The package that builds an area:
+
+1. creates its real route, for example `app/src/routes/read/+page.svelte`, which replaces the "not built yet" page by itself;
+2. adds its name to `PUBLIC_FEATURES` in `scripts/dev-env.sh`, so that every worktree and test sees it;
+3. says in the release notes that `NYOLC_PUBLIC_FEATURES` in the production `.env` needs the name too.
+
+The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
+
+The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
+
+## Adding a Today card
+
+The cards on the signed-in home page are files that the page finds by itself. Add one file and change nothing shared:
+
+1. Create `app/src/lib/server/today/cards/<id>.ts`. The file's name is the card's id. Its default export says which area it belongs to, where it goes and how to load it:
+
+   ```ts
+   import type { TodayCardSource } from '..';
+
+   export default {
+     area: 'read',
+     order: 30,
+     async load(db, userId) {
+       const story = await nextStory(db, userId);
+       return story && { title: 'A story at your level', action: story.title, href: `/read/${story.id}` };
+     }
+   } satisfies TodayCardSource;
+   ```
+
+2. `area` is an id from `app/src/lib/features.ts`, and the card must link into that area. While the area is switched off, the card is neither loaded nor shown.
+3. `order` sorts the cards, lowest first, and the first one shown gets the large button. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
+4. `load` returns `null` when there is nothing for this learner to do.
+5. Test it in your own browser spec: the card is `page.getByTestId('card-<id>')`.
 
 ## Public pages
 

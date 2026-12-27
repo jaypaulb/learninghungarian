@@ -3,16 +3,18 @@
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import { lessonCounter } from '$lib/analytics';
+  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
 
   let { data } = $props();
 
+  // Derived, so moving to another lesson starts a new count.
+  const count = $derived(lessonCounter(data.lesson.id, data.exercises.length));
+
   // Fire-and-forget attempt recording; the UI never blocks on it.
-  function record(exerciseId: string, result: AnswerClass) {
-    fetch('/api/attempts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ exerciseId, result })
-    }).catch(() => {});
+  function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
+    count(exerciseId);
+    sendAnswer('/api/attempts', { exerciseId, result, ...event });
   }
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },

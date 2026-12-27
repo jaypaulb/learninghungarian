@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 // plain-JS module shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { audioId, audioUrlFor, collectAudioStrings } from '../../../../scripts/audio-lib.mjs';
+import { audioId, audioUrlFor, collectAudio, collectAudioStrings } from '../../../../scripts/audio-lib.mjs';
 
 describe('audio pipeline', () => {
   it('audioId is deterministic and trimmed', () => {
@@ -29,5 +29,16 @@ describe('audio pipeline', () => {
     for (const text of collectAudioStrings('content')) {
       expect(manifest[text], `missing audio for "${text}"`).toBeDefined();
     }
+  });
+
+  it('keeps single-voice strings single unless another type pairs them', () => {
+    const type = (voices: string, ...texts: string[]) => ({
+      discover: () => null,
+      audioStrings: () => texts.map((text) => ({ text, voices }))
+    });
+    expect(collectAudio('content', [type('single', 'b', 'a '), type('paired', 'a')] as any)).toEqual([
+      { text: 'a', voices: 'paired' },
+      { text: 'b', voices: 'single' }
+    ]);
   });
 });

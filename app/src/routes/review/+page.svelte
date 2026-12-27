@@ -1,5 +1,7 @@
 <script lang="ts">
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
+  import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import { track, EVENTS } from '$lib/analytics';
 
   let { data } = $props();
   let index = $state(0);
@@ -7,18 +9,17 @@
 
   const current = $derived(data.due[index] ?? null);
 
-  async function grade(knewIt: boolean) {
+  function grade(knewIt: boolean) {
     const item = current!;
-    await fetch('/api/review', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        srsItemId: item.srsItemId,
-        skill: item.skill,
-        direction: item.direction,
-        result: knewIt ? 'correct' : 'wrong'
-      })
-    }).catch(() => {});
+    if (index === 0) track(EVENTS.reviewSession);
+    // Not awaited: retries must not hold up the next card.
+    sendAnswer('/api/review', {
+      srsItemId: item.srsItemId,
+      skill: item.skill,
+      direction: item.direction,
+      result: knewIt ? 'correct' : 'wrong',
+      ...newAnswerEvent(data.user?.id)
+    });
     flipped = false;
     index += 1;
   }
@@ -35,19 +36,19 @@
       Nothing due. Szép munka, come back later! 🎉
     </p>
   {:else}
-    <p class="mt-1 text-sm text-slate-500">
+    <p class="mt-1 text-sm text-text-muted">
       {data.due.length - index} due. Recall each word, then tap the card to check yourself.
     </p>
     <button
       onclick={() => (flipped = !flipped)}
       class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
-      aria-label="flip review card"
     >
+      <span class="sr-only">flip review card:</span>
       {#if flipped}
         {current.payload.back}
       {:else}
         {current.payload.front}
-        <span class="mt-1 block text-xs font-normal text-slate-500">tap to reveal</span>
+        <span class="mt-1 block text-xs font-normal text-text-muted">tap to reveal</span>
       {/if}
     </button>
     {#if current.payload.audioUrl}

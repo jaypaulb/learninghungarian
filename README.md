@@ -15,7 +15,7 @@ Lessons are drafted by an AI model and cross-checked by a second model. A native
 
 ## Run it locally
 
-You need git, `gh`, Docker, Node 22, npm, python3, ffmpeg and shellcheck. The setup script checks for them and prints the install command for anything missing.
+You need git, `gh`, Docker, Node 24, npm, python3, ffmpeg and shellcheck. The setup script checks for them and prints the install command for anything missing.
 
 ```bash
 scripts/dev-setup.sh     # shared Postgres container, this checkout's own database, packages, content, test browsers
@@ -36,4 +36,4 @@ Content is complete from A1 to B2. Accounts are email and password, handled in t
 
 ## Licence
 
-See `LICENSE`.
+See `LICENSE`. Outside sources are credited in [NOTICE.md](NOTICE.md); what may and must not be used is in [docs/licences.md](docs/licences.md).
