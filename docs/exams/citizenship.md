@@ -13,6 +13,7 @@ This is **not** the cultural knowledge exam for residence cards. See `cultural-k
 - People who apply for Hungarian citizenship by ordinary naturalisation [Z3]. The law asks them to prove that they passed an exam in basic constitutional knowledge **in Hungarian**, or that the law exempts them [Z1, section 4(1)e].
 - The same condition applies to the preferential routes in section 4(2) and 4(4), for example at least three years of valid marriage to a Hungarian citizen together with three years of continuous residence in Hungary before applying. The law defines how residence is counted [Z1, sections 4(2), 4(4) and 23].
 - It is not a condition of simplified naturalisation (for people with an ancestor who was a Hungarian citizen, or who show that they probably come from Hungary), of the route for long marriages (a valid marriage of at least ten years, or five with a child born to the couple, to someone who is a Hungarian citizen when the application is made), or of regaining citizenship. Those routes ask the applicant to prove knowledge of Hungarian [Z1, sections 4(3), 4(3a) and 5].
+- Some former citizens, and some people born in Hungary, can gain citizenship by a declaration to the President. The section on declarations names neither this exam nor a language condition [Z1, section 5/A]. These cases are narrow and are not covered here.
 
 ## The Hungarian language
 
@@ -24,7 +25,7 @@ This is **not** the cultural knowledge exam for residence cards. See `cultural-k
 Not required to take the exam [Z1, section 4/A(2)]:
 
 1. minors with limited legal capacity, people whose capacity a court has limited for citizenship matters, and people without legal capacity;
-2. anyone who gained a qualification at a school or university that teaches in Hungarian. Where only part of it teaches in Hungarian, the qualification must come from a Hungarian-language class [Z2, section 3(6b)];
+2. anyone who gained a qualification at a school, college or university that teaches in Hungarian. Where only part of it teaches in Hungarian, the qualification must come from a Hungarian-language class [Z2, section 3(6b)];
 3. anyone aged 60 or over when they apply;
 4. anyone who proves that a lasting and irreversible decline in health makes them unable to take it.
 
@@ -45,7 +46,7 @@ The chair of the examining board can also excuse a candidate from the written or
 
 How the written part is built, its points and its pass mark are **unconfirmed**: the sources do not say.
 
-The nine topic areas [Z2, Annex 7, point 2]: Hungary's place in the region, Europe and international organisations; national symbols and holidays; turning points in history; art, music and science; literature; the institutions of the Fundamental Law; public administration; rights and duties; Hungarian citizenship.
+The nine topic areas [Z2, Annex 7, point 2]: Hungary's place in the region, Europe and international organisations; national symbols and holidays; turning points in history; leading Hungarians in art, music and science; Hungarian literature; the institutions of the Fundamental Law; public administration; rights and duties; Hungarian citizenship.
 
 ## Fee, registration, resits
 

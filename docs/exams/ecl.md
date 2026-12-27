@@ -14,7 +14,7 @@ A tag such as [E1] names a source in the list at the end. A tag covers the parag
 2. **There are two pass rules.** See "Passing" below.
 3. **There are two calendars.** An exam sat in Hungary has different registration dates from one sat elsewhere.
 
-`eclexam.eu` describes exams worldwide. `ecl.hu` says it covers only exams held in Hungary [E6].
+`eclexam.eu` describes exams worldwide [E5]. `ecl.hu` says it covers only exams held in Hungary [E6].
 
 ## The four modules
 
@@ -55,8 +55,9 @@ Reading and writing come first, then listening. Speaking is on the same day or w
 - Two recordings, each played twice [E1].
 - Pauses: 60–120 seconds before the first playing, 60–90 after it, and 60–120 after the second [E1] [E2].
 - Task 1, possible types: multiple choice with three options, and matching at A2 [E1]. The page for exams in Hungary lists more possible types: short answers and sentence completion at all three levels, and filling in a table at A2 and B1 [E2]. Task 2: short answers [E1] [E2].
+- As in reading, an answer with anything extra is marked wrong [E4]. No dictionary, here or in speaking [E5].
 - In all three Hungarian samples, task 1 is ten items with options A, B and C, and the instructions give time to read the items first [E10].
-- Text types include conversations between native speakers, interviews, news, reports and announcements; short lectures at B2 [E1] [E2].
+- Text types include conversations between native speakers, interviews, news and radio information programmes; announcements at A2, reports from B1, and short lectures at B2 [E1] [E2].
 
 ### Speaking: in pairs, three stages
 
@@ -154,7 +155,7 @@ Hungarian is offered in two sessions, June and November, at A2, B1, B2 and C1 [E
 | Results | 12 July | 15 December |
 
 - The last day of registration is the same in both: **13 May** and **22 October** [E11] [E12].
-- Late registration costs extra. No late deadline for June or November was published when this was read [E5] [E12].
+- Late registration costs extra. No late deadline for June or November was published when this was read [E5] [E11] [E12].
 - From the February 2027 session, registering online with eclexam.eu needs a passport or identity card with a machine-readable zone, and a photo of yourself. If you have no such document and cannot get one, the exam site can register you by hand, but you must ask at least three working days before the deadline. Registration counts only once the fee is paid [E13] [E5].
 - The minimum age: turning 14 in the calendar year of registration, or older [E5].
 
@@ -170,7 +171,7 @@ Outside Hungary each exam site sets its own fee [E5]. In Hungary, for Hungarian,
 
 ## Official sample papers
 
-- https://eclexam.eu/online-test-samples/ (choose Hungarian and a level) [E10]. It has a question paper for each module at A2, B1, B2 and C1, with recordings, answer keys for reading and listening, and a speaking video.
+- https://eclexam.eu/online-test-samples/ (choose Hungarian and a level) [E10]. It has question papers for reading, writing and listening and a topic card for speaking at A2, B1, B2 and C1, with recordings, answer keys for reading and listening, and a speaking video.
 - For exams in Hungary: https://ecl.hu/mintafeladatok-2/
 
 Link to them. Do not copy them, host them or adapt them.

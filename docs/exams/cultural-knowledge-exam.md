@@ -13,7 +13,7 @@ How to read it: a tag such as [C2] names the source, listed with its address and
   - the **EU residence card**, `EU tartózkodási kártya` (EU residence card).
 - It applies to applications submitted on or after 1 January 2025 [C1]. The decree's rules on the exam came into force on that day [C2, section on entry into force].
 - The interim residence card, `ideiglenes tartózkodási kártya` (interim residence card), is a third, separate card. The decree's exam rule does not name it [C2, sections 68 and 79].
-- With the card application, the proof is a copy of the exam record handed over on the day [C2, section 68(3)] [C1].
+- With the card application, the proof is a copy of the exam record [C2, section 68(3)]. The office gives the applicant a certified copy of that record [C2, section 81(8)], on the day of the exam [C3].
 
 ## Who is exempt
 
@@ -139,7 +139,7 @@ The lists below say, in our own words, which facts the guide covers. All of them
 ### Topic 6: Europe and Hungary in everyday life
 
 - Basic data: a republic; 93,000 km²; 9.6 million people; Budapest; the forint; the Hungarian language.
-- Six regions; three lakes (Balaton, Fertő, Velence); four rivers (Danube, Tisza, Dráva, Rába); seven neighbours; thirteen nationalities.
+- Six natural landscape regions; the three largest lakes (Balaton, Fertő, Velence); the four largest rivers (Danube, Tisza, Dráva, Rába); seven neighbours; thirteen nationalities.
 - The nineteen counties by name.
 - Budapest: made from Pest, Buda and Óbuda on 17 November 1873; 23 districts since 1994; its main sights.
 - `Hungarikumok` (things regarded as uniquely Hungarian): food, drinks, traditions, animals, folk and applied arts.
