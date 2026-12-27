@@ -230,6 +230,20 @@ await shots(page, 'R03', 'story'); // docs/screens/R03/story-390.png and story-1
 - Do not invent Hungarian in code or tests. Reuse text that has been reviewed.
 - The project owner does not read Hungarian. In issues, pull requests and reports write it as `magyar szó` (english meaning).
 
+## Switching on an area of the menu
+
+The main areas (Read, Practice, Dictionary and so on) and their labels are in `app/src/lib/features.ts`. An area that is not always on stays out of the menu, and its address answers 404, until its name is in the environment variable `PUBLIC_FEATURES`, for example `PUBLIC_FEATURES=read,practice`.
+
+The package that builds an area:
+
+1. creates its real route, for example `app/src/routes/read/+page.svelte`, which replaces the "not built yet" page by itself;
+2. adds its name to `PUBLIC_FEATURES` in `scripts/dev-env.sh`, so that every worktree and test sees it;
+3. says in the release notes that `NYOLC_PUBLIC_FEATURES` in the production `.env` needs the name too.
+
+The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
+
+The switch only hides an area's own page. Its pages below that (`/read/<story>`) and its API answer whenever they exist.
+
 ## Public pages
 
 *Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.

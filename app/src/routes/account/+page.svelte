@@ -11,11 +11,11 @@
 
   <dl class="mt-6 space-y-2 rounded-xl bg-white p-6 shadow-md">
     <div>
-      <dt class="text-sm font-semibold text-slate-500">Email</dt>
+      <dt class="text-sm font-semibold text-text-muted">Email</dt>
       <dd class="text-slate-700">{data.user.email}</dd>
     </div>
     <div>
-      <dt class="text-sm font-semibold text-slate-500">Member since</dt>
+      <dt class="text-sm font-semibold text-text-muted">Member since</dt>
       <dd class="text-slate-700">{new Date(data.user.createdAt).toLocaleDateString()}</dd>
     </div>
   </dl>
@@ -45,7 +45,7 @@
             >Really delete — this cannot be undone</button
           >
         </form>
-        <button onclick={() => (confirming = false)} class="px-2 text-sm text-slate-500 hover:underline"
+        <button onclick={() => (confirming = false)} class="px-2 text-sm text-text-muted hover:underline"
           >Cancel</button
         >
       {/if}

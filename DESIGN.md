@@ -13,19 +13,29 @@ accents. (Dark mode is a future nicety, not a default.)
 
 ## Color
 
+The values are CSS variables in `app/src/app.css` (`--color-<name>`, as red, green and blue channels
+so that opacity works), mapped to Tailwind names in `app/tailwind.config.js`. Use the names, never a
+palette class such as `teal-700`, in anything new. The lesson, exercise and account pages still hold
+palette classes with the same values; move them over when you change them.
+
 Strategy: **Committed** — teal carries identity through actions and progress;
 warm amber/emerald signal states. Avoid pure black/white; tint neutrals.
 
-| Role | Current (Tailwind) | Notes |
+| Role | Tailwind names | Value today |
 |---|---|---|
-| Action / identity | `teal-700` (#0f766e), hover `teal-800` | buttons, links, active states |
-| Page surface | `slate-100` | body background |
-| Card surface | `white` | should move to a slightly warm off-white |
-| Body text | `slate-700` / `slate-600` | |
-| Success / correct | `emerald-*` | correct answers, completed, accepted |
-| Accent-warning | `amber-*` | "check your accents" grade, drafts, in-progress |
-| Error / wrong | `red-*` | wrong answers, destructive actions |
-| Status badges | amber=draft, sky=provisional, emerald=community-verified | honest-labeling ladder |
+| Action / identity: buttons, links, active states | `action`, `action-hover`, `action-tint` (hover and current background), `action-line` (border), `on-action` (text on it) | teal 700, 800, 50, 200, white |
+| Focus ring | `--color-focus`, set once in `app.css` | teal 600 |
+| Page surface | `surface` | stone 100 |
+| Card surface | `card` | white; should move to a slightly warm off-white |
+| Borders and dividers | `line` | stone 200 |
+| Body text | `text`, `text-strong`, `text-muted` | slate 700, 900, 600 |
+| Success / correct, completed, accepted | `success`, `success-strong`, `success-tint` | emerald 700, 800, 100 |
+| Accent-warning: "check your accents", drafts, in progress | `warning-strong`, `warning-tint` | amber 800, 100 |
+| Error / wrong, destructive actions | `error`, `error-tint` | red 700, 50 |
+| Status badges | draft `warning-*`, provisional `info-strong` and `info-tint`, community-verified `success-*` | amber, sky 800 and 100, emerald: the honest-labelling ladder |
+
+As classes these read `bg-action`, `text-text-muted`, `border-line`. `text-muted` is the lightest grey
+allowed for text: slate 500 fails WCAG AA on the page surface.
 
 ## Typography
 
@@ -45,7 +55,22 @@ warm amber/emerald signal states. Avoid pure black/white; tint neutrals.
 - **Buttons**: solid teal primary, outlined teal secondary, outlined red
   destructive; `rounded-md px-3/4 py-1/2 text-sm font-semibold`.
 - **Badges**: `rounded-full px-2 py-0.5 text-xs` tinted per status.
-- **Nav**: minimal — back-links top-left, prev/next lesson footer chain.
+- **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
+  Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
+  and the rest go under "More".
+  - Under 768 px: a bottom bar, fixed, with those four and More, each at least 44 px tall (56 px
+    today). The current area has a teal line above it. More opens `/more`, which also has the account
+    and About. The header keeps only the name, the voice switch and "Sign in".
+  - From 768 px: in the header, on its own row until 1024 px. More is a drop-down there, shown only
+    when something is left over. It closes on Escape, on a click outside and after a choice.
+- **Feature switches** (`app/src/lib/features.ts`): the list of areas and their labels. Today, Learn,
+  Review and Tutor are always on; the others appear only when named in `PUBLIC_FEATURES`. The menu
+  never links to an area that is off, and its address answers 404. An area that is on but has no route
+  yet shows a plain "not built yet" page.
+- **Today cards** (`/`, signed in): one panel holding an ordered list of next steps, from the array
+  that `load` returns (`TodayCard` in `app/src/lib/today.ts`). The first gets the solid button, the
+  rest outlined ones. Not a grid of tiles.
+- **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion
 

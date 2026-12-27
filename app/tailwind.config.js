@@ -1,8 +1,23 @@
+// The values are in src/app.css; DESIGN.md says what each one is for.
+const v = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{html,js,svelte,ts}'],
   theme: {
     extend: {
+      colors: {
+        action: { DEFAULT: v('action'), hover: v('action-hover'), tint: v('action-tint'), line: v('action-line') },
+        'on-action': v('on-action'),
+        surface: v('surface'),
+        card: v('card'),
+        line: v('line'),
+        text: { DEFAULT: v('text'), strong: v('text-strong'), muted: v('text-muted') },
+        success: { DEFAULT: v('success'), strong: v('success-strong'), tint: v('success-tint') },
+        warning: { strong: v('warning-strong'), tint: v('warning-tint') },
+        error: { DEFAULT: v('error'), tint: v('error-tint') },
+        info: { strong: v('info-strong'), tint: v('info-tint') }
+      },
       fontFamily: { sans: ['Inter', 'sans-serif'] }
     }
   },

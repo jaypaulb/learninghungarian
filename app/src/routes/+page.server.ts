@@ -1,10 +1,11 @@
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { lessonProgress, lessons, userSrsState } from '$lib/server/db/schema';
+import type { TodayCard } from '$lib/today';
 import { eq, desc, and, lte, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) return { user: null, momentum: null };
+  if (!locals.user) return { user: null, today: null };
   const db = getDb();
 
   const [latest] = await db
@@ -43,14 +44,27 @@ export const load: PageServerLoad = async ({ locals }) => {
     if (firstOpen) next = firstOpen;
   }
 
+  const dueCount = Number(due);
+  const cards: TodayCard[] = [];
+  if (next) {
+    cards.push({
+      id: 'lesson',
+      title: latest ? 'Continue where you left off' : 'Kezdjük! (Let’s begin!)',
+      action: next.title,
+      href: `/learn/${next.id}`
+    });
+  }
+  if (dueCount > 0) {
+    cards.push({
+      id: 'review',
+      title: `${dueCount} word${dueCount === 1 ? '' : 's'} due for review`,
+      action: 'Review now',
+      href: '/review'
+    });
+  }
+
   return {
     user: { email: locals.user.email },
-    momentum: {
-      next,
-      started: Boolean(latest),
-      completed: Number(completed),
-      total: Number(total),
-      due: Number(due)
-    }
+    today: { cards, completed: Number(completed), total: Number(total), due: dueCount }
   };
 };

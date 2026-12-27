@@ -22,11 +22,13 @@
   const passed = $derived(correct / Math.max(1, data.exercises.length) >= 0.8);
 </script>
 
+<svelte:head><title>{data.assessment.title} · Magyarul</title></svelte:head>
+
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
   {#if data.assessment.description}<p class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}
-  <p class="mt-2 text-sm text-slate-500">{answered}/{data.exercises.length} answered. First attempt counts.</p>
+  <p class="mt-2 text-sm text-text-muted">{answered}/{data.exercises.length} answered. First attempt counts.</p>
 
   <div class="mt-6 space-y-4">
     {#each data.exercises as exercise (exercise.id)}

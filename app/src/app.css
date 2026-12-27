@@ -3,9 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  /* Red, green, blue channels, so Tailwind can add opacity (bg-card/80). Roles: DESIGN.md. */
+  :root {
+    --color-action: 15 118 110;
+    --color-action-hover: 17 94 89;
+    --color-action-tint: 240 253 250;
+    --color-action-line: 153 246 228;
+    --color-on-action: 255 255 255;
+    --color-focus: 13 148 136;
+    --color-surface: 245 245 244;
+    --color-card: 255 255 255;
+    --color-line: 231 229 228;
+    --color-text: 51 65 85;
+    --color-text-strong: 15 23 42;
+    --color-text-muted: 71 85 105;
+    --color-success: 4 120 87;
+    --color-success-strong: 6 95 70;
+    --color-success-tint: 209 250 229;
+    --color-warning-strong: 146 64 14;
+    --color-warning-tint: 254 243 199;
+    --color-error: 185 28 28;
+    --color-error-tint: 254 242 242;
+    --color-info-strong: 7 89 133;
+    --color-info-tint: 224 242 254;
+  }
+  /* Keeps a focused control clear of the phone's fixed bottom bar (WCAG 2.4.11). */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: 4.5rem;
+    }
+  }
   /* Consistent, on-brand keyboard focus everywhere (WCAG 2.4.7). */
   :focus-visible {
-    outline: 2px solid theme('colors.teal.600');
+    outline: 2px solid rgb(var(--color-focus));
     outline-offset: 2px;
     border-radius: 2px;
   }
