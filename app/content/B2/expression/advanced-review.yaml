@@ -1,12 +1,12 @@
 id: b2-advanced-review
 title: "B2 review: a broken radiator"
-version: 1
+version: 2
 position: 3
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Put verbal prefixes in the right place (after nem, after a question word, with tud)
@@ -64,6 +64,28 @@ blocks:
         - ["choose te or Ön and keep it", "Várj egy kicsit! / Kérem, várjon egy percet!", "Wait a bit! / Please wait a minute."]
         - ["give and defend an opinion", "Igaz, hogy drágább, de sokkal kényelmesebb.", "It's true that it's more expensive, but it's much more comfortable."]
         - ["enjoy a poem and a pun", "Szabadság, szerelem! / A vár vár.", "Liberty, love! / The castle is waiting."]
+  - type: prose
+    payload:
+      text: >-
+        Now use your results. For every exercise you got wrong, or every can-do
+        line you could not say yes to, go back to the lesson in the table, then
+        take the B2 checkpoint on the curriculum page. After that, keep your
+        Hungarian alive: clear the Review queue most days, talk to the Tutor,
+        and read or listen to something real every week, such as short news
+        items, a podcast or a novella.
+  - type: table
+    payload:
+      headers: ["If this was hard…", "…go back to this lesson"]
+      rows:
+        - ["moving the prefix", "Verbal prefixes: direction, completion and word order"]
+        - ["hogy + várjon, hívjon fel", "The subjunctive after hogy, and wishes"]
+        - ["mondják, zárva van", "Saying it without a 'who': passive and impersonal"]
+        - ["aki, ami, ahol (B1)", "Relative clauses: the person who, the place where"]
+        - ["joining clauses", "Complex sentences: although, because, so, if"]
+        - ["te or Ön", "Formal and informal: te or Ön?"]
+        - ["giving an opinion", "Giving and defending an opinion"]
+        - ["the poem", "A short poem: Petőfi's 'Szabadság, szerelem!'"]
+        - ["the pun", "Humour and wordplay"]
 srsItems:
   - id: "grammar:prefix-after-nem"
     payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — after nem the prefix goes behind the verb" }

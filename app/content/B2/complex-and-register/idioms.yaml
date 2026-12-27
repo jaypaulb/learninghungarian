@@ -1,19 +1,19 @@
 id: b2-idioms
 title: "Idioms and sayings"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
-  - Understand nine common Hungarian idioms and proverbs, both literally and in real use
+  - Understand nine common Hungarian idioms and proverbs, both literally and in real use, and recognise 26 more
   - Recognise and use an idiom in a short everyday conversation
   - Conjugate the verb inside a saying, and keep a proverb's usual wording
 skills: [reading, writing, listening, speaking]
-minutes: 25
+minutes: 35
 prerequisites: [b2-complex-sentences]
 sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
@@ -63,6 +63,56 @@ blocks:
     payload:
       hungarian: "Ne bízz bennük, egy követ fújnak."
       english: "Don't trust them, they're in it together."
+  - type: prose
+    payload:
+      text: >-
+        Once you know the nine above, here are 26 more to recognise when you
+        hear or read them. First, proverbs: full sentences with a fairly fixed
+        wording. Some carry history. 'Több is veszett Mohácsnál' looks back to
+        the battle of Mohács in 1526, a crushing defeat by the Ottoman army, and
+        is used to say that today's loss is small by comparison.
+  - type: table
+    payload:
+      headers: ["Proverb", "Word for word", "What it means"]
+      rows:
+        - ["Több is veszett Mohácsnál.", "More was lost at Mohács.", "It's not the end of the world."]
+        - ["Nem zörög a haraszt, ha a szél nem fújja.", "Dry leaves don't rustle if the wind doesn't blow them.", "There's no smoke without fire."]
+        - ["Aki korán kel, aranyat lel.", "Whoever gets up early finds gold.", "The early bird catches the worm."]
+        - ["Sok lúd disznót győz.", "Many geese beat a pig.", "There is strength in numbers."]
+        - ["Aki másnak vermet ás, maga esik bele.", "Whoever digs a pit for others falls into it themselves.", "Plots against others backfire."]
+        - ["Lassú víz partot mos.", "Slow water washes away the bank.", "Quiet persistence gets results. Also said of quiet people who turn out to be up to something."]
+        - ["Jobb ma egy veréb, mint holnap egy túzok.", "Better a sparrow today than a bustard tomorrow.", "A bird in the hand is worth two in the bush."]
+        - ["Minden jó, ha a vége jó.", "Everything is good if its end is good.", "All's well that ends well."]
+        - ["Szegény embert még az ág is húzza.", "Even the branch pulls at a poor man.", "Misfortune hits those who already have little."]
+        - ["Aki korpa közé keveredik, megeszik a disznók.", "Whoever gets mixed in with the bran is eaten by the pigs.", "Keep bad company and you will suffer for it."]
+        - ["Az ördög nem alszik.", "The devil doesn't sleep.", "You can't be too careful."]
+  - type: prose
+    payload:
+      text: >-
+        Next, sayings that you fit into your own sentence. Many of them have a verb that changes to match the subject, for
+        example 'Töröm a fejem' (I'm racking my brains). Others, such as
+        'Itt van a kutya elásva', stay as they are. One has a story in it: the szűr was a long felt coat worn by
+        herdsmen, and by tradition an unwelcome suitor found his coat put
+        outside the door. Hence 'kitették a szűrét' (they sent him packing).
+  - type: table
+    payload:
+      headers: ["Saying", "Word for word", "What it means"]
+      rows:
+        - ["Itt van a kutya elásva.", "This is where the dog is buried.", "This is the heart of the matter."]
+        - ["töri a fejét (valamin)", "breaks his/her head (over something)", "to rack your brains"]
+        - ["kiteszi (valakinek) a szűrét", "puts out (someone's) felt coat", "to send someone packing"]
+        - ["kihúzza a gyufát (valakinél)", "pulls out the match (with someone)", "to push your luck and make someone angry"]
+        - ["fűbe harap", "bites into the grass", "to die, to bite the dust (slangy, not for condolences)"]
+        - ["lógatja az orrát", "hangs his/her nose", "to be down in the dumps"]
+        - ["falra hányt borsó", "peas thrown at a wall", "words that have no effect on the listener"]
+        - ["kakukktojás", "a cuckoo's egg", "the odd one out"]
+        - ["eső után köpönyeg", "a cloak after the rain", "a remedy or precaution that comes too late"]
+        - ["egy füst alatt", "under one smoke", "in one go, while you're at it"]
+        - ["lovat ad (valaki) alá", "gives a horse under (someone)", "to egg someone on"]
+        - ["nagy fába vágja a fejszéjét", "drives his/her axe into a big tree", "to take on something very difficult or ambitious"]
+        - ["se füle, se farka", "it has neither ear nor tail", "it makes no sense"]
+        - ["szemet huny (valami fölött)", "closes an eye (over something)", "to turn a blind eye"]
+        - ["a fellegekben jár", "walks in the clouds", "to have your head in the clouds"]
 srsItems:
   - id: "vocab:alma-fajatol"
     payload: { front: "Nem esik messze az alma a fájától.", back: "The apple doesn't fall far from the tree (children are like their parents)." }

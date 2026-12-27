@@ -1,21 +1,22 @@
 id: b2-literature-poetry
 title: "A short poem: Petőfi's 'Szabadság, szerelem!'"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Read and understand a complete short poem by Petőfi Sándor
   - Notice rhyme at the ends of lines (szerelem / nekem, szél / mesél)
   - Recognise the literary form e (= ez a) and the prefix variant föl- (= fel-)
   - See how a poem builds parallel lines and puts key words at line ends
+  - Recognise Petőfi, Ady, József Attila and Móricz, and basic words for talking about literature
   - Talk briefly about a poem you like
 skills: [reading, writing, listening, speaking]
-minutes: 25
+minutes: 30
 prerequisites: [b2-academic-professional]
 sources:
   - "Petőfi Sándor: Szabadság, szerelem! (1847), public domain"
@@ -61,6 +62,36 @@ blocks:
         speech you say 'ez a kávé', not 'e kávé'. föl- is different: it is
         simply another accepted form of the prefix fel-, in speech and in
         writing: föláldoz = feláldoz (sacrifice). Use either.
+  - type: prose
+    payload:
+      text: >-
+        Petőfi is one of several poets every Hungarian meets at school. Two more
+        names come up constantly. Ady Endre changed Hungarian poetry at the
+        start of the 20th century with his volume Új versek (New Poems, 1906).
+        József Attila wrote about poverty, love and loneliness between the two
+        world wars; Hungarian Poetry Day (a magyar költészet napja) is on his
+        birthday, 11 April. In Hungarian the family name comes first, so József
+        is his family name and Attila his given name.
+  - type: table
+    payload:
+      headers: ["Writer", "Lived", "Known for"]
+      rows:
+        - ["Petőfi Sándor", "1823–1849", "Nemzeti dal (National Song), a poem of the 1848 revolution; Szabadság, szerelem!"]
+        - ["Ady Endre", "1877–1919", "Új versek (New Poems), modern symbolist poetry"]
+        - ["József Attila", "1905–1937", "Tiszta szívvel (With a Pure Heart); Születésnapomra (For My Birthday)"]
+        - ["Móricz Zsigmond", "1879–1942", "prose: Légy jó mindhalálig (Be Faithful Unto Death), a novel about a schoolboy"]
+  - type: table
+    payload:
+      headers: ["Word", "English"]
+      rows:
+        - ["versszak", "stanza, verse"]
+        - ["sor", "line"]
+        - ["rím", "rhyme"]
+        - ["hasonlat", "simile (a comparison, often with mint: fehér, mint a hó, white as snow)"]
+        - ["metafora", "metaphor"]
+        - ["regény", "novel"]
+        - ["novella", "short story"]
+        - ["író", "writer"]
 srsItems:
   - id: "vocab:szabadsag"
     payload: { front: "szabadság", back: "freedom, liberty (also: holiday leave from work)" }

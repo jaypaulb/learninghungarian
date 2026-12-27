@@ -1,19 +1,20 @@
 id: b1-hungarian-traditions
 title: "Hungarian traditions and holidays"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Know the main Hungarian holidays and customs and when they happen
+  - Recognise some famous Hungarians and landmarks, and know what to do as a guest
   - Wish people well at holidays and on name days
   - Say when something happens (karácsonykor, augusztus huszadikán, nyáron)
 skills: [reading, writing, listening, speaking]
-minutes: 25
+minutes: 30
 prerequisites: [b1-hobbies-leisure]
 sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), holidays and customs"
@@ -61,6 +62,34 @@ blocks:
     payload:
       hungarian: "Augusztus huszadikán Budapesten nagy tűzijáték van a Duna fölött."
       english: "On 20 August there is a big firework display over the Danube in Budapest."
+  - type: prose
+    payload:
+      text: >-
+        Besides 20 August there are two more national holidays, both about
+        revolutions: 15 March (1848) and 23 October (1956). The table also lists
+        some people and places you will hear named again and again, and a few
+        customs that help when you are a guest.
+  - type: table
+    payload:
+      headers: ["Name", "What it is"]
+      rows:
+        - ["március 15.", "National holiday: the 1848 revolution against Habsburg rule. People wear a kokárda (a red, white and green rosette)."]
+        - ["október 23.", "National holiday: the 1956 revolution against Soviet-backed rule. The republic was also proclaimed on this day in 1989."]
+        - ["Mátyás király", "King Matthias (ruled 1458–1490), the just king of many folk tales"]
+        - ["Széchenyi István", "19th-century reformer who promoted the building of the Lánchíd"]
+        - ["Liszt Ferenc", "composer and pianist (Franz Liszt); Budapest's airport is named after him"]
+        - ["Puskás Ferenc", "the most famous Hungarian footballer; the national stadium bears his name"]
+        - ["a Lánchíd", "the Chain Bridge, the first permanent bridge between Buda and Pest (1849)"]
+        - ["az Országház", "the Parliament building on the Danube in Budapest"]
+        - ["a budai vár", "Buda Castle, on the hill above the river"]
+  - type: table
+    payload:
+      headers: ["When you are a guest", "What people usually do"]
+      rows:
+        - ["arriving", "Many hosts expect you to take off your shoes at the door; watch what they do, or ask: Levegyem a cipőmet? (Shall I take off my shoes?)"]
+        - ["bringing something", "Flowers, chocolate or a bottle of wine. Bouquets usually have an odd number of flowers."]
+        - ["starting to eat", "It is customary to say Jó étvágyat! (Enjoy your meal!) before eating."]
+        - ["drinking a toast", "Look the others in the eye and say Egészségedre! (Cheers! to one friend) or Egészségünkre! (to our health!)"]
 srsItems:
   - id: "vocab:karacsony"
     payload: { front: "karácsony", back: "Christmas (karácsonykor = at Christmas)" }

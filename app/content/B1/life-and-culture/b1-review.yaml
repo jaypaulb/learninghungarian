@@ -1,12 +1,12 @@
 id: b1-review
 title: "B1 review: a weekend in Pécs"
-version: 1
+version: 2
 position: 4
 status: reviewed
 provenance:
   authoredBy: "claude-opus"
   validatedBy: "codex (OpenAI), two review passes"
-  validatedOn: "2026-12-15"
+  validatedOn: "2026-12-27"
   moeVerdict: "pass-with-fixes"
 objectives:
   - Tell a connected story about a trip - who you went with, how, and what happened
@@ -61,6 +61,24 @@ blocks:
     payload:
       hungarian: "Ha nem kellene dolgoznom, szívesen maradnék még. Tavasszal újra el fogunk menni."
       english: "If I didn't have to work, I'd happily stay longer. We'll go again in the spring."
+  - type: prose
+    payload:
+      text: >-
+        Are you ready for B2? Tell the story of your own last trip aloud, or
+        write it in eight to ten sentences, using the table above as a
+        checklist. You are ready when you can do each line below without looking
+        anything up. If one is shaky, repeat its lesson, then take the B1
+        checkpoint: 80% on the first attempt passes.
+  - type: table
+    payload:
+      headers: ["Before B2, I can…", "If not, repeat"]
+      rows:
+        - ["say who I went with and how I travelled", "With and by: the instrumental -val/-vel"]
+        - ["compare two places", "Comparing things: bigger, the biggest"]
+        - ["add detail with aki, ami and ahol", "Relative clauses: the person who, the place where"]
+        - ["say what I would do", "The conditional: would, could and polite requests"]
+        - ["tell someone what to do, politely", "The imperative: commands and requests"]
+        - ["say who something is for", "To and for someone: the dative -nak/-nek"]
 srsItems:
   - id: "vocab:kepeslap"
     payload: { front: "képeslap", back: "postcard" }
