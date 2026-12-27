@@ -115,6 +115,12 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
+- **The browser tests have a network of their own.** Chromium drops every open request (`net::ERR_NETWORK_CHANGED`) when a network interface of the machine comes or goes, which happens whenever anyone starts or stops a container. It has no setting against that. So `npm run test:e2e` runs Playwright through `app/scripts/private-network.mjs`, in a Linux network namespace where it cannot see the machine's interfaces. It needs no `sudo`. Two things follow:
+  - Only the test stack and the database can be reached from a browser test, both at their usual `localhost` addresses. A server that a spec starts itself also works. The internet does not.
+  - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
+
+  If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
+- **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`.
 - **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
 
 `docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
