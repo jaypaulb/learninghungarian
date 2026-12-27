@@ -29,6 +29,22 @@ app/content/
 └── A2/
 ```
 
+## Adding a content type
+
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`.
+
+To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
+
+| Field | What it does |
+|---|---|
+| `name` | Short name of the type. |
+| `folders` | The top-level folders of `app/content/` it claims. |
+| `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
+| `importAll(client, docs)` | Writes the documents. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
+| `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes both voices, `single` only the default (`f`) voice. |
+
+For versioned content call `guardVersion(kind, id, version, hash, previous)` before writing, with `hash` from `contentHash(...)` and `previous` as `{ version, hash }` read from the database (or `undefined` for new content). Read YAML with `loadYaml(path)`. All three are exported by `content-types.mjs`.
+
 ## Module file (`_module.yaml`)
 
 ```yaml

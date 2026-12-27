@@ -1,6 +1,6 @@
 <script lang="ts">
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
-
+  import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
   import { track, EVENTS } from '$lib/analytics';
 
   let { data } = $props();
@@ -9,19 +9,17 @@
 
   const current = $derived(data.due[index] ?? null);
 
-  async function grade(knewIt: boolean) {
+  function grade(knewIt: boolean) {
     const item = current!;
     if (index === 0) track(EVENTS.reviewSession);
-    await fetch('/api/review', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        srsItemId: item.srsItemId,
-        skill: item.skill,
-        direction: item.direction,
-        result: knewIt ? 'correct' : 'wrong'
-      })
-    }).catch(() => {});
+    // Not awaited: retries must not hold up the next card.
+    sendAnswer('/api/review', {
+      srsItemId: item.srsItemId,
+      skill: item.skill,
+      direction: item.direction,
+      result: knewIt ? 'correct' : 'wrong',
+      ...newAnswerEvent(data.user?.id)
+    });
     flipped = false;
     index += 1;
   }

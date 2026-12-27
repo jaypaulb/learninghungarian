@@ -129,6 +129,10 @@ Later packages add the language service and spoken replies. Each must come with 
 
 Audio and images are not mocked. The app serves them from `app/static/`.
 
+## Adding a content type
+
+New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
+
 ## Adding a migration
 
 Only packages labelled `schema` do this, and they are merged one at a time.
@@ -140,8 +144,14 @@ Only packages labelled `schema` do this, and they are merged one at a time.
 A table that stores anything about a user:
 
 - has a `user_id` column with `onDelete: 'cascade'`;
-- is registered in `app/src/lib/server/db/user-data.ts`, either exported or excluded with a reason (package G06 creates that file);
+- is registered in `app/src/lib/server/db/user-data.ts`, as exported (with its columns), excluded with a reason, or kept with a reason. `user-data.integration.test.ts` fails if a table is missing or its delete rule does not match. A column you add to an exported table is only exported once you list it there;
 - is described in the privacy section of the About page.
+
+A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
+
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+
+A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
 
