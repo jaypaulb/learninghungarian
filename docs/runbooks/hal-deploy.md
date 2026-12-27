@@ -104,6 +104,21 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
+## 6.5 Speech service (`nyolc-tts`)
+
+Needed only once a feature speaks AI replies. Built and shipped like the app:
+
+```bash
+IMG=ghcr.io/jaypaulb/learninghungarian-tts
+docker build -t $IMG:latest services/tts
+docker save $IMG:latest | ssh hal 'DOCKER_HOST= docker load'
+```
+
+Then follow the header of `deploy/hal/nyolc-tts.yml`, add
+`- compose/$HOSTNAME/nyolc-tts.yml` to the include list, start `nyolc-tts`, and
+recreate `nyolc` so it picks up `NYOLC_TTS_BASE_URL`. Roll back by unsetting that
+variable: speaking then answers 503 and nothing else changes.
+
 ## 7. Backup
 
 ```bash

@@ -3,6 +3,7 @@
 # safe when several worktrees run it at the same moment.
 #   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
+#   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -13,11 +14,14 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
-case "${1:-}" in
-  '') ;;
-  --reset-db) reset=1 ;;
-  *) die "unknown option '$1'. Usage: scripts/dev-setup.sh [--reset-db]" ;;
-esac
+with_tts=0
+for arg in "$@"; do
+  case "$arg" in
+    --reset-db) reset=1 ;;
+    --with-tts) with_tts=1 ;;
+    *) die "unknown option '$arg'. Usage: scripts/dev-setup.sh [--reset-db] [--with-tts]" ;;
+  esac
+done
 
 # ---- tools ----
 step "Checking tools"
@@ -120,6 +124,25 @@ If it says the content changed but the version did not, bump 'version:' in that 
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
 step "Playwright browsers"
 npx playwright install chromium firefox
+cd ..
+
+# ---- speech service ----
+if [ "$with_tts" = 1 ]; then
+  step "Speech service"
+  tts_name="${LH_TTS_NAME:-lh-tts-$LH_SLUG}"
+  tts_port="${LH_TTS_PORT:-$((LH_PORT + 1000))}"
+  docker build -q -t "lh-tts:$LH_SLUG" services/tts >/dev/null || die "the speech service image did not build. The error is above."
+  docker rm -f "$tts_name" >/dev/null 2>&1 || true
+  docker run -d --name "$tts_name" --memory 1g -p "127.0.0.1:$tts_port:8000" "lh-tts:$LH_SLUG" >/dev/null ||
+    die "could not start $tts_name. If port $tts_port is taken: LH_TTS_PORT=<port> scripts/dev-setup.sh --with-tts"
+  curl -sf --noproxy '*' --retry 60 --retry-delay 1 --retry-all-errors "http://127.0.0.1:$tts_port/health" >/dev/null ||
+    die "$tts_name did not answer. Look at: docker logs $tts_name"
+  cat <<MSG
+Speech service: http://127.0.0.1:$tts_port (container $tts_name)
+  Use it from npm run dev:  export TTS_BASE_URL=http://127.0.0.1:$tts_port
+  Stop it:                  docker rm -f $tts_name
+MSG
+fi
 
 cat <<MSG
 

@@ -8,6 +8,7 @@
     { name: 'Tatoeba', use: 'Example sentences, and their audio where allowed', licence: 'Text CC BY 2.0 FR, credited to each author; audio set by each contributor', url: 'https://tatoeba.org' },
     { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
     { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
+    { name: 'Piper', use: 'Speech engine inside the speech service', licence: 'GPL-3.0-or-later', url: 'https://github.com/OHF-Voice/piper1-gpl' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
     { name: 'ElevenLabs', use: 'Spoken audio served on this site', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }

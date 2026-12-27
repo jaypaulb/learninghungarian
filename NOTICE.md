@@ -11,6 +11,7 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Tatoeba | Example sentences, and their audio where allowed | Text CC BY 2.0 FR, credited to each author; audio set by each contributor | https://tatoeba.org |
 | Wikimedia Commons recordings | Audio for single words and sound pairs, where allowed | Set per file | https://commons.wikimedia.org |
 | Piper voices (anna, berta, imre) | Speech made while the site is used, and extra voices for sound pairs | CC0 | https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU |
+| Piper | Speech engine inside the speech service | GPL-3.0-or-later | https://github.com/OHF-Voice/piper1-gpl |
 | ts-fsrs | Review scheduler | MIT | https://github.com/open-spaced-repetition/ts-fsrs |
 | Plots of works by Benedek Elek and Móra Ferenc | Stories retold in new words; no file is copied | Public domain | https://mek.oszk.hu |
 | ElevenLabs | Spoken audio served on the site | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |

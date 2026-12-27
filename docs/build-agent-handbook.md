@@ -24,7 +24,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
-| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper per its release notes |
+| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper through [services/tts](../services/tts/README.md) |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
 | Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
@@ -84,6 +84,7 @@ Run these from the root of your worktree.
 |---|---|
 | `scripts/dev-setup.sh` | Brings everything up to date. Run it again after merging `main`. |
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
+| `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
@@ -124,8 +125,9 @@ No test may call a real service or need a key.
 | AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
+| Spoken replies (`services/tts`) | `TTS_BASE_URL` unset | Half a second of silence, MP3 |
 
-Later packages add the language service and spoken replies. Each must come with a mock that is used when the service's address is not set, and a row in this table.
+Later packages add the language service. Each must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`.
 

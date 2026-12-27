@@ -12,7 +12,8 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | FrequencyWords (OpenSubtitles) | CC BY-SA 4.0 | Frequency ranks. Credit it. Derived data is shared under the same licence. |
 | Tatoeba | Text CC BY 2.0 FR; audio per contributor | Credit each author. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
 | Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
-| Piper voices (anna, berta, imre) | CC0 | None. |
+| Piper voices (anna, berta, imre) | CC0 (model cards) | None. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
+| Piper engine (`piper-tts`) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | ElevenLabs output | Plan terms | Serve it on the site. Do not put it in open-licence bundles until the terms have been checked. |
