@@ -1,0 +1,200 @@
+id: story-harom-ejszaka
+title: "Három éjszaka"
+titleEn: "Three nights"
+level: A1
+series: real-life
+register: formal
+position: 6
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "rendben", "friss", "hány" ]
+newGrammar: [ "sublative" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Jó estét kívánok!"
+    en: "Good evening!"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+  - id: s2
+    hu: "Jó estét! Van szabad szoba?"
+    en: "Good evening! Do you have a room available?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "szabad", g: "available", lemma: "szabad" }
+      - { t: "szoba", g: "room", lemma: "szoba" }
+  - id: s3
+    hu: "Igen, van. Hány éjszakára?"
+    en: "Yes, we do. For how many nights?"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "éjszakára", g: "night + for", lemma: "éjszaka", parts: ["éjszaká", "ra"] }
+  - id: s4
+    hu: "Csak egyre."
+    en: "Just for one."
+    speaker: b
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egyre", g: "one + for", lemma: "egy", parts: ["egy", "re"] }
+  - id: s5
+    hu: "Egy éjszakára, rendben. Kis vagy nagy szobát kér?"
+    en: "For one night, all right. Would you like a small or a big room?"
+    speaker: a
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "éjszakára", g: "night + for", lemma: "éjszaka", parts: ["éjszaká", "ra"] }
+      - { t: "rendben", g: "all right", lemma: "rendben" }
+      - { t: "Kis", g: "small", lemma: "kis" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szobát", g: "room (object)", lemma: "szoba", parts: ["szobá", "t"] }
+      - { t: "kér", g: "would you like (polite)", lemma: "kér" }
+  - id: s6
+    hu: "Egy kis szoba elég. Van benne fürdőszoba?"
+    en: "A small room is enough. Does it have a bathroom?"
+    speaker: b
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "szoba", g: "room", lemma: "szoba" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "benne", g: "inside it", lemma: "ő" }
+      - { t: "fürdőszoba", g: "bathroom", lemma: "fürdőszoba" }
+  - id: s7
+    hu: "Igen, fürdőszoba is van, és tévé is."
+    en: "Yes, there is a bathroom, and a TV too."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "fürdőszoba", g: "bathroom", lemma: "fürdőszoba" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tévé", g: "TV", lemma: "tévé" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s8
+    hu: "Nagyszerű! És mikor van reggeli?"
+    en: "Great! And when is breakfast?"
+    speaker: b
+    tokens:
+      - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "reggeli", g: "breakfast", lemma: "reggeli" }
+  - id: s9
+    hu: "Reggel hét és tíz között."
+    en: "Between seven and ten in the morning."
+    speaker: a
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "között", g: "between", lemma: "között" }
+  - id: s10
+    hu: "Mi van reggelire?"
+    en: "What is there for breakfast?"
+    speaker: b
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "reggelire", g: "breakfast + for", lemma: "reggeli", parts: ["reggeli", "re"] }
+  - id: s11
+    hu: "Tojás, sonka, sajt, kávé, tea... És friss palacsinta."
+    en: "Eggs, ham, cheese, coffee, tea... And fresh pancakes."
+    speaker: a
+    tokens:
+      - { t: "Tojás", g: "egg", lemma: "tojás" }
+      - { t: "sonka", g: "ham", lemma: "sonka" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "tea", g: "tea", lemma: "tea" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "friss", g: "fresh", lemma: "friss" }
+      - { t: "palacsinta", g: "pancake", lemma: "palacsinta" }
+  - id: s12
+    hu: "Palacsinta? Minden reggel?"
+    en: "Pancakes? Every morning?"
+    speaker: b
+    tokens:
+      - { t: "Palacsinta", g: "pancake", lemma: "palacsinta" }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: "noun" }
+  - id: s13
+    hu: "Igen, minden reggel."
+    en: "Yes, every morning."
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: "noun" }
+  - id: s14
+    hu: "Akkor három éjszakára!"
+    en: "Three nights, then!"
+    speaker: b
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "éjszakára", g: "night + for", lemma: "éjszaka", parts: ["éjszaká", "ra"] }
+  - id: s15
+    hu: "Rendben, három éjszakára. Tessék, itt a kulcs."
+    en: "All right, three nights. Here you are. Here is the key."
+    speaker: a
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "éjszakára", g: "night + for", lemma: "éjszaka", parts: ["éjszaká", "ra"] }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many nights does the man want at first?"
+      options: [ "One", "Two", "Three" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the room?"
+      options: [ "A bathroom and a TV", "A kitchen", "Two beds" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When is breakfast?"
+      options: [ "Between six and nine", "Between seven and ten", "Between eight and eleven" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he stay longer?"
+      options: [ "The room is big.", "It is cheap.", "There are pancakes every morning." ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Van szabad szoba?", en: "Do you have a room available?" }
+  - { n: 2, hu: "Hány éjszakára?", en: "For how many nights?" }
+  - { n: 3, hu: "Mikor van reggeli?", en: "When is breakfast?" }
+  - { n: 4, hu: "Egy kis szoba elég.", en: "A small room is enough." }
