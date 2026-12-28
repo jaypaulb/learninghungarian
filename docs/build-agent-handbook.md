@@ -148,6 +148,8 @@ New kinds of content (stories, drills and so on) are registered in `app/scripts/
 Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
 rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
 needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
+Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
 
 ## Adding a migration
 
