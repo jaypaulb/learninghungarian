@@ -7,7 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { takeImportTurn } from '../../../../scripts/import-lock.mjs';
 
-describe.skipIf(!process.env.DATABASE_URL)('imports at the same moment', { timeout: 30_000 }, () => {
+// Three imports run one after another, and the content import reads every lesson and story: 30 s was
+// not enough on a busy machine once the library grew (it failed a merge check on 2026-12-28).
+describe.skipIf(!process.env.DATABASE_URL)('imports at the same moment', { timeout: 180_000 }, () => {
   useOwnDatabase('lock');
 
   it('take turns, so that none ends in a deadlock', async () => {
@@ -39,7 +41,7 @@ describe.skipIf(!process.env.DATABASE_URL)('imports at the same moment', { timeo
       ];
       // All three wait for the turn this test holds.
       const waiting = "SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event = 'advisory'";
-      await expect.poll(async () => (await client.query(waiting)).rows[0].n, { timeout: 20_000 }).toBe(3);
+      await expect.poll(async () => (await client.query(waiting)).rows[0].n, { timeout: 60_000 }).toBe(3);
     } finally {
       await client.end();
     }
