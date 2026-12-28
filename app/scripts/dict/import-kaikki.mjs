@@ -313,6 +313,8 @@ async function main() {
     await dropCertainty(client, rows[0]?.revision, revision);
     await applyLevels(client, readLevelsFile());
     await client.query('COMMIT');
+    // Autovacuum would get to it; until then a search takes several times as long.
+    await client.query('ANALYZE dict_entries, dict_forms');
     const share = ((100 * stats.unmapped) / (stats.forms || 1)).toFixed(2);
     console.log(
       `Dictionary import OK in ${Math.round((Date.now() - started) / 1000)} s: ${stats.entries} entries, ` +
