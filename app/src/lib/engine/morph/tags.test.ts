@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CANONICAL_TAGS, CASES, PERSONS, entryForms, formPageOf, mapTags } from './tags';
+import { CANONICAL_TAGS, CASES, PERSONS, entryForms, formPageOf, mapTags, pageOf } from './tags';
 
 // One source tag set for every canonical tag.
 const person = { '1': 'first-person', '2': 'second-person', '3': 'third-person' } as Record<string, string>;
@@ -109,5 +109,33 @@ describe('formPageOf', () => {
   it('leaves a word with its own table, or with a meaning of its own, alone', () => {
     expect(formPageOf({ word: 'nagyobb', senses, forms: [{ form: 'nagyobbat', source: 'declension' }] })).toBeNull();
     expect(formPageOf({ word: 'vár', senses: [...senses, {}] })).toBeNull();
+  });
+});
+
+describe('pageOf', () => {
+  const table = [{ form: 'x', source: 'declension' }];
+  const of = (gloss: string, extra: object = {}) => pageOf({ word: 'w', senses: [{ glosses: [gloss] }], ...extra });
+  const said = (gloss: string, tags: string[], ...words: string[]) => ({ glosses: [gloss], tags, form_of: words.map((word) => ({ word })) });
+
+  it('reads the meaning where the source has no form_of', () => {
+    expect(of('third-person singular single-possession possessive of kar (“faculty”)', { forms: table })).toEqual(['kar']);
+    expect(of('alternative form of falvak, nominative plural of falu')).toEqual(['falu']);
+  });
+
+  it('trusts form_of, splits "or" and drops the prose beside it', () => {
+    const page = (...s: ReturnType<typeof said>[]) => pageOf({ word: 'w', senses: s });
+    expect(page(said('comparative degree of rég or régen: earlier', ['comparative'], 'rég or régen'))).toEqual(['rég', 'régen']);
+    expect(page(said('present participle of átkel, crossing', ['participle'], 'átkel', 'crossing'))).toEqual(['átkel']);
+  });
+
+  it('leaves words as words', () => {
+    // A suffix that describes forms, and a meaning that only mentions one.
+    expect(of('Forms the plural of nouns')).toBeNull();
+    expect(of('a house, the plural of which is irregular')).toBeNull();
+    for (const [gloss, tag] of [['potential form of tesz', 'potential'], ['verbal noun of javít', 'noun-from-verb'], ['diminutive of hely', 'diminutive'], ['dialectal form of juhar', 'dialectal']])
+      expect(pageOf({ word: 'w', senses: [said(gloss, [tag], 'x')], forms: table })).toBeNull();
+    expect(of('comparative degree of nagy', { forms: table })).toBeNull();
+    expect(pageOf({ word: 'w', senses: [{ glosses: ['plural of x'] }, { glosses: ['a word'] }] })).toBeNull();
+    expect(pageOf({ word: 'w', senses: [] })).toEqual([]);
   });
 });
