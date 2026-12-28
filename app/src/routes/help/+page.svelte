@@ -2,6 +2,7 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import { isSwitchedOff } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -14,6 +15,7 @@
     ['review', 'Review'],
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
+    ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
     ['tutor', 'Tutor'],
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
@@ -144,6 +146,23 @@
     </p>
   {/snippet}
   {@render section('can-do', 'can-do', 'The A1 checklist with two points ticked.', canDo)}
+
+  {#snippet write()}
+    <p>
+      Under <a href="/write" class={link}>Writing</a> there are short tasks for each level. Write your text in
+      Hungarian, using the letter buttons for accents, and watch the word count. Then press Submit. You can send
+      five texts a day, of up to 1,500 characters each, and they are kept so that you can read them again.
+    </p>
+    <p>
+      Every text gets a spelling check. When AI feedback is on, mistakes are marked in your text: tap one to see
+      the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
+      marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
+      a model answer instead, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/write')}
+    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
 
   {#snippet tutor()}
     <p>

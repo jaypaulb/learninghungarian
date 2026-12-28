@@ -21,12 +21,29 @@ export async function updateSkills(
   occurredAt: Date
 ): Promise<void> {
   const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
+  await updateTags(tx, userId, tags.map((t) => t.tag), result, occurredAt);
+}
+
+/**
+ * The same for tags named directly. `weight` below 1 moves the score less: a correction of free
+ * writing counts half (0.5), and a first answer then starts the score that far from the middle.
+ */
+export async function updateTags(
+  tx: Tx,
+  userId: string,
+  tags: string[],
+  result: AnswerClass,
+  occurredAt: Date,
+  weight = 1
+): Promise<void> {
   if (tags.length === 0) return;
   const right = result === 'correct' ? 1 : 0;
   const value = VALUE[result];
+  const step = NEWEST * weight;
+  const first = 0.5 + (value - 0.5) * weight;
   await tx
     .insert(userSkillState)
-    .values(tags.map(({ tag }) => ({ userId, tag, attempts: 1, correct: right, score: value, updatedAt: occurredAt })))
+    .values(tags.map((tag) => ({ userId, tag, attempts: 1, correct: right, score: first, updatedAt: occurredAt })))
     .onConflictDoUpdate({
       target: [userSkillState.userId, userSkillState.tag],
       set: {
@@ -35,7 +52,7 @@ export async function updateSkills(
         // An answer older than the newest one counted (merged visitor progress) is counted, but
         // does not move the score as if it were recent.
         score: sql`CASE WHEN excluded.updated_at < ${userSkillState.updatedAt} THEN ${userSkillState.score}
-          ELSE ${userSkillState.score} * ${1 - NEWEST}::real + ${value * NEWEST}::real END`,
+          ELSE ${userSkillState.score} * ${1 - step}::real + ${value * step}::real END`,
         updatedAt: sql`GREATEST(${userSkillState.updatedAt}, excluded.updated_at)`
       }
     });

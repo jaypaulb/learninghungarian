@@ -2,7 +2,9 @@
 
 Every AI call goes through `chat(messages, { job })` in `app/src/lib/server/ai/provider.ts`.
 The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_turn` and
-`exam_scoring`. Only the tutor calls a model today.
+`exam_scoring`. The tutor and the writing lab (`server/ai/writing.ts`) call a model today. The writing lab asks for
+JSON and asks once more when it cannot read the reply, so one submission is at most two calls, each
+reserved and settled by itself. Its request is under 12,000 bytes.
 
 ## Which model a job may use
 

@@ -320,3 +320,34 @@ export const examSchema = z
       if ((rule.minPoints ?? 0) > max) fail(`pass rule ${rule.id}: needs more points than there are`);
     }
   });
+
+/** content/writing/prompts.yaml: the tasks of /write. */
+const bilingual = z.object({ en: z.string().min(1), hu: z.string().min(1) }).strict();
+export const writingSchema = z
+  .object({
+    status: z.enum(['draft', 'reviewed', 'community_verified']),
+    version: z.number().int().min(1),
+    sources: z.array(z.string()).min(1),
+    provenance: z.record(z.unknown()).optional(),
+    prompts: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[a-z0-9-]+$/),
+            level: z.enum(['A1', 'A2', 'B1', 'B2']),
+            kind: z.enum(['free', 'exam']),
+            task: z.enum(['message', 'email', 'postcard', 'post', 'report', 'comment', 'essay']),
+            prompt: bilingual,
+            points: z.array(bilingual).min(3).max(6),
+            minWords: z.number().int().min(1),
+            maxWords: z.number().int().min(1),
+            model: z.string().optional()
+          })
+          .strict()
+          .refine((p) => p.minWords < p.maxWords, 'minWords must be below maxWords')
+          .refine((p) => p.kind !== 'exam' || p.model, 'an exam task needs a model answer')
+      )
+      .min(1)
+      .refine((all) => new Set(all.map((p) => p.id)).size === all.length, 'duplicate prompt id')
+  })
+  .strict();

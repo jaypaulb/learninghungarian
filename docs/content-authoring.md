@@ -68,6 +68,10 @@ passRule:
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
 
+## Writing tasks
+
+`content/writing/prompts.yaml` holds the tasks of `/write` (`writingSchema` in `scripts/content-schema.mjs`). Each has `id`, `level`, `kind` (`free` or `exam`), `task`, `prompt` and `points` in English and Hungarian, `minWords`, `maxWords` and a `model` answer of that length. Exam-style tasks follow the shape in `docs/exams/ecl.md`; write our own, never copy an ECL paper. Nothing is imported: the app reads the file when it is built. While the file is `status: draft` the tasks exist only where `IMPORT_DRAFTS` is set. Never rename an id: learners' texts are stored under it.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.

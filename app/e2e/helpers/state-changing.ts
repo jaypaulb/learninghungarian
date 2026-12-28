@@ -9,6 +9,7 @@ export const STATE_CHANGING = [
   '/api/speech',
   '/api/speak',
   '/api/tutor',
+  '/api/writing',
   '/api/feedback',
   '/api/progress/merge',
   '/signup',

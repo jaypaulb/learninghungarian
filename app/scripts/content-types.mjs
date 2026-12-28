@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 
 /**
@@ -376,5 +376,33 @@ const exams = {
   }
 };
 
+/**
+ * The writing tasks. They are not imported: the app reads the file when it is built
+ * (src/lib/server/writing/prompts.ts), and submissions name a task by its id.
+ * @type {ContentType}
+ */
+const writing = {
+  name: 'writing',
+  folders: ['writing'],
+
+  discover(contentDir) {
+    const file = join(contentDir, 'writing', 'prompts.yaml');
+    if (!existsSync(file)) return [];
+    const parsed = writingSchema.safeParse(loadYaml(file));
+    if (!parsed.success) {
+      throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+    }
+    return parsed.data.prompts;
+  },
+
+  async importAll(_client, prompts) {
+    return `${prompts.length} writing tasks`;
+  },
+
+  audioStrings() {
+    return [];
+  }
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams];
+export const contentTypes = [course, exams, writing];

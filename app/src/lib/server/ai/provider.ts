@@ -71,6 +71,23 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
   });
 }
 
+/** The mock's marking: corrects the first word, and "corrects" one that is not in the text. */
+function mockMarking(request: string): string {
+  const { learnerText, task } = JSON.parse(request);
+  const first: string = learnerText.trim().split(/\s+/)[0] ?? '';
+  const score = { score: 3, why: 'MOCK_REASON' };
+  return JSON.stringify({
+    corrections: [
+      { original: first, corrected: `${first}!`, reason: 'MOCK_REASON', skill: 'accusative' },
+      { original: 'MOCK_NOT_IN_THE_TEXT', corrected: 'x', reason: 'MOCK_REASON', skill: null }
+    ],
+    praise: 'MOCK_PRAISE',
+    ...(task.kind === 'exam' && {
+      scores: { formalAccuracy: score, writtenAccuracy: score, vocabulary: score, style: score, communicativeEffectiveness: score }
+    })
+  });
+}
+
 /** Claude 5 models think unless told otherwise, and only Haiku lets thinking be switched off. */
 function claudeThinking({ model, thinking }: Route) {
   if (!/^claude-[a-z]+-5/.test(model)) return {};
@@ -78,10 +95,11 @@ function claudeThinking({ model, thinking }: Route) {
   return { output_config: { effort: thinking === 'off' ? 'low' : thinking } };
 }
 
-async function call(route: Route, messages: ChatMessage[]): Promise<Reply> {
+async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Reply> {
   if (route.provider === 'mock') {
     const last = messages[messages.length - 1]?.content ?? '';
-    return { text: `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
+    const text = job === 'writing_feedback' ? mockMarking(last) : `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`;
+    return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }
 
   if (route.provider === 'anthropic') {
@@ -129,7 +147,7 @@ export async function chat(messages: ChatMessage[], opts: { job: Job }): Promise
   const reservation = await reserve(opts.job, maxInputTokens(messages), route.maxTokens);
   let settled = false;
   try {
-    const reply = await call(route, messages);
+    const reply = await call(route, messages, opts.job);
     settled = true;
     // Also for an unusable reply: the provider bills what it generated.
     await settle(reservation, reply.inputTokens, reply.outputTokens);

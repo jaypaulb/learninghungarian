@@ -174,6 +174,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     })
   ],
   ['/api/tutor', () => learner('/api/tutor', { history: [{ role: 'user', content: 'Hello' }] })],
+  ['/api/writing', () => learner('/api/writing', { promptId: 'a1-introduce-yourself', text: 'Szia!', eventId: crypto.randomUUID() })],
   ['/api/feedback', () => learner('/api/feedback', { message: 'Origin check test.' })],
   [
     '/api/progress/merge',
