@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: topic-and-comment
+title: "As for the book: what a sentence is about"
+summary: "Start with what the sentence is about, even if it is the object: A könyvet Anna vette meg, The book was bought by Anna."
+level: B2
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-literature-poetry]
+related: [word-order, focus]
+drill: drill-topic-and-comment
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A könyvet Anna vette meg"
+  - "A teát szeretem, a kávét nem"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A Hungarian sentence often begins with what it is about, its topic, and then says
+        something about it. The topic does not have to be the subject. The endings show who does
+        what, so the object can come first: A könyvet Anna vette meg (The book was bought by
+        Anna).
+  - type: prose
+    payload:
+      text: >-
+        There can be more than one topic, such as a person and a time, and their order is fairly
+        free. After them usually come nem or a singled-out word, if there is one, and then the
+        verb.
+  - type: prose
+    payload:
+      text: >-
+        Two topics can be set against each other: A teát szeretem, a kávét nem (I like tea, but
+        not coffee). Petőfi builds a famous poem on this: Szerelmemért (for my love) opens one
+        line and Szabadságért (for liberty) another. To announce a noun as the topic, say ami, the
+        noun with -t, and illeti (as for).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What comes first", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["the person", "Anna tegnap megvette a könyvet.", "Anna bought the book yesterday."]
+        - ["the time", "Tegnap Anna megvette a könyvet.", "Yesterday Anna bought the book."]
+        - ["the thing", "A könyvet Anna tegnap megvette.", "Anna bought the book yesterday."]
+        - ["the thing, with Anna singled out", "A könyvet Anna vette meg.", "The book was bought by Anna."]
+        - ["two things in contrast", "A teát szeretem, a kávét nem.", "I like tea, but not coffee."]
+        - ["a topic announced", "Ami a könyvet illeti, Anna már megvette.", "As for the book, Anna has already bought it."]
+  - type: example
+    payload:
+      hungarian: "A számlát Péter fizette ki."
+      english: "The bill was paid by Péter."
+  - type: example
+    payload:
+      hungarian: "Angolul beszélek, németül nem."
+      english: "I speak English, but not German."
+  - type: example
+    payload:
+      hungarian: "Ami a munkát illeti, minden rendben van."
+      english: "As for work, everything is fine."
+  - type: callout
+    payload:
+      text: >-
+        When the object comes first, it keeps its -t: a könyvet, not a könyv, because the book is
+        what was bought.
