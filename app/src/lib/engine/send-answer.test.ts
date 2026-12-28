@@ -141,6 +141,22 @@ describe('an answer that cannot be sent', () => {
     expect(await sendWaiting('ann')).toBe(false);
   });
 
+  it('is sent when the connection comes back while an earlier try is still failing', async () => {
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    await answer();
+    let fail!: (e: Error) => void;
+    fetchMock.mockReset().mockReturnValueOnce(new Promise<Response>((_, reject) => (fail = reject)));
+    const first = sendWaiting('ann'); // begins without a connection
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    fetchMock.mockImplementation(async () => new Response('{}')); // the connection is back
+    const second = sendWaiting('ann');
+    fail(new TypeError('offline'));
+    expect(await first).toBe(false);
+    expect(await second).toBe(true);
+    expect(stored).toEqual([]);
+  });
+
   it('stays when another account turns out to be signed in, or the connection is lost again', async () => {
     fetchMock.mockRejectedValue(new TypeError('offline'));
     await answer();

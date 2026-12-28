@@ -109,17 +109,28 @@ const post = (url: string, body: unknown) =>
   fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
 
 let flushing: Promise<boolean> | undefined;
+/** The one more that was asked for while `flushing` was under way. */
+let after: Promise<boolean> | undefined;
 
 /**
  * Sends what this account did while there was no connection, or that a reload cut off, one tab at a time.
  * Everything may be sent more than once: the server counts an event once. True if something was sent.
+ * Asked for while one is under way, it sends once more after that one, which may have begun before what
+ * the caller knows of: the connection came back, or an answer was stored.
  */
-export const sendWaiting = (accountId: string): Promise<boolean> =>
-  (flushing ??= track(
-    alone('lh-send', () => flush(accountId))
-      .catch(() => false)
-      .finally(() => (flushing = undefined))
-  ));
+export const sendWaiting = (accountId: string): Promise<boolean> => {
+  const start = () =>
+    (flushing = track(
+      alone('lh-send', () => flush(accountId))
+        .catch(() => false)
+        .finally(() => (flushing = undefined))
+    ));
+  if (!flushing) return start();
+  return (after ??= flushing.then(async (sent) => {
+    after = undefined;
+    return (await (flushing ?? start())) || sent;
+  }));
+};
 
 async function flush(accountId: string): Promise<boolean> {
   const stored = await waiting(accountId).catch(() => []); // this browser keeps nothing
