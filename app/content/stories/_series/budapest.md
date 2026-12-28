@@ -20,6 +20,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 2: David asked for two loaves and got seven, because `két` (two) and `hét` (seven) sound alike. Kati néni taught him `kettő` (two). Every flat in the building got a loaf.
 - Episode 3: Emma knows that a `kakaós csiga` (cocoa roll, literally "cocoa snail") is not an animal. She has a job in an office and takes six rolls there.
 - Episode 4: David looks for things on paper maps. He stood in the tram stop while he looked for it, and Lili saw the trams first.
+- Episode 9: Lili likes hot peppers and David does not. Bread helps against a hot pepper, water does not.
+- Episode 10: David got a new desk. Ádám's family name is Kovács, and his flat is on the first floor.
+- Episode 11: David knows `tejföl` (sour cream) now: he had it in his coffee. Kati néni drinks her coffee black.
+- Episode 12: Kati néni taught David `tessék` (here you are, come in, pardon, hello on the phone).
 
 ## Order of episodes
 
@@ -29,6 +33,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 4. Finding the way and taking the tram (`A1/hol-van-a-megallo`).
 5. Lili's first day at school.
 6. A visit to the doctor.
+9. Hot peppers from the market (`A1/eros-paprika`).
+10. A big box for the wrong floor (`A1/a-nagy-doboz`).
+11. Sour cream in the coffee (`A1/feher-kave`).
+12. One word for everything (`A1/tessek`).
 
 Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
 

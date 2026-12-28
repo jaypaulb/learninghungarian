@@ -180,7 +180,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
 | `phrases` | None, or 3 to 5 useful phrases, each `n`, `hu` and `en`. `n` is the number of the phrase's review card: [see below](#the-number-of-a-phrase). |
 
-A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator) and `tokens`: one per word, in order, without punctuation. A token has:
+A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator), optionally an `image` ([a picture above it](#in-story-yaml)) and `tokens`: one per word, in order, without punctuation. A token has:
 
 | Field | What it is |
 |---|---|
@@ -362,7 +362,24 @@ illustration:
   seed: 0  # required by the content schema only
 ```
 
-The importer checks it with
+A sentence takes the same four keys under `image`. The reader shows that picture above the sentence, and the reading-aloud
+view of the bedtime stories keeps it on the screen until the next one, so give the first sentence a picture. On an upright
+phone that view cuts the sides off: only the middle 70% of the width is sure to be seen, so keep the characters there. The
+alt text must not give away what the story has not told yet.
+
+```yaml
+  - id: s1
+    hu: "..."
+    en: "..."
+    image:
+      file: stories/cat-on-roof.webp
+      alt: A cat sitting on a tiled roof under a crescent moon.
+      prompt: A small orange cat sitting on a tiled rooftop at night.
+      seed: 0
+    tokens: [...]
+```
+
+The importer checks both with
 `requireIllustration(loadImageManifest(), story.illustration, context)` from
 `app/scripts/image-manifest.mjs`. Like `requireAudio`, it reads only the manifest, so
 the picture need not be on the machine, and it fails with the file's name when the
