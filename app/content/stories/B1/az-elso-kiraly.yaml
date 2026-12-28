@@ -1,0 +1,581 @@
+id: story-az-elso-kiraly
+title: "Az első király"
+titleEn: "The first king"
+level: B1
+series: hungary
+position: 4
+examTopic: history
+version: 1
+status: draft
+minutes: 6
+newWords: ["szobor", "fejedelem", "keresztény", "korona", "megye"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the grandfather and his granddaughter are invented"
+  - "Budapest Government Office, study guide of September 2026 (895-896, seven tribes, Árpád; the first Christian king; counties; ten dioceses; the statue in Buda Castle): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, I. István magyar király (Vajk, Gizella, Géza's death in 997, Koppány, the crown from the pope in the legend, the date of the coronation, 1038, 1083, today's crown): https://hu.wikipedia.org/wiki/I._Istv%C3%A1n_magyar_kir%C3%A1ly"
+  - "The laws of King Stephen, University of Szeged (church on Sundays except for those who guard the fire; ten villages build a church): https://www.staff.u-szeged.hu/~capitul/oktatas/hung_soc/laws_of_stephen.pdf"
+  - "Szent István király intelmei Imre herceghez, Hungarian Electronic Library (guests; a country of one language and one custom is weak): https://mek.oszk.hu/00200/00249/00249.htm"
+  - "Wikipedia, Szent Imre herceg (his death in 1031): https://hu.wikipedia.org/wiki/Szent_Imre_herceg"
+  - "HVG, Negyven éve tért haza a Szent Korona (the crown Stephen was sent was lost over the centuries): https://hvg.hu/kultura/20180106_Negyven_eve_tert_haza_a_Szent_Korona"
+provenance:
+  authoredBy: "claude-opus-5-6"
+sentences:
+  - id: s1
+    hu: "A budai várban áll egy szobor: egy király ül a lován, a fején korona van."
+    en: "There is a statue in Buda Castle: a king is sitting on his horse, with a crown on his head."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "budai", g: "Buda", lemma: "budai" }
+      - { t: "várban", g: "in the castle", lemma: "vár", parts: ["vár", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szobor", g: "statue", lemma: "szobor" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lován", g: "on his horse", lemma: "ló" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fején", g: "on his head", lemma: "fej", parts: ["fej", "é", "n"] }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s2
+    hu: "– Nagypapa, ki ez a bácsi? – kérdezi Zsófi."
+    en: "\"Grandpa, who is this man?\" asks Zsófi."
+    tokens:
+      - { t: "Nagypapa", g: "grandpa", lemma: "nagypapa" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bácsi", g: "man (a child's word)", lemma: "bácsi" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+  - id: s3
+    hu: "– Ő Szent István, az első magyar király. Üljünk le ide, elmondom a történetét!"
+    en: "\"He is Saint Stephen, the first Hungarian king. Let's sit down here and I'll tell you his story!\""
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "Szent", g: "Saint", lemma: "szent" }
+      - { t: "István", g: "István (Stephen)", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Üljünk", g: "let's sit", lemma: "ül", parts: ["Ül", "j", "ünk"] }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "ide", g: "(to) here", lemma: "ide" }
+      - { t: "elmondom", g: "I tell it", lemma: "elmond", parts: ["elmond", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "történetét", g: "his story (object)", lemma: "történet", parts: ["történet", "é", "t"] }
+  - id: s4
+    hu: "Leülnek egy padra."
+    en: "They sit down on a bench."
+    tokens:
+      - { t: "Leülnek", g: "they sit down", lemma: "leül", parts: ["Leül", "nek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "padra", g: "on a bench", lemma: "pad", parts: ["pad", "ra"] }
+  - id: s5
+    hu: "– 895 körül hét magyar törzs érkezett ide, a Kárpát-medencébe. A vezetőjük Árpád volt."
+    en: "\"Around 895 seven Hungarian tribes arrived here, in the Carpathian Basin. Their leader was Árpád.\""
+    tokens:
+      - { t: "895", g: "895", lemma: "895" }
+      - { t: "körül", g: "around", lemma: "körül" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "törzs", g: "tribe", lemma: "törzs" }
+      - { t: "érkezett", g: "arrived", lemma: "érkezik", parts: ["érkez", "ett"] }
+      - { t: "ide", g: "(to) here", lemma: "ide" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Kárpát-medencébe", g: "in the Carpathian Basin", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vezetőjük", g: "their leader", lemma: "vezető", parts: ["vezető", "jük"] }
+      - { t: "Árpád", g: "Árpád", name: true }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s6
+    hu: "– Akkor ez még nem volt keresztény ország."
+    en: "\"At that time this was not a Christian country yet.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "keresztény", g: "Christian", lemma: "keresztény" }
+      - { t: "ország", g: "country", lemma: "ország" }
+  - id: s7
+    hu: "– Körülbelül száz évvel később Géza fejedelem vezette az országot."
+    en: "\"About a hundred years later Prince Géza led the country.\""
+    tokens:
+      - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "száz", g: "hundred", lemma: "száz" }
+      - { t: "évvel", g: "years", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "Géza", g: "Géza", name: true }
+      - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
+      - { t: "vezette", g: "led", lemma: "vezet", parts: ["vezet", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+  - id: s8
+    hu: "– Mi az, hogy fejedelem?"
+    en: "\"What does 'fejedelem' mean?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "hogy", g: "(that)", lemma: "hogy" }
+      - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
+  - id: s9
+    hu: "– A magyarok vezetője. De ő még nem volt király."
+    en: "\"The leader of the Hungarians. But he wasn't a king yet.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }
+      - { t: "vezetője", g: "their leader", lemma: "vezető", parts: ["vezető", "je"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "király", g: "king", lemma: "király" }
+  - id: s10
+    hu: "– A fiát Vajknak hívták."
+    en: "\"His son was called Vajk.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiát", g: "his son (object)", lemma: "fiú", parts: ["fi", "á", "t"] }
+      - { t: "Vajknak", g: "Vajk", name: true }
+      - { t: "hívták", g: "they called", lemma: "hív", parts: ["hív", "t", "ák"] }
+  - id: s11
+    hu: "– Milyen furcsa név! – nevet Zsófi."
+    en: "\"What a strange name!\" laughs Zsófi."
+    tokens:
+      - { t: "Milyen", g: "what a", lemma: "milyen" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+  - id: s12
+    hu: "– Később Vajk keresztény lett, és új nevet kapott: István. A felesége Gizella volt, egy bajor herceg lánya."
+    en: "\"Later Vajk became a Christian, and he was given a new name: István. His wife was Gizella, the daughter of a Bavarian duke.\""
+    tokens:
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "Vajk", g: "Vajk", name: true }
+      - { t: "keresztény", g: "Christian", lemma: "keresztény" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "nevet", g: "name (object)", lemma: "név", pos: "noun", parts: ["nev", "et"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "István", g: "István", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
+      - { t: "Gizella", g: "Gizella", name: true }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "bajor", g: "Bavarian", lemma: "bajor" }
+      - { t: "herceg", g: "duke", lemma: "herceg" }
+      - { t: "lánya", g: "his daughter", lemma: "lány", parts: ["lány", "a"] }
+  - id: s13
+    hu: "– 997-ben Géza meghalt. De ki legyen az új fejedelem?"
+    en: "\"In 997 Géza died. But who should be the new prince?\""
+    tokens:
+      - { t: "997-ben", g: "in 997", lemma: "997", checked: "a number in figures with its case ending" }
+      - { t: "Géza", g: "Géza", name: true }
+      - { t: "meghalt", g: "died", lemma: "meghal", parts: ["meghal", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "legyen", g: "should be", lemma: "lesz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
+  - id: s14
+    hu: "– Hát István! Ő a fia!"
+    en: "\"István, of course! He's his son!\""
+    tokens:
+      - { t: "Hát", g: "of course", lemma: "hát" }
+      - { t: "István", g: "István", name: true }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fia", g: "his son", lemma: "fiú", parts: ["fi", "a"] }
+  - id: s15
+    hu: "– Igen, de egy másik vezető, Koppány is fejedelem akart lenni. Harcoltak egymással, és István győzött."
+    en: "\"Yes, but another leader, Koppány, wanted to be the prince too. They fought each other, and István won.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "vezető", g: "leader", lemma: "vezető" }
+      - { t: "Koppány", g: "Koppány", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "lenni", g: "to be", lemma: "lesz" }
+      - { t: "Harcoltak", g: "they fought", lemma: "harcol", parts: ["Harcol", "t", "ak"] }
+      - { t: "egymással", g: "with each other", lemma: "egymás", parts: ["egymás", "sal"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "István", g: "István", name: true }
+      - { t: "győzött", g: "won", lemma: "győz", parts: ["győz", "ött"] }
+  - id: s16
+    hu: "– És mikor lett király? – kérdezi Zsófi."
+    en: "\"And when did he become king?\" asks Zsófi."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mikor", g: "when", lemma: "mikor" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+  - id: s17
+    hu: "– Ezt nem tudjuk pontosan. Talán 1000. december 25-én, talán 1001. január 1-jén."
+    en: "\"We don't know that exactly. Perhaps on 25 December 1000, perhaps on 1 January 1001.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudjuk", g: "we know", lemma: "tud" }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "1000", g: "1000", lemma: "1000." }
+      - { t: "december", g: "December", lemma: "december" }
+      - { t: "25-én", g: "on the 25th", lemma: "25.", checked: "a number in figures with its case ending" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "1001", g: "1001", lemma: "1001." }
+      - { t: "január", g: "January", lemma: "január" }
+      - { t: "1-jén", g: "on the 1st", lemma: "1.", checked: "a number in figures with its case ending" }
+  - id: s18
+    hu: "– A legenda szerint a koronát a pápa küldte neki Rómából."
+    en: "\"According to the legend, the pope sent him the crown from Rome.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "legenda", g: "legend", lemma: "legenda" }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pápa", g: "pope", lemma: "pápa" }
+      - { t: "küldte", g: "sent it", lemma: "küld", parts: ["küld", "t", "e"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "Rómából", g: "from Rome", name: true }
+  - id: s19
+    hu: "– És mit csinál egy király egész nap?"
+    en: "\"And what does a king do all day?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csinál", g: "does", lemma: "csinál" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+  - id: s20
+    hu: "– Ennek a királynak sok dolga volt! Az ország keresztény lett, és új törvényeket kapott."
+    en: "\"This king had a lot to do! The country became Christian, and it was given new laws.\""
+    tokens:
+      - { t: "Ennek", g: "this (had)", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "királynak", g: "king (had)", lemma: "király", parts: ["király", "nak"] }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "dolga", g: "his work (to do)", lemma: "dolog" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "keresztény", g: "Christian", lemma: "keresztény" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "törvényeket", g: "laws (object)", lemma: "törvény", parts: ["törvény", "ek", "et"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s21
+    hu: "– István megyéket is szervezett, hogy könnyebb legyen vezetni az országot."
+    en: "\"István also set up counties to make the country easier to run.\""
+    tokens:
+      - { t: "István", g: "István", name: true }
+      - { t: "megyéket", g: "counties (object)", lemma: "megye", parts: ["megyé", "k", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "szervezett", g: "organised", lemma: "szervez", parts: ["szervez", "ett"] }
+      - { t: "hogy", g: "so that", lemma: "hogy" }
+      - { t: "könnyebb", g: "easier", lemma: "könnyű" }
+      - { t: "legyen", g: "it would be", lemma: "lesz" }
+      - { t: "vezetni", g: "to lead", lemma: "vezet", parts: ["vezet", "ni"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+  - id: s22
+    hu: "– Ma is vannak megyék?"
+    en: "\"Are there still counties today?\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "megyék", g: "counties", lemma: "megye", parts: ["megyé", "k"] }
+  - id: s23
+    hu: "– Igen, tizenkilenc megye van."
+    en: "\"Yes, there are nineteen counties.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "tizenkilenc", g: "nineteen", lemma: "tizenkilenc" }
+      - { t: "megye", g: "county", lemma: "megye" }
+      - { t: "van", g: "there are", lemma: "van" }
+  - id: s24
+    hu: "– A törvény azt mondta, hogy minden tíz falu építsen együtt egy templomot."
+    en: "\"The law said that every ten villages should build a church together.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "építsen", g: "should build", lemma: "épít", parts: ["épít", "s", "en"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "templomot", g: "church (object)", lemma: "templom", parts: ["templom", "ot"] }
+  - id: s25
+    hu: "– Vasárnap mindenkinek templomba kellett mennie. Csak az maradhatott otthon, aki a tűzre vigyázott."
+    en: "\"On Sundays everybody had to go to church. Only the person who watched the fire could stay at home.\""
+    tokens:
+      - { t: "Vasárnap", g: "on Sundays", lemma: "vasárnap" }
+      - { t: "mindenkinek", g: "everybody (had to)", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "templomba", g: "to church", lemma: "templom", parts: ["templom", "ba"] }
+      - { t: "kellett", g: "had to", lemma: "kell", parts: ["kell", "ett"] }
+      - { t: "mennie", g: "go", lemma: "megy" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "that one", lemma: "az" }
+      - { t: "maradhatott", g: "could stay", lemma: "maradhat" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzre", g: "the fire", lemma: "tűz", parts: ["tűz", "re"] }
+      - { t: "vigyázott", g: "watched over", lemma: "vigyáz", parts: ["vigyáz", "ott"] }
+  - id: s26
+    hu: "– Én mindig a tűzre vigyáztam volna! – mondja Zsófi."
+    en: "\"I would always have watched the fire!\" says Zsófi."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzre", g: "the fire", lemma: "tűz", parts: ["tűz", "re"] }
+      - { t: "vigyáztam", g: "I watched", lemma: "vigyáz", parts: ["vigyáz", "t", "am"] }
+      - { t: "volna", g: "would have", lemma: "volna" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+  - id: s27
+    hu: "– Istvánnak volt egy fia, Imre. Egy híres régi könyvben István tanácsokat ad neki."
+    en: "\"István had a son, Imre. In a famous old book István gives him advice.\""
+    tokens:
+      - { t: "Istvánnak", g: "István (had)", name: true }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fia", g: "his son", lemma: "fiú", parts: ["fi", "a"] }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "könyvben", g: "in a book", lemma: "könyv", parts: ["könyv", "ben"] }
+      - { t: "István", g: "István", name: true }
+      - { t: "tanácsokat", g: "advice (plural, object)", lemma: "tanács", parts: ["tanács", "ok", "at"] }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+  - id: s28
+    hu: "– Például azt, hogy fogadja szívesen a vendégeket. A vendégek más nyelvet és más szokásokat hoznak magukkal."
+    en: "\"For example, that he should welcome guests. Guests bring other languages and other customs with them.\""
+    tokens:
+      - { t: "Például", g: "for example", lemma: "például" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "fogadja", g: "he should receive", lemma: "fogad" }
+      - { t: "szívesen", g: "gladly", lemma: "szívesen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vendégeket", g: "guests (object)", lemma: "vendég", parts: ["vendég", "ek", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vendégek", g: "guests", lemma: "vendég", parts: ["vendég", "ek"] }
+      - { t: "más", g: "other", lemma: "más" }
+      - { t: "nyelvet", g: "language (object)", lemma: "nyelv", parts: ["nyelv", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "más", g: "other", lemma: "más" }
+      - { t: "szokásokat", g: "customs (object)", lemma: "szokás", parts: ["szokás", "ok", "at"] }
+      - { t: "hoznak", g: "they bring", lemma: "hoz", parts: ["hoz", "nak"] }
+      - { t: "magukkal", g: "with them", lemma: "maguk", parts: ["maguk", "kal"] }
+  - id: s29
+    hu: "– Gyenge az az ország, ahol csak egy nyelv és egy szokás van."
+    en: "\"A country with only one language and one custom is weak.\""
+    tokens:
+      - { t: "Gyenge", g: "weak", lemma: "gyenge" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "ahol", g: "where", lemma: "ahol" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "nyelv", g: "language", lemma: "nyelv" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szokás", g: "custom", lemma: "szokás" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s30
+    hu: "– Ez okos dolog. És Imre is jó király lett?"
+    en: "\"That's clever. And did Imre become a good king too?\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "okos", g: "clever", lemma: "okos" }
+      - { t: "dolog", g: "thing", lemma: "dolog" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s31
+    hu: "– Sajnos nem. 1031-ben fiatalon meghalt."
+    en: "\"Unfortunately not. In 1031 he died young.\""
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "1031-ben", g: "in 1031", lemma: "1031", checked: "a number in figures with its case ending" }
+      - { t: "fiatalon", g: "young", lemma: "fiatal", parts: ["fiatal", "on"] }
+      - { t: "meghalt", g: "died", lemma: "meghal", parts: ["meghal", "t"] }
+  - id: s32
+    hu: "– Szegény! És mi történt az apjával?"
+    en: "\"Poor Imre! And what happened to his father?\""
+    tokens:
+      - { t: "Szegény", g: "poor (thing)", lemma: "szegény" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apjával", g: "with his father", lemma: "apa" }
+  - id: s33
+    hu: "– István 1038-ban halt meg. 1083-ban szent lett, és minden évben augusztus 20-án ünnepeljük."
+    en: "\"István died in 1038. In 1083 he became a saint, and we celebrate him every year on 20 August.\""
+    tokens:
+      - { t: "István", g: "István", name: true }
+      - { t: "1038-ban", g: "in 1038", lemma: "1038", checked: "a number in figures with its case ending" }
+      - { t: "halt", g: "died", lemma: "hal", parts: ["hal", "t"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "1083-ban", g: "in 1083", lemma: "1083", checked: "a number in figures with its case ending" }
+      - { t: "szent", g: "saint", lemma: "szent" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "évben", g: "in year", lemma: "év", parts: ["év", "ben"] }
+      - { t: "augusztus", g: "August", lemma: "augusztus" }
+      - { t: "20-án", g: "on the 20th", lemma: "20.", checked: "a number in figures with its case ending" }
+      - { t: "ünnepeljük", g: "we celebrate him", lemma: "ünnepel" }
+  - id: s34
+    hu: "Zsófi feláll, és újra a szoborra néz. A szobor nem szól semmit."
+    en: "Zsófi stands up and looks at the statue again. The statue says nothing."
+    tokens:
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szoborra", g: "at the statue", lemma: "szobor", parts: ["szobor", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szobor", g: "statue", lemma: "szobor" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szól", g: "speaks", lemma: "szól" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s35
+    hu: "– És az Országházban az ő koronája van?"
+    en: "\"And is that his crown in the Parliament building?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országházban", g: "in the Parliament building", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ő", g: "his (own)", lemma: "ő" }
+      - { t: "koronája", g: "his crown", lemma: "korona", parts: ["koroná", "ja"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s36
+    hu: "– A történészek szerint valószínűleg nem."
+    en: "\"According to historians, probably not.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "történészek", g: "historians", lemma: "történész", parts: ["történész", "ek"] }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "valószínűleg", g: "probably", lemma: "valószínűleg" }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s37
+    hu: "– Akkor hol van István koronája?"
+    en: "\"Then where is István's crown?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "István", g: "István", name: true }
+      - { t: "koronája", g: "his crown", lemma: "korona", parts: ["koroná", "ja"] }
+  - id: s38
+    hu: "– Ezt senki sem tudja."
+    en: "\"Nobody knows that.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+  - id: s39
+    hu: "Zsófi a pad alá is benéz."
+    en: "Zsófi looks under the bench too."
+    tokens:
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pad", g: "bench", lemma: "pad" }
+      - { t: "alá", g: "(to) under", lemma: "alá" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "benéz", g: "looks in", lemma: "benéz" }
+  - id: s40
+    hu: "– Itt nincs – mondja komolyan. – De holnap megint keresem!"
+    en: "\"It isn't here,\" she says seriously. \"But tomorrow I'll look for it again!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "komolyan", g: "seriously", lemma: "komolyan" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "keresem", g: "I'll look for it", lemma: "keres", parts: ["keres", "em"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Hogy hívták Istvánt gyerekkorában?"
+      options: ["Géza", "Vajk", "Koppány"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "István felesége, Gizella egy ___ herceg lánya volt."
+      options: ["bajor", "magyar", "olasz"]
+      correct: "bajor"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Ki maradhatott otthon vasárnap?"
+      options: ["A gyerekek", "Az, aki a tűzre vigyázott", "A király"]
+      correctIndex: 1
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit tanácsol István Imrének a vendégekről?"
+      options: ["Fogadja őket szívesen!", "Küldje haza őket!", "Ne beszéljen velük!"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ki ez a bácsi?", en: "Who is this man?" }
+  - { n: 2, hu: "Ezt nem tudjuk pontosan.", en: "We don't know that exactly." }
+  - { n: 3, hu: "Mi történt az apjával?", en: "What happened to his father?" }
+  - { n: 4, hu: "Hát István!", en: "István, of course!" }

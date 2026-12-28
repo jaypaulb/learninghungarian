@@ -1,0 +1,591 @@
+id: story-ket-vers-ket-dal
+title: "Két vers, két dal"
+titleEn: "Two poems, two songs"
+level: B1
+series: hungary
+position: 2
+examTopic: symbols
+version: 1
+status: draft
+minutes: 6
+newWords: ["himnusz", "vers", "stadion", "harang", "költő"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), article I) (3) (the national anthem, its poet and its composer): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Institute for Musicology, A Hymnusz időrendje forrásokkal (chronology with sources: the prize of 20 gold coins, the anecdote about the bells, printed in 1910; 2 July 1844, 22 January as the Day of Hungarian Culture): https://zti.btk.mta.hu/files/mzt/hymnusz_segedanyag/downloads/hymnusz_idorend_forrasokkal.pdf"
+  - "Wikipedia, Magyarország himnusza (Kölcsey wrote it in 1823; the poem is a prayer): https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_himnusza"
+  - "Infostart/MTI, 200 éve született Egressy Béni (the Szózat competition of 1843, 20 gold coins; Egressy's entry for the Himnusz): https://infostart.hu/kultura/2014/04/19/200-eve-szuletett-egressy-beni-a-szozat-megzenesitoje-631506"
+  - "Budapest Government Office, study guide of September 2026 (the Szózat, 1836; sung on national holidays beside the anthem): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+sentences:
+  - id: s1
+    hu: "Mark Angliából jött, és két hónapja él Budapesten."
+    en: "Mark came from England and has been living in Budapest for two months."
+    tokens:
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "Angliából", g: "from England", name: true }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "hónapja", g: "for (two) months", lemma: "hónap", parts: ["hónap", "ja"] }
+      - { t: "él", g: "lives", lemma: "él" }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+  - id: s2
+    hu: "Ma este magyar–angol meccs van, és Dóra meghívta Markot a stadionba."
+    en: "Tonight there is a Hungary–England match, and Dóra has invited Mark to the stadium."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "magyar–angol", g: "Hungarian–English", lemma: "magyar–angol", checked: "two adjectives of nationality joined by a dash, as spelling rules ask for a match between two countries" }
+      - { t: "meccs", g: "match", lemma: "meccs" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "meghívta", g: "invited", lemma: "meghív", parts: ["meghív", "t", "a"] }
+      - { t: "Markot", g: "Mark (object)", name: true, checked: "the English name Mark with the object ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "stadionba", g: "to the stadium", lemma: "stadion", parts: ["stadion", "ba"] }
+  - id: s3
+    hu: "A meccs előtt az egész stadion feláll, és énekelni kezd."
+    en: "Before the match the whole stadium stands up and starts to sing."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "meccs", g: "match", lemma: "meccs" }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "stadion", g: "stadium", lemma: "stadion" }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "énekelni", g: "to sing", lemma: "énekel", parts: ["énekel", "ni"] }
+      - { t: "kezd", g: "starts", lemma: "kezd" }
+  - id: s4
+    hu: "A dal lassú és komoly. Dóra is énekel, és nem mosolyog."
+    en: "The song is slow and serious. Dóra is singing too, and she is not smiling."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "dal", g: "song", lemma: "dal" }
+      - { t: "lassú", g: "slow", lemma: "lassú" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "énekel", g: "sings", lemma: "énekel" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s5
+    hu: "– Miért ilyen szomorú ez a dal? – kérdezi Mark halkan."
+    en: "\"Why is this song so sad?\" asks Mark quietly."
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dal", g: "song", lemma: "dal" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s6
+    hu: "– Most nem beszélünk! Ez a magyar himnusz! – mondja Dóra."
+    en: "\"No talking now! This is the Hungarian national anthem!\" says Dóra."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszélünk", g: "we talk", lemma: "beszél", parts: ["beszél", "ünk"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "himnusz", g: "national anthem", lemma: "himnusz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Dóra", g: "Dóra", name: true }
+  - id: s7
+    hu: "A meccs végén kettő-kettő az eredmény, így mindketten örülnek. A stadionból a Duna partján sétálnak haza."
+    en: "At the end of the match the score is two all, so they are both pleased. They walk home from the stadium along the bank of the Danube."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "meccs", g: "match", lemma: "meccs" }
+      - { t: "végén", g: "at the end of", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "kettő-kettő", g: "two-two", lemma: "kettő-kettő", checked: "a football score: kettő (two) said twice" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eredmény", g: "result", lemma: "eredmény" }
+      - { t: "így", g: "so", lemma: "így" }
+      - { t: "mindketten", g: "both of them", lemma: "mindketten" }
+      - { t: "örülnek", g: "are glad", lemma: "örül", parts: ["örül", "nek"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "stadionból", g: "from the stadium", lemma: "stadion", parts: ["stadion", "ból"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Duna", g: "Danube", name: true }
+      - { t: "partján", g: "on its bank", lemma: "part", parts: ["part", "já", "n"] }
+      - { t: "sétálnak", g: "they walk", lemma: "sétál", parts: ["sétál", "nak"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+  - id: s8
+    hu: "– Most már elmondom – mondja Dóra. – A Himnusz először nem dal volt, hanem vers."
+    en: "\"Now I'll tell you,\" says Dóra. \"At first the Himnusz was not a song but a poem.\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "elmondom", g: "I tell it", lemma: "elmond", parts: ["elmond", "om"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Himnusz", g: "Himnusz (the national anthem)", name: true }
+      - { t: "először", g: "at first", lemma: "először" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "dal", g: "song", lemma: "dal" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "hanem", g: "but (instead)", lemma: "hanem" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+  - id: s9
+    hu: "– Egy költő, Kölcsey Ferenc írta egy faluban, 1823-ban."
+    en: "\"A poet, Ferenc Kölcsey, wrote it in a village in 1823.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "Kölcsey", g: "Kölcsey", name: true }
+      - { t: "Ferenc", g: "Ferenc", name: true }
+      - { t: "írta", g: "wrote it", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "faluban", g: "in a village", lemma: "falu", parts: ["falu", "ban"] }
+      - { t: "1823-ban", g: "in 1823", lemma: "1823", checked: "a number in figures with its case ending" }
+  - id: s10
+    hu: "– A versben a költő azt kéri, hogy Isten segítsen a magyaroknak. Ezért ilyen komoly."
+    en: "\"In the poem the poet asks God to help the Hungarians. That's why it's so serious.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "versben", g: "in the poem", lemma: "vers", parts: ["vers", "ben"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "Isten", g: "God", lemma: "isten" }
+      - { t: "segítsen", g: "should help", lemma: "segít", parts: ["segít", "s", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyaroknak", g: "the Hungarians (to)", lemma: "magyar", parts: ["magyar", "ok", "nak"] }
+      - { t: "Ezért", g: "that is why", lemma: "ezért" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+  - id: s11
+    hu: "– A Himnusznak saját napja is van? – kérdezi Mark."
+    en: "\"Does the Himnusz have a day of its own too?\" asks Mark."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Himnusznak", g: "Himnusz (has)", name: true }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "napja", g: "its day", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Mark", g: "Mark", name: true }
+  - id: s12
+    hu: "– Igen! Január 22. a magyar kultúra napja, mert a Himnusz ezen a napon készült el."
+    en: "\"Yes! 22 January is the Day of Hungarian Culture, because the Himnusz was finished on that day.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Január", g: "January", lemma: "január" }
+      - { t: "22", g: "22nd", lemma: "22." }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "kultúra", g: "culture", lemma: "kultúra" }
+      - { t: "napja", g: "its day", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Himnusz", g: "Himnusz (national anthem)", name: true }
+      - { t: "ezen", g: "on this", lemma: "ez", parts: ["ez", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "napon", g: "on day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "készült", g: "was finished", lemma: "készül", parts: ["készül", "t"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+  - id: s13
+    hu: "– És ki írta a zenéjét?"
+    en: "\"And who wrote its music?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "írta", g: "wrote", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zenéjét", g: "its music (object)", lemma: "zene", parts: ["zené", "jé", "t"] }
+  - id: s14
+    hu: "– Erkel Ferenc, huszonegy évvel később. A Nemzeti Színház igazgatója húsz aranyat ígért a legjobb zenéért."
+    en: "\"Ferenc Erkel, twenty-one years later. The director of the National Theatre promised twenty gold coins for the best music.\""
+    tokens:
+      - { t: "Erkel", g: "Erkel", name: true }
+      - { t: "Ferenc", g: "Ferenc", name: true }
+      - { t: "huszonegy", g: "twenty-one", lemma: "huszonegy" }
+      - { t: "évvel", g: "years", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Színház", g: "Theatre", lemma: "színház" }
+      - { t: "igazgatója", g: "its director", lemma: "igazgató", parts: ["igazgató", "ja"] }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "aranyat", g: "gold coins (object)", lemma: "arany", parts: ["arany", "at"] }
+      - { t: "ígért", g: "promised", lemma: "ígér", parts: ["ígér", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legjobb", g: "best", lemma: "jó" }
+      - { t: "zenéért", g: "for the music", lemma: "zene", parts: ["zené", "ért"] }
+  - id: s15
+    hu: "– És mi történt? – kérdezi Mark."
+    en: "\"And what happened?\" asks Mark."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Mark", g: "Mark", name: true }
+  - id: s16
+    hu: "– Van egy régi történet. Erkel csendben ült és gondolkodott, de semmi sem jutott eszébe."
+    en: "\"There is an old story. Erkel sat in silence and thought, but nothing came to mind.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "Erkel", g: "Erkel", name: true }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "jutott", g: "came", lemma: "jut", parts: ["jut", "ott"] }
+      - { t: "eszébe", g: "to his mind", lemma: "ész" }
+  - id: s17
+    hu: "– Aztán eszébe jutott az első tanára. Ő egyszer azt mondta neki: „Ha szent zenét írsz, először mindig a harangokra gondolj!”"
+    en: "\"Then his first teacher came to mind. His teacher had once told him: 'When you write sacred music, always think of the bells first!'\""
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "eszébe", g: "to his mind", lemma: "ész" }
+      - { t: "jutott", g: "came", lemma: "jut", parts: ["jut", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "tanára", g: "his teacher", lemma: "tanár" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "szent", g: "holy", lemma: "szent" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "írsz", g: "you write", lemma: "ír", parts: ["ír", "sz"] }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harangokra", g: "of the bells", lemma: "harang", parts: ["harang", "ok", "ra"] }
+      - { t: "gondolj", g: "think!", lemma: "gondol", parts: ["gondol", "j"] }
+  - id: s18
+    hu: "Dóra vár egy kicsit. – Erkel a csendben szinte hallotta a harangokat, és egy órán belül kész volt a zene."
+    en: "Dóra waits a moment. \"In the silence Erkel could almost hear the bells, and within an hour the music was ready.\""
+    tokens:
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "vár", g: "waits", lemma: "vár" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Erkel", g: "Erkel", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csendben", g: "in the silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "szinte", g: "almost", lemma: "szinte" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harangokat", g: "bells (object)", lemma: "harang", parts: ["harang", "ok", "at"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "órán", g: "hour", lemma: "óra", parts: ["órá", "n"] }
+      - { t: "belül", g: "within", lemma: "belül" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+  - id: s19
+    hu: "– Most, hogy mondod, én is hallottam a harangokat a dalban! – mondja Mark. – De egy óra? Nekem egy e-mail is tovább tart!"
+    en: "\"Now that you mention it, I heard the bells in the song too!\" says Mark. \"But an hour? Even an e-mail takes me longer!\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "mondod", g: "you say it", lemma: "mond", parts: ["mond", "od"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harangokat", g: "bells (object)", lemma: "harang", parts: ["harang", "ok", "at"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalban", g: "in the song", lemma: "dal", parts: ["dal", "ban"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "Nekem", g: "for me", lemma: "én" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "e-mail", g: "e-mail", lemma: "e-mail" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "tovább", g: "longer", lemma: "tovább" }
+      - { t: "tart", g: "takes", lemma: "tart" }
+  - id: s20
+    hu: "– Talán ez csak egy szép történet. De a húsz aranyat tényleg ő kapta meg."
+    en: "\"Perhaps it's just a nice story. But he really was the one who got the twenty gold coins.\""
+    tokens:
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "aranyat", g: "gold coins (object)", lemma: "arany", parts: ["arany", "at"] }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "kapta", g: "got", lemma: "kap", parts: ["kap", "t", "a"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s21
+    hu: "– 1844-ben a színházban énekelték először a dalt."
+    en: "\"The song was first sung in 1844, in the theatre.\""
+    tokens:
+      - { t: "1844-ben", g: "in 1844", lemma: "1844", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színházban", g: "in the theatre", lemma: "színház", parts: ["színház", "ban"] }
+      - { t: "énekelték", g: "they sang", lemma: "énekel", parts: ["énekel", "t", "ék"] }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+  - id: s22
+    hu: "Néhány percig csendben sétálnak."
+    en: "For a few minutes they walk in silence."
+    tokens:
+      - { t: "Néhány", g: "a few", lemma: "néhány" }
+      - { t: "percig", g: "for minutes", lemma: "perc", parts: ["perc", "ig"] }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "sétálnak", g: "they walk", lemma: "sétál", parts: ["sétál", "nak"] }
+  - id: s23
+    hu: "– Van egy másik fontos dalunk is, a Szózat – mondja Dóra. – Az is vers volt először."
+    en: "\"We have another important song too, the Szózat (Appeal),\" says Dóra. \"That was a poem at first too.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "dalunk", g: "our song", lemma: "dal", parts: ["dal", "unk"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Szózat", g: "Szózat (Appeal)", name: true }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "először", g: "at first", lemma: "először" }
+  - id: s24
+    hu: "– Egy másik költő, Vörösmarty Mihály írta 1836-ban. A zenéjét Egressy Béni írta 1843-ban."
+    en: "\"Another poet, Mihály Vörösmarty, wrote it in 1836. Béni Egressy wrote its music in 1843.\""
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "Vörösmarty", g: "Vörösmarty", name: true }
+      - { t: "Mihály", g: "Mihály", name: true }
+      - { t: "írta", g: "wrote it", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "1836-ban", g: "in 1836", lemma: "1836", checked: "a number in figures with its case ending" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zenéjét", g: "its music (object)", lemma: "zene", parts: ["zené", "jé", "t"] }
+      - { t: "Egressy", g: "Egressy", name: true }
+      - { t: "Béni", g: "Béni", name: true }
+      - { t: "írta", g: "wrote", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "1843-ban", g: "in 1843", lemma: "1843", checked: "a number in figures with its case ending" }
+  - id: s25
+    hu: "– Ő is húsz aranyat kapott?"
+    en: "\"Did he get twenty gold coins too?\""
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "aranyat", g: "gold coins (object)", lemma: "arany", parts: ["arany", "at"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s26
+    hu: "– Igen! Egy évvel később a Himnuszhoz is írt zenét, de akkor Erkel győzött."
+    en: "\"Yes! A year later he wrote music for the Himnusz too, but that time Erkel won.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "évvel", g: "year", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Himnuszhoz", g: "for the Himnusz", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "Erkel", g: "Erkel", name: true }
+      - { t: "győzött", g: "won", lemma: "győz", parts: ["győz", "ött"] }
+  - id: s27
+    hu: "– Szegény Egressy!"
+    en: "\"Poor Egressy!\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Egressy", g: "Egressy", name: true }
+  - id: s28
+    hu: "– Miért szegény? Ma a nemzeti ünnepeken gyakran mind a két dalt énekeljük."
+    en: "\"Why 'poor'? Today we often sing both songs on national holidays.\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnepeken", g: "on holidays", lemma: "ünnep", parts: ["ünnep", "ek", "en"] }
+      - { t: "gyakran", g: "often", lemma: "gyakran" }
+      - { t: "mind", g: "both (with the next two words)", lemma: "mind" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "énekeljük", g: "we sing", lemma: "énekel" }
+  - id: s29
+    hu: "– És nincs egy vidám dalotok?"
+    en: "\"And don't you have a cheerful song?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "vidám", g: "cheerful", lemma: "vidám" }
+      - { t: "dalotok", g: "your song (of you all)", lemma: "dal", parts: ["dal", "otok"] }
+  - id: s30
+    hu: "– De igen, sok van! Csak azokat nem a meccs előtt énekeljük."
+    en: "\"Yes, we do, lots! We just don't sing those before the match.\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "azokat", g: "those (object)", lemma: "az", parts: ["az", "ok", "at"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "meccs", g: "match", lemma: "meccs" }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "énekeljük", g: "we sing", lemma: "énekel" }
+  - id: s31
+    hu: "Másnap reggel Mark a konyhában áll, és hangosan énekli a Himnuszt. Az első sorokat már tudja magyarul."
+    en: "The next morning Mark is standing in the kitchen, singing the Himnusz loudly. He already knows the first lines in Hungarian."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Mark", g: "Mark", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "énekli", g: "sings", lemma: "énekel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Himnuszt", g: "Himnusz (object)", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sorokat", g: "lines (object)", lemma: "sor", parts: ["sor", "ok", "at"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+  - id: s32
+    hu: "Valaki kopog. A szomszéd az, egy idős férfi."
+    en: "Somebody knocks. It is the neighbour, an elderly man."
+    tokens:
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s33
+    hu: "– Elnézést! Túl hangos voltam? – kérdezi Mark."
+    en: "\"Excuse me! Was I too loud?\" asks Mark."
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Túl", g: "too", lemma: "túl" }
+      - { t: "hangos", g: "loud", lemma: "hangos" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Mark", g: "Mark", name: true }
+  - id: s34
+    hu: "– Nem, nagyon szép volt! De kérem, holnap ne reggel énekelje!"
+    en: "\"No, it was very beautiful! But tomorrow, please don't sing it in the morning!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"] }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "énekelje", g: "sing it (polite)", lemma: "énekel", parts: ["énekel", "j", "e"] }
+  - id: s35
+    hu: "– A Himnusz alatt nem tudok leülni. Állok a konyhában, és közben kihűl a reggelim!"
+    en: "\"I can't sit down during the Himnusz. I stand in the kitchen, and meanwhile my breakfast gets cold!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Himnusz", g: "Himnusz", name: true }
+      - { t: "alatt", g: "during", lemma: "alatt" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "leülni", g: "to sit down", lemma: "leül", parts: ["leül", "ni"] }
+      - { t: "Állok", g: "I stand", lemma: "áll", parts: ["Áll", "ok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "kihűl", g: "gets cold", lemma: "kihűl", checked: "ki- (completing the action) with hűl (to cool), third person singular present" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "reggelim", g: "my breakfast", lemma: "reggeli", parts: ["reggeli", "m"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi volt a Himnusz először?"
+      options: ["Vers", "Tánc", "Regény"]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A Himnusz zenéjét ___ írta."
+      options: ["Erkel Ferenc", "Kölcsey Ferenc", "Vörösmarty Mihály"]
+      correct: "Erkel Ferenc"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mikor van a magyar kultúra napja?"
+      options: ["január 22.", "július 2.", "március 15."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért kopog a szomszéd?"
+      options: ["Mert nem szereti a zenét.", "Mert a Himnusz alatt nem ül le, és közben kihűl a reggelije.", "Mert ő is meccsre megy."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Miért ilyen szomorú ez a dal?", en: "Why is this song so sad?" }
+  - { n: 2, hu: "Most már elmondom", en: "Now I'll tell you" }
+  - { n: 3, hu: "Talán ez csak egy szép történet.", en: "Perhaps it's just a nice story." }
+  - { n: 4, hu: "Túl hangos voltam?", en: "Was I too loud?" }

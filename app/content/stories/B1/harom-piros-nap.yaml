@@ -1,0 +1,588 @@
+id: story-harom-piros-nap
+title: "Három piros nap"
+titleEn: "Three red days"
+level: B1
+series: hungary
+position: 3
+examTopic: symbols
+version: 1
+status: draft
+minutes: 6
+newWords: ["naptár", "zászló", "kokárda", "tűzijáték", "lyuk"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), article J) (the three national holidays and what each remembers): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act I of 2012 (Labour Code), section 102 (1) (public holidays, 1 November among them): https://njt.jog.gov.hu/jogszabaly/2012-1-00-00"
+  - "Budapest Government Office, study guide of September 2026 (Stephen as first king and founder of the state; the cockade; 23 October 1956; the flag with the hole): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+sentences:
+  - id: s1
+    hu: "Sofia Spanyolországból jött, és egy kis magyar városban lakik."
+    en: "Sofia came from Spain, and she lives in a small Hungarian town."
+    tokens:
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "Spanyolországból", g: "from Spain", name: true }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "városban", g: "in a town", lemma: "város", parts: ["város", "ban"] }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+  - id: s2
+    hu: "A konyhájában van egy naptár. A legtöbb nap fekete, de néhány nap piros."
+    en: "There is a calendar in her kitchen. Most of the days are black, but a few days are red."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "konyhájában", g: "in her kitchen", lemma: "konyha", parts: ["konyhá", "já", "ban"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "naptár", g: "calendar", lemma: "naptár" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "legtöbb", g: "most", lemma: "legtöbb" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "néhány", g: "a few", lemma: "néhány" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s3
+    hu: "Március 15-én reggel Sofia tejet akar venni, de a bolt zárva van."
+    en: "On the morning of 15 March, Sofia wants to buy milk, but the shop is closed."
+    tokens:
+      - { t: "Március", g: "March", lemma: "március" }
+      - { t: "15-én", g: "on the 15th", lemma: "15.", checked: "a number in figures with its case ending" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "venni", g: "to buy", lemma: "vesz" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s4
+    hu: "Az utcán mindenhol zászlók vannak. Az emberek kis piros-fehér-zöld virágot hordanak a kabátjukon."
+    en: "There are flags everywhere in the street. People are wearing little red, white and green flowers on their coats."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "in the street", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "mindenhol", g: "everywhere", lemma: "mindenhol" }
+      - { t: "zászlók", g: "flags", lemma: "zászló", parts: ["zászló", "k"] }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "piros-fehér-zöld", g: "red-white-green", lemma: "piros-fehér-zöld", checked: "three colour adjectives joined with hyphens, the usual name of the Hungarian colours" }
+      - { t: "virágot", g: "flower (object)", lemma: "virág", parts: ["virág", "ot"] }
+      - { t: "hordanak", g: "they wear", lemma: "hord", parts: ["hord", "anak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátjukon", g: "on their coats", lemma: "kabát", parts: ["kabát", "juk", "on"] }
+  - id: s5
+    hu: "– Pali bácsi, miért van zárva a bolt? És miért van virág a kabátján?"
+    en: "\"Uncle Pali, why is the shop closed? And why is there a flower on your coat?\""
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátján", g: "on your coat (polite)", lemma: "kabát", parts: ["kabát", "já", "n"] }
+  - id: s6
+    hu: "– Ma nemzeti ünnep van! 1848-ban ezen a napon kezdődött a forradalom Pesten."
+    en: "\"Today is a national holiday! On this day in 1848 the revolution began in Pest.\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnep", g: "holiday", lemma: "ünnep" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "1848-ban", g: "in 1848", lemma: "1848", checked: "a number in figures with its case ending" }
+      - { t: "ezen", g: "on this", lemma: "ez", parts: ["ez", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "napon", g: "on day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "Pesten", g: "in Pest", name: true }
+  - id: s7
+    hu: "– A kabátomon pedig nem virág van, hanem kokárda. De gyere be, nekem van tejem!"
+    en: "\"And that's not a flower on my coat but a cockade. But come in! I have milk!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kabátomon", g: "on my coat", lemma: "kabát", parts: ["kabát", "om", "on"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "hanem", g: "but (instead)", lemma: "hanem" }
+      - { t: "kokárda", g: "cockade (a rosette in the national colours)", lemma: "kokárda" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "gyere", g: "come", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "nekem", g: "I (have)", lemma: "én" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tejem", g: "my milk", lemma: "tej", parts: ["tej", "em"] }
+  - id: s8
+    hu: "Pali bácsi ad neki egy üveg tejet. Sofia örül, és már nem gondol a naptárra."
+    en: "Uncle Pali gives her a bottle of milk. Sofia is pleased, and she no longer thinks about the calendar."
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "üveg", g: "bottle", lemma: "üveg" }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "örül", g: "is glad", lemma: "örül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "már", g: "(no) longer", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "gondol", g: "thinks", lemma: "gondol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptárra", g: "of the calendar", lemma: "naptár", parts: ["naptár", "ra"] }
+  - id: s9
+    hu: "Augusztus 20-án nagyon meleg van. Sofia tejet akar venni, de a bolt megint zárva van."
+    en: "On 20 August it is very hot. Sofia wants to buy milk, but the shop is closed again."
+    tokens:
+      - { t: "Augusztus", g: "August", lemma: "augusztus" }
+      - { t: "20-án", g: "on the 20th", lemma: "20.", checked: "a number in figures with its case ending" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "venni", g: "to buy", lemma: "vesz" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s10
+    hu: "– Pali bácsi, mi történt? Megint forradalom volt? De ma nincs kokárda a kabátján!"
+    en: "\"Uncle Pali, what happened? Was there another revolution? But there's no cockade on your coat today!\""
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kokárda", g: "cockade", lemma: "kokárda" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátján", g: "on your coat (polite)", lemma: "kabát", parts: ["kabát", "já", "n"] }
+  - id: s11
+    hu: "Az öreg nevet. – Augusztusban nem hordok kabátot."
+    en: "The old man laughs. \"I don't wear a coat in August.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old man", lemma: "öreg" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "Augusztusban", g: "in August", lemma: "augusztus", parts: ["Augusztus", "ban"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hordok", g: "I wear", lemma: "hord", parts: ["hord", "ok"] }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+  - id: s12
+    hu: "– Nem, ma Szent István ünnepe van! Ő volt az első magyar király, és ő alapította a magyar államot."
+    en: "\"No, today is the feast of Saint Stephen! He was the first Hungarian king, and he founded the Hungarian state.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "Szent", g: "Saint", lemma: "szent" }
+      - { t: "István", g: "István (Stephen)", name: true }
+      - { t: "ünnepe", g: "his feast", lemma: "ünnep", parts: ["ünnep", "e"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "alapította", g: "founded", lemma: "alapít", parts: ["alapít", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "államot", g: "state (object)", lemma: "állam", parts: ["állam", "ot"] }
+  - id: s13
+    hu: "– Este nagy tűzijáték lesz a folyónál. És gyere be, ma is van tejem!"
+    en: "\"There will be a big fireworks display by the river tonight. And come in! I have milk today too!\""
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "tűzijáték", g: "fireworks", lemma: "tűzijáték" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "folyónál", g: "by the river", lemma: "folyó", parts: ["folyó", "nál"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "gyere", g: "come", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tejem", g: "my milk", lemma: "tej", parts: ["tej", "em"] }
+  - id: s14
+    hu: "Este együtt nézik a tűzijátékot. A tűzijáték gyönyörű, de Sofia egy kicsit szégyelli magát."
+    en: "In the evening they watch the fireworks together. The fireworks are beautiful, but Sofia feels a little ashamed."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "nézik", g: "they watch", lemma: "néz", parts: ["néz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűzijátékot", g: "fireworks (object)", lemma: "tűzijáték", parts: ["tűzijáték", "ot"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tűzijáték", g: "fireworks", lemma: "tűzijáték" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "szégyelli", g: "is ashamed", lemma: "szégyell", parts: ["szégyell", "i"] }
+      - { t: "magát", g: "(of) herself", lemma: "maga", parts: ["magá", "t"] }
+  - id: s15
+    hu: "Otthon megáll a naptár előtt, és keresi a következő nemzeti ünnepet. Október 23.!"
+    en: "At home she stops in front of the calendar and looks for the next national holiday. 23 October!"
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptár", g: "calendar", lemma: "naptár" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "keresi", g: "looks for", lemma: "keres", parts: ["keres", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következő", g: "next", lemma: "következő" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnepet", g: "holiday (object)", lemma: "ünnep", parts: ["ünnep", "et"] }
+      - { t: "Október", g: "October", lemma: "október" }
+      - { t: "23", g: "23rd", lemma: "23." }
+  - id: s16
+    hu: "– Ezt már nem felejtem el – mondja magának."
+    en: "\"I won't forget this one!\" she says to herself."
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "felejtem", g: "I forget", lemma: "felejt", parts: ["felejt", "em"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "magának", g: "to herself", lemma: "maga", parts: ["magá", "nak"] }
+  - id: s17
+    hu: "Október 22-én két üveg tejet vesz a boltban."
+    en: "On 22 October she buys two bottles of milk in the shop."
+    tokens:
+      - { t: "Október", g: "October", lemma: "október" }
+      - { t: "22-én", g: "on the 22nd", lemma: "22.", checked: "a number in figures with its case ending" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "üveg", g: "bottle", lemma: "üveg" }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+      - { t: "vesz", g: "buys", lemma: "vesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "in the shop", lemma: "bolt", parts: ["bolt", "ban"] }
+  - id: s18
+    hu: "Másnap hideg van, és esik az eső. Az utcán megint zászlók vannak."
+    en: "The next day it is cold and it is raining. There are flags in the street again."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "in the street", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "zászlók", g: "flags", lemma: "zászló", parts: ["zászló", "k"] }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+  - id: s19
+    hu: "De az egyik zászló közepén egy nagy lyuk van!"
+    en: "But in the middle of one of the flags there is a big hole!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of the", lemma: "egyik" }
+      - { t: "zászló", g: "flag", lemma: "zászló" }
+      - { t: "közepén", g: "in the middle of", lemma: "közép" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "lyuk", g: "hole", lemma: "lyuk" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s20
+    hu: "Sofia éppen kávét iszik, amikor kopognak. Pali bácsi áll az ajtóban."
+    en: "Sofia is just drinking coffee when there is a knock. Uncle Pali is standing in the doorway."
+    tokens:
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "éppen", g: "just", lemma: "éppen" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "kopognak", g: "someone knocks", lemma: "kopog", parts: ["kopog", "nak"] }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
+  - id: s21
+    hu: "– Jó reggelt! Képzeld, elfogyott a tejem, és a bolt zárva van..."
+    en: "\"Good morning! Guess what: I've run out of milk, and the shop is closed...\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Képzeld", g: "guess what!", lemma: "képzel", parts: ["Képzel", "d"] }
+      - { t: "elfogyott", g: "ran out", lemma: "elfogy", parts: ["elfogy", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tejem", g: "my milk", lemma: "tej", parts: ["tej", "em"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s22
+    hu: "– Pali bácsi, nem nézte meg a naptárt? – nevet Sofia. – Jöjjön be, ma nekem van tejem!"
+    en: "\"Uncle Pali, didn't you look at the calendar?\" laughs Sofia. \"Come in! Today I'm the one with milk!\""
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nézte", g: "you looked at (polite)", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptárt", g: "calendar (object)", lemma: "naptár", parts: ["naptár", "t"] }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "Jöjjön", g: "come (polite)", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nekem", g: "I (have)", lemma: "én" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tejem", g: "my milk", lemma: "tej", parts: ["tej", "em"] }
+  - id: s23
+    hu: "Leülnek a konyhában, és kávét isznak, sok tejjel."
+    en: "They sit down in the kitchen and drink coffee, with a lot of milk."
+    tokens:
+      - { t: "Leülnek", g: "they sit down", lemma: "leül", parts: ["Leül", "nek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "isznak", g: "they drink", lemma: "iszik", parts: ["isz", "nak"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "tejjel", g: "with milk", lemma: "tej", parts: ["tej", "jel"] }
+  - id: s24
+    hu: "– Miért van lyuk a zászló közepén? – kérdezi Sofia."
+    en: "\"Why is there a hole in the middle of the flag?\" asks Sofia."
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "lyuk", g: "hole", lemma: "lyuk" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zászló", g: "flag", lemma: "zászló" }
+      - { t: "közepén", g: "in the middle of", lemma: "közép" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Sofia", g: "Sofia", name: true }
+  - id: s25
+    hu: "Pali bácsi arca komoly lesz."
+    en: "Uncle Pali's face turns serious."
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "lesz", g: "becomes", lemma: "lesz" }
+  - id: s26
+    hu: "– 1956. október 23-án megint forradalom kezdődött. Az emberek szabadságot akartak."
+    en: "\"On 23 October 1956 another revolution began. The people wanted freedom.\""
+    tokens:
+      - { t: "1956", g: "1956", lemma: "1956." }
+      - { t: "október", g: "October", lemma: "október" }
+      - { t: "23-án", g: "on the 23rd", lemma: "23.", checked: "a number in figures with its case ending" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "szabadságot", g: "freedom (object)", lemma: "szabadság", parts: ["szabadság", "ot"] }
+      - { t: "akartak", g: "they wanted", lemma: "akar", parts: ["akar", "t", "ak"] }
+  - id: s27
+    hu: "– A zászló közepén akkor a kommunista állam címere volt."
+    en: "\"In those days the coat of arms of the communist state was in the middle of the flag.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zászló", g: "flag", lemma: "zászló" }
+      - { t: "közepén", g: "in the middle of", lemma: "közép" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kommunista", g: "communist", lemma: "kommunista" }
+      - { t: "állam", g: "state", lemma: "állam" }
+      - { t: "címere", g: "its coat of arms", lemma: "címer", parts: ["címer", "e"] }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s28
+    hu: "– Az emberek ezt kivágták, és a helyén csak egy lyuk maradt."
+    en: "\"People cut it out, and only a hole was left in its place.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kivágták", g: "they cut it out", lemma: "kivág", checked: "ki- (out) with vág (to cut), third person plural past, definite" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "helyén", g: "in its place", lemma: "hely", parts: ["hely", "é", "n"] }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lyuk", g: "hole", lemma: "lyuk" }
+      - { t: "maradt", g: "remained", lemma: "marad", parts: ["marad", "t"] }
+  - id: s29
+    hu: "Pali bácsi a kávéját nézi. – Én akkor még kisfiú voltam, de a zászlóra jól emlékszem."
+    en: "Uncle Pali looks at his coffee. \"I was still a little boy then, but I remember the flag well.\""
+    tokens:
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéját", g: "his coffee (object)", lemma: "kávé", parts: ["kávé", "já", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zászlóra", g: "the flag", lemma: "zászló", parts: ["zászló", "ra"] }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "emlékszem", g: "I remember", lemma: "emlékszik", parts: ["emléksz", "em"] }
+  - id: s30
+    hu: "Egy percig csendben ülnek. A kávé lassan kihűl."
+    en: "They sit in silence for a minute. The coffee is slowly getting cold."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "percig", g: "for a minute", lemma: "perc", parts: ["perc", "ig"] }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "ülnek", g: "they sit", lemma: "ül", parts: ["ül", "nek"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "kihűl", g: "gets cold", lemma: "kihűl", checked: "ki- (completing the action) with hűl (to cool), third person singular present" }
+  - id: s31
+    hu: "– Most már értem – mondja Sofia. – Három piros nap, három nemzeti ünnep: március 15., augusztus 20. és október 23."
+    en: "\"Now I understand,\" says Sofia. \"Three red days, three national holidays: 15 March, 20 August and 23 October.\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "értem", g: "I understand it", lemma: "ért" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnep", g: "holiday", lemma: "ünnep" }
+      - { t: "március", g: "March", lemma: "március" }
+      - { t: "15", g: "15th", lemma: "15." }
+      - { t: "augusztus", g: "August", lemma: "augusztus" }
+      - { t: "20", g: "20th", lemma: "20." }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "október", g: "October", lemma: "október" }
+      - { t: "23", g: "23rd", lemma: "23." }
+  - id: s32
+    hu: "– Nagyon jó! És mi van november elsején?"
+    en: "\"Very good! And what about the first of November?\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "november", g: "November", lemma: "november" }
+      - { t: "elsején", g: "on the first of", lemma: "elseje", parts: ["elsejé", "n"] }
+  - id: s33
+    hu: "Sofia a naptárra néz. November 1. is piros!"
+    en: "Sofia looks at the calendar. 1 November is red too!"
+    tokens:
+      - { t: "Sofia", g: "Sofia", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptárra", g: "at the calendar", lemma: "naptár", parts: ["naptár", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "November", g: "November", lemma: "november" }
+      - { t: "1", g: "1st", lemma: "1." }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s34
+    hu: "– Az nem nemzeti ünnep – mondja Pali bácsi –, de a bolt akkor is zárva lesz. Vegyünk sok tejet!"
+    en: "\"That's not a national holiday,\" says Uncle Pali, \"but the shop will be closed then too. Let's buy lots of milk!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnep", g: "holiday", lemma: "ünnep" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bolt", g: "shop", lemma: "bolt" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "Vegyünk", g: "let's buy", lemma: "vesz" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "tejet", g: "milk (object)", lemma: "tej", parts: ["tej", "et"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért nem tud Sofia tejet venni március 15-én?"
+      options: ["Mert elfogyott a tej.", "Mert nincs pénze.", "Mert ünnep van, és a bolt zárva van."]
+      correctIndex: 2
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kire emlékeznek a magyarok augusztus 20-án?"
+      options: ["Szent Istvánra", "Pali bácsira", "Petőfi Sándorra"]
+      correctIndex: 0
+  - id: "q3"
+    type: "fill_blank"
+    lang: 
+      prompt: "hu"
+    payload: 
+      prompt: "1956-ban az emberek kivágták a címert a zászlóból, ezért van a közepén egy ___."
+      answer: "lyuk"
+      hint: "hole"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kinek nincs teje október 23-án?"
+      options: ["Sofiának", "Pali bácsinak", "Senkinek"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ma nemzeti ünnep van!", en: "Today is a national holiday!" }
+  - { n: 2, hu: "Ezt már nem felejtem el", en: "I won't forget this one" }
+  - { n: 3, hu: "elfogyott a tejem", en: "I've run out of milk" }
+  - { n: 4, hu: "Most már értem", en: "Now I understand" }
