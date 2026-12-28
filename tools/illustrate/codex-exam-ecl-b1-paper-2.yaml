@@ -1,18 +1,14 @@
 # The montage of four pictures for the individual talk of exams/ecl/b1-paper-2.yaml (topic: family celebrations).
 # Made with: uv run tools/illustrate/make.py <this file> --folder exams
 - id: celebration-wedding
-  seed: 0
   alt: A bride and groom dancing in a garden while their guests clap.
   prompt: A bride in a white dress and a groom in a teal suit dancing in a garden in the evening, small round lights in the trees, a few guests of different ages clapping around them.
 - id: celebration-birthday
-  seed: 0
   alt: A grandmother blowing out the candles on a cake, with her family around her.
   prompt: A white-haired grandmother blowing out the candles on a round birthday cake at a table, three grandchildren and two adults smiling around her in a cosy room.
 - id: celebration-christmas
-  seed: 1
   alt: Parents and three children opening presents beside a Christmas tree.
-  prompt: A mother, a father with a beard and their two small children, four people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.
+  prompt: A mother, a father with a beard and their three children, five people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.
 - id: celebration-graduation
-  seed: 0
   alt: A teenage boy in a suit holding flowers in front of a school, his mother hugging him and his father beside them.
   prompt: A teenage boy in a dark suit holding a big bunch of flowers in front of an old school building, his proud mother hugging him and his father standing beside them, spring trees.
