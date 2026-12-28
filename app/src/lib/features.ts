@@ -35,6 +35,15 @@ export function menuFor(destinations: Destination[]) {
 export type Destination = ReturnType<typeof destinationsFor>[number];
 
 export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
+
+/**
+ * Saving pages for use without a connection (src/lib/offline) is no area of the menu, but is switched on the
+ * same way: `offline` in PUBLIC_FEATURES. Off, no service worker is registered (one found is removed), nothing
+ * offers to save a page, and /offline answers 404. A registered worker stays in a visitor's browser, so this is
+ * switched on only once the app has been tried on the devices it is for.
+ */
+export const hasOffline = (publicFeatures = '') => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === 'offline');
+export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
 export const MENU = menuFor(DESTINATIONS);
 export const MORE = { href: '/more', label: 'More', hu: 'Továbbiak' };
 
@@ -42,11 +51,12 @@ export const isCurrent = (href: string, pathname: string) =>
   pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
 /** True for an area that is not switched on, and for every address under it or in its `also`. */
-export function isSwitchedOff(pathname: string, destinations = DESTINATIONS) {
+export function isSwitchedOff(pathname: string, destinations = DESTINATIONS, offline = OFFLINE) {
   try {
     pathname = decodeURI(pathname); // SvelteKit decodes before it looks for a route: /%72ead is /read
   } catch {
     return false; // malformed: SvelteKit answers 400 itself
   }
+  if (!offline && isCurrent('/offline', pathname)) return true;
   return destinations.some((d) => !d.enabled && [d.href, ...('also' in d ? d.also : [])].some((href) => isCurrent(href, pathname)));
 }
