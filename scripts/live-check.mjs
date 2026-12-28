@@ -90,7 +90,7 @@ try {
   await go('/signup');
   await submit('/signup', 'Create an account');
   await go('/');
-  check((await page.getByTestId('continue').getAttribute('href')) === '/learn/a1-alphabet', 'a new learner starts at the first A1 lesson');
+  check((await page.getByTestId('continue').getAttribute('href'))?.split('?')[0] === '/learn/a1-alphabet', 'a new learner starts at the first A1 lesson');
 
   await go('/tutor');
   if (await page.getByTestId('tutor-unavailable').isVisible()) check(true, 'the tutor says that it is unavailable');
