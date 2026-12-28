@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: plural-nouns
+title: "More than one: the plural -k"
+summary: "The plural of a noun ends in -k, often with a linking vowel before it. After a number or many, Hungarian keeps the singular."
+level: A1
+skill: plural
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-nouns-articles]
+related: [vowel-harmony, numbers-and-counting, adjectives]
+drill: drill-plural-nouns
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The plural ending is -k. After a vowel, usually add only -k, but férfi (man) gives
+        férfiak. A final -a or -e becomes long first: alma, almák. After a consonant a linking
+        vowel comes before the -k. Words that take back endings have -ok, or in some common words
+        -ak. The others usually have -ek, or often -ök if the last vowel is ö, ő, ü or ű, but
+        könyv gives könyvek.
+  - type: prose
+    payload:
+      text: >-
+        You cannot see from the word whether it takes -ok or -ak: ablakok, but házak. Some words
+        also change inside: étterem gives éttermek. So learn the plural with the word. Other
+        endings come after the -k: almákat (apples, as the object), házakban (in houses).
+  - type: prose
+    payload:
+      text: >-
+        Hungarian uses the plural less than English. After a number, sok (many) or hány (how many)
+        the noun stays singular: három ház (three houses), sok ember (many people). For a kind of
+        thing you like, the singular is common too: Szeretem az almát (I like apples).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "Plural", "As the object"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [nominative, pl]
+          "3": [accusative, pl]
+      audioColumns: [2, 3]
+      rows:
+        - ["autó", "car", "autók", "autókat"]
+        - ["alma", "apple", "almák", "almákat"]
+        - ["ablak", "window", "ablakok", "ablakokat"]
+        - ["ház", "house", "házak", "házakat"]
+        - ["kert", "garden", "kertek", "kerteket"]
+        - ["könyv", "book", "könyvek", "könyveket"]
+        - ["gyümölcs", "fruit", "gyümölcsök", "gyümölcsöket"]
+        - ["étterem", "restaurant", "éttermek", "éttermeket"]
+  - type: example
+    payload:
+      hungarian: "Hol vannak a gyerekek?"
+      english: "Where are the children?"
+  - type: example
+    payload:
+      hungarian: "Mennyibe kerülnek ezek a táskák?"
+      english: "How much are these bags?"
+  - type: example
+    payload:
+      hungarian: "Három almát kérek."
+      english: "Three apples, please."
+  - type: callout
+    payload:
+      text: >-
+        For things that somebody owns, the plural is not -k. My house is a házam, and my houses is
+        a házaim: the sign of the plural there is -i-.

@@ -1,0 +1,69 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: articles
+title: "The and a: a, az and egy"
+summary: "The is a before a consonant sound and az before a vowel sound. A or an is egy, and it is used less often than in English."
+level: A1
+skill: articles
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-nouns-articles]
+related: [plural-nouns, definite-or-indefinite]
+drill: drill-articles
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The has two shapes: a before a consonant sound, and az before a vowel sound: a ház (the
+        house), az alma (the apple). The very next word decides, not the noun: az új ház (the new
+        house). The word is the same for one thing and for many: a házak (the houses).
+  - type: prose
+    payload:
+      text: >-
+        A or an is egy, the same word as the number one. Hungarian often leaves it out where
+        English needs it. To say simply what somebody’s job is, use the noun alone: Tanár vagyok
+        (I am a teacher).
+  - type: prose
+    payload:
+      text: >-
+        Hungarian often says a or az where English says nothing. This is so for things in general:
+        Szeretem a kávét (I like coffee). It is also so with my, your and the like, which are
+        endings in Hungarian: a házam (my house). In standard Hungarian, names of people and towns
+        normally have no article: Anna, Budapest. In speech you will also hear az Anna.
+  - type: table
+    lang: [hu, en]
+    payload:
+      headers: ["Hungarian", "English"]
+      handTyped: { why: "nouns with their article, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0]
+      rows:
+        - ["a ház", "the house"]
+        - ["az alma", "the apple"]
+        - ["a nagy alma", "the big apple"]
+        - ["az új ház", "the new house"]
+        - ["a házak", "the houses"]
+        - ["egy ház", "a house"]
+        - ["egy alma", "an apple"]
+  - type: example
+    payload:
+      hungarian: "A kulcs az asztalon van."
+      english: "The key is on the table."
+  - type: example
+    payload:
+      hungarian: "Kérek egy kávét és két almát."
+      english: "I'd like a coffee and two apples."
+  - type: example
+    payload:
+      hungarian: "Szeretem a kávét."
+      english: "I like coffee."
+  - type: callout
+    payload:
+      text: >-
+        A figure counts as you say it. The number 5 is öt, so it is az 5-ös busz (the number 5
+        bus). The number 2 tram is a 2-es villamos, said a kettes villamos.

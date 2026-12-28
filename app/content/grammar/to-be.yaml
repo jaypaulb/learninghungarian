@@ -1,0 +1,69 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: to-be
+title: "To be: vagyok, van, or nothing"
+summary: "Anna tanár is Anna is a teacher: with he, she, it and they, Hungarian has no word for is when you say what somebody is."
+level: A1
+skill: to-be
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-verb-to-be, a2-weather-seasons]
+related: [adjectives, present-indefinite]
+drill: drill-to-be
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The present of to be is vagyok (I am), vagy (you are), van (he, she or it is), vagyunk (we
+        are), vagytok (you are, to several people) and vannak (they are). With the polite Ön use
+        the he or she form, and with Önök the they form.
+  - type: prose
+    payload:
+      text: >-
+        Leave out van and vannak when you say what somebody or something is, or what it is like:
+        Anna tanár (Anna is a teacher), A ház nagy (The house is big). That is so only in the
+        present, and only with the he, she, it and they forms, so also with Ön and Önök. The other
+        forms stay: Tanár vagyok (I am a teacher).
+  - type: prose
+    payload:
+      text: >-
+        Keep van and vannak when you say where somebody or something is, or that it exists: Anna
+        itt van (Anna is here), Van kávé (There is coffee). Many set phrases have van too: Jól van
+        (He or she is well), Hideg van (It is cold), Két óra van (It is two o’clock).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Person", "What you are", "Where you are"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["I", "Tanár vagyok.", "Itt vagyok."]
+        - ["you", "Tanár vagy.", "Itt vagy."]
+        - ["he, she", "Ő tanár.", "Ő itt van."]
+        - ["we", "Tanárok vagyunk.", "Itt vagyunk."]
+        - ["you (plural)", "Tanárok vagytok.", "Itt vagytok."]
+        - ["they", "Ők tanárok.", "Ők itt vannak."]
+  - type: example
+    payload:
+      hungarian: "Ki ez? — Ő Anna. Ő tanár."
+      english: "Who is this? — She is Anna. She is a teacher."
+  - type: example
+    payload:
+      hungarian: "Péter az irodában van."
+      english: "Péter is in the office."
+  - type: example
+    payload:
+      hungarian: "Hideg van, mínusz öt fok."
+      english: "It is cold, minus five degrees."
+  - type: callout
+    payload:
+      text: >-
+        In the past and the future nothing is left out: Anna tanár volt (Anna was a teacher), Anna
+        tanár lesz (Anna will be a teacher).
