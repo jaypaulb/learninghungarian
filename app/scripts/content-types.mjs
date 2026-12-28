@@ -396,14 +396,14 @@ const scenarios = {
       // The file is named after the id, so two files cannot claim one.
       if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
       if (parsed.data.status === 'draft' && !includeDrafts) continue;
-      found.push(parsed.data);
+      found.push({ ...parsed.data, file });
     }
     return found;
   },
 
   async importAll(client, docs) {
     for (const s of docs) {
-      const { version, status, sources, provenance, ...content } = s;
+      const { version, status, sources, provenance, file, ...content } = s;
       const hash = contentHash(content);
       const row = (await client.query('SELECT content_version, content_hash FROM scenarios WHERE id=$1', [s.id])).rows[0];
       guardVersion('scenario', s.id, version, hash, row && { version: row.content_version, hash: row.content_hash });
@@ -423,7 +423,22 @@ const scenarios = {
   },
 
   // Spoken by the Piper service when asked for, never pre-generated.
-  audioStrings: () => []
+  audioStrings: () => [],
+
+  // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything
+  // else is English: title, setting, the two roles, the goals and every `en`.
+  hungarianStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ s) => [
+      { text: s.opening.hu, file: s.file, at: 'opening.hu', kind: 'teaching' },
+      ...s.phrases.map((/** @type {{ hu: string }} */ p, /** @type {number} */ i) => ({
+        text: p.hu,
+        file: s.file,
+        at: `phrases[${i}].hu`,
+        kind: 'teaching'
+      }))
+    ]),
+  // No exercises or review items.
+  items: () => []
 };
 
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */

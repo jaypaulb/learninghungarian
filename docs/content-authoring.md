@@ -95,7 +95,7 @@ sources: ["..."]
 provenance: { authoredBy: "...", validatedBy: "...", validatedOn: "2026-12-28" }
 ```
 
-Every goal should be reachable with the phrases. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
+Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints). English: `title`, `setting`, `aiRole`, `learnerRole`, `goals` and every `en`. Every goal should be reachable with the phrases. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
 
 ## Skill tags
 
