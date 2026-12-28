@@ -12,11 +12,12 @@
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
-  import type { StoryToken } from '$lib/engine/story';
+  import type { StoryPicture, StorySeries, StoryToken } from '$lib/engine/story';
   import HuText from '$lib/word/HuText.svelte';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
   import PlayIcon from './PlayIcon.svelte';
+  import ReadingAloud from './ReadingAloud.svelte';
   import StoryPlayer, { silent } from './StoryPlayer.svelte';
   import { changeVisitorCounts, HIDE_DEFAULT, hideAfter, setHideAfter, visitorCounts, type Counts } from './visitor';
 
@@ -24,7 +25,8 @@
     id: string;
     title: string;
     level: string;
-    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null }[];
+    series: StorySeries;
+    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null; image: StoryPicture | null }[];
     next: { id: string; title: string; titleEn: string } | null;
   };
   let {
@@ -65,6 +67,8 @@
   let player = $state<StoryPlayer>();
   let audio = $state(silent());
   let listenFirst = $state(false);
+  let aloud = $state(false);
+  let aloudAt = $state(0); // kept while the page is open, so that closing by mistake loses nothing
   const hasAudio = sentences.some((s) => s.audioUrl);
 
   /** Listen first: the text waits until its clip has been heard. */
@@ -125,6 +129,10 @@
       if (covered(index)) waiting.add(index);
       else meet(index);
     }
+    keepPlace(index);
+  }
+
+  function keepPlace(index: number) {
     if (index <= reached) return;
     reached = index;
     if (!signedIn || finished) return;
@@ -210,6 +218,11 @@
   {#if who}<span class="mr-2 text-sm font-semibold uppercase text-text-muted"><span class="sr-only">Speaker </span>{who}<span class="sr-only">: </span></span>{/if}
 {/snippet}
 
+{#snippet picture(image: StoryPicture | null)}
+  <!-- The manifest's pictures are 800 px wide. Its room is kept, so that nothing moves when it arrives. -->
+  {#if image}<img src="/img/{image.file}" alt={image.alt} width="800" height="600" loading="lazy" class="mb-3 aspect-[4/3] h-auto w-full max-w-md rounded-lg bg-action-tint object-cover" />{/if}
+{/snippet}
+
 {#snippet hungarian(block: (typeof sentences)[number]['blocks'][number])}
   <span lang="hu" class="whitespace-nowrap text-xl leading-snug text-text-strong"
     >{block.before}{#each block.token.parts ?? [block.token.t] as part, i}{#if i}<span class="font-semibold text-action">{part}</span>{:else}{part}{/if}{/each}{block.after}</span
@@ -247,7 +260,38 @@
       }}>Listen first</button
     >
   {/if}
+  {#if story.series === 'bedtime'}
+    <button
+      type="button"
+      class={button}
+      disabled={!ready}
+      aria-haspopup="dialog"
+      onclick={() => {
+        if (audio.playing) player?.toggle(audio.current); // pauses it
+        aloud = true;
+      }}>Reading aloud</button
+    >
+  {/if}
 </div>
+
+{#if aloud}
+  <ReadingAloud
+    title={story.title}
+    {sentences}
+    bind:at={aloudAt}
+    playing={audio.playing && audio.current === aloudAt}
+    onshow={(index) => {
+      meet(index); // its English is under every word
+      keepPlace(index);
+    }}
+    onplay={(index) => player?.toggle(index)}
+    onclose={() => (aloud = false)}
+    onfinish={() => {
+      aloudAt = 0;
+      if (!finished) finish();
+    }}
+  />
+{/if}
 
 {#if listenFirst}
   <p class="mt-3 text-sm text-text-muted">Each sentence shows once you have listened to it.</p>
@@ -312,6 +356,7 @@
         aria-current={audio.current === sentence.index || undefined}
         class="relative -mx-4 scroll-mb-8 scroll-mt-4 px-4 py-4 first:rounded-t-xl last:rounded-b-xl aria-[current]:bg-action-line/50 md:-mx-6 md:px-6"
       >
+        {@render picture(sentence.image)}
         <div class="flex flex-wrap items-start gap-x-1 gap-y-3 {covered(sentence.index) ? '[&>[data-word]]:invisible' : ''}">
           {@render listen(sentence.index)}
           {#if sentence.speaker}<span class="pt-1">{@render speaker(sentence.speaker)}</span>{/if}
@@ -354,6 +399,7 @@
   <!-- A sentence's button stands in its padding, which never parts from its first word at the end of a line. -->
   <div class="mt-4 space-y-4 rounded-xl bg-card p-4 text-xl leading-loose text-text-strong shadow-md md:p-6" data-testid="tap">
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
+      {@render picture(paragraph[0].image)}
       <p>
         {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}

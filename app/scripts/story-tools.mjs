@@ -163,7 +163,7 @@ export function reviewPrompt(/** @type {import('../src/lib/engine/story').Story}
       const about = [w.name && 'name', w.sound && 'sound word', w.lemma && `lemma ${w.lemma}`, w.pos, w.tags && `declared form: ${w.tags.join(' + ') || 'dictionary form'}`, w.checked && `author's note: ${w.checked}`];
       return `    ${w.t} = ${w.g} (${about.filter(Boolean).join('; ')})${w.parts ? ` [${w.parts.join('|')}]` : ''}`;
     });
-    return `${s.id}${s.speaker ? ` (speaker ${s.speaker})` : ''}\n  hu: ${s.hu}\n  en: ${s.en}\n${words.join('\n')}`;
+    return `${s.id}${s.speaker ? ` (speaker ${s.speaker})` : ''}\n  hu: ${s.hu}\n  en: ${s.en}\n${s.image ? `  picture above it: ${s.image.alt}\n` : ''}${words.join('\n')}`;
   });
   const questions = (story.questions ?? []).map((q) => `${q.id} (${q.type}): ${JSON.stringify(q.payload)}`);
   const phrases = (story.phrases ?? []).map((p) => `phrase ${p.n}: ${p.hu} = ${p.en}`);
@@ -177,6 +177,7 @@ Check, one by one:
 4. Is anything too hard for ${story.level}: word order, idiom, a construction, or a rare meaning of an easy word?
 5. Would a native speaker find any sentence odd, stiff or unidiomatic, even if it is grammatical?
 6. Every question: answerable from the story alone, with the marked answer right and no other answer defensible?
+7. Every picture description: does it agree with the story at that sentence?
 
 Report every finding on its own line as:
 sentence id | severity | problem | correction

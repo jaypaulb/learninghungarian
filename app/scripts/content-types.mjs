@@ -931,7 +931,10 @@ const stories = {
       const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
       guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
       if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
-      const sentences = s.sentences.map((/** @type {{ id: string, hu: string }} */ x) => ({ ...x, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`) }));
+      const sentences = s.sentences.map((/** @type {import('../src/lib/engine/story').StorySentence} */ x) => {
+        if (x.image) requireIllustration(loadImageManifest(), x.image, `${s.file} ${x.id}`);
+        return { ...x, image: x.image && { file: x.image.file, alt: x.image.alt }, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`) };
+      });
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
@@ -947,8 +950,8 @@ const stories = {
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
       await client.query(
-        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url)
-         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl'
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url, image)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl', x->'image'
          FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
         [s.id, JSON.stringify(sentences)]
       );
@@ -1006,6 +1009,7 @@ const stories = {
       c.en(s.illustration?.alt, 'illustration.alt');
       s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
       for (const x of s.sentences) {
+        c.en(x.image?.alt, `sentences[${x.id}].image.alt`);
         c.unit(() => {
           c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
           c.en(x.en, `sentences[${x.id}].en`);

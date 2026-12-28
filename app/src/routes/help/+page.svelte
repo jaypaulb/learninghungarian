@@ -28,7 +28,7 @@
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -260,6 +260,20 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet readingAloud()}
+      <p>
+        The bedtime stories are for reading to a small child, and some have pictures between the sentences. Press “Reading
+        aloud” at the top of one: it fills the screen with one sentence in large type, the English under every word, and the
+        picture above. A picture stays until the next one.
+      </p>
+      <p>
+        “Next” and “Back” turn the page. The round button says the sentence for you, and “Show sentence in English” tells
+        you what it means as a whole. “Close” takes you back to the story; press “Reading aloud” again to go on from the
+        same sentence. “The end”, on the last one, marks the story as finished.
+      </p>
+    {/snippet}
+    {@render section('reading-aloud', 'reading-aloud', 'One sentence of a story in large type with English under each word, below a picture, with the buttons Back, Close and Next.', readingAloud)}
 
     {#snippet afterStory()}
       <p>
