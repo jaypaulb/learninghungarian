@@ -86,23 +86,11 @@ test.describe('read and practice switched on', () => {
       expect((await page.locator('header').boundingBox())!.height, `header rows at ${width}px`).toBeLessThan(rows * 70);
     }
   });
-
-  test('an area without a page yet says so, and search engines are told to skip it', async ({ page, request }) => {
-    const { url, app } = await startApp({ PUBLIC_FEATURES: 'dictionary' });
-    try {
-      await page.goto(`${url}/dictionary`);
-      await expect(page.getByText('not built yet')).toBeVisible();
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-      await expectNoA11yViolations(page);
-      expect((await request.get(`${url}/read`)).status()).toBe(404);
-    } finally {
-      app.kill();
-    }
-  });
 });
 
-// A copy of the app with routes of its own under /read, which are open without the server's help.
-test.describe('an area whose routes exist', () => {
+// A copy of the app with routes of its own under /read, which are open without the server's help, and
+// none under /dictionary: the app itself has a page for every area now.
+test.describe('areas with and without routes', () => {
   const PATHS = ['/read', '/read/a-story', '/%72ead', '/read/a-story/data'];
   let copy: string;
   test.beforeAll(async () => {
@@ -115,11 +103,12 @@ test.describe('an area whose routes exist', () => {
     writeFileSync(join(read, '+page.svelte'), '<h1>All stories</h1>');
     writeFileSync(join(read, '[story]/+page.svelte'), '<h1>One story</h1>');
     writeFileSync(join(read, '[story]/data/+server.ts'), "export const GET = () => new Response('data');");
+    rmSync(join(copy, 'src/routes/dictionary'), { recursive: true });
     await buildApp(copy);
   });
   test.afterAll(() => rmSync(copy, { recursive: true, force: true }));
 
-  test('answers 404 at every depth while it is off, also for links followed in the browser', async ({ page, request }) => {
+  test('an area with routes answers 404 at every depth while it is off, also for links followed in the browser', async ({ page, request }) => {
     const { url, app } = await startApp({ PUBLIC_FEATURES: '' }, copy);
     try {
       for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(404);
@@ -137,12 +126,25 @@ test.describe('an area whose routes exist', () => {
     }
   });
 
-  test('answers at every depth once it is on', async ({ page, request }) => {
+  test('an area with routes answers at every depth once it is on', async ({ page, request }) => {
     const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' }, copy);
     try {
       for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(200);
       await page.goto(`${url}/read/a-story`);
       await expect(page.getByRole('heading', { name: 'One story' })).toBeVisible();
+    } finally {
+      app.kill();
+    }
+  });
+
+  test('an area without a page yet says so, and search engines are told to skip it', async ({ page, request }) => {
+    const { url, app } = await startApp({ PUBLIC_FEATURES: 'dictionary' }, copy);
+    try {
+      await page.goto(`${url}/dictionary`);
+      await expect(page.getByText('not built yet')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expectNoA11yViolations(page);
+      expect((await request.get(`${url}/read`)).status()).toBe(404);
     } finally {
       app.kill();
     }
