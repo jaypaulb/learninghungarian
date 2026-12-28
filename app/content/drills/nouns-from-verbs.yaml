@@ -1,0 +1,85 @@
+id: drill-nouns-from-verbs
+title: "Smoking is harmful"
+skill: meetings
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: smoking
+    ask: choice
+    hu: "A ___ káros az egészségre."
+    en: "Smoking is harmful to your health."
+    options: ["dohányzik", "dohányozni", "dohányzás"]
+    answer: "dohányzás"
+    why: "After a (the) we need a noun: -ás."
+  - id: like-swimming
+    ask: choice
+    hu: "Szeretem az ___."
+    en: "I like swimming."
+    options: ["úszást", "úszni", "úszik"]
+    answer: "úszást"
+    why: "After az (the) we need a noun, and it is the object: -ást."
+  - id: want-to-read
+    ask: choice
+    hu: "___ akarok, nem tévét nézni."
+    en: "I want to read, not watch TV."
+    options: ["Olvasás", "Olvasok", "Olvasni"]
+    answer: "Olvasni"
+    why: "What you want to do, with akar: the -ni form."
+  - id: writing-the-book
+    ask: choice
+    hu: "A könyv ___ két évig tartott."
+    en: "Writing the book took two years."
+    options: ["megírni", "megírása", "megírás"]
+    answer: "megírása"
+    why: "The book is the owner of the noun: megírása."
+  - id: finding-the-flat
+    ask: choice
+    hu: "A lakás ___ nehéz volt."
+    en: "Finding the flat was difficult."
+    options: ["megtalálása", "megtalálás", "megtalálni"]
+    answer: "megtalálása"
+    why: "The flat is the owner of the noun: megtalálása."
+  - id: i-have-a-meeting
+    ask: choice
+    hu: "Ma délután ___ van, nem érek rá."
+    en: "I have a meeting this afternoon; I'm not free."
+    options: ["megbeszélni", "megbeszélésem", "megbeszélek"]
+    answer: "megbeszélésem"
+    why: "Megbeszélés is a meeting. I have one: megbeszélésem van."
+  - id: sleep-important
+    ask: choice
+    hu: "Az ___ fontos: aludj legalább hét órát!"
+    en: "Sleep is important: sleep at least seven hours!"
+    options: ["alvás", "alszik", "aludni"]
+    answer: "alvás"
+    why: "After az (the) we need a noun: alvás."
+  - id: fed-up-waiting
+    ask: choice
+    hu: "Elegem van a ___."
+    en: "I am fed up with waiting."
+    options: ["várakozásból", "várakozásra", "várakozni"]
+    answer: "várakozásból"
+    why: "Elegem van (I am fed up) takes -ból or -ből."
+  - id: no-parking
+    ask: choice
+    hu: "Itt tilos a ___."
+    en: "Parking is forbidden here."
+    options: ["parkolás", "parkolni", "parkoló"]
+    answer: "parkolás"
+    why: "The action is parkolás. Parkoló is a car park."
+  - id: postponing
+    ask: choice
+    hu: "A döntés ___ hiba volt."
+    en: "Postponing the decision was a mistake."
+    options: ["elhalasztás", "elhalasztani", "elhalasztása"]
+    answer: "elhalasztása"
+    why: "The decision is the owner of the noun: elhalasztása."
