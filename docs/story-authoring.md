@@ -192,7 +192,7 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 
 **Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it.
+**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it, and stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own.
 
 ## The level check
 

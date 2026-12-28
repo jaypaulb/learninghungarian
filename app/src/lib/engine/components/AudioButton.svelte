@@ -1,6 +1,7 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
+  import AudioFailed from './AudioFailed.svelte';
   // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
   let { src, label = 'Play audio', compact = false, onFail }: { src: string; label?: string; compact?: boolean; onFail?: () => void } = $props();
   let audio: HTMLAudioElement | undefined = $state();
@@ -37,7 +38,7 @@
   onerror={fail}
 ></audio>
 {#if failed}
-  <span class="inline-flex h-8 items-center rounded-full border border-red-200 bg-red-50 px-2 text-xs text-red-700" title="Audio failed to play">⚠ audio</span>
+  <AudioFailed />
 {:else}
   <button
     onclick={play}

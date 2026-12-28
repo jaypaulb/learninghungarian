@@ -868,7 +868,7 @@ const stories = {
       const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
       guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
       if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
-      for (const x of s.sentences) withAudio(x.hu, `${s.file} ${x.id}`);
+      const sentences = s.sentences.map((/** @type {{ id: string, hu: string }} */ x) => ({ ...x, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`) }));
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
@@ -884,10 +884,10 @@ const stories = {
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
       await client.query(
-        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens)
-         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens'
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl'
          FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
-        [s.id, JSON.stringify(s.sentences)]
+        [s.id, JSON.stringify(sentences)]
       );
 
       // A question that left the file keeps its row, with the old content_version: answers refer to it.
