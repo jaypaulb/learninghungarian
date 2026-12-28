@@ -6,7 +6,7 @@ series: hungary
 position: 4
 examTopic: history
 version: 1
-status: draft
+status: reviewed
 minutes: 6
 newWords: ["szobor", "fejedelem", "keresztény", "korona", "megye"]
 newGrammar: []
@@ -20,13 +20,15 @@ sources:
   - "HVG, Negyven éve tért haza a Szent Korona (the crown Stephen was sent was lost over the centuries): https://hvg.hu/kultura/20180106_Negyven_eve_tert_haza_a_Szent_Korona"
 provenance:
   authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
 sentences:
   - id: s1
     hu: "A budai várban áll egy szobor: egy király ül a lován, a fején korona van."
     en: "There is a statue in Buda Castle: a king is sitting on his horse, with a crown on his head."
     tokens:
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "budai", g: "Buda", lemma: "budai" }
+      - { t: "budai", g: "of Buda", lemma: "budai" }
       - { t: "várban", g: "in the castle", lemma: "vár", parts: ["vár", "ban"] }
       - { t: "áll", g: "stands", lemma: "áll" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -109,7 +111,7 @@ sentences:
     tokens:
       - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
       - { t: "száz", g: "hundred", lemma: "száz" }
-      - { t: "évvel", g: "years", lemma: "év", parts: ["év", "vel"] }
+      - { t: "évvel", g: "(by) years", lemma: "év", parts: ["év", "vel"] }
       - { t: "később", g: "later", lemma: "későn" }
       - { t: "Géza", g: "Géza", name: true }
       - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
@@ -125,15 +127,14 @@ sentences:
       - { t: "hogy", g: "(that)", lemma: "hogy" }
       - { t: "fejedelem", g: "ruling prince", lemma: "fejedelem" }
   - id: s9
-    hu: "– A magyarok vezetője. De ő még nem volt király."
-    en: "\"The leader of the Hungarians. But he wasn't a king yet.\""
+    hu: "– A magyarok vezetője. De ő nem volt király."
+    en: "\"The leader of the Hungarians. But he wasn't a king.\""
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }
       - { t: "vezetője", g: "their leader", lemma: "vezető", parts: ["vezető", "je"] }
       - { t: "De", g: "but", lemma: "de" }
       - { t: "ő", g: "he", lemma: "ő" }
-      - { t: "még", g: "yet", lemma: "még" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "was", lemma: "van" }
       - { t: "király", g: "king", lemma: "király" }
@@ -268,8 +269,8 @@ sentences:
       - { t: "egész", g: "whole", lemma: "egész" }
       - { t: "nap", g: "day", lemma: "nap" }
   - id: s20
-    hu: "– Ennek a királynak sok dolga volt! Az ország keresztény lett, és új törvényeket kapott."
-    en: "\"This king had a lot to do! The country became Christian, and it was given new laws.\""
+    hu: "– Ennek a királynak sok dolga volt! Az ország keresztény lett, és István új törvényeket hozott."
+    en: "\"This king had a lot to do! The country became Christian, and István made new laws.\""
     tokens:
       - { t: "Ennek", g: "this (had)", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -282,9 +283,10 @@ sentences:
       - { t: "keresztény", g: "Christian", lemma: "keresztény" }
       - { t: "lett", g: "became", lemma: "lesz" }
       - { t: "és", g: "and", lemma: "és" }
+      - { t: "István", g: "István", name: true }
       - { t: "új", g: "new", lemma: "új" }
       - { t: "törvényeket", g: "laws (object)", lemma: "törvény", parts: ["törvény", "ek", "et"] }
-      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "hozott", g: "brought (made)", lemma: "hoz", parts: ["hoz", "ott"] }
   - id: s21
     hu: "– István megyéket is szervezett, hogy könnyebb legyen vezetni az országot."
     en: "\"István also set up counties to make the country easier to run.\""
@@ -378,7 +380,7 @@ sentences:
       - { t: "ad", g: "gives", lemma: "ad" }
       - { t: "neki", g: "to him", lemma: "ő" }
   - id: s28
-    hu: "– Például azt, hogy fogadja szívesen a vendégeket. A vendégek más nyelvet és más szokásokat hoznak magukkal."
+    hu: "– Például azt, hogy fogadja szívesen a vendégeket. A vendégek más nyelveket és más szokásokat hoznak magukkal."
     en: "\"For example, that he should welcome guests. Guests bring other languages and other customs with them.\""
     tokens:
       - { t: "Például", g: "for example", lemma: "például" }
@@ -391,7 +393,7 @@ sentences:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "vendégek", g: "guests", lemma: "vendég", parts: ["vendég", "ek"] }
       - { t: "más", g: "other", lemma: "más" }
-      - { t: "nyelvet", g: "language (object)", lemma: "nyelv", parts: ["nyelv", "et"] }
+      - { t: "nyelveket", g: "languages (object)", lemma: "nyelv", parts: ["nyelv", "ek", "et"] }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "más", g: "other", lemma: "más" }
       - { t: "szokásokat", g: "customs (object)", lemma: "szokás", parts: ["szokás", "ok", "at"] }

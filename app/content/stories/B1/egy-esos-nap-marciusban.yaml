@@ -6,7 +6,7 @@ series: hungary
 position: 5
 examTopic: history
 version: 1
-status: draft
+status: reviewed
 minutes: 6
 newWords: ["nyomda", "nyomdász", "vers", "költő", "pecsét", "kávéház"]
 newGrammar: []
@@ -20,6 +20,8 @@ sources:
   - "Wikipedia, Petőfi Sándor (the battle of Segesvár, 31 July 1849): https://hu.wikipedia.org/wiki/Pet%C5%91fi_S%C3%A1ndor"
 provenance:
   authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
 sentences:
   - id: s1
     hu: "1848. március 14-én este fontos hír érkezett Pestre: Bécsben kitört a forradalom!"
@@ -69,7 +71,7 @@ sentences:
       - { t: "eső", g: "rain", lemma: "eső" }
       - { t: "Néhány", g: "a few", lemma: "néhány" }
       - { t: "fiatal", g: "young person", lemma: "fiatal" }
-      - { t: "mégsem", g: "still not", lemma: "mégsem" }
+      - { t: "mégsem", g: "even so not", lemma: "mégsem" }
       - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
       - { t: "otthon", g: "at home", lemma: "otthon" }
   - id: s4
@@ -103,7 +105,7 @@ sentences:
       - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
       - { t: "ponttal", g: "with points", lemma: "pont", parts: ["pont", "tal"] }
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
-      - { t: "kíván", g: "wishes", lemma: "kíván" }
+      - { t: "kíván", g: "wishes for", lemma: "kíván" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "magyar", g: "Hungarian", lemma: "magyar" }
       - { t: "nemzet", g: "nation", lemma: "nemzet" }
@@ -190,17 +192,18 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "lehet", g: "it is possible", lemma: "lesz" }
   - id: s10
-    hu: "Pecsét persze nem volt. Pecsétet a cenzor adott, miután elolvasta a szöveget."
+    hu: "Pecsét persze nem volt. A pecsétet a cenzor adta, miután elolvasta a szöveget."
     en: "There was no stamp, of course. The stamp came from the censor, after he had read the text."
     tokens:
       - { t: "Pecsét", g: "stamp", lemma: "pecsét" }
       - { t: "persze", g: "of course", lemma: "persze" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "was", lemma: "van" }
-      - { t: "Pecsétet", g: "stamp (object)", lemma: "pecsét", parts: ["Pecsét", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pecsétet", g: "stamp (object)", lemma: "pecsét", parts: ["pecsét", "et"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "cenzor", g: "censor", lemma: "cenzor", checked: "the usual word for the official who read texts before printing" }
-      - { t: "adott", g: "gave", lemma: "ad", parts: ["ad", "ott"] }
+      - { t: "adta", g: "gave", lemma: "ad", parts: ["ad", "t", "a"] }
       - { t: "miután", g: "after", lemma: "miután" }
       - { t: "elolvasta", g: "he had read", lemma: "elolvas", parts: ["elolvas", "t", "a"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -260,18 +263,18 @@ sentences:
       - { t: "újra", g: "again", lemma: "újra" }
       - { t: "leírta", g: "wrote down", lemma: "leír", parts: ["leír", "t", "a"] }
       - { t: "az", g: "the", lemma: "az" }
-      - { t: "egészet", g: "whole (object)", lemma: "egész", parts: ["egész", "et"] }
+      - { t: "egészet", g: "whole thing (object)", lemma: "egész", parts: ["egész", "et"] }
   - id: s14
-    hu: "Végre repültek az ablakból az első lapok, és a tömeg a verset olvasta."
+    hu: "Végre repültek az első lapok az ablakból, és a tömeg a verset olvasta."
     en: "At last the first sheets were flying out of the window, and the crowd was reading the poem."
     tokens:
       - { t: "Végre", g: "at last", lemma: "végre" }
       - { t: "repültek", g: "they flew", lemma: "repül", parts: ["repül", "t", "ek"] }
       - { t: "az", g: "the", lemma: "az" }
-      - { t: "ablakból", g: "from the window", lemma: "ablak", parts: ["ablak", "ból"] }
-      - { t: "az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
       - { t: "lapok", g: "sheets", lemma: "lap", parts: ["lap", "ok"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakból", g: "from the window", lemma: "ablak", parts: ["ablak", "ból"] }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "tömeg", g: "crowd", lemma: "tömeg" }
@@ -358,7 +361,7 @@ sentences:
       - { t: "börtönben", g: "in prison", lemma: "börtön", parts: ["börtön", "ben"] }
   - id: s20
     hu: "Este a Nemzeti Színházban a közönség egy idő után már zenét akart hallani, és népdalokat is énekeltek."
-    en: "In the evening, in the National Theatre, after a while the audience wanted to hear music, and there was singing of folk songs too."
+    en: "That evening in the National Theatre the audience soon wanted to hear music, and folk songs were sung too."
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "a", g: "the", lemma: "a" }
@@ -418,9 +421,9 @@ sentences:
       - { t: "tábornok", g: "general", lemma: "tábornok" }
       - { t: "letette", g: "put down", lemma: "letesz" }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "fegyvert", g: "weapon (object)", lemma: "fegyver", parts: ["fegyver", "t"] }
+      - { t: "fegyvert", g: "weapon (object; that is, he surrendered)", lemma: "fegyver", parts: ["fegyver", "t"] }
   - id: s24
-    hu: "Október 6-án kivégezték Batthyány Lajost, Aradon pedig tizenhárom katonai vezetőt."
+    hu: "Október 6-án kivégezték Batthyány Lajost, Aradon pedig tizenhárom katonai vezetőt végeztek ki."
     en: "On 6 October Lajos Batthyány was executed, and thirteen military leaders were executed in Arad."
     tokens:
       - { t: "Október", g: "October", lemma: "október" }
@@ -433,6 +436,8 @@ sentences:
       - { t: "tizenhárom", g: "thirteen", lemma: "tizenhárom" }
       - { t: "katonai", g: "military", lemma: "katonai" }
       - { t: "vezetőt", g: "leader (object)", lemma: "vezető", parts: ["vezető", "t"] }
+      - { t: "végeztek", g: "they executed", lemma: "végez" }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
   - id: s25
     hu: "Petőfi akkor már nem élt: július végén egy csatában tűnt el. Huszonhat éves volt."
     en: "Petőfi was no longer alive by then: he had disappeared in a battle at the end of July. He was twenty-six years old."

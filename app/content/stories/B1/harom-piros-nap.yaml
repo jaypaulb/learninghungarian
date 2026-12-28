@@ -6,7 +6,7 @@ series: hungary
 position: 3
 examTopic: symbols
 version: 1
-status: draft
+status: reviewed
 minutes: 6
 newWords: ["naptár", "zászló", "kokárda", "tűzijáték", "lyuk"]
 newGrammar: []
@@ -17,6 +17,8 @@ sources:
   - "Budapest Government Office, study guide of September 2026 (Stephen as first king and founder of the state; the cockade; 23 October 1956; the flag with the hole): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
 provenance:
   authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
 sentences:
   - id: s1
     hu: "Sofia Spanyolországból jött, és egy kis magyar városban lakik."
@@ -33,7 +35,7 @@ sentences:
       - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
   - id: s2
     hu: "A konyhájában van egy naptár. A legtöbb nap fekete, de néhány nap piros."
-    en: "There is a calendar in her kitchen. Most of the days are black, but a few days are red."
+    en: "There is a calendar in her kitchen. Most of the days are printed in black, but a few are in red."
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "konyhájában", g: "in her kitchen", lemma: "konyha", parts: ["konyhá", "já", "ban"] }
@@ -65,7 +67,7 @@ sentences:
       - { t: "zárva", g: "closed", lemma: "zárva" }
       - { t: "van", g: "is", lemma: "van" }
   - id: s4
-    hu: "Az utcán mindenhol zászlók vannak. Az emberek kis piros-fehér-zöld virágot hordanak a kabátjukon."
+    hu: "Az utcán mindenhol zászlók vannak. Az emberek kis piros-fehér-zöld virágot viselnek a kabátjukon."
     en: "There are flags everywhere in the street. People are wearing little red, white and green flowers on their coats."
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
@@ -78,7 +80,7 @@ sentences:
       - { t: "kis", g: "small", lemma: "kis" }
       - { t: "piros-fehér-zöld", g: "red-white-green", lemma: "piros-fehér-zöld", checked: "three colour adjectives joined with hyphens, the usual name of the Hungarian colours" }
       - { t: "virágot", g: "flower (object)", lemma: "virág", parts: ["virág", "ot"] }
-      - { t: "hordanak", g: "they wear", lemma: "hord", parts: ["hord", "anak"] }
+      - { t: "viselnek", g: "they wear", lemma: "visel", parts: ["visel", "nek"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kabátjukon", g: "on their coats", lemma: "kabát", parts: ["kabát", "juk", "on"] }
   - id: s5
@@ -188,11 +190,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kabátján", g: "on your coat (polite)", lemma: "kabát", parts: ["kabát", "já", "n"] }
   - id: s11
-    hu: "Az öreg nevet. – Augusztusban nem hordok kabátot."
-    en: "The old man laughs. \"I don't wear a coat in August.\""
+    hu: "Pali bácsi nevet. – Augusztusban nem hordok kabátot."
+    en: "Uncle Pali laughs. \"I don't wear a coat in August.\""
     tokens:
-      - { t: "Az", g: "the", lemma: "az" }
-      - { t: "öreg", g: "old man", lemma: "öreg" }
+      - { t: "Pali", g: "Pali", name: true }
+      - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
       - { t: "Augusztusban", g: "in August", lemma: "augusztus", parts: ["Augusztus", "ban"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -356,7 +358,7 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
   - id: s22
     hu: "– Pali bácsi, nem nézte meg a naptárt? – nevet Sofia. – Jöjjön be, ma nekem van tejem!"
-    en: "\"Uncle Pali, didn't you look at the calendar?\" laughs Sofia. \"Come in! Today I'm the one with milk!\""
+    en: "\"Uncle Pali, didn't you look at the calendar?\" Sofia asks with a laugh. \"Come in! Today I'm the one with milk!\""
     tokens:
       - { t: "Pali", g: "Pali", name: true }
       - { t: "bácsi", g: "uncle (to an older man)", lemma: "bácsi" }
@@ -469,7 +471,7 @@ sentences:
       - { t: "emlékszem", g: "I remember", lemma: "emlékszik", parts: ["emléksz", "em"] }
   - id: s30
     hu: "Egy percig csendben ülnek. A kávé lassan kihűl."
-    en: "They sit in silence for a minute. The coffee is slowly getting cold."
+    en: "They sit in silence for a minute. The coffee slowly goes cold."
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "percig", g: "for a minute", lemma: "perc", parts: ["perc", "ig"] }

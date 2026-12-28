@@ -6,7 +6,7 @@ series: hungary
 position: 1
 examTopic: symbols
 version: 1
-status: draft
+status: reviewed
 minutes: 5
 newWords: ["ferde", "kereszt", "korona", "láda", "idegenvezető", "címer", "zászló", "jelkép"]
 newGrammar: []
@@ -19,6 +19,8 @@ sources:
   - "Wikipedia, Szent Korona (the chest of 1638 and the cross; Fort Knox): https://hu.wikipedia.org/wiki/Szent_Korona"
 provenance:
   authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
 sentences:
   - id: s1
     hu: "Január van, és nagyon hideg."
@@ -218,7 +220,7 @@ sentences:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "három", g: "three", lemma: "három" }
       - { t: "zöld", g: "green", lemma: "zöld" }
-      - { t: "dombot", g: "hills (object)", lemma: "domb", parts: ["domb", "ot"] }
+      - { t: "dombot", g: "hill (object; singular after a number)", lemma: "domb", parts: ["domb", "ot"] }
       - { t: "látok", g: "see", lemma: "lát" }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -308,8 +310,8 @@ sentences:
     en: "Bence is still looking at the crown."
     tokens:
       - { t: "Bence", g: "Bence", name: true }
-      - { t: "még", g: "still", lemma: "még" }
-      - { t: "mindig", g: "(still)", lemma: "mindig" }
+      - { t: "még", g: "(even)", lemma: "még" }
+      - { t: "mindig", g: "still", lemma: "mindig" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
       - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
@@ -340,7 +342,7 @@ sentences:
       - { t: "került", g: "ended up", lemma: "kerül", parts: ["kerül", "t"] }
   - id: s23
     hu: "– 1953-tól Amerikában őrizték, egy katonai bázison. Csak 1978 januárjában jött haza."
-    en: "\"From 1953 it was kept in America, on a military base. It only came home in January 1978.\""
+    en: "\"From 1953 it was kept in America, on a military base. It did not come home until January 1978.\""
     tokens:
       - { t: "1953-tól", g: "from 1953", lemma: "1953", checked: "a number in figures with its case ending" }
       - { t: "Amerikában", g: "in America", name: true }
