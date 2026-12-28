@@ -274,7 +274,11 @@ ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --ur
 
 It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
 counts at the end. It runs in one transaction, so a failure leaves the old data in place.
-Running it again with unchanged data does nothing (`--force` imports anyway).
+Running it again with unchanged data and importer does nothing (`--force` imports anyway).
+
+**Re-import needed:** a database filled by the first importer version holds wrong verb tags (false
+causatives among them). After deploying the corrected importer, run the command above again; its new
+revision makes it import even from the same file. Word ids, rank and level are kept.
 
 To load the exact copy this release was built with instead (see
 [word-engine](../word-engine/README.md)):

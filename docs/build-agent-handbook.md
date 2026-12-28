@@ -148,6 +148,7 @@ New kinds of content (stories, drills and so on) are registered in `app/scripts/
 Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
 rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
 needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
 
 ## Adding a migration
 

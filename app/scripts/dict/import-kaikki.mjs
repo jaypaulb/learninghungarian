@@ -14,7 +14,7 @@ import { entryForms } from './tags.mjs';
 
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again. */
-const IMPORTER = 2;
+const IMPORTER = 3;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());

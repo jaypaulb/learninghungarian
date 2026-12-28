@@ -182,9 +182,15 @@ function templateForms(args) {
     const match = /^(\d+)(-alt|-elt|-2po)?$/.exec(name);
     if (!match) continue;
     // "-2po" is the -lak form of the block that starts at that number.
-    const n = Number(match[1]);
-    const cell = match[2] === '-2po' ? CELLS.get(n)?.map((t) => (t === '1sg' ? 'object-2nd' : t === 'indefinite' ? '1sg' : t)) : CELLS.get(n);
+    let n = Number(match[1]);
+    // Four templates (eszik, ...) have no 192 and number the last five cells one too high.
+    if (n >= 193 && n <= 197 && !args['192'] && args['197']) n -= 1;
+    // Cell 83 is filled for every verb but printed only where a causative is declared.
+    if (n === 83 && !args.caus && !args.fullcaus) continue;
+    let cell = match[2] === '-2po' ? CELLS.get(n)?.map((t) => (t === '1sg' ? 'object-2nd' : t === 'indefinite' ? '1sg' : t)) : CELLS.get(n);
     if (!cell) continue;
+    // The second spelling of the definite conditional 1pl (-nók/-nők) is the archaic one.
+    if ((n === 42 || n === 142) && match[2]) cell = [...cell, 'archaic'];
     // The template is also given cells that its flags keep out of the printed table.
     if (args.intrans && (match[2] === '-2po' || OBJECT_CELLS.has(n) || (n === 4 && !args['future-participle']))) continue;
     if (args.impers && cell.some((t) => ['1sg', '2sg', '1pl', '2pl'].includes(t))) continue;

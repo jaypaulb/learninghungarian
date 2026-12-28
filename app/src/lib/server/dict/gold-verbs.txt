@@ -1,6 +1,8 @@
 # Hand-written from Hungarian grammar, not from the importer's output. Per verb, one row per
 # paradigm line; persons 1sg 2sg 3sg 1pl 2pl 3pl; "|" separates variants of one cell; "-" none.
 # ind/past/cond/subj: indefinite | definite | lak are the lines .i .d .l
+# caus: the causative ("-": none). acond: the archaic definite conditional 1pl.
+# apot: the archaic definite past of the -hat verb (only where the template numbering was wrong).
 # inf: plain infinitive, then the six personal ones. part: present, past, future, adverbial.
 # "~form": correct, but Wiktionary does not list it, so the importer must not produce it.
 # Checked by Codex (see the pull request). vesz holds two verbs: "take" and "be lost".
@@ -13,13 +15,15 @@ past.i olvastam olvastál olvasott olvastunk olvastatok olvastak
 past.d olvastam olvastad olvasta olvastuk olvastátok olvasták
 past.l olvastalak
 cond.i olvasnék olvasnál olvasna olvasnánk olvasnátok olvasnának
-cond.d olvasnám olvasnád olvasná olvasnánk|olvasnók olvasnátok olvasnák
+cond.d olvasnám olvasnád olvasná olvasnánk olvasnátok olvasnák
 cond.l olvasnálak
 subj.i olvassak olvassál|olvass olvasson olvassunk olvassatok olvassanak
 subj.d olvassam olvassad|olvasd olvassa olvassuk olvassátok olvassák
 subj.l olvassalak
 inf olvasni olvasnom olvasnod olvasnia olvasnunk olvasnotok olvasniuk
 part olvasó olvasott olvasandó olvasva|olvasván
+acond olvasnók
+caus olvastat
 
 = elolvas
 ind.i elolvasok elolvasol elolvas elolvasunk elolvastok elolvasnak
@@ -29,13 +33,15 @@ past.i elolvastam elolvastál elolvasott elolvastunk elolvastatok elolvastak
 past.d elolvastam elolvastad elolvasta elolvastuk elolvastátok elolvasták
 past.l elolvastalak
 cond.i elolvasnék elolvasnál elolvasna elolvasnánk elolvasnátok elolvasnának
-cond.d elolvasnám elolvasnád elolvasná elolvasnánk|elolvasnók elolvasnátok elolvasnák
+cond.d elolvasnám elolvasnád elolvasná elolvasnánk elolvasnátok elolvasnák
 cond.l elolvasnálak
 subj.i elolvassak elolvassál|elolvass elolvasson elolvassunk elolvassatok elolvassanak
 subj.d elolvassam elolvassad|elolvasd elolvassa elolvassuk elolvassátok elolvassák
 subj.l elolvassalak
 inf elolvasni elolvasnom elolvasnod elolvasnia elolvasnunk elolvasnotok elolvasniuk
 part elolvasó elolvasott elolvasandó elolvasva|elolvasván
+acond elolvasnók
+caus elolvastat
 
 = vár
 ind.i várok vársz vár várunk vártok várnak
@@ -45,13 +51,15 @@ past.i vártam vártál várt vártunk vártatok vártak
 past.d vártam vártad várta vártuk vártátok várták
 past.l vártalak
 cond.i várnék várnál várna várnánk várnátok várnának
-cond.d várnám várnád várná várnánk|várnók várnátok várnák
+cond.d várnám várnád várná várnánk várnátok várnák
 cond.l várnálak
 subj.i várjak várjál|várj várjon várjunk várjatok várjanak
 subj.d várjam várjad|várd várja várjuk várjátok várják
 subj.l várjalak
 inf várni várnom várnod várnia várnunk várnotok várniuk
 part váró várt várandó várva|várván
+acond várnók
+caus várat
 
 = játszik
 ind.i játszom|játszok játszol játszik játszunk játszotok|~játsztok játszanak
@@ -61,13 +69,15 @@ past.i játszottam játszottál játszott játszottunk játszottatok játszottak
 past.d játszottam játszottad játszotta játszottuk játszottátok játszották
 past.l játszottalak
 cond.i játszanék|~játszanám játszanál játszana|~játszanék játszanánk játszanátok játszanának
-cond.d játszanám játszanád játszaná játszanánk|játszanók játszanátok játszanák
+cond.d játszanám játszanád játszaná játszanánk játszanátok játszanák
 cond.l játszanálak
 subj.i játsszak|játsszam játsszál|játssz játsszon|~játsszék játsszunk játsszatok játsszanak
 subj.d játsszam játsszad|játszd játssza játsszuk játsszátok játsszák
 subj.l játsszalak
 inf játszani játszanom játszanod játszania játszanunk játszanotok játszaniuk
 part játszó játszott játszandó játszva|játszván
+acond játszanók
+caus játszat
 
 = kér
 ind.i kérek kérsz kér kérünk kértek kérnek
@@ -77,13 +87,15 @@ past.i kértem kértél kért kértünk kértetek kértek
 past.d kértem kérted kérte kértük kértétek kérték
 past.l kértelek
 cond.i kérnék kérnél kérne kérnénk kérnétek kérnének
-cond.d kérném kérnéd kérné kérnénk|kérnők kérnétek kérnék
+cond.d kérném kérnéd kérné kérnénk kérnétek kérnék
 cond.l kérnélek
 subj.i kérjek kérjél|kérj kérjen kérjünk kérjetek kérjenek
 subj.d kérjem kérjed|kérd kérje kérjük kérjétek kérjék
 subj.l kérjelek
 inf kérni kérnem kérned kérnie kérnünk kérnetek kérniük
 part kérő kért kérendő kérve|kérvén
+acond kérnők
+caus kéret
 
 = főz
 ind.i főzök főzöl főz főzünk főztök főznek
@@ -93,13 +105,15 @@ past.i főztem főztél főzött főztünk főztetek főztek
 past.d főztem főzted főzte főztük főztétek főzték
 past.l főztelek
 cond.i főznék főznél főzne főznénk főznétek főznének
-cond.d főzném főznéd főzné főznénk|főznők főznétek főznék
+cond.d főzném főznéd főzné főznénk főznétek főznék
 cond.l főznélek
 subj.i főzzek főzzél|főzz főzzön főzzünk főzzetek főzzenek
 subj.d főzzem főzzed|főzd főzze főzzük főzzétek főzzék
 subj.l főzzelek
 inf főzni főznöm főznöd főznie főznünk főznötök főzniük
 part főző főzött főzendő főzve|főzvén
+acond főznők
+caus ~főzet
 
 = néz
 ind.i nézek nézel néz nézünk néztek néznek
@@ -109,13 +123,15 @@ past.i néztem néztél nézett néztünk néztetek néztek
 past.d néztem nézted nézte néztük néztétek nézték
 past.l néztelek
 cond.i néznék néznél nézne néznénk néznétek néznének
-cond.d nézném néznéd nézné néznénk|néznők néznétek néznék
+cond.d nézném néznéd nézné néznénk néznétek néznék
 cond.l néznélek
 subj.i nézzek nézzél|nézz nézzen nézzünk nézzetek nézzenek
 subj.d nézzem nézzed|nézd nézze nézzük nézzétek nézzék
 subj.l nézzelek
 inf nézni néznem nézned néznie néznünk néznetek nézniük
 part néző nézett nézendő nézve|nézvén
+acond néznők
+caus ~nézet
 
 = ír
 ind.i írok írsz ír írunk írtok írnak
@@ -125,13 +141,15 @@ past.i írtam írtál írt írtunk írtatok írtak
 past.d írtam írtad írta írtuk írtátok írták
 past.l írtalak
 cond.i írnék írnál írna írnánk írnátok írnának
-cond.d írnám írnád írná írnánk|írnók írnátok írnák
+cond.d írnám írnád írná írnánk írnátok írnák
 cond.l írnálak
 subj.i írjak írjál|írj írjon írjunk írjatok írjanak
 subj.d írjam írjad|írd írja írjuk írjátok írják
 subj.l írjalak
 inf írni írnom írnod írnia írnunk írnotok írniuk
 part író írt|írott írandó írva|írván
+acond írnók
+caus ~írat
 
 = tud
 ind.i tudok tudsz tud tudunk tudtok tudnak
@@ -141,13 +159,15 @@ past.i tudtam tudtál tudott tudtunk tudtatok tudtak
 past.d tudtam tudtad tudta tudtuk tudtátok tudták
 past.l tudtalak
 cond.i tudnék tudnál tudna tudnánk tudnátok tudnának
-cond.d tudnám tudnád tudná tudnánk|tudnók tudnátok tudnák
+cond.d tudnám tudnád tudná tudnánk tudnátok tudnák
 cond.l tudnálak
 subj.i tudjak tudjál|tudj tudjon tudjunk tudjatok tudjanak
 subj.d tudjam tudjad|tudd tudja tudjuk tudjátok tudják
 subj.l tudjalak
 inf tudni tudnom tudnod tudnia tudnunk tudnotok tudniuk
 part tudó tudott tudandó tudva|tudván
+acond tudnók
+caus ~tudat
 
 = lát
 ind.i látok látsz lát látunk láttok látnak
@@ -157,13 +177,15 @@ past.i láttam láttál látott láttunk láttatok láttak
 past.d láttam láttad látta láttuk láttátok látták
 past.l láttalak
 cond.i látnék látnál látna látnánk látnátok látnának
-cond.d látnám látnád látná látnánk|látnók látnátok látnák
+cond.d látnám látnád látná látnánk látnátok látnák
 cond.l látnálak
 subj.i lássak lássál|láss lásson lássunk lássatok lássanak
 subj.d lássam lássad|lásd lássa lássuk lássátok lássák
 subj.l lássalak
 inf látni látnom látnod látnia látnunk látnotok látniuk
 part látó látott látandó látva|látván
+acond látnók
+caus láttat
 
 = megy
 ind.i megyek mész|~mégy megy megyünk mentek mennek
@@ -172,6 +194,7 @@ cond.i mennék mennél menne mennénk mennétek mennének
 subj.i menjek menjél|menj menjen menjünk menjetek menjenek
 inf menni mennem menned mennie mennünk mennetek menniük
 part menő ment menendő menve|menvén
+caus meneszt|küld
 
 = jön
 ind.i jövök jössz jön jövünk jöttök jönnek
@@ -180,6 +203,7 @@ cond.i jönnék jönnél jönne jönnénk jönnétek jönnének
 subj.i jöjjek jöjjél|jöjj|gyere jöjjön jöjjünk|gyerünk jöjjetek|gyertek jöjjenek
 inf jönni jönnöm jönnöd jönnie jönnünk jönnötök jönniük
 part jövő jött jövendő jőve|jővén
+caus -
 
 = eszik
 ind.i eszem|eszek eszel eszik eszünk esztek esznek
@@ -189,13 +213,16 @@ past.i ettem ettél evett ettünk ettetek ettek
 past.d ettem etted ette ettük ettétek ették
 past.l ettelek
 cond.i ennék|enném ennél enne|ennék ennénk ennétek ennének
-cond.d enném ennéd enné ennénk|ennők ennétek ennék
+cond.d enném ennéd enné ennénk ennétek ennék
 cond.l ennélek
 subj.i egyek|egyem egyél egyen|egyék együnk egyetek egyenek
 subj.d egyem egyed|edd egye együk egyétek egyék
 subj.l egyelek
 inf enni ennem enned ennie ennünk ennetek enniük
 part evő evett evendő|eendő éve|evén
+acond ennők
+caus etet
+apot ehetém ehetéd eheté eheténk ehetétek eheték
 
 = iszik
 ind.i iszom|~iszok iszol iszik iszunk isztok isznak
@@ -205,13 +232,15 @@ past.i ittam ittál ivott ittunk ittatok ittak
 past.d ittam ittad itta ittuk ittátok itták
 past.l ittalak
 cond.i innék|innám innál inna|innék innánk innátok innának
-cond.d innám innád inná innánk|innók innátok innák
+cond.d innám innád inná innánk innátok innák
 cond.l innálak
 subj.i igyak|igyam igyál igyon|igyék igyunk igyatok igyanak
 subj.d igyam igyad|idd igya igyuk igyátok igyák
 subj.l igyalak
 inf inni innom innod innia innunk innotok inniuk
 part ivó ivott ivandó|iandó íva|~iván|íván
+acond innók
+caus itat
 
 = tesz
 ind.i teszek teszel tesz teszünk tesztek tesznek
@@ -221,13 +250,15 @@ past.i tettem tettél tett tettünk tettetek tettek
 past.d tettem tetted tette tettük tettétek tették
 past.l tettelek
 cond.i tennék tennél tenne tennénk tennétek tennének
-cond.d tenném tennéd tenné tennénk|tennők tennétek tennék
+cond.d tenném tennéd tenné tennénk tennétek tennék
 cond.l tennélek
 subj.i tegyek tegyél|~tégy tegyen tegyünk tegyetek tegyenek
 subj.d tegyem tegyed|tedd tegye tegyük tegyétek tegyék
 subj.l tegyelek
 inf tenni tennem tenned tennie tennünk tennetek tenniük
 part tevő tett teendő téve|tevén|tévén
+acond tennők
+caus tetet|tétet
 
 = vesz
 ind.i veszek veszel vesz|~vész|~veszik veszünk vesztek vesznek
@@ -237,13 +268,15 @@ past.i vettem|vesztem vettél|vesztél vett|veszett vettünk|vesztünk vettetek|
 past.d vettem vetted vette vettük vettétek vették
 past.l vettelek
 cond.i vennék|vesznék vennél|vesznél venne|veszne vennénk|vesznénk vennétek|vesznétek vennének|vesznének
-cond.d venném vennéd venné vennénk|vennők vennétek vennék
+cond.d venném vennéd venné vennénk vennétek vennék
 cond.l vennélek
 subj.i vegyek|vesszek vegyél|~végy|vessz|vesszél vegyen|vesszen vegyünk|vesszünk vegyetek|vesszetek vegyenek|vesszenek
 subj.d vegyem vegyed|vedd vegye vegyük vegyétek vegyék
 subj.l vegyelek
 inf venni|veszni vennem|vesznem venned|veszned vennie|vesznie vennünk|vesznünk vennetek|vesznetek venniük|veszniük
 part vevő|vesző vett|veszett veendő|~veszendő véve|vevén|~vévén|veszve|veszvén
+acond vennők
+caus vetet
 
 = hisz
 ind.i hiszek hiszel hisz hiszünk hisztek hisznek
@@ -253,13 +286,15 @@ past.i hittem hittél hitt hittünk hittetek hittek
 past.d hittem hitted hitte hittük hittétek hitték
 past.l hittelek
 cond.i hinnék hinnél hinne hinnénk hinnétek hinnének
-cond.d hinném hinnéd hinné hinnénk|hinnők hinnétek hinnék
+cond.d hinném hinnéd hinné hinnénk hinnétek hinnék
 cond.l hinnélek
 subj.i higgyek higgyél|~higgy higgyen higgyünk higgyetek higgyenek
 subj.d higgyem higgyed|hidd higgye higgyük higgyétek higgyék
 subj.l higgyelek
 inf hinni hinnem hinned hinnie hinnünk hinnetek hinniük
 part hívő hitt ~hivendő|hiendő híve|hivén
+acond hinnők
+caus hitet
 
 = van
 ind.i vagyok vagy van vagyunk vagytok vannak
@@ -268,3 +303,4 @@ cond.i lennék|volnék lennél|volnál lenne|volna lennénk|volnánk lennétek|v
 subj.i legyek légy|legyél legyen legyünk legyetek legyenek
 inf lenni lennem lenned lennie lennünk lennetek lenniük
 part levő|lévő volt leendő léve|lévén
+caus -
