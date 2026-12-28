@@ -1,0 +1,324 @@
+id: story-a-vaza
+title: "A váza"
+titleEn: "The vase"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "váza" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Anna születésnapja volt. Sok ajándékot kapott."
+    en: "It was Anna's birthday. She got a lot of presents."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "születésnapja", g: "her birthday", lemma: "születésnap", parts: ["születésnap", "ja"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "ajándékot", g: "present (object)", lemma: "ajándék", parts: ["ajándék", "ot"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s2
+    hu: "Az egyik ajándék egy nagy lila váza volt. Két sárga hal volt rajta."
+    en: "One of the presents was a big purple vase. There were two yellow fish on it."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one (of them)", lemma: "egyik" }
+      - { t: "ajándék", g: "present", lemma: "ajándék" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "lila", g: "purple", lemma: "lila" }
+      - { t: "váza", g: "vase", lemma: "váza" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+  - id: s3
+    hu: "– Milyen... nagy! – mondta Anna. – Köszönöm!"
+    en: "\"How... big!\" said Anna. \"Thank you!\""
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s4
+    hu: "A váza szörnyű volt. Anna betette a szekrénybe."
+    en: "The vase was terrible. Anna put it in the wardrobe."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "váza", g: "vase", lemma: "váza" }
+      - { t: "szörnyű", g: "terrible", lemma: "szörnyű" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "betette", g: "put in", lemma: "betesz", parts: ["bete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrénybe", g: "wardrobe + into", lemma: "szekrény", parts: ["szekrény", "be"] }
+  - id: s5
+    hu: "Májusban volt Béla esküvője. Béla és Anna régi barátok."
+    en: "Béla's wedding was in May. Béla and Anna are old friends."
+    tokens:
+      - { t: "Májusban", g: "May + in", lemma: "május", parts: ["Május", "ban"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "esküvője", g: "his wedding", lemma: "esküvő", parts: ["esküvő", "je"] }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "barátok", g: "friends", lemma: "barát", parts: ["barát", "ok"] }
+  - id: s6
+    hu: "– Van egy jó ajándék a szekrényben! – gondolta Anna."
+    en: "\"There's a good present in the wardrobe!\" thought Anna."
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "ajándék", g: "present", lemma: "ajándék" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrényben", g: "wardrobe + in", lemma: "szekrény", parts: ["szekrény", "ben"] }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s7
+    hu: "Béla kinyitotta a dobozt."
+    en: "Béla opened the box."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+  - id: s8
+    hu: "– Milyen... lila! – mondta. – Köszönöm!"
+    en: "\"How... purple!\" he said. \"Thank you!\""
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "lila", g: "purple", lemma: "lila" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s9
+    hu: "Aztán az ágy alá tette a vázát."
+    en: "Then he put the vase under the bed."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágy", g: "bed", lemma: "ágy" }
+      - { t: "alá", g: "under (towards)", lemma: "alá" }
+      - { t: "tette", g: "put", lemma: "tesz", parts: ["te", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vázát", g: "vase (object)", lemma: "váza", parts: ["vázá", "t"] }
+  - id: s10
+    hu: "Nyáron Gábor új lakást vett. Gábor és Béla együtt dolgoztak."
+    en: "In summer Gábor bought a new flat. Gábor and Béla worked together."
+    tokens:
+      - { t: "Nyáron", g: "summer + in", lemma: "nyár", parts: ["Nyár", "on"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "lakást", g: "flat (object)", lemma: "lakás", parts: ["lakás", "t"] }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "dolgoztak", g: "worked (they)", lemma: "dolgozik", parts: ["dolgoz", "t", "ak"] }
+  - id: s11
+    hu: "Béla elment az új lakásba, és vitt egy nagy dobozt."
+    en: "Béla went to the new flat and took a big box."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "elment", g: "went", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "lakásba", g: "flat + into", lemma: "lakás", parts: ["lakás", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vitt", g: "took", lemma: "visz", parts: ["vi", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+  - id: s12
+    hu: "– Milyen... érdekes! – mondta Gábor. – Köszönöm!"
+    en: "\"How... interesting!\" said Gábor. \"Thank you!\""
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "érdekes", g: "interesting", lemma: "érdekes" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s13
+    hu: "Szeptemberben Gábor macskája már a vázában aludt."
+    en: "By September Gábor's cat was sleeping in the vase."
+    tokens:
+      - { t: "Szeptemberben", g: "September + in", lemma: "szeptember", parts: ["Szeptember", "ben"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "macskája", g: "his cat", lemma: "macska", parts: ["macská", "ja"] }
+      - { t: "már", g: "by then", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vázában", g: "vase + in", lemma: "váza", parts: ["vázá", "ban"] }
+      - { t: "aludt", g: "was sleeping", lemma: "alszik", parts: ["alud", "t"] }
+  - id: s14
+    hu: "Télen Gábor ajándékot keresett. A nővére nagyon szereti a virágot."
+    en: "In winter Gábor was looking for a present. His older sister loves flowers."
+    tokens:
+      - { t: "Télen", g: "winter + in", lemma: "tél", parts: ["Tél", "en"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "ajándékot", g: "present (object)", lemma: "ajándék", parts: ["ajándék", "ot"] }
+      - { t: "keresett", g: "was looking for", lemma: "keres", parts: ["keres", "ett"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nővére", g: "his older sister", lemma: "nővér", parts: ["nővér", "e"] }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágot", g: "flowers (object)", lemma: "virág", parts: ["virág", "ot"] }
+  - id: s15
+    hu: "Karácsony este a nővére kinyitotta a nagy dobozt."
+    en: "On Christmas Eve his older sister opened the big box."
+    tokens:
+      - { t: "Karácsony", g: "Christmas", lemma: "karácsony" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nővére", g: "his older sister", lemma: "nővér", parts: ["nővér", "e"] }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+  - id: s16
+    hu: "Két sárga hal nézett rá."
+    en: "Two yellow fish looked at her."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "hal", g: "fish", lemma: "hal" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "rá", g: "at her", lemma: "ő" }
+  - id: s17
+    hu: "– Én ismerem ezt a vázát! – mondta Anna, Gábor nővére."
+    en: "\"I know this vase!\" said Anna, Gábor's older sister."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "ismerem", g: "I know", lemma: "ismer", parts: ["ismer", "em"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vázát", g: "vase (object)", lemma: "váza", parts: ["vázá", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "nővére", g: "his older sister", lemma: "nővér", parts: ["nővér", "e"] }
+  - id: s18
+    hu: "– Igen? – kérdezte Gábor. – Híres váza?"
+    en: "\"Do you?\" asked Gábor. \"Is it a famous vase?\""
+    tokens:
+      - { t: "Igen", g: "yes (really?)", lemma: "igen" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "Híres", g: "famous", lemma: "híres" }
+      - { t: "váza", g: "vase", lemma: "váza" }
+  - id: s19
+    hu: "– Nem híres – mondta Anna. – De sokat utazott."
+    en: "\"It isn't famous,\" said Anna. \"But it has travelled a lot.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "utazott", g: "has travelled", lemma: "utazik", parts: ["utaz", "ott"] }
+  - id: s20
+    hu: "Az asztalnál ült a nagymama is."
+    en: "Grandma was sitting at the table too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s21
+    hu: "– Ó, a vázám! – mondta boldogan. – Én festettem!"
+    en: "\"Oh, my vase!\" she said happily. \"I painted it!\""
+    tokens:
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vázám", g: "my vase", lemma: "váza", parts: ["vázá", "m"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "festettem", g: "I painted", lemma: "fest", parts: ["fest", "ett", "em"] }
+  - id: s22
+    hu: "Hirtelen mindenki a vázát nézte."
+    en: "Suddenly everybody was looking at the vase."
+    tokens:
+      - { t: "Hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vázát", g: "vase (object)", lemma: "váza", parts: ["vázá", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s23
+    hu: "A váza most az ablakban áll, és mindig van benne virág."
+    en: "Now the vase stands in the window, and there are always flowers in it."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "váza", g: "vase", lemma: "váza" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "virág", g: "flowers", lemma: "virág" }
+  - id: s24
+    hu: "Miért? Mert a nagymama minden vasárnap ott ebédel."
+    en: "Why? Because Grandma has lunch there every Sunday."
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ebédel", g: "has lunch", lemma: "ebédel" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen volt a váza?"
+      options: [ "Kicsi és sárga", "Nagy és lila", "Régi és fehér" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki aludt a vázában?"
+      options: [ "Egy macska", "Két hal", "Egy kutya" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki Gábor nővére?"
+      options: [ "A nagymama", "Béla felesége", "Anna" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki festette a vázát?"
+      options: [ "Béla", "A nagymama", "Gábor" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Sokat utazott.", en: "It has travelled a lot." }
+  - { n: 2, hu: "Én ismerem ezt a vázát!", en: "I know this vase!" }
+  - { n: 3, hu: "Sok ajándékot kapott.", en: "She got a lot of presents." }
+  - { n: 4, hu: "Én festettem!", en: "I painted it!" }

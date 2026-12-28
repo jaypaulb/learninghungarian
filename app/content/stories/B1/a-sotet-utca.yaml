@@ -1,0 +1,471 @@
+id: story-a-sotet-utca
+title: "A sötét utca"
+titleEn: "The dark street"
+level: B1
+series: hungary
+position: 15
+examTopic: rights-duties
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["lámpa", "panasz", "polgármester", "hivatal", "aláír"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people and the street are invented"
+  - "Alaptörvény (Fundamental Law): article XXIV (the authorities must deal with everybody's business fairly, in reasonable time, and give reasons), article XXV (everybody may turn to an authority with a request, a complaint or a proposal in writing, alone or together with others), article XXVIII (a right to a legal remedy against a decision that harms one's rights, and to an independent court), article 30 (anybody may ask the commissioner for fundamental rights to act), articles 31 and 33 (local government; the mayor leads the local council): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Az utcánkban három hete nem ég a lámpa. Este olyan sötét van, mint egy zsákban."
+    en: "In our street the lamp has not been working for three weeks. In the evening it is as dark as the inside of a sack."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcánkban", g: "in our street", lemma: "utca", parts: ["utcá", "nk", "ban"] }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "hete", g: "for weeks", lemma: "hét" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ég", g: "is lit (burns)", lemma: "ég" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lámpa", g: "lamp", lemma: "lámpa" }
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "olyan", g: "as (so)", lemma: "olyan" }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zsákban", g: "in a sack", lemma: "zsák", parts: ["zsák", "ban"] }
+  - id: s2
+    hu: "Hétfőn Ákos átesik a kutyáján. Kedden Teréz néni bemegy egy idegen kertbe, mert azt hiszi, hogy otthon van."
+    en: "On Monday Ákos falls over his dog. On Tuesday Aunt Teréz goes into somebody else's garden, because she thinks she is at home."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+      - { t: "átesik", g: "trips over", lemma: "átesik", checked: "át (over) with esik (falls): to trip over something" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyáján", g: "(over) his dog", lemma: "kutya", parts: ["kutyá", "já", "n"] }
+      - { t: "Kedden", g: "on Tuesday", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "Teréz", g: "Teréz", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "bemegy", g: "goes into", lemma: "bemegy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "idegen", g: "strange (somebody else's)", lemma: "idegen" }
+      - { t: "kertbe", g: "into a garden", lemma: "kert", parts: ["kert", "be"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hiszi", g: "she believes", lemma: "hisz", parts: ["hisz", "i"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "van", g: "she is", lemma: "van" }
+  - id: s3
+    hu: "– Ez így nem mehet tovább! – mondja a néni szerdán. – Írjunk levelet a polgármesternek!"
+    en: "\"It can't go on like this!\" says the old lady on Wednesday. \"Let's write a letter to the mayor!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mehet", g: "can go", lemma: "mehet" }
+      - { t: "tovább", g: "further", lemma: "tovább", pos: "adv" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "néni", g: "old lady", lemma: "néni" }
+      - { t: "szerdán", g: "on Wednesday", lemma: "szerda", parts: ["szerdá", "n"] }
+      - { t: "Írjunk", g: "let's write", lemma: "ír", parts: ["Ír", "j", "unk"] }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "polgármesternek", g: "to the mayor", lemma: "polgármester", parts: ["polgármester", "nek"] }
+  - id: s4
+    hu: "– Mit tehetünk? – kérdezi Ákos. – Mi csak egyszerű emberek vagyunk."
+    en: "\"What can we do?\" asks Ákos. \"We're only ordinary people.\""
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "tehetünk", g: "we can do", lemma: "tehet" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyszerű", g: "ordinary", lemma: "egyszerű" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+  - id: s5
+    hu: "– Mindenkinek joga van panaszt írni a hivatalnak. Egyedül vagy másokkal együtt. Ez az Alaptörvényben is benne van."
+    en: "\"Everybody has a right to write a complaint to the authorities. Alone or together with others. It's even in the Fundamental Law.\""
+    tokens:
+      - { t: "Mindenkinek", g: "everybody (has)", lemma: "mindenki", parts: ["Mindenki", "nek"] }
+      - { t: "joga", g: "the right", lemma: "jog", parts: ["jog", "a"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "panaszt", g: "complaint (object)", lemma: "panasz", parts: ["panasz", "t"] }
+      - { t: "írni", g: "to write", lemma: "ír", parts: ["ír", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hivatalnak", g: "to the office (authority)", lemma: "hivatal", parts: ["hivatal", "nak"] }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "másokkal", g: "with others", lemma: "más" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Alaptörvényben", g: "in the Fundamental Law", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s6
+    hu: "– Tényleg? Akkor a kutyám is ír! Ő is a mi utcánkban lakik."
+    en: "\"Really? Then my dog will write too! He lives in our street as well.\""
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyám", g: "my dog", lemma: "kutya", parts: ["kutyá", "m"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mi", g: "our (we)", lemma: "mi", pos: "pron" }
+      - { t: "utcánkban", g: "in our street", lemma: "utca", parts: ["utcá", "nk", "ban"] }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+  - id: s7
+    hu: "– A kutyád inkább ne írjon. De te aláírhatod a levelet."
+    en: "\"Your dog had better not write. But you can sign the letter.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutyád", g: "your dog", lemma: "kutya", parts: ["kutyá", "d"] }
+      - { t: "inkább", g: "rather", lemma: "inkább" }
+      - { t: "ne", g: "should not", lemma: "ne" }
+      - { t: "írjon", g: "write", lemma: "ír", parts: ["ír", "j", "on"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "aláírhatod", g: "you can sign it", lemma: "aláír", parts: ["aláír", "hat", "od"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+  - id: s8
+    hu: "Teréz néni leül az asztalhoz. „Tisztelt Polgármester Úr!” – kezdi. „Az utcánkban nem látjuk egymást. Kérjük, javítsák meg a lámpát!”"
+    en: "Aunt Teréz sits down at the table. \"Dear Mr Mayor,\" she begins. \"In our street we cannot see each other. Please repair the lamp!\""
+    tokens:
+      - { t: "Teréz", g: "Teréz", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalhoz", g: "to the table", lemma: "asztal", parts: ["asztal", "hoz"] }
+      - { t: "Tisztelt", g: "dear (respected)", lemma: "tisztelt", pos: "adj" }
+      - { t: "Polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "Úr", g: "Mr (sir)", lemma: "úr" }
+      - { t: "kezdi", g: "she begins", lemma: "kezd", parts: ["kezd", "i"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utcánkban", g: "in our street", lemma: "utca", parts: ["utcá", "nk", "ban"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "látjuk", g: "we see", lemma: "lát", parts: ["lát", "juk"] }
+      - { t: "egymást", g: "each other (object)", lemma: "egymás", parts: ["egymás", "t"] }
+      - { t: "Kérjük", g: "we ask", lemma: "kér" }
+      - { t: "javítsák", g: "repair! (polite)", lemma: "javít", parts: ["javít", "s", "ák"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lámpát", g: "lamp (object)", lemma: "lámpa", parts: ["lámpá", "t"] }
+  - id: s9
+    hu: "– Nem lesz ez túl kedves? – kérdezi Ákos."
+    en: "\"Won't that sound too friendly?\" asks Ákos."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "kedves", g: "friendly (kind)", lemma: "kedves" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+  - id: s10
+    hu: "– Egy panasz is lehet kedves. Úgy többen olvassák végig!"
+    en: "\"A complaint can be friendly too. More people read it to the end that way!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "panasz", g: "complaint", lemma: "panasz" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "kedves", g: "friendly (kind)", lemma: "kedves" }
+      - { t: "Úgy", g: "like that", lemma: "úgy" }
+      - { t: "többen", g: "more people", lemma: "több" }
+      - { t: "olvassák", g: "they read it", lemma: "olvas" }
+      - { t: "végig", g: "to the end", lemma: "végig" }
+  - id: s11
+    hu: "Este minden háznál csengetnek. Végül huszonhárom szomszéd aláírja a levelet."
+    en: "In the evening they ring the bell at every house. In the end twenty-three neighbours sign the letter."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "háznál", g: "at house", lemma: "ház", parts: ["ház", "nál"] }
+      - { t: "csengetnek", g: "they ring", lemma: "csenget", parts: ["csenget", "nek"] }
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "huszonhárom", g: "twenty-three", lemma: "huszonhárom" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "aláírja", g: "signs it", lemma: "aláír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+  - id: s12
+    hu: "Egy bácsi csak azt kérdezi: „Hol kell aláírni? Nem látok semmit.”"
+    en: "One old man only asks, \"Where do I have to sign? I can't see anything.\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "bácsi", g: "old man", lemma: "bácsi" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "aláírni", g: "to sign", lemma: "aláír", parts: ["aláír", "ni"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "látok", g: "I see", lemma: "lát" }
+      - { t: "semmit", g: "nothing (anything, object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s13
+    hu: "– És ha nemet mondanak? – kérdezi Ákos hazafelé."
+    en: "\"And if they say no?\" asks Ákos on the way home."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
+      - { t: "mondanak", g: "they say", lemma: "mond", parts: ["mond", "anak"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+      - { t: "hazafelé", g: "on the way home", lemma: "hazafelé" }
+  - id: s14
+    hu: "– Akkor meg kell mondaniuk, miért. És ha nem értünk egyet, kérhetjük, hogy döntsenek újra."
+    en: "\"Then they have to say why. And if we don't agree, we can ask them to decide again.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "mondaniuk", g: "say (for them to say)", lemma: "mond", parts: ["mond", "aniuk"] }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értünk", g: "we agree", lemma: "ért" }
+      - { t: "egyet", g: "in one (agree)", lemma: "egyet" }
+      - { t: "kérhetjük", g: "we can ask", lemma: "kérhet" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "döntsenek", g: "they should decide", lemma: "dönt", parts: ["dönt", "s", "enek"] }
+      - { t: "újra", g: "again", lemma: "újra" }
+  - id: s15
+    hu: "– És ha megint nemet mondanak?"
+    en: "\"And if they say no again?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
+      - { t: "mondanak", g: "they say", lemma: "mond", parts: ["mond", "anak"] }
+  - id: s16
+    hu: "– Van bíróság, és van egy biztos is, aki az emberek alapvető jogaival foglalkozik. Neki bárki írhat."
+    en: "\"There are courts, and there is a commissioner too, who deals with people's basic rights. Anybody can write to him or her.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "bíróság", g: "court", lemma: "bíróság" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "biztos", g: "commissioner", lemma: "biztos", pos: "noun" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "alapvető", g: "basic", lemma: "alapvető" }
+      - { t: "jogaival", g: "with their rights", lemma: "jog", parts: ["jog", "ai", "val"] }
+      - { t: "foglalkozik", g: "deals", lemma: "foglalkozik", parts: ["foglalkoz", "ik"] }
+      - { t: "Neki", g: "to him or her", lemma: "ő" }
+      - { t: "bárki", g: "anybody", lemma: "bárki" }
+      - { t: "írhat", g: "can write", lemma: "írhat" }
+  - id: s17
+    hu: "– Honnan tudja ezt, Teréz néni?"
+    en: "\"How do you know this, Aunt Teréz?\""
+    tokens:
+      - { t: "Honnan", g: "from where", lemma: "honnan" }
+      - { t: "tudja", g: "you know (polite)", lemma: "tud" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "Teréz", g: "Teréz", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+  - id: s18
+    hu: "– Negyven évig dolgoztam egy hivatalban – mondja a néni. – Én írtam a válaszokat."
+    en: "\"I worked in a government office for forty years,\" says the old lady. \"I was the one who wrote the replies.\""
+    tokens:
+      - { t: "Negyven", g: "forty", lemma: "negyven" }
+      - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
+      - { t: "dolgoztam", g: "I worked", lemma: "dolgozik", parts: ["dolgoz", "t", "am"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "hivatalban", g: "in an office", lemma: "hivatal", parts: ["hivatal", "ban"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "néni", g: "old lady", lemma: "néni" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "írtam", g: "I wrote", lemma: "ír", parts: ["ír", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "válaszokat", g: "answers (object)", lemma: "válasz", parts: ["válasz", "ok", "at"] }
+  - id: s19
+    hu: "Egy hétig semmi sem történik. Ákos minden reggel megnézi a postát."
+    en: "For a week nothing happens. Ákos checks the post every morning."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hétig", g: "for a week", lemma: "hét", parts: ["hét", "ig"] }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "történik", g: "happens", lemma: "történik", parts: ["történ", "ik"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "megnézi", g: "checks (looks at)", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "postát", g: "post (object)", lemma: "posta", parts: ["postá", "t"] }
+  - id: s20
+    hu: "– Türelem! – mondja a néni. – A hivatalnak is kell egy kis idő. De válaszolni fognak."
+    en: "\"Patience!\" says the old lady. \"The office needs a little time too. But they will answer.\""
+    tokens:
+      - { t: "Türelem", g: "patience", lemma: "türelem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "néni", g: "old lady", lemma: "néni" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hivatalnak", g: "office (for)", lemma: "hivatal", parts: ["hivatal", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "idő", g: "time", lemma: "idő" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "válaszolni", g: "to answer", lemma: "válaszol", parts: ["válaszol", "ni"] }
+      - { t: "fognak", g: "they will", lemma: "fog", parts: ["fog", "nak"] }
+  - id: s21
+    hu: "Két hét múlva megérkezik a válasz: „Köszönjük a levelüket. Önöknek igazuk van.”"
+    en: "Two weeks later the answer arrives: \"Thank you for your letter. You are right.\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+      - { t: "Köszönjük", g: "we thank you for", lemma: "köszön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelüket", g: "your letter (object)", lemma: "levél" }
+      - { t: "Önöknek", g: "you (plural, polite)", lemma: "ön", parts: ["Ön", "ök", "nek"] }
+      - { t: "igazuk", g: "(your truth) you are right", lemma: "igaz", parts: ["igaz", "uk"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s22
+    hu: "Másnap két férfi jön egy nagy autóval, és este hatkor újra világos van."
+    en: "The next day two men come in a big car, and at six in the evening it is light again."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "autóval", g: "in a car", lemma: "autó", parts: ["autó", "val"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "világos", g: "light", lemma: "világos" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s23
+    hu: "Az egész utca kijön a házakból. Most látják először egymás új kabátját."
+    en: "The whole street comes out of the houses. Now they see each other's new coats for the first time."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "utca", g: "street", lemma: "utca" }
+      - { t: "kijön", g: "comes out", lemma: "kijön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házakból", g: "from the houses", lemma: "ház", parts: ["ház", "ak", "ból"] }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "látják", g: "they see", lemma: "lát", parts: ["lát", "ják"] }
+      - { t: "először", g: "for the first time", lemma: "először" }
+      - { t: "egymás", g: "each other's", lemma: "egymás" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kabátját", g: "their coat (object)", lemma: "kabát", parts: ["kabát", "já", "t"] }
+  - id: s24
+    hu: "Teréz néni megint leül az asztalhoz. „Tisztelt Polgármester Úr! Nagyon szép az új lámpa.”"
+    en: "Aunt Teréz sits down at the table again. \"Dear Mr Mayor, The new lamp is very nice.\""
+    tokens:
+      - { t: "Teréz", g: "Teréz", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalhoz", g: "to the table", lemma: "asztal", parts: ["asztal", "hoz"] }
+      - { t: "Tisztelt", g: "dear (respected)", lemma: "tisztelt", pos: "adj" }
+      - { t: "Polgármester", g: "mayor", lemma: "polgármester" }
+      - { t: "Úr", g: "Mr (sir)", lemma: "úr" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "lámpa", g: "lamp", lemma: "lámpa" }
+  - id: s25
+    hu: "– Mit ír, Teréz néni? – kérdezi Ákos. – Most már minden rendben van!"
+    en: "\"What are you writing, Aunt Teréz?\" asks Ákos. \"Everything is all right now!\""
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "ír", g: "you write (polite)", lemma: "ír" }
+      - { t: "Teréz", g: "Teréz", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Ákos", g: "Ákos", name: true }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "minden", g: "everything", lemma: "minden" }
+      - { t: "rendben", g: "in order", lemma: "rend", parts: ["rend", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s26
+    hu: "„Sajnos most már látjuk az utat is. Arról holnap írunk.”"
+    en: "\"Unfortunately now we can see the road too. We will write about that tomorrow.\""
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "látjuk", g: "we see", lemma: "lát", parts: ["lát", "juk"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utat", g: "road (object)", lemma: "út" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Arról", g: "about that", lemma: "az" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "írunk", g: "we write", lemma: "ír", parts: ["ír", "unk"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi a baj az utcában?"
+      options: ["Nincs busz.", "Nem ég a lámpa.", "Rossz a víz."]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kinek írnak levelet?"
+      options: ["Az elnöknek", "A rendőrségnek", "A polgármesternek"]
+      correctIndex: 2
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mindenkinek joga van ___ írni."
+      options: ["panaszt", "törvényt", "számlát"]
+      correct: "panaszt"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért ír Teréz néni még egy levelet a végén?"
+      options: ["Mert megint sötét van.", "Mert nem kapott választ.", "Mert új problémát talált."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Mit tehetünk?", en: "What can we do?" }
+  - { n: 2, hu: "Most már minden rendben van!", en: "Everything is all right now!" }
+  - { n: 3, hu: "És ha nemet mondanak?", en: "And if they say no?" }
