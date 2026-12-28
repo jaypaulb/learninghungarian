@@ -1,0 +1,37 @@
+id: b1-job-interview
+title: A job interview
+level: B1
+register: formal
+setting: The office of a hotel in Budapest. You have applied for a job at the reception desk.
+aiRole: the manager who leads the interview
+learnerRole: a person applying for the job
+goals:
+  - describe one earlier job or your studies
+  - say why you want this job
+  - name one thing you are good at
+  - ask at least one question about the job
+opening:
+  hu: "Jó napot kívánok! Köszönöm, hogy eljött. Meséljen egy kicsit magáról!"
+  en: Good day! Thank you for coming. Tell me a little about yourself!
+phrases:
+  - { hu: Három évig egy étteremben dolgoztam pincérként., en: I worked as a waiter in a restaurant for three years. }
+  - { hu: "Azért jelentkeztem, mert szeretek emberekkel dolgozni.", en: I applied because I like working with people. }
+  - { hu: "Gyorsan tanulok, és pontos vagyok.", en: "I learn quickly and I'm punctual." }
+  - { hu: "Jól beszélek angolul, és most magyarul is tanulok.", en: "I speak English well, and now I'm learning Hungarian too." }
+  - { hu: Az előző munkahelyemen sokat beszéltem a vendégekkel., en: In my last job I talked to the guests a lot. }
+  - { hu: Mi lenne pontosan a feladatom?, en: What exactly would my job be? }
+  - { hu: Hétvégén is kell dolgozni?, en: Would I have to work at weekends too? }
+  - { hu: Mennyi lenne a fizetésem?, en: How much would my salary be? }
+  - { hu: A jövő hónap elején tudnék kezdeni., en: I could start at the beginning of next month. }
+  - { hu: Mikor kapok választ?, en: When will I hear from you? }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-work-professions (Work and professions)"
+  - "This course, lesson b1-conditional (The conditional: would, could and polite requests)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

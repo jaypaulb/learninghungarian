@@ -1,0 +1,37 @@
+id: b2-online-shopping
+title: Online or in a shop?
+level: B2
+register: formal
+setting: A shopping street. A radio reporter stops you and asks for a short interview.
+aiRole: a polite radio reporter who raises at least one objection to what you say
+learnerRole: a passer-by with experience of both kinds of shopping
+goals:
+  - say how you prefer to shop and give a reason
+  - give one example from your own experience (it can be invented)
+  - "respond to one of the reporter's objections with a reason or an example"
+  - say what you think will happen to small shops
+opening:
+  hu: Jó napot kívánok! A vásárlási szokásokról készítünk riportot. Ön inkább az interneten vagy üzletben vásárol?
+  en: "Good day! We're making a report on shopping habits. Do you tend to shop online or in shops?"
+phrases:
+  - { hu: "Szívesebben vásárolok az interneten, mert így időt takarítok meg.", en: "I prefer shopping online, because it saves me time." }
+  - { hu: "Én inkább üzletben vásárolok, mert ott személyesen is megnézhetem az árut.", en: "I prefer shopping in shops, because I can look at the goods in person there." }
+  - { hu: "Ruhát viszont csak üzletben veszek, mert fel akarom próbálni.", en: "But I only buy clothes in shops, because I want to try them on." }
+  - { hu: "Legutóbb hibás terméket kaptam, és hetekig vártam a pénzemre.", en: Last time I got a faulty product and waited weeks for my money. }
+  - { hu: Az interneten könnyebb összehasonlítani az árakat., en: "It's easier to compare prices online." }
+  - { hu: "Lehet, hogy olcsóbb, viszont rengeteg a felesleges csomagolás.", en: "It may be cheaper, but there's a huge amount of unnecessary packaging." }
+  - { hu: Ezzel nem egészen értek egyet., en: "I don't quite agree with that." }
+  - { hu: Egy jó eladó tanácsát semmi sem pótolja., en: Nothing can replace the advice of a good shop assistant. }
+  - { hu: Szerintem egyre több kisbolt fog bezárni., en: I think more and more small shops will close. }
+  - { hu: "Nem hiszem, hogy az üzletek teljesen eltűnnek.", en: "I don't believe shops will disappear completely." }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
+  - "This course, lesson b2-complex-sentences (Complex sentences: although, because, so, if)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
