@@ -20,6 +20,9 @@ test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await shots(page, 'G12', 'credits');
   await shots(page, 'S01', 'credits');
   await shots(page, 'W03', 'credits');
+  const tatoeba = page.getByRole('row', { name: /Tatoeba/ });
+  await expect(tatoeba.getByRole('link', { name: /CC BY 2.0 FR/ })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/fr/');
+  await shots(page, 'W07', 'credits');
   await expect(page.getByRole('row', { name: /FLUX/ })).toContainText('Apache 2.0');
   await expect(page.getByRole('row', { name: /OpenAI/ })).toContainText('OpenAI terms of use');
   await page.setViewportSize({ width: 390, height: 844 });
