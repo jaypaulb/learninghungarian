@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { collectAudio, audioId, quotaCheck, VOICES } from './audio-lib.mjs';
+import { collectAudio, audioId, quotaCheck } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, api, synth, trimTail, postProcess } from './audio-synth.mjs';
 import { installFile, refuseLinks } from './safe-write.mjs';
@@ -49,7 +49,7 @@ const jobs = [];
 let chars = 0;
 let held = 0;
 for (const { text, voices } of collectAudio(CONTENT_DIR)) {
-  for (const voice of { paired: ['f', 'm'], single: ['n'], male: ['m'] }[voices]) {
+  for (const voice of { paired: ['f', 'm'], single: ['n'], male: ['m'], dialogue: ['d'] }[voices]) {
     const id = audioId(text);
     if (hasVoice(manifest, id, voice)) continue;
     const file = join(AUDIO_DIR, clipName(voice, id));
@@ -82,7 +82,7 @@ if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) {
 
 async function run({ voice, text, file, raw, cost }) {
   if (cost) {
-    const audio = await synth(VOICES[voice].id, text);
+    const audio = await synth(voice, text);
     mkdirSync(RAW_DIR, { recursive: true });
     writeFileSync(`${raw}.part`, audio);
     renameSync(`${raw}.part`, raw);

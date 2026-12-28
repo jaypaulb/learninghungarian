@@ -66,7 +66,7 @@ sentences:
 }
 
 // One word, as storyTokenSchema wants it.
-const WORD = /[\p{L}\p{N}]+(?:[-–'’.:][\p{L}\p{N}]+)*/gu;
+export const WORD = /[\p{L}\p{N}]+(?:[-–'’.:][\p{L}\p{N}]+)*/gu;
 
 /**
  * The draft token of one word. Every gloss ends in ` ??`, which `stories:check` refuses.

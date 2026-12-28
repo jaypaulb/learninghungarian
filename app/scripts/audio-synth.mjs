@@ -2,7 +2,7 @@
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { renameSync, rmSync } from 'node:fs';
-import { MODEL } from './audio-lib.mjs';
+import { dialogueLines, MODEL, VOICES } from './audio-lib.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
 // Checked before it goes near a header: Node's error for a bad header value prints the value.
@@ -37,11 +37,25 @@ export async function api(/** @type {string} */ path, /** @type {RequestInit} */
 }
 
 // stability 1.0 = "Robust": most consistent pronunciation for teaching material
-export const synth = (/** @type {string} */ voiceId, /** @type {string} */ text) =>
+const speech = (/** @type {string} */ voiceId, /** @type {string} */ text) =>
   api(`text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
     method: 'POST',
     body: JSON.stringify({ text, model_id: MODEL, language_code: 'hu', voice_settings: { stability: 1.0 } })
   });
+
+/** One clip with both speakers. ElevenLabs asks for at most 2,000 characters in a request. */
+function dialogue(/** @type {string} */ text) {
+  const inputs = dialogueLines(text).map((line) => ({ text: line.text, voice_id: VOICES[line.voice].id }));
+  if (inputs.reduce((n, i) => n + i.text.length, 0) > 2000) throw new Error(`a dialogue may have 2,000 characters: "${text.slice(0, 60)}…"`);
+  return api('text-to-dialogue?output_format=mp3_44100_128', {
+    method: 'POST',
+    body: JSON.stringify({ inputs, model_id: MODEL, language_code: 'hu', settings: { stability: 1.0 } })
+  });
+}
+
+/** A new take of `text` for a voice key: `d` is a dialogue, the others one of VOICES. */
+export const synth = (/** @type {string} */ voice, /** @type {string} */ text) =>
+  voice === 'd' ? dialogue(text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
 
 // eleven_v3 sometimes appends a long silence then a stray breath/sound after short words.
 // Cut at the first silence >= 1s, keep 0.35s of tail. Single words only: a sentence

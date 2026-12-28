@@ -26,5 +26,89 @@
   "prompt": "A woman reading a book in a comfortable armchair beside a window, a sleeping grey cat on the armrest, rain outside, a warm lamp.",
   "seed": 413,
   "sha256": "1fe2f7c2b5067f314acffcdaecd76f730fd328ef1d3ae0f910dc309ebb91f8df"
+ },
+ "exams/seasons-autumn.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A man in a coat holding an umbrella and walking a small brown dog in a park on a rainy autumn day, yellow and red leaves falling from the trees.",
+  "seed": 0,
+  "sha256": "d5e7313bae00b0beae7d8416c9527f09739538983021998aaeed1536176ff62e"
+ },
+ "exams/seasons-spring.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A grandmother and a little girl planting flowers in a garden in spring, a blossoming fruit tree beside them, a watering can on the grass.",
+  "seed": 0,
+  "sha256": "76c865bfc63b1c3bd9b55d1ac4d845e0207d69835a60d6214848e72294b78a1e"
+ },
+ "exams/seasons-summer.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two children splashing in the shallow water of a lake in summer, their mother sitting on a towel on the grassy shore under a parasol, bright sun.",
+  "seed": 0,
+  "sha256": "7514167961194069d1add6e90d9f7f5c463fb36ecb0141e527556bf87048a366"
+ },
+ "exams/seasons-winter.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two children in warm hats and scarves building a snowman in front of a small house in winter, snow on the roof and on the trees.",
+  "seed": 0,
+  "sha256": "5b8f99190e0e3fe0066a2502179f174ad72d1fa5ce54625ef8cac8be7674efa0"
+ },
+ "exams/shopping-bakery.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "An elderly woman with grey hair at the counter of a small bakery, a baker in a white hat handing her a loaf of bread, shelves with bread and rolls behind him.",
+  "seed": 0,
+  "sha256": "c220ae9cc182cc64331f741ddec25cc177856e88b489dd818aa4678b8754fbf1"
+ },
+ "exams/shopping-clothes.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A young man trying on a blue jacket in a small clothes shop, standing in front of a tall mirror, a rail of colourful clothes behind him.",
+  "seed": 0,
+  "sha256": "67709e65f031fc8ee791bf02355a31d812b9ae94ab1efc42ea6d34353343a2c3"
+ },
+ "exams/shopping-market.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman with a wicker basket buying tomatoes and peppers from a smiling man standing behind a vegetable stall at an outdoor market, striped awning, sunny morning.",
+  "seed": 0,
+  "sha256": "f2da083d49acb4bf119031266ce8eeb726f6e13ff0827af91d607326914a8804"
+ },
+ "exams/shopping-supermarket.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A father pushing a shopping trolley full of food along a supermarket aisle, his little son walking beside him holding a loaf of bread, shelves with plain boxes and fruit.",
+  "seed": 0,
+  "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
+ },
+ "exams/work-builder.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two builders in yellow helmets building a brick wall of a new house, one laying a brick, the other pushing a wheelbarrow, blue sky.",
+  "seed": 0,
+  "sha256": "9f07ace942c985454437fb04ffa15853d0b7b8e51c3e5a557e659330d8ba16f3"
+ },
+ "exams/work-cook.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman cook in a white hat stirring a large pot of soup in a restaurant kitchen, vegetables on the counter, steam rising.",
+  "seed": 0,
+  "sha256": "8dbcd1a565455c44e59d5ceaa48601cb4639b1256f1889eb42fcb296f31a517e"
+ },
+ "exams/work-doctor.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman doctor in a white coat listening to the chest of a little boy with a stethoscope, the boy sitting on an examination table, a bright doctor's room.",
+  "seed": 0,
+  "sha256": "ffa579aadbcaf163745a2106435a59abf5b50b7f9e986a765fa5a0b2a0e52f18"
+ },
+ "exams/work-teacher.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A male teacher with glasses bending over a school desk where two children are drawing with coloured pencils, a classroom with an empty blackboard behind them.",
+  "seed": 0,
+  "sha256": "e977a333b5c00e7825d63341cfabdeb32b0e452237d24ee9013bfe601ad35bc2"
  }
 }

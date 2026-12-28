@@ -125,6 +125,13 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
     });
   });
 
+  it('accepts every form of a word in a frame that takes several', async () => {
+    const frame = { id: 'f1', ask: 'form', hu: '___!', en: '___!', pos: 'verb', tags: ['2sg', 'indefinite', 'present', 'subjunctive'], fillers: { vár: 'Wait' } };
+    const [item] = await itemsOf('t', [{ ...frame, several: true } as never]);
+    expect(item).toMatchObject({ sentence: 'Várj!', also: ['várjál'], exercise: { payload: { answer: 'várj', accept: ['várjál'] } } });
+    expect(await itemsOf('t', [frame as never])).toEqual([]);
+  });
+
   it('makes one item of a choice frame', async () => {
     const frame = { id: 'c1', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban', why: 'Inside: -ban.' } as const;
     const [item] = await itemsOf('t', [{ ...frame, options: [...frame.options] }]);
