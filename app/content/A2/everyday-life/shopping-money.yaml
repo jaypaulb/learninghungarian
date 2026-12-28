@@ -1,6 +1,6 @@
 id: a2-shopping-money
 title: "Shopping & money: prices and paying"
-version: 2
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -20,6 +20,9 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Numerals” and “The case system”"
   - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [shopping]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Mennyibe kerülnek?"
 blocks:
   - type: prose
     payload:

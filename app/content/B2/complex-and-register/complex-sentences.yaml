@@ -1,6 +1,6 @@
 id: b2-complex-sentences
 title: "Complex sentences: although, because, so, if"
-version: 2
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -21,6 +21,12 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Miben segíthetek?”"
 defaultSkills: [complex-sentences]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna dolgozik, Péter viszont pihen"
+  - "Bár esett az eső, elmentünk sétálni"
+  - "Örülök, hogy jössz"
+  - "Annyit tudok, hogy holnap jön"
 blocks:
   - type: prose
     payload:
