@@ -4,7 +4,7 @@ import { bounded, wordRequest } from '$lib/server/words/request';
 import { recordReveal } from '$lib/server/words/state';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
-  const { userId, word, senseKey } = await wordRequest(locals, request);
-  await bounded(recordReveal(userId, word.id, senseKey));
+  const { userId, word, senseKey, eventId } = await wordRequest(locals, request);
+  await bounded(recordReveal(userId, word.id, senseKey, eventId));
   return json({ ok: true });
 };

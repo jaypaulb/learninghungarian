@@ -17,7 +17,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             // file of their own, and so does the headword's recording, which the popover and the word page
             // share. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress)\.ts|seo\/Meta\.svelte/.test(id)
+              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
                 ? 'framework'
                 : /src\/lib\/(word\/(HuText|KeyboardSwitch|keyboard|split|licence)|engine\/components\/AudioButton|dictionary\/HeadwordAudio)/.test(id)
                   ? 'hungarian'
