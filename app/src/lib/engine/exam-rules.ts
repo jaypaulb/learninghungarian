@@ -54,6 +54,7 @@ export type AttemptState = {
   paper: Paper; // as it was when the attempt started
   sections: Record<string, { startedAt: string; finishedAt?: string }>;
   plays: Record<string, number>; // "<sectionId>:<part>"
+  revisions?: Record<string, number>; // by item id: which edit the stored answer is, so a late one cannot undo it
 };
 
 export type ItemScore = { got: number; result: AnswerClass; given: string; right: string };
@@ -67,6 +68,9 @@ export const isAvailable = (s: { kind: SectionKind }) => s.kind !== 'writing' &&
 export const itemsOf = (s: Section) => (s.payload.parts ?? []).flatMap((p) => p.items);
 
 export const MAX_ANSWER = 200;
+
+/** How long after zero a save still counts. The section is finalised only once this has passed. */
+export const GRACE_MS = 3000;
 
 /** The answer as it may be stored, or null if it is not an answer to this item. Undefined: unanswered. */
 export function cleanAnswer(item: Item, value: unknown): Answer | null | undefined {

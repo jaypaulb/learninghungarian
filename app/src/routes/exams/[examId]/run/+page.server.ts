@@ -7,7 +7,7 @@ import {
   deadline,
   openAttemptId,
   requirePaper,
-  requireRunning,
+  missedAnswers,
   saveAnswers,
   startAttempt,
   startSection
@@ -43,6 +43,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
               section: publicSection(next),
               // This section's answers only: the page sends them back when it finishes.
               answers: Object.fromEntries(itemsOf(next).flatMap((i) => (i.id in answers ? [[i.id, answers[i.id]]] : []))),
+              revisions: Object.fromEntries(itemsOf(next).map((i) => [i.id, state.revisions?.[i.id] ?? 0])),
               plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0)
             }
     }
@@ -69,26 +70,28 @@ export const actions: Actions = {
     redirect(303, `/exams/${params.examId}/run`);
   },
 
-  // Finishing early and running out of time both end up here, with the answers as they stand.
+  // An early finish closes the section at once. At zero the page calls this after the grace time,
+  // when the section has already been closed; until then a save from any tab still counts.
   finish: async ({ locals, params, request }) => {
     if (!locals.user) redirect(303, '/login');
     const form = await request.formData();
     const attemptId = String(form.get('attemptId'));
     const sectionId = String(form.get('sectionId'));
     readEventOptions({ accountId: form.get('accountId') || undefined }, locals.user.id);
-    let answers: unknown;
+    let answers: Record<string, unknown>, revisions: Record<string, unknown>;
     try {
-      answers = JSON.parse(String(form.get('answers')));
+      answers = JSON.parse(String(form.get('answers'))) ?? {};
+      revisions = JSON.parse(String(form.get('revisions'))) ?? {};
     } catch {
-      error(400, 'answers must be JSON');
+      error(400, 'answers and revisions must be JSON');
     }
-    const { attempt } = await changeAttempt(locals.user.id, params.examId, attemptId, async (a, section, close) => {
-      // Already closed by the clock: what was saved in time stands.
-      if (!section || section.id !== sectionId || !a.state.sections[section.id]) return;
-      requireRunning(a.state, section, sectionId);
-      saveAnswers(a, section, answers);
-      await close();
+    const { attempt, value: late } = await changeAttempt(locals.user.id, params.examId, attemptId, (a, section, close) => {
+      if (!section || section.id !== sectionId || !a.state.sections[section.id]) return missedAnswers(a, answers, revisions);
+      saveAnswers(a, section, answers, revisions);
+      if (Date.now() < deadline(a.state, section)!) close();
+      return false;
     });
-    redirect(303, attempt.finishedAt ? results(params.examId, attempt.id) : `/exams/${params.examId}/run`);
+    const to = attempt.finishedAt ? results(params.examId, attempt.id) : `/exams/${params.examId}/run`;
+    redirect(303, late ? `${to}?late` : to);
   }
 };

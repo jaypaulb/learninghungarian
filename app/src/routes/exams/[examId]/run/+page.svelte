@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LateNotice from '$lib/exams/LateNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
   import { minutesLabel } from '$lib/engine/exam-rules';
@@ -15,6 +16,8 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline">&larr; About this exam</a>
   <h1 class="mt-2 text-2xl font-bold text-action">{data.paper.title}</h1>
+
+  <LateNotice />
 
   {#if data.attempt?.running}
     <div class="mt-4">

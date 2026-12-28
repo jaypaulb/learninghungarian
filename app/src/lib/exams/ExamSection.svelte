@@ -1,7 +1,7 @@
 <script lang="ts">
   // The section being sat: its clock, its questions and the way out of it.
   import { onMount } from 'svelte';
-  import type { Answer, Answers, publicSection } from '$lib/engine/exam-rules';
+  import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
 
@@ -12,6 +12,7 @@
     section,
     remainingMs,
     answers: saved,
+    revisions: savedRevisions,
     plays
   }: {
     examId: string;
@@ -20,6 +21,7 @@
     section: ReturnType<typeof publicSection>;
     remainingMs: number;
     answers: Answers;
+    revisions: Record<string, number>;
     plays: number[];
   } = $props();
 
@@ -29,8 +31,13 @@
   let remaining = $state(remainingMs);
   let confirming = $state(false);
   let unsaved = $state(false);
+  let locked = $state(false); // time is up: what was typed is still being sent, nothing new is taken
+  let refused = $state(''); // why an answer on this screen is not the one that counts
   let form: HTMLFormElement;
   let answersField: HTMLInputElement;
+  let revisionsField: HTMLInputElement;
+  // svelte-ignore state_referenced_locally
+  const revisions = { ...savedRevisions };
 
   const numbers = $derived(new Map(section.parts.flatMap((p) => p.items).map((item, i) => [item.id, i + 1])));
   const seconds = $derived(Math.ceil(remaining / 1000));
@@ -46,7 +53,10 @@
     let sent = false;
     const tick = () => {
       remaining = Math.max(0, end - performance.now());
-      if (remaining === 0 && !sent) {
+      if (remaining > 0) return;
+      locked = true;
+      // Hand in only when saves are no longer taken, so that another open tab's last answer is not cut off.
+      if (!sent && performance.now() >= end + GRACE_MS + 250 && !unconfirmed.size && !refused) {
         sent = true;
         form.requestSubmit();
       }
@@ -66,28 +76,39 @@
     fetch(`/exams/${examId}/run/answer`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ attemptId, accountId, sectionId: section.id, answers: pick(ids) }),
+      body: JSON.stringify({ attemptId, accountId, sectionId: section.id, answers: pick(ids), revisions: pickRevisions(ids) }),
       keepalive: true
     }).catch(() => null);
   const pick = (ids: Iterable<string>) => Object.fromEntries([...ids].map((id) => [id, answers[id] ?? null]));
+
+  const pickRevisions = (ids: Iterable<string>) => Object.fromEntries([...ids].map((id) => [id, revisions[id]]));
 
   async function save() {
     if (sending) return;
     sending = true;
     while (unconfirmed.size) {
       const id = unconfirmed.values().next().value!;
-      const value = JSON.stringify(answers[id]);
+      const revision = revisions[id];
       const res = await post([id]);
-      if (res?.status === 409) return location.reload(); // closed, or another account
+      if (res?.status === 409) {
+        // Closed, or another account. The answer in hand was not taken, and the learner must hear it.
+        refused = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
+        return;
+      }
       unsaved = !res?.ok;
       if (!res || res.status >= 500) await new Promise((resolve) => setTimeout(resolve, 1000));
-      else if (JSON.stringify(answers[id]) === value) unconfirmed.delete(id);
+      else if (revisions[id] === revision) {
+        if (res.ok && (await res.json()).stale.length) refused = 'A newer answer from another tab is the one saved.';
+        unconfirmed.delete(id);
+      }
     }
     sending = false;
   }
 
   function answer(id: string, value: Answer) {
     answers[id] = value;
+    // The time of the edit, so that edits made in two tabs keep their order.
+    revisions[id] = Math.max(Date.now(), (revisions[id] ?? 0) + 1);
     unconfirmed.add(id);
     save();
   }
@@ -106,7 +127,7 @@
 </div>
 <p class="sr-only" role="status">{warning}</p>
 
-<div class="mt-4 space-y-6">
+<fieldset class="mt-4 space-y-6" disabled={locked}>
   {#each section.parts as part, p}
     <div class="space-y-3">
       {#if part.text}<p class="whitespace-pre-line rounded-lg bg-card p-4 leading-relaxed" lang="hu">{part.text}</p>{/if}
@@ -118,18 +139,29 @@
       {/each}
     </div>
   {/each}
-</div>
+</fieldset>
 
-{#if unsaved}
+{#if refused}
+  <div class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" role="alert">
+    <p>{refused}</p>
+    <button type="button" onclick={() => location.reload()} class="mt-2 min-h-11 font-semibold underline">Show what is saved</button>
+  </div>
+{:else if unsaved}
   <p class="mt-4 text-sm text-warning-strong" role="alert">Your last answer is not saved yet. Check your connection.</p>
 {/if}
 
-<form method="POST" action="?/finish" class="mt-6" bind:this={form} onsubmit={() => (answersField.value = JSON.stringify(pick(unconfirmed)))}>
+<form method="POST" action="?/finish" class="mt-6" bind:this={form} onsubmit={() => {
+    answersField.value = JSON.stringify(pick(unconfirmed));
+    revisionsField.value = JSON.stringify(pickRevisions(unconfirmed));
+  }}>
   <input type="hidden" name="attemptId" value={attemptId} />
   <input type="hidden" name="accountId" value={accountId} />
   <input type="hidden" name="sectionId" value={section.id} />
   <input type="hidden" name="answers" bind:this={answersField} />
-  {#if confirming}
+  <input type="hidden" name="revisions" bind:this={revisionsField} />
+  {#if locked}
+    <p role="status">Time is up. Handing in…</p>
+  {:else if confirming}
     <p class="mb-2 text-sm">A finished section cannot be opened again.</p>
     <div class="flex flex-wrap gap-3">
       <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">Yes, finish this section</button>

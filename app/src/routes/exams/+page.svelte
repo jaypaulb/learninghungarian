@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
 
@@ -36,4 +37,5 @@
   {:else}
     <p class="mt-8">No mock exams yet.</p>
   {/each}
+  <ExamNotice kinds={kinds.map((k) => k.kind)} />
 </main>

@@ -9,6 +9,7 @@ import { examAttempts, examSections, exams, users } from '$lib/server/db/schema'
 import { logEvent, type Tx } from '$lib/server/progress/attempt-log';
 import {
   cleanAnswer,
+  GRACE_MS,
   isAvailable,
   itemsOf,
   scoreItem,
@@ -17,9 +18,6 @@ import {
   type Paper,
   type Section
 } from '$lib/engine/exam-rules';
-
-/** How late a request may arrive after zero and still count: the page sends its answers at zero. */
-export const GRACE_MS = 3000;
 
 export type Attempt = typeof examAttempts.$inferSelect;
 
@@ -89,21 +87,29 @@ export const deadline = (state: AttemptState, section: Section) => {
   return started ? Date.parse(started) + section.minutes * 60_000 : undefined;
 };
 
-/** One answer event per answered item, written once: when its section closes. */
-async function closeSection(tx: Tx, attempt: Attempt, section: Section, at: number) {
-  attempt.state.sections[section.id].finishedAt = new Date(at).toISOString();
-  for (const item of itemsOf(section)) {
-    const value = attempt.answers[item.id];
-    if (value === undefined) continue;
-    const { result, given } = scoreItem(item, value);
-    await logEvent(tx, attempt.userId, {
-      source: 'exam',
-      exerciseId: null,
-      ref: `exam:${attempt.examId}:${item.id}`,
-      result,
-      answerText: given,
-      occurredAt: new Date(at)
-    });
+const closeSection = (state: AttemptState, section: Section, at: number) => {
+  state.sections[section.id].finishedAt = new Date(at).toISOString();
+};
+
+/**
+ * One answer event per answered item, written once, when the whole attempt is finished: the log says
+ * whether each was right, and it is in the account export.
+ */
+async function logAnswers(tx: Tx, attempt: Attempt) {
+  for (const section of attempt.state.paper.sections.filter(isAvailable)) {
+    for (const item of itemsOf(section)) {
+      const value = attempt.answers[item.id];
+      if (value === undefined) continue;
+      const { result, given } = scoreItem(item, value);
+      await logEvent(tx, attempt.userId, {
+        source: 'exam',
+        exerciseId: null,
+        ref: `exam:${attempt.examId}:${item.id}`,
+        result,
+        answerText: given,
+        occurredAt: new Date(attempt.state.sections[section.id].finishedAt!)
+      });
+    }
   }
 }
 
@@ -111,7 +117,7 @@ export async function changeAttempt<T>(
   userId: string,
   examId: string,
   attemptId: string,
-  work: (attempt: Attempt, section: Section | undefined, close: () => Promise<void>) => Promise<T> | T
+  work: (attempt: Attempt, section: Section | undefined, close: () => void) => T
 ): Promise<{ attempt: Attempt; value: T }> {
   await getAttempt(userId, examId, attemptId); // 404 for a bad id or another user's attempt
   return getDb().transaction(async (tx) => {
@@ -120,16 +126,14 @@ export async function changeAttempt<T>(
     let section = attempt.finishedAt ? undefined : currentSection(state);
     const end = section && deadline(state, section);
     if (section && end !== undefined && Date.now() > end + GRACE_MS) {
-      await closeSection(tx, attempt, section, end);
+      closeSection(state, section, end);
       section = currentSection(state);
     }
-    const value = await work(attempt, section, async () => {
-      const due = deadline(state, section!);
-      await closeSection(tx, attempt, section!, Math.min(Date.now(), due!));
-    });
+    const value = work(attempt, section, () => closeSection(state, section!, Math.min(Date.now(), deadline(state, section!)!)));
     if (!attempt.finishedAt && !currentSection(state)) {
       attempt.finishedAt = new Date();
       attempt.scores = scorePaper(state.paper, attempt.answers);
+      await logAnswers(tx, attempt);
     }
     const { answers, scores, finishedAt } = attempt;
     await tx.update(examAttempts).set({ state, answers, scores, finishedAt }).where(eq(examAttempts.id, attemptId));
@@ -166,15 +170,38 @@ export function requireRunning(state: AttemptState, section: Section | undefined
   if (!section || section.id !== sectionId || !state.sections[section.id]) error(409, 'This section is closed');
 }
 
-/** Stores answers by item id. An empty one removes what was there; one that is not an answer is refused. */
-export function saveAnswers(attempt: Attempt, section: Section, given: unknown) {
-  if (typeof given !== 'object' || given === null || Array.isArray(given)) error(400, 'answers must be an object');
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * Stores answers by item id. An empty one removes what was there; one that is not an answer is refused.
+ * Each comes with a revision that only grows: an older one than is stored is left out and returned.
+ */
+export function saveAnswers(attempt: Attempt, section: Section, given: unknown, revisions: unknown): string[] {
+  if (!isObject(given) || !isObject(revisions)) error(400, 'answers and revisions must be objects');
   const items = new Map(itemsOf(section).map((i) => [i.id, i]));
+  const stored = (attempt.state.revisions ??= {});
+  const stale: string[] = [];
   for (const [id, raw] of Object.entries(given)) {
     const item = items.get(id);
     const value = item ? cleanAnswer(item, raw) : null;
-    if (value === null) error(400, `not an answer to ${id.slice(0, 50)}`);
+    const revision = revisions[id];
+    if (value === null || !Number.isSafeInteger(revision)) error(400, `not an answer to ${id.slice(0, 50)}`);
+    if ((revision as number) < (stored[id] ?? 0)) {
+      stale.push(id);
+      continue;
+    }
+    stored[id] = revision as number;
     if (value === undefined) delete attempt.answers[id];
     else attempt.answers[id] = value;
   }
+  return stale;
+}
+
+/** Whether any of these answers, sent after its section closed, differs from what was counted. */
+export function missedAnswers(attempt: Attempt, given: Record<string, unknown>, revisions: Record<string, unknown>) {
+  return Object.entries(given).some(
+    ([id, value]) =>
+      JSON.stringify(attempt.answers[id] ?? null) !== JSON.stringify(value === '' ? null : value) &&
+      !((revisions[id] as number) < (attempt.state.revisions?.[id] ?? 0))
+  );
 }

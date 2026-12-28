@@ -140,3 +140,35 @@ test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto(SAMPLE);
   await expectNoA11yViolations(page);
 });
+
+test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
+  await page.goto(`${FIXTURE}/run`);
+  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await expect(clock(page)).toBeVisible();
+  const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
+  await other.goto(`${FIXTURE}/run`);
+
+  // The answer is still on its way when both clocks reach zero.
+  await page.route('**/run/answer', async (route) => {
+    await expect(clock(other)).toHaveText('0:00', { timeout: 10_000 });
+    await route.continue();
+  });
+  await page.getByLabel('Question 1: your answer').fill('sört');
+
+  await page.getByRole('button', { name: /^Start “One play”/ }).click({ timeout: 15_000 });
+  await finish(page);
+  await page.waitForURL(/\/results\/[^?]+$/);
+  await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
+  await expect(page.getByTestId('exam-notice')).toContainText('not the official exam');
+});
+
+test('a learner is told when an answer is too late to count', async ({ page }) => {
+  await page.goto(`${FIXTURE}/run`);
+  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await page.route('**/run/answer', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 8000)); // past the section's end and the grace time
+    await route.continue();
+  });
+  await page.getByLabel('Question 1: your answer').fill('sört');
+  await expect(page.getByRole('alert')).toContainText('was not counted', { timeout: 20_000 });
+});

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
+  import LateNotice from '$lib/exams/LateNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { itemsOf, points } from '$lib/engine/exam-rules';
 
@@ -21,6 +23,8 @@
   <h1 class="mt-2 text-2xl font-bold text-action">Your result</h1>
   <p class="mt-1">{data.paper.title}</p>
   <p class="mt-1 text-sm text-text-muted">A practice result, to show you where you stand. It is not a certificate or proof of anything.</p>
+
+  <LateNotice />
 
   <ul class="mt-4 space-y-3" data-testid="verdicts">
     {#each data.scores.verdicts as v}
@@ -66,4 +70,6 @@
       {/each}
     {/each}
   {/each}
+
+  <ExamNotice kinds={[data.paper.exam]} />
 </main>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { points } from '$lib/engine/exam-rules';
   import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
@@ -50,4 +51,6 @@
       {/each}
     </ul>
   {/if}
+
+  <ExamNotice kinds={[data.paper.exam]} />
 </main>
