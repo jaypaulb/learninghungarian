@@ -7,7 +7,7 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Wiktionary, via kaikki.org | Dictionary | CC BY-SA and GFDL | https://kaikki.org/dictionary/Hungarian/ |
 | HuSpaCy model | Language service | CC BY-SA 4.0 | https://github.com/huspacy/huspacy |
 | hunspell-hu | Spelling checks | GPL, LGPL or MPL | https://github.com/LibreOffice/dictionaries/tree/master/hu_HU |
-| FrequencyWords (OpenSubtitles) | Word frequency ranks | CC BY-SA 4.0 | https://github.com/hermitdave/FrequencyWords |
+| FrequencyWords (OpenSubtitles) | Word frequency ranks and level word lists ([levels.tsv](app/content/wordlists/levels.tsv), our own estimate, shared under CC BY-SA 4.0) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://github.com/hermitdave/FrequencyWords |
 | Tatoeba | Example sentences, and their audio where allowed | Text CC BY 2.0 FR, credited to each author; audio set by each contributor | https://tatoeba.org |
 | Wikimedia Commons recordings | Audio for single words and sound pairs, where allowed | Set per file | https://commons.wikimedia.org |
 | Piper voices (anna, berta, imre) | Speech made while the site is used, and extra voices for sound pairs | CC0 (anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one) | https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU |
