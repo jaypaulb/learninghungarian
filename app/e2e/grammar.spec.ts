@@ -40,7 +40,7 @@ test.describe('signed in', () => {
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(page.getByTestId('feedback-sent')).toBeVisible();
     const { feedback } = await (await page.request.get('/account/export')).json();
-    expect(feedback).toEqual([expect.objectContaining({ grammarId: 'inessive', contentVersion: 1 })]);
+    expect(feedback).toEqual([expect.objectContaining({ message: 'About the grammar page /grammar/inessive: A test suggestion.' })]);
 
     await page.getByRole('region', { name: 'Taught in' }).getByRole('link').click();
     await page.waitForURL('**/learn/a2-location-cases');
@@ -48,10 +48,6 @@ test.describe('signed in', () => {
     await expect(page).toHaveURL(new RegExp(`${TOPIC}$`));
   });
 
-  test('a suggestion about a page that does not exist is refused', async ({ page }) => {
-    const data = { grammarId: 'nope', message: 'x' };
-    expect((await page.request.post('/api/feedback', { data })).status()).toBe(400);
-  });
 });
 
 test('a visitor reads and practises a page, within budget', async ({ page }) => {

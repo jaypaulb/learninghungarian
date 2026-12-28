@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, grammarSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, grammarSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
@@ -21,6 +21,8 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
+ * @property {(docs: any) => { text: string, file: string, at: string, kind: string }[]} [hungarianStrings] for content:qa
+ * @property {(docs: any) => { file: string, at: string, type: string, payload: any }[]} [items] for content:qa
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -387,6 +389,70 @@ const exams = {
   }
 };
 
+/** @type {ContentType} */
+const scenarios = {
+  name: 'scenarios',
+  folders: ['scenarios'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'scenarios');
+    if (!existsSync(root)) return [];
+    const found = [];
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = scenarioSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      // The file is named after the id, so two files cannot claim one.
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    for (const s of docs) {
+      const { version, status, sources, provenance, file, ...content } = s;
+      const hash = contentHash(content);
+      const row = (await client.query('SELECT content_version, content_hash FROM scenarios WHERE id=$1', [s.id])).rows[0];
+      guardVersion('scenario', s.id, version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO scenarios (id, title, level, register, setting, ai_role, learner_role, goals, opening,
+                                phrases, max_turns, status, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+         ON CONFLICT (id) DO UPDATE SET title=$2, level=$3, register=$4, setting=$5, ai_role=$6, learner_role=$7,
+           goals=$8, opening=$9, phrases=$10, max_turns=$11, status=$12, content_version=$13, content_hash=$14`,
+        [
+          s.id, s.title, s.level, s.register, s.setting, s.aiRole, s.learnerRole, JSON.stringify(s.goals),
+          JSON.stringify(s.opening), JSON.stringify(s.phrases), s.maxTurns, status, version, hash
+        ]
+      );
+    }
+    return `${docs.length} scenarios`;
+  },
+
+  // Spoken by the Piper service when asked for, never pre-generated.
+  audioStrings: () => [],
+
+  // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything
+  // else is English: title, setting, the two roles, the goals and every `en`.
+  hungarianStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ s) => [
+      { text: s.opening.hu, file: s.file, at: 'opening.hu', kind: 'teaching' },
+      ...s.phrases.map((/** @type {{ hu: string }} */ p, /** @type {number} */ i) => ({
+        text: p.hu,
+        file: s.file,
+        at: `phrases[${i}].hu`,
+        kind: 'teaching'
+      }))
+    ]),
+  // No exercises or review items.
+  items: () => []
+};
+
 /**
  * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
  * @param {import('pg').PoolClient} client
@@ -647,5 +713,58 @@ const wordlists = {
   audioStrings: () => []
 };
 
+/**
+ * The writing tasks. They are not imported: the app reads the file when it is built
+ * (src/lib/server/writing/prompts.ts), and submissions name a task by its id.
+ * @type {ContentType}
+ */
+const writing = {
+  name: 'writing',
+  folders: ['writing'],
+
+  discover(contentDir) {
+    const file = join(contentDir, 'writing', 'prompts.yaml');
+    if (!existsSync(file)) return [];
+    const parsed = writingSchema.safeParse(loadYaml(file));
+    if (!parsed.success) {
+      throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+    }
+    return parsed.data.prompts.map((p) => ({ ...p, file }));
+  },
+
+  async importAll(_client, prompts) {
+    return `${prompts.length} writing tasks`;
+  },
+
+  audioStrings() {
+    return [];
+  },
+
+  // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
+  // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
+  hungarianStrings(/** @type {any[]} */ prompts) {
+    return prompts.flatMap(({ file, id, prompt, points, model }) => {
+      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching') =>
+        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind }] : [];
+      const en = (/** @type {string} */ text, /** @type {string} */ at) =>
+        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at);
+      return [
+        ...hu(prompt.hu, 'prompt.hu'),
+        ...en(prompt.en, 'prompt.en'),
+        ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
+          ...hu(p.hu, `points[${i}].hu`),
+          ...en(p.en, `points[${i}].en`)
+        ]),
+        ...hu(model, 'model', 'answer')
+      ];
+    });
+  },
+
+  // No exercises, example blocks or srs items: there is no answer key to check.
+  items() {
+    return [];
+  }
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, wordlists, drills, grammar];
+export const contentTypes = [course, exams, wordlists, drills, scenarios, writing, grammar];

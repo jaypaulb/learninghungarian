@@ -30,7 +30,7 @@
       <div class="rounded-xl bg-white p-4 shadow-md" data-testid="feedback-row">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs text-text-muted"
-            >{new Date(row.createdAt).toLocaleString()} · {row.lessonId ?? row.exerciseId ?? (row.grammarId ? `grammar/${row.grammarId}` : 'general')}
+            >{new Date(row.createdAt).toLocaleString()} · {row.lessonId ?? row.exerciseId ?? 'general'}
             v{row.contentVersion ?? '?'} · {row.email ?? 'deleted user'}
             {#if row.consent === 1}· 📧 wants outcome{/if}
             {#if row.githubIssue}· <a class="text-teal-700 hover:underline" href="https://github.com/jaypaulb/learninghungarian/issues/{row.githubIssue}">#{row.githubIssue}</a>{/if}

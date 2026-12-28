@@ -70,7 +70,7 @@
   {/if}
 
   {#if data.user}
-    {#key topic.id}<FeedbackForm grammarId={topic.id} />{/key}
+    {#key topic.id}<FeedbackForm context="About the grammar page /grammar/{topic.id}: " />{/key}
   {:else}
     <p class="mt-8 text-sm text-text-muted">
       Found a mistake? <a href="/login" class="font-semibold text-action underline">Sign in</a> to suggest a correction.

@@ -1,5 +1,6 @@
 <script lang="ts">
-  let { lessonId, grammarId }: { lessonId?: string; grammarId?: string } = $props();
+  // `context` names what the suggestion is about when it is not a lesson.
+  let { lessonId, context = '' }: { lessonId?: string; context?: string } = $props();
 
   let open = $state(false);
   let message = $state('');
@@ -13,7 +14,7 @@
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lessonId, grammarId, message, consentContact: consent })
+        body: JSON.stringify({ lessonId, message: context + message, consentContact: consent })
       });
       if (!res.ok) {
         errorText = (await res.json().catch(() => null))?.message ?? `HTTP ${res.status}`;
@@ -44,7 +45,7 @@
     <textarea
       id="feedback-message"
       bind:value={message}
-      maxlength="2000"
+      maxlength={2000 - context.length}
       rows="3"
       class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
       placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"

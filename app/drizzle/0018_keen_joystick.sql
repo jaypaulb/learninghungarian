@@ -14,7 +14,6 @@ CREATE TABLE IF NOT EXISTS "grammar_topics" (
 	"content_hash" text NOT NULL
 );
 --> statement-breakpoint
-ALTER TABLE "feedback" ADD COLUMN "grammar_id" text;--> statement-breakpoint
 DO $$ BEGIN
  ALTER TABLE "grammar_topics" ADD CONSTRAINT "grammar_topics_drill_id_drills_id_fk" FOREIGN KEY ("drill_id") REFERENCES "public"."drills"("id") ON DELETE no action ON UPDATE no action;
 EXCEPTION

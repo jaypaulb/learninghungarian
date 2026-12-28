@@ -5,13 +5,12 @@ import { submitFeedback, FeedbackError } from '$lib/server/feedback/submit';
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
-  if (!body || typeof body.message !== 'string') throw error(400, 'expected { message, lessonId?, exerciseId?, grammarId?, consentContact? }');
+  if (!body || typeof body.message !== 'string') throw error(400, 'expected { message, lessonId?, exerciseId?, consentContact? }');
   try {
     const result = await submitFeedback({
       userId: locals.user.id,
       lessonId: typeof body.lessonId === 'string' ? body.lessonId : undefined,
       exerciseId: typeof body.exerciseId === 'string' ? body.exerciseId : undefined,
-      grammarId: typeof body.grammarId === 'string' ? body.grammarId : undefined,
       message: body.message,
       consentContact: body.consentContact === true
     });
