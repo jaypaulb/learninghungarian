@@ -36,6 +36,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 18: Kati néni's cat had three kittens in the family's wardrobe. The family keeps one, ginger, called Paprika.
 - Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
+- Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
 
 ## Order of episodes
 
@@ -60,7 +61,11 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 19. A dinner with too few chairs (`A1/tiz-szek`).
 20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
 
-Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
+Episodes 21 to 45 are kept for level A2.
+
+46. The heating and the repairman (`B1/mindjart-jovok`).
+
+Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
 ## Tone
 
