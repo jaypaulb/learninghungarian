@@ -10,6 +10,9 @@ import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024; // ~15s of opus is plenty for a phrase
 
+// Punctuation is not spoken: Whisper adds or drops it as it likes. Typed answers are graded elsewhere.
+const spoken = (s: string) => s.replace(/[,.!?;:…"„“”«»()–—]+/g, ' ');
+
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const form = await request.formData().catch(() => null);
@@ -44,7 +47,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     throw error(503, 'Speech checking is unavailable right now.');
   });
 
-  const grade = classifyAnswer(result.transcript, expected);
+  const grade = classifyAnswer(spoken(result.transcript), spoken(expected));
   await recordAttempt(locals.user.id, exerciseId, grade, event);
   return json({ transcript: result.transcript, result: grade, provider: result.provider });
 };
