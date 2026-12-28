@@ -1,0 +1,313 @@
+<!--
+  A story in its two modes. Interlinear: the English under every word, which hides once the learner has
+  met the word often enough. Tap: plain paragraphs, with help for the word that is tapped.
+  Use it inside {#key story.id}: nothing of one story may carry over to the next.
+
+  Counts go up when a sentence is first on the screen in interlinear mode. A visitor's are kept at once,
+  in the browser; a learner's are sent when they finish, and a look at a hidden meaning straight away.
+-->
+<script lang="ts">
+  import { onMount, tick } from 'svelte';
+  import { EVENTS, track } from '$lib/analytics';
+  import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
+  import type { StoryWords } from '$lib/server/stories/stories';
+  import type { StoryToken } from '$lib/engine/story';
+  import HuText from '$lib/word/HuText.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
+  import { changeVisitorCounts, HIDE_DEFAULT, hideAfter, setHideAfter, visitorCounts, type Counts } from './visitor';
+
+  type Story = {
+    id: string;
+    title: string;
+    level: string;
+    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[] }[];
+    next: { id: string; title: string; titleEn: string } | null;
+  };
+  let {
+    story,
+    words,
+    progress,
+    signedIn
+  }: { story: Story; words: StoryWords; progress: { status: string; lastPosition: number } | null; signedIn: boolean } = $props();
+
+  // The story never changes while this component lives: see above.
+  // Each word with its key and which meeting in this story it is.
+  const nth: Counts = {};
+  // svelte-ignore state_referenced_locally
+  const sentences = story.sentences.map((s, index) => ({
+    ...s,
+    index,
+    blocks: blocksOf(s.hu, s.tokens).map((b) => {
+      const key = wordKey(b.token);
+      return { ...b, key, meeting: key ? (nth[key] = (nth[key] ?? 0) + 1) : 0 };
+    })
+  }));
+
+  // svelte-ignore state_referenced_locally
+  let mode = $state<Mode>(defaultMode(story.level));
+  // Until the page's scripts run, all the English shows and the controls are off.
+  let ready = $state(false);
+  let threshold = $state(HIDE_DEFAULT);
+  let before = $state.raw<Counts>({}); // how often each word was met before this reading
+  let all = $state<'shown' | 'hidden' | null>(null); // "Show all English" or "Hide all English" was pressed
+  let revealed = $state<Record<string, true>>({});
+  let finished = $state(false);
+  let busy = $state(false);
+  let failure = $state('');
+  let ending = $state<HTMLElement>();
+
+  onMount(() => {
+    before = signedIn ? Object.fromEntries(Object.entries(words).map(([key, w]) => [key, w.exposures])) : visitorCounts();
+    threshold = hideAfter();
+    ready = true;
+    track(EVENTS.storyOpen, { story: story.id });
+    return () => {
+      observer?.disconnect();
+      clearTimeout(placeTimer);
+    };
+  });
+
+  function hides({ key, meeting }: { key: string | null; meeting: number }) {
+    if (!ready || !key || revealed[key] || all === 'shown') return false;
+    return all === 'hidden' || (threshold > 0 && (before[key] ?? 0) + meeting > threshold);
+  }
+
+  // ---- counting, and keeping the place ----
+
+  const met = new Set<number>(); // sentences
+  const counts: Counts = {}; // a learner's, since the last look at each word's meaning
+  // From the saved place on, so that a story opened again does not put it back to the first sentences.
+  // svelte-ignore state_referenced_locally
+  let reached = progress?.lastPosition ?? -1;
+  // Goes with the finish, so that one sent again, after its answer was lost, counts once.
+  const readingId = crypto.randomUUID();
+  let placeTimer: ReturnType<typeof setTimeout> | undefined;
+  let observer: IntersectionObserver | undefined;
+
+  const post = (path: string, body: unknown) =>
+    fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+  function meet(index: number) {
+    if (met.has(index)) return;
+    met.add(index);
+    const keys = sentences[index].blocks.flatMap((b) => b.key ?? []);
+    const add = (to: Counts) => keys.forEach((key) => (to[key] = (to[key] ?? 0) + 1));
+    if (signedIn) add(counts);
+    else changeVisitorCounts(add);
+  }
+
+  function arrive(index: number) {
+    if (mode === 'interlinear') meet(index);
+    if (index <= reached) return;
+    reached = index;
+    if (!signedIn || finished) return;
+    clearTimeout(placeTimer);
+    // Only a bookmark: if it is lost, the next one or the end puts it right.
+    placeTimer = setTimeout(() => post(`/read/${story.id}/progress`, { position: reached }).catch(() => {}), 1500);
+  }
+
+  function watch(node: HTMLElement, index: number) {
+    observer ??= new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && arrive(Number((e.target as HTMLElement).dataset.sentence))),
+      { threshold: 0.5 }
+    );
+    node.dataset.sentence = String(index);
+    observer.observe(node);
+    return { destroy: () => observer?.unobserve(node) };
+  }
+
+  // ---- looking at a hidden meaning ----
+
+  const unsent: { entryId: number; senseKey: string }[] = [];
+  let sending: Promise<boolean> = Promise.resolve(true);
+
+  /** Sends the looks in order, one queue at a time; false if one could not be saved and is kept for later. */
+  const sendLooks = () =>
+    (sending = sending.then(async () => {
+      while (unsent.length) {
+        const res = await post('/api/words/reveal', unsent[0]).catch(() => null);
+        // A refusal is for good (the word has left the dictionary); a failure is not.
+        if (!res || res.status >= 500) return false;
+        unsent.shift();
+      }
+      return true;
+    }));
+
+  async function reveal(key: string, token: StoryToken, id: string, index: number) {
+    // Meetings up to here end with this look, also in a sentence that scrolled by too fast to be seen.
+    for (let i = 0; i <= index; i++) meet(i);
+    revealed[key] = true;
+    if (!signedIn) changeVisitorCounts((stored) => delete stored[key]);
+    else {
+      delete counts[key];
+      if (Object.hasOwn(words, key)) unsent.push({ entryId: words[key].entryId, senseKey: senseKey(token.g) });
+      sendLooks();
+    }
+    // The button is gone: keep the keyboard where it was, on the word, which now reads with its meaning.
+    await tick();
+    document.getElementById(id)?.focus({ preventScroll: true });
+  }
+
+  // ---- the end ----
+
+  async function finish() {
+    if (busy) return;
+    busy = true;
+    failure = '';
+    clearTimeout(placeTimer);
+    // Whoever says they have finished has met every sentence, also one that scrolled by or was only heard.
+    if (mode === 'interlinear') sentences.forEach((s) => meet(s.index));
+    try {
+      if (signedIn) {
+        if (!(await sendLooks())) throw new Error();
+        const res = await post(`/read/${story.id}/progress`, { position: sentences.length - 1, met: counts, readingId });
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
+      }
+      finished = true;
+      track(EVENTS.storyComplete, { story: story.id });
+      await tick();
+      ending?.focus();
+    } catch (e) {
+      const why = e instanceof Error && !(e instanceof TypeError) && e.message;
+      failure = why || 'Couldn’t save that you finished. Check your connection and try again.';
+    }
+    busy = false;
+  }
+
+  const button =
+    'min-h-11 rounded-md border border-action px-3 text-sm font-semibold text-action hover:bg-action-tint disabled:opacity-60 aria-pressed:bg-action aria-pressed:text-on-action';
+  const solid = 'inline-flex min-h-11 items-center rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover';
+</script>
+
+{#snippet speaker(who: 'a' | 'b' | null)}
+  {#if who}<span class="mr-2 text-sm font-semibold uppercase text-text-muted"><span class="sr-only">Speaker </span>{who}<span class="sr-only">: </span></span>{/if}
+{/snippet}
+
+{#snippet hungarian(block: (typeof sentences)[number]['blocks'][number])}
+  <span lang="hu" class="whitespace-nowrap text-xl leading-snug text-text-strong"
+    >{block.before}{#each block.token.parts ?? [block.token.t] as part, i}{#if i}<span class="font-semibold text-action">{part}</span>{:else}{part}{/if}{/each}{block.after}</span
+  >
+{/snippet}
+
+<div class="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="How to read">
+  <button type="button" class={button} disabled={!ready} aria-pressed={mode === 'interlinear'} onclick={() => (mode = 'interlinear')}>English under words</button>
+  <button type="button" class={button} disabled={!ready} aria-pressed={mode === 'tap'} onclick={() => (mode = 'tap')}>Tap for help</button>
+</div>
+
+{#if mode === 'interlinear'}
+  <p class="mt-3 max-w-prose text-sm text-text-muted">
+    <span class="font-semibold text-action">Coloured</span> parts are endings, joined on to a word. Once you have met a word
+    a few times its English hides: guess, then tap the word with a <span class="font-semibold">?</span> to check.
+  </p>
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <button type="button" class={button} disabled={!ready} onclick={() => (all = 'shown')}>Show all English</button>
+    <button
+      type="button"
+      class={button}
+      disabled={!ready}
+      onclick={() => {
+        all = 'hidden';
+        revealed = {};
+      }}>Hide all English</button
+    >
+    <label class="flex min-h-11 flex-wrap items-center gap-2 text-sm">
+      Hide a word’s English
+      <select
+        class="min-h-11 rounded-md border border-line bg-card px-2"
+        disabled={!ready}
+        value={threshold}
+        onchange={(e) => {
+          threshold = Number(e.currentTarget.value);
+          all = null;
+          setHideAfter(threshold);
+        }}
+      >
+        <option value={0}>never</option>
+        <option value={3}>after 3 times</option>
+        <option value={8}>after 8 times</option>
+      </select>
+    </label>
+  </div>
+{:else}
+  <p class="mt-3 text-sm text-text-muted">Tap a word to see what it means here.</p>
+  <KeyboardSwitch always />
+{/if}
+
+{#if progress?.status === 'started' && progress.lastPosition > 0 && !finished && sentences[progress.lastPosition]}
+  <p class="mt-3">
+    <a href="#{sentences[progress.lastPosition].sid}" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline"
+      >Go on from where you stopped</a
+    >
+  </p>
+{/if}
+
+{#if mode === 'interlinear'}
+  <ol class="mt-4 divide-y divide-line rounded-xl bg-card px-4 shadow-md md:px-6" data-testid="interlinear">
+    {#each sentences as sentence (sentence.sid)}
+      <li id={sentence.sid} use:watch={sentence.index} class="scroll-mt-4 py-4">
+        <div class="flex flex-wrap items-start gap-x-1 gap-y-3">
+          {#if sentence.speaker}<span class="pt-1">{@render speaker(sentence.speaker)}</span>{/if}
+          {#each sentence.blocks as block, n}
+            {@const id = `${sentence.sid}-w${n}`}
+            {@const g = block.token.g}
+            {#if hides(block)}
+              <button
+                type="button"
+                data-word
+                class="flex min-w-11 flex-col items-center rounded border-b-2 border-dotted border-text-muted px-1.5 hover:bg-action-tint"
+                onclick={() => reveal(block.key!, block.token, id, sentence.index)}
+              >
+                {@render hungarian(block)}
+                <!-- The hidden English keeps its room, so that nothing moves when it comes back. -->
+                <span class="relative text-[0.8125rem] leading-5"
+                  ><span class="invisible" aria-hidden="true">{g}</span><span class="absolute inset-0 text-center font-semibold text-action" aria-hidden="true">?</span
+                  ></span
+                ><span class="sr-only">, tap to check</span>
+              </button>
+            {:else}
+              <!-- svelte-ignore a11y_no_noninteractive_tabindex: it only receives the focus of the button it replaces -->
+              <span {id} data-word tabindex={block.key && revealed[block.key] ? -1 : undefined} class="flex min-w-11 flex-col items-center border-b-2 border-transparent px-1.5">
+                {@render hungarian(block)}<span class="sr-only">: </span><span class="text-[0.8125rem] leading-5 text-text-muted" data-gloss>{g}</span
+                ><span class="sr-only">; </span>
+              </span>
+            {/if}
+          {/each}
+        </div>
+        <details class="mt-1 text-sm">
+          <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-action"
+            >Show sentence<span class="sr-only"> {sentence.index + 1} in English</span></summary
+          >
+          <p class="pb-1 text-base">{sentence.en}</p>
+        </details>
+      </li>
+    {/each}
+  </ol>
+{:else}
+  <div class="mt-4 space-y-4 rounded-xl bg-card p-4 text-xl leading-loose text-text-strong shadow-md md:p-6" data-testid="tap">
+    {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
+      <p>
+        {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span id={sentence.sid} lang="hu" use:watch={sentence.index} class="scroll-mt-4"
+            ><HuText text={sentence.hu} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at)?.token.g} /></span
+          >{' '}{/each}
+      </p>
+    {/each}
+  </div>
+{/if}
+
+<div class="mt-6">
+  {#if finished}
+    <section aria-labelledby="ending" class="rounded-xl bg-success-tint p-4 md:p-6" data-testid="finished">
+      <h2 id="ending" bind:this={ending} tabindex="-1" class="text-lg font-semibold text-success-strong"><span lang="hu">Szép munka!</span> (Nice work!) You finished the story.</h2>
+      {#if story.next}
+        <p class="mt-3">
+          <a href="/read/{story.next.id}" class={solid}>Next story:&nbsp;<span lang="hu">{story.next.title}</span></a>
+          <span class="mt-1 block text-sm">{story.next.titleEn}</span>
+        </p>
+      {/if}
+      <p class="mt-2"><a href="/read" class={story.next ? 'inline-flex min-h-11 items-center font-semibold text-action underline' : solid}>Back to the stories</a></p>
+    </section>
+  {:else}
+    <button type="button" class="{solid} disabled:opacity-60" disabled={!ready} aria-disabled={busy} onclick={finish}>I have finished the story</button>
+    {#if failure}<p role="alert" class="mt-2 text-sm text-error">{failure}</p>{/if}
+  {/if}
+</div>

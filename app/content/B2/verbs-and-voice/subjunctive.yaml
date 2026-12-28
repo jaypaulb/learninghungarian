@@ -1,6 +1,6 @@
 id: b2-subjunctive
 title: "The subjunctive after hogy, and wishes"
-version: 3
+version: 4
 position: 1
 status: reviewed
 provenance:
@@ -21,6 +21,11 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [subjunctive]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Mondta, hogy jön"
+  - "Mondta, hogy jöjjek"
+  - "Bárcsak itt lennél!"
 blocks:
   - type: prose
     payload:

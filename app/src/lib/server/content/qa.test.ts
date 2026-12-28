@@ -13,6 +13,7 @@ import {
   checkRecognition,
   checkSpelling,
   checkTranslations,
+  checkUnmarked,
   parseAllowlist,
   words
 } from '../../../../scripts/qa-checks.mjs';
@@ -84,6 +85,44 @@ describe('content checks', () => {
     const strings = [text('könyvemet van blabla')];
     expect(await checkRecognition(strings, known, lemmas)).toMatchObject([{ severity: 'warning', word: 'blabla' }]);
     expect(await checkRecognition(strings, known, null)).toHaveLength(2);
+  });
+
+  it('warns about a Hungarian sentence that English text shows bare, with its line', async () => {
+    const hungarian = new Set(['kérném', 'a', 'számlát', 'fáj', 'fejem', 'mit', 'fogsz', 'csinálni', 'egy', 'kávét']);
+    const known = async (list: string[]) => new Set(list.filter((w) => hungarian.has(w.toLowerCase())));
+    const english = "Say: Kérném a számlát (the bill). 'Fáj a fejem.' means it hurts.\nAsk Mit fogsz\ncsinálni? or egy kávét";
+    const c = collector('a.yaml');
+    c.en(english, 'blocks[0].text');
+    const found = await checkUnmarked(c.list, known, null, () => `text: >-\n  ${english}`);
+    expect(found.map((f) => f.message)).toEqual([
+      'line 2: Hungarian sentence neither quoted nor marked: "Kérném a számlát"',
+      'line 3: Hungarian sentence neither quoted nor marked: "Mit fogsz csinálni?"'
+    ]);
+    // Listed: queued with the English around it, and no warning. An entry in no text is one.
+    const listed = collector('a.yaml');
+    listed.mark(['Kérném a számlát', 'Mit fogsz csinálni?', 'Nincs itt.']);
+    listed.en(english, 'blocks[0].text');
+    listed.unmet();
+    const queued = listed.list.filter((s) => s.marked);
+    expect(queued.map((s) => [s.at, s.en ? 'with English' : ''])).toEqual([
+      ['blocks[0].text', 'with English'],
+      ['blocks[0].text', 'with English'],
+      ['hungarianInEnglish[2]', '']
+    ]);
+    expect((await checkUnmarked(listed.list, known, null, () => '')).map((f) => f.message)).toEqual([
+      'listed sentence is in no English text of the page: "Nincs itt."'
+    ]);
+    const nested = collector('a.yaml');
+    nested.mark(['Fáj a', 'Fáj a fejem']);
+    nested.en('Fáj a fejem', 'blocks[0].text');
+    expect(await checkUnmarked(nested.list, known, null, () => '')).toEqual([]);
+  });
+
+  it('does not take a word list, a name or an English "is" for a Hungarian sentence', async () => {
+    const known = async (list: string[]) => new Set(list);
+    const c = collector('a.yaml');
+    c.en('New words: táska, táskám. Meet Szabó Éva. (Péter is) (I, Péter.) Ön is', 'blocks[0].text');
+    expect(await checkUnmarked(c.list, known, null, () => '')).toEqual([]);
   });
 
   it('warns about a plural after a numeral, not about possessives or wrong options', async () => {

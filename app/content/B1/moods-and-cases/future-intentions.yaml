@@ -1,6 +1,6 @@
 id: b1-future-intentions
 title: "Future plans and intentions"
-version: 2
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -21,6 +21,11 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [future]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Meg fogom csinálni"
+  - "Mit fogsz csinálni?"
+  - "Milyen filmet fogsz nézni?"
 blocks:
   - type: prose
     payload:

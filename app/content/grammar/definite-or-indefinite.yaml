@@ -4,7 +4,7 @@ title: "Definite or indefinite: olvasom or olvasok"
 summary: "The book, Anna, this or my bag as the object: definite endings. No object, a book or something: indefinite endings."
 level: A2
 skill: definite-vs-indefinite
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
@@ -16,6 +16,9 @@ provenance:
 lessons: [a2-definite-conjugation]
 related: [present-indefinite, present-definite]
 drill: drill-definite-or-indefinite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "könyvet olvasok."
 blocks:
   - type: prose
     payload:

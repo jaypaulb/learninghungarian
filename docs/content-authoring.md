@@ -813,7 +813,7 @@ Native speakers confirm or correct the Hungarian one sentence at a time at `/rev
 - strings marked `partial`: single words and fragments inside English text, and the tiles of a `sentence_build` (the whole sentence is queued);
 - the `wordlists` type (`review: false`): single dictionary words, some kept off the site on purpose.
 
-**Sentences inside English text** (explanations, callouts, objectives, instructions) are queued when they are quoted with `'…'`, have two words or more, start with a capital or end like a sentence, and have no `…` gap. A quotation that is English, or Hungarian that is wrong on purpose, goes in `app/content/review-not-hungarian.txt`, one per line. A line is matched against the whole quotation, trimmed, brackets included, and counts in every file. Always quote a Hungarian sentence: one that is not quoted is not found.
+**Sentences inside English text** (explanations, callouts, objectives, instructions) are queued when they are quoted with `'…'`, have two words or more, start with a capital or end like a sentence, and have no `…` gap. A quotation that is English, or Hungarian that is wrong on purpose, goes in `app/content/review-not-hungarian.txt`, one per line. A line is matched against the whole quotation, trimmed, brackets included, and counts in every file. A lesson or grammar page may instead show a sentence bare and list it under `hungarianInEnglish` (at the top level of the file, the wording exactly as the text has it): it is queued and confirmed like a quoted one. `content:qa` warns about a bare Hungarian sentence in a page’s English, and about a listed one that no text holds.
 
 Drill frames that generate inflected forms are queued as their parts (the frame and the words), not as every sentence they can make.
 
