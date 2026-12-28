@@ -12,6 +12,7 @@ import { eq, and, sql, isNull } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { isSwitchedOff } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
+import { addToDay } from '$lib/server/habit/activity';
 import { updateSkills } from './skills';
 import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { notSetAside, scheduleReview } from './schedule-review';
@@ -100,6 +101,13 @@ export async function recordAttemptIn(
   const complete = attempted.length >= lessonExercises.length;
   const firstAccuracy =
     attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
+  if (complete) {
+    const [before] = await tx
+      .select({ status: lessonProgress.status })
+      .from(lessonProgress)
+      .where(and(eq(lessonProgress.userId, userId), eq(lessonProgress.lessonId, ex.lessonId)));
+    if (before?.status !== 'completed') await addToDay(tx, userId, stored.occurredAt, { lessons: 1 });
+  }
 
   await tx
     .insert(lessonProgress)

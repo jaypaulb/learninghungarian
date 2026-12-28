@@ -147,6 +147,9 @@ test('manual: Today, review, the can-do list and the tutor, signed in', async ({
   await bar.getByRole('link', { name: 'Finish' }).click();
   await expect(page.getByTestId('session-summary')).toContainText('14 minutes');
   await picture(page, 'session-end', undefined, 'P16');
+  await page.goto(`${site.url}/progress`);
+  await expect(page.getByTestId('progress-minutes-in-total')).not.toHaveText('0');
+  await picture(page, 'progress', undefined, 'X02');
   await fail(page, 'a1-alphabet-ex4'); // a card for the review page
 
   await page.goto(`${site.url}/review`);

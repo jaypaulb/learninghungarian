@@ -144,7 +144,7 @@ export const USER_DATA: UserDataEntry[] = [
   } as UserDataEntry,
   exported('writing', writingSubmissions, ['id', 'userId', 'promptId', 'text', 'feedback', 'scores', 'createdAt']),
   exported('conversations', conversationSessions, ['id', 'userId', 'scenarioId', 'transcript', 'feedback', 'startedAt', 'finishedAt']),
-  exported('daily', userDaily, ['day', 'minutes', 'activeMs', 'reviews', 'exercises', 'stories', 'countedUntil']),
+  exported('daily', userDaily, ['day', 'minutes', 'activeMs', 'reviews', 'exercises', 'stories', 'lessons', 'drills', 'countedUntil']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
   exported('speechDays', speechDays, ['day', 'characters']),
