@@ -206,6 +206,7 @@ async function oral() {
   return { c, attemptId };
 }
 
+const PLAN = { exam: 'ecl', level: 'B1', date: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10) };
 const answer = { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' };
 
 /** Every form action and endpoint that changes something, and what a normal request to it looks like. */
@@ -531,6 +532,15 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
         ok: 303,
         state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
       };
+    }
+  ],
+  ['/exams/plan?/save', () => learner('/exams/plan?/save', form(PLAN))],
+  [
+    '/exams/plan?/remove',
+    async () => {
+      const c = await learner('/exams/plan?/remove', form({}));
+      await own({ ...c, path: '/exams/plan?/save', body: form(PLAN) });
+      return c;
     }
   ]
 ];

@@ -1,0 +1,787 @@
+id: "story-talalkozas-egy-fiatalemberrel"
+title: "Találkozás egy fiatalemberrel"
+titleEn: "Meeting a young man"
+level: B2
+series: classics
+position: 16
+version: 1
+status: reviewed
+minutes: 6
+newWords: []
+newGrammar: []
+sources: ["Retelling in new sentences of the plot of the short story of the same title (1913) by Frigyes Karinthy (1887–1938)"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Egy tavaszi estén a feleségemmel sétáltam a Duna-parton, és nagyon jó kedvem volt."
+    en: "One spring evening I was walking along the bank of the Danube with my wife, and I was in a very good mood."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "tavaszi", g: "spring", lemma: "tavaszi" }
+      - { t: "estén", g: "on an evening", lemma: "este", parts: ["esté", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségemmel", g: "with my wife", lemma: "feleség", parts: ["feleség", "em", "mel"] }
+      - { t: "sétáltam", g: "I was walking", lemma: "sétál", parts: ["sétál", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Duna-parton", g: "on the bank of the Danube", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "kedvem", g: "my mood", lemma: "kedv", parts: ["kedv", "em"] }
+      - { t: "volt", g: "there was", lemma: "van" }
+  - id: s2
+    hu: "Huszonhat éves voltam, ismert író, új kabátban, szép asszonnyal az oldalamon."
+    en: "I was twenty-six, a well-known writer, in a new coat, with a beautiful woman at my side."
+    tokens:
+      - { t: "Huszonhat", g: "twenty-six", lemma: "huszonhat" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "ismert", g: "well known", lemma: "ismert" }
+      - { t: "író", g: "writer", lemma: "író" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kabátban", g: "in a coat", lemma: "kabát", parts: ["kabát", "ban"] }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "asszonnyal", g: "with a woman", lemma: "asszony" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "oldalamon", g: "at my side", lemma: "oldal", parts: ["oldal", "am", "on"] }
+  - id: s3
+    hu: "Ekkor ment el mellettünk egy magas fiatalember."
+    en: "Then a tall young man went past us."
+    tokens:
+      - { t: "Ekkor", g: "then", lemma: "ekkor" }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "el", g: "past", lemma: "el" }
+      - { t: "mellettünk", g: "beside us", lemma: "mellette" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "fiatalember", g: "young man", lemma: "fiatalember" }
+  - id: s4
+    hu: "Először észre sem vettem, csak hátulról, néhány lépés után ismertem fel."
+    en: "At first I did not even notice him; I only recognised him from behind, after a few steps."
+    tokens:
+      - { t: "Először", g: "first", lemma: "először" }
+      - { t: "észre", g: "(completes the verb)", lemma: "ész", parts: ["ész", "re"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "vettem", g: "I noticed", lemma: "vesz" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "hátulról", g: "from behind", lemma: "hátul" }
+      - { t: "néhány", g: "a few", lemma: "néhány" }
+      - { t: "lépés", g: "step", lemma: "lépés" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "ismertem", g: "I recognised", lemma: "ismer", parts: ["ismer", "t", "em"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+  - id: s5
+    hu: "Sovány volt, régi kabátot viselt, és egy vastag füzet volt a kezében."
+    en: "He was thin, he wore an old coat, and he had a thick notebook in his hand."
+    tokens:
+      - { t: "Sovány", g: "thin", lemma: "sovány" }
+      - { t: "volt", g: "he was", lemma: "van" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "viselt", g: "wore", lemma: "visel", parts: ["visel", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "vastag", g: "thick", lemma: "vastag" }
+      - { t: "füzet", g: "notebook", lemma: "füzet" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+  - id: s6
+    hu: "Olyan gyorsan ment, mintha fontos dolga lenne valahol."
+    en: "He was walking as fast as if he had something important to do somewhere."
+    tokens:
+      - { t: "Olyan", g: "so", lemma: "olyan" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "ment", g: "he went", lemma: "megy" }
+      - { t: "mintha", g: "as if", lemma: "mintha" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "dolga", g: "his business", lemma: "dolog" }
+      - { t: "lenne", g: "would be", lemma: "lesz" }
+      - { t: "valahol", g: "somewhere", lemma: "valahol" }
+  - id: s7
+    hu: "A szívem hirtelen olyan erősen kezdett verni, hogy meg kellett állnom."
+    en: "My heart suddenly began to beat so hard that I had to stop."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szívem", g: "my heart", lemma: "szív", parts: ["szív", "em"] }
+      - { t: "hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "erősen", g: "strongly", lemma: "erősen" }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "verni", g: "to beat", lemma: "ver", parts: ["ver", "ni"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "kellett", g: "I had to", lemma: "kell", parts: ["kell", "ett"] }
+      - { t: "állnom", g: "stop", lemma: "áll", parts: ["áll", "nom"] }
+  - id: s8
+    hu: "– Várj meg itt, kérlek – mondtam a feleségemnek. – Beszélnem kell ezzel a fiúval."
+    en: "\"Wait for me here, please,\" I said to my wife. \"I have to talk to this boy.\""
+    tokens:
+      - { t: "Várj", g: "wait for", lemma: "vár", parts: ["Vár", "j"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "kérlek", g: "please", lemma: "kér", parts: ["kér", "lek"] }
+      - { t: "mondtam", g: "I said", lemma: "mond", parts: ["mond", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségemnek", g: "to my wife", lemma: "feleség", parts: ["feleség", "em", "nek"] }
+      - { t: "Beszélnem", g: "speak", lemma: "beszél", pos: "verb" }
+      - { t: "kell", g: "I must", lemma: "kell" }
+      - { t: "ezzel", g: "with this", lemma: "ez", parts: ["ez", "zel"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiúval", g: "with the boy", lemma: "fiú", parts: ["fiú", "val"] }
+  - id: s9
+    hu: "Utána siettem, és megálltam mellette."
+    en: "I hurried after him and stopped beside him."
+    tokens:
+      - { t: "Utána", g: "after him", lemma: "utána" }
+      - { t: "siettem", g: "I hurried", lemma: "siet", parts: ["siet", "t", "em"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megálltam", g: "I stopped", lemma: "megáll", parts: ["megáll", "t", "am"] }
+      - { t: "mellette", g: "beside him", lemma: "mellette" }
+  - id: s10
+    hu: "Ő a vizet nézte, és nem fordult felém."
+    en: "He was looking at the water, and he did not turn towards me."
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vizet", g: "water (object)", lemma: "víz" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fordult", g: "turned", lemma: "fordul", parts: ["fordul", "t"] }
+      - { t: "felém", g: "towards me", lemma: "feléje" }
+  - id: s11
+    hu: "A szeme nagyobb volt, mint az enyém, a szája keskenyebb, de nem tévedhettem."
+    en: "His eyes were bigger than mine, his mouth was narrower, but I could not be mistaken."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szeme", g: "his eyes", lemma: "szem", parts: ["szem", "e"] }
+      - { t: "nagyobb", g: "bigger", lemma: "nagy", parts: ["nagy", "obb"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szája", g: "his mouth", lemma: "száj", parts: ["száj", "a"] }
+      - { t: "keskenyebb", g: "narrower", lemma: "keskeny", parts: ["keskeny", "ebb"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tévedhettem", g: "I could be mistaken", lemma: "téved", parts: ["téved", "het", "t", "em"] }
+  - id: s12
+    hu: "Én voltam az, tizennyolc évesen."
+    en: "It was me, at eighteen."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "az", g: "that one", lemma: "az" }
+      - { t: "tizennyolc", g: "eighteen", lemma: "tizennyolc" }
+      - { t: "évesen", g: "years old", lemma: "éves", parts: ["éves", "en"] }
+  - id: s13
+    hu: "Még a füzetet is megismertem, amelyet régen egy szekrény mélyén felejtettem."
+    en: "I even recognised the notebook, which I had left in the depths of a cupboard long ago and forgotten."
+    tokens:
+      - { t: "Még", g: "even", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetet", g: "notebook (object)", lemma: "füzet", parts: ["füzet", "et"] }
+      - { t: "is", g: "(with még: even)", lemma: "is" }
+      - { t: "megismertem", g: "I recognised", lemma: "megismer", parts: ["megismer", "t", "em"] }
+      - { t: "amelyet", g: "which (object)", lemma: "amely", parts: ["amely", "et"] }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szekrény", g: "cupboard", lemma: "szekrény" }
+      - { t: "mélyén", g: "in its depth", lemma: "mély", parts: ["mély", "é", "n"] }
+      - { t: "felejtettem", g: "I left behind", lemma: "felejt", parts: ["felejt", "ett", "em"] }
+  - id: s14
+    hu: "– Nem ismersz meg? – kérdeztem végül."
+    en: "\"Don't you recognise me?\" I asked at last."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "ismersz", g: "you recognise", lemma: "ismer", parts: ["ismer", "sz"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "kérdeztem", g: "I asked", lemma: "kérdez", parts: ["kérdez", "t", "em"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+  - id: s15
+    hu: "– De igen – felelte, és még mindig nem nézett rám."
+    en: "\"I do,\" he answered, and he still did not look at me."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "felelte", g: "he answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nézett", g: "he looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "rám", g: "at me", lemma: "rá" }
+  - id: s16
+    hu: "– Akkor miért nem szóltál? Nem vagy kíváncsi rám?"
+    en: "\"Then why didn't you say something? Aren't you curious about me?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szóltál", g: "you spoke", lemma: "szól", parts: ["szól", "t", "ál"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "kíváncsi", g: "curious", lemma: "kíváncsi" }
+      - { t: "rám", g: "about me", lemma: "rá" }
+  - id: s17
+    hu: "Nem válaszolt, és ettől ideges lettem."
+    en: "He did not reply, and that made me nervous."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "válaszolt", g: "he answered", lemma: "válaszol", parts: ["válaszol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ettől", g: "from this", lemma: "ez" }
+      - { t: "ideges", g: "nervous", lemma: "ideges" }
+      - { t: "lettem", g: "I became", lemma: "lesz" }
+  - id: s18
+    hu: "– Tudom, haragszol rám – mondtam. – De nézz csak ide! Sikeres ember lettem."
+    en: "\"I know, you're angry with me,\" I said. \"But just look here! I've become a successful man.\""
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "haragszol", g: "you are angry", lemma: "haragszik", parts: ["haragsz", "ol"] }
+      - { t: "rám", g: "with me", lemma: "rá" }
+      - { t: "mondtam", g: "I said", lemma: "mond", parts: ["mond", "t", "am"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nézz", g: "look", lemma: "néz", parts: ["néz", "z"] }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "ide", g: "here", lemma: "ide" }
+      - { t: "Sikeres", g: "successful", lemma: "sikeres" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "lettem", g: "I became", lemma: "lesz" }
+  - id: s19
+    hu: "– Újságokban jelenik meg a nevem, és az utcán is megismernek."
+    en: "\"My name appears in newspapers, and people recognise me in the street, too.\""
+    tokens:
+      - { t: "Újságokban", g: "in newspapers", lemma: "újság", parts: ["Újság", "ok", "ban"] }
+      - { t: "jelenik", g: "appears", lemma: "jelenik", parts: ["jelen", "ik"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevem", g: "my name", lemma: "név" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcán", g: "on the street", lemma: "utca", parts: ["utcá", "n"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megismernek", g: "they recognise me", lemma: "megismer", parts: ["megismer", "nek"] }
+  - id: s20
+    hu: "– Te viszont éhes vagy, és rossz a cipőd. Mit tudsz te az életről?"
+    en: "\"You, on the other hand, are hungry, and your shoes are bad. What do you know about life?\""
+    tokens:
+      - { t: "Te", g: "you (one person)", lemma: "te" }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőd", g: "your shoes", lemma: "cipő", parts: ["cipő", "d"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "tudsz", g: "you know", lemma: "tud", parts: ["tud", "sz"] }
+      - { t: "te", g: "you (one person)", lemma: "te" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "életről", g: "about life", lemma: "élet", parts: ["élet", "ről"] }
+  - id: s21
+    hu: "Most végre felém fordult, és hidegen nézett rám."
+    en: "Now at last he turned towards me and looked at me coldly."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "felém", g: "towards me", lemma: "feléje" }
+      - { t: "fordult", g: "he turned", lemma: "fordul", parts: ["fordul", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hidegen", g: "coldly", lemma: "hideg", parts: ["hideg", "en"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "rám", g: "at me", lemma: "rá" }
+  - id: s22
+    hu: "– Sokat beszélsz – mondta."
+    en: "\"You talk a lot,\" he said."
+    tokens:
+      - { t: "Sokat", g: "a lot", lemma: "sok" }
+      - { t: "beszélsz", g: "you talk", lemma: "beszél", parts: ["beszél", "sz"] }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s23
+    hu: "Ez rosszulesett, és éreztem, hogy elpirulok."
+    en: "This hurt me, and I felt myself blushing."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "rosszulesett", g: "hurt (my feelings)", lemma: "rosszulesik", pos: "verb", checked: "rosszul (badly) and esik (to fall), one word: to hurt somebody's feelings" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "éreztem", g: "I felt", lemma: "érez", parts: ["érez", "t", "em"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "elpirulok", g: "I blush", lemma: "elpirul", checked: "el and pirul (to turn red): to blush", parts: ["elpirul", "ok"] }
+  - id: s24
+    hu: "– Hol van a repülőgép, amelyet fel akartál találni? – kérdezte."
+    en: "\"Where is the aeroplane you wanted to invent?\" he asked."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "repülőgép", g: "aeroplane", lemma: "repülőgép" }
+      - { t: "amelyet", g: "which (object)", lemma: "amely", parts: ["amely", "et"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "akartál", g: "you wanted", lemma: "akar", parts: ["akar", "t", "ál"] }
+      - { t: "találni", g: "to invent", lemma: "talál", parts: ["talál", "ni"] }
+      - { t: "kérdezte", g: "he asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s25
+    hu: "– Mások találták fel – feleltem csendesen. – Nem voltam ott. De egész jól repül."
+    en: "\"Others invented it,\" I answered quietly. \"I wasn't there. But it flies quite well.\""
+    tokens:
+      - { t: "Mások", g: "others", lemma: "más" }
+      - { t: "találták", g: "invented", lemma: "talál", parts: ["talál", "t", "ák"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "feleltem", g: "I answered", lemma: "felel", parts: ["felel", "t", "em"] }
+      - { t: "csendesen", g: "quietly", lemma: "csendes", parts: ["csendes", "en"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "egész", g: "quite", lemma: "egész" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "repül", g: "it flies", lemma: "repül" }
+  - id: s26
+    hu: "– És az Északi-sark?"
+    en: "\"And the North Pole?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Északi-sark", g: "North Pole", lemma: "Északi-sark", pos: "name" }
+  - id: s27
+    hu: "– Oda is eljutott már valaki. Nekem akkor vizsgáim voltak."
+    en: "\"Somebody has got there already, too. I had exams at the time.\""
+    tokens:
+      - { t: "Oda", g: "there", lemma: "oda" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "eljutott", g: "reached", lemma: "eljut", parts: ["eljut", "ott"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "Nekem", g: "I (to me)", lemma: "neki" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "vizsgáim", g: "my exams", lemma: "vizsga", parts: ["vizsgá", "im"] }
+      - { t: "voltak", g: "there were", lemma: "van" }
+  - id: s28
+    hu: "– És a szabad, büszke ország, amelyért harcolni akartál?"
+    en: "\"And the free, proud country you wanted to fight for?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "büszke", g: "proud", lemma: "büszke" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "amelyért", g: "for which", lemma: "amely", parts: ["amely", "ért"] }
+      - { t: "harcolni", g: "to fight", lemma: "harcol", parts: ["harcol", "ni"] }
+      - { t: "akartál", g: "you wanted", lemma: "akar", parts: ["akar", "t", "ál"] }
+  - id: s29
+    hu: "– Dolgozunk rajta. De az embernek közben élnie is kell."
+    en: "\"We're working on it. But meanwhile a man has to live, too.\""
+    tokens:
+      - { t: "Dolgozunk", g: "we work", lemma: "dolgozik", parts: ["Dolgoz", "unk"] }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "embernek", g: "for a person", lemma: "ember", parts: ["ember", "nek"] }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "élnie", g: "to live", lemma: "él", parts: ["él", "nie"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "it is necessary", lemma: "kell" }
+  - id: s30
+    hu: "Gyorsan elővettem a zsebemből az egyik könyvemet."
+    en: "I quickly took one of my books out of my pocket."
+    tokens:
+      - { t: "Gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "elővettem", g: "I took out", lemma: "elővesz", checked: "elő (out, forward) and vesz (to take): to take out" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebemből", g: "from my pocket", lemma: "zseb", parts: ["zseb", "em", "ből"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "könyvemet", g: "my book (object)", lemma: "könyv", parts: ["könyv", "em", "et"] }
+  - id: s31
+    hu: "– Nézd, ezt én írtam! Vidám történetek vannak benne, és az emberek szeretik."
+    en: "\"Look, I wrote this! There are funny stories in it, and people like it.\""
+    tokens:
+      - { t: "Nézd", g: "look", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "írtam", g: "I wrote", lemma: "ír", parts: ["ír", "t", "am"] }
+      - { t: "Vidám", g: "funny", lemma: "vidám" }
+      - { t: "történetek", g: "stories", lemma: "történet", parts: ["történet", "ek"] }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "szeretik", g: "like", lemma: "szeret", parts: ["szeret", "ik"] }
+  - id: s32
+    hu: "Csak egy pillantást vetett rá."
+    en: "He gave it only a glance."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "pillantást", g: "glance (object)", lemma: "pillantás", parts: ["pillantás", "t"] }
+      - { t: "vetett", g: "he cast", lemma: "vet", parts: ["vet", "ett"] }
+      - { t: "rá", g: "at it", lemma: "rá" }
+  - id: s33
+    hu: "A könyvet nem vette el tőlem."
+    en: "He did not take the book from me."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vette", g: "he took", lemma: "vesz" }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "tőlem", g: "from me", lemma: "tőle" }
+  - id: s34
+    hu: "– Láttam már – mondta. – Nem rossz."
+    en: "\"I've already seen it,\" he said. \"Not bad.\""
+    tokens:
+      - { t: "Láttam", g: "I saw", lemma: "lát", parts: ["Lát", "t", "am"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+  - id: s35
+    hu: "Ez jobban fájt, mintha azt mondta volna, hogy borzasztó."
+    en: "This hurt more than if he had said that it was terrible."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "jobban", g: "more", lemma: "jól" }
+      - { t: "fájt", g: "hurt", lemma: "fáj", parts: ["fáj", "t"] }
+      - { t: "mintha", g: "than if", lemma: "mintha" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "borzasztó", g: "terrible", lemma: "borzasztó" }
+  - id: s36
+    hu: "– És hol van az a nagy mű, amelyet itt, a parton képzeltünk el?"
+    en: "\"And where is that great work that we imagined here, on the bank?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagy", g: "great", lemma: "nagy" }
+      - { t: "mű", g: "work", lemma: "mű" }
+      - { t: "amelyet", g: "which (object)", lemma: "amely", parts: ["amely", "et"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parton", g: "on the bank", lemma: "part", parts: ["part", "on"] }
+      - { t: "képzeltünk", g: "we imagined", lemma: "képzel", parts: ["képzel", "t", "ünk"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+  - id: s37
+    hu: "– Azt nem lehetett megírni – magyaráztam. – De írtam helyette egy rövid verset, és jól fizettek érte."
+    en: "\"It was impossible to write that,\" I explained. \"But I wrote a short poem instead, and they paid well for it.\""
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehetett", g: "it was possible", lemma: "lehet" }
+      - { t: "megírni", g: "to write", lemma: "megír", parts: ["megír", "ni"] }
+      - { t: "magyaráztam", g: "I explained", lemma: "magyaráz", parts: ["magyaráz", "t", "am"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "írtam", g: "I wrote", lemma: "ír", parts: ["ír", "t", "am"] }
+      - { t: "helyette", g: "instead of it", lemma: "helyette" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "fizettek", g: "they paid", lemma: "fizet" }
+      - { t: "érte", g: "for it", lemma: "érte" }
+  - id: s38
+    hu: "A fiú nem szólt, csak messzire nézett, a hegyek felé."
+    en: "The boy said nothing; he only looked far away, towards the hills."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fiú", g: "boy", lemma: "fiú" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szólt", g: "spoke", lemma: "szól", parts: ["szól", "t"] }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "messzire", g: "into the distance", lemma: "messzire" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyek", g: "mountains", lemma: "hegy", parts: ["hegy", "ek"] }
+      - { t: "felé", g: "towards", lemma: "felé" }
+  - id: s39
+    hu: "Akkor eszembe jutott a feleségem."
+    en: "Then I remembered my wife."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "eszembe", g: "into my mind", lemma: "ész" }
+      - { t: "jutott", g: "came", lemma: "jut", parts: ["jut", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+  - id: s40
+    hu: "– Gyere, bemutatlak neki! – kértem. – Gyönyörű asszony, és engem választott. Látod, vagyok valaki!"
+    en: "\"Come, I'll introduce you to her!\" I asked him. \"She's a gorgeous woman, and she chose me. You see, I am somebody!\""
+    tokens:
+      - { t: "Gyere", g: "come", lemma: "jön" }
+      - { t: "bemutatlak", g: "I introduce you", lemma: "bemutat", parts: ["bemutat", "lak"] }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "kértem", g: "I asked", lemma: "kér", parts: ["kér", "t", "em"] }
+      - { t: "Gyönyörű", g: "gorgeous", lemma: "gyönyörű", pos: "adj" }
+      - { t: "asszony", g: "woman", lemma: "asszony" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "engem", g: "me", lemma: "én" }
+      - { t: "választott", g: "she chose", lemma: "választ", parts: ["választ", "ott"] }
+      - { t: "Látod", g: "you see", lemma: "lát", parts: ["Lát", "od"] }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s41
+    hu: "– Ha olyan büszke vagy magadra – felelte –, miért beszélsz ilyen halkan?"
+    en: "\"If you're so proud of yourself,\" he answered, \"why are you speaking so softly?\""
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "büszke", g: "proud", lemma: "büszke" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "magadra", g: "of yourself", lemma: "magad", parts: ["magad", "ra"] }
+      - { t: "felelte", g: "he answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "beszélsz", g: "you speak", lemma: "beszél", parts: ["beszél", "sz"] }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s42
+    hu: "Erre nem tudtam mit mondani, ezért inkább megharagudtam."
+    en: "I did not know what to say to this, so I got angry instead."
+    tokens:
+      - { t: "Erre", g: "to this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudtam", g: "I was able", lemma: "tud", parts: ["tud", "t", "am"] }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mondani", g: "to say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "ezért", g: "therefore", lemma: "ezért" }
+      - { t: "inkább", g: "rather", lemma: "inkább" }
+      - { t: "megharagudtam", g: "I got angry", lemma: "megharagszik", pos: "verb", checked: "meg and haragszik (to be angry): to get angry" }
+  - id: s43
+    hu: "– Gyerek vagy még! – kiáltottam. – Ha mások hallanák, miről álmodsz, mindenki rajtad nevetne."
+    en: "\"You're still a child!\" I shouted. \"If others heard what you dream of, everybody would laugh at you.\""
+    tokens:
+      - { t: "Gyerek", g: "child", lemma: "gyerek" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "kiáltottam", g: "I shouted", lemma: "kiált", parts: ["kiált", "ott", "am"] }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "mások", g: "others", lemma: "más", parts: ["más", "ok"] }
+      - { t: "hallanák", g: "they would hear", lemma: "hall", parts: ["hall", "aná", "k"] }
+      - { t: "miről", g: "about what", lemma: "mi", parts: ["mi", "ről"] }
+      - { t: "álmodsz", g: "you dream", lemma: "álmodik", parts: ["álmod", "sz"] }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "rajtad", g: "at you", lemma: "rajta" }
+      - { t: "nevetne", g: "would laugh", lemma: "nevet", parts: ["nevet", "ne"] }
+  - id: s44
+    hu: "– Lehet – mondta nyugodtan. – De te tudod, hogy nekem van igazam."
+    en: "\"Maybe,\" he said calmly. \"But you know that I'm the one who is right.\""
+    tokens:
+      - { t: "Lehet", g: "it may be", lemma: "lehet" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nyugodtan", g: "calmly", lemma: "nyugodtan" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "te", g: "you (one person)", lemma: "te" }
+      - { t: "tudod", g: "you know", lemma: "tud", parts: ["tud", "od"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "nekem", g: "for me", lemma: "én" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "igazam", g: "my being right", lemma: "igaz", parts: ["igaz", "am"] }
+  - id: s45
+    hu: "Nem tudtam tovább a szemébe nézni."
+    en: "I could not look into his eyes any longer."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudtam", g: "I was able", lemma: "tud", parts: ["tud", "t", "am"] }
+      - { t: "tovább", g: "any longer", lemma: "tovább" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemébe", g: "into his eyes", lemma: "szem", parts: ["szem", "é", "be"] }
+      - { t: "nézni", g: "to look", lemma: "néz", parts: ["néz", "ni"] }
+  - id: s46
+    hu: "A víz csendesen folyt mellettünk, éppen úgy, mint régen."
+    en: "The water flowed quietly beside us, just as it used to."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "csendesen", g: "quietly", lemma: "csendes", parts: ["csendes", "en"] }
+      - { t: "folyt", g: "flowed", lemma: "folyik", parts: ["foly", "t"] }
+      - { t: "mellettünk", g: "beside us", lemma: "mellette" }
+      - { t: "éppen", g: "just", lemma: "éppen" }
+      - { t: "úgy", g: "so", lemma: "úgy" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+  - id: s47
+    hu: "Mire újra felnéztem, már messze járt."
+    en: "By the time I looked up again, he was already far away."
+    tokens:
+      - { t: "Mire", g: "by the time", lemma: "mire" }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "felnéztem", g: "I looked up", lemma: "felnéz", parts: ["felnéz", "t", "em"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "messze", g: "far", lemma: "messze" }
+      - { t: "járt", g: "he was", lemma: "jár", parts: ["jár", "t"] }
+  - id: s48
+    hu: "– Maradj még! – kértem."
+    en: "\"Stay a little longer!\" I asked."
+    tokens:
+      - { t: "Maradj", g: "stay", lemma: "marad", parts: ["Marad", "j"] }
+      - { t: "még", g: "a little longer", lemma: "még" }
+      - { t: "kértem", g: "I asked", lemma: "kér", parts: ["kér", "t", "em"] }
+  - id: s49
+    hu: "Nem fordult vissza, csak a hangját hallottam."
+    en: "He did not turn back; I only heard his voice."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "fordult", g: "he turned", lemma: "fordul", parts: ["fordul", "t"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangját", g: "his voice (object)", lemma: "hang", parts: ["hang", "já", "t"] }
+      - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
+  - id: s50
+    hu: "– Írd meg, hogy találkoztunk! Legalább ezt írd meg őszintén!"
+    en: "\"Write that we met! Write at least this honestly!\""
+    tokens:
+      - { t: "Írd", g: "write it", lemma: "ír", parts: ["Ír", "d"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "találkoztunk", g: "we met", lemma: "találkozik", parts: ["találkoz", "t", "unk"] }
+      - { t: "Legalább", g: "at least", lemma: "legalább" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "írd", g: "write it", lemma: "ír", parts: ["ír", "d"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "őszintén", g: "honestly", lemma: "őszinte", parts: ["őszinté", "n"] }
+  - id: s51
+    hu: "Aztán eltűnt az esti fényben, és csak egy vékony felhő maradt utána."
+    en: "Then he disappeared in the evening light, and only a thin cloud was left behind him."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "eltűnt", g: "he disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esti", g: "evening", lemma: "esti" }
+      - { t: "fényben", g: "in the light", lemma: "fény", parts: ["fény", "ben"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "vékony", g: "thin", lemma: "vékony" }
+      - { t: "felhő", g: "cloud", lemma: "felhő" }
+      - { t: "maradt", g: "remained", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "utána", g: "after him", lemma: "utána" }
+  - id: s52
+    hu: "– Ki volt ez? – kérdezte a feleségem, amikor visszaértem hozzá."
+    en: "\"Who was that?\" asked my wife when I got back to her."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "visszaértem", g: "I got back", lemma: "visszaér", checked: "vissza (back) and ér (to arrive): to get back" }
+      - { t: "hozzá", g: "to her", lemma: "hozzá" }
+  - id: s53
+    hu: "– Egy régi ismerősöm."
+    en: "\"An old acquaintance of mine.\""
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "ismerősöm", g: "my acquaintance", lemma: "ismerős", parts: ["ismerős", "öm"] }
+  - id: s54
+    hu: "– Nagyon hasonlít rád. De miért nem köszönt?"
+    en: "\"He looks a lot like you. But why didn't he say hello?\""
+    tokens:
+      - { t: "Nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "hasonlít", g: "he resembles", lemma: "hasonlít" }
+      - { t: "rád", g: "you", lemma: "rá" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "köszönt", g: "he greeted", lemma: "köszön", parts: ["köszön", "t"] }
+  - id: s55
+    hu: "Beültünk egy kávéházba a híd közelében, és lassan megnyugodtam."
+    en: "We sat down in a café near the bridge, and slowly I calmed down."
+    tokens:
+      - { t: "Beültünk", g: "we sat down", lemma: "beül", checked: "be (in) and ül (to sit): to sit down inside, for example in a café" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávéházba", g: "in a café", lemma: "kávéház", parts: ["kávéház", "ba"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "közelében", g: "near", lemma: "közel", parts: ["közel", "é", "ben"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "megnyugodtam", g: "I calmed down", lemma: "megnyugszik" }
+  - id: s56
+    hu: "Jó téma, gondoltam, egy rövid történet lehetne belőle."
+    en: "A good subject, I thought; it could make a short story."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "téma", g: "topic", lemma: "téma" }
+      - { t: "gondoltam", g: "I thought", lemma: "gondol", parts: ["gondol", "t", "am"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "lehetne", g: "could be", lemma: "lesz" }
+      - { t: "belőle", g: "out of it", lemma: "belőle" }
+  - id: s57
+    hu: "Holnap úgyis várnak tőlem valamit a lapnál."
+    en: "They are expecting something from me at the paper tomorrow anyway."
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "úgyis", g: "anyway", lemma: "úgyis" }
+      - { t: "várnak", g: "they expect", lemma: "vár", parts: ["vár", "nak"] }
+      - { t: "tőlem", g: "from me", lemma: "tőle" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lapnál", g: "at the paper", lemma: "lap", parts: ["lap", "nál"] }
+  - id: s58
+    hu: "Papírt kértem a pincértől, és felírtam a címet."
+    en: "I asked the waiter for some paper and wrote down the title."
+    tokens:
+      - { t: "Papírt", g: "paper (object)", lemma: "papír", parts: ["Papír", "t"] }
+      - { t: "kértem", g: "I asked for", lemma: "kér", parts: ["kér", "t", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pincértől", g: "from the waiter", lemma: "pincér", parts: ["pincér", "től"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "felírtam", g: "I wrote down", lemma: "felír", parts: ["felír", "t", "am"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címet", g: "title (object)", lemma: "cím", parts: ["cím", "et"] }
+  - id: s59
+    hu: "A szívem már csak egy kicsit fájt."
+    en: "My heart hurt only a little by then."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szívem", g: "my heart", lemma: "szív", parts: ["szív", "em"] }
+      - { t: "már", g: "by then", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "fájt", g: "hurt", lemma: "fáj", parts: ["fáj", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a fiatalember?"
+      options: ["Az író maga, fiatalon", "Az író fia", "A feleség régi ismerőse"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kért számon a fiú az írón?"
+      options: ["Az elveszett füzetét", "A pénzt, amelyet kölcsönadott", "A régi álmaikat"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért fájhatott az írónak az, hogy „nem rossz”?"
+      options: ["Mert a fiú el sem olvasta a verset", "Mert a fiú nagyobb művet várt tőle", "Mert a felesége is hallotta"]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált az író a történet végén?"
+      options: ["Felírta egy új történet címét", "Megkereste a fiút", "Mindent elmondott a feleségének"]
+      correctIndex: 0
