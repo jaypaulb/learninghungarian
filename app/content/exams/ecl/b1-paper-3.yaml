@@ -1,0 +1,553 @@
+id: ecl-b1-paper-3
+exam: ecl
+level: B1
+title: "ECL B1 mock exam 3"
+description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the kind of programme that fits each short text (two kinds are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Format, lengths, times and scoring: docs/exams/ecl.md (https://eclexam.eu/exam-structure/, https://ecl.hu/vizsgastruktura/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+  - "All texts, questions and pictures are original; the official samples were read for their shape only"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-written
+    label: "Exam sat in Hungary, state-recognised certificate for the written part only (reading and writing): at least 40% in each and 60% on average"
+    sections: [reading, writing]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-oral
+    label: "Exam sat in Hungary, state-recognised certificate for the oral part only (listening and speaking): at least 40% in each and 60% on average"
+    sections: [listening, speaking]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: reading
+    kind: reading
+    title: Reading
+    minutes: 35
+    points: 25
+    parts:
+      - text: |-
+          OLVASÁS, 1. RÉSZ
+          Egy újság a jövő heti tévéműsorokat ajánlja. Olvassa el a tíz rövid szöveget, és válassza ki mindegyikhez a megfelelő témát! Minden témát csak egyszer használhat, két téma kimarad.
+
+          Minta: 0. Délelőtt nyugaton még esik, de délután mindenhol kisüt a nap. Megtudhatjuk, hány fok lesz a hétvégén. (Téma: Időjárás)
+
+          1. Egy gazdag üzletember eltűnik a saját születésnapi vacsorájáról. Mindenki hazudik, akivel a rendőrnő beszél. A nyitott ablak mellett csak egy cipő van.
+        items:
+          - id: r1-1
+            type: dropdown
+            points: 1.25
+            explanation: "A man disappears, 'Mindenki hazudik, akivel a rendőrnő beszél' (everybody the policewoman talks to is lying): a crime story."
+            payload:
+              prompt: "1. műsor: ___"
+              options: &kinds
+                - Egészség
+                - Főzés
+                - Gyerekeknek
+                - Hírek
+                - Játék
+                - Krimi
+                - Szerelem
+                - Sport
+                - Természet
+                - Történelem
+                - Utazás
+                - Zene
+              correct: Krimi
+      - text: "2. Négy játékos, húsz kérdés és nagyon sok pénz. Csütörtökön egy postás, egy tanárnő és két diák mutatja meg, mit tud a világról. Aki háromszor rosszul válaszol, hazamegy."
+        items:
+          - id: r1-2
+            type: dropdown
+            points: 1.25
+            explanation: "'Négy játékos, húsz kérdés és nagyon sok pénz' (four players, twenty questions and a lot of money): a quiz game."
+            payload: { prompt: "2. műsor: ___", options: *kinds, correct: Játék }
+      - text: "3. Mit készítsünk, ha csak krumpli, tojás és egy kis sajt van otthon? Vendégünk fél óra alatt három olcsó vacsorát mutat be, amelyet a család minden tagja szeretni fog."
+        items:
+          - id: r1-3
+            type: dropdown
+            points: 1.25
+            explanation: "'három olcsó vacsorát mutat be' (shows three cheap dinners), made of potatoes, eggs and cheese: cooking."
+            payload: { prompt: "3. műsor: ___", options: *kinds, correct: Főzés }
+      - text: "4. Egy éven át követte a kamera a medvecsaládot a hegyekben. Megnézhetjük, hogyan tanulnak meg halat fogni a kicsik, és mit csinálnak, amikor leesik az első hó."
+        items:
+          - id: r1-4
+            type: dropdown
+            points: 1.25
+            explanation: "'követte a kamera a medvecsaládot a hegyekben' (the camera followed the family of bears in the mountains): nature."
+            payload: { prompt: "4. műsor: ___", options: *kinds, correct: Természet }
+      - text: "5. Sokan naponta nyolc órát ülnek a számítógép előtt. Két orvos arról beszél, mit tehetünk, hogy ne fájjon a hátunk. Néhány egyszerű gyakorlatot is megmutatnak."
+        items:
+          - id: r1-5
+            type: dropdown
+            points: 1.25
+            explanation: "'Két orvos arról beszél, mit tehetünk, hogy ne fájjon a hátunk' (two doctors talk about what we can do so that our backs do not hurt): health. The exercises are against the pain, not for sport."
+            payload: { prompt: "5. műsor: ___", options: *kinds, correct: Egészség }
+      - text: "6. Hogyan éltek az emberek Budapesten száz évvel ezelőtt? Régi levelekből és fényképekből ismerjük meg egy család életét a két háború között."
+        items:
+          - id: r1-6
+            type: dropdown
+            points: 1.25
+            explanation: "'száz évvel ezelőtt' (a hundred years ago) and 'a két háború között' (between the two wars): history."
+            payload: { prompt: "6. műsor: ___", options: *kinds, correct: Történelem }
+      - text: "7. A magyar női csapat este a dánok ellen játszik. Ha nyernek, ott lesznek a döntőben. A mérkőzés előtt a két edzővel beszélgetünk arról, ki lehet a legjobb a pályán."
+        items:
+          - id: r1-7
+            type: dropdown
+            points: 1.25
+            explanation: "'csapat' (team), 'mérkőzés' (match) and 'a két edzővel' (with the two coaches): sport."
+            payload: { prompt: "7. műsor: ___", options: *kinds, correct: Sport }
+      - text: "8. Hajóval, vonattal és néha gyalog megyünk végig Portugálián. Megmutatjuk, hol lehet olcsón megszállni, és melyik kis falut nem szabad kihagyni."
+        items:
+          - id: r1-8
+            type: dropdown
+            points: 1.25
+            explanation: "'hol lehet olcsón megszállni' (where you can stay cheaply) on the way across Portugal: travel."
+            payload: { prompt: "8. műsor: ___", options: *kinds, correct: Utazás }
+      - text: "9. Anna és Márk tíz éve nem látták egymást. Egy esős napon ugyanabba a taxiba szállnak be, és rájönnek, hogy még mindig fontosak egymásnak. Márk azonban holnap megnősül."
+        items:
+          - id: r1-9
+            type: dropdown
+            points: 1.25
+            explanation: "'még mindig fontosak egymásnak' (they still matter to each other), but Márk is getting married tomorrow: a love story."
+            payload: { prompt: "9. műsor: ___", options: *kinds, correct: Szerelem }
+      - text: "10. A kis sárkány fél a sötétben, ezért minden este átmegy a barátaihoz a polc másik végére. Rövid, kedves történet lefekvés előtt, hároméves kortól ajánljuk."
+        items:
+          - id: r1-10
+            type: dropdown
+            points: 1.25
+            explanation: "'hároméves kortól ajánljuk' (we recommend it from the age of three): for children."
+            payload: { prompt: "10. műsor: ___", options: *kinds, correct: Gyerekeknek }
+      - text: |-
+          OLVASÁS, 2. RÉSZ
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Hány éves Ferenc? – hetvenegy
+
+          DIPLOMA HETVENEGY ÉVESEN
+
+          Amikor Somogyi Ferenc először lépett be az egyetemi terembe, a diákok elhallgattak, és elővették a füzetüket. Azt hitték, ő a professzor. „Szépen köszöntem, és leültem az utolsó sorba” – nevet Ferenc, aki most, hetvenegy évesen kapta meg a diplomáját történelemből.
+
+          Ferenc szegény családban nőtt fel hét testvérével. Jó tanuló volt, de korán dolgoznia kellett, ezért a gimnáziumba csak este járt. Negyven évig vezetett buszt. Amikor az utasokra kellett várnia, mindig olvasott. „Volt, aki azt hitte, hogy alszom, pedig egy könyv volt a kezemben” – mondja.
+
+          Már nyugdíjas volt, amikor az unokája, Lilla az érettségire készült. Ferenc segített neki történelmet tanulni, és közben ő maga is kedvet kapott hozzá. Végül együtt jelentkeztek az egyetemre, és mindkettőjüket felvették.
+
+          Az első év nem volt könnyű. Ferenc alig tudta használni a számítógépet, és az angol szövegek is gondot okoztak neki. A fiatalabb társai azonban szívesen segítettek. Ő cserébe süteményt vitt nekik, amelyet a felesége sütött. A vizsgák előtt reggel ötkor kelt, mert szerinte akkor lehet a legjobban tanulni.
+
+          Az utolsó évben egy hosszú dolgozatot kellett írnia. Ferenc a saját falujáról írt. Tizenöt idős emberrel beszélgetett, és olyan történeteket gyűjtött össze, amelyeket addig még senki sem írt le. A munkája annyira megtetszett a polgármesternek, hogy tavasszal könyv lesz belőle.
+
+          De Ferenc most sem pihen. Hetente egyszer a falu iskolájában mesél a gyerekeknek a múltról, és elkezdett olaszul tanulni, mert szeretné látni Velencét. „Soha nem késő elkezdeni valamit” – mondja. „Csak a kényelmetlen székek nem hiányoznak az egyetemről.”
+        items:
+          - id: r2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "First paragraph: 'Azt hitték, ő a professzor' (they thought he was the professor)."
+            payload:
+              prompt: "Kinek hitték Ferencet a diákok, amikor először meglátták? ___"
+              answer: a professzornak
+              accept: [professzornak, egy professzornak, a professzoruknak, professzoruknak, a professzor, professzor, tanárnak, a tanárnak, egy tanárnak, a tanáruknak, tanáruknak, a tanár, tanár, egyetemi tanárnak, oktatónak, az oktatónak, egyetemi tanár, egy egyetemi tanárnak, a tanáruk, egy tanár, egy professzor, a professzoruk, egy oktatónak, az egyetemi tanárnak, egyetemi oktatónak, oktató, egy oktató]
+          - id: r2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'szegény családban nőtt fel hét testvérével' (he grew up in a poor family with his seven siblings)."
+            payload:
+              prompt: "Hány testvére volt Ferencnek? ___"
+              answer: hét
+              accept: [hét testvére, hét testvér, "7", "7 testvére", "7 testvér", hét testvére volt, "7 testvére volt"]
+          - id: r2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'Negyven évig vezetett buszt' (he drove a bus for forty years)."
+            payload:
+              prompt: "Mit vezetett Ferenc negyven évig? ___"
+              answer: buszt
+              accept: [egy buszt, a buszt, buszokat, autóbuszt, egy autóbuszt, autóbuszokat, busz, autóbusz, az autóbuszt, a buszokat, egy busz, a busz, egy autóbusz, az autóbusz]
+          - id: r2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'Amikor az utasokra kellett várnia, mindig olvasott' (when he had to wait for the passengers, he always read)."
+            payload:
+              prompt: "Mit csinált Ferenc munka közben, amikor várnia kellett? ___"
+              answer: olvasott
+              accept: [mindig olvasott, könyvet olvasott, egy könyvet olvasott, könyveket olvasott, olvasás, olvasgatott, mindig könyvet olvasott, mindig olvasgatott, mindig egy könyvet olvasott, könyvet olvasgatott, az olvasás, egy könyvet olvasgatott, mindig könyveket olvasott, olvasással]
+          - id: r2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: 'az unokája, Lilla' (his grandchild, Lilla) and 'együtt jelentkeztek az egyetemre' (they applied to the university together)."
+            payload:
+              prompt: "Kivel együtt jelentkezett Ferenc az egyetemre? ___"
+              answer: az unokájával
+              accept: [unokájával, Lillával, "az unokájával, Lillával", "unokájával, Lillával", az unokájával Lillával, "Lillával, az unokájával", "Lillával, unokájával", a lányunokájával, lányunokájával, az unokája, unokája, Lilla, "az unokája, Lilla", Lillával együtt, az unokájával együtt, a lányunokája, Lilla nevű unokájával, Lillával az unokájával, unokájával együtt, "a lányunokájával, Lillával", "Lillával, a lányunokájával"]
+          - id: r2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'az angol szövegek is gondot okoztak neki' (the English texts gave him trouble too)."
+            payload:
+              prompt: "Milyen nyelvű szövegek voltak nehezek Ferencnek? ___"
+              answer: angol
+              accept: [angol nyelvű, az angol, angol szövegek, az angol szövegek, az angol nyelvű, angol nyelvű szövegek, angolul, az angolok, angol nyelvűek, az angol nyelvűek, angolul írt szövegek, az angol nyelvű szövegek, angol nyelven írt szövegek, angolul írt]
+          - id: r2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'süteményt vitt nekik, amelyet a felesége sütött' (he took them cakes that his wife had baked)."
+            payload:
+              prompt: "Mit vitt Ferenc a társainak? ___"
+              answer: süteményt
+              accept: [süteményeket, sütit, sütiket, a süteményt, egy süteményt, házi süteményt, a felesége süteményét, felesége süteményét, sütemény, süti, egy sütit, a sütit, a süteményeket, házi sütit, a felesége sütijét, a felesége süteményeit, házi süteményeket, a sütiket, sütemények, sütik]
+          - id: r2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'Ferenc a saját falujáról írt' (Ferenc wrote about his own village)."
+            payload:
+              prompt: "Miről írta Ferenc a hosszú dolgozatát? ___"
+              answer: a falujáról
+              accept: [falujáról, a saját falujáról, saját falujáról, a faluról, faluról, egy faluról, a faluja, faluja, a saját faluja, saját faluja, a faluja történetéről, a faluja múltjáról, a falu történetéről, faluja történetéről, faluja múltjáról, a falu múltjáról, a saját faluja történetéről, a saját faluja múltjáról, a falujának a történetéről, a falujának a múltjáról]
+          - id: r2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'Hetente egyszer a falu iskolájában mesél a gyerekeknek a múltról' (once a week he tells the children about the past at the village school)."
+            payload:
+              prompt: "Hol mesél Ferenc hetente egyszer? ___"
+              answer: a falu iskolájában
+              accept: [iskolában, a helyi iskolában, helyi iskolában, egy helyi iskolában, egy iskolában, a falusi iskolában, iskola, az iskola, az iskolában, falu iskolájában, a faluja iskolájában, a falujának az iskolájában, a falujában az iskolában, falusi iskolában, egy falusi iskolában, a falusi iskola, a falu iskolája, faluja iskolájában, a saját faluja iskolájában, a helyi iskola]
+          - id: r2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'elkezdett olaszul tanulni, mert szeretné látni Velencét' (he has begun to learn Italian because he would like to see Venice)."
+            payload:
+              prompt: "Melyik várost szeretné látni Ferenc? ___"
+              answer: Velencét
+              accept: [Velence, Velence városát]
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 40
+    points: 25
+    tasks:
+      - id: w1-run
+        task: report
+        prompt:
+          en: "Last weekend there was a charity run in your town. Write a report of about 100 words on it for the town's website."
+          hu: "A múlt hétvégén jótékonysági futás volt a városában. Írjon róla egy körülbelül 100 szavas beszámolót a város honlapjára!"
+        points:
+          - { en: "when and where the run was", hu: "mikor és hol volt a futás" }
+          - { en: "who took part and what happened", hu: "kik vettek részt rajta, és mi történt" }
+          - { en: "what the money was collected for", hu: "mire gyűjtötték a pénzt" }
+          - { en: "what you thought of the event", hu: "mi a véleménye a programról" }
+        words: [90, 110]
+        model: "Szombaton délelőtt rendezték meg a városi parkban az idei jótékonysági futást. Szép, napos idő volt, és több mint háromszáz ember vett részt a programon. Gyerekek és nagymamák is futottak, és néhányan kutyával jöttek. A rövidebb út két, a hosszabb nyolc kilométer volt. A hosszabb úton egy tizenhat éves lány ért elsőként a célba, de a legnagyobb tapsot az utolsó futó, a hetvenkilenc éves Pista bácsi kapta. Mindenki ezer forintot fizetett, és ebből új játékokat vesznek a kórházban fekvő gyerekeknek. Szerintem nagyon jól sikerült a nap, mert mindenki segített a másiknak. Csak azt sajnálom, hogy kevés volt a víz. Remélem, jövőre még többen leszünk!"
+      - id: w2-camera
+        task: e-mail
+        prompt:
+          en: "A friend lent you a camera for your holiday, and it broke. Write your friend an e-mail of about 100 words."
+          hu: "Egy barátja kölcsönadta Önnek a fényképezőgépét a nyaralásra, de a gép elromlott. Írjon a barátjának egy körülbelül 100 szavas e-mailt!"
+        points:
+          - { en: "what happened to the camera", hu: "mi történt a fényképezőgéppel" }
+          - { en: "how you feel about it", hu: "mit érez emiatt" }
+          - { en: "how you would like to put it right", hu: "hogyan szeretné megoldani a problémát" }
+          - { en: "when and where you could meet", hu: "mikor és hol tudnának találkozni" }
+        words: [90, 110]
+        model: "Szia, Dani! Tegnap értem haza a nyaralásból, és sajnos rossz hírem van. Az utolsó napon hajóval mentünk, és egy nagy hullám miatt leejtettem a fényképezőgépedet. Azóta nem lehet bekapcsolni. Nagyon szégyellem magam, mert tudom, hogy a szüleidtől kaptad, és azt is, hogy mennyire szereted. Ma reggel elvittem egy szerelőhöz. Azt mondta, hogy valószínűleg meg tudja javítani, de két hétig is eltarthat. Természetesen én fizetem a javítást. Ha mégsem sikerül, akkor veszek neked egy újat. A képek szerencsére megmaradtak, van köztük néhány nagyon szép. Szeretnék személyesen is bocsánatot kérni. Ráérsz pénteken este? Meghívlak vacsorázni abba az olasz étterembe, amelyet annyira szeretsz. Ne haragudj rám! Ölel: Nina"
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 30
+    points: 25
+    parts:
+      - text: |-
+          BESZÉDÉRTÉS, 1. RÉSZ
+          Egy telefonbeszélgetést fog hallani kétszer. Először olvassa el a mondatokat! Azután hallgassa meg a beszélgetést, és válassza ki, melyik válasz illik a mondatba!
+
+          Minta: 0. Gergő … felejtette a táskáját. (a vonaton)
+        dialogue: true
+        audioText: |-
+          – Talált tárgyak irodája, jó napot kívánok! Miben segíthetek?
+          – Jó napot kívánok! Bíró Gergő vagyok. Ma reggel a vonaton felejtettem a táskámat.
+          – Melyik vonattal utazott?
+          – Azzal, amelyik hét óra tízkor indult Szolnokról Budapestre.
+          – Emlékszik rá, hol ült?
+          – Igen, az utolsó kocsiban, az ablak mellett. A táskát az ülés alá tettem, mert fent már nem volt hely.
+          – Hogyan néz ki a táska?
+          – Ez egy sötétkék hátizsák. Van rajta egy fehér csillag, azt a kislányom rajzolta rá.
+          – Mi volt benne?
+          – A számítógépem, egy esernyő és az ebédem. A pénztárcám és a telefonom szerencsére a kabátomban volt.
+          – Mikor vette észre, hogy nincs Önnél a táska?
+          – Csak a metrón. Azonnal visszamentem, de addigra a vonat már elment.
+          – Nézzük csak! Ma három táskát hoztak be hozzánk, de egyik sem kék. Az a vonat közben elment Szegedre, és este hatkor ér vissza. Megkérem a kollégámat, hogy nézze meg.
+          – Nagyon köszönöm! A számítógép miatt aggódom a legjobban, mert minden munkám rajta van.
+          – Megértem. Ha megvan a táska, este felhívom Önt.
+          – Este sajnos színházban leszek. Tudna inkább üzenetet írni?
+          – Persze. Ha megtaláljuk, holnap reggel nyolctól átveheti az állomás első emeletén.
+          – Holnap egész nap dolgozom. Eljöhet érte az apám?
+          – Igen, de írja le egy papírra, hogy elviheti a táskát! És igazolvány is kell neki.
+          – Rendben. Kell fizetni valamit?
+          – Az első három napban nem, utána naponta ötszáz forintot.
+          – Értem. Ha megvan a táska, az apám holnap tíz óra körül bemegy érte. Nagyon köszönöm a segítségét!
+          – Nincs mit. Remélem, este jó hírem lesz!
+          – Én is remélem. Viszonthallásra!
+        items:
+          - id: l1-1
+            type: mcq
+            points: 1.25
+            explanation: "The train left 'Szolnokról Budapestre' (from Szolnok for Budapest). Szeged is where it has gone since."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Gergő vonata hét óra tízkor … indult."
+              options: [Budapestről, Szegedről, Szolnokról]
+              correctIndex: 2
+          - id: l1-2
+            type: mcq
+            points: 1.25
+            explanation: "'A táskát az ülés alá tettem, mert fent már nem volt hely' (I put the bag under the seat because there was no more room above)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Gergő … tette a táskáját."
+              options: [az ülés mellé, az ülés fölé, az ülés alá]
+              correctIndex: 2
+          - id: l1-3
+            type: mcq
+            points: 1.25
+            explanation: "'Van rajta egy fehér csillag' (there is a white star on it). Dark blue is the colour of the bag."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A táskán egy … van."
+              options: [fehér csillag, fehér virág, kék csillag]
+              correctIndex: 0
+          - id: l1-4
+            type: mcq
+            points: 1.25
+            explanation: "'A számítógépem, egy esernyő és az ebédem' (my computer, an umbrella and my lunch). The wallet and the phone were in his coat."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A táskában … is volt."
+              options: [egy pénztárca, egy esernyő, egy telefon]
+              correctIndex: 1
+          - id: l1-5
+            type: mcq
+            points: 1.25
+            explanation: "'Csak a metrón' (only on the metro) is where he noticed that the bag was missing."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Gergő … vette észre, hogy nincs nála a táskája."
+              options: [a munkahelyén, a pályaudvaron, a metrón]
+              correctIndex: 2
+          - id: l1-6
+            type: mcq
+            points: 1.25
+            explanation: "'este hatkor ér vissza' (it gets back at six in the evening). Eight and ten are times for the next morning."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A vonat este … ér vissza."
+              options: [hatkor, nyolckor, tízkor]
+              correctIndex: 0
+          - id: l1-7
+            type: mcq
+            points: 1.25
+            explanation: "'A számítógép miatt aggódom a legjobban, mert minden munkám rajta van' (I am most worried about the computer, because all my work is on it)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Gergő … miatt aggódik a legjobban."
+              options: [az igazolványa, a számítógépe, a pénztárcája]
+              correctIndex: 1
+          - id: l1-8
+            type: mcq
+            points: 1.25
+            explanation: "'Este sajnos színházban leszek' (unfortunately I will be at the theatre in the evening), so he asks for a message instead of a call."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Gergő este …"
+              options: [az állomásra megy., dolgozik., színházba megy.]
+              correctIndex: 2
+          - id: l1-9
+            type: mcq
+            points: 1.25
+            explanation: "Gergő asks 'Eljöhet érte az apám?' (can my father come for it?), and he will go for it at about ten."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Az irodába … megy el a táskáért."
+              options: [Gergő, Gergő apja, Gergő felesége]
+              correctIndex: 1
+          - id: l1-10
+            type: mcq
+            points: 1.25
+            explanation: "'Az első három napban nem, utána naponta ötszáz forintot' (not in the first three days, after that five hundred forints a day): so from the fourth day."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A táskáért a … naptól kell fizetni."
+              options: [második, negyedik, hatodik]
+              correctIndex: 1
+      - text: |-
+          BESZÉDÉRTÉS, 2. RÉSZ
+          Laci bácsi a méhekről beszél egy iskolában. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Hány éve foglalkozik Laci bácsi méhekkel? – húsz
+        audioText: |-
+          Sziasztok, gyerekek! Laci bácsi vagyok, és húsz éve foglalkozom méhekkel. Ne féljetek, ma csak mézet hoztam magammal! Mielőtt megkóstoljátok, mesélek egy kicsit arról, hogyan élnek ezek az apró állatok.
+
+          Egy méhcsaládban nyáron körülbelül ötvenezer méh él, de királynő csak egy van. A királynő több évig is élhet, a dolgozó méhek viszont nyáron csak körülbelül hat hétig.
+
+          Egy fiatal dolgozó először otthon marad: takarít, és eteti a kicsiket. Csak körülbelül három hét múlva repül ki a virágokhoz. Ha jó helyet talál, hazarepül, és tánccal mutatja meg a többieknek, merre kell repülniük. Beszélni ugyanis nem tudnak, de így is nagyon jól megértik egymást.
+
+          Tudjátok, milyen színt nem látnak a méhek? A pirosat. A kéket és a sárgát viszont jól látják. Én is sárgára festettem a méheim házát.
+
+          Sokan azt hiszik, hogy a méhek egész télen alszanak. Ez nem igaz. Szorosan egymás mellett ülnek, hogy ne fázzanak, és a mézet eszik. Ezért én sem veszem el tőlük az egészet.
+
+          Persze engem is sokszor megcsíptek már. Egyszer egy esküvőn akkora lett a fülem, mint egy alma! Ha titeket csíp meg egy méh, ne kiabáljatok, hanem tegyetek rá valami hideget, és szóljatok egy felnőttnek!
+
+          A méhek nemcsak a méz miatt fontosak. Nélkülük alig lenne alma vagy cseresznye. Ti is segíthettek nekik. Ültessetek virágot az erkélyre! Nyáron pedig tegyetek ki egy tál vizet, mert a méhek is szomjasak! Rakjatok a vízbe néhány követ is, hogy legyen hová leszállniuk!
+
+          Most kóstoljátok meg a mézet! A világos méz a rét mellett készült, a sötét pedig az erdőben. Nekem a sötét a kedvencem, mert erősebb az íze. Utána kimegyünk az udvarra, és játszunk egyet. Júniusban pedig várlak benneteket nálam, és akkor közelről is megnézhetitek a méheket!
+        items:
+          - id: l2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "'a dolgozó méhek viszont nyáron csak körülbelül hat hétig' (but the worker bees only about six weeks in summer)."
+            payload:
+              prompt: "Hány hétig él nyáron egy dolgozó méh? ___"
+              answer: hat hétig
+              accept: [hat, hat hét, körülbelül hat hétig, körülbelül hat, körülbelül hat hét, csak hat hétig, "6", "6 hétig", "6 hét", körülbelül 6 hétig, körülbelül 6, körülbelül 6 hét, csak 6 hétig, csak körülbelül hat hétig, csak körülbelül 6 hétig, hat héten át, "6 héten át", nagyjából hat hétig, kb. hat hétig, kb. 6 hétig, kb. hat hét, kb. 6 hét, kb. hat, kb. 6, nagyjából 6 hétig]
+          - id: l2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "'Csak körülbelül három hét múlva repül ki a virágokhoz' (it only flies out to the flowers after about three weeks)."
+            payload:
+              prompt: "Hány hét múlva repül ki egy fiatal dolgozó a virágokhoz? ___"
+              answer: három
+              accept: [három hét múlva, három hét, körülbelül három, körülbelül három hét múlva, körülbelül három hét, csak három hét múlva, "3", "3 hét múlva", "3 hét", körülbelül 3, körülbelül 3 hét múlva, körülbelül 3 hét, csak 3 hét múlva, három hét után, "3 hét után", nagyjából három hét múlva, kb. három hét múlva, kb. 3 hét múlva, kb. három hét, kb. 3 hét, kb. három, kb. 3, háromhetesen, háromhetes korában]
+          - id: l2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "'tánccal mutatja meg a többieknek, merre kell repülniük' (it shows the others with a dance which way they have to fly)."
+            payload:
+              prompt: "Mivel mutatja meg a méh a többieknek az utat? ___"
+              answer: tánccal
+              accept: [egy tánccal, a tánccal, a táncával, táncával, tánc, egy tánc, táncolással, táncol, táncolva, a táncolással, tánc segítségével, "azzal, hogy táncol", "úgy, hogy táncol", a tánc, a tánc segítségével]
+          - id: l2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "'Én is sárgára festettem a méheim házát' (I painted my bees' house yellow too)."
+            payload:
+              prompt: "Milyen színűre festette Laci bácsi a méhek házát? ___"
+              answer: sárgára
+              accept: [sárga, sárga színűre, sárga színre, sárgára festette, sárga színű]
+          - id: l2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "'Egyszer egy esküvőn akkora lett a fülem, mint egy alma' (once, at a wedding, my ear got as big as an apple), because a bee had stung him."
+            payload:
+              prompt: "Hol volt Laci bácsi, amikor nagy lett a füle? ___"
+              answer: egy esküvőn
+              accept: [esküvőn, az esküvőn, egy esküvő, esküvő, egy lakodalomban, lakodalomban, lakodalmon, egy lakodalmon]
+          - id: l2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "'Ültessetek virágot az erkélyre' (plant flowers on the balcony)."
+            payload:
+              prompt: "Hová ültessenek virágot a gyerekek? ___"
+              answer: az erkélyre
+              accept: [erkélyre, az erkélyükre, erkélyükre, a saját erkélyükre, az erkély, erkély, a balkonra, balkonra, a balkonjukra, ki az erkélyre, balkonjukra, a balkon, saját erkélyükre]
+          - id: l2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "'Rakjatok a vízbe néhány követ is' (put a few stones in the water too), so that the bees have somewhere to land."
+            payload:
+              prompt: "Mit tegyenek a gyerekek a vízbe? ___"
+              answer: köveket
+              accept: [néhány követ, követ, pár követ, egy pár követ, kövek, kő, a köveket, néhány kő, kis köveket, néhány kis követ, kavicsot, kavicsokat, néhány kavicsot, pár kavicsot, néhány követ is, köveket is, apró köveket]
+          - id: l2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "'a sötét pedig az erdőben' (and the dark one in the forest). The light honey comes from beside the meadow."
+            payload:
+              prompt: "Hol készült a sötét méz? ___"
+              answer: az erdőben
+              accept: [erdőben, egy erdőben, az erdő, erdő, bent az erdőben, kint az erdőben]
+          - id: l2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "'Utána kimegyünk az udvarra' (after that we go out to the yard)."
+            payload:
+              prompt: "Hová mennek a gyerekek a mézkóstolás után? ___"
+              answer: az udvarra
+              accept: [udvarra, ki az udvarra, az iskolaudvarra, iskolaudvarra, az iskola udvarára, iskola udvarára, az udvar, udvar, kimennek az udvarra, egy udvarra, ki az iskolaudvarra, az iskolaudvar, iskolaudvar]
+          - id: l2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "'Júniusban pedig várlak benneteket nálam' (and in June I will be waiting for you at my place)."
+            payload:
+              prompt: "Melyik hónapban várja Laci bácsi magához a gyerekeket? ___"
+              answer: júniusban
+              accept: [június, június hónapban, júniusban várja, júniusra, majd júniusban]
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 19
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 5
+        prompts:
+          - "Jó napot kívánok! Bemutatkozna néhány mondatban?"
+          - "Mi a legjobb, és mi a legrosszabb a munkájában vagy a tanulmányaiban?"
+          - "Milyen könyvet vagy filmet ajánlana másoknak, és miért?"
+          - "Mit szeretne elérni a következő öt évben?"
+        samples:
+          - "Jó napot kívánok! Nina Weber vagyok, Ausztriából jöttem, és egy győri kórházban dolgozom ápolóként. Azt szeretem a legjobban, hogy segíthetek az embereknek. A legrosszabb az, hogy gyakran éjszaka is dolgoznom kell."
+          - "A Pál utcai fiúkat ajánlanám, mert izgalmas könyv, és a barátságról szól. Öt év múlva szeretnék nagyon jól beszélni magyarul, és jó lenne egy saját lakás is."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Az utcájuk lakóival bolhapiacot szeretnének rendezni, ahol mindenki eladhatja a régi dolgait. Tervezzék meg együtt!"
+          - "Mikor és hol legyen a bolhapiac?"
+          - "Mit lehessen eladni, és mit ne?"
+          - "Hogyan értesítsék a szomszédokat?"
+          - "Mire költsék a pénzt, amelyet az eladók a helyért fizetnek?"
+        samples:
+          - "Szerintem májusban kellene megtartani, amikor már jó idő van. A park melletti tér elég nagy lenne. Egyetértesz?"
+          - "Igen, de mi lesz, ha esik az eső? Megkérdezhetnénk az iskolát, hogy szükség esetén bemehetünk-e a tornaterembe. Ruhát, könyvet és játékot biztosan sokan hoznának."
+          - "Állatot és ételt szerintem ne lehessen árulni. Én készítek egy plakátot, te pedig írhatnál a szomszédoknak e-mailt."
+          - "Rendben. A pénzből ültessünk néhány fát az utcában, vagy vegyünk egy új padot! Annak mindenki örülne."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen arról, hogyan használjuk a technikát a mindennapokban!"
+          - "Ön mire használja a telefonját a leggyakrabban?"
+          - "Mit gondol, mennyi időt töltsenek a gyerekek a képernyő előtt? Miért?"
+          - "Mi változott meg az emberek életében az internet miatt?"
+        images:
+          - file: exams/technology-videocall.webp
+            alt: "Grandparents talking to their grandchild on a tablet at the kitchen table."
+            prompt: "A grandmother with grey hair in a bun and a grandfather with a white beard sitting at a kitchen table, waving at a tablet that shows the face of a laughing little girl, two cups of tea on the table."
+            seed: 3
+          - file: exams/technology-phones.webp
+            alt: "Four friends sitting at a café table, each looking at their own phone."
+            prompt: "Four young friends sitting around a café table, all of them looking down at their own phones and not at each other, full cups in front of them."
+            seed: 0
+          - file: exams/technology-homework.webp
+            alt: "A woman working on a laptop at home while a small boy plays beside her."
+            prompt: "A woman sitting at a desk in a living room and typing on a plain open laptop, seen from the front so that only the plain back of the screen shows, a small boy playing with wooden blocks on the carpet beside her, a plant and a lamp."
+            seed: 3
+          - file: exams/technology-robot.webp
+            alt: "A cat staring at a round robot vacuum cleaner, and a man reading behind it."
+            prompt: "A round robot vacuum cleaner on a living room floor, one single surprised cat sitting on the floor and staring at it, a grown man with a beard reading a book on a sofa behind."
+            seed: 1
+        samples:
+          - "A képeken azt látjuk, hogyan használják az emberek a technikát. Az első képen a nagyszülők az unokájukkal beszélgetnek az interneten. Integetnek neki, és nagyon boldogok. Lehet, hogy messze laknak egymástól."
+          - "A második képen négy barát ül egy kávézóban, de úgy látom, nem beszélgetnek egymással. Mindenki a telefonját nézi, és ez elég szomorú. A harmadik képen egy nő otthonról dolgozik, közben egy kisfiú a szőnyegen játszik. A negyedik képen egy gép takarít a férfi helyett, a macska pedig csodálkozva nézi."
+          - "A telefonomon leggyakrabban üzeneteket írok, és a térképet nézem. Szerintem a kisgyerekek legfeljebb napi fél órát üljenek a képernyő előtt, mert többet kellene mozogniuk."
+          - "Az internet miatt könnyebb információt találni és otthonról dolgozni, de kevesebbet találkozunk egymással személyesen."
