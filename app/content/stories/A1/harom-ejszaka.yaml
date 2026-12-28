@@ -8,7 +8,7 @@ position: 6
 version: 1
 status: reviewed
 minutes: 2
-newWords: [ "rendben", "friss", "hány", "benne" ]
+newWords: [ "rendben", "friss", "hány" ]
 newGrammar: [ "sublative" ]
 sources: [ "Original dialogue written for Magyarul" ]
 provenance:
@@ -73,7 +73,7 @@ sentences:
       - { t: "szoba", g: "room", lemma: "szoba" }
       - { t: "elég", g: "enough", lemma: "elég" }
       - { t: "Van", g: "there is", lemma: "van" }
-      - { t: "benne", g: "inside it", lemma: "benne", pos: "pron" }
+      - { t: "benne", g: "inside it", lemma: "ő" }
       - { t: "fürdőszoba", g: "bathroom", lemma: "fürdőszoba" }
   - id: s7
     hu: "Igen, fürdőszoba is van, és tévé is."

@@ -72,7 +72,7 @@ sentences:
     speaker: a
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
-      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "igazolványt", g: "identity card (object)", lemma: "igazolvány", parts: ["igazolvány", "t"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
