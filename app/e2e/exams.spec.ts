@@ -170,7 +170,7 @@ test('the clock hands a section in at zero, and a recording plays only as often 
   await finish(page);
   await page.waitForURL(/\/results\//);
   await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
-  await expect(page.locator('[data-section="letter"]')).toContainText('not available yet');
+  await expect(page.locator('[data-section="talk"]')).toContainText('not available yet');
 });
 
 test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {

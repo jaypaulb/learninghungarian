@@ -46,7 +46,6 @@
     maxlength={MAX_TEXT}
     spellcheck="false"
     autocomplete="off"
-    autocorrect="off"
     autocapitalize="off"
     class="w-full rounded-md border border-line bg-card p-3 leading-relaxed"
   ></textarea>
