@@ -317,27 +317,33 @@ function addCase(owned: string, grammaticalCase: string): Cased[] {
 }
 
 export interface Cut extends Omit<Cased, 'form'> {
-  /** The possessive form, to be looked up. */
-  owned: string;
+  /** The possessive or -é form, to be looked up. */
+  base: string;
   case: string;
+  /** `base` is an -é form ("the one of": házé, házéi), not a possessive one. */
+  theOneOf?: true;
 }
 
 /**
- * The dictionary has possessive forms and case forms, but not both endings on one word (könyvemet).
- * Gives what such a word would be made of.
+ * The dictionary has possessive, -é and case forms, but not two of these endings on one word
+ * (könyvemet, házéban). Gives what such a word would be made of.
  */
 export function cutCase(form: string): Cut[] {
   const cuts: Cut[] = [];
+  const cut = (base: string, name: string, theOneOf?: true) => {
+    const made = addCase(base, name).find((c) => c.form === form);
+    if (!made) return;
+    const { form: _, ...evidence } = made;
+    cuts.push({ base, case: name, ...evidence, ...(theOneOf && { theOneOf }) });
+  };
   for (const [name, shapes] of Object.entries(CASE_ENDINGS)) {
     for (const length of new Set(shapes.map((s) => s.length))) {
       const rest = form.slice(0, -length);
       const owned = name === 'essive-formal' ? rest : rest.replace(/á$/, 'a').replace(/é$/, 'e');
       // Only what can be a possessive form; it saves a query for most words.
-      if (!/.(m|d|nk|t[oeö]k|[uüi]k|[aei])$/.test(owned)) continue;
-      const made = addCase(owned, name).find((c) => c.form === form);
-      if (!made) continue;
-      const { form: _, ...evidence } = made;
-      cuts.push({ owned, case: name, ...evidence });
+      if (/.(m|d|nk|t[oeö]k|[uüi]k|[aei])$/.test(owned)) cut(owned, name);
+      // -é is long already and stays. -ul/-ül after it is not said (házéul).
+      if (/.éi?$/.test(rest) && name !== 'essive-modal') cut(rest, name, true);
     }
   }
   return cuts;

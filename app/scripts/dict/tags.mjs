@@ -86,7 +86,7 @@ export function mapTags(source) {
 /**
  * @typedef {{ form?: string, tags?: string[], source?: string }} SourceForm
  * @typedef {{ name: string, args?: Record<string, string> }} Template
- * @typedef {{ tags?: string[], form_of?: { word: string }[] }} Sense
+ * @typedef {{ tags?: string[], form_of?: { word: string }[], glosses?: string[] }} Sense
  * @typedef {{ word?: string, senses?: Sense[], forms?: SourceForm[], inflection_templates?: Template[] }} Entry
  * @typedef {{ form: string, tags: string[], rawTags: string[], uncertain: boolean }} Form
  */
@@ -223,6 +223,59 @@ export function formPageOf(entry) {
     for (const other of others) forms.push(form(other, [...new Set([...tags, 'alternative'])].sort(), rawTags));
     return (s.form_of ?? []).flatMap((of) => forms.map((f) => ({ lemma: of.word, form: f })));
   });
+}
+
+/** The first importer revision that fills dict_entries.form_of: before it, a form's page passes for a word. */
+export const FORM_OF_REVISION = 5;
+
+/** Senses that say "form of" but make a word of their own: tehet, alvás, ingat, helyecske. */
+const DERIVES = ['causative', 'potential', 'passive', 'noun-from-verb', 'diminutive'];
+/** The words that may stand before "of" in a meaning that only says which form this is. */
+const GRAMMAR = new Set(
+  `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
+  past future tense definite indefinite participle adverbial infinitive possessive single-possession
+  multiple-possession non-attributive potential causative second-person-object form informal formal archaic
+  nominative accusative dative instrumental causal-final translative terminative essive-formal essive-modal
+  inessive superessive adessive illative sublative allative elative delative ablative temporal locative
+  comparative superlative degree`.split(/\s+/)
+);
+const COMPARED = /^(?:comparative|superlative) degree of /;
+const INFLECTED = new RegExp(`\\b(?:comparative|superlative|singular|plural|participle|infinitive|possessive|${CASES.join('|')})\\b`);
+
+/** The word a meaning says this is a form of, if it says nothing else. */
+function glossTarget(/** @type {string} */ gloss) {
+  // "alternative form of falvak, nominative plural of falu": the second half says it.
+  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
+  const [head, rest] = said.split(/ of (.*)/s);
+  const words = head.toLowerCase().split(/[\s/]+/);
+  if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
+  return /^[\p{L}-]+/u.exec(rest)?.[0];
+}
+
+/**
+ * For a page the importer keeps as an entry: the words it is only an inflected form of. Null if the
+ * line has a meaning of its own, and empty if it has no meaning to judge by. The source's `form_of`
+ * is used where there is one; most possessive pages (könyvem) have only the wording of the meaning.
+ * @param {Entry} entry
+ * @returns {string[] | null}
+ */
+export function pageOf(entry) {
+  const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
+  const words = new Set();
+  for (const s of entry.senses ?? []) {
+    const gloss = s.glosses?.at(-1);
+    if (!gloss) continue;
+    // A comparative with a table is a word (nagyobb), one without is a page (régebben).
+    // "dialectal form of juhar" is another word for it, not an inflected form.
+    const variant = s.form_of && s.tags?.includes('dialectal');
+    if (variant || s.tags?.some((t) => DERIVES.includes(t)) || (table && COMPARED.test(gloss))) return null;
+    // The source writes two words as one, "rég or régen", and cuts prose into further entries.
+    const said = (s.form_of?.[0]?.word.split(' or ') ?? []).filter((w) => /^[\p{L}.-]+$/u.test(w));
+    const fromGloss = said.length ? undefined : glossTarget(gloss);
+    if (!said.length && !fromGloss) return null;
+    for (const w of fromGloss ? [fromGloss] : said) words.add(w);
+  }
+  return [...words];
 }
 
 /**
