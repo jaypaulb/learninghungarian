@@ -2,12 +2,13 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { isSwitchedOff } from '$lib/features';
 import { recordDrillAnswer } from '$lib/server/drills/record';
+import { recordDictation } from '$lib/server/stories/listening';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const VALID = new Set(['correct', 'accent', 'wrong']);
 
-/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item (`ref`, with `eventId` and `accountId`). */
+/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item or a dictated story sentence (`ref`, with `eventId` and `accountId`). */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
@@ -17,8 +18,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   const event = readEventOptions(body, locals.user.id);
   if (body.exerciseId === undefined || body.exerciseId === null) {
     // Without them a replay counts twice, or for whoever is signed in now.
-    if (!body.eventId || !body.accountId) throw error(400, 'a drill answer needs eventId and accountId');
-    if (isSwitchedOff('/practice') || !(await recordDrillAnswer(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such drill item');
+    if (!body.eventId || !body.accountId) throw error(400, 'an answer with a ref needs eventId and accountId');
+    const [area, record] = body.ref.startsWith('story:') ? ['/read', recordDictation] : ['/practice', recordDrillAnswer];
+    if (isSwitchedOff(area) || !(await record(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such item');
     return json({ ok: true });
   }
   // 409 makes the page load again, without the exercise (send-answer.ts).

@@ -1,0 +1,34 @@
+/** Dictation and shadowing: a story's sentences that have audio, and the record of a dictated one. */
+import { error } from '@sveltejs/kit';
+import { and, eq } from 'drizzle-orm';
+import type { AnswerClass } from '$lib/engine/validate';
+import { getDb } from '$lib/server/db';
+import { stories, storySentences } from '$lib/server/db/schema';
+import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
+import { getStory, live } from './stories';
+
+/** A 404 if there is no such story, or it has no audio. */
+export async function listeningStory(id: string) {
+  const story = await getStory(id);
+  const sentences = story?.sentences.flatMap(({ sid, hu, en, audioUrl }) => (audioUrl ? [{ sid, hu, en, audioUrl }] : []));
+  if (!story || !sentences?.length) error(404, 'Story not found');
+  const { title, titleEn, level } = story;
+  return { id, title, titleEn, level, sentences };
+}
+
+/**
+ * Stores one dictated sentence (`ref` is `story:<story id>:<sentence id>`) as an event, and nothing
+ * else: no lesson progress, score or review card changes. Returns false if there is no such sentence.
+ */
+export async function recordDictation(userId: string, ref: string, result: AnswerClass, { selfGraded: _, ...event }: EventOptions = {}): Promise<boolean> {
+  const [kind, storyId, sid, rest] = ref.split(':');
+  if (kind !== 'story' || !sid || rest !== undefined) return false;
+  const [sentence] = await getDb()
+    .select({ sid: storySentences.sid })
+    .from(storySentences)
+    .innerJoin(stories, eq(stories.id, storySentences.storyId))
+    .where(and(eq(stories.id, storyId), live, eq(storySentences.sid, sid)));
+  if (!sentence) return false;
+  await getDb().transaction((tx) => logEvent(tx, userId, { ...event, source: 'story', ref, result }));
+  return true;
+}
