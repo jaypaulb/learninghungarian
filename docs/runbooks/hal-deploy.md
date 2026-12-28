@@ -149,7 +149,9 @@ private assets repository):
 
 ```bash
 npm run audio:pull
+npm run assets:pull -- img
 npm run audio:verify          # must pass: every clip present, with its checksum
+npm run assets:verify -- img  # the same for the pictures
 ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
 rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
 [ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/

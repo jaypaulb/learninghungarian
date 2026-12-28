@@ -1,7 +1,7 @@
 // The paid ElevenLabs calls and the ffmpeg work on a new clip, shared by
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { renameSync } from 'node:fs';
+import { renameSync, rmSync } from 'node:fs';
 import { MODEL } from './audio-lib.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
@@ -52,6 +52,7 @@ export function trimTail(/** @type {string} */ file, /** @type {string} */ text)
   const starts = [...log.matchAll(/silence_start: ([\d.]+)/g)].map((m) => Number(m[1])).filter((t) => t > 0.4);
   if (!starts.length) return false;
   const tmp = `${file}.trim.mp3`;
+  rmSync(tmp, { force: true }); // ffmpeg -y would write through a link left here
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-t', String(starts[0] + 0.35), '-codec:a', 'libmp3lame', '-qscale:a', '5', tmp]);
   renameSync(tmp, file);
   return true;
