@@ -37,14 +37,22 @@ test('a wrong answer can be explained, and followed up with the tutor', async ({
   await expect(page).toHaveURL(/\/tutor$/);
   const log = page.getByTestId('chat-log');
   await expect(log).toContainText('job=explain_mistake');
+  // Handed over in memory: nothing of it is left in the browser's history.
+  expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain('MOCK_REPLY');
   await page.getByLabel('message').fill('Why?');
   await page.getByRole('button', { name: 'Send' }).click();
   await expect(log).toContainText('MOCK_TUTOR_REPLY: Why?');
+
+  await page.goBack();
+  await expect(exercise(page)).toBeVisible();
+  await expect(page.getByTestId('chat-log')).toHaveCount(0);
+  await page.goForward();
+  await expect(page.getByTestId('chat-log')).not.toContainText('job=explain_mistake');
 });
 
 // The pictures use a written stand-in: no real model is called, and the mock's reply is test data.
 const SAMPLE =
-  'The accent is missing: you wrote “Bocsanat”.\n\nCorrect: “Bocsánat” (sorry).\n\nRule: a and á are different letters in Hungarian, so the accent is part of the spelling.\n\nAnother example: “Köszönöm” (thank you) needs both ö letters.';
+  'The accent is missing: you wrote “Bocsanat”.\n\nCorrect: “Bocsánat” (sorry).\n\nRule: a and á are different letters in Hungarian, so the accent is part of the spelling.\n\nAnother example: “Köszönöm” (thank you) needs all three ö letters.';
 
 test('the panel, and the panel when the tutor cannot answer', { tag: '@a11y' }, async ({ page }) => {
   let reply = { status: 200, json: { explanation: SAMPLE, followUp: true } as object };

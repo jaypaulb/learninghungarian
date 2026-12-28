@@ -25,16 +25,21 @@ export async function learnerLevel(userId: string): Promise<string> {
 }
 
 // Claude Haiku costs five times as much above 100,000 prompt tokens. A token is at least a byte.
+const MAX_MESSAGES = 12;
 const MAX_HISTORY_BYTES = 60_000;
 
-/** The newest messages, at most 12 and within the byte bound. The newest one always stays. */
+/**
+ * What is sent of a chat: the newest messages, rebuilt from their role and text alone so that nothing
+ * else a client adds reaches the provider, and within both bounds. The newest one always stays.
+ */
 function recent(history: ChatMessage[]): ChatMessage[] {
-  const kept = history.slice(-12);
-  let bytes = kept.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
-  while (kept.length > 1 && bytes > MAX_HISTORY_BYTES) bytes -= Buffer.byteLength(kept.shift()!.content);
-  // A follow-up to an explanation starts with the tutor's words; a chat starts with the learner's.
-  if (kept[0]?.role === 'assistant') kept.unshift({ role: 'user', content: 'Explain my mistake.' });
-  return kept;
+  for (let from = Math.max(0, history.length - MAX_MESSAGES); ; from++) {
+    const sent = history.slice(from).map(({ role, content }): ChatMessage => ({ role, content }));
+    // A follow-up to an explanation starts with the tutor's words; a chat starts with the learner's.
+    if (sent[0]?.role === 'assistant') sent.unshift({ role: 'user', content: 'Explain my mistake.' });
+    const bytes = sent.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
+    if (from >= history.length - 1 || (sent.length <= MAX_MESSAGES && bytes <= MAX_HISTORY_BYTES)) return sent;
+  }
 }
 
 export async function tutorReply(

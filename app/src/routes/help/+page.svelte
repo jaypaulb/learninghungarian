@@ -153,7 +153,7 @@
     <p>
       The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
       switched off, its page says so, as in the picture. Everything else works without it. It is told your
-      level, from the lessons you have finished, and the skills you find hardest.
+      level, from your placement result and the lessons you have finished, and the skills you find hardest.
     </p>
   {/snippet}
   {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}

@@ -7,7 +7,7 @@ import { users } from '$lib/server/db/schema';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { reserve } from './budget';
 import { POST } from '../../../routes/api/tutor/explain/+server';
-import { findMistake, explainMistake, MAX_ANSWER, taskOf } from './explain';
+import { findMistake, explainMistake, MAX_ANSWER, MAX_PROMPT_BYTES, taskOf } from './explain';
 import { lastMock } from './provider';
 import { tutorReply } from './tutor';
 
@@ -47,6 +47,7 @@ describe('the tutor’s level', () => {
     await tutorReply(userId, [{ role: 'user', content: 'Szia!' }]);
     expect(system()).toContain('Learner level: A1.');
 
+    await completeHalf(userId, 'A2');
     await completeHalf(userId, 'B1');
     await getDb().execute(sql`
       INSERT INTO user_skill_state (user_id, tag, attempts, correct, score, updated_at)
@@ -56,13 +57,24 @@ describe('the tutor’s level', () => {
     expect(system()).toContain('find hardest so far: Vowel harmony.');
   });
 
-  it('keeps a long chat far below 100,000 tokens, and starts it with the learner', async () => {
-    const long = { role: 'user' as const, content: 'é'.repeat(4000) };
-    await tutorReply(await newUser(), Array(12).fill(long));
-    const bytes = lastMock!.messages.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
-    expect(bytes).toBeLessThan(65_000);
-    await tutorReply(await newUser(), [{ role: 'assistant', content: 'An explanation.' }, long]);
-    expect(lastMock!.messages[1].role).toBe('user');
+  it('sends only role and text, within 12 messages and 60,000 bytes, the added opening included', async () => {
+    const userId = await newUser();
+    const sent = () => lastMock!.messages.slice(1);
+    const bytes = () => sent().reduce((n, m) => n + Buffer.byteLength(m.content), 0);
+    const long = { role: 'user' as const, content: '€'.repeat(4000), extra: 'x'.repeat(100_000) };
+
+    await tutorReply(userId, Array(12).fill(long));
+    expect(bytes()).toBeLessThanOrEqual(60_000);
+    expect(sent().every((m) => Object.keys(m).join() === 'role,content')).toBe(true);
+
+    // Five messages of exactly 12,000 bytes fill the bound, and the first is the tutor's.
+    await tutorReply(userId, [{ ...long, role: 'assistant' }, long, long, long, long]);
+    expect(bytes()).toBeLessThanOrEqual(60_000);
+    expect(sent()[0].role).toBe('user');
+
+    await tutorReply(userId, Array(12).fill({ role: 'assistant', content: 'a' }));
+    expect(sent()).toHaveLength(12);
+    expect(sent()[0]).toEqual({ role: 'user', content: 'Explain my mistake.' });
   });
 });
 
@@ -111,13 +123,16 @@ describe('explaining a mistake', () => {
     expect(reserve).toHaveBeenCalledOnce();
   });
 
-  it('keeps the largest prompt small', async () => {
-    const huge = 'é'.repeat(100_000);
+  it('keeps the largest prompt within its bound, also in three-byte characters', async () => {
+    const huge = '€'.repeat(100_000);
     await explainMistake(await newUser(), {
-      title: huge, type: 'fill_blank', prompt: huge, expected: huge, answer: huge, result: 'accent', skills: []
+      title: huge, type: 'fill_blank', prompt: huge, expected: huge, answer: huge, result: 'accent', skills: Array(8).fill(huge)
     });
     const bytes = lastMock!.messages.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
-    expect(bytes).toBeLessThan(8_000);
+    expect(bytes).toBeLessThanOrEqual(MAX_PROMPT_BYTES);
+    expect(bytes).toBeGreaterThan(MAX_PROMPT_BYTES - 100);
+    expect(lastMock!.messages[1].content).not.toContain('\uFFFD');
+    expect(system()).toContain('valid alternative');
   });
 
   it('knows nothing about an unknown exercise', async () => {

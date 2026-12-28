@@ -1,7 +1,7 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
-  import { page } from '$app/state';
+  import { takeOver } from '$lib/follow-up';
   import { onMount } from 'svelte';
 
   let { data } = $props();
@@ -14,7 +14,7 @@
 
   // "Ask a follow-up" under an exercise hands its explanation over, as the tutor's first message.
   onMount(() => {
-    const { explanation } = page.state as { explanation?: string };
+    const explanation = takeOver(data.user?.id);
     if (explanation) history = [{ role: 'assistant', content: explanation.slice(0, 4000) }];
   });
 

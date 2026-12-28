@@ -1,5 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { page } from '$app/stores';
+  import { handOver } from '$lib/follow-up';
 
   // `saved` settles when the answer has reached the server, which explains only answered exercises.
   let { exerciseId, answer, result, saved }: { exerciseId: string; answer: string; result: 'wrong' | 'accent'; saved?: Promise<unknown> } = $props();
@@ -11,6 +13,7 @@
   let text = $state('');
   let followUp = $state(false);
   let problem = $state('');
+  let account = '';
 
   async function toggle() {
     open = !open;
@@ -18,6 +21,7 @@
     busy = true;
     problem = '';
     try {
+      account = $page.data.user?.id ?? '';
       await saved;
       const res = await fetch('/api/tutor/explain', {
         method: 'POST',
@@ -36,7 +40,8 @@
 
   function ask(e: MouseEvent) {
     e.preventDefault();
-    goto('/tutor', { state: { explanation: text } });
+    handOver(text, account);
+    goto('/tutor');
   }
 </script>
 

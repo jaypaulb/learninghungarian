@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { explainMistake, findMistake, MAX_ANSWER } from '$lib/server/ai/explain';
 import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
-import { checkQuota, recordUsage, QuotaError } from '$lib/server/ai/metering';
+import { metered, QuotaError } from '$lib/server/ai/metering';
 
 /** The explanation is returned and not stored. */
 export const POST: RequestHandler = async ({ locals, request }) => {
@@ -23,11 +23,10 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (!(await aiAvailable('explain_mistake'))) return unavailable();
 
   try {
-    await checkQuota(locals.user.id);
-    const mistake = await findMistake(locals.user.id, exerciseId, answer, result);
+    const userId = locals.user.id;
+    const mistake = await findMistake(userId, exerciseId, answer, result);
     if (!mistake) throw error(403, 'Answer the exercise first.');
-    const reply = await explainMistake(locals.user.id, mistake);
-    await recordUsage(locals.user.id, 'explain_mistake', reply.inputTokens, reply.outputTokens);
+    const reply = await metered(userId, 'explain_mistake', () => explainMistake(userId, mistake));
     return json({ explanation: reply.text, followUp: await aiAvailable('tutor_chat') });
   } catch (e) {
     if (e instanceof QuotaError) throw error(429, e.message);

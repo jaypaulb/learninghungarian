@@ -5,7 +5,7 @@ The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_
 `exam_scoring`. The tutor (`tutor_chat`) and “Explain this” under an exercise (`explain_mistake`)
 call a model today. Both keep the prompt far below 100,000 tokens, where Claude Haiku 5.5 costs five
 times more: a chat sends at most 12 messages and 60,000 bytes of history, an explanation at most 500
-characters of the learner's answer and bounded exercise text (under 8,000 bytes in all).
+characters of the learner's answer, and at most 8,000 bytes in all.
 
 ## Which model a job may use
 
