@@ -45,7 +45,7 @@
 />
 
 {#snippet names(d: { label: string; hu: string })}
-  {d.label} <span lang="hu" class="block text-sm font-normal">{d.hu}</span>
+  {d.label} <span lang="hu" class="block text-sm font-normal leading-tight">{d.hu}</span>
 {/snippet}
 
 <header class="border-b border-line bg-card/80">
@@ -65,7 +65,7 @@
           onfocusout={(e) => e.relatedTarget && !more?.contains(e.relatedTarget as Node) && closeMore()}
         >
           <summary class="{topItem} cursor-pointer list-none [&::-webkit-details-marker]:hidden {overflowing ? 'bg-action-tint text-action-hover' : ''}">
-            {MORE.label} <span aria-hidden="true">▾</span> <span lang="hu" class="block text-sm font-normal">{MORE.hu}</span>
+            {MORE.label} <span aria-hidden="true">▾</span> <span lang="hu" class="block text-sm font-normal leading-tight">{MORE.hu}</span>
           </summary>
           <ul class="absolute right-0 z-20 mt-1 w-56 rounded-md border border-line bg-card p-1 shadow-md">
             {#each MENU.overflow as d}

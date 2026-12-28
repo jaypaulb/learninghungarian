@@ -27,7 +27,7 @@
     today; others are for features still being built.
   </p>
 
-  <table class="mt-6 w-full border-collapse text-left text-xs sm:text-sm">
+  <table class="mt-6 w-full border-collapse [overflow-wrap:anywhere] text-left text-xs sm:text-sm">
     <thead>
       <tr class="border-b border-stone-300 text-slate-800">
         <th scope="col" class="py-2 pr-2">Source</th>

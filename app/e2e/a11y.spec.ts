@@ -1,7 +1,14 @@
 import { test, expect, waitForHydration } from './helpers/test';
+import type { Page } from '@playwright/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+
+async function expectPhoneReflow(page: Page) {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+}
 
 // scripts/verify.sh runs every test tagged @a11y as its own step.
 const screens: Record<string, string> = { '/': 'home', '/learn/a1-smoke-test': 'lesson' };
@@ -17,6 +24,7 @@ for (const path of publicPages) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page).toHaveURL(path);
     await expectNoA11yViolations(page);
+    if (path === '/credits') await expectPhoneReflow(page);
     if (screens[path]) await shots(page, 'G01', screens[path]);
   });
 }
@@ -25,13 +33,14 @@ test.describe('signed-in pages', () => {
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-a11y-${crypto.randomUUID()}@example.com` } });
 
   for (const path of [
-    '/', '/tutor', '/account', '/assess/a1-assessment', '/can-do', '/session', '/practice/drill-inessive',
+    '/', '/tutor', '/progress', '/account', '/assess/a1-assessment', '/can-do', '/session', '/practice/drill-inessive',
     '/read/paste', '/read/story-reader-test', '/read/story-reader-test/dictation', '/read/story-reader-test/shadow',
     '/speak', '/speak/a1-coffee', '/write'
   ]) {
     test(`${path} has no serious accessibility violations`, { tag: '@a11y' }, async ({ page }) => {
       expect((await page.goto(path))?.status()).toBe(200);
       await expect(page).toHaveURL(path);
+      if (path === '/tutor') await expectPhoneReflow(page);
       await expectNoA11yViolations(page);
     });
   }
@@ -87,10 +96,11 @@ test.describe('signed-in pages', () => {
 test.describe('admin pages', () => {
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': ADMIN_EMAIL } });
 
-  for (const path of ['/admin/ai', '/admin/reviews', '/admin/reviewers', '/review-queue']) {
+  for (const path of ['/admin/ai', '/admin/stats', '/admin/reviews', '/admin/reviewers', '/review-queue']) {
     test(path, { tag: '@a11y' }, async ({ page }) => {
       expect((await page.goto(path))?.status()).toBe(200);
       await expect(page).toHaveURL(path);
+      if (path === '/admin/reviews') await expectPhoneReflow(page);
       await expectNoA11yViolations(page);
     });
   }
@@ -104,6 +114,7 @@ test.describe('admin pages', () => {
     });
     expect(res.ok()).toBeTruthy();
     await page.goto('/admin/feedback');
+    await expectPhoneReflow(page);
     await expect(page.getByRole('button', { name: 'Accept' }).first()).toBeVisible();
     await expectNoA11yViolations(page);
   });
