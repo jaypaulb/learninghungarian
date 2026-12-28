@@ -35,6 +35,7 @@ describe('the story file', () => {
     ['an id that does not start with story-', (s) => (s.id = 'smoke-test'), /story-<slug>/],
     ['a level the course does not have', (s) => (s.level = 'C1'), /level/],
     ['an unknown series', (s) => (s.series = 'misc'), /series/],
+    ['an exam topic that the exam does not have', (s) => (s.examTopic = 'geography'), /examTopic/],
     ['a key that is not in the format', (s) => (s.sentnces = []), /unrecognized key/i],
     ['two sentences with one id', (s) => (s.sentences[1].id = 's1'), /duplicate sentence id/],
     ['two questions with one id', (s) => (s.questions[1].id = 'q1'), /duplicate question id/],

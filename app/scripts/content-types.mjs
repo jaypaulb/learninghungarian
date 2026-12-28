@@ -935,14 +935,14 @@ const stories = {
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
-                              illustration, new_words, phrases, provenance)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+                              illustration, new_words, phrases, provenance, exam_topic)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
          ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
-           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, retired_at=NULL`,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, exam_topic=$14, retired_at=NULL`,
         [
           s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
           s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
-          JSON.stringify({ ...s.provenance, contentHash: hash })
+          JSON.stringify({ ...s.provenance, contentHash: hash }), s.examTopic ?? null
         ]
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
