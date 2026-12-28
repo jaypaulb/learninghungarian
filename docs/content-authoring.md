@@ -142,6 +142,8 @@ frames:
 
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
+A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). The answer is part of an item's `ref`, so do not add or remove the hyphen on a frame that learners have already answered.
+
 **One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
 
 ### Listening: asking by ear

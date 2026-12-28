@@ -9,6 +9,8 @@
 // instructions, explanations, backs of cards and meaning options are `en`. A multiple-choice
 // question, a table, a matching item and a writing or speaking task have no default.
 
+import { joined } from './drill-frames.mjs';
+
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
  * @typedef {{ text: string, file: string, at: string, kind: StringKind }} HungarianString
@@ -72,8 +74,7 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
   const parts = answer.split(' / ').length === blanks.length - 1 ? answer.split(' / ') : [answer];
   return blanks.reduce((done, next, i) => {
     const part = parts[i - 1] ?? '___';
-    // `-` or `—` alone means no ending.
-    return done + (/\p{L}$/u.test(done) ? part.replace(/^[-—]/, '') : part) + next;
+    return done + joined(done, part) + next;
   });
 }
 
