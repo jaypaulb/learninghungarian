@@ -9,7 +9,7 @@ import { courseVocab } from './dict/build-levels.mjs';
 import { parseLevels, readLabelledLists } from './dict/levels.mjs';
 
 /** Raise it when `story-check.mjs` becomes stricter: every story must then be checked again. */
-const CHECK = 3;
+const CHECK = 4;
 
 /** The lists a story is judged against, read from the committed files. */
 export function storyLists(contentDir = process.env.CONTENT_DIR ?? 'content') {

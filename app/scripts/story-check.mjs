@@ -44,15 +44,6 @@ const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'is', 'in', 'on'
 
 const FILLERS = new Set(['to', 'of', 'or', 'and']);
 
-/**
- * Numbers are built, not learned one by one, at the levels of the listening drills: to 100 A1, larger A2.
- * @param {string} word
- * @returns {Level | null}
- */
-const numberLevel = (word) => {
-  const n = numberValue(word);
-  return n === null ? null : n <= 100 ? 'A1' : 'A2';
-};
 /** `hat` (six; to have an effect) and `hét` (seven; week) are other words too, so there the gloss decides. */
 const ALSO_WORDS = new Set(['hat', 'hét']);
 
@@ -122,11 +113,23 @@ export async function checkStory(story, lists, lookup, analyze) {
   const levelOf = (/** @type {string} */ lemma, /** @type {string} */ pos) => {
     const lines = lists.words.get(lemma);
     const number = pos === 'num' ? numberLevel(lemma) : null;
-    if (number) return number; // whatever the list says
+    if (number) return number;
     if (lines?.has(pos)) return lines.get(pos);
     return LITTLE.has(pos) ? [...(lines ?? [])].find(([other]) => LITTLE.has(other))?.[1] : undefined;
   };
   const newWords = new Set(story.newWords);
+  /**
+   * The easier of the level the list gives the word as a numeral and the one its value gives (to 100 A1,
+   * larger A2, as in the listening drills). Numbers are built, so most are not listed. Null: not a numeral.
+   * @returns {Level | null}
+   */
+  const numberLevel = (/** @type {string} */ word) => {
+    const n = numberValue(word);
+    if (n === null) return null;
+    const byValue = n <= 100 ? 'A1' : 'A2';
+    const listed = lists.words.get(word)?.get('num');
+    return listed && STORY_LEVELS.indexOf(listed) < STORY_LEVELS.indexOf(byValue) ? listed : byValue;
+  };
   /** A word the story may use: declared, or on the list for this part of speech. */
   const allowed = (/** @type {string} */ lemma, /** @type {string} */ pos) => newWords.has(lemma) || within(levelOf(lemma, pos));
 
@@ -213,7 +216,7 @@ export async function checkStory(story, lists, lookup, analyze) {
         const value = numberValue(lower[i]);
         const bare = !w.tags?.some((t) => t !== 'sg' && t !== 'nominative');
         if (value !== null && value === numberValue(lemma) && bare && (!w.pos || w.pos === 'num') && !ALSO_WORDS.has(lower[i])) {
-          const level = /** @type {Level} */ (numberLevel(lower[i]));
+          const level = /** @type {Level} */ (numberLevel(lemma));
           if (within(level) || newWords.has(lemma)) report.known++;
           else report.offList.push({ word: w.t, lemma, level, at: s.id });
           continue;
