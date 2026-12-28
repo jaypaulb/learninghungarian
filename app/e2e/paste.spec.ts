@@ -25,7 +25,7 @@ test('a pasted text is read, its words are tapped, and no word goes into an addr
   await page.setExtraHTTPHeaders(signedIn());
   await page.goto('/read/paste');
   await expectWithinBudget(page);
-  await expect(page.getByText('not saved, and not written to our logs')).toBeVisible();
+  await expect(page.getByText('not sent to any outside company or AI provider')).toBeVisible();
 
   const addresses: string[] = [];
   page.on('request', (r) => {

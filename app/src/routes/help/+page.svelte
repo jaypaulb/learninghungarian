@@ -227,7 +227,7 @@
         free account, and you can have 30 texts read in an hour.
       </p>
       <p>
-        A computer works the meanings out, so a meaning can be wrong. The text is not saved and not written to our logs:
+        A computer works the meanings out, so a meaning can be wrong. Your text is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged. So
         copy it from where you got it if you want to read it again. “Dictionary page” opens in a new tab, so that your text
         stays where it is.
       </p>

@@ -87,8 +87,7 @@
     </div>
   {:else}
     <p id="promise" class="mt-2 text-sm text-text-muted">
-      Your text is not saved, and not written to our logs. Only this site’s own language service reads it: it goes to no other
-      company and to no AI model.
+      Your text is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.
     </p>
     <label for="own" class="mt-4 block text-sm font-semibold">Your Hungarian text</label>
     <!-- No name, so no form can send it. No spelling check: some browsers send the text away for it. -->
