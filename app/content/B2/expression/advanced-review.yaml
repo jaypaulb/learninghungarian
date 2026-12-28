@@ -1,6 +1,6 @@
 id: b2-advanced-review
 title: "B2 review: a broken radiator"
-version: 3
+version: 4
 position: 4
 status: reviewed
 provenance:
@@ -93,9 +93,9 @@ blocks:
         - ["the pun", "Humour and wordplay"]
 srsItems:
   - id: "grammar:prefix-after-nem"
-    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — after nem the prefix goes behind the verb" }
+    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — in ordinary negation the prefix goes behind the verb" }
   - id: "grammar:subjunctive-after-hogy"
-    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — a hogy-clause after want / ask for (kér) / need → subjunctive" }
+    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — want/ask/need + hogy → subjunctive" }
   - id: "grammar:imperative-on"
     payload: { front: "Come in, please. (formal, Ön)", back: "Jöjjön be, kérem — the Ön command uses the 3rd-person imperative" }
   - id: "grammar:passive-they-form"

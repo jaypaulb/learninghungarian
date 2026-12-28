@@ -1,6 +1,6 @@
 id: b1-news-current-events
 title: "Local news and giving your opinion"
-version: 1
+version: 2
 position: 4
 status: reviewed
 provenance:
@@ -72,7 +72,7 @@ srsItems:
   - id: "vocab:egyetert"
     payload: { front: "egyetért", back: "to agree (nem értek egyet = I don't agree)" }
   - id: "grammar:nem-ertek-egyet"
-    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem the prefix egyet- moves behind the verb" }
+    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem, egyet- (prefix-like) moves behind the verb" }
   - id: "grammar:ugy-gondolom-hogy"
     payload: { front: "I think (that) this is good news. (two ways)", back: "Szerintem ez jó hír. / Úgy gondolom, (hogy) ez jó hír. — úgy gondolom takes a comma, usually with hogy" }
 exercises:
