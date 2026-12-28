@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { destinationsFor, isCurrent, isSwitchedOff, menuFor } from './features';
+import { destinationsFor, hasOffline, isCurrent, isSwitchedOff, menuFor } from './features';
 
 const menu = (features?: string) => {
   const { primary, overflow } = menuFor(destinationsFor(features));
@@ -32,7 +32,7 @@ describe('isCurrent', () => {
 });
 
 describe('isSwitchedOff', () => {
-  const off = (path: string, features = '') => isSwitchedOff(path, destinationsFor(features));
+  const off = (path: string, features = '') => isSwitchedOff(path, destinationsFor(features), hasOffline(features));
 
   it('covers an area and everything under it, however the address is written', () => {
     for (const path of ['/read', '/read/', '/read/a-story', '/%72ead', '/%72ead/a-story']) {
@@ -45,6 +45,15 @@ describe('isSwitchedOff', () => {
     expect(off('/conjugate')).toBe(true);
     expect(off('/conjugate', 'read')).toBe(true);
     expect(off('/conjugate', 'dictionary')).toBe(false);
+  });
+
+  it('covers the list of saved pages until saving for offline is switched on, which is no area of the menu', () => {
+    for (const path of ['/offline', '/offline/']) {
+      expect(off(path), path).toBe(true);
+      expect(off(path, 'read'), path).toBe(true);
+      expect(off(path, 'read, Offline '), path).toBe(false);
+    }
+    expect(destinationsFor('offline').filter((d) => d.enabled)).toEqual(destinationsFor('').filter((d) => d.enabled));
   });
 
   it('leaves everything else alone', () => {
