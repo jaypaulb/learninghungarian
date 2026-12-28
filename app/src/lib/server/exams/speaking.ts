@@ -12,6 +12,7 @@ import { examAttempts } from '$lib/server/db/schema';
 import { alone, ask, LONGEST_REPLY, MAX_PROMPT_BYTES, promptBytes, tidy } from '$lib/server/ai/conversation';
 import { aiAvailable, AiUnavailableError, type ChatMessage } from '$lib/server/ai/provider';
 import {
+  applyMarks,
   GRACE_MS,
   SPEAKING_CRITERIA,
   scorePaper,
@@ -219,7 +220,9 @@ export function markSpeaking(userId: string, examId: string, attemptId: string):
       await getDb().transaction(async (tx) => {
         const [row] = await tx.select().from(examAttempts).where(eq(examAttempts.id, attemptId)).for('update');
         row.state.speaking![section.id].marks = marks;
-        const scores = scorePaper(row.state.paper, row.answers, row.state.speaking);
+        // Over what is there: the writing marks and their state live in the same scores.
+        const scores = { ...row.scores, ...scorePaper(row.state.paper, row.answers, row.state.speaking) };
+        applyMarks(row.state.paper, scores);
         await tx.update(examAttempts).set({ state: row.state, scores }).where(eq(examAttempts.id, attemptId));
       });
     }

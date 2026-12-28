@@ -1,6 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { itemsOf, outline, publicSection } from '$lib/engine/exam-rules';
+import { answerIds, outline, publicSection } from '$lib/engine/exam-rules';
+import { aiAvailable } from '$lib/server/ai/provider';
 import { readEventOptions } from '$lib/server/progress/attempt-log';
 import {
   changeAttempt,
@@ -21,7 +22,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const paper = await requirePaper(params.examId);
   const openId = await openAttemptId(locals.user.id, paper.id);
   const head = { id: paper.id, exam: paper.exam, title: paper.title, status: paper.status };
-  if (!openId) return { paper: head, sections: outline(paper), rules: paper.passRules, attempt: null };
+  const writingAi = paper.sections.some((s) => s.kind === 'writing') && (await aiAvailable('exam_scoring'));
+  if (!openId) return { paper: head, sections: outline(paper), rules: paper.passRules, writingAi, attempt: null };
 
   const { attempt, value: section } = await changeAttempt(locals.user.id, paper.id, openId, (a, s) => s);
   // Time ran out on the last section while the page was closed.
@@ -39,7 +41,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
     paper: head,
     sections: outline(state.paper).map((s) => ({ ...s, done: !!state.sections[s.id]?.finishedAt })),
     rules: state.paper.passRules,
+    writingAi,
     attempt: {
+      aiNotice: !!state.aiNotice,
       id: attempt.id,
       sectionId: next.id,
       running:
@@ -49,8 +53,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
               remainingMs: Math.max(0, end - Date.now()),
               section: publicSection(next),
               // This section's answers only: the page sends them back when it finishes.
-              answers: Object.fromEntries(itemsOf(next).flatMap((i) => (i.id in answers ? [[i.id, answers[i.id]]] : []))),
-              revisions: Object.fromEntries(itemsOf(next).map((i) => [i.id, state.revisions?.[i.id] ?? 0])),
+              answers: Object.fromEntries(answerIds(next).flatMap((id) => (id in answers ? [[id, answers[id]]] : []))),
+              revisions: Object.fromEntries(answerIds(next).map((id) => [id, state.revisions?.[id] ?? 0])),
               plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0),
               talk:
                 next.kind === 'speaking'
@@ -70,20 +74,22 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 };
 
 export const actions: Actions = {
-  start: async ({ locals, params }) => {
+  start: async ({ locals, params, request }) => {
     if (!locals.user) redirect(303, '/login');
-    await startAttempt(locals.user.id, await requirePaper(params.examId));
+    const aiShown = (await request.formData()).get('ai') === '1';
+    await startAttempt(locals.user.id, await requirePaper(params.examId), aiShown);
     redirect(303, `/exams/${params.examId}/run`);
   },
 
   begin: async ({ locals, params, request }) => {
     if (!locals.user) redirect(303, '/login');
     // The section the learner saw on the button: a stale tab must not start a later one's clock.
-    const sectionId = (await request.formData()).get('sectionId');
+    const form = await request.formData();
+    const sectionId = form.get('sectionId');
     const id = await openAttemptId(locals.user.id, params.examId);
     if (id) {
       await changeAttempt(locals.user.id, params.examId, id, (attempt, section) => {
-        if (section && section.id === sectionId) startSection(attempt.state, section);
+        if (section && section.id === sectionId) startSection(attempt.state, section, form.get('ai') === '1');
       });
     }
     redirect(303, `/exams/${params.examId}/run`);

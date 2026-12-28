@@ -129,7 +129,7 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
 test('the clock hands a section in at zero, and a recording plays only as often as stated', async ({ page, baseURL }) => {
   await page.clock.install();
   await page.goto(`${FIXTURE}/run`);
-  await expect(page.getByText('This part is not available yet')).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Speaking' })).toContainText('15 min · 25 points');
   await start(page);
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer'));
   await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
@@ -168,9 +168,11 @@ test('the clock hands a section in at zero, and a recording plays only as often 
   expect(foreign.status()).toBe(409);
 
   await finish(page);
+  await start(page, /^Start “Speaking”/);
+  await finish(page);
   await page.waitForURL(/\/results\//);
   await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
-  await expect(page.locator('[data-section="letter"]')).toContainText('not available yet');
+  await expect(page.locator('[data-section="talk"]')).toContainText('Not scored');
 });
 
 test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
@@ -214,6 +216,8 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
   await page.clock.fastForward(GRACE_MS + 10_000); // the tabs' clocks differ by what each took to load
   await page.clock.resume();
   await start(page, /^Start “One play”/);
+  await finish(page);
+  await start(page, /^Start “Speaking”/);
   await finish(page);
   await page.waitForURL(/\/results\/[^?]+$/);
   await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');

@@ -245,7 +245,7 @@
 
 {#if !talk.ai}
   <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" data-testid="speaking-practice">
-    <strong>This part is not marked.</strong> The AI examiner is switched off, so practise aloud on your own and check
+    <strong>This part is not scored.</strong> The AI examiner is switched off, so practise aloud on your own and check
     yourself. It is left out of your score. A recording you make here stays on this device and is gone when you leave the page.
   </p>
 {/if}

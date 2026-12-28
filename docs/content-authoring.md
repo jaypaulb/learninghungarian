@@ -57,7 +57,8 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 
 `content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
 
-- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` and cannot be sat yet. `speaking` has `stages`.
+- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` (below); `speaking` has `stages` (below).
+- A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
 - A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; make them with `tools/illustrate/make.py <file> --folder exams` (`docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
 - A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
@@ -111,7 +112,7 @@ Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints
 
 A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
 
-A complete drill, with one frame of each kind (`drills/inessive.yaml` is a real one):
+A complete drill, with a frame of each of the sentence kinds (for listening, see [Listening](#listening-asking-by-ear)) (`drills/inessive.yaml` is a real one):
 
 ```yaml
 id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
@@ -142,6 +143,50 @@ frames:
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
 **One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
+
+### Listening: asking by ear
+
+An `ask: listen` frame speaks a text. The learner types it, or picks what it means. Each entry of `items` is one item, with a clip of its own. A worked example:
+
+```yaml
+frames:
+  - id: prices
+    ask: listen
+    of: price          # optional: number | price | time | date. What was heard is then judged as a quantity, see below
+    write: true        # optional, needs `of`: also ask it the other way round, showing `en` and asking for `hu`
+    items:
+      - { hu: "ezerötszáz forint", en: "1500 Ft", value: "1500" }
+  - id: times
+    ask: listen
+    of: time
+    items:
+      - { hu: "fél nyolc", en: "7:30", value: "7:30", voice: m }   # voice: n (default) or m
+  - id: dates
+    ask: listen
+    of: date           # a date is always picked, never typed
+    items:
+      - { hu: "március tizenötödike", en: "15 March", value: "03-15",
+          options: ["15 March", "13 March", "15 May", "30 March"], answer: "15 March" }
+```
+
+- `hu` is what is said, and the sentence shown after the answer. `en` is shown with it, and is the question of `write`.
+- Without `of` and `options`, the learner types the Hungarian they heard, checked like any other typed answer (accent-aware).
+- `value` is digits: a number or price as `1500`, a time as `7:30` on the 12-hour clock, a date as `03-15`; the import checks it against `of`, and refuses two items with one value. It ends the item's ref (`drill:<drill>:<frame>:<value>`, and `…:write-<value>`), so never change one that has been released.
+- Clips: every `hu` gets one, from the voice of its item, so that a drill mixes two speakers. `audio:generate` makes them, `audio:qa` checks them, and the import fails on a missing one. An item stored without a clip is never asked.
+- One or two words are judged by `audio:qa` on length and pauses only. For numbers, also read what the transcriber hears: it catches a garbled take that those checks pass.
+
+**What counts as the same answer** for `of` (`classifyQuantity` in `src/lib/engine/numbers-hu.ts`, with its tests). A correct answer is never marked wrong for the way it is written:
+
+- **numbers and prices:** `1500`, `1 500`, `1.500`, `1,500`, `12 ezer`; for a price also with `Ft`, `HUF`, `forint`, `,-` or `,00`;
+- **times:** `7:30`, `19:30`, `7.30`, `7h30`, `730`, `7 30`, `7 óra 30 perc`, `fél 8`; for a full hour `8` or `8 óra`; for twelve also `dél` and `éjfél`. A clip says neither morning nor evening, so both are right;
+- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
+- **`két` and `kettő`:** in a listening question either will do, anywhere. In a `write` question `két` is right only before a noun (`két forint`, where `kettő` may stand too); alone it is `kettő`;
+- words without their accents, or with a wrong one, are "check your accents", as everywhere;
+- in a `write` item the digits are the question, so only words count.
+
+A date item has `options`; there is no typed date. If a clip will not play, the round offers to skip the item, and records nothing.
+
+The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
 
 ### The form comes from the dictionary
 
@@ -198,7 +243,6 @@ A package that needs one of these adds it as a [kind of frame](#adding-a-kind-of
 
 - **Two slots in one sentence** (`Budapest___ Szeged___`, from Budapest to Szeged). `fillSlot` and the schema want exactly one `___`. Until then, ask for the two together with `ask: choice`, or write two frames. To add it: a variant with a list of slots, each with its own `pos` and `tags`, and an item of type `dialogue` (one gap per slot, each on a line of its own unless the package changes that). An item's ref has room for one filler, so a frame needs a fixed pair of words, or pairs with a name.
 - **Several correct answers** (`írj` and `írjál`, both "write!"). An item has one `answer`, and the import refuses a filler with two spellings. That rules out nearly every verb in the second person singular of the imperative. Until then, choose another word. To add it: `fill_blank` gets an optional list of further answers in `exercisePayloads`, `classifyAnswer` accepts any of them, and only then may the rule above let such a filler through, for a frame that asks for it.
-- **A listening prompt** (hear a price, type it). To add it: a variant with the text to be spoken, an item of type `listening`, and step 3 below for the clips. An item whose clip is missing must be left out in `ITEMS`.
 - **An ordering task** (put the words in order). To add it: a variant with the words and the sentence, and an item of type `sentence_build`. That type accepts one order only, so the sentence must have no other natural order.
 
 ### Adding a kind of frame

@@ -3,11 +3,54 @@
   import LateNotice from '$lib/exams/LateNotice.svelte';
   import SpeakingResult from '$lib/exams/SpeakingResult.svelte';
   import Meta from '$lib/seo/Meta.svelte';
-  import { itemsOf, points } from '$lib/engine/exam-rules';
+  import { invalidateAll } from '$app/navigation';
+  import { onMount } from 'svelte';
+  import { itemsOf, points, tasksOf } from '$lib/engine/exam-rules';
+  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
+  import WritingReview from '$lib/WritingReview.svelte';
+  import { countWords } from '$lib/writing';
 
   let { data, form } = $props();
-  const estimated = $derived(Object.values(data.speaking).some((t) => t.marks));
+  const speakingEstimate = $derived(Object.values(data.speaking).some((t) => t.marks));
   const share = (got: number, max: number) => Math.round((got / max) * 100);
+  const writing = $derived(data.paper.sections.filter((s) => s.kind === 'writing'));
+  const aiKinds = $derived(new Set(data.paper.sections.filter((s) => s.kind === 'writing' || s.kind === 'speaking').map((s) => s.id)));
+  const notScored = $derived(data.scores.sections.filter((s) => s.notScored).map((s) => s.title));
+  const estimated = $derived(data.scores.sections.filter((s) => aiKinds.has(s.id) && s.available).map((s) => s.title));
+
+  const WHY_NOT = {
+    off: 'AI marking is switched off, so your writing was not scored.',
+    untold: 'These texts were not sent to an AI model, so your writing was not scored.',
+    limit: 'The AI has reached its daily limit, so your writing was not scored.',
+    failed: 'The AI could not score your writing. Your texts are saved.'
+  };
+  let asking = $state(false);
+  let lost = $state(false);
+
+  // Scoring costs money, so it is asked for by the page, never done by opening its address.
+  async function mark(retry = false) {
+    asking = true;
+    lost = false;
+    try {
+      for (;;) {
+        const res = await fetch(`${location.pathname}/mark`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ retry })
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        if (!(await res.json()).busy) break;
+        await new Promise((resolve) => setTimeout(resolve, 3000)); // another tab is at it
+      }
+      await invalidateAll();
+    } catch {
+      lost = true;
+    }
+    asking = false;
+  }
+  onMount(() => {
+    if (data.marking === 'pending') mark();
+  });
   const numbered = $derived(
     data.paper.sections
       .filter((s) => itemsOf(s).length)
@@ -28,16 +71,38 @@
 
   <LateNotice />
 
+  {#if data.marking === 'pending'}
+    <div class="mt-4 rounded-lg bg-info-tint p-4 text-info-strong" role="status" data-testid="marking">
+      {#if lost}
+        <p>Your writing could not be sent to be scored. Your texts are saved.</p>
+        <button type="button" onclick={() => mark()} class="mt-2 min-h-11 font-semibold underline">Try again</button>
+      {:else}
+        <p>Your writing is being scored. This can take a minute; the result below is without it until then.</p>
+      {/if}
+    </div>
+  {:else if data.marking && data.marking !== 'marked'}
+    <div class="mt-4 rounded-lg bg-info-tint p-4 text-info-strong" data-testid="not-marked">
+      <p>{WHY_NOT[data.marking]}</p>
+      {#if data.marking === 'failed' || data.marking === 'limit'}
+        <button type="button" onclick={() => mark(true)} disabled={asking} class="mt-2 min-h-11 font-semibold underline disabled:opacity-60">
+          {asking ? 'Scoring…' : 'Try again'}
+        </button>
+      {/if}
+    </div>
+  {/if}
+  {#if notScored.length}
+    <p class="mt-4" data-testid="left-out">{notScored.join(', ')} was not scored, so the pass rules are applied to the scored sections only.</p>
+  {/if}
+
   <ul class="mt-4 space-y-3" data-testid="verdicts">
     {#each data.scores.verdicts as v}
       <li class="rounded-lg p-4 {v.passed ? 'bg-success-tint text-success-strong' : 'bg-warning-tint text-warning-strong'}" data-verdict={v.id}>
         <!-- An AI's estimate never says "passed". -->
-        <p class="font-bold">{estimated ? (v.passed ? 'Estimate: at or above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
+        <p class="font-bold">{speakingEstimate ? (v.passed ? 'Estimate: at or above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
         <p class="text-sm">{v.label}</p>
         {#if v.leftOut.length}<p class="text-sm">Counted without: {v.leftOut.join(', ')}.</p>{/if}
-        {#if estimated}
-          <p class="text-sm">Includes an AI's estimate of your speaking, without pronunciation and fluency. Not an official mark.</p>
-        {/if}
+        {#if estimated.length}<p class="text-sm">Includes an AI model’s estimate for {estimated.join(', ')}.</p>{/if}
+        {#if speakingEstimate}<p class="text-sm">Speaking is judged without pronunciation and fluency. Not an official mark.</p>{/if}
       </li>
     {/each}
   </ul>
@@ -47,7 +112,11 @@
     {#each data.scores.sections as s}
       <li class="flex flex-wrap justify-between gap-2 px-4 py-3" data-section={s.id}>
         <span class="font-semibold">{s.title}</span>
-        <span>{s.available ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)` : s.unmarked ? 'Not marked' : 'This part is not available yet'}</span>
+        <span>
+          {s.available
+            ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)`
+            : 'Not scored'}
+        </span>
       </li>
     {/each}
   </ul>
@@ -80,6 +149,39 @@
   {#each data.paper.sections.filter((s) => s.kind === 'speaking') as section}
     <SpeakingResult {section} talk={data.speaking[section.id]} canMark={data.canMark} problem={form?.message} />
   {/each}
+  {#each writing as section}
+    <h2 class="mt-8 text-lg font-semibold text-text-strong">{section.title}</h2>
+    {#if data.scores.writing}
+      <p class="mt-2 rounded-lg bg-warning-tint p-3 text-sm text-warning-strong" data-testid="ai-label">
+        Scored by an AI model against the exam's published criteria. A human examiner may score differently.
+        This is not an official mark, and the corrections can be wrong.
+      </p>
+    {/if}
+    {#each tasksOf(section) as task, t}
+      {@const { text, spelling } = data.texts[task.id]}
+      {@const mark = data.scores.writing?.[task.id]}
+      <article class="mt-6" data-task={task.id}>
+        <h3 class="text-lg font-semibold text-text-strong">Task {t + 1}: {task.prompt.en}</h3>
+        <p lang="hu">{task.prompt.hu}</p>
+        <p class="text-sm text-text-muted">
+          {countWords(text)} words · target {task.words[0]} to {task.words[1]}
+          {#if mark}· {Object.values(mark.scores).reduce((n, c) => n + c.score, 0)} of 25{/if}
+        </p>
+        <WritingReview
+          {text}
+          feedback={{ spelling, marking: mark ?? null }}
+          scores={mark?.scores ?? null}
+          prompt={{ kind: 'exam', points: task.points, minWords: task.words[0], maxWords: task.words[1], model: task.model }}
+          heading="h4"
+        >
+          {#snippet scoresNote()}An AI's estimate from 0 to 5, not an examiner's mark.{/snippet}
+        </WritingReview>
+      </article>
+    {/each}
+  {/each}
+  {#if data.scores.writing}
+    <FeedbackForm context="[exam {data.paper.id}, writing] " />
+  {/if}
 
   <ExamNotice kinds={[data.paper.exam]} />
 </main>

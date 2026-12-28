@@ -9,11 +9,12 @@ import { examAttempts, examSections, exams, users } from '$lib/server/db/schema'
 import { logEvent, type Tx } from '$lib/server/progress/attempt-log';
 import {
   cleanAnswer,
+  cleanText,
   GRACE_MS,
-  isAvailable,
   itemsOf,
   scoreItem,
   scorePaper,
+  tasksOf,
   type AttemptState,
   type Paper,
   type Section
@@ -78,9 +79,9 @@ export async function getAttempt(userId: string, examId: string, attemptId: stri
   return row;
 }
 
-/** The section being sat, or the next one to start. Undefined once every section that can be sat is done. */
+/** The section being sat, or the next one to start. Undefined once all are done. */
 export const currentSection = (state: AttemptState): Section | undefined =>
-  state.paper.sections.find((s) => isAvailable(s) && !state.sections[s.id]?.finishedAt);
+  state.paper.sections.find((s) => !state.sections[s.id]?.finishedAt);
 
 export const deadline = (state: AttemptState, section: Section) => {
   const started = state.sections[section.id]?.startedAt;
@@ -96,7 +97,7 @@ const closeSection = (state: AttemptState, section: Section, at: number) => {
  * whether each was right, and it is in the account export.
  */
 async function logAnswers(tx: Tx, attempt: Attempt) {
-  for (const section of attempt.state.paper.sections.filter(isAvailable)) {
+  for (const section of attempt.state.paper.sections) {
     for (const item of itemsOf(section)) {
       const value = attempt.answers[item.id];
       if (value === undefined) continue;
@@ -141,15 +142,19 @@ export async function changeAttempt<T>(
   });
 }
 
-/** Starts the clock of the current section, if it is not running. */
-export function startSection(state: AttemptState, section: Section) {
-  state.sections[section.id] ??= { startedAt: new Date().toISOString() };
+/**
+ * Starts the clock of the current section, if it is not running. `aiShown`: the page whose button
+ * was pressed said that a written text goes to an AI. Without that, none of it is ever sent.
+ */
+export function startSection(state: AttemptState, section: Section, aiShown = false) {
+  if (state.sections[section.id]) return;
+  state.sections[section.id] = { startedAt: new Date().toISOString() };
+  if (aiShown && section.kind === 'writing') state.aiNotice = true;
 }
 
 /** A new attempt with its first section running, or the one already open. */
-export async function startAttempt(userId: string, paper: Paper): Promise<string> {
-  const first = paper.sections.find(isAvailable);
-  if (!first) error(409, 'No part of this exam is available yet');
+export async function startAttempt(userId: string, paper: Paper, aiShown = false): Promise<string> {
+  const first = paper.sections[0]; // the content schema asks for at least one
   return getDb().transaction(async (tx) => {
     // Two clicks at once must not make two attempts.
     await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('no key update');
@@ -159,7 +164,7 @@ export async function startAttempt(userId: string, paper: Paper): Promise<string
       .where(and(mine(userId, paper.id), isNull(examAttempts.finishedAt)));
     if (open) return open.id;
     const state: AttemptState = { paper, sections: {}, plays: {} };
-    startSection(state, first);
+    startSection(state, first, aiShown);
     const [row] = await tx.insert(examAttempts).values({ userId, examId: paper.id, state }).returning({ id: examAttempts.id });
     return row.id;
   });
@@ -179,11 +184,12 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 export function saveAnswers(attempt: Attempt, section: Section, given: unknown, revisions: unknown): string[] {
   if (!isObject(given) || !isObject(revisions)) error(400, 'answers and revisions must be objects');
   const items = new Map(itemsOf(section).map((i) => [i.id, i]));
+  const texts = new Set(tasksOf(section).map((t) => t.id));
   const stored = (attempt.state.revisions ??= {});
   const stale: string[] = [];
   for (const [id, raw] of Object.entries(given)) {
     const item = items.get(id);
-    const value = item ? cleanAnswer(item, raw) : null;
+    const value = item ? cleanAnswer(item, raw) : texts.has(id) ? cleanText(raw) : null;
     const revision = revisions[id];
     if (value === null || !Number.isSafeInteger(revision)) error(400, `not an answer to ${id.slice(0, 50)}`);
     if ((revision as number) < (stored[id] ?? 0)) {

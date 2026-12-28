@@ -5,7 +5,8 @@ import { getDb } from '$lib/server/db';
 import { aiUsage, examAttempts } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { GRACE_MS } from '$lib/engine/exam-rules';
-import { changeAttempt, getAttempt, requirePaper, startAttempt } from '.';
+import { changeAttempt, getAttempt, requirePaper, startAttempt, startSection } from '.';
+import { markWriting } from './writing';
 import { MAX_LINES, markSpeaking, nextStage, sayInExam } from './speaking';
 import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '$lib/conversation';
 
@@ -79,7 +80,7 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     await finish(); // ends the section from whatever stage it is in
     await markSpeaking(userId, EXAM, id);
     expect(asked).toHaveLength(1); // no marking call: nothing was typed or corrected
-    expect((await getAttempt(userId, EXAM, id)).scores!.sections).toMatchObject([{ available: false, unmarked: true }]);
+    expect((await getAttempt(userId, EXAM, id)).scores!.sections).toMatchObject([{ available: false, notScored: true }]);
   });
 
   it('gives the marker nothing the learner did not check, and the pictures', async () => {
@@ -110,7 +111,7 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     await expect(say(0, 'Szia!')).rejects.toMatchObject({ name: 'AiUnavailableError' });
     await finish();
     await markSpeaking(userId, EXAM, id);
-    expect((await getAttempt(userId, EXAM, id)).scores).toMatchObject({ verdicts: [], sections: [{ unmarked: true }] });
+    expect((await getAttempt(userId, EXAM, id)).scores).toMatchObject({ verdicts: [], sections: [{ notScored: true }] });
   });
 
   it('keeps a line the model did not answer, and replaces it when it is sent again', async () => {
@@ -164,5 +165,29 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
   it('stores no control characters from the model', async () => {
     model(`EXAMINER: Jó\u0001\u001b napot. \ud800`);
     expect((await say(0, 'Szia!')).reply.text).toMatch(/^Jó +napot\.$/);
+  });
+
+  it('keeps the writing marks of a paper that has both, whichever is marked first', async () => {
+    const paper = await requirePaper(EXAM);
+    const writing = (await requirePaper('fixture-writing')).sections.find((s) => s.kind === 'writing')!;
+    for (const order of ['writing', 'speaking']) {
+      userId = (await getOrCreateUserByEmail(`both-${randomUUID()}@example.com`)).id;
+      id = await startAttempt(userId, { ...paper, sections: [...paper.sections, writing] }, true);
+      vi.restoreAllMocks();
+      model();
+      await next(0);
+      await say(0, 'Szeretek olvasni.');
+      await finish();
+      await changeAttempt(userId, EXAM, id, (a, s, close) => {
+        startSection(a.state, s!, true);
+        close(); // nothing written: marked without a model call
+      });
+      model(marking);
+      const marks = [() => markWriting(userId, EXAM, id), () => markSpeaking(userId, EXAM, id)];
+      for (const mark of order === 'writing' ? marks : marks.reverse()) await mark();
+      const scores = (await getAttempt(userId, EXAM, id)).scores!;
+      expect(scores.sections.map((s) => s.available)).toEqual([true, true]);
+      expect(Object.keys(scores.writing!)).not.toHaveLength(0);
+    }
   });
 });

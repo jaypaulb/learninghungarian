@@ -2,6 +2,7 @@
  * Mock exams: what a paper is, how an answer is scored and whether the paper is passed.
  * Pure. The official rules are in docs/exams/; a paper declares its own as data (`passRule`).
  */
+import { CRITERIA, UNWRITABLE, type Correction, type WritingScores } from '../writing';
 import { classifyAnswer, type AnswerClass } from './validate';
 
 export type ItemType = 'mcq' | 'dropdown' | 'fill_blank' | 'match';
@@ -28,7 +29,16 @@ export type SectionKind = 'quiz' | 'reading' | 'listening' | 'writing' | 'speaki
 export type StageKind = 'introduction' | 'conversation' | 'picture';
 export type Picture = { file: string; alt: string };
 export type Stage = { kind: StageKind; minutes: number; prompts: string[]; images?: Picture[]; samples: string[] };
-export type SectionPayload = { parts?: Part[]; tasks?: unknown[]; stages?: Stage[] };
+/** A writing task. `model` is shown only in the results. */
+export type WritingTask = {
+  id: string; // the learner's text is stored under it, beside the answers of items
+  task: string; // the kind of text, such as "e-mail"
+  prompt: { en: string; hu: string };
+  points: { en: string; hu: string }[];
+  words: [number, number];
+  model: string;
+};
+export type SectionPayload = { parts?: Part[]; tasks?: WritingTask[]; stages?: Stage[] };
 export type Section = { id: string; kind: SectionKind; title: string; minutes: number; points: number; payload: SectionPayload };
 
 export type PassRule = {
@@ -55,6 +65,7 @@ export type Answers = Record<string, Answer>;
 
 export type AttemptState = {
   paper: Paper; // as it was when the attempt started
+  aiNotice?: boolean; // the writing section was started from a page that said the text goes to an AI
   sections: Record<string, { startedAt: string; finishedAt?: string }>;
   plays: Record<string, number>; // "<sectionId>:<part>"
   revisions?: Record<string, number>; // by item id: which edit the stored answer is, so a late one cannot undo it
@@ -88,15 +99,36 @@ export const speakingPoints = (max: number, marks: Marks) =>
   (max * SPEAKING_CRITERIA.reduce((n, c) => n + marks[c.id].score, 0)) / (SPEAKING_CRITERIA.length * 5);
 
 export type ItemScore = { got: number; result: AnswerClass; given: string; right: string };
-/** `available`: it counts. `unmarked`: a speaking section nobody has marked, so it does not count. */
-export type SectionScore = { id: string; title: string; got: number; max: number; available: boolean; unmarked?: true };
+/** `available` false leaves a section out of the pass rules; `notScored` says it was sat all the same. */
+export type SectionScore = { id: string; title: string; got: number; max: number; available: boolean; notScored?: boolean };
+export type TaskMark = { corrections: Correction[]; praise: string; scores: WritingScores };
 export type Verdict = { id: string; label: string; passed: boolean; leftOut: string[] };
-export type Scores = { sections: SectionScore[]; verdicts: Verdict[]; items: Record<string, ItemScore> };
+export type Scores = {
+  sections: SectionScore[];
+  verdicts: Verdict[];
+  items: Record<string, ItemScore>;
+  writing?: Record<string, TaskMark>; // by task id
+  marking?: { by: string; at: number }; // the request that is marking, and when it last got somewhere
+  markingFailed?: 'limit' | 'failed';
+};
 
-/** Writing cannot be sat yet: it is skipped and left out of the score. */
-export const isAvailable = (s: { kind: SectionKind }) => s.kind !== 'writing';
 
 export const itemsOf = (s: Section) => (s.payload.parts ?? []).flatMap((p) => p.items);
+export const tasksOf = (s: Section) => s.payload.tasks ?? [];
+/** The ids a section's answers are stored under. */
+export const answerIds = (s: Section) => [...itemsOf(s), ...tasksOf(s)].map((x) => x.id);
+
+/** Characters of one writing task's text: the longest task asks for 150 words (docs/exams/ecl.md). */
+export const MAX_TEXT = 3000;
+
+/** A writing task's text as it may be stored: null if it is not text, undefined if there is none. */
+export function cleanText(value: unknown): string | null | undefined {
+  if (value === null || value === '') return undefined;
+  if (typeof value !== 'string') return null;
+  const all = new RegExp(UNWRITABLE, 'gu');
+  // Cut first: the cut can leave half of a two-part letter, which is then dropped.
+  return value.replace(all, '').slice(0, MAX_TEXT).replace(all, '') || undefined;
+}
 
 export const MAX_ANSWER = 200;
 
@@ -181,16 +213,34 @@ export function scorePaper(paper: Paper, answers: Answers, speaking: Record<stri
     const head = { id: s.id, title: s.title, max: s.points };
     if (s.kind === 'speaking') {
       const marks = speaking[s.id]?.marks;
-      return marks ? { ...head, got: speakingPoints(s.points, marks), available: true } : { ...head, got: 0, available: false, unmarked: true };
+      return marks ? { ...head, got: speakingPoints(s.points, marks), available: true } : { ...head, got: 0, available: false, notScored: true };
     }
     let got = 0;
-    for (const item of isAvailable(s) ? itemsOf(s) : []) {
+    for (const item of itemsOf(s)) {
       items[item.id] = scoreItem(item, answers[item.id]);
       got += items[item.id].got;
     }
-    return { ...head, got, available: isAvailable(s) };
+    // A written text has no score until something has marked it.
+    const notScored = s.kind === 'writing';
+    return { ...head, got, available: !notScored, ...(notScored && { notScored }) };
   });
   return { sections, items, verdicts: judge(paper.passRules, sections) };
+}
+
+/**
+ * Scores each writing section whose tasks are all marked: every task counts the same, five criteria of
+ * 0 to 5 each (docs/exams/ecl.md, "Scoring"), and the share of those points is the section's.
+ */
+export function applyMarks(paper: Paper, scores: Scores) {
+  for (const section of paper.sections.filter((s) => s.kind === 'writing')) {
+    const marks = tasksOf(section).map((t) => scores.writing?.[t.id]);
+    if (!marks.length || !marks.every((m) => m !== undefined)) continue;
+    const raw = marks.reduce((n, m) => n + CRITERIA.reduce((sum, c) => sum + m.scores[c.id].score, 0), 0);
+    const i = scores.sections.findIndex((s) => s.id === section.id);
+    const { notScored: _, ...rest } = scores.sections[i];
+    scores.sections[i] = { ...rest, got: (raw / (marks.length * CRITERIA.length * 5)) * section.points, available: true };
+  }
+  scores.verdicts = judge(paper.passRules, scores.sections);
 }
 
 /** A section as the learner may see it while sitting it: no answers, no explanations, no recording's text. */
@@ -200,6 +250,7 @@ export function publicSection(s: Section) {
     kind: s.kind,
     title: s.title,
     points: s.points,
+    tasks: tasksOf(s).map(({ id, task, prompt, points, words }) => ({ id, task, prompt, points, words })),
     // Without the sample answers, and without what a picture was drawn from.
     stages: (s.payload.stages ?? []).map(({ kind, minutes, prompts, images }) => ({
       kind,
@@ -219,11 +270,12 @@ export function publicSection(s: Section) {
     }))
   };
 }
+export type PublicTask = ReturnType<typeof publicSection>['tasks'][number];
 export type PublicItem = ReturnType<typeof publicSection>['parts'][number]['items'][number];
 
 /** For the pages before the exam: the sections without their content. */
 export const outline = (paper: Paper) =>
-  paper.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind, minutes: s.minutes, points: s.points, available: isAvailable(s) }));
+  paper.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind, minutes: s.minutes, points: s.points }));
 
 export const points = (n: number) => String(Math.round(n * 100) / 100);
 export const minutesLabel = (m: number) => (m >= 1 ? `${Math.round(m)} min` : `${Math.round(m * 60)} s`);

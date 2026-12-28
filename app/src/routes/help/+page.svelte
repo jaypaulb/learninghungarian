@@ -17,12 +17,12 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
-    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -166,6 +166,15 @@
       </p>
     {/snippet}
     {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+
+    {#snippet byEar()}
+      <p>
+        <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        the four. Other questions go the other way: you see the digits and write the Hungarian words.
+      </p>
+    {/snippet}
+    {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
   {/if}
 
   {#if grammar}
@@ -219,10 +228,23 @@
 
   {#snippet exams()}
     <p>
-      Under <a href="/exams" class={link}>Exams</a> are timed mock exams, sat with an account. Each section has its
-      own countdown, which keeps running if you close the page, and you see your answers marked at the end. A mock
-      is not the official exam, and its result proves nothing to anybody.
+      <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
+      own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
+      the section is handed in as it stands.
     </p>
+    <p>
+      In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
+      and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
+      the exam and scored from 0 to 5 on the five criteria ECL marks writing on. That is an AI’s estimate, not an
+      official mark. When it is off, the section is marked “Not scored” and the pass rules are applied to the other
+      sections only: you get a self-check list and a model answer for each task, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+  {/if}
+
+  {#snippet speakingExam()}
     <p>
       A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
       and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
@@ -230,11 +252,11 @@
       you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
       your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
       When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
-      against a list and a sample answer. It is then not marked and not counted.
+      against a list and a sample answer. It is then not scored and not counted.
     </p>
   {/snippet}
   {#if !isSwitchedOff('/exams')}
-    {@render section('exams', 'exams', 'The speaking section of a mock exam as self-practice: a notice that it is not marked, the stage and its clock.', exams)}
+    {@render section('exam-speaking', 'exam-speaking', 'The speaking section of a mock exam as self-practice: a notice that it is not scored, the stage and its clock.', speakingExam)}
   {/if}
 
   {#snippet tutor()}

@@ -26,7 +26,7 @@
   {#if data.paper.description}<p class="mt-2">{data.paper.description}</p>{/if}
   <p class="mt-2 text-sm text-text-muted">{EXAM_NOTES[data.paper.exam]}</p>
 
-  <SectionList sections={data.sections} rules={data.rules} />
+  <SectionList sections={data.sections} rules={data.rules} writingAi={data.writingAi} />
 
   <p class="mt-6">
     <!-- A full load: the run page counts time from when the server answered. -->
@@ -37,22 +37,20 @@
 
   {#if data.attempts.some((a) => a.finished)}
     <h2 class="mt-8 text-lg font-semibold text-text-strong">Your past attempts</h2>
-    <ul class="mt-2 divide-y divide-line rounded-lg border border-line bg-card">
+    <ul class="mt-2 divide-y divide-line rounded-lg border border-line bg-card" data-testid="past-attempts">
       {#each data.attempts.filter((a) => a.finished) as a}
         <li class="px-4 py-3">
           <a href="/exams/{data.paper.id}/results/{a.id}" class="font-semibold text-action hover:underline">
-            {when(a.startedAt)}: {a.max ? `${points(a.got)} of ${points(a.max)} points` : 'practice, not marked'}
+            {when(a.startedAt)}: {a.max ? `${points(a.got)} of ${points(a.max)} points` : 'practice, not scored'}
           </a>
-          {#if a.verdicts.length}
+          {#if a.verdicts.length && !a.speakingEstimate}
             <p class="text-sm text-text-muted">
-              {#if a.estimate}
-                Includes an AI's estimate of your speaking, not an official mark.
-              {:else}
-                Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
-                {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
-              {/if}
+              Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
+              {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
             </p>
           {/if}
+          {#if a.estimated.length}<p class="text-sm text-text-muted">{a.estimated.join(', ')} was scored by an AI model.</p>{/if}
+          {#if a.notScored.length}<p class="text-sm text-text-muted">{a.notScored.join(', ')} was not scored and is left out.</p>{/if}
         </li>
       {/each}
     </ul>

@@ -219,4 +219,37 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
     expect(listed.score).toBeCloseTo(0.7, 5);
     expect((await listDrills(null)).find((d) => d.id === DRILL)!.score).toBeNull();
   });
+
+  describe('listening drills', () => {
+    it('give each item with its clip, and the write item after it', async () => {
+      const items = await drillItems('drill-times-by-ear');
+      expect(items).toHaveLength(120);
+      const [heard, written] = items;
+      expect(heard).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:1:00', sentence: 'egy óra', translation: '1:00' });
+      expect(heard.exercise).toMatchObject({ type: 'listening', payload: { mode: 'transcribe', quantity: { of: 'time', value: '1:00' } } });
+      expect((heard.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/n\/\w+\.mp3$/);
+      expect(written).toMatchObject({ ref: 'drill:drill-times-by-ear:bank:write-1:00', exercise: { type: 'fill_blank' } });
+      // The second voice has an address of its own, which the voice switch leaves alone.
+      expect((items[2].exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/m\//);
+    });
+
+    it('offers four dates to pick from, the right one among them', async () => {
+      const [item] = await drillItems('drill-dates-by-ear');
+      const { options, correctIndex } = item.exercise.payload as { options: string[]; correctIndex: number };
+      expect(new Set(options).size).toBe(4);
+      expect(options[correctIndex]).toBe(item.translation);
+    });
+
+    it('never asks an item that was stored without a clip', async () => {
+      const frame = { id: 'f', ask: 'listen', of: 'number', write: true, items: [{ hu: 'egy', en: '1', value: '1', voice: 'n' }] };
+      expect(await itemsOf('t', [frame as never])).toEqual([]);
+    });
+
+    it('records an answer under a ref with a colon in it', async () => {
+      const user = await newUser();
+      expect(await recordDrillAnswer(user, 'drill:drill-times-by-ear:bank:write-7:30', 'correct', { eventId: randomUUID() })).toBe(true);
+      const [row] = await getDb().select().from(userSkillState).where(eq(userSkillState.userId, user));
+      expect(row.tag).toBe('numbers');
+    });
+  });
 });

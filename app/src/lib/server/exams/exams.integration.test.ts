@@ -39,12 +39,14 @@ describe.skipIf(!process.env.DATABASE_URL)('exam attempts', () => {
     expect(JSON.stringify(out)).not.toMatch(/correct|explanation/);
 
     const close = () => changeAttempt(user.id, EXAM, id, (_a, s, done) => void (s && done()));
+    await close(); // the listening section
+    await changeAttempt(user.id, EXAM, id, (a, s) => startSection(a.state, s!));
     const { attempt } = await close();
     await close(); // a repeat changes nothing
 
     expect(attempt.finishedAt).not.toBeNull();
     expect(attempt.scores!.sections.map((s) => [s.got, s.available])).toEqual([[1, true], [0, true], [0, false]]);
-    expect(attempt.scores!.verdicts).toMatchObject([{ passed: false, leftOut: ['Writing'] }]);
+    expect(attempt.scores!.verdicts).toMatchObject([{ passed: false, leftOut: ['Speaking'] }]);
     const events = await getDb().select().from(attemptLog).where(eq(attemptLog.userId, user.id));
     expect(events.map((e) => [e.source, e.ref, e.result, e.answerText])).toEqual([['exam', `exam:${EXAM}:beer`, 'correct', 'kávét']]);
     await getDb().delete(users).where(eq(users.id, user.id));

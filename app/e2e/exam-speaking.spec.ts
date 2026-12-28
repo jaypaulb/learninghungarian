@@ -75,7 +75,7 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await shots(page, 'E08', 'stage-3-pictures', page.getByTestId('montage'));
 
   await finish(page);
-  await expect(page.locator('[data-section="speaking"]')).toContainText('Not marked');
+  await expect(page.locator('[data-section="speaking"]')).toContainText('Not scored');
   await expect(page.getByTestId('verdicts').locator('li')).toHaveCount(0);
   await page.getByRole('button', { name: 'Get feedback on your speaking' }).click();
   // 3 of 5 on each of the four criteria is 15 of 25.
@@ -89,6 +89,7 @@ test('the three stages with an examiner and another candidate, and the marks', a
 
   await page.goto(EXAM);
   await expect(page.getByRole('link', { name: /15 of 25 points/ })).toBeVisible();
+  await expect(page.getByText('Speaking was scored by an AI model.')).toBeVisible();
 });
 
 test('with no AI the stages are self-practice and nothing is marked or sent', async ({ page }) => {
@@ -98,7 +99,7 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
     const sent: string[] = [];
     page.on('request', (r) => void (/\/run\/(speak|transcribe)|\/api\/speak/.test(r.url()) && r.postData()?.includes('audio') && sent.push(r.url())));
     await start(page, url);
-    await expect(page.getByTestId('speaking-practice')).toContainText('not marked');
+    await expect(page.getByTestId('speaking-practice')).toContainText('not scored');
     await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
     await page.getByRole('button', { name: '🎤 Record yourself' }).click();
     await page.getByRole('button', { name: '■ Stop recording' }).click();
@@ -114,14 +115,15 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
     await finish(page);
     await expect(page.getByTestId('speaking-unmarked')).toContainText('left out of your score');
     await expect(page.getByRole('button', { name: 'Get feedback on your speaking' })).toHaveCount(0);
-    await expect(page.locator('[data-section="speaking"]')).toContainText('Not marked');
+    await expect(page.locator('[data-section="speaking"]')).toContainText('Not scored');
     await expectNoA11yViolations(page);
     await shots(page, 'E08', 'results-unmarked', page.getByTestId('speaking-unmarked'));
     expect(sent).toEqual([]);
     await page.goto(`${url}${EXAM}`);
-    const attempt = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /practice, not marked/ }) });
+    const attempt = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /practice, not scored/ }) });
     await expect(attempt).toBeVisible();
     await expect(attempt).not.toContainText('pass rule');
+    await expect(attempt).toContainText('Speaking was not scored and is left out.');
   } finally {
     app.kill();
   }
@@ -135,9 +137,11 @@ test('silence after a misheard recording leaves the line marked as heard', async
     await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
     await page.getByRole('button', { name: '■ Stop recording' }).click();
   };
+  let heard = 'MOCK_TRANSCRIPT';
+  await page.route('**/run/transcribe*', (route) => route.fulfill({ json: { transcript: heard } }));
   await speak();
-  await expect(reply(page)).toHaveValue('MOCK_TRANSCRIPT');
-  await page.route('**/run/transcribe*', (route) => route.fulfill({ json: { transcript: ' ' } }));
+  await expect(reply(page)).toHaveValue(heard);
+  heard = ' ';
   await speak();
   await expect(page.getByText('Nothing was heard.')).toBeVisible();
   await expect(reply(page)).toHaveValue('MOCK_TRANSCRIPT');

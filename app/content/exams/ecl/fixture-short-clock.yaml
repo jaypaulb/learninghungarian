@@ -3,7 +3,7 @@ id: fixture-short-clock
 exam: ecl
 level: A2
 title: "Test fixture: a very short exam"
-version: 2
+version: 4
 status: draft
 passRule:
   - id: each
@@ -37,13 +37,14 @@ sections:
             explanation: "A daytime greeting."
             lang: { prompt: en, options: en }
             payload: { prompt: "What did you hear?", options: ["Good day!", "Good night!"], correctIndex: 0 }
-  - id: letter
-    kind: writing
-    title: Writing
-    minutes: 35
+  - id: talk
+    kind: speaking
+    title: Speaking
+    minutes: 15
     points: 25
-    tasks:
-      - lang: { prompt: en, points: en }
-        prompt: "Write to a friend."
-        points: ["where you are", "what you do", "when you come home", "a question"]
-        words: [40, 60]
+    stages:
+      - kind: introduction
+        lang: { prompt: en }
+        minutes: 15
+        prompts: ["Introduce yourself."]
+        samples: ["Anna vagyok."]

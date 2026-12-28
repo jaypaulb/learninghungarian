@@ -38,7 +38,7 @@
   </div>
 {:else}
   <div class="mt-3 rounded-lg bg-warning-tint p-4 text-warning-strong" data-testid="speaking-unmarked">
-    <p class="font-semibold">Not marked, and left out of your score.</p>
+    <p class="font-semibold">Not scored, and left out of your score.</p>
     {#if canMark}
       <p class="mt-1 text-sm">An AI can read what you typed or corrected and comment on it. It is not an official mark.</p>
       <form method="POST" action="?/mark" class="mt-2" onsubmit={() => (sending = true)}>
