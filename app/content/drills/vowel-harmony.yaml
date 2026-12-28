@@ -2,7 +2,7 @@ id: drill-vowel-harmony
 title: "-ban or -ben? Matching the vowels"
 skill: vowel-harmony
 level: A1
-version: 1
+version: 2
 status: reviewed
 srs: ["grammar:vowel-harmony-ban-ben"]
 sources:
@@ -12,285 +12,285 @@ provenance:
   validatedBy: "codex (OpenAI)"
   validatedOn: "2026-12-28"
   moeVerdict: "pass-with-fixes"
-# The options have no hyphen: the app puts the picked one straight after the word.
+# The options are endings: the app drops the hyphen when it joins the picked one to the word.
 frames:
   - id: ban-haz
     ask: choice
     hu: "Anna a ház___ van."
     en: "Anna is in the house."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "Back vowels (a, á, o, ó, u, ú): -ban."
   - id: ban-iskola
     ask: choice
     hu: "A gyerekek az iskolá___ vannak."
     en: "The children are in the school."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "The i is neutral here. The back vowels decide: -ban."
   - id: ban-park
     ask: choice
     hu: "A kutya a park___ van."
     en: "The dog is in the park."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "Back vowels (a, á, o, ó, u, ú): -ban."
   - id: ban-varos
     ask: choice
     hu: "A város___ lakom."
     en: "I live in the city."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "Back vowels (a, á, o, ó, u, ú): -ban."
   - id: ban-auto
     ask: choice
     hu: "Péter az autó___ ül."
     en: "Péter is sitting in the car."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "Back vowels (a, á, o, ó, u, ú): -ban."
   - id: ban-mozi
     ask: choice
     hu: "Este a mozi___ vagyunk."
     en: "In the evening we are in the cinema."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "The i is neutral here. The back vowels decide: -ban."
   - id: ban-kocsi
     ask: choice
     hu: "A táska a kocsi___ van."
     en: "The bag is in the car."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "The i is neutral here. The back vowels decide: -ban."
   - id: ban-konyvtar
     ask: choice
     hu: "Anna a könyvtár___ olvas."
     en: "Anna is reading in the library."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "könyvtár is könyv (book) + tár (store). The last part decides: a back vowel."
   - id: ban-furdoszoba
     ask: choice
     hu: "A tükör a fürdőszobá___ van."
     en: "The mirror is in the bathroom."
-    options: ["ban", "ben"]
-    answer: ban
+    options: ["-ban", "-ben"]
+    answer: "-ban"
     why: "The last part, szoba (room), decides: back vowels."
   - id: ben-kert
     ask: choice
     hu: "A macska a kert___ alszik."
     en: "The cat is asleep in the garden."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "Words with only front vowels usually take -ben."
   - id: ben-etterem
     ask: choice
     hu: "Az étterem___ eszünk."
     en: "We are eating in the restaurant."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "Words with only front vowels usually take -ben."
   - id: ben-huto
     ask: choice
     hu: "A tej a hűtő___ van."
     en: "The milk is in the fridge."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "Words with only front vowels usually take -ben."
   - id: ben-bogre
     ask: choice
     hu: "A tea a bögré___ van."
     en: "The tea is in the mug."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "Words with only front vowels usually take -ben."
   - id: ben-viz
     ask: choice
     hu: "A hal a víz___ él."
     en: "The fish lives in the water."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "víz (water) takes the front ending. A few other short words with only í take the back one."
   - id: ben-december
     ask: choice
     hu: "December___ hideg van."
     en: "It is cold in December."
-    options: ["ban", "ben"]
-    answer: ben
+    options: ["-ban", "-ben"]
+    answer: "-ben"
     why: "Words with only front vowels usually take -ben."
   - id: hoz-ablak
     ask: choice
     hu: "Az ablak___ megyek."
     en: "I'm going to the window."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "Back vowels (a, á, o, ó, u, ú): -hoz."
   - id: hoz-ajto
     ask: choice
     hu: "Péter az ajtó___ megy."
     en: "Péter is going to the door."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "Back vowels (a, á, o, ó, u, ú): -hoz."
   - id: hoz-orvos
     ask: choice
     hu: "Ma az orvos___ megyek."
     en: "I'm going to the doctor today."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "Back vowels (a, á, o, ó, u, ú): -hoz."
   - id: hoz-nagymama
     ask: choice
     hu: "A nagymamá___ megyünk."
     en: "We're going to Grandma's."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "Back vowels (a, á, o, ó, u, ú): -hoz."
   - id: hoz-folyo
     ask: choice
     hu: "A folyó___ megyünk."
     en: "We're going to the river."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "Back vowels (a, á, o, ó, u, ú): -hoz."
   - id: hoz-hid
     ask: choice
     hu: "A híd___ megyünk."
     en: "We're going to the bridge."
-    options: ["hoz", "hez", "höz"]
-    answer: hoz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hoz"
     why: "A few short words with only í take the back ending. Learn them one by one: hídhoz (to the bridge)."
   - id: hez-szekreny
     ask: choice
     hu: "A szekrény___ megyek."
     en: "I'm going to the wardrobe."
-    options: ["hoz", "hez", "höz"]
-    answer: hez
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hez"
     why: "Only front vowels, and the last one is e or é: usually -hez."
   - id: hez-gyerek
     ask: choice
     hu: "Anna a gyerek___ megy."
     en: "Anna is going to the child."
-    options: ["hoz", "hez", "höz"]
-    answer: hez
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hez"
     why: "Only front vowels, and the last one is e or é: usually -hez."
   - id: hez-eger
     ask: choice
     hu: "A macska az egér___ megy."
     en: "The cat is going to the mouse."
-    options: ["hoz", "hez", "höz"]
-    answer: hez
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-hez"
     why: "Only front vowels, and the last one is e or é: usually -hez."
   - id: hoez-tukor
     ask: choice
     hu: "Anna a tükör___ megy."
     en: "Anna is going to the mirror."
-    options: ["hoz", "hez", "höz"]
-    answer: höz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-höz"
     why: "The last vowel is ö, ő, ü or ű: -höz."
   - id: hoez-fonok
     ask: choice
     hu: "Péter a főnök___ megy."
     en: "Péter is going to the boss."
-    options: ["hoz", "hez", "höz"]
-    answer: höz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-höz"
     why: "The last vowel is ö, ő, ü or ű: -höz."
   - id: hoez-holgy
     ask: choice
     hu: "A rendőr a hölgy___ megy."
     en: "The police officer is going to the lady."
-    options: ["hoz", "hez", "höz"]
-    answer: höz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-höz"
     why: "The last vowel is ö, ő, ü or ű: -höz."
   - id: hoez-no
     ask: choice
     hu: "A gyerek a nő___ megy."
     en: "The child is going to the woman."
-    options: ["hoz", "hez", "höz"]
-    answer: höz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-höz"
     why: "The last vowel is ö, ő, ü or ű: -höz."
   - id: hoez-tuz
     ask: choice
     hu: "Közel ülünk a tűz___."
     en: "We're sitting close to the fire."
-    options: ["hoz", "hez", "höz"]
-    answer: höz
+    options: ["-hoz", "-hez", "-höz"]
+    answer: "-höz"
     why: "The last vowel is ö, ő, ü or ű: -höz."
   - id: nak-kutya
     ask: choice
     hu: "Vizet adok a kutyá___."
     en: "I'm giving water to the dog."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "Back vowels (a, á, o, ó, u, ú): -nak."
   - id: nak-lo
     ask: choice
     hu: "Almát adok a ló___."
     en: "I'm giving an apple to the horse."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "Back vowels (a, á, o, ó, u, ú): -nak."
   - id: nak-tanar
     ask: choice
     hu: "Anna kávét ad a tanár___."
     en: "Anna is giving coffee to the teacher."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "Back vowels (a, á, o, ó, u, ú): -nak."
   - id: nak-lany
     ask: choice
     hu: "Egy könyvet veszek a lány___."
     en: "I'm buying a book for the girl."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "Back vowels (a, á, o, ó, u, ú): -nak."
   - id: nak-fiu
     ask: choice
     hu: "Egy labdát veszek a fiú___."
     en: "I'm buying a ball for the boy."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "The i is neutral here. The back vowels decide: -nak."
   - id: nak-kislany
     ask: choice
     hu: "Péter almát ad a kislány___."
     en: "Péter is giving an apple to the little girl."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "kislány is kis (little) + lány (girl). The last part decides: a back vowel."
   - id: nak-zsiraf
     ask: choice
     hu: "Almát adok a zsiráf___."
     en: "I'm giving an apple to the giraffe."
-    options: ["nak", "nek"]
-    answer: nak
+    options: ["-nak", "-nek"]
+    answer: "-nak"
     why: "The i is neutral here. The back vowels decide: -nak."
   - id: nek-neni
     ask: choice
     hu: "Segítek a néni___."
     en: "I'm helping the old lady."
-    options: ["nak", "nek"]
-    answer: nek
+    options: ["-nak", "-nek"]
+    answer: "-nek"
     why: "Words with only front vowels usually take -nek."
   - id: nek-rendor
     ask: choice
     hu: "Kávét adok a rendőr___."
     en: "I'm giving coffee to the police officer."
-    options: ["nak", "nek"]
-    answer: nek
+    options: ["-nak", "-nek"]
+    answer: "-nek"
     why: "Words with only front vowels usually take -nek."
   - id: nek-nover
     ask: choice
     hu: "Segítek a nővér___."
     en: "I'm helping the nurse."
-    options: ["nak", "nek"]
-    answer: nek
+    options: ["-nak", "-nek"]
+    answer: "-nek"
     why: "Words with only front vowels usually take -nek."
   - id: nek-tehen
     ask: choice
     hu: "Vizet adok a tehén___."
     en: "I'm giving water to the cow."
-    options: ["nak", "nek"]
-    answer: nek
+    options: ["-nak", "-nek"]
+    answer: "-nek"
     why: "Words with only front vowels usually take -nek."

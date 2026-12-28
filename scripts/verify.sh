@@ -36,6 +36,8 @@ finish() {
   local code=$? s
   trap - EXIT INT TERM
   if [ "$fast" = 0 ]; then scripts/test-stack.sh down || true; fi
+  local failures=''
+  [ ! -s "$tmp/failures" ] || failures="$(cat "$tmp/failures")"
   rm -rf "$tmp"
   printf '\nverify.sh summary (database %s, port %s, commit %s)\n\n' \
     "$LH_DB" "$LH_PORT" "$(git describe --always --dirty --exclude '*')"
@@ -50,6 +52,7 @@ finish() {
   elif [ "$code" = 130 ] || [ "$code" = 143 ]; then
     printf '\nINTERRUPTED: this run proves nothing. Run it again.\n'
   else
+    [ -z "$failures" ] || printf '\nFailed tests:\n%s\n' "$failures"
     printf '\nFAILED: the first error is above the summary.\n'
   fi
   exit "$code"
@@ -66,6 +69,11 @@ run() { # run <step> <command...>
   "$@"
   result[$s]=passed
   detail[$s]="${detail[$s]:+${detail[$s]}, }$((SECONDS - start)) s"
+}
+
+# failed_tests <step>: keeps the names and first errors of the step's failed tests for the end.
+failed_tests() {
+  (cd app && node scripts/failed-tests.mjs "$tmp/$1.json" "$tmp/$1.log") | sed "s/^/  ${label[$1]}: /" >> "$tmp/failures" || true
 }
 
 # counts <step> <report> <expression giving [passed, failed, skipped]>
@@ -91,7 +99,8 @@ setup_current() {
 
 unit() {
   local status=0
-  npm --prefix app run test:unit -- --reporter=default --reporter=json --outputFile.json="$tmp/unit.json" || status=$?
+  npm --prefix app run test:unit -- --reporter=default --reporter=json --outputFile.json="$tmp/unit.json" 2>&1 | tee "$tmp/unit.log" || status=$?
+  [ "$status" = 0 ] || failed_tests unit
   [ -s "$tmp/unit.json" ] || return 1
   counts unit "$tmp/unit.json" '[r.numPassedTests, r.numFailedTests, r.numPendingTests + r.numTodoTests]'
   return "$status"
@@ -120,7 +129,8 @@ content() {
 playwright() { # playwright <step> <playwright options...>
   local s="$1" status=0
   shift
-  PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$s.json" npm --prefix app run test:e2e -- --reporter=list,json "$@" || status=$?
+  PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$s.json" npm --prefix app run test:e2e -- --reporter=list,json "$@" 2>&1 | tee "$tmp/$s.log" || status=$?
+  [ "$status" = 0 ] || failed_tests "$s"
   [ -s "$tmp/$s.json" ] || return 1
   counts "$s" "$tmp/$s.json" '[r.stats.expected, r.stats.unexpected + r.stats.flaky, r.stats.skipped]'
   return "$status"
