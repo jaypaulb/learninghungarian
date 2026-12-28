@@ -1,0 +1,68 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: this-and-that
+title: "This and that: ez and az"
+summary: "Before a noun, this and that need the as well: ez a ház is this house. Case endings go on both: ebben a házban, in this house."
+level: A2
+skill: articles
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-shopping-money]
+related: [articles, definite-or-indefinite]
+drill: drill-this-and-that
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Ez is this, and az is that. On their own they work as in English: Ez jó (This is good).
+        For several things they are ezek (these) and azok (those).
+  - type: prose
+    payload:
+      text: >-
+        Before a noun, Hungarian adds a or az (the): ez a ház (this house), az az alma (that
+        apple). If the noun is plural or has a case ending, this or that has it too: ezek a házak
+        (these houses), ezt a házat (this house, as the object), ebben a házban (in this house).
+  - type: prose
+    payload:
+      text: >-
+        Before most endings the z becomes like the consonant that follows: ebben (in this), abból
+        (out of that), ettől (from this). In writing it stays in ezt and azt, in ezen and azon (on
+        this, on that), and in ezzel and azzal (with this, with that).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Meaning", "This", "That"]
+      handTyped: { why: "this or that with its article and noun, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["this, that bag", "ez a táska", "az a táska"]
+        - ["these, those bags", "ezek a táskák", "azok a táskák"]
+        - ["as the object", "ezt a táskát", "azt a táskát"]
+        - ["in", "ebben a táskában", "abban a táskában"]
+        - ["out of", "ebből a táskából", "abból a táskából"]
+        - ["on", "ezen a táskán", "azon a táskán"]
+        - ["onto", "erre a táskára", "arra a táskára"]
+        - ["with", "ezzel a táskával", "azzal a táskával"]
+  - type: example
+    payload:
+      hungarian: "Mennyibe kerülnek ezek a táskák?"
+      english: "How much are these bags?"
+  - type: example
+    payload:
+      hungarian: "Ezt a könyvet kérem."
+      english: "I'd like this book."
+  - type: example
+    payload:
+      hungarian: "Ebben a házban lakunk."
+      english: "We live in this house."
+  - type: callout
+    payload:
+      text: >-
+        Az means both the and that. Az alma is the apple, and az az alma is that apple. With an
+        object such as ezt a könyvet, the verb takes the definite endings: kérem, not kérek.

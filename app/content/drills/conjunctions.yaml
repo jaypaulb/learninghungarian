@@ -1,0 +1,91 @@
+id: drill-conjunctions
+title: "And, but, because, so"
+skill: complex-sentences
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: because-ill
+    ask: choice
+    hu: "Otthon maradok, ___ beteg vagyok."
+    en: "I'm staying at home because I'm ill."
+    options: ["mert", "ezért", "de"]
+    answer: "mert"
+    why: "The reason follows: mert."
+  - id: so-home
+    ask: choice
+    hu: "Beteg vagyok, ___ otthon maradok."
+    en: "I'm ill, so I'm staying at home."
+    options: ["ezért", "mert", "hogy"]
+    answer: "ezért"
+    why: "The result follows: ezért."
+  - id: small-but-nice
+    ask: choice
+    hu: "A lakás kicsi, ___ szép."
+    en: "The flat is small but nice."
+    options: ["de", "mert", "hogy"]
+    answer: "de"
+    why: "A contrast: de."
+  - id: coffee-or-tea
+    ask: choice
+    hu: "Kávét kérsz ___ teát?"
+    en: "Would you like coffee or tea?"
+    options: ["vagy", "de", "mert"]
+    answer: "vagy"
+    why: "A choice: vagy."
+  - id: i-know-that
+    ask: choice
+    hu: "Tudom, ___ sokat dolgozol."
+    en: "I know that you work a lot."
+    options: ["hogy", "ha", "mert"]
+    answer: "hogy"
+    why: "That, before a sentence: hogy."
+  - id: if-sun
+    ask: choice
+    hu: "___ süt a nap, sétálunk."
+    en: "If the sun is shining, we go for a walk."
+    options: ["Ha", "Hogy", "Mert"]
+    answer: "Ha"
+    why: "A condition: ha."
+  - id: not-coffee
+    ask: choice
+    hu: "Nem kávét kérek, ___ teát."
+    en: "I'd like tea, not coffee."
+    options: ["hanem", "de", "vagy"]
+    answer: "hanem"
+    why: "A correction after nem: hanem."
+  - id: and-peter
+    ask: choice
+    hu: "Anna főz, ___ Péter olvas."
+    en: "Anna is cooking and Péter is reading."
+    options: ["és", "hogy", "ha"]
+    answer: "és"
+    why: "Two things side by side: és."
+  - id: walk-because
+    ask: choice
+    hu: "Gyalog megyek, ___ nem jön a busz."
+    en: "I am walking because the bus is not coming."
+    options: ["mert", "ezért", "vagy"]
+    answer: "mert"
+    why: "The reason follows: mert."
+  - id: not-know-if-that
+    ask: choice
+    hu: "Anna azt mondja, ___ fáradt."
+    en: "Anna says that she is tired."
+    options: ["hogy", "mert", "ha"]
+    answer: "hogy"
+    why: "That, before a sentence: hogy."
+  - id: expensive-so
+    ask: choice
+    hu: "A táska nagyon drága, ___ nem veszem meg."
+    en: "The bag is very expensive, so I won't buy it."
+    options: ["ezért", "mert", "vagy"]
+    answer: "ezért"
+    why: "The result follows: ezért."

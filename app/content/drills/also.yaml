@@ -1,0 +1,85 @@
+id: drill-also
+title: "Me too, tea as well, me neither"
+skill: negation
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: me-too-coming
+    ask: choice
+    hu: "___ jövök."
+    en: "I am coming too."
+    options: ["Én is", "Is én"]
+    answer: "Én is"
+    why: "Is stands after its word."
+  - id: anna-too
+    ask: choice
+    hu: "Péter magyar, és ___ magyar."
+    en: "Péter is Hungarian, and Anna is Hungarian too."
+    options: ["Anna is", "is Anna"]
+    answer: "Anna is"
+    why: "Is stands after its word."
+  - id: tea-as-well
+    ask: choice
+    hu: "Kávét kérek, és ___ kérek."
+    en: "I'd like coffee, and I'd like tea as well."
+    options: ["teát is", "én is"]
+    answer: "teát is"
+    why: "Tea is what is added, so is follows teát."
+  - id: me-too-tea
+    ask: choice
+    hu: "Anna teát kér. ___ kérek teát."
+    en: "Anna would like tea. I'd like tea too."
+    options: ["Én is", "Én és"]
+    answer: "Én is"
+    why: "Me too is én is. És is and."
+  - id: tomorrow-too
+    ask: choice
+    hu: "Ma dolgozom, és ___ dolgozom."
+    en: "I am working today, and I am working tomorrow as well."
+    options: ["holnap is", "én is"]
+    answer: "holnap is"
+    why: "Tomorrow is what is added, so is follows holnap."
+  - id: to-anna-too
+    ask: choice
+    hu: "Péternek írok, és ___ írok."
+    en: "I am writing to Péter, and I am writing to Anna too."
+    options: ["Annának is", "Anna isnak"]
+    answer: "Annának is"
+    why: "The ending comes first, then is."
+  - id: anna-and-peter
+    ask: choice
+    hu: "Anna ___ Péter itt vannak."
+    en: "Anna and Péter are here."
+    options: ["és", "is"]
+    answer: "és"
+    why: "And is és."
+  - id: me-neither
+    ask: choice
+    hu: "Anna nem érti, és én ___ értem."
+    en: "Anna does not understand it, and I do not understand it either."
+    options: ["sem", "is"]
+    answer: "sem"
+    why: "Not either: sem."
+  - id: no-money-either
+    ask: choice
+    hu: "Nincs időm, és pénzem ___."
+    en: "I have no time, and no money either."
+    options: ["sincs", "is van"]
+    answer: "sincs"
+    why: "Nincs with is becomes sincs."
+  - id: peter-not-either
+    ask: choice
+    hu: "Anna nem dolgozik ma, és Péter ___ dolgozik."
+    en: "Anna is not working today, and Péter is not either."
+    options: ["sem", "is"]
+    answer: "sem"
+    why: "Not either: sem."
