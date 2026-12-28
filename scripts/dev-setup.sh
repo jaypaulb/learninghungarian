@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Prepares this worktree for development and tests. Safe to run repeatedly, and
 # safe when several worktrees run it at the same moment.
-#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
+#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
 #   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
+#   scripts/dev-setup.sh --with-dictionary  downloads (3 GB) and imports the full dictionary
 #   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
@@ -15,14 +16,16 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
+dictionary=sample
 with_nlp=0
 with_tts=0
 for option in "$@"; do
   case "$option" in
     --reset-db) reset=1 ;;
+    --with-dictionary) dictionary=full ;;
     --with-nlp) with_nlp=1 ;;
     --with-tts) with_tts=1 ;;
-    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-nlp] [--with-tts]" ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--with-nlp] [--with-tts]" ;;
   esac
 done
 
@@ -135,6 +138,20 @@ step "Content"
 npm run content:import || die "the content import failed.
 If it says the content changed but the version did not, bump 'version:' in that file.
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
+step "Dictionary ($dictionary)"
+if [ "$dictionary" = full ]; then
+  cache="$HOME/.cache/magyarul"
+  full="$cache/raw-wiktextract-data.jsonl.gz"
+  mkdir -p "$cache"
+  if [ ! -f "$full" ]; then
+    curl -fL --retry 3 -C - --progress-bar -o "$full.part" https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz ||
+      die "the download failed. Run this again to resume it."
+    mv "$full.part" "$full"
+  fi
+  npm run dict:import -- --file "$full"
+else
+  npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
+fi
 step "Playwright browsers"
 npx playwright install chromium firefox
 cd ..

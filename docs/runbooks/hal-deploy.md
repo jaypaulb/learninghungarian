@@ -261,3 +261,26 @@ are set.
 
 To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
 Back up with `pg_dump -U umami umami`, as in section 7.
+
+## 10. Dictionary data
+
+The dictionary is not loaded at container start (it is over two million rows). The release
+that first ships it, or any release that changes the data or the importer, runs once after
+the deploy:
+
+```bash
+ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
+```
+
+It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
+counts at the end. It runs in one transaction, so a failure leaves the old data in place.
+Running it again with unchanged data does nothing (`--force` imports anyway).
+
+To load the exact copy this release was built with instead (see
+[word-engine](../word-engine/README.md)):
+
+```bash
+gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-assets -D /tmp/dict
+scp /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz hal:/tmp/
+ssh hal 'DOCKER_HOST= docker cp /tmp/wiktionary-hu-2026-10-30.jsonl.gz nyolc:/tmp/ && DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/wiktionary-hu-2026-10-30.jsonl.gz'
+```
