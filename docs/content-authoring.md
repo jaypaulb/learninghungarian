@@ -357,6 +357,10 @@ A page has no field for words. The words of a `forms` table are its `lemma` colu
 - Three to six examples.
 - One callout, for the single trap.
 - Cite a section number only if you have checked it in the book.
+- The commonest fault is a rule stated too broadly ([pilot report](grammar-pilot-report.md)). Write "usually" where a common word breaks the rule, and name one such word if there is room.
+- Say what decides in terms of the Hungarian form ("the object has `a` or `az`"), not of what the speaker means.
+- Say which "you" is meant: `te`, `ti` or the polite `Ön`. This goes for drill frames too: put `te` or `ti` in the sentence, or "(plural)" in the English.
+- At most one or two endings in a title: a phone breaks the line after a hyphen.
 
 ### A complete example
 
