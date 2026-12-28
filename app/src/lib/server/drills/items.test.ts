@@ -11,7 +11,8 @@ describe('the ref of a choice item', () => {
     const { id, frames } = parse(readFileSync('content/drills/vowel-harmony.yaml', 'utf8'));
     expect(frames[0].options).toEqual(['-ban', '-ben']);
     const refs = (await itemsOf(id, frames)).map((i) => i.ref);
-    expect(refs).toEqual(BEFORE.split(' ').map((r) => `drill:drill-vowel-harmony:${r}`));
+    // Frames may be added later; every old ref has to stay.
+    expect(refs).toEqual(expect.arrayContaining(BEFORE.split(' ').map((r) => `drill:drill-vowel-harmony:${r}`)));
   });
 
   it.each(['-', '—'])('keeps the answer %s, which is no ending', async (answer) => {
