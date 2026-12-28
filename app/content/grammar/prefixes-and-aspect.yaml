@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: prefixes-and-aspect
+title: "Read, or read to the end: olvas, elolvas"
+summary: "A prefix often shows that an action reaches its end: Olvastam a könyvet is I was reading the book, Elolvastam a könyvet I read all of it."
+level: B2
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-verbal-prefixes]
+related: [verbal-prefixes, prefix-position, past-tense]
+drill: drill-prefixes-and-aspect
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Olvastam a könyvet"
+  - "Elolvastam a könyvet"
+  - "Elolvasom a könyvet"
+  - "Olvasom a könyvet"
+  - "Mentem haza, amikor megláttam Annát"
+  - "Hazamentem"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Without a prefix, a verb often shows an action going on, or says only that it took place:
+        Olvastam a könyvet (I was reading the book). With a prefix such as el- or meg-, the same
+        verb often takes in the whole action, up to its end: Elolvastam a könyvet (I read the
+        whole book). Which prefix a verb takes has to be learnt with the verb.
+  - type: prose
+    payload:
+      text: >-
+        The prefix is not a tense. In the present, a verb like this often speaks about the future:
+        Elolvasom a könyvet (I'll read the book). For what is going on right now, verbs like this
+        one drop the prefix: Olvasom a könyvet (I am reading the book).
+  - type: prose
+    payload:
+      text: >-
+        With a prefix that shows a direction, you can put it behind the verb to say that somebody
+        was still on the way: Mentem haza, amikor megláttam Annát (I was on my way home when I saw
+        Anna). Compare Hazamentem (I went home), which looks at the whole trip.
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Going on", "Done to the end", "Meaning of the second"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Olvastam a könyvet.", "Elolvastam a könyvet.", "I read the whole book."]
+        - ["Írtam a levelet.", "Megírtam a levelet.", "I finished writing the letter."]
+        - ["Tanultam a szavakat.", "Megtanultam a szavakat.", "I learnt the words."]
+        - ["Főztem az ebédet.", "Megfőztem az ebédet.", "I got lunch cooked."]
+        - ["Takarítottam a konyhát.", "Kitakarítottam a konyhát.", "I got the kitchen clean."]
+        - ["Mentem haza.", "Hazamentem.", "I went home."]
+  - type: example
+    payload:
+      hungarian: "Egész este olvastam, de nem olvastam el a könyvet."
+      english: "I read all evening, but I didn't finish the book."
+  - type: example
+    payload:
+      hungarian: "Két óra alatt megírtam a levelet."
+      english: "I wrote the letter in two hours."
+  - type: example
+    payload:
+      hungarian: "Két órán át írtam a levelet."
+      english: "I was writing the letter for two hours."
+  - type: callout
+    payload:
+      text: >-
+        Try the sentence with a length of time. Két óra alatt (in two hours) goes with an action
+        that reaches its end: megírtam. Két órán át (for two hours) goes with one that simply
+        lasts: írtam.
