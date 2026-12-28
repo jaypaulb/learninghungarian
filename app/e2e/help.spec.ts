@@ -162,7 +162,7 @@ test('manual: practice', async ({ page }) => {
     }
     await page.goto(`${url}/practice`);
     await expect(page.getByTestId('suggested')).toBeVisible();
-    await expect(page.getByText(/your score is \d+%/)).toBeVisible();
+    await expect(page.getByText(/your score is \d+%/).first()).toBeVisible();
     await picture(page, 'practice', undefined, 'P06');
 
     await page.goto(`${url}/practice/drill-inessive`);
