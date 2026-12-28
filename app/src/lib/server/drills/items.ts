@@ -22,12 +22,12 @@ type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; e
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
-      const { form } = certainForm(forms.filter((f) => f.lemma === word), frame);
+      const { form, also } = certainForm(forms.filter((f) => f.lemma === word), frame);
       // Not in this dictionary, or no longer certain: never ask it.
       if (!form) return [];
       const translation = frame.en.replace(SLOT, () => english);
       const prompt = fillSlot(frame.hu, form, `${SLOT} (${word})`);
-      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, translation } }, sentence: fillSlot(frame.hu, form), translation }];
+      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, accept: also, translation } }, sentence: fillSlot(frame.hu, form), translation, also }];
     }),
   listen: (frame) =>
     frame.items.flatMap(({ hu, en, value, options, answer, audio }) => {

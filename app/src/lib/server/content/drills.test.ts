@@ -115,6 +115,12 @@ describe('certainForm', () => {
   ])('goes by %s', (_, rows, form) => {
     expect(certainForm(rows, frame)).toEqual({ form });
   });
+  it('gives the shortest of several forms, and the others, only to a frame that takes several', () => {
+    const rows = [row('várjál', ['2sg']), row('várj', ['2sg']), row('várjá', ['2sg'], { uncertain: true })];
+    expect(certainForm(rows, { pos: 'noun', tags: ['2sg'], several: true })).toEqual({ form: 'várj', also: ['várjál'] });
+    expect(certainForm(rows, { pos: 'noun', tags: ['2sg'] }).problem).toContain('has 2 such forms');
+    expect(certainForm(rows.slice(1), { pos: 'noun', tags: ['2sg'], several: true })).toEqual({ form: 'várj' });
+  });
   it.each([
     ['no form', [row('boltok', ['nominative', 'pl'])], 'has no such form'],
     ['an entry without forms', [row(null, null)], 'has no such form'],
