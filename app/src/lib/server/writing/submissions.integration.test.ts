@@ -1,7 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aiAvailable, AiUnavailableError, chat } from '$lib/server/ai/provider';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
@@ -47,9 +46,6 @@ describe.skipIf(!process.env.DATABASE_URL)('writing submissions', () => {
     expect((await getSubmission(userId, id))!.feedback).toMatchObject({ ai: 'ok', marking: { corrections: [] } });
   });
 
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
   beforeEach(() => {
     vi.mocked(aiAvailable).mockReset().mockResolvedValue(true);
     vi.mocked(chat).mockReset().mockResolvedValue(answer(JSON.stringify(good)));

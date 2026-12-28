@@ -110,8 +110,8 @@ describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
       await client.query('BEGIN');
       await client.query('DELETE FROM grammar_topics');
       for (const earlier of before) await run(earlier);
-      // Rolled back with the rest.
-      if (emptyDictionary) await client.query('UPDATE dict_entries SET retired_at = now()');
+      // Hides the real one, whose rows other tests are writing: changing them here would lock them.
+      if (emptyDictionary) await client.query('CREATE TEMP TABLE dict_entries (LIKE public.dict_entries)');
       const summary = await run(change, record);
       const rows = (await client.query('SELECT id, title, retired, redirect_to FROM grammar_topics')).rows;
       return { summary, rows };

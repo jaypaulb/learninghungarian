@@ -1,5 +1,4 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { recordAttempt } from './record-attempt';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
@@ -11,7 +10,6 @@ describe.skipIf(!process.env.DATABASE_URL)('recordAttempt', () => {
   let userId: string;
 
   beforeAll(async () => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
     const user = await getOrCreateUserByEmail(`progress-${Date.now()}@example.com`);
     userId = user.id;
   });
@@ -85,10 +83,6 @@ describe.skipIf(!process.env.DATABASE_URL)('answer events', () => {
     ).rows[0];
   const logged = async (userId: string) =>
     (await getDb().execute(sql`SELECT * FROM attempt_log WHERE user_id=${userId} ORDER BY id`)).rows;
-
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
 
   it('counts the same eventId once, whatever the second one says', async () => {
     const userId = await newUser();

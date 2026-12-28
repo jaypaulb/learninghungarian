@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getDb } from '$lib/server/db';
+import { useOwnDatabase } from '$lib/server/db/own-database';
 import { sql } from 'drizzle-orm';
 import type { PoolClient } from 'pg';
 // plain-JS module shared with the scripts
@@ -22,8 +23,7 @@ async function snapshot() {
   const rows = await db.execute(sql`
     SELECT (SELECT count(*) FROM modules) AS modules,
            (SELECT count(*) FROM lessons) AS lessons,
-           -- stories.integration.test.ts adds and removes a story of its own while this runs
-           (SELECT count(*) FROM exercises WHERE story_id IS NULL OR story_id='story-smoke-test') AS exercises,
+           (SELECT count(*) FROM exercises) AS exercises,
            (SELECT count(*) FROM content_blocks) AS blocks,
            (SELECT count(*) FROM srs_items) AS srs,
            (SELECT provenance->>'contentHash' FROM lessons WHERE id='a1-smoke-test') AS hash`);
@@ -32,6 +32,8 @@ async function snapshot() {
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
 describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }, () => {
+  useOwnDatabase('content'); // these tests commit changed content and count every row
+
   it('imports the repo content and is idempotent', async () => {
     const out1 = runImport('content');
     expect(out1).toContain('Content import OK');
