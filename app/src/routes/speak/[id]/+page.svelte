@@ -157,6 +157,15 @@
       return void (problem = "Your browser doesn't support recording here. Type your reply instead.");
     }
     phase = 'starting';
+    // The server reads a recording only for a conversation that has been started.
+    if (turns === 0) {
+      try {
+        await post({ action: 'start', scenarioId: s.id });
+      } catch (err) {
+        phase = 'idle';
+        return void (problem = (err as Error).message);
+      }
+    }
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -165,7 +174,7 @@
       return void (problem = 'The microphone is blocked. Allow it in the address bar, or type your reply.');
     }
     const chunks: BlobPart[] = [];
-    const rec = new MediaRecorder(stream);
+    const rec = new MediaRecorder(stream, { audioBitsPerSecond: 32_000 }); // 20 s stays well under the server's limit
     recorder = rec;
     rec.ondataavailable = (e) => chunks.push(e.data);
     rec.onstop = async () => {
@@ -325,9 +334,14 @@
         <ul class="space-y-3">
           {#each feedback.corrections as c}
             <li>
-              <p>You said: <span lang="hu">{c.said}</span></p>
-              <p>Better: <span lang="hu" class="font-semibold">{c.better}</span></p>
-              <p class="text-sm text-text-muted">{c.why}</p>
+              {#if c.heard}
+                <p>This is what was heard: <span lang="hu">{c.said}</span></p>
+                <p>One way to say it: <span lang="hu" class="font-semibold">{c.better}</span></p>
+              {:else}
+                <p>You said: <span lang="hu">{c.said}</span></p>
+                <p>Better: <span lang="hu" class="font-semibold">{c.better}</span></p>
+                <p class="text-sm text-text-muted">{c.why}</p>
+              {/if}
             </li>
           {/each}
         </ul>

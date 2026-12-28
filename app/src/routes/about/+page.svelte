@@ -92,12 +92,14 @@
     <h2 class="text-lg font-semibold text-slate-800">The tutor, conversations and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
-      don’t put anything private in one. Speaking practice needs an account: without one, the
+      don’t put anything private in one. The tutor is also told your level and the skills you find
+      hardest. When you press “Explain this” under an exercise, the exercise, your answer to it and your
+      level are sent the same way; the explanation is not saved. Speaking practice needs an account: without one, the
       microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
       result is saved. In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback, so
-      don’t say anything private there either. Your email address is not sent with them. The tutor and
+      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. The tutor and
       conversation practice are limited per person and per day.
     </p>
   </section>

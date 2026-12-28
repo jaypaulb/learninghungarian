@@ -11,8 +11,8 @@ import { conversationSessions, dictEntries, scenarios, srsItems, users, userSrsS
 import { liveEntries } from '$lib/server/dict/live';
 import { correctSkill } from '$lib/server/progress/skills';
 import { isOver, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Feedback, type Line, type Word } from '$lib/conversation';
-import { chat, type ChatMessage } from './provider';
-import { recordUsage } from './metering';
+import { aiAvailable, chat, type ChatMessage } from './provider';
+import { metered } from './metering';
 import type { Job } from './routes';
 
 export type Scenario = typeof scenarios.$inferSelect;
@@ -63,13 +63,16 @@ You opened the conversation with: ${opening.text}`;
   ];
 }
 
-/** One paid call, within the size bound, counted in the learner's daily usage. */
+/** A conversation is only worth starting if it can also end: the replies and the feedback. */
+export async function conversationAvailable(): Promise<boolean> {
+  return (await aiAvailable('conversation_turn')) && (await aiAvailable('explain_mistake'));
+}
+
+/** One paid call, within the size bound and the learner's daily allowance. */
 async function ask(userId: string, job: Job, messages: ChatMessage[]): Promise<string> {
   const bytes = messages.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
   if (bytes > MAX_PROMPT_BYTES) throw new ConversationError(413, 'This conversation has grown too long. Finish it and start a new one.');
-  const reply = await chat(messages, { job });
-  await recordUsage(userId, job, reply.inputTokens, reply.outputTokens);
-  return reply.text;
+  return (await metered(userId, job, () => chat(messages, { job }))).text;
 }
 
 /** The model's next line for a conversation whose last line is the learner's. */
@@ -83,7 +86,15 @@ export async function turn(userId: string, scenario: Scenario, lines: Line[]): P
 const feedbackSchema = z.object({
   goalsMet: z.array(z.boolean()),
   corrections: z
-    .array(z.object({ said: z.string().max(400), better: z.string().max(400), why: z.string().max(400), skill: z.string().nullish() }))
+    .array(
+      z.object({
+        line: z.number().int(),
+        said: z.string().max(400),
+        better: z.string().max(400),
+        why: z.string().max(400),
+        skill: z.string().nullish()
+      })
+    )
     .default([]),
   words: z.array(z.object({ hu: z.string().min(1).max(60), en: z.string().max(100) })).default([])
 });
@@ -126,11 +137,12 @@ ${scenario.goals.map((g, i) => `${i + 1}. ${g}`).join('\n')}
 
 Reply with JSON only, no other text:
 {"goalsMet":[one true or false per goal, in order],
-"corrections":[up to 3 of the learner's most useful mistakes: {"said":"their exact words","better":"the correct Hungarian","why":"one short reason in English","skill":one of the skill ids below, or null}],
+"corrections":[up to 3 of the learner's most useful mistakes: {"line":the number of the learner line,"said":"their exact words in that line","better":"the correct Hungarian","why":"one short reason in English","skill":one of the skill ids below, or null}],
 "words":[up to 5 words from the conversation worth learning: {"hu":"dictionary form","en":"English meaning"}]}
 Do not correct what is already right. If the learner made no mistake, give an empty list.
 Skill ids: ${SKILLS.join(', ')}`;
-  const transcript = lines.map((l) => (l.role === 'ai' ? `Other: ${l.text}` : `Learner: ${quoted(l.text)}`)).join('\n');
+  let n = 0;
+  const transcript = lines.map((l) => (l.role === 'ai' ? `Other: ${l.text}` : `Learner ${n++}: ${quoted(l.text)}`)).join('\n');
   const messages: ChatMessage[] = [
     { role: 'system', content: system },
     { role: 'user', content: transcript }
@@ -145,7 +157,8 @@ Skill ids: ${SKILLS.join(', ')}`;
 // shortcut: in memory, for the one app process. It stops two requests for one session paying twice.
 const busy = new Set<string>();
 
-async function alone<T>(sessionId: string, work: () => Promise<T>): Promise<T> {
+async function alone<T>(id: string, work: () => Promise<T>): Promise<T> {
+  const sessionId = id.toLowerCase(); // Postgres takes either case for the same session
   if (busy.has(sessionId)) throw new ConversationError(409, 'The last request for this conversation is still being answered.');
   busy.add(sessionId);
   try {
@@ -155,25 +168,26 @@ async function alone<T>(sessionId: string, work: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Marks the session finished and returns its feedback, asking for it unless it is there already. */
+/** The session's feedback, asked for unless it is there already. Having it finishes the session. */
 export async function finish(userId: string, scenario: Scenario, session: Session): Promise<Feedback> {
   return session.feedback ?? alone(session.id, () => newFeedback(userId, scenario, session));
 }
 
 async function newFeedback(userId: string, scenario: Scenario, session: Session): Promise<Feedback> {
   const db = getDb();
-  // Over from here on, also when the feedback fails.
-  await db
-    .update(conversationSessions)
-    .set({ finishedAt: new Date() })
-    .where(and(eq(conversationSessions.id, session.id), isNull(conversationSessions.finishedAt)));
+  // The session stays open until there is feedback, so that a failed request can be made again.
   const found = await askForFeedback(userId, scenario, session.transcript);
 
   const said = session.transcript.filter((l) => l.role === 'learner');
   const corrections = found.corrections
-    .map((c) => ({ ...c, skill: c.skill && SKILLS.includes(c.skill) ? c.skill : null }))
-    // Only about something the learner did say.
-    .filter((c) => plain(c.said) && said.some((l) => plain(l.text).includes(plain(c.said))))
+    .flatMap(({ line, ...c }) => {
+      const from = said[line];
+      // Only about whole words the learner did send in that line.
+      if (!from || !plain(c.said) || !` ${plain(from.text)} `.includes(` ${plain(c.said)} `)) return [];
+      // A line sent as it was heard may be the recogniser's mistake: shown as heard, never graded.
+      const skill = !from.spoken && c.skill && SKILLS.includes(c.skill) ? c.skill : null;
+      return [{ ...c, skill, ...(from.spoken && { heard: true as const }) }];
+    })
     .slice(0, 3);
   const words: Word[] = [];
   for (const w of found.words.slice(0, 5)) words.push({ ...w, itemId: await itemFor(w.hu) });
@@ -188,11 +202,8 @@ async function newFeedback(userId: string, scenario: Scenario, session: Session)
     await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('no key update');
     const [current] = await tx.select().from(conversationSessions).where(eq(conversationSessions.id, session.id));
     if (current.feedback) return current.feedback; // a second request got here first
-    await tx.update(conversationSessions).set({ feedback }).where(eq(conversationSessions.id, session.id));
-    // A line sent as it was heard may be the recogniser's mistake, not the learner's.
-    const typed = said.filter((l) => !l.spoken).map((l) => plain(l.text));
-    const tags = corrections.filter((c) => typed.some((t) => t.includes(plain(c.said)))).map((c) => c.skill);
-    for (const tag of new Set(tags)) if (tag) await correctSkill(tx, userId, tag);
+    await tx.update(conversationSessions).set({ feedback, finishedAt: new Date() }).where(eq(conversationSessions.id, session.id));
+    for (const tag of new Set(corrections.map((c) => c.skill))) if (tag) await correctSkill(tx, userId, tag);
     return feedback;
   });
 }
@@ -204,6 +215,18 @@ export async function findScenario(id: string): Promise<Scenario | undefined> {
 export async function findSession(userId: string, id: string): Promise<Session | undefined> {
   const mine = and(eq(conversationSessions.id, id), eq(conversationSessions.userId, userId));
   return (await getDb().select().from(conversationSessions).where(mine))[0];
+}
+
+/** The session, started if it is not there yet: a recording is only read for an open one. */
+export async function openSession(userId: string, scenario: Scenario, id: string): Promise<void> {
+  await alone(id, async () => {
+    if (!(await findSession(userId, id))) await startSession(userId, scenario, id);
+  });
+}
+
+export async function hasOpenSession(userId: string): Promise<boolean> {
+  const open = and(eq(conversationSessions.userId, userId), isNull(conversationSessions.finishedAt));
+  return (await getDb().select({ id: conversationSessions.id }).from(conversationSessions).where(open).limit(1)).length > 0;
 }
 
 /** A new session holding the opening line, if the learner has not started ten today. */

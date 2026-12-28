@@ -1,4 +1,4 @@
-import { cpSync, rmSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync } from 'node:fs';
 import { request } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -188,15 +188,27 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     '/api/conversation/transcribe',
     async () => {
       const body = new FormData();
-      body.append('audio', new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/webm' }), 'speech.webm');
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      const c = await learner('/api/conversation/transcribe', body);
+      // A recording is only read for a conversation that is open.
+      await own({ ...c, path: '/api/conversation', body: { action: 'start', sessionId: crypto.randomUUID(), scenarioId: 'a1-coffee' } });
       return {
-        ...(await learner('/api/conversation/transcribe', body)),
+        ...c,
         state: nothing,
         answers: async (res) => expect((await res.json()).transcript).toBeTruthy()
       };
     }
   ],
   ['/api/tutor', () => learner('/api/tutor', { history: [{ role: 'user', content: 'Hello' }] })],
+  [
+    '/api/tutor/explain',
+    async () => {
+      const c = await learner('/api/tutor/explain', { exerciseId: answer.exerciseId, answer: 'x', result: 'wrong' });
+      await own({ ...c, path: '/api/attempts', body: answer });
+      return c;
+    }
+  ],
   ['/api/feedback', () => learner('/api/feedback', { message: 'Origin check test.' })],
   [
     '/api/progress/merge',

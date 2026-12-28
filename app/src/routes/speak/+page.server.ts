@@ -1,8 +1,8 @@
 import { and, asc, eq, isNotNull, ne } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
+import { conversationAvailable } from '$lib/server/ai/conversation';
 import { conversationSessions, exercises, lessons, modules, scenarios } from '$lib/server/db/schema';
-import { aiAvailable } from '$lib/server/ai/provider';
 
 export const load: PageServerLoad = async ({ locals }) => {
   const db = getDb();
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ locals }) => {
       .select({ id: scenarios.id, title: scenarios.title, level: scenarios.level, setting: scenarios.setting, goals: scenarios.goals })
       .from(scenarios)
       .orderBy(asc(scenarios.level), asc(scenarios.title)),
-    aiAvailable('conversation_turn'),
+    conversationAvailable(),
     locals.user
       ? db
           .selectDistinct({ id: conversationSessions.scenarioId })

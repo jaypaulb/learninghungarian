@@ -3,9 +3,18 @@ import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { isSwitchedOff } from '$lib/features';
 import { learnerTurns, MAX_LEARNER_CHARS } from '$lib/conversation';
-import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
-import { addWord, ConversationError, findScenario, findSession, finish, say } from '$lib/server/ai/conversation';
-import { checkQuota, QuotaError } from '$lib/server/ai/metering';
+import { AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
+import {
+  addWord,
+  conversationAvailable,
+  ConversationError,
+  findScenario,
+  findSession,
+  finish,
+  openSession,
+  say
+} from '$lib/server/ai/conversation';
+import { QuotaError } from '$lib/server/ai/metering';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 
 const session = { sessionId: z.string().uuid() };
@@ -18,6 +27,7 @@ const wire = z.discriminatedUnion('action', [
     text: z.string(),
     spoken: z.boolean().default(false)
   }),
+  z.object({ action: z.literal('start'), ...session, scenarioId: z.string().max(60) }),
   z.object({ action: z.literal('finish'), ...session }),
   z.object({ action: z.literal('addWord'), ...session, itemId: z.string().max(200) })
 ]);
@@ -27,14 +37,23 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const userId = locals.user.id;
   const parsed = wire.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) throw error(400, 'expected { action: say|finish|addWord, sessionId, ... }');
+  if (!parsed.success) throw error(400, 'expected { action: start|say|finish|addWord, sessionId, ... }');
   const body = parsed.data;
 
   try {
-    const found = body.action === 'say' ? undefined : await findSession(userId, body.sessionId);
-    if (body.action !== 'say' && !found) throw error(404, 'This conversation was not found.');
+    const stored = body.action === 'finish' || body.action === 'addWord';
+    const found = stored ? await findSession(userId, body.sessionId) : undefined;
+    if (stored && !found) throw error(404, 'This conversation was not found.');
     if (body.action === 'addWord') {
       await addWord(userId, found!, body.itemId);
+      return json({ ok: true });
+    }
+
+    if (body.action === 'start') {
+      const scenario = await findScenario(body.scenarioId);
+      if (!scenario) throw error(404, 'unknown scenario');
+      if (!(await conversationAvailable())) throw new AiUnavailableError();
+      await openSession(userId, scenario, body.sessionId);
       return json({ ok: true });
     }
 
@@ -46,7 +65,6 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     if (body.action === 'finish') {
       if (!learnerTurns(found!.transcript)) throw error(400, 'Say something first.');
       const scenario = (await findScenario(found!.scenarioId))!;
-      if (!found!.feedback) await checkQuota(userId);
       return json({ feedback: await finish(userId, scenario, found!) });
     }
 
@@ -56,8 +74,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     if (text.length > MAX_LEARNER_CHARS) throw error(413, `A line can have at most ${MAX_LEARNER_CHARS} characters.`);
     const scenario = await findScenario(body.scenarioId);
     if (!scenario) throw error(404, 'unknown scenario');
-    if (!(await aiAvailable('conversation_turn'))) throw new AiUnavailableError();
-    await checkQuota(userId);
+    if (!(await conversationAvailable())) throw new AiUnavailableError();
     return json(await say(userId, scenario, { ...body, text }));
   } catch (e) {
     if (e instanceof ConversationError) throw error(e.status, e.message);

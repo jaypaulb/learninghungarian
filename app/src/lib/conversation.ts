@@ -19,6 +19,8 @@ export interface Correction {
   better: string;
   why: string;
   skill: string | null;
+  /** The line was sent as speech recognition heard it: not to be shown as the learner's mistake. */
+  heard?: true;
 }
 
 export interface Word {

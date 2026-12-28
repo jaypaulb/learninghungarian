@@ -27,8 +27,10 @@ const feedbackJson = (over: object = {}) =>
   JSON.stringify({
     goalsMet: [true, true, false],
     corrections: [
-      { said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'The object takes -t.', skill: 'accusative' },
-      { said: 'something never said', better: 'x', why: 'x', skill: 'plural' }
+      { line: 0, said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'The object takes -t.', skill: 'accusative' },
+      { line: 0, said: 'something never said', better: 'x', why: 'x', skill: 'plural' },
+      { line: 0, said: 'gy káv', better: 'x', why: 'x', skill: 'plural' }, // inside words
+      { line: 7, said: 'Kérek', better: 'x', why: 'x', skill: 'plural' }
     ],
     words: [{ hu: 'kávé', en: 'coffee' }, { hu: 'nincsilyenszó', en: 'no such word' }],
     ...over
@@ -92,7 +94,7 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     model();
     for (let i = 0; i < SESSIONS_PER_DAY; i++) await line(randomUUID(), 0);
     await expect(line(randomUUID(), 0)).rejects.toMatchObject({ status: 429 });
-  });
+  }, 30_000); // forty sessions' worth of database work, on a machine that may be busy
 
   it('gives feedback once, moves the skill at half weight and offers only words it has', async () => {
     const id = randomUUID();
@@ -132,8 +134,46 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     const id = randomUUID();
     model('Rendben.', feedbackJson());
     await line(id, 0, 'Kérek egy kávé.', true);
+    const feedback = await finish(userId, coffee, (await findSession(userId, id))!);
+    expect(feedback.corrections).toMatchObject([{ heard: true, skill: null }]);
+    expect(await skill('accusative')).toBeUndefined();
+  });
+
+  it('grades the line a correction names, not the same words typed elsewhere', async () => {
+    const id = randomUUID();
+    model('Rendben.', 'Rendben.', feedbackJson());
+    await line(id, 0, 'Kérek egy kávé.', true);
+    await line(id, 1, 'Kérek egy kávé.');
     await finish(userId, coffee, (await findSession(userId, id))!);
     expect(await skill('accusative')).toBeUndefined();
+  });
+
+  it('spends the last daily request once, whatever is sent at the same moment', async () => {
+    model();
+    await getDb().insert(aiUsage).values({ userId, day: new Date().toISOString().slice(0, 10), requests: 99 });
+    const results = await Promise.allSettled([line(randomUUID(), 0), line(randomUUID(), 0), line(randomUUID(), 0)]);
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const [usage] = await getDb().select().from(aiUsage).where(eq(aiUsage.userId, userId));
+    expect(usage.requests).toBe(100);
+  });
+
+  it('takes one session id in either case as one session', async () => {
+    const fetch = model();
+    const id = randomUUID();
+    const results = await Promise.allSettled([line(id, 0), line(id.toUpperCase(), 0, 'Szia!')]);
+    expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts nothing when the feedback has no model', async () => {
+    vi.stubEnv('AI_ROUTES', `{"conversation_turn":${route('openai-compat', 'fake')},"explain_mistake":"none"}`);
+    const sessionId = randomUUID();
+    const request = new Request('http://localhost/api/conversation', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'say', sessionId, scenarioId: 'a1-coffee', n: 0, text: 'Szia!' })
+    });
+    expect((await POST({ locals: { user: { id: userId } }, request } as never)).status).toBe(503);
+    expect(await findSession(userId, sessionId)).toBeUndefined();
   });
 
   it('reports feedback that stays invalid, after one retry, and can be asked again', async () => {
@@ -142,7 +182,7 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     await line(id, 0);
     await expect(finish(userId, coffee, (await findSession(userId, id))!)).rejects.toMatchObject({ status: 502 });
     expect(fetch).toHaveBeenCalledTimes(3);
-    expect((await findSession(userId, id))!.feedback).toBeNull();
+    expect(await findSession(userId, id)).toMatchObject({ feedback: null, finishedAt: null }); // still open
     expect((await finish(userId, coffee, (await findSession(userId, id))!)).goals).toHaveLength(3);
   });
 

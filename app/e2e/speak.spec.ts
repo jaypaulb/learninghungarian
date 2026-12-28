@@ -17,7 +17,7 @@ test.use({ launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stre
 
 const feedback = {
   goalsMet: [true, true, true],
-  corrections: [{ said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'What you ask for takes -t.', skill: 'accusative' }],
+  corrections: [{ line: 0, said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'What you ask for takes -t.', skill: 'accusative' }],
   words: [{ hu: 'kávé', en: 'coffee' }]
 };
 const replies = ['Rendben. Tejjel kéri?', 'Ötszáz forint lesz.', 'Szívesen. Viszontlátásra! [[END]]'];
@@ -142,6 +142,10 @@ test('feedback that cannot be read is reported, and the conversation is kept', a
   await page.getByRole('button', { name: 'Finish and get feedback' }).click();
   await expect(page.getByTestId('speak-error')).toContainText('The feedback could not be prepared');
   await expect(bubbles(page)).toHaveCount(3);
+  // Still open: a reload offers the feedback again.
+  await page.reload();
+  await expect(bubbles(page)).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Finish and get feedback' })).toBeVisible();
 });
 
 test('with the AI off, a visitor and a learner get the situations, phrases and written dialogues', async ({ page }) => {
