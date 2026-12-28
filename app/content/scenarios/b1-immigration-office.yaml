@@ -1,0 +1,37 @@
+id: b1-immigration-office
+title: Extending your residence permit
+level: B1
+register: formal
+setting: "An immigration office in Hungary. You have asked online for a longer residence permit, and it is time for your appointment."
+aiRole: the official at the counter
+learnerRole: "a foreigner who lives in Hungary, with invented details"
+goals:
+  - "say that you want to extend your permit, and when it runs out"
+  - "say why you are staying in Hungary (work, studies or family)"
+  - ask whether any document is still missing
+  - ask when there will be a decision
+opening:
+  hu: Jó napot kívánok! Foglaljon helyet! Milyen ügyben jött?
+  en: Good day! Take a seat! What have you come about?
+phrases:
+  - { hu: Szeretném meghosszabbítani a tartózkodási engedélyemet., en: "I'd like to extend my residence permit." }
+  - { hu: A kérelmet már beadtam az interneten., en: I have already handed in the application online. }
+  - { hu: Az engedélyem a jövő hónapban jár le., en: My permit runs out next month. }
+  - { hu: "Egy magyar cégnél dolgozom, ezért szeretnék maradni.", en: "I work for a Hungarian company, so I'd like to stay." }
+  - { hu: Elhoztam az útlevelemet és a munkaszerződésemet., en: "I've brought my passport and my employment contract." }
+  - { hu: Hiányzik még valamilyen papír?, en: Is any document still missing? }
+  - { hu: Mikor lesz döntés?, en: When will there be a decision? }
+  - { hu: Maradhatok Magyarországon a döntésig?, en: Can I stay in Hungary until the decision? }
+  - { hu: Elmagyarázná ezt egy kicsit egyszerűbben?, en: Could you explain this a little more simply? }
+  - { hu: "Köszönöm a segítségét, viszontlátásra!", en: "Thank you for your help, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-conditional (The conditional: would, could and polite requests)"
+  - "This course, lesson b1-possession-with-cases (In my bag, at my friend's: possession plus cases)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
