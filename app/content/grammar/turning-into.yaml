@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: turning-into
+title: "Turning into something: -vá and -vé"
+summary: "With -vá or -vé you say what something turns into. After a consonant the v changes, as it does in -val and -vel: jég, jéggé."
+level: B1
+skill: instrumental
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [with-and-by, to-be]
+drill: drill-turning-into
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A víz jéggé válik"
+  - "A hír boldoggá tette Annát"
+  - "Anna orvos lett"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -vá or -vé marks the result of a change: what something turns into, or what somebody
+        makes of it. You mostly meet it with a few verbs, such as válik (become), változik
+        (change) and tesz (make): A víz jéggé válik (The water turns into ice).
+  - type: prose
+    payload:
+      text: >-
+        It also goes on adjectives, often with válik or tesz: A hír boldoggá tette Annát
+        (The news made Anna happy). A very common phrase is lehetővé tesz (make possible).
+  - type: prose
+    payload:
+      text: >-
+        A word that takes -val usually takes -vá, and a word that takes -vel usually takes
+        -vé. The v changes in the same way too. After a vowel it stays, and a final -a or -e
+        becomes long first: béka, békává. After a consonant it turns into that consonant:
+        por, porrá and víz, vízzé.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "Into"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [translative, sg]
+      audioColumns: [2]
+      rows:
+        - ["jég", "ice", "jéggé"]
+        - ["víz", "water", "vízzé"]
+        - ["gőz", "steam", "gőzzé"]
+        - ["por", "dust", "porrá"]
+        - ["város", "town", "várossá"]
+        - ["kő", "stone", "kővé"]
+        - ["béka", "frog", "békává"]
+  - type: example
+    payload:
+      hungarian: "Nulla fokon a víz jéggé válik."
+      english: "At zero degrees, water turns into ice."
+  - type: example
+    payload:
+      hungarian: "A mesében a herceg békává változik."
+      english: "In the tale, the prince turns into a frog."
+  - type: example
+    payload:
+      hungarian: "Az új munka gazdaggá tette Pétert."
+      english: "The new job made Péter rich."
+  - type: callout
+    payload:
+      text: >-
+        To say what somebody became, everyday Hungarian uses lett with no ending on the job:
+        Anna orvos lett (Anna became a doctor).
