@@ -439,6 +439,12 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
+**The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
+`v5 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
+corpus was built with. If the live one is another revision, load the pinned copy first and restart the app.
+The pinned
+`--file` command of section 10 does nothing if that copy is already loaded.
+
 ```bash
 gh release download data-tatoeba-hu-en-2026-12-28-strict -R jaypaulb/learninghungarian-assets -D /tmp/sentences
 on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
