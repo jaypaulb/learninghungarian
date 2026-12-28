@@ -8,6 +8,7 @@
 
   // Areas behind a switch are described only while they are on.
   const practice = !isSwitchedOff('/practice');
+  const grammar = !isSwitchedOff('/grammar');
 
   const contents = [
     ['menu', 'Finding your way'],
@@ -17,6 +18,7 @@
     ['today', 'Today'],
     ['review', 'Review'],
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
+    ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
     ['can-do', 'What you can do'],
@@ -164,6 +166,20 @@
       </p>
     {/snippet}
     {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+  {/if}
+
+  {#if grammar}
+    {#snippet guide()}
+      <p>
+        <a href="/grammar" class={link}>Grammar</a> explains one point to a page: what it means, a table, and
+        examples you can hear. Search by title, or pick a page by level.
+      </p>
+      <p>
+        {#if practice}Under “Practise this” is a round of five sentences on the same point.{/if} A page links to
+        the lessons that teach it, and each of those lessons links back under “Grammar”.
+      </p>
+    {/snippet}
+    {@render section('grammar', 'grammar', 'A grammar page with its explanation and its table.', guide)}
   {/if}
 
   {#snippet checkpoints()}

@@ -193,6 +193,17 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
   }
 });
 
+test('manual: grammar', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
+  try {
+    await page.goto(`${url}/grammar/inessive`);
+    await expect(page.getByRole('heading', { name: 'Practise this' })).toBeVisible();
+    await picture(page, 'grammar', undefined, 'P10');
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('WebAuthn.enable');

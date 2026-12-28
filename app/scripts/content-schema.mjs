@@ -467,6 +467,85 @@ export const drillSchema = z
     }
   });
 
+// ---- Grammar guide pages (content/grammar/<id>.yaml) ----
+
+const words = z.string().trim().min(1);
+const column = z.number().int().nonnegative();
+const tags = z
+  .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
+  .min(1)
+  .refine(unique, 'the same tag twice');
+
+const tablePayload = z
+  .object({
+    headers: z.array(words).min(2),
+    rows: z.array(z.array(words)).min(1),
+    audioColumns: z.array(column).optional(),
+    forms: z // the import compares these cells with the dictionary
+      .object({
+        lemma: column, // the column with the dictionary word
+        pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
+        columns: z.record(z.string().regex(/^\d+$/, 'a column number'), tags)
+      })
+      .strict()
+      .optional(),
+    handTyped: z // the exception, for Hungarian the dictionary cannot check
+      .object({ why: words.min(20, 'say why the dictionary cannot check this table'), reviewedBy: words })
+      .strict()
+      .optional()
+  })
+  .strict();
+
+/** Stricter than a lesson's blocks: a misspelt field must not be dropped silently. */
+const grammarBlockSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('prose'), payload: z.object({ text: words }).strict() }).strict(),
+  z.object({ type: z.literal('callout'), payload: z.object({ text: words }).strict() }).strict(),
+  z.object({ type: z.literal('example'), payload: z.object({ hungarian: words, english: words }).strict() }).strict(),
+  z.object({ type: z.literal('table'), lang: z.array(z.enum(['hu', 'en'])), payload: tablePayload }).strict()
+]);
+
+export const grammarSchema = z
+  .object({
+    id: kebab,
+    title: words,
+    summary: words.max(160, 'the summary is the page description: 160 characters at most'),
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    skill: words, // an id from content/skills.yaml
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    lessons: z.array(kebab).default([]).refine(unique, 'the same lesson twice'),
+    related: z.array(kebab).default([]).refine(unique, 'the same topic twice'),
+    drill: kebab,
+    retired: z.boolean().default(false), // the address answers "gone", or leads to `redirect`
+    redirect: kebab.optional(),
+    blocks: z.array(grammarBlockSchema).min(1)
+  })
+  .strict()
+  .superRefine((topic, ctx) => {
+    if (topic.related.includes(topic.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['related'], message: 'a topic is not related to itself' });
+    if (topic.redirect && !topic.retired) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['redirect'], message: 'only a retired page redirects' });
+    topic.blocks.forEach((block, i) => {
+      if (block.type !== 'table') return;
+      const { headers, rows, audioColumns = [], forms, handTyped } = block.payload;
+      const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['blocks', i], message });
+      if (block.lang.length !== headers.length) fail('lang needs one entry per column');
+      if (rows.some((row) => row.length !== headers.length)) fail('every row needs one cell per column');
+      const hungarian = block.lang.flatMap((l, c) => (l === 'hu' ? [c] : []));
+      if (audioColumns.some((c) => !hungarian.includes(c))) fail('only a hu column can have audio');
+      if (forms && handTyped) fail('forms and handTyped exclude each other');
+      if (!forms) {
+        if (hungarian.length && !handTyped) fail('a table with a hu column needs forms, or handTyped with why and reviewedBy');
+        return;
+      }
+      const checked = Object.keys(forms.columns).map(Number);
+      if (!hungarian.includes(forms.lemma)) fail('forms.lemma must be a hu column');
+      if (!checked.length || checked.some((c) => c === forms.lemma || !hungarian.includes(c))) fail('forms.columns must name other hu columns');
+      if (hungarian.some((c) => c !== forms.lemma && !checked.includes(c))) fail('every hu column must be forms.lemma or in forms.columns');
+    });
+  });
+
 // ---- stories (docs/story-authoring.md, "The story file") ----
 
 export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);

@@ -4,6 +4,8 @@ import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
 import { lessons, contentBlocks, exercises, modules } from '$lib/server/db/schema';
 import { eq, asc } from 'drizzle-orm';
+import { isSwitchedOff } from '$lib/features';
+import { topicsForLesson } from '$lib/server/grammar/topics';
 import { touchLesson } from '$lib/server/progress/record-attempt';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
@@ -51,6 +53,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     module,
     blocks,
     exercises: exs,
+    grammar: isSwitchedOff('/grammar') ? [] : await topicsForLesson(lesson.id),
     explain: !!locals.user && (await aiAvailable('explain_mistake')),
     prev,
     next
