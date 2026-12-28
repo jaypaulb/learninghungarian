@@ -1,6 +1,6 @@
 id: a2-possession
 title: "Possession: my, your, his, our…"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 35
 prerequisites: [a1-family]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on nouns: possessive suffixes"
-  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), possessive suffixes"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), possessive suffixes"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.)"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
 defaultSkills: [possessive-endings]
 blocks:
   - type: prose

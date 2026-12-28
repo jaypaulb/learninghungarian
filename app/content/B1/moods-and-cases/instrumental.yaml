@@ -1,6 +1,6 @@
 id: b1-instrumental
 title: "With and by: the instrumental -val/-vel"
-version: 1
+version: 2
 position: 4
 status: reviewed
 provenance:
@@ -17,10 +17,10 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-dative]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the instrumental case and assimilation of -val/-vel"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system and consonant assimilation"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), verbs and their cases"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), arranging to meet"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [instrumental]
 blocks:
   - type: prose

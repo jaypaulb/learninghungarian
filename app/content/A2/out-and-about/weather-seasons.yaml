@@ -1,6 +1,6 @@
 id: a2-weather-seasons
 title: "Weather & seasons: Milyen idő van?"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a2-transport-travel]
 sources:
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), time adverbs (tavasszal, nyáron, ősszel, télen)"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), weather and seasons"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), weather expressions"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Közel és távol”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [weather]
 blocks:
   - type: prose
