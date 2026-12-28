@@ -3,6 +3,7 @@
 import { readCookie } from '$lib/account-marker';
 import type { AnswerClass } from '$lib/engine/validate';
 import type { SelfGrade } from '$lib/engine/scheduler';
+import { guestFull } from '$lib/offline/status';
 
 export const GUEST_KEY = 'lh.guest.v1';
 export const GUEST_CAP = 2000;
@@ -38,20 +39,22 @@ export function guestEvents(): GuestEvent[] {
   }
 }
 
-function save(events: GuestEvent[]) {
+/** False if this browser has no room, or allows no storage. */
+function save(events: GuestEvent[]): boolean {
   try {
     if (events.length) localStorage.setItem(GUEST_KEY, JSON.stringify(events.slice(-GUEST_CAP)));
     else {
       localStorage.removeItem(GUEST_KEY);
       localStorage.removeItem(OWNER_KEY);
     }
+    return true;
   } catch {
-    // the answer is not kept
+    return false;
   }
 }
 
 export function addGuestEvent({ exerciseId, result, eventId, occurredAt, selfGraded }: GuestEvent) {
-  save([...guestEvents(), { exerciseId, result, eventId, occurredAt, selfGraded }]);
+  guestFull.set(!save([...guestEvents(), { exerciseId, result, eventId, occurredAt, selfGraded }]));
 }
 
 /** Removes only these, so that an answer another tab added in the meantime stays. */
@@ -60,7 +63,7 @@ export function removeGuestEvents(sent: GuestEvent[]) {
   save(guestEvents().filter((e) => !ids.has(e.eventId)));
 }
 
-export const clearGuest = () => save([]);
+export const clearGuest = () => void save([]);
 
 // Every read goes through here, so nothing can show or merge the list of someone who signed out.
 function dropIfSignedOut() {

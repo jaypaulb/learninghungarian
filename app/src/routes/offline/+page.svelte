@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { NOBODY } from '$lib/account-marker';
   import { isSwitchedOff } from '$lib/features';
   import { clearGuest, guestEvents } from '$lib/guest-progress';
@@ -7,6 +6,7 @@
   import { wipe, type SavedPage } from '$lib/offline/db';
   import { removePage, savedPages } from '$lib/offline/pages';
   import { waiting } from '$lib/offline/queue';
+  import { refreshed } from '$lib/offline/status';
   import Meta from '$lib/seo/Meta.svelte';
 
   let { data } = $props();
@@ -27,7 +27,10 @@
       pages ??= [];
       failure = 'This browser does not let the site keep pages on this device.';
     });
-  onMount(() => void attempt(async () => {}));
+  $effect(() => {
+    $refreshed;
+    void attempt(async () => {});
+  });
 
   async function remove(page: SavedPage) {
     await attempt(() => removePage(page));

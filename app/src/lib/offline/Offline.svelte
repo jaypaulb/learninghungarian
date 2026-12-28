@@ -11,7 +11,7 @@
   import { isCurrent } from '$lib/features';
   import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
-  import { NEEDS_CONNECTION, offline, savedHere, unsaved } from './status';
+  import { guestFull, NEEDS_CONNECTION, offline, refreshed, savedHere, unsaved } from './status';
 
   let { marker, userId }: { marker: string | null; userId?: string } = $props();
 
@@ -32,7 +32,7 @@
     refresh();
   }
 
-  const refresh = () => refreshPages(marker ?? NOBODY, version, env.PUBLIC_AUDIO_BASE_URL).catch(() => {});
+  const refresh = () => refreshPages(marker ?? NOBODY, version, env.PUBLIC_AUDIO_BASE_URL).catch(() => {}).then(() => refreshed.update((n) => n + 1));
 
   afterNavigate(async () => {
     notice = '';
@@ -121,6 +121,13 @@
   <div class={line} role="alert" data-testid="unsaved" data-unsaved>
     <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong">
       <span class="font-semibold">{$unsaved === 1 ? 'Your last answer is' : `${$unsaved} of your answers are`} not saved.</span> Keep this page open: we keep trying to send {$unsaved === 1 ? 'it' : 'them'}.
+    </p>
+  </div>
+{/if}
+{#if $guestFull}
+  <div class={line} role="alert" data-testid="guest-full">
+    <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong">
+      <span class="font-semibold">Your last answer is not saved.</span> This device has no room to keep the progress of someone who is not signed in.
     </p>
   </div>
 {/if}

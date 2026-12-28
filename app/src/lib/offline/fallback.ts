@@ -1,4 +1,4 @@
-import { ACCOUNT_COOKIE, ACCOUNT_HEADER, NOBODY } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, NOBODY } from '$lib/account-marker';
 import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
 import type { SavedPage } from './db';
 
@@ -48,9 +48,12 @@ ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join('')}
 </html>`;
 }
 
+/** Only `askPage` sends it, and only the worker reads it: a request with it is answered with a saved page. */
+export const SAVED_FOR = 'x-saved-for';
+
 /**
  * For a browser whose service worker cannot read cookies. It holds nothing private: it reads itself who is
- * signed in, asks the worker for what that account may see at this address (ACCOUNT_HEADER), and looks
+ * signed in, asks the worker for what that account may see at this address (SAVED_FOR), and looks
  * once more just before it shows it. If it cannot tell, it asks for no one's pages.
  */
 export const askPage = () => `<!doctype html>
@@ -65,7 +68,7 @@ const owner = () => {
   }
 };
 const before = owner();
-fetch(location.pathname, { headers: { '${ACCOUNT_HEADER}': before } })
+fetch(location.pathname, { headers: { '${SAVED_FOR}': before } })
   .then((res) => res.text())
   .then((page) => {
     if (owner() !== before) return location.reload();

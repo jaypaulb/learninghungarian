@@ -6,10 +6,10 @@
 // Serves the pages the learner saved (src/lib/offline) when there is no connection. Nothing else is kept
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
-import { ACCOUNT_COOKIE, ACCOUNT_HEADER, NOBODY } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, NOBODY } from '$lib/account-marker';
 import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
 import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage } from '$lib/offline/fallback';
+import { askPage, fallbackPage, SAVED_FOR } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope & {
@@ -99,8 +99,8 @@ worker.addEventListener('fetch', (event) => {
         .then((file) => (file ? part(file, request.headers.get('range')) : fetch(request)))
     );
   } else if (url.origin !== location.origin) return;
-  else if (request.headers.has(ACCOUNT_HEADER)) // from askPage
-    event.respondWith(savedFor(async () => request.headers.get(ACCOUNT_HEADER), url.pathname).then(({ copy, other }) => copy ?? other));
+  else if (request.headers.has(SAVED_FOR)) // from askPage
+    event.respondWith(savedFor(async () => request.headers.get(SAVED_FOR), url.pathname).then(({ copy, other }) => copy ?? other));
   else if (request.mode === 'navigate') event.respondWith(page(request, url.pathname));
   else if (url.pathname.startsWith('/_app/immutable/')) event.respondWith(kept(request).then((file) => file ?? fetch(request)));
   else if (icons.includes(url.pathname)) event.respondWith(fetch(request).catch(async () => (await kept(request)) ?? Response.error()));

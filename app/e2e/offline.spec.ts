@@ -121,7 +121,11 @@ test('a visitor answers offline, and the answer joins the account made later', a
   await context.setOffline(false);
   await signUp(page);
   await expect.poll(async () => (await exported(page)).attemptLog.length).toBe(1);
-  // What the visitor saved is the learner's now, made for the account.
+  // What the visitor saved is the learner's now, made for the account, also if that happens while the list is open.
+  await page.route('**/api/offline', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
   await page.goto('/offline');
   await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
   await goOffline(context, page);
@@ -194,6 +198,27 @@ test('an answer that the device has no room for is not passed off as saved, and 
   await context.setOffline(false);
   await expect(page.getByTestId('unsaved')).toHaveCount(0);
   expect((await exported(page)).attemptLog).toHaveLength(1);
+});
+
+test('a visitor is told when the device has no room for an answer', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto(LESSON);
+  await page.evaluate(() => {
+    for (let size = 1 << 20; size; size >>= 1)
+      try {
+        for (;;) localStorage.setItem(`fill-${crypto.randomUUID()}`, 'x'.repeat(size));
+      } catch {
+        // full for pieces of this size
+      }
+  });
+  await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
+  await expect(page.getByTestId('guest-full')).toContainText('Your last answer is not saved. This device has no room');
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'visitor-no-room', page.getByTestId('guest-full'));
+  // It goes once an answer is kept.
+  await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('fill-')).forEach((key) => localStorage.removeItem(key)));
+  await exercise(page, 1).getByLabel('answer').fill('szia');
+  await exercise(page, 1).getByRole('button', { name: 'Check' }).click();
+  await expect(page.getByTestId('guest-full')).toHaveCount(0);
 });
 
 test('two tabs that are connected again send a look at a word once', async ({ page, context }) => {
@@ -482,6 +507,8 @@ test.describe('a site that changes', () => {
     change = (path, body) => (path === '/service-worker.js' ? body.replaceAll('cookieStore', 'noSuchStore') : body);
     const address = await signUp(page); // cookies do not depend on the port
     await save(page, url + LESSON);
+    // Only the page that asks gets saved pages this way: the marker of an account does not.
+    expect(await page.evaluate(() => fetch('/api/offline', { headers: { 'x-account': 'none' } }).then((r) => r.headers.get('content-type')))).toContain('json');
     down = true;
     await page.goto(url + LESSON);
     await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
