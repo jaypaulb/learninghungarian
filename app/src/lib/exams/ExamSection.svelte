@@ -203,7 +203,7 @@
   </p>
 {/if}
 
-<fieldset class="mt-4 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
+<fieldset class="mt-4 min-w-0 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
   {#each section.tasks as task, t (task.id)}
     <WritingTask {task} number={t + 1} value={(answers[task.id] as string | undefined) ?? ''} onanswer={(v) => answer(task.id, v)} />
   {/each}

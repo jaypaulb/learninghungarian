@@ -14,7 +14,7 @@
   const label = $derived(`Question ${number}`);
 </script>
 
-<fieldset class="rounded-lg border border-line bg-card p-4" data-item={item.id}>
+<fieldset class="min-w-0 rounded-lg border border-line bg-card p-4" data-item={item.id}>
   <legend class="px-1 text-sm font-semibold text-text-muted">
     {label} · {points(item.points)} {item.points === 1 ? 'point' : 'points'}
   </legend>
@@ -39,7 +39,7 @@
         {part}{#if i < parts.length - 1}
           {#if item.type === 'dropdown'}
             <select
-              class="mx-1 min-h-11 rounded-md border border-slate-500 bg-card px-2"
+              class="mx-1 min-h-11 max-w-[calc(100%-0.5rem)] rounded-md border border-slate-500 bg-card px-2"
               aria-label="{label}: choose"
               value={(value as string) ?? ''}
               onchange={(e) => onanswer(e.currentTarget.value)}
