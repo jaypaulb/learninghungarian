@@ -1,0 +1,85 @@
+id: drill-conditional-sentences
+title: "If I had time"
+skill: conditional
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: sun-tomorrow
+    ask: choice
+    hu: "Ha holnap süt a nap, ___ a Balatonra."
+    en: "If the sun shines tomorrow, we'll go to Lake Balaton."
+    options: ["mentünk", "megyünk", "mennénk"]
+    answer: "megyünk"
+    why: "It may really happen: the ordinary verb."
+  - id: if-i-had-time
+    ask: choice
+    hu: "Ha ___ időm, segítenék."
+    en: "If I had time, I would help."
+    options: ["lenne", "van", "lesz"]
+    answer: "lenne"
+    why: "Not so now: the conditional, after ha too."
+  - id: better-hungarian
+    ask: choice
+    hu: "Ha jobban beszélnék magyarul, itt ___."
+    en: "If I spoke Hungarian better, I would work here."
+    options: ["dolgozom", "dolgoztam", "dolgoznék"]
+    answer: "dolgoznék"
+    why: "Not so now: the conditional in both halves."
+  - id: had-told-me
+    ask: choice
+    hu: "Ha szóltál volna, ___ volna."
+    en: "If you had told me, I would have helped."
+    options: ["segítenék", "segítek", "segítettem"]
+    answer: "segítettem"
+    why: "Too late now: the past with volna in both halves."
+  - id: missed-the-train
+    ask: choice
+    hu: "Ha nem ___ volna le a vonatot, már otthon lennénk."
+    en: "If we hadn't missed the train, we would be home by now."
+    options: ["késsük", "késtük", "késnénk"]
+    answer: "késtük"
+    why: "It cannot be changed any more: the past with volna."
+  - id: there-by-now
+    ask: choice
+    hu: "Ha tegnap elindultunk volna, már ott ___."
+    en: "If we had set off yesterday, we would be there by now."
+    options: ["lennénk", "leszünk", "voltunk"]
+    answer: "lennénk"
+    why: "The result is about now: the present conditional."
+  - id: see-anna
+    ask: choice
+    hu: "Ha ___ Annát, mondd meg neki, hogy várom!"
+    en: "If you see Anna, tell her that I am waiting for her!"
+    options: ["láttad", "látod", "látom"]
+    answer: "látod"
+    why: "It may really happen: the ordinary verb."
+  - id: hungry-eat
+    ask: choice
+    hu: "Ha éhes vagy, ___ valamit!"
+    en: "If you are hungry, eat something!"
+    options: ["ettél", "egyél", "ennél"]
+    answer: "egyél"
+    why: "The other half can be a command."
+  - id: if-you-won
+    ask: choice
+    hu: "Mit ___, ha nyernél?"
+    en: "What would you do if you won?"
+    options: ["csináltál", "csinálnál", "csinálsz"]
+    answer: "csinálnál"
+    why: "Only imagined: the conditional in both halves."
+  - id: unless-it-rains
+    ask: choice
+    hu: "___ nem esik az eső, gyalog megyek."
+    en: "Unless it rains, I'll walk."
+    options: ["Hacsak", "Mert", "Bár"]
+    answer: "Hacsak"
+    why: "Unless: hacsak nem."
