@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
-import { passwordResets, sessions, users } from '$lib/server/db/schema';
+import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges } from '$lib/server/db/schema';
 import { hashPassword } from '$lib/server/auth/password';
 import { isAdminEmail } from '$lib/server/feedback/admin';
 
@@ -33,11 +33,23 @@ export const actions: Actions = {
     const req = (await db.select().from(passwordResets).where(eq(passwordResets.id, id)))[0];
     if (!req) throw error(404, 'No such request');
     const user = (await db.select().from(users).where(eq(users.email, req.email)))[0];
-    await db.update(passwordResets).set({ handledAt: new Date() }).where(eq(passwordResets.id, id));
-    if (!user) return { email: req.email, none: true as const };
+    const handled = { handledAt: new Date() };
+    if (!user) {
+      await db.update(passwordResets).set(handled).where(eq(passwordResets.id, id));
+      return { email: req.email, none: true as const };
+    }
     const password = randomBytes(9).toString('base64url');
-    await db.update(users).set({ passwordHash: await hashPassword(password) }).where(eq(users.id, user.id));
-    await db.delete(sessions).where(eq(sessions.userId, user.id));
+    const passwordHash = await hashPassword(password);
+    // Every other way in goes too, or whoever had added one would keep it. The user's row comes first:
+    // it is the lock that sign-ins and changes under way wait for (auth/session.ts).
+    await db.transaction(async (tx) => {
+      await tx.update(users).set({ passwordHash }).where(eq(users.id, user.id));
+      await tx.delete(passkeys).where(eq(passkeys.userId, user.id));
+      await tx.delete(recoveryCodes).where(eq(recoveryCodes.userId, user.id));
+      await tx.delete(webauthnChallenges).where(eq(webauthnChallenges.userId, user.id));
+      await tx.delete(sessions).where(eq(sessions.userId, user.id));
+      await tx.update(passwordResets).set(handled).where(eq(passwordResets.id, id));
+    });
     return { email: req.email, password };
   },
   dismiss: async ({ locals, request }) => {

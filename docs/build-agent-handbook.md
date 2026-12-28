@@ -24,7 +24,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
-| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper per its release notes |
+| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper through [services/tts](../services/tts/README.md) |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
 | Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
@@ -87,6 +87,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
@@ -112,6 +113,8 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
+- **Sign-up needs two seconds.** The server treats a faster form as a script: it answers as if it had worked, and makes no account. The page waits by itself, so sign up through the page in tests, not with `request.post`.
+- **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
@@ -129,10 +132,10 @@ No test may call a real service or need a key.
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Spoken replies (`services/tts`) | `TTS_BASE_URL` unset (never in production) | Half a second of silence, MP3 |
 
-`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL`, so tests always use the mock. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL` after sourcing `dev-env.sh`.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `TTS_BASE_URL`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL TTS_BASE_URL` after sourcing `dev-env.sh`.
 
-Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
 

@@ -16,6 +16,8 @@ trap 'rm -f "$report"' EXIT
 npx --yes lighthouse@12 "$ORIGIN$path" --quiet --output=json --output-path="$report" \
   --chrome-flags='--headless=new --mute-audio'
 
+# The ${...} below is JavaScript, so the single quotes are meant.
+# shellcheck disable=SC2016
 node -e '
   const report = JSON.parse(require("fs").readFileSync(process.argv[1]));
   if (report.runtimeError) { console.error(report.runtimeError.message); process.exit(1); }
