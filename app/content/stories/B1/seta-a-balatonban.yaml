@@ -1,0 +1,458 @@
+id: story-seta-a-balatonban
+title: "Séta a Balatonban"
+titleEn: "A walk in Lake Balaton"
+level: B1
+series: budapest
+position: 52
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["part", "úszik", "térd", "mély", "sekély"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+  - "Wikipedia, Balaton (the water is shallow on the southern shore): https://hu.wikipedia.org/wiki/Balaton"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Július van, és Budapesten nagyon meleg van. A család vonattal megy a Balatonhoz, Kati nénivel együtt."
+    en: "It is July, and it is very hot in Budapest. The family is going to Lake Balaton by train, together with Auntie Kati."
+    tokens:
+      - { t: "Július", g: "July", lemma: "július" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "hot", lemma: "meleg" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "vonattal", g: "by train", lemma: "vonat", parts: ["vonat", "tal"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Balatonhoz", g: "to Lake Balaton", name: true }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "nénivel", g: "with Auntie (to an older woman)", lemma: "néni", parts: ["néni", "vel"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+  - id: s2
+    hu: "David egész héten erre készült. Vett egy sapkát, egy úszószemüveget és egy könyvet. A könyv címe: „Úszni egy hét alatt”."
+    en: "David has been getting ready for this all week. He bought a cap, swimming goggles and a book. The title of the book is \"Swimming in a Week\"."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "héten", g: "(during) the week", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "erre", g: "for this", lemma: "ez" }
+      - { t: "készült", g: "prepared", lemma: "készül", parts: ["készül", "t"] }
+      - { t: "Vett", g: "he bought", lemma: "vesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sapkát", g: "cap (object)", lemma: "sapka", parts: ["sapká", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "úszószemüveget", g: "swimming goggles (object)", lemma: "úszószemüveg", checked: "úszó (swimming) with szemüveg (glasses)" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "címe", g: "its title", lemma: "cím", parts: ["cím", "e"] }
+      - { t: "Úszni", g: "to swim", lemma: "úszik", parts: ["Úsz", "ni"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "alatt", g: "under (in)", lemma: "alatt" }
+  - id: s3
+    hu: "– Fiatalon nagyon jól úsztam – meséli a vonaton. – Ma átúszom a tavat!"
+    en: "\"I was a very good swimmer when I was young,\" he says on the train. \"Today I'm going to swim across the lake!\""
+    tokens:
+      - { t: "Fiatalon", g: "when young", lemma: "fiatal", parts: ["Fiatal", "on"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "úsztam", g: "I swam", lemma: "úszik", parts: ["úsz", "t", "am"] }
+      - { t: "meséli", g: "he tells", lemma: "mesél", parts: ["mesél", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "átúszom", g: "I swim across", lemma: "átúszik", parts: ["átúsz", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tavat", g: "lake (object)", lemma: "tó" }
+  - id: s4
+    hu: "Kati néni Davidre néz, aztán az ablakra. – Csak lassan, David – mondja."
+    en: "Auntie Kati looks at David, then at the window. \"Take it slowly, David,\" she says."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "Davidre", g: "at David", name: true }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakra", g: "at the window", lemma: "ablak", parts: ["ablak", "ra"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "David", g: "David", name: true }
+      - { t: "mondja", g: "she says", lemma: "mond" }
+  - id: s5
+    hu: "A tó gyönyörű. A víz zöld és meleg, az ég kék, és mindenhol gyerekek játszanak."
+    en: "The lake is beautiful. The water is green and warm, the sky is blue, and children are playing everywhere."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tó", g: "lake", lemma: "tó" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ég", g: "sky", lemma: "ég" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenhol", g: "everywhere", lemma: "mindenhol" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "játszanak", g: "they play", lemma: "játszik", parts: ["játsz", "anak"] }
+  - id: s6
+    hu: "David felveszi a sapkát és az úszószemüveget. Könyvvel a kezében futni kezd a víz felé. Mindenki őt nézi."
+    en: "David puts on the cap and the goggles. With the book in his hand he starts to run towards the water. Everybody is watching him."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "felveszi", g: "puts on", lemma: "felvesz", parts: ["felvesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapkát", g: "cap (object)", lemma: "sapka", parts: ["sapká", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "úszószemüveget", g: "swimming goggles (object)", lemma: "úszószemüveg", checked: "úszó (swimming) with szemüveg (glasses)" }
+      - { t: "Könyvvel", g: "with a book", lemma: "könyv", parts: ["Könyv", "vel"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "futni", g: "to run", lemma: "fut", parts: ["fut", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "felé", g: "towards", lemma: "felé" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "őt", g: "him (object)", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "nézi", g: "watches", lemma: "néz", parts: ["néz", "i"] }
+  - id: s7
+    hu: "Nagyot ugrik, és leül. A víz csak a térdéig ér."
+    en: "He takes a big jump and sits down. The water only comes up to his knees."
+    tokens:
+      - { t: "Nagyot", g: "a big one (object)", lemma: "nagy", parts: ["Nagy", "ot"] }
+      - { t: "ugrik", g: "jumps", lemma: "ugrik", parts: ["ugr", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térdéig", g: "up to his knee", lemma: "térd", parts: ["térd", "é", "ig"] }
+      - { t: "ér", g: "reaches", lemma: "ér" }
+  - id: s8
+    hu: "– Milyen a víz? – kiabál Emma a partról. – Sekély! – kiabál vissza David. – De ott kint biztosan mély!"
+    en: "\"What's the water like?\" shouts Emma from the shore. \"Shallow!\" David shouts back. \"But I'm sure it's deep out there!\""
+    tokens:
+      - { t: "Milyen", g: "what kind", lemma: "milyen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kiabál", g: "shouts", lemma: "kiabál" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "partról", g: "from the shore", lemma: "part", parts: ["part", "ról"] }
+      - { t: "Sekély", g: "shallow", lemma: "sekély" }
+      - { t: "kiabál", g: "shouts", lemma: "kiabál" }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "kint", g: "out", lemma: "kint" }
+      - { t: "biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "mély", g: "deep", lemma: "mély" }
+  - id: s9
+    hu: "David megy tíz métert. Térd. Megy még ötvenet. Térd. – Itt is sekély! – kiabálja, de Emma már nem hallja."
+    en: "David walks ten metres. Knees. He walks fifty more. Knees. \"It's shallow here too!\" he shouts, but Emma can't hear him any more."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "métert", g: "metres", lemma: "méter", parts: ["méter", "t"] }
+      - { t: "Térd", g: "knee", lemma: "térd" }
+      - { t: "Megy", g: "goes", lemma: "megy" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "ötvenet", g: "fifty", lemma: "ötven", parts: ["ötven", "et"] }
+      - { t: "Térd", g: "knee", lemma: "térd" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sekély", g: "shallow", lemma: "sekély" }
+      - { t: "kiabálja", g: "he shouts", lemma: "kiabál" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hallja", g: "hears it", lemma: "hall" }
+  - id: s10
+    hu: "Egy kisfiú mellette sétál, kezében egy fagylalttal. – A bácsi hova megy? – Úszni – mondja David."
+    en: "A little boy is walking beside him, with an ice cream in his hand. \"Where are you going, mister?\" \"Swimming,\" says David."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "mellette", g: "beside him", lemma: "mellette" }
+      - { t: "sétál", g: "walks", lemma: "sétál" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "fagylalttal", g: "with ice cream", lemma: "fagylalt", parts: ["fagylalt", "tal"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bácsi", g: "mister", lemma: "bácsi" }
+      - { t: "hova", g: "where", lemma: "hova" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "Úszni", g: "to swim", lemma: "úszik", parts: ["Úsz", "ni"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+  - id: s11
+    hu: "Száz méterre a parttól két idős férfi sakkozik a vízben, egy kis asztalnál."
+    en: "A hundred metres from the shore two elderly men are playing chess in the water, at a little table."
+    tokens:
+      - { t: "Száz", g: "hundred", lemma: "száz" }
+      - { t: "méterre", g: "metres (away)", lemma: "méter", parts: ["méter", "re"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parttól", g: "from the shore", lemma: "part", parts: ["part", "tól"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "sakkozik", g: "plays chess", lemma: "sakkozik", parts: ["sakkoz", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vízben", g: "in the water", lemma: "víz", parts: ["víz", "ben"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "asztalnál", g: "at a table", lemma: "asztal", parts: ["asztal", "nál"] }
+  - id: s12
+    hu: "– Elnézést! Merre van a mély víz? – kérdezi David."
+    en: "\"Excuse me! Which way is the deep water?\" asks David."
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Merre", g: "which way", lemma: "merre" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mély", g: "deep", lemma: "mély" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "David", g: "David", name: true }
+  - id: s13
+    hu: "Az egyik férfi a másik partra mutat. – Arra. Menjen csak tovább! De előbb segítsen: a lóval lépjek vagy a királlyal?"
+    en: "One of the men points to the other shore. \"That way. Just keep going! But first help me: should I move the knight or the king?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one", lemma: "egyik" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "partra", g: "to the shore", lemma: "part", parts: ["part", "ra"] }
+      - { t: "mutat", g: "points", lemma: "mutat" }
+      - { t: "Arra", g: "that way", lemma: "az" }
+      - { t: "Menjen", g: "go! (formal)", lemma: "megy" }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "tovább", g: "further", lemma: "tovább" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "előbb", g: "first", lemma: "előbb" }
+      - { t: "segítsen", g: "help! (formal)", lemma: "segít", parts: ["segít", "s", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lóval", g: "with the horse (knight)", lemma: "ló", parts: ["ló", "val"] }
+      - { t: "lépjek", g: "should I step (move)", lemma: "lép", parts: ["lép", "j", "ek"] }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "királlyal", g: "with the king", lemma: "király" }
+  - id: s14
+    hu: "David gondolkodik. – A lóval – mondja. Aztán megnéz még egy játszmát, és még egyet."
+    en: "David thinks. \"The knight,\" he says. Then he watches another game, and one more."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lóval", g: "with the horse (knight)", lemma: "ló", parts: ["ló", "val"] }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "megnéz", g: "he watches", lemma: "megnéz" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "játszmát", g: "game (object)", lemma: "játszma", parts: ["játszmá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", pos: "num", parts: ["egy", "et"] }
+  - id: s15
+    hu: "Egy óra múlva megint elindul. A víz végre a hasáig ér. David mély levegőt vesz."
+    en: "An hour later he sets off again. At last the water comes up to his stomach. David takes a deep breath."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "elindul", g: "sets off", lemma: "elindul" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasáig", g: "up to his stomach", lemma: "has", parts: ["has", "á", "ig"] }
+      - { t: "ér", g: "reaches", lemma: "ér" }
+      - { t: "David", g: "David", name: true }
+      - { t: "mély", g: "deep", lemma: "mély" }
+      - { t: "levegőt", g: "air (object)", lemma: "levegő", parts: ["levegő", "t"] }
+      - { t: "vesz", g: "takes", lemma: "vesz" }
+  - id: s16
+    hu: "– David! Kész az ebéd! – hallja a partról. Kati néni hangja nagyon erős."
+    en: "\"David! Lunch is ready!\" he hears from the shore. Auntie Kati's voice is very strong."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "Kész", g: "ready", lemma: "kész" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+      - { t: "hallja", g: "he hears", lemma: "hall" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "partról", g: "from the shore", lemma: "part", parts: ["part", "ról"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "erős", g: "strong", lemma: "erős" }
+  - id: s17
+    hu: "David a mély vízre néz, aztán a partra. Valami nagyon jó illatot érez."
+    en: "David looks at the deep water, then at the shore. He can smell something very good."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mély", g: "deep", lemma: "mély" }
+      - { t: "vízre", g: "at the water", lemma: "víz", parts: ["víz", "re"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "partra", g: "at the shore", lemma: "part", parts: ["part", "ra"] }
+      - { t: "Valami", g: "some", lemma: "valami" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "illatot", g: "smell (object)", lemma: "illat", parts: ["illat", "ot"] }
+      - { t: "érez", g: "he feels (smells)", lemma: "érez" }
+  - id: s18
+    hu: "Visszafelé is sétál. Száz méter, térd. Ötven méter, térd."
+    en: "He walks on the way back too. A hundred metres, knees. Fifty metres, knees."
+    tokens:
+      - { t: "Visszafelé", g: "on the way back", lemma: "visszafelé" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sétál", g: "he walks", lemma: "sétál" }
+      - { t: "Száz", g: "hundred", lemma: "száz" }
+      - { t: "méter", g: "metre", lemma: "méter" }
+      - { t: "térd", g: "knee", lemma: "térd" }
+      - { t: "Ötven", g: "fifty", lemma: "ötven" }
+      - { t: "méter", g: "metre", lemma: "méter" }
+      - { t: "térd", g: "knee", lemma: "térd" }
+  - id: s19
+    hu: "– Na, átúsztad a tavat? – kérdezi Lili. – Nem – mondja David. – De nagyon jót sétáltam benne."
+    en: "\"So, did you swim across the lake?\" asks Lili. \"No,\" says David. \"But I had a very nice walk in it.\""
+    tokens:
+      - { t: "Na", g: "well", lemma: "na" }
+      - { t: "átúsztad", g: "you swam across", lemma: "átúszik", pos: "verb", checked: "past tense of átúszik (swims across)" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tavat", g: "lake (object)", lemma: "tó" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jót", g: "a good one (object)", lemma: "jó", parts: ["jó", "t"] }
+      - { t: "sétáltam", g: "I walked", lemma: "sétál", parts: ["sétál", "t", "am"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s20
+    hu: "Kati néni egy nagy lángost ad neki. – A Balatonban nem kell sietni. Itt mindenki ráér."
+    en: "Auntie Kati gives him a big lángos. \"There's no need to hurry in Lake Balaton. Everybody has time here.\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "lángost", g: "lángos (fried dough, object)", lemma: "lángos", parts: ["lángos", "t"] }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Balatonban", g: "in Lake Balaton", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "sietni", g: "to hurry", lemma: "siet", parts: ["siet", "ni"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "ráér", g: "has time", lemma: "ráér" }
+  - id: s21
+    hu: "Este a vonaton David a könyvét olvassa. Csak a képeket nézi, és a lapok még vizesek."
+    en: "In the evening, on the train, David is reading his book. He only looks at the pictures, and the pages are still wet."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vonaton", g: "on the train", lemma: "vonat", parts: ["vonat", "on"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvét", g: "his book (object)", lemma: "könyv", parts: ["könyv", "é", "t"] }
+      - { t: "olvassa", g: "reads", lemma: "olvas" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeket", g: "pictures (object)", lemma: "kép", parts: ["kép", "ek", "et"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lapok", g: "pages", lemma: "lap", parts: ["lap", "ok"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "vizesek", g: "wet", lemma: "vizes", parts: ["vizes", "ek"] }
+  - id: s22
+    hu: "– Milyen messze van a másik part? – kérdezi Emma. David mosolyog. – Körülbelül hat sakkjátszma."
+    en: "\"How far is the other shore?\" asks Emma. David smiles. \"About six games of chess.\""
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "messze", g: "far", lemma: "messze" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "part", g: "shore", lemma: "part" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "sakkjátszma", g: "chess game", lemma: "sakkjátszma", checked: "sakk (chess) with játszma (game)" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mivel utaznak a Balatonhoz?"
+      options: ["Autóval", "Vonattal", "Hajóval"]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit szeretne David?"
+      options: ["Úszni", "Aludni", "Hajót venni"]
+      correctIndex: 0
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A víz csak David ___ ér."
+      options: ["térdéig", "nyakáig", "szájáig"]
+      correct: "térdéig"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit csinál a két férfi a vízben?"
+      options: ["Alszik", "Halat fog", "Sakkozik"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Milyen a víz?", en: "What's the water like?" }
+  - { n: 2, hu: "Merre van a mély víz?", en: "Which way is the deep water?" }
+  - { n: 3, hu: "Menjen csak tovább!", en: "Just keep going! (formal)" }

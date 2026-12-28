@@ -60,9 +60,9 @@ describe('listening frames', () => {
       { text: 'fél nyolc', voices: 'single' },
       { text: 'nyolc óra', voices: 'male' }
     ]);
-    // Wanted both ways, a text gets the pair.
+    // Wanted both ways, a text gets a clip in each voice, and no pair: its `f` is the voice of `n`.
     const both = [{ ...type, audioStrings: () => [{ text: 'a', voices: 'single' }, { text: 'a', voices: 'male' }], discover: () => docs }];
-    expect(collectAudio('unused', both as never)).toEqual([{ text: 'a', voices: 'paired' }]);
+    expect(collectAudio('unused', both as never)).toEqual([{ text: 'a', voices: 'male' }, { text: 'a', voices: 'single' }]);
   });
 
   it.each([
