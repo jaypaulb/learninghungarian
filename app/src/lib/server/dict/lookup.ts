@@ -44,6 +44,8 @@ export interface Candidate extends Explanation {
   composed?: true;
   /** Say so beside the reading ("archaic"). Absent for a form in ordinary use. */
   usage?: Usage[];
+  /** How the dictionary spells the form: only where it was found with accents and capitals ignored. */
+  spelling?: string;
 }
 
 export interface Candidates {
@@ -83,7 +85,7 @@ export type Resolution =
     } & Explanation);
 
 /** A reading before it is explained, with the spelling in the dictionary that gave it. */
-type Row = Omit<Candidate, keyof Explanation> & { spelling: string };
+type Row = Omit<Candidate, keyof Explanation | 'spelling'> & { spelling: string };
 
 /** What `form` and `lemma` find, in a stable order. */
 async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
@@ -174,7 +176,7 @@ const unmarkOwnSpelling = (spellings: string[]) => (c: Row) =>
   c.formOf && spellings.includes(c.lemma) ? { ...c, tags: [] } : c;
 
 /** Sentence punctuation around a word, as a tap on running text gives it. */
-const EDGES = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+export const EDGES = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
 const VERBAL_PREFIXES = new Set(
   `abba agyon alá át be bele benn egybe el elé ellen elő előre fel föl félre felül fölül fenn fönn haza hátra helyre
@@ -186,6 +188,14 @@ const VERBAL_PREFIXES = new Set(
 function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
   const { labels, parts } = explain(form ?? '', c.lemma, c.pos, c.tags);
   return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
+}
+
+/** Every reading of these spellings with accents and capitals ignored, by rank, each with the dictionary's spelling. */
+export async function plainReadings(...words: string[]): Promise<Candidate[]> {
+  const plain = words.map((w) => stripDiacritics(w.toLowerCase()));
+  const loose = dropPages(await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain)));
+  // Not the spelling of the dictionary, so it is not divided.
+  return loose.map((c) => ({ ...explained(c), spelling: c.spelling }));
 }
 
 async function spelled(word: string): Promise<Candidates> {
@@ -217,10 +227,8 @@ async function spelled(word: string): Promise<Candidates> {
     const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
     return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
   }
-  const plain = [stripDiacritics(word.toLowerCase())];
-  const loose = dropPages(await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain)));
-  // Not the spelling of the dictionary, so it is not divided.
-  return { candidates: loose.map((c) => explained(c)), accentInsensitive: loose.length > 0 };
+  const loose = await plainReadings(word);
+  return { candidates: loose, accentInsensitive: loose.length > 0 };
 }
 
 export async function candidates(form: string): Promise<Candidates> {

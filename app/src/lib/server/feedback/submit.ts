@@ -33,22 +33,23 @@ export async function submitFeedback(opts: {
 
   const db = getDb();
   const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
-  const recent = await db
-    .select({ n: sql<number>`count(*)` })
-    .from(feedback)
-    .where(and(eq(feedback.userId, opts.userId), gte(feedback.createdAt, hourAgo)));
-  if (Number(recent[0].n) >= MAX_PER_HOUR) {
-    throw new FeedbackError('rate_limited', 'too many submissions — try again in an hour');
-  }
-
   let contentVersion: number | null = null;
   if (opts.lessonId) {
     const lesson = (await db.select().from(lessons).where(eq(lessons.id, opts.lessonId)))[0];
     contentVersion = lesson?.contentVersion ?? null;
   }
 
-  const row = (
-    await db
+  const row = await db.transaction(async (tx) => {
+    // One at a time per learner, or posts sent together would all count the same rows.
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`feedback:${opts.userId}`}, 0))`);
+    const recent = await tx
+      .select({ n: sql<number>`count(*)` })
+      .from(feedback)
+      .where(and(eq(feedback.userId, opts.userId), gte(feedback.createdAt, hourAgo)));
+    if (Number(recent[0].n) >= MAX_PER_HOUR) {
+      throw new FeedbackError('rate_limited', 'too many submissions — try again in an hour');
+    }
+    const [added] = await tx
       .insert(feedback)
       .values({
         userId: opts.userId,
@@ -58,8 +59,9 @@ export async function submitFeedback(opts: {
         message,
         consentContact: opts.consentContact ? 1 : 0
       })
-      .returning()
-  )[0];
+      .returning();
+    return added;
+  });
 
   const issueNumber = await createGithubIssue(row.id, opts.lessonId, opts.exerciseId);
   if (issueNumber) {

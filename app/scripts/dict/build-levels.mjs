@@ -13,31 +13,22 @@ import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { contentTypes } from '../content-types.mjs';
 import { readLines } from './import-kaikki.mjs';
-import { HEADER, LEVELS, LEVELS_FILE, applyLevels, parseLevels, readLabelledLists, readThemes } from './levels.mjs';
+import { HEADER, LEVELS, LEVELS_FILE, applyLevels, byMeaning, parseLevels, readLabelledLists, readThemes, words } from './levels.mjs';
 
 // Pinned, so that a rebuild gives the same list.
 const URL_50K =
   'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/hu/hu_50k.txt';
 const RANK_LIMITS = [600, 1500, 3000, 5000]; // the last rank of A1, A2, B1, B2
 const BATCH = 500;
-// Parts of speech that are not words of running text; used only where a spelling has nothing else.
 const LABELS = ['vulgar', 'offensive', 'derogatory', 'slur'];
-const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'prefix', 'infix', 'interfix', 'circumfix', 'abbrev']);
 export const UD_POS = /** @type {Record<string, string[]>} */ ({
   NOUN: ['noun'], PROPN: ['name'], VERB: ['verb'], AUX: ['verb'], ADJ: ['adj'], ADV: ['adv'],
   PRON: ['pron'], DET: ['article', 'det', 'pron'], ADP: ['postp'], CCONJ: ['conj'], SCONJ: ['conj'],
   NUM: ['num'], INTJ: ['intj'], PART: ['particle']
 });
 const POS_ORDER = ['verb', 'noun', 'adj', 'adv', 'pron', 'conj', 'num', 'article', 'det', 'postp', 'particle', 'intj', 'name'];
-const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'before', 'also', 'i', 'you', 'it']);
 
-/** @typedef {{ lemma: string, pos: string, gloss: string }} Entry */
-
-/** Words only, unless there is nothing else under this spelling. */
-const words = (/** @type {Entry[]} */ list) => {
-  const found = list.filter((e) => !NOT_WORDS.has(e.pos));
-  return found.length ? found : list;
-};
+/** @typedef {import('./levels.mjs').Entry} Entry */
 
 /**
  * The entry that the count of a surface form belongs to, or null.
@@ -54,14 +45,6 @@ export function pickEntry(candidates, analysis) {
   const score = (/** @type {Entry} */ e) =>
     (wanted.includes(e.pos) ? wanted.indexOf(e.pos) : 100) * 100 + (POS_ORDER.indexOf(e.pos) + 1 || 99);
   return found.sort((a, b) => score(a) - score(b))[0] ?? null;
-}
-
-/** Of homographs, those whose meaning shares a word with `english`; all of them if none does. */
-export function byMeaning(/** @type {Entry[]} */ entries, /** @type {string} */ english) {
-  const found = words(entries);
-  const want = (english.replace(/\(.*?\)/g, ' ').toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !STOP.has(w));
-  const matching = found.filter((e) => want.some((w) => new RegExp(`\\b${w}\\b`, 'i').test(e.gloss)));
-  return matching.length ? matching : found;
 }
 
 export function levelOfRank(/** @type {number} */ rank) {
