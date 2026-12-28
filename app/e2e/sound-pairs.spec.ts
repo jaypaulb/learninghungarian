@@ -34,7 +34,7 @@ test.beforeAll(async () => {
 
 /** The words of the clips on the page, each as [voice, word]. */
 const clips = (page: Page) =>
-  page.locator('[data-exercise-type] audio').evaluateAll((all) => all.map((a) => a.getAttribute('src')!.match(/\/audio\/([^/]+)\/([0-9a-f]+)\.mp3$/)!.slice(1)));
+  page.locator('[data-exercise-type] audio').evaluateAll((all) => all.map((a) => a.getAttribute('src')!.match(/\/audio\/([^/]+)\/([0-9a-f]+)\.mp3\?v=[0-9a-f]{12}$/)!.slice(1)));
 
 async function answer(page: Page, right = true) {
   const words = (await clips(page)).map(([, clip]) => WORDS[clip]);
@@ -69,13 +69,13 @@ test('an answer to a pair that is still being checked is refused', async ({ page
   }
 });
 
-test('a round with confirmed clips: both tasks, scored and recorded', async ({ page }) => {
+test('a round of 20 from one confirmed pair: both tasks, scored and recorded', async ({ page }) => {
   await page.context().setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-sounds-${randomUUID()}@example.com` });
   await testAudio(page);
   const res = await page.goto(`/practice/${FIXTURE}`);
   expect(res!.headers()['cache-control']).toBe('private, no-store');
-  for (let n = 1; n <= 4; n++) {
-    await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 4`);
+  for (let n = 1; n <= 20; n++) {
+    await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 20`);
     const play = page.getByRole('button', { name: /^play: / }).last();
     await play.click();
     await expect.poll(() => page.locator('[data-exercise-type] audio').last().evaluate((a: HTMLAudioElement) => a.played.length)).toBeGreaterThan(0);
@@ -83,11 +83,11 @@ test('a round with confirmed clips: both tasks, scored and recorded', async ({ p
     await expect(page.getByTestId('feedback')).toContainText(n === 1 ? 'Not quite' : 'Correct!');
     await page.getByRole('button', { name: /Next|See your score/ }).click();
   }
-  await expect(page.getByTestId('round-result').getByRole('heading', { level: 2 })).toHaveText('3 of 4 right first time');
+  await expect(page.getByTestId('round-result').getByRole('heading', { level: 2 })).toHaveText('19 of 20 right first time');
   const data = async () => (await page.request.get('/account/export')).json();
-  await expect.poll(async () => (await data()).attemptLog.length).toBe(4);
+  await expect.poll(async () => (await data()).attemptLog.length).toBe(20);
   const { attemptLog, skills } = await data();
-  expect(attemptLog.map((a: { ref: string }) => a.ref.replace(`drill:${FIXTURE}:`, '')).sort()).toEqual([
+  expect([...new Set(attemptLog.map((a: { ref: string }) => a.ref.replace(`drill:${FIXTURE}:`, '')))].sort()).toEqual([
     'same:mar-már-different', 'same:mar-már-same', 'which:mar-már-mar', 'which:mar-már-már'
   ]);
   expect(skills).toEqual([expect.objectContaining({ tag: 'vowel-length' })]);
@@ -98,17 +98,19 @@ test('only confirmed clips are played, also for a visitor who chose the other vo
   await page.addInitScript(() => localStorage.setItem('voice', 'm'));
   await testAudio(page);
   const heard = new Set<string>();
-  for (let round = 0; round < 3; round++) {
-    await page.goto(`/practice/${FIXTURE}`);
-    for (let n = 1; n <= 4; n++) {
-      await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 4`);
-      for (const [voice, clip] of await clips(page)) {
-        heard.add(voice);
-        expect(['mar', 'már']).toContain(WORDS[clip]);
-      }
-      await answer(page);
-      await page.getByRole('button', { name: /Next|See your score/ }).click();
+  let before: string[] = [];
+  await page.goto(`/practice/${FIXTURE}`);
+  for (let n = 1; n <= 20; n++) {
+    await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 20`);
+    const now = await clips(page);
+    for (const [voice, clip] of now) {
+      heard.add(voice);
+      expect(['mar', 'már']).toContain(WORDS[clip]);
     }
+    expect(now.map(String).filter((c) => before.includes(c))).toEqual([]);
+    before = now.map(String);
+    await answer(page);
+    await page.getByRole('button', { name: /Next|See your score/ }).click();
   }
   expect([...heard].filter((voice) => !CONFIRMED.includes(voice))).toEqual([]);
 });
@@ -122,7 +124,7 @@ test('a listener answers clips only, with a plain yes or no', async ({ browser }
   const item = page.getByTestId('review-item');
   await expect(item).toContainText('Jól hallható a különbség?');
   await expect(item).toContainText('not “');
-  await expect(item.locator('audio')).toHaveAttribute('src', /\/audio\/[a-z0-9-]+\/[0-9a-f]{20}\.mp3$/);
+  await expect(item.locator('audio')).toHaveAttribute('src', /\/audio\/[a-z0-9-]+\/[0-9a-f]{20}\.mp3\?v=[0-9a-f]{12}$/);
   await expectNoA11yViolations(page);
   await shots(page, 'P08', 'listener');
   const src = (await item.locator('audio').getAttribute('src'))!;
@@ -132,6 +134,12 @@ test('a listener answers clips only, with a plain yes or no', async ({ browser }
   // Taken back, so that no real clip keeps an answer.
   await page.getByRole('button', { name: /Visszavonás/ }).click();
   await expect(item.locator('audio')).toHaveAttribute('src', src);
+
+  await page.goto('/admin/reviews');
+  await expect(page.getByTestId('coverage-audio')).toContainText('Sound clips');
+  await expect(page.getByTestId('coverage-row').filter({ hasText: 'audio' })).toHaveCount(0);
+  await expectNoA11yViolations(page);
+  await shots(page, 'P08', 'coverage', page.getByTestId('coverage-audio'));
   await context.close();
 });
 

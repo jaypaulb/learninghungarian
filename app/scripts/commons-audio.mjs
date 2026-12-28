@@ -53,7 +53,10 @@ async function get(/** @type {string} */ url) {
 async function main() {
   const { bundle } = parseArgs({ options: { bundle: { type: 'string' } } }).values;
   if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) throw new Error('name the bundle for the new clips: -- --bundle <name>');
-  if (!process.env.COMMONS_USER_AGENT) throw new Error('set COMMONS_USER_AGENT to a client name with a contact address: Wikimedia refuses others (https://w.wiki/4wJS)');
+  if (!process.env.COMMONS_USER_AGENT) {
+    console.error('audio:commons: set COMMONS_USER_AGENT to a client name with a contact address: Wikimedia refuses others (https://w.wiki/4wJS)');
+    process.exit(1);
+  }
   const manifest = loadManifest();
   const words = collectAudio(process.env.CONTENT_DIR ?? 'content')
     .filter((a) => a.voices === 'every' && !hasVoice(manifest, audioId(a.text), 'commons'))
