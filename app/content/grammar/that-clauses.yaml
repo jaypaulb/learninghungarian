@@ -1,0 +1,74 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: that-clauses
+title: "I think that, I hope that: hogy"
+summary: "Hogy joins what you know, think, say or hope to the rest of the sentence: Tudom, hogy itt vagy. In writing, a comma stands before it."
+level: B1
+skill: opinions
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-news-current-events]
+related: [conjunctions, definite-or-indefinite, who-which-where]
+drill: drill-that-clauses
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Remélem, hogy jól vagy"
+  - "Azt hiszem, hogy igazad van"
+  - "Örülök annak, hogy itt vagy"
+  - "Remélem, jól vagy"
+  - "Azt akarom, hogy itt maradj"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        After verbs such as tud (know), hisz (believe), remél (hope) and mond (say), that is
+        hogy: Remélem, hogy jól vagy (I hope that you are well). When the part with hogy is
+        the object of the verb, the verb usually has its definite endings: tudom, remélem.
+  - type: prose
+    payload:
+      text: >-
+        Hungarian often announces the part with hogy by a small word. It is azt with many
+        verbs: Azt hiszem, hogy igazad van (I think you are right). With gondol it can also
+        be úgy (so). The word takes the ending that the verb needs: Örülök annak, hogy itt
+        vagy (I am glad that you are here).
+  - type: prose
+    payload:
+      text: >-
+        In speech hogy is often dropped after such verbs, and the comma stays in writing:
+        Remélem, jól vagy.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["You want to say", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["know", "Tudom, hogy sokat dolgozol.", "I know that you work a lot."]
+        - ["think", "Azt hiszem, hogy igazad van.", "I think you are right."]
+        - ["hope", "Remélem, hogy jól vagy.", "I hope you are well."]
+        - ["be glad", "Örülök, hogy itt vagy.", "I am glad you are here."]
+        - ["an opinion", "Úgy gondolom, hogy ez jó hír.", "I think that this is good news."]
+        - ["a wish", "Azt akarom, hogy itt maradj.", "I want you to stay here."]
+  - type: example
+    payload:
+      hungarian: "Úgy gondolom, hogy a fesztivál jó ötlet."
+      english: "I think that the festival is a good idea."
+  - type: example
+    payload:
+      hungarian: "Nem vagyok benne biztos, hogy jó ötlet."
+      english: "I'm not sure it's a good idea."
+  - type: example
+    payload:
+      hungarian: "Azt akarom, hogy Péter is eljöjjön."
+      english: "I want Péter to come too."
+  - type: callout
+    payload:
+      text: >-
+        I want you to stay has no that in English. Hungarian normally uses hogy here, and
+        the verb after it has the form of a command: Azt akarom, hogy itt maradj.
