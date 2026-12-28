@@ -1,7 +1,7 @@
 # A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
 id: having-something-done
 title: "Having something done: -at, -et, -tat, -tet"
-summary: "Mosok is I wash, and mosatok is I have something washed. The extra ending says that somebody else does the work."
+summary: "Mosok is I wash, and mosatok is I have something washed. The extra ending says that you get somebody else to do it."
 level: B1
 skill: passive-impersonal
 version: 1
@@ -26,17 +26,19 @@ blocks:
     payload:
       text: >-
         English says I am having the car repaired. Hungarian does this with an ending on the
-        verb: javít (repair), javíttat (have repaired). The person who arranges it is the
-        subject, and somebody else does the work: Megjavíttatom az autót (I am having the
-        car repaired).
+        verb: javít (repair), javíttat (have repaired). The subject gets somebody else to do
+        the action, often by arranging for it: Megjavíttatom az autót (I am having the car
+        repaired).
   - type: prose
     payload:
       text: >-
-        Verbs of one syllable, not counting a prefix, usually take -at or -et: mos, mosat
-        and ír, írat. Longer verbs usually take -tat or -tet, and so do verbs that end in a
-        vowel and -t: csinál, csináltat and épít, építtet. After that come the usual
-        endings, definite or indefinite. The pair eszik (eat) and etet (feed) is a special
-        one to learn.
+        Count the syllables without a prefix and without -ik. One syllable usually takes -at
+        or -et: mos, mosat and ír, írat. Two or more usually take -tat or -tet: csinál,
+        csináltat. Verbs that end in -t look at the sound before it: after a vowel add -tat
+        or -tet (süt, süttet and épít, építtet), after a consonant -at or -et (választ,
+        választat). After that come the usual endings, definite or indefinite. A few verbs
+        change more, such as eszik (eat) and etet (feed), or alszik (sleep) and altat (put
+        to sleep).
   - type: prose
     payload:
       text: >-
