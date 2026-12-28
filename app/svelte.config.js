@@ -4,7 +4,11 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
   preprocess: vitePreprocess(),
-  kit: { adapter: adapter() }
+  kit: {
+    adapter: adapter(),
+    // src/lib/offline/Offline.svelte registers it, once the page has loaded.
+    serviceWorker: { register: false }
+  }
 };
 
 export default config;

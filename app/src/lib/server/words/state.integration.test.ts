@@ -55,6 +55,18 @@ describe.skipIf(!process.env.DATABASE_URL)('known words', { timeout: 60_000 }, (
     expect(by.second).toMatchObject({ exposures: 1, reveals: 0 });
   });
 
+  it('counts a look that is sent again once', async () => {
+    const [user, w] = [await learner(), await word()];
+    const look = { entryId: w.id, eventId: randomUUID() };
+    await post(reveal, user, look);
+    await recordExposure(user, w.id);
+    await post(reveal, user, look);
+    expect((await rows(user))[0]).toMatchObject({ reveals: 1, exposures: 1 });
+    await post(reveal, user, { ...look, eventId: randomUUID() });
+    expect((await rows(user))[0]).toMatchObject({ reveals: 2, exposures: 0 });
+    await expect(post(reveal, user, { ...look, eventId: 'x' })).rejects.toMatchObject({ status: 400 });
+  });
+
   it('stores a sense key lower-cased, with single spaces', async () => {
     const [user, w] = [await learner(), await word()];
     await post(reveal, user, { entryId: w.id, senseKey: '  A  House ' });
