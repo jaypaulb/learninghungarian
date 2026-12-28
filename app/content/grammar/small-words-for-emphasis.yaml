@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: small-words-for-emphasis
+title: "Only, still, after all: small words with a job"
+summary: "Short words such as csak (only), még (still), hiszen (after all) and ugye (right?) add a shade that English often shows with the voice."
+level: B2
+skill: opinions
+version: 1
+status: reviewed
+sources:
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-debate-argumentation]
+related: [also, negation, focus]
+drill: drill-small-words-for-emphasis
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Csak Anna jött el"
+  - "Ülj csak le!"
+  - "Péter még nem dolgozik"
+  - "Péter már nem dolgozik"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Csak (only) usually stands before the part it limits: Csak Anna jött el (Only Anna came).
+        After a command form it can sound inviting: Ülj csak le! (Do sit down!)
+  - type: prose
+    payload:
+      text: >-
+        Még often means still, and már often means already. With nem they are different: még nem
+        is not yet, and már nem is not any more.
+  - type: prose
+    payload:
+      text: >-
+        Other small words show what the speaker thinks. Hiszen (after all) often gives a reason
+        that you both know. Bizony (indeed) stresses that something is true. Ugye asks for
+        agreement, like isn't it or aren't you, and has the same form for every person. Úgyis
+        (anyway) says that something is so in any case. They seldom change the facts, but they do
+        change the tone.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What it adds", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["no more than this", "Csak egy kávét kérek.", "I'd just like a coffee."]
+        - ["going on", "Anna még dolgozik.", "Anna is still working."]
+        - ["not any more", "Anna már nem dolgozik.", "Anna is not working any more."]
+        - ["a known reason", "Siessünk, hiszen késő van!", "Let's hurry; it's late, after all!"]
+        - ["it is really so", "Ez bizony igaz.", "This is true indeed."]
+        - ["do you agree?", "Eljössz, ugye?", "You're coming, aren't you?"]
+        - ["in any case", "Ne siess, úgyis elkéstünk!", "Don't hurry; we're late anyway!"]
+  - type: example
+    payload:
+      hungarian: "Még nem ettem, és már nagyon éhes vagyok."
+      english: "I haven't eaten yet, and I am already very hungry."
+  - type: example
+    payload:
+      hungarian: "Segítek, hiszen a barátom vagy."
+      english: "I'll help you; you're my friend, after all."
+  - type: example
+    payload:
+      hungarian: "Ülj csak le!"
+      english: "Do sit down!"
+  - type: callout
+    payload:
+      text: >-
+        Do not mix up még nem and már nem. Péter még nem dolgozik means that he has not started
+        yet. Péter már nem dolgozik means that he has stopped.
