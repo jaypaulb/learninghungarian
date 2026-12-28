@@ -259,7 +259,7 @@ test('manual: reading a story', async ({ page }) => {
     await page.goto(`${url}/read/story-reader-test`);
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
-    await picture(page, 'read', hidden.first(), 'R02');
+    await picture(page, 'read', hidden.first(), 'R03');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
   } finally {

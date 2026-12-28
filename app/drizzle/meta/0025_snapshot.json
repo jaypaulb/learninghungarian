@@ -1,5 +1,5 @@
 {
-  "id": "fecab996-c102-44d4-8a00-b791102c1d24",
+  "id": "5a724827-826d-44a4-9424-ad84398c350a",
   "prevId": "7b7a595b-b06b-4d5d-9664-d46bcb6e7098",
   "version": "7",
   "dialect": "postgresql",
@@ -3190,6 +3190,12 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "audio_url": {
+          "name": "audio_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -3214,97 +3220,6 @@
           "columns": [
             "story_id",
             "position"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.user_daily": {
-      "name": "user_daily",
-      "schema": "",
-      "columns": {
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "day": {
-          "name": "day",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "active_ms": {
-          "name": "active_ms",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "minutes": {
-          "name": "minutes",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "active_ms / 60000",
-            "type": "stored"
-          }
-        },
-        "reviews": {
-          "name": "reviews",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "exercises": {
-          "name": "exercises",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "stories": {
-          "name": "stories",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "counted_until": {
-          "name": "counted_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "user_daily_user_id_users_id_fk": {
-          "name": "user_daily_user_id_users_id_fk",
-          "tableFrom": "user_daily",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "user_daily_user_id_day_pk": {
-          "name": "user_daily_user_id_day_pk",
-          "columns": [
-            "user_id",
-            "day"
           ]
         }
       },

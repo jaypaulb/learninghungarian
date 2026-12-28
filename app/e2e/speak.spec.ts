@@ -14,7 +14,7 @@ import { allowMicrophone, holdMicrophone, microphoneAsked } from './helpers/micr
 
 const email = () => `e2e-talk-${crypto.randomUUID()}@example.com`;
 // The microphone is Chromium's silent stand-in. launchOptions replace the config's, so muted again.
-test.use({ launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } });
+test.use({ launchOptions: { args: ['--mute-audio', '--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } });
 
 const feedback = {
   corrections: [{ line: 0, said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'What you ask for takes -t.', skill: 'accusative' }],
