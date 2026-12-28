@@ -3,13 +3,13 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { answerByEar, testAudio } from './helpers/by-ear';
 import { shots } from './helpers/screens';
 
-const DRILLS = { numbers: 'Numbers by ear', prices: 'Prices by ear', times: 'Clock times by ear', dates: 'Dates by ear' };
+const DRILLS = { numbers: 'Numbers by ear', 'big-numbers': 'Big numbers by ear', prices: 'Prices by ear', times: 'Clock times by ear', dates: 'Dates by ear' };
 const user = () => ({ 'X-Forwarded-User': `e2e-by-ear-${Date.now()}-${Math.random()}@example.com` });
 
-test('the hub lists the four drills', async ({ page }) => {
+test('the hub lists the drills', async ({ page }) => {
   await page.goto('/practice');
   for (const [id, title] of Object.entries(DRILLS)) {
-    await expect(page.getByRole('link', { name: title })).toHaveAttribute('href', `/practice/drill-${id}-by-ear`);
+    await expect(page.getByRole('link', { name: title, exact: true })).toHaveAttribute('href', `/practice/drill-${id}-by-ear`);
   }
 });
 
@@ -47,6 +47,34 @@ test('the clip plays, and the digits can be typed with a space', async ({ page }
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('feedback')).toContainText('Not quite');
   await expect(page.getByTestId('solution')).toContainText('forint');
+});
+
+test('a clip that will not play can be skipped, and nothing is recorded', async ({ page }) => {
+  await page.context().setExtraHTTPHeaders(user());
+  await page.route('**/audio/**', (route) => route.fulfill({ status: 404 }));
+  await page.goto('/practice/drill-dates-by-ear');
+  const posts: string[] = [];
+  page.on('request', (r) => void (r.method() === 'POST' && r.url().endsWith('/api/attempts') && posts.push(r.url())));
+  let skips = 0;
+  for (let n = 1; n <= 10; n++) {
+    await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 10`);
+    // the write questions have no clip
+    if ((await page.locator('[data-exercise-type]').getAttribute('data-exercise-type')) === 'listening') {
+      await page.getByRole('button', { name: /Play the Hungarian/ }).click();
+      if (!skips) {
+        await expect(page.getByRole('button', { name: 'Skip this one' })).toBeVisible();
+        await expectNoA11yViolations(page);
+        await shots(page, 'P06', 'clip-failed');
+      }
+      await page.getByRole('button', { name: 'Skip this one' }).click();
+      skips++;
+    } else {
+      await answerByEar(page);
+      await page.getByRole('button', { name: /Next|See your score/ }).click();
+    }
+  }
+  await expect(page.getByTestId('round-result').getByRole('heading', { level: 2 })).toHaveText(`${10 - skips} of ${10 - skips} right first time`);
+  await expect.poll(() => posts.length).toBe(10 - skips);
 });
 
 test('the listening drills are accessible, and pictured', { tag: '@a11y' }, async ({ page }) => {

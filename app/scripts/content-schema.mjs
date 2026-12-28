@@ -457,6 +457,15 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
     .strict()
 ]);
 
+// How `value` is written for each `of`
+const QUANTITY_VALUE = {
+  number: /^(0|[1-9]\d{0,5})$/,
+  price: /^(0|[1-9]\d{0,5})$/,
+  time: /^([1-9]|1[0-2]):[0-5]\d$/,
+  date: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+};
+const QUANTITY_EXAMPLE = { number: '1500', price: '1500', time: '7:30', date: '03-15' };
+
 export const drillSchema = z
   .object({
     id: kebab,
@@ -481,12 +490,14 @@ export const drillSchema = z
       }
       if (f.ask === 'listen') {
         if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);
+        if (!unique(f.items.map((i) => i.value ?? i.hu))) fail(`frame ${f.id}: two items with the same value, which names the item`);
+        if (f.of === 'date' && f.items.some((i) => !i.options)) fail(`frame ${f.id}: a date is picked from options, so every item needs them`);
         if (f.write && (!f.of || f.items.some((i) => !i.value))) fail(`frame ${f.id}: write needs of, and a value on every item`);
         for (const i of f.items) {
           if (i.options ? !i.options.includes(i.answer ?? '') || !unique(i.options) : i.answer !== undefined) {
             fail(`frame ${f.id}, "${i.hu}": answer must be one of options, which must differ`);
           }
-          if (f.of && !i.value) fail(`frame ${f.id}, "${i.hu}": of needs a value`);
+          if (f.of && !QUANTITY_VALUE[f.of].test(i.value ?? '')) fail(`frame ${f.id}, "${i.hu}": of ${f.of} needs a value like ${QUANTITY_EXAMPLE[f.of]}`);
         }
         continue;
       }

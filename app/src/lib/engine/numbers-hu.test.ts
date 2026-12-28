@@ -129,6 +129,25 @@ describe('classifyQuantity', () => {
     expect(classifyQuantity('két', 'number', '2', 'kettő')).toBe('correct');
   });
 
+  it('keeps két and kettő apart when the words are written', () => {
+    const write = (input: string, of: 'number' | 'price' | 'time', value: string, said: string) => classifyQuantity(input, of, value, said, true);
+    expect(write('két', 'number', '2', 'kettő')).toBe('wrong');
+    expect(write('huszonkét', 'number', '22', 'huszonkettő')).toBe('wrong');
+    expect(write('tizenkét', 'price', '12', 'tizenkét forint')).toBe('wrong');
+    expect(write('tizenkettő', 'price', '12', 'tizenkét forint')).toBe('correct');
+    expect(write('két forint', 'price', '2', 'két forint')).toBe('correct');
+    expect(write('kettő óra', 'time', '2:00', 'két óra')).toBe('correct');
+    expect(write('kettőszáz', 'number', '200', 'kétszáz')).toBe('wrong');
+  });
+
+  it.each([
+    ['2', 'kettő', 'kettö'],
+    ['22', 'huszonkettő', 'huszonkettö'],
+    ['200', 'kétszáz', 'kétszaz']
+  ])('calls a wrong accent in %s a missing accent, heard or written', (value, said, input) => {
+    for (const wordsOnly of [false, true]) expect(classifyQuantity(input, 'number', value, said, wordsOnly)).toBe('accent');
+  });
+
   it('does not take the digits back when the words are asked for', () => {
     expect(classifyQuantity('1500', 'price', '1500', 'ezerötszáz forint', true)).toBe('wrong');
     expect(classifyQuantity('ezerötszáz', 'price', '1500', 'ezerötszáz forint', true)).toBe('correct');

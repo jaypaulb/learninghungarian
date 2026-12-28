@@ -148,20 +148,28 @@ An `ask: listen` frame speaks a text. The learner types it, or picks what it mea
 
 ```yaml
 frames:
-  - id: bank
+  - id: prices
     ask: listen
-    of: price          # optional: number | price | time | date. The typed answer is then a quantity, see below
+    of: price          # optional: number | price | time | date. What was heard is then judged as a quantity, see below
     write: true        # optional, needs `of`: also ask it the other way round, showing `en` and asking for `hu`
     items:
-      - { hu: "ezerötszáz forint", en: "1500 Ft", value: "1500" }            # typed in digits
-      - { hu: "fél nyolc", en: "7:30", value: "7:30", voice: m }             # voice: n (default) or m
+      - { hu: "ezerötszáz forint", en: "1500 Ft", value: "1500" }
+  - id: times
+    ask: listen
+    of: time
+    items:
+      - { hu: "fél nyolc", en: "7:30", value: "7:30", voice: m }   # voice: n (default) or m
+  - id: dates
+    ask: listen
+    of: date           # a date is always picked, never typed
+    items:
       - { hu: "március tizenötödike", en: "15 March", value: "03-15",
-          options: ["15 March", "13 March", "15 May", "30 March"], answer: "15 March" }  # picked, not typed
+          options: ["15 March", "13 March", "15 May", "30 March"], answer: "15 March" }
 ```
 
 - `hu` is what is said, and the sentence shown after the answer. `en` is shown with it, and is the question of `write`.
 - Without `of` and `options`, the learner types the Hungarian they heard, checked like any other typed answer (accent-aware).
-- `value` is digits: a number or price as `1500`, a time as `7:30` on the 12-hour clock, a date as `03-15`. It ends the item's ref (`drill:<drill>:<frame>:<value>`, and `…:write-<value>`), so never change one that has been released.
+- `value` is digits: a number or price as `1500`, a time as `7:30` on the 12-hour clock, a date as `03-15`; the import checks it against `of`, and refuses two items with one value. It ends the item's ref (`drill:<drill>:<frame>:<value>`, and `…:write-<value>`), so never change one that has been released.
 - Clips: every `hu` gets one, from the voice of its item, so that a drill mixes two speakers. `audio:generate` makes them, `audio:qa` checks them, and the import fails on a missing one. An item stored without a clip is never asked.
 - One or two words are judged by `audio:qa` on length and pauses only. For numbers, also read what the transcriber hears: it catches a garbled take that those checks pass.
 
@@ -169,11 +177,14 @@ frames:
 
 - **numbers and prices:** `1500`, `1 500`, `1.500`, `1,500`, `12 ezer`; for a price also with `Ft`, `HUF`, `forint`, `,-` or `,00`;
 - **times:** `7:30`, `19:30`, `7.30`, `7h30`, `730`, `7 30`, `7 óra 30 perc`, `fél 8`; for a full hour `8` or `8 óra`; for twelve also `dél` and `éjfél`. A clip says neither morning nor evening, so both are right;
-- **words, always accepted:** what was said, with or without spaces and hyphens, `két` or `kettő`, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
-- words without their accents are "check your accents", as everywhere;
+- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
+- **`két` and `kettő`:** in a listening question either will do, anywhere. In a `write` question `két` is right only before a noun (`két forint`, where `kettő` may stand too); alone it is `kettő`;
+- words without their accents, or with a wrong one, are "check your accents", as everywhere;
 - in a `write` item the digits are the question, so only words count.
 
-The number, price, time and date drills (`drills/{numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
+A date item has `options`; there is no typed date. If a clip will not play, the round offers to skip the item, and records nothing.
+
+The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
 
 ### The form comes from the dictionary
 

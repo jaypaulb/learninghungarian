@@ -16,7 +16,9 @@ describe('comparing text and transcript', () => {
     expect(words('Két alma, 5-kor!')).toEqual(['kettő', 'alma', 'ötkor']);
     expect(wordErrorRate('Huszonöt éves vagyok.', '25 éves vagyok')).toBe(0);
     expect(wordErrorRate('tizenegy óra huszonkét perc', '11 óra 22 perc.')).toBe(0);
-    expect(words('emlékét')).toEqual(['emlékét']);
+    expect(wordErrorRate('tíz óra tizenkét perc', '10 óra, 12 perc.')).toBe(0);
+    // Heard as words, the wrong form before a noun still counts.
+    expect(wordErrorRate('huszonkét perc', 'huszonkettő perc')).toBeGreaterThan(0);
     expect(wordErrorRate('– Szia! – Szia!', 'Szia, szia.')).toBe(0);
     expect(wordErrorRate('Van egy kisfiunk.', 'Van egy kis fiunk')).toBe(0);
   });

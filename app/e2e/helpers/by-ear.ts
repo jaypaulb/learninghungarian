@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 type Item = { hu: string; en: string; answer?: string };
 
 /** Every item of the "by ear" drills, to answer whichever a round asks. */
-const ITEMS: Item[] = ['numbers', 'prices', 'times', 'dates'].flatMap(
+const ITEMS: Item[] = ['numbers', 'big-numbers', 'prices', 'times', 'dates'].flatMap(
   (name) => parse(readFileSync(fileURLToPath(new URL(`../../content/drills/${name}.yaml`, import.meta.url)), 'utf8')).frames[0].items
 );
 const clipId = (text: string) => createHash('sha1').update(text).digest('hex').slice(0, 20);

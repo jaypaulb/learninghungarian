@@ -27,9 +27,6 @@ ELEVENLABS_API_KEY. Committed clips (bundle in-git) and recordings are never rep
 /** "20-án" is "huszadikán", "1-jén" is "elsején". Endings like "-en" or "-kor" stay cardinals. */
 const DATE = /(?<!\d)(\d{1,2})\.?-(j?(?:án|én|áig|éig|ától|étől|ára|ére|áról|éről|ai|ei|a|e))(?!\p{L})/gu;
 
-// "két" alone or closing a number (huszonkét), not a word that happens to end so (emlékét)
-const TWO = /^((?:\p{L}*(?:ezer|száz|tizen|huszon|harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven))?)két$/u;
-
 /** The words of a text in the form both sides of the comparison share. */
 export function words(/** @type {string} */ text) {
   const dated = text
@@ -37,11 +34,13 @@ export function words(/** @type {string} */ text) {
     .replace(DATE, (all, d, end) => (d >= 1 && d <= 31 ? (Number(d) === 1 ? `else${end}` : `${ordinal(Number(d))}${end}`) : all))
     .replace(/(?<!\d)(\d{1,2})\.(?=\s+\p{Ll})/gu, (all, d) => (d >= 1 && d <= 31 ? ordinal(Number(d)) : all)); // "3. emeleten"
   return normalize(dated)
+    // the transcriber writes "22 perc" for "huszonkét perc": before óra and perc the form is "két"
+    .replace(/\d+(?= (?:óra|perc)(?!\p{L}))/gu, (d) => (d.length <= 2 ? numberToWords(Number(d)).replace(/kettő$/, 'két') : d))
     .replace(/\d+/g, (d) => (d.length <= 6 ? numberToWords(Number(d)) : d))
     .replace(/(?<=\p{L})[-‐'’](?=\p{L})/gu, '') // "öt-kor" and "ötkor" are one word
     .split(/[\s\p{P}\p{S}]+/u)
     .filter(Boolean)
-    .map((w) => w.replace(TWO, '$1kettő'));
+    .map((w) => (w === 'két' ? 'kettő' : w));
 }
 
 /** Word edits from `text` to `heard`, over the number of words in `text`. */

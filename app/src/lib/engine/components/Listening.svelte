@@ -16,7 +16,7 @@
     /** What to do, instead of "type exactly what you hear". */
     instruction?: string;
   };
-  let { payload, onResult }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, onResult, onAudioFail }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
 
   let value = $state('');
   let picked = $state<number | null>(null);
@@ -38,7 +38,7 @@
 <div>
   <div class="flex items-center gap-3">
     {#if payload.audioUrl}
-      <AudioButton src={payload.audioUrl} label="Play the Hungarian" />
+      <AudioButton src={payload.audioUrl} label="Play the Hungarian" onFail={onAudioFail} />
     {/if}
     <p class="text-sm font-semibold text-slate-600">
       🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : ': what does it mean?'}

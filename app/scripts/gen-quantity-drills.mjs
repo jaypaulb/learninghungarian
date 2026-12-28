@@ -1,4 +1,5 @@
-// Writes the four "by ear" drills: content/drills/{numbers,prices,times,dates}.yaml.
+// Writes the "by ear" drills: content/drills/{numbers,big-numbers,prices,times,dates}.yaml.
+// A1 teaches 0 to 100, so larger numbers and prices (the A2 shopping lesson) are A2.
 //   node scripts/gen-quantity-drills.mjs
 // The bank is fixed (a seeded generator), and the words come from src/lib/engine/numbers-hu.ts.
 // Refs are made of the values, so never change one that has been released; bump VERSION on any change.
@@ -68,18 +69,28 @@ const money = (/** @type {number} */ n) => (n < 10_000 ? String(n) : String(n).r
 /** Every other item is read by the second voice. */
 const items = (/** @type {any[]} */ list) => list.map((item, i) => ({ ...item, voice: i % 2 ? 'm' : 'n' }));
 
+// voices go by the place in the whole list, which the split below keeps
+const numberItems = items(numbers.map((n) => ({ hu: numberToWords(n), en: String(n), value: String(n) })));
+
 const DRILLS = [
   {
     file: 'numbers',
     title: 'Numbers by ear',
     level: 'A1',
     of: 'number',
-    items: items(numbers.map((n) => ({ hu: numberToWords(n), en: String(n), value: String(n) })))
+    items: numberItems.filter((i) => Number(i.value) <= 100)
+  },
+  {
+    file: 'big-numbers',
+    title: 'Big numbers by ear',
+    level: 'A2',
+    of: 'number',
+    items: numberItems.filter((i) => Number(i.value) > 100)
   },
   {
     file: 'prices',
     title: 'Prices by ear',
-    level: 'A1',
+    level: 'A2',
     of: 'price',
     items: items(prices.map((n) => ({ hu: priceWords(n), en: `${money(n)} Ft`, value: String(n) })))
   },

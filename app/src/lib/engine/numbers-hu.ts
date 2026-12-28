@@ -76,14 +76,18 @@ export function dateWords(month: number, day: number): string {
 
 // ---- what counts as the same answer (docs/content-authoring.md, "Drills") ----
 
-/** Spelling that says the same: spaces and hyphens, két/kettő, "egyezer" for "ezer". */
+/** Spelling that says the same: spaces and hyphens, "egyezer" for "ezer". Accents stay, to be told apart. */
 const loose = (s: string) =>
   normalize(s)
     .replace(/[\s-]/g, '')
-    // "ketto" stays without its accent, so that it still reads as a missing accent
-    .replace(/kettő/g, 'két')
-    .replace(/ketto/g, 'ket')
     .replace(/^egy(?=száz|szaz|ezer)/, '');
+
+/**
+ * The két/kettő forms of an expected answer. Heard, either will do anywhere. Written, "két" is right
+ * only before a noun, where "kettő" may stand too (A1, numbers); alone it is "kettő".
+ */
+const twos = (w: string, written: boolean) =>
+  written ? [w, w.replace(/két(?= (óra|perc|forint))/g, 'kettő')] : [w, w.replace(/két/g, 'kettő'), w.replace(/kettő/g, 'két')];
 
 /** 1500, 1 500, 1.500, 1,500 or 12 ezer; null if it is not a whole number written like that. */
 function digits(s: string): number | null {
@@ -111,7 +115,8 @@ function isTime(input: string, hour: number, minute: number): boolean {
 
 /** Every wording of the value that is right: the everyday one and, for a time, the others. */
 function wordings(of: QuantityKind, value: string, said: string): string[] {
-  if (of === 'price') return [said, said.replace(/ forint$/, '')];
+  // without "forint" no noun follows, so a final "két" is "kettő" again
+  if (of === 'price') return [said, said.replace(/ forint$/, '').replace(/két$/, 'kettő')];
   if (of !== 'time') return [said];
   const [hour, minute] = value.split(':').map(Number);
   const twelve = hour % 12 === 0;
@@ -143,6 +148,8 @@ export function classifyQuantity(input: string, of: QuantityKind, value: string,
     }
   }
   const mine = loose(of === 'price' ? typed.replace(/\s*(ft|huf)$/, ' forint') : typed);
-  const results = wordings(of, value, said).map((w) => classifyAnswer(mine, loose(w)));
+  const results = wordings(of, value, said)
+    .flatMap((w) => twos(w, wordsOnly))
+    .map((w) => classifyAnswer(mine, loose(w)));
   return results.includes('correct') ? 'correct' : results.includes('accent') ? 'accent' : 'wrong';
 }
