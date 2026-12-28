@@ -2,8 +2,7 @@
 # NOT for browser tests. It runs with NODE_ENV=production, so it ignores the
 # X-Forwarded-User header the tests sign in with, and it has no draft lessons.
 # For tests use scripts/verify.sh (docs/build-agent-handbook.md).
-# Production runs on HAL's deployrr stack: see deploy/hal/ and
-# docs/runbooks/hal-deploy.md (GHCR image + shared postgresql + Traefik).
+# Production runs in a larger stack: see deploy/hal/ and docs/runbooks/hal-deploy.md.
 services:
   db:
     image: postgres:16
