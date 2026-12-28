@@ -17,6 +17,7 @@ type FormRow = { lemma: string; pos: string; form: string; tags: string[]; uncer
 /** `filler` is what the item's ref ends with. It must differ between the items of one frame. */
 type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; exercise: { type: string; payload: unknown } };
 
+
 /** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames. */
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) => NewItem[] } = {
   form: (frame, forms) =>
@@ -27,6 +28,23 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
       const translation = frame.en.replace(SLOT, () => english);
       const prompt = fillSlot(frame.hu, form, `${SLOT} (${word})`);
       return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, translation } }, sentence: fillSlot(frame.hu, form), translation }];
+    }),
+  listen: (frame) =>
+    frame.items.flatMap(({ hu, en, value, options, answer, audio }) => {
+      // Imported without a clip: there is nothing to hear, so never ask it.
+      if (!audio) return [];
+      const quantity = frame.of && { of: frame.of, value: value!, said: hu };
+      const shuffled = options && shuffle(options);
+      const heard = shuffled
+        ? { audioUrl: audio, mode: 'meaning', options: shuffled, correctIndex: shuffled.indexOf(answer!) }
+        : { audioUrl: audio, mode: 'transcribe', answer: frame.of ? en : hu, quantity, instruction: frame.of && `type the ${frame.of} in digits` };
+      const said = { sentence: hu, translation: en };
+      const items: NewItem[] = [{ filler: value ?? hu, exercise: { type: 'listening', payload: heard }, ...said }];
+      if (frame.write) {
+        const payload = { prompt: `${en} in words: ${SLOT}`, answer: hu, quantity: { ...quantity!, wordsOnly: true }, wide: true };
+        items.push({ filler: `write-${value}`, exercise: { type: 'fill_blank', payload }, ...said });
+      }
+      return items;
     }),
   choice: (frame) => {
     const options = shuffle(frame.options);

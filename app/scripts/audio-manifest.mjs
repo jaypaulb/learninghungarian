@@ -83,15 +83,17 @@ export function addClip(manifest, { text, bundle, ...clip }) {
  * read: the file need not be on this machine.
  * @param {Manifest} manifest
  * @param {string} text
- * @param {'paired' | 'single'} kind single takes the `n` clip, or the pair if another type made one
+ * @param {'paired' | 'single' | 'male'} kind single takes the `n` clip, male the `m` clip (whose address is
+ *   never swapped); both take the pair if another type made one
  * @param {string} context
  */
 export function requireAudio(manifest, text, kind, context) {
   const id = audioId(text);
   if (kind === 'single' && hasVoice(manifest, id, 'n')) return audioUrlFor(text, 'n');
+  if (kind === 'male' && hasVoice(manifest, id, 'm')) return audioUrlFor(text, 'm');
   const missing = ['f', 'm'].filter((voice) => !hasVoice(manifest, id, voice));
   if (!missing.length) return audioUrlFor(text, 'f');
-  const voices = kind === 'single' ? 'n' : missing.join(' and ');
+  const voices = kind === 'single' ? 'n' : kind === 'male' ? 'm' : missing.join(' and ');
   throw new Error(`${context}: missing ${voices} audio for "${text}" (id ${id}) in ${MANIFEST_PATH} — run npm run audio:generate`);
 }
 
