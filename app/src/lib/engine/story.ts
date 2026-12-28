@@ -11,4 +11,6 @@ export type StorySentence = Story['sentences'][number];
 /** One word of a sentence, as stored in `story_sentences.tokens`. */
 export type StoryToken = StorySentence['tokens'][number];
 export type Illustration = z.infer<typeof illustrationSchema>;
+/** What the reader needs of a sentence's picture. */
+export type StoryPicture = Pick<Illustration, 'file' | 'alt'>;
 export type GrammarLevels = z.infer<typeof grammarLevelsSchema>;

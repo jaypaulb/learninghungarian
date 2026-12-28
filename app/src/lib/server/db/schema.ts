@@ -25,7 +25,7 @@ import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
-import type { ExamTopic, Illustration, StoryPhrase, StorySeries, StoryToken } from '../../engine/story';
+import type { ExamTopic, Illustration, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
 import type { WritingFeedback, WritingScores } from '../../writing';
 
 // Minimal table proving migrations run end-to-end.
@@ -200,7 +200,8 @@ export const storySentences = pgTable(
     en: text('en').notNull(),
     speaker: text('speaker', { enum: ['a', 'b'] }), // dialogues only
     tokens: jsonb('tokens').$type<StoryToken[]>().notNull(),
-    audioUrl: text('audio_url') // null only until the next import: rows from before the column
+    audioUrl: text('audio_url'), // null only until the next import: rows from before the column
+    image: jsonb('image').$type<StoryPicture>() // shown above the sentence
   },
   (t) => [primaryKey({ columns: [t.storyId, t.position] })]
 );

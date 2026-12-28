@@ -194,6 +194,13 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
         s.illustration = { file: 'stories/nowhere.webp', alt: 'x', prompt: 'x', seed: 1 };
       })
     ).rejects.toThrow(/nowhere\.webp/);
+    await expect(load((s) => Object.assign(s.sentences[1], { image: { file: 'stories/nowhere.webp', alt: 'x', prompt: 'x', seed: 0 } }))).rejects.toThrow(/x\.yaml s2: missing image/);
+  });
+
+  it('gives the reader the picture of a sentence, without the prompt it was made from', async () => {
+    const file = 'exams/seasons-winter.webp';
+    await load((s) => Object.assign(s.sentences[1], { image: { file, alt: 'A snowman.', prompt: 'x', seed: 0 } }));
+    expect((await getStory(ID))!.sentences.map((s) => s.image)).toEqual([null, { file, alt: 'A snowman.' }]);
   });
 
   it('keeps a question that left the story, with its old version', async () => {
