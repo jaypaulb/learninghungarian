@@ -7,7 +7,7 @@ import { feedback, passwordResets, sessions, users, type User } from './schema';
 import { USER_DATA, type UserDataEntry } from './user-data';
 import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { hashPassword } from '$lib/server/auth/password';
-import { createSession } from '$lib/server/auth/session';
+import { COOKIE, createSession } from '$lib/server/auth/session';
 import { recordUsage } from '$lib/server/ai/metering';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { setSetting } from '$lib/server/settings';
@@ -105,7 +105,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     const { id } = await getOrCreateUserByEmail(`export-${randomUUID()}@example.com`);
     const [user] = await getDb().update(users).set({ passwordHash }).where(eq(users.id, id)).returning();
     let token = '';
-    await createSession(id, { set: (_name: string, value: string) => (token = value) } as unknown as Cookies);
+    await createSession(id, { set: (name: string, value: string) => name === COOKIE && (token = value) } as unknown as Cookies);
     const [session] = await getDb().select().from(sessions).where(eq(sessions.userId, id));
     await recordUsage(id, 11, 22);
     await setSetting(id, 'reviewCap', 12);

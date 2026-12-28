@@ -194,6 +194,16 @@ If `app/drizzle/` conflicts:
 
 `verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
 
+## Adding an endpoint
+
+**A page needs no check of its own that its account is still the signed-in one.** Someone may have signed out, or in to another account, in another tab. `AccountCheck.svelte`, in the root layout, sees to that for every page. It compares the account the page was made for with the cookie `lh_account`, which goes with the session cookie (`app/src/lib/server/auth/account-marker.ts`), when the tab is looked at and before anything is sent. If they differ:
+
+- a POST, PUT, PATCH or DELETE made with `fetch` gets the answer 412 with a `message`, without leaving the browser, and a form is not sent. Handle it like any other refusal: say it was not saved, and keep what was typed. So send with `fetch` or a form, never with `sendBeacon` or `form.submit()`;
+- the page is loaded again for the account that is signed in now. Its components are made anew, so nothing of the last account stays in them;
+- unless a text field has been changed. Then the learner gets a notice first, and loads the page themselves. If a page holds something else that is lost on a reload, such as a conversation, put `data-unsaved` on its element while it does.
+
+This protects against mistakes, not attacks: the endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be sent long after they were made.
+
 ## Adding a test
 
 New logic gets a test.

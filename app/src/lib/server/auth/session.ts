@@ -4,6 +4,7 @@ import { eq, and, gt } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { sessions, users, type User } from '$lib/server/db/schema';
 import { SIGNED_OUT_COOKIE } from '$lib/guest-progress';
+import { accountMarker, setAccountMarker } from './account-marker';
 
 export const COOKIE = 'session';
 const DAYS = 30;
@@ -20,6 +21,7 @@ export async function createSession(userId: string, cookies: Cookies): Promise<v
     secure: process.env.NODE_ENV === 'production',
     expires: expiresAt
   });
+  setAccountMarker(cookies, await accountMarker(userId));
 }
 
 export async function userForSession(token: string | undefined): Promise<User | null> {
@@ -44,6 +46,7 @@ export async function destroySession(cookies: Cookies): Promise<void> {
  */
 export function endSessionCookie(cookies: Cookies): void {
   cookies.delete(COOKIE, { path: '/' });
+  setAccountMarker(cookies, null);
   cookies.set(SIGNED_OUT_COOKIE, '1', {
     path: '/',
     httpOnly: false, // the page reads it and removes it
