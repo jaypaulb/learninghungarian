@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
+import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { writingSchema } from '../../../../scripts/content-schema.mjs';
 import { countWords, MAX_CHARS } from '$lib/writing';
 import { MAX_PROMPT_BYTES, messagesFor } from '$lib/server/ai/writing';
@@ -25,6 +26,20 @@ describe('the writing tasks', () => {
       expect(words, `${p.id}: ${words} words`).toBeLessThanOrEqual(p.maxWords);
       expect(p.model!.length, p.id).toBeLessThanOrEqual(MAX_CHARS);
     }
+  });
+
+  it('gives content:qa every Hungarian string, and nothing to check for structure', () => {
+    const type = contentTypes.find((t) => t.name === 'writing')! as unknown as {
+      discover: (dir: string) => unknown[];
+      hungarianStrings: (docs: unknown[]) => { text: string; kind: string; at: string }[];
+      items: (docs: unknown[]) => unknown[];
+    };
+    const docs = type.discover('content');
+    const strings = type.hungarianStrings(docs);
+    // Task text, four points and the model answer of each task; the English has no accented words.
+    expect(strings).toHaveLength(prompts.length * 6);
+    expect(strings.filter((s) => s.kind === 'answer')).toHaveLength(prompts.length);
+    expect(type.items(docs)).toEqual([]);
   });
 
   it('fits every task with a full text of three-byte characters in the byte limit, far below the 100,000 token price step', () => {

@@ -6,7 +6,7 @@ import { QuotaError } from '$lib/server/ai/metering';
 import { review } from '$lib/server/ai/writing';
 import { spell } from '$lib/server/nlp/client';
 import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
-import { updateTags } from '$lib/server/progress/skills';
+import { updateSkills } from '$lib/server/progress/skills';
 import { DAILY_SUBMISSIONS, type WritingFeedback, type WritingScores } from '$lib/writing';
 import type { WritingPrompt } from './prompts';
 
@@ -109,7 +109,7 @@ export async function submitWriting(
       ref: `writing:${prompt.id}`
     });
     const tags = [...new Set(corrections.flatMap((c) => c.skill ?? []))];
-    if (stored) await updateTags(tx, userId, tags, 'wrong', stored.occurredAt, 0.5);
+    if (stored) await updateSkills(tx, userId, tags, 'wrong', stored.occurredAt, 0.5);
   });
   return id;
 }

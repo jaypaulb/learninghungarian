@@ -4,6 +4,8 @@
 // type-discriminated: new exercise types (listening/speaking, SP3) are
 // additive — no schema migration.
 import { z } from 'zod';
+import { CANONICAL_TAGS } from './dict/tags.mjs';
+import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
 
 export const PAYLOAD_SCHEMA_VERSION = 1;
 
@@ -181,7 +183,8 @@ const examKey = z
 const unique = (/** @type {string[]} */ list) => new Set(list).size === list.length;
 // A key that is only spaces or punctuation would give the point to a blank answer.
 const answerKey = z.string().max(200).regex(/[\p{L}\p{N}]/u, 'an answer needs a letter or a digit');
-const oneGap = (/** @type {{ prompt: string }} */ p) => p.prompt.split('___').length === 2;
+const oneSlot = (/** @type {string} */ s) => s.split(SLOT).length === 2;
+const oneGap = (/** @type {{ prompt: string }} */ p) => oneSlot(p.prompt);
 
 const itemBase = {
   id: examKey,
@@ -351,3 +354,68 @@ export const writingSchema = z
       .refine((all) => new Set(all.map((p) => p.id)).size === all.length, 'duplicate prompt id')
   })
   .strict();
+
+// ---- Drills (content/drills/*.yaml) ----
+
+const kebab = z.string().regex(/^[a-z0-9-]+$/, 'id must be kebab-case');
+const frameBase = {
+  id: kebab,
+  hu: z.string().min(1).refine(oneSlot, `hu needs exactly one ${SLOT}`),
+  en: z.string().min(1),
+  why: z.string().min(1).optional() // one line, shown after the answer
+};
+
+/** One variant per `ask`. What the app makes of each is in src/lib/server/drills/items.ts. */
+export const drillFrameSchema = z.discriminatedUnion('ask', [
+  z
+    .object({
+      ...frameBase,
+      ask: z.literal('form'),
+      en: frameBase.en.refine(oneSlot, `en needs exactly one ${SLOT}`),
+      pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
+      tags: z
+        .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
+        .min(1)
+        .refine(unique, 'the same tag twice'),
+      fillers: z // dictionary word: its English in this sentence
+        .record(z.string().min(1), z.string().min(1))
+        .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')
+    })
+    .strict(),
+  z
+    .object({
+      ...frameBase,
+      ask: z.literal('choice'),
+      options: z.array(z.string().min(1)).min(2),
+      answer: z.string().min(1)
+    })
+    .strict()
+]);
+
+export const drillSchema = z
+  .object({
+    id: kebab,
+    title: z.string().min(1),
+    skill: z.string().min(1), // an id from content/skills.yaml
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    srs: z.array(z.string()).default([]), // review cards that every answer counts for
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    frames: z.array(drillFrameSchema).min(1)
+  })
+  .strict()
+  .superRefine((drill, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (!unique(drill.frames.map((f) => f.id))) fail('duplicate frame id');
+    for (const f of drill.frames) {
+      if (f.ask === 'choice') {
+        if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
+        if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
+        if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);
+      }
+    }
+  });

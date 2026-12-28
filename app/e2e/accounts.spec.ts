@@ -1,5 +1,6 @@
 import { test, expect } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
+import { shots } from './helpers/screens';
 
 // No X-Forwarded-User here: these specs exercise the real sign-up / sign-in flow.
 const email = () => `e2e-acct-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
@@ -42,6 +43,16 @@ test('progress is saved per account and survives a new session', async ({ page, 
   const exp = await (await page.request.get('/account/export')).json();
   expect(exp.exerciseProgress.length).toBeGreaterThan(0);
   expect(JSON.stringify(exp)).not.toContain('scrypt');
+});
+
+test('sign-up says what is wrong with an address that is not plain local@domain', async ({ page }) => {
+  await page.goto('/signup');
+  // The browser's own email check lets this one through, so the server's message is what is seen.
+  await page.getByLabel('Email').fill('learner@example');
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await expect(page.getByRole('alert')).toContainText('The part after the @ must be a domain such as example.com');
+  await shots(page, 'issue-254', 'signup-refused');
 });
 
 test('wrong password, short password and duplicate email are refused', async ({ page }) => {

@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { exerciseTags, userSkillState } from '$lib/server/db/schema';
+import { userSkillState } from '$lib/server/db/schema';
 import type { AnswerClass } from '$lib/engine/validate';
 import { getPlacement } from '$lib/server/placement';
 
@@ -12,25 +12,12 @@ const NEWEST = 0.2; // weight of the newest answer in the score
 const MIN_ATTEMPTS = 5;
 
 /**
- * Count one answer for each skill tag of the exercise. The first answer of a tag sets its score.
+ * Count one answer for each of these skill tags. The first answer of a tag sets its score.
  * Call it only for a new event, in the transaction that stored it (the user's row is locked there).
+ * `weight` below 1 moves the score less: a correction of free writing counts half (0.5), and a
+ * first answer then starts the score that far from the middle.
  */
 export async function updateSkills(
-  tx: Tx,
-  userId: string,
-  exerciseId: string,
-  result: AnswerClass,
-  occurredAt: Date
-): Promise<void> {
-  const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
-  await updateTags(tx, userId, tags.map((t) => t.tag), result, occurredAt);
-}
-
-/**
- * The same for tags named directly. `weight` below 1 moves the score less: a correction of free
- * writing counts half (0.5), and a first answer then starts the score that far from the middle.
- */
-export async function updateTags(
   tx: Tx,
   userId: string,
   tags: string[],
