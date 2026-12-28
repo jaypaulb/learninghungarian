@@ -471,7 +471,8 @@ async function main() {
     const { readSampleWords } = await import('./sample-words.mjs');
     const words = readSampleWords();
     const sampleTop = top.filter((w) => words.has(w));
-    // Every word of a sample sentence is in the sample dictionary, so no link is lost in tests.
+    // Every word of a sample sentence is a line of the sample dictionary. A few (`lehet`) are imported there
+    // as forms, not entries, so their links are not made in tests.
     const within = chosen.filter((s) => s.words.every((w) => words.has(`${w.lemma}\t${w.pos}`)));
     const sample = select(within, sampleTop, { perWord: PER_WORD, max: SAMPLE }).sort((a, b) => Number(a.sourceId) - Number(b.sourceId));
     writeFileSync(SAMPLE_FILE, lines(sample));
