@@ -103,8 +103,8 @@ test('/conjugate leads from the page of a verb form to the tables of its verb', 
   await expect(page.locator('#verb-forms')).toBeInViewport();
   await expect(page.getByRole('table', { name: 'Present' })).toBeVisible();
   // A noun: no verb in the sample or in the full dictionary.
-  await page.goto('/conjugate?q=asztal');
-  await expect(page.getByRole('status')).toContainText('No verb found for “asztal”');
+  await page.goto('/conjugate?q=könyvtár');
+  await expect(page.getByRole('status')).toContainText('No verb found for “könyvtár”');
 });
 
 test('an adjective has the possessive table too, though the dictionary gives it no such forms', async ({ page }) => {
