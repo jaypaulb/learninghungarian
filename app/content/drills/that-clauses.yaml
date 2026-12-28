@@ -1,0 +1,70 @@
+id: drill-that-clauses
+title: "I think that you are right"
+skill: opinions
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: good-idea
+    ask: choice
+    hu: "Úgy gondolom, ___ a fesztivál jó ötlet."
+    en: "I think that the festival is a good idea."
+    options: ["mert", "ha", "hogy"]
+    answer: "hogy"
+    why: "That: hogy."
+  - id: i-know
+    ask: choice
+    hu: "___, hogy sokat dolgozol."
+    en: "I know that you work a lot."
+    options: ["Tudok", "Tudom", "Tudni"]
+    answer: "Tudom"
+    why: "The part with hogy counts as a definite object."
+  - id: i-hope
+    ask: choice
+    hu: "___, hogy jól vagy."
+    en: "I hope that you are well."
+    options: ["Remélek", "Remélem", "Remélni"]
+    answer: "Remélem"
+    why: "The part with hogy counts as a definite object."
+  - id: i-believe
+    ask: choice
+    hu: "___ hiszem, hogy igazad van."
+    en: "I think you are right."
+    options: ["Annak", "Az", "Azt"]
+    answer: "Azt"
+    why: "The word that points to the part with hogy: azt."
+  - id: glad-that
+    ask: choice
+    hu: "Örülök ___, hogy itt vagy."
+    en: "I am glad that you are here."
+    options: ["azt", "azzal", "annak"]
+    answer: "annak"
+    why: "örül takes -nak or -nek, so annak."
+  - id: stay-here
+    ask: choice
+    hu: "Azt akarom, hogy itt ___."
+    en: "I want you to stay here. (to a friend)"
+    options: ["maradsz", "maradni", "maradj"]
+    answer: "maradj"
+    why: "After azt akarom, hogy: the command form."
+  - id: where-is-anna
+    ask: choice
+    hu: "Nem ___, hogy hol van Anna."
+    en: "I don't know where Anna is."
+    options: ["tudok", "tud", "tudom"]
+    answer: "tudom"
+    why: "The part with hogy counts as a definite object."
+  - id: not-sure
+    ask: choice
+    hu: "Nem vagyok benne biztos, ___ jó ötlet."
+    en: "I'm not sure that it's a good idea."
+    options: ["mert", "hogy", "és"]
+    answer: "hogy"
+    why: "That: hogy."

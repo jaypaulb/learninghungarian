@@ -24,6 +24,7 @@
     {#if data.user?.reviewer}
       <li><a href="/review-queue" class={row}>Review queue <span lang="hu" class="font-normal text-text-muted">Ellenőrzés</span></a></li>
     {/if}
+    <li><a href="/offline" class={row}>Saved for offline</a></li>
     <li><a href="/about" class={row}>About, privacy and data</a></li>
     {#if data.user}
       <li>

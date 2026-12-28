@@ -1,0 +1,78 @@
+id: drill-reported-speech
+title: "What did she say?"
+skill: complex-sentences
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: was-ill-then
+    ask: choice
+    hu: "Péter tegnap azt mondta, hogy ___."
+    en: "Péter said yesterday that he was ill. (ill at that moment)"
+    options: ["beteg volt", "beteg", "beteg lenne"]
+    answer: "beteg"
+    why: "The tense of his own words stays: beteg."
+  - id: at-home
+    ask: choice
+    hu: "Anna megkérdezte, hogy otthon ___."
+    en: "Anna asked whether I was at home."
+    options: ["vagyok", "voltam", "vagyok-e"]
+    answer: "vagyok-e"
+    why: "Whether: -e on the verb."
+  - id: where-i-live
+    ask: choice
+    hu: "Péter megkérdezte, hogy ___ lakom."
+    en: "Péter asked where I lived."
+    options: ["ahol", "hol", "ott"]
+    answer: "hol"
+    why: "The question word stays."
+  - id: is-it-open
+    ask: choice
+    hu: "Nem tudom, hogy nyitva ___ a bolt."
+    en: "I don't know whether the shop is open."
+    options: ["van", "van-e", "volt"]
+    answer: "van-e"
+    why: "Whether: -e on the verb."
+  - id: told-to-wait
+    ask: choice
+    hu: "Anna azt mondta, hogy ___ egy kicsit."
+    en: "Anna told me to wait a little."
+    options: ["várok", "várjak", "vártam"]
+    answer: "várjak"
+    why: "A request takes the command form, here in the I form."
+  - id: told-to-rest
+    ask: choice
+    hu: "Az orvos azt mondta, hogy sokat ___."
+    en: "The doctor told me to rest a lot."
+    options: ["pihenek", "pihenjek", "pihentem"]
+    answer: "pihenjek"
+    why: "A request takes the command form, here in the I form."
+  - id: comes-tomorrow
+    ask: choice
+    hu: "Anna ___ mondta, hogy holnap jön."
+    en: "Anna said that she was coming tomorrow."
+    options: ["annak", "azt", "az"]
+    answer: "azt"
+    why: "It points to the part with hogy: azt."
+  - id: asked-when
+    ask: choice
+    hu: "Péter ___, hogy mikor indul a vonat."
+    en: "Péter asked what time the train was leaving."
+    options: ["megkérte", "megkérdezte", "megmondta"]
+    answer: "megkérdezte"
+    why: "Ask a question: megkérdez. Megkér is to ask somebody to do something."
+  - id: tell-peter
+    ask: choice
+    hu: "Mondd meg Péternek, ___ később jövök."
+    en: "Tell Péter that I'm coming later."
+    options: ["mert", "hogy", "ha"]
+    answer: "hogy"
+    why: "That: hogy."

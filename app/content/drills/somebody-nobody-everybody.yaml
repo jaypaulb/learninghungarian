@@ -1,0 +1,83 @@
+id: drill-somebody-nobody-everybody
+title: "Is anybody there?"
+skill: pronouns
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: nobody-came
+    ask: choice
+    hu: "___ nem jött."
+    en: "Nobody came."
+    options: ["Valaki", "Bárki", "Senki"]
+    answer: "Senki"
+    why: "Nobody: senki, and nem as well."
+  - id: want-nothing
+    ask: choice
+    hu: "Köszönöm, nem kérek ___."
+    en: "Thank you, I don't want anything."
+    options: ["valamit", "semmit", "semmi"]
+    answer: "semmit"
+    why: "Not anything, so nothing at all: semmit."
+  - id: anybody-here
+    ask: choice
+    hu: "Van itt ___?"
+    en: "Is anybody here?"
+    options: ["senki", "valaki", "mindenki"]
+    answer: "valaki"
+    why: "In a question, anybody is usually valaki."
+  - id: anybody-can
+    ask: choice
+    hu: "___ bejöhet, nem kell jegy."
+    en: "Anybody can come in. You do not need a ticket."
+    options: ["Senki", "Bármi", "Bárki"]
+    answer: "Bárki"
+    why: "It does not matter who: bárki."
+  - id: knows-everybody
+    ask: choice
+    hu: "Anna ___ ismer."
+    en: "Anna knows everybody."
+    options: ["mindenki", "valakit", "mindenkit"]
+    answer: "mindenkit"
+    why: "The object has -t: mindenkit."
+  - id: hear-something
+    ask: choice
+    hu: "___ hallok."
+    en: "I can hear something."
+    options: ["Valami", "Valamit", "Semmit"]
+    answer: "Valamit"
+    why: "The object has -t: valamit."
+  - id: always-late
+    ask: choice
+    hu: "Péter ___ késik."
+    en: "Péter is always late."
+    options: ["soha", "valamikor", "mindig"]
+    answer: "mindig"
+  - id: never-been
+    ask: choice
+    hu: "___ nem voltam Londonban."
+    en: "I have never been to London."
+    options: ["Mindig", "Soha", "Valamikor"]
+    answer: "Soha"
+    why: "Never: soha, and nem as well."
+  - id: nowhere
+    ask: choice
+    hu: "Nem találom ___ a kulcsot."
+    en: "I can't find the key anywhere."
+    options: ["valahol", "mindenhol", "sehol"]
+    answer: "sehol"
+    why: "Not anywhere, so nowhere at all: sehol."
+  - id: everybody-is
+    ask: choice
+    hu: "Mindenki itt ___."
+    en: "Everybody is here."
+    options: ["vannak", "van", "vagyunk"]
+    answer: "van"
+    why: "Mindenki takes the he/she form."

@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: why-and-what-for
+title: "Because and so that: mert, azért, hogy"
+summary: "Mert gives a reason. For a purpose, use hogy with the command form: Azért jöttem, hogy segítsek, I came to help."
+level: B1
+skill: complex-sentences
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-complex-sentences]
+related: [conjunctions, that-clauses, command-sound-changes, for-and-to-fetch]
+drill: drill-why-and-what-for
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Otthon maradok, mert beteg vagyok"
+  - "Mivel esett az eső, otthon maradtunk"
+  - "Csendben vagyok, hogy Anna tudjon aludni"
+  - "Megyek vásárolni"
+  - "Azért jöttem, mert segíteni akarok"
+  - "Azért jöttem, hogy segítsek"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A reason usually comes with mert (because): Otthon maradok, mert beteg vagyok (I am
+        staying at home because I am ill). When the reason comes first, mivel (since) is
+        common: Mivel esett az eső, otthon maradtunk (Since it was raining, we stayed at
+        home). With only a noun, because of is miatt, after the noun: az eső miatt (because
+        of the rain).
+  - type: prose
+    payload:
+      text: >-
+        In a purpose clause with hogy, the verb has the form of a command: Csendben vagyok,
+        hogy Anna tudjon aludni (I am being quiet so that Anna can sleep). When you go
+        somewhere to do something yourself, the -ni form is often enough: Megyek vásárolni
+        (I am going shopping).
+  - type: prose
+    payload:
+      text: >-
+        The word azért can announce either of them, and it often stands in the first half.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["What it gives", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["reason", "Otthon maradok, mert beteg vagyok.", "I'm staying at home because I'm ill."]
+        - ["reason first", "Mivel esett az eső, otthon maradtunk.", "Since it was raining, we stayed at home."]
+        - ["reason, a noun", "Az eső miatt otthon maradtunk.", "We stayed at home because of the rain."]
+        - ["result", "Beteg vagyok, ezért otthon maradok.", "I'm ill, so I'm staying at home."]
+        - ["purpose", "Azért jöttem, hogy segítsek.", "I came to help."]
+        - ["purpose, with going", "Megyek vásárolni.", "I am going shopping."]
+  - type: example
+    payload:
+      hungarian: "Azért tanulok, hogy jól beszéljek magyarul."
+      english: "I study so that I can speak Hungarian well."
+  - type: example
+    payload:
+      hungarian: "Busszal megyek dolgozni, mert nincs autóm."
+      english: "I go to work by bus because I haven't got a car."
+  - type: example
+    payload:
+      hungarian: "Holnap esni fog az eső, ezért nem megyünk a Balatonra."
+      english: "It's going to rain tomorrow, so we're not going to Lake Balaton."
+  - type: callout
+    payload:
+      text: >-
+        Look at the verb. Azért jöttem, mert segíteni akarok gives a reason, with an
+        ordinary verb. Azért jöttem, hogy segítsek gives a purpose, with the command form.

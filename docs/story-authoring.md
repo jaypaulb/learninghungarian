@@ -103,7 +103,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
     npm run audio:qa
     ```
 
-    It needs a Whisper service and may use the graphics card: follow "Checking the clips" under [Audio](content-authoring.md#audio), check the card is free first, and stop your container afterwards. It exits successfully even when clips fail, so read `audio-qa-report.md` and find your story's clips. `flagged` means failed: `npm run audio:qa -- --regen --dry-run` shows what buying new takes would cost, and without `--dry-run` it buys up to 3 takes each. `listen` means a person has to hear it. List what is still `flagged` or `listen` in the pull request: a clip nobody has heard is not checked. The verdicts are only worth as much as the transcriber: with the small CPU model, short sentences fail that are fine, so do not pay for new takes on its word. Then `npm run audio:push -- <batch-name>`, before the pull request. Never commit an MP3.
+    It transcribes the clips with ElevenLabs speech-to-text, so it needs `ELEVENLABS_API_KEY` and is billed: see "Checking the clips" under [Audio](content-authoring.md#audio). It exits successfully even when clips fail, so read `audio-qa-report.md` and find your story's clips. `flagged` means failed: `npm run audio:qa -- --regen --dry-run` shows what buying new takes would cost, and without `--dry-run` it buys up to 3 takes each. `listen` means a person has to hear it. List what is still `flagged` or `listen` in the pull request: a clip nobody has heard is not checked. The verdicts are only worth as much as the transcriber, which can mishear a good clip: listen before you pay for new takes. Then `npm run audio:push -- <batch-name>`, before the pull request. Never commit an MP3.
 
 13. **Mark it reviewed.** Set `status: reviewed` and fill `provenance`, for example:
 
@@ -148,7 +148,8 @@ Nothing enforces these; the check's report gives the word count.
 - [bedtime](../app/content/stories/_series/bedtime.md): an adult reading aloud to a small child.
 - [budapest](../app/content/stories/_series/budapest.md): a family newly arrived in Budapest.
 - [classics](../app/content/stories/_series/classics.md): retold folk tales and works by authors who died before 1956, each on its own.
-- `real-life` and `hungary` have no bible yet: the first package that writes one adds it. `single` needs none.
+- [hungary](../app/content/stories/_series/hungary.md): readers about the country, for the cultural knowledge exam at B1.
+- `real-life` has no bible yet: the first package that writes one adds it. `single` needs none.
 
 ## Rules
 

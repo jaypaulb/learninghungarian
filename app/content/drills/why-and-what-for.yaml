@@ -1,0 +1,77 @@
+id: drill-why-and-what-for
+title: "Why? What for?"
+skill: complex-sentences
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: because-ill
+    ask: choice
+    hu: "Otthon maradok, ___ beteg vagyok."
+    en: "I'm staying at home because I'm ill."
+    options: ["hogy", "ezért", "mert"]
+    answer: "mert"
+    why: "A reason: mert."
+  - id: so-not-working
+    ask: choice
+    hu: "Beteg vagyok, ___ nem megyek dolgozni."
+    en: "I'm ill, so I'm not going to work."
+    options: ["mert", "ezért", "hogy"]
+    answer: "ezért"
+    why: "A result: ezért."
+  - id: came-to-help
+    ask: choice
+    hu: "Azért jöttem, ___ segítsek."
+    en: "I came to help."
+    options: ["mert", "hogy", "ezért"]
+    answer: "hogy"
+    why: "A purpose: hogy and the command form."
+  - id: to-speak-well
+    ask: choice
+    hu: "Azért tanulok, hogy jól ___ magyarul."
+    en: "I study so that I can speak Hungarian well."
+    options: ["beszélek", "beszélni", "beszéljek"]
+    answer: "beszéljek"
+    why: "After hogy for a purpose: the command form."
+  - id: rain-because-of
+    ask: choice
+    hu: "Az eső ___ otthon maradtunk."
+    en: "We stayed at home because of the rain."
+    options: ["mert", "után", "miatt"]
+    answer: "miatt"
+    why: "With a noun: miatt."
+  - id: since-raining
+    ask: choice
+    hu: "___ esett az eső, otthon maradtunk."
+    en: "Since it was raining, we stayed at home."
+    options: ["Ezért", "Hogy", "Mivel"]
+    answer: "Mivel"
+    why: "A reason that comes first: mivel."
+  - id: so-anna-sleeps
+    ask: choice
+    hu: "Csendben vagyok, hogy Anna ___ aludni."
+    en: "I'm being quiet so that Anna can sleep."
+    options: ["tud", "tudjon", "tudott"]
+    answer: "tudjon"
+    why: "After hogy for a purpose: the command form."
+  - id: to-shop
+    ask: choice
+    hu: "A városba megyek ___."
+    en: "I'm going into town to do some shopping."
+    options: ["vásárolok", "vásárolt", "vásárolni"]
+    answer: "vásárolni"
+    why: "Going somewhere to do something: -ni."
+  - id: not-too-hot
+    ask: choice
+    hu: "Kinyitom az ablakot, hogy ne ___ meleg."
+    en: "I'm opening the window so that it isn't hot."
+    options: ["van", "lesz", "legyen"]
+    answer: "legyen"
+    why: "After hogy for a purpose: legyen, with ne."

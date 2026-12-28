@@ -235,7 +235,7 @@ clip from the course is not made again.
 source scripts/dev-env.sh && cd app
 npm run dict:audio -- --dry-run                                  # what is missing, characters, allowance
 ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-2     # --limit <n> clips, --words-only
-npm run audio:qa                                                 # needs a transcriber (STT_BASE_URL)
+npm run audio:qa                                                 # ElevenLabs speech-to-text: needs ELEVENLABS_API_KEY, billed
 npm run audio:push -- dict-2                                     # then commit audio-manifest.json
 npm run dict:coverage                                            # writes docs/word-engine/coverage.md
 ```
@@ -269,7 +269,7 @@ The first build stopped with recordings still to download. To continue:
    After five failures in a row it stops by itself.
 5. It is finished when the dry run says `Missing: 0 recordings`.
 6. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
-   Then `npm run audio:qa` (needs a transcriber), `npm run audio:push -- dict-2`,
+   Then `npm run audio:qa` (needs `ELEVENLABS_API_KEY`, billed), `npm run audio:push -- dict-2`,
    `npm run dict:coverage`, and commit the manifest and the report. `audio:verify` wants every clip on
    disk: `npm run audio:pull` first in another checkout.
 
