@@ -1,0 +1,59 @@
+# A fixture of the browser tests of a real-life dialogue (e2e/story-audio.spec.ts): each line in its speaker's voice.
+# Every clip exists in both voices, and both speakers say the first words, so a wrong voice shows.
+# A draft, so it never ships. Its sentences are reviewed lesson sentences whose recordings are kept in git
+# (bundle `in-git` in the manifest): one from a private bundle is missing on a fresh checkout, and the test fails there.
+id: story-dialogue-test
+title: "Mennyibe kerül?"
+titleEn: "How much is it?"
+level: A1
+series: real-life
+register: formal
+position: 900
+version: 2
+status: draft
+minutes: 1
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok!"
+    en: "Good afternoon!"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+  - id: s2
+    hu: "Jó napot kívánok!"
+    en: "Good afternoon!"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+  - id: s3
+    hu: "Mennyibe kerül?"
+    en: "How much is it?"
+    speaker: a
+    tokens:
+      - { t: "Mennyibe", g: "how much", lemma: "mennyi", parts: ["Mennyi", "be"] }
+      - { t: "kerül", g: "costs", lemma: "kerül" }
+  - id: s4
+    hu: "A kenyér hatszáz forint."
+    en: "The bread is six hundred forints."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "hatszáz", g: "six hundred", lemma: "hatszáz" }
+      - { t: "forint", g: "forints", lemma: "forint" }
+  - id: s5
+    hu: "Köszönöm szépen, viszontlátásra!"
+    en: "Thank you very much, goodbye!"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "szépen", g: "nicely", lemma: "szépen" }
+      - { t: "viszontlátásra", g: "goodbye", lemma: "viszontlátásra" }
+phrases:
+  - { n: 1, hu: "Jó napot kívánok!", en: "Good afternoon!" }
+  - { n: 2, hu: "Mennyibe kerül?", en: "How much is it?" }
+  - { n: 3, hu: "Köszönöm szépen, viszontlátásra!", en: "Thank you very much, goodbye!" }
