@@ -1,25 +1,39 @@
 <script lang="ts">
   // Keeps a page from acting for an account that is no longer the one signed in, because someone
-  // signed out or in in another tab. Compares the account the page was made for with the cookie, when
-  // the tab is looked at and before anything is sent. In the root layout, so no page needs its own check.
+  // signed out or in in another tab. A loaded document belongs to one account until it is unloaded:
+  // everything it sends says which, the server refuses it for any other (hooks.server.ts), and a
+  // change of account is a full page load, which also ends whatever the old page had queued.
+  // In the root layout, so no page needs its own check.
   import { onMount, untrack } from 'svelte';
-  import { afterNavigate, goto } from '$app/navigation';
-  import { accountCookie } from '$lib/account-marker';
+  import { afterNavigate } from '$app/navigation';
+  import { ACCOUNT_COOKIE, ACCOUNT_HEADER, CHANGES_ACCOUNT, NOBODY, readCookie } from '$lib/account-marker';
 
-  /** `marker` and `email`: the account the page's data is for. */
+  /** `marker` and `email`: the account the data is for. */
   let { marker, email }: { marker: string | null; email?: string } = $props();
 
+  const mine = untrack(() => marker);
+  // The answer that made this page has just put the cookie right. If it differs even so, this browser
+  // hides or keeps it, and loading again would not help: go by what the server says.
+  const unusable = readCookie(ACCOUNT_COOKIE) !== mine;
+
+  const LEFT = 'lh.account.left'; // what the page before this one leaves for the notice
   let notice = $state('');
   let held = $state(false); // stale, but not loaded again yet: the learner has something here to copy
   let lost = false; // something was refused because of this
-  let busy = false;
-  let arrived = false;
-  let ignored: string | null | undefined; // a cookie that loading the page again did not explain
+  let refused = false; // the server says the account is another one
+  let leaving = false;
 
-  const stale = () => accountCookie() !== marker && accountCookie() !== ignored;
+  const stale = () => refused || (!unusable && readCookie(ACCOUNT_COOKIE) !== mine);
 
   const what = (before: string | null, now: string | null) =>
-    !now ? 'You are signed out now.' : before ? 'Another account is signed in now.' : 'You are signed in now.';
+    before === now
+      ? 'The account that is signed in has changed.'
+      : !now
+        ? 'You are signed out now.'
+        : before
+          ? 'Another account is signed in now.'
+          : 'You are signed in now.';
+  const changed = () => what(mine, unusable ? mine : readCookie(ACCOUNT_COOKIE));
 
   /** What loading the page again would throw away: typed text, and what a page marks as unsaved. */
   const unsaved = () =>
@@ -28,43 +42,46 @@
       (field) => field.value !== field.defaultValue
     );
 
+  /** Only ever after something the learner or the server did, so it cannot go round. */
   function check() {
-    if (busy) return;
     if (!stale()) {
       if (held) held = !(notice = '');
     } else if (unsaved()) {
       held = true;
-      notice = `${what(marker, accountCookie())} This page is from before that. Copy anything you want to keep, then load it again.`;
+      notice = `${changed()} This page is from before that. Copy anything you want to keep, then load it again.`;
     } else reload();
   }
 
-  async function reload() {
-    busy = true;
-    arrived = false;
-    const before = accountCookie();
+  function reload() {
+    if (leaving) return;
+    leaving = true;
     try {
-      // `goto`, not `invalidateAll`: it also drops the answer to a form, such as recovery codes.
-      await goto(location.href, { invalidateAll: true, replaceState: true, noScroll: true });
-      // A browser that hides the cookie from scripts must not reload for ever, or be refused everything.
-      if (arrived && accountCookie() === before && before !== marker) ignored = before;
-    } finally {
-      busy = false;
+      sessionStorage.setItem(LEFT, JSON.stringify({ marker: mine, lost }));
+    } catch {
+      // storage is blocked: the page changes without a notice
+    }
+    // Not `reload()`, which would send a form again, and without the #part, which would not load at all.
+    location.replace(location.pathname + location.search);
+  }
+
+  // Something else loaded the data again, such as a page whose answer the server refused.
+  $effect(() => {
+    if (marker !== mine) reload();
+  });
+
+  function showWhatHappened() {
+    try {
+      const left = JSON.parse(sessionStorage.getItem(LEFT) ?? 'null');
+      sessionStorage.removeItem(LEFT);
+      if (!left || left.marker === mine) return;
+      notice = `${what(left.marker, mine)} This page was loaded again${email ? ` for ${email}` : ''}.${left.lost ? ' Your last change was not saved.' : ''}`;
+    } catch {
+      // storage is blocked
     }
   }
 
-  // Also when something else loaded the data again, such as the server refusing an answer.
-  let shown = untrack(() => marker);
-  $effect(() => {
-    if (marker === shown) return;
-    notice = `${what(shown, marker)} This page was loaded again${email ? ` for ${email}` : ''}.${lost ? ' Your last change was not saved.' : ''}`;
-    shown = marker;
-    held = lost = false;
-  });
-
-  // Runs on the first load too: someone may have signed in between the server's answer and now.
-  afterNavigate(() => {
-    arrived = true;
-    if (busy) return;
+  afterNavigate(({ type }) => {
+    if (type === 'enter') return showWhatHappened();
     notice = '';
     held = lost = false;
     check();
@@ -75,29 +92,39 @@
     window.fetch = async (input, init) => {
       const request = input instanceof Request ? input : null;
       const method = (init?.method ?? request?.method ?? 'GET').toUpperCase();
-      const ours = new URL(request?.url ?? String(input), location.href).origin === location.origin;
-      if (!ours || method === 'GET' || method === 'HEAD') return send(input, init);
-      if (stale()) {
+      const url = new URL(request?.url ?? String(input), location.href);
+      if (url.origin !== location.origin || method === 'GET' || method === 'HEAD') return send(input, init);
+      if (stale() && !CHANGES_ACCOUNT.includes(url.pathname)) {
         lost = true;
-        const message = `${what(marker, accountCookie())} This was not saved.`;
+        const message = `${changed()} This was not saved.`;
         check();
         // Not the server's 409, after which a page loads its data again itself, whatever is typed there.
         return new Response(JSON.stringify({ message }), { status: 412, headers: { 'Content-Type': 'application/json' } });
       }
-      const res = await send(input, init);
-      // The session had ended without this browser knowing, and the server has just said so.
-      if (!res.ok && marker && stale()) {
-        lost = true;
+      const headers = new Headers(init?.headers ?? request?.headers);
+      headers.set(ACCOUNT_HEADER, mine ?? NOBODY);
+      const res = await send(input, { ...init, headers });
+      // The cookie had not told: the session ended elsewhere, or a slow answer put an old marker back.
+      if (res.status === 409 && (await res.clone().json().catch(() => null))?.code === 'wrong_account') {
+        refused = lost = true;
         check();
       }
       return res;
     };
-    return () => void (window.fetch = send);
+    // Fires for every way of sending a form, `form.submit()` too.
+    const stamp = (e: FormDataEvent) => {
+      if ((e.target as HTMLFormElement).method === 'post') e.formData.set(ACCOUNT_COOKIE, mine ?? NOBODY);
+    };
+    window.addEventListener('formdata', stamp);
+    return () => {
+      window.fetch = send;
+      window.removeEventListener('formdata', stamp);
+    };
   });
 
-  // A visitor's forms (sign in, sign up, forgot password) say themselves which account they are for.
   function guardForm(e: SubmitEvent) {
-    if (!marker || (e.target as HTMLFormElement).method !== 'post' || !stale()) return;
+    const form = e.target as HTMLFormElement;
+    if (form.method !== 'post' || CHANGES_ACCOUNT.includes(new URL(form.action).pathname) || !stale()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     lost = true;

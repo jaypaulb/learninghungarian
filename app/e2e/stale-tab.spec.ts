@@ -294,22 +294,93 @@ test('a session that was ended elsewhere: the first refusal turns the page into 
   expect(await marker(page)).toBeUndefined();
 });
 
-test('a browser that hides the cookie from scripts loads the page again once, and can still save', async ({ page }) => {
-  await signUp(page, 'a');
-  await page.addInitScript(() => {
-    const cookie = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!;
-    Object.defineProperty(document, 'cookie', { get: () => '', set: (v) => cookie.set!.call(document, v) });
+for (const how of ['hides the cookie from', 'throws at']) {
+  test(`a browser that ${how} scripts: no reload, saving works, and the server still refuses`, async ({ page, context }) => {
+    await signUp(page, 'a');
+    await page.addInitScript((throws) => {
+      const get = () => {
+        if (throws) throw new DOMException('no cookies here', 'SecurityError');
+        return '';
+      };
+      Object.defineProperty(document, 'cookie', { get, set: () => {} });
+    }, how === 'throws at');
+    let loads = 0;
+    page.on('request', (r) => void (r.isNavigationRequest() && loads++));
+    await page.goto('/can-do');
+    for (let i = 0; i < 3; i++) await comeBack(page);
+    const saved = page.waitForResponse((r) => r.url().endsWith('/api/can-do') && r.ok());
+    await page.getByRole('checkbox').first().check();
+    await saved;
+    await expect(notice(page)).toBeHidden();
+    expect(loads).toBe(1);
+    // following a link works too
+    await page.getByRole('link', { name: 'Curriculum' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto('/can-do');
+
+    const second = await context.newPage();
+    await signOut(second);
+    const b = await signUp(second, 'b');
+    await page.getByRole('checkbox').nth(1).click();
+    await expect(notice(page)).toContainText(`loaded again for ${b}. Your last change was not saved.`);
+    expect((await exported(second)).settings).toEqual([]);
   });
-  let loads = 0;
-  page.on('response', (r) => void (r.url().includes('/can-do/__data.json') && loads++));
+}
+
+test('what A’s page had queued is not sent for B', async ({ page, context }) => {
+  await signUp(page, 'a');
   await page.goto('/can-do');
-  await expect.poll(() => loads).toBe(1);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let posts = 0;
+  await page.route('**/api/can-do', async (route) => {
+    posts += 1;
+    const response = await route.fetch();
+    await held;
+    await route.fulfill({ response }).catch(() => {}); // the page that asked may be gone
+  });
+  await page.getByRole('checkbox').nth(0).check();
+  await page.getByRole('checkbox').nth(1).check(); // waits for the answer to the first
+  await expect.poll(() => posts).toBe(1);
+
+  const second = await context.newPage();
+  await signOut(second);
+  const b = await signUp(second, 'b');
+  await comeBack(page);
+  await expect(notice(page)).toContainText(b);
+  await expect(ticks(page)).toHaveCount(0);
+  release();
   await page.waitForLoadState('networkidle');
-  for (let i = 0; i < 3; i++) await comeBack(page);
-  const saved = page.waitForResponse((r) => r.url().endsWith('/api/can-do') && r.ok());
-  await page.getByRole('checkbox').first().check();
-  await saved;
-  expect(loads).toBe(1);
+  expect(posts).toBe(1);
+  expect((await exported(second)).settings).toEqual([]);
+});
+
+test('A’s marker put back over B’s session by a slow answer: the server refuses A’s page', async ({ page, context }) => {
+  await signUp(page, 'a');
+  await page.goto('/account');
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  const canDo = await context.newPage();
+  await canDo.goto('/can-do');
+  await waitForHydration(canDo);
+  const old = (await context.cookies()).find((c) => c.name === 'lh_account')!;
+  const second = await context.newPage();
+  await signOut(second);
+  const b = await signUp(second, 'b');
+
+  await context.addCookies([old]);
+  const refused = canDo.waitForResponse((r) => r.url().endsWith('/api/can-do'));
+  await canDo.getByRole('checkbox').first().click();
+  expect((await refused).status()).toBe(409);
+  await expect(notice(canDo)).toContainText(`loaded again for ${b}. Your last change was not saved.`);
+  expect((await exported(second)).settings).toEqual([]);
+
+  // a form the browser sends itself
+  await context.addCookies([old]);
+  const answer = page.waitForResponse((r) => r.request().method() === 'POST');
+  await page.getByRole('button', { name: /Really delete/ }).click();
+  expect((await answer).status()).toBe(409);
+  await expect(page.getByText('This was not saved')).toBeVisible();
+  expect((await exported(second)).user.email).toBe(b);
 });
 
 test('the cookie is not the session, names nobody, and goes when the account is deleted', async ({ page }) => {

@@ -4,6 +4,7 @@ import { eq, and, gt } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { sessions, users, type User } from '$lib/server/db/schema';
 import { SIGNED_OUT_COOKIE } from '$lib/guest-progress';
+import { ACCOUNT_COOKIE } from '$lib/account-marker';
 import { accountMarker, setAccountMarker } from './account-marker';
 import type { Tx } from '$lib/server/progress/attempt-log';
 import { signedAge, signedTime } from './signed-time';
@@ -69,7 +70,7 @@ function setSessionCookie(cookies: Cookies, token: string, expiresAt: Date, mark
     secure: process.env.NODE_ENV === 'production',
     expires: expiresAt
   });
-  setAccountMarker(cookies, marker);
+  setAccountMarker(cookies, marker, expiresAt);
 }
 
 export async function userForSession(token: string | undefined): Promise<User | null> {
@@ -80,6 +81,24 @@ export async function userForSession(token: string | undefined): Promise<User | 
     .innerJoin(users, eq(users.id, sessions.userId))
     .where(and(eq(sessions.id, hashToken(token)), gt(sessions.expiresAt, new Date())));
   return rows[0]?.user ?? null;
+}
+
+/**
+ * On every request, for what changes who is signed in without a sign-in or sign-out in this browser:
+ * a session that expired or was ended by the admin, and the header that signs tests in. Writes only
+ * when the cookie is wrong. A slow answer can still put an old marker back: the cookie only lets a
+ * page notice early, and `refuseOtherAccount` decides.
+ */
+export async function syncAccountMarker(cookies: Cookies, userId: string | undefined): Promise<string | null> {
+  const marker = userId ? await accountMarker(userId) : null;
+  if ((cookies.get(ACCOUNT_COOKIE) || null) === marker) return marker;
+  const token = cookies.get(COOKIE);
+  const [session] =
+    marker && token
+      ? await getDb().select({ expiresAt: sessions.expiresAt }).from(sessions).where(eq(sessions.id, hashToken(token)))
+      : [];
+  setAccountMarker(cookies, marker, session?.expiresAt);
+  return marker;
 }
 
 export async function destroySession(cookies: Cookies): Promise<void> {
