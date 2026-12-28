@@ -1,0 +1,78 @@
+id: drill-who-which-where
+title: "The woman who, the town where"
+skill: relative-clauses
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: woman-there
+    ask: choice
+    hu: "A nő, ___ ott áll, a tanárom."
+    en: "The woman who is standing there is my teacher."
+    options: ["ami", "akit", "aki"]
+    answer: "aki"
+    why: "A person, who does something: aki."
+  - id: film-i-saw
+    ask: choice
+    hu: "A film, ___ tegnap láttam, nagyon jó volt."
+    en: "The film I saw yesterday was very good."
+    options: ["ami", "amit", "akit"]
+    answer: "amit"
+    why: "The film is what I saw: amit."
+  - id: man-we-saw
+    ask: choice
+    hu: "A férfi, ___ tegnap láttunk, orvos."
+    en: "The man we saw yesterday is a doctor."
+    options: ["aki", "akit", "amit"]
+    answer: "akit"
+    why: "The man is whom we saw: akit."
+  - id: colleague
+    ask: choice
+    hu: "A kolléga, ___ dolgozom, ma beteg."
+    en: "The colleague I work with is ill today."
+    options: ["akit", "aki", "akivel"]
+    answer: "akivel"
+    why: "With whom: akivel."
+  - id: town-i-live
+    ask: choice
+    hu: "Ez az a város, ___ élek."
+    en: "This is the town where I live."
+    options: ["ahova", "ami", "ahol"]
+    answer: "ahol"
+    why: "Where: ahol."
+  - id: cafe-i-go
+    ask: choice
+    hu: "Ez az a kávézó, ___ minden reggel megyek."
+    en: "This is the café I go to every morning."
+    options: ["ahol", "amit", "ahova"]
+    answer: "ahova"
+    why: "Where to: ahova."
+  - id: everything-here
+    ask: choice
+    hu: "Minden, ___ itt van, az enyém."
+    en: "Everything that is here is mine."
+    options: ["aki", "amely", "ami"]
+    answer: "ami"
+    why: "After minden, for things: ami."
+  - id: season-cold
+    ask: choice
+    hu: "A tél az az évszak, ___ hideg van."
+    en: "Winter is the season when it is cold."
+    options: ["ahova", "aki", "amikor"]
+    answer: "amikor"
+    why: "When: amikor."
+  - id: for-whom
+    ask: choice
+    hu: "Annának, ___ virágot vettem, ma van a születésnapja."
+    en: "Today is the birthday of Anna, for whom I bought flowers."
+    options: ["akit", "akinek", "aki"]
+    answer: "akinek"
+    why: "For whom: akinek."
