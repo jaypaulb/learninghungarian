@@ -1,0 +1,351 @@
+id: story-ket-fekete-taska
+title: "Két fekete táska"
+titleEn: "Two black bags"
+level: A2
+series: budapest
+position: 22
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel mindenki sietett."
+    en: "In the morning everybody was in a hurry."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "sietett", g: "was in a hurry", lemma: "siet", parts: ["siet", "ett"] }
+  - id: s2
+    hu: "Az ajtó mellett két fekete táska állt."
+    en: "Two black bags stood by the door."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s3
+    hu: "Emma elvitte az egyik táskát, Lili a másikat."
+    en: "Emma took one bag, and Lili took the other."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "elvitte", g: "took away", lemma: "elvisz", parts: ["elvi", "tt", "e"], checked: "past tense of elvisz: el + vitte" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one (of them)", lemma: "egyik" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másikat", g: "the other (object)", lemma: "másik", parts: ["másik", "at"] }
+  - id: s4
+    hu: "Tíz órakor az irodában sok ember ült az asztalnál."
+    en: "At ten o'clock a lot of people were sitting at the table in the office."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "órakor", g: "o'clock + at", lemma: "óra", parts: ["óra", "kor"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+  - id: s5
+    hu: "– Emma, kérem a tervet! – mondta Szabó úr, a főnök."
+    en: "\"Emma, the plan, please!\" said Mr Szabó, the boss."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "kérem", g: "please (give me)", lemma: "kér", parts: ["kér", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tervet", g: "plan (object)", lemma: "terv", parts: ["terv", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+  - id: s6
+    hu: "Emma kinyitotta a táskát. A terv nem volt ott."
+    en: "Emma opened the bag. The plan was not there."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "terv", g: "plan (set of intended actions)", lemma: "terv" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s7
+    hu: "Volt benne egy füzet, egy alma és egy kis zöld béka."
+    en: "The bag contained an exercise book, an apple and a little green frog."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "füzet", g: "exercise book", lemma: "füzet" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+  - id: s8
+    hu: "– Emma, ez egy béka – mondta Szabó úr."
+    en: "\"Emma, this is a frog,\" said Mr Szabó."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s9
+    hu: "– Igen... – mondta Emma. – Ez a lányom táskája."
+    en: "\"Yes...\" said Emma. \"This is my daughter's bag.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lányom", g: "my daughter", lemma: "lány", parts: ["lány", "om"] }
+      - { t: "táskája", g: "her bag", lemma: "táska", parts: ["táská", "ja"] }
+  - id: s10
+    hu: "Szabó úr kinyitotta a füzetet."
+    en: "Mr Szabó opened the exercise book."
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetet", g: "exercise book (object)", lemma: "füzet", parts: ["füzet", "et"] }
+  - id: s11
+    hu: "– Ez a feladat nincs kész – mondta."
+    en: "\"This exercise isn't finished,\" he said."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feladat", g: "exercise, problem", lemma: "feladat" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "kész", g: "finished", lemma: "kész" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s12
+    hu: "– Nagyon nehéz – mondta Emma. – Tegnap este én sem értettem."
+    en: "\"It's very difficult,\" said Emma. \"I didn't understand it last night either.\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: adj }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Tegnap", g: "yesterday", lemma: "tegnap" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "értettem", g: "I understood", lemma: "ért", parts: ["ért", "ett", "em"] }
+  - id: s13
+    hu: "Most már mindenki a füzetet nézte. Valaki ceruzát kért."
+    en: "Now everybody was looking at the exercise book. Somebody asked for a pencil."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetet", g: "exercise book (object)", lemma: "füzet", parts: ["füzet", "et"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "ceruzát", g: "pencil (object)", lemma: "ceruza", parts: ["ceruzá", "t"] }
+      - { t: "kért", g: "asked for", lemma: "kér", parts: ["kér", "t"] }
+  - id: s14
+    hu: "Egy óra múlva Szabó úr boldogan felállt."
+    en: "An hour later Mr Szabó stood up happily."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+  - id: s15
+    hu: "– Megvan! A válasz hét!"
+    en: "\"I've got it! The answer is seven!\""
+    tokens:
+      - { t: "Megvan", g: "I've got it", lemma: "megvan" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+  - id: s16
+    hu: "Közben Lili is kinyitotta a másik táskát az iskolában."
+    en: "Meanwhile, at school, Lili also opened the other bag."
+    tokens:
+      - { t: "Közben", g: "meanwhile", lemma: "közben" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+  - id: s17
+    hu: "– Lili, hol van a házi feladatod? – kérdezte a tanárnő."
+    en: "\"Lili, where is your homework?\" asked the teacher."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házi", g: "home (házi feladat: homework)", lemma: "házi" }
+      - { t: "feladatod", g: "your exercise", lemma: "feladat", parts: ["feladat", "od"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+  - id: s18
+    hu: "– A táskában egy új ház terve van – mondta Lili."
+    en: "\"There's a plan of a new house in the bag,\" said Lili."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "ház", g: "house", lemma: "ház" }
+      - { t: "terve", g: "its plan", lemma: "terv", parts: ["terv", "e"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s19
+    hu: "A gyerekek sokáig nézték a nagy papírt."
+    en: "The children looked at the big piece of paper for a long time."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézték", g: "looked at (they)", lemma: "néz", parts: ["néz", "t", "ék"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+  - id: s20
+    hu: "– És hol játszanak a gyerekek? – kérdezte Nóra."
+    en: "\"And where do the children play?\" asked Nóra."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "játszanak", g: "play (they)", lemma: "játszik", parts: ["játsz", "anak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Nóra", g: "Nóra", name: true }
+  - id: s21
+    hu: "Lili gondolkodott, és elővett egy zöld ceruzát."
+    en: "Lili thought about it and took out a green pencil."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "ceruzát", g: "pencil (object)", lemma: "ceruza", parts: ["ceruzá", "t"] }
+  - id: s22
+    hu: "Este már mindkét táska otthon volt."
+    en: "By the evening both bags were at home."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "már", g: "by then", lemma: "már" }
+      - { t: "mindkét", g: "both", lemma: "mindkét" }
+      - { t: "táska", g: "bag", lemma: "táska" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "volt", g: "was (English: were)", lemma: "van", parts: ["vol", "t"] }
+  - id: s23
+    hu: "A füzetben ott volt a jó válasz."
+    en: "The right answer was in the exercise book."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "füzetben", g: "exercise book + in", lemma: "füzet", parts: ["füzet", "ben"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jó", g: "right", lemma: "jó" }
+      - { t: "válasz", g: "answer", lemma: "válasz" }
+  - id: s24
+    hu: "A terven pedig volt egy kert, sok fa és egy kis zöld béka."
+    en: "And on the plan there was a garden, a lot of trees and a little green frog."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "terven", g: "plan + on", lemma: "terv", parts: ["terv", "en"] }
+      - { t: "pedig", g: "and (as for it)", lemma: "pedig" }
+      - { t: "volt", g: "there was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kert", g: "garden", lemma: "kert" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "fa", g: "trees", lemma: "fa" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+  - id: s25
+    hu: "Másnap Szabó úr sokáig nézte a tervet."
+    en: "The next day Mr Szabó looked at the plan for a long time."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tervet", g: "plan (object)", lemma: "terv", parts: ["terv", "et"] }
+  - id: s26
+    hu: "– Végre egy jó ötlet! – mondta."
+    en: "\"A good idea at last!\" he said."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "ötlet", g: "idea", lemma: "ötlet" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit talált Emma a táskában?"
+      options: [ "A tervet és egy ceruzát", "Egy füzetet, egy almát és egy békát", "Egy könyvet és egy szendvicset" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált Szabó úr az irodában?"
+      options: [ "Megoldotta a feladatot.", "Rajzolt egy békát.", "Írt egy levelet." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit talált Lili a táskában?"
+      options: [ "Egy új könyvet", "Egy zöld labdát", "Egy nagy papírt" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt este a terven?"
+      options: [ "Egy kert", "Egy táska", "Egy iskola" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ez a feladat nincs kész.", en: "This exercise isn't finished." }
+  - { n: 2, hu: "Megvan!", en: "I've got it!" }
+  - { n: 3, hu: "Hol van a házi feladatod?", en: "Where is your homework?" }
+  - { n: 4, hu: "Végre egy jó ötlet!", en: "A good idea at last!" }

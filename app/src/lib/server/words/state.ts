@@ -2,7 +2,7 @@
  * What a learner has met and knows of the dictionary's words. Exposures alone never make a word known.
  * Retired words are never found, added or counted.
  */
-import { and, count, eq, gte, inArray, isNotNull, isNull, like, or, sql } from 'drizzle-orm';
+import { and, count, eq, gte, inArray, isNotNull, isNull, like, or, sql, type SQL } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';
 import { NEW_CARD } from '$lib/engine/scheduler';
 import { getDb } from '$lib/server/db';
@@ -27,12 +27,13 @@ const lockUser = (tx: Tx, userId: string) => tx.select({ id: users.id }).from(us
 const rowWhere = (userId: string, entryId: number, senseKey: string) =>
   and(eq(userLemmaState.userId, userId), eq(userLemmaState.entryId, entryId), eq(userLemmaState.senseKey, senseKey));
 
-/** Change the learner's row for a word and sense, making it first if there is none. */
+/** Change the learner's row for a word and sense, making it first if there is none. `only`: a condition it must also meet. */
 async function write(
   userId: string,
   entryId: number,
   senseKey: string,
-  set: PgUpdateSetSource<typeof userLemmaState>
+  set: PgUpdateSetSource<typeof userLemmaState>,
+  only?: SQL
 ): Promise<void> {
   await getDb().transaction(async (tx) => {
     await lockUser(tx, userId);
@@ -42,7 +43,7 @@ async function write(
       if (n >= MAX_WORD_ROWS) throw new TooManyWords();
       await tx.insert(userLemmaState).values({ userId, entryId, senseKey });
     }
-    await tx.update(userLemmaState).set({ ...set, updatedAt: new Date() }).where(where);
+    await tx.update(userLemmaState).set({ ...set, updatedAt: new Date() }).where(and(where, only));
   });
 }
 
@@ -81,9 +82,15 @@ export const recordExposure = (userId: string, entryId: number, senseKey = '') =
     if (await recordExposures(tx, userId, [{ entryId, senseKey, times: 1 }])) throw new TooManyWords();
   });
 
-/** The learner asked what the word means, so they did not know it: the count of meetings starts again. */
-export const recordReveal = (userId: string, entryId: number, senseKey = '') =>
-  write(userId, entryId, senseKey, { exposures: 0, reveals: sql`${userLemmaState.reveals} + 1` });
+/** The learner asked what the word means, so they did not know it: the count of meetings starts again. The same `eventId` again counts nothing. */
+export const recordReveal = (userId: string, entryId: number, senseKey = '', eventId?: string) =>
+  write(
+    userId,
+    entryId,
+    senseKey,
+    { exposures: 0, reveals: sql`${userLemmaState.reveals} + 1`, lastRevealId: eventId ?? null },
+    eventId ? sql`${userLemmaState.lastRevealId} is distinct from ${eventId}` : undefined
+  );
 
 /** The learner's own word for it. Taking it back clears every sense. */
 export async function markKnown(userId: string, entryId: number, known: boolean): Promise<void> {

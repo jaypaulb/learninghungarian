@@ -1,0 +1,519 @@
+id: story-nagymama-doboza
+title: "Nagymama doboza"
+titleEn: "Grandma's box"
+level: B1
+series: hungary
+position: 6
+examTopic: history
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["doboz", "határ", "béke", "köztársaság", "szovjet"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Budapest Government Office, study guide of September 2026 (Trianon, 4 June 1920, two thirds of the territory, more than three million Hungarians outside; 23 October and 4 November 1956; the free election of spring 1990): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Trianoni béke (the palace, the date, the borders): https://hu.wikipedia.org/wiki/Trianoni_b%C3%A9keszerz%C5%91d%C3%A9s"
+  - "Wikipedia, 1956-os forradalom (the students' march, what the people asked for, the Soviet attack, those who left the country): https://hu.wikipedia.org/wiki/1956-os_forradalom"
+  - "Wikipedia, Rendszerváltás Magyarországon (the republic proclaimed on 23 October 1989): https://hu.wikipedia.org/wiki/Rendszerv%C3%A1lt%C3%A1s_Magyarorsz%C3%A1gon"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Luca nehéz feladatot kapott az iskolában."
+    en: "Luca was given a difficult task at school."
+    tokens:
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "nehéz", g: "difficult", lemma: "nehéz" }
+      - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+  - id: s2
+    hu: "„Válassz három fontos napot a huszadik századból!”"
+    en: "\"Choose three important days from the twentieth century!\""
+    tokens:
+      - { t: "Válassz", g: "choose!", lemma: "választ" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "huszadik", g: "twentieth", lemma: "huszadik" }
+      - { t: "századból", g: "from the century", lemma: "század" }
+  - id: s3
+    hu: "Luca a nagymamájához megy. A nagymama már nagyon idős, de mindenre emlékszik."
+    en: "Luca goes to her grandmother. Grandma is very old now, but she remembers everything."
+    tokens:
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamájához", g: "to her grandmother", lemma: "nagymama", parts: ["nagymamá", "já", "hoz"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "idős", g: "old", lemma: "idős" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "mindenre", g: "everything", lemma: "minden", parts: ["minden", "re"] }
+      - { t: "emlékszik", g: "remembers", lemma: "emlékszik", parts: ["emléksz", "ik"] }
+  - id: s4
+    hu: "– Három nap? – mondja a nagymama. – Várj egy percet!"
+    en: "\"Three days?\" says Grandma. \"Wait a minute!\""
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "percet", g: "minute (object)", lemma: "perc", parts: ["perc", "et"] }
+  - id: s5
+    hu: "Hoz egy régi dobozt. A dobozban három dolog van: egy térkép, egy levél és egy újság."
+    en: "She brings an old box. There are three things in the box: a map, a letter and a newspaper."
+    tokens:
+      - { t: "Hoz", g: "brings", lemma: "hoz" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "in the box", lemma: "doboz", parts: ["doboz", "ban"] }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "dolog", g: "thing", lemma: "dolog" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "újság", g: "newspaper", lemma: "újság" }
+  - id: s6
+    hu: "– Az első nap 1920. június 4. – mondja a nagymama. – Az első világháború után vagyunk."
+    en: "\"The first day is 4 June 1920,\" says Grandma. \"The First World War is over.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "1920", g: "1920", lemma: "1920." }
+      - { t: "június", g: "June", lemma: "június" }
+      - { t: "4", g: "4th", lemma: "4." }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "világháború", g: "world war", lemma: "világháború" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+  - id: s7
+    hu: "– Magyarország elveszítette a háborút. A békét egy francia palotában, Trianonban írták alá."
+    en: "\"Hungary had lost the war. The peace treaty was signed in a French palace, at Trianon.\""
+    tokens:
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "elveszítette", g: "lost", lemma: "elveszít", parts: ["elveszít", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "háborút", g: "war (object)", lemma: "háború", parts: ["háború", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "békét", g: "peace (treaty, object)", lemma: "béke", parts: ["béké", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "francia", g: "French", lemma: "francia" }
+      - { t: "palotában", g: "in a palace", lemma: "palota", parts: ["palotá", "ban"] }
+      - { t: "Trianonban", g: "in Trianon", name: true }
+      - { t: "írták", g: "they wrote (with alá: they signed)", lemma: "ír", parts: ["ír", "t", "ák"] }
+      - { t: "alá", g: "under (completes the verb)", lemma: "alá" }
+  - id: s8
+    hu: "Luca megnézi a térképet. – De ez az ország sokkal nagyobb!"
+    en: "Luca looks at the map. \"But this country is much bigger!\""
+    tokens:
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "sokkal", g: "much", lemma: "sokkal" }
+      - { t: "nagyobb", g: "bigger", lemma: "nagy", parts: ["nagy", "obb"] }
+  - id: s9
+    hu: "– Ez egy régi térkép. A háború után az ország nagy része, körülbelül kétharmada, más országokhoz került."
+    en: "\"This is an old map. After the war a large part of the country, about two thirds, became part of other countries.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "háború", g: "war", lemma: "háború" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "nagy", g: "large", lemma: "nagy" }
+      - { t: "része", g: "its part", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "kétharmada", g: "two thirds of it", lemma: "kétharmad", parts: ["kétharmad", "a"] }
+      - { t: "más", g: "other", lemma: "más" }
+      - { t: "országokhoz", g: "to countries", lemma: "ország", parts: ["ország", "ok", "hoz"] }
+      - { t: "került", g: "ended up (with)", lemma: "kerül", parts: ["kerül", "t"] }
+  - id: s10
+    hu: "– És több mint hárommillió magyar élt az új határokon kívül."
+    en: "\"And more than three million Hungarians lived outside the new borders.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "több", g: "more", lemma: "több" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "hárommillió", g: "three million", lemma: "hárommillió" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "határokon", g: "the borders", lemma: "határ", parts: ["határ", "ok", "on"] }
+      - { t: "kívül", g: "outside", lemma: "kívül" }
+  - id: s11
+    hu: "– Az anyám bátyja is. Soha nem költözött el, mégis egy másik országban élt!"
+    en: "\"My mother's brother too. He never moved, and yet he lived in another country!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyám", g: "my mother", lemma: "anya", parts: ["anyá", "m"] }
+      - { t: "bátyja", g: "her older brother", lemma: "bátya" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "költözött", g: "moved", lemma: "költözik", parts: ["költöz", "ött"] }
+      - { t: "el", g: "away (completes the verb)", lemma: "el" }
+      - { t: "mégis", g: "and yet", lemma: "mégis" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "országban", g: "in a country", lemma: "ország", parts: ["ország", "ban"] }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+  - id: s12
+    hu: "– Hogy lehet ez? – kérdezi Luca."
+    en: "\"How is that possible?\" asks Luca."
+    tokens:
+      - { t: "Hogy", g: "how", lemma: "hogy" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Luca", g: "Luca", name: true }
+  - id: s13
+    hu: "– A háza ott maradt, ahol volt. Csak a határ költözött el."
+    en: "\"His house stayed where it was. Only the border moved.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "háza", g: "his house", lemma: "ház", parts: ["ház", "a"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "ahol", g: "where", lemma: "ahol" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "határ", g: "border", lemma: "határ" }
+      - { t: "költözött", g: "moved", lemma: "költözik", parts: ["költöz", "ött"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+  - id: s14
+    hu: "A nagymama most a levelet veszi ki a dobozból. – A második nap 1956. október 23."
+    en: "Now Grandma takes the letter out of the box. \"The second day is 23 October 1956.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "veszi", g: "takes", lemma: "vesz", parts: ["vesz", "i"] }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozból", g: "from the box", lemma: "doboz", parts: ["doboz", "ból"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "1956", g: "1956", lemma: "1956." }
+      - { t: "október", g: "October", lemma: "október" }
+      - { t: "23", g: "23rd", lemma: "23." }
+  - id: s15
+    hu: "– Kislány voltam. Budapesten először a diákok mentek ki az utcára, aztán egyre többen."
+    en: "\"I was a little girl. In Budapest the students went out into the street first, then more and more people.\""
+    tokens:
+      - { t: "Kislány", g: "little girl", lemma: "kislány" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "diákok", g: "students", lemma: "diák", parts: ["diák", "ok"] }
+      - { t: "mentek", g: "went", lemma: "megy" }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utcára", g: "to the street", lemma: "utca", parts: ["utcá", "ra"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "egyre", g: "increasingly", lemma: "egyre" }
+      - { t: "többen", g: "more people", lemma: "több" }
+  - id: s16
+    hu: "– Szabadságot akartak. Azt akarták, hogy a szovjet katonák menjenek haza."
+    en: "\"They wanted freedom. They wanted the Soviet soldiers to go home.\""
+    tokens:
+      - { t: "Szabadságot", g: "freedom (object)", lemma: "szabadság", parts: ["Szabadság", "ot"] }
+      - { t: "akartak", g: "they wanted", lemma: "akar", parts: ["akar", "t", "ak"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "akarták", g: "they wanted it", lemma: "akar", parts: ["akar", "t", "ák"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szovjet", g: "Soviet", lemma: "szovjet" }
+      - { t: "katonák", g: "soldiers", lemma: "katona", parts: ["katoná", "k"] }
+      - { t: "menjenek", g: "should go", lemma: "megy" }
+      - { t: "haza", g: "home", lemma: "haza" }
+  - id: s17
+    hu: "– És győztek?"
+    en: "\"And did they win?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "győztek", g: "they won", lemma: "győz", parts: ["győz", "t", "ek"] }
+  - id: s18
+    hu: "– Néhány napig azt hittük, hogy igen, és végre béke lesz. De november 4-én a szovjet hadsereg megtámadta Budapestet."
+    en: "\"For a few days we believed they had, and that there would be peace at last. But on 4 November the Soviet army attacked Budapest.\""
+    tokens:
+      - { t: "Néhány", g: "a few", lemma: "néhány" }
+      - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hittük", g: "we believed", lemma: "hisz" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "béke", g: "peace", lemma: "béke" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "november", g: "November", lemma: "november" }
+      - { t: "4-én", g: "on the 4th", lemma: "4.", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szovjet", g: "Soviet", lemma: "szovjet" }
+      - { t: "hadsereg", g: "army", lemma: "hadsereg" }
+      - { t: "megtámadta", g: "attacked", lemma: "megtámad", parts: ["megtámad", "t", "a"] }
+      - { t: "Budapestet", g: "Budapest (object)", name: true }
+  - id: s19
+    hu: "– A bátyám ezután külföldre ment. Ez az első levele: „Jól vagyok, de itt nincs jó paprika.”"
+    en: "\"After that my brother went abroad. This is his first letter. He writes that he is well, but there's no good paprika there.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bátyám", g: "my older brother", lemma: "bátya", parts: ["bátyá", "m"] }
+      - { t: "ezután", g: "after this", lemma: "ezután" }
+      - { t: "külföldre", g: "abroad", lemma: "külföld", parts: ["külföld", "re"] }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "levele", g: "his letter", lemma: "levél" }
+      - { t: "Jól", g: "well", lemma: "jól" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "paprika", g: "paprika", lemma: "paprika" }
+  - id: s20
+    hu: "Luca nevet, de a nagymama szeme egy kicsit könnyes."
+    en: "Luca laughs, but there are tears in Grandma's eyes."
+    tokens:
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "szeme", g: "her eye", lemma: "szem", parts: ["szem", "e"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "könnyes", g: "teary", lemma: "könnyes" }
+  - id: s21
+    hu: "– És melyik a harmadik nap? – kérdezi Luca gyorsan."
+    en: "\"And which is the third day?\" asks Luca quickly."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "melyik", g: "which", lemma: "melyik" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+  - id: s22
+    hu: "– Megint október 23., csak harminchárom évvel később."
+    en: "\"23 October again, only thirty-three years later.\""
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "október", g: "October", lemma: "október" }
+      - { t: "23", g: "23rd", lemma: "23." }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "harminchárom", g: "thirty-three", lemma: "harminchárom" }
+      - { t: "évvel", g: "years", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+  - id: s23
+    hu: "Az újság első oldalán van egy fénykép: emberek állnak az Országház előtt."
+    en: "On the front page of the newspaper there is a photograph: people are standing in front of the Parliament building."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "újság", g: "newspaper", lemma: "újság" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "oldalán", g: "on its page", lemma: "oldal", parts: ["oldal", "á", "n"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fénykép", g: "photograph", lemma: "fénykép" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "állnak", g: "stand", lemma: "áll", parts: ["áll", "nak"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országház", g: "Parliament building", name: true }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s24
+    hu: "– 1989 októberében, ezen a napon kezdődött az új magyar köztársaság."
+    en: "\"In October 1989, on this day, the new Hungarian republic began.\""
+    tokens:
+      - { t: "1989", g: "1989", lemma: "1989" }
+      - { t: "októberében", g: "in October", lemma: "október", parts: ["október", "é", "ben"] }
+      - { t: "ezen", g: "on this", lemma: "ez", parts: ["ez", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "napon", g: "on day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "köztársaság", g: "republic", lemma: "köztársaság" }
+  - id: s25
+    hu: "– 1990 tavaszán pedig szabad választások voltak. Végre több párt között választhattam!"
+    en: "\"And in the spring of 1990 there were free elections. At last I could choose between several parties!\""
+    tokens:
+      - { t: "1990", g: "1990", lemma: "1990" }
+      - { t: "tavaszán", g: "in the spring of", lemma: "tavasz", parts: ["tavasz", "á", "n"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "választások", g: "elections", lemma: "választás", parts: ["választás", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van" }
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "több", g: "several", lemma: "több" }
+      - { t: "párt", g: "party", lemma: "párt" }
+      - { t: "között", g: "between", lemma: "között" }
+      - { t: "választhattam", g: "I could choose", lemma: "választhat" }
+  - id: s26
+    hu: "– És melyik pártra szavaztál?"
+    en: "\"And which party did you vote for?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "melyik", g: "which", lemma: "melyik" }
+      - { t: "pártra", g: "for party", lemma: "párt", parts: ["párt", "ra"] }
+      - { t: "szavaztál", g: "you voted", lemma: "szavaz", parts: ["szavaz", "t", "ál"] }
+  - id: s27
+    hu: "– Az titok! – mosolyog a nagymama. – A bátyám is hazajött azon a nyáron."
+    en: "\"That's a secret!\" says Grandma with a smile. \"My brother came home that summer too.\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bátyám", g: "my older brother", lemma: "bátya", parts: ["bátyá", "m"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hazajött", g: "came home", lemma: "hazajön", checked: "haza- (home) with jött (came), third person singular past" }
+      - { t: "azon", g: "on that", lemma: "az", parts: ["az", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyáron", g: "in summer", lemma: "nyár", parts: ["nyár", "on"] }
+  - id: s28
+    hu: "– Tudod, mit kért először? Paprikát!"
+    en: "\"Do you know what he asked for first? Paprika!\""
+    tokens:
+      - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "kért", g: "he asked for", lemma: "kér", parts: ["kér", "t"] }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "Paprikát", g: "paprika (object)", lemma: "paprika", parts: ["Papriká", "t"] }
+  - id: s29
+    hu: "Luca felírja a három dátumot a füzetébe. Aztán gondolkodik egy kicsit."
+    en: "Luca writes the three dates down in her notebook. Then she thinks a little."
+    tokens:
+      - { t: "Luca", g: "Luca", name: true }
+      - { t: "felírja", g: "writes down", lemma: "felír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "dátumot", g: "date (object)", lemma: "dátum", parts: ["dátum", "ot"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetébe", g: "into her notebook", lemma: "füzet", parts: ["füzet", "é", "be"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s30
+    hu: "– Nagymama, vihetem a dobozt az iskolába? A te történeted jobb, mint a könyv."
+    en: "\"Grandma, can I take the box to school? Your story is better than the book.\""
+    tokens:
+      - { t: "Nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "vihetem", g: "I can take", lemma: "vihet" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolába", g: "to school", lemma: "iskola", parts: ["iskolá", "ba"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "te", g: "you (your, stressed)", lemma: "te" }
+      - { t: "történeted", g: "your story", lemma: "történet", parts: ["történet", "ed"] }
+      - { t: "jobb", g: "better", lemma: "jó" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+  - id: s31
+    hu: "– Vidd csak! De a levelet hozd vissza! És a paprikáról se felejts el beszélni!"
+    en: "\"Go on, take it! But bring the letter back! And don't forget to talk about the paprika!\""
+    tokens:
+      - { t: "Vidd", g: "take it!", lemma: "visz" }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "hozd", g: "bring!", lemma: "hoz", parts: ["hoz", "d"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "paprikáról", g: "about the paprika", lemma: "paprika", parts: ["papriká", "ról"] }
+      - { t: "se", g: "don't (either)", lemma: "se" }
+      - { t: "felejts", g: "forget!", lemma: "felejt", parts: ["felejt", "s"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "beszélni", g: "to talk", lemma: "beszél", parts: ["beszél", "ni"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért élt a nagymama anyjának a bátyja 1920 után egy másik országban?"
+      options: ["Mert elköltözött.", "Mert új helyen volt a határ.", "Mert ott dolgozott."]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi történt 1956. november 4-én?"
+      options: ["A szovjet hadsereg megtámadta Budapestet.", "Szabad választás volt.", "Aláírták a békét."]
+      correctIndex: 0
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "1989. október 23-án új magyar ___ kezdődött."
+      options: ["királyság", "köztársaság", "birodalom"]
+      correct: "köztársaság"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi hiányzott a nagymama bátyjának külföldön?"
+      options: ["A jó paprika", "A kenyér", "A kávé"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Várj egy percet!", en: "Wait a minute!" }
+  - { n: 2, hu: "Jól vagyok", en: "I'm well" }
+  - { n: 3, hu: "Az titok!", en: "That's a secret!" }
+  - { n: 4, hu: "És melyik a harmadik nap?", en: "And which is the third day?" }

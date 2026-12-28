@@ -36,6 +36,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 18: Kati néni's cat had three kittens in the family's wardrobe. The family keeps one, ginger, called Paprika.
 - Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
+- Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
 
 ## Order of episodes
 
@@ -60,7 +61,27 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 19. A dinner with too few chairs (`A1/tiz-szek`).
 20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
 
-Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
+Episodes 21 to 45 are kept for level A2.
+
+46. The heating and the repairman (`B1/mindjart-jovok`).
+
+Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
+
+## A2 episodes (21 to 33)
+
+These episodes come after a second summer: the family has now been in Budapest for more than a year.
+
+Facts:
+
+- Episode 21: Emma goes to work by bus, and her office is in Duna utca (Duna Street). Her boss is Mr Szabó (`Szabó úr`), who wears a big black hat. Both of them slept through to the last stop.
+- Episode 22: Emma's office draws plans of houses. Lili added a garden, trees and a green frog to one of them, and Mr Szabó liked it.
+- Episode 23: Lili ate five of Kati néni's pancakes and had a stomach ache. The doctor got five pancakes too, and David got one.
+
+Order:
+
+21. The last stop (`A2/a-vegallomas`).
+22. Two black bags (`A2/ket-fekete-taska`).
+23. Five pancakes (`A2/ot-palacsinta`).
 
 ## Tone
 
