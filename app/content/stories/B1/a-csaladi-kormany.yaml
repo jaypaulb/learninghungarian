@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 12
 examTopic: institutions
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["kormány", "miniszterelnök", "bíró", "országgyűlés", "mosogat"]
@@ -223,7 +223,7 @@ sentences:
     en: "\"You're the minister who washes up.\""
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "vagy" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "miniszter", g: "minister", lemma: "miniszter" }
       - { t: "aki", g: "who", lemma: "aki" }
@@ -310,7 +310,7 @@ sentences:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "én", g: "I", lemma: "én" }
       - { t: "nem", g: "not", lemma: "nem" }
-      - { t: "értek", g: "I agree", lemma: "ér" }
+      - { t: "értek", g: "I agree", lemma: "ért", parts: ["ért", "ek"] }
       - { t: "egyet", g: "(completes the expression)", lemma: "egy" }
       - { t: "mondja", g: "says", lemma: "mond" }
       - { t: "Hanna", g: "Hanna", name: true }
@@ -427,7 +427,7 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "is", g: "even", lemma: "is" }
       - { t: "kér", g: "asks for", lemma: "kér" }
-      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
       - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
 questions:
   - id: "q1"

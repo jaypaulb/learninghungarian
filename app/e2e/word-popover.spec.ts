@@ -482,6 +482,7 @@ test.describe('with an empty dictionary, as the live site has', () => {
     site = await startApp({ DATABASE_URL });
   });
   test.afterAll(async () => {
+    test.setTimeout(120_000);
     // Wait for it to stop: dropping a database under a running app crashes it, noisily.
     if (site) await new Promise((stopped) => (site.app.once('exit', stopped), site.app.kill()));
     await admin(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);

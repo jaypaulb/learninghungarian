@@ -1,5 +1,8 @@
 # Notice
 
+Jaypaul Barrow reserves all rights to the [original course content](CONTENT-LICENSE.md) in `app/content/`, which falls outside the [MIT licence](LICENSE).
+The generated audio clips are ElevenLabs output (all rights reserved), are outside the MIT licence and must not be used to train a model.
+
 Outside sources used by Magyarul. The same list is shown on the site at [/credits](https://magyarul.nyolc.cc/credits). Some are in use today; others are for features still being built. The rules for using them are in [docs/licences.md](docs/licences.md).
 
 | Source | Used for | Licence | Link |
