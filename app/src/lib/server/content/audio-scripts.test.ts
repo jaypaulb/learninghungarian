@@ -4,19 +4,33 @@ import { cpSync, existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rea
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { parse, stringify } from 'yaml';
 // plain-JS modules shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { unpack } from '../../../../scripts/asset-bundles.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { loadManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
+import { addClip, loadManifest, saveManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import { audioId } from '../../../../scripts/audio-lib.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { VOICES } from '../../../../scripts/voices.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'audio-scripts-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+it('the dialogue fixture of the browser tests uses only recordings kept in git, in both voices', () => {
+  // One from a private bundle is missing on a fresh checkout: the saved-dialogue test failed a merge check on 2026-12-28.
+  const manifest = loadManifest('audio-manifest.json');
+  const story = parse(readFileSync('content/stories/A1/dialogue-test.yaml', 'utf8'));
+  for (const { hu } of story.sentences) {
+    expect(manifest[audioId(hu)], hu).toMatchObject({ bundle: 'in-git' });
+    expect(manifest[audioId(hu)].files.map((f: { voice: string }) => f.voice), hu).toEqual(expect.arrayContaining(['f', 'm']));
+  }
+});
 
 describe('manifest names are checked before they become paths', () => {
   const load = (id: string, voice: string, bundle: string) => {
@@ -97,7 +111,7 @@ describe('audio:generate', () => {
   const posts = join(root, 'posts.log');
 
   /** Run the script with `fetch` replaced: `speech` is the body of a function answering a synthesis. */
-  const generate = (speech: string, extra: Record<string, string> = {}) => {
+  const generate = (speech: string, extra: Record<string, string> = {}, flags: string[] = []) => {
     const mock = join(root, 'mock.mjs');
     writeFileSync(
       mock,
@@ -110,7 +124,7 @@ describe('audio:generate', () => {
       };`
     );
     writeFileSync(posts, '');
-    const run = spawnSync(process.execPath, ['--import', mock, 'scripts/generate-audio.mjs', '--bundle', 'test'], {
+    const run = spawnSync(process.execPath, ['--import', mock, 'scripts/generate-audio.mjs', '--bundle', 'test', ...flags], {
       env: { ...env, ...extra } as unknown as NodeJS.ProcessEnv,
       encoding: 'utf8'
     });
@@ -243,5 +257,27 @@ describe('audio:generate', () => {
     const run = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
     expect(run).toMatchObject({ status: 0, posts: 2 }); // one for each voice
     expect(run.output).toContain('2 clips to add, 2410 characters');
+  }, 60_000);
+
+  it('buys a line that both speakers of a dialogue say once in each voice, and not again in the voice it has', () => {
+    const line = 'Rendben, köszönöm.'; // 18 characters
+    const said = (id: string, speaker: string) => ({
+      id, hu: line, en: 'All right, thank you.', speaker,
+      tokens: [{ t: 'Rendben', g: 'all right', lemma: 'rendben' }, { t: 'köszönöm', g: 'I thank you', lemma: 'köszön' }]
+    });
+    mkdirSync(join(content, 'stories', 'A1'), { recursive: true });
+    const story = parse(readFileSync('content/stories/A1/dialogue-test.yaml', 'utf8'));
+    writeFileSync(join(content, 'stories', 'A1', 'x.yaml'), stringify({ ...story, sentences: [said('s1', 'a'), said('s2', 'b')], phrases: undefined }));
+    const manifest = loadManifest(env.AUDIO_MANIFEST);
+    addClip(manifest, { text: line, voice: 'n', bundle: 'test', sha256: 'x' });
+    saveManifest(manifest, env.AUDIO_MANIFEST);
+    const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
+    const answer = `return new Response(readFileSync(${JSON.stringify(clip)}))`;
+    const planned = generate(answer, {}, ['--dry-run']);
+    expect(planned).toMatchObject({ status: 0, posts: 0 });
+    const run = generate(answer);
+    expect(run).toMatchObject({ status: 0, posts: 1 });
+    for (const { output } of [planned, run]) expect(output).toContain('1 clips to add, 18 characters');
+    expect(loadManifest(env.AUDIO_MANIFEST)[audioId(line)].files.map((f: { voice: string }) => f.voice)).toEqual(['m', 'n']);
   }, 60_000);
 });

@@ -97,7 +97,7 @@
     <section class="mt-4 rounded-lg border border-line bg-card p-4">
       <h2 class="mb-3 text-lg font-semibold text-text-strong">Sentence {index + 1} of {total}</h2>
       {#key sentence.sid}
-        <SentenceAudio src={sentence.audioUrl} bind:speed />
+        <SentenceAudio src={sentence.audioUrl} oneVoice={story.series === 'real-life'} bind:speed />
       {/key}
 
       <form
