@@ -310,7 +310,8 @@ test.describe('sign-up protection', () => {
       });
       expect(res.status()).toBe(303);
       expect(res.headers()['location']).toBe('/learn');
-      expect(res.headers()['set-cookie']).toMatch(/^session=[\w-]{43}; /);
+      expect(res.headers()['set-cookie']).toMatch(/^session=[\w-]{43}; /m);
+      expect(res.headers()['set-cookie']).toMatch(/^lh_account=[\w-]{43}; /m); // as for a real one
     }
     expect(await canSignIn(request, baseURL!, address)).toBe(false);
   });

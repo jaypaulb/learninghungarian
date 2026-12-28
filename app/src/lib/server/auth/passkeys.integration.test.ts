@@ -375,7 +375,7 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
       const set = vi.fn();
       const attempt = async () => signupActions.default({ request, cookies: { set }, getClientAddress: () => randomUUID() } as never);
       await expect(attempt()).rejects.toMatchObject({ status: 303, location: '/learn' });
-      expect(set).toHaveBeenCalledOnce();
+      expect(set.mock.calls.map(([name]) => name)).toEqual(['session', 'lh_account']);
       expect(set).toHaveBeenCalledWith('session', expect.stringMatching(/^[\w-]{43}$/), expect.anything());
       const made = await getDb().delete(users).where(eq(users.email, email)).returning();
       return made.length === 1;
