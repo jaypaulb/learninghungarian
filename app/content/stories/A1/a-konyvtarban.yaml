@@ -1,0 +1,236 @@
+id: story-a-konyvtarban
+title: "A könyvtárban"
+titleEn: "In the library"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["suttog"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Itt a könyvtár. Mindenki olvas."
+    en: "Here is the library. Everyone is reading."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtár", g: "library", lemma: "könyvtár" }
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+  - id: s2
+    hu: "Jön egy férfi. Az asztal előtt áll."
+    en: "A man arrives. He stands in front of the desk."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "desk", lemma: "asztal" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s3
+    hu: "– Jó napot! Egy kávét és egy szendvicset kérek!"
+    en: "\"Hello! A coffee and a sandwich, please!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s4
+    hu: "Most senki nem olvas. Mindenki figyel. Az asztal mögött egy nő ül."
+    en: "Now nobody is reading. Everyone is paying attention. Behind the desk, a woman is sitting."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "figyel", g: "pays attention", lemma: "figyel" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "desk", lemma: "asztal" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s5
+    hu: "– Elnézést, de ez egy könyvtár!"
+    en: "\"Excuse me, but this is a library!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvtár", g: "library", lemma: "könyvtár" }
+  - id: s6
+    hu: "Itt is könyvek vannak, ott is könyvek vannak."
+    en: "There are books here, and there are books there."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "könyvek", g: "books", lemma: "könyv", parts: ["könyv", "ek"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "könyvek", g: "books", lemma: "könyv", parts: ["könyv", "ek"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s7
+    hu: "– Jaj, elnézést!"
+    en: "\"Oh, I'm sorry!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "elnézést", g: "excuse me, sorry", lemma: "elnézés", parts: ["elnézés", "t"] }
+  - id: s8
+    hu: "A férfi most suttog."
+    en: "Now the man whispers."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "suttog", g: "whispers", lemma: "suttog" }
+  - id: s9
+    hu: "– Egy kávét és egy szendvicset kérek."
+    en: "\"A coffee and a sandwich, please.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s10
+    hu: "A nő is suttog."
+    en: "The woman whispers too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "suttog", g: "whispers", lemma: "suttog" }
+  - id: s11
+    hu: "– Itt nincs kávé! Itt csak könyvek vannak."
+    en: "\"There is no coffee here! There are only books here.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "könyvek", g: "books", lemma: "könyv", parts: ["könyv", "ek"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s12
+    hu: "– Akkor egy könyvet kérek."
+    en: "\"Then I'd like a book, please.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s13
+    hu: "– Itt egy jó könyv: „Kávé és szendvics”."
+    en: "\"Here is a good book, called Coffee and Sandwich.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "Kávé", g: "coffee", lemma: "kávé" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szendvics", g: "sandwich", lemma: "szendvics" }
+  - id: s14
+    hu: "A férfi olvas. Egy óra, két óra... Most nagyon éhes!"
+    en: "The man reads. One hour, two hours... Now he is very hungry!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s15
+    hu: "A nő megint suttog."
+    en: "The woman whispers again."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "suttog", g: "whispers", lemma: "suttog" }
+  - id: s16
+    hu: "– Elnézést! Kér egy fél szendvicset?"
+    en: "\"Excuse me! Would you like half a sandwich?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fél", g: "half", lemma: "fél", pos: "num" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+  - id: s17
+    hu: "– Itt, a könyvtárban? Igen, kérek!"
+    en: "\"Here, in the library? Yes, please!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárban", g: "library + in", lemma: "könyvtár", parts: ["könyvtár", "ban"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s18
+    hu: "És most mindenki suttog:"
+    en: "And now everyone whispers:"
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "suttog", g: "whispers", lemma: "suttog" }
+  - id: s19
+    hu: "– Egy szendvicset kérek!"
+    en: "\"A sandwich, please!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szendvicset", g: "sandwich (object)", lemma: "szendvics", parts: ["szendvics", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the man?"
+      options: ["In a café", "In a library", "In a shop"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How does he ask for a coffee and a sandwich the second time?"
+      options: ["Very loudly", "Very fast", "Very quietly"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the book called?"
+      options: ["\"Coffee and Sandwich\"", "\"Two Hours\"", "\"In the Library\""]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the woman offer the man in the end?"
+      options: ["A coffee", "Half a sandwich", "A second book"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Egy kávét és egy szendvicset kérek!", en: "A coffee and a sandwich, please!" }
+  - { n: 2, hu: "Elnézést, de ez egy könyvtár!", en: "Excuse me, but this is a library!" }
+  - { n: 3, hu: "Mindenki olvas.", en: "Everyone is reading." }
