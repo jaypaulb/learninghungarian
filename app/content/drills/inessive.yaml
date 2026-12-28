@@ -1,0 +1,63 @@
+id: drill-inessive
+title: "In the shop, in the garden"
+skill: inessive-superessive
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:vowel-harmony-ban-ben"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5 (local cases)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-am
+    hu: "A(z) ___ vagyok."
+    en: "I am in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { bolt: shop, étterem: restaurant, kert: garden, lakás: flat, nappali: living room, vár: castle }
+  - id: child-plays
+    hu: "A gyerek a(z) ___ játszik."
+    en: "The child is playing in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { ház: house, kert: garden, lakás: flat, nappali: living room, vár: castle, víz: water }
+  - id: key-is
+    hu: "A kulcs a(z) ___ van."
+    en: "The key is in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { táska: bag, szekrény: cupboard, lakás: flat, ház: house, nappali: living room, étterem: restaurant }
+  - id: what-is
+    hu: "Mi van a(z) ___?"
+    en: "What is in the ___?"
+    ask: form
+    tags: [inessive, sg]
+    fillers: { táska: bag, szekrény: cupboard, ház: house, víz: water, kávé: coffee, könyv: book }
+  - id: read-this
+    hu: "Ezt a(z) ___ olvastam."
+    en: "I read this in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { könyv: book, regény: novel, novella: short story, vers: poem, újság: newspaper, szerződés: contract }
+  - id: new-words
+    hu: "Sok új szó van a(z) ___."
+    en: "There are many new words in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { könyv: book, regény: novel, novella: short story, vers: poem, újság: newspaper, szerződés: contract }
+  - id: we-meet
+    hu: "Ma a(z) ___ találkozunk."
+    en: "We are meeting in the ___ today."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { bolt: shop, étterem: restaurant, kert: garden, lakás: flat, nappali: living room, vár: castle }
+  - id: it-is-cold
+    hu: "Hideg van a(z) ___."
+    en: "It is cold in the ___."
+    ask: form
+    tags: [inessive, sg]
+    fillers: { ház: house, lakás: flat, nappali: living room, étterem: restaurant, bolt: shop, vár: castle }

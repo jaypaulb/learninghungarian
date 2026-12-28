@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { stringify } from 'yaml';
+import { certainForm, fillSlot, wrongArticle } from '../../../../scripts/drill-frames.mjs';
+import { contentTypes } from '../../../../scripts/content-types.mjs';
+
+const type = contentTypes.find((t) => t.name === 'drills')!;
+const form = { id: 'f1', ask: 'form', hu: 'A(z) ___ vagyok.', en: 'I am in the ___.', tags: ['inessive', 'sg'], fillers: { bolt: 'shop' } };
+const choice = { id: 'f2', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban' };
+
+function discover(drill: object, options = { includeDrafts: true }) {
+  const dir = mkdtempSync(join(tmpdir(), 'content-drills-'));
+  mkdirSync(join(dir, 'drills'));
+  cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
+  const doc = { id: 'd', title: 'D', skill: 'inessive-superessive', level: 'A2', version: 1, status: 'draft', frames: [form, choice], ...drill };
+  writeFileSync(join(dir, 'drills/d.yaml'), stringify(doc));
+  return type.discover(dir, options);
+}
+
+describe('drill files', () => {
+  it('are read, and drafts only when asked for', () => {
+    expect(discover({})).toHaveLength(1);
+    expect(discover({}, { includeDrafts: false })).toEqual([]);
+    expect(discover({ status: 'reviewed' }, { includeDrafts: false })).toHaveLength(1);
+  });
+
+  it.each([
+    ['no slot', { frames: [{ ...form, hu: 'A boltban vagyok.' }] }, /hu needs exactly one ___/],
+    ['two slots', { frames: [{ ...form, hu: 'A(z) ___ és ___.' }] }, /hu needs exactly one ___/],
+    ['no slot in the English', { frames: [{ ...form, en: 'I am there.' }] }, /en needs exactly one ___/],
+    ['a tag that is not canonical', { frames: [{ ...form, tags: ['inessive', 'singular'] }] }, /tags/],
+    ['no fillers', { frames: [{ ...form, fillers: {} }] }, /a frame needs fillers/],
+    ['a fixed article that does not fit', { frames: [{ ...form, hu: 'A ___ vagyok.', fillers: { iskola: 'school' } }] }, /"A iskola vagyok\." has the wrong article/],
+    ['an answer that is not an option', { frames: [{ ...choice, answer: 'boltnál' }] }, /answer is not one of the options/],
+    ['the same option twice', { frames: [{ ...choice, options: ['boltban', 'boltban'] }] }, /two options read the same/],
+    ['a frame id twice', { frames: [form, { ...choice, id: 'f1' }] }, /duplicate frame id/],
+    ['a field nobody reads', { frames: [{ ...form, filler: 'bolt' }] }, /filler/],
+    ['a skill that is not in skills.yaml', { skill: 'inesive' }, /unknown skill tag "inesive"/]
+  ])('are refused with %s', (_, drill, message) => {
+    expect(() => discover(drill)).toThrow(message);
+  });
+});
+
+describe('fillSlot', () => {
+  it('writes the article the word needs, and a capital at the start', () => {
+    expect(fillSlot('A(z) ___ vagyok.', 'étteremben')).toBe('Az étteremben vagyok.');
+    expect(fillSlot('A(z) ___ vagyok.', 'boltban')).toBe('A boltban vagyok.');
+    expect(fillSlot('Hideg van a(z) ___.', 'étteremben', '___ (étterem)')).toBe('Hideg van az ___ (étterem).');
+    expect(fillSlot('___ vagyok.', 'boltban')).toBe('Boltban vagyok.');
+  });
+
+  it('only calls an article wrong when it stands before the slot', () => {
+    expect(wrongArticle('Az ___ van.', 'bolt')).toBe(true);
+    expect(wrongArticle('Az asztal a(z) ___ van.', 'bolt')).toBe(false);
+    expect(wrongArticle('Ma ___ vagyok.', 'étterem')).toBe(false);
+  });
+});
+
+describe('certainForm', () => {
+  const row = (form: string, tags: string[], uncertain = false) => ({ form, tags, uncertain });
+  it('takes the one reliable form with exactly the tags', () => {
+    const rows = [row('boltban', ['inessive', 'sg']), row('boltomban', ['inessive', 'poss-1sg', 'sg']), row('boltokban', ['inessive', 'pl'])];
+    expect(certainForm(rows, ['sg', 'inessive'])).toEqual({ form: 'boltban' });
+  });
+  it.each([
+    ['no form', [row('boltok', ['nominative', 'pl'])], /no such form/],
+    ['two forms', [row('hotelben', ['inessive', 'sg']), row('hotelban', ['inessive', 'sg'])], /2 such forms \(hotelben, hotelban\)/],
+    ['a second, marked spelling', [row('a', ['inessive', 'sg']), row('b', ['inessive', 'rare', 'sg'])], /2 such forms/],
+    ['only an uncertain form', [row('a', ['inessive', 'sg'], true)], /doubtful/]
+  ])('refuses %s', (_, rows, problem) => {
+    expect(certainForm(rows, ['inessive', 'sg']).problem).toMatch(problem);
+  });
+});

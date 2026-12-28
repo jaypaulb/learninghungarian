@@ -27,12 +27,13 @@ app/content/
 │   │   ├── _module.yaml       # module metadata
 │   │   └── alphabet.yaml      # one file per lesson
 │   └── everyday/
-└── A2/
+├── A2/
+└── drills/                    # one file per drill, see "Drills"
 ```
 
 ## Adding a content type
 
-The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`.
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams` and `drills` claims `drills`.
 
 To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
 
@@ -41,7 +42,7 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 | `name` | Short name of the type. |
 | `folders` | The top-level folders of `app/content/` it claims. |
 | `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
-| `importAll(client, docs)` | Writes the documents. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
+| `importAll(client, docs)` | Writes the documents, after any check that needs the database. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
 | `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes the `f` and `m` voices, `single` only the `n` voice, which is never swapped. |
 
 In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, context)` from `audio-manifest.mjs`. It fails the import when the manifest lacks the clip. A `single` use of a text that another type made `paired` gets the pair.
@@ -67,6 +68,88 @@ passRule:
 ```
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
+
+## Drills
+
+A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
+
+A complete drill, with one frame of each kind (`drills/inessive.yaml` is a real one):
+
+```yaml
+id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
+title: "Where are you?"     # shown on the hub
+skill: inessive-superessive # one id from skills.yaml; every answer moves the learner's score for it
+level: A2                   # the hub groups by it
+version: 1                  # bump when a frame changes
+status: draft               # draft drills never reach production; the ladder is the same as for lessons
+srs: ["grammar:vowel-harmony-ban-ben"]   # optional: review cards of lessons that every answer reviews
+sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5"]
+frames:
+  - id: i-am
+    ask: form               # the learner types the word with the right ending
+    hu: "A(z) ___ vagyok."  # exactly one ___; a(z) becomes a or az to suit the word
+    en: "I am in the ___."  # exactly one ___, filled with the filler's English
+    tags: [inessive, sg]    # the form the slot needs
+    fillers: { bolt: shop, étterem: restaurant }   # dictionary word: its English in this sentence
+  - id: inside-or-on
+    ask: choice             # the learner picks one of the options
+    hu: "A kulcs ___ van."
+    en: "The key is in the bag."                   # the whole sentence, no slot
+    options: ["a táskában", "a táskán"]            # what can fill the slot; the order on the page is random
+    answer: "a táskában"                           # one of the options, letter for letter
+    why: "Inside something: -ban or -ben."         # optional on every frame: one line, shown after the answer
+```
+
+What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
+
+**One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
+
+### The form comes from the dictionary
+
+You never write the inflected form. `tags` are the canonical tags of [tags.md](word-engine/tags.md), and must be **all** the tags of the form: `[inessive, sg]`, or `[1sg, indefinite, present]` for `kérek` (I ask for). To see a word's tags:
+
+```bash
+docker exec pg-dev psql -U hungarian -d "$LH_DB" -c \
+  "select f.form, f.tags, f.uncertain from dict_forms f join dict_entries e on e.id = f.entry_id where e.lemma = 'bolt'"
+```
+
+The import fails, and names the filler, when the dictionary has:
+
+- **no form** with those tags, or only one flagged `uncertain`;
+- **two different forms**, also when the second is marked rare or archaic. `hotel` has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word.
+
+`npm run dict:import` must therefore have run first; `scripts/dev-setup.sh` does both. Its sample has only 2,000 words. With the sample, a filler that is missing is a warning, and the app leaves it out of the rounds. **Before you open a pull request, check against the full dictionary:** `scripts/dev-setup.sh --with-dictionary`. There, and in production, a missing word is an error. With an empty dictionary nothing is checked, and a warning says so.
+
+The app looks the form up again for each round. If a later dictionary import makes a filler doubtful, it is not asked.
+
+### Choosing sentences and fillers
+
+- The finished sentence must be natural with **every** filler, and the form must be the only right one for the English. `étlap` (menu) takes `étlapon` (on the menu), so it is no filler for an "in" frame. This is the most common mistake: ask the reviewing model to check each frame with each filler.
+- Before the slot write `a(z)`, never `a` or `az`: `A iskolában` is wrong. The import refuses an article that does not fit. In an `ask: choice` frame, put the article in the options if it would give the answer away.
+- Take fillers from the lessons' `vocab:` items of that level or below. Never pick them by frequency rank: the ranks come from film subtitles.
+- The English of a filler is written by hand because the dictionary cannot say which meaning is meant. The first meaning it gives for `újság` (newspaper) is "newness".
+- The validation gate below applies: `draft`, then a review by a second model, then `reviewed` with `provenance`.
+
+### How an answer is recorded
+
+The round page posts it to `/api/attempts`, the address the lessons use, with `ref` in place of `exerciseId`:
+
+```ts
+sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...event }); // event from newAnswerEvent()
+```
+
+`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
+
+### Adding a kind of frame
+
+A new `ask` needs no table, page or endpoint, only:
+
+1. a variant in `drillFrameSchema` (`app/scripts/content-schema.mjs`), and in `drillSchema` any rule about the whole frame;
+2. an entry in `ITEMS` (`app/src/lib/server/drills/items.ts`), which turns a frame into items. An item names one of the [exercise types](#exercises--the-nine-types) and its payload, and `ExerciseHost` shows it. `ask: form` is a `fill_blank` and `ask: choice` an `mcq`; tiles to put in order would be a `sentence_build`, and something to hear a `listening`. The type also decides whether the `srs` cards count as recognition or production;
+3. if it has audio: its strings in the `audioStrings` of `drills` (`app/scripts/content-types.mjs`), and the clip addresses added in `importAll`;
+4. a test of each, and a line here.
+
+To put a round on another page, load `buildRound(drillId, userId, size)` on the server and pass the items to `DrillRound` (`$lib/drills/DrillRound.svelte`), as `routes/practice/[drillId]` does.
 
 ## Skill tags
 

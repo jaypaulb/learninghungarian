@@ -1,0 +1,122 @@
+import type { Page } from '@playwright/test';
+import { test, expect } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { rightAnswer } from './helpers/drill';
+import { expectWithinBudget } from './helpers/perf';
+
+const DRILL = '/practice/drill-inessive';
+const progress = (page: Page) => page.getByTestId('round-progress');
+
+/** Answers the item on the page with Enter only, and returns the whole sentence. */
+async function answer(page: Page, text: string, feedback: string) {
+  await page.getByLabel('answer').fill(text);
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('feedback')).toContainText(feedback);
+  const sentence = await page.getByTestId('solution').locator('[lang="hu"]').innerText();
+  await expect(page.getByRole('button', { name: /Next|See your score/ })).toBeFocused();
+  await page.keyboard.press('Enter');
+  return sentence;
+}
+
+test.describe('signed in', () => {
+  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-practice-${Date.now()}-${Math.random()}@example.com` } });
+
+  test('a full round: score, what was missed, and another round that asks it again', async ({ page }) => {
+    await page.goto('/practice');
+    await expect(page.getByText('not tried yet').first()).toBeVisible();
+    await page.getByRole('link', { name: /In the shop, in the garden/ }).click();
+
+    await expect(progress(page)).toHaveText('1 of 10');
+    const wrong = await answer(page, 'nem', 'Not quite');
+    await expect(progress(page)).toHaveText('2 of 10');
+    const plain = (await rightAnswer(page)).normalize('NFD').replace(/\p{M}/gu, '');
+    const accents = plain === (await rightAnswer(page)) ? 'Correct!' : 'check the accents';
+    await answer(page, plain, accents);
+    for (let n = 3; n <= 10; n++) {
+      await expect(progress(page)).toHaveText(`${n} of 10`);
+      await answer(page, await rightAnswer(page), 'Correct!');
+    }
+    const result = page.getByTestId('round-result');
+    await expect(result.getByRole('heading', { level: 2 })).toHaveText(`${accents === 'Correct!' ? 9 : 8} of 10 right first time`);
+    await expect(result.getByRole('listitem').first()).toContainText(wrong);
+
+    await result.getByRole('button', { name: 'Another round' }).click();
+    await expect(progress(page)).toHaveText('1 of 10');
+    const seen: string[] = [];
+    for (let n = 1; n <= 10; n++) {
+      await expect(progress(page)).toHaveText(`${n} of 10`);
+      seen.push(await answer(page, await rightAnswer(page), 'Correct!'));
+    }
+    expect(seen).toContain(wrong);
+    expect(new Set(seen).size).toBe(10);
+
+    const { attemptLog } = await (await page.request.get('/account/export')).json();
+    expect(attemptLog).toHaveLength(20);
+    expect(attemptLog[0]).toMatchObject({ source: 'drill', ref: expect.stringMatching(/^drill:drill-inessive:/) });
+    await page.goto('/practice');
+    await expect(page.getByTestId('suggested').getByRole('link')).toHaveCount(1);
+    await expect(page.getByText(/your score is \d+%/)).toBeVisible();
+    await page.goto('/');
+    await expect(page.getByTestId('card-practice')).toContainText('Practise: In the shop, in the garden');
+  });
+
+  test('the first answer counts, and a second try is not stored', async ({ page }) => {
+    await page.goto(DRILL);
+    const sent: string[] = [];
+    page.on('request', (r) => void (r.method() === 'POST' && r.url().endsWith('/api/attempts') && sent.push(r.postData()!)));
+    const right = await rightAnswer(page);
+    await page.getByLabel('answer').fill('nem');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('solution')).toBeVisible();
+    await page.getByLabel('answer').fill(right);
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('feedback')).toContainText('Correct!');
+    expect(sent.map((body) => JSON.parse(body).result)).toEqual(['wrong']);
+  });
+
+  test('an answer to something that is not a drill item is refused', async ({ page }) => {
+    for (const ref of ['drill:drill-inessive:i-am:iskola', 'drill:nope:i-am:bolt', 'x']) {
+      expect((await page.request.post('/api/attempts', { data: { ref, result: 'correct' } })).status(), ref).toBe(404);
+    }
+    expect((await page.request.post('/api/attempts', { data: { result: 'correct' } })).status()).toBe(400);
+  });
+});
+
+test('a visitor can do a drill, and nothing is sent or kept', async ({ page }) => {
+  await page.goto('/practice');
+  await expect(page.getByText('your answers are not kept')).toBeVisible();
+  await expectWithinBudget(page);
+  await page.goto(DRILL);
+  const posts: string[] = [];
+  page.on('request', (r) => void (r.method() === 'POST' && posts.push(r.url())));
+  await answer(page, await rightAnswer(page), 'Correct!');
+  await expect(progress(page)).toHaveText('2 of 10');
+  expect(posts).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('guest')))).toEqual([]);
+  await expectWithinBudget(page);
+});
+
+test('the hub and the drill are in the sitemap, and an unknown drill is not found', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml).toContain('/practice</loc>');
+  expect(xml).toContain(`${DRILL}</loc>`);
+  expect((await request.get('/practice/nope')).status()).toBe(404);
+});
+
+test('the Practice pages are accessible on a phone and a desktop', { tag: '@a11y' }, async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/practice');
+    await expectNoA11yViolations(page);
+    await page.goto(DRILL);
+    await expectNoA11yViolations(page);
+    await page.getByLabel('answer').fill('nem');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByTestId('solution')).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page.getByRole('button', { name: 'Next' }).click();
+    for (let n = 2; n <= 10; n++) await answer(page, 'nem', 'Not quite');
+    await expect(page.getByTestId('round-result')).toBeVisible();
+    await expectNoA11yViolations(page);
+  }
+});

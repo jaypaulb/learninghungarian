@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { exerciseTags, userSkillState } from '$lib/server/db/schema';
+import { userSkillState } from '$lib/server/db/schema';
 import type { AnswerClass } from '$lib/engine/validate';
 
 type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
@@ -10,23 +10,22 @@ const NEWEST = 0.2; // weight of the newest answer in the score
 const MIN_ATTEMPTS = 5;
 
 /**
- * Count one answer for each skill tag of the exercise. The first answer of a tag sets its score.
+ * Count one answer for each of these skill tags. The first answer of a tag sets its score.
  * Call it only for a new event, in the transaction that stored it (the user's row is locked there).
  */
 export async function updateSkills(
   tx: Tx,
   userId: string,
-  exerciseId: string,
+  tags: string[],
   result: AnswerClass,
   occurredAt: Date
 ): Promise<void> {
-  const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
   if (tags.length === 0) return;
   const right = result === 'correct' ? 1 : 0;
   const value = VALUE[result];
   await tx
     .insert(userSkillState)
-    .values(tags.map(({ tag }) => ({ userId, tag, attempts: 1, correct: right, score: value, updatedAt: occurredAt })))
+    .values(tags.map((tag) => ({ userId, tag, attempts: 1, correct: right, score: value, updatedAt: occurredAt })))
     .onConflictDoUpdate({
       target: [userSkillState.userId, userSkillState.tag],
       set: {
