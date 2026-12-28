@@ -7,6 +7,7 @@ import { topicsForWord } from '$lib/server/grammar/topics';
 import { byMeaning } from '../../../../scripts/dict/levels.mjs';
 import { examplesFor } from './examples';
 import { liveEntries, liveForms } from './live';
+import { headwordAudio } from './media';
 import { formTables } from './tables';
 
 type Entry = typeof dictEntries.$inferSelect;
@@ -70,13 +71,15 @@ export async function wordSections(spelling: string) {
     asc(dictEntries.id)
   );
   if (!entries.length) return [];
-  const [lessonsOf, forms] = await Promise.all([taughtIn(entries), liveForms(inArray(dictForms.entryId, entries.map((e) => e.id)))]);
+  const ids = entries.map((e) => e.id);
+  const [lessonsOf, forms, audio] = await Promise.all([taughtIn(entries), liveForms(inArray(dictForms.entryId, ids)), headwordAudio(ids)]);
   return Promise.all(
     entries.map(async (e) => ({
       id: e.id,
       lemma: e.lemma,
       pos: e.pos,
       ipa: e.ipa,
+      audio: audio[e.id] ?? null,
       level: e.level,
       glosses: e.glosses,
       formOf: e.formOf,

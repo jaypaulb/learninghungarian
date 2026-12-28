@@ -6,7 +6,6 @@
 #   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
 #   scripts/dev-setup.sh --with-dictionary  imports the full dictionary (44 MB, from the private assets repository)
 #   scripts/dev-setup.sh --raw-dictionary   the same from the raw 3 GB extract, for a newer source
-#   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -19,15 +18,13 @@ step() { printf '\n==> %s\n' "$*"; }
 reset=0
 dictionary=sample
 with_nlp=0
-with_tts=0
 for option in "$@"; do
   case "$option" in
     --reset-db) reset=1 ;;
     --with-dictionary) dictionary=full ;;
     --raw-dictionary) dictionary=raw ;;
     --with-nlp) with_nlp=1 ;;
-    --with-tts) with_tts=1 ;;
-    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp] [--with-tts]" ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp]" ;;
   esac
 done
 
@@ -174,24 +171,6 @@ If you were only trying things out in this worktree, run: scripts/dev-setup.sh -
 step "Playwright browsers"
 npx playwright install chromium firefox
 cd ..
-
-# ---- speech service ----
-if [ "$with_tts" = 1 ]; then
-  step "Speech service"
-  tts_name="${LH_TTS_NAME:-lh-tts-$LH_SLUG}"
-  tts_port="${LH_TTS_PORT:-$((LH_PORT + 1000))}"
-  docker build -q -t "lh-tts:$LH_SLUG" services/tts >/dev/null || die "the speech service image did not build. The error is above."
-  docker rm -f "$tts_name" >/dev/null 2>&1 || true
-  docker run -d --name "$tts_name" --memory 1g -p "127.0.0.1:$tts_port:8000" "lh-tts:$LH_SLUG" >/dev/null ||
-    die "could not start $tts_name. If port $tts_port is taken: LH_TTS_PORT=<port> scripts/dev-setup.sh --with-tts"
-  curl -sf --noproxy '*' --retry 60 --retry-delay 1 --retry-all-errors "http://127.0.0.1:$tts_port/health" >/dev/null ||
-    die "$tts_name did not answer. Look at: docker logs $tts_name"
-  cat <<MSG
-Speech service: http://127.0.0.1:$tts_port (container $tts_name)
-  dev-env.sh now sets TTS_BASE_URL (the tests still use the mock).
-  Stop it:                  docker rm -f $tts_name
-MSG
-fi
 
 cat <<MSG
 
