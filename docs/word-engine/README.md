@@ -214,7 +214,8 @@ manifest lacks, and clips are keyed by their text, so a word whose first example
 new clip. **After every new corpus or dictionary release, run it again** (with a new bundle name).
 A run that dies buys again only the clips that were on their way (at most four); what is on disk is
 whole. A refusal from Commons holds every request until its `Retry-After`; beyond 15 minutes the run
-stops fetching recordings and says when to run again.
+stops fetching recordings and says when to run again. One audio run at a time per download folder, so a
+long recording download blocks other audio runs there.
 
 Recordings are fetched one at a time. A client that gives no contact address is throttled (measured:
 under four files a minute, so 1,878 recordings take some eight hours).
