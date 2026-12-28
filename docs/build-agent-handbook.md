@@ -217,6 +217,14 @@ So:
 3. A GET must not change anything: the hook lets it through.
 4. Add the action or method to `app/e2e/helpers/state-changing.ts`, and a case for it to `CASES` in `app/e2e/origin-check.spec.ts`. A unit test and a browser test fail until you have.
 
+**Neither a page nor an endpoint needs a check of its own that the page's account is still the signed-in one.** Someone may have signed out, or in to another account, in another tab. A loaded page belongs to one account until it is unloaded:
+
+- **The server is the boundary.** `AccountCheck.svelte`, in the root layout, puts the marker of the page's account on every POST, PUT, PATCH and DELETE made with `fetch` (header `x-account`) and in every form (field `lh_account`). `hooks.server.ts` refuses one that differs from the account signed in now, with 409 and the code `wrong_account`, before any handler runs. A request that carries no marker goes through, so that pages work without scripts. Do not use `sendBeacon`, which carries none. Requests that change who is signed in are exempt: a new one goes in `CHANGES_ACCOUNT` (`app/src/lib/account-marker.ts`).
+- **The browser's check is a convenience.** It compares the page's account with the cookie `lh_account`, which goes with the session cookie, when the tab is looked at and before anything is sent. If they differ, `fetch` answers 412 with a `message` and a form is not sent. Handle both like any other refusal: say it was not saved, and keep what was typed.
+- **Then the whole page is loaded again**, which also ends anything the old page had queued, unless a text field has been changed. In that case the learner gets a notice first, and loads the page themselves. If a page holds something else that is lost on a reload, such as a conversation, put `data-unsaved` on its element while it does.
+
+The endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be stored and sent from a later page.
+
 ## Adding a test
 
 New logic gets a test.

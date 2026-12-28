@@ -1,0 +1,442 @@
+# Constructed learner sentences, one error each. See ../README.md.
+# accepted: every corrected sentence that counts as right.
+
+# indefinite-for-definite
+- id: indefinite-for-definite-1
+  tag: indefinite-for-definite
+  level: A1
+  sentence: "Szeretek a kávét."
+  accepted: ["Szeretem a kávét."]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-2
+  tag: indefinite-for-definite
+  level: A1
+  sentence: "Kérek a számlát."
+  accepted: ["Kérem a számlát.", "Kérek egy számlát.", "A számlát kérem."]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-3
+  tag: indefinite-for-definite
+  level: A2
+  sentence: "Látsz azt a házat?"
+  accepted: ["Látod azt a házat?"]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-4
+  tag: indefinite-for-definite
+  level: A2
+  sentence: "Péter olvas az újságot."
+  accepted: ["Péter olvassa az újságot.", "Péter az újságot olvassa.", "Péter újságot olvas.", "Péter olvas egy újságot."]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-5
+  tag: indefinite-for-definite
+  level: A2
+  sentence: "Nem ismerek a szomszédodat."
+  accepted: ["Nem ismerem a szomszédodat."]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-6
+  tag: indefinite-for-definite
+  level: B1
+  sentence: "Tegnap megnéztünk azt a filmet, amelyet ajánlottál."
+  accepted: ["Tegnap megnéztük azt a filmet, amelyet ajánlottál.", "Tegnap megnéztük azt a filmet, amit ajánlottál.", "Tegnap megnéztük a filmet, amelyet ajánlottál.", "Tegnap megnéztük a filmet, amit ajánlottál."]
+  reviewedBy: [codex]
+- id: indefinite-for-definite-7
+  tag: indefinite-for-definite
+  level: B1
+  sentence: "Anna tegnap eladott a régi autóját."
+  accepted: ["Anna tegnap eladta a régi autóját.", "Tegnap Anna eladta a régi autóját."]
+  reviewedBy: [codex]
+
+# definite-for-indefinite
+- id: definite-for-indefinite-1
+  tag: definite-for-indefinite
+  level: A1
+  sentence: "Kérem egy kávét."
+  accepted: ["Kérek egy kávét.", "Kérem a kávét.", "Egy kávét kérek."]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-2
+  tag: definite-for-indefinite
+  level: A1
+  sentence: "Látom egy kutyát az utcán."
+  accepted: ["Látok egy kutyát az utcán.", "Látom a kutyát az utcán."]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-3
+  tag: definite-for-indefinite
+  level: A2
+  sentence: "Milyen könyvet olvasod most?"
+  accepted: ["Milyen könyvet olvasol most?", "Most milyen könyvet olvasol?", "Melyik könyvet olvasod most?"]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-4
+  tag: definite-for-indefinite
+  level: A2
+  sentence: "Szeretném egy új telefont venni."
+  accepted: ["Szeretnék egy új telefont venni.", "Szeretnék venni egy új telefont."]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-5
+  tag: definite-for-indefinite
+  level: A2
+  sentence: "Nem látom semmit a sötétben."
+  accepted: ["Nem látok semmit a sötétben.", "Semmit sem látok a sötétben.", "Semmit nem látok a sötétben.", "A sötétben nem látok semmit."]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-6
+  tag: definite-for-indefinite
+  level: B1
+  sentence: "Tegnap vettük két jegyet a koncertre."
+  accepted: ["Tegnap vettünk két jegyet a koncertre.", "Tegnap két jegyet vettünk a koncertre.", "Tegnap vettük a két jegyet a koncertre."]
+  reviewedBy: [codex]
+- id: definite-for-indefinite-7
+  tag: definite-for-indefinite
+  level: B1
+  sentence: "Ha több időm lenne, több könyvet olvasnám."
+  accepted: ["Ha több időm lenne, több könyvet olvasnék.", "Ha több időm volna, több könyvet olvasnék."]
+  reviewedBy: [codex]
+
+# wrong-case
+- id: wrong-case-1
+  tag: wrong-case
+  level: A1
+  sentence: "Este moziban megyünk."
+  accepted: ["Este moziba megyünk.", "Este a moziba megyünk.", "Este megyünk moziba."]
+  reviewedBy: [codex]
+- id: wrong-case-2
+  tag: wrong-case
+  level: A1
+  sentence: "Budapestben lakom."
+  accepted: ["Budapesten lakom.", "Budapesten lakok."]
+  reviewedBy: [codex]
+- id: wrong-case-3
+  tag: wrong-case
+  level: A2
+  sentence: "Félek a kutyákat."
+  accepted: ["Félek a kutyáktól."]
+  reviewedBy: [codex]
+- id: wrong-case-4
+  tag: wrong-case
+  level: A2
+  sentence: "Találkoztam a barátomat."
+  accepted: ["Találkoztam a barátommal."]
+  reviewedBy: [codex]
+- id: wrong-case-5
+  tag: wrong-case
+  level: A2
+  sentence: "Holnap az orvosnak megyek."
+  accepted: ["Holnap az orvoshoz megyek.", "Holnap orvoshoz megyek.", "Holnap megyek az orvoshoz.", "Holnap megyek orvoshoz."]
+  reviewedBy: [codex]
+- id: wrong-case-6
+  tag: wrong-case
+  level: B1
+  sentence: "Sokat gondolok a nyaralásról."
+  accepted: ["Sokat gondolok a nyaralásra.", "Sokat gondolkodom a nyaraláson.", "Sokat gondolkozom a nyaraláson.", "Sokat gondolkodom a nyaralásról.", "Sokat gondolkozom a nyaralásról."]
+  reviewedBy: [codex]
+- id: wrong-case-7
+  tag: wrong-case
+  level: B1
+  sentence: "Nem emlékszem a nevét."
+  accepted: ["Nem emlékszem a nevére."]
+  reviewedBy: [codex]
+
+# missing-accusative
+- id: missing-accusative-1
+  tag: missing-accusative
+  level: A1
+  sentence: "Kérek egy kávé."
+  accepted: ["Kérek egy kávét.", "Egy kávét kérek."]
+  reviewedBy: [codex]
+- id: missing-accusative-2
+  tag: missing-accusative
+  level: A1
+  sentence: "Eszem egy alma."
+  accepted: ["Eszem egy almát.", "Eszek egy almát.", "Egy almát eszem."]
+  reviewedBy: [codex]
+- id: missing-accusative-3
+  tag: missing-accusative
+  level: A2
+  sentence: "Vettem egy új kabát."
+  accepted: ["Vettem egy új kabátot."]
+  reviewedBy: [codex]
+- id: missing-accusative-4
+  tag: missing-accusative
+  level: A2
+  sentence: "Anna egy levél ír."
+  accepted: ["Anna egy levelet ír.", "Anna levelet ír.", "Anna ír egy levelet."]
+  reviewedBy: [codex]
+- id: missing-accusative-5
+  tag: missing-accusative
+  level: A2
+  sentence: "Nem találom a kulcs."
+  accepted: ["Nem találom a kulcsot."]
+  reviewedBy: [codex]
+- id: missing-accusative-6
+  tag: missing-accusative
+  level: B1
+  sentence: "Elolvastam a könyv, amit ajánlottál."
+  accepted: ["Elolvastam a könyvet, amit ajánlottál.", "Elolvastam a könyvet, amelyet ajánlottál."]
+  reviewedBy: [codex]
+- id: missing-accusative-7
+  tag: missing-accusative
+  level: B1
+  sentence: "Szeretnék foglalni egy asztal két személyre."
+  accepted: ["Szeretnék foglalni egy asztalt két személyre.", "Szeretnék egy asztalt foglalni két személyre.", "Szeretnék asztalt foglalni két személyre.", "Szeretnék két személyre asztalt foglalni."]
+  reviewedBy: [codex]
+
+# vowel-harmony
+- id: vowel-harmony-1
+  tag: vowel-harmony
+  level: A1
+  sentence: "A könyv az asztalen van."
+  accepted: ["A könyv az asztalon van.", "Az asztalon van a könyv."]
+  reviewedBy: [codex]
+- id: vowel-harmony-2
+  tag: vowel-harmony
+  level: A1
+  sentence: "A gyerekek a kertban játszanak."
+  accepted: ["A gyerekek a kertben játszanak."]
+  reviewedBy: [codex]
+- id: vowel-harmony-3
+  tag: vowel-harmony
+  level: A2
+  sentence: "A barátommel megyek moziba."
+  accepted: ["A barátommal megyek moziba."]
+  reviewedBy: [codex]
+- id: vowel-harmony-4
+  tag: vowel-harmony
+  level: A2
+  sentence: "A hídnél találkozunk."
+  accepted: ["A hídnál találkozunk."]
+  reviewedBy: [codex]
+- id: vowel-harmony-5
+  tag: vowel-harmony
+  level: A2
+  sentence: "Elmentem az orvoshez."
+  accepted: ["Elmentem az orvoshoz.", "Elmentem orvoshoz."]
+  reviewedBy: [codex]
+- id: vowel-harmony-6
+  tag: vowel-harmony
+  level: B1
+  sentence: "Nagyon elfáradtam a munkátől."
+  accepted: ["Nagyon elfáradtam a munkától.", "Nagyon elfáradtam a munkában."]
+  reviewedBy: [codex]
+- id: vowel-harmony-7
+  tag: vowel-harmony
+  level: B1
+  sentence: "A film után hazamentem a testvéremmal."
+  accepted: ["A film után hazamentem a testvéremmel."]
+  reviewedBy: [codex]
+
+# focus-word-order
+- id: focus-word-order-1
+  tag: focus-word-order
+  level: A1
+  sentence: "Hol te laksz?"
+  accepted: ["Hol laksz?", "Te hol laksz?", "Hol laksz te?"]
+  reviewedBy: [codex]
+- id: focus-word-order-2
+  tag: focus-word-order
+  level: A2
+  sentence: "Mit Péter csinál?"
+  accepted: ["Mit csinál Péter?", "Péter mit csinál?"]
+  reviewedBy: [codex]
+- id: focus-word-order-3
+  tag: focus-word-order
+  level: A2
+  sentence: "Hány órakor a vonat indul?"
+  accepted: ["Hány órakor indul a vonat?", "A vonat hány órakor indul?", "Hánykor indul a vonat?", "Mikor indul a vonat?"]
+  reviewedBy: [codex]
+- id: focus-word-order-4
+  tag: focus-word-order
+  level: A2
+  sentence: "Ki a levelet írta?"
+  accepted: ["Ki írta a levelet?", "A levelet ki írta?", "Ki írta meg a levelet?"]
+  reviewedBy: [codex]
+- id: focus-word-order-5
+  tag: focus-word-order
+  level: B1
+  sentence: "Egyedül Péter a leckét érti."
+  accepted: ["Egyedül Péter érti a leckét.", "A leckét egyedül Péter érti.", "Csak Péter érti a leckét."]
+  reviewedBy: [codex]
+- id: focus-word-order-6
+  tag: focus-word-order
+  level: B1
+  sentence: "Nem Péter a levelet írta, hanem Anna."
+  accepted: ["Nem Péter írta a levelet, hanem Anna.", "A levelet nem Péter írta, hanem Anna.", "Nem Péter, hanem Anna írta a levelet."]
+  reviewedBy: [codex]
+- id: focus-word-order-7
+  tag: focus-word-order
+  level: B1
+  sentence: "Nem ma a vonat indul, hanem holnap."
+  accepted: ["Nem ma indul a vonat, hanem holnap.", "A vonat nem ma indul, hanem holnap.", "Nem ma, hanem holnap indul a vonat.", "A vonat nem ma, hanem holnap indul."]
+  reviewedBy: [codex]
+
+# possessive-ending
+- id: possessive-ending-1
+  tag: possessive-ending
+  level: A1
+  sentence: "Ez az én könyv."
+  accepted: ["Ez az én könyvem.", "Ez a könyvem."]
+  reviewedBy: [codex]
+- id: possessive-ending-2
+  tag: possessive-ending
+  level: A1
+  sentence: "Mi a te név?"
+  accepted: ["Mi a te neved?", "Mi a neved?", "Hogy hívnak?"]
+  reviewedBy: [codex]
+- id: possessive-ending-3
+  tag: possessive-ending
+  level: A2
+  sentence: "Ez Péter autó."
+  accepted: ["Ez Péter autója.", "Ez Péternek az autója."]
+  reviewedBy: [codex]
+- id: possessive-ending-4
+  tag: possessive-ending
+  level: A2
+  sentence: "Nekem van egy kutya."
+  accepted: ["Nekem van egy kutyám.", "Van egy kutyám."]
+  reviewedBy: [codex]
+- id: possessive-ending-5
+  tag: possessive-ending
+  level: A2
+  sentence: "A mi ház nagy."
+  accepted: ["A mi házunk nagy.", "A házunk nagy.", "Nagy a házunk."]
+  reviewedBy: [codex]
+- id: possessive-ending-6
+  tag: possessive-ending
+  level: A2
+  sentence: "Mikor van a ti esküvő?"
+  accepted: ["Mikor van a ti esküvőtök?", "Mikor van az esküvőtök?", "Mikor lesz az esküvőtök?", "Mikor lesz a ti esküvőtök?"]
+  reviewedBy: [codex]
+- id: possessive-ending-7
+  tag: possessive-ending
+  level: B1
+  sentence: "A barátaimnak a lakás a belvárosban van."
+  accepted: ["A barátaimnak a lakása a belvárosban van.", "A barátaim lakása a belvárosban van."]
+  reviewedBy: [codex]
+
+# prefix-position
+- id: prefix-position-1
+  tag: prefix-position
+  level: A2
+  sentence: "Nem megeszem a levest."
+  accepted: ["Nem eszem meg a levest.", "Nem eszem a levest."]
+  reviewedBy: [codex]
+- id: prefix-position-2
+  tag: prefix-position
+  level: A2
+  sentence: "Hány órakor hazamész?"
+  accepted: ["Hány órakor mész haza?", "Hánykor mész haza?", "Mikor mész haza?"]
+  reviewedBy: [codex]
+- id: prefix-position-3
+  tag: prefix-position
+  level: A2
+  sentence: "Nem megértem a kérdést."
+  accepted: ["Nem értem meg a kérdést.", "Nem értem a kérdést."]
+  reviewedBy: [codex]
+- id: prefix-position-4
+  tag: prefix-position
+  level: B1
+  sentence: "Ki megírta ezt a könyvet?"
+  accepted: ["Ki írta meg ezt a könyvet?", "Ki írta ezt a könyvet?", "Ezt a könyvet ki írta?", "Ezt a könyvet ki írta meg?"]
+  reviewedBy: [codex]
+- id: prefix-position-5
+  tag: prefix-position
+  level: B1
+  sentence: "Ma csak egy levelet megírtam."
+  accepted: ["Ma csak egy levelet írtam meg.", "Ma csak egy levelet írtam.", "Csak egy levelet írtam meg ma."]
+  reviewedBy: [codex]
+- id: prefix-position-6
+  tag: prefix-position
+  level: B1
+  sentence: "Tegnap nem bezártam az ajtót."
+  accepted: ["Tegnap nem zártam be az ajtót.", "Nem zártam be tegnap az ajtót.", "Nem zártam be az ajtót tegnap."]
+  reviewedBy: [codex]
+- id: prefix-position-7
+  tag: prefix-position
+  level: B1
+  sentence: "Nem Péter megjavította az autót, hanem Anna."
+  accepted: ["Nem Péter javította meg az autót, hanem Anna.", "Az autót nem Péter javította meg, hanem Anna.", "Nem Péter, hanem Anna javította meg az autót."]
+  reviewedBy: [codex]
+
+# plural-after-number
+- id: plural-after-number-1
+  tag: plural-after-number
+  level: A1
+  sentence: "Kérek két kávékat."
+  accepted: ["Kérek két kávét.", "Két kávét kérek."]
+  reviewedBy: [codex]
+- id: plural-after-number-2
+  tag: plural-after-number
+  level: A1
+  sentence: "Vettem három könyveket."
+  accepted: ["Vettem három könyvet.", "Három könyvet vettem."]
+  reviewedBy: [codex]
+- id: plural-after-number-3
+  tag: plural-after-number
+  level: A1
+  sentence: "Kérek öt almákat."
+  accepted: ["Kérek öt almát.", "Öt almát kérek."]
+  reviewedBy: [codex]
+- id: plural-after-number-4
+  tag: plural-after-number
+  level: A2
+  sentence: "Négy barátokat hívtam meg a bulira."
+  accepted: ["Négy barátot hívtam meg a bulira.", "Négy barátomat hívtam meg a bulira.", "Meghívtam négy barátot a bulira.", "Meghívtam négy barátomat a bulira."]
+  reviewedBy: [codex]
+- id: plural-after-number-5
+  tag: plural-after-number
+  level: A2
+  sentence: "Tíz percekig vártam a buszra."
+  accepted: ["Tíz percig vártam a buszra.", "Tíz percig vártam a buszt.", "Tíz percet vártam a buszra."]
+  reviewedBy: [codex]
+- id: plural-after-number-6
+  tag: plural-after-number
+  level: A2
+  sentence: "Két napokkal ezelőtt érkeztem."
+  accepted: ["Két nappal ezelőtt érkeztem.", "Két napja érkeztem."]
+  reviewedBy: [codex]
+- id: plural-after-number-7
+  tag: plural-after-number
+  level: B1
+  sentence: "A szobában hat székek van."
+  accepted: ["A szobában hat szék van.", "Hat szék van a szobában."]
+  reviewedBy: [codex]
+
+# van-copula
+- id: van-copula-1
+  tag: van-copula
+  level: A1
+  sentence: "Ő tanár van."
+  accepted: ["Ő tanár.", "Ő egy tanár."]
+  reviewedBy: [codex]
+- id: van-copula-2
+  tag: van-copula
+  level: A1
+  sentence: "A ház nagy van."
+  accepted: ["A ház nagy.", "Nagy a ház."]
+  reviewedBy: [codex]
+- id: van-copula-3
+  tag: van-copula
+  level: A1
+  sentence: "A könyv az asztalon."
+  accepted: ["A könyv az asztalon van.", "Az asztalon van a könyv."]
+  reviewedBy: [codex]
+- id: van-copula-4
+  tag: van-copula
+  level: A1
+  sentence: "Anna most nem otthon."
+  accepted: ["Anna most nincs otthon.", "Anna nincs most otthon.", "Anna nincs otthon most.", "Most Anna nincs otthon.", "Anna nincs otthon.", "Anna most nem otthon van."]
+  reviewedBy: [codex]
+- id: van-copula-5
+  tag: van-copula
+  level: A2
+  sentence: "Ma nagyon hideg kint."
+  accepted: ["Ma nagyon hideg van kint.", "Ma kint nagyon hideg van.", "Nagyon hideg van ma kint.", "Nagyon hideg van kint ma."]
+  reviewedBy: [codex]
+- id: van-copula-6
+  tag: van-copula
+  level: A2
+  sentence: "A szüleim orvosok vannak."
+  accepted: ["A szüleim orvosok.", "Orvosok a szüleim."]
+  reviewedBy: [codex]
+- id: van-copula-7
+  tag: van-copula
+  level: B1
+  sentence: "Azt hiszem, hogy a bátyám nagyon okos van."
+  accepted: ["Azt hiszem, hogy a bátyám nagyon okos.", "Azt hiszem, a bátyám nagyon okos."]
+  reviewedBy: [codex]

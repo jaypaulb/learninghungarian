@@ -17,6 +17,7 @@
     "dict:import": "node scripts/dict/import-kaikki.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "audio:generate": "node scripts/generate-audio.mjs",
+    "audio:qa": "node scripts/audio-qa.mjs",
     "audio:verify": "node scripts/audio-manifest.mjs verify",
     "audio:pack": "node scripts/asset-bundles.mjs pack audio",
     "audio:push": "node scripts/asset-bundles.mjs push audio",

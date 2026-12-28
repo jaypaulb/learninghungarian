@@ -1,5 +1,6 @@
 // Answers given without an account, kept in this browser until the learner creates one or signs in.
 // The About page says what is stored here: change it together with this file.
+import { readCookie } from '$lib/account-marker';
 import type { AnswerClass } from '$lib/engine/validate';
 import type { SelfGrade } from '$lib/engine/scheduler';
 
@@ -61,7 +62,7 @@ export const clearGuest = () => save([]);
 
 // Every read goes through here, so nothing can show or merge the list of someone who signed out.
 function dropIfSignedOut() {
-  if (typeof document === 'undefined' || !document.cookie.split('; ').includes(`${SIGNED_OUT_COOKIE}=1`)) return;
+  if (readCookie(SIGNED_OUT_COOKIE) !== '1') return;
   clearGuest();
   document.cookie = `${SIGNED_OUT_COOKIE}=; Max-Age=0; Path=/`;
 }
