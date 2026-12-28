@@ -75,7 +75,7 @@ A word's level is the lowest of:
 (film and TV subtitles) is looked up among the dictionary's words and forms. Where one spelling can
 be several words, the language service's lemma and part of speech of the bare form decide. With the
 dictionary of 2026-10-30, 94.10% of the file's total count was assigned (5.38% not in the
-dictionary, mostly names; 0.51% ambiguous and unresolved), and 11,711 words got a rank.
+dictionary, mostly names; 0.51% ambiguous and unresolved), and 11,718 words got a rank.
 
 **Unsuitable words.** `excluded.tsv` (strong swear words, sexual vulgarities, slurs, plain
 insults) takes a word's level away and leaves its rank, so the look-up still explains it.
@@ -110,6 +110,72 @@ The command reads the sense labels from the file the dictionary was imported fro
 
 The frequency file is downloaded to `~/.cache/magyarul/`. Commit the new `levels.tsv`; on the
 production host `npm run dict:import` then applies it.
+
+## Example sentences
+
+From [Tatoeba](https://tatoeba.org)'s weekly exports: text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/),
+a few sentences [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Tables `sentences` and
+`sentence_lemmas`. Read them with `examplesFor(entryId, limit)` in `app/src/lib/server/dict/examples.ts`.
+
+**Show the credit with every sentence**: `author`, `sourceUrl`, `licence` and `licenceUrl`, and the
+same four `en…` fields for the translation, which has its own author.
+
+**What is kept.** A sentence and a translation, when all of this holds:
+
+- both have a named author who calls themselves a native speaker, or a member marked the sentence OK;
+- nobody rated either "not OK", and neither is tagged as rude, sexual, wrong, dated or a word game;
+- 3 to 12 words, a whole sentence, no digits or links; the content checks' spelling accepts every word;
+- every word resolves to a dictionary word, and every word has a level (by spelling, as `allowedLemmas`);
+  a detached verbal prefix (`meg`) counts as part of its verb;
+- no word of `content/wordlists/blocklist.txt` or `excluded.tsv` in either language, and no phrase of
+  self-harm or wishing to die;
+- a second model has judged the pair `ok` (below).
+
+**Screening.** `scripts/dict/screen-sentences.mjs` gives pairs to the Codex CLI, 150 at a time, with the
+instruction in `scripts/dict/screen-instruction.txt`: no insults, violence, sexual content, beliefs stated
+as fact, named real people or personal data; a faithful translation; correct Hungarian. Every verdict is in
+`content/wordlists/sentence-screening.tsv` by Tatoeba id and a digest of both texts, so a rebuild needs no
+model and a pair edited upstream has to be judged again. A sentence with any verdict but `ok` is excluded,
+and a pair without an `ok` for its texts is neither built nor imported: the import refuses the whole file.
+
+The **level** stored is the level of the sentence's vocabulary: the highest among its words. Grammar is not
+graded, so an A1 sentence can use the conditional. A word spelled like an easier one counts as the easier one.
+
+For each of the 5,000 highest-ranked words up to five sentences are chosen, easiest vocabulary and shortest
+first, one round per word at a time, 15,000 at most. A word's sentence may be chosen for another word,
+so `examplesFor` can have more than five.
+
+**Certain and suggested links.** A link is certain only when the look-up (`resolve()`, below) is certain of
+the form: exactly one reliable reading. Otherwise the language service's reading is stored as a suggestion,
+which `examplesFor` leaves out unless asked (`{ suggestions: true }`). A form with two readings of one word
+(`barátja`) and common homographs (`a`, `egy`, `az`) are therefore only suggestions.
+
+Certainty holds for the dictionary revision the corpus was built with (`dictRevision` on every row). Imported
+into any other dictionary, the sample one included, or one with no recorded revision, every link is a
+suggestion, and importing another dictionary revision later turns the links already there into suggestions.
+After a dictionary update, build and import the corpus again.
+
+**Where it can be wrong.** The screening is a model's judgement. A first, lenient pass left 13 of 300 random
+pairs failing a stricter review (4.3%), so the whole corpus was judged again with the present instruction; a
+fresh 300 then failed 1 (0.3%). The reviewer was the same model as the screener, so it shares its blind spots.
+Names are mostly not in the dictionary, so most sentences with names are out.
+
+**Rebuilding** (after the dictionary, the levels or a list changes; delete
+`~/.cache/magyarul/tatoeba/*.bz2 *.csv` first for a newer export):
+
+```bash
+scripts/dev-setup.sh --with-nlp --with-dictionary
+source scripts/dev-env.sh && cd app
+npm run dict:sentences -- --unscreened --out /tmp/round.jsonl.gz   # includes pairs nobody has judged
+node scripts/dict/screen-sentences.mjs /tmp/round.jsonl.gz          # judges them
+# repeat both until it says "0 pairs to judge": each exclusion lets other sentences in
+npm run dict:sentences -- --sample                                  # the corpus, from judged pairs only
+```
+
+The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
+assets repository (`data-tatoeba-hu-en-2026-12-28-strict`); `--sample` rewrites the committed
+`scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
+The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
 ## Looking a word up
 
