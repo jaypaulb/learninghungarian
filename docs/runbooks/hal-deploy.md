@@ -346,7 +346,7 @@ on "docker exec postgresql psql -U nyolc -d nyolc_restore -Atc 'SELECT count(*) 
 admin_sql <<<'DROP DATABASE nyolc_restore;'
 ```
 
-- [ ] Restore drill performed in production on: ____ (result: ____)
+- [x] Restore drill performed in production on: 2026-12-28 (result: the dump taken before the phase 0 release loaded cleanly, 58 lessons and every account)
 
 ## 9. Visit counting (Umami)
 
