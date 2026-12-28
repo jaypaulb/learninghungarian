@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 7
 examTopic: literature-music
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["költő", "vers", "szobor", "barátság"]
@@ -437,8 +437,8 @@ sentences:
       - { t: "Lehet", g: "it is possible", lemma: "lehet" }
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
-      - { t: "még", g: "(even)", lemma: "még" }
-      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
       - { t: "leveleket", g: "letters (object)", lemma: "levél" }
       - { t: "írnak", g: "they write", lemma: "ír", parts: ["ír", "nak"] }
       - { t: "egymásnak", g: "to each other", lemma: "egymás", parts: ["egymás", "nak"] }

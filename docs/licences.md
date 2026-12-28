@@ -59,7 +59,9 @@ Voices in use, all from the ElevenLabs voice library, with the ids in `app/scrip
 
 Reading (ours, not legal advice): serving the clips on the site is covered. Publishing them under an open licence is not safe, because the licence would give others more than we have (they could, for example, train a model on them). That touches this repository: it is public, its [LICENSE](../LICENSE) is MIT, and the 998 clips of bundle `in-git` are committed in it.
 
-Nothing about those clips has been changed. New audio stays out of git, in the private repository `jaypaulb/learninghungarian-assets`. **The owner's options** for the committed clips:
+**Jaypaul chose option 1 on 2026-12-28.** [NOTICE.md](../NOTICE.md) and [CONTENT-LICENSE.md](../CONTENT-LICENSE.md) exclude generated audio from MIT, reserve all rights and prohibit model training. The committed clips stay in place. New audio stays out of git, in the private repository `jaypaulb/learninghungarian-assets`.
+
+### Options for the committed clips
 
 1. Say in `LICENSE` or `NOTICE.md` that the audio is not covered by MIT: ElevenLabs output, all rights reserved, no model training. The smallest step.
 2. Also ask ElevenLabs in writing whether publishing the files in a public repository is allowed.

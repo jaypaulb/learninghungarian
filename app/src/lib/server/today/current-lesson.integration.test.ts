@@ -60,6 +60,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the next lesson and the starting poi
 
   it('does not go back to a lesson left open before the test', async () => {
     await touchLesson(me, 'a-one');
+    await getDb().update(lessonProgress).set({ lastVisitedAt: new Date(Date.now() - 1000) }); // not in the test's own millisecond
     await savePlacement(me, 'B1');
     expect(await both()).toEqual(['b-one', 'b-one']);
   });

@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 1
 examTopic: symbols
-version: 1
+version: 2
 status: reviewed
 minutes: 5
 newWords: ["ferde", "kereszt", "korona", "láda", "idegenvezető", "címer", "zászló", "jelkép"]
@@ -310,8 +310,8 @@ sentences:
     en: "Bence is still looking at the crown."
     tokens:
       - { t: "Bence", g: "Bence", name: true }
-      - { t: "még", g: "(even)", lemma: "még" }
-      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
       - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
