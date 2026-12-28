@@ -116,6 +116,15 @@ describe('content validation', () => {
     const blank: Item = { id: 'i', type: 'fill_blank', points: 1, explanation: 'e', payload: { prompt: '___', answer: 'sört' } };
     expect(scoreItem(blank, 'sört'.normalize('NFD')).result).toBe('correct');
   });
+  it('takes a dialogue only when every line starts with a dash', () => {
+    const sections = (audioText: string) => [
+      { id: 's', kind: 'listening', title: 'S', minutes: 1, points: 3, parts: [{ text: 'T', dialogue: true, audioText, items: [{ id: 'i', type: 'match', points: 3, explanation: 'e', payload: ok }] }] }
+    ];
+    const paper = { id: 'x', exam: 'cultural', title: 'X', version: 1, passRule: [{ id: 'r', label: 'R', minEach: 0.6 }] };
+    for (const [text, right] of [['– Szia!\n– Szia!\n', true], ['– Szia!\nSzia!', false], ['– Szia!', false], ['– Szia!\n\n– Szia!', false]] as const) {
+      expect(examSchema.safeParse({ ...paper, sections: sections(text) }).success).toBe(right);
+    }
+  });
   it('checks that section points add up and that rules name real sections', () => {
     const paper = {
       id: 'x',
