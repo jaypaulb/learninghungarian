@@ -14,6 +14,7 @@ const checks = {
   'ORIGIN is in that form too': canonical(env.ORIGIN),
   'ORIGIN is the public address (without it every sign-in and answer is refused, with another host name every passkey fails)': env.ORIGIN === site,
   'DATABASE_URL is set': /^postgres(ql)?:\/\/[^:]+:[^@]+@/.test(env.DATABASE_URL ?? ''),
+  'ADMIN_EMAILS names an administrator (without one nobody can hand out a new password)': Boolean(env.ADMIN_EMAILS),
   'no test setting is there': !['IMPORT_DRAFTS', 'AI_PROVIDER', 'STT_PROVIDER', 'AUTH_RATE_LIMIT', 'DEV_USER_EMAIL', 'NODE_ENV'].some((n) => n in env),
   'Traefik sends the public address to the container': labels['traefik.enable'] === 'true' && labels['traefik.http.routers.nyolc-rtr.rule'] === `Host(\`${host}\`)`,
   'the image is the one the runbook tags': image === 'ghcr.io/jaypaulb/learninghungarian:latest',

@@ -1,10 +1,11 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
 import { assessments, exercises } from '$lib/server/db/schema';
 import { eq, asc } from 'drizzle-orm';
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
   const db = getDb();
   const assessment = (
     await db.select().from(assessments).where(eq(assessments.id, params.assessmentId))
@@ -19,6 +20,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
   return {
     assessment: { id: assessment.id, tier: assessment.tier, title: assessment.title, description: assessment.description },
-    exercises: exs
+    exercises: exs,
+    explain: !!locals.user && (await aiAvailable('explain_mistake'))
   };
 };

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { classifySequence, scrambledOrder, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { words: string[]; answer: string; translation?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { words: string[]; answer: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   // Click-to-place tiles: keyboard-accessible, no drag-drop dependency.
   let placed = $state<number[]>([]);
@@ -23,7 +23,7 @@
   }
   function check() {
     result = classifySequence(placed.map((i) => payload.words[i]), payload.answer);
-    onResult?.(result);
+    onResult?.(result, undefined, placed.map((i) => payload.words[i]).join(' '));
   }
 </script>
 

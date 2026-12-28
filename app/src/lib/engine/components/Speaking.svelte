@@ -10,7 +10,7 @@
     payload,
     exerciseId,
     onResult
-  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
+  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
 
   let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
   let transcript = $state('');
@@ -70,7 +70,7 @@
       transcript = data.transcript;
       result = data.result;
       phase = 'done';
-      onResult?.(data.result, event);
+      onResult?.(data.result, event, data.transcript);
     } catch {
       phase = 'error';
     }

@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let result = $state<AnswerClass | null>(null);
   let ready = $state(false); // a choice made before the scripts run would be neither marked nor saved
@@ -12,7 +12,7 @@
     const v = (e.target as HTMLSelectElement).value;
     if (!v) return;
     result = v === payload.correct ? 'correct' : 'wrong';
-    onResult?.(result);
+    onResult?.(result, undefined, v);
   }
 </script>
 
