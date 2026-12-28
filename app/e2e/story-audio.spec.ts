@@ -298,6 +298,7 @@ test.describe('a real-life dialogue', () => {
       await page.goto(DIALOGUE);
       await choose(page, voice);
       await expect(bar(page).getByRole('button', { name: /voice/ })).toHaveCount(0);
+      await expect(bar(page).getByText('In a dialogue each speaker keeps their own voice.')).toBeVisible();
       const seen = await highlighted(page);
       await play(page).click();
       await expect.poll(seen).toEqual(all(5));
