@@ -1,0 +1,71 @@
+id: drill-guide-possessive-endings
+title: "My house, Anna's car"
+skill: possessive-endings
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:possessive-suffixes"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 8, Possession"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: where-is-my
+    ask: form
+    hu: "Hol van a(z) ___?"
+    en: "Where is my ___?"
+    pos: noun
+    tags: [poss-1sg, sg]
+    fillers: { táska: bag, kulcs: key, telefon: phone, kabát: coat, könyv: book, autó: car }
+  - id: your-is-nice
+    ask: form
+    hu: "Nagyon szép a te ___."
+    en: "Your ___ is very beautiful."
+    pos: noun
+    tags: [poss-2sg, sg]
+    fillers: { ház: house, kert: garden, lakás: flat, kabát: coat, táska: bag, szoba: room }
+  - id: this-is-annas
+    ask: form
+    hu: "Ez Anna ___."
+    en: "This is Anna's ___."
+    pos: noun
+    tags: [poss-3sg, sg]
+    fillers: { ház: house, autó: car, táska: bag, szoba: room, kutya: dog, könyv: book, telefon: phone }
+  - id: our-is-small
+    ask: form
+    hu: "A mi ___ kicsi."
+    en: "Our ___ is small."
+    pos: noun
+    tags: [poss-1pl, sg]
+    fillers: { ház: house, kert: garden, lakás: flat, konyha: kitchen, autó: car, kutya: dog }
+  - id: where-is-your
+    ask: form
+    hu: "Hol van a ti ___?"
+    en: "Where is your (plural) ___?"
+    pos: noun
+    tags: [poss-2pl, sg]
+    fillers: { ház: house, autó: car, lakás: flat, szoba: room }
+  - id: their-is-old
+    ask: form
+    hu: "Az ő ___ nagyon régi."
+    en: "Their (plural) ___ is very old."
+    pos: noun
+    tags: [poss-3pl, sg]
+    fillers: { ház: house, autó: car, lakás: flat, kanapé: sofa }
+  - id: i-have
+    ask: form
+    hu: "Van egy ___."
+    en: "I have a ___."
+    pos: noun
+    tags: [poss-1sg, sg]
+    fillers: { kutya: dog, macska: cat, kert: garden, autó: car, kérdés: question }
+  - id: you-have-no
+    ask: form
+    hu: "Neked nincs ___?"
+    en: "Don't you have a ___?"
+    pos: noun
+    tags: [poss-2sg, sg]
+    fillers: { kulcs: key, jegy: ticket, toll: pen, autó: car }
