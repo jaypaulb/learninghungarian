@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 14
 examTopic: rights-duties
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["fizetés", "adó", "közös", "kötelesség", "törvény"]
@@ -131,8 +131,8 @@ sentences:
       - { t: "ötkor", g: "at five", lemma: "öt", parts: ["öt", "kor"] }
       - { t: "indul", g: "sets off", lemma: "indul" }
       - { t: "haza", g: "home", lemma: "haza" }
-      - { t: "Még", g: "(even)", lemma: "még" }
-      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
       - { t: "mérges", g: "angry", lemma: "mérges" }
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "szép", g: "nice", lemma: "szép" }
@@ -177,7 +177,7 @@ sentences:
       - { t: "soha", g: "never", lemma: "soha" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "fizetett", g: "she paid", lemma: "fizet", parts: ["fizet", "ett"] }
-      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+      - { t: "érte", g: "for it", lemma: "ő" }
   - id: s11
     hu: "Egy mentőautó nagyon gyorsan elmegy mellette. Vera most először gondol arra, hogy azt is fizeti valaki."
     en: "An ambulance goes past her very fast. For the first time Vera thinks that somebody pays for that too."
