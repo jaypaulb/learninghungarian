@@ -1005,14 +1005,14 @@ const stories = {
       c.unit(() => {
         c.hu(s.title, 'title', 'teaching');
         c.en(s.titleEn, 'titleEn');
+        c.en(s.illustration?.alt, 'illustration.alt');
       });
-      c.en(s.illustration?.alt, 'illustration.alt');
       s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
       for (const x of s.sentences) {
-        c.en(x.image?.alt, `sentences[${x.id}].image.alt`);
         c.unit(() => {
           c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
           c.en(x.en, `sentences[${x.id}].en`);
+          c.en(x.image?.alt, `sentences[${x.id}].image.alt`);
           // What a tap on a word shows.
           for (const t of x.tokens) {
             for (const shown of [t.t, t.lemma, ...(t.parts ?? [])]) c.beside(shown);
