@@ -1,0 +1,240 @@
+id: story-kek-vagy-zold
+title: "Kék vagy zöld?"
+titleEn: "Blue or green?"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["türkiz"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Éva és Balázs a boltban vannak. Kanapét keresnek."
+    en: "Éva and Balázs are in the shop. They are looking for a sofa."
+    tokens:
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Balázs", g: "Balázs", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "Kanapét", g: "sofa (object)", lemma: "kanapé", parts: ["Kanapé", "t"] }
+      - { t: "keresnek", g: "look for", lemma: "keres", parts: ["keres", "nek"] }
+  - id: s2
+    hu: "– Ez a kék kanapé nagyon szép!"
+    en: "\"This blue sofa is very beautiful!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+  - id: s3
+    hu: "– Kék? Ez a kanapé zöld!"
+    en: "\"Blue? This sofa is green!\""
+    tokens:
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+  - id: s4
+    hu: "– Nem, Balázs! Az ég kék, és ez a kanapé is kék."
+    en: "\"No, Balázs! The sky is blue, and this sofa is blue too.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Balázs", g: "Balázs", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ég", g: "sky", lemma: "ég", pos: "noun" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+  - id: s5
+    hu: "– Nem, Éva! A fa zöld, és ez a kanapé is zöld."
+    en: "\"No, Éva! The tree is green, and this sofa is green too.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+  - id: s6
+    hu: "Jön egy néni."
+    en: "An older lady comes along."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "older lady", lemma: "néni" }
+  - id: s7
+    hu: "– Elnézést! Ez a kanapé kék vagy zöld?"
+    en: "\"Excuse me! Is this sofa blue or green?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+  - id: s8
+    hu: "– Kék vagy zöld? Ez szürke!"
+    en: "\"Blue or green? It's grey!\""
+    tokens:
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "szürke", g: "grey", lemma: "szürke" }
+  - id: s9
+    hu: "– Szürke?!"
+    en: "\"Grey?!\""
+    tokens:
+      - { t: "Szürke", g: "grey", lemma: "szürke" }
+  - id: s10
+    hu: "Jön egy kisfiú."
+    en: "A little boy comes along."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+  - id: s11
+    hu: "– Szia! Milyen színű ez a kanapé?"
+    en: "\"Hi! What colour is this sofa?\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Milyen", g: "what", lemma: "milyen" }
+      - { t: "színű", g: "coloured", lemma: "színű" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+  - id: s12
+    hu: "– Ez türkiz!"
+    en: "\"It's turquoise!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "türkiz", g: "turquoise", lemma: "türkiz" }
+  - id: s13
+    hu: "– Türkiz? Az kék vagy zöld?"
+    en: "\"Turquoise? Is that blue or green?\""
+    tokens:
+      - { t: "Türkiz", g: "turquoise", lemma: "türkiz" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+  - id: s14
+    hu: "– Egy kicsit kék és egy kicsit zöld."
+    en: "\"A little blue, and a little green.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsit" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsit" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+  - id: s15
+    hu: "Éva boldog. Balázs is boldog."
+    en: "Éva is happy. Balázs is happy too."
+    tokens:
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "Balázs", g: "Balázs", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+  - id: s16
+    hu: "A szép türkiz kanapé most a nappaliban van."
+    en: "The beautiful turquoise sofa is in the living room now."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "türkiz", g: "turquoise", lemma: "türkiz" }
+      - { t: "kanapé", g: "sofa", lemma: "kanapé" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nappaliban", g: "living room + in", lemma: "nappali", pos: "noun", parts: ["nappali", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s17
+    hu: "Éva és Balázs megint a boltban vannak."
+    en: "Éva and Balázs are in the shop again."
+    tokens:
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Balázs", g: "Balázs", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s18
+    hu: "– Most egy lámpa kell! Itt van egy szép piros lámpa."
+    en: "\"Now we need a lamp! Here is a beautiful red lamp.\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lámpa", g: "lamp", lemma: "lámpa" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lámpa", g: "lamp", lemma: "lámpa" }
+  - id: s19
+    hu: "– Piros? Az narancssárga!"
+    en: "\"Red? That's orange!\""
+    tokens:
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "narancssárga", g: "orange", lemma: "narancssárga" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What are Éva and Balázs looking for at the beginning?"
+      options: ["A lamp", "A sofa", "A tree"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What colour does the older lady see?"
+      options: ["Blue", "Green", "Grey"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the little boy say about turquoise?"
+      options: ["It is a little blue and a little green.", "It is not a colour.", "It is the same as grey."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens with the lamp?"
+      options: ["They both love it.", "They see different colours again.", "It is turquoise too."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Kék vagy zöld?", en: "Blue or green?" }
+  - { n: 2, hu: "Milyen színű ez a kanapé?", en: "What colour is this sofa?" }
+  - { n: 3, hu: "Kanapét keresnek.", en: "They are looking for a sofa." }
+  - { n: 4, hu: "Most egy lámpa kell!", en: "Now we need a lamp!" }

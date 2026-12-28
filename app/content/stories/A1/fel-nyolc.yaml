@@ -1,0 +1,235 @@
+id: story-fel-nyolc
+title: "Fél nyolc"
+titleEn: "Half past seven"
+level: A1
+series: budapest
+position: 17
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["kezdődik"]
+newGrammar: [temporal]
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Emma az irodában van, David otthon van. Cseng a telefon."
+    en: "Emma is in the office, and David is at home. The phone rings."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "David", g: "David", name: true }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s2
+    hu: "– David, ma este mozi! Van két jegy!"
+    en: "\"David, let's go to the cinema tonight! There are two tickets!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "mozi", g: "cinema", lemma: "mozi" }
+      - { t: "Van", g: "there are", lemma: "van" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "jegy", g: "ticket", lemma: "jegy" }
+  - id: s3
+    hu: "– Nagyon jó! Mikor kezdődik a film?"
+    en: "\"Very good! When does the film start?\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "kezdődik", g: "starts", lemma: "kezdődik", parts: ["kezdőd", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "film", g: "film", lemma: "film" }
+  - id: s4
+    hu: "– Fél nyolckor!"
+    en: "\"At half past seven!\""
+    tokens:
+      - { t: "Fél", g: "half (to)", lemma: "fél", pos: "num" }
+      - { t: "nyolckor", g: "eight + at", lemma: "nyolc", parts: ["nyolc", "kor"] }
+  - id: s5
+    hu: "David gondolkodik."
+    en: "David is thinking."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+  - id: s6
+    hu: "– Fél nyolc. Az nyolc óra harminc!"
+    en: "\"'Fél nyolc'. That's eight thirty!\""
+    tokens:
+      - { t: "Fél", g: "half (to)", lemma: "fél", pos: "num" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+  - id: s7
+    hu: "Hét óra van. Emma a mozi előtt áll és vár."
+    en: "It is seven o'clock. Emma is standing in front of the cinema and waiting."
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mozi", g: "cinema", lemma: "mozi" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vár", g: "waits", lemma: "vár", pos: "verb" }
+  - id: s8
+    hu: "David még otthon van. Teát iszik."
+    en: "David is still at home. He is drinking tea."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Teát", g: "tea (object)", lemma: "tea", parts: ["Teá", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s9
+    hu: "Nyolc óra van. Megint cseng a telefon."
+    en: "It is eight o'clock. The phone rings again."
+    tokens:
+      - { t: "Nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s10
+    hu: "– David! Hol vagy?"
+    en: "\"David! Where are you?\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s11
+    hu: "– Otthon. Még van idő!"
+    en: "\"At home. There is still time!\""
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "idő", g: "time", lemma: "idő" }
+  - id: s12
+    hu: "– Nincs idő! A film már megy!"
+    en: "\"There is no time! The film is already on!\""
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "idő", g: "time", lemma: "idő" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "film", g: "film", lemma: "film" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "megy", g: "is on", lemma: "megy" }
+  - id: s13
+    hu: "– De még nincs nyolc óra harminc!"
+    en: "\"But it isn't eight thirty yet!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nincs", g: "isn't", lemma: "nincs" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+  - id: s14
+    hu: "– Fél nyolc? Az hét óra harminc!"
+    en: "\"'Fél nyolc'? That's seven thirty!\""
+    tokens:
+      - { t: "Fél", g: "half (to)", lemma: "fél", pos: "num" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+  - id: s15
+    hu: "– Jaj! Hét óra harminc?!"
+    en: "\"Oh no! Seven thirty?!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "Hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+  - id: s16
+    hu: "David fut. Emma a mozi előtt áll."
+    en: "David runs. Emma is standing in front of the cinema."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mozi", g: "cinema", lemma: "mozi" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s17
+    hu: "– Van még egy film! Fél tízkor!"
+    en: "\"There is another film! At half past nine!\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "film", g: "film", lemma: "film" }
+      - { t: "Fél", g: "half (to)", lemma: "fél", pos: "num" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+  - id: s18
+    hu: "– Fél tíz? Az... kilenc óra harminc!"
+    en: "\"'Fél tíz'? That's... nine thirty!\""
+    tokens:
+      - { t: "Fél", g: "half (to)", lemma: "fél", pos: "num" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "harminc", g: "thirty", lemma: "harminc" }
+  - id: s19
+    hu: "– Igen! Nagyon jó, David!"
+    en: "\"Yes! Very good, David!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "David", g: "David", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When does the first film start?"
+      options: ["At seven thirty", "At eight o'clock", "At eight thirty"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "At first, what does David think \"fél nyolc\" means?"
+      options: ["Seven thirty", "Eight thirty", "Nine thirty"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is David at eight o'clock?"
+      options: ["In front of the cinema", "In the office", "At home"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When does the second film start?"
+      options: ["At nine o'clock", "At nine thirty", "At ten thirty"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Mikor kezdődik a film?", en: "When does the film start?" }
+  - { n: 2, hu: "Fél nyolckor!", en: "At half past seven!" }
+  - { n: 3, hu: "Még van idő!", en: "There is still time!" }
+  - { n: 4, hu: "Nincs idő!", en: "There is no time!" }
