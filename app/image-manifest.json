@@ -1,4 +1,32 @@
 {
+ "exams/celebration-birthday.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A white-haired grandmother blowing out the candles on a round birthday cake at a table, three grandchildren and two adults smiling around her in a cosy room.",
+  "seed": 0,
+  "sha256": "942749c6d82d1525fb93f8521a5d25d13659cee2fd56d05bb487987738efc0f3"
+ },
+ "exams/celebration-christmas.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A mother, a father with a beard and their two small children, four people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.",
+  "seed": 1,
+  "sha256": "820d43006e8738e5d00619162da2d08a15e9809f05c3ab65aea91f7ff3e61e74"
+ },
+ "exams/celebration-graduation.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A teenage boy in a dark suit holding a big bunch of flowers in front of an old school building, his proud mother hugging him and his father standing beside them, spring trees.",
+  "seed": 0,
+  "sha256": "9832f5ba2813937b3fa747a8e5246f46a032e33f06047782bb3f46e9a0a81b8e"
+ },
+ "exams/celebration-wedding.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A bride in a white dress and a groom in a teal suit dancing in a garden in the evening, small round lights in the trees, a few guests of different ages clapping around them.",
+  "seed": 0,
+  "sha256": "3b2e03ce4490450a48009a1fe0a7fc8ef3d89adfda886f9686a9f478e4d54ffa"
+ },
  "exams/free-time-bikes.webp": {
   "bundle": "exam-free-time",
   "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
@@ -82,6 +110,62 @@
   "prompt": "A father pushing a shopping trolley full of food along a supermarket aisle, his little son walking beside him holding a loaf of bread, shelves with plain boxes and fruit.",
   "seed": 0,
   "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
+ },
+ "exams/technology-homework.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A woman sitting at a desk in a living room and typing on a plain open laptop, seen from the front so that only the plain back of the screen shows, a small boy playing with wooden blocks on the carpet beside her, a plant and a lamp.",
+  "seed": 3,
+  "sha256": "80caeca0ca390403726d91396fa9c267fdb376c2555a611073be8828c72b9ce9"
+ },
+ "exams/technology-phones.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "Four young friends sitting around a café table, all of them looking down at their own phones and not at each other, full cups in front of them.",
+  "seed": 0,
+  "sha256": "a6eae12a38d8b5eee4fb1a78042e052854c28d38bc765dedc945304b7df03457"
+ },
+ "exams/technology-robot.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A round robot vacuum cleaner on a living room floor, one single surprised cat sitting on the floor and staring at it, a grown man with a beard reading a book on a sofa behind.",
+  "seed": 1,
+  "sha256": "7e56b56cec77802cacaba511a7e87a4818da15ad0844bc5bbfa470ca63202bcb"
+ },
+ "exams/technology-videocall.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A grandmother with grey hair in a bun and a grandfather with a white beard sitting at a kitchen table, waving at a tablet that shows the face of a laughing little girl, two cups of tea on the table.",
+  "seed": 3,
+  "sha256": "dfff8d22bef0899ba8bebb400298a83c4b727351fc0cc7b3c50caaa2868d98a2"
+ },
+ "exams/transport-bicycle.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A woman in a helmet and a teal coat riding a bicycle on a path along a wide river, a bag in the basket of the bicycle, a bridge and city houses in the distance.",
+  "seed": 0,
+  "sha256": "c6e75149a81e9a7de65d333e234ac3e7365c0588c62ac6f10592f916c16a71cc"
+ },
+ "exams/transport-station.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A mother, a father and a little girl with suitcases waiting on a railway platform, a teal train arriving, a big round clock without numbers above them.",
+  "seed": 0,
+  "sha256": "e50df2d63b1098368c17119c666456730258a27ac3d69ca34e4a9f11a7d187fb"
+ },
+ "exams/transport-traffic.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A tired man sitting at the wheel of his small amber car, resting his chin on his hand, in a long line of cars that are not moving on a city street, seen from the side.",
+  "seed": 0,
+  "sha256": "2afe563a4a7adb0c034aab84f030b42405189e99a9182bf3d3f8a22f8c3dc058"
+ },
+ "exams/transport-tram.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "Inside a tram in the morning, seen from the front: an old man with a white moustache sitting by the window and looking out, a schoolboy with a backpack sitting beside him, a young woman standing in the aisle and holding a handle that hangs from the ceiling, more passengers sitting behind them.",
+  "seed": 1,
+  "sha256": "f61784c4eb7bf776bcf24d1e99340a8fa80e9cbe3a22805633d6d4bb2933c748"
  },
  "exams/work-builder.webp": {
   "bundle": "exam-ecl-a2-paper-2",
