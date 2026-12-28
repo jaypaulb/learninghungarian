@@ -6,6 +6,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import { lessonCounter } from '$lib/analytics';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
+  import { addGuestEvent, guestEvents } from '$lib/guest-progress';
 
   let { data } = $props();
   const description = $derived(
@@ -15,10 +16,35 @@
   // Derived, so moving to another lesson starts a new count.
   const count = $derived(lessonCounter(data.lesson.id, data.exercises.length));
 
+  // What a visitor has answered on this device. Signed-in progress lives on the server.
+  let done = $state(new Set<string>());
+  let invite = $state(false);
+  const INVITED = 'lh.guest.invited';
+  $effect(() => {
+    data.lesson.id; // another lesson starts without the invitation
+    done = new Set(data.user ? [] : guestEvents().map((e) => e.exerciseId));
+    invite = false;
+  });
+
   // Fire-and-forget attempt recording; the UI never blocks on it.
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     count(exerciseId);
-    sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    if (data.user) return void sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    addGuestEvent({ exerciseId, result, ...event });
+    done = new Set([...done, exerciseId]);
+    // speaking needs an account, so it cannot be what keeps a visitor from finishing
+    const complete = data.exercises.every((e) => e.type === 'speaking' || done.has(e.id));
+    if (complete) inviteOnce();
+  }
+
+  function inviteOnce() {
+    try {
+      if (sessionStorage.getItem(INVITED)) return;
+      sessionStorage.setItem(INVITED, '1');
+      invite = true;
+    } catch {
+      // storage is blocked: no progress is kept either, so there is nothing to invite for
+    }
   }
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
@@ -60,7 +86,7 @@
 
   {#if !data.user}
     <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
-      You are not signed in, so your answers are not saved.
+      You are not signed in, so your answers are kept on this device only.
       <a href="/signup" class="font-semibold underline">Create a free account</a> or
       <a href="/login" class="font-semibold underline">sign in</a>.
     </p>
@@ -110,10 +136,20 @@
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
       {#each data.exercises as exercise (exercise.id)}
-        <ExerciseHost {exercise} onResult={record} />
+        <ExerciseHost {exercise} done={done.has(exercise.id)} onResult={record} />
       {/each}
     </div>
   {/if}
+
+  <!-- always in the page, so that screen readers hear the line when it appears -->
+  <div role="status">
+    {#if invite && !data.user}
+      <p class="mt-4 flex items-center justify-between gap-3 rounded-md border border-action-line bg-action-tint px-4 py-2 text-sm text-text-strong" data-testid="invite">
+        <a href="/signup" class="font-semibold text-action-hover underline">Create a free account to keep your progress on every device.</a>
+        <button onclick={() => (invite = false)} aria-label="Dismiss" class="min-h-11 min-w-11 shrink-0 rounded-md text-lg text-text-muted hover:bg-card">×</button>
+      </p>
+    {/if}
+  </div>
 
   <nav aria-label="Lessons" class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}

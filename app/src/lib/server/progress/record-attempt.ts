@@ -11,7 +11,7 @@ import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { PRACTISES, ratingFor } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
-import { logEvent, type EventOptions, type EventSource } from './attempt-log';
+import { logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
@@ -25,97 +25,107 @@ export async function recordAttempt(
   userId: string,
   exerciseId: string,
   result: AnswerClass,
-  { source, selfGraded, ...event }: EventOptions & { source?: EventSource } = {}
+  options: AttemptOptions = {}
 ): Promise<boolean> {
-  const db = getDb();
-  const ex = (await db.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
+  return getDb().transaction((tx) => recordAttemptIn(tx, userId, exerciseId, result, options));
+}
+
+type AttemptOptions = EventOptions & { source?: EventSource };
+
+/** `recordAttempt` inside a transaction of the caller's, so that many answers are stored together. */
+export async function recordAttemptIn(
+  tx: Tx,
+  userId: string,
+  exerciseId: string,
+  result: AnswerClass,
+  { source, selfGraded, ...event }: AttemptOptions = {}
+): Promise<boolean> {
+  const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
 
-  return db.transaction(async (tx) => {
-    const stored = await logEvent(tx, userId, {
-      ...event,
-      exerciseId,
-      result,
-      source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
-    });
-    if (!stored) return false;
-    await updateSkills(tx, userId, exerciseId, result);
+  const stored = await logEvent(tx, userId, {
+    ...event,
+    exerciseId,
+    result,
+    source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
+  });
+  if (!stored) return false;
+  await updateSkills(tx, userId, exerciseId, result, stored.occurredAt);
 
-    // -- exercise aggregate --------------------------------------------------
-    const existing = (
-      await tx
-        .select()
-        .from(exerciseProgress)
-        .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)))
-    )[0];
-    if (existing) {
-      const best = RANK[result] > RANK[existing.bestResult] ? result : existing.bestResult;
-      await tx
-        .update(exerciseProgress)
-        .set({ bestResult: best, attempts: existing.attempts + 1, lastAttemptAt: new Date() })
-        .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)));
-    } else {
-      await tx.insert(exerciseProgress).values({
-        userId,
-        exerciseId,
-        firstResult: result,
-        bestResult: result
-      });
-    }
-
-    // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
-    if (!ex.lessonId) return true;
-    const lessonExercises = await tx
-      .select({ id: exercises.id })
-      .from(exercises)
-      .where(eq(exercises.lessonId, ex.lessonId!));
-    const attempted = await tx
-      .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
-      .from(exerciseProgress)
-      .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
-      .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
-    const complete = attempted.length >= lessonExercises.length;
-    const firstAccuracy =
-      attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
-
+  // -- exercise aggregate --------------------------------------------------
+  const existing = (
     await tx
-      .insert(lessonProgress)
-      .values({
-        userId,
-        lessonId: ex.lessonId!,
+      .select()
+      .from(exerciseProgress)
+      .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)))
+  )[0];
+  if (existing) {
+    const best = RANK[result] > RANK[existing.bestResult] ? result : existing.bestResult;
+    await tx
+      .update(exerciseProgress)
+      .set({ bestResult: best, attempts: existing.attempts + 1, lastAttemptAt: new Date() })
+      .where(and(eq(exerciseProgress.userId, userId), eq(exerciseProgress.exerciseId, exerciseId)));
+  } else {
+    await tx.insert(exerciseProgress).values({
+      userId,
+      exerciseId,
+      firstResult: result,
+      bestResult: result
+    });
+  }
+
+  // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
+  if (!ex.lessonId) return true;
+  const lessonExercises = await tx
+    .select({ id: exercises.id })
+    .from(exercises)
+    .where(eq(exercises.lessonId, ex.lessonId!));
+  const attempted = await tx
+    .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
+    .from(exerciseProgress)
+    .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
+    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
+  const complete = attempted.length >= lessonExercises.length;
+  const firstAccuracy =
+    attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
+
+  await tx
+    .insert(lessonProgress)
+    .values({
+      userId,
+      lessonId: ex.lessonId!,
+      status: complete ? 'completed' : 'in_progress',
+      firstAccuracy,
+      lastVisitedAt: new Date()
+    })
+    .onConflictDoUpdate({
+      target: [lessonProgress.userId, lessonProgress.lessonId],
+      set: {
         status: complete ? 'completed' : 'in_progress',
         firstAccuracy,
         lastVisitedAt: new Date()
-      })
-      .onConflictDoUpdate({
-        target: [lessonProgress.userId, lessonProgress.lessonId],
-        set: {
-          status: complete ? 'completed' : 'in_progress',
-          firstAccuracy,
-          lastVisitedAt: new Date()
-        }
-      });
+      }
+    });
 
-    // -- SRS advance -----------------------------------------------------------
-    const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
-    const skill = lesson.skillTags[0] ?? 'reading';
-    const { modality, direction } = PRACTISES[ex.type] ?? { modality: 'text', direction: 'production' };
-    const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
+  // -- SRS advance -----------------------------------------------------------
+  const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
+  const skill = lesson.skillTags[0] ?? 'reading';
+  const { modality, direction } = PRACTISES[ex.type] ?? { modality: 'text', direction: 'production' };
+  const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
 
-    const linked = await tx
-      .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
-      .from(exerciseSrsItems)
-      .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
-      .where(eq(exerciseSrsItems.exerciseId, exerciseId));
+  const linked = await tx
+    .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
+    .from(exerciseSrsItems)
+    .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
+    .where(eq(exerciseSrsItems.exerciseId, exerciseId));
 
-    for (const { srsItemId, payload } of linked) {
-      // Grammar items have nothing to play in review, so they stay text cards.
-      const audible = !!(payload as { audioUrl?: string }).audioUrl;
-      const key = { skill, modality: audible ? modality : 'text', direction };
-      await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
-    }
-    return true;
-  });
+  for (const { srsItemId, payload } of linked) {
+    // Grammar items have nothing to play in review, so they stay text cards.
+    const audible = !!(payload as { audioUrl?: string }).audioUrl;
+    const key = { skill, modality: audible ? modality : 'text', direction };
+    await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
+  }
+  return true;
 }
 
 /** Touch last-visited (lesson page load). */

@@ -44,6 +44,13 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
     expect(adjectives.score).toBeCloseTo(0.78, 5);
   });
 
+  it('counts an older answer without scoring it as the newest', async () => {
+    const userId = await newUser();
+    await recordAttempt(userId, 'a1-accusative-ex1', 'wrong');
+    await recordAttempt(userId, 'a1-accusative-ex1', 'correct', { occurredAt: new Date(Date.now() - 864e5) });
+    expect(await state(userId)).toEqual([{ tag: 'accusative', attempts: 2, correct: 1, score: 0 }]);
+  });
+
   it('counts a repeated event once', async () => {
     const userId = await newUser();
     const event = { eventId: randomUUID() };

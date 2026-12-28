@@ -6,6 +6,7 @@
   import { startAnalytics, reportSignup } from '$lib/analytics';
   import { voice, restoreVoice, type Voice } from '$lib/voice';
   import { MENU, MORE, isCurrent } from '$lib/features';
+  import GuestMerge from '$lib/GuestMerge.svelte';
   onMount(restoreVoice);
   let { children, data } = $props();
   onMount(() => {
@@ -99,6 +100,7 @@
 </header>
 
 <div id="main">
+  <GuestMerge userId={data.user?.id} />
   {@render children()}
 </div>
 

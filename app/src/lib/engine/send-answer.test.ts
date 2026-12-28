@@ -1,10 +1,14 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { newAnswerEvent, sendAnswer } from './send-answer';
+import { invalidateAll } from '$app/navigation';
+
+vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
 
 describe('sendAnswer', () => {
   const fetchMock = vi.fn();
   beforeEach(() => {
     vi.useFakeTimers();
+    vi.mocked(invalidateAll).mockClear();
     vi.stubGlobal('fetch', fetchMock.mockReset());
   });
   afterEach(() => {
@@ -44,5 +48,7 @@ describe('sendAnswer', () => {
     fetchMock.mockResolvedValue(new Response('', { status }));
     await send();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    // 409 means another account is signed in now: the page reads its data again
+    expect(invalidateAll).toHaveBeenCalledTimes(status === 409 ? 1 : 0);
   });
 });
