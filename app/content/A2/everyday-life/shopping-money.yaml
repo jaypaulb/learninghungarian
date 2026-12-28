@@ -1,6 +1,6 @@
 id: a2-shopping-money
 title: "Shopping & money: prices and paying"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
@@ -17,8 +17,8 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-numbers, a2-food-restaurant]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on numerals and on the accusative case"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on numerals and the accusative"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Numerals” and “The case system”"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [shopping]
 blocks:
   - type: prose

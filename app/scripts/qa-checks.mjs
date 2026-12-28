@@ -6,7 +6,7 @@ import { normalize } from '../src/lib/engine/validate.ts';
 /**
  * @typedef {import('./content-strings.mjs').HungarianString} HungarianString
  * @typedef {import('./content-strings.mjs').ContentItem} ContentItem
- * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist'} Check
+ * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist' | 'citation'} Check
  * @typedef {{ check: Check, severity: 'error' | 'warning', file: string, at: string, message: string, word?: string }} Finding
  * @typedef {{ form: string, tags: string[] }} FormRow  a reading of a form, `uncertain` ones left out
  */
@@ -83,6 +83,46 @@ export function parseAllowlist(text, file = 'content/qa-allowlist.txt') {
     else allowed.add(word.trim().normalize('NFC'));
   });
   return { words: allowed, errors };
+}
+
+// A section, page, chapter or unit number inside a citation: "§2.5", "p. 34", "unit 1-2", "12. fejezet", "6.2".
+const LOCATOR =
+  /§+\s*\d+(?:\.\d+)*|(?<![\p{L}\p{N}])(?:pp?\.|pages?|sections?|chapters?|ch\.|units?|lessons?)\s*(?:\d+|[IVXL]+(?!\p{L}))(?:[.–-]\d+)*|\d+\.\s*(?:fejezet|lecke|oldal|pont)|(?<![\p{L}\p{N}.])\d+(?:\.\d+)+/giu;
+const bare = (/** @type {string} */ s) => s.replace(/\s+/g, '').toLowerCase();
+
+/**
+ * A number in a `sources` entry claims that somebody looked it up, so it must be listed in
+ * content/verified-citations.txt: `book | number # where it was seen`.
+ * @param {{ file: string, doc: unknown }[]} docs
+ * @param {string} list the text of verified-citations.txt
+ * @returns {Finding[]}
+ */
+export function checkCitations(docs, list) {
+  const findings = /** @type {Finding[]} */ ([]);
+  const verified = /** @type {{ book: string, locator: string }[]} */ ([]);
+  list.split('\n').forEach((line, i) => {
+    if (!line.trim() || line.startsWith('#')) return;
+    const [, book, locator, seen] = /^([^|#]+)\|([^#]+)(?:#(.*))?$/.exec(line) ?? [];
+    if (book?.trim() && locator?.trim() && seen?.trim()) verified.push({ book: book.trim().normalize('NFC'), locator: bare(locator) });
+    else findings.push(finding('citation', 'error', { file: 'content/verified-citations.txt', at: `line ${i + 1}` }, 'write "book | number # where it was seen"'));
+  });
+  const walk = (/** @type {unknown} */ node, /** @type {string} */ file, /** @type {string} */ at) => {
+    if (!node || typeof node !== 'object') return;
+    for (const [key, value] of Object.entries(node)) {
+      const here = Array.isArray(node) ? `${at}[${key}]` : at ? `${at}.${key}` : key;
+      if (key !== 'sources' && key !== 'source') walk(value, file, here);
+      else
+        for (const source of [value].flat()) {
+          if (typeof source !== 'string') continue;
+          const text = source.normalize('NFC');
+          for (const [number] of text.matchAll(LOCATOR))
+            if (!verified.some((v) => v.locator === bare(number) && text.includes(v.book)))
+              findings.push(finding('citation', 'error', { file, at: here }, `"${number}" is not a verified number: cite the book, or the chapter by its title (content/verified-citations.txt)`));
+        }
+    }
+  };
+  for (const { file, doc } of docs) walk(doc, file, '');
+  return findings;
 }
 
 /**

@@ -1,6 +1,6 @@
 id: a2-transport-travel
 title: "Transport & travel: where to, how, and a ticket"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a2-location-cases, a2-possession]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases (-ba/-be, -ra/-re) and the irregular verb megy"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), travel and transport"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), travel dialogues"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Verbs”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Közel és távol”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [travel]
 blocks:
   - type: table

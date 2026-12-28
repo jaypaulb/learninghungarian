@@ -1,6 +1,6 @@
 id: a1-present-tense
 title: "Present tense: the indefinite conjugation"
-version: 2
+version: 3
 position: 5
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, speaking]
 minutes: 30
 prerequisites: [a1-vowel-harmony, a1-verb-to-be]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §4.1 (present indefinite)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 4"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 defaultSkills: [present-tense]
 blocks:
   - type: prose

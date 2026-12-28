@@ -1,10 +1,10 @@
 // `npm run content:qa`: checks every piece of Hungarian content and writes content-qa-report.md.
 // Exit 0: all checked, no error. 1: an error (--strict: or a warning). 2: no error, but not all checked. See docs/content-authoring.md, "Content checks".
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { analyze, spell } from '../src/lib/server/nlp/client.ts';
-import { contentTypes, requireQaHooks } from './content-types.mjs';
-import { checkAnswerKeys, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, parseAllowlist } from './qa-checks.mjs';
+import { contentTypes, loadYaml, requireQaHooks } from './content-types.mjs';
+import { checkAnswerKeys, checkCitations, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, parseAllowlist } from './qa-checks.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const CACHE = '.content-qa-cache.json';
@@ -21,14 +21,17 @@ for (const type of contentTypes) {
   strings.push(...type.hungarianStrings(docs));
   items.push(...type.items(docs));
 }
-const readList = (/** @type {string} */ name) => {
-  const file = `${CONTENT_DIR}/${name}`;
-  return parseAllowlist(existsSync(file) ? readFileSync(file, 'utf8') : '', file);
-};
+const readText = (/** @type {string} */ file) => (existsSync(file) ? readFileSync(file, 'utf8') : '');
+const readList = (/** @type {string} */ name) => parseAllowlist(readText(`${CONTENT_DIR}/${name}`), `${CONTENT_DIR}/${name}`);
 const names = readList('qa-names.txt');
 const wrongOptions = readList('qa-wrong-options.txt');
 const allowed = { names: names.words, wrongOptions: wrongOptions.words };
-const findings = [...names.errors, ...wrongOptions.errors, ...checkAnswerKeys(items), ...checkConsistency(items), ...checkTranslations(items)];
+// Every YAML file, so that a new content type or a draft cannot slip past.
+const yamlDocs = readdirSync(CONTENT_DIR, { recursive: true, encoding: 'utf8' })
+  .filter((f) => f.endsWith('.yaml'))
+  .map((f) => ({ file: `${CONTENT_DIR}/${f}`, doc: loadYaml(`${CONTENT_DIR}/${f}`) }));
+const citations = checkCitations(yamlDocs, readText(`${CONTENT_DIR}/verified-citations.txt`));
+const findings = [...citations, ...names.errors, ...wrongOptions.errors, ...checkAnswerKeys(items), ...checkConsistency(items), ...checkTranslations(items)];
 
 // The mock of the language service knows every word, so without an address nothing may be asked of it.
 let model;

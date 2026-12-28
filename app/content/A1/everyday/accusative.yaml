@@ -1,6 +1,6 @@
 id: a1-accusative
 title: "The accusative (-t): marking the object"
-version: 2
+version: 3
 position: 3
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing]
 minutes: 30
 prerequisites: [a1-nouns-articles]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.3 (accusative)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 4"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Vásárlás, étterem”"
 defaultSkills: [accusative]
 blocks:
   - type: prose

@@ -1,6 +1,6 @@
 id: a2-negation
 title: "Negation: nem, nincs, sincs"
-version: 2
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing]
 minutes: 25
 prerequisites: [a1-present-tense]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §10 (negation)"
-  - "MagyarOK A2 (Szita/Pelcz), unit 2"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.)"
+  - "MagyarOK A2+ (Szita/Pelcz)"
 defaultSkills: [negation]
 blocks:
   - type: prose
