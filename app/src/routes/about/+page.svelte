@@ -37,6 +37,7 @@
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
+      <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
       <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
@@ -89,12 +90,14 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The tutor, conversations and speaking practice</h2>
+    <h2 class="text-lg font-semibold text-slate-800">The tutor, writing, conversations and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
       don’t put anything private in one. The tutor is also told your level and the skills you find
       hardest. When you press “Explain this” under an exercise, the exercise, your answer to it and your
-      level are sent the same way; the explanation is not saved. Speaking practice needs an account: without one, the
+      level are sent the same way; the explanation is not saved. When AI feedback on writing is switched
+      on, the task and the text you send are sent to the same provider to be marked, without your email
+      address or name. Its corrections can be wrong, and its scores are not an exam mark. Speaking practice needs an account: without one, the
       microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
       result is saved. In conversation practice, your lines, as you send them, and the lines before

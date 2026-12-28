@@ -11,6 +11,7 @@ export const STATE_CHANGING = [
   '/api/conversation',
   '/api/conversation/transcribe',
   '/api/tutor',
+  '/api/writing',
   '/api/tutor/explain',
   '/api/feedback',
   '/api/progress/merge',
