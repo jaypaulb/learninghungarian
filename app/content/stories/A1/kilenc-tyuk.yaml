@@ -1,0 +1,228 @@
+id: story-kilenc-tyuk
+title: "Kilenc tyúk"
+titleEn: "Nine hens"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Nagypapa a kertben áll. Tyúkokat számol."
+    en: "Grandpa is standing in the garden. He is counting hens."
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Tyúkokat", g: "hens (object)", lemma: "tyúk", parts: ["Tyúk", "ok", "at"] }
+      - { t: "számol", g: "counts", lemma: "számol" }
+  - id: s2
+    hu: "– Hat, hét, nyolc, kilenc. Kilenc? De tíz tyúk van!"
+    en: "\"Six, seven, eight, nine. Nine? But there are ten hens!\""
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "Kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+      - { t: "van", g: "there are", lemma: "van" }
+  - id: s3
+    hu: "Nagypapa megint számol."
+    en: "Grandpa counts again."
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "számol", g: "counts", lemma: "számol" }
+  - id: s4
+    hu: "– Hat, hét, nyolc, kilenc. Megint kilenc!"
+    en: "\"Six, seven, eight, nine. Nine again!\""
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+  - id: s5
+    hu: "– Eszter! Hiányzik egy tyúk!"
+    en: "\"Eszter! One hen is missing!\""
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "Hiányzik", g: "is missing", lemma: "hiányzik", parts: ["Hiányz", "ik"] }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+  - id: s6
+    hu: "Eszter segít."
+    en: "Eszter helps."
+    tokens:
+      - { t: "Eszter", g: "Eszter", name: true }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s7
+    hu: "– A fa alatt van?"
+    en: "\"Is it under the tree?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s8
+    hu: "– Nem, ott nincs."
+    en: "\"No, it isn't there.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "nincs", g: "isn't", lemma: "nincs" }
+  - id: s9
+    hu: "– Az autó alatt van?"
+    en: "\"Is it under the car?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "autó", g: "car", lemma: "autó" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s10
+    hu: "– Nem, ott sincs."
+    en: "\"No, it isn't there either.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "sincs", g: "isn't either", lemma: "sincs" }
+  - id: s11
+    hu: "Nagypapa szomorú. És most esik az eső!"
+    en: "Grandpa is sad. And now it is raining!"
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+  - id: s12
+    hu: "– Nagypapa, hol van a kalap?"
+    en: "\"Grandpa, where is the hat?\""
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+  - id: s13
+    hu: "– A kalap a pad alatt van."
+    en: "\"The hat is under the bench.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pad", g: "bench", lemma: "pad" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s14
+    hu: "– Itt van a kalap! És itt van a tyúk is!"
+    en: "\"Here is the hat! And here is the hen too!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s15
+    hu: "– Hol?"
+    en: "\"Where?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+  - id: s16
+    hu: "– A kalapban!"
+    en: "\"In the hat!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kalapban", g: "hat + in", lemma: "kalap", parts: ["kalap", "ban"] }
+  - id: s17
+    hu: "A tyúk a kalapban ül. A tyúk alatt van egy tojás."
+    en: "The hen is sitting in the hat. Under the hen there is an egg."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalapban", g: "hat + in", lemma: "kalap", parts: ["kalap", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+  - id: s18
+    hu: "– Tíz tyúk és egy tojás!"
+    en: "\"Ten hens and an egg!\""
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "tyúk", g: "hen", lemma: "tyúk" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+  - id: s19
+    hu: "Nagypapa most kalap nélkül áll az esőben. De nagyon boldog!"
+    en: "Now Grandpa is standing in the rain without a hat. But he is very happy!"
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esőben", g: "rain + in", lemma: "eső", parts: ["eső", "ben"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many hens are there altogether?"
+      options: ["Six", "Nine", "Ten"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the hen?"
+      options: ["Under the car", "In the hat", "Under the tree"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is under the hen?"
+      options: ["An egg", "A bench", "A shoe"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Grandpa stand in the rain without a hat?"
+      options: ["The hat is under the car.", "The hen is sitting in it.", "Eszter is wearing it."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hiányzik egy tyúk!", en: "One hen is missing!" }
+  - { n: 2, hu: "Most esik az eső!", en: "Now it is raining!" }
+  - { n: 3, hu: "Hol van a kalap?", en: "Where is the hat?" }
+  - { n: 4, hu: "Itt van a kalap!", en: "Here is the hat!" }
