@@ -1,7 +1,26 @@
-import type { Handle } from '@sveltejs/kit';
+import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 
+/**
+ * The one cross-site check, for every request that can change something. SvelteKit's own looks at
+ * form content types only, and `sameSite: lax` lets another site under the same parent domain send
+ * the session cookie. `url.origin` is the ORIGIN setting in the built app, as in SvelteKit's check.
+ */
+function refuseCrossSite({ request, url, route }: RequestEvent): void {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
+  if (request.headers.get('origin') !== url.origin) throw error(403, 'Cross-site request refused');
+
+  // By route id: the address can be spelled in more than one way (/%61pi/attempts).
+  let types = ['application/x-www-form-urlencoded', 'multipart/form-data'];
+  if (route.id === '/api/speech') types = ['multipart/form-data'];
+  else if (route.id?.startsWith('/api/')) types = ['application/json'];
+  const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
+  // Before the user lookup, which can create an account in test mode: a refused request changes nothing.
+  refuseCrossSite(event);
   // /health must stay dependency-free (no user lookup, no DB write).
   if (event.url.pathname !== '/health') {
     event.locals.user = await resolveUser(event);
