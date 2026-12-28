@@ -1,0 +1,479 @@
+id: story-pista-kaveja
+title: "Pista kávéja"
+titleEn: "Pista's coffee"
+level: B1
+series: hungary
+position: 9
+examTopic: literature-music
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["költő", "vers", "pohár", "költészet", "professzor"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Wikipedia, József Attila (11 April 1905; his mother's poverty; the foster family in Öcsöd who called him Pista; the reading about King Attila; the poem of March 1925 and the professor in Szeged; 3 December 1937, aged 32): https://hu.wikipedia.org/wiki/J%C3%B3zsef_Attila"
+  - "Wikipedia, A magyar költészet napja (11 April, since 1964): https://hu.wikipedia.org/wiki/A_magyar_k%C3%B6lt%C3%A9szet_napja"
+  - "Budapest Government Office, study guide of September 2026 (József Attila, Tiszta szívvel): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Április 11-e van. Attila bemegy egy kávézóba az egyetem mellett."
+    en: "It is 11 April. Attila goes into a café beside the university."
+    tokens:
+      - { t: "Április", g: "April", lemma: "április" }
+      - { t: "11-e", g: "11th", lemma: "tizenegyedike", checked: "a number in figures with its case ending" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "bemegy", g: "goes in", lemma: "bemegy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávézóba", g: "into a café", lemma: "kávézó", parts: ["kávézó", "ba"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetem", g: "university", lemma: "egyetem" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+  - id: s2
+    hu: "– Jó reggelt! Egy kávét kérek, tejjel. Attila vagyok."
+    en: "\"Good morning! A coffee, please, with milk. I'm Attila.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "kérek", g: "I ask for", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "tejjel", g: "with milk", lemma: "tej", parts: ["tej", "jel"] }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s3
+    hu: "A lány ír valamit a pohárra. Attila megnézi. A poháron ez áll: „Pista”."
+    en: "The girl writes something on the cup. Attila looks at it. On the cup it says \"Pista\"."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pohárra", g: "on the cup", lemma: "pohár", parts: ["pohár", "ra"] }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "megnézi", g: "looks at it", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "poháron", g: "on the cup", lemma: "pohár", parts: ["pohár", "on"] }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Pista", g: "Pista", name: true }
+  - id: s4
+    hu: "– Elnézést, de ez nem az én nevem. Attila vagyok!"
+    en: "\"Excuse me, but this isn't my name. I'm Attila!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (my, stressed)", lemma: "én", pos: "pron" }
+      - { t: "nevem", g: "my name", lemma: "név" }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s5
+    hu: "– Tudom – mosolyog a lány. – De olyan név, hogy Attila, nincs."
+    en: "\"I know,\" smiles the girl. \"But there is no such name as Attila.\""
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "olyan", g: "such", lemma: "olyan" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "hogy", g: "as", lemma: "hogy" }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+  - id: s6
+    hu: "– Hogyhogy nincs? Itt állok!"
+    en: "\"What do you mean, there isn't? I'm standing here!\""
+    tokens:
+      - { t: "Hogyhogy", g: "how come", lemma: "hogyhogy" }
+      - { t: "nincs", g: "there isn't", lemma: "nincs" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "állok", g: "I stand", lemma: "áll", parts: ["áll", "ok"] }
+  - id: s7
+    hu: "– Ezt nem én mondom. Ezt József Attilának, a költőnek mondták, amikor kisfiú volt."
+    en: "\"I'm not the one who says so. It's what they told Attila József, the poet, when he was a little boy.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "mondom", g: "I say", lemma: "mond", parts: ["mond", "om"] }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "József", g: "József", name: true }
+      - { t: "Attilának", g: "to Attila", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "költőnek", g: "to the poet", lemma: "költő", parts: ["költő", "nek"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s8
+    hu: "– Az anyja szegény volt, és nem tudta őt otthon tartani. Attila egy faluba került, idegen emberekhez."
+    en: "\"His mother was poor, and she couldn't keep him at home. Attila ended up in a village, with strangers.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudta", g: "could", lemma: "tud", pos: "verb", parts: ["tud", "t", "a"] }
+      - { t: "őt", g: "him", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "tartani", g: "to keep", lemma: "tart", parts: ["tart", "ani"] }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "faluba", g: "into a village", lemma: "falu", parts: ["falu", "ba"] }
+      - { t: "került", g: "ended up", lemma: "kerül", parts: ["kerül", "t"] }
+      - { t: "idegen", g: "unknown", lemma: "idegen" }
+      - { t: "emberekhez", g: "to people", lemma: "ember", parts: ["ember", "ek", "hez"] }
+  - id: s9
+    hu: "– Ott megkérdezték a szomszédokat, és azt mondták, Attila név nincs. Így lett Pista."
+    en: "\"There they asked the neighbours, and they said there was no such name as Attila. That's how he became Pista.\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "megkérdezték", g: "they asked", lemma: "megkérdez", parts: ["megkérdez", "t", "ék"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédokat", g: "neighbours (object)", lemma: "szomszéd", parts: ["szomszéd", "ok", "at"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Pista", g: "Pista", name: true }
+  - id: s10
+    hu: "– Szegény gyerek! És aztán mi történt?"
+    en: "\"Poor child! And then what happened?\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+  - id: s11
+    hu: "– Később történeteket olvasott Attila királyról. A neve tehát mégis létezik!"
+    en: "\"Later he read stories about King Attila. So his name does exist after all!\""
+    tokens:
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "történeteket", g: "stories (object)", lemma: "történet", parts: ["történet", "ek", "et"] }
+      - { t: "olvasott", g: "he read", lemma: "olvas", parts: ["olvas", "ott"] }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "királyról", g: "about King", lemma: "király", parts: ["király", "ról"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "neve", g: "his name", lemma: "név" }
+      - { t: "tehát", g: "so", lemma: "tehát" }
+      - { t: "mégis", g: "after all", lemma: "mégis" }
+      - { t: "létezik", g: "exists", lemma: "létezik", parts: ["létez", "ik"] }
+  - id: s12
+    hu: "– Ezután kezdték érdekelni a könyvek. Később verseket írt, és költő lett."
+    en: "\"After that he began to be interested in books. Later he wrote poems, and he became a poet.\""
+    tokens:
+      - { t: "Ezután", g: "after this", lemma: "ezután" }
+      - { t: "kezdték", g: "they began", lemma: "kezd", parts: ["kezd", "t", "ék"] }
+      - { t: "érdekelni", g: "to interest (him)", lemma: "érdekel", parts: ["érdekel", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvek", g: "books", lemma: "könyv", parts: ["könyv", "ek"] }
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "verseket", g: "poems (object)", lemma: "vers", parts: ["vers", "ek", "et"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s13
+    hu: "Attila iszik egy kicsit a kávéból. – Én tanár szeretnék lenni – mondja."
+    en: "Attila drinks a little of the coffee. \"I'd like to be a teacher,\" he says."
+    tokens:
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéból", g: "of the coffee", lemma: "kávé", parts: ["kávé", "ból"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "szeretnék", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "k"] }
+      - { t: "lenni", g: "to be", lemma: "lesz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s14
+    hu: "– Ő is tanár akart lenni. De az egyetemen írt egy verset, a címe Tiszta szívvel."
+    en: "\"He wanted to be a teacher too. But at university he wrote a poem called With a Pure Heart.\""
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "lenni", g: "to be", lemma: "lesz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetemen", g: "at the university", lemma: "egyetem", parts: ["egyetem", "en"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címe", g: "its title", lemma: "cím", parts: ["cím", "e"] }
+      - { t: "Tiszta", g: "pure", lemma: "tiszta" }
+      - { t: "szívvel", g: "with heart", lemma: "szív", parts: ["szív", "vel"] }
+  - id: s15
+    hu: "– Egy professzornak nem tetszett a vers. Azt mondta: amíg ő ott van, József Attila soha nem lesz tanár."
+    en: "\"A professor didn't like the poem. He said that as long as he was there, Attila József would never be a teacher.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "professzornak", g: "to professor", lemma: "professzor", parts: ["professzor", "nak"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tetszett", g: "was pleasing", lemma: "tetszik", parts: ["tetsz", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "amíg", g: "as long as", lemma: "amíg" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "József", g: "József", name: true }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+  - id: s16
+    hu: "– Egy vers miatt?"
+    en: "\"Because of a poem?\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+  - id: s17
+    hu: "– Igen. Ma pedig ez az egyik leghíresebb verse."
+    en: "\"Yes. Yet today it's one of his most famous poems.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "pedig", g: "on the other hand", lemma: "pedig" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of the", lemma: "egyik" }
+      - { t: "leghíresebb", g: "most famous", lemma: "híres", parts: ["leg", "híres", "ebb"] }
+      - { t: "verse", g: "his poem", lemma: "vers", parts: ["vers", "e"] }
+  - id: s18
+    hu: "– És mi történt a professzorral?"
+    en: "\"And what happened to the professor?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "professzorral", g: "with the professor", lemma: "professzor", parts: ["professzor", "ral"] }
+  - id: s19
+    hu: "– Nem tudom. De a verset ma is olvassuk."
+    en: "\"I don't know. But we still read the poem today.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "olvassuk", g: "we read", lemma: "olvas" }
+  - id: s20
+    hu: "A lány arca most komoly lesz. – József Attila élete nehéz volt. Csak harminckét évet élt."
+    en: "Now the girl's face turns serious. \"Attila József's life was hard. He lived only thirty-two years.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "arca", g: "her face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "lesz", g: "becomes", lemma: "lesz" }
+      - { t: "József", g: "József", name: true }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "élete", g: "his life", lemma: "élet", parts: ["élet", "e"] }
+      - { t: "nehéz", g: "difficult", lemma: "nehéz" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "harminckét", g: "thirty-two", lemma: "harminckét" }
+      - { t: "évet", g: "year (object)", lemma: "év", parts: ["év", "et"] }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+  - id: s21
+    hu: "– Április 11-én született, ezért 1964 óta ezen a napon ünnepeljük a magyar költészetet."
+    en: "\"He was born on 11 April, so since 1964 we have celebrated Hungarian poetry on this day.\""
+    tokens:
+      - { t: "Április", g: "April", lemma: "április" }
+      - { t: "11-én", g: "on the 11th", lemma: "11.", checked: "a number in figures with its case ending" }
+      - { t: "született", g: "was born", lemma: "születik", parts: ["szület", "ett"] }
+      - { t: "ezért", g: "that is why", lemma: "ezért" }
+      - { t: "1964", g: "1964", lemma: "1964" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "ezen", g: "on this", lemma: "ez", parts: ["ez", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "napon", g: "on day", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "ünnepeljük", g: "we celebrate", lemma: "ünnepel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "költészetet", g: "poetry (object)", lemma: "költészet", parts: ["költészet", "et"] }
+  - id: s22
+    hu: "– Szép történet – mondja Attila. – Köszönöm! Mennyit fizetek?"
+    en: "\"A nice story,\" says Attila. \"Thank you! How much do I owe?\""
+    tokens:
+      - { t: "Szép", g: "beautiful", lemma: "szép" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "Köszönöm", g: "thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Mennyit", g: "how much (object)", lemma: "mennyi", parts: ["Mennyi", "t"] }
+      - { t: "fizetek", g: "I pay", lemma: "fizet", parts: ["fizet", "ek"] }
+  - id: s23
+    hu: "– Ma semmit, ha elmond egy verset."
+    en: "\"Nothing today, if you recite a poem.\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "elmond", g: "you recite (polite)", lemma: "elmond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+  - id: s24
+    hu: "– Itt? Most? Mindenki előtt? – kérdezi Attila."
+    en: "\"Here? Now? In front of everybody?\" asks Attila."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Attila", g: "Attila", name: true }
+  - id: s25
+    hu: "– Itt és most – mondja a lány. – Bármilyen vers jó. A költészet mindenkinek szól."
+    en: "\"Here and now,\" says the girl. \"Any poem will do. Poetry is for everybody.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "Bármilyen", g: "any kind of", lemma: "bármilyen" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "költészet", g: "poetry", lemma: "költészet" }
+      - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "szól", g: "speaks (is for)", lemma: "szól" }
+  - id: s26
+    hu: "A kávézóban mindenki őt nézi. Egy idős néni leteszi az újságját, és mosolyog."
+    en: "Everybody in the café is looking at him. An elderly lady puts down her newspaper and smiles."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kávézóban", g: "in the café", lemma: "kávézó", parts: ["kávézó", "ban"] }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "őt", g: "him", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "elderly", lemma: "idős" }
+      - { t: "néni", g: "lady", lemma: "néni" }
+      - { t: "leteszi", g: "puts down", lemma: "letesz", parts: ["letesz", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "újságját", g: "her newspaper (object)", lemma: "újság", parts: ["újság", "já", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s27
+    hu: "Attila arca piros lesz. Sajnos csak egy verset tud fejből: egy gyerekverset egy kis tehénről."
+    en: "Attila's face turns red. Unfortunately he knows only one poem by heart: a children's poem about a little cow."
+    tokens:
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lesz", g: "becomes", lemma: "lesz" }
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "tud", g: "knows", lemma: "tud" }
+      - { t: "fejből", g: "by heart (from the head)", lemma: "fej", parts: ["fej", "ből"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "gyerekverset", g: "children's poem (object)", lemma: "gyerekvers", checked: "gyerek (child) with vers (poem), object" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "tehénről", g: "about a cow", lemma: "tehén", parts: ["tehén", "ről"] }
+  - id: s28
+    hu: "Mégis hangosan elmondja. Az egész kávézó tapsol."
+    en: "He recites it out loud all the same. The whole café claps."
+    tokens:
+      - { t: "Mégis", g: "all the same", lemma: "mégis" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "elmondja", g: "he recites it", lemma: "elmond" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "kávézó", g: "café", lemma: "kávézó", pos: "noun" }
+      - { t: "tapsol", g: "claps", lemma: "tapsol" }
+  - id: s29
+    hu: "A lány új poharat ad neki. Ezen már ez áll: „Attila, a költő”."
+    en: "The girl gives him a new cup. This one says: \"Attila, the poet\"."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "poharat", g: "cup (object)", lemma: "pohár" }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "Ezen", g: "on this one", lemma: "ez", parts: ["Ez", "en"] }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Attila", g: "Attila", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit írt a lány az első pohárra?"
+      options: ["Attila", "Pista", "Költő"]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért hívták Pistának József Attilát a faluban?"
+      options: ["Mert ez volt az apja neve.", "Mert azt mondták, hogy Attila név nincs.", "Mert ő ezt kérte."]
+      correctIndex: 1
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A magyar költészet napja ___ van."
+      options: ["március 15-én", "április 11-én", "október 23-án"]
+      correct: "április 11-én"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért nem fizet Attila a kávéért?"
+      options: ["Mert nincs nála pénz.", "Mert a lány ismeri.", "Mert elmond egy verset."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Itt állok!", en: "I'm standing here!" }
+  - { n: 2, hu: "És aztán mi történt?", en: "And then what happened?" }
+  - { n: 3, hu: "Egy vers miatt?", en: "Because of a poem?" }
+  - { n: 4, hu: "Mennyit fizetek?", en: "How much do I owe?" }

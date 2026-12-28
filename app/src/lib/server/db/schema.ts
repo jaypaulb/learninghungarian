@@ -743,6 +743,7 @@ export const userLemmaState = pgTable(
     senseKey: text('sense_key').notNull().default(''),
     exposures: integer('exposures').notNull().default(0),
     reveals: integer('reveals').notNull().default(0),
+    lastRevealId: uuid('last_reveal_id'), // of the last one: the same one sent again counts nothing
     markedKnownAt: timestamp('marked_known_at', { withTimezone: true }),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
   },
