@@ -2,7 +2,7 @@
   import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
   type Gap = { before: string; answer: string; after: string; translation?: string };
-  let { payload, onResult }: { payload: { intro?: string; gaps: Gap[] }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { intro?: string; gaps: Gap[] }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let values = $state<string[]>(payload.gaps.map(() => ''));
   let results = $state<(AnswerClass | null)[]>(payload.gaps.map(() => null));
@@ -11,7 +11,7 @@
     results[i] = classifyAnswer(values[i], payload.gaps[i].answer);
     if (results.every((r) => r !== null)) {
       const worst: AnswerClass = results.includes('wrong') ? 'wrong' : results.includes('accent') ? 'accent' : 'correct';
-      onResult?.(worst);
+      onResult?.(worst, undefined, values.join(' / '));
     }
   }
 </script>

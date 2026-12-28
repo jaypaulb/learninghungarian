@@ -78,10 +78,15 @@ function claudeThinking({ model, thinking }: Route) {
   return { output_config: { effort: thinking === 'off' ? 'low' : thinking } };
 }
 
-async function call(route: Route, messages: ChatMessage[]): Promise<Reply> {
+/** What the mock was last given, for tests. */
+export let lastMock: { job: Job; messages: ChatMessage[] } | null = null;
+
+async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Reply> {
   if (route.provider === 'mock') {
     const last = messages[messages.length - 1]?.content ?? '';
-    return { text: `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
+    lastMock = { job, messages };
+    const text = job === 'tutor_chat' ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}` : `MOCK_REPLY job=${job}\n${last}`;
+    return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }
 
   if (route.provider === 'anthropic') {
@@ -129,7 +134,7 @@ export async function chat(messages: ChatMessage[], opts: { job: Job }): Promise
   const reservation = await reserve(opts.job, maxInputTokens(messages), route.maxTokens);
   let settled = false;
   try {
-    const reply = await call(route, messages);
+    const reply = await call(route, messages, opts.job);
     settled = true;
     // Also for an unusable reply: the provider bills what it generated.
     await settle(reservation, reply.inputTokens, reply.outputTokens);

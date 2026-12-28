@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
 import { lessons, contentBlocks, exercises, modules } from '$lib/server/db/schema';
 import { eq, asc } from 'drizzle-orm';
@@ -50,6 +51,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     module,
     blocks,
     exercises: exs,
+    explain: !!locals.user && (await aiAvailable('explain_mistake')),
     prev,
     next
   };

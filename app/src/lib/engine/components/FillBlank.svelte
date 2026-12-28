@@ -1,7 +1,7 @@
 <script lang="ts">
   import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; answer: string; translation?: string; hint?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { prompt: string; answer: string; translation?: string; hint?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let value = $state('');
   let result = $state<AnswerClass | null>(null);
@@ -9,7 +9,7 @@
 
   function check() {
     result = classifyAnswer(value, payload.answer);
-    onResult?.(result);
+    onResult?.(result, undefined, value);
   }
 </script>
 

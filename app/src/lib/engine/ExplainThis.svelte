@@ -1,0 +1,57 @@
+<script lang="ts">
+  import { goto } from '$app/navigation';
+
+  // `saved` settles when the answer has reached the server, which explains only answered exercises.
+  let { exerciseId, answer, result, saved }: { exerciseId: string; answer: string; result: 'wrong' | 'accent'; saved?: Promise<unknown> } = $props();
+
+  const MAX_ANSWER = 500;
+  const UNAVAILABLE = 'The tutor is unavailable right now.';
+  let open = $state(false);
+  let busy = $state(false);
+  let text = $state('');
+  let followUp = $state(false);
+  let problem = $state('');
+
+  async function toggle() {
+    open = !open;
+    if (!open || busy || text) return;
+    busy = true;
+    problem = '';
+    try {
+      await saved;
+      const res = await fetch('/api/tutor/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exerciseId, answer: answer.slice(0, MAX_ANSWER), result })
+      });
+      const body = await res.json().catch(() => null);
+      if (res.ok) ({ explanation: text, followUp } = body);
+      else problem = body?.message ?? UNAVAILABLE;
+    } catch {
+      problem = UNAVAILABLE;
+    } finally {
+      busy = false;
+    }
+  }
+
+  function ask(e: MouseEvent) {
+    e.preventDefault();
+    goto('/tutor', { state: { explanation: text } });
+  }
+</script>
+
+<button onclick={toggle} aria-expanded={open} class="mt-2 min-h-11 rounded-md border border-slate-300 px-3 text-sm font-semibold text-teal-700 hover:bg-slate-50" data-testid="explain">Explain this</button>
+<div role="status">
+  {#if open}
+    <div class="mt-2 rounded-lg bg-teal-50 p-3 text-sm leading-relaxed text-slate-800 ring-1 ring-teal-200" data-testid="explanation">
+      {#if busy}
+        <p>Thinking…</p>
+      {:else if problem}
+        <p>{problem}</p>
+      {:else}
+        <p class="whitespace-pre-wrap break-words">{text}</p>
+        {#if followUp}<a href="/tutor" onclick={ask} class="inline-flex min-h-11 items-center font-semibold text-teal-700 underline">Ask a follow-up</a>{/if}
+      {/if}
+    </div>
+  {/if}
+</div>

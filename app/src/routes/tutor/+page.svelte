@@ -1,6 +1,8 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
+  import { page } from '$app/state';
+  import { onMount } from 'svelte';
 
   let { data } = $props();
 
@@ -9,6 +11,12 @@
   let input = $state('');
   let busy = $state(false);
   let errorText = $state('');
+
+  // "Ask a follow-up" under an exercise hands its explanation over, as the tutor's first message.
+  onMount(() => {
+    const { explanation } = page.state as { explanation?: string };
+    if (explanation) history = [{ role: 'assistant', content: explanation.slice(0, 4000) }];
+  });
 
   const chips = [
     'Correct my sentence: Én vagyok tanár.',
