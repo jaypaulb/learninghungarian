@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import StatusBadge from '$lib/content/StatusBadge.svelte';
@@ -25,8 +27,24 @@
   const INVITED = 'lh.guest.invited';
   $effect(() => {
     data.lesson.id; // another lesson starts without the invitation
-    done = new Set(data.user ? [] : guestEvents().map((e) => e.exerciseId));
+    before = done = new Set(data.user ? [] : guestEvents().map((e) => e.exerciseId));
     invite = false;
+  });
+
+  // Where to go on: the first exercise not answered when the page was opened, in a lesson begun but not
+  // finished. It stays where it is while the learner answers.
+  let before = $state.raw(new Set<string>());
+  const resume = $derived.by(() => {
+    const answered = data.user ? new Set(data.answered) : before;
+    const next = data.exercises.findIndex((e) => !answered.has(e.id));
+    return next >= 0 && data.exercises.some((e) => answered.has(e.id)) ? next : -1;
+  });
+  // `?from=next` goes straight there. Not on the way back, nor for a link to a part of the page.
+  afterNavigate(async ({ type, to }) => {
+    if (type === 'popstate' || to?.url.hash || to?.url.searchParams.get('from') !== 'next') return;
+    await tick(); // a visitor's answers are read after the page is there
+    document.getElementById('continue')?.focus();
+    document.getElementById('continue')?.scrollIntoView();
   });
 
   // Fire-and-forget attempt recording; the UI never blocks on it.
@@ -110,6 +128,14 @@
     </p>
   {/if}
 
+  {#if resume >= 0}
+    <p class="mt-3">
+      <a href="#continue" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline" data-testid="resume"
+        >Continue from exercise {resume + 1} of {data.exercises.length}</a
+      >
+    </p>
+  {/if}
+
   <div class="mt-4"><KeyboardSwitch /></div>
 
   <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
@@ -122,8 +148,16 @@
       <!-- keyed by id: exercises must be destroyed/recreated across client-side
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
-      {#each data.exercises as exercise (exercise.id)}
-        <ExerciseHost {exercise} done={done.has(exercise.id)} explain={data.explain} onResult={record} />
+      {#each data.exercises as exercise, i (exercise.id)}
+        {#if i === resume}
+          <p id="continue" tabindex="-1" class="flex scroll-mt-4 flex-wrap items-center gap-x-4 text-sm font-semibold text-text-strong">
+            Continue from exercise {i + 1} of {data.exercises.length}
+            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">To the top of the lesson</a>
+          </p>
+        {/if}
+        <div id={exercise.id} class="scroll-mt-4">
+          <ExerciseHost {exercise} done={done.has(exercise.id)} explain={data.explain} onResult={record} />
+        </div>
       {/each}
     </div>
   {/if}

@@ -47,7 +47,7 @@
 
   {#if !current}
     <p class="mt-6 text-slate-600" data-testid="review-done">
-      Nothing due. Szép munka, come back later! 🎉
+      {data.due.length ? 'That’s all for now.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
     <p class="mt-1 text-sm text-text-muted">

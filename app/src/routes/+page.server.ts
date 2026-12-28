@@ -1,11 +1,15 @@
-import type { PageServerLoad } from './$types';
+import { error, fail } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { lessonProgress, lessons } from '$lib/server/db/schema';
+import { getSetting, setSetting } from '$lib/server/settings';
 import { todayCards } from '$lib/server/today';
+import { composeSession } from '$lib/server/today/compose';
+import { LENGTHS } from '$lib/session/session';
 import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) return { user: null, today: null };
+  if (!locals.user) return { today: null };
   const db = getDb();
 
   const [{ completed }] = await db
@@ -15,8 +19,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const [{ total }] = await db.select({ total: sql<number>`count(*)` }).from(lessons);
 
+  const minutes = await getSetting(locals.user.id, 'sessionMinutes', 20);
+  const [cards, steps] = await Promise.all([todayCards(locals.user.id), composeSession(locals.user.id, minutes)]);
   return {
-    user: { email: locals.user.email },
-    today: { cards: await todayCards(locals.user.id), completed: Number(completed), total: Number(total) }
+    today: { cards, steps, minutes, completed: Number(completed), total: Number(total) }
   };
+};
+
+export const actions: Actions = {
+  minutes: async ({ locals, request }) => {
+    if (!locals.user) error(401, 'Not signed in');
+    const minutes = Number((await request.formData()).get('minutes'));
+    if (!LENGTHS.includes(minutes)) return fail(400);
+    await setSetting(locals.user.id, 'sessionMinutes', minutes);
+  }
 };
