@@ -1,0 +1,199 @@
+id: drill-inessive-superessive
+title: "On the table, in the bag"
+skill: inessive-superessive
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:surface-on"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: book-on
+    ask: form
+    hu: "A könyv a(z) ___ van."
+    en: "The book is on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { asztal: table, szék: chair, polc: shelf, ágy: bed, kanapé: sofa, szőnyeg: rug, hűtő: fridge }
+  - id: cat-sleeps-on
+    ask: form
+    hu: "A macska a(z) ___ alszik."
+    en: "The cat is asleep on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { ágy: bed, kanapé: sofa, szőnyeg: rug, szék: chair, párna: pillow, takaró: blanket, tető: roof }
+  - id: picture-on
+    ask: form
+    hu: "Egy kép van a(z) ___."
+    en: "There is a picture on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { fal: wall, póló: T-shirt, táska: bag, bögre: mug, doboz: box, ajtó: door, tányér: plate }
+  - id: many-people
+    ask: form
+    hu: "Sok ember van a(z) ___."
+    en: "There are a lot of people ___."
+    pos: noun
+    tags: [superessive, sg]
+    why: "Many open public places take -n, -on, -en or -ön. Learn them with their ending: a piacon (in the market)."
+    fillers: { utca: out on the street, tér: on the square, piac: in the market, pálya: on the sports field, híd: on the bridge, part: on the shore, sziget: on the island, játszótér: in the playground }
+  - id: child-sits-on
+    ask: form
+    hu: "A gyerek a(z) ___ ül."
+    en: "The child is sitting on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { szék: chair, pad: bench, ágy: bed, kanapé: sofa, szőnyeg: rug, lépcső: stairs, ló: horse, kerítés: fence }
+  - id: i-read-on
+    ask: form
+    hu: "A(z) ___ olvasok."
+    en: "I'm reading on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { pad: bench, kanapé: sofa, ágy: bed, szőnyeg: rug, lépcső: stairs, part: shore }
+  - id: phone-not-on
+    ask: form
+    hu: "A telefon nincs a(z) ___."
+    en: "The phone is not on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { asztal: table, polc: shelf, ágy: bed, szék: chair, szekrény: cupboard, hűtő: fridge, lépcső: stairs }
+  - id: button-on
+    ask: form
+    hu: "Van egy gomb a(z) ___."
+    en: "There is a button on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { kabát: coat, ing: shirt, ruha: dress, nadrág: trousers, szoknya: skirt, blúz: blouse, táska: bag }
+  - id: milk-in
+    ask: form
+    hu: "A tej a(z) ___ van."
+    en: "The milk is in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { hűtő: fridge, pohár: glass, bögre: mug, csésze: cup, konyha: kitchen, táska: bag, doboz: box }
+  - id: anna-works-in
+    ask: form
+    hu: "Anna a(z) ___ dolgozik."
+    en: "Anna works in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { bank: bank, bolt: shop, étterem: restaurant, iroda: office, óvoda: nursery school, kórház: hospital, könyvtár: library, múzeum: museum }
+  - id: peter-waits-in
+    ask: form
+    hu: "Péter a(z) ___ vár."
+    en: "Péter is waiting in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { szoba: room, autó: car, konyha: kitchen, kert: garden, kávézó: café, park: park, előszoba: hall, iroda: office }
+  - id: children-are-in
+    ask: form
+    hu: "A gyerekek a(z) ___ vannak."
+    en: "The children are in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { iskola: school, park: park, kert: garden, ház: house, múzeum: museum, könyvtár: library, erdő: forest }
+  - id: nothing-in
+    ask: form
+    hu: "Nincs semmi a(z) ___."
+    en: "There is nothing in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { doboz: box, szekrény: cupboard, hűtő: fridge, zseb: pocket, táska: bag, pohár: glass, csésze: cup }
+  - id: animals-live-in
+    ask: form
+    hu: "Sok állat él a(z) ___."
+    en: "Many animals live in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { erdő: forest, tenger: sea, víz: water, folyó: river, tó: lake, állatkert: zoo, park: park }
+  - id: cold-in-month
+    ask: form
+    hu: "Itt ___ hideg van."
+    en: "It is cold here in ___."
+    pos: noun
+    tags: [inessive, sg]
+    why: "Months take -ban or -ben, and a small letter."
+    fillers: { november: November, december: December, január: January, február: February, március: March, október: October }
+  - id: grandma-sits-in
+    ask: form
+    hu: "A nagymama a(z) ___ ül."
+    en: "Grandma is sitting in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { kert: garden, szoba: room, konyha: kitchen, autó: car, nappali: living room, templom: church, park: park }
+  - id: table-on
+    ask: choice
+    hu: "A könyv ___ van."
+    en: "The book is on the table."
+    options: ["az asztalon", "az asztalban"]
+    answer: "az asztalon"
+    why: "On a surface: -n, -on, -en or -ön."
+  - id: bag-in
+    ask: choice
+    hu: "A toll ___ van."
+    en: "The pen is in the bag."
+    options: ["a táskában", "a táskán"]
+    answer: "a táskában"
+    why: "Inside something: -ban or -ben."
+  - id: wardrobe-in
+    ask: choice
+    hu: "A ruhák ___ vannak."
+    en: "The clothes are in the wardrobe."
+    options: ["a szekrényben", "a szekrényen"]
+    answer: "a szekrényben"
+    why: "Inside something: -ban or -ben."
+  - id: car-on
+    ask: choice
+    hu: "A macska ___ alszik."
+    en: "The cat is asleep on top of the car."
+    options: ["az autón", "az autóban"]
+    answer: "az autón"
+    why: "On top of it: -n, -on, -en or -ön."
+  - id: car-in
+    ask: choice
+    hu: "Esik az eső, ezért ___ ülünk."
+    en: "It is raining, so we are sitting in the car."
+    options: ["az autóban", "az autón"]
+    answer: "az autóban"
+    why: "Inside something: -ban or -ben."
+  - id: roof-on
+    ask: choice
+    hu: "Egy madár ül ___."
+    en: "A bird is sitting on the roof."
+    options: ["a tetőn", "a tetőben"]
+    answer: "a tetőn"
+    why: "On a surface: -n, -on, -en or -ön."
+  - id: post-office-at
+    ask: choice
+    hu: "Tegnap ___ voltam."
+    en: "Yesterday I was at the post office."
+    options: ["a postán", "a postában"]
+    answer: "a postán"
+    why: "posta (post office) takes -n, although you are inside it. Learn it with its ending."
+  - id: market-at
+    ask: choice
+    hu: "Zöldséget veszek ___."
+    en: "I'm buying vegetables at the market."
+    options: ["a piacon", "a piacban"]
+    answer: "a piacon"
+    why: "piac (market) takes -on. Learn it with its ending."
+  - id: budapest-in
+    ask: choice
+    hu: "Péter ___ él."
+    en: "Péter lives in Budapest."
+    options: ["Budapesten", "Budapestben"]
+    answer: "Budapesten"
+    why: "Most Hungarian towns take -n, -on, -en or -ön."
+  - id: london-in
+    ask: choice
+    hu: "Anna ___ dolgozik."
+    en: "Anna works in London."
+    options: ["Londonban", "Londonon"]
+    answer: "Londonban"
+    why: "Most foreign towns take -ban or -ben."
