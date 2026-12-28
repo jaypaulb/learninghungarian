@@ -47,6 +47,7 @@ Reading and writing come first, then listening. Speaking is on the same day or w
 ### Writing
 
 - Two tasks, each with four points to cover [E1] [E2].
+- A text may be up to 10% shorter or longer than the length asked for [E16], so 90 to 110 words at B1.
 - Task 1: an e-mail or message (B2: an e-mail). Task 2: a post for a website or forum. At B1 it can also be a report, and at B2 a comment, report or essay. At A2 the points can be pictures [E2]. **The samples do not keep to this order:** at A2 the website comment comes first and the e-mail second, at B1 both are e-mails, and at B2 a blog post comes first and a letter second [E10]. Prepare for the kinds of text, not for a fixed order.
 - Printed general dictionaries sold in bookshops are allowed, with one or two languages. Subject dictionaries, notes and word lists are not [E5].
 
@@ -205,3 +206,4 @@ In Hungary, ECL exams in Hungarian at A2, B1, B2 and C1 are state-accredited [E1
 | E13 | https://eclexam.eu/new-exam-regulations/ | 2026-12-27 | Page |
 | E14 | https://ecl.hu/vizsgadijak/ | 2026-12-27 | Page |
 | E15 | https://eclexam.eu/recognition-in-hungary/ | 2026-12-27 | Page |
+| E16 | Exam tips: https://ecl.hu/vizsgatippek/ | 2026-12-28 | Page |

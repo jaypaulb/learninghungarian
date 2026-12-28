@@ -83,6 +83,34 @@
   "seed": 0,
   "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
  },
+ "exams/transport-bicycle.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A woman in a helmet and a teal coat riding a bicycle on a path along a wide river, a bag in the basket of the bicycle, a bridge and city houses in the distance.",
+  "seed": 0,
+  "sha256": "c6e75149a81e9a7de65d333e234ac3e7365c0588c62ac6f10592f916c16a71cc"
+ },
+ "exams/transport-station.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A mother, a father and a little girl with suitcases waiting on a railway platform, a teal train arriving, a big round clock without numbers above them.",
+  "seed": 0,
+  "sha256": "e50df2d63b1098368c17119c666456730258a27ac3d69ca34e4a9f11a7d187fb"
+ },
+ "exams/transport-traffic.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A tired man sitting at the wheel of his small amber car, resting his chin on his hand, in a long line of cars that are not moving on a city street, seen from the side.",
+  "seed": 0,
+  "sha256": "2afe563a4a7adb0c034aab84f030b42405189e99a9182bf3d3f8a22f8c3dc058"
+ },
+ "exams/transport-tram.webp": {
+  "bundle": "exam-ecl-b1-paper-1",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "Inside a tram in the morning, seen from the front: an old man with a white moustache sitting by the window and looking out, a schoolboy with a backpack sitting beside him, a young woman standing in the aisle and holding a handle that hangs from the ceiling, more passengers sitting behind them.",
+  "seed": 1,
+  "sha256": "f61784c4eb7bf776bcf24d1e99340a8fa80e9cbe3a22805633d6d4bb2933c748"
+ },
  "exams/work-builder.webp": {
   "bundle": "exam-ecl-a2-paper-2",
   "model": "OpenAI image generation (Codex)",
