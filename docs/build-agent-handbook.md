@@ -73,7 +73,7 @@ When the package is merged, remove what you made. The first three lines apply to
 ```bash
 scripts/test-stack.sh down
 source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
-source scripts/dev-env.sh && docker exec pg-dev dropdb -U hungarian --if-exists --force "$LH_DB"
+source scripts/dev-env.sh && for db in "$LH_DB" "$LH_DB"_{content,lock,import,levels}; do docker exec pg-dev dropdb -U hungarian --if-exists --force "$db"; done
 cd .. && git worktree remove lh-<package id>
 ```
 
