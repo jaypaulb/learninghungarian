@@ -1,0 +1,336 @@
+id: story-beteg-vagyok
+title: "Beteg vagyok"
+titleEn: "I'm ill"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "gól" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Szerda reggel Gergő felhívta az irodát."
+    en: "On Wednesday morning Gergő phoned the office."
+    tokens:
+      - { t: "Szerda", g: "Wednesday", lemma: "szerda" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodát", g: "office (object)", lemma: "iroda", parts: ["irodá", "t"] }
+  - id: s2
+    hu: "– Jó reggelt! Beteg vagyok – mondta nagyon lassan. – Fáj a torkom."
+    en: "\"Good morning! I'm ill,\" he said very slowly. \"I have a sore throat.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Beteg", g: "ill", lemma: "beteg" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "Fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torkom", g: "my throat", lemma: "torok", parts: ["tork", "om"] }
+  - id: s3
+    hu: "– Szegény Gergő! – mondta a főnök. – Akkor ma pihenni kell!"
+    en: "\"Poor Gergő!\" said his boss. \"Then you have to rest today!\""
+    tokens:
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "pihenni", g: "to rest", lemma: "pihen", parts: ["pihen", "ni"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+  - id: s4
+    hu: "Gergő letette a telefont, és táncolni kezdett a konyhában."
+    en: "Gergő hung up and started dancing in the kitchen."
+    tokens:
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "letette", g: "put down", lemma: "letesz", parts: ["lete", "tt", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "táncolni", g: "to dance", lemma: "táncol", parts: ["táncol", "ni"] }
+      - { t: "kezdett", g: "started", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s5
+    hu: "Nem volt beteg. De délután nagy meccs volt a városban!"
+    en: "He wasn't ill. But there was a big match in town in the afternoon!"
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "meccs", g: "match", lemma: "meccs" }
+      - { t: "volt", g: "there was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "városban", g: "town + in", lemma: "város", parts: ["város", "ban"] }
+  - id: s6
+    hu: "Felvett egy piros sálat és egy nagy piros sapkát."
+    en: "He put on a red scarf and a big red hat."
+    tokens:
+      - { t: "Felvett", g: "put on", lemma: "felvesz", parts: ["Felve", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sálat", g: "scarf (object)", lemma: "sál", parts: ["sál", "at"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sapkát", g: "hat (object)", lemma: "sapka", parts: ["sapká", "t"] }
+  - id: s7
+    hu: "A meccsen nagyon sok ember volt, és mindenki énekelt."
+    en: "There were a great many people at the match, and everybody was singing."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "meccsen", g: "match + at", lemma: "meccs", parts: ["meccs", "en"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "énekelt", g: "was singing", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s8
+    hu: "Gergő előtt egy magas férfi ült. Ő is piros sapkát viselt."
+    en: "A tall man was sitting in front of Gergő. He was wearing a red hat too."
+    tokens:
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sapkát", g: "hat (object)", lemma: "sapka", parts: ["sapká", "t"] }
+      - { t: "viselt", g: "was wearing", lemma: "visel", parts: ["visel", "t"] }
+  - id: s9
+    hu: "– Gól! Gól! Gól!"
+    en: "\"Goal! Goal! Goal!\""
+    tokens:
+      - { t: "Gól", g: "goal", lemma: "gól" }
+      - { t: "Gól", g: "goal", lemma: "gól" }
+      - { t: "Gól", g: "goal", lemma: "gól" }
+  - id: s10
+    hu: "Mindenki táncolt. A magas férfi is táncolt, aztán megfordult."
+    en: "Everybody danced. The tall man danced too, then turned round."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "megfordult", g: "turned round", lemma: "megfordul", parts: ["megfordul", "t"] }
+  - id: s11
+    hu: "Gergő jól ismerte ezt az arcot. A főnöke volt az!"
+    en: "Gergő knew this face well. It was his boss!"
+    tokens:
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "ismerte", g: "knew", lemma: "ismer", parts: ["ismer", "t", "e"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arcot", g: "face (object)", lemma: "arc", parts: ["arc", "ot"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "főnöke", g: "his boss", lemma: "főnök", parts: ["főnök", "e"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az", pos: pron }
+  - id: s12
+    hu: "Sokáig senki sem beszélt."
+    en: "For a long time nobody spoke."
+    tokens:
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "beszélt", g: "spoke", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s13
+    hu: "– Gergő... – mondta a főnök. – Hogy van a torka?"
+    en: "\"Gergő...\" said his boss. \"How is your throat?\""
+    tokens:
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "Hogy", g: "how", lemma: "hogy" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torka", g: "your throat (polite)", lemma: "torok", parts: ["tork", "a"] }
+  - id: s14
+    hu: "– Köszönöm, már jól – mondta Gergő. – Ön ma nem dolgozik?"
+    en: "\"Fine now, thank you,\" said Gergő. \"Aren't you working today?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "már", g: "by now", lemma: "már" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Gergő", g: "Gergő", name: true }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "dolgozik", g: "are working (polite)", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+  - id: s15
+    hu: "– Én is beteg vagyok – mondta a főnök. – Fáj a hátam."
+    en: "\"I'm ill too,\" said his boss. \"My back hurts.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "Fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+  - id: s16
+    hu: "– Értem. A friss levegő sokat segít – mondta Gergő."
+    en: "\"I see. Fresh air helps a lot,\" said Gergő."
+    tokens:
+      - { t: "Értem", g: "I understand", lemma: "ért", parts: ["Ért", "em"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "friss", g: "fresh", lemma: "friss" }
+      - { t: "levegő", g: "air", lemma: "levegő" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Gergő", g: "Gergő", name: true }
+  - id: s17
+    hu: "– Igen, nagyon sokat! – mondta mögöttük egy nő."
+    en: "\"Yes, a great deal!\" said a woman behind them."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "mögöttük", g: "behind them", lemma: "mögötte", parts: ["mögött", "ük"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+  - id: s18
+    hu: "Judit volt az, és mellette ült Péter. Ők is az irodában dolgoztak."
+    en: "It was Judit, and Péter was sitting next to her. They worked at the office too."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az", pos: pron }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mellette", g: "next to her", lemma: "mellette", parts: ["mellett", "e"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "dolgoztak", g: "worked (they)", lemma: "dolgozik", parts: ["dolgoz", "t", "ak"] }
+  - id: s19
+    hu: "– Mindenki itt van? – kérdezte a főnök. – És ki van az irodában?"
+    en: "\"Is everybody here?\" asked the boss. \"And who is at the office?\""
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+  - id: s20
+    hu: "– Senki – mondta Judit. – Csak a telefon."
+    en: "\"Nobody,\" said Judit. \"Only the phone.\""
+    tokens:
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s21
+    hu: "A főnök nevetett. A csapat pedig győzött."
+    en: "The boss laughed. And the team won."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "csapat", g: "team", lemma: "csapat" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "győzött", g: "won", lemma: "győz", parts: ["győz", "ött"] }
+  - id: s22
+    hu: "Másnap reggel mindenki az irodában volt, de senki sem tudott beszélni."
+    en: "The next morning everybody was at the office, but nobody could speak."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "tudott", g: "could", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "beszélni", g: "to speak", lemma: "beszél", parts: ["beszél", "ni"] }
+  - id: s23
+    hu: "Most tényleg fájt a torkuk."
+    en: "Now they really did have sore throats."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "fájt", g: "hurt", lemma: "fáj", parts: ["fáj", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torkuk", g: "their throats", lemma: "torok", parts: ["tork", "uk"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem ment Gergő az irodába?"
+      options: [ "Mert beteg volt.", "Mert meccs volt a városban.", "Mert elkésett." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki ült Gergő előtt?"
+      options: [ "Judit", "Péter", "A főnöke" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mond a főnök a meccsen?"
+      options: [ "„Fáj a hátam.”", "„Fáj a torkom.”", "„Fáj a fejem.”" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem tudott senki beszélni másnap?"
+      options: [ "Mert nagyon fáradtak voltak.", "Mert fájt a torkuk.", "Mert a főnök aludt." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Beteg vagyok.", en: "I'm ill." }
+  - { n: 2, hu: "Fáj a torkom.", en: "I have a sore throat." }
+  - { n: 3, hu: "Fáj a hátam.", en: "My back hurts." }
+  - { n: 4, hu: "A friss levegő sokat segít.", en: "Fresh air helps a lot." }

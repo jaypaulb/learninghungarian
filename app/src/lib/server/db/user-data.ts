@@ -110,7 +110,7 @@ export const USER_DATA: UserDataEntry[] = [
     'elapsedDays',
     'scheduledDays'
   ]),
-  exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'markedKnownAt', 'updatedAt']),
+  exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'lastRevealId', 'markedKnownAt', 'updatedAt']),
   exported('stories', userStoryProgress, ['storyId', 'status', 'lastPosition', 'finishedAt', 'lastReadingId']),
   exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
