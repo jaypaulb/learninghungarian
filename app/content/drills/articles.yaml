@@ -1,0 +1,98 @@
+id: drill-articles
+title: "The, a, or nothing at all?"
+skill: articles
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: az-etterem
+    ask: choice
+    hu: "Hol van ___ étterem?"
+    en: "Where is the restaurant?"
+    options: ["az", "a"]
+    answer: "az"
+    why: "Étterem starts with a vowel: az."
+  - id: a-szamla
+    ask: choice
+    hu: "Kérem ___ számlát!"
+    en: "The bill, please!"
+    options: ["a", "az"]
+    answer: "a"
+    why: "Számla starts with a consonant: a."
+  - id: az-uj-auto
+    ask: choice
+    hu: "Látod ___ új autót?"
+    en: "Do you see the new car?"
+    options: ["az", "a"]
+    answer: "az"
+    why: "The next word decides, and új starts with a vowel: az."
+  - id: a-nagy-alma
+    ask: choice
+    hu: "Kérem ___ nagy almát."
+    en: "I'd like the big apple."
+    options: ["a", "az"]
+    answer: "a"
+    why: "The next word decides, and nagy starts with a consonant: a."
+  - id: az-iskola
+    ask: choice
+    hu: "Hol van ___ iskola?"
+    en: "Where is the school?"
+    options: ["az", "a"]
+    answer: "az"
+    why: "Iskola starts with a vowel: az."
+  - id: a-kulcs
+    ask: choice
+    hu: "Nem találom ___ kulcsot."
+    en: "I can't find the key."
+    options: ["a", "az"]
+    answer: "a"
+    why: "Kulcs starts with a consonant: a."
+  - id: a-piros-auto
+    ask: choice
+    hu: "Kié ___ piros autó?"
+    en: "Whose is the red car?"
+    options: ["a", "az"]
+    answer: "a"
+    why: "The next word decides, and piros starts with a consonant: a."
+  - id: egy-kave
+    ask: choice
+    hu: "Kérek ___ kávét."
+    en: "I'd like a coffee."
+    options: ["egy", "a"]
+    answer: "egy"
+    why: "Not a certain coffee but any one: egy."
+  - id: egy-testver
+    ask: choice
+    hu: "Van ___ testvérem."
+    en: "I have a brother or sister."
+    options: ["egy", "a"]
+    answer: "egy"
+    why: "You are not saying which one: egy."
+  - id: coffee-in-general
+    ask: choice
+    hu: "Szeretem ___."
+    en: "I like coffee."
+    options: ["a kávét", "egy kávét"]
+    answer: "a kávét"
+    why: "What you like in general has a or az after szeretem."
+  - id: budapest
+    ask: choice
+    hu: "___ szép város."
+    en: "Budapest is a beautiful city."
+    options: ["Budapest", "A Budapest"]
+    answer: "Budapest"
+    why: "Names of towns normally have no article."
+  - id: i-am-a-teacher
+    ask: choice
+    hu: "___ vagyok."
+    en: "I am a teacher."
+    options: ["Tanár", "A tanár"]
+    answer: "Tanár"
+    why: "To say simply what your job is, use the noun alone."

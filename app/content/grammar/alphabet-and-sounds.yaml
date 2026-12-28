@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: alphabet-and-sounds
+title: "The alphabet and sounds"
+summary: "Hungarian is mostly said as it is written. The usual trap: s is said like English sh, and sz like English s."
+level: A1
+skill: pronunciation
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Alphabet”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-alphabet]
+related: [vowel-harmony]
+drill: drill-alphabet-and-sounds
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian spelling is regular. Once you know the sound of each letter, you can read almost
+        any word aloud. The alphabet has 44 letters. Some are written with two signs, such as sz
+        and gy, and one with three, dzs, but each counts as one letter. Q, w and x are mainly in
+        foreign words and in names. So is y on its own.
+  - type: prose
+    payload:
+      text: >-
+        One or two slanted marks on a vowel, as in á, ó or ő, make it long; the two dots of ö and
+        ü do not. They do not mark stress: the first syllable of a word is normally stressed,
+        whatever the marks say. A long vowel can make a different word: kor is age, and kór is
+        disease. In the pairs a, á and e, é the sound itself is different too: a is a short, dark,
+        rounded sound, and á is open, close to the a in father.
+  - type: prose
+    payload:
+      text: >-
+        A consonant written twice is usually held longer: hall (hear) is not said like hal (fish).
+        Inside a word, a letter of two signs usually doubles only the first: sz becomes ssz, as in
+        vissza (back).
+  - type: table
+    lang: [en, en, hu, en]
+    payload:
+      headers: ["Letter", "Said like", "Example", "Meaning"]
+      handTyped: { why: "letters, and words shown with their article, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [2]
+      rows:
+        - ["s", "sh in ship", "a só", "the salt"]
+        - ["sz", "s in sun", "a szó", "the word"]
+        - ["zs", "s in pleasure", "a zsák", "the sack"]
+        - ["c", "ts in cats", "a cica", "the kitten"]
+        - ["cs", "ch in church", "a csók", "the kiss"]
+        - ["gy", "d and y said together, not English j", "a gyerek", "the child"]
+        - ["ny", "ny in canyon", "a nyelv", "the language"]
+        - ["ty", "t and y said together, not English ch", "a tyúk", "the hen"]
+        - ["ly", "y in yes", "a lyuk", "the hole"]
+        - ["j", "y in yes", "a jegy", "the ticket"]
+  - type: example
+    payload:
+      hungarian: "Jó napot kívánok!"
+      english: "Good day!"
+  - type: example
+    payload:
+      hungarian: "Szia! Hogy vagy?"
+      english: "Hi! How are you?"
+  - type: example
+    payload:
+      hungarian: "Magyarul tanulok."
+      english: "I am learning Hungarian."
+  - type: callout
+    payload:
+      text: >-
+        English eyes read s as s. In Hungarian it is sh: Budapest is said with sh, and és (and)
+        sounds like aysh. For the English s sound, look for sz, as in szép (beautiful).

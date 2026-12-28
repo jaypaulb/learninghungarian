@@ -1,0 +1,71 @@
+id: drill-alphabet-and-sounds
+title: "What did you hear? Sounds and spelling"
+skill: pronunciation
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Alphabet”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: sz
+    ask: listen
+    items:
+      - { hu: "szép", en: "beautiful", voice: n }
+      - { hu: "száz", en: "hundred", voice: m }
+      - { hu: "szoba", en: "room", voice: n }
+    why: "The s sound of English is written sz."
+  - id: s
+    ask: listen
+    items:
+      - { hu: "sör", en: "beer", voice: n }
+      - { hu: "sajt", en: "cheese", voice: m }
+      - { hu: "este", en: "evening, in the evening", voice: n }
+    why: "The sh sound of English is written s."
+  - id: zs
+    ask: listen
+    items:
+      - { hu: "zsák", en: "sack", voice: n }
+      - { hu: "rózsa", en: "rose", voice: m }
+    why: "The sound of s in pleasure is written zs."
+  - id: c
+    ask: listen
+    items:
+      - { hu: "cica", en: "kitten", voice: n }
+      - { hu: "cukor", en: "sugar", voice: m }
+      - { hu: "nyolc", en: "eight", voice: n }
+    why: "The ts sound is written c."
+  - id: cs
+    ask: listen
+    items:
+      - { hu: "csók", en: "kiss", voice: n }
+      - { hu: "csésze", en: "cup", voice: m }
+      - { hu: "kulcs", en: "key", voice: n }
+    why: "The ch sound of church is written cs."
+  - id: gy
+    ask: listen
+    items:
+      - { hu: "gyerek", en: "child", voice: n }
+      - { hu: "magyar", en: "Hungarian", voice: m }
+      - { hu: "jegy", en: "ticket", voice: n }
+    why: "This soft sound, close to dy, is written gy."
+  - id: ny
+    ask: listen
+    items:
+      - { hu: "nyelv", en: "language", voice: n }
+      - { hu: "könyv", en: "book", voice: m }
+      - { hu: "lány", en: "girl", voice: n }
+    why: "The ny sound of canyon is written ny."
+  - id: long-vowels
+    ask: listen
+    items:
+      - { hu: "kávé", en: "coffee", voice: n }
+      - { hu: "víz", en: "water", voice: m }
+      - { hu: "erdő", en: "forest", voice: n }
+      - { hu: "hús", en: "meat", voice: m }
+    why: "Slanted marks make a vowel long: á, é, í, ó, ú, ő, ű."
