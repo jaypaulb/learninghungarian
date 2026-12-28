@@ -4,13 +4,14 @@
  */
 import { LEVELS, type Level } from '$lib/placement';
 import type { Analysed, PasteToken } from '$lib/read/paste';
+import { dictionaryLoaded } from '$lib/server/dict/loaded';
 import { candidates, choose, type Candidates } from '$lib/server/dict/lookup';
 import { analyze, type Token } from '$lib/server/nlp/client';
 import { knownEntryIds, wordStates } from '$lib/server/words/state';
 import { entryPath } from '$lib/word/entry';
 
-/** The live site may run without the language service, and then nothing here is offered. */
-export const pasteAvailable = () => !!process.env.NLP_BASE_URL || process.env.NODE_ENV !== 'production';
+/** The live site may run without the language service or the dictionary, and then nothing here is offered. */
+export const pasteAvailable = async () => (!!process.env.NLP_BASE_URL || process.env.NODE_ENV !== 'production') && (await dictionaryLoaded());
 
 /** Longer than any Hungarian word: not looked up. */
 const MAX_WORD = 100;

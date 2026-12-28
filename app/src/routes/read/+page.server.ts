@@ -23,7 +23,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
     stories: all.filter((s) => matches(s, filters)).map(card),
     next: next && card(next),
     filters,
-    paste: pasteAvailable(),
+    paste: await pasteAvailable(),
     levels: [...new Set(all.map((s) => s.level))],
     series: [...new Set(all.map((s) => s.series))],
     // For search engines: never a draft.
