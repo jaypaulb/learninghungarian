@@ -30,6 +30,7 @@
   // svelte-ignore state_referenced_locally
   let remaining = $state(remainingMs);
   let confirming = $state(false);
+  let ready = $state(false); // nothing can be saved until the scripts run, so nothing is taken before
   let unsaved = $state(false);
   let locked = $state(false); // time is up: what was typed is still being sent, nothing new is taken
   let refused = $state(''); // why an answer on this screen is not the one that counts
@@ -47,6 +48,7 @@
 
   // The time left comes from the server and is counted down on a clock the learner cannot set.
   onMount(() => {
+    ready = true;
     // From when the server's answer arrived, not from now: loading the scripts takes time off the clock too.
     const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
     const end = (nav?.name === location.href ? nav.responseStart : performance.now()) + remainingMs;
@@ -127,7 +129,14 @@
 </div>
 <p class="sr-only" role="status">{warning}</p>
 
-<fieldset class="mt-4 space-y-6" disabled={locked} data-unsaved={unsaved || refused ? '' : undefined}>
+{#if !ready}
+  <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" role="status" data-testid="exam-loading">
+    Loading. You can answer in a moment; the clock is already running.
+    <noscript>Answering needs JavaScript: turn it on and reload the page.</noscript>
+  </p>
+{/if}
+
+<fieldset class="mt-4 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
   {#each section.parts as part, p}
     <div class="space-y-3">
       {#if part.text}<p class="whitespace-pre-line rounded-lg bg-card p-4 leading-relaxed" lang="hu">{part.text}</p>{/if}
@@ -170,7 +179,7 @@
       </button>
     </div>
   {:else}
-    <button type="button" onclick={() => (confirming = true)} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
+    <button type="button" onclick={() => (confirming = true)} disabled={!ready} class="disabled:opacity-60 min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
       Finish section
     </button>
   {/if}

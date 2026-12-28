@@ -348,7 +348,7 @@ test('the delete-account form works', async ({ page }) => {
   await page.getByRole('button', { name: 'Create an account' }).click();
   await page.waitForURL('**/learn');
   await page.goto('/account');
-  await page.getByRole('button', { name: 'Delete my account' }).click(); // the form is only shown by a script
+  await page.getByText('Delete my account').click();
   await page.getByRole('button', { name: 'Really delete' }).click();
   await page.waitForURL(`${base}/`);
   expect((await post(signIn(email), base)).status).toBe(400); // the account is gone

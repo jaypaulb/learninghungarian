@@ -254,14 +254,14 @@ test('a placement test under way is not thrown away unasked', async ({ page, con
 test('“Delete my account” on A’s old page does not delete B', async ({ page, context }) => {
   await signUp(page, 'a');
   await page.goto('/account');
-  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByText('Delete my account').click();
   const second = await context.newPage();
   await signOut(second);
   const b = await signUp(second, 'b');
   const sent = sends(page);
   await page.getByRole('button', { name: /Really delete/ }).click();
   await expect(notice(page)).toContainText(`loaded again for ${b}. Your last change was not saved.`);
-  await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
+  await expect(page.getByText('Delete my account')).toBeVisible();
   expect(sent).toEqual([]);
   expect((await exported(page)).user.email).toBe(b);
 });
@@ -358,7 +358,7 @@ test('what A’s page had queued is not sent for B', async ({ page, context }) =
 test('A’s marker put back over B’s session by a slow answer: the server refuses A’s page', async ({ page, context }) => {
   await signUp(page, 'a');
   await page.goto('/account');
-  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByText('Delete my account').click();
   const canDo = await context.newPage();
   await canDo.goto('/can-do');
   await waitForHydration(canDo);
@@ -383,6 +383,19 @@ test('A’s marker put back over B’s session by a slow answer: the server refu
   expect((await exported(second)).user.email).toBe(b);
 });
 
+test('without scripts, A’s old account page does not delete B either', async ({ page, context }) => {
+  await signUp(page, 'a');
+  await page.route('**/_app/**/*.js', (route) => route.abort());
+  await page.goto('/account', { waitUntil: 'load' });
+  await page.getByText('Delete my account').click();
+  const second = await context.newPage();
+  await signOut(second);
+  const b = await signUp(second, 'b');
+  await page.getByRole('button', { name: /Really delete/ }).click();
+  await expect(page.getByText('This was not saved')).toBeVisible();
+  expect((await exported(second)).user.email).toBe(b);
+});
+
 test('the cookie is not the session, names nobody, and goes when the account is deleted', async ({ page }) => {
   const a = await signUp(page, 'a');
   const cookies = await page.context().cookies();
@@ -395,7 +408,7 @@ test('the cookie is not the session, names nobody, and goes when the account is 
   expect(account.value).not.toContain(user.id);
 
   await page.goto('/account');
-  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByText('Delete my account').click();
   await page.getByRole('button', { name: /Really delete/ }).click();
   await page.waitForURL('**/');
   expect(await marker(page)).toBeUndefined();
