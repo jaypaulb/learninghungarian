@@ -1,0 +1,47 @@
+# The can-do checklist (/can-do): what a learner can do at each level, in the project's own words,
+# with the lessons that practise it. Never reuse or rename an id: learners' ticks are stored under it.
+- level: A1
+  statements:
+    - { id: a1-read-aloud, text: "I can read a Hungarian word aloud from its spelling.", lessons: [a1-alphabet, a1-vowel-harmony] }
+    - { id: a1-greet, text: "I can say hello and goodbye, and thank someone.", lessons: [a1-greetings] }
+    - { id: a1-introduce, text: "I can introduce myself: my name, where I'm from and what I do.", lessons: [a1-verb-to-be, a1-review] }
+    - { id: a1-ask-simple, text: "I can ask and answer simple questions about who, what and where.", lessons: [a1-pronouns-questions] }
+    - { id: a1-numbers, text: "I can understand and say numbers up to a hundred, such as my age or a price.", lessons: [a1-numbers] }
+    - { id: a1-family, text: "I can say who is in my family.", lessons: [a1-family] }
+    - { id: a1-describe, text: "I can describe a thing or a person with a few simple words.", lessons: [a1-adjectives, a1-nouns-articles] }
+    - { id: a1-ask-for, text: "I can ask for something I want, politely and simply.", lessons: [a1-accusative] }
+    - { id: a1-daily, text: "I can say what I do every day in short sentences.", lessons: [a1-present-tense] }
+- level: A2
+  statements:
+    - { id: a2-order, text: "I can order food and ask for the bill.", lessons: [a2-food-restaurant] }
+    - { id: a2-shop, text: "I can ask what something costs and pay for it.", lessons: [a2-shopping-money] }
+    - { id: a2-get-around, text: "I can buy a ticket and say where I'm going and how.", lessons: [a2-transport-travel] }
+    - { id: a2-where, text: "I can say where people and things are.", lessons: [a2-location-cases] }
+    - { id: a2-when, text: "I can arrange a day and a time to meet.", lessons: [a2-time] }
+    - { id: a2-yesterday, text: "I can talk about what I did yesterday or at the weekend.", lessons: [a2-past-indefinite, a2-past-definite] }
+    - { id: a2-need, text: "I can say what I can, want and have to do.", lessons: [a2-modal-verbs, a2-negation] }
+    - { id: a2-health, text: "I can say what hurts and ask for help at a doctor's or a pharmacy.", lessons: [a2-health-body] }
+    - { id: a2-weather, text: "I can make small talk about the weather and the seasons.", lessons: [a2-weather-seasons] }
+    - { id: a2-mine, text: "I can say what belongs to whom.", lessons: [a2-possession, a2-definite-conjugation] }
+- level: B1
+  statements:
+    - { id: b1-job, text: "I can talk about my work and ask others about theirs.", lessons: [b1-work-professions, b1-more-professions] }
+    - { id: b1-home, text: "I can describe where I live and say where things are in a room.", lessons: [b1-housing-home, b1-possession-with-cases] }
+    - { id: b1-invite, text: "I can invite someone, accept or politely turn down an invitation.", lessons: [b1-hobbies-leisure] }
+    - { id: b1-compare, text: "I can compare two things and say which I prefer.", lessons: [b1-comparatives-superlatives] }
+    - { id: b1-plans, text: "I can explain my plans and what I mean to do.", lessons: [b1-future-intentions] }
+    - { id: b1-polite, text: "I can make a polite request and give simple instructions.", lessons: [b1-conditional, b1-imperative] }
+    - { id: b1-guest, text: "I can be a guest at a family celebration and say the right things.", lessons: [b1-hungarian-traditions, b1-national-days-guests] }
+    - { id: b1-news, text: "I can follow the gist of local news and give my opinion.", lessons: [b1-news-current-events] }
+    - { id: b1-story, text: "I can tell a connected story about a trip or an event.", lessons: [b1-review, b1-relative-clauses, b1-other-cases] }
+- level: B2
+  statements:
+    - { id: b2-argue, text: "I can give my opinion, back it with reasons and answer the other side.", lessons: [b2-debate-argumentation] }
+    - { id: b2-long, text: "I can link ideas in longer sentences with because, although and if.", lessons: [b2-complex-sentences] }
+    - { id: b2-register, text: "I can switch between formal and informal language to suit the person.", lessons: [b2-formal-informal] }
+    - { id: b2-meeting, text: "I can take part in a meeting and give a short presentation.", lessons: [b2-academic-professional] }
+    - { id: b2-problem, text: "I can sort out a problem, such as a repair or a rental, and insist politely.", lessons: [b2-advanced-review, b2-capstone] }
+    - { id: b2-official, text: "I can understand notices and official wording that do not say who acts.", lessons: [b2-passive-impersonal] }
+    - { id: b2-wishes, text: "I can say what I want or expect other people to do.", lessons: [b2-subjunctive] }
+    - { id: b2-idiom, text: "I can understand common sayings and jokes that depend on the words.", lessons: [b2-idioms, b2-proverbs, b2-sayings, b2-humor-wordplay] }
+    - { id: b2-books, text: "I can read a short poem and talk about books and writers.", lessons: [b2-literature-poetry, b2-poets-and-books] }
