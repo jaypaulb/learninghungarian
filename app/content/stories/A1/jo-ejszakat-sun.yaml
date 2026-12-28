@@ -1,0 +1,183 @@
+id: story-jo-ejszakat-sun
+title: "Jó éjszakát, sün!"
+titleEn: "Good night, hedgehog!"
+level: A1
+series: bedtime
+position: 12
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["hazamegy", "ásít"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Ősz van. A sün a kertben van."
+    en: "It is autumn. The hedgehog is in the garden."
+    tokens:
+      - { t: "Ősz", g: "autumn", lemma: "ősz" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s2
+    hu: "– Vau! Hova mész, sün?"
+    en: "\"Woof! Where are you going, hedgehog?\""
+    image:
+      file: stories/hedgehog-1-walking.webp
+      alt: "A hedgehog walking through the autumn garden past the dog."
+      prompt: "An autumn evening in a garden, amber leaves on the ground and falling. A small round brown hedgehog with a cream face walks with small steps through the leaves. A big shaggy light-brown dog with floppy dark-brown ears and no collar stands beside it with an amber ball in front of its paws, asking it to play. Exactly two animals. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Hova", g: "where to", lemma: "hova" }
+      - { t: "mész", g: "you go", lemma: "megy" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+  - id: s3
+    hu: "– Hazamegyek. Jó éjszakát!"
+    en: "\"I'm going home. Good night!\""
+    tokens:
+      - { t: "Hazamegyek", g: "I go home", lemma: "hazamegy", parts: ["Hazamegy", "ek"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+  - id: s4
+    hu: "– Miau! Hova mész, sün?"
+    en: "\"Miaow! Where are you going, hedgehog?\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "Hova", g: "where to", lemma: "hova" }
+      - { t: "mész", g: "you go", lemma: "megy" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+  - id: s5
+    hu: "– Hazamegyek. Jó éjszakát!"
+    en: "\"I'm going home. Good night!\""
+    tokens:
+      - { t: "Hazamegyek", g: "I go home", lemma: "hazamegy", parts: ["Hazamegy", "ek"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+  - id: s6
+    hu: "– Brekeke! Hova mész, sün?"
+    en: "\"Ribbit! Where are you going, hedgehog?\""
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Hova", g: "where to", lemma: "hova" }
+      - { t: "mész", g: "you go", lemma: "megy" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+  - id: s7
+    hu: "– Hazamegyek. Jó éjszakát!"
+    en: "\"I'm going home. Good night!\""
+    tokens:
+      - { t: "Hazamegyek", g: "I go home", lemma: "hazamegy", parts: ["Hazamegy", "ek"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+  - id: s8
+    hu: "– De még nincs éjszaka!"
+    en: "\"But it isn't night yet!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "nincs", g: "it is not", lemma: "nincs" }
+      - { t: "éjszaka", g: "night", lemma: "éjszaka" }
+  - id: s9
+    hu: "A sün a levelek alatt alszik."
+    en: "The hedgehog is asleep under the leaves."
+    image:
+      file: stories/hedgehog-2-leaves.webp
+      alt: "The hedgehog asleep in a heap of leaves."
+      prompt: "An autumn night under a round tree in a garden. A small round brown hedgehog with a cream face sleeps curled up in a cosy heap of amber and brown leaves, only its face showing, eyes closed. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levelek", g: "leaves", lemma: "levél", parts: ["level", "ek"] }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s10
+    hu: "Tél van. Esik a hó. A sün alszik."
+    en: "It is winter. It is snowing. The hedgehog is asleep."
+    image:
+      file: stories/hedgehog-3-snow.webp
+      alt: "The garden in the snow, and the hedgehog asleep under the leaves."
+      prompt: "Winter night in a garden, snow falling softly. Under a round tree a heap of brown leaves is covered with snow, and in a small hollow in the heap a small round brown hedgehog with a cream face sleeps curled up, eyes closed, warm and safe. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Tél", g: "winter", lemma: "tél" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Esik", g: "falls", lemma: "esik", parts: ["Es", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s11
+    hu: "– Pszt! A sün alszik!"
+    en: "\"Shh! The hedgehog is asleep!\""
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s12
+    hu: "Tavasz van. Süt a nap. A sün már nem alszik."
+    en: "It is spring. The sun is shining. The hedgehog isn't asleep any more."
+    tokens:
+      - { t: "Tavasz", g: "spring", lemma: "tavasz" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s13
+    hu: "A sün ásít."
+    en: "The hedgehog yawns."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s14
+    hu: "– Jó reggelt, sün!"
+    en: "\"Good morning, hedgehog!\""
+    image:
+      file: stories/hedgehog-4-spring.webp
+      alt: "The hedgehog waking up in the spring garden in front of the boy, the dog, the cat and the frog."
+      prompt: "A sunny spring morning in a garden with fresh green grass and small flowers. In the middle a small round brown hedgehog with a cream face stretches and yawns. Around it, close together and smiling at it: a small boy of about five with short messy dark brown hair in a teal jumper; a big shaggy light-brown dog with floppy dark-brown ears and no collar; a slim grey cat with a white chest and white paws; and a small round bright green frog with a cream belly. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "sün", g: "hedgehog", lemma: "sün" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the hedgehog going?"
+      options: ["To the pond", "Home", "To school"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When does the hedgehog sleep?"
+      options: ["In winter", "In spring", "In summer"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where does the hedgehog sleep?"
+      options: ["In a bed", "In the house", "Under the leaves"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Hazamegyek.", en: "I'm going home." }
+  - { n: 2, hu: "Esik a hó.", en: "It is snowing." }
+  - { n: 3, hu: "Süt a nap.", en: "The sun is shining." }

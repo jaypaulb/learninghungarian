@@ -1,0 +1,536 @@
+id: story-egy-esos-nap-marciusban
+title: "Egy esős nap márciusban"
+titleEn: "A rainy day in March"
+level: B1
+series: hungary
+position: 5
+examTopic: history
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["nyomda", "nyomdász", "vers", "költő", "pecsét", "kávéház"]
+newGrammar: []
+sources:
+  - "Original text written for Magyarul"
+  - "Index, Tények és tévhitek: 1848. március 15. (the news on the evening of the 14th, the rain, the Pilvax, two thousand people, the stamp, the manuscript left at home, the leaflets from the window, the speech at the museum): https://index.hu/techtud/2021/03/15/tenyek-tevhitek-1848-marcius-15/"
+  - "Budapest Government Office, study guide of September 2026 (the Habsburg Empire, the Twelve Points, the government of April 1848, Világos, 6 October 1849, the cockade): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Tizenkét pont (the first point: freedom of the press): https://hu.wikipedia.org/wiki/Tizenk%C3%A9t_pont"
+  - "Wikipedia, Táncsics Mihály (in prison in Buda for what he had written): https://hu.wikipedia.org/wiki/T%C3%A1ncsics_Mih%C3%A1ly"
+  - "Institute for Musicology, A Hymnusz időrendje forrásokkal (the evening in the National Theatre: the play, the music the audience asked for, the folk songs): https://zti.btk.mta.hu/files/mzt/hymnusz_segedanyag/downloads/hymnusz_idorend_forrasokkal.pdf"
+  - "Wikipedia, Petőfi Sándor (the battle of Segesvár, 31 July 1849): https://hu.wikipedia.org/wiki/Pet%C5%91fi_S%C3%A1ndor"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "1848. március 14-én este fontos hír érkezett Pestre: Bécsben kitört a forradalom!"
+    en: "On the evening of 14 March 1848, important news arrived in Pest: a revolution had broken out in Vienna!"
+    tokens:
+      - { t: "1848", g: "1848", lemma: "1848." }
+      - { t: "március", g: "March", lemma: "március" }
+      - { t: "14-én", g: "on the 14th", lemma: "14.", checked: "a number in figures with its case ending" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "hír", g: "news", lemma: "hír" }
+      - { t: "érkezett", g: "arrived", lemma: "érkezik", parts: ["érkez", "ett"] }
+      - { t: "Pestre", g: "to Pest", name: true }
+      - { t: "Bécsben", g: "in Vienna", name: true }
+      - { t: "kitört", g: "broke out", lemma: "kitör", parts: ["kitör", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+  - id: s2
+    hu: "Magyarország akkor a Habsburg Birodalom része volt, és nem dönthetett szabadon a saját ügyeiről."
+    en: "At that time Hungary was part of the Habsburg Empire, and it could not decide freely about its own affairs."
+    tokens:
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Habsburg", g: "Habsburg", name: true }
+      - { t: "Birodalom", g: "Empire", lemma: "birodalom" }
+      - { t: "része", g: "its part", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "dönthetett", g: "could decide", lemma: "dönthet" }
+      - { t: "szabadon", g: "freely", lemma: "szabad", parts: ["szabad", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "ügyeiről", g: "about its affairs", lemma: "ügy", parts: ["ügy", "ei", "ről"] }
+  - id: s3
+    hu: "Másnap reggel hideg volt, és esett az eső. Néhány fiatal mégsem maradt otthon."
+    en: "The next morning it was cold, and it was raining. Even so, some young people did not stay at home."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "Néhány", g: "a few", lemma: "néhány" }
+      - { t: "fiatal", g: "young person", lemma: "fiatal" }
+      - { t: "mégsem", g: "even so not", lemma: "mégsem" }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+  - id: s4
+    hu: "A Pilvax kávéházban találkoztak. Ott volt Petőfi Sándor, a költő, és Jókai Mór, az író is."
+    en: "They met in the Pilvax café. Sándor Petőfi, the poet, and Mór Jókai, the writer, were there too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Pilvax", g: "Pilvax", name: true, checked: "the name of the café, after its owner" }
+      - { t: "kávéházban", g: "in the café", lemma: "kávéház", parts: ["kávéház", "ban"] }
+      - { t: "találkoztak", g: "they met", lemma: "találkozik", parts: ["találkoz", "t", "ak"] }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "Sándor", g: "Sándor", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Jókai", g: "Jókai", name: true }
+      - { t: "Mór", g: "Mór", name: true, checked: "the writer's first name" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "író", g: "writer", lemma: "író" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s5
+    hu: "Volt egy listájuk is, tizenkét ponttal: „Mit kíván a magyar nemzet?” Az első pont a sajtó szabadsága volt."
+    en: "They also had a list with twelve points: \"What does the Hungarian nation want?\" The first point was freedom of the press."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "listájuk", g: "their list", lemma: "lista", parts: ["listá", "juk"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
+      - { t: "ponttal", g: "with points", lemma: "pont", parts: ["pont", "tal"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "kíván", g: "wishes for", lemma: "kíván" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "nemzet", g: "nation", lemma: "nemzet" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "pont", g: "point", lemma: "pont" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sajtó", g: "press", lemma: "sajtó" }
+      - { t: "szabadsága", g: "its freedom", lemma: "szabadság", parts: ["szabadság", "a"] }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s6
+    hu: "A költőnek volt egy új verse is, a Nemzeti dal. Elmondta a kávéházban, aztán az egyetemen is."
+    en: "The poet also had a new poem, the National Song. He recited it in the café, and then at the university too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "költőnek", g: "poet (had)", lemma: "költő", parts: ["költő", "nek"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "verse", g: "his poem", lemma: "vers", parts: ["vers", "e"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "dal", g: "Song", lemma: "dal" }
+      - { t: "Elmondta", g: "he recited it", lemma: "elmond", parts: ["Elmond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéházban", g: "in the café", lemma: "kávéház", parts: ["kávéház", "ban"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetemen", g: "at the university", lemma: "egyetem", parts: ["egyetem", "en"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s7
+    hu: "Aztán a nyomdához indultak, és egyre többen mentek velük az esőben. Végül körülbelül kétezren álltak a nyomda előtt."
+    en: "Then they set off for the printing house, and more and more people went with them in the rain. In the end about two thousand of them were standing in front of the printing house."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomdához", g: "to the printing house", lemma: "nyomda", parts: ["nyomdá", "hoz"] }
+      - { t: "indultak", g: "they set off", lemma: "indul", parts: ["indul", "t", "ak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egyre", g: "increasingly", lemma: "egyre" }
+      - { t: "többen", g: "more people", lemma: "több" }
+      - { t: "mentek", g: "they went", lemma: "megy" }
+      - { t: "velük", g: "with them", lemma: "vele" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esőben", g: "in the rain", lemma: "eső", parts: ["eső", "ben"] }
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "kétezren", g: "two thousand people", lemma: "kétezer" }
+      - { t: "álltak", g: "they stood", lemma: "áll", parts: ["áll", "t", "ak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomda", g: "printing house", lemma: "nyomda" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s8
+    hu: "– Kérjük, nyomtassa ki a tizenkét pontot és a verset! – mondták Landerer Lajosnak. Ő volt a nyomdász."
+    en: "\"Please print the twelve points and the poem!\" they said to Lajos Landerer. He was the printer."
+    tokens:
+      - { t: "Kérjük", g: "please (we ask)", lemma: "kér" }
+      - { t: "nyomtassa", g: "print! (polite)", lemma: "nyomtat" }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
+      - { t: "pontot", g: "points (object)", lemma: "pont", parts: ["pont", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "Landerer", g: "Landerer", name: true }
+      - { t: "Lajosnak", g: "to Lajos", name: true }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomdász", g: "printer", lemma: "nyomdász" }
+  - id: s9
+    hu: "– Van rajtuk pecsét? – kérdezte. – Pecsét nélkül nem lehet."
+    en: "\"Is there a stamp on them?\" he asked. \"It's not possible without a stamp.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "rajtuk", g: "on them", lemma: "rajta" }
+      - { t: "pecsét", g: "stamp", lemma: "pecsét" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Pecsét", g: "stamp", lemma: "pecsét" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lehet", g: "it is possible", lemma: "lesz" }
+  - id: s10
+    hu: "Pecsét persze nem volt. A pecsétet a cenzor adta, miután elolvasta a szöveget."
+    en: "There was no stamp, of course. The stamp came from the censor, after he had read the text."
+    tokens:
+      - { t: "Pecsét", g: "stamp", lemma: "pecsét" }
+      - { t: "persze", g: "of course", lemma: "persze" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "pecsétet", g: "stamp (object)", lemma: "pecsét", parts: ["pecsét", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cenzor", g: "censor", lemma: "cenzor", checked: "the usual word for the official who read texts before printing" }
+      - { t: "adta", g: "gave", lemma: "ad", parts: ["ad", "t", "a"] }
+      - { t: "miután", g: "after", lemma: "miután" }
+      - { t: "elolvasta", g: "he had read", lemma: "elolvas", parts: ["elolvas", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szöveget", g: "text (object)", lemma: "szöveg", parts: ["szöveg", "et"] }
+  - id: s11
+    hu: "A történet szerint a fiatalok már majdnem elmentek, amikor a nyomdász halkan megszólalt: „Foglaljanak el egy gépet!”"
+    en: "The story goes that the young people had almost left when the printer said quietly, \"Take over one of the machines!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiatalok", g: "young people", lemma: "fiatal", parts: ["fiatal", "ok"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "elmentek", g: "they left", lemma: "elmegy" }
+      - { t: "amikor", g: "when", lemma: "amikor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomdász", g: "printer", lemma: "nyomdász" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "megszólalt", g: "spoke up", lemma: "megszólal", parts: ["megszólal", "t"] }
+      - { t: "Foglaljanak", g: "take over! (polite, to several people)", lemma: "foglal", parts: ["Foglal", "j", "anak"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "gépet", g: "machine (object)", lemma: "gép", parts: ["gép", "et"] }
+  - id: s12
+    hu: "Így is tettek. De volt egy másik probléma is: hol van a vers? A költő otthon felejtette!"
+    en: "And so they did. But there was another problem as well: where was the poem? The poet had left it at home!"
+    tokens:
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "is", g: "(indeed)", lemma: "is" }
+      - { t: "tettek", g: "they did", lemma: "tesz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "probléma", g: "problem", lemma: "probléma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "felejtette", g: "he left it (forgot it)", lemma: "felejt", parts: ["felejt", "ett", "e"] }
+  - id: s13
+    hu: "Szerencsére fejből tudta, és a nyomdában újra leírta az egészet."
+    en: "Luckily he knew it by heart, and he wrote the whole thing down again in the printing house."
+    tokens:
+      - { t: "Szerencsére", g: "luckily", lemma: "szerencsére" }
+      - { t: "fejből", g: "by heart (from the head)", lemma: "fej", parts: ["fej", "ből"] }
+      - { t: "tudta", g: "he knew it", lemma: "tud", parts: ["tud", "t", "a"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomdában", g: "in the printing house", lemma: "nyomda", parts: ["nyomdá", "ban"] }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "leírta", g: "wrote down", lemma: "leír", parts: ["leír", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egészet", g: "whole thing (object)", lemma: "egész", parts: ["egész", "et"] }
+  - id: s14
+    hu: "Végre repültek az első lapok az ablakból, és a tömeg a verset olvasta."
+    en: "At last the first sheets were flying out of the window, and the crowd was reading the poem."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "repültek", g: "they flew", lemma: "repül", parts: ["repül", "t", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "lapok", g: "sheets", lemma: "lap", parts: ["lap", "ok"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakból", g: "from the window", lemma: "ablak", parts: ["ablak", "ból"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tömeg", g: "crowd", lemma: "tömeg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "olvasta", g: "read", lemma: "olvas", parts: ["olvas", "t", "a"] }
+  - id: s15
+    hu: "Aztán a tömeg ebédelni ment. Egy forradalom is lehet éhes!"
+    en: "Then the crowd went to have lunch. Even a revolution can be hungry!"
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tömeg", g: "crowd", lemma: "tömeg" }
+      - { t: "ebédelni", g: "to have lunch", lemma: "ebédel", parts: ["ebédel", "ni"] }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s16
+    hu: "Délután a Nemzeti Múzeum előtt találkoztak. Akkor már nagyon esett az eső."
+    en: "In the afternoon they met in front of the National Museum. By then it was raining hard."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Múzeum", g: "Museum", lemma: "múzeum" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "találkoztak", g: "they met", lemma: "találkozik", parts: ["találkoz", "t", "ak"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nagyon", g: "hard (very)", lemma: "nagyon" }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+  - id: s17
+    hu: "Sokan ma is azt hiszik, hogy Petőfi ott is elmondta a verset."
+    en: "Many people still believe today that Petőfi recited the poem there too."
+    tokens:
+      - { t: "Sokan", g: "many people", lemma: "sokan" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hiszik", g: "they believe", lemma: "hisz", parts: ["hisz", "ik"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elmondta", g: "recited", lemma: "elmond", parts: ["elmond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+  - id: s18
+    hu: "A történészek szerint azonban a múzeumnál csak beszédet mondott."
+    en: "But according to historians, he only made a speech at the museum."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "történészek", g: "historians", lemma: "történész", parts: ["történész", "ek"] }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "múzeumnál", g: "at the museum", lemma: "múzeum", parts: ["múzeum", "nál"] }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "beszédet", g: "speech (object)", lemma: "beszéd", parts: ["beszéd", "et"] }
+      - { t: "mondott", g: "gave", lemma: "mond", parts: ["mond", "ott"] }
+  - id: s19
+    hu: "Később a tömeg Budára ment, és kiszabadította Táncsics Mihályt, aki az írásai miatt ült börtönben."
+    en: "Later the crowd went to Buda and freed Mihály Táncsics, who was in prison because of his writings."
+    tokens:
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tömeg", g: "crowd", lemma: "tömeg" }
+      - { t: "Budára", g: "to Buda", name: true }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kiszabadította", g: "freed", lemma: "kiszabadít", checked: "ki- (out) with szabadít (to free), third person singular past, definite" }
+      - { t: "Táncsics", g: "Táncsics", name: true }
+      - { t: "Mihályt", g: "Mihály (object)", name: true }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "írásai", g: "his writings", lemma: "írás", parts: ["írás", "ai"] }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+      - { t: "ült", g: "was (sat)", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "börtönben", g: "in prison", lemma: "börtön", parts: ["börtön", "ben"] }
+  - id: s20
+    hu: "Este a Nemzeti Színházban a közönség egy idő után már zenét akart hallani, és népdalokat is énekeltek."
+    en: "That evening in the National Theatre the audience soon wanted to hear music, and folk songs were sung too."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Színházban", g: "in the Theatre", lemma: "színház", parts: ["Színház", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "közönség", g: "audience", lemma: "közönség" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "idő", g: "time", lemma: "idő" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "hallani", g: "to hear", lemma: "hall", parts: ["hall", "ani"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "népdalokat", g: "folk songs (object)", lemma: "népdal", parts: ["népdal", "ok", "at"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "énekeltek", g: "they sang", lemma: "énekel" }
+  - id: s21
+    hu: "Áprilisban Magyarországnak már saját kormánya volt. A miniszterelnök Batthyány Lajos lett."
+    en: "In April Hungary already had its own government. Lajos Batthyány became prime minister."
+    tokens:
+      - { t: "Áprilisban", g: "in April", lemma: "április", parts: ["Április", "ban"] }
+      - { t: "Magyarországnak", g: "Hungary (had)", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "kormánya", g: "its government", lemma: "kormány", parts: ["kormány", "a"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "miniszterelnök", g: "prime minister", lemma: "miniszterelnök" }
+      - { t: "Batthyány", g: "Batthyány", name: true }
+      - { t: "Lajos", g: "Lajos", name: true }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s22
+    hu: "De nemsokára háború kezdődött. 1849-ben az orosz hadsereg is megtámadta az országot."
+    en: "But soon a war began. In 1849 the Russian army also attacked the country."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nemsokára", g: "soon", lemma: "nemsokára" }
+      - { t: "háború", g: "war", lemma: "háború" }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "1849-ben", g: "in 1849", lemma: "1849", checked: "a number in figures with its case ending" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orosz", g: "Russian", lemma: "orosz" }
+      - { t: "hadsereg", g: "army", lemma: "hadsereg" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megtámadta", g: "attacked", lemma: "megtámad", parts: ["megtámad", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+  - id: s23
+    hu: "Augusztusban Görgei Artúr tábornok letette a fegyvert."
+    en: "In August General Artúr Görgei laid down his arms."
+    tokens:
+      - { t: "Augusztusban", g: "in August", lemma: "augusztus", parts: ["Augusztus", "ban"] }
+      - { t: "Görgei", g: "Görgei", name: true }
+      - { t: "Artúr", g: "Artúr", name: true }
+      - { t: "tábornok", g: "general", lemma: "tábornok" }
+      - { t: "letette", g: "put down", lemma: "letesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fegyvert", g: "weapon (object; that is, he surrendered)", lemma: "fegyver", parts: ["fegyver", "t"] }
+  - id: s24
+    hu: "Október 6-án kivégezték Batthyány Lajost, Aradon pedig tizenhárom katonai vezetőt végeztek ki."
+    en: "On 6 October Lajos Batthyány was executed, and thirteen military leaders were executed in Arad."
+    tokens:
+      - { t: "Október", g: "October", lemma: "október" }
+      - { t: "6-án", g: "on the 6th", lemma: "6.", checked: "a number in figures with its case ending" }
+      - { t: "kivégezték", g: "they executed", lemma: "kivégez", parts: ["kivégez", "t", "ék"] }
+      - { t: "Batthyány", g: "Batthyány", name: true }
+      - { t: "Lajost", g: "Lajos (object)", name: true }
+      - { t: "Aradon", g: "in Arad", name: true }
+      - { t: "pedig", g: "and (in turn)", lemma: "pedig" }
+      - { t: "tizenhárom", g: "thirteen", lemma: "tizenhárom" }
+      - { t: "katonai", g: "military", lemma: "katonai" }
+      - { t: "vezetőt", g: "leader (object)", lemma: "vezető", parts: ["vezető", "t"] }
+      - { t: "végeztek", g: "they executed", lemma: "végez" }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+  - id: s25
+    hu: "Petőfi akkor már nem élt: július végén egy csatában tűnt el. Huszonhat éves volt."
+    en: "Petőfi was no longer alive by then: he had disappeared in a battle at the end of July. He was twenty-six years old."
+    tokens:
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "már", g: "(no) longer", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "július", g: "July", lemma: "július" }
+      - { t: "végén", g: "at the end of", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csatában", g: "in a battle", lemma: "csata", parts: ["csatá", "ban"] }
+      - { t: "tűnt", g: "disappeared", lemma: "tűnik", parts: ["tűn", "t"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "Huszonhat", g: "twenty-six", lemma: "huszonhat" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s26
+    hu: "A magyarok elveszítették a háborút, de azt a márciusi napot nem felejtették el. Március 15. ma nemzeti ünnep."
+    en: "The Hungarians lost the war, but they did not forget that day in March. Today 15 March is a national holiday."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }
+      - { t: "elveszítették", g: "they lost", lemma: "elveszít", parts: ["elveszít", "ett", "ék"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "háborút", g: "war (object)", lemma: "háború", parts: ["háború", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "márciusi", g: "of March", lemma: "márciusi" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "felejtették", g: "they forgot", lemma: "felejt", parts: ["felejt", "ett", "ék"] }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "Március", g: "March", lemma: "március" }
+      - { t: "15", g: "15th", lemma: "15." }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnep", g: "holiday", lemma: "ünnep" }
+  - id: s27
+    hu: "És ha esik az eső? Az sem baj. 1848-ban is esett."
+    en: "And if it rains? That doesn't matter either. It rained in 1848 too."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "sem", g: "(not) either", lemma: "sem" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "1848-ban", g: "in 1848", lemma: "1848", checked: "a number in figures with its case ending" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "esett", g: "fell (rained)", lemma: "esik", parts: ["es", "ett"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi hiányzott a nyomdász szerint?"
+      options: ["A pecsét", "A cím", "A dátum"]
+      correctIndex: 0
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért írta le Petőfi újra a verset a nyomdában?"
+      options: ["Mert nem volt elég jó.", "Mert otthon felejtette.", "Mert vizes lett az esőben."]
+      correctIndex: 1
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Délután a Nemzeti ___ előtt találkoztak."
+      options: ["Múzeum", "Színház", "Bank"]
+      correct: "Múzeum"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi történt 1849. október 6-án?"
+      options: ["Új kormány alakult.", "Kivégezték Batthyány Lajost és tizenhárom katonai vezetőt.", "Kitört a forradalom Bécsben."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Pecsét nélkül nem lehet.", en: "It's not possible without a stamp." }
+  - { n: 2, hu: "Hol van a vers?", en: "Where is the poem?" }
+  - { n: 3, hu: "Az sem baj.", en: "That doesn't matter either." }

@@ -1,0 +1,83 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: somebody-nobody-everybody
+title: "Somebody, nobody, everybody: valaki, senki, mindenki"
+summary: "Four families of words: valaki is somebody, senki is nobody, mindenki is everybody, and bárki is anybody at all."
+level: B1
+skill: pronouns
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [question-words, negation, accusative]
+drill: drill-somebody-nobody-everybody
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Senki nem jött"
+  - "Nem látok semmit"
+  - "Nincs itt senki"
+  - "Mindenki itt van"
+  - "Van itt valaki?"
+  - "Bárki bejöhet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Most of these words are built on the question words ki (who), mi (what), hol (where)
+        and mikor (when). Vala- is some: valaki (somebody), valahol (somewhere). Minden- is
+        every: mindenki (everybody), mindenhol (everywhere), but everything is just minden.
+        Bár- is any at all: bárki (anybody), bármikor (at any time).
+  - type: prose
+    payload:
+      text: >-
+        The no words are senki (nobody), semmi (nothing), sehol (nowhere) and soha (never).
+        In a statement they normally need nem or sem as well: Senki nem jött (Nobody came),
+        Nem látok semmit (I do not see anything). With there is, use nincs: Nincs itt senki
+        (There is nobody here).
+  - type: prose
+    payload:
+      text: >-
+        The words for people and things take case endings: valakit, senkinek, mindenkivel.
+        As objects they go with the indefinite endings of the verb. Mindenki has a verb in
+        the he or she form: Mindenki itt van (Everybody is here).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "Object", "To, for"]
+      forms:
+        lemma: 0
+        pos: pron
+        columns:
+          "2": [accusative, sg]
+          "3": [dative, sg]
+      audioColumns: [2, 3]
+      rows:
+        - ["valaki", "somebody", "valakit", "valakinek"]
+        - ["valami", "something", "valamit", "valaminek"]
+        - ["senki", "nobody", "senkit", "senkinek"]
+        - ["semmi", "nothing", "semmit", "semminek"]
+        - ["mindenki", "everybody", "mindenkit", "mindenkinek"]
+        - ["bárki", "anybody", "bárkit", "bárkinek"]
+  - type: example
+    payload:
+      hungarian: "Van valakinek kérdése?"
+      english: "Does anyone have a question?"
+  - type: example
+    payload:
+      hungarian: "Nem értek semmit."
+      english: "I don't understand anything."
+  - type: example
+    payload:
+      hungarian: "Bármikor hívhatsz."
+      english: "You can call me at any time. (to a friend)"
+  - type: callout
+    payload:
+      text: >-
+        In a neutral question, anybody, anything and anywhere usually begin with vala-: Van
+        itt valaki? (Is anybody here?). Bárki means it does not matter who: Bárki bejöhet
+        (Anybody can come in).
