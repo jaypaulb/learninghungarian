@@ -482,6 +482,20 @@ test.describe('with an empty dictionary, as the live site has', () => {
     await expect(page.getByRole('heading', { name: 'Tap a word' })).toHaveCount(0);
   });
 
+  test('a story still says what each word means, and asks for no look-up', { tag: '@a11y' }, async ({ page }) => {
+    const sent = lookups(page);
+    await page.goto(`${site.url}/read/story-reader-test-2`);
+    await word(page, 'boltból').click();
+    await expect(popover(page).getByTestId('story-gloss')).toHaveText('Here: out of the shop');
+    await expect(popover(page)).not.toContainText('Looking up');
+    await expectNoA11yViolations(page);
+    await page.keyboard.press('Escape');
+    await keyboardSwitch(page).check();
+    await page.getByRole('button', { name: 'kulcs', exact: true }).first().press('Enter');
+    await expect(popover(page).getByTestId('story-gloss')).toHaveText('Here: key');
+    expect(sent).toEqual([]);
+  });
+
   // Plain text is what a lesson page was before words could be tapped, so it is the measure.
   test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
     for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {

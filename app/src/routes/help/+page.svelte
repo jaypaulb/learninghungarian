@@ -11,6 +11,7 @@
   const practice = !isSwitchedOff('/practice');
   const grammar = !isSwitchedOff('/grammar');
   const dictionary = !isSwitchedOff('/dictionary');
+  const read = !isSwitchedOff('/read');
 
   const contents = $derived([
     ['menu', 'Finding your way'],
@@ -21,6 +22,7 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
+    ...(read ? [['read', 'Reading a story']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
@@ -187,6 +189,29 @@
     <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
+
+  {#if read}
+    {#snippet reading()}
+      <p>
+        Pick a story under <a href="/read" class={link}>Read</a>. With “English under words”, each word has its
+        meaning below it, and endings are coloured. “Show sentence” gives the whole sentence in English.
+      </p>
+      <p>
+        When you have met a word three times, its English hides and a <strong>?</strong> takes its place. Guess, then
+        tap the word to check. A tap means you did not know it, so the count for that word starts again. You can
+        change three times to eight, or to never, and show or hide all the English at once. Names always keep theirs.
+      </p>
+      <p>
+        “Tap for help” shows the plain Hungarian: tap a word to see what it means there. Stories at B1 and B2 open
+        this way. To do it without a mouse, switch on “Look up words with the keyboard”.
+      </p>
+      <p>
+        Press “I have finished the story” at the end. Signed in, that saves the words you met, and your place is kept if you stop
+        halfway. Without an account, this browser remembers the words.
+      </p>
+    {/snippet}
+    {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark.', reading)}
+  {/if}
 
   {#if practice}
     {#snippet hub()}

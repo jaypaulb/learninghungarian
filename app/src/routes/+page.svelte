@@ -64,7 +64,7 @@
     {/if}
     <ul class="mt-10 max-w-xl space-y-4 text-text">
       <li><strong class="text-text-strong">All four skills.</strong> Reading, writing, listening and speaking, with feedback that tells you why an answer missed (“right word, check the accents”).</li>
-      <li><strong class="text-text-strong">Honest labels.</strong> Every lesson says how it was checked. Today that means drafted by AI and cross-checked by a second model, not yet by a native speaker.</li>
+      <li><strong class="text-text-strong">Honest labels.</strong> Every lesson says how it was checked. Unless it says a native speaker has verified it, that means drafted by AI and cross-checked by a second model.</li>
       <li><strong class="text-text-strong">Built to reach B2.</strong> The path runs from the alphabet to B2, one of the levels of the ECL language exam.</li>
     </ul>
   {/if}

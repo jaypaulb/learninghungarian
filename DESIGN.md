@@ -57,6 +57,11 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
 - **Buttons**: solid teal primary, outlined teal secondary, outlined red
   destructive; `rounded-md px-3/4 py-1/2 text-sm font-semibold`.
 - **Badges**: `rounded-full px-2 py-0.5 text-xs` tinted per status.
+- **Status badge**: `$lib/content/StatusBadge.svelte`, the honest-labelling ladder. New pages use it.
+- **Story reader** (`$lib/read/Reader.svelte`): a word block is the Hungarian at `text-xl` with its endings in
+  `text-action` semibold, over the English at 13 px. A block whose English is hidden is a button with a dotted
+  line and a `?`; the English keeps its room, so nothing moves when it returns. Tap mode is plain
+  paragraphs at `text-xl leading-loose` with the word popover.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
   and the rest go under "More".
