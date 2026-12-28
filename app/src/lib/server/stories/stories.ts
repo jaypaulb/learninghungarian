@@ -3,7 +3,7 @@ import { headword, senseKey, wordKey } from '$lib/engine/reader';
 import type { StoryToken } from '$lib/engine/story';
 import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
-import { recordExposures, TooManyWords, type Met } from '$lib/server/words/state';
+import { recordExposures, type Met } from '$lib/server/words/state';
 
 /** Stories a visitor of the live site can open. Drafts are imported only for development and tests. */
 export const published = ne(stories.status, 'draft');
@@ -128,12 +128,7 @@ export async function saveReading(userId: string, storyId: string, { position, m
         target: [userStoryProgress.userId, userStoryProgress.storyId],
         set: { lastPosition, ...(met && { status: 'finished' as const, finishedAt: sql`coalesce(${userStoryProgress.finishedAt}, ${now.toISOString()}::timestamptz)` }) }
       });
-    try {
-      await tx.transaction((inner) => recordExposures(inner, userId, exposures));
-    } catch (e) {
-      // An account that is full of words can still finish a story.
-      if (!(e instanceof TooManyWords)) throw e;
-    }
+    await recordExposures(tx, userId, exposures);
   });
   return true;
 }

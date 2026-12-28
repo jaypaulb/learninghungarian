@@ -48,32 +48,38 @@ async function write(
 
 export type Met = { entryId: number; senseKey: string; times: number };
 
-/** The learner met these words. No word and sense may be in the list twice. */
-export async function recordExposures(tx: Tx, userId: string, met: Met[]): Promise<void> {
-  if (!met.length) return;
+/**
+ * The learner met these words. No word and sense may be in the list twice. An account that is full
+ * keeps counting the words it has: only new ones beyond the limit are left out. Returns how many were.
+ */
+export async function recordExposures(tx: Tx, userId: string, met: Met[]): Promise<number> {
+  if (!met.length) return 0;
   await lockUser(tx, userId);
   const mine = eq(userLemmaState.userId, userId);
   const has = await tx
     .select({ entryId: userLemmaState.entryId, senseKey: userLemmaState.senseKey })
     .from(userLemmaState)
     .where(and(mine, inArray(userLemmaState.entryId, met.map((m) => m.entryId))));
-  const added = met.filter((m) => !has.some((h) => h.entryId === m.entryId && h.senseKey === m.senseKey)).length;
-  if (added) {
-    const [{ n }] = await tx.select({ n: count() }).from(userLemmaState).where(mine);
-    if (n + added > MAX_WORD_ROWS) throw new TooManyWords();
-  }
-  await tx
-    .insert(userLemmaState)
-    .values(met.map(({ entryId, senseKey, times }) => ({ userId, entryId, senseKey, exposures: times })))
-    .onConflictDoUpdate({
-      target: [userLemmaState.userId, userLemmaState.entryId, userLemmaState.senseKey],
-      set: { exposures: sql`${userLemmaState.exposures} + excluded.exposures`, updatedAt: new Date() }
-    });
+  const isNew = (m: Met) => !has.some((h) => h.entryId === m.entryId && h.senseKey === m.senseKey);
+  const [{ n }] = await tx.select({ n: count() }).from(userLemmaState).where(mine);
+  let room = MAX_WORD_ROWS - n;
+  const kept = met.filter((m) => !isNew(m) || room-- > 0);
+  if (kept.length)
+    await tx
+      .insert(userLemmaState)
+      .values(kept.map(({ entryId, senseKey, times }) => ({ userId, entryId, senseKey, exposures: times })))
+      .onConflictDoUpdate({
+        target: [userLemmaState.userId, userLemmaState.entryId, userLemmaState.senseKey],
+        set: { exposures: sql`${userLemmaState.exposures} + excluded.exposures`, updatedAt: new Date() }
+      });
+  return met.length - kept.length;
 }
 
 /** The learner met the word. */
 export const recordExposure = (userId: string, entryId: number, senseKey = '') =>
-  getDb().transaction((tx) => recordExposures(tx, userId, [{ entryId, senseKey, times: 1 }]));
+  getDb().transaction(async (tx) => {
+    if (await recordExposures(tx, userId, [{ entryId, senseKey, times: 1 }])) throw new TooManyWords();
+  });
 
 /** The learner asked what the word means, so they did not know it: the count of meetings starts again. */
 export const recordReveal = (userId: string, entryId: number, senseKey = '') =>

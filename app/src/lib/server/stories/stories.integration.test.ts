@@ -7,7 +7,7 @@ import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
-import { MAX_WORD_ROWS, recordExposure, recordReveal } from '$lib/server/words/state';
+import { MAX_WORD_ROWS, recordExposure, recordReveal, TooManyWords } from '$lib/server/words/state';
 import { POST } from '../../../routes/read/[storyId]/progress/+server';
 import { getStory, learnerWords, saveReading, storyProgress } from './stories';
 import '../seo/sources/stories';
@@ -87,15 +87,23 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     expect((await exportUserData(me)).stories).toEqual([{ storyId: 'story-a', status: 'finished', lastPosition: 1, finishedAt: first[0].at }]);
   });
 
-  it('finishes a story also for an account that is full of words, which keeps counting the words it has', async () => {
+  it('at the limit of words, still finishes a story and counts the words it has: only new ones too many are left out', async () => {
     const me = await learner();
-    const some = Array.from({ length: MAX_WORD_ROWS }, (_, i) => ({ userId: me.id, entryId: ids.castle, senseKey: `s${i}` }));
+    const some = Array.from({ length: MAX_WORD_ROWS - 2 }, (_, i) => ({ userId: me.id, entryId: ids.castle, senseKey: `s${i}` }));
     for (let i = 0; i < some.length; i += 10_000) await getDb().insert(userLemmaState).values(some.slice(i, i + 10_000));
-    await saveReading(me.id, 'story-a', { position: 1, met: { 'vár|waits': 2 } });
+    await recordExposure(me.id, ids.castle, 'castle');
+    // Room for one more, and the finish brings two new words, before and after one the learner has.
+    await saveReading(me.id, 'story-a', { position: 1, met: { 'vár|waits': 2, 'vár|castle': 2, 'meg-|(done)': 1 } });
     expect(await storyProgress(me.id, 'story-a')).toMatchObject({ status: 'finished' });
-    expect(await rows(me.id)).toHaveLength(MAX_WORD_ROWS);
+    const now = await rows(me.id);
+    expect(now).toHaveLength(MAX_WORD_ROWS);
+    expect(now.find((r) => r.senseKey === 'castle')!.exposures).toBe(3);
+    expect(now.filter((r) => r.entryId !== ids.castle)).toEqual([expect.objectContaining({ exposures: expect.any(Number) })]);
+
+    // One word at a time, as the word panel sends them: a known one counts, a new one is refused.
     await recordExposure(me.id, ids.castle, 's0');
     expect((await rows(me.id)).find((r) => r.senseKey === 's0')!.exposures).toBe(1);
+    await expect(recordExposure(me.id, ids.castle, 'new')).rejects.toThrow(TooManyWords);
   });
 
   it('refuses a visitor, a bad body and an unknown story, and passes a 413 on', async () => {
