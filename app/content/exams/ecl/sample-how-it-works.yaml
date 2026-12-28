@@ -33,6 +33,7 @@ sections:
             type: mcq
             points: 1
             explanation: "'Jó napot kívánok!' is the usual daytime greeting to strangers and shop staff. 'Szia!' is informal, and 'Jó éjszakát!' means good night."
+            lang: { prompt: en, options: hu }
             payload:
               prompt: "You enter a shop at 2pm and greet a shop assistant you do not know. What do you say?"
               options: ["Jó napot kívánok!", "Szia!", "Jó éjszakát!"]
@@ -46,6 +47,7 @@ sections:
               answer: "sört"
           - id: greetings
             type: match
+            lang: { left: hu, right: en }
             points: 3
             explanation: "'Jó reggelt!' is said in the morning, 'Jó éjszakát!' when leaving for the night or going to bed, and 'Viszlát!' is a shortened formal goodbye."
             payload:
@@ -65,6 +67,7 @@ sections:
             type: mcq
             points: 1
             explanation: "The recording says 'Jó napot kívánok!', a formal daytime greeting."
+            lang: { prompt: en, options: en }
             payload:
               prompt: "What did you hear?"
               options: ["Good night!", "Good day!", "Goodbye!"]
@@ -75,6 +78,7 @@ sections:
             type: mcq
             points: 1
             explanation: "'Kérek egy kávét és egy pohár vizet.' means 'A coffee and a glass of water, please.'"
+            lang: { prompt: en, options: en }
             payload:
               prompt: "What is the person doing?"
               options: ["Ordering drinks", "Asking for the bill", "Asking the way"]
@@ -83,6 +87,7 @@ sections:
             type: dropdown
             points: 1
             explanation: "They ask for 'egy kávét' (a coffee) and 'egy pohár vizet' (a glass of water)."
+            lang: { prompt: en, options: en }
             payload:
               prompt: "Besides water, they order ___."
               options: ["a tea", "a coffee", "a beer"]

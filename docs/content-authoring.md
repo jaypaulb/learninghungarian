@@ -44,6 +44,10 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 | `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
 | `importAll(client, docs)` | Writes the documents, after any check that needs the database. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
 | `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes the `f` and `m` voices, `single` only the `n` voice, which is never swapped. |
+| `hungarianStrings(docs)` | Every Hungarian string as `{ text, file, at, kind }` for `content:qa`; `scripts/content-strings.mjs` helps. Required: `() => []` if there is none. |
+| `items(docs)` | Exercises, `example` blocks and `srs` items as `{ file, at, type, payload }` for the structural checks. Required: `() => []` if there is none. |
+
+`content:qa` stops, naming the type, if either of the last two is missing. To write them, make one `collector(file)` per content file and return its `list`. Give each string a place (`at`, such as `frames[i-am].hu`): `c.hu(s, at)` for Hungarian, `c.en(s, at)` for English, `c.text(s, lang, at)` where the file says which, and `c.choices(options, lang, at, right)` for options, `right(i)` telling which are correct. For a payload of one of the [exercise types](#exercises--the-nine-types), `exerciseStrings(c, { type, payload, lang }, at)` does all of it. Pass the kind `'teaching'` for text nobody has to type. An item of `items` with an exercise type gets the answer-key checks. The `drills` type is a short example of both.
 
 In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, context)` from `audio-manifest.mjs`. It fails the import when the manifest lacks the clip. A `single` use of a text that another type made `paired` gets the pair.
 
@@ -159,6 +163,10 @@ Another part of speech does no harm: `vár` is a noun (castle) and a verb (to wa
 
 The app looks the form up again for each round. If a later dictionary import breaks the rule for a filler, it is not asked.
 
+### What `content:qa` checks in a drill
+
+Hungarian: each frame's `hu`, each filler word, and a choice frame's finished sentence and options. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
+
 ### Choosing sentences and fillers
 
 - The finished sentence must be natural with **every** filler, and the form must be the only right one for the English. `étlap` (menu) takes `étlapon` (on the menu), so it is no filler for an "in" frame. This is the most common mistake: ask the reviewing model to check each frame with each filler.
@@ -206,6 +214,51 @@ To put a round on another page, load `buildRound(drillId, userId, size)` on the 
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
+
+## Content checks (`content:qa`)
+
+`npm run content:qa` (from `app/`, after `source ../scripts/dev-env.sh`) checks the Hungarian content, drafts and the placement test included, and writes `content-qa-report.md`, grouped by file.
+
+| Exit | Meaning |
+|---|---|
+| 0 | everything checked, no error |
+| 1 | an error (with `-- --strict`, or a warning) |
+| 2 | no error, but not everything was checked: the `PARTIAL` lines say what |
+
+`scripts/verify.sh` always runs it and shows exit 2 as `PARTIAL`, which does not fail the run.
+
+| Check | Level | Needs | What |
+|---|---|---|---|
+| answer-key | error | files only | `sentence_build` tiles that cannot be joined to the answer, `correctIndex` not a whole number of an option, two options that read the same, `correct` not among the options, a `fill_blank` prompt without exactly one `___` |
+| answer-key | warning | files only | a comma in a `fill_blank` or `transform` answer (a learner who leaves it out is still right) |
+| consistency | error | files only | one `srsItems` id with different payloads |
+| translation | warning | files only | an `example` block without English |
+| allowlist | error | files only | an entry without a reason |
+| spelling | error | language service (`scripts/dev-setup.sh --with-nlp`) | a word hunspell does not know |
+| recognition | warning | database with a dictionary | a word the dictionary lacks, also under the service's lemma. A note to look at, not proof of a mistake |
+| numeral | warning | database with a dictionary | a plural noun after a numeral |
+
+**What the sample dictionary is enough for.** The committed 2,000-word sample (what `dev-setup.sh` imports) runs `recognition` and `numeral`, but the run counts as partial: a plural is only seen for a word in the sample, and most of its recognition warnings are the sample's gaps. A complete run needs `scripts/dev-setup.sh --with-dictionary` and `--with-nlp`. With an empty dictionary neither check runs.
+
+**Which language a field is in** is never guessed. `lang` beside the field says it: `hu` (checked whole), `en` (only words with an accented letter are checked, so a Hungarian word there that lost all its accents is missed) or `quoted` (English whose `'…'` quotations are all Hungarian).
+
+```yaml
+- id: ex1
+  type: mcq
+  lang: { prompt: quoted, options: en }   # required on every mcq
+  payload: …
+- type: table
+  lang: [hu, en]                          # required on every table, one per column
+  payload: …
+```
+
+Also required: `left` and `right` on a `match` item, `prompt` (and `points`) on a writing task or speaking stage. Elsewhere the default is `hu` for prompts, sentences, answers and dropdown options, and `en` for translations, hints, instructions, explanations, card backs and meaning options; override with `lang: { prompt: en }` (a `grammar:` item: `lang: { back: en }`). Marks are not content: no `version` bump.
+
+**Allowlists.** One `word # why` per line; a line without a reason is an error. `app/content/qa-names.txt` holds names and loanwords, accepted anywhere; a capitalised name is also accepted with a case ending (`Davidnek`, `Sammel`), so list the bare name once. `app/content/qa-wrong-options.txt` holds deliberate mistakes, accepted only in an incorrect option. In either, `word @ content/<file> [place] # why` allows a word only there. Never allowlist a real mistake; fix it (and bump `version`).
+
+**Word lists.** The theme, `excluded` and `kept` lists are spell-checked. `levels.tsv` is generated from the dictionary and is not.
+
+**As a library.** `app/scripts/qa-checks.mjs` exports each check with typed findings; generators pass their own strings and items.
 
 ## Module file (`_module.yaml`)
 

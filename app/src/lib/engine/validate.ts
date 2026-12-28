@@ -22,9 +22,13 @@ export function normalize(s: string): string {
     .replace(/[.!?]+$/, '');
 }
 
+/** Without punctuation, but `3,5` keeps its comma. */
+const unpunctuated = (s: string) => normalize(s.replace(/(?<!\d)[,;:.!?…]|[,;:.!?…](?!\d)|["„”“]/g, ' '));
+
 export function classifyAnswer(input: string, expected: string): AnswerClass {
-  const a = normalize(input);
-  const b = normalize(expected);
+  // A missed comma is not a wrong answer: the components show the model answer instead.
+  const a = unpunctuated(input);
+  const b = unpunctuated(expected);
   if (a === b) return 'correct';
   if (stripDiacritics(a) === stripDiacritics(b)) return 'accent';
   return 'wrong';

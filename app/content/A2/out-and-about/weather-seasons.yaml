@@ -34,6 +34,7 @@ blocks:
         left out (Hideg van, mínusz öt fok). Note that
         idő means both 'weather' and 'time'.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -47,6 +48,7 @@ blocks:
         - ["Húsz fok van.", "It's twenty degrees."]
         - ["Mínusz öt fok van.", "It's minus five degrees."]
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["Season", "'in' that season (learn these four)", "Example"]
       rows:
@@ -79,6 +81,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:eso"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Esik az eső' means:"
       options: ["It's raining.", "It's snowing.", "The sun is shining."]

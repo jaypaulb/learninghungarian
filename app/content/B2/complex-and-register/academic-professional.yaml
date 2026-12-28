@@ -34,6 +34,7 @@ blocks:
         'Szeretnék hozzászólni', and when you disagree, acknowledge the other
         view before giving your own.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["You want to…", "Hungarian", "English"]
       rows:
@@ -85,6 +86,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:osszefoglalva"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which word tells listeners that the presentation is ending?"
       options: ["Összefoglalva", "Először", "Másodszor"]
