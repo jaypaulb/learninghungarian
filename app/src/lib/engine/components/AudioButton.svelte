@@ -1,7 +1,7 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
-  // compact: icon only, for tables with dozens of buttons
+  // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
   let { src, label = 'Play audio', compact = false, onFail }: { src: string; label?: string; compact?: boolean; onFail?: () => void } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
@@ -43,7 +43,7 @@
     onclick={play}
     class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-teal-200 px-2 text-teal-700 transition-colors {playing
       ? 'animate-pulse bg-teal-200'
-      : 'bg-teal-50 hover:bg-teal-100'}"
+      : 'bg-teal-50 hover:bg-teal-100'} {compact ? "relative shrink-0 after:absolute after:-inset-[7px] after:content-['']" : ''}"
     aria-label={compact ? label : `${text}: ${label}`}
     title={label}
     type="button"

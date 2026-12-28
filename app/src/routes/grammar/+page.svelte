@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Endings from '$lib/content/Endings.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
 
@@ -36,9 +37,9 @@
       <ul class="mt-3 divide-y divide-line overflow-hidden rounded-xl bg-card shadow-md">
         {#each topics ?? [] as topic (topic.id)}
           <li class="px-5 py-3">
-            <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{topic.title}</a>
+            <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action hover:underline"><Endings text={topic.title} /></a>
             {#if topic.status === 'draft'}<span class="ml-2 rounded-full bg-warning-tint px-2 py-0.5 text-xs text-warning-strong">draft</span>{/if}
-            <p class="text-sm text-text-muted">{topic.summary}</p>
+            <p class="text-sm text-text-muted"><Endings text={topic.summary} /></p>
           </li>
         {/each}
       </ul>
