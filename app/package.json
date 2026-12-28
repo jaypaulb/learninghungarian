@@ -17,6 +17,7 @@
     "dict:import": "node scripts/dict/import-kaikki.mjs",
     "dict:levels": "node scripts/dict/build-levels.mjs",
     "stories:check": "node scripts/stories-check.mjs",
+    "grammar:check": "node scripts/grammar-check.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "content:qa": "node scripts/content-qa.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",

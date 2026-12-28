@@ -298,9 +298,46 @@ A published address never just disappears: the import refuses to run if a publis
 
   The import refuses it when a one-word `hu` cell is a word or certain form the dictionary has: use `forms` then. What remains goes through the content checks' spelling like any Hungarian.
 
-With an empty or sample dictionary these checks are skipped or partial, and production imports what it is given: run the import once with `scripts/dev-setup.sh --reset-db --with-dictionary` before you finish a page, and read its output.
+The import compares with whatever dictionary the database has, which may be the 2,000-word sample or nothing. So a page that is not a `draft` also needs a [recorded pass](#the-recorded-dictionary-check) against the full dictionary.
 
 Examples are typed by hand too, and are checked the same way: spelling, words and the model review. Reuse reviewed sentences from lessons where you can: they need no new review and their audio exists. New audio is made as in [Audio](#audio) (`npm run audio:generate -- --bundle <name>`, then `audio:qa` and `audio:push`); the import fails without it.
+
+### The recorded dictionary check
+
+A `reviewed` (or `community_verified`) page is imported only with its pass: the file `content/grammar/<id>.pass`, beside the page. A `draft` page and a `retired` one need none. From `app/`:
+
+```bash
+../scripts/dev-setup.sh --with-dictionary   # the full dictionary, at the importer's current revision
+source ../scripts/dev-env.sh                # DATABASE_URL of your own database
+npm run grammar:check -- content/grammar/<id>.yaml    # without a file: every page, drafts included
+```
+
+It needs no language service and nothing imported from your page (not its drill, lessons or audio). It compares every `forms` cell with the dictionary and checks the `handTyped` tables as above. For a page that passes it writes `<id>.pass` (one line, a hash) and prints `<id>: passed`; for one that fails it deletes the pass, prints `<id>: FAILED` with the reasons, and exits 1. Commit the `.pass` with the page. Never write or edit one by hand.
+
+The pass covers the page's tables (`lang`, `rows`, `forms`, `handTyped`) and the revision of the dictionary importer (`IMPORTER` in `scripts/dict/import-kaikki.mjs`). Run the check again after changing a table, or when that number is raised. Changes to prose, examples or other fields keep the pass. `scripts/verify.sh` catches a forgotten check without the dictionary: its unit tests fail on a page whose pass is missing or out of date.
+
+A pass shows that nothing changed since it was written, not that the dictionary is right about Hungarian: the [review gate](#the-moe-validation-gate-mandatory-before-status-reviewed) is still needed.
+
+#### What a refusal means
+
+| Message | What to do |
+|---|---|
+| `status reviewed, but it has no recorded pass` | Run `grammar:check` for the page and commit the `.pass`. |
+| `... the page's tables or the dictionary importer's revision have changed since it passed` | The same: check again and commit. |
+| `DATABASE_URL is not set` | `source ../scripts/dev-env.sh`. |
+| `the database has N dictionary words, not the full dictionary` | `../scripts/dev-setup.sh --with-dictionary`, then check again. |
+| `the dictionary is at revision "...", but this code imports revision vN` | The same command imports the dictionary again. |
+| `...: not a grammar page in ...` | Give the path of a `.yaml` file in `content/grammar/`, relative to `app/`. |
+| `the table says "X", the dictionary "Y"` | The cell is wrong, or `columns` names the wrong tags. Fix whichever it is. |
+| `"word" is not in the dictionary` | Check the lemma's spelling (the dictionary form, such as `ház`). If the dictionary really lacks it, use another word. |
+| `"word" is not a noun in the dictionary` | `forms.pos` does not fit the word. |
+| `"word" has no such form` | The tags in `columns` do not exist for this word: compare them with [the drill tags](#the-form-comes-from-the-dictionary). |
+| `"word" has 2 such forms (a, b)` or `has only a doubtful form` | The dictionary cannot say which spelling is right. Use another word in the table. |
+| `handTyped is refused, as the dictionary can check "..."` | Move those words into a table with `forms`. |
+| `a forms cell is one bare form: no punctuation` | Remove articles, full stops and brackets from the cell; use an example for a sentence. |
+| Lines like `blocks.2.payload...: ...` | The file does not fit the schema: fix the named field. |
+
+When the running site starts (`docker-entrypoint.sh` sets `KEEP_REFUSED_PAGES`), a page that any of these checks refuses does not stop it: the log says `WARN /grammar/<id> was NOT imported`, the page stays as it was last imported (a new page stays away), and the rest of the content is imported.
 
 ### Links to words
 

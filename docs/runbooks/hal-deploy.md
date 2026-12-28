@@ -93,6 +93,8 @@ curl -fsS "$SITE/health"; echo                                   # {"status":"ok
 on 'docker logs --tail 20 nyolc'                                 # "Migrations applied.", "Content import OK", "Listening on"
 ```
 
+A log line `WARN /grammar/<id> was NOT imported` means the site started, but that page was not updated ([why](../content-authoring.md#what-a-refusal-means)).
+
 Then prove which image is running. This compares the container's image with the tag, not only names, and
 fails if they differ. After a deploy:
 
