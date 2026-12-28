@@ -249,6 +249,26 @@ test('manual: reading a story', async ({ page }) => {
   }
 });
 
+test('manual: after a story', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-story'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/read/story-ending-test`);
+    const words = page.getByTestId('story-words');
+    await words.getByRole('button', { name: /^Add to my review/ }).first().click();
+    await expect(words.getByRole('button', { name: /In your review/ })).toHaveCount(1);
+    await picture(page, 'after-story', words, 'R19');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'After a story' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {
