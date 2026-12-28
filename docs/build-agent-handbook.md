@@ -143,6 +143,12 @@ Audio and images are not mocked. The app serves them from `app/static/`. Audio o
 
 New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
 
+## Using the dictionary
+
+Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
+rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
+needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+
 ## Adding a migration
 
 Only packages labelled `schema` do this, and they are merged one at a time.
