@@ -1,0 +1,303 @@
+id: story-ot-palacsinta
+title: "Öt palacsinta"
+titleEn: "Five pancakes"
+level: A2
+series: budapest
+position: 23
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Hétfő reggel Lili az ágyban maradt."
+    en: "On Monday morning Lili stayed in bed."
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+  - id: s2
+    hu: "– Apa, fáj a hasam! – mondta."
+    en: "\"Dad, my tummy hurts!\" she said."
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "Az orvosnál sok ember várt. Lili és David is leült."
+    en: "A lot of people were waiting at the doctor's. Lili and David sat down too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "orvosnál", g: "doctor + at", lemma: "orvos", parts: ["orvos", "nál"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+  - id: s4
+    hu: "– Mi a baj? – kérdezte az orvos."
+    en: "\"What's the matter?\" asked the doctor."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi", pos: pron }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+  - id: s5
+    hu: "– Fáj a hasam – mondta Lili. – A fejem is fáj. És a lábam is!"
+    en: "\"My tummy hurts,\" said Lili. \"My head hurts too. And so does my leg!\""
+    tokens:
+      - { t: "Fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "fejem", g: "my head", lemma: "fej", parts: ["fej", "em"] }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lábam", g: "my leg", lemma: "láb", parts: ["láb", "am"] }
+      - { t: "is", g: "too", lemma: "is" }
+  - id: s6
+    hu: "– A lábad is? Érdekes – mondta az orvos."
+    en: "\"Your leg too? Interesting,\" said the doctor."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lábad", g: "your leg", lemma: "láb", parts: ["láb", "ad"] }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "Érdekes", g: "interesting", lemma: "érdekes" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+  - id: s7
+    hu: "– Nem vagy lázas. Mit ettél tegnap?"
+    en: "\"You don't have a temperature. What did you eat yesterday?\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "lázas", g: "feverish", lemma: "lázas" }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "ettél", g: "you ate", lemma: "eszik", parts: ["e", "tt", "él"] }
+      - { t: "tegnap", g: "yesterday", lemma: "tegnap" }
+  - id: s8
+    hu: "– Semmit – mondta Lili. – Csak vacsorát."
+    en: "\"Nothing,\" said Lili. \"Only dinner.\""
+    tokens:
+      - { t: "Semmit", g: "nothing (object)", lemma: "semmi", parts: ["Semmi", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "vacsorát", g: "dinner (object)", lemma: "vacsora", parts: ["vacsorá", "t"] }
+  - id: s9
+    hu: "– És mi volt a vacsora?"
+    en: "\"And what was for dinner?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi", pos: pron }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+  - id: s10
+    hu: "– Palacsinta... Kati néni sütötte."
+    en: "\"Pancakes... Auntie Kati made them.\""
+    tokens:
+      - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "sütötte", g: "made (in a pan)", lemma: "süt", parts: ["süt", "ött", "e"] }
+  - id: s11
+    hu: "– Hány palacsintát ettél?"
+    en: "\"How many pancakes did you eat?\""
+    tokens:
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "palacsintát", g: "pancakes (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
+      - { t: "ettél", g: "you ate", lemma: "eszik", parts: ["e", "tt", "él"] }
+  - id: s12
+    hu: "Lili nem válaszolt. A padlót nézte."
+    en: "Lili didn't answer. She was looking at the floor."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "válaszolt", g: "answered", lemma: "válaszol", parts: ["válaszol", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "padlót", g: "floor (object)", lemma: "padló", parts: ["padló", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s13
+    hu: "– Kettőt – mondta. – Talán hármat. Jó, ötöt."
+    en: "\"Two,\" she said. \"Maybe three. All right, five.\""
+    tokens:
+      - { t: "Kettőt", g: "two (object)", lemma: "kettő", parts: ["Kettő", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "hármat", g: "three (object)", lemma: "három", parts: ["hárm", "at"] }
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "ötöt", g: "five (object)", lemma: "öt", parts: ["öt", "öt"] }
+  - id: s14
+    hu: "– Ötöt?! – kérdezte David. – Én csak egyet kaptam!"
+    en: "\"Five?!\" asked David. \"I only got one!\""
+    tokens:
+      - { t: "Ötöt", g: "five (object)", lemma: "öt", parts: ["Öt", "öt"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "kaptam", g: "I got", lemma: "kap", parts: ["kap", "t", "am"] }
+  - id: s15
+    hu: "Az orvos mosolygott."
+    en: "The doctor smiled."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s16
+    hu: "– Ma csak teát lehet inni, és sokat kell pihenni – mondta."
+    en: "\"Today you can only drink tea, and you have to rest a lot,\" said the doctor."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "lehet", g: "you can, may", lemma: "lehet" }
+      - { t: "inni", g: "to drink", lemma: "iszik" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "pihenni", g: "to rest", lemma: "pihen", parts: ["pihen", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s17
+    hu: "Ekkor egy furcsa hangot hallottak."
+    en: "Then they heard a strange sound."
+    tokens:
+      - { t: "Ekkor", g: "then, at that moment", lemma: "ekkor" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "hangot", g: "sound (object)", lemma: "hang", parts: ["hang", "ot"] }
+      - { t: "hallottak", g: "heard (they)", lemma: "hall", parts: ["hall", "ott", "ak"] }
+  - id: s18
+    hu: "– Ez az én hasam volt – mondta az orvos. – Ma még nem ettem semmit."
+    en: "\"That was my tummy,\" said the doctor. \"I haven't eaten anything yet today.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (stresses whose it is)", lemma: "én", pos: pron }
+      - { t: "hasam", g: "my tummy", lemma: "has", parts: ["has", "am"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ettem", g: "I ate", lemma: "eszik", parts: ["e", "tt", "em"] }
+      - { t: "semmit", g: "anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s19
+    hu: "Délután Lili már jól volt. Kati néni hozott egy nagy tányért."
+    en: "In the afternoon Lili was fine again. Auntie Kati brought a big plate."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "már", g: "by then", lemma: "már" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "tányért", g: "plate (object)", lemma: "tányér", parts: ["tányér", "t"] }
+  - id: s20
+    hu: "– Palacsinta! – mondta. – Lili, hányat kérsz?"
+    en: "\"Pancakes!\" she said. \"Lili, how many would you like?\""
+    tokens:
+      - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "hányat", g: "how many (object)", lemma: "hány", parts: ["hány", "at"] }
+      - { t: "kérsz", g: "would you like", lemma: "kér", parts: ["kér", "sz"] }
+  - id: s21
+    hu: "– Köszönöm, ma egyet sem – mondta Lili. – De ismerek valakit, aki nagyon éhes!"
+    en: "\"None today, thank you,\" said Lili. \"But I know somebody who is very hungry!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ismerek", g: "I know", lemma: "ismer", parts: ["ismer", "ek"] }
+      - { t: "valakit", g: "somebody (object)", lemma: "valaki", parts: ["valaki", "t"] }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s22
+    hu: "Este az orvos egy tányért talált az asztalon."
+    en: "In the evening the doctor found a plate on the table."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tányért", g: "plate (object)", lemma: "tányér", parts: ["tányér", "t"] }
+      - { t: "talált", g: "found", lemma: "talál", parts: ["talál", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+  - id: s23
+    hu: "Öt palacsinta volt rajta."
+    en: "There were five pancakes on it."
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "volt", g: "there were", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit evett Lili vacsorára?"
+      options: [ "Öt palacsintát", "Egy szendvicset", "Húst és krumplit" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány palacsintát kapott David?"
+      options: [ "Egyet", "Hármat", "Ötöt" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit lehet ma inni az orvos szerint?"
+      options: [ "Kávét", "Tejet", "Teát" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért hallottak furcsa hangot az orvosnál?"
+      options: [ "Mert Lili sírt.", "Mert az orvos éhes volt.", "Mert David nevetett." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Fáj a hasam.", en: "My tummy hurts." }
+  - { n: 2, hu: "Mi a baj?", en: "What's the matter?" }
+  - { n: 3, hu: "Mit ettél tegnap?", en: "What did you eat yesterday?" }
+  - { n: 4, hu: "Sokat kell pihenni.", en: "You have to rest a lot." }
