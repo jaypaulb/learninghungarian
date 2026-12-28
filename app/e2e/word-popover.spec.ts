@@ -316,6 +316,58 @@ for (const [gesture, make] of [
   });
 }
 
+/** Loads the lesson and then holds the page's timers still, until they are run by hand. */
+async function withStoppedClock(page: Page) {
+  await page.clock.install();
+  await page.goto('/learn/a1-vowel-harmony');
+  await waitForHydration(page);
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 10_000);
+}
+
+test('a mouse click waits for a possible double click', async ({ page }) => {
+  await withStoppedClock(page);
+  const button = word(page, 'házban');
+  // Once through first, so that the popover's code is here and only the wait can hold it back.
+  await button.click();
+  await page.clock.runFor(300);
+  await expect(popover(page)).toContainText('house');
+  await page.keyboard.press('Escape');
+  await button.click();
+  await page.clock.runFor(299);
+  await expect(popover(page)).toHaveCount(0);
+  await page.clock.runFor(1);
+  await expect(popover(page)).toBeVisible();
+});
+
+test('a double click whose second press is held opens nothing and asks nothing', async ({ page }) => {
+  await withStoppedClock(page);
+  // Once through on another word, so that the popover’s code is here and only the wait holds it back.
+  await word(page, 'kertben').click();
+  await page.clock.runFor(300);
+  await expect(popover(page)).toContainText('garden');
+  await page.keyboard.press('Escape');
+  const sent = lookups(page);
+  await word(page, 'házban').hover();
+  await page.mouse.down({ clickCount: 1 });
+  await page.mouse.up({ clickCount: 1 });
+  await page.clock.runFor(150);
+  await page.mouse.down({ clickCount: 2 });
+  await page.clock.runFor(400);
+  await expect(popover(page)).toHaveCount(0);
+  await page.mouse.up({ clickCount: 2 });
+  await page.clock.runFor(400);
+  await expect(popover(page)).toHaveCount(0);
+  expect(sent).toEqual([]);
+});
+
+test('a double click inside the popover leaves it open', async ({ page }) => {
+  await page.goto('/learn/a1-vowel-harmony');
+  await waitForHydration(page);
+  await word(page, 'házban').click();
+  await popover(page).getByText('house').first().dblclick();
+  await expect(popover(page)).toBeVisible();
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
@@ -335,6 +387,12 @@ test.describe('on a phone', () => {
     expect(sent).toEqual([]);
     await page.evaluate(() => window.getSelection()!.removeAllRanges());
     await button.tap();
+    await expect(popover(page)).toContainText('house');
+  });
+
+  test('a tap opens at once, with no wait for a double click', async ({ page }) => {
+    await withStoppedClock(page);
+    await word(page, 'házban').tap();
     await expect(popover(page)).toContainText('house');
   });
 

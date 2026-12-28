@@ -5,8 +5,9 @@
   A word is a plain span, so that the sentence reads and tabs as text; one listener on the container
   finds the word under a tap. With KeyboardSwitch on, the spans are buttons too.
 
-  A tap looks a word up and selecting text never does: a pointer's tap waits DOUBLE_CLICK ms, so
-  that a double click can call it off, and a long press or a selection is not a tap.
+  A tap looks a word up and selecting text never does: a long press or a selection is not a tap, and
+  a mouse's click waits DOUBLE_CLICK ms so that a double click can call it off. Touch, pen and
+  keyboard open at once.
 -->
 <script module lang="ts">
   // One popover on the page at a time: the key of the word it belongs to.
@@ -29,12 +30,13 @@
   const mine = $derived(!!openKey?.startsWith(`${id}:`));
 
   let anchor = $state<HTMLElement>();
-  // When the pointer went down, and how long the tap at hand waits before it opens anything.
+  // When the pointer went down and which it was, and how long the tap at hand waits to open.
   let down = 0;
+  let pointer = '';
   let wait = 0;
   // Loaded at the first tap, so that a page nobody taps on does not carry it.
   const popover = async () => {
-    const [code] = await Promise.all([import('./WordPopover.svelte'), new Promise((done) => setTimeout(done, wait))]);
+    const [code] = await Promise.all([import('./WordPopover.svelte'), wait && new Promise((done) => setTimeout(done, wait))]);
     return code;
   };
 
@@ -89,16 +91,24 @@
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
 {#if !$page.data.dictionary}{text}{:else}<span
-    onpointerdown={(e) => (down = e.timeStamp)}
+    onpointerdown={(e) => ((down = e.timeStamp), (pointer = e.pointerType))}
+    onmousedown={(e) => {
+      // The second press of a double click selects the word: call the first tap off now, as the
+      // press may be held past the wait. Not in the popover, which is inside this element.
+      if (e.detail > 1 && mine && wordAt(e)) close(false);
+    }}
     onclick={(e) => {
       const held = down ? e.timeStamp - down : 0;
+      // A keyboard's click has no count of clicks and no pointer.
+      const delay = e.detail && pointer === 'mouse' ? DOUBLE_CLICK : 0;
       down = 0;
-      // The second click of a double click selects a word, and calls off what the first asked for.
-      if (e.detail > 1) return void (mine && close(false));
+      pointer = '';
+      // The second click of a double click is not a tap.
+      if (e.detail > 1) return;
       const word = wordAt(e);
       // A drag that selects text ends in a click too.
       if (word && held < LONG_PRESS && (window.getSelection()?.isCollapsed ?? true))
-        tap(word, e.detail && DOUBLE_CLICK);
+        tap(word, delay);
     }}
     onkeydown={(e) => {
       const word = wordAt(e);
