@@ -19,6 +19,7 @@ import {
   numeric
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 import type { WritingFeedback, WritingScores } from '../../writing';
@@ -532,6 +533,43 @@ export const aiReservations = pgTable('ai_reservations', {
   expired: boolean('expired').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });
+
+// Conversation role-plays (content/scenarios/).
+export const scenarios = pgTable('scenarios', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  level: cefrTier('level').notNull(),
+  register: text('register', { enum: ['formal', 'informal'] }).notNull(),
+  setting: text('setting').notNull(),
+  aiRole: text('ai_role').notNull(),
+  learnerRole: text('learner_role').notNull(),
+  goals: jsonb('goals').$type<string[]>().notNull(),
+  opening: jsonb('opening').$type<{ hu: string; en: string }>().notNull(),
+  phrases: jsonb('phrases').$type<{ hu: string; en: string }[]>().notNull(),
+  maxTurns: integer('max_turns').notNull(),
+  status: lessonStatus('status').notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull()
+});
+
+/** One learner's conversation. The text is kept until the account is deleted; recordings never are. */
+export const conversationSessions = pgTable(
+  'conversation_sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    scenarioId: text('scenario_id')
+      .notNull()
+      .references(() => scenarios.id),
+    transcript: jsonb('transcript').$type<Line[]>().notNull(),
+    feedback: jsonb('feedback').$type<Feedback>(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp('finished_at', { withTimezone: true })
+  },
+  (t) => [index().on(t.userId, t.startedAt)]
+);
 
 /** One piece a learner wrote on /write. `promptId` is an id of content/writing/prompts.yaml. */
 export const writingSubmissions = pgTable(

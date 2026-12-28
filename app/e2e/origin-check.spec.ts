@@ -1,4 +1,4 @@
-import { cpSync, rmSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync } from 'node:fs';
 import { request } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -172,6 +172,33 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       state: nothing,
       answers: async (res) => expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(0)
     })
+  ],
+  [
+    '/api/conversation',
+    () =>
+      learner('/api/conversation', {
+        action: 'say',
+        sessionId: crypto.randomUUID(),
+        scenarioId: 'a1-coffee',
+        n: 0,
+        text: 'Kérek egy kávét.'
+      })
+  ],
+  [
+    '/api/conversation/transcribe',
+    async () => {
+      const body = new FormData();
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      const c = await learner('/api/conversation/transcribe', body);
+      // A recording is only read for a conversation that is open.
+      await own({ ...c, path: '/api/conversation', body: { action: 'start', sessionId: crypto.randomUUID(), scenarioId: 'a1-coffee' } });
+      return {
+        ...c,
+        state: nothing,
+        answers: async (res) => expect((await res.json()).transcript).toBeTruthy()
+      };
+    }
   ],
   ['/api/tutor', () => learner('/api/tutor', { history: [{ role: 'user', content: 'Hello' }] })],
   ['/api/writing', () => learner('/api/writing', { promptId: 'a1-introduce-yourself', text: 'Szia!', eventId: crypto.randomUUID() })],

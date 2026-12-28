@@ -4,6 +4,7 @@ import { getDb } from '$lib/server/db';
 import {
   aiUsage,
   attemptLog,
+  conversationSessions,
   examAttempts,
   exerciseProgress,
   feedback,
@@ -123,6 +124,7 @@ export const USER_DATA: UserDataEntry[] = [
     redact: (row) => (row.finishedAt ? row : { ...row, state: { ...(row.state as object), paper: undefined } })
   } as UserDataEntry,
   exported('writing', writingSubmissions, ['id', 'userId', 'promptId', 'text', 'feedback', 'scores', 'createdAt']),
+  exported('conversations', conversationSessions, ['id', 'userId', 'scenarioId', 'transcript', 'feedback', 'startedAt', 'finishedAt']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
   // No foreign key: a reset can be requested for an address that has no account.

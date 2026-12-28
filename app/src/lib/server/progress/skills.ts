@@ -47,6 +47,24 @@ export async function updateSkills(
     });
 }
 
+/**
+ * A correction from conversation practice: a wrong answer at half the weight of an exercise, because
+ * it is a model's judgement of free speech. A skill with no score yet starts in the middle.
+ */
+export async function correctSkill(tx: Tx, userId: string, tag: string): Promise<void> {
+  await tx
+    .insert(userSkillState)
+    .values({ userId, tag, attempts: 1, correct: 0, score: 0.5 })
+    .onConflictDoUpdate({
+      target: [userSkillState.userId, userSkillState.tag],
+      set: {
+        attempts: sql`${userSkillState.attempts} + 1`,
+        score: sql`${userSkillState.score} * ${1 - NEWEST / 2}::real`,
+        updatedAt: sql`GREATEST(${userSkillState.updatedAt}, excluded.updated_at)`
+      }
+    });
+}
+
 /** The `n` lowest-scoring tags among those with enough answers to mean something, weakest first. */
 export async function weakest(userId: string, n: number): Promise<string[]> {
   const rows = await getDb()

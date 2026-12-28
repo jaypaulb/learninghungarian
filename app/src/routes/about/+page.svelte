@@ -39,6 +39,7 @@
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
       <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
     </ul>
     <p>
@@ -89,7 +90,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The tutor, writing and speaking practice</h2>
+    <h2 class="text-lg font-semibold text-slate-800">The tutor, writing, conversations and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
       don’t put anything private in one. The tutor is also told your level and the skills you find
@@ -99,7 +100,10 @@
       address or name. Its corrections can be wrong, and its scores are not an exam mark. Speaking practice needs an account: without one, the
       microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
-      result is saved. The tutor is limited per person and per day.
+      result is saved. In conversation practice, your lines, as you send them, and the lines before
+      them are sent to the same AI provider to play the other person and to write your feedback, so
+      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. The tutor and
+      conversation practice are limited per person and per day.
     </p>
   </section>
 
