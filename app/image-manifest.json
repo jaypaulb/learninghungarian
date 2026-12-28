@@ -27,6 +27,34 @@
   "seed": 413,
   "sha256": "1fe2f7c2b5067f314acffcdaecd76f730fd328ef1d3ae0f910dc309ebb91f8df"
  },
+ "exams/seasons-autumn.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A man in a coat holding an umbrella and walking a small brown dog in a park on a rainy autumn day, yellow and red leaves falling from the trees.",
+  "seed": 0,
+  "sha256": "d5e7313bae00b0beae7d8416c9527f09739538983021998aaeed1536176ff62e"
+ },
+ "exams/seasons-spring.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A grandmother and a little girl planting flowers in a garden in spring, a blossoming fruit tree beside them, a watering can on the grass.",
+  "seed": 0,
+  "sha256": "76c865bfc63b1c3bd9b55d1ac4d845e0207d69835a60d6214848e72294b78a1e"
+ },
+ "exams/seasons-summer.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two children splashing in the shallow water of a lake in summer, their mother sitting on a towel on the grassy shore under a parasol, bright sun.",
+  "seed": 0,
+  "sha256": "7514167961194069d1add6e90d9f7f5c463fb36ecb0141e527556bf87048a366"
+ },
+ "exams/seasons-winter.webp": {
+  "bundle": "exam-ecl-a2-paper-3",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two children in warm hats and scarves building a snowman in front of a small house in winter, snow on the roof and on the trees.",
+  "seed": 0,
+  "sha256": "5b8f99190e0e3fe0066a2502179f174ad72d1fa5ce54625ef8cac8be7674efa0"
+ },
  "exams/shopping-bakery.webp": {
   "bundle": "exam-ecl-a2-paper-1",
   "model": "OpenAI image generation (Codex)",

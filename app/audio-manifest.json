@@ -1064,6 +1064,18 @@
    }
   ]
  },
+ "14cff97123bd5648c5c8": {
+  "text": "– Szia, Péter! De jó, hogy látlak itt az utcán! Hogy vagy?\n– Szia, Nóra! Jól, köszönöm. Az uszodából jövök.\n– Te úszol? Régen mindig futottál.\n– Igen, de fáj a térdem, ezért már nem futok. És te? Még a bankban dolgozol?\n– Nem, január óta egy iskolában dolgozom. Angolt tanítok kisgyerekeknek.\n– Az nehéz lehet! Hány gyerek van egy csoportban?\n– Tizenöt. Hangosak, de nagyon kedvesek. Sokat játszunk és énekelünk. És a családod hogy van?\n– Mindenki jól van. A kislányom már kétéves, és egész nap beszél.\n– Olyan nagy már? Nem hiszem el! Még a régi lakásban laktok?\n– Nem, az túl kicsi volt. Nyáron vettünk egy házat a város mellett. Három szoba van benne, és kertünk is van.\n– De jó! És autóval jársz dolgozni?\n– Nem, inkább vonattal. Autóval egy óra az út, vonattal csak húsz perc.\n– Értem. Figyelj, szombaton nálam vacsorázik néhány barátom. Van kedvetek jönni?\n– Szombaton sajnos nem tudunk, mert anyámhoz megyünk. De vasárnap van időnk.\n– Akkor gyertek vasárnap ebédre! Főzök valami finomat.\n– Köszönjük! De tudod, a feleségem nem eszik húst.\n– Nem baj, akkor gombás tésztát csinálok. Süteményt is sütök.\n– Nagyszerű! Akkor mi viszünk egy üveg bort. Hány órára menjünk?\n– Fél egyre. Tudod még a címemet?\n– Persze, Alma utca öt. A lift már jó?\n– Igen, de most a csengő rossz. Telefonálj, ha itt vagytok, és lemegyek!\n– Rendben. Akkor vasárnap találkozunk! Szia!\n– Szia, Péter!",
+  "chars": 1378,
+  "bundle": "ecl-a2-paper-3",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "41aea577d71cd68c6adba3bfa01f7fb63eaedd4b602c2f6572f075439a9ee86f",
+    "qa": "pass"
+   }
+  ]
+ },
  "14f14babf659d0fa7319": {
   "text": "rossz fát tesz a tűzre",
   "chars": 22,
@@ -1164,6 +1176,23 @@
    {
     "voice": "m",
     "sha256": "4e36ad904ed260a82bdcb175da3c0627c235a5f5eef9a32fcb32e4245048005b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "172b94dd7751fa73ecc5": {
+  "text": "Szia, Kati! Köszönöm, hogy vigyázol a lakásunkra. Holnap reggel hatkor indulunk, és tíz nap múlva jövünk haza. Elmondom, mit kell csinálni.\n\nA kulcs a postaládádban van. Zárd be jól az ajtót: a kulcsot kétszer kell elfordítani!\n\nA macskának reggel és este kell enni adni. Az étele a konyhában van, a kis szekrényben. Tejet ne adj neki, mert attól beteg lesz! Nappal az ágy alatt szokott aludni, ezért ne félj, ha nem látod.\n\nA virágoknak csak egyszer kell vizet adni egy héten. A nagy növény a fürdőszobában van, azt ne felejtsd el! Ha jó idő van, nyisd ki az ablakokat egy órára!\n\nKedden délután jön egy szerelő, mert a mosógép elromlott. Kérlek, légy ott háromkor, és engedd be! A pénz az asztalon van.\n\nVasárnap talán telefonál a nagymamám. Nem hall jól, ezért beszélj vele hangosan!\n\nA hűtőben van sajt, gyümölcs és egy fél torta. Edd meg nyugodtan! Tévét is nézhetsz nálunk, ha szeretnél. Ha kell valami, mindent megtalálsz a konyhában.\n\nHa valami baj van, írj nekem üzenetet, mert a hegyekben nem mindig lehet telefonálni. A bátyám is tud segíteni, ő a Rózsa utcában lakik. A telefonszáma a hűtőn van.\n\nHozok neked egy üveg finom mézet a hegyekből. Nagyon köszönöm a segítséget! Szia!",
+  "chars": 1190,
+  "bundle": "ecl-a2-paper-3",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b2e050efb5b4de241b8990ade52d97d3811ff4c3f298a31185b71bb9bde5998e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "be2fcf40d7569f6f39d19b33897ac1726b51f89592dc18ec780c4527a82880d3",
     "qa": "pass"
    }
   ]
