@@ -85,5 +85,5 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
     console.log(`merged ${GUEST_CAP} answers in ${times.reduce((a, b) => a + b)} ms, longest batch ${Math.max(...times)} ms`);
     expect((await state(userId)).events).toBe(GUEST_CAP);
     expect(await mergeEvents(userId, events.slice(0, GUEST_BATCH))).toBe(0);
-  }, 60_000);
+  }, 180_000); // 30 to over 60 s when several worktrees test at once
 });
