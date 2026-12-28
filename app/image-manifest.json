@@ -26,5 +26,33 @@
   "prompt": "A woman reading a book in a comfortable armchair beside a window, a sleeping grey cat on the armrest, rain outside, a warm lamp.",
   "seed": 413,
   "sha256": "1fe2f7c2b5067f314acffcdaecd76f730fd328ef1d3ae0f910dc309ebb91f8df"
+ },
+ "exams/shopping-bakery.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "An elderly woman with grey hair at the counter of a small bakery, a baker in a white hat handing her a loaf of bread, shelves with bread and rolls behind him.",
+  "seed": 0,
+  "sha256": "c220ae9cc182cc64331f741ddec25cc177856e88b489dd818aa4678b8754fbf1"
+ },
+ "exams/shopping-clothes.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A young man trying on a blue jacket in a small clothes shop, standing in front of a tall mirror, a rail of colourful clothes behind him.",
+  "seed": 0,
+  "sha256": "67709e65f031fc8ee791bf02355a31d812b9ae94ab1efc42ea6d34353343a2c3"
+ },
+ "exams/shopping-market.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman with a wicker basket buying tomatoes and peppers from a smiling man standing behind a vegetable stall at an outdoor market, striped awning, sunny morning.",
+  "seed": 0,
+  "sha256": "f2da083d49acb4bf119031266ce8eeb726f6e13ff0827af91d607326914a8804"
+ },
+ "exams/shopping-supermarket.webp": {
+  "bundle": "exam-ecl-a2-paper-1",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A father pushing a shopping trolley full of food along a supermarket aisle, his little son walking beside him holding a loaf of bread, shelves with plain boxes and fruit.",
+  "seed": 0,
+  "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
  }
 }

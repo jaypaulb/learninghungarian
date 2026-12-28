@@ -4823,6 +4823,18 @@
    }
   ]
  },
+ "5b4f6c5009ec8ea4e6a3": {
+  "text": "– Jó napot kívánok! Kiss Anna vagyok. A lakás miatt telefonálok. Még szabad?\n– Jó napot kívánok! Igen, még szabad. Mit szeretne tudni?\n– Hány szoba van benne?\n– Két szoba, egy konyha és egy fürdőszoba. Az egyik szoba nagy, a másik kicsi, de nagyon világos.\n– És melyik emeleten van a lakás?\n– A harmadikon. Sajnos lift nincs a házban.\n– Nem baj. Van a lakásban bútor?\n– A konyhában minden van: hűtő, asztal, székek. A szobákban csak egy szekrény és egy kanapé van. Ágyat Önnek kell hoznia.\n– Értem. És mennyit kell fizetni?\n– Egy hónapra százhúszezer forintot. Ebben a víz is benne van, de a villanyt külön kell fizetni.\n– Rendben. Van egy macskám. Ez nem probléma?\n– Macska lehet, de kutyát nem szeretnék a lakásban.\n– Nagyszerű! A központban dolgozom. Messze van a metró?\n– Gyalog tíz perc. De a villamos a ház előtt áll meg, és az is a központba megy.\n– Ez nagyon jó. És csendes a környék?\n– Igen, nagyon. A ház mögött van egy szép kert is. Mikor szeretne beköltözni?\n– Május elején, ha lehet. Most a nővéremnél lakom, de nála kevés a hely, mert kisbabája született.\n– Értem. Mikor szeretné megnézni a lakást? Csütörtökön délután otthon vagyok.\n– Csütörtökön sajnos orvoshoz megyek. A péntek jó Önnek?\n– Igen, de csak öt óra után.\n– Akkor pénteken fél hatkor ott vagyok. Mi a pontos cím?\n– Virág utca nyolc. A kapu előtt várom.\n– Köszönöm szépen! Viszontlátásra!\n– Viszontlátásra!",
+  "chars": 1383,
+  "bundle": "ecl-a2-paper-1",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "9240bb73231baa2310136356c041edfe1f06481b5cfa677533259852a895eb35",
+    "qa": "pass"
+   }
+  ]
+ },
  "5bb428b3f52b586e9d29": {
   "text": "tizenegy óra",
   "chars": 12,
@@ -5529,6 +5541,23 @@
    {
     "voice": "n",
     "sha256": "6e0530be376843831ec30d94eea5714494bb7b3565e3a82857bccbf8b2b50a38",
+    "qa": "pass"
+   }
+  ]
+ },
+ "65d6d7b4f1186f4a6c06": {
+  "text": "Jó reggelt kívánok! Örülök, hogy mindenki itt van. Én vagyok ma az idegenvezető. Először elmondom a mai programot.\n\nMost fél kilenc van. Két óra múlva érünk Egerbe. Ott először a várat nézzük meg. A vár egy dombon van, és gyalog megyünk fel, ez körülbelül húsz perc. Ehhez kényelmes cipő kell. A várban egy fiatal tanár mesél a régi időkről.\n\nEgy órakor együtt ebédelünk egy kis étteremben. Zöldséglevest kapnak, utána palacsintát. Ha valaki nem ehet tojást, most kell szólnia.\n\nEbéd után két óra szabadidő van. Lehet vásárolni, fagylaltot enni, vagy meg lehet nézni a nagy templomot. A múzeum ma sajnos zárva van.\n\nNégy órakor a busznál találkozunk. A busz nem a téren vár, hanem az állomás mögött. Pontosan kell jönni, mert utána még megállunk egy kis faluban, és ott bort is lehet venni.\n\nAz időjárás ma nem a legjobb. Most még süt a nap, de délután esik az eső, tehát esernyő is kell. A nagy táskák a buszon maradhatnak. Este nyolckor leszünk újra Budapesten, ugyanott, ahol reggel találkoztunk.\n\nHa valaki nem találja a csoportot, telefonálnia kell. A telefonszámom a jegyen van. Köszönöm a figyelmet, és jó utazást kívánok!",
+  "chars": 1129,
+  "bundle": "ecl-a2-paper-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "44e034d094d116f9bae46e34df6b0d6d8928f26a0d046b856d25c152f3cdea94",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "894c759f0cf9afdcc0fd4b285ecde848fc4beb6bec5bd1d069c3b9f8e54c5db4",
     "qa": "pass"
    }
   ]
