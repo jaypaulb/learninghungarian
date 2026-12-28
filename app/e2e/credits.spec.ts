@@ -14,5 +14,7 @@ test('the footer and About page link to the credits', async ({ page }) => {
 test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/credits');
   await expectNoA11yViolations(page);
+  await expect(page.getByRole('row', { name: /Speech engine/ })).toContainText('GPL');
   await shots(page, 'G12', 'credits');
+  await shots(page, 'S01', 'credits');
 });
