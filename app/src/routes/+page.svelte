@@ -57,6 +57,11 @@
       >
       <a href="/learn" class="ml-3 text-sm font-semibold text-action hover:underline">or look around first</a>
     </p>
+    {#if data.placement}
+      <p class="mt-3 text-sm text-text">
+        Already know some Hungarian? <a href="/placement" class="font-semibold text-action underline">Take the placement test</a>.
+      </p>
+    {/if}
     <ul class="mt-10 max-w-xl space-y-4 text-text">
       <li><strong class="text-text-strong">All four skills.</strong> Reading, writing, listening and speaking, with feedback that tells you why an answer missed (“right word, check the accents”).</li>
       <li><strong class="text-text-strong">Honest labels.</strong> Every lesson says how it was checked. Today that means drafted by AI and cross-checked by a second model, not yet by a native speaker.</li>

@@ -1,6 +1,7 @@
+import { placementServed } from '$lib/server/placement';
 import { registerSitemapSource } from '../sitemap';
 
-const pages = ['/', '/learn', '/about', '/credits'].map((path) => ({ path }));
+const pages = ['/', '/learn', ...(placementServed ? ['/placement'] : []), '/can-do', '/about', '/credits'].map((path) => ({ path }));
 
 registerSitemapSource('static', {
   under: '/',

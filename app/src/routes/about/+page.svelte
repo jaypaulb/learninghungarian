@@ -34,7 +34,7 @@
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result.</li>
-      <li>Any preferences you set for your account.</li>
+      <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
     </ul>
     <p>
