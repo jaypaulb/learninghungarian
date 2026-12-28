@@ -18,3 +18,5 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 12. The Bulgarian conductor: a night-long talk in a language the traveller does not speak (`B2/a-bolgar-kalauz`, Dezső Kosztolányi).
 13. Seven pennies: a poor mother looks for the money for soap, laughing (`B2/het-krajcar`, Zsigmond Móricz).
 14. The shepherd who never lied and the king's bet (`B2/az-igazmondo-juhasz`, folk tale).
+15. The debt of Anna Bede: a girl comes to serve her sister's sentence (`B2/bede-anna-tartozasa`, Kálmán Mikszáth).
+16. Meeting a young man: a writer meets himself at eighteen (`B2/talalkozas-egy-fiatalemberrel`, Frigyes Karinthy).

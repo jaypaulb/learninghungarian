@@ -43,6 +43,8 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 65: David has a job: from September he organises events at the library near the flat. At the interview in April he wore Ádám's only tie and took `háttér` (background) for `hát` (back); they gave him a chair. Family news now goes on the fridge, beside the list.
 - Episode 66: David's mother visited for a week in the middle of April, and Lili interpreted between her and Kati néni. Kati néni has an older sister abroad; they have written to each other for forty years.
 - Episode 67: Class five held a debate. Lili had to argue for moving, against her own opinion, and won against Nóra. She wants to stay, but she understands both sides now.
+- Episode 68: Forty years ago Kati néni packed a suitcase to follow her sister abroad and stayed, because her cat had just had kittens; Paprika descends from them. She gave the suitcase to Emma, and Paprika sleeps in it.
+- Episode 69: A power cut on a Tuesday evening in May. Miklós, a tall man who has lived in the building for thirty years, used to sing in a theatre. Lili has fed the birds in the courtyard for two years. The kind gentleman in the second-floor window was a coat.
 
 ## Order of episodes
 
@@ -75,6 +77,8 @@ Episodes 21 to 45 are kept for level A2.
 65. The job interview (`B2/az-allasinterju`).
 66. David's mother comes to visit (`B2/a-tolmacs`).
 67. The class debate (`B2/a-vita`).
+68. The suitcase in the attic (`B2/a-borond`).
+69. The evening without electricity (`B2/aramszunet`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
