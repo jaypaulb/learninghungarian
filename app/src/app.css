@@ -66,6 +66,14 @@
       scroll-padding-bottom: 8.5rem;
     }
   }
+  /* And for the bar of a Today session. On a story with audio it stays at the end of the page: two bars
+     would take up too much of a phone's screen. */
+  html:has([data-session-bar]) {
+    scroll-padding-bottom: 10rem;
+  }
+  html:has([data-story-player]) [data-session-bar] {
+    position: static;
+  }
   /* Consistent, on-brand keyboard focus everywhere (WCAG 2.4.7). */
   :focus-visible {
     outline: 2px solid rgb(var(--color-focus));
