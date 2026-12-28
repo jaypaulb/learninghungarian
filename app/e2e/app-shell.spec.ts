@@ -88,12 +88,10 @@ test.describe('read and practice switched on', () => {
   });
 
   test('an area without a page yet says so, and search engines are told to skip it', async ({ page, request }) => {
-    for (const path of ['/read', '/practice']) {
-      await page.goto(site.url + path);
-      await expect(page.getByText('not built yet')).toBeVisible();
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-      await expectNoA11yViolations(page);
-    }
+    await page.goto(`${site.url}/read`);
+    await expect(page.getByText('not built yet')).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expectNoA11yViolations(page);
     expect((await request.get(`${site.url}/dictionary`)).status()).toBe(404);
   });
 });

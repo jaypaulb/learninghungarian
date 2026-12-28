@@ -33,11 +33,12 @@
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
-      <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
+      <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons and in practice drills. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
     </ul>
     <p>
@@ -55,7 +56,7 @@
       and a random number that stops it being counted twice. What you typed is not kept. The list
       holds at most 2,000 answers, and the oldest go first. Your browser also notes, until you close
       the tab, that you have been invited to create an account. We do not receive the list while you are
-      signed out. Visits are still counted, as described below.
+      signed out. Answers to practice drills are not kept at all when you are signed out. Visits are still counted, as described below.
     </p>
     <p>
       The list is sent to us only when you create an account or sign in on this device. A new account,
@@ -88,7 +89,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-slate-800">The tutor and speaking practice</h2>
+    <h2 class="text-lg font-semibold text-slate-800">The tutor, conversations and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
       don’t put anything private in one. The tutor is also told your level and the skills you find
@@ -96,7 +97,10 @@
       level are sent the same way; the explanation is not saved. Speaking practice needs an account: without one, the
       microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
-      result is saved. The tutor is limited per person and per day.
+      result is saved. In conversation practice, your lines, as you send them, and the lines before
+      them are sent to the same AI provider to play the other person and to write your feedback, so
+      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. The tutor and
+      conversation practice are limited per person and per day.
     </p>
   </section>
 

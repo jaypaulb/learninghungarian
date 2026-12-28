@@ -159,6 +159,7 @@ needs a particular sense must wait for a sense-level key. Never show a form with
 Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
 To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
 Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
+Each reading says what its endings mean (`labels`) and, where that is certain for the reading, how the word divides (`parts`): [Explaining the endings](word-engine/README.md#explaining-the-endings).
 
 ## Adding a migration
 
@@ -177,6 +178,8 @@ A table that stores anything about a user:
 A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
 
 An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+
+`/api/attempts` takes an answer to an exercise (`exerciseId`) or to a drill item (`ref`). See [How an answer is recorded](content-authoring.md#how-an-answer-is-recorded). Whatever stores another kind of answer calls `logEvent`, then `updateSkills` with its skill tags and `reviewItems` with its cards, in one transaction, as `drills/record.ts` does.
 
 Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. What the browser keeps is described on the About page.
 

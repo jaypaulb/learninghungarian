@@ -19,6 +19,8 @@ import {
   numeric
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import type { Feedback, Line } from '../../conversation';
+import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 
 // Minimal table proving migrations run end-to-end.
@@ -433,6 +435,33 @@ export const examAttempts = pgTable(
   (t) => [index().on(t.userId, t.examId)]
 );
 
+// Drills (content/drills/). Frames are replaced on every import. Answers are in attempt_log, with
+// source `drill` and ref `drill:<drill id>:<frame id>:<filler>`.
+export const drills = pgTable('drills', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  skill: text('skill').notNull(), // an id from content/skills.yaml
+  level: cefrTier('level').notNull(),
+  status: lessonStatus('status').notNull(),
+  srs: jsonb('srs').$type<string[]>().notNull(), // srs_items that every answer reviews
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull(),
+  retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such drill
+});
+
+export const drillFrames = pgTable(
+  'drill_frames',
+  {
+    drillId: text('drill_id')
+      .notNull()
+      .references(() => drills.id, { onDelete: 'cascade' }),
+    id: text('id').notNull(),
+    position: integer('position').notNull(),
+    frame: jsonb('frame').$type<DrillFrame>().notNull()
+  },
+  (t) => [primaryKey({ columns: [t.drillId, t.id] })]
+);
+
 // ---------------------------------------------------------------------------
 // Dictionary (W02), derived from Wiktionary (CC BY-SA). Seeded by
 // `npm run dict:import`, never at container start. No extensions: the
@@ -503,3 +532,40 @@ export const aiReservations = pgTable('ai_reservations', {
   expired: boolean('expired').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });
+
+// Conversation role-plays (content/scenarios/).
+export const scenarios = pgTable('scenarios', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  level: cefrTier('level').notNull(),
+  register: text('register', { enum: ['formal', 'informal'] }).notNull(),
+  setting: text('setting').notNull(),
+  aiRole: text('ai_role').notNull(),
+  learnerRole: text('learner_role').notNull(),
+  goals: jsonb('goals').$type<string[]>().notNull(),
+  opening: jsonb('opening').$type<{ hu: string; en: string }>().notNull(),
+  phrases: jsonb('phrases').$type<{ hu: string; en: string }[]>().notNull(),
+  maxTurns: integer('max_turns').notNull(),
+  status: lessonStatus('status').notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull()
+});
+
+/** One learner's conversation. The text is kept until the account is deleted; recordings never are. */
+export const conversationSessions = pgTable(
+  'conversation_sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    scenarioId: text('scenario_id')
+      .notNull()
+      .references(() => scenarios.id),
+    transcript: jsonb('transcript').$type<Line[]>().notNull(),
+    feedback: jsonb('feedback').$type<Feedback>(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp('finished_at', { withTimezone: true })
+  },
+  (t) => [index().on(t.userId, t.startedAt)]
+);

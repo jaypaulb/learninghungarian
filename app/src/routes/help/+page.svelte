@@ -2,8 +2,12 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import { isSwitchedOff, MENU } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
+
+  // Areas behind a switch are described only while they are on.
+  const practice = !isSwitchedOff('/practice');
 
   const contents = [
     ['menu', 'Finding your way'],
@@ -12,10 +16,12 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
+    ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
@@ -60,10 +66,12 @@
 
   {#snippet menu()}
     <p>
-      The menu has four places: <a href="/" class={link}>Today</a>, <a href="/learn" class={link}>Learn</a>,
-      <a href="/review" class={link}>Review</a> and <a href="/tutor" class={link}>Tutor</a>, each with its
-      Hungarian name below it. On a phone the menu is at the bottom of the screen, and More holds your account
-      and the page about privacy. On a computer everything is at the top.
+      The menu has four places: {#each MENU.primary as place, i}{i === 0 ? '' : i < MENU.primary.length - 1 ? ', ' : ' and '}<a
+          href={place.href}
+          class={link}>{place.label}</a
+        >{/each}, each with its Hungarian name below it. {#if MENU.overflow.length > 0}The other parts of the course are under More.{/if}
+      On a phone the menu is at the bottom of the screen, and More also holds your account and the page about
+      privacy. On a computer everything is at the top.
     </p>
     <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
   {/snippet}
@@ -131,6 +139,31 @@
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
+  {#if practice}
+    {#snippet hub()}
+      <p>
+        <a href="/practice" class={link}>Practice</a> has short drills on one point at a time, by level. Signed
+        in, each shows your score for its point. After five answers on a point, “Suggested for you” lists
+        drills for the points you find hardest, and Today may offer one too.
+      </p>
+      <p>You can use the drills without an account, but then your answers are not kept.</p>
+    {/snippet}
+    {@render section('practice', 'practice', 'The Practice page, with a suggested drill and your score for its point.', hub)}
+
+    {#snippet drill()}
+      <p>
+        Open a drill to start a round of ten sentences. Type the word in brackets with the right ending, or
+        choose between the answers. Your first answer counts. You then see the whole sentence, and can try
+        again before you press “Next”.
+      </p>
+      <p>
+        At the end you see your score and the sentences to look at again. “Another round” starts with the ones
+        you got wrong, and adds new ones.
+      </p>
+    {/snippet}
+    {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+  {/if}
+
   {#snippet checkpoints()}
     <p>
       Each level has a checkpoint: a short set of questions, opened from the level’s heading under
@@ -170,6 +203,23 @@
     </p>
   {/snippet}
   {@render section('explain', 'explain', 'A fill-in exercise answered without its accent, with the Explain this button and the explanation under it.', explain)}
+
+  {#snippet speak()}
+    <p>
+      <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
+      with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
+      “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
+      useful phrases, and the speaker button reads a line aloud.
+    </p>
+    <p>
+      The other person is played by an AI. When you finish, you get your goals, up to three corrections and some
+      words you can add to your review. When the AI is switched off, the page says so: you can still study each
+      situation’s phrases and do the written dialogues in the lessons.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/speak')}
+    {@render section('speak', 'speak', 'A conversation at a café: the other person greets you and asks what you would like, and you order a coffee.', speak)}
+  {/if}
 
   {#snippet signIn()}
     <p>
