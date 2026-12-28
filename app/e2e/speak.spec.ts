@@ -207,3 +207,27 @@ test('silence after a misheard recording leaves the line marked as heard', async
   await page.getByRole('button', { name: 'Send' }).click();
   expect((await sent).postDataJSON()).toMatchObject({ text: 'Kérek egy kávé.', spoken: true });
 });
+
+test('a microphone allowed after the page was left records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  // The browser's permission question stays open until the test answers it.
+  await page.addInitScript(() => {
+    const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    const w = window as unknown as { allow: () => void; live: MediaStreamTrack[] };
+    w.live = [];
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      await new Promise<void>((done) => (w.allow = done));
+      const stream = await real(c);
+      w.live.push(...stream.getTracks());
+      return stream;
+    };
+  });
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.waitForFunction(() => 'allow' in window);
+  await page.getByRole('link', { name: /All situations/ }).click();
+  await expect(page.getByRole('link', { name: 'Ordering a coffee' })).toBeVisible();
+  await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
+  await expect.poll(() => page.evaluate(() => (window as unknown as { live: MediaStreamTrack[] }).live.map((t) => t.readyState))).toEqual(['ended']);
+});

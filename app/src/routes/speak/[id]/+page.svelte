@@ -54,7 +54,9 @@
   onMount(() => {
     autoplay = localStorage.getItem('speak-autoplay') === '1';
   });
+  let left = false;
   onDestroy(() => {
+    left = true;
     player?.pause();
     spoken.forEach((url) => URL.revokeObjectURL(url));
     recorder?.cancel();
@@ -167,6 +169,8 @@
     }
     try {
       recorder = await startRecording(20, transcribe);
+      // Left while the browser was still asking for the microphone.
+      if (left) return recorder.cancel();
       phase = 'recording';
     } catch (err) {
       phase = 'idle';
