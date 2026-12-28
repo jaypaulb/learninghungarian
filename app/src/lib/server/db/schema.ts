@@ -20,6 +20,7 @@ import {
   check
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -614,6 +615,57 @@ export const dictMeta = pgTable('dict_meta', {
   entries: integer('entries').notNull(),
   forms: integer('forms').notNull()
 });
+
+// Example sentences (W07), from Tatoeba. Seeded by `npm run dict:sentences:import`, never at
+// container start. Every row carries the credit its licence asks for, for both languages.
+export const sentences = pgTable(
+  'sentences',
+  {
+    id: serial('id').primaryKey(),
+    hu: text('hu').notNull(),
+    en: text('en').notNull(),
+    source: text('source').notNull(), // 'tatoeba'
+    sourceId: text('source_id').notNull(),
+    author: text('author').notNull(),
+    licence: text('licence').notNull(),
+    // The translation is a sentence of its own, with its own author and licence.
+    licenceUrl: text('licence_url').notNull(),
+    enSourceId: text('en_source_id').notNull(),
+    enAuthor: text('en_author').notNull(),
+    enLicence: text('en_licence').notNull(),
+    enLicenceUrl: text('en_licence_url').notNull(),
+    level: text('level') // of the vocabulary; grammar is not graded
+  },
+  (t) => [
+    unique().on(t.source, t.sourceId),
+    // No sentence without its credit: the author, what the links are made of, and the licence.
+    // Each needs a character that is not white space: btrim() would let a tab through.
+    check(
+      'sentences_credit_not_blank',
+      sql.join(
+        [t.author, t.sourceId, t.licence, t.licenceUrl, t.enAuthor, t.enSourceId, t.enLicence, t.enLicenceUrl].map(
+          (c) => sql`${c} ~ ${sql.raw(`'[^${WHITE_SPACE}]'`)}`
+        ),
+        sql` and `
+      )
+    )
+  ]
+);
+
+export const sentenceLemmas = pgTable(
+  'sentence_lemmas',
+  {
+    sentenceId: integer('sentence_id')
+      .notNull()
+      .references(() => sentences.id, { onDelete: 'cascade' }),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    // False: the spelling has several readings and the language model chose this one (a suggestion).
+    certain: boolean('certain').notNull()
+  },
+  (t) => [primaryKey({ columns: [t.sentenceId, t.entryId] }), index().on(t.entryId)]
+);
 
 // What a learner has met and said they know (server/words/state.ts). Meeting a word is not knowing it.
 export const userLemmaState = pgTable(

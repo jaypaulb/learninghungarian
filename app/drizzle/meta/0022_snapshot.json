@@ -1,5 +1,5 @@
 {
-  "id": "983bfc1e-0f43-44c0-8e48-564b6e06d471",
+  "id": "efb4741c-1b1c-48fd-bdef-2bc71c05fb7c",
   "prevId": "b3ae9f68-9164-4858-82d1-d0617b9fc682",
   "version": "7",
   "dialect": "postgresql",
@@ -2401,6 +2401,193 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.sentence_lemmas": {
+      "name": "sentence_lemmas",
+      "schema": "",
+      "columns": {
+        "sentence_id": {
+          "name": "sentence_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entry_id": {
+          "name": "entry_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "certain": {
+          "name": "certain",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "sentence_lemmas_entry_id_index": {
+          "name": "sentence_lemmas_entry_id_index",
+          "columns": [
+            {
+              "expression": "entry_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "sentence_lemmas_sentence_id_sentences_id_fk": {
+          "name": "sentence_lemmas_sentence_id_sentences_id_fk",
+          "tableFrom": "sentence_lemmas",
+          "tableTo": "sentences",
+          "columnsFrom": [
+            "sentence_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "sentence_lemmas_entry_id_dict_entries_id_fk": {
+          "name": "sentence_lemmas_entry_id_dict_entries_id_fk",
+          "tableFrom": "sentence_lemmas",
+          "tableTo": "dict_entries",
+          "columnsFrom": [
+            "entry_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "sentence_lemmas_sentence_id_entry_id_pk": {
+          "name": "sentence_lemmas_sentence_id_entry_id_pk",
+          "columns": [
+            "sentence_id",
+            "entry_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sentences": {
+      "name": "sentences",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "hu": {
+          "name": "hu",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en": {
+          "name": "en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author": {
+          "name": "author",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "licence": {
+          "name": "licence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "licence_url": {
+          "name": "licence_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en_source_id": {
+          "name": "en_source_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en_author": {
+          "name": "en_author",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en_licence": {
+          "name": "en_licence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "en_licence_url": {
+          "name": "en_licence_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "level": {
+          "name": "level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "sentences_source_source_id_unique": {
+          "name": "sentences_source_source_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "source",
+            "source_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "sentences_credit_not_blank": {
+          "name": "sentences_credit_not_blank",
+          "value": "\"sentences\".\"author\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"source_id\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"licence\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"licence_url\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_author\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_source_id\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_licence\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_licence_url\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]'"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "public.sessions": {
       "name": "sessions",
       "schema": "",
@@ -3079,85 +3266,6 @@
             "skill",
             "modality",
             "direction"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.user_story_progress": {
-      "name": "user_story_progress",
-      "schema": "",
-      "columns": {
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "story_id": {
-          "name": "story_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "last_position": {
-          "name": "last_position",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "finished_at": {
-          "name": "finished_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "user_story_progress_user_id_users_id_fk": {
-          "name": "user_story_progress_user_id_users_id_fk",
-          "tableFrom": "user_story_progress",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "user_story_progress_story_id_stories_id_fk": {
-          "name": "user_story_progress_story_id_stories_id_fk",
-          "tableFrom": "user_story_progress",
-          "tableTo": "stories",
-          "columnsFrom": [
-            "story_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "user_story_progress_user_id_story_id_pk": {
-          "name": "user_story_progress_user_id_story_id_pk",
-          "columns": [
-            "user_id",
-            "story_id"
           ]
         }
       },
