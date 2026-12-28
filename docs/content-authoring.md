@@ -201,7 +201,9 @@ docker exec pg-dev psql -U hungarian -d "$LH_DB" -c \
 
 - **not that part of speech:** `olvas` (to read) in a `pos: noun` frame;
 - **no such form**, or only an `uncertain` one;
-- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word.
+- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word, or read on.
+
+**When nearly every word has two forms**, write `several: true` in the frame. It is there for the informal imperative: `várj` and `várjál` (wait!) are both right. Each certain form with the frame's tags is then accepted, the shortest is the one shown in the sentence, and the others follow as "Also right". Look up every filler first (the query above), because the forms of a homograph are accepted too: `vesz` (to buy) has the past `vettem` (I bought), and also `vesztem`, of another verb. Do not use it to let a doubtful filler through.
 
 Another part of speech does no harm: `vár` is a noun (castle) and a verb (to wait), and `pos` says which one the frame asks for. A spelling with one more tag, such as the `archaic` past `ada` beside `adott` (gave), is a different form and does not count either. `certainForm` in `app/scripts/drill-frames.mjs` is the rule, for the import and for every round.
 

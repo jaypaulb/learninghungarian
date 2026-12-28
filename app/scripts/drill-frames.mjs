@@ -22,17 +22,22 @@ export function wrongArticle(/** @type {string} */ sentence, /** @type {string} 
 /**
  * The spelling a frame asks for: the only one that the word's entries of that part of speech have for
  * exactly these grammar tags, not counting uncertain forms. Or why there is none.
+ * A frame with `several` takes a word with more than one: `form` is the shortest, and `also` the others.
  * @param {{ pos: string, form: string | null, tags: string[] | null, uncertain: boolean | null }[]} rows the word's
  *   rows of dict_forms, with the part of speech of their entry; `form` is null for an entry without forms
- * @param {{ pos: string, tags: string[] }} frame
- * @returns {{ form: string, problem?: undefined } | { form?: undefined, problem: string }}
+ * @param {{ pos: string, tags: string[], several?: boolean }} frame
+ * @returns {{ form: string, also?: string[], problem?: undefined } | { form?: undefined, also?: undefined, problem: string }}
  */
-export function certainForm(rows, { pos, tags }) {
+export function certainForm(rows, { pos, tags, several }) {
   const entries = rows.filter((r) => r.pos === pos);
   if (entries.length === 0) return { problem: `is not a ${pos} in the dictionary` };
   const found = entries.filter((r) => r.tags?.length === tags.length && tags.every((t) => r.tags?.includes(t)));
   const forms = [...new Set(found.flatMap((r) => (r.uncertain || r.form === null ? [] : r.form)))];
   if (forms.length === 1) return { form: forms[0] };
+  if (forms.length > 1 && several) {
+    const [form, ...also] = forms.sort((a, b) => a.length - b.length || a.localeCompare(b, 'hu'));
+    return { form, also };
+  }
   if (forms.length > 1) return { problem: `has ${forms.length} such forms (${forms.join(', ')})` };
   return { problem: found.length ? `has only a doubtful form (${found[0].form})` : 'has no such form' };
 }

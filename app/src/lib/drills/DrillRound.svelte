@@ -74,6 +74,7 @@
         <div class="mt-4 rounded-lg bg-action-tint p-4" data-testid="solution">
           <p lang="hu" class="text-lg font-semibold text-text-strong">{item.sentence}</p>
           <p class="text-sm italic">{item.translation}</p>
+          {#if item.also}<p class="mt-2 text-sm">Also right: <span lang="hu" class="font-semibold">{item.also.join(', ')}</span></p>{/if}
           {#if item.why}<p class="mt-2 text-sm">{item.why}</p>{/if}
         </div>
       {/if}

@@ -442,6 +442,7 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
         .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
         .min(1)
         .refine(unique, 'the same tag twice'),
+      several: z.literal(true).optional(), // take fillers with more than one right form: each is accepted
       fillers: z // dictionary word: its English in this sentence
         .record(z.string().min(1), z.string().min(1))
         .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')
