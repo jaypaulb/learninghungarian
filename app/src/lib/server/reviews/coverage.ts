@@ -15,39 +15,43 @@ const counts = sql`
 
 /**
  * Sentences per kind and level. A wording used in two groups is counted in each, so `total` is
- * counted on its own: each wording once, which is what a reviewer has to do.
+ * counted on its own: each wording once, which is what a reviewer has to do. Sound clips are not
+ * sentences: `audio` counts them, each file once, and nothing else does.
  */
 export async function coverage() {
   const from = sql`FROM review_items i LEFT JOIN (${latest}) r USING (content_hash) WHERE i.current`;
   const groups = await getDb().execute<Counts & { kind: string; level: string | null }>(sql`
-    SELECT i.kind, i.level, ${counts} ${from} GROUP BY i.kind, i.level ORDER BY i.kind, i.level NULLS LAST`);
-  const total = await getDb().execute<Counts>(sql`SELECT ${counts} ${from}`);
-  return { groups: groups.rows, total: total.rows[0] };
+    SELECT i.kind, i.level, ${counts} ${from} AND i.kind <> 'audio' GROUP BY i.kind, i.level ORDER BY i.kind, i.level NULLS LAST`);
+  const total = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind <> 'audio'`);
+  const audio = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind = 'audio'`);
+  return { groups: groups.rows, total: total.rows[0], audio: audio.rows[0] };
 }
 
 /** A break this long between two answers is not time spent reviewing. */
 const PAUSE_MS = 5 * 60_000;
 
 /**
- * Minutes of work left at the pace of the reviews so far: answers per minute, counted over each
- * reviewer's gaps between two answers. Null until there is something to measure.
+ * Minutes of work left on sentences at the pace of the reviews so far: answers per minute, counted
+ * over each reviewer's gaps between two answers. The time that went into a `clip` is not counted.
+ * Null until there is something to measure.
  */
-export function minutesLeft(reviews: { reviewerId: string | null; at: Date }[], remaining: number): number | null {
+export function minutesLeft(reviews: { reviewerId: string | null; at: Date; clip?: boolean }[], remaining: number): number | null {
   let [answers, ms] = [0, 0];
   const last = new Map<string | null, number>();
-  for (const { reviewerId, at } of [...reviews].sort((a, b) => a.at.getTime() - b.at.getTime())) {
+  for (const { reviewerId, at, clip } of [...reviews].sort((a, b) => a.at.getTime() - b.at.getTime())) {
     const gap = at.getTime() - (last.get(reviewerId) ?? -Infinity);
-    if (gap <= PAUSE_MS) [answers, ms] = [answers + 1, ms + gap];
+    if (gap <= PAUSE_MS && !clip) [answers, ms] = [answers + 1, ms + gap];
     last.set(reviewerId, at.getTime());
   }
   return ms ? Math.ceil((remaining * ms) / answers / 60_000) : null;
 }
 
 export async function estimate(remaining: number) {
-  const { rows } = await getDb().execute<{ reviewer: string | null; at: string }>(
-    sql`SELECT reviewer_id AS reviewer, created_at AS at FROM content_reviews`
-  );
-  return minutesLeft(rows.map((r) => ({ reviewerId: r.reviewer, at: new Date(r.at) })), remaining);
+  const { rows } = await getDb().execute<{ reviewer: string | null; at: string; clip: boolean }>(sql`
+    SELECT reviewer_id AS reviewer, created_at AS at,
+           EXISTS (SELECT 1 FROM review_items i WHERE i.content_hash = r.content_hash AND i.kind = 'audio') AS clip
+    FROM content_reviews r`);
+  return minutesLeft(rows.map((r) => ({ reviewerId: r.reviewer, at: new Date(r.at), clip: r.clip })), remaining);
 }
 
 export type Place = { kind: string; ownerId: string; file: string | null; ref: string };

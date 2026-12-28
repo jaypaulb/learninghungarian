@@ -6,10 +6,10 @@
   const columns = ['items', 'confirmed', 'flagged', 'remaining'] as const;
   const time = $derived(
     data.minutesLeft === null
-      ? 'No estimate yet: it needs a few answers in a row.'
+      ? 'No estimate yet: it needs a few answers to sentences in a row.'
       : data.minutesLeft < 90
-        ? `About ${data.minutesLeft} minutes of reviewing left, at the pace so far.`
-        : `About ${Math.round(data.minutesLeft / 60)} hours of reviewing left, at the pace so far.`
+        ? `About ${data.minutesLeft} minutes of sentences left to review, at the pace so far.`
+        : `About ${Math.round(data.minutesLeft / 60)} hours of sentences left to review, at the pace so far.`
   );
 </script>
 
@@ -46,6 +46,10 @@
         <tr class="font-bold" data-testid="coverage-total">
           <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left">All, each sentence once</th>
           {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.total[c]}</td>{/each}
+        </tr>
+        <tr class="border-t border-line" data-testid="coverage-audio">
+          <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left font-normal">Sound clips, each once (not in the numbers above)</th>
+          {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.audio[c]}</td>{/each}
         </tr>
       </tfoot>
     </table>
