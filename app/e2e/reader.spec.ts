@@ -296,6 +296,17 @@ test.describe('signed in', () => {
   });
 });
 
+test('no copy of a page of a signed-in learner is kept; a visitor’s page is left as it was', async ({ request }) => {
+  const headers = { 'X-Forwarded-User': `e2e-reader-${crypto.randomUUID()}@example.com` };
+  const cache = async (path: string, signedIn: boolean) => (await request.get(path, signedIn ? { headers } : {})).headers()['cache-control'];
+  for (const path of ['/', STORY]) {
+    expect(await cache(path, true), path).toBe('private, no-store');
+    expect(await cache(path, false), path).toBeUndefined();
+  }
+  expect(await cache('/api/word?form=k%C3%A1v%C3%A9', true)).toBe('private, no-store');
+  expect(await cache('/api/word?form=k%C3%A1v%C3%A9', false)).toBeUndefined();
+});
+
 test('an oversized body is refused, and an unknown story is not found', async ({ request }) => {
   const headers = { 'X-Forwarded-User': `e2e-reader-${crypto.randomUUID()}@example.com` };
   expect((await request.post(`${STORY}/progress`, { headers, data: { position: 0, met: { x: 'x'.repeat(600_000) } } })).status()).toBe(413);

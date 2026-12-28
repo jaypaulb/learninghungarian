@@ -139,6 +139,25 @@ describe('the list of what changes something', () => {
   });
 });
 
+describe('caching', () => {
+  const cacheOf = async (user: unknown, headers: Record<string, string>) => {
+    vi.mocked(resolveUser).mockResolvedValueOnce(user as never);
+    resolve.mockResolvedValueOnce(new Response('x', { headers }));
+    const url = new URL('/x', SITE);
+    const event = { request: new Request(url), url, route: { id: '/x' }, locals: {}, cookies: { get: () => undefined, set: () => {} } };
+    return (await handle({ event, resolve } as unknown as Parameters<typeof handle>[0])).headers.get('cache-control');
+  };
+  const me = { id: '00000000-0000-4000-8000-000000000000', email: 'a@example.com' };
+
+  it('lets nothing keep a page of a signed-in learner, unless the route says otherwise', async () => {
+    const html = { 'content-type': 'text/html; charset=utf-8' };
+    expect(await cacheOf(me, html)).toBe('private, no-store');
+    expect(await cacheOf(me, { ...html, 'cache-control': 'max-age=5' })).toBe('max-age=5');
+    expect(await cacheOf(me, { 'content-type': 'image/svg+xml' })).toBeNull();
+    expect(await cacheOf(null, html)).toBeNull();
+  });
+});
+
 describe('compression', () => {
   const PAGE = '<p>Szia!</p>'.repeat(200);
   type Options = { method?: string; accept?: string; range?: string; status?: number; extra?: Record<string, string>; body?: BodyInit | null };
