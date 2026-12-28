@@ -1,0 +1,36 @@
+id: a1-market
+title: At the market
+level: A1
+register: formal
+setting: A fruit and vegetable stall at a market.
+aiRole: the stallholder
+learnerRole: a customer
+goals:
+  - ask for at least two kinds of fruit or vegetables
+  - say how much you want of one of them (kilos or pieces)
+  - ask what one of them costs
+opening:
+  hu: Jó napot! Mit adhatok?
+  en: Good day! What can I get you?
+phrases:
+  - { hu: Jó napot! Egy kiló almát kérek., en: "Good day! A kilo of apples, please." }
+  - { hu: Fél kiló paradicsomot kérek., en: "Half a kilo of tomatoes, please." }
+  - { hu: Három paprikát is kérek., en: "Three peppers too, please." }
+  - { hu: Van szőlő?, en: Do you have grapes? }
+  - { hu: Mennyibe kerül egy kiló alma?, en: How much is a kilo of apples? }
+  - { hu: Nagyon szép ez az alma!, en: These apples are very nice! }
+  - { hu: Az egy kicsit drága., en: "That's a little expensive." }
+  - { hu: "Mást nem kérek, köszönöm.", en: "Nothing else, thank you." }
+  - { hu: Mennyit fizetek?, en: How much do I pay? }
+  - { hu: "Köszönöm, viszontlátásra!", en: "Thank you, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a1-numbers (Numbers 0–100)"
+  - "This course, lesson a1-accusative (The accusative (-t): marking the object)"
+  - "This course, lesson a2-shopping-money (Shopping & money: prices and paying)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
