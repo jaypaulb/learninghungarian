@@ -1,0 +1,464 @@
+id: story-jogom-van-hozza
+title: "Jogom van hozzá!"
+titleEn: "I have a right to it!"
+level: B1
+series: hungary
+position: 13
+examTopic: rights-duties
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["jog", "vélemény", "egyenlő", "kötelező", "vallás"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), Freedom and Responsibility: article VII (conscience and religion), VIII (peaceful assembly), IX (free expression, limited by other people's dignity), XI (education; primary school free and compulsory), XV (everybody equal before the law; women and men have equal rights), XVI (every child has a right to protection and care), XVII (rest and paid holiday), XX (health), XXI (a healthy environment): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Samu tízéves. Ma az iskolában a jogokról tanultak, és ő nagyon figyelt."
+    en: "Samu is ten. Today at school they learned about rights, and he paid close attention."
+    tokens:
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "tízéves", g: "ten years old", lemma: "tízéves" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jogokról", g: "about rights", lemma: "jog", parts: ["jog", "ok", "ról"] }
+      - { t: "tanultak", g: "they learned", lemma: "tanul" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "figyelt", g: "paid attention", lemma: "figyel", parts: ["figyel", "t"] }
+  - id: s2
+    hu: "– Nem eszem meg a levest – mondja otthon. – Szabadon elmondhatom a véleményemet, és az a véleményem, hogy ez a leves rossz."
+    en: "\"I'm not going to eat the soup,\" he says at home. \"I can give my opinion freely, and my opinion is that this soup is bad.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "eszem", g: "I eat", lemma: "eszik", parts: ["esz", "em"] }
+      - { t: "meg", g: "up (completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "Szabadon", g: "freely", lemma: "szabad", parts: ["Szabad", "on"] }
+      - { t: "elmondhatom", g: "I can say it", lemma: "elmondhat" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "véleményemet", g: "my opinion (object)", lemma: "vélemény", parts: ["vélemény", "em", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "véleményem", g: "my opinion", lemma: "vélemény", parts: ["vélemény", "em"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "rossz", g: "bad", lemma: "rossz" }
+  - id: s3
+    hu: "– Ez igaz – mondja az anyja. – A véleményedet elmondhatod. De ne bántsd meg vele a szakácsot!"
+    en: "\"That's true,\" says his mother. \"You can give your opinion. But don't hurt the cook's feelings with it!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "igaz", g: "true", lemma: "igaz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "véleményedet", g: "your opinion (object)", lemma: "vélemény", parts: ["vélemény", "ed", "et"] }
+      - { t: "elmondhatod", g: "you can say it", lemma: "elmondhat" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "bántsd", g: "hurt!", lemma: "bánt", parts: ["bánt", "s", "d"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "vele", g: "with it", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szakácsot", g: "the cook (object)", lemma: "szakács", parts: ["szakács", "ot"] }
+  - id: s4
+    hu: "A szakács az apja. Nagyon szomorú, és nézi a levest. Egész délután főzte."
+    en: "The cook is his father. He is very sad, and he is looking at the soup. He cooked it all afternoon."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szakács", g: "cook", lemma: "szakács" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "his father", lemma: "apa" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "Egész", g: "whole", lemma: "egész" }
+      - { t: "délután", g: "afternoon", lemma: "délután" }
+      - { t: "főzte", g: "he cooked it", lemma: "főz", parts: ["főz", "t", "e"] }
+  - id: s5
+    hu: "– És holnap nem megyek iskolába – mondja Samu. – Szabad ember vagyok."
+    en: "\"And I'm not going to school tomorrow,\" says Samu. \"I'm a free person.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "megyek", g: "I go", lemma: "megy", parts: ["megy", "ek"] }
+      - { t: "iskolába", g: "to school", lemma: "iskola", parts: ["iskolá", "ba"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "Szabad", g: "free", lemma: "szabad" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s6
+    hu: "– Jogod van tanulni – mondja az apja. – Az általános iskola ingyenes. És kötelező is!"
+    en: "\"You have a right to learn,\" says his father. \"Primary school is free of charge. And compulsory too!\""
+    tokens:
+      - { t: "Jogod", g: "your right", lemma: "jog", parts: ["Jog", "od"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tanulni", g: "to learn", lemma: "tanul", parts: ["tanul", "ni"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "his father", lemma: "apa" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "általános", g: "general (primary)", lemma: "általános" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "ingyenes", g: "free of charge", lemma: "ingyenes" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "kötelező", g: "compulsory", lemma: "kötelező" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s7
+    hu: "– Ha jogom van tanulni, akkor miért kötelező? – kérdezi Samu."
+    en: "\"If I have a right to learn, then why is it compulsory?\" asks Samu."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "jogom", g: "my right", lemma: "jog", parts: ["jog", "om"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tanulni", g: "to learn", lemma: "tanul", parts: ["tanul", "ni"] }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "kötelező", g: "compulsory", lemma: "kötelező" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Samu", g: "Samu", name: true }
+  - id: s8
+    hu: "– Látod, ezért kell iskolába járnod."
+    en: "\"You see, that's why you have to go to school.\""
+    tokens:
+      - { t: "Látod", g: "you see", lemma: "lát", parts: ["Lát", "od"] }
+      - { t: "ezért", g: "that is why", lemma: "ezért" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "iskolába", g: "to school", lemma: "iskola", parts: ["iskolá", "ba"] }
+      - { t: "járnod", g: "go (your going)", lemma: "jár", parts: ["jár", "nod"] }
+  - id: s9
+    hu: "Samu gondolkodik. – A lányoknak is annyi joguk van, mint nekem?"
+    en: "Samu thinks. \"Do girls have just as many rights as me?\""
+    tokens:
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lányoknak", g: "girls (have)", lemma: "lány", parts: ["lány", "ok", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "annyi", g: "as many", lemma: "annyi" }
+      - { t: "joguk", g: "their right", lemma: "jog", parts: ["jog", "uk"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "nekem", g: "I (have)", lemma: "én" }
+  - id: s10
+    hu: "– Természetesen! – kiabál a nővére, Zita a másik szobából. – A nőknek és a férfiaknak egyenlő jogaik vannak!"
+    en: "\"Of course!\" shouts his older sister, Zita, from the other room. \"Women and men have equal rights!\""
+    tokens:
+      - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
+      - { t: "kiabál", g: "shouts", lemma: "kiabál" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nővére", g: "his older sister", lemma: "nővér", parts: ["nővér", "e"] }
+      - { t: "Zita", g: "Zita", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "szobából", g: "from the room", lemma: "szoba", parts: ["szobá", "ból"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nőknek", g: "women (have)", lemma: "nő", parts: ["nő", "k", "nek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfiaknak", g: "men (have)", lemma: "férfi", parts: ["férfi", "ak", "nak"] }
+      - { t: "egyenlő", g: "equal", lemma: "egyenlő" }
+      - { t: "jogaik", g: "their rights", lemma: "jog", parts: ["jog", "aik"] }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+  - id: s11
+    hu: "– És a törvény előtt mindenki egyenlő – mondja az anyja. – A gazdag és a szegény is."
+    en: "\"And everybody is equal before the law,\" says his mother. \"Rich and poor alike.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "előtt", g: "before", lemma: "előtt" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "egyenlő", g: "equal", lemma: "egyenlő" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gazdag", g: "rich", lemma: "gazdag" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s12
+    hu: "– Szabadon választhatsz vallást is. És az sem baj, ha nincs vallásod."
+    en: "\"You can choose a religion freely too. And it's fine if you have no religion.\""
+    tokens:
+      - { t: "Szabadon", g: "freely", lemma: "szabad", parts: ["Szabad", "on"] }
+      - { t: "választhatsz", g: "you can choose", lemma: "választhat" }
+      - { t: "vallást", g: "religion (object)", lemma: "vallás", parts: ["vallás", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "vallásod", g: "your religion", lemma: "vallás", parts: ["vallás", "od"] }
+  - id: s13
+    hu: "– Békésen össze is jöhettek a barátaiddal, és együtt elmondhatjátok, mit gondoltok."
+    en: "\"You can also get together peacefully with your friends, and say together what you think.\""
+    tokens:
+      - { t: "Békésen", g: "peacefully", lemma: "Békés", parts: ["Békés", "en"] }
+      - { t: "össze", g: "together", lemma: "össze" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jöhettek", g: "you can come (several people)", lemma: "jöhet" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "barátaiddal", g: "with your friends", lemma: "barát", parts: ["barát", "aid", "dal"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "elmondhatjátok", g: "you can say it (several people)", lemma: "elmondhat" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "gondoltok", g: "you think (several people)", lemma: "gondol", parts: ["gondol", "tok"] }
+  - id: s14
+    hu: "– Tényleg? – mondja Samu, és mosolyog. Aztán gyorsan eltűnik a szobájában. Telefonál valakinek."
+    en: "\"Really?\" says Samu, and smiles. Then he quickly disappears into his room. He phones somebody."
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "eltűnik", g: "disappears", lemma: "eltűnik", parts: ["eltűn", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobájában", g: "in his room", lemma: "szoba", parts: ["szobá", "já", "ban"] }
+      - { t: "Telefonál", g: "he phones", lemma: "telefonál" }
+      - { t: "valakinek", g: "(to) somebody", lemma: "valaki", parts: ["valaki", "nek"] }
+  - id: s15
+    hu: "Tíz perc múlva négy gyerek áll a konyhában: Samu, Zita és a két szomszéd fiú a harmadikról."
+    en: "Ten minutes later four children are standing in the kitchen: Samu, Zita and the two neighbour boys from the third floor."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "after", lemma: "múlva" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "Zita", g: "Zita", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "fiú", g: "boy", lemma: "fiú" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadikról", g: "from the third (floor)", lemma: "harmadik", parts: ["harmadik", "ról"] }
+  - id: s16
+    hu: "Egy nagy papír van náluk. Ez áll rajta: „Jogunk van a csokoládéhoz!”"
+    en: "They have a big sheet of paper. It says: \"We have a right to chocolate!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "náluk", g: "with them", lemma: "nála" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Jogunk", g: "our right", lemma: "jog", parts: ["Jog", "unk"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csokoládéhoz", g: "to chocolate", lemma: "csokoládé", parts: ["csokoládé", "hoz"] }
+  - id: s17
+    hu: "– Békések vagyunk – mondja Samu. – De éhesek is."
+    en: "\"We're peaceful,\" says Samu. \"But hungry too.\""
+    tokens:
+      - { t: "Békések", g: "peaceful", lemma: "békés", parts: ["Békés", "ek"] }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "éhesek", g: "hungry", lemma: "éhes", parts: ["éhes", "ek"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s18
+    hu: "Az anyja leül. – A gyerekeknek joguk van a védelemhez. A csokoládéról a törvény nem beszél."
+    en: "His mother sits down. \"Children have a right to protection. The law says nothing about chocolate.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekeknek", g: "children (have)", lemma: "gyerek", parts: ["gyerek", "ek", "nek"] }
+      - { t: "joguk", g: "their right", lemma: "jog", parts: ["jog", "uk"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "védelemhez", g: "to protection", lemma: "védelem", parts: ["védelem", "hez"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "csokoládéról", g: "about chocolate", lemma: "csokoládé", parts: ["csokoládé", "ról"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+  - id: s19
+    hu: "– Nekem is vannak jogaim! Minden munkavállalónak joga van a pihenéshez. Én ma nyolc órát dolgoztam."
+    en: "\"I have rights too! Every employee has a right to rest. I worked eight hours today.\""
+    tokens:
+      - { t: "Nekem", g: "I (have)", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "vannak", g: "there are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "jogaim", g: "my rights", lemma: "jog", parts: ["jog", "aim"] }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "munkavállalónak", g: "employee (has)", lemma: "munkavállaló", parts: ["munkavállaló", "nak"] }
+      - { t: "joga", g: "his or her right", lemma: "jog", parts: ["jog", "a"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pihenéshez", g: "to rest", lemma: "pihenés", parts: ["pihenés", "hez"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "órát", g: "hours (object)", lemma: "óra", parts: ["órá", "t"] }
+      - { t: "dolgoztam", g: "I worked", lemma: "dolgozik", parts: ["dolgoz", "t", "am"] }
+  - id: s20
+    hu: "– Te most pihenni akarsz? – kérdezi Samu."
+    en: "\"Do you want to rest now?\" asks Samu."
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "pihenni", g: "to rest", lemma: "pihen", parts: ["pihen", "ni"] }
+      - { t: "akarsz", g: "you want", lemma: "akar", parts: ["akar", "sz"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Samu", g: "Samu", name: true }
+  - id: s21
+    hu: "– Igen. Jogom van hozzá! Csak egy órát, csendben, egy könyvvel. Ez az én véleményem."
+    en: "\"Yes. I have a right to it! Just for an hour, in silence, with a book. That's my opinion.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Jogom", g: "my right", lemma: "jog", parts: ["Jog", "om"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "hozzá", g: "to it", lemma: "ő" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "órát", g: "hour (object)", lemma: "óra", parts: ["órá", "t"] }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvvel", g: "with a book", lemma: "könyv", parts: ["könyv", "vel"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (my, stressed)", lemma: "én", pos: "pron" }
+      - { t: "véleményem", g: "my opinion", lemma: "vélemény", parts: ["vélemény", "em"] }
+  - id: s22
+    hu: "A gyerekek egymásra néznek. Aztán Samu ír valamit a papír másik oldalára."
+    en: "The children look at each other. Then Samu writes something on the other side of the paper."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "egymásra", g: "at each other", lemma: "egymás", parts: ["egymás", "ra"] }
+      - { t: "néznek", g: "they look", lemma: "néz", parts: ["néz", "nek"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "oldalára", g: "on its side", lemma: "oldal", parts: ["oldal", "á", "ra"] }
+  - id: s23
+    hu: "„Anyának joga van egy óra csendhez!” – olvassa Zita hangosan."
+    en: "\"Mum has a right to an hour of silence!\" Zita reads aloud."
+    tokens:
+      - { t: "Anyának", g: "Mum (has)", lemma: "anya", parts: ["Anyá", "nak"] }
+      - { t: "joga", g: "her right", lemma: "jog", parts: ["jog", "a"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "csendhez", g: "to silence", lemma: "csend", parts: ["csend", "hez"] }
+      - { t: "olvassa", g: "reads it", lemma: "olvas" }
+      - { t: "Zita", g: "Zita", name: true }
+      - { t: "hangosan", g: "aloud", lemma: "hangosan" }
+  - id: s24
+    hu: "Kimennek a konyhából, és nagyon csendben vannak."
+    en: "They go out of the kitchen, and they are very quiet."
+    tokens:
+      - { t: "Kimennek", g: "they go out", lemma: "kimegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhából", g: "from the kitchen", lemma: "konyha", parts: ["konyhá", "ból"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
+  - id: s25
+    hu: "Fél perc múlva Samu megint ott áll az ajtóban. – Anya! Nekünk is jogunk van egy kis leveshez?"
+    en: "Half a minute later Samu is standing in the doorway again. \"Mum! Do we have a right to a little soup too?\""
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "after", lemma: "múlva" }
+      - { t: "Samu", g: "Samu", name: true }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "Nekünk", g: "we (have)", lemma: "neki" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jogunk", g: "our right", lemma: "jog", parts: ["jog", "unk"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "leveshez", g: "to soup", lemma: "leves", parts: ["leves", "hez"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miről tanult Samu ma az iskolában?"
+      options: ["A jogokról", "Az állatokról", "A királyokról"]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A törvény előtt mindenki ___."
+      options: ["gyerek", "egyenlő", "fáradt"]
+      correct: "egyenlő"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mihez van joga az anyának is?"
+      options: ["Csokoládéhoz", "Csendhez éjjel-nappal", "Pihenéshez"]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért kell Samunak iskolába járnia?"
+      options: ["Mert ott jó az ebéd.", "Mert az általános iskola kötelező.", "Mert a barátai is járnak."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Jogom van hozzá!", en: "I have a right to it!" }
+  - { n: 2, hu: "Ez az én véleményem.", en: "That's my opinion." }
+  - { n: 3, hu: "Nekem is vannak jogaim!", en: "I have rights too!" }
