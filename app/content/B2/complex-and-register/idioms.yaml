@@ -32,6 +32,7 @@ blocks:
         others don't, and a literal translation would only confuse your
         listener.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Hungarian", "Word for word", "What it means"]
       rows:
@@ -88,6 +89,7 @@ exercises:
     skills: [proverbs]
     type: mcq
     srs: ["vocab:alma-fajatol"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "You say 'Nem esik messze az alma a fájától' when…"
       options:

@@ -16,11 +16,13 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
-    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
+    ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
+    ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
@@ -161,6 +163,15 @@
       </p>
     {/snippet}
     {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+
+    {#snippet byEar()}
+      <p>
+        <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        the four. Other questions go the other way: you see the digits and write the Hungarian words.
+      </p>
+    {/snippet}
+    {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
   {/if}
 
   {#snippet checkpoints()}
@@ -180,6 +191,23 @@
     </p>
   {/snippet}
   {@render section('can-do', 'can-do', 'The A1 checklist with two points ticked.', canDo)}
+
+  {#snippet write()}
+    <p>
+      Under <a href="/write" class={link}>Writing</a> there are short tasks for each level. Write your text in
+      Hungarian, using the letter buttons for accents, and watch the word count. Then press Submit. You can send
+      five texts a day, of up to 1,500 characters each, and they are kept so that you can read them again.
+    </p>
+    <p>
+      A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
+      the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
+      marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
+      a model answer instead, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/write')}
+    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
 
   {#snippet tutor()}
     <p>
@@ -202,6 +230,23 @@
     </p>
   {/snippet}
   {@render section('explain', 'explain', 'A fill-in exercise answered without its accent, with the Explain this button and the explanation under it.', explain)}
+
+  {#snippet speak()}
+    <p>
+      <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
+      with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
+      “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
+      useful phrases, and the speaker button reads a line aloud.
+    </p>
+    <p>
+      The other person is played by an AI. When you finish, you get your goals, up to three corrections and some
+      words you can add to your review. When the AI is switched off, the page says so: you can still study each
+      situation’s phrases and do the written dialogues in the lessons.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/speak')}
+    {@render section('speak', 'speak', 'A conversation at a café: the other person greets you and asks what you would like, and you order a coffee.', speak)}
+  {/if}
 
   {#snippet signIn()}
     <p>

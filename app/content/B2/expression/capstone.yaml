@@ -34,6 +34,7 @@ blocks:
         take it), the subjunctive (azt kérem, hogy…) and prefixes that move.
         Do the dialogues aloud if you can.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Phrase", "English"]
       rows:
@@ -85,6 +86,7 @@ exercises:
     skills: [formality]
     type: mcq
     srs: ["grammar:formal-could-you"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Éva is older and you have never met. How do you ask her to show you the bathroom?"
       options:

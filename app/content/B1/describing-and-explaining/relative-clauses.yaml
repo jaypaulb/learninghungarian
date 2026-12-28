@@ -38,6 +38,7 @@ blocks:
         aki kenyeret süt' (a baker is someone who bakes bread). The verb
         after amit takes the indefinite ending: 'a film, amit Anna látott'.
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Question word", "Relative word", "Example", "English"]
       rows:
@@ -91,6 +92,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:relative-amit"]
+    lang: { prompt: quoted, options: hu }
     payload:
       prompt: "Which word completes 'A film, ___ tegnap láttam, nagyon jó volt.' (The film I saw yesterday was very good.)"
       options: ["amit", "ami", "aki", "amikor"]

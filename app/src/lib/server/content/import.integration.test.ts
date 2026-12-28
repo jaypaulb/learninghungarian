@@ -118,7 +118,9 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
         await client.query("INSERT INTO app_meta (key, value) VALUES ('fake-type', $1)", [docs[0]]);
         return `${docs.length} fakes`;
       },
-      audioStrings: () => []
+      audioStrings: () => [],
+      hungarianStrings: () => [],
+      items: () => []
     };
     // the driver is a script, so register in this process and import it here
     contentTypes.push(fake);

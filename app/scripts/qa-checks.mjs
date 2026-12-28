@@ -1,0 +1,223 @@
+// The checks of `content:qa`, as functions: the command (content-qa.mjs) runs them over every content
+// type, and generators (drills, stories) can call them on their own strings and items. What needs a
+// service or the database is passed in, so nothing here connects anywhere.
+import { normalize } from '../src/lib/engine/validate.ts';
+
+/**
+ * @typedef {import('./content-strings.mjs').HungarianString} HungarianString
+ * @typedef {import('./content-strings.mjs').ContentItem} ContentItem
+ * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist'} Check
+ * @typedef {{ check: Check, severity: 'error' | 'warning', file: string, at: string, message: string, word?: string }} Finding
+ * @typedef {{ form: string, tags: string[] }} FormRow  a reading of a form, `uncertain` ones left out
+ */
+
+/** @returns {Finding} */
+const finding = (
+  /** @type {Check} */ check,
+  /** @type {Finding['severity']} */ severity,
+  /** @type {{ file: string, at: string }} */ { file, at },
+  /** @type {string} */ message,
+  /** @type {string | undefined} */ word = undefined
+) => ({ check, severity, file, at, message, ...(word && { word }) });
+
+/**
+ * The words of a string. Endings (`-ban`), numbers and blanks are not words; capitals that mark an
+ * ending in teaching text (`BudapestEN`) are lowered.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function words(text) {
+  return [...text.normalize('NFC').matchAll(/(?<![-\p{L}\p{N}_])\p{L}+(?:-\p{L}+)*(?![\p{L}\p{N}_])/gu)].map(([w]) =>
+    /\p{Ll}\p{Lu}/u.test(w) ? w[0] + w.slice(1).toLowerCase() : w
+  );
+}
+
+/**
+ * @typedef {{ names?: Set<string>, wrongOptions?: Set<string> }} Allowed
+ *   `names` may stand anywhere, a capitalised one also with a case ending; `wrongOptions` only where the string is an incorrect choice.
+ *   Either may hold `word @ file [place]`, allowed only there.
+ */
+
+// Case endings, -t and possessive -é/-ék. -val/-vel also doubles the name's last letter (`Sammel`).
+// shortcut: vowel harmony is not checked (`Davidnak` passes); use the dictionary's forms if that matters.
+const ENDING = /^(?:[aeoö]?t|nak|nek|ban|ben|ba|be|ra|re|hoz|hez|höz|nál|nél|tól|től|ról|ről|ból|ből|ért|ig|[oeö]?n|ék?)$/u;
+
+/** Whether this is a listed name with a Hungarian ending. */
+const endedName = (/** @type {string} */ w, /** @type {Set<string> | undefined} */ names) =>
+  [...(names ?? [])].some(
+    (name) =>
+      /^\p{Lu}[^@]*$/u.test(name) &&
+      w.startsWith(name) &&
+      (ENDING.test(w.slice(name.length)) || [`${name.at(-1)}al`, `${name.at(-1)}el`].includes(w.slice(name.length)))
+  );
+
+/** A distinct word, with the first place each file uses it where it is not allowed. */
+function places(/** @type {HungarianString[]} */ strings, /** @type {Allowed} */ { names, wrongOptions }) {
+  const map = /** @type {Map<string, Map<string, HungarianString>>} */ (new Map());
+  for (const s of strings)
+    for (const w of words(s.text)) {
+      // Decided for each place, before places are merged: a wrong choice is no excuse elsewhere.
+      const here = [`${w} @ ${s.file}`, `${w} @ ${s.file} ${s.at}`];
+      if (names?.has(w) || endedName(w, names) || (s.kind === 'option' && wrongOptions?.has(w))) continue;
+      if (here.some((key) => names?.has(key) || wrongOptions?.has(key))) continue;
+      const files = map.get(w) ?? /** @type {Map<string, HungarianString>} */ (new Map());
+      map.set(w, files);
+      if (!files.has(s.file)) files.set(s.file, s);
+    }
+  return map;
+}
+
+/**
+ * An allowlist: `word # why` per line, or `word @ file [place] # why` to allow it only there.
+ * A line without a reason is an error.
+ * @param {string} text
+ * @returns {{ words: Set<string>, errors: Finding[] }}
+ */
+export function parseAllowlist(text, file = 'content/qa-allowlist.txt') {
+  const allowed = new Set();
+  const errors = /** @type {Finding[]} */ ([]);
+  text.split('\n').forEach((line, i) => {
+    if (!line.trim() || line.startsWith('#')) return;
+    const [, word, reason] = /^([^#]*)(?:#(.*))?$/.exec(line) ?? [];
+    if (!reason?.trim()) errors.push(finding('allowlist', 'error', { file, at: `line ${i + 1}` }, `"${word.trim()}" has no reason: write "word # why"`));
+    else allowed.add(word.trim().normalize('NFC'));
+  });
+  return { words: allowed, errors };
+}
+
+/**
+ * Every word the spelling checker does not know is an error, unless allowlisted.
+ * @param {HungarianString[]} strings
+ * @param {(words: string[]) => Promise<{ unknown: string[] }>} spell
+ * @param {Allowed} [allowed]
+ */
+export async function checkSpelling(strings, spell, allowed = {}) {
+  const all = places(strings, allowed);
+  const list = [...all.keys()];
+  const unknown = new Set();
+  // One after another: the service works on one request at a time.
+  for (let i = 0; i < list.length; i += 1000) for (const w of (await spell(list.slice(i, i + 1000))).unknown) unknown.add(w);
+  return list
+    .filter((w) => unknown.has(w) || w.split('-').some((part) => unknown.has(part)))
+    .flatMap((w) =>
+      [...(all.get(w)?.values() ?? [])].map((s) => finding('spelling', 'error', s, `unknown spelling "${w}" in "${s.text}"`, w))
+    );
+}
+
+/**
+ * A word the dictionary lacks, also under the service's lemma, is a note for a person: never an error.
+ * @param {HungarianString[]} strings
+ * @param {(words: string[]) => Promise<Set<string>>} known which of these the dictionary has
+ * @param {((words: string[]) => Promise<Map<string, string>>) | null} lemmas the language service, or none
+ * @param {Allowed} [allowed]
+ */
+export async function checkRecognition(strings, known, lemmas, allowed = {}) {
+  const all = places(strings, allowed);
+  let missing = [...all.keys()];
+  const found = await known(missing);
+  missing = missing.filter((w) => !found.has(w));
+  if (lemmas && missing.length) {
+    const lemmaOf = await lemmas(missing);
+    const foundLemmas = await known([...new Set(lemmaOf.values())]);
+    missing = missing.filter((w) => !foundLemmas.has(lemmaOf.get(w) ?? w));
+  }
+  return missing.flatMap((w) =>
+    [...(all.get(w)?.values() ?? [])].map((s) => finding('recognition', 'warning', s, `"${w}" is not in this dictionary`, w))
+  );
+}
+
+const UNIT = '(egy|kettő|két|három|négy|öt|hat|hét|nyolc|kilenc)';
+const NUMERAL = new RegExp(
+  `^(\\d+|((tizen|huszon)?${UNIT}|tíz|húsz|(harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven)(${UNIT})?|száz|ezer|millió)+)$`,
+  'iu'
+);
+
+/**
+ * After a numeral the noun is singular. Warns where every reading the dictionary has of the next word
+ * is a plural (possessive forms excluded: `a hét napjai`, "the days of the week").
+ * @param {HungarianString[]} strings
+ * @param {(forms: string[]) => Promise<FormRow[]>} forms
+ */
+export async function checkNumerals(strings, forms) {
+  const pairs = strings
+    .filter((s) => s.kind !== 'option')
+    .flatMap((s) =>
+      [...s.text.matchAll(/(?<![\p{L}\p{N}])([\p{L}\p{N}]+) +(?=(\p{L}+))/gu)]
+        .filter((m) => NUMERAL.test(m[1]))
+        .map((m) => ({ s, numeral: m[1], next: m[2].toLowerCase() }))
+    );
+  const rows = await forms([...new Set(pairs.map((p) => p.next))]);
+  const readings = Map.groupBy(rows, (r) => r.form);
+  return pairs
+    .filter(({ next }) => {
+      const all = readings.get(next);
+      // One possessive reading is enough to leave the word alone.
+      return all?.every((r) => r.tags.includes('pl')) && !all.some((r) => r.tags.some((t) => t.startsWith('poss-')));
+    })
+    .map(({ s, numeral, next }) =>
+      finding('numeral', 'warning', s, `"${numeral} ${next}": after a numeral the noun is singular`, next)
+    );
+}
+
+/** Whether some order of all the tiles, joined with spaces, is exactly the answer. */
+/**
+ * @param {string[]} tiles
+ * @param {string} answer
+ * @returns {boolean}
+ */
+function builds(tiles, answer) {
+  if (!tiles.length) return answer === '';
+  // Trying each distinct tile once keeps repeats from multiplying the work.
+  return [...new Set(tiles)].some((t) => {
+    if (answer !== t && !answer.startsWith(`${t} `)) return false;
+    const rest = [...tiles];
+    rest.splice(rest.indexOf(t), 1);
+    return builds(rest, answer.slice(t.length + 1));
+  });
+}
+
+const repeated = (/** @type {string[]} */ list) => new Set(list.map(normalize)).size !== list.length;
+
+/** Answer keys that would mark a right answer wrong, or cannot be answered. */
+export function checkAnswerKeys(/** @type {ContentItem[]} */ items) {
+  const out = /** @type {Finding[]} */ ([]);
+  for (const item of items) {
+    const { type, payload: p } = item;
+    const error = (/** @type {string} */ m) => out.push(finding('answer-key', 'error', item, m));
+    if (type === 'sentence_build' && !builds(p.words, p.answer))
+      error(`the tiles ${p.words.map((/** @type {string} */ w) => `"${w}"`).join(' ')} cannot be joined to the answer "${p.answer}"`);
+    if (type === 'mcq' || (type === 'listening' && p.mode === 'meaning')) {
+      if (!(Number.isInteger(p.correctIndex) && p.correctIndex >= 0 && p.correctIndex < p.options.length))
+        error(`correctIndex ${p.correctIndex} is not the number of an option`);
+      if (repeated(p.options)) error('two options read the same');
+    }
+    if (type === 'dropdown' && !p.options.includes(p.correct)) error(`"${p.correct}" is not one of the options`);
+    if (type === 'fill_blank' && p.prompt.split('___').length !== 2) error('the prompt needs exactly one ___');
+    if (type === 'fill_blank' || type === 'transform')
+      for (const answer of [p.answer, ...(p.accept ?? [])])
+        if (answer.includes(','))
+          out.push(finding('answer-key', 'warning', item, `"${answer}" has a comma, which a learner must type too`));
+  }
+  return out;
+}
+
+/** An `srs` id is one thing: two files may not give it different contents. */
+export function checkConsistency(/** @type {ContentItem[]} */ items) {
+  const first = new Map();
+  const out = /** @type {Finding[]} */ ([]);
+  const stable = (/** @type {object} */ o) => JSON.stringify(Object.entries(o).sort());
+  for (const item of items) {
+    if (item.type !== 'srs') continue;
+    const seen = first.get(item.id);
+    if (!seen) first.set(item.id, item);
+    else if (stable(seen.payload) !== stable(item.payload))
+      out.push(finding('consistency', 'error', item, `${item.id} differs from ${seen.file}: ${stable(seen.payload)} / ${stable(item.payload)}`));
+  }
+  return out;
+}
+
+export function checkTranslations(/** @type {ContentItem[]} */ items) {
+  return items
+    .filter((i) => i.type === 'example' && !i.payload.english?.trim())
+    .map((i) => finding('translation', 'warning', i, `no English for "${i.payload.hungarian}"`));
+}

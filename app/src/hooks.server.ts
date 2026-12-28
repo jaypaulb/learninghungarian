@@ -12,7 +12,7 @@ const routeIds = (files: Record<string, unknown>) =>
   new Set(Object.keys(files).map((file) => file.slice('./routes'.length, file.lastIndexOf('/')) || '/'));
 /** Endpoints take JSON, except those in NOT_JSON. */
 const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
-const NOT_JSON: Record<string, string[]> = { '/logout': FORM, '/api/speech': [MULTIPART] };
+const NOT_JSON: Record<string, string[]> = { '/logout': FORM, '/api/speech': [MULTIPART], '/api/conversation/transcribe': [MULTIPART] };
 /** The only files that can hold form actions. */
 const PAGES_WITH_SERVER = routeIds(import.meta.glob('./routes/**/+page.server.{js,ts}'));
 

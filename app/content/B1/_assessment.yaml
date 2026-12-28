@@ -11,6 +11,7 @@ exercises:
   - id: q1
     skills: [holidays-culture]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'Happy name day!':"
       options: ["Boldog névnapot!", "Boldog névnap!", "Boldog névnapon!"]
@@ -46,6 +47,7 @@ exercises:
   - id: q6
     skills: [place-cases]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'Tomorrow I'm going to the doctor':"
       options: ["Holnap orvoshoz megyek.", "Holnap orvosba megyek.", "Holnap orvosnál megyek."]
@@ -60,6 +62,7 @@ exercises:
   - id: q8
     skills: [opinions, negation]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'I don't agree':"
       options: ["Nem értek egyet.", "Értek nem egyet.", "Egyetértek nem."]

@@ -5,9 +5,10 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
@@ -21,10 +22,16 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
+ * @property {(docs: any) => import('./content-strings.mjs').HungarianString[]} hungarianStrings
+ *   every Hungarian string, for `content:qa`; `() => []` if there is none
+ * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} items
+ *   what `content:qa` checks for structure: exercises, example blocks, srs items
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
-  return createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16);
+  // `lang` marks are for content:qa, not content: see content-schema.mjs.
+  const json = JSON.stringify(obj, (key, value) => (key === 'lang' ? undefined : value));
+  return createHash('sha256').update(json).digest('hex').slice(0, 16);
 }
 
 export function loadYaml(/** @type {string} */ path) {
@@ -107,7 +114,7 @@ const course = {
         statSync(assessFile);
         const a = assessmentSchema.parse(loadYaml(assessFile));
         if (a.tier !== tierDir) throw new Error(`${assessFile}: tier ${a.tier} != directory ${tierDir}`);
-        assessments.push(a);
+        assessments.push({ ...a, file: assessFile });
       } catch (e) {
         if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'ENOENT') throw e; // missing assessment is fine; bad one is not
       }
@@ -303,6 +310,27 @@ const course = {
       }
     }
     return texts.map((text) => ({ text, voices: 'paired' }));
+  },
+
+  hungarianStrings({ lessons, assessments }) {
+    return [...assessments, ...lessons].flatMap((doc) => {
+      const c = collector(doc.file);
+      c.en(doc.title, 'title');
+      c.en(doc.description, 'description');
+      (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
+      (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      for (const s of doc.srsItems ?? []) srsStrings(c, s, `srsItems[${s.id}]`);
+      for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
+      return c.list;
+    });
+  },
+
+  items({ lessons, assessments }) {
+    return [...assessments, ...lessons].flatMap(({ file, blocks = [], srsItems = [], exercises }) => [
+      ...blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ file, at: `blocks[${i}]`, type: b.type, payload: b.payload })),
+      ...srsItems.map((/** @type {any} */ s) => ({ file, at: `srsItems[${s.id}]`, type: 'srs', id: s.id, payload: s.payload })),
+      ...exercises.map((/** @type {any} */ e) => ({ file, at: `exercises[${e.id}]`, type: e.type, payload: e.payload }))
+    ]);
   }
 };
 
@@ -375,7 +403,128 @@ const exams = {
         examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: 'paired' }] : []))
       )
     );
+  },
+
+  hungarianStrings(papers) {
+    return papers.flatMap((/** @type {any} */ p) => {
+      const c = collector(p.file);
+      c.en(p.title, 'title');
+      c.en(p.description, 'description');
+      for (const s of p.sections) {
+        examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
+          c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
+          c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
+          for (const item of part.items) {
+            exerciseStrings(c, item, `${s.id}[${item.id}]`);
+            c.en(item.explanation, `${s.id}[${item.id}].explanation`);
+          }
+        });
+        for (const t of s.tasks ?? []) {
+          c.text(t.prompt, t.lang?.prompt, `${s.id}.tasks`);
+          for (const point of t.points) c.text(point, t.lang?.points, `${s.id}.tasks`);
+        }
+        for (const stage of s.stages ?? []) for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
+      }
+      return c.list;
+    });
+  },
+
+  items(papers) {
+    return papers.flatMap((/** @type {any} */ p) =>
+      p.sections.flatMap((/** @type {any} */ s) =>
+        examParts(s).flatMap((/** @type {any} */ part) =>
+          part.items.map((/** @type {any} */ i) => ({ file: p.file, at: `${s.id}[${i.id}]`, type: i.type, payload: i.payload }))
+        )
+      )
+    );
   }
+};
+
+// content/placement.yaml is not imported: the app reads it when it is built. Listed here so that
+// content:qa checks it.
+/** @type {ContentType} */
+const placement = {
+  name: 'placement',
+  folders: [],
+  discover(contentDir) {
+    const file = join(contentDir, 'placement.yaml');
+    return existsSync(file) ? { file, items: loadYaml(file).items } : { file, items: [] };
+  },
+  async importAll() {
+    return 'placement not imported';
+  },
+  audioStrings: () => [],
+  hungarianStrings({ file, items }) {
+    const c = collector(file);
+    for (const item of items) exerciseStrings(c, item, `items[${item.id}]`);
+    return c.list;
+  },
+  items: ({ file, items }) => items.map((/** @type {any} */ i) => ({ file, at: `items[${i.id}]`, type: i.type, payload: i.payload }))
+};
+
+/** @type {ContentType} */
+const scenarios = {
+  name: 'scenarios',
+  folders: ['scenarios'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'scenarios');
+    if (!existsSync(root)) return [];
+    const found = [];
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = scenarioSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      // The file is named after the id, so two files cannot claim one.
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    for (const s of docs) {
+      const { version, status, sources, provenance, file, ...content } = s;
+      const hash = contentHash(content);
+      const row = (await client.query('SELECT content_version, content_hash FROM scenarios WHERE id=$1', [s.id])).rows[0];
+      guardVersion('scenario', s.id, version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO scenarios (id, title, level, register, setting, ai_role, learner_role, goals, opening,
+                                phrases, max_turns, status, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+         ON CONFLICT (id) DO UPDATE SET title=$2, level=$3, register=$4, setting=$5, ai_role=$6, learner_role=$7,
+           goals=$8, opening=$9, phrases=$10, max_turns=$11, status=$12, content_version=$13, content_hash=$14`,
+        [
+          s.id, s.title, s.level, s.register, s.setting, s.aiRole, s.learnerRole, JSON.stringify(s.goals),
+          JSON.stringify(s.opening), JSON.stringify(s.phrases), s.maxTurns, status, version, hash
+        ]
+      );
+    }
+    return `${docs.length} scenarios`;
+  },
+
+  // Spoken by the Piper service when asked for, never pre-generated.
+  audioStrings: () => [],
+
+  // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything
+  // else is English: title, setting, the two roles, the goals and every `en`.
+  hungarianStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ s) => {
+      const c = collector(s.file);
+      for (const key of ['title', 'setting', 'aiRole', 'learnerRole']) c.en(s[key], key);
+      s.goals.forEach((/** @type {string} */ g, /** @type {number} */ i) => c.en(g, `goals[${i}]`));
+      for (const [at, line] of [['opening', s.opening], ...s.phrases.map((/** @type {any} */ p, /** @type {number} */ i) => [`phrases[${i}]`, p])]) {
+        c.hu(line.hu, `${at}.hu`, 'teaching');
+        c.en(line.en, `${at}.en`);
+      }
+      return c.list;
+    }),
+  // No exercises or review items.
+  items: () => []
 };
 
 /**
@@ -491,6 +640,52 @@ const drills = {
       d.frames.flatMap((/** @type {any} */ f) =>
         f.ask === 'listen' ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' })) : []
       )
+    ),
+  // Parts, not every generated sentence: an inflected form needs the dictionary (the import checks each
+  // one, see checkForms) and these hooks have no database. A choice frame's sentence is in the file.
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ d) => {
+      const c = collector(d.file);
+      c.en(d.title, 'title');
+      for (const f of d.frames) {
+        const at = `frames[${f.id}]`;
+        c.en(f.en, `${at}.en`);
+        c.en(f.why, `${at}.why`);
+        if (f.ask === 'listen') {
+          for (const [i, item] of f.items.entries()) {
+            c.hu(item.hu, `${at}.items[${i}].hu`);
+            c.en(item.en, `${at}.items[${i}].en`);
+          }
+        } else if (f.ask === 'form') {
+          c.hu(f.hu, `${at}.hu`, 'teaching');
+          for (const [word, english] of Object.entries(f.fillers)) {
+            c.hu(word, `${at}.fillers`);
+            c.en(english, `${at}.fillers[${word}]`);
+          }
+        } else {
+          c.hu(filled(f.hu, f.answer), `${at}.hu`);
+          // `ház___` with the options -ban and -ben: endings, not words.
+          if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
+        }
+      }
+      return c.list;
+    });
+  },
+  // Form frames have no stored answer to check; the schema and the import check them.
+  items: (docs) =>
+    docs.flatMap((/** @type {any} */ d) =>
+      d.frames.flatMap((/** @type {any} */ f) => {
+        // What is picked from options: a choice frame, or a listening item with options.
+        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]` }] : (f.ask === 'listen' ? f.items : []);
+        return picks
+          .filter((/** @type {any} */ p) => p.options)
+          .map((/** @type {any} */ p) => ({
+            file: d.file,
+            at: p.at ?? `frames[${f.id}] "${p.hu}"`,
+            type: 'mcq',
+            payload: { prompt: p.hu, options: p.options, correctIndex: p.options.indexOf(p.answer) }
+          }));
+      })
     )
 };
 
@@ -501,8 +696,9 @@ const wordlists = {
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
-    readLabelledLists(join(contentDir, 'wordlists'));
     return {
+      labelled: readLabelledLists(join(contentDir, 'wordlists')),
+      dir: join(contentDir, 'wordlists'),
       themes: readThemes(join(contentDir, 'wordlists', 'themes')),
       levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
     };
@@ -510,8 +706,85 @@ const wordlists = {
   async importAll(_client, { themes, levels }) {
     return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
   },
-  audioStrings: () => []
+  audioStrings: () => [],
+  // levels.tsv is generated from the dictionary ("do not edit"), so only the hand-written lists are read.
+  hungarianStrings({ dir, themes, labelled }) {
+    const list = (/** @type {string} */ name, /** @type {Iterable<string>} */ words) => {
+      const c = collector(join(dir, name));
+      for (const word of words) c.hu(word, word, 'teaching');
+      return c.list;
+    };
+    return [
+      ...list('excluded.tsv', labelled.excluded),
+      ...list('kept.tsv', labelled.kept),
+      ...themes.flatMap((/** @type {{ theme: string, word: string }} */ t) => list(`themes/${t.theme}.txt`, [t.word]))
+    ];
+  },
+  items: () => []
+};
+
+/**
+ * The writing tasks. They are not imported: the app reads the file when it is built
+ * (src/lib/server/writing/prompts.ts), and submissions name a task by its id.
+ * @type {ContentType}
+ */
+const writing = {
+  name: 'writing',
+  folders: ['writing'],
+
+  discover(contentDir) {
+    const file = join(contentDir, 'writing', 'prompts.yaml');
+    if (!existsSync(file)) return [];
+    const parsed = writingSchema.safeParse(loadYaml(file));
+    if (!parsed.success) {
+      throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+    }
+    return parsed.data.prompts.map((p) => ({ ...p, file }));
+  },
+
+  async importAll(_client, prompts) {
+    return `${prompts.length} writing tasks`;
+  },
+
+  audioStrings() {
+    return [];
+  },
+
+  // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
+  // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
+  hungarianStrings(/** @type {any[]} */ prompts) {
+    return prompts.flatMap(({ file, id, prompt, points, model }) => {
+      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching') =>
+        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind }] : [];
+      const en = (/** @type {string} */ text, /** @type {string} */ at) =>
+        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at);
+      return [
+        ...hu(prompt.hu, 'prompt.hu'),
+        ...en(prompt.en, 'prompt.en'),
+        ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
+          ...hu(p.hu, `points[${i}].hu`),
+          ...en(p.en, `points[${i}].en`)
+        ]),
+        ...hu(model, 'model', 'answer')
+      ];
+    });
+  },
+
+  // No exercises, example blocks or srs items: there is no answer key to check.
+  items() {
+    return [];
+  }
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, wordlists, drills];
+export const contentTypes = [course, exams, placement, wordlists, drills, scenarios, writing];
+
+/** `content:qa` must see every type: one without both hooks stops it. */
+export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {
+  const missing = ['hungarianStrings', 'items'].filter((hook) => typeof type[/** @type {'items'} */ (hook)] !== 'function');
+  if (missing.length)
+    throw new Error(
+      `content type "${type.name}" has no ${missing.join(' and no ')} hook. Every type in scripts/content-types.mjs needs both ` +
+        'hungarianStrings(docs) and items(docs) (`() => []` if it has nothing to check): see docs/content-authoring.md, "Adding a content type".'
+    );
+}

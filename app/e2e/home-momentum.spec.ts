@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/test';
 
 test.describe.configure({ mode: 'serial' });
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-momentum-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-momentum-${crypto.randomUUID()}@example.com` } });
 
 test('fresh learner gets the Kezdjük start hero', async ({ page }) => {
   await page.goto('/');

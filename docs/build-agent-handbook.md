@@ -91,6 +91,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
+| `npm run content:qa` (in `app/`) | [Content checks](content-authoring.md#content-checks-contentqa). `verify.sh` runs them, and says `PARTIAL` unless the language service and the full dictionary are there. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
 | `source scripts/dev-env.sh` | Puts this worktree's settings in your shell. Needed before any `npm` command that uses the database or the browser. |
 
@@ -136,7 +137,7 @@ No test may call a real service or need a key.
 
 | Service | How it is mocked | What the mock answers |
 |---|---|---|
-| AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
+| AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY`. For `writing_feedback`, a fixed marking as JSON |
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
@@ -159,6 +160,7 @@ needs a particular sense must wait for a sense-level key. Never show a form with
 Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
 To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
 Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
+Each reading says what its endings mean (`labels`) and, where that is certain for the reading, how the word divides (`parts`): [Explaining the endings](word-engine/README.md#explaining-the-endings).
 
 ## Adding a migration
 
@@ -255,7 +257,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 
 // A new address on every run: the database keeps what earlier runs did.
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-stories-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-stories-${crypto.randomUUID()}@example.com` } });
 
 test('a story opens', async ({ page }) => {
   await page.goto('/stories');
@@ -274,7 +276,7 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - The app refuses a post without the site's own `Origin`. `request` and `page.request` from `./helpers/test` send it for you; for a context you open yourself, call `sendOrigin(context.request, baseURL)` first. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
-- A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`.
+- A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`. Make it with `crypto.randomUUID()`, not from the time: with `--repeat-each`, several workers start in the same millisecond.
 - A test must pass on a slow machine. Never require it to finish something before a real deadline. Move the clock instead: `page.clock` for the page, and the stored start time for the server, as `exams.spec.ts` does.
 - After a form that loads a new page, call `waitForHydration(page)` before the next click. Only `goto` does it for you.
 - Never use `test.skip`. `verify.sh` fails on it.

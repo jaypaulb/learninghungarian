@@ -42,6 +42,7 @@ blocks:
         Tisztelt Hölgyem/Uram! is formal. A formal email closes with
         Üdvözlettel (Kind regards) and your full name.
   - type: table
+    lang: [en, hu, hu]
     payload:
       headers: ["Situation", "Informal (te)", "Formal (Ön)"]
       rows:
@@ -91,6 +92,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:tisztelt"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "You are emailing a company's customer service and don't know who will read it. Which opening fits?"
       options: ["Tisztelt Hölgyem/Uram!", "Szia!", "Kedves Anna!"]
