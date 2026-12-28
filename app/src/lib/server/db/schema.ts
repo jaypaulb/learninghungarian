@@ -222,7 +222,7 @@ export const userStoryProgress = pgTable(
 );
 
 // An exercise belongs to exactly one of a lesson, an assessment or a story. A story's current questions
-// are the rows whose content_version is the story's: older ones stay because answers refer to them.
+// are the rows that are not retired: older ones stay because answers refer to them.
 export const exercises = pgTable(
   'exercises',
   {
@@ -243,7 +243,7 @@ export const exercises = pgTable(
 
 export const srsItems = pgTable('srs_items', {
   id: text('id').primaryKey(),
-  kind: text('kind').notNull(), // vocab | grammar
+  kind: text('kind').notNull(), // vocab | grammar | phrase (of a story)
   payload: jsonb('payload').notNull(),
   // The dictionary word of a vocabulary card, where the look-up is certain of it (server/words/link.ts).
   entryId: integer('entry_id').references(() => dictEntries.id)
