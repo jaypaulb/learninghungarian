@@ -253,7 +253,7 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
 });
 
 test('manual: the exam pages and the study plan', async ({ page }) => {
-  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams,read,grammar', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams,read,grammar,practice', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
   try {
     await page.goto(`${url}/exams/about/ecl`);
     await picture(page, 'exam-page', undefined, 'E09');
