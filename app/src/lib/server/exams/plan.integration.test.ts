@@ -1,10 +1,13 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
 import {
   attemptLog, drills, examAttempts, examSections, exams, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress, users
 } from '$lib/server/db/schema';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { goalCounts } from './plan';
+
+const off = vi.hoisted(() => new Set<string>());
+vi.mock('$lib/features', async (original) => ({ ...(await original<typeof import('$lib/features')>()), isSwitchedOff: (path: string) => off.has(path) }));
 
 const lesson = (id: string, moduleId: string, status: 'draft' | 'reviewed' = 'reviewed') => ({ id, moduleId, position: 1, title: id, status, estimatedMinutes: 30 });
 const story = (id: string, level: 'A1' | 'B1') => ({
@@ -57,5 +60,10 @@ describe('what the planner counts', () => {
       mocks: { total: 2, done: 1, minutesLeft: 45 }
     });
     expect((await goalCounts(userId, 'origo', 'B1')).mocks).toEqual({ total: 0, done: 0, minutesLeft: 0 });
+
+    // Grammar on, practice off: no page can be marked as done, so none is counted.
+    off.add('/practice');
+    expect((await goalCounts(userId, 'ecl', 'B1')).grammar).toEqual({ total: 0, done: 0, minutesLeft: 0 });
+    off.clear();
   });
 });

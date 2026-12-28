@@ -5,7 +5,9 @@
 
   let { data, form } = $props();
   const values = $derived(form?.values ?? data.plan ?? { exam: 'ecl', level: 'B2', date: '' });
-  const listed = $derived(data.eclDates.some((d) => d.date === values.date));
+  const listed = $derived(
+    values.exam === 'ecl' && data.eclDates.some((d) => d.date === values.date && (d.levels as string[]).includes(values.level))
+  );
   const items = (week: Week) => KINDS.filter((k) => week.counts[k]).map((k) => named(week.counts[k], k));
   const field = 'mt-1 block w-full rounded-md border border-line bg-card px-3 py-2';
 </script>

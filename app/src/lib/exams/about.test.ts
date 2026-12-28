@@ -31,3 +31,12 @@ test('the ECL dates are those of ecl.md', () => {
     '2027-11-20 B2'
   ]);
 });
+
+test('the date and the residence condition are said in full, as claims.md says them', () => {
+  const [which] = ABOUT_PAGES;
+  const text = which.sections.flatMap((s) => s.statements.map((t) => t.text)).join(' ');
+  expect(text).toContain('Since 1 January 2025, applicants for these cards');
+  const residence = 'three years of continuous residence in Hungary before applying';
+  expect(text).toContain(residence);
+  expect(read('claims')).toContain(residence);
+});

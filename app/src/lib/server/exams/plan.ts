@@ -22,7 +22,7 @@ const tally = (done: ReturnType<typeof sql>, minutes: ReturnType<typeof sql>) =>
 /**
  * What the site has for this goal, counted now, and how much of it this learner has done: published
  * lessons up to the level, stories at the level, grammar pages up to the level (done once their drill
- * has an answer) and the mock papers for this exam. Areas that are switched off count nothing.
+ * has an answer) and the mock papers for this exam. Areas that are switched off count nothing (grammar also needs practice).
  */
 export async function goalCounts(userId: string, exam: PlanExam, level: Level): Promise<Counts> {
   const db = getDb();
@@ -42,7 +42,8 @@ export async function goalCounts(userId: string, exam: PlanExam, level: Level): 
         .leftJoin(userStoryProgress, and(eq(userStoryProgress.storyId, stories.id), eq(userStoryProgress.userId, userId)))
         .where(and(published, eq(stories.level, level)));
 
-  const [grammarRow] = isSwitchedOff('/grammar')
+  // The drill that marks a page as done is served and recorded only where practice is on too.
+  const [grammarRow] = isSwitchedOff('/grammar') || isSwitchedOff('/practice')
     ? [none]
     : await db
         .select(

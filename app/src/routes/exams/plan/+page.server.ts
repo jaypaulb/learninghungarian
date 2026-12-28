@@ -37,7 +37,7 @@ export const actions: Actions = {
     if (eclDate && !listed?.levels.includes(level)) return refuse(`That ECL date is not for level ${level}.`);
     const now = today();
     if (!isDate(date)) return refuse('Choose a date.');
-    if (date <= now || date > addDays(now, 3 * 365)) return refuse(`Choose a date after ${dayName(now)}, at most three years ahead.`);
+    if (date <= now || date > addDays(now, 3 * 365)) return refuse(`Choose a date after ${dayName(now)}, at most 1,095 days (three years) ahead.`);
 
     const counts = await goalCounts(locals.user.id, exam, level);
     const done = Object.fromEntries(KINDS.map((k) => [k, counts[k].done])) as Record<Kind, number>;

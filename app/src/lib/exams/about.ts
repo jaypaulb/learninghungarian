@@ -28,7 +28,7 @@ export const ABOUT_PAGES: AboutPage[] = [
     sections: [
       {
         heading: 'You are applying for a national or EU residence card',
-        statements: [s('Applicants for these cards must pass the cultural knowledge exam, written in Hungarian, unless they are exempt. The rules we read for the cards do not ask for a language certificate or name a language level.', 1, 2, 19)],
+        statements: [s('Since 1 January 2025, applicants for these cards must pass the cultural knowledge exam, written in Hungarian, unless they are exempt. The rules we read for the cards do not ask for a language certificate or name a language level.', 1, 2, 19)],
         links: [['Official page: the cultural knowledge exam', C1]]
       },
       {
@@ -43,7 +43,7 @@ export const ABOUT_PAGES: AboutPage[] = [
       },
       {
         heading: 'You are married to a Hungarian citizen',
-        statements: [s('It depends on how long, and on your case. After at least ten years of marriage, or five with a child born to you both, there is a route without the exam that asks for knowledge of Hungarian. The route after three years of marriage and three years of residence includes the exam.', 20)],
+        statements: [s('It depends on how long, and on your case. After at least ten years of marriage, or five with a child born to you both, there is a route without the exam that asks for knowledge of Hungarian. The route after at least three years of valid marriage and three years of continuous residence in Hungary before applying includes the exam.', 20)],
         links: [['The citizenship law (in Hungarian)', Z1]]
       },
       {

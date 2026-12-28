@@ -8,6 +8,8 @@ const counts = (lessons: number, done = 0): Counts => ({
   grammar: none,
   mocks: none
 });
+/** The same with a mock to sit, which keeps the last two weeks for it. */
+const withMock = (lessons: number, done = 0): Counts => ({ ...counts(lessons, done), mocks: { total: 1, done: 0, minutesLeft: 180 } });
 const START = '2027-01-04';
 const DATE = addDays(START, 84); // ten weeks of study, then two for mocks
 
@@ -41,7 +43,7 @@ test('more than 60 minutes a day is tight, and the date it offers is not', () =>
 const plan: ExamPlan = { exam: 'ecl', level: 'B2', date: DATE, start: START, done: { lessons: 0, stories: 0, grammar: 0, mocks: 0 } };
 
 test('the pace line', () => {
-  const at = (days: number, done: number) => paceLine(plan, counts(20, done), addDays(START, days));
+  const at = (days: number, done: number) => paceLine(plan, withMock(20, done), addDays(START, days));
   expect(at(6, 0)).toBe('On pace for 29 March'); // the first week is not over
   expect(at(14, 4)).toBe('On pace for 29 March');
   expect(at(14, 9)).toBe('On pace for 29 March'); // ahead is on pace
@@ -51,7 +53,30 @@ test('the pace line', () => {
 });
 
 test('content that arrives later is part of the plan', () => {
-  expect(paceLine(plan, counts(40, 4), addDays(START, 14))).toBe('About four lessons behind for 29 March');
+  expect(paceLine(plan, withMock(40, 4), addDays(START, 14))).toBe('About four lessons behind for 29 March');
+});
+
+test('no days are kept for mock exams when none is left', () => {
+  const c = counts(30); // 600 minutes
+  expect(schedule(c, START, addDays(START, 15)).perDay).toBe(40);
+  expect(schedule(c, START, addDays(START, 14)).perDay).toBe(43);
+  expect(schedule(c, START, addDays(START, 5)).earliest).toBe(addDays(START, 10));
+  const sat = { ...c, mocks: { total: 2, done: 2, minutesLeft: 0 } };
+  expect(schedule(sat, START, addDays(START, 15)).perDay).toBe(40);
+  // The pace line spreads over all the days too: half of them over, half of the lessons due.
+  expect(paceLine({ ...plan, date: addDays(START, 28) }, sat, addDays(START, 14))).toContain('About 15 lessons behind');
+});
+
+test('the week list and the pace line agree', () => {
+  const short: ExamPlan = { ...plan, date: addDays(START, 14) };
+  const first = schedule(counts(3), START, short.date).weeks[0].counts.lessons;
+  expect(paceLine(short, counts(3, first), addDays(START, 7))).toMatch(/^On pace/);
+  expect(paceLine(short, counts(3, first - 1), addDays(START, 7))).toMatch(/^About one lesson behind/);
+});
+
+test('a starting count for something no longer counted is not owed', () => {
+  const saved: ExamPlan = { ...plan, done: { ...plan.done, grammar: 5 } };
+  expect(paceLine(saved, counts(0), addDays(START, 14))).toMatch(/^On pace/);
 });
 
 test('isDate takes only real days', () => {
