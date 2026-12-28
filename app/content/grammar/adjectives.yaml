@@ -16,6 +16,13 @@ provenance:
 lessons: [a1-adjectives]
 related: [to-be, plural-nouns]
 drill: drill-adjectives
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "a nagy házak"
+  - "A ház nagy"
+  - "A házak nagyok"
+  - "Fáradtak vagyunk"
+  - "A pirosat kérem"
 blocks:
   - type: prose
     payload:

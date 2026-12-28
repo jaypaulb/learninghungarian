@@ -16,6 +16,9 @@ provenance:
 lessons: [a1-nouns-articles]
 related: [vowel-harmony, numbers-and-counting, adjectives]
 drill: drill-plural-nouns
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Szeretem az almát"
 blocks:
   - type: prose
     payload:
