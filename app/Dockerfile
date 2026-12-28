@@ -17,6 +17,8 @@ RUN npm ci --omit=dev
 COPY --from=build /app/build ./build
 COPY --from=build /app/drizzle ./drizzle
 COPY scripts ./scripts
+# the content importer loads these as they are (scripts/content-schema.mjs); src/lib/server/content/production-image.test.ts keeps this list complete
+COPY src/lib/engine ./src/lib/engine
 COPY content ./content
 # the content importer checks audio against the manifest, not the files
 COPY audio-manifest.json image-manifest.json ./
