@@ -23,7 +23,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     const story = body.ref.startsWith('story:');
     if (story && !storableAnswer(event.answerText ?? '')) throw error(400, 'answer is too long or not well-formed text');
     const [area, record] = story ? ['/read', recordDictation] : ['/practice', recordDrillAnswer];
-    if (isSwitchedOff(area) || !(await record(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such item');
+    const options = { ...event, endsRound: body.endsRound === true };
+    if (isSwitchedOff(area) || !(await record(locals.user.id, body.ref, body.result, options))) throw error(404, 'no such item');
     return json({ ok: true });
   }
   // 409 makes the page load again, without the exercise (send-answer.ts).

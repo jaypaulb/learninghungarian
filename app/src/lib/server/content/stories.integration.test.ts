@@ -10,7 +10,8 @@ import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
-import { audioUrlFor } from '../../../../scripts/audio-lib.mjs';
+import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
+import { hasVoice, loadManifest } from '../../../../scripts/audio-manifest.mjs';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
 import { passHash, storyLists } from '../../../../scripts/story-pass.mjs';
@@ -20,6 +21,18 @@ vi.mock('$lib/features', async (original) => ({
   ...(await original<typeof import('$lib/features')>()),
   isSwitchedOff: (path: string) => path === '/read' && features.readIsOff
 }));
+
+/** A line that ends in a digit, in the man's voice only: no real clip is one. */
+const HUNDRED = 'Ez 100.';
+vi.mock('../../../../scripts/audio-manifest.mjs', async (original) => {
+  const real = await original<typeof import('../../../../scripts/audio-manifest.mjs')>();
+  const loadManifest = (...args: Parameters<typeof real.loadManifest>) => {
+    const manifest = real.loadManifest(...args);
+    real.addClip(manifest, { text: 'Ez 100.', voice: 'm', bundle: 'test', sha256: 'x' });
+    return manifest;
+  };
+  return { ...real, loadManifest };
+});
 
 const type = contentTypes.find((t) => t.name === 'stories')!;
 
@@ -246,6 +259,32 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
 
     await type.importAll(client as unknown as pg.PoolClient, []); // the story is withdrawn
     expect(await cards()).toEqual(now);
+  });
+
+  it('gives each line of a real-life dialogue, and the card of a phrase in it, the voice of its speaker', async () => {
+    const hello = 'Jó napot kívánok!'; // has both voices
+    const [woman, man] = ['három óra', 'kétszáz forint']; // each has one
+    const voices = (hu: string) => ['f', 'm', 'n'].filter((v) => hasVoice(loadManifest(), audioId(hu), v));
+    expect([hello, woman, man].map(voices)).toEqual([['f', 'm'], ['n'], ['m']]);
+    const line = (hu: string, speaker: string, i: number) => ({
+      id: `s${i}`, hu, en: 'x', speaker, tokens: hu.replace(/[!.]/, '').split(' ').map((t) => ({ t, g: 'x', lemma: t.toLowerCase() }))
+    });
+    await load((s) =>
+      Object.assign(s, {
+        series: 'real-life', register: 'formal', version: 400, newWords: [],
+        sentences: [line(hello, 'a', 1), line(woman, 'a', 2), line(man, 'b', 3), line(HUNDRED, 'b', 4)],
+        phrases: [{ n: 1, hu: hello, en: 'Hello!' }, { n: 2, hu: 'Kétszáz forint.', en: '200 forints.' }, { n: 3, hu: 'Köszönöm szépen!', en: 'Thank you!' }, { n: 4, hu: HUNDRED, en: 'x' }]
+      })
+    );
+    expect((await rows('SELECT audio_url FROM story_sentences WHERE story_id=$1 ORDER BY position')).map((r) => r.audio_url)).toEqual([
+      audioUrlFor(hello), audioUrlFor(woman, 'n'), audioUrlFor(man, 'm'), audioUrlFor(HUNDRED, 'm')
+    ]);
+    expect((await rows("SELECT payload FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':') ORDER BY id")).map((r) => r.payload)).toEqual([
+      { front: hello, back: 'Hello!', audioUrl: audioUrlFor(hello), oneVoice: true },
+      { front: 'Kétszáz forint.', back: '200 forints.', audioUrl: audioUrlFor(man, 'm'), oneVoice: true },
+      { front: 'Köszönöm szépen!', back: 'Thank you!', audioUrl: audioUrlFor('Köszönöm szépen!') }, // nobody says it: both voices
+      { front: HUNDRED, back: 'x', audioUrl: audioUrlFor(HUNDRED, 'm'), oneVoice: true }
+    ]);
   });
 
   describe('the card of a phrase never gets another text', () => {
