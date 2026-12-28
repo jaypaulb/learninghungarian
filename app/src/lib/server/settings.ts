@@ -18,3 +18,16 @@ export async function setSetting(userId: string, key: string, value: unknown): P
       set: { data: sql`${userSettings.data} || excluded.data` }
     });
 }
+
+/** Adds `item` to, or removes it from, a list setting. One statement, so that two saves at the same moment both count. */
+export async function setListItem(userId: string, key: string, item: string, present: boolean): Promise<void> {
+  const others = sql`coalesce(${userSettings.data} -> ${key}::text, '[]'::jsonb) - ${item}::text`;
+  const list = present ? sql`(${others}) || to_jsonb(${item}::text)` : others;
+  await getDb()
+    .insert(userSettings)
+    .values({ userId, data: { [key]: present ? [item] : [] } })
+    .onConflictDoUpdate({
+      target: userSettings.userId,
+      set: { data: sql`jsonb_set(${userSettings.data}, array[${key}::text], ${list})` }
+    });
+}

@@ -53,6 +53,8 @@ services:
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
+      # spoken AI replies (nyolc-tts.yml): http://nyolc-tts:8000
+      TTS_BASE_URL: ${NYOLC_TTS_BASE_URL:-}
       # feedback -> PII-free GitHub issues (empty = skipped-with-log)
       GITHUB_FEEDBACK_TOKEN: ${NYOLC_GITHUB_FEEDBACK_TOKEN:-}
       ADMIN_EMAILS: ${NYOLC_ADMIN_EMAILS:-jaypaulb@gmail.com}

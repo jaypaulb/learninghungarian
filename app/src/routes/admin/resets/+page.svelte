@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data, form } = $props();
 </script>
 
-<svelte:head><title>Password resets · Magyarul</title></svelte:head>
+<Meta title="Password resets · Magyarul" description="Administration." path="/admin/resets" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/admin/feedback" class="text-sm text-teal-700 hover:underline">&larr; Feedback</a>

@@ -24,7 +24,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
-| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper per its release notes |
+| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper through [services/tts](../services/tts/README.md) |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
 | Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
@@ -87,6 +87,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
@@ -135,10 +136,10 @@ No test may call a real service or need a key.
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Spoken replies (`services/tts`) | `TTS_BASE_URL` unset (never in production) | Half a second of silence, MP3 |
 
-`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL`, so tests always use the mock. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL` after sourcing `dev-env.sh`.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `TTS_BASE_URL`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL TTS_BASE_URL` after sourcing `dev-env.sh`.
 
-Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
 
@@ -163,6 +164,12 @@ A table that stores anything about a user:
 A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
 
 An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+
+Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. An endpoint that takes JSON on the strength of the session cookie calls `requireSameOriginJson` (`app/src/lib/server/same-origin-json.ts`). What the browser keeps is described on the About page.
+
+A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
+
+Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
 
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
@@ -293,7 +300,41 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
 
 ## Public pages
 
-*Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.
+A public page is one a visitor can open without signing in and that search engines should find. Do all four.
+
+1. **Sitemap.** Add one file, `app/src/lib/server/seo/sources/<name>.ts`. `/sitemap.xml` finds it by itself:
+
+   ```ts
+   import { registerSitemapSource } from '../sitemap';
+
+   registerSitemapSource('stories', {
+     under: '/read',
+     count: () => countPublishedStories(),
+     page: async (offset, limit) => (await publishedStories(offset, limit)).map((s) => ({ path: `/read/${s.id}` }))
+   });
+   ```
+
+   A source gives three things. A child file of a large sitemap loads only its own source, so none of them may load everything:
+
+   - `under`: the address its pages are under. While that area is switched off, neither function is called.
+   - `count()`: how many addresses, counted in the database (`select count(*)`), not by loading the rows.
+   - `page(offset, limit)`: that slice, with `.offset()` and `.limit()` in the query and an `orderBy` on a unique column.
+
+   Both functions must use the same filter, and list published things only. `lastmod` (`2026-12-31`) is optional.
+
+2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
+
+   ```svelte
+   <Meta title="{data.story.title} · Magyarul" description={data.story.summary} path="/read/{data.story.id}" />
+   ```
+
+   Also takes `image` (default `/og-default.png`), `jsonLd` (structured data, without `@context`) and `noindex`. A private or placeholder page uses `Meta` with `noindex`.
+
+3. **Budget.** In the page's browser test, as a visitor: `await page.goto(path); await expectWithinBudget(page);` (`./helpers/perf`). Under 200 kB of compressed JavaScript and fewer than 25 requests. If it fails, make the page lighter; never raise the budget. Load nothing before it is needed (audio is `preload="none"`).
+
+4. **Accessibility.** An `expectNoA11yViolations` test tagged `@a11y` (see "Adding a test").
+
+`scripts/lighthouse.sh <path>` prints Lighthouse's four scores from the running test stack. Release packages use it.
 
 ## The pull request
 

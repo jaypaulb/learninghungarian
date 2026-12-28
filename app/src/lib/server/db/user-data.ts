@@ -4,10 +4,12 @@ import { getDb } from '$lib/server/db';
 import {
   aiUsage,
   attemptLog,
+  examAttempts,
   exerciseProgress,
   feedback,
   lessonProgress,
   passwordResets,
+  reviewLog,
   sessions,
   userSettings,
   userSkillState,
@@ -20,7 +22,7 @@ type EmailTable = PgTable & { email: PgColumn };
 
 export type UserDataEntry =
   /** In the account export, as `section`. Deleted with the account. */
-  | { table: UserTable; section: string; export: string[] }
+  | { table: UserTable; section: string; export: string[]; redact?: (row: Record<string, unknown>) => Record<string, unknown> }
   /** The same, for a table without a user reference: its rows belong to whoever has the address in `byEmail`. */
   | { table: PgTable; byEmail: PgColumn; section: string; export: string[] }
   /** Not in the export, for this reason. Deleted with the account. */
@@ -69,7 +71,23 @@ export const USER_DATA: UserDataEntry[] = [
     'intervalDays',
     'dueAt',
     'reps',
-    'lapses'
+    'lapses',
+    'stability',
+    'difficulty',
+    'fsrsState',
+    'lastReviewAt',
+    'scheduler'
+  ]),
+  exported('reviewLog', reviewLog, [
+    'srsItemId',
+    'skill',
+    'modality',
+    'direction',
+    'rating',
+    'eventId',
+    'reviewedAt',
+    'elapsedDays',
+    'scheduledDays'
   ]),
   exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
@@ -95,6 +113,11 @@ export const USER_DATA: UserDataEntry[] = [
     'occurredAt',
     'receivedAt'
   ]),
+  {
+    ...exported('examAttempts', examAttempts, ['id', 'userId', 'examId', 'startedAt', 'finishedAt', 'state', 'answers', 'scores']),
+    // The copy of the paper holds the answer key and the recordings' texts: only once the exam is over.
+    redact: (row) => (row.finishedAt ? row : { ...row, state: { ...(row.state as object), paper: undefined } })
+  } as UserDataEntry,
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens']),
   // No foreign key: a reset can be requested for an address that has no account.
@@ -109,7 +132,13 @@ export async function exportUserData(user: Pick<User, 'id' | 'email'>): Promise<
     if (!('export' in entry)) continue;
     const columns = Object.fromEntries(entry.export.map((c) => [c, (entry.table as unknown as Record<string, PgColumn>)[c]]));
     const mine = 'byEmail' in entry ? eq(entry.byEmail, user.email) : eq(entry.table.userId, user.id);
-    sections[entry.section] = await getDb().select(columns).from(entry.table).where(mine);
+    const { id } = entry.table as unknown as { id?: PgColumn }; // the logs count up, so this is the order of arrival
+    const rows = await getDb()
+      .select(columns)
+      .from(entry.table)
+      .where(mine)
+      .orderBy(...(id ? [id] : []));
+    sections[entry.section] = 'redact' in entry && entry.redact ? rows.map(entry.redact) : rows;
   }
   return sections;
 }

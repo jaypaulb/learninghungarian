@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).
   const sources = [
     { name: 'Wiktionary, via kaikki.org', use: 'Dictionary', licence: 'CC BY-SA and GFDL', url: 'https://kaikki.org/dictionary/Hungarian/' },
@@ -7,7 +8,9 @@
     { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks', licence: 'CC BY-SA 4.0', url: 'https://github.com/hermitdave/FrequencyWords' },
     { name: 'Tatoeba', use: 'Example sentences, and their audio where allowed', licence: 'Text CC BY 2.0 FR, credited to each author; audio set by each contributor', url: 'https://tatoeba.org' },
     { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
-    { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
+    { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0 (anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one)', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
+    { name: 'Piper', use: 'Speech engine inside the speech service', licence: 'GPL-3.0-or-later', url: 'https://github.com/OHF-Voice/piper1-gpl' },
+    { name: 'Mozilla Common Voice 17.0 (Hungarian)', use: 'Transcripts for testing speech recognition', licence: 'CC0', url: 'https://commonvoice.mozilla.org' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
     { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
@@ -15,10 +18,7 @@
   ];
 </script>
 
-<svelte:head>
-  <title>Credits · Magyarul</title>
-  <meta name="description" content="The outside sources Magyarul uses, what each is used for, and its licence." />
-</svelte:head>
+<Meta title="Credits · Magyarul" description="The outside sources Magyarul uses, what each is used for, and its licence." path="/credits" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
