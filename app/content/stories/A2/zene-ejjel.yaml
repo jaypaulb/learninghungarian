@@ -1,0 +1,348 @@
+id: story-zene-ejjel
+title: "Zene éjjel"
+titleEn: "Music at night"
+level: A2
+series: budapest
+position: 24
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "gitár", "gitározik" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este tizenegy óra volt. David már az ágyban feküdt."
+    en: "It was eleven o'clock at night. David was already lying in bed."
+    tokens:
+      - { t: "Este", g: "at night", lemma: "este" }
+      - { t: "tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "feküdt", g: "was lying", lemma: "fekszik", parts: ["feküd", "t"] }
+  - id: s2
+    hu: "Ekkor zenét hallott. Valaki gitározott a házban."
+    en: "Then he heard music. Somebody was playing the guitar in the building."
+    tokens:
+      - { t: "Ekkor", g: "then, at that moment", lemma: "ekkor" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "hallott", g: "heard", lemma: "hall", parts: ["hall", "ott"] }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "gitározott", g: "was playing the guitar", lemma: "gitározik", parts: ["gitároz", "ott"], tags: ["3sg", "indefinite", "past"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "building + in", lemma: "ház", parts: ["ház", "ban"] }
+  - id: s3
+    hu: "– Hallod ezt? – kérdezte."
+    en: "\"Can you hear that?\" he asked."
+    tokens:
+      - { t: "Hallod", g: "you hear", lemma: "hall", parts: ["Hall", "od"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s4
+    hu: "– Hallom – mondta Emma. – Szörnyű!"
+    en: "\"I can,\" said Emma. \"It's terrible!\""
+    tokens:
+      - { t: "Hallom", g: "I hear", lemma: "hall", parts: ["Hall", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Szörnyű", g: "terrible", lemma: "szörnyű" }
+  - id: s5
+    hu: "Minden este hallották a gitárt."
+    en: "They heard the guitar every evening."
+    tokens:
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "hallották", g: "heard (they)", lemma: "hall", parts: ["hall", "ott", "ák"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gitárt", g: "guitar (object)", lemma: "gitár", parts: ["gitár", "t"] }
+  - id: s6
+    hu: "Mindig ugyanaz a dal szólt, és mindig volt benne egy hiba."
+    en: "The same song was always playing, and there was always a mistake in it."
+    tokens:
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "ugyanaz", g: "the same", lemma: "ugyanaz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dal", g: "song", lemma: "dal" }
+      - { t: "szólt", g: "was playing", lemma: "szól", parts: ["szól", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "volt", g: "there was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hiba", g: "mistake", lemma: "hiba" }
+  - id: s7
+    hu: "Reggel a szomszédok a lépcsőn beszélgettek."
+    en: "In the morning the neighbours were talking on the stairs."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "beszélgettek", g: "were chatting", lemma: "beszélget", parts: ["beszélget", "t", "ek"] }
+  - id: s8
+    hu: "– Ki gitározik éjjel? – kérdezte Kati néni. – A macska már nem tud aludni!"
+    en: "\"Who plays the guitar at night?\" asked Auntie Kati. \"The cat can't sleep any more!\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "gitározik", g: "plays the guitar", lemma: "gitározik", parts: ["gitároz", "ik"] }
+      - { t: "éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "can", lemma: "tud" }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+  - id: s9
+    hu: "– Én nem – mondta David."
+    en: "\"Not me,\" said David."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s10
+    hu: "– Én sem – mondta Ádám. Az arca piros volt."
+    en: "\"Not me either,\" said Ádám. His face was red."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s11
+    hu: "Este Lili nem feküdt le. Kinyitotta az ajtót, és figyelt."
+    en: "In the evening Lili didn't go to bed. She opened the door and listened."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "feküdt", g: "went to bed (with le)", lemma: "fekszik", parts: ["feküd", "t"] }
+      - { t: "le", g: "(part of the verb: go to bed)", lemma: "le" }
+      - { t: "Kinyitotta", g: "opened", lemma: "kinyit", parts: ["Kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "figyelt", g: "listened", lemma: "figyel", parts: ["figyel", "t"] }
+  - id: s12
+    hu: "A zene az első emeleten szólt."
+    en: "The music was playing on the first floor."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "szólt", g: "was playing", lemma: "szól", parts: ["szól", "t"] }
+  - id: s13
+    hu: "Lili lement, és kopogott. Ádám kinyitotta az ajtót. Egy gitár volt nála."
+    en: "Lili went down and knocked. Ádám opened the door. He had a guitar with him."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "lement", g: "went down", lemma: "lemegy", parts: ["lemen", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "gitár", g: "guitar", lemma: "gitár" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+  - id: s14
+    hu: "– Te vagy az! – mondta Lili."
+    en: "\"It's you!\" said Lili."
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "az", g: "it", lemma: "az", pos: pron }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s15
+    hu: "– Pszt! Ez titok – mondta Ádám. – Szombaton lesz Kati néni születésnapja."
+    en: "\"Shh! It's a secret,\" said Ádám. \"It's Auntie Kati's birthday on Saturday.\""
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "születésnapja", g: "her birthday", lemma: "születésnap", parts: ["születésnap", "ja"] }
+  - id: s16
+    hu: "Lili a gitárt nézte."
+    en: "Lili looked at the guitar."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gitárt", g: "guitar (object)", lemma: "gitár", parts: ["gitár", "t"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s17
+    hu: "– Ezt a dalt tanulom, de nagyon nehéz – mondta Ádám."
+    en: "\"I'm learning this song, but it's very hard,\" said Ádám."
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "tanulom", g: "I am learning", lemma: "tanul", parts: ["tanul", "om"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: adj }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+  - id: s18
+    hu: "Lili gondolkodott."
+    en: "Lili thought about it."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+  - id: s19
+    hu: "– Ha mindenki énekel, senki sem hallja a gitárt – mondta."
+    en: "\"If everybody sings, nobody can hear the guitar,\" she said."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "énekel", g: "sings", lemma: "énekel" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "hallja", g: "hears", lemma: "hall", parts: ["hall", "ja"], tags: ["3sg", "definite", "present"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gitárt", g: "guitar (object)", lemma: "gitár", parts: ["gitár", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s20
+    hu: "Szombaton minden szomszéd ott állt Kati néni ajtaja előtt."
+    en: "On Saturday all the neighbours were standing in front of Auntie Kati's door."
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "ajtaja", g: "her door", lemma: "ajtó", parts: ["ajta", "ja"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s21
+    hu: "Ádám gitározott, a többiek pedig nagyon hangosan énekeltek."
+    en: "Ádám played the guitar, and the others sang very loudly."
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "gitározott", g: "was playing the guitar", lemma: "gitározik", parts: ["gitároz", "ott"], tags: ["3sg", "indefinite", "past"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többiek", g: "the others", lemma: "többi", parts: ["többi", "ek"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "énekeltek", g: "sang (they)", lemma: "énekel", parts: ["énekel", "t", "ek"] }
+  - id: s22
+    hu: "Kati néni sírt és nevetett."
+    en: "Auntie Kati cried and laughed."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s23
+    hu: "– Milyen szép! – mondta. – De most már tudom, ki gitározott éjjel!"
+    en: "\"How beautiful!\" she said. \"But now I know who was playing the guitar at night!\""
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "by now", lemma: "már" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "ki", g: "who", lemma: "ki", pos: pron }
+      - { t: "gitározott", g: "was playing the guitar", lemma: "gitározik", parts: ["gitároz", "ott"], tags: ["3sg", "indefinite", "past"] }
+      - { t: "éjjel", g: "at night", lemma: "éjjel" }
+  - id: s24
+    hu: "Ádám arca megint piros volt."
+    en: "Ádám's face was red again."
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s25
+    hu: "Este tizenegykor csend volt a házban."
+    en: "At eleven o'clock at night the building was quiet."
+    tokens:
+      - { t: "Este", g: "at night", lemma: "este" }
+      - { t: "tizenegykor", g: "eleven + at", lemma: "tizenegy", parts: ["tizenegy", "kor"] }
+      - { t: "csend", g: "quiet", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "building + in", lemma: "ház", parts: ["ház", "ban"] }
+  - id: s26
+    hu: "– Hallod ezt? – kérdezte David."
+    en: "\"Can you hear that?\" asked David."
+    tokens:
+      - { t: "Hallod", g: "you hear", lemma: "hall", parts: ["Hall", "od"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s27
+    hu: "– Nem hallok semmit – mondta Emma. – Végre!"
+    en: "\"I can't hear anything,\" said Emma. \"At last!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "hallok", g: "I hear", lemma: "hall", parts: ["hall", "ok"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Végre", g: "at last", lemma: "végre" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit hallott David este?"
+      options: [ "A tévét", "Egy gitárt", "A macskát" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol szólt a zene?"
+      options: [ "Az első emeleten", "A második emeleten", "A harmadik emeleten" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért gitározott Ádám éjjel?"
+      options: [ "Mert nem tudott aludni.", "Mert Lili kérte.", "Mert egy dalt tanult." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért énekeltek a szomszédok hangosan?"
+      options: [ "Mert nem hallották a zenét.", "Mert Lili szerint így senki sem hallja a gitárt.", "Mert Kati néni nem hall jól." ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hallod ezt?", en: "Can you hear that?" }
+  - { n: 2, hu: "Ez titok.", en: "It's a secret." }
+  - { n: 3, hu: "Milyen szép!", en: "How beautiful!" }
+  - { n: 4, hu: "Nem hallok semmit.", en: "I can't hear anything." }
