@@ -5,7 +5,7 @@
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia asks automated clients to say what they are. No personal details.
-const AGENT = 'MagyarulAudioBuild/1.0 (free Hungarian course; audio build script)';
+const AGENT = 'audio-build-script/1.0 (language-learning course; fetches pronunciation recordings it credits)';
 // Wikimedia allows a client that gives no contact address about 10 file requests a minute.
 const FILE_PAUSE = 6500;
 const API_PAUSE = 1000;
