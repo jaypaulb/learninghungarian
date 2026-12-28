@@ -31172,10 +31172,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "56b9d44ff53d2902b803c0265c332b06d65b1723605a54c0a835950bd132ed8b",
-    "qa": "flagged",
-    "heard": "Jábor, hol vagy?",
-    "why": "word error rate 0.33",
+    "sha256": "3e04f06a38c96d72ad300c61fbb3db9a55d787637bfe41a4623b366c85122a0b",
+    "qa": "pass",
     "tries": 1
    },
    {
@@ -31221,10 +31219,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "aea41b952e5e98fcd52f998e255ba61c2df0f324a054e2a966495369b65e459a",
-    "qa": "flagged",
-    "heard": "Két kenyér, nem két kenyér.",
-    "why": "word error rate 0.20"
+    "sha256": "95ac004fffce28555ca13df1f1e0aebcda75a6b9da6b60f8fadf2b6a983c6360",
+    "qa": "pass",
+    "tries": 2
    },
    {
     "voice": "m",

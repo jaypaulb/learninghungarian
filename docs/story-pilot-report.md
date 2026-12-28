@@ -39,7 +39,7 @@ Minutes are elapsed time of the authoring agent (Claude Opus 5.6). They are not 
 | Codex, round 2 (after the fixes) | 54 | 32 | Repeats of rejected points, finer points, and one mistake that a fix had brought in |
 | Codex, round 3 (three stories rewritten in round 2) | 8 | 3 | One question that a fix had made ambiguous |
 | Gemini | not run | – | By the owner's instruction of 2026-12-28 |
-| `audio:qa` (384 clips, transcriber large-v3) | 54 failed first | 31 | 31 passed after a new take. 21 are left for a listener, mostly names the transcriber spells its own way. 2 still fail |
+| `audio:qa` (384 clips, transcriber large-v3) | 54 failed first | 33 | 33 passed after a new take. 21 are left for a listener, mostly names the transcriber spells its own way |
 | Native reviewers | none | – | Nobody has confirmed or corrected a sentence in the review queue yet |
 
 Findings per story:
@@ -72,10 +72,9 @@ A clip shared by two stories counts in both.
   - *Glosses that mislead in their sentence*, the largest group.
   - It found **no spelling mistake and no wrong ending**.
 - **Rejected Codex findings** were mostly of four kinds: changes to the owner's own sentences; corrections that need grammar above A1; notes for which the format has no place (that `néni`, auntie, is a polite word for any older woman was raised in six reviews); and matters of taste. It raises a rejected point again in the next round, because the prompt cannot tell it what was decided.
-- **`audio:qa`** passed 330 of 384 clips at once and flagged 54. A new take repaired 31. Of the 23 left:
-  - 21 are marked for listening. In most of them the transcriber writes a name or a sound its own way (`Lily` for `Lili`, `Dávid` for `David`, `Wow` for `Vau`), which no new take will change.
-  - 2 are still flagged, both in the female voice: `– Gábor? Hol vagy?` (Gábor? Where are you?) and `– Hét kenyér? Nem két kenyér?` (Seven loaves? Not two loaves?). The second was heard as "Két kenyér", and the story turns on exactly that difference, so a person has to hear it. The shared transcriber stopped answering before these two could be bought again.
-  - The check treats `két` and `kettő` (both: two) as the same word and does not judge very short clips by their text. The other `két`/`hét` (two/seven) sentences of `Két kenyér` deserve a listener too, although they passed.
+- **`audio:qa`** passed 330 of 384 clips at once and flagged 54. A new take repaired 33. One of them mattered: in `– Hét kenyér? Nem két kenyér?` (Seven loaves? Not two loaves?) the first word was heard as `két` (two), and the story turns on exactly that difference.
+  - The other 21 are marked for listening. In most of them the transcriber writes a name or a sound its own way (`Lily` for `Lili`, `Dávid` for `David`, `Wow` for `Vau`), which no new take will change.
+  - The check treats `két` and `kettő` (both: two) as the same word and does not judge very short clips by their text. So the `két`/`hét` (two/seven) sentences of `Két kenyér` deserve a listener too, although they passed.
 
 ## What stays open
 
