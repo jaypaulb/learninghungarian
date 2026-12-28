@@ -21,36 +21,36 @@
 <div>
   <div class="flex items-center gap-2">
     {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label="Hear the word" />{/if}
-    <p class="text-sm font-semibold text-slate-600">
+    <p class="text-sm font-semibold text-text-muted">
       🃏 Flashcard: do you know what this means? Recall it, then tap the card to check.
     </p>
   </div>
   {#if graded}
     <!-- only now can the words be tapped: before, a tap would give the meaning away -->
-    <div class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
-      <span class="text-lg font-semibold text-slate-700" lang="hu"><HuText text={payload.front} /></span>
-      <span class="mx-2 text-slate-600">=</span>
-      <span class="text-lg text-teal-700">{payload.back}</span>
+    <div class="mt-2 w-full rounded-xl border border-panel-line bg-panel p-6 text-center">
+      <span class="text-lg font-semibold text-text" lang="hu"><HuText text={payload.front} /></span>
+      <span class="mx-2 text-text-muted">=</span>
+      <span class="text-lg text-action">{payload.back}</span>
     </div>
   {:else}
     <button
       onclick={() => (flipped = !flipped)}
-      class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center hover:bg-slate-100"
+      class="mt-2 w-full rounded-xl border border-panel-line bg-panel p-6 text-center hover:bg-panel-muted"
     >
       <span class="sr-only">flip card:</span>
       {#if flipped}
-        <span class="text-lg font-semibold text-slate-700">{payload.back}</span>
+        <span class="text-lg font-semibold text-text">{payload.back}</span>
       {:else}
-        <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
-        <span class="mt-1 block text-xs font-normal text-slate-600">tap to reveal</span>
+        <span class="text-lg font-semibold text-text" lang="hu">{payload.front}</span>
+        <span class="mt-1 block text-xs font-normal text-text-muted">tap to reveal</span>
       {/if}
     </button>
   {/if}
   {#if flipped && !graded}
-    <p class="mt-2 text-center text-xs text-slate-600">Be honest: this schedules when you'll see the word again.</p>
+    <p class="mt-2 text-center text-xs text-text-muted">Be honest: this schedules when you'll see the word again.</p>
     <div class="mt-1"><GradeButtons onGrade={grade} /></div>
   {:else if graded}
-    <p class="mt-2 text-center text-sm text-slate-600" role="status" data-testid="feedback">
+    <p class="mt-2 text-center text-sm text-text-muted" role="status" data-testid="feedback">
       Saved! This word will come back for review at the right time.
     </p>
   {/if}

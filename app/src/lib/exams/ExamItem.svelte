@@ -39,7 +39,7 @@
         {part}{#if i < parts.length - 1}
           {#if item.type === 'dropdown'}
             <select
-              class="mx-1 min-h-11 max-w-[calc(100%-0.5rem)] rounded-md border border-slate-500 bg-card px-2"
+              class="mx-1 min-h-11 max-w-[calc(100%-0.5rem)] rounded-md border border-field-strong bg-card px-2"
               aria-label="{label}: choose"
               value={(value as string) ?? ''}
               onchange={(e) => onanswer(e.currentTarget.value)}
@@ -49,7 +49,7 @@
             </select>
           {:else}
             <input
-              class="mx-1 min-h-11 w-40 max-w-full rounded-md border border-slate-500 px-3 text-center"
+              class="mx-1 min-h-11 w-40 max-w-full rounded-md border border-field-strong px-3 text-center"
               aria-label="{label}: your answer"
               autocomplete="off"
               autocapitalize="off"

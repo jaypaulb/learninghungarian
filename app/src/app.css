@@ -46,6 +46,83 @@
     --color-error-tint: 254 242 242;
     --color-info-strong: 7 89 133;
     --color-info-tint: 224 242 254;
+    --color-action-soft: 204 251 241;
+    --color-action-border: 94 234 212;
+    --color-panel: 248 250 252;
+    --color-panel-muted: 241 245 249;
+    --color-panel-line: 226 232 240;
+    --color-field-line: 203 213 225;
+    --color-field-strong: 100 116 139;
+    --color-heading: 30 41 59;
+    --color-divider: 214 211 209;
+    --color-success-soft: 236 253 245;
+    --color-success-line: 110 231 183;
+    --color-success-border: 16 185 129;
+    --color-success-mark: 5 150 105;
+    --color-warning-soft: 255 251 235;
+    --color-warning-line: 253 230 138;
+    --color-warning-border: 252 211 77;
+    --color-warning-mark: 245 158 11;
+    --color-warning: 180 83 9;
+    --color-warning-heading: 120 53 15;
+    --color-error-line: 252 165 165;
+    --color-error-border: 248 113 113;
+    --color-error-emphasis: 220 38 38;
+    color-scheme: light;
+  }
+  .dark-palette {
+    color-scheme: dark;
+    --color-action: 94 234 212;
+    --color-action-hover: 153 246 228;
+    --color-action-tint: 21 54 56;
+    --color-action-line: 31 80 77;
+    --color-on-action: 10 32 35;
+    --color-focus: 94 234 212;
+    --color-surface: 15 22 30;
+    --color-card: 25 35 46;
+    --color-line: 51 65 79;
+    --color-text: 215 225 235;
+    --color-text-strong: 244 248 252;
+    --color-text-muted: 183 199 216;
+    --color-success: 110 231 183;
+    --color-success-strong: 167 243 208;
+    --color-success-tint: 20 63 50;
+    --color-warning-strong: 255 222 147;
+    --color-warning-tint: 66 49 24;
+    --color-error: 255 166 166;
+    --color-error-tint: 72 35 43;
+    --color-info-strong: 157 222 255;
+    --color-info-tint: 23 53 76;
+    --color-action-soft: 30 66 66;
+    --color-action-border: 61 137 130;
+    --color-panel: 34 44 55;
+    --color-panel-muted: 41 53 65;
+    --color-panel-line: 54 67 81;
+    --color-field-line: 100 119 140;
+    --color-field-strong: 150 168 187;
+    --color-heading: 232 238 246;
+    --color-divider: 88 101 114;
+    --color-success-soft: 19 53 45;
+    --color-success-line: 49 148 111;
+    --color-success-border: 52 190 139;
+    --color-success-mark: 94 232 173;
+    --color-warning-soft: 55 40 22;
+    --color-warning-line: 127 96 43;
+    --color-warning-border: 195 147 55;
+    --color-warning-mark: 255 205 87;
+    --color-warning: 255 204 112;
+    --color-warning-heading: 255 231 182;
+    --color-error-line: 181 86 91;
+    --color-error-border: 242 118 123;
+    --color-error-emphasis: 255 158 158;
+  }
+  :root[data-theme='dark'] {
+    @apply dark-palette;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      @apply dark-palette;
+    }
   }
   /* Keeps a focused control clear of the phone's fixed bottom bar (WCAG 2.4.11). */
   @media (max-width: 767px) {

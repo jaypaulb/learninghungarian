@@ -303,7 +303,7 @@
         <div class="mt-2 flex flex-wrap gap-2">
           <button type="submit" class={primary} disabled={busy || !input.trim()}>Send</button>
           {#if phase === 'recording'}
-            <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+            <button type="button" class="{button} animate-pulse bg-error text-on-action" onclick={() => recorder?.stop()}>■ Stop recording</button>
           {:else}
             <button type="button" class={secondary} disabled={busy || phase !== 'idle'} onclick={record}>
               {phase === 'transcribing' ? 'Listening to you…' : '🎤 Speak your reply'}

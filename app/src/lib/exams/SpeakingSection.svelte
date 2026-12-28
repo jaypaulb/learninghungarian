@@ -335,7 +335,7 @@
       <div class="mt-2 flex flex-wrap gap-2">
         <button type="submit" class={primary} disabled={!ready || busy || stageOver || phase !== 'idle' || !input.trim()}>Send</button>
         {#if phase === 'recording'}
-          <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+          <button type="button" class="{button} animate-pulse bg-error text-on-action" onclick={() => recorder?.stop()}>■ Stop recording</button>
         {:else}
           <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
             {phase === 'transcribing' ? 'Listening to you…' : phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Speak your reply'}
@@ -346,7 +346,7 @@
   {:else}
     <div class="mt-3 flex flex-wrap items-center gap-2">
       {#if phase === 'recording'}
-        <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+        <button type="button" class="{button} animate-pulse bg-error text-on-action" onclick={() => recorder?.stop()}>■ Stop recording</button>
       {:else}
         <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
           {phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Record yourself'}

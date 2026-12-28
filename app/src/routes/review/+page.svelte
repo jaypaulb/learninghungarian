@@ -43,11 +43,11 @@
 <Meta title="Review · Magyarul" description="Your Hungarian words that are due for review." path="/review" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
-  <h1 class="mt-2 text-2xl font-bold text-teal-700">Review</h1>
+  <a href="/" class="text-sm text-action hover:underline">&larr; Home</a>
+  <h1 class="mt-2 text-2xl font-bold text-action">Review</h1>
 
   {#if !current}
-    <p class="mt-6 text-slate-600" data-testid="review-done">
+    <p class="mt-6 text-text-muted" data-testid="review-done">
       {data.due.length ? 'That’s all for now.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
@@ -56,7 +56,7 @@
     </p>
     <button
       onclick={() => (flipped = !flipped)}
-      class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
+      class="mt-6 w-full rounded-xl border border-panel-line bg-card p-10 text-center text-xl font-semibold text-text shadow-md hover:bg-panel"
     >
       <span class="sr-only">flip review card:</span>
       {shown}

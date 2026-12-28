@@ -14,25 +14,25 @@
 </script>
 
 <div>
-  <p class="text-sm font-semibold text-slate-600">{payload.instruction}</p>
-  <p class="mt-1 text-slate-700">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <p class="text-sm font-semibold text-text-muted">{payload.instruction}</p>
+  <p class="mt-1 text-text">{payload.prompt}</p>
+  {#if payload.translation}<p class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
   <div class="mt-2 flex items-center gap-3">
     <input
       bind:value
       onkeydown={(e) => e.key === 'Enter' && check()}
-      class="w-72 min-w-0 rounded-md border border-slate-300 px-3 py-1"
+      class="w-72 min-w-0 rounded-md border border-field-line px-3 py-1"
       aria-label="transformed sentence"
     />
-    <button onclick={check} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">Check</button>
+    <button onclick={check} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover">Check</button>
   </div>
   <div class="mt-2 flex items-center gap-3">
     {#if result}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
     {#if result && result !== 'correct'}
-      <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
+      <button onclick={() => (revealed = true)} class="text-sm text-text-muted hover:underline">Show answer</button>
     {/if}
-    {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+    {#if revealed}<span class="text-sm font-semibold text-action">{payload.answer}</span>{/if}
     <!-- Right but for punctuation: show how it is written. -->
-    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-action">{payload.answer}</span>{/if}
   </div>
 </div>

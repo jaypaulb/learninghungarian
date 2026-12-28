@@ -50,7 +50,7 @@
         required
         autocomplete="email"
         bind:value={email}
-        class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
       />
     </label>
     <label class="block text-sm font-semibold text-text">
@@ -61,7 +61,7 @@
         required
         minlength="8" maxlength="128"
         autocomplete="new-password"
-        class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+        class="mt-1 block w-full rounded-md border border-divider px-3 py-2 text-base font-normal"
       />
     </label>
     {#if form?.error}<p role="alert" class="text-sm text-error">{form.error}</p>{/if}

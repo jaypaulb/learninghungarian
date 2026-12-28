@@ -22,6 +22,7 @@
     ['lessons', 'Lessons'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ['theme', 'Light and dark themes'],
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['offline', 'Without a connection'],
@@ -169,6 +170,15 @@
     {/snippet}
     {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
   {/if}
+
+  {#snippet theme()}
+    <p>
+      At the bottom of any page, choose “Light” or “Dark” under “Theme”. This browser remembers your choice,
+      even when you sign out. Choose “Follow the device” to switch automatically when your device does.
+      That’s how the site starts.
+    </p>
+  {/snippet}
+  {@render section('theme', 'theme', 'The Theme menu at the bottom of the page, set to Dark.', theme)}
 
   {#snippet voice()}
     <p>

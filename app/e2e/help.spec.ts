@@ -60,6 +60,14 @@ const fail = async (page: Page, exerciseId: string) =>
     (await page.request.post(`${site.url}/api/attempts`, { headers: { Origin: site.url }, data: { exerciseId, result: 'wrong' } })).ok()
   ).toBeTruthy();
 
+test('manual: change the theme', async ({ page }) => {
+  await page.goto(site.url + '/login');
+  const theme = page.getByRole('combobox', { name: 'Theme' });
+  await theme.selectOption('dark');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await picture(page, 'theme', theme, 'Z09');
+});
+
 test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page }) => {
   await page.goto(site.url);
   const menu = page.getByRole('navigation', { name: 'Main' });

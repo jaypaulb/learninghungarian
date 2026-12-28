@@ -54,9 +54,9 @@
 {:else}
   <button
     onclick={play}
-    class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-teal-200 px-2 text-teal-700 transition-colors {playing
-      ? 'animate-pulse bg-teal-200'
-      : 'bg-teal-50 hover:bg-teal-100'} {compact ? "relative shrink-0 after:absolute after:-inset-[7px] after:content-['']" : ''}"
+    class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-action-line px-2 text-action transition-colors {playing
+      ? 'animate-pulse bg-action-line'
+      : 'bg-action-tint hover:bg-action-soft'} {compact ? "relative shrink-0 after:absolute after:-inset-[7px] after:content-['']" : ''}"
     aria-label={compact ? label : `${text}: ${label}`}
     title={label}
     type="button"

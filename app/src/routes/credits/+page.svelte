@@ -21,7 +21,7 @@
 <Meta title="Credits · Magyarul" description="The outside sources Magyarul uses, what each is used for, and its licence." path="/credits" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
-  <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
+  <h1 class="text-2xl font-bold text-action">Credits</h1>
   <p class="mt-4 leading-relaxed">
     Magyarul is built on other people’s work. Köszönjük! (thank you). Some of these sources are in use
     today; others are for features still being built.
@@ -29,7 +29,7 @@
 
   <table class="mt-6 w-full border-collapse text-left text-xs sm:text-sm">
     <thead>
-      <tr class="border-b border-stone-300 text-slate-800">
+      <tr class="border-b border-divider text-heading">
         <th scope="col" class="py-2 pr-2">Source</th>
         <th scope="col" class="py-2 pr-2">Used for</th>
         <th scope="col" class="py-2 pr-2">Licence</th>
@@ -38,13 +38,13 @@
     </thead>
     <tbody>
       {#each sources as s}
-        <tr class="border-b border-stone-200 align-top">
+        <tr class="border-b border-line align-top">
           <th scope="row" class="py-2 pr-2 font-semibold">{s.name}</th>
           <td class="py-2 pr-2">{s.use}</td>
           <td class="py-2 pr-2">
-            {#if s.licenceUrl}<a href={s.licenceUrl} class="text-teal-700 underline">{s.licence}</a>{:else}{s.licence}{/if}
+            {#if s.licenceUrl}<a href={s.licenceUrl} class="text-action underline">{s.licence}</a>{:else}{s.licence}{/if}
           </td>
-          <td class="py-2"><a href={s.url} class="text-teal-700 underline">Visit<span class="sr-only"> {s.name}</span></a></td>
+          <td class="py-2"><a href={s.url} class="text-action underline">Visit<span class="sr-only"> {s.name}</span></a></td>
         </tr>
       {/each}
     </tbody>

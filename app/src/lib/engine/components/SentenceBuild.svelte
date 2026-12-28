@@ -28,19 +28,19 @@
 </script>
 
 <div>
-  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
-  <div class="mt-2 min-h-10 rounded-md border border-dashed border-slate-300 p-2" role="group" aria-label="your sentence">
+  {#if payload.translation}<p class="text-sm italic text-text-muted">{payload.translation}</p>{/if}
+  <div class="mt-2 min-h-10 rounded-md border border-dashed border-field-line p-2" role="group" aria-label="your sentence">
     {#each placed as i}
-      <button onclick={() => unplace(i)} class="mr-1 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-sm text-white">{payload.words[i]}</button>
+      <button onclick={() => unplace(i)} class="mr-1 min-h-9 rounded-md bg-action px-3 py-1.5 text-sm text-on-action">{payload.words[i]}</button>
     {/each}
   </div>
   <div class="mt-2 flex flex-wrap gap-2" role="group" aria-label="word tiles">
     {#each available as { w, i }}
-      <button onclick={() => place(i)} class="min-h-9 rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">{w}</button>
+      <button onclick={() => place(i)} class="min-h-9 rounded-md border border-field-line px-3 py-1.5 text-sm hover:bg-panel">{w}</button>
     {/each}
   </div>
   <div class="mt-2 flex items-center gap-3">
-    <button onclick={check} disabled={placed.length !== payload.words.length} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-40">Check</button>
+    <button onclick={check} disabled={placed.length !== payload.words.length} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-40">Check</button>
     {#if result}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
   </div>
 </div>

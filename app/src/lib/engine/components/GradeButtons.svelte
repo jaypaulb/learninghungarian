@@ -7,8 +7,8 @@
 </script>
 
 <div class="flex flex-wrap justify-center gap-2">
-  <button onclick={() => onGrade('wrong')} class="{button} border-red-300 text-red-700 hover:bg-red-50">Didn't know</button>
-  <button onclick={() => onGrade('correct', 'hard')} class="{button} border-amber-300 text-amber-800 hover:bg-amber-50">Hard</button>
-  <button onclick={() => onGrade('correct')} class="{button} border-emerald-300 text-emerald-700 hover:bg-emerald-50">Knew it</button>
-  <button onclick={() => onGrade('correct', 'easy')} class="{button} border-teal-300 text-teal-700 hover:bg-teal-50">Easy</button>
+  <button onclick={() => onGrade('wrong')} class="{button} border-error-line text-error hover:bg-error-tint">Didn't know</button>
+  <button onclick={() => onGrade('correct', 'hard')} class="{button} border-warning-border text-warning-strong hover:bg-warning-soft">Hard</button>
+  <button onclick={() => onGrade('correct')} class="{button} border-success-line text-success hover:bg-success-soft">Knew it</button>
+  <button onclick={() => onGrade('correct', 'easy')} class="{button} border-action-border text-action hover:bg-action-tint">Easy</button>
 </div>

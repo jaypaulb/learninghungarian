@@ -83,35 +83,35 @@
 <div>
   <div class="flex items-center gap-3">
     {#if payload.audioUrl}<AudioButton src={payload.audioUrl} label="Hear the model pronunciation" />{/if}
-    <p class="text-sm font-semibold text-slate-600">🎤 Say it out loud:</p>
+    <p class="text-sm font-semibold text-text-muted">🎤 Say it out loud:</p>
   </div>
-  <p class="mt-1 text-lg font-semibold text-slate-700" lang="hu">{payload.promptText}</p>
-  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <p class="mt-1 text-lg font-semibold text-text" lang="hu">{payload.promptText}</p>
+  {#if payload.translation}<p class="text-sm italic text-text-muted">{payload.translation}</p>{/if}
 
   <div class="mt-2 flex items-center gap-3">
     {#if phase === 'idle' || phase === 'done' || phase === 'error'}
-      <button onclick={start} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800" data-testid="record">
+      <button onclick={start} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover" data-testid="record">
         {phase === 'idle' ? '● Record' : '● Try again'}
       </button>
     {:else if phase === 'recording'}
-      <button onclick={stop} class="animate-pulse rounded-md bg-red-600 px-3 py-1 text-sm font-semibold text-white" data-testid="stop">
+      <button onclick={stop} class="animate-pulse rounded-md bg-error-emphasis px-3 py-1 text-sm font-semibold text-on-action" data-testid="stop">
         ■ Stop
       </button>
     {:else if phase === 'uploading'}
-      <span class="text-sm text-slate-600">checking your pronunciation…</span>
+      <span class="text-sm text-text-muted">checking your pronunciation…</span>
     {/if}
     {#if result && phase === 'done'}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
   </div>
 
   {#if phase === 'done' && transcript}
-    <p class="mt-2 text-sm text-slate-600">I heard: <span class="font-semibold text-slate-700">{transcript}</span></p>
+    <p class="mt-2 text-sm text-text-muted">I heard: <span class="font-semibold text-text">{transcript}</span></p>
   {:else if phase === 'unsupported'}
-    <p class="mt-2 text-sm text-amber-700">Your browser doesn't support recording here.</p>
+    <p class="mt-2 text-sm text-warning">Your browser doesn't support recording here.</p>
   {:else if phase === 'denied'}
-    <p class="mt-2 text-sm text-amber-700">Microphone permission was blocked. Allow it in the address bar and try again.</p>
+    <p class="mt-2 text-sm text-warning">Microphone permission was blocked. Allow it in the address bar and try again.</p>
   {:else if phase === 'signin'}
-    <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
+    <p class="mt-2 text-sm text-warning-strong" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
   {:else if phase === 'error'}
-    <p class="mt-2 text-sm text-red-600">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
+    <p class="mt-2 text-sm text-error-emphasis">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
   {/if}
 </div>

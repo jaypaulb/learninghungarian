@@ -48,30 +48,30 @@
     {#if payload.secondUrl}
       <AudioButton src={payload.secondUrl} oneVoice={payload.oneVoice} label="Play the second word" onFail={onAudioFail} />
     {/if}
-    <p class="text-sm font-semibold text-slate-600">
+    <p class="text-sm font-semibold text-text-muted">
       🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : `: ${payload.instruction ?? 'what does it mean?'}`}
     </p>
   </div>
-  {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
+  {#if payload.hint}<p class="mt-1 text-xs italic text-text-muted">{payload.hint}</p>{/if}
 
   {#if payload.mode === 'transcribe'}
     <div class="mt-2 flex items-center gap-3">
       <input
         bind:value
         onkeydown={(e) => e.key === 'Enter' && checkTranscribe()}
-        class="w-64 min-w-0 rounded-md border border-slate-300 px-3 py-1"
+        class="w-64 min-w-0 rounded-md border border-field-line px-3 py-1"
         aria-label="what you heard"
       />
-      <button onclick={checkTranscribe} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">Check</button>
+      <button onclick={checkTranscribe} class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover">Check</button>
     </div>
     <div class="mt-2 flex items-center gap-3">
       {#if result}<span class="text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</span>{/if}
       {#if result && result !== 'correct'}
-        <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
+        <button onclick={() => (revealed = true)} class="text-sm text-text-muted hover:underline">Show answer</button>
       {/if}
-      {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+      {#if revealed}<span class="text-sm font-semibold text-action">{payload.answer}</span>{/if}
     <!-- Right but for punctuation: show how it is written. -->
-    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-action">{payload.answer}</span>{/if}
     </div>
   {:else}
     <div class="mt-2 flex flex-wrap gap-2">
@@ -81,13 +81,13 @@
           lang={payload.optionsLang}
           class="{payload.oneVoice ? 'min-h-11 min-w-20 font-semibold ' : ''}rounded-md border px-3 py-1 text-sm {picked === i
             ? result === 'correct'
-              ? 'border-emerald-500 bg-emerald-50'
-              : 'border-red-400 bg-red-50'
-            : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+              ? 'border-success-border bg-success-soft'
+              : 'border-error-border bg-error-tint'
+            : 'border-field-line hover:bg-panel'}">{option}</button
         >
       {/each}
     </div>
     {#if result}<p class="mt-2 text-sm" role="status" data-testid="feedback">{FEEDBACK[result]}</p>{/if}
   {/if}
-  {#if result && payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if result && payload.translation}<p class="mt-1 text-sm italic text-text-muted">{payload.translation}</p>{/if}
 </div>

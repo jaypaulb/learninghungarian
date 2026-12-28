@@ -11,6 +11,23 @@
   import Offline from '$lib/offline/Offline.svelte';
   import { offline } from '$lib/offline/status';
   onMount(restoreVoice);
+  let theme = $state('device');
+  onMount(() => {
+    theme = document.documentElement.dataset.theme ?? 'device';
+  });
+
+  function chooseTheme(value: string) {
+    theme = value;
+    const root = document.documentElement;
+    if (value === 'device') delete root.dataset.theme;
+    else root.dataset.theme = value;
+    try {
+      if (value === 'device') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', value);
+    } catch {
+      // The choice still works for this page when storage is disabled.
+    }
+  }
   let { children, data } = $props();
   onMount(() => {
     startAnalytics();
@@ -118,6 +135,15 @@
 </div>
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">
+  <label class="mb-4 flex items-center gap-3 text-sm font-semibold">
+    Theme
+    <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
+      value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
+      <option value="device">Follow the device</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
   <p>
     Lessons are drafted by AI and cross-checked by a second model. Unless a page says that a native
     speaker has verified it, expect the odd slip. Found one? Use “Suggest a correction” on the lesson.
