@@ -29,7 +29,7 @@
   // Fire-and-forget attempt recording; the UI never blocks on it.
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     count(exerciseId);
-    if (data.user) return void sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    if (data.user) return sendAnswer('/api/attempts', { exerciseId, result, ...event });
     addGuestEvent({ exerciseId, result, ...event });
     done = new Set([...done, exerciseId]);
     // speaking needs an account, so it cannot be what keeps a visitor from finishing
@@ -136,7 +136,7 @@
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
       {#each data.exercises as exercise (exercise.id)}
-        <ExerciseHost {exercise} done={done.has(exercise.id)} onResult={record} />
+        <ExerciseHost {exercise} done={done.has(exercise.id)} explain={data.explain} onResult={record} />
       {/each}
     </div>
   {/if}

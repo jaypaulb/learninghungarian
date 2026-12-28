@@ -2,7 +2,7 @@ import { and, count, desc, eq, gte } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { users, writingSubmissions } from '$lib/server/db/schema';
 import { aiAvailable, AiUnavailableError } from '$lib/server/ai/provider';
-import { checkQuota, QuotaError, recordUsage } from '$lib/server/ai/metering';
+import { metered, QuotaError } from '$lib/server/ai/metering';
 import { review } from '$lib/server/ai/writing';
 import { spell } from '$lib/server/nlp/client';
 import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
@@ -79,14 +79,10 @@ export async function submitWriting(
   let scores: WritingScores | null = null;
   try {
     if (await aiAvailable('writing_feedback')) {
-      await checkQuota(userId);
-      const marked = await review(prompt, text);
-      if (marked) {
-        await recordUsage(userId, 'writing_feedback', marked.inputTokens, marked.outputTokens);
-        feedback.marking = { corrections: marked.corrections, praise: marked.praise };
-        scores = marked.scores;
-        feedback.ai = 'ok';
-      } else feedback.ai = 'failed';
+      const marked = await metered(userId, 'writing_feedback', () => review(prompt, text));
+      feedback.marking = { corrections: marked.corrections, praise: marked.praise };
+      scores = marked.scores;
+      feedback.ai = 'ok';
     }
   } catch (e) {
     // The learner's piece is saved whatever happens to the marking.

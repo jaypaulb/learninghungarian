@@ -95,10 +95,19 @@ function claudeThinking({ model, thinking }: Route) {
   return { output_config: { effort: thinking === 'off' ? 'low' : thinking } };
 }
 
+/** What the mock was last given, for tests. */
+export let lastMock: { job: Job; messages: ChatMessage[] } | null = null;
+
 async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Reply> {
   if (route.provider === 'mock') {
     const last = messages[messages.length - 1]?.content ?? '';
-    const text = job === 'writing_feedback' ? mockMarking(last) : `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`;
+    lastMock = { job, messages };
+    const text =
+      job === 'tutor_chat'
+        ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`
+        : job === 'writing_feedback'
+          ? mockMarking(last)
+          : `MOCK_REPLY job=${job}\n${last}`;
     return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }
 

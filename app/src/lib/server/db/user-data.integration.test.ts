@@ -8,7 +8,7 @@ import { USER_DATA, type UserDataEntry } from './user-data';
 import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { hashPassword } from '$lib/server/auth/password';
 import { COOKIE, createSession } from '$lib/server/auth/session';
-import { recordUsage } from '$lib/server/ai/metering';
+import { metered } from '$lib/server/ai/metering';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { setSetting } from '$lib/server/settings';
 import { GET } from '../../../routes/account/export/+server';
@@ -107,7 +107,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     let token = '';
     await createSession(id, { set: (name: string, value: string) => name === COOKIE && (token = value) } as unknown as Cookies, () => true);
     const [session] = await getDb().select().from(sessions).where(eq(sessions.userId, id));
-    await recordUsage(id, 'tutor_chat', 11, 22);
+    await metered(id, 'tutor_chat', async () => ({ text: 'x', inputTokens: 11, outputTokens: 22, provider: 'mock' }));
     await setSetting(id, 'reviewCap', 12);
     const { id: exerciseId } = (await getDb().execute(sql`SELECT id FROM exercises WHERE lesson_id IS NOT NULL ORDER BY id LIMIT 1`)).rows[0];
     await recordAttempt(id, exerciseId as string, 'correct', { answerText: 'my answer' });

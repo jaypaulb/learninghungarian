@@ -4,7 +4,7 @@ import { z } from 'zod';
 import skillsYaml from '../../../../content/skills.yaml?raw';
 import { CRITERIA, type Correction, type WritingScores } from '$lib/writing';
 import type { WritingPrompt } from '$lib/server/writing/prompts';
-import { chat, type ChatMessage } from './provider';
+import { AiReplyError, chat, type ChatMessage, type ChatResult } from './provider';
 
 const SKILLS: { id: string; name: string }[] = parse(skillsYaml);
 const SKILL_IDS = new Set(SKILLS.map((s) => s.id));
@@ -83,9 +83,9 @@ export function readReply(raw: string, prompt: WritingPrompt, text: string) {
 
 /**
  * Asks once, and once more if the reply is not the JSON asked for. Each call reserves and settles
- * its own cost. Throws what `chat` throws, and null when both replies were unreadable.
+ * its own cost. Throws what `chat` throws, and AiReplyError when both replies were unreadable.
  */
-export async function review(prompt: WritingPrompt, text: string) {
+export async function review(prompt: WritingPrompt, text: string): Promise<ChatResult & NonNullable<ReturnType<typeof readReply>>> {
   const messages = messagesFor(prompt, text);
   let inputTokens = 0;
   let outputTokens = 0;
@@ -94,7 +94,7 @@ export async function review(prompt: WritingPrompt, text: string) {
     inputTokens += result.inputTokens;
     outputTokens += result.outputTokens;
     const marked = readReply(result.text, prompt, text);
-    if (marked) return { ...marked, inputTokens, outputTokens };
+    if (marked) return { ...result, ...marked, inputTokens, outputTokens };
   }
-  return null;
+  throw new AiReplyError('unreadable');
 }

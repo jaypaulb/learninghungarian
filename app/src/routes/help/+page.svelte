@@ -17,6 +17,7 @@
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
     ['tutor', 'Tutor'],
+    ['explain', 'Explain this'],
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
@@ -170,10 +171,24 @@
   {#snippet tutor()}
     <p>
       The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
-      switched off, its page says so, as in the picture. Everything else works without it.
+      switched off, its page says so, as in the picture. Everything else works without it. It is told your
+      level, from your placement result and the lessons you have finished, and the skills you find hardest.
     </p>
   {/snippet}
   {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+
+  {#snippet explain()}
+    <p>
+      Signed in, an answer that is wrong or has its accents wrong gets an “Explain this” button under the
+      exercise, in lessons and checkpoints. It says what was wrong, shows the correct form, gives the rule and
+      one more example. “Ask a follow-up” takes the explanation to the tutor, where you can ask more.
+    </p>
+    <p>
+      The button is there only while the AI tutor is switched on. An explanation counts towards your daily
+      limit of tutor messages, and is not saved.
+    </p>
+  {/snippet}
+  {@render section('explain', 'explain', 'A fill-in exercise answered without its accent, with the Explain this button and the explanation under it.', explain)}
 
   {#snippet signIn()}
     <p>

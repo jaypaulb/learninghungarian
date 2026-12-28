@@ -11,7 +11,7 @@
     translation?: string;
     hint?: string;
   };
-  let { payload, onResult }: { payload: Payload; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let value = $state('');
   let picked = $state<number | null>(null);
@@ -20,12 +20,12 @@
 
   function checkTranscribe() {
     result = classifyAnswer(value, payload.answer ?? '');
-    onResult?.(result);
+    onResult?.(result, undefined, value);
   }
   function choose(i: number) {
     picked = i;
     result = i === payload.correctIndex ? 'correct' : 'wrong';
-    onResult?.(result);
+    onResult?.(result, undefined, payload.options?.[i]);
   }
 </script>
 
