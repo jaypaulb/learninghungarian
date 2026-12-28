@@ -144,7 +144,7 @@ describe('compression', () => {
   async function get(type: string, acceptEncoding?: string, body: BodyInit | null = PAGE) {
     const url = new URL('/learn', SITE);
     const request = new Request(url, { headers: acceptEncoding ? { 'accept-encoding': acceptEncoding } : {} });
-    const event = { request, url, route: { id: '/learn' }, locals: {} };
+    const event = { request, url, route: { id: '/learn' }, locals: {}, cookies: { get: () => undefined } };
     const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"' };
     resolve.mockResolvedValueOnce(new Response(body, { headers }));
     return handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
