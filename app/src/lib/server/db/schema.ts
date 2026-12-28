@@ -4,6 +4,7 @@ import {
   text,
   uuid,
   timestamp,
+  date,
   integer,
   smallint,
   real,
@@ -335,6 +336,29 @@ export const userSettings = pgTable('user_settings', {
     .references(() => users.id, { onDelete: 'cascade' }),
   data: jsonb('data').$type<Record<string, unknown>>().notNull().default({})
 });
+
+// What each learner did in Today sessions, per day (UTC). Written by $lib/server/today/daily.ts only.
+// `minutes` comes from the milliseconds, so that many short stretches are not each rounded down.
+// `countedUntil`: time up to here has been counted. Only later time is added, so the same moment
+// never counts twice, whatever is sent again or from another tab.
+export const userDaily = pgTable(
+  'user_daily',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: date('day').notNull(),
+    activeMs: integer('active_ms').notNull().default(0),
+    minutes: integer('minutes')
+      .notNull()
+      .generatedAlwaysAs(sql`active_ms / 60000`),
+    reviews: integer('reviews').notNull().default(0),
+    exercises: integer('exercises').notNull().default(0),
+    stories: integer('stories').notNull().default(0),
+    countedUntil: timestamp('counted_until', { withTimezone: true })
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
 
 // AI usage metering (SP2): per-user per-day ledger enforcing the free daily
 // quota (hybrid cost model). date is a YYYY-MM-DD string (UTC).

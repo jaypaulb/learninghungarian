@@ -1,5 +1,5 @@
 {
-  "id": "879cdc1f-85f3-41f6-998b-c4db1ce71e9c",
+  "id": "7f27a237-4ae8-4d0f-ad4f-7c8a0b5d9c19",
   "prevId": "5a724827-826d-44a4-9424-ad84398c350a",
   "version": "7",
   "dialect": "postgresql",
@@ -842,20 +842,6 @@
         },
         "uncertain": {
           "name": "uncertain",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "position": {
-          "name": "position",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "other_word": {
-          "name": "other_word",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -3234,6 +3220,97 @@
           "columns": [
             "story_id",
             "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.user_daily": {
+      "name": "user_daily",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "active_ms": {
+          "name": "active_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "minutes": {
+          "name": "minutes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "generated": {
+            "as": "active_ms / 60000",
+            "type": "stored"
+          }
+        },
+        "reviews": {
+          "name": "reviews",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "exercises": {
+          "name": "exercises",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "stories": {
+          "name": "stories",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "counted_until": {
+          "name": "counted_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "user_daily_user_id_users_id_fk": {
+          "name": "user_daily_user_id_users_id_fk",
+          "tableFrom": "user_daily",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "user_daily_user_id_day_pk": {
+          "name": "user_daily_user_id_day_pk",
+          "columns": [
+            "user_id",
+            "day"
           ]
         }
       },
