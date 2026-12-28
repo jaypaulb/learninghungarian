@@ -39,11 +39,12 @@ export const dialogueLines = (/** @type {string} */ text) =>
 
 /**
  * A one-voice text as the parts it is bought in, cut at blank lines after the end of a sentence. ElevenLabs
- * takes 5,000 characters for eleven_v3, but takes of 3,500 turned to nonsense after the middle.
+ * takes 5,000 characters for eleven_v3, but takes of 3,500 turned to nonsense after the
+ * middle, and parts of 1,700 slurred words from about 1,200 on.
  * A text within the limit is sent exactly as it is written.
  * @param {string} text
  */
-export function textParts(text, limit = 2000) {
+export function textParts(text, limit = 1000) {
   if (text.length <= limit) return [text];
   /** @type {string[]} */
   const parts = [];
