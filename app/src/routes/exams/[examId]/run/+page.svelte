@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
@@ -25,17 +26,14 @@
       {#key data.attempt.sectionId}
         {@const running = data.attempt.running}
         {#if running.talk}
-          <!-- Keyed: if the AI goes off in mid-stage, the page starts over as self-practice. -->
-          {#key running.talk.ai}
-            <SpeakingSection
-              examId={data.paper.id}
-              attemptId={data.attempt.id}
-              accountId={$page.data.user!.id}
-              section={running.section}
-              remainingMs={running.remainingMs}
-              talk={running.talk}
-            />
-          {/key}
+          <SpeakingSection
+            examId={data.paper.id}
+            attemptId={data.attempt.id}
+            accountId={$page.data.user!.id}
+            section={running.section}
+            remainingMs={running.remainingMs}
+            talk={running.talk}
+          />
         {:else}
           <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} />
         {/if}
@@ -63,4 +61,5 @@
       <p class="mt-6">No part of this exam is available yet.</p>
     {/if}
   {/if}
+  <ExamNotice kinds={[data.paper.exam]} />
 </main>

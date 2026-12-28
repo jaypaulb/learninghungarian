@@ -94,7 +94,8 @@
   async function send(e: Event) {
     e.preventDefault();
     const text = input.replace(/\s+/g, ' ').trim();
-    if (!text || busy || over) return;
+    // Not while a recording is on its way: its text would be taken for typed text.
+    if (!text || busy || over || phase !== 'idle') return;
     busy = true;
     problem = '';
     const n = turns;

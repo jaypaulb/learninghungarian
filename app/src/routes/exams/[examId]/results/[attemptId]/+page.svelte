@@ -6,6 +6,7 @@
   import { itemsOf, points } from '$lib/engine/exam-rules';
 
   let { data, form } = $props();
+  const estimated = $derived(Object.values(data.speaking).some((t) => t.marks));
   const share = (got: number, max: number) => Math.round((got / max) * 100);
   const numbered = $derived(
     data.paper.sections
@@ -30,10 +31,11 @@
   <ul class="mt-4 space-y-3" data-testid="verdicts">
     {#each data.scores.verdicts as v}
       <li class="rounded-lg p-4 {v.passed ? 'bg-success-tint text-success-strong' : 'bg-warning-tint text-warning-strong'}" data-verdict={v.id}>
-        <p class="font-bold">{v.passed ? 'Passed' : 'Not passed yet'}</p>
+        <!-- An AI's estimate never says "passed". -->
+        <p class="font-bold">{estimated ? (v.passed ? 'Estimate: above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
         <p class="text-sm">{v.label}</p>
         {#if v.leftOut.length}<p class="text-sm">Counted without: {v.leftOut.join(', ')}.</p>{/if}
-        {#if Object.values(data.speaking).some((t) => t.marks)}
+        {#if estimated}
           <p class="text-sm">Includes an AI's estimate of your speaking, without pronunciation and fluency. Not an official mark.</p>
         {/if}
       </li>

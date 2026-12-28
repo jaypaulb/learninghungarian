@@ -28,7 +28,7 @@
     accountId: string;
     section: ReturnType<typeof publicSection>;
     remainingMs: number;
-    talk: { ai: boolean; stage: number; stageRemainingMs: number; lines: TalkLine[]; samples?: string[][] };
+    talk: { ai: boolean; stage: number; stageRemainingMs: number; lines: TalkLine[]; draft?: { text: string; spoken?: true }; samples?: string[][] };
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -40,8 +40,11 @@
   // svelte-ignore state_referenced_locally
   let stageRemaining = $state(talk.stageRemainingMs);
   let ready = $state(false);
-  let input = $state('');
-  let heard = $state('');
+  // svelte-ignore state_referenced_locally
+  let input = $state(talk.draft?.text ?? '');
+  // svelte-ignore state_referenced_locally
+  let heard = $state(talk.draft?.spoken ? talk.draft.text : '');
+  let checked = $state(false); // "this is what I said": the learner vouches for an unchanged line
   let busy = $state(false);
   let phase = $state<'idle' | 'recording' | 'transcribing'>('idle');
   let problem = $state('');
@@ -125,17 +128,19 @@
   async function send(e: Event) {
     e.preventDefault();
     const text = input.replace(/\s+/g, ' ').trim();
-    if (!text || busy || stageOver) return;
+    // Not while a recording is on its way: its text would be taken for typed text.
+    if (!text || busy || stageOver || phase !== 'idle') return;
     busy = true;
     problem = '';
     const n = mine;
-    const unedited = !!heard && text === heard;
+    const unedited = !!heard && text === heard && !checked;
     lines = [...lines, { stage: index, role: 'learner', text, ...(unedited && { spoken: true as const }) }];
     input = '';
     try {
-      const { reply } = await post({ action: 'say', n, text, spoken: unedited });
+      const { reply } = await post({ action: 'say', stage: index, n, text, spoken: unedited });
       lines = [...lines, reply];
       heard = '';
+      checked = false;
       if (autoplay) void play(reply);
     } catch (err) {
       lines = lines.slice(0, -1);
@@ -198,6 +203,7 @@
     heard = read.transcript.replace(/\s+/g, ' ').trim();
     if (!heard) return void (problem = 'Nothing was heard. Try again, or type your reply.');
     input = heard;
+    checked = false;
     await tick();
     box?.focus();
   }
@@ -283,14 +289,19 @@
       {#if heard}
         <p class="rounded-md bg-action-tint px-3 py-2 text-sm" role="status" data-testid="heard">
           Heard: <span lang="hu" class="font-semibold">{heard}</span>. Speech recognition makes mistakes: check the text and
-          correct it before you send it. A line sent just as it was heard is never counted against you.
+          correct it before you send it. Only what you type, correct or confirm is read when your talk is marked.
         </p>
+        <label class="flex min-h-11 items-center gap-2 text-sm">
+          <input type="checkbox" bind:checked />
+          I have checked it: this is what I said
+        </label>
       {/if}
       <textarea
         bind:this={box}
         bind:value={input}
         onkeydown={(e) => e.key === 'Enter' && !e.shiftKey && !e.isComposing && send(e)}
         disabled={!ready || locked || stageOver}
+        readonly={busy}
         maxlength={MAX_LEARNER_CHARS}
         rows="2"
         lang="hu"
@@ -303,7 +314,7 @@
         {/each}
       </div>
       <div class="mt-2 flex flex-wrap gap-2">
-        <button type="submit" class={primary} disabled={!ready || busy || stageOver || !input.trim()}>Send</button>
+        <button type="submit" class={primary} disabled={!ready || busy || stageOver || phase !== 'idle' || !input.trim()}>Send</button>
         {#if phase === 'recording'}
           <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
         {:else}
@@ -339,7 +350,7 @@
   {/if}
 
   {#if !last}
-    <button type="button" class="{primary} mt-4" disabled={!ready || busy || locked} onclick={next}>
+    <button type="button" class="{primary} mt-4" disabled={!ready || busy || locked || phase === 'transcribing'} onclick={next}>
       Go on to stage {index + 2}: {STAGES[section.stages[index + 1].kind].name}
     </button>
   {/if}

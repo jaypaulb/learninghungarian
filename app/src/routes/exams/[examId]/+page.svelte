@@ -44,8 +44,12 @@
             {when(a.startedAt)}: {a.max ? `${points(a.got)} of ${points(a.max)} points` : 'practice, not marked'}
           </a>
           <p class="text-sm text-text-muted">
-            Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
-            {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
+            {#if a.estimate}
+              Includes an AI's estimate of your speaking, not an official mark.
+            {:else}
+              Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
+              {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
+            {/if}
           </p>
         </li>
       {/each}

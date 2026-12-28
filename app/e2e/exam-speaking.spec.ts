@@ -82,6 +82,7 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await expect(page.locator('[data-section="speaking"]')).toContainText('15 of 25 points (60%)');
   await expect(page.getByTestId('speaking-marks')).toContainText('not an official mark');
   await expect(page.getByTestId('not-assessed')).toContainText('not assessed');
+  await expect(page.locator('[data-verdict="international"]')).toContainText('Estimate: above this mark');
   await expect(page.locator('[data-verdict="international"]')).toContainText('without pronunciation and fluency');
   await expectNoA11yViolations(page);
   await shots(page, 'E08', 'results-marked', page.getByTestId('speaking-marks'));
@@ -125,7 +126,7 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
 test('a recording and a line are refused outside a speaking section', async ({ page, baseURL }) => {
   const headers = { ...learner('oral-refused'), Origin: baseURL! };
   const attemptId = crypto.randomUUID();
-  const say = await page.request.post(`${EXAM}/run/speak`, { headers, data: { action: 'say', attemptId, sectionId: 'speaking', n: 0, text: 'Szia!', spoken: false } });
+  const say = await page.request.post(`${EXAM}/run/speak`, { headers, data: { action: 'say', attemptId, sectionId: 'speaking', stage: 0, n: 0, text: 'Szia!', spoken: false } });
   expect(say.status()).toBe(404);
   const rec = await page.request.post(`${EXAM}/run/transcribe?attemptId=${attemptId}&sectionId=speaking`, {
     headers,

@@ -3,7 +3,7 @@ exam: ecl
 level: A2
 title: "Sample speaking exam: free time"
 description: "The three stages of the speaking exam: a warm-up, a conversation with another candidate and a talk about four pictures. Our own questions and pictures; an AI takes the part of the examiner and of the other candidate."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-sonnet-5-6"
@@ -15,11 +15,10 @@ sources:
   - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
 passRule:
   - id: hungary-state
-    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    label: "40% in the speaking module: the least a module may have for the state-recognised certificate in Hungary, which also needs 60% on average over all four"
     minEach: 0.4
-    minAverage: 0.6
   - id: international
-    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    label: "60% in the speaking module: what each module needs outside Hungary and for the international certificate"
     minEach: 0.6
 sections:
   - id: speaking

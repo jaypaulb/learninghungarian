@@ -10,7 +10,7 @@ import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const at = { attemptId: z.string().max(40), sectionId: z.string().max(100), accountId: z.string().optional() };
 const wire = z.discriminatedUnion('action', [
-  z.object({ action: z.literal('say'), ...at, n: z.number().int().min(0).max(100), text: z.string(), spoken: z.boolean() }),
+  z.object({ action: z.literal('say'), ...at, stage: z.number().int().min(0).max(10), n: z.number().int().min(0).max(100), text: z.string(), spoken: z.boolean() }),
   z.object({ action: z.literal('next'), ...at, from: z.number().int().min(0).max(10) })
 ]);
 

@@ -382,7 +382,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       const { c, attemptId } = await oral();
       const speak = (body: object) => own({ ...c, path: `${ORAL}/run/speak`, body: { attemptId, sectionId: 'speaking', ...body } });
       await speak({ action: 'next', from: 0 });
-      await speak({ action: 'say', n: 0, text: 'Szeretek olvasni.', spoken: false });
+      await speak({ action: 'say', stage: 1, n: 0, text: 'Szeretek olvasni.', spoken: false });
       await own({ ...c, path: `${ORAL}/run?/finish`, body: form({ attemptId, sectionId: 'speaking', answers: '{}', revisions: '{}' }) });
       return { ...c, path: `${ORAL}/results/${attemptId}?/mark`, body: form({}), ok: 200 };
     }

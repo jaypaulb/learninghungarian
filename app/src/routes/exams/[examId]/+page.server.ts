@@ -16,6 +16,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
       startedAt: a.startedAt,
       finished: !!a.finishedAt,
       verdicts: a.scores?.verdicts ?? [],
+      estimate: Object.values(a.state.speaking ?? {}).some((t) => t.marks),
       got: a.scores?.sections.reduce((n, s) => n + (s.available ? s.got : 0), 0) ?? 0,
       max: a.scores?.sections.reduce((n, s) => n + (s.available ? s.max : 0), 0) ?? 0
     }))

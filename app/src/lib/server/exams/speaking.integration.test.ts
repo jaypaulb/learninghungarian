@@ -36,11 +36,11 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     vi.restoreAllMocks();
   });
 
-  const say = (n: number, text: string, spoken = false) =>
-    sayInExam(userId, EXAM, id, { sectionId: 'speaking', n, text, spoken });
+  const say = async (n: number, text: string, spoken = false) =>
+    sayInExam(userId, EXAM, id, { sectionId: 'speaking', stage: (await talk())?.stage ?? 0, n, text, spoken });
   const next = (from: number) => nextStage(userId, EXAM, id, { sectionId: 'speaking', from });
   const finish = () => changeAttempt(userId, EXAM, id, (_a, s, close) => void (s && close()));
-  const talk = async () => (await getAttempt(userId, EXAM, id)).state.speaking!.speaking;
+  const talk = async () => (await getAttempt(userId, EXAM, id)).state.speaking?.speaking;
 
   it('runs the three stages in order with both roles, and scales the marks', async () => {
     const asked = model('EXAMINER: Köszönöm.', 'PARTNER: Én is. És te?', 'PARTNER: Nem tudom, inkább sétáljunk.', 'PARTNER: Nem én.', marking);
@@ -53,7 +53,7 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     await next(1); // a second click moves nothing
     // The individual talk is the learner's: only the examiner answers, whoever the model names.
     expect((await say(3, 'A képen emberek vannak.')).reply).toMatchObject({ role: 'examiner', stage: 2 });
-    expect((await talk()).stage).toBe(2);
+    expect((await talk())!.stage).toBe(2);
     expect(asked).toHaveLength(4);
     expect(asked[1][0].content).toMatch(/PARTNER/);
     expect(asked[1][0].content).toContain('Beszélgessenek a hétvégéről!');
@@ -81,7 +81,7 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     expect((await getAttempt(userId, EXAM, id)).scores!.sections).toMatchObject([{ available: false, unmarked: true }]);
   });
 
-  it('labels a heard line for the marker', async () => {
+  it('gives the marker nothing the learner did not check, and the pictures', async () => {
     const asked = model('EXAMINER: Igen.', 'EXAMINER: Igen.', marking);
     await next(0);
     await say(0, 'Szeretek fozni.', true);
@@ -89,8 +89,10 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     await finish();
     await markSpeaking(userId, EXAM, id);
     const transcript = asked.at(-1)!.at(-1)!.content;
-    expect(transcript).toMatch(/as heard[^\n]*Szeretek fozni/);
-    expect(transcript).not.toMatch(/as heard[^\n]*Szeretek olvasni/);
+    expect(transcript).not.toContain('fozni');
+    expect(transcript).toContain('spoken answer, not shown');
+    expect(transcript).toContain('Szeretek olvasni.');
+    expect(transcript).toContain('The four pictures show:');
   });
 
   it('refuses a line once its stage or the section is over, and one that cannot be answered', async () => {
@@ -110,9 +112,19 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     expect((await getAttempt(userId, EXAM, id)).scores).toMatchObject({ verdicts: [], sections: [{ unmarked: true }] });
   });
 
-  it('keeps no line the model did not answer, so it can be sent again', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('down'));
+  it('keeps a line the model did not answer, and replaces it when it is sent again', async () => {
+    const down = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('down'));
     await expect(say(0, 'Szia!')).rejects.toThrow();
-    expect((await talk())?.lines ?? []).toEqual([]);
+    expect((await talk())!.lines).toMatchObject([{ text: 'Szia!' }]);
+    down.mockRestore();
+    model();
+    await say(0, 'Jó napot!');
+    expect((await talk())!.lines.map((l) => l.text)).toEqual(['Jó napot!', 'Rendben.']);
+  });
+
+  it('refuses a line written for a stage that has been left', async () => {
+    model();
+    await next(0);
+    await expect(sayInExam(userId, EXAM, id, { sectionId: 'speaking', stage: 0, n: 0, text: 'Szia!', spoken: false })).rejects.toMatchObject({ status: 409 });
   });
 });

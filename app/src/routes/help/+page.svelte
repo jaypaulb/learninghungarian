@@ -210,8 +210,8 @@
     <p>
       A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
       and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
-      type; what was heard is put in the box for you to correct first, and a line sent just as it was heard is never
-      counted against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
+      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
       your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
       When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
       against a list and a sample answer. It is then not marked and not counted.
