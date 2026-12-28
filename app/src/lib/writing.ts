@@ -3,6 +3,9 @@
 export const MAX_CHARS = 1500;
 export const DAILY_SUBMISSIONS = 5;
 
+/** Control characters (tab and new line aside) and halves of characters: neither is writing. */
+export const UNWRITABLE = /[\x00-\x08\x0B-\x1F\x7F]|\p{Surrogate}/u;
+
 export const countWords = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 // The five criteria ECL marks writing on, 0 to 5 (docs/exams/ecl.md, "Marking criteria for
@@ -29,7 +32,7 @@ export type WritingFeedback = {
 
 /**
  * The text cut into plain pieces and pieces a correction quotes. A correction whose quotation
- * overlaps an earlier one gets no mark (the page still lists it).
+ * overlaps an earlier one gets no mark.
  */
 export function segments(text: string, corrections: Correction[]): { text: string; correction?: number }[] {
   const marks: { start: number; end: number; correction: number }[] = [];

@@ -2,13 +2,16 @@
 import { parse } from 'yaml';
 import { z } from 'zod';
 import skillsYaml from '../../../../content/skills.yaml?raw';
-import { CRITERIA, type Correction, type WritingScores } from '$lib/writing';
+import { CRITERIA, segments, UNWRITABLE, type Correction, type WritingScores } from '$lib/writing';
 import type { WritingPrompt } from '$lib/server/writing/prompts';
-import { AiReplyError, chat, type ChatMessage, type ChatResult } from './provider';
+import { metered } from './metering';
+import { AiReplyError, chat, type ChatMessage } from './provider';
 
 const SKILLS: { id: string; name: string }[] = parse(skillsYaml);
 const SKILL_IDS = new Set(SKILLS.map((s) => s.id));
 const MAX_CORRECTIONS = 8;
+/** The whole prompt as it is serialised, in UTF-8 bytes. */
+export const MAX_PROMPT_BYTES = 12_000;
 
 const system = (prompt: WritingPrompt) => `You correct short texts written by an English speaker who is learning Hungarian.
 The user message is one JSON object. "task" says what was asked. "learnerText" is what the learner wrote:
@@ -32,12 +35,14 @@ ${
     : ''
 }`;
 
-const score = z.object({ score: z.number().int().min(0).max(5), why: z.string().max(500) });
+// PostgreSQL refuses a NUL or half a character in JSON, so such a reply is unreadable.
+const words = z.string().max(500).refine((s) => !UNWRITABLE.test(s));
+const score = z.object({ score: z.number().int().min(0).max(5), why: words });
 const reply = z.object({
   corrections: z.array(
-    z.object({ original: z.string(), corrected: z.string().max(500), reason: z.string().max(500), skill: z.string().nullish() })
+    z.object({ original: z.string(), corrected: words, reason: words, skill: z.string().nullish() })
   ),
-  praise: z.string().max(500),
+  praise: words,
   scores: z.object(Object.fromEntries(CRITERIA.map((c) => [c.id, score])) as Record<string, typeof score>).optional()
 });
 
@@ -67,11 +72,13 @@ export function readReply(raw: string, prompt: WritingPrompt, text: string) {
   const parsed = reply.safeParse(json);
   if (!parsed.success || (prompt.kind === 'exam' && !parsed.data.scores)) return null;
 
-  const corrections: Correction[] = parsed.data.corrections
+  const quoted: Correction[] = parsed.data.corrections
     // A quotation that is not in the text was made up.
     .filter((c) => c.original.trim() && text.includes(c.original) && c.corrected !== c.original)
-    .slice(0, MAX_CORRECTIONS)
     .map((c) => ({ ...c, skill: c.skill && SKILL_IDS.has(c.skill) ? c.skill : null }));
+  // One that overlaps an earlier one cannot be marked in the text, so it is neither shown nor counted.
+  const marked = new Set(segments(text, quoted).map((s) => s.correction));
+  const corrections = quoted.filter((_, i) => marked.has(i)).slice(0, MAX_CORRECTIONS);
 
   let scores = prompt.kind === 'exam' ? (parsed.data.scores as WritingScores) : null;
   // ECL's rule: nothing for the task means nothing for the whole text (docs/exams/ecl.md, "What the bands mean").
@@ -82,19 +89,18 @@ export function readReply(raw: string, prompt: WritingPrompt, text: string) {
 }
 
 /**
- * Asks once, and once more if the reply is not the JSON asked for. Each call reserves and settles
- * its own cost. Throws what `chat` throws, and AiReplyError when both replies were unreadable.
+ * Asks once, and once more if the reply is not the JSON asked for. Each call takes one request of the
+ * learner's day and reserves its own cost. Throws what `metered` and `chat` throw, and AiReplyError
+ * when both replies were unreadable.
  */
-export async function review(prompt: WritingPrompt, text: string): Promise<ChatResult & NonNullable<ReturnType<typeof readReply>>> {
+export async function review(userId: string, prompt: WritingPrompt, text: string) {
   const messages = messagesFor(prompt, text);
-  let inputTokens = 0;
-  let outputTokens = 0;
+  const bytes = Buffer.byteLength(JSON.stringify(messages)); // escaping counts too
+  if (bytes > MAX_PROMPT_BYTES) throw new Error(`writing: a prompt of ${bytes} bytes is over the limit`);
   for (let attempt = 0; attempt < 2; attempt++) {
-    const result = await chat(messages, { job: 'writing_feedback' });
-    inputTokens += result.inputTokens;
-    outputTokens += result.outputTokens;
+    const result = await metered(userId, 'writing_feedback', () => chat(messages, { job: 'writing_feedback' }));
     const marked = readReply(result.text, prompt, text);
-    if (marked) return { ...result, ...marked, inputTokens, outputTokens };
+    if (marked) return marked;
   }
   throw new AiReplyError('unreadable');
 }

@@ -21,4 +21,9 @@ describe('POST /api/writing', () => {
     expect(submitWriting).not.toHaveBeenCalled();
     expect((await post('a'.repeat(MAX_CHARS))).status).toBe(200);
   });
+
+  it('refuses control characters and halves of characters', async () => {
+    for (const text of ['a\0b', 'a\u0001b', 'a\ud800b']) await expect(post(text)).rejects.toMatchObject({ status: 400 });
+    expect((await post('a\tb\r\nc 😀')).status).toBe(200);
+  });
 });

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { writingSchema } from '../../../../scripts/content-schema.mjs';
 import { countWords, MAX_CHARS } from '$lib/writing';
-import { messagesFor } from '$lib/server/ai/writing';
+import { MAX_PROMPT_BYTES, messagesFor } from '$lib/server/ai/writing';
 
 const { prompts } = writingSchema.parse(parse(readFileSync('content/writing/prompts.yaml', 'utf8')));
 type Prompt = (typeof prompts)[number];
@@ -27,11 +27,13 @@ describe('the writing tasks', () => {
     }
   });
 
-  it('never asks a model more than 12,000 bytes, far below the 100,000 token price step', () => {
+  it('fits every task with a full text of three-byte characters in the byte limit, far below the 100,000 token price step', () => {
     for (const p of prompts) {
-      // Three bytes each is the worst a character can be in JSON and UTF-8, short of control characters.
-      const messages = messagesFor(p as never, '€'.repeat(MAX_CHARS));
-      expect(messages.reduce((n, m) => n + Buffer.byteLength(m.content), 0)).toBeLessThan(12_000);
+      // The worst the endpoint lets through: three bytes in UTF-8, or escaped once for each JSON layer.
+      for (const worst of ['€', '"', '\\', '\n', '\t']) {
+        const messages = messagesFor(p as never, worst.repeat(MAX_CHARS));
+        expect(Buffer.byteLength(JSON.stringify(messages))).toBeLessThan(MAX_PROMPT_BYTES);
+      }
     }
   });
 });

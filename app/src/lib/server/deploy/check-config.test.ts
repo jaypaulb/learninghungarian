@@ -5,7 +5,7 @@ const SITE = 'https://magyarul.example.com';
 const nyolc = {
   image: 'ghcr.io/jaypaulb/learninghungarian:latest',
   pull_policy: 'never',
-  environment: { ORIGIN: SITE, DATABASE_URL: 'postgresql://nyolc:s3cret@postgresql:5432/nyolc', AI_MODEL: '' } as Record<string, string | undefined>,
+  environment: { ORIGIN: SITE, DATABASE_URL: 'postgresql://nyolc:s3cret@postgresql:5432/nyolc', ADMIN_EMAILS: 'admin@example.com', AI_MODEL: '' } as Record<string, string | undefined>,
   labels: { 'traefik.enable': 'true', 'traefik.http.routers.nyolc-rtr.rule': 'Host(`magyarul.example.com`)' }
 };
 const run = (service: object, site = SITE) =>
@@ -16,8 +16,9 @@ describe('check-config.mjs', () => {
   it('accepts a good configuration and prints no value', () => {
     const { status, stdout } = run(nyolc);
     expect(status, stdout).toBe(0);
-    expect(stdout).toContain('set:   DATABASE_URL ORIGIN');
+    expect(stdout).toContain('set:   ADMIN_EMAILS DATABASE_URL ORIGIN');
     expect(stdout).not.toContain('s3cret');
+    expect(stdout).not.toContain('admin@example.com');
   });
 
   it.each([
@@ -36,6 +37,10 @@ describe('check-config.mjs', () => {
   it('refuses another or a missing ORIGIN', () => {
     expect(run(withOrigin('https://other.example.com')).status).toBe(1);
     expect(run(withOrigin(undefined)).status).toBe(1);
+  });
+
+  it('refuses a configuration without an administrator', () => {
+    expect(run({ ...nyolc, environment: { ...nyolc.environment, ADMIN_EMAILS: '' } }).status).toBe(1);
   });
 
   it('refuses an image the runbook does not tag, a missing database and a test setting', () => {

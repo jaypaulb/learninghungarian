@@ -15,7 +15,7 @@
   const WHY_NOT = {
     off: 'AI feedback is switched off, so nobody has corrected this text.',
     limit: 'The AI has reached its daily limit, so this text was not corrected.',
-    failed: 'The AI could not mark this text. It is saved.',
+    failed: 'This text could not be checked by the AI. It is saved.',
     ok: ''
   };
 </script>
@@ -41,7 +41,7 @@
     </p>
   {:else}
     <p class="mt-4 rounded-md bg-info-tint px-3 py-2 text-sm text-info-strong" data-testid="not-marked">
-      {feedback ? WHY_NOT[feedback.ai] : 'This text is still being checked. Load the page again in a minute.'}
+      {WHY_NOT[feedback?.ai ?? 'failed']}
     </p>
   {/if}
 

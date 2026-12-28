@@ -158,7 +158,7 @@
       five texts a day, of up to 1,500 characters each, and they are kept so that you can read them again.
     </p>
     <p>
-      Every text gets a spelling check. When AI feedback is on, mistakes are marked in your text: tap one to see
+      A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
       the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
       marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
       a model answer instead, as in the picture.

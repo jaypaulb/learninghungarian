@@ -34,7 +34,7 @@ const good = {
 const answer = (text: string) => ({ text, inputTokens: 100, outputTokens: 50, provider: 'mock' });
 const newUser = async () => (await getOrCreateUserByEmail(`writing-${randomUUID()}@example.com`)).id;
 const send = async (userId: string, eventId: string = randomUUID()) =>
-  (await getSubmission(userId, await submitWriting(userId, prompt, TEXT, { eventId })))!;
+  (await getSubmission(userId, await submitWriting(userId, prompt, TEXT, { eventId }, true)))!;
 const rows = async (userId: string, table: 'attempt_log' | 'user_skill_state' | 'ai_usage') =>
   (await getDb().execute(sql`SELECT * FROM ${sql.identifier(table)} WHERE user_id = ${userId}`)).rows;
 
@@ -76,9 +76,12 @@ describe.skipIf(!process.env.DATABASE_URL)('writing submissions', () => {
 
   it('asks once more when the reply is not the JSON asked for', async () => {
     vi.mocked(chat).mockResolvedValueOnce(answer('Here are my thoughts.'));
-    const saved = await send(await newUser());
+    const userId = await newUser();
+    const saved = await send(userId);
     expect(chat).toHaveBeenCalledTimes(2);
     expect(saved.feedback!.ai).toBe('ok');
+    // Each call, the retry too, is one request of the day.
+    expect(await rows(userId, 'ai_usage')).toMatchObject([{ requests: 2 }]);
   });
 
   it('gives up after the second unreadable reply and keeps the text', async () => {
@@ -106,6 +109,47 @@ describe.skipIf(!process.env.DATABASE_URL)('writing submissions', () => {
     expect(await rows(userId, 'ai_usage')).toEqual([]);
   });
 
+  it('refuses a prompt over the byte limit before any call or claim', async () => {
+    const userId = await newUser();
+    const wide = { ...prompt, points: [{ en: 'x', hu: '€'.repeat(4000) }] };
+    const saved = await getSubmission(userId, await submitWriting(userId, wide, '€'.repeat(1500), { eventId: randomUUID() }, true));
+    expect(saved!.feedback!.ai).toBe('failed');
+    expect(chat).not.toHaveBeenCalled();
+    expect(await rows(userId, 'ai_usage')).toEqual([]);
+  });
+
+  it('sends nothing to the AI from a page that said it was off', async () => {
+    const userId = await newUser();
+    const saved = await getSubmission(userId, await submitWriting(userId, prompt, TEXT, { eventId: randomUUID() }, false));
+    expect(saved!.feedback!.ai).toBe('off');
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it('takes a reply the database would refuse for unreadable', async () => {
+    for (const praise of ['a\0b', 'a\ud800b']) {
+      vi.mocked(chat).mockResolvedValue(answer(JSON.stringify({ ...good, praise })));
+      expect((await send(await newUser())).feedback).toMatchObject({ ai: 'failed', marking: null });
+    }
+  });
+
+  it('shows and counts only corrections that can be marked', async () => {
+    const corrections = [good.corrections[0], { ...good.corrections[0], original: 'ház', skill: 'plural' }];
+    vi.mocked(chat).mockResolvedValue(answer(JSON.stringify({ ...good, corrections })));
+    const userId = await newUser();
+    expect((await send(userId)).feedback!.marking!.corrections).toHaveLength(1);
+    expect(await rows(userId, 'user_skill_state')).toMatchObject([{ tag: 'accusative' }]);
+  });
+
+  it('counts both calls of a retry, and stops at the last request of the day', async () => {
+    vi.mocked(chat).mockResolvedValue(answer('nonsense'));
+    const userId = await newUser();
+    const day = new Date().toISOString().slice(0, 10);
+    await getDb().execute(sql`INSERT INTO ai_usage (user_id, day, requests) VALUES (${userId}, ${day}, 99)`);
+    expect((await send(userId)).feedback!.ai).toBe('limit');
+    expect(chat).toHaveBeenCalledTimes(1);
+    expect(await rows(userId, 'ai_usage')).toMatchObject([{ requests: 100 }]);
+  });
+
   it('keeps the text when the money runs out or the language service is down', async () => {
     vi.mocked(chat).mockRejectedValue(new AiUnavailableError('budget'));
     vi.mocked(spell).mockRejectedValue(new Error('down'));
@@ -122,7 +166,7 @@ describe.skipIf(!process.env.DATABASE_URL)('writing submissions', () => {
     expect(await submissionsToday(userId)).toBe(1);
     // Another account sending the same id gets nothing of the first one's.
     const other = await newUser();
-    await submitWriting(other, prompt, 'Mást írok.', { eventId: id });
+    await submitWriting(other, prompt, 'Mást írok.', { eventId: id }, true);
     expect(await getSubmission(other, id)).toBeNull();
   });
 

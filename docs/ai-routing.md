@@ -6,7 +6,7 @@ The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_
 and the writing lab (`server/ai/writing.ts`, `writing_feedback`) call a model today. All keep the prompt far below 100,000 tokens, where Claude Haiku 5.5 costs five
 times more: a chat sends at most 12 messages and 60,000 bytes of history, an explanation at most 500
 characters of the learner's answer, and at most 8,000 bytes in all. A writing submission is under 12,000 bytes; the lab asks once more when it
-cannot read the reply, so one submission is at most two calls, each reserved and settled by itself.
+cannot read the reply, so one submission is at most two calls, each reserved, settled and counted against the learner's day by itself.
 
 ## Which model a job may use
 

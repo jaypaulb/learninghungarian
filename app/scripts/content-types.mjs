@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -376,6 +377,25 @@ const exams = {
   }
 };
 
+/** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
+/** @type {ContentType} */
+const wordlists = {
+  name: 'wordlists',
+  folders: ['wordlists'],
+  discover(contentDir) {
+    const file = join(contentDir, 'wordlists', 'levels.tsv');
+    readLabelledLists(join(contentDir, 'wordlists'));
+    return {
+      themes: readThemes(join(contentDir, 'wordlists', 'themes')),
+      levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
+    };
+  },
+  async importAll(_client, { themes, levels }) {
+    return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
+  },
+  audioStrings: () => []
+};
+
 /**
  * The writing tasks. They are not imported: the app reads the file when it is built
  * (src/lib/server/writing/prompts.ts), and submissions name a task by its id.
@@ -405,4 +425,4 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, writing];
+export const contentTypes = [course, exams, wordlists, writing];

@@ -35,7 +35,8 @@
       const res = await fetch('/api/writing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ promptId: prompt.id, text, ...event.made })
+        // `ai`: what this page said would happen to the text.
+        body: JSON.stringify({ promptId: prompt.id, text, ai: data.aiAvailable, ...event.made })
       });
       const body = await res.json().catch(() => null);
       if (res.ok) return await goto(`/write/${prompt.id}/${body.id}`);
@@ -68,8 +69,8 @@
 
   {#if !data.aiAvailable}
     <p class="mt-4 rounded-md bg-info-tint px-3 py-2 text-sm text-info-strong" data-testid="writing-ai-off">
-      AI feedback is switched off at the moment. You can still write and save: you get a spelling check, a
-      checklist and a model answer.
+      AI feedback is switched off at the moment. You can still write and save: you get a checklist and a
+      model answer, and a spelling check when the spelling service is running.
     </p>
   {/if}
 
@@ -83,13 +84,14 @@
     <label for="writing" class="font-semibold text-text-strong">Your text in Hungarian</label>
     <div class="mt-2 flex flex-wrap gap-1" role="group" aria-label="Hungarian letters">
       {#each 'áéíóöőúüű' as letter}
-        <button type="button" lang="hu" onclick={() => insert(letter)} class="min-h-11 min-w-11 rounded-md border border-line bg-card text-lg hover:bg-action-tint">{letter}</button>
+        <button type="button" lang="hu" disabled={busy} onclick={() => insert(letter)} class="min-h-11 min-w-11 rounded-md border border-line bg-card text-lg hover:bg-action-tint disabled:opacity-40">{letter}</button>
       {/each}
     </div>
     <textarea
       id="writing"
       bind:this={box}
       bind:value={text}
+      readonly={busy}
       lang="hu"
       rows="10"
       maxlength={MAX_CHARS}

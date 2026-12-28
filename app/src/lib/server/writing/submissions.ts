@@ -2,7 +2,7 @@ import { and, count, desc, eq, gte } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { users, writingSubmissions } from '$lib/server/db/schema';
 import { aiAvailable, AiUnavailableError } from '$lib/server/ai/provider';
-import { metered, QuotaError } from '$lib/server/ai/metering';
+import { QuotaError } from '$lib/server/ai/metering';
 import { review } from '$lib/server/ai/writing';
 import { spell } from '$lib/server/nlp/client';
 import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
@@ -11,6 +11,8 @@ import { DAILY_SUBMISSIONS, type WritingFeedback, type WritingScores } from '$li
 import type { WritingPrompt } from './prompts';
 
 export class SubmissionLimitError extends Error {}
+
+const UNMARKED: WritingFeedback = { spelling: null, marking: null, ai: 'failed' };
 
 const startOfDay = () => new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
 
@@ -52,12 +54,14 @@ async function misspelled(text: string): Promise<string[] | null> {
 /**
  * Saves the piece, then checks its spelling and, if the AI is on, marks it. `eventId` (made on the
  * device) is the submission's id, so sending the same one again saves and pays for nothing.
+ * `aiShown`: the page said the text would go to an AI. If it did not, the text goes nowhere.
  */
 export async function submitWriting(
   userId: string,
   prompt: WritingPrompt,
   text: string,
-  event: EventOptions & { eventId: string }
+  event: EventOptions & { eventId: string },
+  aiShown: boolean
 ): Promise<string> {
   const id = event.eventId;
   const fresh = await getDb().transaction(async (tx) => {
@@ -70,7 +74,8 @@ export async function submitWriting(
       .from(writingSubmissions)
       .where(and(eq(writingSubmissions.userId, userId), gte(writingSubmissions.createdAt, startOfDay())));
     if (n >= DAILY_SUBMISSIONS) throw new SubmissionLimitError();
-    await tx.insert(writingSubmissions).values({ id, userId, promptId: prompt.id, text });
+    // Stored as not marked from the start: if the server dies now, a reload shows that, not a wait without end.
+    await tx.insert(writingSubmissions).values({ id, userId, promptId: prompt.id, text, feedback: UNMARKED });
     return true;
   });
   if (!fresh) return id;
@@ -78,8 +83,8 @@ export async function submitWriting(
   const feedback: WritingFeedback = { spelling: await misspelled(text), marking: null, ai: 'off' };
   let scores: WritingScores | null = null;
   try {
-    if (await aiAvailable('writing_feedback')) {
-      const marked = await metered(userId, 'writing_feedback', () => review(prompt, text));
+    if (aiShown && (await aiAvailable('writing_feedback'))) {
+      const marked = await review(userId, prompt, text);
       feedback.marking = { corrections: marked.corrections, praise: marked.praise };
       scores = marked.scores;
       feedback.ai = 'ok';
