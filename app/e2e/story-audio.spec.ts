@@ -241,7 +241,7 @@ test('a sentence without a clip has no button, is skipped, and is never hidden',
     await route.fulfill({ response, body: (await response.text()).replace(`"${S2}"`, 'null') });
   });
   await page.goto('/read');
-  await page.getByRole('link', { name: 'Ez a kávé nagyon finom!' }).click();
+  await page.locator(`main a[href="${STORY}"]`).first().click();
   await page.waitForURL(`**${STORY}`);
   await expect(one(page, 1)).toBeVisible();
   await expect(one(page, 2)).toHaveCount(0);
