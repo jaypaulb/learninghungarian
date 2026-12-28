@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: much-better-and-faster
+title: "Much better, faster, just as good"
+summary: "How to say much better, two years older, more and more, just as good, and how to compare the way things are done."
+level: B1
+skill: comparison
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-comparatives-superlatives]
+related: [comparison, with-and-by]
+drill: drill-much-better-and-faster
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna két évvel idősebb"
+  - "Egyre drágább minden"
+  - "Anna jobban főz, mint én"
+  - "Ez a könyv jobb"
+  - "Anna jobban énekel"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To say how much bigger or better, put sokkal (much) or egy kicsit (a little) before
+        the -bb form: sokkal jobb (much better). A measured difference takes -val or -vel:
+        Anna két évvel idősebb (Anna is two years older). For more and more, put egyre
+        before the -bb form: Egyre drágább minden (Everything is getting more and more
+        expensive).
+  - type: prose
+    payload:
+      text: >-
+        How something is done can be compared too. Most of these words add -an or -en to the
+        -bb form: gyorsabb, gyorsabban (faster) and szebb, szebben (more beautifully). From
+        jobb comes jobban (better): Anna jobban főz, mint én (Anna cooks better than I do).
+        For the most, add leg-: leggyorsabban.
+  - type: prose
+    payload:
+      text: >-
+        Just as is ugyanolyan … mint, and not as is nem olyan … mint. The adjective between
+        them has no -bb.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Pattern", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["much", "Ez a szoba sokkal szebb.", "This room is much nicer."]
+        - ["a little", "A másik egy kicsit olcsóbb.", "The other one is a little cheaper."]
+        - ["by how much", "Anna két évvel idősebb.", "Anna is two years older."]
+        - ["more and more", "Egyre hidegebb van.", "It is getting colder and colder."]
+        - ["just as", "Ez ugyanolyan jó, mint a másik.", "This is just as good as the other one."]
+        - ["not as", "Ez nem olyan drága, mint a másik.", "This is not as expensive as the other one."]
+        - ["the … the", "Minél előbb, annál jobb.", "The sooner, the better."]
+  - type: example
+    payload:
+      hungarian: "A vonat sokkal gyorsabb, mint a busz."
+      english: "The train is much faster than the bus."
+  - type: example
+    payload:
+      hungarian: "Egyre jobban beszélek magyarul."
+      english: "I speak Hungarian better and better."
+  - type: example
+    payload:
+      hungarian: "Beszélj lassabban, kérlek!"
+      english: "Please speak more slowly! (to a friend)"
+  - type: callout
+    payload:
+      text: >-
+        Jobb says what a person or thing is like, and jobban says how somebody does
+        something or feels: Ez a könyv jobb (This book is better), but Anna jobban énekel
+        (Anna sings better).
