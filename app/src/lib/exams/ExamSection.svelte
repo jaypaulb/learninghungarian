@@ -58,6 +58,7 @@
     const tick = () => {
       remaining = Math.max(0, end - performance.now());
       if (remaining > 0) return;
+      if (!locked) lastSave();
       locked = true;
       // Hand in only when saves are no longer taken, so that another open tab's last answer is not cut off.
       if (!sent && performance.now() >= end + GRACE_MS + 250 && !unconfirmed.size && !refused) {
@@ -156,6 +157,16 @@
     } finally {
       sending = false;
     }
+  }
+
+  // At zero the queue may still be waiting for an older save, and what was typed since would reach the
+  // server after its grace time. So it goes at once; revisions keep the two in order.
+  async function lastSave() {
+    const ids = [...unconfirmed];
+    if (!ids.length || !(await post(ids))?.ok) return;
+    for (const id of ids) unconfirmed.delete(id); // nothing is typed after zero
+    unsaved = false;
+    keep();
   }
 
   function answer(id: string, value: Answer) {

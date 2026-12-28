@@ -360,6 +360,8 @@ export const examSchema = z
       'parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : 'tasks' in s ? s.tasks.map((t) => t.id) : []
     );
     if (new Set(itemIds).size !== itemIds.length) fail('duplicate item id');
+    // The notice about the AI is kept once for the attempt, so there is one place it can be given.
+    if (p.sections.filter((s) => s.kind === 'writing').length > 1) fail('a paper has at most one writing section');
     if (p.sections.some((s) => s.kind === 'writing') && !(p.exam === 'ecl' && ['A2', 'B1', 'B2'].includes(p.level ?? ''))) {
       fail('a writing section is marked on the ECL criteria: it needs an ecl paper at A2, B1 or B2');
     }

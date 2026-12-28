@@ -98,6 +98,28 @@ test('at zero the text is handed in whole, also what no save had delivered', asy
   await expect(page.locator('[data-task="advice"]').getByTestId('marked-text')).toHaveText(TEXT);
 });
 
+test('what is typed while a save hangs is sent at zero, inside the grace time', async ({ page }) => {
+  await page.clock.install();
+  await toWriting(page);
+  const id = await attemptId(page);
+  let first = true;
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/run/answer', async (route) => {
+    if (first) {
+      first = false;
+      await held;
+    }
+    await route.continue().catch(() => {});
+  });
+  await box(page, 1).fill('Kedves');
+  await box(page, 1).fill(TEXT); // waits behind the first save
+  const [m, s] = (await page.getByTestId('clock').innerText()).split(':').map(Number);
+  await page.clock.fastForward(m * 60_000 + s * 1000);
+  await expect.poll(async () => (await stored(id)).advice).toBe(TEXT);
+  release();
+});
+
 test('a text longer than the limit is stored cut, never refused', async ({ page }) => {
   await toWriting(page);
   const id = await attemptId(page);

@@ -19,7 +19,7 @@ import { getAttempt, type Attempt } from '.';
  * and a task as long as the content schema allows. Under 30,000 tokens even at one token a byte.
  */
 export const MAX_EXAM_PROMPT_BYTES = 30_000;
-/** A marking older than this is taken to have died with its server. */
+/** No task marked for this long (two calls of at most two minutes each): the marking died with its server. */
 const STALE_MS = 5 * 60_000;
 
 export const promptFor = (paper: Paper, task: WritingTask): WritingPrompt => ({
@@ -65,9 +65,10 @@ const change = <T>(attemptId: string, work: (scores: Scores, attempt: Attempt) =
 
 /**
  * Marks what is not marked yet. Each task is stored as soon as it is marked, so a later failure or a
- * second try never pays for it again. `busy`: another request is marking this attempt.
+ * second try never pays for it again. After a failure only `retry`, the learner's own button, pays for
+ * another go. `busy`: another request is marking this attempt.
  */
-export async function markWriting(userId: string, examId: string, attemptId: string): Promise<{ busy: boolean }> {
+export async function markWriting(userId: string, examId: string, attemptId: string, retry = false): Promise<{ busy: boolean }> {
   const attempt = await getAttempt(userId, examId, attemptId); // 404 for another user's attempt
   if (!attempt.finishedAt) error(409, 'This exam is not finished');
   // What the learner was not told would go to an AI never does.
@@ -75,6 +76,7 @@ export async function markWriting(userId: string, examId: string, attemptId: str
 
   const claim = await change(attemptId, (scores) => {
     if (scores.marking && Date.now() - scores.marking < STALE_MS) return 'busy' as const;
+    if (scores.markingFailed && !retry) return [];
     const tasks = allTasks(attempt.state.paper).filter((t) => !scores.writing?.[t.id]);
     if (tasks.length) scores.marking = Date.now();
     delete scores.markingFailed;
@@ -104,6 +106,7 @@ export async function markWriting(userId: string, examId: string, attemptId: str
     }
     await change(attemptId, (scores) => {
       (scores.writing ??= {})[task.id] = mark;
+      scores.marking = Date.now();
       applyMarks(attempt.state.paper, scores);
     });
   }

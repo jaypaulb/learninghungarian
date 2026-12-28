@@ -26,12 +26,16 @@
   let lost = $state(false);
 
   // Scoring costs money, so it is asked for by the page, never done by opening its address.
-  async function mark() {
+  async function mark(retry = false) {
     asking = true;
     lost = false;
     try {
       for (;;) {
-        const res = await fetch(`${location.pathname}/mark`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+        const res = await fetch(`${location.pathname}/mark`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ retry })
+        });
         if (!res.ok) throw new Error(String(res.status));
         if (!(await res.json()).busy) break;
         await new Promise((resolve) => setTimeout(resolve, 3000)); // another tab is at it
@@ -69,7 +73,7 @@
     <div class="mt-4 rounded-lg bg-info-tint p-4 text-info-strong" role="status" data-testid="marking">
       {#if lost}
         <p>Your writing could not be sent to be scored. Your texts are saved.</p>
-        <button type="button" onclick={mark} class="mt-2 min-h-11 font-semibold underline">Try again</button>
+        <button type="button" onclick={() => mark()} class="mt-2 min-h-11 font-semibold underline">Try again</button>
       {:else}
         <p>Your writing is being scored. This can take a minute; the result below is without it until then.</p>
       {/if}
@@ -78,7 +82,7 @@
     <div class="mt-4 rounded-lg bg-info-tint p-4 text-info-strong" data-testid="not-marked">
       <p>{WHY_NOT[data.marking]}</p>
       {#if data.marking === 'failed' || data.marking === 'limit'}
-        <button type="button" onclick={mark} disabled={asking} class="mt-2 min-h-11 font-semibold underline disabled:opacity-60">
+        <button type="button" onclick={() => mark(true)} disabled={asking} class="mt-2 min-h-11 font-semibold underline disabled:opacity-60">
           {asking ? 'Scoring…' : 'Try again'}
         </button>
       {/if}
