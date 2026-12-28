@@ -188,7 +188,7 @@ describe('audio:generate', () => {
   }, 60_000);
 
   it('buys a long talk in parts, joins them with a pause, and after a failure buys only what is missing', () => {
-    const talk = ['egy', 'két', 'há'].map((w) => `${`${w} `.repeat(240)}vége.`).join('\n\n'); // 965 + 965 + 725 characters
+    const talk = ['egy', 'két', 'há'].map((w) => `${`${w} `.repeat(115)}vége.`).join('\n\n'); // 465 + 465 + 350 characters
     writeFileSync(
       join(content, 'exams', 'ecl', 'y.yaml'),
       `{ id: y, exam: ecl, level: A2, title: Y, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
@@ -217,7 +217,7 @@ describe('audio:generate', () => {
 
     const rest = generate(answer);
     expect(rest).toMatchObject({ status: 0, posts: 2 });
-    expect(rest.output).toContain('2 clips to add, 1450 characters'); // the kept parts are not counted again
+    expect(rest.output).toContain('2 clips to add, 700 characters'); // the kept parts are not counted again
     const [first, last] = [talk.slice(0, talk.indexOf('há') - 2), talk.slice(talk.indexOf('há'))];
     expect(readFileSync(sent, 'utf8').split('\0').filter(Boolean).sort()).toEqual([first, first, last, last].sort());
     expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
