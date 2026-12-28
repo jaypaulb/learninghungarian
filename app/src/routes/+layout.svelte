@@ -8,6 +8,8 @@
   import { MENU, MORE, isCurrent } from '$lib/features';
   import AccountCheck from '$lib/AccountCheck.svelte';
   import GuestMerge from '$lib/GuestMerge.svelte';
+  import Offline from '$lib/offline/Offline.svelte';
+  import { offline } from '$lib/offline/status';
   onMount(restoreVoice);
   let { children, data } = $props();
   onMount(() => {
@@ -19,7 +21,7 @@
   const inSession = $derived($page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
-  const underMore = $derived(overflowing || ['/more', '/account', '/about'].includes(path));
+  const underMore = $derived(overflowing || ['/more', '/account', '/about', '/offline'].includes(path));
 
   let more: HTMLDetailsElement | undefined = $state();
   const closeMore = () => more?.removeAttribute('open');
@@ -48,7 +50,10 @@
 
 <header class="border-b border-line bg-card/80">
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 text-sm lg:max-w-4xl font-semibold md:px-8">
-    <a href="/" class="text-lg font-bold tracking-tight text-action">magyarul</a>
+    <div class="flex items-center gap-2">
+      <a href="/" class="text-lg font-bold tracking-tight text-action">magyarul</a>
+      <span aria-live="polite">{#if $offline}<span class="rounded-full bg-warning-tint px-2 py-0.5 text-xs text-warning-strong" data-testid="offline-mark">Offline</span>{/if}</span>
+    </div>
     <nav aria-label="Main" class="order-last hidden w-full items-center gap-0.5 md:-mx-2.5 md:flex lg:order-none lg:mx-0 lg:w-auto">
       {#each MENU.primary as d}
         <a href={d.href} aria-current={isCurrent(d.href, path) ? 'page' : undefined} class={topItem}>{@render names(d)}</a>
@@ -103,6 +108,7 @@
 
 <div id="main">
   <AccountCheck marker={data.accountMarker} email={data.user?.email} />
+  <Offline marker={data.accountMarker} userId={data.user?.id} />
   <GuestMerge userId={data.user?.id} />
   {@render children()}
   {#if data.user && inSession}
