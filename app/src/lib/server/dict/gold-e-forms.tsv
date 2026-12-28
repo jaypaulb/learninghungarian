@@ -1,0 +1,125 @@
+# Gold group: the -é forms ("the one belonging to") with a further case ending, as the look-up reads them.
+# NO NATIVE SPEAKER HAS REVIEWED THIS FILE.
+#
+# Written by hand from Hungarian grammar by the agent that built the feature, before its code existed,
+# and never changed to agree with the code. Words are from the committed 2,000-word sample.
+# One row was wrong and was corrected after the first run: férfiének was listed as NONE, but férfi (man)
+# takes both vowels (férfinak and férfinek are both in its table), so -nek after its -é form is right too.
+# Columns: form, dictionary form, case, division.
+# Division: "|" divides, with the conventions of engine/morph/explain.gold.tsv.
+#   -     a real form whose stem changes (lovaké): it must be found, and not divided.
+#   NONE  not a Hungarian word (wrong vowel, wrong shape): there must be no -é reading of it.
+#
+# The rules used: -é never harmonises, so the case ending follows the word before it (ház|é|ban,
+# kert|é|ben). -é is an unrounded front vowel, so it is -hez and never -höz, also after ő or ö.
+# After a vowel: -t, -n, -val/-vel keep their v.
+# one thing or several, divided
+házéban	ház	inessive	ház|é|ban
+házét	ház	accusative	ház|é|t
+házénak	ház	dative	ház|é|nak
+házéval	ház	instrumental	ház|é|val
+házéért	ház	causal-final	ház|é|ért
+házévá	ház	translative	ház|é|vá
+házéig	ház	terminative	ház|é|ig
+házéként	ház	essive-formal	ház|é|ként
+házén	ház	superessive	ház|é|n
+házénál	ház	adessive	ház|é|nál
+házéba	ház	illative	ház|é|ba
+házéra	ház	sublative	ház|é|ra
+házéhoz	ház	allative	ház|é|hoz
+házéból	ház	elative	ház|é|ból
+házéról	ház	delative	ház|é|ról
+házétól	ház	ablative	ház|é|tól
+kertében	kert	inessive	kert|é|ben
+kertével	kert	instrumental	kert|é|vel
+kertének	kert	dative	kert|é|nek
+kertéhez	kert	allative	kert|é|hez
+kertévé	kert	translative	kert|é|vé
+könyvét	könyv	accusative	könyv|é|t
+könyvében	könyv	inessive	könyv|é|ben
+könyvével	könyv	instrumental	könyv|é|vel
+almáéban	alma	inessive	almá|é|ban
+kutyáénak	kutya	dative	kutyá|é|nak
+apáéval	apa	instrumental	apá|é|val
+anyáét	anya	accusative	anyá|é|t
+autóéban	autó	inessive	autó|é|ban
+kocsiéval	kocsi	instrumental	kocsi|é|val
+kávééból	kávé	elative	kávé|é|ból
+lóénak	ló	dative	ló|é|nak
+tóéban	tó	inessive	tó|é|ban
+bokoréban	bokor	inessive	bokor|é|ban
+hídéban	híd	inessive	híd|é|ban
+kézében	kéz	inessive	kéz|é|ben
+férfiénak	férfi	dative	férfi|é|nak
+fiúét	fiú	accusative	fiú|é|t
+lányénak	lány	dative	lány|é|nak
+nőéhez	nő	allative	nő|é|hez
+nőében	nő	inessive	nő|é|ben
+emberével	ember	instrumental	ember|é|vel
+gyerekétől	gyerek	ablative	gyerek|é|től
+barátéról	barát	delative	barát|é|ról
+orvosénál	orvos	adessive	orvos|é|nál
+haléhoz	hal	allative	hal|é|hoz
+asztaléra	asztal	sublative	asztal|é|ra
+azéban	az	inessive	az|é|ban
+ezében	ez	inessive	ez|é|ben
+házéiban	ház	inessive	ház|éi|ban
+házéit	ház	accusative	ház|éi|t
+házéin	ház	superessive	ház|éi|n
+házéihoz	ház	allative	ház|éi|hoz
+kertéiben	kert	inessive	kert|éi|ben
+könyvéinek	könyv	dative	könyv|éi|nek
+házakéban	ház	inessive	ház|ak|é|ban
+házakéval	ház	instrumental	ház|ak|é|val
+házakéinak	ház	dative	ház|ak|éi|nak
+kertekében	kert	inessive	kert|ek|é|ben
+barátokét	barát	accusative	barát|ok|é|t
+almákéban	alma	inessive	almá|k|é|ban
+# real, stem changed: found and not divided
+lovakéban	ló	inessive	-
+kezekéről	kéz	delative	-
+bokrokéval	bokor	instrumental	-
+lovakéinak	ló	dative	-
+# not words
+házében	ház	inessive	NONE
+házéhez	ház	allative	NONE
+házéhöz	ház	allative	NONE
+házének	ház	dative	NONE
+házéat	ház	accusative	NONE
+házéot	ház	accusative	NONE
+házéon	ház	superessive	NONE
+házéal	ház	instrumental	NONE
+házével	ház	instrumental	NONE
+kertéban	kert	inessive	NONE
+kertéhoz	kert	allative	NONE
+kertéhöz	kert	allative	NONE
+kertéet	kert	accusative	NONE
+kertéen	kert	superessive	NONE
+könyvéhöz	könyv	allative	NONE
+könyvéval	könyv	instrumental	NONE
+nőéhöz	nő	allative	NONE
+nőéban	nő	inessive	NONE
+emberéban	ember	inessive	NONE
+hídében	híd	inessive	NONE
+kézéban	kéz	inessive	NONE
+férfiének	férfi	dative	férfi|é|nek
+lóének	ló	dative	NONE
+autóében	autó	inessive	NONE
+kocsiével	kocsi	instrumental	NONE
+azében	az	inessive	NONE
+ezéban	ez	inessive	NONE
+házéiben	ház	inessive	NONE
+kertéiban	kert	inessive	NONE
+házéion	ház	superessive	NONE
+házakében	ház	inessive	NONE
+kertekéban	kert	inessive	NONE
+lovakében	ló	inessive	NONE
+# Added after the Codex review, which pointed out that the plural decides the vowel: férfi takes both in the
+# singular, but its plural (férfiak) only a back one.
+férfiakéban	férfi	inessive	férfi|ak|é|ban
+férfiakében	férfi	inessive	NONE
+# Added after the second review: an -é reading stands beside a listed word unless that word has a level
+# (est and este are levelled or not as the level lists say). estét is blocked by the levelled este.
+estét	est	accusative	NONE
+szakét	szak	accusative	szak|é|t
+sörét	sör	accusative	sör|é|t
