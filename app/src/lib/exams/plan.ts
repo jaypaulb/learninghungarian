@@ -24,8 +24,11 @@ export type Kind = (typeof KINDS)[number];
 /** What the site has for a goal, how much of it is done, and the minutes the rest takes. */
 export type Counts = Record<Kind, { total: number; done: number; minutesLeft: number }>;
 
-/** What is stored as the learner's setting `examPlan`. `done`: what was already done on `start`. */
-export type ExamPlan = { exam: PlanExam; level: Level; date: string; start: string; done: Record<Kind, number> };
+/**
+ * What is stored as the learner's setting `examPlan`. `done`: what was already done on `start`.
+ * `from`: the starting level (the placement result) the lessons were counted from then, null without one.
+ */
+export type ExamPlan = { exam: PlanExam; level: Level; date: string; start: string; from: Level | null; done: Record<Kind, number> };
 
 /** What is done now, as a plan stores it. */
 export const doneOf = (counts: Counts) => Object.fromEntries(KINDS.map((k) => [k, counts[k].done])) as Record<Kind, number>;

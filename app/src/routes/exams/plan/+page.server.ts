@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { addDays, dayName, doneOf, ECL_DATES, isDate, paceLine, PLAN_EXAMS, schedule, today, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
 import { getPlan, goalCounts } from '$lib/server/exams/plan';
+import { getPlacement } from '$lib/server/placement';
 import { setSetting } from '$lib/server/settings';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -39,8 +40,9 @@ export const actions: Actions = {
     if (!isDate(date)) return refuse('Choose a date.');
     if (date <= now || date > addDays(now, 3 * 365)) return refuse(`Choose a date after ${dayName(now)}, at most 1,095 days (three years) ahead.`);
 
+    const from = (await getPlacement(locals.user.id))?.level ?? null;
     const done = doneOf(await goalCounts(locals.user.id, exam, level));
-    await setSetting(locals.user.id, 'examPlan', { exam, level, date, start: now, done } satisfies ExamPlan);
+    await setSetting(locals.user.id, 'examPlan', { exam, level, date, start: now, from, done } satisfies ExamPlan);
   },
   remove: async ({ locals }) => {
     if (!locals.user) error(401, 'Not signed in');

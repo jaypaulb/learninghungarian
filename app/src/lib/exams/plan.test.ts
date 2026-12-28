@@ -40,7 +40,7 @@ test('more than 60 minutes a day is tight, and the date it offers is not', () =>
   expect(schedule(c, START, addDays(tight.earliest, -1)).tight).toBe(true);
 });
 
-const plan: ExamPlan = { exam: 'ecl', level: 'B2', date: DATE, start: START, done: { lessons: 0, stories: 0, grammar: 0, mocks: 0 } };
+const plan: ExamPlan = { exam: 'ecl', level: 'B2', date: DATE, start: START, from: null, done: { lessons: 0, stories: 0, grammar: 0, mocks: 0 } };
 
 test('the pace line', () => {
   const at = (days: number, done: number) => paceLine(plan, withMock(20, done), addDays(START, days));

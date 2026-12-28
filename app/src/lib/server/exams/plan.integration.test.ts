@@ -79,17 +79,22 @@ describe('what the planner counts', () => {
     const body = new URLSearchParams({ exam: 'cultural', level: 'A2', date: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10) });
     const request = new Request('http://localhost', { method: 'POST', body });
     expect(await actions.save({ locals: { user: { id: userId } }, request } as never)).toBeUndefined();
-    expect(await getPlan(userId)).toMatchObject({ level: 'A2', done: { lessons: 0 } });
+    expect(await getPlan(userId)).toMatchObject({ level: 'A2', from: 'B1', done: { lessons: 0 } });
 
     // A new starting level changes the lessons that count, so the comparison starts again; the same level leaves the plan alone.
     const place = (level: string) =>
       POST({ locals: { user: { id: userId } }, request: new Request('http://localhost', { method: 'POST', body: JSON.stringify({ level }) }) } as never);
     await place('A1');
-    expect(await getPlan(userId)).toMatchObject({ start: today(), done: { lessons: 1 } });
+    expect(await getPlan(userId)).toMatchObject({ start: today(), from: 'A1', done: { lessons: 1 } });
     await setSetting(userId, 'examPlan', { ...(await getPlan(userId))!, start: '2026-01-01' });
     await place('A1');
     expect(await getPlan(userId)).toMatchObject({ start: '2026-01-01', done: { lessons: 1 } });
     await place('B1');
-    expect(await getPlan(userId)).toMatchObject({ start: today(), done: { lessons: 0 } });
+    expect(await getPlan(userId)).toMatchObject({ start: today(), from: 'B1', done: { lessons: 0 } });
+
+    // A placement saved without its restart (the second write failed) is put right by saving the same result again.
+    await savePlacement(userId, 'A1');
+    await place('A1');
+    expect(await getPlan(userId)).toMatchObject({ from: 'A1', done: { lessons: 1 } });
   });
 });
