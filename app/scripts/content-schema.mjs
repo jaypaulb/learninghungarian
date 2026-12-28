@@ -6,6 +6,8 @@
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
 import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+// @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
+import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
 export const PAYLOAD_SCHEMA_VERSION = 1;
 
@@ -358,6 +360,31 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
       options: z.array(z.string().min(1)).min(2),
       answer: z.string().min(1)
     })
+    .strict(),
+  z
+    .object({
+      id: kebab,
+      why: frameBase.why,
+      ask: z.literal('listen'),
+      // What was heard is a number, price, time or date: `value` is judged, not the spelling
+      of: z.enum(/** @type {['number', 'price', 'time', 'date']} */ ([...QUANTITY_KINDS])).optional(),
+      write: z.boolean().default(false), // also ask it the other way round: show `en`, type `hu`
+      items: z
+        .array(
+          z
+            .object({
+              hu: z.string().min(1), // what is said
+              en: z.string().min(1), // shown after the answer, and the question of `write`
+              value: z.string().min(1).optional(),
+              options: z.array(z.string().min(1)).min(2).optional(),
+              answer: z.string().min(1).optional(),
+              voice: z.enum(['n', 'm']).default('n'),
+              audio: z.string().optional() // added by the import
+            })
+            .strict()
+        )
+        .min(1)
+    })
     .strict()
 ]);
 
@@ -382,6 +409,17 @@ export const drillSchema = z
       if (f.ask === 'choice') {
         if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      if (f.ask === 'listen') {
+        if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);
+        if (f.write && (!f.of || f.items.some((i) => !i.value))) fail(`frame ${f.id}: write needs of, and a value on every item`);
+        for (const i of f.items) {
+          if (i.options ? !i.options.includes(i.answer ?? '') || !unique(i.options) : i.answer !== undefined) {
+            fail(`frame ${f.id}, "${i.hu}": answer must be one of options, which must differ`);
+          }
+          if (f.of && !i.value) fail(`frame ${f.id}, "${i.hu}": of needs a value`);
+        }
+        continue;
       }
       for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
         if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);

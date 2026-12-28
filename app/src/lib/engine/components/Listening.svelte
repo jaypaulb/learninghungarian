@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
   import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
   import AudioButton from './AudioButton.svelte';
 
@@ -10,6 +11,10 @@
     correctIndex?: number;
     translation?: string;
     hint?: string;
+    /** A number, price, time or date: judged by its value, however it is written. */
+    quantity?: { of: QuantityKind; value: string; said: string };
+    /** What to do, instead of "type exactly what you hear". */
+    instruction?: string;
   };
   let { payload, onResult }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
@@ -19,7 +24,8 @@
   let revealed = $state(false);
 
   function checkTranscribe() {
-    result = classifyAnswer(value, payload.answer ?? '');
+    const q = payload.quantity;
+    result = q ? classifyQuantity(value, q.of, q.value, q.said) : classifyAnswer(value, payload.answer ?? '');
     onResult?.(result, undefined, value);
   }
   function choose(i: number) {
@@ -35,7 +41,7 @@
       <AudioButton src={payload.audioUrl} label="Play the Hungarian" />
     {/if}
     <p class="text-sm font-semibold text-slate-600">
-      🎧 Listen{payload.mode === 'transcribe' ? ', then type exactly what you hear.' : ': what does it mean?'}
+      🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : ': what does it mean?'}
     </p>
   </div>
   {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}

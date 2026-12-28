@@ -1,0 +1,261 @@
+# Written by scripts/gen-quantity-drills.mjs. Change the script, not this file.
+id: drill-prices-by-ear
+title: Prices by ear
+skill: numbers
+level: A1
+version: 1
+status: reviewed
+sources:
+  - A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §3.1 (cardinal numbers) and time expressions"
+provenance:
+  authoredBy: claude-sonnet-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: 2026-12-28
+  moeVerdict: "pass: the Hungarian; the answer-judging findings were fixed"
+frames:
+  - id: bank
+    ask: listen
+    of: price
+    write: true
+    items:
+      - hu: tíz forint
+        en: 10 Ft
+        value: "10"
+        voice: n
+      - hu: húsz forint
+        en: 20 Ft
+        value: "20"
+        voice: m
+      - hu: harmincöt forint
+        en: 35 Ft
+        value: "35"
+        voice: n
+      - hu: száz forint
+        en: 100 Ft
+        value: "100"
+        voice: m
+      - hu: százharminc forint
+        en: 130 Ft
+        value: "130"
+        voice: n
+      - hu: száznyolcvan forint
+        en: 180 Ft
+        value: "180"
+        voice: m
+      - hu: százkilencvenöt forint
+        en: 195 Ft
+        value: "195"
+        voice: n
+      - hu: kétszáz forint
+        en: 200 Ft
+        value: "200"
+        voice: m
+      - hu: kétszázharmincöt forint
+        en: 235 Ft
+        value: "235"
+        voice: n
+      - hu: kétszázötvenöt forint
+        en: 255 Ft
+        value: "255"
+        voice: m
+      - hu: háromszázkilencven forint
+        en: 390 Ft
+        value: "390"
+        voice: n
+      - hu: négyszázhetvenöt forint
+        en: 475 Ft
+        value: "475"
+        voice: m
+      - hu: négyszázkilencvenöt forint
+        en: 495 Ft
+        value: "495"
+        voice: n
+      - hu: ötszáz forint
+        en: 500 Ft
+        value: "500"
+        voice: m
+      - hu: hatszáztíz forint
+        en: 610 Ft
+        value: "610"
+        voice: n
+      - hu: hatszázhetven forint
+        en: 670 Ft
+        value: "670"
+        voice: m
+      - hu: hatszáznyolcvan forint
+        en: 680 Ft
+        value: "680"
+        voice: n
+      - hu: hétszázharmincöt forint
+        en: 735 Ft
+        value: "735"
+        voice: m
+      - hu: nyolcszáztíz forint
+        en: 810 Ft
+        value: "810"
+        voice: n
+      - hu: nyolcszázhatvan forint
+        en: 860 Ft
+        value: "860"
+        voice: m
+      - hu: nyolcszázhetven forint
+        en: 870 Ft
+        value: "870"
+        voice: n
+      - hu: kilencszázhatvan forint
+        en: 960 Ft
+        value: "960"
+        voice: m
+      - hu: kilencszázhetven forint
+        en: 970 Ft
+        value: "970"
+        voice: n
+      - hu: kilencszázkilencven forint
+        en: 990 Ft
+        value: "990"
+        voice: m
+      - hu: ezer forint
+        en: 1,000 Ft
+        value: "1000"
+        voice: n
+      - hu: ezerkétszáz forint
+        en: 1,200 Ft
+        value: "1200"
+        voice: m
+      - hu: ezernégyszázkilencven forint
+        en: 1,490 Ft
+        value: "1490"
+        voice: n
+      - hu: ezerötszáz forint
+        en: 1,500 Ft
+        value: "1500"
+        voice: m
+      - hu: ezernyolcszázkilencven forint
+        en: 1,890 Ft
+        value: "1890"
+        voice: n
+      - hu: ezerkilencszáz forint
+        en: 1,900 Ft
+        value: "1900"
+        voice: m
+      - hu: kétezer forint
+        en: 2,000 Ft
+        value: "2000"
+        voice: n
+      - hu: kétezer-háromszázkilencven forint
+        en: 2,390 Ft
+        value: "2390"
+        voice: m
+      - hu: kétezer-négyszázkilencven forint
+        en: 2,490 Ft
+        value: "2490"
+        voice: n
+      - hu: kétezer-ötszáz forint
+        en: 2,500 Ft
+        value: "2500"
+        voice: m
+      - hu: kétezer-hatszáz forint
+        en: 2,600 Ft
+        value: "2600"
+        voice: n
+      - hu: kétezer-nyolcszáz forint
+        en: 2,800 Ft
+        value: "2800"
+        voice: m
+      - hu: kétezer-nyolcszázkilencven forint
+        en: 2,890 Ft
+        value: "2890"
+        voice: n
+      - hu: kétezer-kilencszázkilencven forint
+        en: 2,990 Ft
+        value: "2990"
+        voice: m
+      - hu: háromezer-háromszáz forint
+        en: 3,300 Ft
+        value: "3300"
+        voice: n
+      - hu: háromezer-négyszáz forint
+        en: 3,400 Ft
+        value: "3400"
+        voice: m
+      - hu: háromezer-ötszáz forint
+        en: 3,500 Ft
+        value: "3500"
+        voice: n
+      - hu: négyezer-hatszáz forint
+        en: 4,600 Ft
+        value: "4600"
+        voice: m
+      - hu: négyezer-hatszázkilencven forint
+        en: 4,690 Ft
+        value: "4690"
+        voice: n
+      - hu: négyezer-kilencszázkilencven forint
+        en: 4,990 Ft
+        value: "4990"
+        voice: m
+      - hu: hatezer-kétszáz forint
+        en: 6,200 Ft
+        value: "6200"
+        voice: n
+      - hu: hétezer forint
+        en: 7,000 Ft
+        value: "7000"
+        voice: m
+      - hu: hétezer-ötszázkilencven forint
+        en: 7,590 Ft
+        value: "7590"
+        voice: n
+      - hu: nyolcezer-háromszázkilencven forint
+        en: 8,390 Ft
+        value: "8390"
+        voice: m
+      - hu: nyolcezer-hatszáz forint
+        en: 8,600 Ft
+        value: "8600"
+        voice: n
+      - hu: nyolcezer-nyolcszázkilencven forint
+        en: 8,890 Ft
+        value: "8890"
+        voice: m
+      - hu: kilencezer-nyolcszáz forint
+        en: 9,800 Ft
+        value: "9800"
+        voice: n
+      - hu: tizenkétezer forint
+        en: 12,000 Ft
+        value: "12000"
+        voice: m
+      - hu: ötvenegyezer forint
+        en: 51,000 Ft
+        value: "51000"
+        voice: n
+      - hu: ötvenhétezer forint
+        en: 57,000 Ft
+        value: "57000"
+        voice: m
+      - hu: hetvenhatezer forint
+        en: 76,000 Ft
+        value: "76000"
+        voice: n
+      - hu: hetvenhétezer forint
+        en: 77,000 Ft
+        value: "77000"
+        voice: m
+      - hu: nyolcvanezer forint
+        en: 80,000 Ft
+        value: "80000"
+        voice: n
+      - hu: száztizenkétezer forint
+        en: 112,000 Ft
+        value: "112000"
+        voice: m
+      - hu: százharmincnégyezer forint
+        en: 134,000 Ft
+        value: "134000"
+        voice: n
+      - hu: száznegyvenháromezer forint
+        en: 143,000 Ft
+        value: "143000"
+        voice: m

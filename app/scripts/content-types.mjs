@@ -11,8 +11,8 @@ import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
- * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
- *   paired: the f and m voices; single: the n voice only.
+ * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
+ *   paired: the f and m voices; single: the n voice only; male: the m voice only, never swapped.
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -462,8 +462,19 @@ const drills = {
       );
       await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
       for (const [i, frame] of d.frames.entries()) {
+        // The clip addresses are stored with the frame; the hash above leaves them out.
+        const stored =
+          frame.ask === 'listen'
+            ? {
+                ...frame,
+                items: frame.items.map((/** @type {{ hu: string, voice: 'n' | 'm' }} */ item) => ({
+                  ...item,
+                  audio: requireAudio((manifest ??= loadManifest()), item.hu, item.voice === 'm' ? 'male' : 'single', `${d.file} frame ${frame.id}`)
+                }))
+              }
+            : frame;
         await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
-          d.id, frame.id, i, JSON.stringify(frame)
+          d.id, frame.id, i, JSON.stringify(stored)
         ]);
       }
     }
@@ -475,7 +486,12 @@ const drills = {
     return `${docs.length} drills`;
   },
 
-  audioStrings: () => []
+  audioStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ d) =>
+      d.frames.flatMap((/** @type {any} */ f) =>
+        f.ask === 'listen' ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' })) : []
+      )
+    )
 };
 
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */

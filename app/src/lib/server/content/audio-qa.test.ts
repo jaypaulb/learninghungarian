@@ -6,37 +6,17 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // plain-JS modules shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { group, judge, numberToWords, parseSilence, shortClipProblems, wordErrorRate, words } from '../../../../scripts/audio-qa.mjs';
+import { group, judge, parseSilence, shortClipProblems, wordErrorRate, words } from '../../../../scripts/audio-qa.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { addClip, loadManifest, saveManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
-
-describe('numberToWords', () => {
-  it.each([
-    [0, 'nulla'],
-    [2, 'kettő'],
-    [10, 'tíz'],
-    [11, 'tizenegy'],
-    [20, 'húsz'],
-    [22, 'huszonkettő'],
-    [30, 'harminc'],
-    [101, 'százegy'],
-    [200, 'kétszáz'],
-    [1000, 'ezer'],
-    [1990, 'ezerkilencszázkilencven'],
-    [2026, 'kétezerhuszonhat'],
-    [9999, 'kilencezerkilencszázkilencvenkilenc']
-  ])('%i is %s', (n, word) => expect(numberToWords(n)).toBe(word));
-
-  it('refuses what it cannot say', () => {
-    for (const n of [-1, 10000, 1.5]) expect(() => numberToWords(n)).toThrow();
-  });
-});
 
 describe('comparing text and transcript', () => {
   it('ignores case, punctuation and how numbers are written', () => {
     expect(words('Két alma, 5-kor!')).toEqual(['kettő', 'alma', 'ötkor']);
     expect(wordErrorRate('Huszonöt éves vagyok.', '25 éves vagyok')).toBe(0);
+    expect(wordErrorRate('tizenegy óra huszonkét perc', '11 óra 22 perc.')).toBe(0);
+    expect(words('emlékét')).toEqual(['emlékét']);
     expect(wordErrorRate('– Szia! – Szia!', 'Szia, szia.')).toBe(0);
     expect(wordErrorRate('Van egy kisfiunk.', 'Van egy kis fiunk')).toBe(0);
   });
