@@ -6,6 +6,8 @@
   clip by itself, but may refuse a new element.
 -->
 <script module lang="ts">
+  import { forVoice, voice, withBase, type Voice } from '$lib/voice';
+
   export type StoryAudio = {
     current: number; // the sentence that plays, or that Play starts from; -1 for none
     playing: boolean; // also during the pause between two sentences
@@ -16,13 +18,12 @@
 
   const PAUSE = 300; // ms between two sentences
   const SPEEDS = [0.75, 1];
+  const VOICES: [Voice, string][] = [['f', 'Female'], ['m', 'Male']];
 </script>
 
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { env } from '$env/dynamic/public';
-  import VoiceSwitch from '$lib/VoiceSwitch.svelte';
-  import { forVoice, voice, withBase, type Voice } from '$lib/voice';
   import PlayIcon from './PlayIcon.svelte';
 
   let { sentences, audio = $bindable(), ready }: { sentences: { sid: string; audioUrl: string | null }[]; audio: StoryAudio; ready: boolean } = $props();
@@ -147,6 +148,22 @@
   onerror={fail}
 ></audio>
 
+{#snippet choice(label: string, options: { text: string; name?: string; on: boolean; choose: () => void }[])}
+  <div role="group" aria-label={label} class="flex overflow-hidden rounded-md border border-action-line text-xs font-semibold">
+    {#each options as { text, name, on, choose }}
+      <button
+        type="button"
+        class="min-h-11 min-w-11 px-2 text-text-muted hover:bg-action-tint aria-pressed:bg-action aria-pressed:text-on-action"
+        disabled={!ready}
+        aria-pressed={on}
+        aria-label={name}
+        title={name}
+        onclick={choose}>{text}</button
+      >
+    {/each}
+  </div>
+{/snippet}
+
 <!-- First in the reading order, so that the keyboard reaches it before the story. -->
 <section
   aria-label="Listen to the story"
@@ -172,21 +189,9 @@
         <PlayIcon name="next" />
       </button>
     </div>
-    <div role="group" aria-label="Speed" class="flex overflow-hidden rounded-md border border-action-line text-xs font-semibold">
-      {#each SPEEDS as s}
-        <button
-          type="button"
-          class="min-h-11 min-w-11 px-2 text-text-muted hover:bg-action-tint aria-pressed:bg-action aria-pressed:text-on-action"
-          disabled={!ready}
-          aria-pressed={speed === s}
-          onclick={() => {
-            speed = s;
-            player.playbackRate = s;
-          }}>{s}×</button
-        >
-      {/each}
-    </div>
-    <VoiceSwitch tall />
+    {@render choice('Speed', SPEEDS.map((n) => ({ text: `${n}×`, on: speed === n, choose: () => (speed = player.playbackRate = n) })))}
+    <!-- The header's switch again. A component for both would be one more file for every page to load. -->
+    {@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}
   </div>
   <!-- Says when it starts and stops, never each sentence: that would talk over the story. -->
   <p role="status" class="sr-only">{audio.playing ? 'Playing' : audio.current >= 0 ? 'Paused' : ''}</p>

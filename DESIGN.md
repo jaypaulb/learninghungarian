@@ -66,7 +66,6 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
   and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence
   keep their room but are invisible until heard. `app.css` keeps focused controls and the page's end clear of the bar.
-- **Voice switch** (`$lib/VoiceSwitch.svelte`): Female or Male, in the header and in the story player.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
   and the rest go under "More".

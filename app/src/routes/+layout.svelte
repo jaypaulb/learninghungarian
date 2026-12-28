@@ -4,8 +4,7 @@
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import { startAnalytics, reportSignup } from '$lib/analytics';
-  import { restoreVoice } from '$lib/voice';
-  import VoiceSwitch from '$lib/VoiceSwitch.svelte';
+  import { voice, restoreVoice, type Voice } from '$lib/voice';
   import { MENU, MORE, isCurrent } from '$lib/features';
   import AccountCheck from '$lib/AccountCheck.svelte';
   import GuestMerge from '$lib/GuestMerge.svelte';
@@ -75,7 +74,19 @@
       {/if}
     </nav>
     <div class="flex items-center gap-0.5">
-      <VoiceSwitch />
+      <div role="group" aria-label="Speaker voice" class="flex overflow-hidden rounded-md border border-action-line text-xs">
+        {#each [['f', 'Female'], ['m', 'Male']] as [v, label]}
+          <button
+            type="button"
+            onclick={() => voice.set(v as Voice)}
+            aria-pressed={$voice === v}
+            aria-label="{label} voice"
+            title="{label} voice"
+            class="whitespace-nowrap px-2 py-2 text-text-muted hover:bg-action-tint aria-pressed:bg-action aria-pressed:text-on-action"
+            >{label}</button
+          >
+        {/each}
+      </div>
       {#if data?.user}
         <a href="/account" class="{quiet} hidden md:block">Account</a>
         <form method="POST" action="/logout" class="hidden md:block">
