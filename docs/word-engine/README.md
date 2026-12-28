@@ -68,10 +68,17 @@ page). A reading that the language model picked among several is a suggestion: `
 it comes first in `candidates`, every other reading is kept, and `certain` is false. Show it as a
 suggestion ("probably"), with the alternatives.
 
-The candidates come in a stable order (except that the model's choice moves to the front): reliable analyses first, then by frequency rank (empty until
-W03), archaic and dialectal last, then by word, part of speech and tags. Retired words are never
-returned. `source: 'auto'` is the service's guess for a word that none of the candidates match; it has
-no meanings and no `entryId`.
+**The order of `candidates`.** The model's choice moves to the front; otherwise:
+
+1. forms the dictionary lists, in ordinary use;
+2. forms worked out from a possessive (`composed`, below);
+3. listed forms with a `usage` (`archaic`, `rare`, `dialectal`), then forms' pages and `uncertain` ones.
+
+Within a group they go by frequency rank, then word, part of speech and tags. `halászának` shows why
+group 3 is last: the dictionary lists only the archaic verb "they fished", but in modern text it is "to
+his or her fisherman". Nothing is left out, and `usage` is there to be shown beside the reading. Retired
+words are never returned. `source: 'auto'` is the service's guess for a word that none of the candidates
+match; it has no meanings and no `entryId`.
 
 `{ found: false }` means "not in our dictionary", never "not Hungarian". Many correct forms are missing.
 
@@ -79,9 +86,14 @@ no meanings and no `entryId`.
 but `könyvem` (my book) is. The look-up takes a fitting case ending off (`cutCase`) and looks up the rest.
 Such a reading has `composed: true` and is never certain. It is also listed beside a dictionary word
 spelled the same: `szemét` is "garbage" and "his or her eye" as an object, so it is not certain either
-(4,569 of 1.8 million spellings). It never causes a call to the language service by itself. Of the 77,904
-such forms that Wiktionary itself tabulates, 99.8% are found. Not covered: the `-é` forms ("the one
-belonging to") with a further ending.
+(4,569 of 1.8 million spellings). It never causes a call to the language service by itself.
+
+The vowel of the ending (`-ban` or `-ben`) needs proof: the word's own `-nak`/`-nek` form, or the vowels of
+the possessive where they decide (not `i`, `í`, `é`). With no proof, or where the two disagree, there is no
+such reading: `aknamezőimban` and `keresztelőjában` are not words. Of the 77,904 such forms that
+Wiktionary itself tabulates, 76,752 (98.5%) are found this way. The other 1,152 belong to possessives that no
+word's table lists; asking for proof costs none. Not covered: the `-é` forms ("the one belonging to") with
+a further ending.
 
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
@@ -89,7 +101,7 @@ beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is wh
 **Inflected-form pages.** The importer leaves out 30,278 of Wiktionary's pages such as `házakban`
 ("inessive plural of ház"). About 6,700 stay as entries without a mark: those with a table of their own
 (most are possessives such as `könyvem`) or whose word is missing. The look-up recognises them by
-their meaning and drops one when the word it points to is a candidate. Otherwise it returns it with
+their meaning (a comparative such as `régebben` only if it has no table) and drops one when the word it points to is a candidate. Otherwise it returns it with
 `formOf: ['ház']`: never certain, no `entryPath`, and not a headword (show "a form of ház"). Search
 and drills must filter these rows themselves.
 
@@ -109,8 +121,8 @@ parameter is 400.
 { found: false, form }
 // or
 { found: true, form, certain, chosenByModel, formOf?, source: 'dictionary' | 'auto', accentInsensitive,
-  lemma, pos, tags, labels, parts?, composed?, uncertain, glosses /* first three */, level, entryId, entryPath,
-  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, uncertain, formOf?, glosses, level, entryPath }] }
+  lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, glosses /* first three */, level, entryId, entryPath,
+  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, formOf?, glosses, level, entryPath }] }
 ```
 
 `entryPath` (`/dictionary/<lemma>`) exists only while the dictionary area is switched on.

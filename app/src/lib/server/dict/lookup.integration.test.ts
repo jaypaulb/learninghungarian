@@ -135,6 +135,91 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     expect(await resolve('kávémben')).toEqual({ found: false });
   });
 
+  /** Adds words the sample lacks; the full dictionary has them already. `forms`: "form tag,tag". */
+  async function ensure(words: { lemma: string; pos: string; gloss: string; forms: string[] }[]) {
+    const db = getDb();
+    const ids: number[] = [];
+    for (const { lemma, pos, gloss, forms } of words) {
+      const word = { lemma, lemmaPlain: lemma, pos, glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+      const [added] = await db.insert(dictEntries).values(word).onConflictDoNothing().returning();
+      if (!added) continue;
+      ids.push(added.id);
+      const rows = forms.map((f) => f.split(' ')).map(([form, tags]) => ({ form, formPlain: form, entryId: added.id, tags: tags.split(','), rawTags: [] }));
+      if (rows.length) await db.insert(dictForms).values(rows);
+    }
+    return async () => void (ids.length && (await db.delete(dictEntries).where(inArray(dictEntries.id, ids))));
+  }
+
+  it('refuses a case ending when nothing shows that the word takes it', async () => {
+    const remove = await ensure([
+      // As in the source: no case forms at all.
+      { lemma: 'aknamező', pos: 'noun', gloss: 'minefield', forms: ['aknamezőm poss-1sg,sg', 'aknamezőim pl,poss-1sg', 'aknamezeim pl,poss-1sg'] },
+      { lemma: 'zzté', pos: 'noun', gloss: 'a word', forms: ['zztém poss-1sg,sg'] },
+      // The table is wrong: the word takes front endings.
+      { lemma: 'keresztelő', pos: 'noun', gloss: 'christening', forms: ['keresztelőnek dative,sg', 'keresztelőja poss-3sg,sg', 'keresztelőm poss-1sg,sg'] }
+    ]);
+    try {
+      const parts = async (form: string) => (await candidates(form)).candidates.map((c) => c.parts?.map((p) => p.text).join('|'));
+      expect(await parts('aknamezőimben')).toEqual(['aknamező|im|ben']);
+      expect(await parts('aknamezőmnek')).toEqual(['aknamező|m|nek']);
+      expect(await parts('keresztelőmben')).toEqual(['keresztelő|m|ben']);
+      for (const wrong of ['aknamezőimban', 'aknamezőimnak', 'aknamezeimban', 'aknamezőmra', 'keresztelőjában', 'keresztelőmban', 'zztémban', 'zztémben'])
+        expect(await resolve(wrong)).toEqual({ found: false });
+      // An ending without a vowel to choose needs no proof.
+      expect(await parts('zztémért')).toEqual(['zzté|m|ért']);
+    } finally {
+      await remove();
+    }
+  });
+
+  it('puts ordinary listed readings first, then composed ones, then archaic, rare and dialectal ones', async () => {
+    const remove = await ensure([
+      { lemma: 'halász', pos: 'noun', gloss: 'fisherman', forms: ['halásznak dative,sg', 'halásza poss-3sg,sg'] },
+      { lemma: 'halászik', pos: 'verb', gloss: 'to fish', forms: ['halászának 3pl,archaic,indefinite,past'] },
+      { lemma: 'zzom', pos: 'noun', gloss: 'x', forms: ['zzomnak dative,sg', 'zzoma poss-3sg,sg'] },
+      { lemma: 'zzomik', pos: 'verb', gloss: 'x', forms: ['zzomának 3pl,archaic,indefinite,past'] },
+      { lemma: 'zzomána', pos: 'noun', gloss: 'x', forms: ['zzomának pl'] }
+    ]);
+    try {
+      const order = async (form: string) => (await candidates(form)).candidates.map((c) => [c.lemma, c.composed, c.usage]);
+      // For a reader of modern text "to his or her fisherman" is likelier than the archaic "they fished".
+      const [first, ...others] = await order('halászának');
+      expect(first).toEqual(['halász', true, undefined]);
+      expect(others).toContainEqual(['halászik', undefined, ['archaic']]);
+      expect(others.every(([, composed, usage]) => !composed && usage)).toBe(true);
+      expect(await resolve('halászának')).toMatchObject({ certain: false, lemma: 'halász', composed: true });
+      expect(await order('zzomának')).toEqual([
+        ['zzomána', undefined, undefined],
+        ['zzom', true, undefined],
+        ['zzomik', undefined, ['archaic']]
+      ]);
+      // Also without a composed reading, however frequent the word is.
+      await getDb().update(dictEntries).set({ freqRank: 1 }).where(eq(dictEntries.lemma, 'zzomik'));
+      await getDb().delete(dictEntries).where(eq(dictEntries.lemma, 'zzom'));
+      expect((await order('zzomának')).map(([lemma]) => lemma)).toEqual(['zzomána', 'zzomik']);
+      await getDb().delete(dictEntries).where(eq(dictEntries.lemma, 'zzomána'));
+      expect(await resolve('zzomának')).toMatchObject({ lemma: 'zzomik', usage: ['archaic'] });
+    } finally {
+      await remove();
+    }
+  });
+
+  it('drops the page of a comparative that has no table, and keeps one that has', async () => {
+    const remove = await ensure([
+      { lemma: 'zzég', pos: 'adv', gloss: 'long ago', forms: ['zzégebben comparative'] },
+      { lemma: 'zzégebben', pos: 'adv', gloss: 'comparative degree of zzég or zzégen: earlier, formerly', forms: [] },
+      { lemma: 'zzobb', pos: 'adj', gloss: 'comparative degree of zzo', forms: ['zzobb nominative,sg', 'zzobbat accusative,sg'] }
+    ]);
+    try {
+      expect(await resolve('zzégebben')).toMatchObject({ certain: true, lemma: 'zzég', tags: ['comparative'] });
+      const r = await resolve('zzobbat');
+      expect(r).toMatchObject({ certain: true, lemma: 'zzobb' });
+      expect(r).not.toHaveProperty('formOf');
+    } finally {
+      await remove();
+    }
+  });
+
   it('asks the service nothing because of readings the dictionary does not list', async () => {
     // állatok + at (animals), or áll + atok + at (your chins, as an object).
     const r = await resolve('állatokat', 'Szereti az állatokat.');

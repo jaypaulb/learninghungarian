@@ -159,10 +159,18 @@ describe('cutCase', () => {
   });
 
   it('says when only the word itself can decide the vowel', () => {
-    expect(cutCase('kávémban')).toEqual([{ owned: 'kávém', case: 'inessive', ifWord: 'back' }]);
-    expect(cutCase('kávémben')).toEqual([{ owned: 'kávém', case: 'inessive', ifWord: 'front' }]);
+    // A long ő, á and so on before the plural -i- decides (aknamező: minefield).
+    for (const [form, wrong] of [['aknamezőimben', 'aknamezőimban'], ['mezőinknek', 'mezőinknak'], ['babáimra', 'babáimre'], ['hajóidhoz', 'hajóidhez']]) {
+      expect(cutCase(form)).toMatchObject([{ vowel: expect.any(String) }]);
+      expect(cutCase(form)[0]).not.toHaveProperty('unproven');
+      expect(cutCase(wrong)).toEqual([]);
+    }
+    // No vowel at all, or a foreign y, decides nothing.
+    for (const form of ['DVD-mben', 'DVD-mban', 'ladymnek', 'ladymnak']) expect(cutCase(form)).toMatchObject([{ unproven: true }]);
+    expect(cutCase('kávémban')).toEqual([{ owned: 'kávém', case: 'inessive', vowel: 'back', unproven: true }]);
+    expect(cutCase('kávémben')).toEqual([{ owned: 'kávém', case: 'inessive', vowel: 'front', unproven: true }]);
     // The possessive itself shows it, also in a word that has both kinds.
-    expect(cutCase('hoteljaimban')).toEqual([{ owned: 'hoteljaim', case: 'inessive' }]);
+    expect(cutCase('hoteljaimban')).toEqual([{ owned: 'hoteljaim', case: 'inessive', vowel: 'back' }]);
     expect(cutCase('hoteljaimben')).toEqual([]);
     expect(cutCase('eleimban')).toEqual([]);
     expect(cutCase('kávémért')).toEqual([{ owned: 'kávém', case: 'causal-final' }]);

@@ -272,19 +272,22 @@ export function explain(form: string, lemma: string, pos: string, tags: string[]
 }
 
 /**
- * Whether -ban (back) or -ben (front) follows this word, or nothing where its vowels do not decide:
- * i and é go either way (kávém, barátném; kocsim, akim).
+ * Whether -ban (back) or -ben (front) follows this possessive form, or nothing where its vowels do
+ * not decide: i, í and é go either way (kávém, barátném; kocsim, akim), and so does a foreign y (ladym).
  */
-function harmony(word: string): 'back' | 'front' | undefined {
-  // Several things owned: the a or e before the i shows it (hoteljaim, eleim).
-  const last = /([ae])i[mdnk]*$/.exec(word)?.[1] ?? [...word.toLowerCase()].filter(isVowel).at(-1) ?? '';
+function harmony(owned: string): 'back' | 'front' | undefined {
+  // Several things owned: the vowel before the i shows it (hoteljaim, eleim, aknamezőim).
+  const last = /([aáeoóöőuúüű])i[mdnk]*$/.exec(owned)?.[1] ?? /([aáeéiíoóöőuúüűy])[^aáeéiíoóöőuúüűy]*$/.exec(owned.toLowerCase())?.[1];
+  if (!last) return;
   return 'eöőüű'.includes(last) ? 'front' : 'aáoóuú'.includes(last) ? 'back' : undefined;
 }
 
 interface Cased {
   form: string;
-  /** The vowels do not decide: right only if the word takes this kind of ending. */
-  ifWord?: 'back' | 'front';
+  /** The kind of ending, where it has two (-ban, -ben): wrong if the word's listed forms take only the other. */
+  vowel?: 'back' | 'front';
+  /** The vowels of the possessive do not decide: right only if a listed form of the word shows it. */
+  unproven?: true;
 }
 
 /** A possessive form (könyvem) with a case ending, as it is written. Such words are fully regular. */
@@ -309,11 +312,11 @@ function addCase(owned: string, grammaticalCase: string): Cased[] {
     const wants = /[aáoóu]/.test(shape) ? 'back' : 'front';
     // -hez or -höz, -en or -ön.
     if (/^h?[eö][nz]$/.test(shape) && shape.includes('ö') !== rounded) return [];
-    return kind ? (kind === wants ? [{ form }] : []) : [{ form, ifWord: wants }];
+    return kind ? (kind === wants ? [{ form, vowel: wants }] : []) : [{ form, vowel: wants, unproven: true }];
   });
 }
 
-export interface Cut extends Pick<Cased, 'ifWord'> {
+export interface Cut extends Omit<Cased, 'form'> {
   /** The possessive form, to be looked up. */
   owned: string;
   case: string;
@@ -332,7 +335,9 @@ export function cutCase(form: string): Cut[] {
       // Only what can be a possessive form; it saves a query for most words.
       if (!/.(m|d|nk|t[oeö]k|[uüi]k|[aei])$/.test(owned)) continue;
       const made = addCase(owned, name).find((c) => c.form === form);
-      if (made) cuts.push({ owned, case: name, ...(made.ifWord && { ifWord: made.ifWord }) });
+      if (!made) continue;
+      const { form: _, ...evidence } = made;
+      cuts.push({ owned, case: name, ...evidence });
     }
   }
   return cuts;
