@@ -1,0 +1,84 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: verbal-prefixes
+title: "Verbal prefixes: be-, ki-, el-, meg-"
+summary: "A short word before the verb can add a direction, show that something gets finished, or change the meaning: megy, bemegy."
+level: B1
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-verbal-prefixes]
+related: [word-order, into-and-onto, commands-and-requests]
+drill: drill-prefix-meaning
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Elolvastam a könyvet"
+  - "Olvastam a könyvet"
+  - "Nem megyek be"
+  - "Gyere be!"
+  - "Be akarok menni"
+  - "Este olvastam egy kicsit"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A prefix often gives a direction: be- (in), ki- (out), fel- (up), le- (down), el-
+        (away), vissza- (back). Megy is go, bemegy is go in and kimegy is go out.
+  - type: prose
+    payload:
+      text: >-
+        A prefix can also show that something is done to the end. Elolvastam a könyvet says
+        that I finished the book. Olvastam a könyvet does not say so. Meg- often has this
+        meaning: ír (write), megír (write something and finish it). Some pairs have to be
+        learnt, because the meaning changes: ad is give, and elad is sell.
+  - type: prose
+    payload:
+      text: >-
+        In a plain positive sentence the prefix usually stands directly before the verb, and
+        the two are written as one word. After nem, after a question word and in a command
+        it usually goes behind the verb, as a separate word: Nem megyek be (I am not going
+        in), Gyere be! (Come in!). With akar, tud, kell and fog it often stands in front of
+        them: Be akarok menni (I want to go in).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I (now)", "he, she (past)"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, indefinite, present]
+          "3": [3sg, indefinite, past]
+      audioColumns: [2, 3]
+      rows:
+        - ["bemegy", "go in", "bemegyek", "bement"]
+        - ["kimegy", "go out", "kimegyek", "kiment"]
+        - ["felmegy", "go up", "felmegyek", "felment"]
+        - ["lemegy", "go down", "lemegyek", "lement"]
+        - ["elmegy", "go away, leave", "elmegyek", "elment"]
+        - ["visszamegy", "go back", "visszamegyek", "visszament"]
+        - ["hazamegy", "go home", "hazamegyek", "hazament"]
+  - type: example
+    payload:
+      hungarian: "Tegnap elolvastam ezt a könyvet."
+      english: "I finished this book yesterday."
+  - type: example
+    payload:
+      hungarian: "Még nem írtam meg a levelet."
+      english: "I haven't written the letter yet."
+  - type: example
+    payload:
+      hungarian: "Be akarok menni a boltba."
+      english: "I want to go into the shop."
+  - type: callout
+    payload:
+      text: >-
+        Not every past verb needs a prefix. Este olvastam egy kicsit (I read a little in the
+        evening) is right without one: it does not say whether I finished anything.
