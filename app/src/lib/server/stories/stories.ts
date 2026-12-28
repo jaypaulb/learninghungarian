@@ -1,9 +1,10 @@
 import { and, asc, eq, gt, isNull, ne, or, sql } from 'drizzle-orm';
 import { headword, senseKey, wordKey } from '$lib/engine/reader';
 import type { StoryToken } from '$lib/engine/story';
+import { inOrder } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
-import { recordExposures, type Met } from '$lib/server/words/state';
+import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
 
 /**
  * The stories that are served. Drafts are among them only where they are imported, for development and
@@ -22,8 +23,40 @@ const summary = {
   minutes: stories.minutes
 };
 
-export const listStories = () =>
-  getDb().select(summary).from(stories).where(live).orderBy(asc(stories.level), asc(stories.series), asc(stories.position), asc(stories.id));
+/** The library's stories, in the order it shows them, with how far this learner is in each. */
+export async function listStories(userId: string | null = null) {
+  const rows = await getDb()
+    .select({
+      ...summary,
+      series: stories.series,
+      position: stories.position,
+      progress: userStoryProgress.status,
+      finishedAt: userStoryProgress.finishedAt
+    })
+    .from(stories)
+    // No user id is null, which matches no row.
+    .leftJoin(userStoryProgress, and(eq(userStoryProgress.storyId, stories.id), userId ? eq(userStoryProgress.userId, userId) : sql`false`))
+    .where(live);
+  return inOrder(rows);
+}
+
+/**
+ * For each story, the percentage of its word occurrences that are words the learner knows, rounded
+ * down. A story with no rows in story_lemmas (no dictionary at import) is not in the map.
+ */
+export async function knownShares(userId: string): Promise<Map<string, number>> {
+  const known = `{${[...(await knownEntryIds(userId))].join(',')}}`; // one parameter, however many words
+  const rows = await getDb()
+    .select({
+      storyId: storyLemmas.storyId,
+      share: sql<number>`(100 * coalesce(sum(${storyLemmas.occurrences}) FILTER (WHERE ${storyLemmas.entryId} = ANY(${known}::int[])), 0) / sum(${storyLemmas.occurrences}))::int`
+    })
+    .from(storyLemmas)
+    .innerJoin(stories, eq(stories.id, storyLemmas.storyId))
+    .where(live)
+    .groupBy(storyLemmas.storyId);
+  return new Map(rows.map((r) => [r.storyId, r.share]));
+}
 
 /** The story after this one in its series; none for a story on its own. A published story never leads to a draft. */
 async function nextInSeries(story: typeof stories.$inferSelect) {
