@@ -43,6 +43,7 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
     const doc = inFile.length === 1 ? inFile[0] : inFile.find((d) => s.at.includes(`[${d.id}]`));
     const audio = audioId(hu);
     const voice = ['f', 'n', 'm'].find((v) => hasVoice(manifest, audio, v));
+    if (doc?.refused) continue;
     const row = {
       kind: type.reviewKind ?? type.name,
       owner_id: String(doc?.id ?? file.replace(/\.[^./]+$/, '')),
@@ -71,7 +72,14 @@ export async function syncReviewItems(client, found, options) {
   const rows = found.flatMap(({ type, docs }) => reviewRows(type, docs, options));
   // Only the kinds of these types: rows of another kind (audio clips) are not ours to retire.
   const kinds = found.map(({ type }) => type.reviewKind ?? type.name);
-  await client.query('UPDATE review_items SET current = false WHERE current AND kind = ANY($1)', [kinds]);
+  // A document the import refused is still served as it was, so its rows stay as they are.
+  const refused = found.flatMap(({ type, docs }) =>
+    withFiles(docs).filter((d) => d.refused).map((d) => `${type.reviewKind ?? type.name}/${d.id}`)
+  );
+  await client.query(
+    "UPDATE review_items SET current = false WHERE current AND kind = ANY($1) AND NOT (kind || '/' || owner_id = ANY($2))",
+    [kinds, refused]
+  );
   await client.query(
     `INSERT INTO review_items (kind, owner_id, ref, file, level, hu, en, audio_url, content_hash, on_page)
      SELECT * FROM jsonb_to_recordset($1::jsonb)

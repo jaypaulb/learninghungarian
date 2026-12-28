@@ -35,11 +35,11 @@ const run = randomUUID();
 const first = `Jó reggelt kívánok, ${run}.`;
 const second = `Köszönöm szépen, ${run}.`;
 
-async function importLines(lines: string[], id = owner) {
+async function importLines(lines: string[], id = owner, refused = false) {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   try {
-    const docs: Doc[] = [{ id, file: `content/A1/x/${id}.yaml`, level: 'A1', lines }];
+    const docs = [{ id, file: `content/A1/x/${id}.yaml`, level: 'A1', lines, refused }];
     await syncReviewItems(client as never, [{ type, docs }], { contentDir: 'content', manifest: {} });
   } finally {
     await client.end();
@@ -144,6 +144,14 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     const item = await rowOf(hu);
     await importLines([]);
     expect(await answer(id, { itemId: item.id, verdict: 'ok' })).toBe('no-item');
+  });
+
+  it('leaves the rows of a refused document with what is still published', async () => {
+    const id = `refused-${run}`;
+    const hu = `Jó éjszakát, ${run}.`;
+    await importLines([hu], id);
+    await importLines([`Jó napot, ${run}.`], id, true);
+    expect((await rows()).filter((r) => r.ownerId === id).map((r) => [r.hu, r.current])).toEqual([[hu, true]]);
   });
 
   it('exports a reviewer’s answers, and keeps them without the reviewer when the account is deleted', async () => {

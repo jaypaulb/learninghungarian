@@ -599,6 +599,8 @@ export const grammarSchema = z
       if (!hungarian.includes(forms.lemma)) fail('forms.lemma must be a hu column');
       if (!checked.length || checked.some((c) => c === forms.lemma || !hungarian.includes(c))) fail('forms.columns must name other hu columns');
       if (hungarian.some((c) => c !== forms.lemma && !checked.includes(c))) fail('every hu column must be forms.lemma or in forms.columns');
+      // Seen without a dictionary, so also where the import has none to compare with.
+      if (rows.some((row) => [forms.lemma, ...checked].some((c) => /[.,;:!?()/"]/.test(row[c] ?? '')))) fail('a forms cell is one bare form: no punctuation');
     });
   });
 
