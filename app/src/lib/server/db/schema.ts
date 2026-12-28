@@ -15,6 +15,7 @@ import {
   unique,
   index
 } from 'drizzle-orm/pg-core';
+import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 
 // Minimal table proving migrations run end-to-end.
 export const appMeta = pgTable('app_meta', {
@@ -374,4 +375,54 @@ export const userSkillState = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
   },
   (t) => [primaryKey({ columns: [t.userId, t.tag] })]
+);
+
+// Mock exams (content/exams/). Sections are replaced on every import; an attempt keeps its own copy
+// of the paper in `state`, so a past result still matches what was sat after the paper changes.
+export const exams = pgTable('exams', {
+  id: text('id').primaryKey(),
+  exam: text('exam', { enum: ['cultural', 'ecl'] }).notNull(),
+  level: cefrTier('level'),
+  title: text('title').notNull(),
+  description: text('description'),
+  status: lessonStatus('status').notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull(),
+  passRules: jsonb('pass_rules').$type<PassRule[]>().notNull()
+});
+
+export const examSections = pgTable(
+  'exam_sections',
+  {
+    examId: text('exam_id')
+      .notNull()
+      .references(() => exams.id, { onDelete: 'cascade' }),
+    id: text('id').notNull(),
+    position: integer('position').notNull(),
+    kind: text('kind', { enum: ['quiz', 'reading', 'listening', 'writing', 'speaking'] }).notNull(),
+    title: text('title').notNull(),
+    minutes: real('minutes').notNull(),
+    points: real('points').notNull(),
+    payload: jsonb('payload').$type<SectionPayload>().notNull() // parts, tasks or stages
+  },
+  (t) => [primaryKey({ columns: [t.examId, t.id] })]
+);
+
+export const examAttempts = pgTable(
+  'exam_attempts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    examId: text('exam_id')
+      .notNull()
+      .references(() => exams.id),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    state: jsonb('state').$type<AttemptState>().notNull(),
+    answers: jsonb('answers').$type<Answers>().notNull().default({}),
+    scores: jsonb('scores').$type<Scores>() // set when the attempt is finished
+  },
+  (t) => [index().on(t.userId, t.examId)]
 );

@@ -1,0 +1,47 @@
+# Fixture for the browser tests (clock and play limit). A draft: it is never published.
+id: fixture-short-clock
+exam: ecl
+level: A2
+title: "Test fixture: a very short exam"
+version: 1
+status: draft
+passRule:
+  - id: each
+    label: "At least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: quick
+    kind: quiz
+    title: Four seconds
+    minutes: 0.0666667
+    points: 1
+    parts:
+      - items:
+          - id: beer
+            type: fill_blank
+            points: 1
+            explanation: "The thing you ask for takes -t: sör becomes sört, and kávé becomes kávét."
+            payload: { prompt: "Kérek egy ___. (A beer or a coffee, please.)", answer: "sört", accept: ["kávét"] }
+  - id: once
+    kind: listening
+    title: One play
+    minutes: 5
+    points: 1
+    parts:
+      - audioText: "Jó napot kívánok!"
+        plays: 1
+        items:
+          - id: heard
+            type: mcq
+            points: 1
+            explanation: "A daytime greeting."
+            payload: { prompt: "What did you hear?", options: ["Good day!", "Good night!"], correctIndex: 0 }
+  - id: letter
+    kind: writing
+    title: Writing
+    minutes: 35
+    points: 25
+    tasks:
+      - prompt: "Write to a friend."
+        points: ["where you are", "what you do", "when you come home", "a question"]
+        words: [40, 60]
