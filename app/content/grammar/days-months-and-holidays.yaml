@@ -1,0 +1,70 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: days-months-and-holidays
+title: "On Monday, in May, at Christmas: when"
+summary: "English says on, in or at. Hungarian uses different endings, and sometimes none: hétfőn, májusban, karácsonykor, vasárnap."
+level: B1
+skill: time-expressions
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-time, b1-hungarian-traditions]
+related: [telling-the-time, until-and-as-far-as, in-or-on]
+drill: drill-days-months-and-holidays
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Days of the week take -n, -on, -en or -ön: hétfőn (on Monday), pénteken (on Friday).
+        On Sunday is plain vasárnap, with no ending. Months take -ban or -ben: májusban (in
+        May), szeptemberben (in September).
+  - type: prose
+    payload:
+      text: >-
+        Two seasons take -on or -en: nyáron (in summer) and télen (in winter), from tél. Two
+        take the ending of with: tavasszal (in spring), ősszel (in autumn). Most parts of
+        the day need no ending: reggel (in the morning), este (in the evening). At noon is
+        délben.
+  - type: prose
+    payload:
+      text: >-
+        Clock times take -kor: hét órakor (at seven o’clock). So do many holidays:
+        karácsonykor (at Christmas), húsvétkor (at Easter). This ending has only one shape,
+        and a final -a stays short before it: óra, órakor. Dates have a form of their own:
+        május elsején (on the first of May).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["When", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["day", "Hétfőn kezdődik a tanfolyam.", "The course starts on Monday."]
+        - ["Sunday", "Vasárnap otthon vagyunk.", "We are at home on Sunday."]
+        - ["month", "Májusban sokat esik az eső.", "It rains a lot in May."]
+        - ["winter", "Télen hideg van.", "It is cold in winter."]
+        - ["spring", "Tavasszal Pécsre utazunk.", "We are travelling to Pécs in the spring."]
+        - ["holiday", "Húsvétkor nálunk ebédelnek.", "They are having lunch at our place at Easter."]
+        - ["date", "Május elsején nem dolgozunk.", "We are not working on the first of May."]
+  - type: example
+    payload:
+      hungarian: "Karácsonykor az egész család együtt van, és szenteste kapjuk az ajándékokat."
+      english: "At Christmas the whole family is together, and we get the presents on Christmas Eve."
+  - type: example
+    payload:
+      hungarian: "Nyáron a Balatonra szeretnék menni."
+      english: "In summer I'd like to go to Lake Balaton."
+  - type: example
+    payload:
+      hungarian: "Március tizenötödikén sokan kokárdát viselnek."
+      english: "On 15 March many people wear a rosette."
+  - type: callout
+    payload:
+      text: >-
+        English uses one word, on, for every day. Hungarian says szombaton (on Saturday),
+        but plain vasárnap (on Sunday).

@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: myself-and-each-other
+title: "Myself and each other: magam, egymás"
+summary: "Myself is magam, yourself is magad, and each other is egymás. They take case endings: magamnak, egymásnak."
+level: B1
+skill: pronouns
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [personal-pronouns, to-and-for-someone, with-and-by]
+drill: drill-myself-and-each-other
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Jól érzem magam"
+  - "Szeretik egymást"
+  - "Maga hol lakik?"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Myself, yourself and so on are magam, magad, maga, magunk, magatok, maguk. They take
+        case endings like nouns: magamnak (for myself), magammal (with myself). As the
+        object, magam and magad often stand without -t: Jól érzem magam (I feel well).
+  - type: prose
+    payload:
+      text: >-
+        Each other is egymás for every person. It takes endings too: egymást, egymásnak (to
+        each other), egymással (with each other). When these words are the object, the verb
+        has its definite endings: Szeretik egymást (They love each other).
+  - type: prose
+    payload:
+      text: >-
+        Many everyday actions need no myself in Hungarian, because the verb already says it:
+        mosakszik (wash oneself), öltözik (get dressed). Own is saját. Before a noun it does
+        not change, and the noun shows whose it is: a saját szobám (my own room).
+  - type: table
+    lang: [hu, en, hu, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "Object", "To, for", "With"]
+      forms:
+        lemma: 0
+        pos: pron
+        columns:
+          "2": [accusative, sg]
+          "3": [dative, sg]
+          "4": [instrumental, sg]
+      audioColumns: [2, 3, 4]
+      rows:
+        - ["maga", "himself, herself", "magát", "magának", "magával"]
+        - ["magunk", "ourselves", "magunkat", "magunknak", "magunkkal"]
+        - ["egymás", "each other", "egymást", "egymásnak", "egymással"]
+  - type: example
+    payload:
+      hungarian: "Köszönöm, jól érzem magam."
+      english: "Thank you, I feel well."
+  - type: example
+    payload:
+      hungarian: "Vettem magamnak egy új táskát."
+      english: "I bought myself a new bag."
+  - type: example
+    payload:
+      hungarian: "Ritkán találkozunk egymással."
+      english: "We rarely meet each other."
+  - type: callout
+    payload:
+      text: >-
+        Maga is also a formal word for you, but depending on who says it to whom, it can
+        sound cold or rude: Maga hol lakik? (Where do you live?). With somebody you do not
+        know, Ön is the safer choice.
