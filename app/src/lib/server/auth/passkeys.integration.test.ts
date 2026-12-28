@@ -374,11 +374,16 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
       const request = new Request('https://learn.example.com/', { method: 'POST', body: form });
       const set = vi.fn();
       const attempt = async () => signupActions.default({ request, cookies: { set }, getClientAddress: () => randomUUID() } as never);
-      await expect(attempt()).rejects.toMatchObject({ status: 303, location: '/learn' });
-      expect(set.mock.calls.map(([name]) => name)).toEqual(['session', 'lh_account']);
-      expect(set).toHaveBeenCalledWith('session', expect.stringMatching(/^[\w-]{43}$/), expect.anything());
+      const result = await attempt().catch((e) => e);
       const made = await getDb().delete(users).where(eq(users.email, email)).returning();
-      return made.length === 1;
+      if (made.length === 1) {
+        expect(result).toMatchObject({ status: 303, location: '/learn' });
+        expect(set.mock.calls.map(([name]) => name)).toEqual(['session', 'lh_account']);
+        return true;
+      }
+      expect(result).toMatchObject({ status: 400, data: { email, error: 'That did not go through. Please try again.' } });
+      expect(set).not.toHaveBeenCalled();
+      return false;
     };
     expect(await signUp(1000)).toBe(false);
     expect(await signUp(3000)).toBe(true);

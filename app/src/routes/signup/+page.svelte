@@ -5,6 +5,9 @@
   import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
   let { data, form } = $props();
+  // Bound, so that a refused form keeps the address without scripts, and one typed before they load is kept.
+  // svelte-ignore state_referenced_locally
+  let email = $state(form?.email ?? '');
 
   // The server refuses a form sent too soon after it was made, as a password manager can, or too long
   // after. So hold back a fast one, and get a new form for one that was left open.
@@ -46,7 +49,7 @@
         type="email"
         required
         autocomplete="email"
-        defaultValue={form?.email ?? ''}
+        bind:value={email}
         class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
       />
     </label>

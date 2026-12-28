@@ -11,7 +11,7 @@ function sweep(now: number): void {
 }
 export const bucketCount = () => hits.size;
 
-/** True if this key has used up `max` attempts in the last `windowMs`. Call tooMany() then record() on failure. */
+/** True if this key has used up `max` attempts in the last `windowMs`. Where a secret is checked, record() before the check and unrecord() if it was right. */
 export function tooMany(key: string, max = 8, windowMs = 15 * 60_000): boolean {
   if (process.env.AUTH_RATE_LIMIT === 'off') return false; // e2e runs only
   const now = Date.now();

@@ -112,8 +112,8 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
-- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
-- **Sign-up needs two seconds.** The server treats a faster form as a script: it answers as if it had worked, and makes no account. The page waits by itself, so sign up through the page in tests, not with `request.post`.
+- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`). In production, more than 8 sign-ins from one address that are being checked at the same instant are refused, even with the right password (a whole class signing in at once).
+- **Sign-up needs two seconds.** The server treats a faster form as a script: it makes no account and asks the person to try again. The page waits by itself, so sign up through the page in tests, not with `request.post`.
 - **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
