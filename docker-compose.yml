@@ -26,8 +26,8 @@ services:
       PORT: 3000
       # SvelteKit CSRF origin check needs to know its own origin
       ORIGIN: http://localhost:3000
-      # deterministic AI for local dev/e2e
-      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      # this stack runs in production mode, where the mock is refused: AI is off unless configured
+      AI_PROVIDER: ${AI_PROVIDER:-}
       STT_PROVIDER: mock
       # spoken AI replies; start the service with: docker compose --profile tts up -d tts
       TTS_BASE_URL: http://tts:8000

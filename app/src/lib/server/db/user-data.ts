@@ -122,7 +122,7 @@ export const USER_DATA: UserDataEntry[] = [
     redact: (row) => (row.finishedAt ? row : { ...row, state: { ...(row.state as object), paper: undefined } })
   } as UserDataEntry,
   exported('settings', userSettings, ['data']),
-  exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens']),
+  exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
   // No foreign key: a reset can be requested for an address that has no account.
   exportedByEmail('resetRequests', passwordResets, ['createdAt', 'handledAt']),
   { table: sessions, exclude: 'holds sign-in secrets' },

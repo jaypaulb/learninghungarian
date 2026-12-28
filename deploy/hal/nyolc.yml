@@ -39,12 +39,16 @@ services:
       ORIGIN: ${NYOLC_BASE_URL}
       # serve audio from another address; empty = this site
       PUBLIC_AUDIO_BASE_URL: ${NYOLC_AUDIO_BASE_URL:-}
-      # AI tutor backend: Ollama by default; setting NYOLC_ANTHROPIC_API_KEY
-      # in ~/docker/.env upgrades to Claude automatically (adapter logic).
+      # AI tutor backend: none until one is named. A Claude key also needs a monthly cap above 0;
+      # a local server also needs NYOLC_AI_MODEL.
       AI_BASE_URL: ${NYOLC_AI_BASE_URL:-}
       AI_MODEL: ${NYOLC_AI_MODEL:-}
       ANTHROPIC_API_KEY: ${NYOLC_ANTHROPIC_API_KEY:-}
       AI_DAILY_LIMIT: ${NYOLC_AI_DAILY_LIMIT:-100}
+      # per-job routing, prices and the monthly money cap (docs/ai-routing.md); cap 0 = no paid calls
+      AI_ROUTES: ${NYOLC_AI_ROUTES:-}
+      AI_PRICES: ${NYOLC_AI_PRICES:-}
+      AI_MONTHLY_BUDGET_USD: ${NYOLC_AI_MONTHLY_BUDGET_USD:-0}
       # visit counting (deploy/hal/umami.yml); off unless both are set
       PUBLIC_UMAMI_URL: ${NYOLC_UMAMI_URL:-}
       PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}
