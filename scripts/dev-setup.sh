@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # Prepares this worktree for development and tests. Safe to run repeatedly, and
 # safe when several worktrees run it at the same moment.
-#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
+#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
+#   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
+#   scripts/dev-setup.sh --with-dictionary  downloads (3 GB) and imports the full dictionary
+#   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -13,11 +16,18 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
-case "${1:-}" in
-  '') ;;
-  --reset-db) reset=1 ;;
-  *) die "unknown option '$1'. Usage: scripts/dev-setup.sh [--reset-db]" ;;
-esac
+dictionary=sample
+with_nlp=0
+with_tts=0
+for option in "$@"; do
+  case "$option" in
+    --reset-db) reset=1 ;;
+    --with-dictionary) dictionary=full ;;
+    --with-nlp) with_nlp=1 ;;
+    --with-tts) with_tts=1 ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--with-nlp] [--with-tts]" ;;
+  esac
+done
 
 # ---- tools ----
 step "Checking tools"
@@ -106,6 +116,17 @@ fi
 flock -u 9
 exec 9>&-
 
+# ---- language service ----
+if [ "$with_nlp" = 1 ]; then
+  step "Language service (the first build downloads about 700 MB)"
+  LH_NLP_PORT="${LH_NLP_PORT:-$((LH_PORT + 5000))}" docker compose -p "lh-nlp-$LH_SLUG" \
+    -f docker-compose.yml -f docker-compose.nlp-local.yml up -d --build --wait nlp ||
+    die "the language service did not start. Look at: docker logs lh-nlp-$LH_SLUG-nlp-1
+If the port is taken, choose another: LH_NLP_PORT=8950 scripts/dev-setup.sh --with-nlp"
+  # shellcheck source=scripts/dev-env.sh
+  source scripts/dev-env.sh
+fi
+
 # ---- app ----
 cd app
 step "npm ci"
@@ -117,13 +138,47 @@ step "Content"
 npm run content:import || die "the content import failed.
 If it says the content changed but the version did not, bump 'version:' in that file.
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
+step "Dictionary ($dictionary)"
+if [ "$dictionary" = full ]; then
+  cache="$HOME/.cache/magyarul"
+  full="$cache/raw-wiktextract-data.jsonl.gz"
+  mkdir -p "$cache"
+  if [ ! -f "$full" ]; then
+    curl -fL --retry 3 -C - --progress-bar -o "$full.part" https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz ||
+      die "the download failed. Run this again to resume it."
+    mv "$full.part" "$full"
+  fi
+  npm run dict:import -- --file "$full"
+else
+  npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
+fi
 step "Playwright browsers"
 npx playwright install chromium firefox
+cd ..
+
+# ---- speech service ----
+if [ "$with_tts" = 1 ]; then
+  step "Speech service"
+  tts_name="${LH_TTS_NAME:-lh-tts-$LH_SLUG}"
+  tts_port="${LH_TTS_PORT:-$((LH_PORT + 1000))}"
+  docker build -q -t "lh-tts:$LH_SLUG" services/tts >/dev/null || die "the speech service image did not build. The error is above."
+  docker rm -f "$tts_name" >/dev/null 2>&1 || true
+  docker run -d --name "$tts_name" --memory 1g -p "127.0.0.1:$tts_port:8000" "lh-tts:$LH_SLUG" >/dev/null ||
+    die "could not start $tts_name. If port $tts_port is taken: LH_TTS_PORT=<port> scripts/dev-setup.sh --with-tts"
+  curl -sf --noproxy '*' --retry 60 --retry-delay 1 --retry-all-errors "http://127.0.0.1:$tts_port/health" >/dev/null ||
+    die "$tts_name did not answer. Look at: docker logs $tts_name"
+  cat <<MSG
+Speech service: http://127.0.0.1:$tts_port (container $tts_name)
+  dev-env.sh now sets TTS_BASE_URL (the tests still use the mock).
+  Stop it:                  docker rm -f $tts_name
+MSG
+fi
 
 cat <<MSG
 
 Setup finished.
   Database: $LH_DB (container pg-dev, port 5433)
   Port:     $LH_PORT ($ORIGIN)
+  Language: ${NLP_BASE_URL:-mock (start the service with --with-nlp)}
 Next: scripts/verify.sh
 MSG

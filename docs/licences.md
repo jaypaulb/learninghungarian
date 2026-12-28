@@ -6,13 +6,15 @@ Check this before you add data, text, audio, images or a model from outside. A s
 
 | Source | Licence | Conditions |
 |---|---|---|
-| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it is shared under the same licence. |
+| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it stays CC BY-SA: the dictionary tables, `app/scripts/dict/sample-hu.jsonl` and every export or bundle of them. See [word-engine](word-engine/README.md). |
 | HuSpaCy model | CC BY-SA 4.0 | Credit it. Anything adapted from the model is shared under the same licence. Language service only. |
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
 | FrequencyWords (OpenSubtitles) | CC BY-SA 4.0 | Frequency ranks. Credit it. Derived data is shared under the same licence. |
 | Tatoeba | Text CC BY 2.0 FR; audio per contributor | Credit each author. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
 | Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
-| Piper voices (anna, berta, imre) | CC0 | None. |
+| Piper voices (anna, berta, imre) | CC0 (model cards) | None. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
+| Piper engine (`piper-tts`) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |
+| Mozilla Common Voice 17.0, Hungarian | CC0 | Speech recognition test. Only transcripts and clip ids are committed (`tools/stt-bench/clips.json`), no audio. Do not try to identify speakers. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |

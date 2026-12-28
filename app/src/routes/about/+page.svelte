@@ -1,4 +1,8 @@
-<svelte:head><title>About, privacy and data · Magyarul</title></svelte:head>
+<script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
+</script>
+
+<Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">About, privacy and data</h1>
@@ -26,15 +30,45 @@
     <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
       <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
+      <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
+      <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
+      <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
-      <li>Any preferences you set for your account.</li>
+      <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result.</li>
+      <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Without an account</h2>
+    <p>
+      When you answer exercises without signing in, your browser keeps a list of them on your device:
+      which exercise, whether the answer was right, nearly right (accents) or wrong, for a flashcard whether
+      you found it hard or easy, when you gave it,
+      and a random number that stops it being counted twice. What you typed is not kept. The list
+      holds at most 2,000 answers, and the oldest go first. Your browser also notes, until you close
+      the tab, that you have been invited to create an account. We do not receive the list while you are
+      signed out. Visits are still counted, as described below.
+    </p>
+    <p>
+      The list is sent to us only when you create an account or sign in on this device. A new account,
+      or one with no answers yet, gets it straight away. An account that already has answers asks you
+      first, and you can add the list or discard it. Once added or discarded, or when you sign out or
+      delete your account, it is removed from your device. Clearing your browser’s data for this site
+      removes it too.
+    </p>
+    <p>
+      So that the list cannot pass to someone else, your browser also notes the number of the first
+      account that signs in while there is a list, and whether it chose to add it. Only that account
+      can receive the list. Signing out or deleting an account sets a cookie that tells your browser
+      to clear the list; it is removed as soon as that is done, and lasts 30 days at most.
     </p>
   </section>
 
@@ -57,7 +91,8 @@
     <h2 class="text-lg font-semibold text-slate-800">The tutor and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
-      don’t put anything private in one. When you practise speaking, your recording is turned into
+      don’t put anything private in one. Speaking practice needs an account: without one, the
+      microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
       result is saved. The tutor is limited per person and per day.
     </p>

@@ -1,0 +1,89 @@
+id: sample-how-it-works
+exam: ecl
+level: A2
+title: "Sample exam: how a mock exam works"
+description: "A short try-out of the exam screens: a few questions and two recordings. It is much shorter and easier than a real exam."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Hungarian taken from the reviewed lessons a1-greetings and a2-food-restaurant"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: questions
+    kind: quiz
+    title: Short questions
+    minutes: 5
+    points: 5
+    parts:
+      - items:
+          - id: shop
+            type: mcq
+            points: 1
+            explanation: "'Jó napot kívánok!' is the usual daytime greeting to strangers and shop staff. 'Szia!' is informal, and 'Jó éjszakát!' means good night."
+            payload:
+              prompt: "You enter a shop at 2pm and greet a shop assistant you do not know. What do you say?"
+              options: ["Jó napot kívánok!", "Szia!", "Jó éjszakát!"]
+              correctIndex: 0
+          - id: beer
+            type: fill_blank
+            points: 1
+            explanation: "The thing you ask for takes the accusative -t: sör becomes sört."
+            payload:
+              prompt: "Kérek egy ___. (A beer, please.)"
+              answer: "sört"
+          - id: greetings
+            type: match
+            points: 3
+            explanation: "'Jó reggelt!' is said in the morning, 'Jó éjszakát!' when leaving for the night or going to bed, and 'Viszlát!' is a shortened formal goodbye."
+            payload:
+              prompt: "Match each greeting with its meaning."
+              left: ["Jó reggelt!", "Jó éjszakát!", "Viszlát!"]
+              right: ["Good night!", "Goodbye!", "Good morning!", "Thank you!"]
+              pairs: [[0, 2], [1, 0], [2, 1]]
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 5
+    points: 3
+    parts:
+      - audioText: "Jó napot kívánok!"
+        items:
+          - id: greeting-heard
+            type: mcq
+            points: 1
+            explanation: "The recording says 'Jó napot kívánok!', a formal daytime greeting."
+            payload:
+              prompt: "What did you hear?"
+              options: ["Good night!", "Good day!", "Goodbye!"]
+              correctIndex: 1
+      - audioText: "Kérek egy kávét és egy pohár vizet."
+        items:
+          - id: order
+            type: mcq
+            points: 1
+            explanation: "'Kérek egy kávét és egy pohár vizet.' means 'A coffee and a glass of water, please.'"
+            payload:
+              prompt: "What is the person doing?"
+              options: ["Ordering drinks", "Asking for the bill", "Asking the way"]
+              correctIndex: 0
+          - id: drink
+            type: dropdown
+            points: 1
+            explanation: "They ask for 'egy kávét' (a coffee) and 'egy pohár vizet' (a glass of water)."
+            payload:
+              prompt: "Besides water, they order ___."
+              options: ["a tea", "a coffee", "a beer"]
+              correct: "a coffee"

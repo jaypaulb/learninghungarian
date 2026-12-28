@@ -48,6 +48,26 @@ In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, 
 
 For versioned content call `guardVersion(kind, id, version, hash, previous)` before writing, with `hash` from `contentHash(...)` and `previous` as `{ version, hash }` read from the database (or `undefined` for new content). Read YAML with `loadYaml(path)`. All three are exported by `content-types.mjs`.
 
+## Mock exams
+
+`content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
+
+- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` and `speaking` has `stages`; neither can be sat yet.
+- An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
+- A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
+
+```yaml
+# Cultural knowledge exam
+passRule:
+  - { id: pass, label: "At least 16 of 30 points", minPoints: 16 }
+# ECL
+passRule:
+  - { id: hungary-state, label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session", minEach: 0.4, minAverage: 0.6 }
+  - { id: international, label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module", minEach: 0.6 }
+```
+
+Never present our cultural exam's question types or points per question as the official format: they are not published.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
@@ -191,6 +211,10 @@ exercises: [...]         # same types; 8 items; first attempt counts; 80% passes
 
 Cover every module in the tier. No `listening`/`speaking` in checkpoints yet
 (keeps them device-independent); revisit when B1/B2 mirror the ECL format.
+
+## Placement test and can-do list
+
+`app/content/placement.yaml` holds the questions of `/placement`: 12 per level, types `mcq`, `dropdown` and `fill_blank`, each with `level` and `skills`. `app/content/can-do.yaml` holds the statements of `/can-do`, linked to lessons. Neither is imported: the app reads them when it is built, so a change needs no `version` bump, only a rebuild. While `placement.yaml` is `status: draft`, the test, its links and its sitemap entry exist only where `IMPORT_DRAFTS` is set (development and tests), not in production. Hold placement items to checkpoint scrutiny (exactly one right answer), keep them different from checkpoint items, and never rename a can-do statement id, because learners' ticks are stored under it.
 
 ## Workflow — from idea to production
 
