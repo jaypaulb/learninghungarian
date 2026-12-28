@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PASTE_MAX, PASTES_PER_HOUR } from '$lib/read/paste';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
@@ -22,6 +22,10 @@ async function everything() {
 
 describe.skipIf(!process.env.DATABASE_URL)('reading a pasted text', () => {
   useOwnDatabase('paste');
+  // Without any word in the dictionary the endpoint is off: paste-off.integration.test.ts.
+  beforeAll(async () => {
+    await getDb().insert(dictEntries).values({ lemma: 'xx-some-word', lemmaPlain: 'xx-some-word', pos: 'noun', glosses: [], glossesText: '', sourceUrl: 'x' });
+  });
 
   // Everything the handler could write for a log, as one string.
   let logged = '';

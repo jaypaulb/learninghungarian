@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { isSwitchedOff } from '$lib/features';
 import { PASTE_MAX, PASTES_PER_HOUR, TOO_LONG } from '$lib/read/paste';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { analyzeText } from '$lib/server/read/paste';
+import { analyzeText, pasteAvailable } from '$lib/server/read/paste';
 
 const UNAVAILABLE = 'Your text could not be read just now. It is still in the box: try again in a few minutes.';
 
@@ -13,6 +13,7 @@ export const POST: RequestHandler = async ({ request, locals, setHeaders }) => {
   const user = locals.user?.id;
   if (!user) error(401, 'Sign in to read your own text.');
   setHeaders({ 'cache-control': 'private, no-store' });
+  if (!(await pasteAvailable())) error(503, 'Reading your own text is not switched on just now.');
 
   // A parse error quotes what it could not parse, so it is dropped here.
   const body = await request.json().catch(() => null);
