@@ -153,7 +153,7 @@ frames:
     of: price          # optional: number | price | time | date. The typed answer is then a quantity, see below
     write: true        # optional, needs `of`: also ask it the other way round, showing `en` and asking for `hu`
     items:
-      - { hu: "ezerötszáz forint", en: "1,500 Ft", value: "1500" }            # typed in digits
+      - { hu: "ezerötszáz forint", en: "1500 Ft", value: "1500" }            # typed in digits
       - { hu: "fél nyolc", en: "7:30", value: "7:30", voice: m }             # voice: n (default) or m
       - { hu: "március tizenötödike", en: "15 March", value: "03-15",
           options: ["15 March", "13 March", "15 May", "30 March"], answer: "15 March" }  # picked, not typed

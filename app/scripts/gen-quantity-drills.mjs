@@ -63,7 +63,8 @@ function dateOptions(/** @type {number} */ d) {
   return [d, month * 100 + twin, other * 100 + day, month * 100 + near].map(dateEn);
 }
 
-const money = new Intl.NumberFormat('en-GB');
+// As Hungarian writes it: 8600, but 12 500 (a comma would be a decimal point).
+const money = (/** @type {number} */ n) => (n < 10_000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, ' '));
 /** Every other item is read by the second voice. */
 const items = (/** @type {any[]} */ list) => list.map((item, i) => ({ ...item, voice: i % 2 ? 'm' : 'n' }));
 
@@ -80,7 +81,7 @@ const DRILLS = [
     title: 'Prices by ear',
     level: 'A1',
     of: 'price',
-    items: items(prices.map((n) => ({ hu: priceWords(n), en: `${money.format(n)} Ft`, value: String(n) })))
+    items: items(prices.map((n) => ({ hu: priceWords(n), en: `${money(n)} Ft`, value: String(n) })))
   },
   {
     file: 'times',
