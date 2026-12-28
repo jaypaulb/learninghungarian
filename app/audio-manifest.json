@@ -634,8 +634,8 @@
    },
    {
     "voice": "m2",
-    "sha256": "512b3e7dd3beac3431e97ce0e58c68140a8a5d704fa2ae949af26515eae1ce7b",
-    "bundle": "p08-sound-pairs",
+    "sha256": "1d988961f4e26db6f71260731559ef92fff02d2107a5aee34f7117fb5dfbe463",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -1866,7 +1866,9 @@
     "voice": "f3",
     "sha256": "fb151c8ee071b61f90c0a867bb00e95d4617295d2c93de0e35f7fd349bc7855c",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"kár\" is not longer than \"kar\""
    },
    {
     "voice": "m",
@@ -2291,23 +2293,29 @@
    },
    {
     "voice": "f2",
-    "sha256": "13eecd6d3c117bdf3775a73ef9f586a8a7fc163fad89b972bd1d84c5470cf33b",
+    "sha256": "a2130f38ae26d1f57a25b583272d15457cfc5ba7be5947d7ad75ed9a41a54906",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
     "voice": "f3",
     "sha256": "78ed83d8748b81bc8bf0d9c01b469954547132baee7c5df79336d7598be11714",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"már\" is not longer than \"mar\""
    },
    {
     "voice": "m",
     "sha256": "1b79adc120bde7cdb8c3c4cc7ea4f0116c5b3bc860d96c900cf55d15415b70a2",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"már\" is not longer than \"mar\""
    },
    {
     "voice": "m2",
-    "sha256": "fdd96c22dd2143178bf6548546f86f19f8e795585ce2b0d12c711397f0aa7ddd",
+    "sha256": "098833b8f680ec7dfa335d8193eaabdbbbfe3b375feb4bcc406ecaf6ea354caa",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -3450,7 +3458,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "d83315ab46b1da56f3d8710fb18c4664c1dcf7029e28cfb2eaf50bce095b6186",
+    "sha256": "1523780ac6f0b60818d2e5ee17434b45cca16c54ec56b17d6adc65819495d72f",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -5155,7 +5164,8 @@
    },
    {
     "voice": "m",
-    "sha256": "f17a0d70c0f21c98f1a3d3e04c27aad710cd403215feb279808b940efc4d4812",
+    "sha256": "acf9530ca6d794cb9116750a73faa2b6139b1e951d2a23143afaa992b757652d",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -5165,11 +5175,10 @@
    },
    {
     "voice": "m3",
-    "sha256": "e5b27ae193d6e799fc9e5b37a1ebc3273921ffac88e78d2d4f2acbbf8f891785",
+    "sha256": "7357b1f76380f2b1b83657254e660d540ee0312ee87a7e970f9c5986d7d39694",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "flagged",
-    "heard": "Elől.",
-    "why": "0.78 s of silence in the middle"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -5990,7 +5999,8 @@
    },
    {
     "voice": "m",
-    "sha256": "f90bbfefaae86825be09d0a56ebc7ac56028ed2f4e51badb1af658e7438ffd9f",
+    "sha256": "d344731d78e961a9d08046f7c68bc21e6491d4fa53a4b2f2f2035893ff08b7f8",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -6651,9 +6661,9 @@
    },
    {
     "voice": "f2",
-    "sha256": "4f550fc3edebf7a950d6fb60fa9deecbee85e479c9b2ed579b836fe1c70b3bdc",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
+    "sha256": "85b6360bbefbedb3d631b837aef37d106537255e19415ebdb73fed7797c0e1ae",
+    "bundle": "sound-pairs-zsofia-attila",
+    "qa": "pass"
    },
    {
     "voice": "f3",
@@ -6669,8 +6679,10 @@
    {
     "voice": "m2",
     "sha256": "615ee4499501af310ae70bdd3807c593dcfb46df873ba1950b1ed248e3077d89",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
+    "qa": "listen",
+    "bundle": "p08-sound-pairs",
+    "heard": "",
+    "why": "length: \"őt\" is not longer than \"öt\""
    },
    {
     "voice": "m3",
@@ -6687,7 +6699,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "b3ef52091f4544491b418fefa5d50db266db2e383ed2c4b4b4537d465e4114de",
+    "sha256": "0616ac4ecac8f70aafafd82c0e3fc937b934a97ad25ea630c6f381d4e854b8cf",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -6765,7 +6778,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "77f93b69e4aadf8f83cf604d7ebbf12523a236ea6f4614314681960764a5b563",
+    "sha256": "768059afecc22b913abc3cb1b4b99aa9b003fa8b8537229dd60cf60ac636cbb3",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -6832,7 +6846,8 @@
    },
    {
     "voice": "m",
-    "sha256": "89b7d0a54e2b5b9b12d48635cf421a33e1adc1e0a29f2ddb4a60e0756d48c549",
+    "sha256": "04134633ae656e2c715461fda6c02366933780cd1cbe28b6d0755ff197231453",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -6842,7 +6857,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "44827c8fc2634092055787c8bd963f9e4f27c5ecf0536d54d84af6ee9f063f79",
+    "sha256": "5d3cab32d9f1869886478c4395a7843aa9de22813fefece80e3e8ba1d3d3fa72",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -7225,7 +7240,9 @@
    {
     "voice": "m",
     "sha256": "a11186c4c20bc6cf26d12101a92f3415a264bad7189d54b41f17174cead2b503",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"ágyúk\" is not longer than \"ágyuk\""
    },
    {
     "voice": "m2",
@@ -7432,7 +7449,8 @@
    },
    {
     "voice": "m",
-    "sha256": "250f4d9e49a7de60b10451b14ed12dcdbfb119dc836e12ecb04066cd86e39c94",
+    "sha256": "029e7f065cb99bc0c2708c38de18cfec5b4e8d05089f02dd7a4bd3539d6883a5",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -8430,7 +8448,7 @@
    },
    {
     "voice": "f3",
-    "sha256": "6255d0298ef7a788181e1dceede489e9dcbeb59750b08dc3885b07674a6af669",
+    "sha256": "6fc99a0590d84c068cb239b69bcacb5abbc5dc9b87c973f55aac24677624c368",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
@@ -8446,7 +8464,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "b44aef16aa5e30d6c2cfb0fd8bf10e6f89fc45871c076b914814871e70986e94",
+    "sha256": "8a875c4f08b0e42dd1be1c392348437b0fcf8a16cb97ff4356c34e80373ec96f",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -8488,7 +8506,9 @@
     "voice": "f3",
     "sha256": "c432eecefd13e16c99282b2761dc9f7d7a42ae1b68b1d095786396b7539358de",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"száll\" is not longer than \"szál\""
    },
    {
     "voice": "m",
@@ -8549,7 +8569,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "e6f53c6d9c7c47fd712497dff9a15950341204607c54ac342d2ebff135006034",
+    "sha256": "31da202a528f456f0971513906caba6a9a3cf5c1059559856894483fb5df7652",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -8952,7 +8973,8 @@
    },
    {
     "voice": "m2",
-    "sha256": "8aff666445ad27fd4007215ca12ae95c9f32c3392c133df1cba34119d836dfde",
+    "sha256": "9183bf6bc662eb0fc82782f0a96490e05207b7c5d954582d92daa3191d15fab8",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -9459,7 +9481,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "2a3d3c1f890da07b57056c2d1ac0d9698ce7ba504537517f88845cfb70c831c8",
+    "sha256": "bc96b637374ea0e54a92f0c467b4d939e56893095cd55f6b4a37982d58eec633",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -9520,7 +9543,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "3c41a1d78bbc625f25cfa4f8101f26dd7923e78386d55aff3ea293b31b6876cf",
+    "sha256": "fdda1cf545d6aae41b4f08cd7e6b6168c11f9fda790863ccfbadb5ce2f130aca",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -9576,7 +9600,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "3374548a9df459969a02b0628fa96bb5331430681755979d4f5c1af5ded35c43",
+    "sha256": "52e80662ae1a5cef3f13d97d70608863ab650ac3645ee07a36b5018ec86c844b",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -10111,12 +10136,14 @@
    {
     "voice": "m",
     "sha256": "3d90a42f1ee6c82eee86baec7f82efa74e71496293f5a561225c3a20bd022c0f",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"kell\" is not longer than \"kel\""
    },
    {
     "voice": "m2",
-    "sha256": "7e54e1d1bec3ccd628594893017af5528e3116d81ea552db8debb23b4d6f7872",
-    "bundle": "p08-sound-pairs",
+    "sha256": "d37d654843e83fc63d19ba6574e612e2b6c85026540db0e6a06c6d92747b19e0",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -10714,7 +10741,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "52d7ce0090b667654793723ba1be619c9f048be339690a51a9627accbd38ede1",
+    "sha256": "a7d96cc1b867ae339b8c135da6dd680be5f836bc85d2e977e7061c1a03ba604c",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -10731,7 +10759,9 @@
    {
     "voice": "m",
     "sha256": "4cbfcedea10d1c95eeb22c0e5cd869bdb2333b158de7e8457cbbf6689e7b010a",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"bál\" is not longer than \"bal\""
    },
    {
     "voice": "m2",
@@ -11773,16 +11803,16 @@
    },
    {
     "voice": "m2",
-    "sha256": "a95e8cab1e70708507a5cb162a61fc3281f3f05660e278acb019d640e0dc6279",
+    "sha256": "4e9c6debd71a20b67bbd65826412a6dcdec78b13910ea7ad814508458a3c55ba",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
     "voice": "m3",
-    "sha256": "8039ee2a019e4450d15bb9a7b6900a0ae92e14bd8dd1a015c5d0fdc808f4f5ba",
+    "sha256": "85b4ad246800c65ef7c809173be4734df8455941a46b351a33b839baa269a206",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "flagged",
-    "heard": "Visz.",
-    "why": "0.65 s of silence in the middle"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -12389,7 +12419,9 @@
     "voice": "f3",
     "sha256": "23a19f9e2d04293cc5669bf762c79fc53d7652b75274bf05735547d53ebbfc7e",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"szúrok\" is not longer than \"szurok\""
    },
    {
     "voice": "m",
@@ -12781,7 +12813,9 @@
    {
     "voice": "m2",
     "sha256": "c372d3ad856edb63822f639c5853af81ed6b0431d73df36bd28db7f3438debc0",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"írt\" is not longer than \"irt\""
    },
    {
     "voice": "m3",
@@ -14200,7 +14234,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "4bc95a41d1523fb4706c49c7e0990103f2a74bb864d18a1f74b1a22c562ef44c",
+    "sha256": "99b98deed7790a12566de238a97ca601c134c38ce224bcd3f6ffcaf24478dacd",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -14927,14 +14962,16 @@
    },
    {
     "voice": "f3",
-    "sha256": "05a504bfd64ace7820fbf38953ddd535e13ac074ff2f56173289fda25043e57c",
+    "sha256": "ec3757509db624af21e1c4ecd7443036fa93d81f500c18a7a3a13d85651a6c8e",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "dab2027df4adfa7f488d8f39f311d009a9fd92b07c5ef233f5644ea93417662c",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"éppen\" is not longer than \"épen\""
    },
    {
     "voice": "m2",
@@ -15037,7 +15074,9 @@
    {
     "voice": "f",
     "sha256": "d8aabf319a5f0a7906b0c261e1dd66c732d7879531e9a522dac477a780405533",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"bór\" is not longer than \"bor\""
    },
    {
     "voice": "f2",
@@ -15467,7 +15506,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "755797addd21419b901d7c2db5038b021c5142e3cdb16591fb2c106749027f8d",
+    "sha256": "2615777110e9aac5928696254007602075d8c3939cc17c3dac803aab47d0066b",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -15483,7 +15523,8 @@
    },
    {
     "voice": "m",
-    "sha256": "ee08652f49bf30deff7b7302106597ee9f40bb56ee021ab89464f00a15f24c6e",
+    "sha256": "845ac4ccb7f6b2e24c2c1b21bc72cc6835b5e697e5cfb7b4fe507ecae992adc6",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -16526,7 +16567,9 @@
     "voice": "f3",
     "sha256": "72671d8296e94c4ea1133d33acfa12aed504cd9341b9064c5545d08b7c264708",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"kassza\" is not longer than \"kasza\""
    },
    {
     "voice": "m",
@@ -16634,7 +16677,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "1096dc43b0864f11a9e107e9b914c8ad89d6725a169ed62917f67d6269ebd50c",
+    "sha256": "8728dfcd57982fe9634a3e74c55330a07c315b35968c7a1344cd3df67d41432c",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -16655,7 +16699,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "277869085a0755311c9ec7ad46eea32d0baba9507af5afe0103148f9ac382596",
+    "sha256": "1b6f4dd6b2edd9a3487ede4fc5243433a85916b7f36e6dd0b3580f3c8efc6393",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -16730,7 +16774,8 @@
    },
    {
     "voice": "m2",
-    "sha256": "8542fb2fb63bd6e3536bc118ea712516ba07945001d9ef422664413b6a6655b6",
+    "sha256": "9f0f9a92f7fa1ad01114e6a15b412027ec0b981547b41af79e4107d1b4524a73",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -17618,7 +17663,8 @@
    },
    {
     "voice": "m",
-    "sha256": "cf9e017391acc89bf93e8a5ec4e3f7dc07a1be64e89fc3c5828019428abd328d",
+    "sha256": "3cbf7139555d5db9160e28fd923b92d17467e7e998b4f532fbc04bd6f65fbd90",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -18030,7 +18076,9 @@
    {
     "voice": "m",
     "sha256": "198e1ffc847cb5a53e7eb52cbf6667ac6f45b44fef929a18530fc59ecf90247d",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"rúgó\" is not longer than \"rugó\""
    },
    {
     "voice": "m2",
@@ -18041,7 +18089,9 @@
     "voice": "m3",
     "sha256": "6dad4282a71bd01d0ce3296e3f48c00cf79a2942c7fd703ef9001dea27a64eea",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"rúgó\" is not longer than \"rugó\""
    }
   ]
  },
@@ -18156,7 +18206,9 @@
     "voice": "f3",
     "sha256": "dd28a5cdb2c8e210c6464a8927c26bb87cfc7df3f481834523ce0addc55d8410",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"hall\" is not longer than \"hal\""
    },
    {
     "voice": "m",
@@ -18507,7 +18559,9 @@
    {
     "voice": "f",
     "sha256": "888f6b7cdfb7f6eb0af243ac6fa28750483412d654040cfd7ac18c654671b395",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"arány\" is not longer than \"arany\""
    },
    {
     "voice": "f2",
@@ -19131,7 +19185,7 @@
    },
    {
     "voice": "f3",
-    "sha256": "6cc0a8dcfc6171df172cba6a72819f37238985c628d9ec211c83d24d73410ed4",
+    "sha256": "f5b9815ddb2b00bcc0469263ca190c02013f8e1e6374fb3e7ed39fd9b7da9a5a",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
@@ -19142,7 +19196,8 @@
    },
    {
     "voice": "m2",
-    "sha256": "e1d7b81e50ce6494995c0080363d5c0e723438f28fd74f8d263ce04f70513b6d",
+    "sha256": "e529ebf04cb1977bddd36534462cc53c0e98ad972052c87b284a11b2c88e589e",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -19912,7 +19967,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "779ac3d0c07873454b186f9f15b7dc4e50c73b1dba3d0a1d871c3cc2f15878be",
+    "sha256": "eff40cce40213705d3d872ac4686af6585659365585851fa5f308d10525e9419",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -20055,12 +20111,16 @@
     "voice": "f3",
     "sha256": "e3ba907c79055699b478d99a76558435398cc3519caa11dbb4b2ffd459d3453b",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"él\" is not longer than \"el\""
    },
    {
     "voice": "m",
     "sha256": "c6e8fded4448f6ecebeb1fa550c143c8ffbe62f457023faf2f6576b30d244163",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"él\" is not longer than \"el\""
    },
    {
     "voice": "m2",
@@ -20069,9 +20129,11 @@
    },
    {
     "voice": "m3",
-    "sha256": "d2352cf86ba47621226fc32d926bce8a1d3b2ea7cc8f5662c3c6e5f8ec6a8850",
+    "sha256": "a5c7ebc7d3b29d49a5486dd43be1264b3335f2d8e98e2433c44fefafdd62c306",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "flagged",
+    "heard": "Él.",
+    "why": "0.65 s of silence in the middle"
    }
   ]
  },
@@ -20173,7 +20235,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "8031dbbb510060c3616a80e85beee7b82f3fa88cd3503d7414ba5a18400036d7",
+    "sha256": "bb0df310aab1f8c497ccabeecbd9a77f1aa75ec4fb8bba7ed7cc98618b0be971",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -20269,12 +20332,13 @@
    },
    {
     "voice": "f2",
-    "sha256": "68b4a0c24126406b586679d988367832a68df43ecd0ae542586b1aba7680f788",
+    "sha256": "ee69382b10d81baf8aaa2cf80d0a37799c9e90ee5c67e557bcc08f478b728dc1",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
     "voice": "f3",
-    "sha256": "b61be6e3e721e8c737ac93683d5d9e58e84e4644aac9ad4f36c92f1b51692633",
+    "sha256": "3a020ef98d93bd781d2e571d7b05ec88935e83dde37cf0bde2999d372c7fb859",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
@@ -20768,7 +20832,9 @@
    {
     "voice": "f",
     "sha256": "1f9a438b72eb86fcb7791e8d418eadb38c791a7dcdbd8035884e733b9ec8ac12",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"kár\" is not longer than \"kar\""
    },
    {
     "voice": "f2",
@@ -20783,7 +20849,8 @@
    },
    {
     "voice": "m",
-    "sha256": "d52768d76ab206547389012809b764d764388430436e7086c877c34ac2b917e2",
+    "sha256": "b9047de39fe2dd3bf9b4f494a2dcc5d2c089fb60698100dc0c547a995ff0c9ea",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -22260,7 +22327,9 @@
    {
     "voice": "m",
     "sha256": "be1b3e6d79d507a51970587e165dfc6a82f165acb4af18bc4c13cda598273729",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"őrök\" is not longer than \"örök\""
    },
    {
     "voice": "m2",
@@ -22269,7 +22338,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "57b74a9efc60aaf27b98fafe62dbbd5e884e041c243150c4725c0b67b25ff4cc",
+    "sha256": "52537e738755ac85c0dd4299e612239d6018ea6e7728b76cc77f4c9b8c7cd42b",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -22556,12 +22625,13 @@
    },
    {
     "voice": "f2",
-    "sha256": "88d5dc89de2f3a4f81d3f02e456588f0936e2f7e067422a2b0883d07ff6dc315",
+    "sha256": "d93c99aa4d3a8b3a118496a7e4f41279080fb4c8fa7715bf859512dc99ca8f32",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
     "voice": "f3",
-    "sha256": "c04c14425ec2081e7d3b0f8dfe779e3cdafb6674b5de3b45a7f03abd89ec3b7d",
+    "sha256": "7234bae37093e487922de07d1045ac849f9784b896e0be4a716c66cd4164cc5b",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
@@ -23144,7 +23214,9 @@
     "voice": "f3",
     "sha256": "c8d4eb3a5e500a5e7e398865ec59a476e447034ba2464e97caf3dc31dda55560",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"arány\" is not longer than \"arany\""
    },
    {
     "voice": "m",
@@ -23371,7 +23443,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "3987c70bb5a784eff915ef0695abff6dab278cbcd2e27135e0eeef6b45d3b584",
+    "sha256": "ba29853c657ecf44f7ff8cc4163c69412201dc393b5f4d52f4537a5c040a0e86",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -24099,8 +24172,10 @@
    {
     "voice": "m2",
     "sha256": "281498a02daa06bc77e3130e43368c39a6948596098d1a1993a362707fd40ea5",
-    "qa": "pass",
-    "tries": 1
+    "qa": "listen",
+    "tries": 1,
+    "heard": "",
+    "why": "length: \"hallott\" is not longer than \"halott\""
    },
    {
     "voice": "m3",
@@ -24339,7 +24414,8 @@
    },
    {
     "voice": "f2",
-    "sha256": "24dbad1cadef526dad53856dfd52248c43fd66d7a373f449a0a368ae59bf6c5c",
+    "sha256": "39fc330339d54c4465a1769f185b281cf71bc936063a7901e454583a0956104c",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -25914,11 +25990,10 @@
    },
    {
     "voice": "m3",
-    "sha256": "9a4b9842e2c99fb99d66eca5a62ab445ff1c371f7b1e607109d155ba81d6a322",
+    "sha256": "e0e86f4991c3adfcda8f601f15abfb16e44c9f16ebe4744044ce6fdaae674190",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "flagged",
-    "heard": "vér.",
-    "why": "0.83 s of silence in the middle"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -26272,7 +26347,8 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "827d73523fde2da3c95916dfb54269850a553351a0b06904e1a01bc220ae99ba",
+    "sha256": "736d5668427b253d4fe89983aacf099a64e623905f6783065152c9d0143ade35",
+    "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
    {
@@ -26289,7 +26365,9 @@
    {
     "voice": "m",
     "sha256": "da364435ff948d1c0e8b4bfb5cfbf458a4bf64cf795b391d561914f24fd1f042",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"kór\" is not longer than \"kor\""
    },
    {
     "voice": "m2",
@@ -26513,7 +26591,9 @@
    {
     "voice": "m",
     "sha256": "a50c0ef1b97209188d55b7075439a8a1c173ea498b3700883fb5313c09c75116",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"nyél\" is not longer than \"nyel\""
    },
    {
     "voice": "m2",
@@ -26524,7 +26604,9 @@
     "voice": "m3",
     "sha256": "bf3c9d81cafc527a723a2db804d21b246964d4472e0f2fbf541c2601cfda093d",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "",
+    "why": "length: \"nyél\" is not longer than \"nyel\""
    }
   ]
  },
@@ -27502,7 +27584,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "4ccfce6dd1e74dcb1ba91068abea7a6992b2b5da330316154c453a245db21fd5",
+    "sha256": "4efa15acdef60a2bc1ab92d1ebd203032c86dc43fe83d1f868140fc18a6bb8c0",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -27590,11 +27672,10 @@
    },
    {
     "voice": "m3",
-    "sha256": "477dba4e7952e58be19775fd664edafce9d35f4d93f1febe249f98be205b7fdf",
+    "sha256": "d2682f5a979519be2d55745f0fcabf5d889f68084d79f7e397540d79091845d2",
     "bundle": "sound-pairs-zsofia-attila",
-    "qa": "flagged",
-    "heard": "Agy.",
-    "why": "0.94 s of silence in the middle"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -27861,7 +27942,7 @@
    },
    {
     "voice": "m3",
-    "sha256": "ad1a224690d9e90dc3e537ea6c12fb07724c30cad5e30f68bbb1b77f1ce3879b",
+    "sha256": "a0d04feda49c932a6e911cd27593c2b9399f07e5499368e37a82a15f3ed9c03c",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    }
@@ -28110,7 +28191,7 @@
    },
    {
     "voice": "f3",
-    "sha256": "aa0512f2d4e6d437c60073772686aaf3e85e14aeecc2a9137f9648daf571f31b",
+    "sha256": "40f3f71319f273fcba3a1826cd6610b45c93889afd33d94174df04fd574c4aa9",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
    },
