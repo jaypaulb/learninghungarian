@@ -123,6 +123,13 @@ test('an answer is dropped when another account signs in before it is sent again
   expect(body.attemptLog).toEqual([]);
   expect(body.exerciseProgress).toEqual([]);
   expect(sent).toBe(2);
+
+  // the page has read its data again, so the next answer is made for the second account
+  // Answering again until it is stored: the reload finishes some time after the refusal.
+  await expect(async () => {
+    await ex.getByRole('button', { name: 'Check' }).click();
+    expect((await exported(page.request)).attemptLog).not.toHaveLength(0);
+  }).toPass();
 });
 
 test('bad event fields are refused', async ({ page, baseURL }) => {

@@ -13,21 +13,30 @@ const MIN_ATTEMPTS = 5;
  * Count one answer for each skill tag of the exercise. The first answer of a tag sets its score.
  * Call it only for a new event, in the transaction that stored it (the user's row is locked there).
  */
-export async function updateSkills(tx: Tx, userId: string, exerciseId: string, result: AnswerClass): Promise<void> {
+export async function updateSkills(
+  tx: Tx,
+  userId: string,
+  exerciseId: string,
+  result: AnswerClass,
+  occurredAt: Date
+): Promise<void> {
   const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
   if (tags.length === 0) return;
   const right = result === 'correct' ? 1 : 0;
   const value = VALUE[result];
   await tx
     .insert(userSkillState)
-    .values(tags.map(({ tag }) => ({ userId, tag, attempts: 1, correct: right, score: value })))
+    .values(tags.map(({ tag }) => ({ userId, tag, attempts: 1, correct: right, score: value, updatedAt: occurredAt })))
     .onConflictDoUpdate({
       target: [userSkillState.userId, userSkillState.tag],
       set: {
         attempts: sql`${userSkillState.attempts} + 1`,
         correct: sql`${userSkillState.correct} + ${right}::int`,
-        score: sql`${userSkillState.score} * ${1 - NEWEST}::real + ${value * NEWEST}::real`,
-        updatedAt: new Date()
+        // An answer older than the newest one counted (merged visitor progress) is counted, but
+        // does not move the score as if it were recent.
+        score: sql`CASE WHEN excluded.updated_at < ${userSkillState.updatedAt} THEN ${userSkillState.score}
+          ELSE ${userSkillState.score} * ${1 - NEWEST}::real + ${value * NEWEST}::real END`,
+        updatedAt: sql`GREATEST(${userSkillState.updatedAt}, excluded.updated_at)`
       }
     });
 }

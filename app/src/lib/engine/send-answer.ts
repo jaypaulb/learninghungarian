@@ -1,3 +1,4 @@
+import { invalidateAll } from '$app/navigation';
 import type { SelfGrade } from './scheduler';
 
 /**
@@ -18,7 +19,8 @@ const RETRIES = 3;
 /**
  * Post an answer in the background. If the request fails it is sent again with the same event, so
  * an answer that did arrive is not counted twice. A refusal is final (4xx, such as
- * 409 when another account is signed in now): the answer is dropped.
+ * 409 when another account is signed in now): the answer is dropped. After a 409 the page's data is
+ * loaded again, so that later answers are made for the account that is signed in.
  */
 export async function sendAnswer(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
   for (let retry = 0; ; retry++) {
@@ -27,6 +29,7 @@ export async function sendAnswer(url: string, body: AnswerEvent & Record<string,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     }).catch(() => null);
+    if (res?.status === 409) return invalidateAll();
     if ((res && res.status < 500) || retry === RETRIES) return;
     await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** retry));
   }

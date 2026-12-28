@@ -3,6 +3,7 @@
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
+  import { addGuestEvent } from '$lib/guest-progress';
 
   let { data } = $props();
 
@@ -11,7 +12,8 @@
 
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     if (!(exerciseId in results)) results[exerciseId] = result;
-    sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    if (data.user) sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    else addGuestEvent({ exerciseId, result, ...event });
   }
 
   const answered = $derived(Object.keys(results).length);
