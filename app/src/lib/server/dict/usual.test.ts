@@ -14,6 +14,7 @@ describe('the usual form of a cell with several', () => {
   // happy, door, power, to defend, to come, library, boy, east, to work.
   it.each([
     ['szó\tnoun', 'nominative pl', 'szavak szók', 'szavak (szók)'],
+    ['szó\tnoun', 'pl', 'szavak szók', 'szavak (szók)'],
     ['szó\tnoun', 'accusative pl', 'szavakat szókat', 'szavakat (szókat)'],
     ['idő\tnoun', 'poss-3sg sg', 'idője ideje', 'ideje (idője)'],
     ['falu\tnoun', 'nominative pl', 'faluk falvak', 'falvak faluk'],

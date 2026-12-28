@@ -65,7 +65,7 @@ describe('formTables', () => {
     expect(Object.values(cells(tables, 'Past')).flat(2)).toEqual([]);
   });
 
-  it('shows the usual form first, then the forms that only another word spelled the same has', () => {
+  it('shows the usual form first, then the forms of a less common word spelled the same', () => {
     const tables = formTables('noun', [
       row('szélek', 'nominative pl', { otherWord: true }),
       row('ideje', 'poss-3sg sg'),
@@ -75,6 +75,9 @@ describe('formTables', () => {
     ]);
     expect(cells(tables, 'Cases').nominative).toEqual([[], ['szelek', 'szélek*']]);
     expect(cells(tables, 'With an owner')['his, her, its']).toEqual([['ideje', 'idője'], []]);
+    const cell = tables.find((t) => t.caption.startsWith('With an owner'))!.rows.find((r) => r.label === 'his, her, its')!.cells[0];
+    // `later` is what the note about the order goes by: rows of an import before revision 9 are all at 0.
+    expect(cell).toEqual([{ form: 'ideje' }, { form: 'idője', later: true }]);
   });
 
   it('has no table for a word without forms', () => {

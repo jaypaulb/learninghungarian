@@ -38,7 +38,8 @@ export const readUsual = () => Map.groupBy(parseUsual(readFileSync(USUAL_FILE, '
  */
 export function placeForms(forms, rows = []) {
   return [...Map.groupBy(forms, (f) => f.tags.join())].flatMap(([tags, cell]) => {
-    const row = rows.find((r) => r.tags === tags);
+    // The plural beside the headword is tagged `pl` alone: the same forms as in the nominative cell.
+    const row = rows.find((r) => r.tags === (tags === 'pl' ? 'nominative,pl' : tags));
     // Another word spelled alike can have the rare form as its usual one: szók, of szó (the note sol).
     if (!row || !cell.some((f) => f.form === row.forms[0])) return cell.map((f, position) => ({ ...f, position }));
     const at = (/** @type {F} */ f) => (row.forms.indexOf(f.form) + 1 || row.forms.length + 1) - 1;

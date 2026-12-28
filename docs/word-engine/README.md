@@ -29,7 +29,7 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 46,912 words, 2,252,130 forms (30,268 pages for a single inflected form left out) |
+| Rows after import | 46,912 words, 2,252,131 forms (30,268 pages for a single inflected form left out) |
 | Forms flagged `uncertain` | 2,870 |
 | Forms with an unmapped tag | 226 |
 
@@ -42,8 +42,9 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **Words spelled alike with the same part of speech are one entry** (`vesz` is both "take" and "be
   lost"; their meanings and forms are together). Anything that needs one particular sense must wait
   for a sense-level key.
-- **The forms of an entry of several words are told apart by `dict_forms.other_word`**: set where only another
-  word than the commonest one has the form (`szélek`, edges, beside `szelek`, winds). The commonest is the
+- **The forms of an entry of several words are told apart by `dict_forms.other_word`**: set on the forms
+  of a less common word (`szélek`, edges, beside `szelek`, winds). The commonest word lacks such a form, or has it as a
+  rare one, in a row of its own: `szók` is a plural of `szó` (the note sol) and a rare one of `szó` (word). The commonest is the
   source's first with a table, but for `COMMONER` in the importer. Meanings and examples are not told apart.
 - **A page for one inflected form that shares its entry with a word** (`szám`, my mouth, beside `szám`, number)
   gives only `uncertain` forms: `számat` is no form of the number. The look-up still finds them.
@@ -76,7 +77,7 @@ Where a table gives several forms for one cell, `app/content/wordlists/usual-for
 one (`lemma`, `pos`, `tags`, `forms` with the usual one first, `rare`, `source`; CC BY-SA 4.0). A cell without a row
 keeps the order of the source, which for verbs is a mark of its own: it puts the less usual form in brackets.
 The importer (`placeForms` in `scripts/dict/usual.mjs`) stores the order in `dict_forms.position` and gives a form
-under `rare` the tag `rare`, so it leaves the word page's tables, the drills and the grammar tables. The look-up finds it
+under `rare` the tag `rare`, so it leaves the word page's tables, the drills' sentences and the grammar tables; a drill still accepts it as an answer. The look-up finds it
 and says "rare".
 
 - **`review` rows** are words with a level. Codex judged each cell without seeing the source's order or the
@@ -86,7 +87,9 @@ and says "rare".
   [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (`hu_full.txt`, 2018) as the source's first one,
   not counting forms that are also something else (`legyen`). They only order, and mark nothing as rare.
 
-**Limits.** No native speaker has checked the list. About three in four cells with several forms belong to words too rare for
+**Limits.** No native speaker has checked the list. The 1,148 `frequency` rows are the ones to check first (`grep frequency`): their
+numbers are from film subtitles, which favour speech over writing, and a cell without numbers of its own follows the sum of
+its part of the table. That can put a casual form first, or the form of a homograph that the dictionary does not list. About three in four cells with several forms belong to words too rare for
 numbers: they keep the source's order. Of `-ik` verbs the standard form comes first (`dolgozom`), although `dolgozok` is common in speech.
 
 To rebuild the `frequency` rows (for a newer source): download `content/2018/hu/hu_full.txt` of FrequencyWords, then
@@ -303,8 +306,8 @@ parameter is 400.
 { found: false, form }
 // or
 { found: true, form, certain, chosenByModel, formOf?, source: 'dictionary' | 'auto', accentInsensitive,
-  lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, glosses /* first three */, level, entryId, entryPath,
-  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, formOf?, glosses, level, entryPath }] }
+  lemma, pos, tags, labels, parts?, composed?, usage?, otherWord?, uncertain, glosses /* first three */, level, entryId, entryPath,
+  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, otherWord?, uncertain, formOf?, glosses, level, entryPath }] }
 ```
 
 `entryPath` (`/dictionary/<lemma>`) exists only while the dictionary area is switched on.

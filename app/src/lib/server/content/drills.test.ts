@@ -181,7 +181,7 @@ describe('fillSlot', () => {
 });
 
 describe('certainForm', () => {
-  const row = (form: string | null, tags: string[] | null, { pos = 'noun', uncertain = false } = {}) => ({ pos, form, tags, uncertain });
+  const row = (form: string | null, tags: string[] | null, { pos = 'noun', uncertain = false, otherWord = false } = {}) => ({ pos, form, tags, uncertain, otherWord });
   const frame = { pos: 'noun', tags: ['inessive', 'sg'] };
   it.each([
     ['exactly the tags', [row('boltban', ['inessive', 'sg']), row('boltomban', ['inessive', 'poss-1sg', 'sg']), row('boltokban', ['inessive', 'pl'])], 'boltban'],
@@ -196,6 +196,15 @@ describe('certainForm', () => {
     expect(certainForm(rows, { pos: 'noun', tags: ['2sg'], several: true })).toEqual({ form: 'várj', also: ['várjál'] });
     expect(certainForm(rows, { pos: 'noun', tags: ['2sg'] }).problem).toContain('has 2 such forms');
     expect(certainForm(rows.slice(1), { pos: 'noun', tags: ['2sg'], several: true })).toEqual({ form: 'várj' });
+  });
+  it('accepts a rare form without showing it, and not the form of another word spelled the same', () => {
+    // his or her time: idője is rare, but not wrong
+    const time = [row('ideje', ['poss-3sg', 'sg']), row('idője', ['poss-3sg', 'rare', 'sg'])];
+    expect(certainForm(time, { pos: 'noun', tags: ['poss-3sg', 'sg'] })).toEqual({ form: 'ideje', rare: ['idője'] });
+    expect(certainForm(time, { pos: 'noun', tags: ['poss-3sg', 'sg'], several: true })).toEqual({ form: 'ideje', rare: ['idője'] });
+    // words; szó-k only of the note sol
+    const words = [row('szavak', ['nominative', 'pl']), row('szó-k', ['nominative', 'pl'], { otherWord: true }), row('szók', ['nominative', 'pl', 'rare'])];
+    expect(certainForm(words, { pos: 'noun', tags: ['nominative', 'pl'], several: true })).toEqual({ form: 'szavak', rare: ['szók'] });
   });
   it.each([
     ['no form', [row('boltok', ['nominative', 'pl'])], 'has no such form'],

@@ -95,9 +95,10 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(await cell('idő', 'poss-3sg,rare,sg')).toEqual(['idője']);
     // wind, then edge
     expect(await cell('szél', 'nominative,pl')).toEqual(['szelek', 'szélek*']);
-    // word, then the note sol: szók is rare for the first and usual for the second
+    // word, then the note sol: szók is a form of both, rare for the first
     expect(await cell('szó', 'nominative,pl')).toEqual(['szavak', 'szók*', 'szó-k*']);
     expect(await cell('szó', 'nominative,pl,rare')).toEqual(['szók']);
+    expect(await cell('szó', 'pl,rare')).toEqual(['szók']);
   });
 
   it('doubts the forms of a page for an inflected form that shares the entry of a word', async () => {

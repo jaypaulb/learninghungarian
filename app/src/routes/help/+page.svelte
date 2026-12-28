@@ -155,8 +155,8 @@
         <a href="/conjugate" class={link}>verb conjugator</a>.
       </p>
       <p>
-        Where a cell has more than one form, the more usual one comes first. A form with an asterisk belongs to
-        another word that is spelled the same.
+        Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
+        with an asterisk belongs to a less common word that is spelled the same.
       </p>
       <p>
         Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A

@@ -7,6 +7,7 @@ import { stripDiacritics } from '$lib/engine/validate';
 import { sitemap } from '$lib/server/seo/sitemap';
 import '$lib/server/seo/sources/dictionary';
 import { GET } from '../../../routes/api/dictionary/+server';
+import { candidates, resolve } from './lookup';
 import { wordSections } from './page';
 import { MAX_QUERY, search, starterWords } from './search';
 
@@ -28,8 +29,8 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
       ids[`${lemma} ${pos}`] = e.id;
       return e.id;
     };
-    const form = (entryId: number, form: string, tags: string[], uncertain = false) =>
-      db.insert(dictForms).values({ form, formPlain: plain(form), entryId, tags, rawTags: [], uncertain });
+    const form = (entryId: number, form: string, tags: string[], uncertain = false, otherWord = false) =>
+      db.insert(dictForms).values({ form, formPlain: plain(form), entryId, tags, rawTags: [], uncertain, otherWord });
 
     const haz = await add('ház', 'noun', 'house', 200, 'A1');
     await form(haz, 'ház', ['nominative', 'sg']);
@@ -54,6 +55,17 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     await form(await add('álom', 'noun', 'dream', 700, 'A2'), 'álma', ['poss-3sg', 'sg']);
     await form(await add('kurva', 'noun', 'whore', 1, null), 'kurvák', ['nominative', 'pl']);
     await add('kurta', 'adj', 'short', 6000, null);
+    // Two words in one entry each: word and the note sol, wind and edge.
+    const szo = await add('szó', 'noun', 'word', 7000, null);
+    await form(szo, 'szavak', ['nominative', 'pl']);
+    await form(szo, 'szók', ['nominative', 'pl'], false, true);
+    await form(szo, 'szók', ['nominative', 'pl', 'rare']);
+    const szel = await add('szél', 'noun', 'wind', 7001, null);
+    await form(szel, 'szelek', ['nominative', 'pl']);
+    await form(szel, 'szélek', ['nominative', 'pl'], false, true);
+    // One spelling, a form of the common word in one cell and of the other in another.
+    await form(szel, 'szélet', ['accusative', 'sg'], false, true);
+    await form(szel, 'szélet', ['nominative', 'poss-1sg']);
     await add('szar', 'noun', 'shit', 2, null);
     await add('szár', 'noun', 'stem', 6100, null);
     for (let i = 0; i < 12; i++) await add(`dog${'abcdefghijkl'[i]}`, 'noun', 'something', 4000 + i, null);
@@ -79,6 +91,16 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     expect((await search('hazza'))[0]).toMatchObject({ match: 'form', form: { of: 'ház', doubtful: true } });
   });
 
+  it('says that a form is of another word spelled the same, and whether this one has it too', async () => {
+    const form = async (q: string) => (await search(q)).filter((r) => r.match === 'form').map((r) => [r.lemma, r.form!.otherWord, r.form!.usage]);
+    expect(await form('szavak')).toEqual([['szó', false, []]]);
+    expect(await form('szók')).toEqual([['szó', true, ['rare']]]);
+    expect(await form('szélek')).toEqual([['szél', true, []]]);
+    expect(await form('szélet')).toEqual([['szél', false, []]]);
+    expect((await resolve('szók')).found && (await candidates('szók')).candidates.map((c) => [c.otherWord, c.usage])).toEqual([[true, undefined], [undefined, ['rare']]]);
+    expect(await resolve('szélek')).toMatchObject({ lemma: 'szél', otherWord: true });
+  });
+
   it('finds only words of the part of speech asked for, up to the limit', async () => {
     const verbs = async (q: string, limit?: number) => (await search(q, limit, 'verb')).map((r) => `${r.match} ${r.lemma} ${r.pos}`);
     expect(await verbs('vár')).toEqual(['word vár verb']);
@@ -93,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     const verbs = async (q: string) => (await search(q, 20, 'verb')).filter((r) => r.match === 'form');
     for (const q of ['menni', 'mennem', 'menő', 'meno']) {
       const spelling = q === 'meno' ? 'menő' : q;
-      expect(await verbs(q), q).toEqual([expect.objectContaining({ entryId: ids['megy verb'], lemma: 'megy', glosses: ['to go'], form: { spelling, of: 'megy', doubtful: false, usage: [] } })]);
+      expect(await verbs(q), q).toEqual([expect.objectContaining({ entryId: ids['megy verb'], lemma: 'megy', glosses: ['to go'], form: { spelling, of: 'megy', doubtful: false, usage: [], otherWord: false } })]);
     }
     expect(await search('mert', 20, 'verb')).toEqual([]);
     // The dictionary's own search still finds the page of the form.

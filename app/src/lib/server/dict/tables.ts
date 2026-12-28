@@ -3,8 +3,12 @@
 import { explainTags } from '$lib/engine/morph/labels';
 import { CASES, PERSONS } from '$lib/engine/morph/tags';
 
-/** The usual form first. `other`: only another word spelled the same has the form (szélek, edges, beside szelek, winds). */
-type Cell = { form: string; other?: true }[];
+/**
+ * The usual form first; `later` for the word's other ones, and only an import that knows the order sets it.
+ * `other`: the form of a less common word spelled the same (szélek, edges, beside szelek, winds). The word itself
+ * lacks it, or has it only as a rare form, which is not in the tables (szók beside szavak, words).
+ */
+type Cell = { form: string; later?: true; other?: true }[];
 
 export interface FormTable {
   caption: string;
@@ -35,7 +39,7 @@ export function formTables(
   const cell = (...tags: string[]): Cell =>
     (listed.get(tags.sort().join()) ?? [])
       .sort((a, b) => Number(a.otherWord) - Number(b.otherWord) || a.position - b.position || a.form.localeCompare(b.form, 'hu'))
-      .map((f) => ({ form: f.form, ...(f.otherWord && { other: true }) }));
+      .map((f) => ({ form: f.form, ...(f.otherWord ? { other: true as const } : f.position > 0 && { later: true as const }) }));
   const label = (tag: string) => explainTags(pos, [tag])[0].label;
   const named = (tag: string) => ({ label: label(tag), term: tag.replaceAll('-', ' ') });
 

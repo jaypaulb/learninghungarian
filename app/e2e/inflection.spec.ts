@@ -63,7 +63,7 @@ test('a table that is too wide scrolls in its own box, with its row labels in pl
 });
 
 const ORDER = 'the more usual one comes first';
-const ANOTHER = 'Another word is also spelled';
+const ANOTHER = 'A form of a less common word that is also spelled';
 
 test('a cell with several forms has the usual one first, and no word about another meaning', async ({ page }) => {
   await page.goto('/dictionary/ajtó');
@@ -74,17 +74,25 @@ test('a cell with several forms has the usual one first, and no word about anoth
   await expect(forms).not.toContainText(ANOTHER);
 });
 
-test('forms that only another word spelled the same has are marked', { tag: '@a11y' }, async ({ page }) => {
+test('the forms of a less common word spelled the same are marked', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/dictionary/szó');
   const plural = cells(page, 'Cases', /^nominative$|· nominative$/).last();
-  // The usual plural of szó (word); szók only as the plural of the note sol.
+  // The usual plural of szó (word). szók is the plural of the note sol, and a rare one of the word.
   await expect(plural).toHaveText(/^\s*szavak\s*szók\* \(another word\)\s*szó-k\* \(another word\)\s*$/);
-  await expect(page.getByTestId('forms').first()).toContainText(ANOTHER);
+  await expect(page.getByTestId('forms').first()).toContainText(`${ANOTHER} szó. The more common word has it rarely or not at all.`);
   await expectNoA11yViolations(page);
   await shots(page, '319', 'szo', plural);
   await shots(page, '319', 'szo-note', page.getByText(ANOTHER).first());
   await page.setViewportSize(PHONE);
   expect(await overflow(page)).toBe(0);
+});
+
+test('a search for such a form says whose it is, and that it is rare for the common word', async ({ page }) => {
+  await page.goto('/dictionary?q=szók');
+  await expect(page.getByTestId('form-of').first()).toHaveText(/szók\s+is a form of another word spelled\s+szó, and of this one \(rare\)/);
+  await shots(page, '319', 'search-szok');
+  await page.goto('/dictionary?q=szélek');
+  await expect(page.getByTestId('form-of').first()).toHaveText(/szélek\s+is a form of another word spelled\s+szél\s*$/);
 });
 
 test('a word without forms says so', async ({ page }) => {

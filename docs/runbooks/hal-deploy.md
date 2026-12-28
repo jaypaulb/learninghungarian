@@ -179,6 +179,8 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
 **When the release raises the dictionary importer's revision** (`IMPORTER` in
 `app/scripts/dict/import-kaikki.mjs`; 9 since issue #319): after the switch, import the dictionary (section 10,
 the pinned copy), then the sentence corpus (section 11), and only then restart the app.
+Between the switch and the import the site is not wrong, only as before: the word pages say "the more usual one comes
+first" and mark another word's forms only where the rows of revision 9 say so.
 
 ### Going back
 
