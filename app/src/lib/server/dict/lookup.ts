@@ -2,15 +2,25 @@
  * Word look-up (docs/word-engine/README.md, "Looking a word up"). The dictionary answers first; the
  * language service is asked only to choose between readings, one call per sentence.
  */
-import { and, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
+import { explainTags } from '$lib/engine/morph/labels';
+import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
+import { CASES } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
-import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
 
-/** One reading of a form: a word and the tags that make the form from it. */
-export interface Candidate {
+/** Not in ordinary modern use, says the dictionary. */
+const USAGE = ['archaic', 'dialectal', 'rare'] as const;
+export type Usage = (typeof USAGE)[number];
+
+/**
+ * One reading of a form: a word and the tags that make the form from it. `labels` say what the tags
+ * mean and `parts` how the form divides: both hold only if this is the right reading.
+ */
+export interface Candidate extends Explanation {
   entryId: number;
   lemma: string;
   pos: string;
@@ -25,9 +35,22 @@ export interface Candidate {
    * only listed when none of them is a candidate: which word this is stays unresolved.
    */
   formOf?: string[];
+  /**
+   * The dictionary has the possessive form (könyvem) but not this one with its case ending
+   * (könyvemet): worked out from the two, so never certain.
+   */
+  composed?: true;
+  /** Say so beside the reading ("archaic"). Absent for a form in ordinary use. */
+  usage?: Usage[];
 }
 
 export interface Candidates {
+  /**
+   * Every reading, the likeliest in modern text first: forms the dictionary lists, then `composed`
+   * ones, then listed forms with a `usage`. halászának is "to his or her fisherman" before the archaic
+   * "they fished", although only the second is listed. Forms' pages (`formOf`) and `uncertain`
+   * readings also come after the composed ones. Only the model's choice moves to the front.
+   */
   candidates: Candidate[];
   /** Matched only after ignoring accents and capitals. */
   accentInsensitive: boolean;
@@ -53,14 +76,14 @@ export type Resolution =
       level: string | null;
       entryId: number | null;
       formOf?: string[];
-    });
-
-const MARKED = ['archaic', 'dialectal', 'rare'];
-const marked = (c: Candidate) => Number(c.tags.some((t) => MARKED.includes(t)));
+      composed?: true;
+      usage?: Usage[];
+    } & Explanation);
 
 /**
- * The dictionary also holds Wiktionary's pages for inflected forms ("inessive plural of ház") as
- * words. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
+ * The importer leaves out Wiktionary's pages for inflected forms ("inessive plural of ház"), except
+ * some 6,700 with a table of their own or whose word is missing. It does not mark those, so they are
+ * recognised here by their meaning. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
  * the ... of verbs") and meanings that merely mention a form are words of their own.
  */
 const GRAMMAR = new Set(
@@ -68,61 +91,55 @@ const GRAMMAR = new Set(
   past future tense definite indefinite participle adverbial infinitive possessive single-possession
   multiple-possession non-attributive potential causative second-person-object form informal formal archaic
   nominative accusative dative instrumental causal-final translative terminative essive-formal essive-modal
-  inessive superessive adessive illative sublative allative elative delative ablative temporal locative`.split(/\s+/)
+  inessive superessive adessive illative sublative allative elative delative ablative temporal locative
+  comparative superlative degree`.split(/\s+/)
 );
-const INFLECTED = /\b(?:singular|plural|participle|infinitive|possessive)\b/;
+const COMPARED = /^(?:comparative|superlative) degree of /;
+const INFLECTED = new RegExp(`\\b(?:comparative|superlative|singular|plural|participle|infinitive|possessive|${CASES.join('|')})\\b`);
 
 /** The word a gloss says this is a form of, if the gloss says nothing else. */
 function target(gloss: string): string | undefined {
-  const [head, rest] = gloss.replace(/^\([^)]*\) /, '').split(/ of (.*)/s);
+  // "alternative form of falvak, nominative plural of falu": the second half says it.
+  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
+  const [head, rest] = said.split(/ of (.*)/s);
   const words = head.toLowerCase().split(/[\s/]+/);
   if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
   return /^[\p{L}-]+/u.exec(rest)?.[0];
 }
 
 /** The words an entry is only a form of, or nothing if it has a meaning of its own. */
-function formOf(glosses: string[]): string[] | undefined {
+function formOf({ glosses, tags }: Pick<Candidate, 'glosses' | 'tags'>): string[] | undefined {
+  // As for the importer, a comparative with a table is a word (nagyobb), one without is a page (régebben).
+  if (tags.length && glosses.some((g) => COMPARED.test(g))) return;
   const targets = glosses.map(target);
   return targets.every(Boolean) && targets.length ? [...new Set(targets as string[])] : undefined;
 }
 
-/** The only reader of the dictionary tables here: retired words never get out. */
-async function rows(form: SQL, lemma: SQL): Promise<Candidate[]> {
-  const db = getDb();
-  const entry = {
-    entryId: dictEntries.id,
-    lemma: dictEntries.lemma,
-    pos: dictEntries.pos,
-    glosses: dictEntries.glosses,
-    level: dictEntries.level,
-    rank: dictEntries.freqRank
-  };
-  const live = isNull(dictEntries.retiredAt);
-  const [forms, lemmas] = await Promise.all([
-    db
-      .select({ ...entry, tags: dictForms.tags, uncertain: dictForms.uncertain })
-      .from(dictForms)
-      .innerJoin(dictEntries, eq(dictEntries.id, dictForms.entryId))
-      .where(and(form, live)),
-    db.select(entry).from(dictEntries).where(and(lemma, live))
-  ]);
+/** A reading before it is explained, with the spelling in the dictionary that gave it. */
+type Row = Omit<Candidate, keyof Explanation> & { spelling: string };
+
+/** What `form` and `lemma` find, in a stable order. */
+async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
+  const word = ({ id: entryId, lemma, pos, glosses, level, freqRank: rank }: typeof dictEntries.$inferSelect) =>
+    ({ entryId, lemma, pos, glosses, level, rank });
+  const [found, entries] = await Promise.all([liveForms(form), lemma ? liveEntries(lemma) : []]);
+  const forms = found.map((f) => ({ ...word(f.entry), spelling: f.form, tags: f.tags, uncertain: f.uncertain }));
+  const lemmas = entries.map(word);
   const listed = new Set(forms.map((f) => f.entryId));
-  const all = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, tags: [], uncertain: false }))];
+  const all = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, spelling: l.lemma, tags: [], uncertain: false }))];
   // Two spellings (Vár, vár) can give one reading twice.
   const unique = new Map(all.map((c) => [`${c.entryId} ${c.tags} ${c.uncertain}`, c]));
-  const read = [...unique.values()].map((c): typeof c & Pick<Candidate, 'formOf'> => {
-    const pointsTo = formOf(c.glosses);
-    return pointsTo ? { ...c, formOf: pointsTo } : c;
-  });
-  // A form's own page says nothing more when the word it points to is a candidate already.
-  const words = new Set(read.filter((c) => !c.formOf).map((c) => c.lemma));
-  return read
-    .filter((c) => !c.formOf?.every((t) => words.has(t)))
+  return [...unique.values()]
+    .map((c): typeof c & Pick<Candidate, 'formOf' | 'usage'> => {
+      const pointsTo = formOf(c);
+      const usage = USAGE.filter((u) => c.tags.includes(u));
+      return { ...c, ...(pointsTo && { formOf: pointsTo }), ...(usage.length && { usage }) };
+    })
     .sort(
       (a, b) =>
         Number(a.uncertain) - Number(b.uncertain) ||
+        Number(!!a.usage) - Number(!!b.usage) ||
         (a.rank ?? Infinity) - (b.rank ?? Infinity) ||
-        marked(a) - marked(b) ||
         a.lemma.localeCompare(b.lemma, 'hu') ||
         a.pos.localeCompare(b.pos) ||
         a.tags.join().localeCompare(b.tags.join())
@@ -130,8 +147,44 @@ async function rows(form: SQL, lemma: SQL): Promise<Candidate[]> {
     .map(({ rank: _, ...c }) => c);
 }
 
+/**
+ * A form's own page says nothing more when the word it points to is a candidate already. The page of
+ * házát may point to háza instead: `also` has the possessive forms that were found.
+ */
+function dropPages(readings: Row[], also: string[] = []): Row[] {
+  const words = new Set([...readings.filter((c) => !c.formOf).map((c) => `${c.lemma} ${c.pos}`), ...also]);
+  return readings.filter((c) => !c.formOf?.every((t) => words.has(`${t} ${c.pos}`)));
+}
+
+/** Readings as a possessive form with a case ending, which the dictionary does not list (könyvemet). */
+async function composed(spellings: string[]): Promise<Row[]> {
+  const cuts = spellings.flatMap(cutCase);
+  if (!cuts.length) return [];
+  // The word's own -nak/-nek form says whether it takes -ban or -ben. Without it the vowels of the
+  // possessive must; and where the two disagree the table is wrong (keresztelője is in it as
+  // "keresztelőja"). Otherwise refused: a wrong ending would teach a word that does not exist.
+  const takes = (kind: string) =>
+    sql`EXISTS (SELECT 1 FROM ${dictForms} d WHERE d.entry_id = ${dictForms.entryId} AND d.tags = '{dative,sg}'
+      AND NOT d.uncertain AND d.form LIKE ${kind === 'back' ? '%nak' : '%nek'})`;
+  const proven = ({ vowel, unproven }: Cut) =>
+    vowel && (unproven ? takes(vowel) : sql`(${takes(vowel)} OR NOT ${takes(vowel === 'back' ? 'front' : 'back')})`);
+  const found = await rows(
+    and(
+      sql`array_to_string(${dictForms.tags}, ' ') LIKE '%poss-%'`,
+      or(...cuts.map((c) => and(eq(dictForms.form, c.owned), proven(c))))
+    )!
+  );
+  return found
+    .filter((c) => !c.formOf && !c.uncertain && !c.usage)
+    .flatMap((c) =>
+      cuts
+        .filter((cut) => cut.owned === c.spelling)
+        .map((cut): Row => ({ ...c, tags: [...c.tags, cut.case].sort(), composed: true }))
+    );
+}
+
 /** A form's page calls its own spelling a dictionary form, which it is not. */
-const unmarkOwnSpelling = (spellings: string[]) => (c: Candidate) =>
+const unmarkOwnSpelling = (spellings: string[]) => (c: Row) =>
   c.formOf && spellings.includes(c.lemma) ? { ...c, tags: [] } : c;
 
 /** Sentence punctuation around a word, as a tap on running text gives it. */
@@ -143,17 +196,34 @@ const VERBAL_PREFIXES = new Set(
   tele teli tovább tönkre tova túl újjá újra utána végbe végig vissza`.split(/\s+/)
 );
 
+/** Adds the meaning of the tags and, for a reliable analysis of a known spelling, its division. */
+function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
+  const { labels, parts } = explain(form ?? '', c.lemma, c.pos, c.tags);
+  return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
+}
+
 async function spelled(word: string): Promise<Candidates> {
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
   // A verbal prefix is filed as `meg-`, but stands alone in a sentence (`értem meg`).
   const prefixes = spellings.filter((s) => VERBAL_PREFIXES.has(s)).map((s) => `${s}-`);
   const prefix = and(inArray(dictEntries.lemma, prefixes), eq(dictEntries.pos, 'prefix'))!;
-  const exact = await rows(inArray(dictForms.form, spellings), or(inArray(dictEntries.lemma, spellings), prefix)!);
-  if (exact.length) return { candidates: exact.map(unmarkOwnSpelling(spellings)), accentInsensitive: false };
+  const [listed, made] = await Promise.all([
+    rows(inArray(dictForms.form, spellings), or(inArray(dictEntries.lemma, spellings), prefix)!),
+    composed(spellings)
+  ]);
+  const doubtful = (c: Row) => c.uncertain || c.usage || c.formOf;
+  // A noun that only exists with an owner (volta) is listed with its cases already.
+  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId));
+  const exact = [...listed.filter((c) => !doubtful(c)), ...extra, ...listed.filter(doubtful)];
+  if (exact.length) {
+    const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
+    return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
+  }
   const plain = [stripDiacritics(word.toLowerCase())];
-  const loose = await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain));
-  return { candidates: loose, accentInsensitive: loose.length > 0 };
+  const loose = dropPages(await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain)));
+  // Not the spelling of the dictionary, so it is not divided.
+  return { candidates: loose.map((c) => explained(c)), accentInsensitive: loose.length > 0 };
 }
 
 export async function candidates(form: string): Promise<Candidates> {
@@ -236,13 +306,24 @@ function answer(
   chosenByModel = false,
   source: 'dictionary' | 'auto' = 'dictionary'
 ): Resolution {
-  const { lemma, pos, tags, uncertain, glosses, level, formOf } = chosen;
+  const { lemma, pos, tags, uncertain, glosses, level, formOf, composed, usage, labels, parts } = chosen;
   const entryId = source === 'auto' ? null : chosen.entryId;
   // The model is often wrong, so its choice never makes an answer certain.
   const certain =
-    source === 'dictionary' && found.candidates.length === 1 && !uncertain && !formOf && !found.accentInsensitive;
+    source === 'dictionary' &&
+    found.candidates.length === 1 &&
+    !uncertain &&
+    !formOf &&
+    !composed &&
+    !found.accentInsensitive;
   const all = chosenByModel ? [chosen, ...found.candidates.filter((c) => c !== chosen)] : found.candidates;
-  const reading = { lemma, pos, tags, uncertain, glosses, level, entryId, ...(formOf && { formOf }) };
+  const optional = {
+    ...(formOf && { formOf }),
+    ...(composed && { composed }),
+    ...(usage && { usage }),
+    ...(parts && { parts })
+  };
+  const reading = { lemma, pos, tags, labels, uncertain, glosses, level, entryId, ...optional };
   return { found: true, certain, chosenByModel, source, ...reading, ...found, candidates: all };
 }
 
@@ -260,7 +341,8 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const found = await candidates(form);
   const [first] = found.candidates;
   if (!first) return keep({ found: false });
-  const only = found.candidates.length === 1;
+  // Readings the dictionary does not list are no reason to ask the service.
+  const only = found.candidates.filter((c) => !c.composed).length <= 1;
   const given = form.normalize('NFC').trim();
   const word = given.replace(EDGES, '');
   const sentence = context?.normalize('NFC');
@@ -288,11 +370,14 @@ export async function resolve(form: string, context?: string, offset?: number): 
   }
   // Only one word has this form, so a different lemma is the service's mistake, not another word.
   if (found.candidates.every((c) => c.entryId === first.entryId)) return keep(answer(found, first));
+  const pos = POS[token.pos]?.[0] ?? token.pos.toLowerCase();
+  // Not divided: its word is the model's guess too.
   const guess: Candidate = {
     entryId: first.entryId,
     lemma: token.lemma,
-    pos: POS[token.pos]?.[0] ?? token.pos.toLowerCase(),
+    pos,
     tags,
+    labels: explainTags(pos, tags),
     glosses: [],
     level: null,
     uncertain: false
