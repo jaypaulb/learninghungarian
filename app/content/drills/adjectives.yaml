@@ -1,0 +1,88 @@
+id: drill-adjectives
+title: "Big house, big houses: does it change?"
+skill: adjectives
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: houses-are
+    ask: form
+    hu: "A házak ___."
+    en: "The houses are ___."
+    pos: adj
+    tags: [nominative, pl]
+    fillers: { nagy: "big", szép: "beautiful", új: "new", régi: "old", drága: "expensive" }
+    why: "The subject has the plural -k, so the adjective has it too."
+  - id: children-are
+    ask: form
+    hu: "A gyerekek ___."
+    en: "The children are ___."
+    pos: adj
+    tags: [nominative, pl]
+    fillers: { fáradt: "tired", éhes: "hungry", beteg: "ill" }
+    why: "The subject has the plural -k, so the adjective has it too."
+  - id: apples-are
+    ask: form
+    hu: "Az almák nagyon ___."
+    en: "The apples are very ___."
+    pos: adj
+    tags: [nominative, pl]
+    fillers: { finom: "delicious", drága: "expensive", szép: "nice" }
+    why: "The subject has the plural -k, so the adjective has it too."
+  - id: we-are
+    ask: form
+    hu: "Mi ___ vagyunk."
+    en: "We are ___."
+    pos: adj
+    tags: [nominative, pl]
+    fillers: { fáradt: "tired", éhes: "hungry", beteg: "ill" }
+    why: "We are several people: the adjective is plural."
+  - id: big-houses
+    ask: choice
+    hu: "A ___ házak drágák."
+    en: "The big houses are expensive."
+    options: ["nagy", "nagyok"]
+    answer: "nagy"
+    why: "Before a noun the adjective does not change."
+  - id: red-car
+    ask: choice
+    hu: "A ___ autóban ülök."
+    en: "I am sitting in the red car."
+    options: ["piros", "pirosban"]
+    answer: "piros"
+    why: "Before a noun the adjective takes no ending."
+  - id: new-books
+    ask: choice
+    hu: "Hol vannak az ___ könyvek?"
+    en: "Where are the new books?"
+    options: ["új", "újak"]
+    answer: "új"
+    why: "Before a noun the adjective does not change."
+  - id: book-is
+    ask: choice
+    hu: "Ez a könyv ___."
+    en: "This book is interesting."
+    options: ["érdekes", "érdekesek"]
+    answer: "érdekes"
+    why: "One book: singular."
+  - id: the-red-one
+    ask: choice
+    hu: "A ___ kérem."
+    en: "I'd like the red one."
+    options: ["pirosat", "piros"]
+    answer: "pirosat"
+    why: "The noun is left out, so the adjective takes its ending."
+  - id: two-big-coffees
+    ask: choice
+    hu: "Két ___ kávét kérek."
+    en: "Two large coffees, please."
+    options: ["nagy", "nagyok"]
+    answer: "nagy"
+    why: "Before a noun the adjective does not change."

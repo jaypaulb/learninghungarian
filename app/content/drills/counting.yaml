@@ -1,0 +1,86 @@
+id: drill-counting
+title: "Two coffees, five books: counting things"
+skill: plural-after-numbers
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: five-please
+    ask: form
+    hu: "Öt ___ kérek."
+    en: "Five ___, please."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { alma: "apples", körte: "pears", jegy: "tickets", kifli: "crescent rolls", sör: "beers" }
+    why: "After a number the noun is singular, here with the object ending -t."
+  - id: two-in-the-room
+    ask: form
+    hu: "Két ___ van a szobában."
+    en: "There are two ___ in the room."
+    pos: noun
+    tags: [nominative, sg]
+    fillers: { szék: "chairs", asztal: "tables", ablak: "windows", ágy: "beds" }
+    why: "After a number the noun stays singular: no plural -k."
+  - id: six-books
+    ask: choice
+    hu: "Hat ___ van az asztalon."
+    en: "There are six books on the table."
+    options: ["könyv", "könyvek"]
+    answer: "könyv"
+    why: "After a number the noun stays singular."
+  - id: three-children-play
+    ask: choice
+    hu: "Három gyerek ___ a parkban."
+    en: "Three children are playing in the park."
+    options: ["játszik", "játszanak"]
+    answer: "játszik"
+    why: "The subject has a number and a singular noun, so the verb is singular too."
+  - id: many-wait
+    ask: choice
+    hu: "Sok ember ___ a buszra."
+    en: "Many people are waiting for the bus."
+    options: ["vár", "várnak"]
+    answer: "vár"
+    why: "The subject is sok (many) with a singular noun, so the verb is singular too."
+  - id: how-many-children
+    ask: choice
+    hu: "Hány ___ van?"
+    en: "How many children does he have?"
+    options: ["gyereke", "gyerekei"]
+    answer: "gyereke"
+    why: "After hány (how many) the noun is singular."
+  - id: two-alone
+    ask: choice
+    hu: "Hány almát kér? — ___ kérek."
+    en: "How many apples would you like? — Two, please."
+    options: ["Kettőt", "Két"]
+    answer: "Kettőt"
+    why: "Without a noun, two is kettő, and it takes the ending."
+  - id: two-children
+    ask: choice
+    hu: "Hány gyerek van a kertben? — ___."
+    en: "How many children are there in the garden? — Two."
+    options: ["Kettő", "Két"]
+    answer: "Kettő"
+    why: "On its own, two is kettő."
+  - id: two-kilos
+    ask: choice
+    hu: "Mennyibe ___ két kiló alma?"
+    en: "How much are two kilos of apples?"
+    options: ["kerül", "kerülnek"]
+    answer: "kerül"
+    why: "The subject is két kiló alma, a singular noun after a measure, so the verb is singular."
+  - id: some-people
+    ask: choice
+    hu: "Néhány ___ már itt van."
+    en: "Some people are already here."
+    options: ["ember", "emberek"]
+    answer: "ember"
+    why: "After néhány (some, a few) the noun stays singular."
