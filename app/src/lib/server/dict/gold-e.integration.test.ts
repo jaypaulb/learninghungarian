@@ -43,7 +43,10 @@ describe.skipIf(!process.env.DATABASE_URL)('gold group: -é forms with a case en
     for (const [form, listed] of [['szakét', 'szaké'], ['sörét', 'sörét']]) {
       const r = await resolve(form);
       expect(r).toMatchObject({ certain: false, lemma: listed });
-      if (r.found) expect(r.candidates.map((c) => c.composed)).toEqual([undefined, true]);
+      if (!r.found) continue;
+      // The listed word first. The full dictionary also has "his or her beer" for sörét.
+      expect(r.candidates[0].composed).toBeUndefined();
+      expect(r.candidates.slice(1).some((c) => c.composed && c.tags.includes('nonattributive-possessive'))).toBe(true);
     }
   });
 
