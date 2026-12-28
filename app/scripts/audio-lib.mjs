@@ -31,7 +31,7 @@ export const dialogueLines = (/** @type {string} */ text) =>
  * A text within the limit is sent exactly as it is written.
  * @param {string} text
  */
-export function textParts(text, limit = 2000) {
+export function textParts(text, limit = 1000) {
   if (text.length <= limit) return [text];
   /** @type {string[]} */
   const parts = [];
