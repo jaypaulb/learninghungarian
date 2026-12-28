@@ -11,6 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, bundleOf, clipName, loadManifest, sha256File, verifyManifest } from './audio-manifest.mjs';
 import { IMAGE_DIR, imageFiles, loadImageManifest, verifyImages } from './image-manifest.mjs';
+import { refuseLinks } from './safe-write.mjs';
 
 export const ASSETS_REPO = 'jaypaulb/learninghungarian-assets';
 const DIST = 'dist-audio';
@@ -36,6 +37,7 @@ const gh = (/** @type {string[]} */ ...args) => execFileSync('gh', [...args, '--
 
 /** Only the listed names go in or come out of an archive. */
 function tar(/** @type {string[]} */ args, /** @type {string} */ dir, /** @type {string[]} */ names) {
+  refuseLinks(DIST, 'files.txt');
   mkdirSync(DIST, { recursive: true });
   const list = join(DIST, 'files.txt');
   writeFileSync(list, `${names.join('\n')}\n`);
@@ -51,6 +53,8 @@ function tar(/** @type {string[]} */ args, /** @type {string} */ dir, /** @type 
  * @param {string} dir
  */
 export function unpack(archive, clips, dir) {
+  // all of them before anything changes: a link would put a verified file outside `dir`
+  for (const c of clips) refuseLinks(dir, c.name);
   mkdirSync(dir, { recursive: true });
   const staging = mkdtempSync(join(dir, '.unpack-'));
   try {
@@ -76,6 +80,7 @@ function pack(/** @type {keyof typeof KINDS} */ kind, /** @type {string | undefi
   const bad = clips.filter((c) => !isClip(dir, c));
   if (bad.length) throw new Error(`cannot pack "${bundle}", missing or changed: ${bad.map((c) => c.name).join(', ')}`);
   const file = join(DIST, `${kind}-${bundle}.tar`);
+  refuseLinks(DIST, `${kind}-${bundle}.tar`);
   tar(['-cf', resolve(file)], dir, clips.map((c) => c.name));
   console.log(`Packed ${clips.length} files into ${file}`);
   return file;
@@ -104,6 +109,7 @@ function pull(/** @type {keyof typeof KINDS} */ kind) {
     if (!wanted.length) continue;
     mkdirSync(DIST, { recursive: true });
     const archive = `${kind}-${bundle}.tar`;
+    refuseLinks(DIST, archive);
     gh('release', 'download', `${kind}-${bundle}`, '--pattern', archive, '--dir', DIST, '--clobber');
     unpack(join(DIST, archive), wanted, dir);
     pulled += wanted.length;

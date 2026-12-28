@@ -5,7 +5,9 @@ How the stories are written is added by the story packages. This page holds what
 ## Illustrations
 
 **The style is not approved yet.** The owner checks the ten samples first
-(`tools/illustrate/r07-samples.yaml`). Do not illustrate real stories before that.
+(`docs/screens/R07/samples/`, made from `tools/illustrate/r07-samples.yaml` with
+`--out`, so they are not in the manifest and are never deployed). Do not illustrate
+real stories before that.
 
 Pictures are made on the workstation with FLUX.2 [klein] 4B (Apache 2.0, see
 [licences.md](licences.md)) by `tools/illustrate/make.py`. The style, size and model
@@ -13,10 +15,12 @@ revision are fixed at the top of that script, and only there.
 
 ### What you need
 
-- `uv`, and a 24 GB graphics card. The script will not load the model while more than
-  4 GB of the card is in use. Run `nvidia-smi` first.
+- `uv`, and a 24 GB graphics card. Before the model, and before each part of it goes
+  onto the card, the script looks at the card: while others hold more than 4 GB, it
+  waits and says so. Ctrl+C stops it.
 - About 16 GB of disk for the model, kept in `~/.cache/magyarul/illustrate/`. The first
-  run downloads it (`HF_HOME` moves it).
+  run downloads it (`HF_HOME` moves it). The four weight files are checked against the
+  SHA-256 sums in `make.py` on every run.
 
 ### Making pictures
 
@@ -68,7 +72,12 @@ illustration:
   seed: 101
 ```
 
-The shape is `illustrationSchema` in `app/scripts/content-schema.mjs`. The same seed
+An importer checks it with
+`requireIllustration(loadImageManifest(), story.illustration, context)` from
+`app/scripts/image-manifest.mjs`. Like `requireAudio`, it reads only the manifest, so
+the picture need not be on the machine, and it fails with the file's name when the
+picture is not listed. The shape alone is `illustrationSchema` in
+`content-schema.mjs`. The same seed
 gives the same picture on the same card, driver and library versions; on other hardware
 it can differ slightly. The manifest's checksum is what counts, so a picture that has
 been approved is pulled, not remade.

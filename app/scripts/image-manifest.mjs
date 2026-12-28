@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BUNDLE_NAME, sha256File } from './audio-manifest.mjs';
+import { illustrationSchema } from './content-schema.mjs';
 
 /** @typedef {{ bundle: string, sha256: string, prompt: string, seed: number, model: string }} Picture */
 /** @typedef {Record<string, Picture>} ImageManifest */
@@ -20,6 +21,24 @@ export function loadImageManifest(path = MANIFEST_PATH) {
     if (typeof picture.bundle !== 'string' || !BUNDLE_NAME.test(picture.bundle)) throw new Error(`${path}: bad bundle name in ${name}`);
   }
   return manifest;
+}
+
+/**
+ * A story's `illustration`, checked against the manifest only: the file need not be on
+ * this machine. The counterpart of requireAudio.
+ * @param {ImageManifest} manifest
+ * @param {unknown} illustration
+ * @param {string} context
+ */
+export function requireIllustration(manifest, illustration, context) {
+  const parsed = illustrationSchema.safeParse(illustration);
+  if (!parsed.success) {
+    throw new Error(`${context}: bad illustration: ${parsed.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+  }
+  if (!Object.hasOwn(manifest, parsed.data.file)) {
+    throw new Error(`${context}: missing image "${parsed.data.file}" in ${MANIFEST_PATH} — run uv run tools/illustrate/make.py <prompt file>`);
+  }
+  return parsed.data;
 }
 
 export const imageFiles = (/** @type {ImageManifest} */ manifest) =>

@@ -1,4 +1,5 @@
-# The ten pictures for the owner's taste check of the style.
+# The ten pictures for the owner's taste check of the style. They are not site content,
+# so they stay out of the manifest: uv run tools/illustrate/make.py <this file> --out docs/screens/R07/samples
 - id: cat-on-roof
   seed: 101
   alt: A cat sitting on a tiled roof under a crescent moon.
