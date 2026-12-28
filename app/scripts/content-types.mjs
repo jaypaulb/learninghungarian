@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, storySchema, grammarLevelsSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, storySchema, grammarLevelsSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
@@ -22,9 +22,8 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
- * @property {(docs: any) => HungarianString[]} [hungarianStrings] every Hungarian string, for the content checks
- * @property {(docs: any) => { file: string, at: string, type: string, payload: any }[]} [items]
- *   exercises and review items, for the content checks
+ * @property {(docs: any) => HungarianString[]} [hungarianStrings] for content:qa
+ * @property {(docs: any) => { file: string, at: string, type: string, payload: any }[]} [items] for content:qa
  * @typedef {{ text: string, file: string, at: string, kind: 'teaching' | 'answer' | 'option' }} HungarianString
  */
 
@@ -384,6 +383,170 @@ const exams = {
 };
 
 /** @type {ContentType} */
+const scenarios = {
+  name: 'scenarios',
+  folders: ['scenarios'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'scenarios');
+    if (!existsSync(root)) return [];
+    const found = [];
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = scenarioSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      // The file is named after the id, so two files cannot claim one.
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    for (const s of docs) {
+      const { version, status, sources, provenance, file, ...content } = s;
+      const hash = contentHash(content);
+      const row = (await client.query('SELECT content_version, content_hash FROM scenarios WHERE id=$1', [s.id])).rows[0];
+      guardVersion('scenario', s.id, version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO scenarios (id, title, level, register, setting, ai_role, learner_role, goals, opening,
+                                phrases, max_turns, status, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+         ON CONFLICT (id) DO UPDATE SET title=$2, level=$3, register=$4, setting=$5, ai_role=$6, learner_role=$7,
+           goals=$8, opening=$9, phrases=$10, max_turns=$11, status=$12, content_version=$13, content_hash=$14`,
+        [
+          s.id, s.title, s.level, s.register, s.setting, s.aiRole, s.learnerRole, JSON.stringify(s.goals),
+          JSON.stringify(s.opening), JSON.stringify(s.phrases), s.maxTurns, status, version, hash
+        ]
+      );
+    }
+    return `${docs.length} scenarios`;
+  },
+
+  // Spoken by the Piper service when asked for, never pre-generated.
+  audioStrings: () => [],
+
+  // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything
+  // else is English: title, setting, the two roles, the goals and every `en`.
+  hungarianStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ s) => [
+      { text: s.opening.hu, file: s.file, at: 'opening.hu', kind: 'teaching' },
+      ...s.phrases.map((/** @type {{ hu: string }} */ p, /** @type {number} */ i) => ({
+        text: p.hu,
+        file: s.file,
+        at: `phrases[${i}].hu`,
+        kind: 'teaching'
+      }))
+    ]),
+  // No exercises or review items.
+  items: () => []
+};
+
+/**
+ * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkForms(client, docs) {
+  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
+  if (n === 0) {
+    if (docs.length) console.warn('WARN the dictionary is empty: the word forms of the drills were not checked.');
+    return;
+  }
+  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
+  const errors = [];
+  for (const d of docs) {
+    for (const f of d.frames) {
+      if (f.ask !== 'form') continue;
+      const words = Object.keys(f.fillers);
+      const { rows } = await client.query(
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+         LEFT JOIN dict_forms f ON f.entry_id = e.id AND f.tags @> $2::text[]
+         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
+        [words, f.tags]
+      );
+      for (const word of words) {
+        const mine = rows.filter((r) => r.lemma === word);
+        const at = `${d.file} frame ${f.id}: "${word}"`;
+        if (mine.length === 0) {
+          if (full) errors.push(`${at} is not in the dictionary`);
+          else console.warn(`WARN ${at} is not in the dictionary sample, so it was not checked and is not asked.`);
+          continue;
+        }
+        const { problem } = certainForm(mine, f);
+        if (problem) errors.push(`${at} ${problem} (asked for: ${f.pos} [${f.tags.join(', ')}])`);
+      }
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** @type {ContentType} */
+const drills = {
+  name: 'drills',
+  folders: ['drills'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'drills');
+    const docs = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return docs;
+    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
+    const ids = new Set();
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = drillSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      const drill = parsed.data;
+      if (ids.has(drill.id)) throw new Error(`${file}: duplicate drill id ${drill.id}`);
+      ids.add(drill.id);
+      if (!skills.has(drill.skill)) throw new Error(`${file}: unknown skill tag "${drill.skill}" (see content/skills.yaml)`);
+      if (drill.status === 'draft' && !includeDrafts) continue;
+      docs.push({ ...drill, file });
+    }
+    return docs;
+  },
+
+  async importAll(client, docs) {
+    await checkForms(client, docs);
+    for (const d of docs) {
+      const cards = (await client.query('SELECT id FROM srs_items WHERE id = ANY($1)', [d.srs])).rows.map((r) => r.id);
+      const missing = d.srs.find((/** @type {string} */ id) => !cards.includes(id));
+      if (missing) throw new Error(`${d.file}: no lesson has the srs item "${missing}"`);
+      const hash = contentHash(d.frames);
+      const row = (await client.query('SELECT content_version, content_hash FROM drills WHERE id=$1', [d.id])).rows[0];
+      guardVersion('drill', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO drills (id, title, skill, level, status, srs, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (id) DO UPDATE SET title=$2, skill=$3, level=$4, status=$5, srs=$6, content_version=$7, content_hash=$8, retired_at=NULL`,
+        [d.id, d.title, d.skill, d.level, d.status, JSON.stringify(d.srs), d.version, hash]
+      );
+      await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
+      for (const [i, frame] of d.frames.entries()) {
+        await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
+          d.id, frame.id, i, JSON.stringify(frame)
+        ]);
+      }
+    }
+    // Removed, or a draft again. The rows stay: answers point at them.
+    const retired = await client.query('UPDATE drills SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1) RETURNING id', [
+      docs.map((/** @type {{ id: string }} */ d) => d.id)
+    ]);
+    for (const row of retired.rows) console.warn(`WARN drill retired, as it is no longer in the content: ${row.id}`);
+    return `${docs.length} drills`;
+  },
+
+  audioStrings: () => []
+};
+
+/** @type {ContentType} */
 const stories = {
   name: 'stories',
   folders: ['stories'],
@@ -562,106 +725,6 @@ export function readGrammarLevels(/** @type {string} */ contentDir) {
   return parsed.data;
 }
 
-/**
- * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
- * @param {import('pg').PoolClient} client
- * @param {any[]} docs
- */
-async function checkForms(client, docs) {
-  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
-  if (n === 0) {
-    if (docs.length) console.warn('WARN the dictionary is empty: the word forms of the drills were not checked.');
-    return;
-  }
-  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
-  const errors = [];
-  for (const d of docs) {
-    for (const f of d.frames) {
-      if (f.ask !== 'form') continue;
-      const words = Object.keys(f.fillers);
-      const { rows } = await client.query(
-        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
-         LEFT JOIN dict_forms f ON f.entry_id = e.id AND f.tags @> $2::text[]
-         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
-        [words, f.tags]
-      );
-      for (const word of words) {
-        const mine = rows.filter((r) => r.lemma === word);
-        const at = `${d.file} frame ${f.id}: "${word}"`;
-        if (mine.length === 0) {
-          if (full) errors.push(`${at} is not in the dictionary`);
-          else console.warn(`WARN ${at} is not in the dictionary sample, so it was not checked and is not asked.`);
-          continue;
-        }
-        const { problem } = certainForm(mine, f);
-        if (problem) errors.push(`${at} ${problem} (asked for: ${f.pos} [${f.tags.join(', ')}])`);
-      }
-    }
-  }
-  if (errors.length) throw new Error(errors.join('\n'));
-}
-
-/** @type {ContentType} */
-const drills = {
-  name: 'drills',
-  folders: ['drills'],
-
-  discover(contentDir, { includeDrafts }) {
-    const root = join(contentDir, 'drills');
-    const docs = /** @type {any[]} */ ([]);
-    if (!existsSync(root)) return docs;
-    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
-    const ids = new Set();
-    for (const f of readdirSync(root).sort()) {
-      if (!f.endsWith('.yaml')) continue;
-      const file = join(root, f);
-      const parsed = drillSchema.safeParse(loadYaml(file));
-      if (!parsed.success) {
-        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
-      }
-      const drill = parsed.data;
-      if (ids.has(drill.id)) throw new Error(`${file}: duplicate drill id ${drill.id}`);
-      ids.add(drill.id);
-      if (!skills.has(drill.skill)) throw new Error(`${file}: unknown skill tag "${drill.skill}" (see content/skills.yaml)`);
-      if (drill.status === 'draft' && !includeDrafts) continue;
-      docs.push({ ...drill, file });
-    }
-    return docs;
-  },
-
-  async importAll(client, docs) {
-    await checkForms(client, docs);
-    for (const d of docs) {
-      const cards = (await client.query('SELECT id FROM srs_items WHERE id = ANY($1)', [d.srs])).rows.map((r) => r.id);
-      const missing = d.srs.find((/** @type {string} */ id) => !cards.includes(id));
-      if (missing) throw new Error(`${d.file}: no lesson has the srs item "${missing}"`);
-      const hash = contentHash(d.frames);
-      const row = (await client.query('SELECT content_version, content_hash FROM drills WHERE id=$1', [d.id])).rows[0];
-      guardVersion('drill', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
-      await client.query(
-        `INSERT INTO drills (id, title, skill, level, status, srs, content_version, content_hash)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT (id) DO UPDATE SET title=$2, skill=$3, level=$4, status=$5, srs=$6, content_version=$7, content_hash=$8, retired_at=NULL`,
-        [d.id, d.title, d.skill, d.level, d.status, JSON.stringify(d.srs), d.version, hash]
-      );
-      await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
-      for (const [i, frame] of d.frames.entries()) {
-        await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
-          d.id, frame.id, i, JSON.stringify(frame)
-        ]);
-      }
-    }
-    // Removed, or a draft again. The rows stay: answers point at them.
-    const retired = await client.query('UPDATE drills SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1) RETURNING id', [
-      docs.map((/** @type {{ id: string }} */ d) => d.id)
-    ]);
-    for (const row of retired.rows) console.warn(`WARN drill retired, as it is no longer in the content: ${row.id}`);
-    return `${docs.length} drills`;
-  },
-
-  audioStrings: () => []
-};
-
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
 /** @type {ContentType} */
 const wordlists = {
@@ -683,4 +746,4 @@ const wordlists = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, stories, wordlists, drills];
+export const contentTypes = [course, exams, stories, wordlists, drills, scenarios];
