@@ -89,7 +89,7 @@ test('a visitor saves a story, and reads and hears it without a connection', { t
 
 test("a saved dialogue keeps each speaker's own voice, whichever is chosen", async ({ page, context }) => {
   const DIALOGUE = '/read/story-dialogue-test'; // the other voice has every one of these texts too
-  const lines = ['Jó napot kívánok!', 'Mennyibe kerül a kenyér?', 'Köszönöm szépen, viszontlátásra!'].map((hu) => audioUrlFor(hu, 'f'));
+  const lines = ['Jó napot kívánok!', 'Mennyibe kerül?', 'Köszönöm szépen, viszontlátásra!'].map((hu) => audioUrlFor(hu, 'f'));
   lines.push(...['Jó napot kívánok!', 'A kenyér hatszáz forint.'].map((hu) => audioUrlFor(hu, 'm')));
   const choose = (voice: 'Female' | 'Male') => page.getByRole('banner').getByRole('button', { name: `${voice} voice`, exact: true }).click();
   await page.goto(DIALOGUE);

@@ -22,6 +22,16 @@ import { VOICES } from '../../../../scripts/voices.mjs';
 const root = mkdtempSync(join(tmpdir(), 'audio-scripts-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
+it('the dialogue fixture of the browser tests uses only recordings kept in git, in both voices', () => {
+  // One from a private bundle is missing on a fresh checkout: the saved-dialogue test failed a merge check on 2026-12-28.
+  const manifest = loadManifest('audio-manifest.json');
+  const story = parse(readFileSync('content/stories/A1/dialogue-test.yaml', 'utf8'));
+  for (const { hu } of story.sentences) {
+    expect(manifest[audioId(hu)], hu).toMatchObject({ bundle: 'in-git' });
+    expect(manifest[audioId(hu)].files.map((f: { voice: string }) => f.voice), hu).toEqual(expect.arrayContaining(['f', 'm']));
+  }
+});
+
 describe('manifest names are checked before they become paths', () => {
   const load = (id: string, voice: string, bundle: string) => {
     const file = join(root, 'bad.json');
