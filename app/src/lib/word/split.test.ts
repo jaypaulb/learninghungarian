@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contextFor, pieces } from './split';
+import { contextFor, lookupFor, pieces } from './split';
 
 const words = (text: string) => pieces(text).filter((p) => p.word);
 const joined = (text: string) => pieces(text).map((p) => p.text).join('');
@@ -28,5 +28,16 @@ describe('contextFor', () => {
     const { context, offset } = contextFor(text, 800);
     expect(context.length).toBe(500);
     expect(context.slice(offset, offset + 3)).toBe('ház');
+  });
+});
+
+describe('lookupFor', () => {
+  it('takes a(z) as one word and asks for az', () => {
+    const text = 'Hol van a(z) alma? A(z) körte.';
+    expect(joined(text)).toBe(text);
+    const [, , a, , capital] = words(text);
+    expect(a.text).toBe('a(z)');
+    expect(lookupFor(text, a)).toEqual({ word: 'az', context: 'Hol van az alma? A(z) körte.', offset: 8 });
+    expect(lookupFor(text, capital).word).toBe('Az');
   });
 });

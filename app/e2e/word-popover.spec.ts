@@ -257,6 +257,16 @@ for (const [lesson, answers, lines] of DIALOGUES) {
     await answer(0, answers[0]);
     await expect(dialogue.getByTestId('line')).toHaveText(lines, { useInnerText: true });
     await expect(dialogue.locator('[data-at]').first()).toBeVisible();
+
+    // A gap that is changed is no longer right: check one, erase it, check another.
+    await page.reload();
+    await waitForHydration(page);
+    await answer(0, answers[0]);
+    await dialogue.getByRole('textbox').nth(0).fill('');
+    await expect(dialogue.getByTestId('feedback-0')).toHaveCount(0);
+    await answer(1, answers[1]);
+    await expect(dialogue.getByTestId('line')).toHaveCount(0);
+    await expect(dialogue.locator('[data-at]')).toHaveCount(0);
   });
 }
 
@@ -272,8 +282,90 @@ test('a drill’s sentence can be tapped only after the answer', async ({ page }
 
 test('a grammar page has tappable examples and one keyboard switch', async ({ page }) => {
   await page.goto('/grammar/inessive');
-  await expect(page.locator('main [data-at]').first()).toBeVisible();
   await expect(keyboardSwitch(page)).toHaveCount(1);
+  await page.locator('main [data-at]').first().click();
+  await expect(popover(page)).toBeVisible();
+  await expect(popover(page)).not.toContainText('Looking up');
+});
+
+/** Longer than a tap waits, so that whatever was going to open has. */
+const settle = (page: Page) => page.waitForTimeout(800);
+
+for (const [gesture, make] of [
+  ['a double click', (page: Page) => word(page, 'házban').dblclick()],
+  [
+    'a slow drag over a word',
+    async (page: Page) => {
+      const box = (await word(page, 'házban').boundingBox())!;
+      await page.mouse.move(box.x + 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 5 });
+      await page.mouse.up();
+    }
+  ]
+] as const) {
+  test(`${gesture} selects and opens nothing`, async ({ page }) => {
+    await page.goto('/learn/a1-vowel-harmony');
+    await waitForHydration(page);
+    const sent = lookups(page);
+    await make(page);
+    await settle(page);
+    expect(await page.evaluate(() => window.getSelection()!.toString())).not.toBe('');
+    await expect(popover(page)).toHaveCount(0);
+    expect(sent).toEqual([]);
+  });
+}
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('a long touch opens nothing; a tap does', async ({ page }) => {
+    await page.goto('/learn/a1-vowel-harmony');
+    await waitForHydration(page);
+    const sent = lookups(page);
+    const button = word(page, 'házban');
+    await button.scrollIntoViewIfNeeded();
+    const box = (await button.boundingBox())!;
+    const touch = await page.context().newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }] });
+    await page.waitForTimeout(1_000);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await settle(page);
+    await expect(popover(page)).toHaveCount(0);
+    expect(sent).toEqual([]);
+    await page.evaluate(() => window.getSelection()!.removeAllRanges());
+    await button.tap();
+    await expect(popover(page)).toContainText('house');
+  });
+
+  test('a popover whose word is scrolled away closes and gives the word the focus', async ({ page }) => {
+    await page.goto('/learn/a1-vowel-harmony');
+    await waitForHydration(page);
+    const button = word(page, 'házban');
+    await button.click();
+    await expect(popover(page)).toContainText('house');
+    await page.evaluate(() => window.scrollBy(0, 40));
+    await expect(popover(page)).toBeInViewport();
+    await page.evaluate(() => window.scrollBy(0, 1_000));
+    await expect(button).not.toBeInViewport();
+    await expect(popover(page)).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await expect(button).not.toBeInViewport(); // the focus did not scroll the page back
+  });
+});
+
+test('the switch cannot be used before the scripts have run', async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((r) => (release = r));
+  await page.route('**/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/learn/a1-vowel-harmony', { waitUntil: 'commit' });
+  await expect(keyboardSwitch(page)).toBeDisabled();
+  release();
+  await keyboardSwitch(page).check();
+  await expect(page.getByRole('button', { name: 'kertben', exact: true })).toBeVisible();
 });
 
 test('checkpoints and the placement test start with nothing to tap', async ({ page }) => {

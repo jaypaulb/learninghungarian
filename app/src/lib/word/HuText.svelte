@@ -4,10 +4,17 @@
 
   A word is a plain span, so that the sentence reads and tabs as text; one listener on the container
   finds the word under a tap. With KeyboardSwitch on, the spans are buttons too.
+
+  A tap looks a word up and selecting text never does: a pointer's tap waits DOUBLE_CLICK ms, so
+  that a double click can call it off, and a long press or a selection is not a tap.
 -->
 <script module lang="ts">
   // One popover on the page at a time: the key of the word it belongs to.
   let openKey = $state<string | null>(null);
+
+  // shortcut: a double click slower than this sends the look-up before closing it again.
+  const DOUBLE_CLICK = 300;
+  const LONG_PRESS = 500;
 </script>
 
 <script lang="ts">
@@ -15,18 +22,25 @@
   import { beforeNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import { keyboardWords } from './keyboard';
-  import { contextFor, pieces } from './split';
+  import { lookupFor, pieces } from './split';
 
   let { text }: { text: string } = $props();
   const id = $props.id();
-  const mine = () => !!openKey?.startsWith(`${id}:`);
+  const mine = $derived(!!openKey?.startsWith(`${id}:`));
 
   let anchor = $state<HTMLElement>();
+  // When the pointer went down, and how long the tap at hand waits before it opens anything.
+  let down = 0;
+  let wait = 0;
   // Loaded at the first tap, so that a page nobody taps on does not carry it.
-  const popover = () => import('./WordPopover.svelte');
+  const popover = async () => {
+    const [code] = await Promise.all([import('./WordPopover.svelte'), new Promise((done) => setTimeout(done, wait))]);
+    return code;
+  };
 
   const wordAt = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-at]');
-  function tap(word: HTMLElement) {
+  function tap(word: HTMLElement, delay: number) {
+    wait = delay;
     const key = `${id}:${word.dataset.at}`;
     anchor = word;
     openKey = openKey === key ? null : key;
@@ -49,36 +63,48 @@
   const outside = (e: Event) =>
     !e.composedPath().some((n) => n === anchor || (n instanceof HTMLElement && 'wordPopover' in n.dataset));
 
-  beforeNavigate(() => void (mine() && close(false)));
+  // The page is listened to only while a word of this block is open.
+  $effect(() => {
+    if (!mine) return;
+    const listening = new AbortController();
+    const on = <K extends keyof WindowEventMap>(type: K, heard: (e: WindowEventMap[K]) => void) =>
+      window.addEventListener(type, heard, { signal: listening.signal });
+    on('keydown', (e) => e.key === 'Escape' && close(true));
+    on('click', (e) => {
+      // A tap on another word or control keeps the focus there.
+      if (outside(e))
+        close(!(e.target as Element).closest('[data-at], a, button, input, select, textarea, summary, label, [tabindex]'));
+    });
+    on('focusin', (e) => outside(e) && close(false));
+    return () => listening.abort();
+  });
+
+  beforeNavigate(() => void (mine && close(false)));
   onDestroy(() => {
-    if (mine()) openKey = null;
+    if (mine) openKey = null;
   });
 </script>
-
-<svelte:window
-  onkeydown={(e) => mine() && e.key === 'Escape' && close(true)}
-  onclick={(e) => {
-    // A tap on another control keeps the focus there.
-    if (mine() && outside(e))
-      close(!(e.target as Element).closest('a, button, input, select, textarea, summary, label, [tabindex]'));
-  }}
-  onfocusin={(e) => mine() && outside(e) && close(false)}
-/>
 
 <!-- No white space between the tags: the text shown must be exactly the text given. -->
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
 {#if !$page.data.dictionary}{text}{:else}<span
+    onpointerdown={(e) => (down = e.timeStamp)}
     onclick={(e) => {
+      const held = down ? e.timeStamp - down : 0;
+      down = 0;
+      // The second click of a double click selects a word, and calls off what the first asked for.
+      if (e.detail > 1) return void (mine && close(false));
       const word = wordAt(e);
-      // A drag that selects text ends in a click, which is not a tap.
-      if (word && (window.getSelection()?.isCollapsed ?? true)) tap(word);
+      // A drag that selects text ends in a click too.
+      if (word && held < LONG_PRESS && (window.getSelection()?.isCollapsed ?? true))
+        tap(word, e.detail && DOUBLE_CLICK);
     }}
     onkeydown={(e) => {
       const word = wordAt(e);
       if (!word || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
-      tap(word);
+      tap(word, 0);
     }}
     >{#each pieces(text) as piece}{#if piece.word}{@const open = openKey === `${id}:${piece.at}`}<span
           data-at={piece.at}
@@ -90,8 +116,7 @@
           class="cursor-pointer underline decoration-text-muted/40 decoration-dotted underline-offset-4 hover:bg-action-tint data-[open]:bg-action-tint"
           >{piece.text}</span
         >{#if open && anchor}{#await popover() then { default: WordPopover }}<WordPopover
-              word={piece.text}
-              {...contextFor(text, piece.at)}
+              {...lookupFor(text, piece)}
               {anchor}
               onclose={close}
             />{:catch}<span role="alert" class="text-sm text-error">Couldn’t open. Reload the page.</span

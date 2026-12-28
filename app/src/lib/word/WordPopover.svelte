@@ -54,10 +54,11 @@
     }
   }
 
-  /** Below the word if it fits, else on the side with more room; never off the screen. */
+  /** Below the word if it fits, else on the side with more room. A word scrolled away takes it along. */
   function place() {
     if (!box) return;
     const at = anchor.getBoundingClientRect();
+    if (at.bottom < 0 || at.top > window.innerHeight || at.right < 0 || at.left > window.innerWidth) return onclose(true);
     const width = Math.min(320, document.documentElement.clientWidth - 16);
     const left = Math.max(8, Math.min(at.left, document.documentElement.clientWidth - width - 8));
     // On a phone the menu covers the bottom of the screen.

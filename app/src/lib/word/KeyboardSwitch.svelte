@@ -3,16 +3,22 @@
   import { onMount } from 'svelte';
   import { keyboardWords, restoreKeyboardWords, setKeyboardWords } from './keyboard';
 
-  onMount(restoreKeyboardWords);
+  // Off until the page's scripts run: a tick before that would be lost without a word.
+  let ready = $state(false);
+  onMount(() => {
+    restoreKeyboardWords();
+    ready = true;
+  });
 </script>
 
 {#if $page.data.dictionary}
-  <label class="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm text-text-muted">
+  <label class="flex min-h-11 w-fit cursor-pointer has-[:disabled]:cursor-default has-[:disabled]:opacity-60 items-center gap-2 text-sm text-text-muted">
     <input
       type="checkbox"
       role="switch"
       class="h-4 w-4 accent-action"
       checked={$keyboardWords}
+      disabled={!ready}
       onchange={(e) => setKeyboardWords(e.currentTarget.checked)}
     />
     Look up words with the keyboard

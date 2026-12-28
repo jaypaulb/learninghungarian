@@ -26,6 +26,7 @@
         {gap.before}
         <input
           bind:value={values[i]}
+          oninput={() => (results[i] = null)}
           onkeydown={(e) => e.key === 'Enter' && check(i)}
           class="mx-1 w-28 rounded-md border border-slate-300 px-2 py-1 text-center"
           aria-label={`gap ${i + 1}`}
