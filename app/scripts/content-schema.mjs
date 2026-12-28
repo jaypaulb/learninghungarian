@@ -282,7 +282,19 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('listening'),
-    parts: z.array(z.object({ audioText: z.string().min(1), plays: z.number().int().positive().default(2), items }).strict()).min(1)
+    parts: z
+      .array(
+        z
+          .object({
+            audioText: z.string().min(1),
+            dialogue: z.literal(true).optional(), // two voices: see dialogueLines in audio-lib.mjs
+            plays: z.number().int().positive().default(2),
+            items
+          })
+          .strict()
+          .refine((p) => !p.dialogue || /^– \S.*(\n– \S.*)+$/.test(p.audioText.trim()), 'every line of a dialogue starts with "– ", and there are at least two')
+      )
+      .min(1)
   }),
   z.object({
     ...sectionBase,

@@ -83,17 +83,18 @@ export function addClip(manifest, { text, bundle, ...clip }) {
  * read: the file need not be on this machine.
  * @param {Manifest} manifest
  * @param {string} text
- * @param {'paired' | 'single' | 'male'} kind single takes the `n` clip, male the `m` clip (whose address is
- *   never swapped); both take the pair if another type made one
+ * @param {import('./audio-lib.mjs').VoiceKind} kind single takes the `n` clip, male the `m` clip (whose address is
+ *   never swapped); both take the pair if another type made one. dialogue takes the `d` clip and nothing else
  * @param {string} context
  */
 export function requireAudio(manifest, text, kind, context) {
   const id = audioId(text);
   if (kind === 'single' && hasVoice(manifest, id, 'n')) return audioUrlFor(text, 'n');
   if (kind === 'male' && hasVoice(manifest, id, 'm')) return audioUrlFor(text, 'm');
+  if (kind === 'dialogue' && hasVoice(manifest, id, 'd')) return audioUrlFor(text, 'd');
   const missing = ['f', 'm'].filter((voice) => !hasVoice(manifest, id, voice));
-  if (!missing.length) return audioUrlFor(text, 'f');
-  const voices = kind === 'single' ? 'n' : kind === 'male' ? 'm' : missing.join(' and ');
+  if (!missing.length && kind !== 'dialogue') return audioUrlFor(text, 'f');
+  const voices = kind === 'dialogue' ? 'd' : kind === 'single' ? 'n' : kind === 'male' ? 'm' : missing.join(' and ');
   throw new Error(`${context}: missing ${voices} audio for "${text}" (id ${id}) in ${MANIFEST_PATH} — run npm run audio:generate`);
 }
 
