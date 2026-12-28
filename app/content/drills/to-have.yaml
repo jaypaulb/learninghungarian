@@ -1,0 +1,89 @@
+id: drill-to-have
+title: "I have, you have, Anna has"
+skill: possessive-endings
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: anna-has
+    ask: form
+    hu: "Annának van egy ___."
+    en: "Anna has a ___."
+    pos: noun
+    tags: [poss-3sg, sg]
+    fillers: { autó: "car", kutya: "dog", macska: "cat", ház: "house" }
+    why: "The thing takes the his or her ending."
+  - id: do-you-have
+    ask: form
+    hu: "Neked van ___?"
+    en: "Do you have a ___?"
+    pos: noun
+    tags: [poss-2sg, sg]
+    fillers: { jegy: "ticket", toll: "pen", telefon: "phone", kulcs: "key" }
+    why: "The thing takes the your ending."
+  - id: we-have
+    ask: form
+    hu: "Nekünk nincs ___."
+    en: "We do not have a ___."
+    pos: noun
+    tags: [poss-1pl, sg]
+    fillers: { autó: "car", kert: "garden", kutya: "dog", ház: "house" }
+    why: "The thing takes the our ending."
+  - id: they-have
+    ask: form
+    hu: "Nekik van egy ___."
+    en: "They have a ___."
+    pos: noun
+    tags: [poss-3pl, sg]
+    fillers: { autó: "car", kert: "garden", kutya: "dog", ház: "house" }
+    why: "The thing takes the their ending."
+  - id: i-have-sibling
+    ask: choice
+    hu: "Van egy ___."
+    en: "I have a brother or sister."
+    options: ["testvérem", "testvér"]
+    answer: "testvérem"
+    why: "The thing takes the my ending."
+  - id: no-time
+    ask: choice
+    hu: "___ időm."
+    en: "I have no time."
+    options: ["Nincs", "Nem van"]
+    answer: "Nincs"
+    why: "For one thing, not having is nincs."
+  - id: anna-dative
+    ask: choice
+    hu: "___ van egy kutyája."
+    en: "Anna has a dog."
+    options: ["Annának", "Anna"]
+    answer: "Annának"
+    why: "In this sentence the named owner takes -nak or -nek."
+  - id: i-not-you
+    ask: choice
+    hu: "___ van jegyem, neked nincs."
+    en: "I have a ticket, you do not."
+    options: ["Nekem", "Én"]
+    answer: "Nekem"
+    why: "The owner is nekem, not én."
+  - id: he-has-two
+    ask: choice
+    hu: "Péternek két gyereke ___."
+    en: "Péter has two children."
+    options: ["van", "vannak"]
+    answer: "van"
+    why: "After két the noun stays singular, and so does the verb: van."
+  - id: i-had-a-dog
+    ask: choice
+    hu: "Régen ___ egy kutyám."
+    en: "I used to have a dog."
+    options: ["volt", "voltam"]
+    answer: "volt"
+    why: "The verb goes with the thing, not with the owner: volt."

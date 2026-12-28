@@ -1,0 +1,87 @@
+id: drill-polite-forms
+title: "A friend or a stranger? Te and Ön"
+skill: greetings
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: on-where
+    ask: form
+    hu: "Ön hol ___?"
+    en: "Where do you (polite) ___?"
+    pos: verb
+    tags: [3sg, indefinite, present]
+    fillers: { lakik: "live", dolgozik: "work", tanul: "study" }
+    why: "With Ön the verb has the he or she form."
+  - id: onok-where
+    ask: form
+    hu: "Önök hol ___?"
+    en: "Where do you (polite, several people) ___?"
+    pos: verb
+    tags: [3pl, indefinite, present]
+    fillers: { lakik: "live", dolgozik: "work", tanul: "study" }
+    why: "With Önök the verb has the they form."
+  - id: how-are-you-doctor
+    ask: choice
+    hu: "Jó napot kívánok, doktor úr! Hogy ___?"
+    en: "Good day, doctor! How are you? (formal)"
+    options: ["van", "vagy"]
+    answer: "van"
+    why: "The greeting is formal, so the verb has the Ön form: van."
+  - id: how-are-you-anna
+    ask: choice
+    hu: "Szia, Anna! Hogy ___?"
+    en: "Hi, Anna! How are you?"
+    options: ["vagy", "van"]
+    answer: "vagy"
+    why: "Szia goes with te: vagy."
+  - id: waiter-asks
+    ask: choice
+    hu: "Jó estét kívánok! Mit ___?"
+    en: "Good evening! What would you like? (a waiter, formally, to one guest)"
+    options: ["kér", "kérsz"]
+    answer: "kér"
+    why: "Formal, to one person: the Ön form, kér."
+  - id: your-name
+    ask: choice
+    hu: "Mi az Ön ___?"
+    en: "What is your name?"
+    options: ["neve", "neved"]
+    answer: "neve"
+    why: "With Ön the thing takes the his or her ending: neve."
+  - id: the-bill
+    ask: choice
+    hu: "___ a számlát!"
+    en: "The bill, please!"
+    options: ["Kérem", "Kérek"]
+    answer: "Kérem"
+    why: "The bill is a definite object: kérem."
+  - id: a-beer
+    ask: choice
+    hu: "___ egy sört."
+    en: "A beer, please."
+    options: ["Kérek", "Kérem"]
+    answer: "Kérek"
+    why: "A beer is an indefinite object: kérek."
+  - id: speak-english
+    ask: choice
+    hu: "Elnézést, ___ beszél angolul?"
+    en: "Excuse me, do you speak English?"
+    options: ["Ön", "te"]
+    answer: "Ön"
+    why: "Beszél is not the te form. Ön goes with it."
+  - id: goodbye-shop
+    ask: choice
+    hu: "___, köszönöm szépen!"
+    en: "Goodbye, thank you very much! (formal, to a stranger)"
+    options: ["Viszontlátásra", "Szia"]
+    answer: "Viszontlátásra"
+    why: "The formal goodbye is viszontlátásra."
