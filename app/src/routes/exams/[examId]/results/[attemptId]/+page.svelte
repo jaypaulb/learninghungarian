@@ -131,7 +131,7 @@
     <h2 class="mt-8 text-lg font-semibold text-text-strong">{section.title}</h2>
     {#each section.parts as part}
       {#if part.text}<p class="mt-3 whitespace-pre-line rounded-lg bg-card p-4" lang="hu">{part.text}</p>{/if}
-      {#if part.audioText}<p class="mt-3 text-sm">The recording said: <q lang="hu">{part.audioText}</q></p>{/if}
+      {#if part.audioText}<p class="mt-3 text-sm">The recording said: <q class="whitespace-pre-line" lang="hu">{part.audioText}</q></p>{/if}
       {#each part.items as item}
         {@const score = data.scores.items[item.id]}
         <article class="mt-3 rounded-lg border border-line bg-card p-4" data-review={item.id}>

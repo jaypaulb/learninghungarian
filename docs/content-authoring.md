@@ -57,7 +57,8 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 
 `content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
 
-- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` (below); `speaking` has `stages` (below).
+- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam), `plays` (default 2) and may have a `text` with its instructions, shown above the recording. With `dialogue: true` it is one recording with two speakers: each line of `audioText` starts with `– `, the woman says the first and the two take turns, 2,000 characters at most. `writing` has `tasks` (below); `speaking` has `stages` (below).
+- `npm run exams:level -- <file>` (needs `--with-nlp --with-dictionary`) says how many words of each section are off the word lists of the paper's level, and which forms are above it. Keep the share under 5%. It guesses which word is meant, so it is a measure to read, not a pass. The instructions of a reading task are left out: they end with a line that starts with `Minta:` (example).
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
 - A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; make them with `tools/illustrate/make.py <file> --folder exams` (`docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
@@ -222,7 +223,9 @@ docker exec pg-dev psql -U hungarian -d "$LH_DB" -c \
 
 - **not that part of speech:** `olvas` (to read) in a `pos: noun` frame;
 - **no such form**, or only an `uncertain` one;
-- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word.
+- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word, or read on.
+
+**When nearly every word has two forms**, write `several: true` in the frame. It is there for the informal imperative: `várj` and `várjál` (wait!) are both right. Each certain form with the frame's tags is then accepted, the shortest is the one shown in the sentence, and the others follow as "Also right". Look up every filler first (the query above), because the forms of a homograph are accepted too: `vesz` (to buy) has the past `vettem` (I bought), and also `vesztem`, of another verb. Do not use it to let a doubtful filler through.
 
 Another part of speech does no harm: `vár` is a noun (castle) and a verb (to wait), and `pos` says which one the frame asks for. A spelling with one more tag, such as the `archaic` past `ada` beside `adott` (gave), is a different form and does not count either. `certainForm` in `app/scripts/drill-frames.mjs` is the rule, for the import and for every round.
 
@@ -672,7 +675,8 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
 
 - A clip's address is `/audio/<voice>/<id>.mp3`; the id is the hash of the text.
 - Voices: `f` and `m` are the paired default voices, which the visitor switches
-  between. `n` is **single-voice** audio that is never swapped. Extra voices
+  between. `n` is **single-voice** audio that is never swapped, and `d` a dialogue
+  with both speakers in one clip. Extra voices
   (`piper-anna`, `piper-berta`, `piper-imre`, `commons`) have their own keys.
   The list is in `app/scripts/audio-lib.mjs`.
 - The clips of bundle `in-git` are the ones committed before this change. New

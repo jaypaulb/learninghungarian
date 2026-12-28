@@ -15,8 +15,7 @@ import { IMPORTER } from './dict/import-kaikki.mjs';
 import { passFile, passProblem } from './pass.mjs';
 
 /**
- * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
- *   paired: the f and m voices; single: the n voice only; male: the m voice only, never swapped.
+ * @typedef {{ text: string, voices: import('./audio-lib.mjs').VoiceKind }} AudioString
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -65,8 +64,8 @@ export function guardVersion(kind, id, version, hash, previous) {
 // 404s in lessons. The file itself need not be on this machine.
 /** @type {import('./audio-manifest.mjs').Manifest | undefined} */
 let manifest;
-function withAudio(/** @type {string} */ text, /** @type {string} */ context) {
-  return requireAudio((manifest ??= loadManifest()), text, 'paired', context);
+function withAudio(/** @type {string} */ text, /** @type {string} */ context, /** @type {'dialogue' | undefined} */ kind = undefined) {
+  return requireAudio((manifest ??= loadManifest()), text, kind ?? 'paired', context);
 }
 function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
   if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };
@@ -428,9 +427,9 @@ const exams = {
       for (let i = 0; i < p.sections.length; i++) {
         const { id, kind, title, minutes, points, ...payload } = p.sections[i];
         if (kind === 'listening') {
-          payload.parts = payload.parts.map((/** @type {{ audioText: string }} */ part) => ({
+          payload.parts = payload.parts.map((/** @type {{ audioText: string, dialogue?: true }} */ part) => ({
             ...part,
-            audioUrl: withAudio(part.audioText, `${p.file} ${id}`)
+            audioUrl: withAudio(part.audioText, `${p.file} ${id}`, part.dialogue && 'dialogue')
           }));
         }
         await client.query(
@@ -445,7 +444,7 @@ const exams = {
   audioStrings(papers) {
     return papers.flatMap((/** @type {any} */ p) =>
       p.sections.flatMap((/** @type {any} */ s) =>
-        examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: 'paired' }] : []))
+        examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: part.dialogue ? 'dialogue' : 'paired' }] : []))
       )
     );
   },
