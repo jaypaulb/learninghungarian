@@ -231,9 +231,13 @@ test.describe('signed in', () => {
     const sent: { path: string; body: { position?: number; met?: Record<string, number> } }[] = [];
     page.on('request', (r) => void (r.method() === 'POST' && sent.push({ path: new URL(r.url()).pathname, body: r.postDataJSON() })));
     await page.goto(STORY);
+    // Sentences 9 and 10 have the word too, and count only if they are first on the screen after the look.
+    const apart = await page.addStyleTag({ content: '#s9 { margin-top: 200vh }' });
     const looked = page.waitForResponse((r) => r.url().endsWith('/api/words/reveal') && r.ok());
     await word(page, 8, 'Ez').click();
     await looked;
+    await expect(sentence(page, 9)).not.toBeInViewport();
+    await apart.evaluate((style) => (style as Element).remove());
     await finish(page).click();
     await expect(page.getByTestId('finished')).toBeVisible();
     await shots(page, 'R02', 'finished', page.getByTestId('finished'));
