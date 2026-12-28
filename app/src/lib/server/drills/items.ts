@@ -35,6 +35,10 @@ const askable = (pairs: SoundPair[], clips: Clip[]) =>
     .map((pair) => pair.map((word) => ({ ...word, clips: clips.filter((c) => c.word === word.hu) })))
     .filter((pair) => pair.every((word) => new Set(word.clips.map((c) => c.voice)).size >= MIN_VOICES));
 
+/** What the refs of a sound pair's items end with, whether or not its clips may be played now. */
+const pairFillers = (ask: 'hear' | 'same', [a, b]: { hu: string }[]) =>
+  (ask === 'hear' ? [a.hu, b.hu] : ['same', 'different']).map((end) => `${a.hu}-${b.hu}-${end}`);
+
 /** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames, `clips` the confirmed clips of the drill. */
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], clips: Clip[]) => NewItem[] } = {
   form: (frame, forms) =>
@@ -97,7 +101,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
         const clip = pick(word.clips);
         const other = pair[1 - i];
         return {
-          filler: `${pair[0].hu}-${pair[1].hu}-${word.hu}`,
+          filler: pairFillers('hear', pair)[i],
           exercise: {
             type: 'listening',
             payload: { audioUrl: clip.url, oneVoice: true, mode: 'meaning', instruction: 'which word did you hear?', optionsLang: 'hu', options: pair.map((w) => w.hu), correctIndex: i }
@@ -111,13 +115,13 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
   // Always two voices, also for one word twice: otherwise the voice would tell.
   same: (frame, _forms, clips) =>
     askable(frame.pairs, clips).flatMap((pair) =>
-      (['same', 'different'] as const).map((answer) => {
+      (['same', 'different'] as const).map((answer, i) => {
         const [a, b] = shuffle(pair);
         const words = answer === 'same' ? [a, a] : [a, b];
         const first = pick(words[0].clips);
         const second = pick(words[1].clips.filter((c) => c.voice !== first.voice));
         return {
-          filler: `${pair[0].hu}-${pair[1].hu}-${answer}`,
+          filler: pairFillers('same', pair)[i],
           exercise: {
             type: 'listening',
             payload: { audioUrl: first.url, secondUrl: second.url, oneVoice: true, mode: 'meaning', instruction: 'the same word twice, or two different words?', options: ['Same', 'Different'], correctIndex: answer === 'same' ? 0 : 1 }
@@ -142,18 +146,36 @@ export function shuffle<T>(list: T[]): T[] {
   return out;
 }
 
-/** Every item of a drill, or of one of its frames. Empty if there is no such drill or frame, or the drill is retired. */
-export async function drillItems(drillId: string, frameId?: string): Promise<DrillItem[]> {
+/** The frames of a drill, or one of them. Empty if there is no such drill or frame, or the drill is retired. */
+async function framesOf(drillId: string, frameId?: string): Promise<DrillFrame[]> {
   const rows = await getDb()
     .select({ frame: drillFrames.frame })
     .from(drillFrames)
     .innerJoin(drills, eq(drills.id, drillFrames.drillId))
     .where(and(isNull(drills.retiredAt), eq(drillFrames.drillId, drillId), frameId === undefined ? undefined : eq(drillFrames.id, frameId)))
     .orderBy(asc(drillFrames.position));
-  return itemsOf(
-    drillId,
-    rows.map((r) => r.frame)
-  );
+  return rows.map((r) => r.frame);
+}
+
+/** Every item of a drill that can be asked now. */
+export const drillItems = async (drillId: string): Promise<DrillItem[]> => itemsOf(drillId, await framesOf(drillId));
+
+const refOf = (drillId: string, frame: DrillFrame, filler: string) => `drill:${drillId}:${frame.id}:${filler}`;
+
+/**
+ * The exercise type of the item a ref names, or undefined if there is none. A sound pair counts even
+ * when it cannot be asked now: its clips may have lost their confirmation since the round was built.
+ */
+export async function answeredType(ref: string): Promise<string | undefined> {
+  const [kind, drillId, frameId] = ref.split(':');
+  if (kind !== 'drill' || !frameId) return;
+  const [frame] = await framesOf(drillId, frameId);
+  if (!frame) return;
+  if (frame.ask === 'hear' || frame.ask === 'same') {
+    const { ask, pairs } = frame;
+    return pairs.some((pair) => pairFillers(ask, pair).some((filler) => refOf(drillId, frame, filler) === ref)) ? 'listening' : undefined;
+  }
+  return (await itemsOf(drillId, [frame])).find((i) => i.ref === ref)?.exercise.type;
 }
 
 /** The items of these frames, with the forms the dictionary has now. */
@@ -166,7 +188,7 @@ export async function itemsOf(drillId: string, frames: DrillFrame[]): Promise<Dr
   return frames.flatMap((frame) => {
     const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[], clips: Clip[]) => NewItem[];
     return make(frame, forms, clips).map(({ filler, exercise, ...item }) => {
-      const ref = `drill:${drillId}:${frame.id}:${filler}`;
+      const ref = refOf(drillId, frame, filler);
       return { ...item, ref, exercise: { id: ref, ...exercise }, why: frame.why };
     });
   });

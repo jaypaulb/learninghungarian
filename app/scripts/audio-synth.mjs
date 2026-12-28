@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { audioId, dialogueLines, MODEL, PIPER_VOICES, textParts, VOICES } from './audio-lib.mjs';
+import { audioId, dialogueLines, MODEL, textParts, VOICES } from './audio-lib.mjs';
 import { sha256File } from './audio-manifest.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
@@ -66,21 +66,9 @@ function dialogue(/** @type {string} */ text) {
   });
 }
 
-/** From services/tts (`scripts/dev-setup.sh --with-tts`), on this machine and without charge. */
-async function piper(/** @type {string} */ voice, /** @type {string} */ text) {
-  if (!process.env.TTS_BASE_URL) throw new Error('TTS_BASE_URL is not set: the Piper voices need scripts/dev-setup.sh --with-tts');
-  const res = await fetch(`${process.env.TTS_BASE_URL}/speak`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, voice: voice.replace('piper-', '') })
-  });
-  if (!res.ok) throw new Error(`The speech service answered ${res.status} for "${text}" (${voice})`);
-  return Buffer.from(await res.arrayBuffer());
-}
-
-/** Speech for a voice key: `d` is a dialogue, `piper-…` the speech service, the others one of VOICES. */
+/** Speech for a voice key: `d` is a dialogue, the others are VOICES. */
 const synth = (/** @type {string} */ voice, /** @type {string} */ text) =>
-  voice === 'd' ? dialogue(text) : PIPER_VOICES.includes(voice) ? piper(voice, text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
+  voice === 'd' ? dialogue(text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
 
 /** One download from the parts, in ElevenLabs' own format, about 0.7 s apart whatever silence they came with. */
 function joinParts(/** @type {string[]} */ files, /** @type {string} */ out) {

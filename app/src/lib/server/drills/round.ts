@@ -31,18 +31,24 @@ const pairClips = ({ exercise }: DrillItem) => {
 
 /**
  * `size` items from the few pairs that may be asked: round them again, with voices drawn anew, until
- * there are enough. No clip is heard in two questions running.
+ * there are enough. No clip is heard in two questions running, and every question comes before any comes again.
  */
 async function goRound(drillId: string, first: DrillItem[], size: number): Promise<DrillItem[]> {
   const round: DrillItem[] = [];
-  // Empty when a confirmation is withdrawn meanwhile. Three voices a word always leave a next question to be drawn.
-  for (let left = first; left.length && round.length < size; left = shuffle(await drillItems(drillId)))
-    while (round.length < size) {
-      const last = round.length ? pairClips(round[round.length - 1]) : [];
-      const next = left.findIndex((item) => !pairClips(item).some((clip) => last.includes(clip)));
-      if (next < 0) break;
+  let left = first;
+  while (round.length < size) {
+    const last = round.length ? pairClips(round[round.length - 1]) : [];
+    const next = left.findIndex((item) => !pairClips(item).some((clip) => last.includes(clip)));
+    if (next >= 0) {
       round.push(...left.splice(next, 1));
+      continue;
     }
+    const drawn = shuffle(await drillItems(drillId));
+    if (!drawn.length) break; // a confirmation was withdrawn meanwhile
+    // The questions still owed, in other voices: with three voices a word, some draw always fits. None owed: all of them again.
+    const owed = drawn.filter((item) => left.some((l) => l.ref === item.ref));
+    left = owed.length ? owed : drawn;
+  }
   return round;
 }
 

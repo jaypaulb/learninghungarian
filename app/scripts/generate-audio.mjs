@@ -1,14 +1,13 @@
 // Pre-generate Hungarian TTS for all content strings (authoring-time tool).
 //   ELEVENLABS_API_KEY=... npm run audio:generate -- --bundle <name>
 //   npm run audio:generate -- --dry-run      what it would cost, and the allowance
-//   TTS_BASE_URL=...                         the speech service, for the Piper voices (they cost nothing)
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
 import { existsSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { collectAudio, audioId, quotaCheck, PAIR_VOICES, PIPER_VOICES } from './audio-lib.mjs';
+import { collectAudio, audioId, quotaCheck, PAIR_VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, trimTail, postProcess } from './audio-synth.mjs';
 import { installFile, refuseLinks } from './safe-write.mjs';
@@ -56,7 +55,7 @@ for (const { text, voices } of collectAudio(CONTENT_DIR)) {
     if (hasVoice(manifest, id, voice)) continue;
     const file = join(AUDIO_DIR, clipName(voice, id));
     const raw = join(RAW_DIR, `${voice}-${id}.mp3`);
-    const cost = existsSync(file) || PIPER_VOICES.includes(voice) ? 0 : unpaid(voice, text, raw);
+    const cost = existsSync(file) ? 0 : unpaid(voice, text, raw);
     if (chars + cost > limit) held++;
     else {
       chars += cost;
@@ -87,8 +86,7 @@ async function run({ voice, text, file, raw }) {
   if (existsSync(raw)) {
     const done = `${raw}.done.mp3`;
     try {
-      if (PIPER_VOICES.includes(voice)) renameSync(raw, done); // the speech service has padded it already
-      else postProcess(raw, done, text);
+      postProcess(raw, done, text);
     } catch (e) {
       throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete ${raw}* to buy the clip again.`);
     }
