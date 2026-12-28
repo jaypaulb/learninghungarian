@@ -10,6 +10,7 @@
 // question, a table, a matching item and a writing or speaking task have no default.
 
 import { readFileSync } from 'node:fs';
+import { dialogueSentence } from './dialogue.mjs';
 import { joined } from './drill-frames.mjs';
 
 /**
@@ -101,18 +102,6 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
     const part = parts[i - 1] ?? '___';
     return done + joined(done, part) + next;
   });
-}
-
-/**
- * A dialogue line with its gap filled. The page shows a box between the halves, so the files often
- * leave out the spaces around it. A one-letter answer is an ending (`almá` + `t`), except the words
- * `a` and `s`.
- * @param {{ before: string, answer: string, after: string }} gap
- */
-export function dialogueSentence({ before, answer, after }) {
-  const ending = /^(?![as])\p{Ll}$/u.test(answer);
-  const start = ending || !before || /[\s-]$/.test(before) ? before : `${before} `;
-  return `${start}${answer}${/^[^\s.,!?;:-]/.test(after) ? ` ${after}` : after}`;
 }
 
 /**
