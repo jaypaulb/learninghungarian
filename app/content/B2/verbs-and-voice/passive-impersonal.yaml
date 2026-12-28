@@ -44,6 +44,7 @@ blocks:
         and announcements are full of these. Old legal texts have a true
         passive in -(t)atik/-(t)etik; you only need to recognise it.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["English", "Hungarian", "Tool"]
       rows:
@@ -91,6 +92,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:passive-they-form"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Itt angolul is beszélnek' means:"
       options:

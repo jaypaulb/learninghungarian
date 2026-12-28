@@ -38,6 +38,7 @@ blocks:
         most are ad (give), mond (say, tell), megmutat (show), vesz (buy),
         ír (write) and küld (send).
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Person", "Dative", "Example", "English"]
       rows:
@@ -97,6 +98,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["grammar:dative-pronouns", "vocab:mond"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "In 'Mondd meg neki, hogy később jövök' (Tell ... I'm coming later), 'neki' means:"
       options: ["to him/her", "to me", "to them"]

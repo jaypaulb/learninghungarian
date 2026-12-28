@@ -1,7 +1,13 @@
 // Picks the Hungarian out of content files for `content:qa`. A content type's `hungarianStrings(docs)`
-// is built from these. Much of the text is English with Hungarian in it, so the rule is:
-// a field that is always Hungarian is taken whole; English text gives only its words with an
-// accented letter (which catches a wrong accent, not a word that lost all of them).
+// is built from these. Nothing is guessed: each field has a language, its own default below or the
+// `lang` mark beside it in the file.
+//   hu      Hungarian, checked whole (notes in brackets cut)
+//   en      English: only words with an accented letter are checked, so a Hungarian word there that
+//           lost every accent goes unnoticed
+//   quoted  English in which every '…' quotation is Hungarian and checked whole
+// Defaults: prompts, sentences, answers and dropdown options are `hu`; translations, hints,
+// instructions, explanations, backs of cards and meaning options are `en`. A multiple-choice
+// question, a table, a matching item and a writing or speaking task have no default.
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
@@ -12,8 +18,7 @@
  */
 
 const ACCENTED = /[áéíóöőúüű]/i;
-// Words no Hungarian sentence has. Not `a`, `is` or `on`, which are Hungarian too.
-const ENGLISH = /(?<![\p{L}'-])(the|are|you|your|I|I'm|to|of|and|in|they|my|what|which|who|how|does|was|were|will|with|have|has|means?|like|sounds|Hungarian|English|why|because|but|past|tense|question|reading|read)(?![\p{L}-])/iu;
+const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
 
 /** Without the English notes in brackets. */
 const bare = (/** @type {string} */ s) => s.replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').trim();
@@ -40,19 +45,19 @@ export function collector(/** @type {string} */ file) {
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
       if (typeof s === 'string') push(accentedWords(s), at, 'teaching');
     },
-    /** A sentence that is Hungarian in one exercise and English in the next. */
-    either(/** @type {unknown} */ s, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching') {
+    /** A field whose language the file or a default gives. */
+    text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching') {
       if (typeof s !== 'string') return;
-      if (ENGLISH.test(bare(s))) c.en(s, at);
-      else c.hu(s, at, kind);
+      if (lang === 'hu') c.hu(s, at, kind);
+      else if (lang === 'en') c.en(s, at);
+      else if (lang === 'quoted') {
+        for (const [, q] of s.matchAll(QUOTED)) c.hu(q, at, 'teaching');
+        c.en(s.replace(QUOTED, ' '), at);
+      } else throw new Error(`${file}: ${at}: say which language this is with \`lang\` (hu, en or quoted)`);
     },
-    /** A list of choices is Hungarian if any of them has an accent and none of it reads as English. */
-    choices(/** @type {string[]} */ options, /** @type {string} */ at, /** @type {number} */ right = -1) {
-      const hungarian = options.some((o) => !ENGLISH.test(o) && ACCENTED.test(bare(o)));
-      options.forEach((o, i) => {
-        if (ENGLISH.test(bare(o)) || !hungarian) c.en(o, `${at}[${i}]`);
-        else c.hu(o, `${at}[${i}]`, i === right ? 'answer' : 'option');
-      });
+    /** Choices, one language for the set. Those `right` says no to are wrong on purpose. */
+    choices(/** @type {string[]} */ options, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {(i: number) => boolean} */ right) {
+      options.forEach((o, i) => c.text(o, lang, `${at}[${i}]`, right(i) ? 'answer' : 'option'));
     }
   };
   return c;
@@ -75,34 +80,33 @@ function filled(/** @type {string} */ prompt, /** @type {string} */ answer) {
 /**
  * One exercise, exam item or placement item.
  * @param {ReturnType<typeof collector>} c
- * @param {{ type: string, payload: any }} item
+ * @param {{ type: string, payload: any, lang?: Record<string, string> }} item
  * @param {string} at
  */
-export function exerciseStrings(c, { type, payload: p }, at) {
+export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
   const path = `${at}.payload`;
   c.en(p.translation, `${path}.translation`);
   c.en(p.hint, `${path}.hint`);
   if (type === 'fill_blank') {
-    c.either(filled(p.prompt, p.answer), `${path}.prompt`);
+    c.text(filled(p.prompt, p.answer), lang.prompt ?? 'hu', `${path}.prompt`);
     if (!attached(p.prompt)) c.hu(p.answer, `${path}.answer`);
     (p.accept ?? []).forEach((/** @type {string} */ a, /** @type {number} */ i) => c.hu(a, `${path}.accept[${i}]`));
   } else if (type === 'dropdown') {
-    c.either(filled(p.prompt, p.correct), `${path}.prompt`);
+    c.text(filled(p.prompt, p.correct), lang.prompt ?? 'hu', `${path}.prompt`);
     // `ház___` with the choices -ban and -ben: endings, not words.
-    if (!attached(p.prompt)) c.choices(p.options, `${path}.options`, p.options.indexOf(p.correct));
+    if (!attached(p.prompt)) c.choices(p.options, lang.options ?? 'hu', `${path}.options`, (i) => p.options[i] === p.correct);
   } else if (type === 'mcq') {
-    // The questions are mostly English that quotes Hungarian.
-    c.en(p.prompt, `${path}.prompt`);
-    c.choices(p.options, `${path}.options`, p.correctIndex);
+    c.text(p.prompt, lang.prompt, `${path}.prompt`);
+    c.choices(p.options, lang.options, `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'card_flip') {
-    c.either(p.front, `${path}.front`, 'answer');
+    c.text(p.front, lang.prompt ?? 'hu', `${path}.front`, 'answer');
     c.en(p.back, `${path}.back`);
   } else if (type === 'sentence_build') {
     c.hu(p.answer, `${path}.answer`);
     p.words.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `${path}.words[${i}]`));
   } else if (type === 'transform') {
     c.en(p.instruction, `${path}.instruction`);
-    c.either(p.prompt, `${path}.prompt`);
+    c.text(p.prompt, lang.prompt ?? 'hu', `${path}.prompt`);
     c.hu(p.answer, `${path}.answer`);
   } else if (type === 'dialogue') {
     c.en(p.intro, `${path}.intro`);
@@ -112,7 +116,7 @@ export function exerciseStrings(c, { type, payload: p }, at) {
       const ending = /^(?![as])\p{Ll}$/u.test(g.answer);
       const before = ending || !g.before || /[\s-]$/.test(g.before) ? g.before : `${g.before} `;
       const after = /^[^\s.,!?;:-]/.test(g.after) ? ` ${g.after}` : g.after;
-      c.either(`${before}${g.answer}${after}`, `${path}.gaps[${i}]`);
+      c.hu(`${before}${g.answer}${after}`, `${path}.gaps[${i}]`, 'teaching');
       c.en(g.translation, `${path}.gaps[${i}].translation`);
     });
   } else if (type === 'speaking') {
@@ -121,11 +125,12 @@ export function exerciseStrings(c, { type, payload: p }, at) {
   } else if (type === 'listening') {
     c.hu(p.audioText, `${path}.audioText`);
     c.hu(p.answer, `${path}.answer`);
-    if (p.options) c.choices(p.options, `${path}.options`, p.correctIndex);
+    if (p.options) c.choices(p.options, lang.options ?? 'en', `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'match') {
-    c.either(p.prompt, `${path}.prompt`);
-    c.choices(p.left, `${path}.left`);
-    c.choices(p.right, `${path}.right`);
+    c.text(p.prompt, lang.prompt ?? 'en', `${path}.prompt`);
+    const paired = new Set(p.pairs.map((/** @type {number[]} */ pair) => pair[1]));
+    c.choices(p.left, lang.left, `${path}.left`, () => true);
+    c.choices(p.right, lang.right, `${path}.right`, (i) => paired.has(i));
   } else {
     throw new Error(`${at}: content:qa does not know the exercise type "${type}" (content-strings.mjs)`);
   }
@@ -142,7 +147,7 @@ export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @t
   c.en(front, `${at}.front`);
   if (typeof back !== 'string') return;
   const [sentence, ...note] = back.split(' — ');
-  c.either(sentence, `${at}.back`);
+  c.text(sentence, item.lang?.back ?? 'hu', `${at}.back`);
   c.en(note.join(' '), `${at}.back`);
 }
 
@@ -155,11 +160,8 @@ export function blockStrings(/** @type {ReturnType<typeof collector>} */ c, /** 
   } else if (block.type === 'table') {
     (p.headers ?? []).forEach((/** @type {string} */ h) => c.en(h, `${at}.headers`));
     p.rows.forEach((/** @type {string[]} */ row, /** @type {number} */ r) =>
-      row.forEach((cell, col) => {
-        const where = `${at}.rows[${r}][${col}]`;
-        if (p.audioColumns?.includes(col)) c.hu(cell, where, 'teaching');
-        else c.en(cell, where);
-      })
+      // `lang` names each column's language.
+      row.forEach((cell, col) => c.text(cell, block.lang?.[col], `${at}.rows[${r}][${col}]`))
     );
   } else {
     c.en(p.text, `${at}.text`);

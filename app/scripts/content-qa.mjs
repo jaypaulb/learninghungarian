@@ -1,5 +1,5 @@
 // `npm run content:qa`: checks every piece of Hungarian content and writes content-qa-report.md.
-// Exit 1 on an error; --strict also on a warning. See docs/content-authoring.md, "Content checks".
+// Exit 0: all checked, no error. 1: an error (--strict: or a warning). 2: no error, but not all checked. See docs/content-authoring.md, "Content checks".
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { analyze, spell } from '../src/lib/server/nlp/client.ts';
@@ -17,16 +17,19 @@ const items = [];
 const skipped = [];
 for (const type of contentTypes) {
   const docs = type.discover(CONTENT_DIR, { includeDrafts: true });
-  if (!type.hungarianStrings || !type.items) {
-    skipped.push(`content type "${type.name}" does not say which strings are Hungarian: nothing of it was checked`);
-    continue;
-  }
+  if (!type.hungarianStrings || !type.items)
+    throw new Error(`content type "${type.name}" needs hungarianStrings and items (\`() => []\` if it has none)`);
   strings.push(...type.hungarianStrings(docs));
   items.push(...type.items(docs));
 }
-const allowFile = `${CONTENT_DIR}/qa-allowlist.txt`;
-const allow = parseAllowlist(existsSync(allowFile) ? readFileSync(allowFile, 'utf8') : '', allowFile);
-const findings = [...allow.errors, ...checkAnswerKeys(items), ...checkConsistency(items), ...checkTranslations(items)];
+const readList = (/** @type {string} */ name) => {
+  const file = `${CONTENT_DIR}/${name}`;
+  return parseAllowlist(existsSync(file) ? readFileSync(file, 'utf8') : '', file);
+};
+const names = readList('qa-names.txt');
+const wrongOptions = readList('qa-wrong-options.txt');
+const allowed = { names: names.words, wrongOptions: wrongOptions.words };
+const findings = [...names.errors, ...wrongOptions.errors, ...checkAnswerKeys(items), ...checkConsistency(items), ...checkTranslations(items)];
 
 // The mock of the language service knows every word, so without an address nothing may be asked of it.
 let model;
@@ -56,17 +59,17 @@ async function lemmas(/** @type {string[]} */ words) {
 }
 
 if (model) {
-  const spelled = await checkSpelling(strings, spell, allow.words);
+  const spelled = await checkSpelling(strings, spell, allowed);
   findings.push(...spelled);
 } else skipped.push('the language service is not running (NLP_BASE_URL): spelling was NOT checked');
 
 // The dictionary, through the app's own readers, which hide retired words.
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error' });
 try {
   const { liveEntries, liveForms } = await vite.ssrLoadModule('/src/lib/server/dict/live.ts');
   const { getDb } = await vite.ssrLoadModule('/src/lib/server/db/index.ts');
   const { dictEntries, dictForms } = await vite.ssrLoadModule('/src/lib/server/db/schema.ts');
-  const { inArray } = await vite.ssrLoadModule('drizzle-orm');
+  const { count, inArray, isNull } = await vite.ssrLoadModule('drizzle-orm');
   const spellings = (/** @type {string[]} */ list) => [...new Set(list.flatMap((w) => [w, w.toLowerCase()]))];
   try {
     const known = async (/** @type {string[]} */ list) => {
@@ -81,12 +84,19 @@ try {
       const [rows, entries] = await Promise.all([liveForms(inArray(dictForms.form, list)), liveEntries(inArray(dictEntries.lemma, list))]);
       return [...rows.filter((r) => !r.uncertain), ...entries.map((e) => ({ form: e.lemma, tags: [] }))];
     };
-    // Both run before either is added: a database that fails half way leaves no half result.
-    const found = [
-      ...(await checkRecognition(strings, known, model ? lemmas : null, allow.words)),
-      ...(await checkNumerals(strings, forms))
-    ];
-    findings.push(...found);
+    const [{ n }] = await getDb().select({ n: count() }).from(dictEntries).where(isNull(dictEntries.retiredAt));
+    if (!n) skipped.push('the dictionary is empty: words and numerals were NOT checked');
+    else {
+      // Both run before either is added: a database that fails half way leaves no half result.
+      const found = [
+        ...(await checkRecognition(strings, known, model ? lemmas : null, allowed)),
+        ...(await checkNumerals(strings, forms))
+      ];
+      findings.push(...found);
+      // The same line as the importer's `--unless-full`.
+      if (n <= 20_000)
+        skipped.push(`the dictionary is a sample (${n} words): a plural after a numeral is only seen for words in it, and most "not in this dictionary" warnings are the sample's gaps (dev-setup.sh --with-dictionary)`);
+    }
   } catch (e) {
     const { message, cause } = /** @type {Error & { cause?: Error }} */ (e);
     skipped.push(`the dictionary could not be read, so words and numerals were NOT checked: ${cause?.message ?? message.split('\n')[0]}`);
@@ -119,4 +129,4 @@ writeFileSync(
 for (const f of findings.filter((f) => strict || f.severity === 'error')) console.error(`${f.file} ${f.at}: ${f.message}`);
 for (const s of skipped) console.log(`content:qa PARTIAL: ${s}`);
 console.log(`content:qa: ${errors} errors, ${warnings} warnings in ${strings.length} strings. Report: app/${REPORT}`);
-process.exitCode = errors || (strict && warnings) ? 1 : 0;
+process.exitCode = errors || (strict && warnings) ? 1 : skipped.length ? 2 : 0;

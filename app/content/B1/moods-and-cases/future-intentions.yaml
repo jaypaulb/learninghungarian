@@ -42,6 +42,7 @@ blocks:
         To say what you want or plan, use szeretnék + infinitive (I
         would like to) or 'Azt tervezem, hogy…' (I'm planning to…).
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Person", "fog (indefinite)", "Example", "English"]
       rows:
@@ -89,6 +90,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:present-for-future", "vocab:holnap"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Holnap Szegedre megyek' means:"
       options: ["Tomorrow I'm going to Szeged.", "Yesterday I went to Szeged.", "I'm in Szeged today."]

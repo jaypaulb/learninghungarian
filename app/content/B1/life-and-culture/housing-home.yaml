@@ -37,6 +37,7 @@ blocks:
         Hungarian does this with postpositions: short words that come after
         the noun.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Word", "Meaning", "Example"]
       rows:
@@ -86,6 +87,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:kiado", "vocab:rezsi"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "Read the ad: 'Kiadó lakás Pécsen! Kétszobás, bútorozott, erkélyes lakás a belvárosban, a harmadik emeleten. Bérleti díj: havi 180 000 Ft + rezsi.' Which statement is true?"
       options:

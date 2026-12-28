@@ -30,6 +30,7 @@ blocks:
         world wars; Hungarian Poetry Day (a magyar költészet napja) is on his
         birthday, 11 April.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Writer", "Lived", "Known for"]
       audioColumns: [0]
@@ -51,6 +52,7 @@ blocks:
         about) with -ról/-ről. 'Miről szól?' (What is it about?) 'Egy kisfiúról
         szól' (It's about a little boy).
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Word", "English"]
       audioColumns: [0]
@@ -88,6 +90,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: []
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Hungarian Poetry Day is on whose birthday?"
       options: ["Ady Endre", "József Attila", "Petőfi Sándor"]
@@ -95,6 +98,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: []
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Who published Új versek (New Poems) in 1906?"
       options: ["Ady Endre", "Móricz Zsigmond", "Petőfi Sándor"]

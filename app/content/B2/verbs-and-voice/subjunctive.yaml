@@ -46,6 +46,7 @@ blocks:
         bárcsak with the conditional: 'Bárcsak itt lennél!' (I wish you were
         here!).
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Person (indefinite forms)", "megy", "jön", "vár", "olvas"]
       rows:
@@ -92,6 +93,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:hogy-indicative-vs-subjunctive"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which sentence means 'He told me to come'?"
       options:

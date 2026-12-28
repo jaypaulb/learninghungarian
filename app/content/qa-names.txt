@@ -1,0 +1,16 @@
+# Names and loanwords `content:qa` accepts anywhere: `word # why`, one per line.
+# See docs/content-authoring.md, "Content checks".
+Paul # the English name of the learner's character in dialogues and emails
+Smith # that character's surname
+café # English loanword used in English text
+# Real words hunspell lacks, allowed only in the list that teaches or excludes them.
+bee @ content/wordlists/themes/sound-words.txt # sound word
+vau @ content/wordlists/themes/sound-words.txt # sound word
+brekeke @ content/wordlists/themes/sound-words.txt # sound word
+csing @ content/wordlists/themes/sound-words.txt # sound word
+háp @ content/wordlists/themes/sound-words.txt # sound word
+mú @ content/wordlists/themes/sound-words.txt # sound word
+röf @ content/wordlists/themes/sound-words.txt # sound word
+zümm @ content/wordlists/themes/sound-words.txt # sound word
+basz @ content/wordlists/excluded.tsv # swear word, kept off the level lists
+bazmeg @ content/wordlists/excluded.tsv # swear word, kept off the level lists

@@ -31,6 +31,7 @@ blocks:
         worn by herdsmen, and by tradition an unwelcome suitor found his coat
         put outside the door. Hence 'kitették a szűrét' (they sent him packing).
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Saying", "Word for word", "What it means"]
       audioColumns: [0]
@@ -86,6 +87,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:itt-van-a-kutya-elasva"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Itt van a kutya elásva' means:"
       options: ["I'm sad about my dog.", "It's too late now.", "This is the heart of the matter."]
@@ -101,6 +103,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["vocab:kakukktojas"]
+    lang: { prompt: hu, options: hu }
     payload:
       prompt: "Alma, körte, répa, szilva: három gyümölcs, egy zöldség. Melyik a kakukktojás? (Three fruits, one vegetable. Which is the odd one out?)"
       options: ["az alma", "a répa", "a szilva"]

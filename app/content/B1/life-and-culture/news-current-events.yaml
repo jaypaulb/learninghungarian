@@ -34,6 +34,7 @@ blocks:
         'hogy' (that), which can be dropped: Úgy gondolom, (hogy) ez jó hír.
         To react to someone else, agree or disagree.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Phrase", "English", "Example"]
       rows:
@@ -79,6 +80,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:potlobusz", "vocab:hir"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "Read the news: 'Hétfőtől két hétig nem jár a villamos a belvárosban. Helyette pótlóbuszok járnak.' What does it say?"
       options:
@@ -89,6 +91,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["vocab:idojaras"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Hétvégén meleg lesz, szombaton akár harminc fok is lehet.' This news item is about:"
       options: ["the weather", "a sports result", "a festival"]

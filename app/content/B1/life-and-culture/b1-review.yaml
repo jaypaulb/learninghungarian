@@ -33,6 +33,7 @@ blocks:
         comparatives with mint, relative clauses with aki and ahol, the dative
         -nak/-nek, the imperative, the conditional and the future with fog.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["You want to…", "Hungarian", "English"]
       rows:
@@ -71,6 +72,7 @@ blocks:
         anything up. If one is shaky, repeat its lesson, then take the B1
         checkpoint: 80% on the first attempt passes.
   - type: table
+    lang: [en, en]
     payload:
       headers: ["Before B2, I can…", "If not, repeat"]
       rows:
@@ -105,6 +107,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:conditional-if"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Ha nem kellene dolgoznom, szívesen maradnék.' means:"
       options:

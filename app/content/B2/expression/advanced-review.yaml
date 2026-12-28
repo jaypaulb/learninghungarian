@@ -54,6 +54,7 @@ blocks:
         the helper: 'Meg tudná nézni?' (prefix + tud + infinitive). After nem
         it stays on the infinitive: 'Nem tudná megnézni?'
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["Can-do: I can…", "Example", "English"]
       rows:
@@ -75,6 +76,7 @@ blocks:
         and read or listen to something real every week, such as short news
         items, a podcast or a novella.
   - type: table
+    lang: [en, en]
     payload:
       headers: ["If this was hard…", "…go back to this lesson"]
       rows:
@@ -111,6 +113,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "You are writing to a landlord you have never met. Which opening fits?"
       options: ["Tisztelt Kovács Úr!", "Szia, Kovács!", "Helló, Kovács úr!"]

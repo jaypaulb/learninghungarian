@@ -46,6 +46,7 @@ finish() {
   done
   if [ "$code" = 0 ]; then
     [ "$fast" = 0 ] && printf '\nPASSED\n' || printf '\nPASSED (fast: the browser steps were not run)\n'
+    [ "${result[content]:-}" != PARTIAL ] || echo 'The content checks are PARTIAL: that step proves only what it says it checked.'
   elif [ "$code" = 130 ] || [ "$code" = 143 ]; then
     printf '\nINTERRUPTED: this run proves nothing. Run it again.\n'
   else
@@ -97,15 +98,23 @@ unit() {
 }
 
 content() {
-  if [ -z "$nlp_url" ] || ! curl -sf -m 5 -o /dev/null "$nlp_url/health"; then
-    echo "content checks skipped: language service not running (scripts/dev-setup.sh --with-nlp starts it)"
-    result[content]=skipped
-    detail[content]='language service not running'
-    return
+  local status=0 url=''
+  if [ -n "$nlp_url" ] && curl -sf -m 5 -o /dev/null "$nlp_url/health"; then
+    url="$nlp_url"
+  else
+    echo "content checks: language service not running, spelling is skipped (scripts/dev-setup.sh --with-nlp starts it)"
   fi
   result[content]=FAILED
-  NLP_BASE_URL="$nlp_url" npm --prefix app run content:qa
-  result[content]=passed
+  NLP_BASE_URL="$url" npm --prefix app run content:qa || status=$?
+  # 2: no error in what was checked, but not everything was. It does not fail the run, nor pass.
+  case "$status" in
+    0) result[content]=passed ;;
+    2)
+      result[content]=PARTIAL
+      detail[content]='not everything was checked, see the PARTIAL lines above'
+      ;;
+    *) return "$status" ;;
+  esac
 }
 
 playwright() { # playwright <step> <playwright options...>

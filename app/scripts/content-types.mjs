@@ -479,14 +479,14 @@ const wordlists = {
     return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
   },
   audioStrings: () => [],
-  hungarianStrings({ dir, themes, levels, labelled }) {
+  // levels.tsv is generated from the dictionary ("do not edit"), so only the hand-written lists are read.
+  hungarianStrings({ dir, themes, labelled }) {
     const list = (/** @type {string} */ name, /** @type {Iterable<string>} */ words) => {
       const c = collector(join(dir, name));
       for (const word of words) c.hu(word, word, 'teaching');
       return c.list;
     };
     return [
-      ...list('levels.tsv', levels.map((/** @type {{ lemma: string }} */ r) => r.lemma)),
       ...list('excluded.tsv', labelled.excluded),
       ...list('kept.tsv', labelled.kept),
       ...themes.flatMap((/** @type {{ theme: string, word: string }} */ t) => list(`themes/${t.theme}.txt`, [t.word]))

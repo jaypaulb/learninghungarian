@@ -32,11 +32,21 @@ export function words(text) {
   );
 }
 
-/** A distinct word, with the first place each file uses it. */
-function places(/** @type {HungarianString[]} */ strings) {
+/**
+ * @typedef {{ names?: Set<string>, wrongOptions?: Set<string> }} Allowed
+ *   `names` may stand anywhere; `wrongOptions` only where the string is an incorrect choice.
+ *   Either may hold `word @ file [place]`, allowed only there.
+ */
+
+/** A distinct word, with the first place each file uses it where it is not allowed. */
+function places(/** @type {HungarianString[]} */ strings, /** @type {Allowed} */ { names, wrongOptions }) {
   const map = /** @type {Map<string, Map<string, HungarianString>>} */ (new Map());
   for (const s of strings)
     for (const w of words(s.text)) {
+      // Decided for each place, before places are merged: a wrong choice is no excuse elsewhere.
+      const here = [`${w} @ ${s.file}`, `${w} @ ${s.file} ${s.at}`];
+      if (names?.has(w) || (s.kind === 'option' && wrongOptions?.has(w))) continue;
+      if (here.some((key) => names?.has(key) || wrongOptions?.has(key))) continue;
       const files = map.get(w) ?? /** @type {Map<string, HungarianString>} */ (new Map());
       map.set(w, files);
       if (!files.has(s.file)) files.set(s.file, s);
@@ -45,7 +55,8 @@ function places(/** @type {HungarianString[]} */ strings) {
 }
 
 /**
- * The allowlist: `word # why` per line. A line without a reason is an error.
+ * An allowlist: `word # why` per line, or `word @ file [place] # why` to allow it only there.
+ * A line without a reason is an error.
  * @param {string} text
  * @returns {{ words: Set<string>, errors: Finding[] }}
  */
@@ -65,15 +76,16 @@ export function parseAllowlist(text, file = 'content/qa-allowlist.txt') {
  * Every word the spelling checker does not know is an error, unless allowlisted.
  * @param {HungarianString[]} strings
  * @param {(words: string[]) => Promise<{ unknown: string[] }>} spell
+ * @param {Allowed} [allowed]
  */
-export async function checkSpelling(strings, spell, allowed = new Set()) {
-  const all = places(strings);
+export async function checkSpelling(strings, spell, allowed = {}) {
+  const all = places(strings, allowed);
   const list = [...all.keys()];
   const unknown = new Set();
   // One after another: the service works on one request at a time.
   for (let i = 0; i < list.length; i += 1000) for (const w of (await spell(list.slice(i, i + 1000))).unknown) unknown.add(w);
   return list
-    .filter((w) => !allowed.has(w) && (unknown.has(w) || w.split('-').some((part) => unknown.has(part))))
+    .filter((w) => unknown.has(w) || w.split('-').some((part) => unknown.has(part)))
     .flatMap((w) =>
       [...(all.get(w)?.values() ?? [])].map((s) => finding('spelling', 'error', s, `unknown spelling "${w}" in "${s.text}"`, w))
     );
@@ -84,10 +96,11 @@ export async function checkSpelling(strings, spell, allowed = new Set()) {
  * @param {HungarianString[]} strings
  * @param {(words: string[]) => Promise<Set<string>>} known which of these the dictionary has
  * @param {((words: string[]) => Promise<Map<string, string>>) | null} lemmas the language service, or none
+ * @param {Allowed} [allowed]
  */
-export async function checkRecognition(strings, known, lemmas, allowed = new Set()) {
-  const all = places(strings);
-  let missing = [...all.keys()].filter((w) => !allowed.has(w));
+export async function checkRecognition(strings, known, lemmas, allowed = {}) {
+  const all = places(strings, allowed);
+  let missing = [...all.keys()];
   const found = await known(missing);
   missing = missing.filter((w) => !found.has(w));
   if (lemmas && missing.length) {
@@ -161,7 +174,8 @@ export function checkAnswerKeys(/** @type {ContentItem[]} */ items) {
     if (type === 'sentence_build' && !builds(p.words, p.answer))
       error(`the tiles ${p.words.map((/** @type {string} */ w) => `"${w}"`).join(' ')} cannot be joined to the answer "${p.answer}"`);
     if (type === 'mcq' || (type === 'listening' && p.mode === 'meaning')) {
-      if (!(p.correctIndex >= 0 && p.correctIndex < p.options.length)) error('correctIndex is outside the options');
+      if (!(Number.isInteger(p.correctIndex) && p.correctIndex >= 0 && p.correctIndex < p.options.length))
+        error(`correctIndex ${p.correctIndex} is not the number of an option`);
       if (repeated(p.options)) error('two options read the same');
     }
     if (type === 'dropdown' && !p.options.includes(p.correct)) error(`"${p.correct}" is not one of the options`);
