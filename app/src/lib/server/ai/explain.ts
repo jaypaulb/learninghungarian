@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
+import { isSwitchedOff } from '$lib/features';
 import { getDb } from '$lib/server/db';
-import { assessments, exerciseProgress, exercises, exerciseTags, lessons } from '$lib/server/db/schema';
+import { assessments, exerciseProgress, exercises, exerciseTags, lessons, stories } from '$lib/server/db/schema';
 import { chat, type ChatResult } from './provider';
 import { learnerLevel, skillName } from './tutor';
 
@@ -87,17 +88,18 @@ export async function findMistake(
 ): Promise<Mistake | null> {
   const db = getDb();
   const [row] = await db
-    .select({ type: exercises.type, payload: exercises.payload, lesson: lessons.title, checkpoint: assessments.title })
+    .select({ type: exercises.type, payload: exercises.payload, lesson: lessons.title, checkpoint: assessments.title, story: stories.title })
     .from(exercises)
     .innerJoin(exerciseProgress, and(eq(exerciseProgress.exerciseId, exercises.id), eq(exerciseProgress.userId, userId)))
     .leftJoin(lessons, eq(lessons.id, exercises.lessonId))
     .leftJoin(assessments, eq(assessments.id, exercises.assessmentId))
+    .leftJoin(stories, eq(stories.id, exercises.storyId))
     .where(eq(exercises.id, exerciseId));
   const task = row && taskOf(row.type, row.payload as Payload);
-  if (!task) return null;
+  if (!task || (row.story && isSwitchedOff('/read'))) return null;
   const tags = await db.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
   return {
-    title: row.lesson ?? row.checkpoint ?? '',
+    title: row.lesson ?? row.checkpoint ?? row.story ?? '',
     type: row.type,
     ...task,
     answer,

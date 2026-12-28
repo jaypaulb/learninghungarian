@@ -466,3 +466,145 @@ export const drillSchema = z
       }
     }
   });
+
+// ---- stories (docs/story-authoring.md, "The story file") ----
+
+export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
+export const STORY_SERIES = /** @type {const} */ (['bedtime', 'budapest', 'real-life', 'hungary', 'classics', 'single']);
+/** Not a dictionary tag: a possessive ending with a case ending after it, `könyvemet` (my book, as an object). */
+export const POSSESSIVE_WITH_CASE = 'possessive-with-case';
+/** Nor is this: `látható` (can be seen), which the dictionary tags potential and present-participle. */
+export const POTENTIAL_PARTICIPLE = 'potential-participle';
+const COMBINATIONS = /** @type {const} */ ([POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE]);
+const grammarTag = z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS));
+
+// One accented letter can be written as two characters; clips and look-ups go by the exact text.
+const hungarian = z
+  .string()
+  .min(1)
+  .refine((s) => s === s.normalize('NFC'), 'accented letters must be single characters (Unicode NFC)')
+  .refine((s) => s === s.trim(), 'no spaces at the start or end');
+
+export const storyTokenSchema = z
+  .object({
+    t: hungarian.pipe(z.string().regex(/^[\p{L}\p{N}]+(?:[-–'’.:][\p{L}\p{N}]+)*$/u, 'a token is one word, without the punctuation around it')),
+    g: z.string().trim().min(1), // the English under the word
+    lemma: hungarian.optional(), // the dictionary form
+    parts: z.array(z.string().min(1)).min(1).optional(),
+    name: z.literal(true).optional(),
+    sound: z.literal(true).optional(),
+    // The author's answers to `stories:check`, needed only where it asks.
+    pos: z.string().min(1).optional(),
+    tags: z.array(grammarTag).optional(),
+    checked: z.string().trim().min(1).optional()
+  })
+  .strict()
+  .superRefine((w, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (w.parts && w.parts.join('') !== w.t) fail(`"${w.t}": parts join to "${w.parts.join('')}"`);
+    if (w.name && w.sound) fail(`"${w.t}": a name or a sound word, not both`);
+    if (!w.lemma && !w.name && !w.sound) fail(`"${w.t}" needs a lemma`);
+    if (w.name && !/^\p{Lu}/u.test(w.t)) fail(`"${w.t}": a name starts with a capital letter`);
+  });
+
+/** Why the tokens are not exactly the words of the sentence, in order; undefined when they are. */
+function tokenProblem(/** @type {string} */ hu, /** @type {{ t: string }[]} */ tokens) {
+  let at = 0;
+  for (const [i, { t }] of tokens.entries()) {
+    const gap = /^[\s\p{P}]*/u.exec(hu.slice(at))?.[0].length ?? 0;
+    // Without a gap the "token" is the rest of the word before it.
+    if (!hu.startsWith(t, at + gap) || (i > 0 && gap === 0)) return `expected the token "${t}" at "${hu.slice(at)}"`;
+    at += gap + t.length;
+  }
+  return /^[\s\p{P}]*$/u.test(hu.slice(at)) ? undefined : `no token for "${hu.slice(at).trim()}"`;
+}
+
+const storySentence = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'sentence id must be kebab-case'),
+    hu: hungarian,
+    en: z.string().trim().min(1),
+    speaker: z.enum(['a', 'b']).nullable().default(null),
+    tokens: z.array(storyTokenSchema).min(1)
+  })
+  .strict()
+  .superRefine((s, ctx) => {
+    const problem = tokenProblem(s.hu, s.tokens);
+    if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${s.id}: ${problem}` });
+  });
+
+// `srs` is left out of the exercise format on purpose: an answer in a story moves no review card.
+const storyQuestion = z
+  .object({
+    id: examKey,
+    type: z.enum(['mcq', 'dropdown', 'fill_blank']),
+    // The language of the prompt and of the choices: nothing may guess it. The answer of a fill_blank is
+    // Hungarian; translation and hint are English.
+    lang: z.object({ prompt: z.enum(['en', 'hu']), options: z.enum(['en', 'hu']).optional() }).strict(),
+    skills: skillTags,
+    payload: z.unknown()
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.type !== 'fill_blank' && !q.lang.options)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lang', 'options'], message: `${q.type}: say which language the options are in` });
+    const result = examItemPayloads[q.type].safeParse(q.payload);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['payload', ...issue.path], message: `${q.type}: ${issue.message}` });
+  });
+
+export const storySchema = z
+  .object({
+    id: z.string().regex(/^story-[a-z0-9]+(-[a-z0-9]+)*$/, 'a story id is story-<slug>'),
+    title: hungarian,
+    titleEn: z.string().trim().min(1),
+    level: z.enum(STORY_LEVELS),
+    series: z.enum(STORY_SERIES),
+    position: z.number().int().nonnegative().default(0), // order within the series
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    minutes: z.number().int().positive(),
+    illustration: illustrationSchema.optional(),
+    newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
+    newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    sentences: z.array(storySentence).min(1),
+    questions: z.array(storyQuestion).min(3).max(5).optional(),
+    phrases: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).min(3).max(5).optional()
+  })
+  .strict()
+  .superRefine((s, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (!unique(s.sentences.map((x) => x.id))) fail('duplicate sentence id');
+    if (!unique((s.questions ?? []).map((q) => q.id))) fail('duplicate question id');
+    if (!unique(s.newWords)) fail('a new word is listed twice');
+    const lemmas = new Set(s.sentences.flatMap((x) => x.tokens.map((w) => w.lemma)));
+    for (const word of s.newWords) if (!lemmas.has(word)) fail(`new word "${word}" is the lemma of no token`);
+  });
+
+/** content/wordlists/grammar-levels.yaml: the lowest level at which a story may use each form. */
+export const grammarLevelsSchema = z
+  .object({
+    tags: z.record(
+      z
+        .object({
+          level: z.enum(STORY_LEVELS).nullable(), // null: the course does not teach it
+          lesson: z.string().min(1).nullable(),
+          example: z.string().min(1),
+          note: z.string().min(1).optional()
+        })
+        .strict()
+        .refine((r) => (r.level === null) === (r.lesson === null), 'a level needs a lesson, and a form without one has neither')
+    ),
+    setForms: z.array(z.object({ form: hungarian, level: z.enum(STORY_LEVELS), lesson: z.string().min(1), en: z.string().min(1) }).strict())
+  })
+  .strict()
+  .superRefine((g, ctx) => {
+    const known = [...CANONICAL_TAGS, ...COMBINATIONS];
+    const missing = known.filter((t) => !(t in g.tags));
+    const extra = Object.keys(g.tags).filter((t) => !known.includes(t));
+    if (missing.length || extra.length)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
+  });
