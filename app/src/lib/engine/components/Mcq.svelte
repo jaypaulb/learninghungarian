@@ -1,7 +1,7 @@
 <script lang="ts">
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; options: string[]; correctIndex: number; translation?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { prompt: string; options: string[]; correctIndex: number; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let picked = $state<number | null>(null);
   let result = $state<AnswerClass | null>(null);
@@ -9,7 +9,7 @@
   function choose(i: number) {
     picked = i;
     result = i === payload.correctIndex ? 'correct' : 'wrong';
-    onResult?.(result);
+    onResult?.(result, undefined, payload.options[i]);
   }
 </script>
 

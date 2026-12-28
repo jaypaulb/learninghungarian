@@ -174,6 +174,14 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     })
   ],
   ['/api/tutor', () => learner('/api/tutor', { history: [{ role: 'user', content: 'Hello' }] })],
+  [
+    '/api/tutor/explain',
+    async () => {
+      const c = await learner('/api/tutor/explain', { exerciseId: answer.exerciseId, answer: 'x', result: 'wrong' });
+      await own({ ...c, path: '/api/attempts', body: answer });
+      return c;
+    }
+  ],
   ['/api/feedback', () => learner('/api/feedback', { message: 'Origin check test.' })],
   [
     '/api/progress/merge',
