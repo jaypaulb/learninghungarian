@@ -16,6 +16,8 @@
     "test:e2e": "node scripts/private-network.mjs playwright test",
     "dict:import": "node scripts/dict/import-kaikki.mjs",
     "dict:levels": "node scripts/dict/build-levels.mjs",
+    "dict:sentences": "node scripts/dict/build-sentences.mjs",
+    "dict:sentences:import": "node scripts/dict/import-sentences.mjs",
     "stories:new": "node scripts/story-tools.mjs new",
     "stories:tokens": "node scripts/story-tools.mjs tokens",
     "stories:review-prompt": "node scripts/story-tools.mjs review-prompt",

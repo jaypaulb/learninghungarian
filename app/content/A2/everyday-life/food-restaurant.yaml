@@ -1,6 +1,6 @@
 id: a2-food-restaurant
 title: "Food & ordering in a restaurant"
-version: 2
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -19,6 +19,9 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Verbs”"
   - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [food-ordering]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kérem az étlapot!"
 blocks:
   - type: prose
     payload:

@@ -1,6 +1,6 @@
 <script lang="ts">
   import HuText from '$lib/word/HuText.svelte';
-  import { dialogueSentence } from '../../../../scripts/content-strings.mjs';
+  import { dialogueSentence } from '../../../../scripts/dialogue.mjs';
   import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
 
   type Gap = { before: string; answer: string; after: string; translation?: string };

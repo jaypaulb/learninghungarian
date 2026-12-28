@@ -164,6 +164,8 @@ elif [ "$dictionary" = raw ]; then
 else
   npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
 fi
+step "Example sentences (sample)"
+npm run dict:sentences:import -- --file scripts/dict/sample-sentences.jsonl --unless-full
 # After the dictionary, which the importer checks the drills against.
 step "Content"
 npm run content:import || die "the content import failed.

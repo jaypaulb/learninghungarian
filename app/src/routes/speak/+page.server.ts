@@ -1,4 +1,4 @@
-import { and, asc, eq, isNotNull, ne } from 'drizzle-orm';
+import { and, asc, eq, isNotNull, ne, isNull } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { conversationAvailable } from '$lib/server/ai/conversation';
@@ -27,7 +27,7 @@ export const load: PageServerLoad = async ({ locals }) => {
         .from(exercises)
         .innerJoin(lessons, eq(lessons.id, exercises.lessonId))
         .innerJoin(modules, eq(modules.id, lessons.moduleId))
-        .where(and(eq(exercises.type, 'dialogue'), ne(lessons.status, 'draft')))
+        .where(and(eq(exercises.type, 'dialogue'), ne(lessons.status, 'draft'), isNull(exercises.retiredAt)))
         .orderBy(asc(modules.tier), asc(lessons.title));
   return { scenarios: list, aiAvailable: on, done: done.map((d) => d.id), dialogues };
 };

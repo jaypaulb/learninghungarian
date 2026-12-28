@@ -4,7 +4,7 @@ title: "The object: the ending -t"
 summary: "The thing that somebody sees, buys, eats or wants usually takes the ending -t, often with a linking vowel before it."
 level: A1
 skill: accusative
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 5, Nouns"
@@ -17,6 +17,9 @@ provenance:
 lessons: [a1-accusative]
 related: [vowel-harmony, definite-or-indefinite]
 drill: drill-accusative
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Várom a buszt."
 blocks:
   - type: prose
     payload:
