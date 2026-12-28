@@ -36,6 +36,6 @@ export DEV_USER_EMAIL=dev@example.com
 export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
 # The areas that are switched on in the menu, comma-separated (app/src/lib/features.ts). A package
 # that builds one adds its name after the dash: "${PUBLIC_FEATURES-read,practice}".
-export PUBLIC_FEATURES="${PUBLIC_FEATURES-}"
+export PUBLIC_FEATURES="${PUBLIC_FEATURES-exams}"
 # An inherited NODE_ENV=production would make `npm ci` skip the dev dependencies.
 unset NODE_ENV
