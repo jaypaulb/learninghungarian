@@ -88,6 +88,8 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
 - **Session bar** (`$lib/session/SessionBar.svelte`): on each step of a Today session, a strip in `action-tint` that sticks
   to the bottom of the screen (above the phone's menu) with "Step 2 of 4", the step's name and "Next".
   On a story with audio it stands at the end of the page instead, because the story player has that place.
+- **Without a connection** (`$lib/offline/`): "Offline" as a small `warning-tint` badge beside the name in the header; one line at the top
+  of the page for "This needs a connection" and "A new version is ready". Neither is fixed, so they cover nothing.
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion

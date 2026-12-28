@@ -29,6 +29,17 @@ History:
 
 4. Saint Stephen (`B1/az-elso-kiraly`).
 5. 15 March 1848 and what followed (`B1/egy-esos-nap-marciusban`).
+6. The twentieth century: Trianon, 1956, 1989 (`B1/nagymama-doboza`).
+
+Literature and music:
+
+7. Petőfi and Arany (`B1/a-ket-kolto`).
+8. Bartók and Kodály (`B1/a-doboz-amely-enekel`).
+9. Attila József (`B1/pista-kaveja`).
+
+Institutions:
+
+10. Parliament and its building (`B1/hol-van-a-nagy-terem`).
 
 Later readers are added here in the pull request that brings them.
 
