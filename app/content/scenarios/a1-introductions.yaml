@@ -1,0 +1,37 @@
+id: a1-introductions
+title: Introducing yourself at a language course
+level: A1
+register: informal
+setting: The first lesson of a Hungarian course. The person next to you starts talking to you.
+aiRole: another student on the course
+learnerRole: "a new student, who can use an invented name"
+goals:
+  - say your name
+  - name the country or town you come from
+  - say which languages you speak
+  - ask the other student at least one question about themselves
+opening:
+  hu: Szia! Hogy hívnak?
+  en: "Hi! What's your name?"
+phrases:
+  - { hu: Szia! Paul vagyok., en: "Hi! I'm Paul." }
+  - { hu: És téged hogy hívnak?, en: "And what's your name?" }
+  - { hu: Angol vagyok., en: "I'm English." }
+  - { hu: Londonból jöttem., en: I come from London. }
+  - { hu: "Angolul beszélek, és egy kicsit magyarul.", en: I speak English and a little Hungarian. }
+  - { hu: Te honnan jöttél?, en: Where do you come from? }
+  - { hu: Milyen nyelveken beszélsz?, en: What languages do you speak? }
+  - { hu: Hol laksz?, en: Where do you live? }
+  - { hu: "Örülök, hogy megismertelek.", en: Nice to meet you. }
+  - { hu: Szia!, en: Bye! }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a1-review (A1 review: introduce yourself)"
+  - "This course, lesson a1-greetings (Greetings & polite phrases)"
+  - "This course, lesson a1-pronouns-questions (Personal pronouns & basic questions)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

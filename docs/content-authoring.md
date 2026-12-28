@@ -105,7 +105,7 @@ sources: ["..."]
 provenance: { authoredBy: "...", validatedBy: "...", validatedOn: "2026-12-28" }
 ```
 
-Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints). English: `title`, `setting`, `aiRole`, `learnerRole`, `goals` and every `en`. Every goal should be reachable with the phrases. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
+Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints). English: `title`, `setting`, `aiRole`, `learnerRole`, `goals` and every `en`. Every goal should be reachable with the phrases. Write a goal as something the learner says or asks ("ask what you should do", not "find out" or "agree"), so that two readers of the transcript would agree whether it was met. While the AI is off, learners have only the opening and the phrases, so together these must be enough to act the scene out. If a goal is to respond to an argument, let the opening contain one. The conversation never asks for a real name or address: say in `learnerRole` or the goal that it can be invented. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
 
 ## Drills
 
