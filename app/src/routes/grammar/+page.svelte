@@ -24,6 +24,7 @@
     id="grammar-search"
     type="search"
     autocomplete="off"
+    maxlength="100"
     bind:value={query}
     class="mt-1 min-h-11 w-full rounded-md border border-line bg-card px-3 text-text-strong"
   />

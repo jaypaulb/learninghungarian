@@ -40,6 +40,9 @@ describe('grammar files', () => {
     ['an unknown skill', { skill: 'nope' }, /unknown skill tag/],
     ['a misspelt field', { blocks: [{ type: 'example', payload: { ...example.payload, note: 'x' } }] }, /note/],
     ['typed Hungarian that nothing checks', withTable(['hu', 'en', 'hu'], { forms: undefined }), /needs forms, or handTyped/],
+    ['handTyped without a reviewer', withTable(['hu', 'en', 'hu'], { forms: undefined, handTyped: 'skip' }), /handTyped/],
+    ['a redirect from a page that is not retired', { redirect: 't' }, /only a retired page redirects/],
+    ['a redirect to nowhere', { retired: true, redirect: 'nope' }, /no grammar topic "nope"/],
     ['a hu column left out of the check', withTable(['hu', 'hu', 'hu'], {}), /every hu column/],
     ['audio on English', withTable(['hu', 'en', 'hu'], { audioColumns: [1] }), /only a hu column/],
     ['a short row', withTable(['hu', 'en', 'hu'], { rows: [['ház', 'house']] }), /one cell per column/]
@@ -49,6 +52,15 @@ describe('grammar files', () => {
 
   it('refuses a file whose name is not its id', () => {
     expect(() => discover({}, { includeDrafts: true }, 'other')).toThrow(/must be the file name/);
+  });
+
+  it('refuses a published page that names a draft, also when drafts are imported', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'content-grammar-'));
+    mkdirSync(join(dir, 'grammar'));
+    cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
+    writeFileSync(join(dir, 'grammar/t.yaml'), stringify({ ...topic, related: ['u'] }));
+    writeFileSync(join(dir, 'grammar/u.yaml'), stringify({ ...topic, id: 'u', status: 'draft' }));
+    expect(() => type.discover(dir, { includeDrafts: true })).toThrow(/"u" is not a published page/);
   });
 
   it('lists its audio, its Hungarian and its blocks', () => {
@@ -62,13 +74,18 @@ describe('grammar files', () => {
 
 // Requires DATABASE_URL with the content imported (the drill and the dictionary sample).
 describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
-  async function importing(change: object) {
+  async function importing(change: object, before: object[] = []) {
     const { default: pg } = await import('pg');
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await client.connect();
+    const run = (c: object) => type.importAll(client as never, discover({ id: 't', drill: 'drill-inessive', ...c }, { includeDrafts: true }, (c as { id?: string }).id ?? 't'));
     try {
       await client.query('BEGIN');
-      return await type.importAll(client as never, discover({ id: 't', drill: 'drill-inessive', ...change }));
+      await client.query('DELETE FROM grammar_topics');
+      for (const earlier of before) await run(earlier);
+      const summary = await run(change);
+      const rows = (await client.query('SELECT id, retired, redirect_to FROM grammar_topics')).rows;
+      return { summary, rows };
     } finally {
       await client.query('ROLLBACK');
       await client.end();
@@ -76,13 +93,30 @@ describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
   }
 
   it('takes a page whose forms agree with the dictionary', async () => {
-    await expect(importing({})).resolves.toBe('1 grammar topics');
+    await expect(importing({})).resolves.toMatchObject({ summary: '1 grammar topics' });
+  });
+
+  it('keeps the row of a retired page', async () => {
+    await expect(importing({ retired: true }, [{}])).resolves.toMatchObject({ rows: [{ id: 't', retired: true, redirect_to: null }] });
+  });
+
+  it.each([
+    ['removing a published page', { id: 'u' }],
+    ['setting a published page back to draft', { status: 'draft' }]
+  ])('refuses %s', async (_, change) => {
+    await expect(importing(change, [{}])).rejects.toThrow(/would disappear: \/grammar\/t/);
   });
 
   it.each([
     ['a wrong form', withTable(['hu', 'en', 'hu'], { rows: [['ház', 'house', 'házben']], audioColumns: undefined }), /the table says "házben", the dictionary "házban"/],
+    [
+      'a paradigm passed off as hand-typed',
+      withTable(['hu', 'en', 'hu'], { forms: undefined, audioColumns: undefined, rows: [['ház', 'house', 'házben']], handTyped: { why: 'no reason that holds at all', reviewedBy: 'nobody' } }),
+      /handTyped is refused.*"ház"/
+    ],
     ['a drill that does not exist', { drill: 'nope' }, /no published drill "nope"/],
-    ['a lesson that does not exist', { lessons: ['nope'] }, /no lesson "nope"/]
+    ['a lesson that does not exist', { lessons: ['nope'] }, /no published lesson "nope"/],
+    ['a draft lesson on a published page', { lessons: ['a1-smoke-test'] }, /no published lesson "a1-smoke-test"/]
   ])('refuses %s', async (_, change, message) => {
     await expect(importing(change)).rejects.toThrow(message);
   });

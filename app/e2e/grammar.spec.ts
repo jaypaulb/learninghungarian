@@ -20,6 +20,11 @@ test.describe('signed in', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE);
     await expect(page.getByRole('cell', { name: 'szobában' })).toBeVisible();
+    // Every Hungarian cell and example says so to a screen reader, the ones without audio too.
+    await expect(page.locator('main table [lang="hu"]')).toHaveText(
+      ['ház', 'házban', 'bolt', 'boltban', 'szoba', 'szobában', 'kert', 'kertben', 'étterem', 'étteremben']
+    );
+    await expect(page.locator('main p[lang="hu"]').first()).toHaveText('A kulcs a táskámban van.');
     await expect(page.getByRole('button', { name: 'Hear szobában' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Hear it spoken' })).toHaveCount(3);
     await expect(page.locator('head title')).toHaveCount(1);

@@ -472,9 +472,9 @@ export const grammarTopics = pgTable('grammar_topics', {
   level: cefrTier('level').notNull(),
   skill: text('skill').notNull(), // an id from content/skills.yaml
   status: lessonStatus('status').notNull(),
-  drillId: text('drill_id')
-    .notNull()
-    .references(() => drills.id),
+  drillId: text('drill_id').references(() => drills.id), // null only for a retired page
+  retired: boolean('retired').notNull().default(false),
+  redirectTo: text('redirect_to'), // where a retired page's address leads; null: gone
   lessons: text('lessons').array().notNull(),
   related: text('related').array().notNull(),
   blocks: jsonb('blocks').$type<{ type: string; payload: Record<string, unknown> }[]>().notNull(),

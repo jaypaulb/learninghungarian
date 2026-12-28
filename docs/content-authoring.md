@@ -219,35 +219,51 @@ To put a round on another page, load `buildRound(drillId, userId, size)` on the 
 | `version` | Raise it whenever `title`, `summary`, `level` or `blocks` change. |
 | `status` | `draft`, `reviewed` or `community_verified`, as for lessons ([review gate](#the-moe-validation-gate-mandatory-before-status-reviewed)). |
 | `sources`, `provenance` | As for lessons. |
+| `retired`, `redirect` | See [Taking a page down](#taking-a-page-down). |
 | `drill` | **Required.** The `id` of a [drill](#drills) that practises the point. It must be published, so a reviewed page needs a reviewed drill: write the drill first. |
 | `lessons` | Ids of the lessons that teach the point. The page lists them under "Taught in", and each of those lessons links back under "Grammar". The link is set here only; do not edit the lesson. |
 | `related` | Ids of other grammar pages, listed under "Related". The link is one way: name it on both pages if it should go both ways. |
 | `blocks` | What the page says, in order: the four block types of lessons. |
 
-A missing drill, lesson or related page stops the import, which in production stops the container: check with `npm run content:import` before you push.
+A missing drill, lesson or related page stops the import, which in production stops the container: check with `npm run content:import` before you push. A page that is not a `draft` may name only published drills, lessons and pages, also on your machine where drafts are imported.
+
+### Taking a page down
+
+A published address never just disappears: the import refuses to run if a published page's file is deleted, renamed or set back to `draft`. Keep the file and add `retired: true`. The address then answers 410 (gone), or with `redirect: <id>` sends visitors to that published page. A retired page is in no list and not in the sitemap. To rename a page, copy it to the new file and id, and retire the old one with `redirect`. The import can only see this against a database that already has the page, so your own fresh database will not warn you.
 
 ### Blocks
 
 `prose` (`text`) and `callout` (`text`) are **English**, plain text without markup. A Hungarian word in them is only checked if it has an accented letter, so keep Hungarian sentences in examples and tables. `example` (`hungarian`, `english`) always has audio.
 
-`table` has `lang` (one `hu`, `en` or `quoted` per column, which content:qa reads) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every table with a `hu` column says how its Hungarian is checked, with one of:
+`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. Every table with a `hu` column says how its Hungarian is checked, with one of:
 
 - **`forms` (use this for every paradigm).** `lemma` is the column with the dictionary word, `pos` its part of speech, and `columns` gives each other `hu` column its grammar tags (the tags of [drills](#the-form-comes-from-the-dictionary)). The import compares every cell with the dictionary and refuses the file when a cell differs, the dictionary has two such forms, or only a doubtful one. Type the form; the import proves it. Every `hu` column must be the lemma or be listed. A cell is the bare form, without article or punctuation.
-- **`handTyped: "<why>"`**, only for what `forms` cannot express: endings on their own (`-ban`), phrases, or forms with no tags in the dictionary (`bennem`). Nothing checks these but the spelling check and the reviewers, so give each one to the review.
+- **`handTyped`, the exception**, only for what the dictionary cannot check: endings on their own (`-ban`) and phrases. It needs `why` (a sentence) and `reviewedBy` (who checked these cells):
+
+  ```yaml
+  handTyped: { why: "phrases with an article, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+  ```
+
+  The import refuses it when a one-word `hu` cell is a word or certain form the dictionary has: use `forms` then. What remains goes through the content checks' spelling like any Hungarian.
+
+With an empty or sample dictionary these checks are skipped or partial, and production imports what it is given: run the import once with `scripts/dev-setup.sh --reset-db --with-dictionary` before you finish a page, and read its output.
 
 Examples are typed by hand too, and are checked the same way: spelling, words and the model review. Reuse reviewed sentences from lessons where you can: they need no new review and their audio exists. New audio is made as in [Audio](#audio) (`npm run audio:generate -- --bundle <name>`, then `audio:qa` and `audio:push`); the import fails without it.
-
-**The import only checks forms against the words it has.** The committed sample has 2,000 words: a word outside it gives a warning and no check. Before you finish a page, run `scripts/dev-setup.sh --reset-db --with-dictionary` and read the import's output.
 
 ### Links to words
 
 A page has no field for words. The words of a `forms` table are its `lemma` column, stored with the page, which is where word pages can link from and to once the dictionary area exists. Do not write addresses in the text.
 
+### What a page cannot express yet
+
+- A highlighted ending, or any other markup, inside an example, a paragraph or a cell.
+- Headings, lists, or a language mark on a Hungarian word inside `prose` or `callout`.
+
 ### House style
 
 - At most 250 words of explanation (`prose` and `callout` together).
 - Lead with what it means in English, then the shape.
-- One table.
+- One table. Two are accepted by the import but are against the style: usually it is two pages.
 - Three to six examples.
 - One callout, for the single trap.
 - Cite a section number only if you have checked it in the book.
@@ -266,7 +282,7 @@ skill: inessive-superessive
 version: 1
 status: reviewed
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"

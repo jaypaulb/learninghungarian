@@ -597,6 +597,33 @@ async function checkTables(client, docs) {
   if (errors.length) throw new Error(errors.join('\n'));
 }
 
+/**
+ * `handTyped` is for what the dictionary cannot check. A bare word that it has as a certain form, or
+ * as a word with forms, belongs in a table with `forms`. Phrases and endings (`-ban`) are not looked up.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkHandTyped(client, docs) {
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, lang, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.handTyped) continue;
+      const cells = payload.rows.flatMap((/** @type {string[]} */ row) => row.filter((cell, c) => lang[c] === 'hu' && /^\p{L}+$/u.test(cell)));
+      const { rows } = await client.query(
+        `SELECT f.form AS word FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
+           WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL
+         UNION
+         SELECT e.lemma FROM dict_entries e
+           WHERE e.lemma = ANY($1) AND e.retired_at IS NULL AND EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id)`,
+        [cells]
+      );
+      if (rows.length)
+        errors.push(`${d.file} block ${i}: handTyped is refused, as the dictionary can check ${rows.map((r) => `"${r.word}"`).join(', ')}: use forms`);
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
 /** The words of English text that can only be Hungarian, for `content:qa`. */
 const accented = (/** @type {string} */ s) => (s.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' ');
 
@@ -610,8 +637,9 @@ const grammar = {
     const docs = /** @type {any[]} */ ([]);
     if (!existsSync(root)) return docs;
     const skills = new Set(loadSkills(contentDir).map((s) => s.id));
-    const files = readdirSync(root).sort().filter((f) => f.endsWith('.yaml'));
-    for (const f of files) {
+    const all = /** @type {any[]} */ ([]);
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
       const file = join(root, f);
       const parsed = grammarSchema.safeParse(loadYaml(file));
       if (!parsed.success) {
@@ -620,39 +648,63 @@ const grammar = {
       const topic = parsed.data;
       if (`${topic.id}.yaml` !== f) throw new Error(`${file}: the id "${topic.id}" is the page's address and must be the file name`);
       if (!skills.has(topic.skill)) throw new Error(`${file}: unknown skill tag "${topic.skill}" (see content/skills.yaml)`);
-      const unknown = topic.related.find((id) => !files.includes(`${id}.yaml`));
-      if (unknown) throw new Error(`${file}: related: there is no grammar topic "${unknown}"`);
-      if (topic.status === 'draft' && !includeDrafts) continue;
-      docs.push({ ...topic, file });
+      all.push({ ...topic, file });
+    }
+    // Checked with the drafts in hand: what passes here must also start where drafts are not imported.
+    const byId = new Map(all.map((t) => [t.id, t]));
+    const live = (/** @type {any} */ t) => t.status !== 'draft' && !t.retired;
+    for (const topic of all) {
+      for (const [field, id] of [...topic.related.map((/** @type {string} */ id) => ['related', id]), ...(topic.redirect ? [['redirect', topic.redirect]] : [])]) {
+        const target = byId.get(id);
+        if (!target) throw new Error(`${topic.file}: ${field}: there is no grammar topic "${id}"`);
+        const needsPublished = field === 'redirect' || live(topic);
+        if (needsPublished && !live(target)) throw new Error(`${topic.file}: ${field}: "${id}" is not a published page (draft or retired)`);
+      }
+      if (topic.status !== 'draft' || includeDrafts) docs.push(topic);
     }
     return docs;
   },
 
   async importAll(client, docs) {
+    // An address that was published stays: its page is kept, or retired in its file.
+    const kept = docs.filter((/** @type {any} */ d) => d.status !== 'draft').map((/** @type {{ id: string }} */ d) => d.id);
+    const vanishing = await client.query("SELECT id FROM grammar_topics WHERE status <> 'draft' AND id <> ALL($1) ORDER BY id", [kept]);
+    if (vanishing.rows.length)
+      throw new Error(
+        `published grammar pages would disappear: ${vanishing.rows.map((r) => `/grammar/${r.id}`).join(', ')}. ` +
+          'Keep each file under its id and its published status; to take a page down add `retired: true`, and `redirect: <id>` if another page replaces it.'
+      );
     await checkTables(client, docs);
+    await checkHandTyped(client, docs);
     for (const d of docs) {
-      const drill = await client.query('SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL', [d.drill]);
-      if (!drill.rowCount) throw new Error(`${d.file}: there is no published drill "${d.drill}"`);
-      const found = (await client.query('SELECT id FROM lessons WHERE id = ANY($1)', [d.lessons])).rows.map((r) => r.id);
-      const missing = d.lessons.find((/** @type {string} */ id) => !found.includes(id));
-      if (missing) throw new Error(`${d.file}: there is no lesson "${missing}"`);
-      // `lang` is for content:qa only, so changing it needs no new version.
+      const published = d.status !== 'draft';
+      const drill = await client.query("SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL AND (status <> 'draft' OR NOT $2)", [d.drill, published]);
+      // A retired page asks nothing, so it may outlive its drill and lessons.
+      if (!d.retired) {
+        if (!drill.rowCount) throw new Error(`${d.file}: there is no published drill "${d.drill}"`);
+        const found = (await client.query("SELECT id FROM lessons WHERE id = ANY($1) AND (status <> 'draft' OR NOT $2)", [d.lessons, published])).rows.map((r) => r.id);
+        const missing = d.lessons.find((/** @type {string} */ id) => !found.includes(id));
+        if (missing) throw new Error(`${d.file}: there is no published lesson "${missing}"`);
+      }
+      // `lang` marks the language and is not content, so changing it needs no new version.
       const hash = contentHash({ title: d.title, summary: d.summary, level: d.level, blocks: d.blocks.map((/** @type {any} */ { lang, ...b }) => b) });
       const row = (await client.query('SELECT content_version, content_hash FROM grammar_topics WHERE id=$1', [d.id])).rows[0];
       guardVersion('grammar topic', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
-      const blocks = d.blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ type: b.type, payload: enrichBlock(b, `${d.file} block ${i}`) }));
+      const blocks = d.blocks.map((/** @type {any} */ b, /** @type {number} */ i) => {
+        const payload = enrichBlock(b, `${d.file} block ${i}`);
+        return { type: b.type, payload: b.lang ? { ...payload, lang: b.lang } : payload };
+      });
       await client.query(
-        `INSERT INTO grammar_topics (id, title, summary, level, skill, status, drill_id, lessons, related, blocks, sources, content_version, content_hash)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+        `INSERT INTO grammar_topics (id, title, summary, level, skill, status, drill_id, lessons, related, blocks, sources, content_version, content_hash, retired, redirect_to)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
          ON CONFLICT (id) DO UPDATE SET title=$2, summary=$3, level=$4, skill=$5, status=$6, drill_id=$7, lessons=$8,
-           related=$9, blocks=$10, sources=$11, content_version=$12, content_hash=$13`,
-        [d.id, d.title, d.summary, d.level, d.skill, d.status, d.drill, d.lessons, d.related, JSON.stringify(blocks), JSON.stringify(d.sources), d.version, hash]
+           related=$9, blocks=$10, sources=$11, content_version=$12, content_hash=$13, retired=$14, redirect_to=$15`,
+        [d.id, d.title, d.summary, d.level, d.skill, d.status, drill.rowCount ? d.drill : null, d.lessons, d.related, JSON.stringify(blocks), JSON.stringify(d.sources),
+          d.version, hash, d.retired, d.redirect ?? null]
       );
     }
-    const removed = await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1) RETURNING id', [
-      docs.map((/** @type {{ id: string }} */ d) => d.id)
-    ]);
-    for (const row of removed.rows) console.warn(`WARN grammar topic removed, as it is no longer published in the content: ${row.id}`);
+    // Only drafts can be left over: they were never published.
+    await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1)', [docs.map((/** @type {{ id: string }} */ d) => d.id)]);
     return `${docs.length} grammar topics`;
   },
 
@@ -674,12 +726,7 @@ const grammar = {
           p.rows.forEach((/** @type {string[]} */ row, /** @type {number} */ r) =>
             row.forEach((cell, c) => {
               const where = `${at}.rows[${r}][${c}]`;
-              if (lang[c] === 'hu') add(cell, where);
-              else if (lang[c] === 'en') add(accented(cell), where);
-              else {
-                for (const [, quote] of cell.matchAll(/(?<!\p{L})'(.+?)'(?!\p{L})/gu)) add(quote, where);
-                add(accented(cell.replace(/(?<!\p{L})'(.+?)'(?!\p{L})/gu, ' ')), where);
-              }
+              add(lang[c] === 'hu' ? cell : accented(cell), where);
             })
           );
         } else add(accented(p.text), `${at}.text`);

@@ -1,10 +1,10 @@
-import { asc, count, ne } from 'drizzle-orm';
+import { and, asc, count, eq, ne } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { grammarTopics } from '$lib/server/db/schema';
 import { registerSitemapSource } from '../sitemap';
 
 // The index, then every published page.
-const published = ne(grammarTopics.status, 'draft');
+const published = and(ne(grammarTopics.status, 'draft'), eq(grammarTopics.retired, false));
 
 registerSitemapSource('grammar', {
   under: '/grammar',

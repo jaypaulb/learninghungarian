@@ -465,7 +465,10 @@ const tablePayload = z
       })
       .strict()
       .optional(),
-    handTyped: words.optional() // why the dictionary cannot check the Hungarian of this table
+    handTyped: z // the exception, for Hungarian the dictionary cannot check
+      .object({ why: words.min(20, 'say why the dictionary cannot check this table'), reviewedBy: words })
+      .strict()
+      .optional()
   })
   .strict();
 
@@ -474,7 +477,7 @@ const grammarBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('prose'), payload: z.object({ text: words }).strict() }).strict(),
   z.object({ type: z.literal('callout'), payload: z.object({ text: words }).strict() }).strict(),
   z.object({ type: z.literal('example'), payload: z.object({ hungarian: words, english: words }).strict() }).strict(),
-  z.object({ type: z.literal('table'), lang: z.array(z.enum(['hu', 'en', 'quoted'])), payload: tablePayload }).strict()
+  z.object({ type: z.literal('table'), lang: z.array(z.enum(['hu', 'en'])), payload: tablePayload }).strict()
 ]);
 
 export const grammarSchema = z
@@ -491,11 +494,14 @@ export const grammarSchema = z
     lessons: z.array(kebab).default([]).refine(unique, 'the same lesson twice'),
     related: z.array(kebab).default([]).refine(unique, 'the same topic twice'),
     drill: kebab,
+    retired: z.boolean().default(false), // the address answers "gone", or leads to `redirect`
+    redirect: kebab.optional(),
     blocks: z.array(grammarBlockSchema).min(1)
   })
   .strict()
   .superRefine((topic, ctx) => {
     if (topic.related.includes(topic.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['related'], message: 'a topic is not related to itself' });
+    if (topic.redirect && !topic.retired) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['redirect'], message: 'only a retired page redirects' });
     topic.blocks.forEach((block, i) => {
       if (block.type !== 'table') return;
       const { headers, rows, audioColumns = [], forms, handTyped } = block.payload;
@@ -506,7 +512,7 @@ export const grammarSchema = z
       if (audioColumns.some((c) => !hungarian.includes(c))) fail('only a hu column can have audio');
       if (forms && handTyped) fail('forms and handTyped exclude each other');
       if (!forms) {
-        if (hungarian.length && !handTyped) fail('a table with a hu column needs forms, or handTyped with the reason');
+        if (hungarian.length && !handTyped) fail('a table with a hu column needs forms, or handTyped with why and reviewedBy');
         return;
       }
       const checked = Object.keys(forms.columns).map(Number);
