@@ -4,6 +4,7 @@
   import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
+  import HuText from '$lib/word/HuText.svelte';
   import GradeButtons from './GradeButtons.svelte';
 
   let { payload, onResult }: { payload: { front: string; back: string; audioUrl?: string }; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
@@ -24,22 +25,27 @@
       🃏 Flashcard: do you know what this means? Recall it, then tap the card to check.
     </p>
   </div>
-  <button
-    onclick={() => !graded && (flipped = !flipped)}
-    class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center hover:bg-slate-100"
-  >
-    <span class="sr-only">flip card:</span>
-    {#if graded}
-      <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
+  {#if graded}
+    <!-- only now can the words be tapped: before, a tap would give the meaning away -->
+    <div class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
+      <span class="text-lg font-semibold text-slate-700" lang="hu"><HuText text={payload.front} /></span>
       <span class="mx-2 text-slate-600">=</span>
       <span class="text-lg text-teal-700">{payload.back}</span>
-    {:else if flipped}
-      <span class="text-lg font-semibold text-slate-700">{payload.back}</span>
-    {:else}
-      <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
-      <span class="mt-1 block text-xs font-normal text-slate-600">tap to reveal</span>
-    {/if}
-  </button>
+    </div>
+  {:else}
+    <button
+      onclick={() => (flipped = !flipped)}
+      class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center hover:bg-slate-100"
+    >
+      <span class="sr-only">flip card:</span>
+      {#if flipped}
+        <span class="text-lg font-semibold text-slate-700">{payload.back}</span>
+      {:else}
+        <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
+        <span class="mt-1 block text-xs font-normal text-slate-600">tap to reveal</span>
+      {/if}
+    </button>
+  {/if}
   {#if flipped && !graded}
     <p class="mt-2 text-center text-xs text-slate-600">Be honest: this schedules when you'll see the word again.</p>
     <div class="mt-1"><GradeButtons onGrade={grade} /></div>

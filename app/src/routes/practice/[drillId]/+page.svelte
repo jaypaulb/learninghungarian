@@ -2,6 +2,7 @@
   import { invalidate } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import DrillRound from '$lib/drills/DrillRound.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   let { data } = $props();
 </script>
 
@@ -18,6 +19,8 @@
     {data.drill.level} · {data.drill.status === 'community_verified' ? 'community-verified' : data.drill.status === 'reviewed' ? 'AI-drafted, provisional' : 'draft'}
     {#if !data.user}· You are not signed in, so your answers are not kept.{/if}
   </p>
+
+  <KeyboardSwitch />
 
   {#if data.items.length > 0}
     {#key data.items}
