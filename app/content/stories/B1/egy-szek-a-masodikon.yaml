@@ -1,0 +1,462 @@
+id: story-egy-szek-a-masodikon
+title: "Egy szék a másodikon"
+titleEn: "A chair on the second floor"
+level: B1
+series: budapest
+position: 51
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["lakó", "gyűlés", "lift", "szavaz", "udvar"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "A kapun egy papír van: „Kedden hatkor gyűlés az udvaron! Téma: legyen lift a házban?”"
+    en: "There is a notice on the gate: \"Meeting on Tuesday at six in the courtyard! Subject: should there be a lift in the building?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kapun", g: "on the gate", lemma: "kapu", parts: ["kapu", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Kedden", g: "on Tuesday", lemma: "kedd", parts: ["Kedd", "en"] }
+      - { t: "hatkor", g: "at six", lemma: "hat", parts: ["hat", "kor"] }
+      - { t: "gyűlés", g: "meeting", lemma: "gyűlés" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "Téma", g: "subject", lemma: "téma" }
+      - { t: "legyen", g: "should there be", lemma: "lesz" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "in the building", lemma: "ház", parts: ["ház", "ban"] }
+  - id: s2
+    hu: "David nagyon örül. A harmadikon lakik, és mindennap legalább négyszer megy fel a lépcsőn."
+    en: "David is very glad. He lives on the third floor, and he goes up the stairs at least four times every day."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "örül", g: "is glad", lemma: "örül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadikon", g: "on the third", lemma: "harmadik", parts: ["harmadik", "on"] }
+      - { t: "lakik", g: "he lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindennap", g: "every day", lemma: "mindennap" }
+      - { t: "legalább", g: "at least", lemma: "legalább" }
+      - { t: "négyszer", g: "four times", lemma: "négyszer" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "on the stairs", lemma: "lépcső", parts: ["lépcső", "n"] }
+  - id: s3
+    hu: "Hatkor csak David ül az udvaron, egy listával a kezében. Negyed hétkor megérkezik Ádám."
+    en: "At six only David is sitting in the courtyard, with a list in his hand. At a quarter past six Ádám arrives."
+    tokens:
+      - { t: "Hatkor", g: "at six", lemma: "hat", parts: ["Hat", "kor"] }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "David", g: "David", name: true }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "listával", g: "with a list", lemma: "lista", parts: ["listá", "val"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "Negyed", g: "quarter", lemma: "negyed" }
+      - { t: "hétkor", g: "at seven (a quarter towards seven)", lemma: "hét", parts: ["hét", "kor"] }
+      - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+  - id: s4
+    hu: "– Hol vannak a többiek? – Nincs baj, hatra hívtak minket. Tehát fél hétkor kezdünk."
+    en: "\"Where are the others?\" \"Don't worry, they asked us to come at six. So we'll start at half past six.\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "hatra", g: "for six", lemma: "hat" }
+      - { t: "hívtak", g: "they called (asked to come)", lemma: "hív", parts: ["hív", "t", "ak"] }
+      - { t: "minket", g: "we (us, object)", lemma: "mi", pos: "pron" }
+      - { t: "Tehát", g: "so", lemma: "tehát" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "hétkor", g: "at seven (half past six)", lemma: "hét", parts: ["hét", "kor"] }
+      - { t: "kezdünk", g: "we begin", lemma: "kezd", parts: ["kezd", "ünk"] }
+  - id: s5
+    hu: "Fél hétkor tényleg ott van az egész ház. Péter áll fel először. – Kedves lakók! A liftről szeretnék beszélni."
+    en: "At half past six the whole building really is there. Péter is the first to stand up. \"Dear residents! I'd like to talk about the lift.\""
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "hétkor", g: "at seven (half past six)", lemma: "hét", parts: ["hét", "kor"] }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "lakók", g: "residents", lemma: "lakó", parts: ["lakó", "k"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "liftről", g: "about the lift", lemma: "lift", parts: ["lift", "ről"] }
+      - { t: "szeretnék", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "k"] }
+      - { t: "beszélni", g: "to talk", lemma: "beszél", parts: ["beszél", "ni"] }
+  - id: s6
+    hu: "– Én pedig a biciklikről! – mondja egy néni az elsőről. – Megint a lépcső előtt állnak!"
+    en: "\"And I'd like to talk about the bicycles!\" says an old lady from the first floor. \"They're in front of the stairs again!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "biciklikről", g: "about the bicycles", lemma: "bicikli", parts: ["bicikli", "k", "ről"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "old lady", lemma: "néni" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "elsőről", g: "from the first", lemma: "első", parts: ["első", "ről"] }
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcső", g: "stairs", lemma: "lépcső" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állnak", g: "they stand", lemma: "áll", parts: ["áll", "nak"] }
+  - id: s7
+    hu: "– Ez nem ide tartozik – mondja Péter udvariasan."
+    en: "\"That's beside the point,\" says Péter politely."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ide", g: "to here", lemma: "ide" }
+      - { t: "tartozik", g: "belongs", lemma: "tartozik", parts: ["tartoz", "ik"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "udvariasan", g: "politely", lemma: "udvariasan" }
+  - id: s8
+    hu: "– És ki eszi meg a virágaimat? – kérdezi László. Mindenki Kati néni macskájára néz."
+    en: "\"And who is eating my flowers?\" asks László. Everybody looks at Auntie Kati's cat."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "eszi", g: "eats", lemma: "eszik", pos: "verb" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágaimat", g: "my flowers (object)", lemma: "virág", parts: ["virág", "aim", "at"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "László", g: "László", name: true }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "macskájára", g: "at her cat", lemma: "macska", parts: ["macská", "já", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+  - id: s9
+    hu: "Egy óráig beszélnek a biciklikről, a virágokról és a kapuról, amely mindig nyitva van."
+    en: "For an hour they talk about the bicycles, the flowers, and the gate, which is always open."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óráig", g: "for an hour", lemma: "óra", parts: ["órá", "ig"] }
+      - { t: "beszélnek", g: "they talk", lemma: "beszél", parts: ["beszél", "nek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "biciklikről", g: "about the bicycles", lemma: "bicikli", parts: ["bicikli", "k", "ről"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "virágokról", g: "about the flowers", lemma: "virág", parts: ["virág", "ok", "ról"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuról", g: "about the gate", lemma: "kapu", parts: ["kapu", "ról"] }
+      - { t: "amely", g: "which", lemma: "amely" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "nyitva", g: "open", lemma: "nyitva" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s10
+    hu: "Végül David felteszi a kezét. – Elnézést! És a lift?"
+    en: "In the end David puts up his hand. \"Excuse me! And the lift?\""
+    tokens:
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "David", g: "David", name: true }
+      - { t: "felteszi", g: "puts up", lemma: "feltesz", parts: ["feltesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kezét", g: "his hand (object)", lemma: "kéz" }
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+  - id: s11
+    hu: "– Persze, a lift! – mondja Péter. – Szavazzunk! Ki van mellette?"
+    en: "\"Of course, the lift!\" says Péter. \"Let's vote! Who is in favour?\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Szavazzunk", g: "let's vote", lemma: "szavaz", parts: ["Szavaz", "z", "unk"] }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mellette", g: "beside it (in favour)", lemma: "mellette" }
+  - id: s12
+    hu: "Nyolc kéz megy fel. Kati néni keze nem."
+    en: "Eight hands go up. Auntie Kati's hand does not."
+    tokens:
+      - { t: "Nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "kéz", g: "hand", lemma: "kéz" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "keze", g: "her hand", lemma: "kéz" }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s13
+    hu: "– Kati néni, maga is a harmadikon lakik! – csodálkozik Péter. – Nem nehéz a táskája?"
+    en: "\"Auntie Kati, you live on the third floor too!\" says Péter in surprise. \"Isn't your bag heavy?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "maga", g: "you (formal)", lemma: "maga", pos: "pron" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadikon", g: "on the third", lemma: "harmadik", parts: ["harmadik", "on"] }
+      - { t: "lakik", g: "live (formal)", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "csodálkozik", g: "is surprised", lemma: "csodálkozik", parts: ["csodálkoz", "ik"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "nehéz", g: "heavy", lemma: "nehéz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskája", g: "your bag (formal)", lemma: "táska", parts: ["táská", "ja"] }
+  - id: s14
+    hu: "– De, nehéz – mondja Kati néni halkan. – Tudják, mi történik most? Aki a negyedikre megy, az én ajtóm előtt megy el."
+    en: "\"Yes, it is,\" says Auntie Kati quietly. \"Do you know what happens now? Everybody going up to the fourth passes my door.\""
+    tokens:
+      - { t: "De", g: "yes (it is)", lemma: "de" }
+      - { t: "nehéz", g: "heavy", lemma: "nehéz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "Tudják", g: "you know (formal, several people)", lemma: "tud" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "történik", g: "happens", lemma: "történik", parts: ["történ", "ik"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "Aki", g: "who", lemma: "aki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "negyedikre", g: "to the fourth", lemma: "negyedik", parts: ["negyedik", "re"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "I (my)", lemma: "én" }
+      - { t: "ajtóm", g: "my door", lemma: "ajtó", parts: ["ajtó", "m"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "el", g: "by (away)", lemma: "el" }
+  - id: s15
+    hu: "– A harmadikon mindenki fáradt, és megáll egy percre. Akkor kinyitom az ajtót, és egy kávé mellett beszélgetünk egy kicsit."
+    en: "\"On the third floor everybody is tired, and stops for a minute. Then I open my door, and we talk a little over a coffee.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadikon", g: "on the third", lemma: "harmadik", parts: ["harmadik", "on"] }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt", pos: "adj" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "percre", g: "for a minute", lemma: "perc", parts: ["perc", "re"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "kinyitom", g: "I open", lemma: "kinyit", parts: ["kinyit", "om"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "mellett", g: "beside (over)", lemma: "mellett" }
+      - { t: "beszélgetünk", g: "we talk", lemma: "beszélget", parts: ["beszélget", "ünk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s16
+    hu: "– Ha lesz lift, ki áll meg nálam?"
+    en: "\"If there's a lift, who will stop at my place?\""
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "áll", g: "stops", lemma: "áll" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "nálam", g: "at my place", lemma: "nála" }
+  - id: s17
+    hu: "Csend van az udvaron. Péter lassan leül. – Igaza van – mondja."
+    en: "There is silence in the courtyard. Péter slowly sits down. \"You're right,\" he says."
+    tokens:
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvaron", g: "in the courtyard", lemma: "udvar", parts: ["udvar", "on"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "Igaza", g: "your truth (you are right, formal)", lemma: "igaz", parts: ["Igaz", "a"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+  - id: s18
+    hu: "David a listájára néz. Tíz okot írt fel, hogy miért jó a lift, de erre nem gondolt."
+    en: "David looks at his list. He wrote down ten reasons why a lift is good, but he did not think of this."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "listájára", g: "at his list", lemma: "lista", parts: ["listá", "já", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "okot", g: "reason (object)", lemma: "ok", parts: ["ok", "ot"] }
+      - { t: "írt", g: "he wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "erre", g: "of this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "gondolt", g: "he thought", lemma: "gondol", parts: ["gondol", "t"] }
+  - id: s19
+    hu: "– A lift sokba kerül, és ma nem döntünk róla – mondja László. – De én hetvenkilenc éves vagyok. Nekem egy szék is elég a másodikon."
+    en: "\"A lift is a lot of money, and we won't decide about it today,\" says László. \"But I'm seventy-nine. A chair on the second floor is enough for me.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "sokba", g: "a lot", lemma: "sok", parts: ["sok", "ba"] }
+      - { t: "kerül", g: "costs", lemma: "kerül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "döntünk", g: "we decide", lemma: "dönt", parts: ["dönt", "ünk"] }
+      - { t: "róla", g: "about it", lemma: "róla" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "László", g: "László", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "hetvenkilenc", g: "seventy-nine", lemma: "hetvenkilenc" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Nekem", g: "for me", lemma: "én" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "is", g: "even (also)", lemma: "is" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másodikon", g: "on the second", lemma: "második", parts: ["második", "on"] }
+  - id: s20
+    hu: "– Ki van a szék mellett? – kérdezi Péter. Minden kéz a levegőben van."
+    en: "\"Who is in favour of the chair?\" asks Péter. Every hand is in the air."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "mellett", g: "beside (in favour of)", lemma: "mellett" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "kéz", g: "hand", lemma: "kéz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levegőben", g: "in the air", lemma: "levegő", parts: ["levegő", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s21
+    hu: "– Akkor a gyűlésnek vége! – mondja Péter. Fél kilenc van, és minden lakó éhes."
+    en: "\"Then the meeting is over!\" says Péter. It is half past eight, and every resident is hungry."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyűlésnek", g: "meeting (of)", lemma: "gyűlés", parts: ["gyűlés", "nek"] }
+      - { t: "vége", g: "its end", lemma: "vég", parts: ["vég", "e"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "kilenc", g: "nine (half past eight)", lemma: "kilenc" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "lakó", g: "resident", lemma: "lakó" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s22
+    hu: "Másnap egy kényelmes, piros szék áll a második emeleten. Délután David felfelé megy három táskával, és nagyon szeretne leülni."
+    en: "The next day a comfortable red chair is standing on the second floor. In the afternoon David is going up with three bags, and he would very much like to sit down."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kényelmes", g: "comfortable", lemma: "kényelmes" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "emeleten", g: "on the floor", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "David", g: "David", name: true }
+      - { t: "felfelé", g: "upwards", lemma: "felfelé" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "táskával", g: "with bags", lemma: "táska", parts: ["táská", "val"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szeretne", g: "he would like", lemma: "szeret", parts: ["szeret", "ne"] }
+      - { t: "leülni", g: "to sit down", lemma: "leül", parts: ["leül", "ni"] }
+  - id: s23
+    hu: "De a szék már foglalt. Kati néni macskája alszik rajta."
+    en: "But the chair is already taken. Auntie Kati's cat is asleep on it."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "foglalt", g: "taken", lemma: "foglalt", pos: "adj" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "macskája", g: "her cat", lemma: "macska", parts: ["macská", "ja"] }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miről beszélnek a lakók a gyűlésen?"
+      options: ["Egy új liftről", "Egy új iskoláról", "Egy új boltról"]
+      correctIndex: 0
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért nem szeretne liftet Kati néni?"
+      options: ["Mert fél tőle.", "Mert az első emeleten lakik.", "Mert attól fél, hogy senki sem áll meg nála."]
+      correctIndex: 2
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A gyűlés végén a lakók egy ___ szavaznak."
+      options: ["székről", "macskáról", "autóról"]
+      correct: "székről"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Hova kerül végül a szék?"
+      options: ["Az udvarra", "A második emeletre", "Kati néni konyhájába"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ki van mellette?", en: "Who is in favour?" }
+  - { n: 2, hu: "Ez nem ide tartozik.", en: "That's beside the point." }
+  - { n: 3, hu: "Igaza van.", en: "You're right. (formal)" }

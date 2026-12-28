@@ -38,6 +38,11 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
 - Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
 - Episode 47: David's mother is called Margaret Brown. She gardens, speaks no Hungarian and asks whether David has eaten. He rings her every Sunday. His full name is David Miller.
+- Episode 48: a parcel of tea from David's mother in England went through every flat in the building before it was found under Lili's bed.
+- Episode 49: László, an elderly man with a black hat, moved in on the second floor. He and David say `te` to each other, and David teaches him English on Tuesdays.
+- Episode 50: it is spring. Lili said a poem about a little cloud at school, and David called out the third line. Emma has a boss (`főnök`) at the office.
+- Episode 51: the residents did not vote for a lift, because nobody would stop at Kati néni's door any more. There is a red chair on the second floor instead. László is seventy-nine.
+- Episode 52: it is July. The family went to Lake Balaton with Kati néni. David wanted to swim across and only walked.
 
 ## Order of episodes
 
@@ -66,6 +71,11 @@ Episodes 21 to 45 are kept for level A2.
 
 46. The heating and the repairman (`B1/mindjart-jovok`).
 47. At the bank: "mother's name?" (`B1/anyja-neve`).
+48. The parcel that went through the whole building (`B1/hol-a-csomag`).
+49. `Te` or `maga` (`B1/te-vagy-maga`).
+50. Lili's poem (`B1/a-harmadik-sor`).
+51. The residents' meeting about a lift (`B1/egy-szek-a-masodikon`).
+52. A day at Lake Balaton (`B1/seta-a-balatonban`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
