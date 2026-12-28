@@ -2,7 +2,8 @@
 
 Every AI call goes through `chat(messages, { job })` in `app/src/lib/server/ai/provider.ts`.
 The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_turn` and
-`exam_scoring`. Only the tutor calls a model today.
+`exam_scoring`. The tutor calls `tutor_chat`; conversation practice calls `conversation_turn` for each
+line and `explain_mistake` for the feedback at the end, so both need a route.
 
 ## Which model a job may use
 

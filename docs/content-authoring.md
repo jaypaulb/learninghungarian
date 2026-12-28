@@ -68,6 +68,35 @@ passRule:
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
 
+## Conversation scenarios
+
+`content/scenarios/<id>.yaml`, one role-play per file, shown at `/speak`. The schema is `scenarioSchema` in `scripts/content-schema.mjs`. The model plays `aiRole` and never gets more than what is in this file and the conversation itself. The content process is the same as for lessons: `draft` until a second model has checked every Hungarian string, translation and goal. Bump `version` on any change. No audio is generated: lines are spoken by the Piper service when asked for.
+
+```yaml
+id: a1-coffee               # the file's name; stored with learners' conversations, never rename
+title: Ordering a coffee
+level: A1                   # the model is told to stay at or below it
+register: formal            # formal (ön) or informal (te)
+setting: A small café in Budapest, at the counter.    # one sentence, English
+aiRole: the person serving at the café
+learnerRole: a customer
+goals:                      # 2 to 4 things the learner must get done, each checkable
+  - order a drink
+  - ask how much it costs
+  - thank them and say goodbye
+opening: { hu: "Jó napot kívánok! Mit kér?", en: "Good day! What would you like?" }   # the AI's first line
+phrases:                    # up to 15, shown under "Hints"
+  - { hu: "Kérek egy kávét.", en: "I'd like a coffee, please." }
+  - { hu: "Mennyibe kerül?", en: "How much is it?" }
+maxTurns: 12                # learner lines, 2 to 20 (default 12)
+version: 1
+status: draft               # draft → reviewed
+sources: ["..."]
+provenance: { authoredBy: "...", validatedBy: "...", validatedOn: "2026-12-28" }
+```
+
+Every goal should be reachable with the phrases. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.

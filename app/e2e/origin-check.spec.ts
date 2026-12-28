@@ -173,6 +173,29 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       answers: async (res) => expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(0)
     })
   ],
+  [
+    '/api/conversation',
+    () =>
+      learner('/api/conversation', {
+        action: 'say',
+        sessionId: crypto.randomUUID(),
+        scenarioId: 'a1-coffee',
+        n: 0,
+        text: 'Kérek egy kávét.'
+      })
+  ],
+  [
+    '/api/conversation/transcribe',
+    async () => {
+      const body = new FormData();
+      body.append('audio', new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/webm' }), 'speech.webm');
+      return {
+        ...(await learner('/api/conversation/transcribe', body)),
+        state: nothing,
+        answers: async (res) => expect((await res.json()).transcript).toBeTruthy()
+      };
+    }
+  ],
   ['/api/tutor', () => learner('/api/tutor', { history: [{ role: 'user', content: 'Hello' }] })],
   ['/api/feedback', () => learner('/api/feedback', { message: 'Origin check test.' })],
   [
