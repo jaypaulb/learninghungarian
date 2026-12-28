@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CANONICAL_TAGS, CASES, PERSONS, entryForms, mapTags } from './tags';
+import { CANONICAL_TAGS, CASES, PERSONS, entryForms, formPageOf, mapTags } from './tags';
 
 // One source tag set for every canonical tag.
 const person = { '1': 'first-person', '2': 'second-person', '3': 'third-person' } as Record<string, string>;
@@ -92,5 +92,22 @@ describe('entryForms', () => {
 
   it('flags what it cannot analyse', () => {
     expect(read({ forms: [{ form: 'x', source: 'declension', tags: ['gibberish'] }] })).toEqual(['x  ?']);
+  });
+});
+
+describe('formPageOf', () => {
+  const senses = [{ tags: ['form-of', 'inessive', 'singular'], form_of: [{ word: 'ház' }] }];
+
+  it('gives the word a page is a form of, with the other spellings of the page', () => {
+    const page = { word: 'házban', senses, forms: [{ form: 'házba', tags: ['alternative'] }] };
+    expect(formPageOf(page)?.map((r) => `${r.lemma} ${r.form.form} ${r.form.tags}`)).toEqual([
+      'ház házban inessive,sg',
+      'ház házba alternative,inessive,sg'
+    ]);
+  });
+
+  it('leaves a word with its own table, or with a meaning of its own, alone', () => {
+    expect(formPageOf({ word: 'nagyobb', senses, forms: [{ form: 'nagyobbat', source: 'declension' }] })).toBeNull();
+    expect(formPageOf({ word: 'vár', senses: [...senses, {}] })).toBeNull();
   });
 });

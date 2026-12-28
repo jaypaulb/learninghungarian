@@ -87,6 +87,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-dictionary` | Imports the full dictionary (the 44 MB Hungarian extract, fetched once into `~/.cache/magyarul/`) instead of the sample. `--raw-dictionary` uses the raw 3 GB extract: only to move to a newer source. |
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |

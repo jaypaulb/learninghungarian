@@ -86,7 +86,8 @@ export function mapTags(source) {
 /**
  * @typedef {{ form?: string, tags?: string[], source?: string }} SourceForm
  * @typedef {{ name: string, args?: Record<string, string> }} Template
- * @typedef {{ word?: string, forms?: SourceForm[], inflection_templates?: Template[] }} Entry
+ * @typedef {{ tags?: string[], form_of?: { word: string }[] }} Sense
+ * @typedef {{ word?: string, senses?: Sense[], forms?: SourceForm[], inflection_templates?: Template[] }} Entry
  * @typedef {{ form: string, tags: string[], rawTags: string[], uncertain: boolean }} Form
  */
 
@@ -200,6 +201,28 @@ function templateForms(args) {
     cellWords(value).forEach((w, i) => out.push(form(w, cell, [], shorthand && i > 0)));
   }
   return out;
+}
+
+/**
+ * The source also has a page for a single inflected form ("inessive plural of ház"): every meaning
+ * says "form of", and there is no table of its own. A comparative or verbal noun with a table is a
+ * word in its own right. Returns the words it is a form of, each with the page's spellings (the
+ * others on its head line marked `alternative`), or null for a real word.
+ * @param {Entry} entry
+ * @returns {{ lemma: string, form: Form }[] | null}
+ */
+export function formPageOf(entry) {
+  const senses = entry.senses ?? [];
+  const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
+  if (!entry.word || table || !senses.length || !senses.every((s) => s.form_of?.length)) return null;
+  const word = entry.word;
+  const others = [...new Set(entryForms(entry).map((f) => f.form))].filter((w) => w !== word);
+  return senses.flatMap((s) => {
+    const { tags, rawTags } = mapTags((s.tags ?? []).filter((t) => t !== 'form-of'));
+    const forms = [form(word, [...tags].sort(), rawTags)];
+    for (const other of others) forms.push(form(other, [...new Set([...tags, 'alternative'])].sort(), rawTags));
+    return (s.form_of ?? []).flatMap((of) => forms.map((f) => ({ lemma: of.word, form: f })));
+  });
 }
 
 /**

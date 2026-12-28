@@ -280,6 +280,14 @@ Running it again with unchanged data and importer does nothing (`--force` import
 causatives among them). After deploying the corrected importer, run the command above again; its new
 revision makes it import even from the same file. Word ids, rank and level are kept.
 
+**After any import, restart the app.** The word look-up caches its results and reads the dictionary
+again only when it starts:
+
+```bash
+ssh hal 'DOCKER_HOST= docker restart nyolc'
+curl -f https://magyarul.nyolc.cc/health
+```
+
 To load the exact copy this release was built with instead (see
 [word-engine](../word-engine/README.md)):
 
