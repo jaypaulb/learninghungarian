@@ -1,0 +1,314 @@
+id: story-a-lift
+title: "A lift"
+titleEn: "The lift"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "lift", "kártyázik" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Tóth úr a hetedik emeleten lakott, Kiss úr pedig a nyolcadikon."
+    en: "Mr Tóth lived on the seventh floor, and Mr Kiss on the eighth."
+    tokens:
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hetedik", g: "seventh", lemma: "hetedik" }
+      - { t: "emeleten", g: "floor + on", lemma: "emelet", parts: ["emelet", "en"] }
+      - { t: "lakott", g: "lived", lemma: "lakik", parts: ["lak", "ott"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyolcadikon", g: "eighth + on", lemma: "nyolcadik", parts: ["nyolcadik", "on"] }
+  - id: s2
+    hu: "Tíz éve nem beszéltek. Miért? Már ők sem tudták."
+    en: "They hadn't spoken for ten years. Why? By now even they didn't know."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "éve", g: "for ... years", lemma: "év", parts: ["év", "e"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszéltek", g: "they talked", lemma: "beszél", parts: ["beszél", "t", "ek"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Már", g: "by now", lemma: "már" }
+      - { t: "ők", g: "they", lemma: "ők" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "tudták", g: "they knew", lemma: "tud", parts: ["tud", "t", "ák"] }
+  - id: s3
+    hu: "Hétfő reggel együtt álltak a liftben."
+    en: "On Monday morning they were standing in the lift together."
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "álltak", g: "were standing (they)", lemma: "áll", parts: ["áll", "t", "ak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "liftben", g: "lift + in", lemma: "lift", parts: ["lift", "ben"] }
+  - id: s4
+    hu: "Tóth úr a padlót nézte, Kiss úr az ajtót."
+    en: "Mr Tóth was looking at the floor, and Mr Kiss at the door."
+    tokens:
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "padlót", g: "floor (object)", lemma: "padló", parts: ["padló", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s5
+    hu: "Hirtelen megállt a lift."
+    en: "Suddenly the lift stopped."
+    tokens:
+      - { t: "Hirtelen", g: "suddenly", lemma: "hirtelen" }
+      - { t: "megállt", g: "stopped", lemma: "megáll", parts: ["megáll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+  - id: s6
+    hu: "Tíz perc múlva Kiss úr végre mondott valamit."
+    en: "Ten minutes later Mr Kiss finally said something."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+  - id: s7
+    hu: "– Nem megy – mondta."
+    en: "\"It isn't moving,\" he said."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "megy", g: "is moving", lemma: "megy" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s8
+    hu: "– Nem – mondta Tóth úr."
+    en: "\"No,\" said Mr Tóth."
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s9
+    hu: "Kiss úr telefonált."
+    en: "Mr Kiss made a phone call."
+    tokens:
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "telefonált", g: "made a phone call", lemma: "telefonál", parts: ["telefonál", "t"] }
+  - id: s10
+    hu: "– Két óra múlva ott vagyunk – mondta egy hang."
+    en: "\"We'll be there in two hours,\" said a voice."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hours", lemma: "óra" }
+      - { t: "múlva", g: "in (from now)", lemma: "múlva" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hang", g: "voice", lemma: "hang" }
+  - id: s11
+    hu: "– Két óra! – mondta Tóth úr, és leült a padlóra. Kiss úr is leült."
+    en: "\"Two hours!\" said Mr Tóth, and sat down on the floor. Mr Kiss sat down too."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hours", lemma: "óra" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "padlóra", g: "floor + onto", lemma: "padló", parts: ["padló", "ra"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+  - id: s12
+    hu: "– Kér egy almát? – kérdezte Tóth úr."
+    en: "\"Would you like an apple?\" asked Mr Tóth."
+    tokens:
+      - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s13
+    hu: "– Köszönöm – mondta Kiss úr. – Nálam pedig van egy kis sajt."
+    en: "\"Thank you,\" said Mr Kiss. \"And I have a little cheese with me.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Nálam", g: "with me", lemma: "nála", parts: ["Nál", "am"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+  - id: s14
+    hu: "– Maga énekel este a fürdőszobában? – kérdezte."
+    en: "\"Are you the one who sings in the bathroom in the evening?\" he asked."
+    tokens:
+      - { t: "Maga", g: "you (formal)", lemma: "maga" }
+      - { t: "énekel", g: "sings", lemma: "énekel" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobában", g: "bathroom + in", lemma: "fürdőszoba", parts: ["fürdőszobá", "ban"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s15
+    hu: "– Igen – mondta Tóth úr. – Hallja?"
+    en: "\"Yes,\" said Mr Tóth. \"Can you hear it?\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Hallja", g: "can you hear it (polite)", lemma: "hall", parts: ["Hall", "ja"], tags: ["3sg", "definite", "present"] }
+  - id: s16
+    hu: "– Hallom. Nagyon szép!"
+    en: "\"I can. It's very beautiful!\""
+    tokens:
+      - { t: "Hallom", g: "I can hear it", lemma: "hall", parts: ["Hall", "om"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+  - id: s17
+    hu: "Tóth úr mosolygott."
+    en: "Mr Tóth smiled."
+    tokens:
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s18
+    hu: "– Szeret kártyázni? – kérdezte. – Van nálam kártya!"
+    en: "\"Do you like playing cards?\" he asked. \"I have some cards with me!\""
+    tokens:
+      - { t: "Szeret", g: "do you like (polite)", lemma: "szeret" }
+      - { t: "kártyázni", g: "to play cards", lemma: "kártyázik", parts: ["kártyáz", "ni"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "nálam", g: "with me", lemma: "nála", parts: ["nál", "am"] }
+      - { t: "kártya", g: "(playing) cards", lemma: "kártya" }
+  - id: s19
+    hu: "Kártyáztak, beszélgettek és nevettek."
+    en: "They played cards, talked and laughed."
+    tokens:
+      - { t: "Kártyáztak", g: "they played cards", lemma: "kártyázik", parts: ["Kártyáz", "t", "ak"] }
+      - { t: "beszélgettek", g: "were chatting", lemma: "beszélget", parts: ["beszélget", "t", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nevettek", g: "they laughed", lemma: "nevet", parts: ["nevet", "t", "ek"] }
+  - id: s20
+    hu: "Két óra múlva egy férfi kinyitotta az ajtót."
+    en: "Two hours later a man opened the door."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hours", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s21
+    hu: "– Jó napot! Kész a lift! – mondta."
+    en: "\"Hello! The lift is fixed!\" he said."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (part of the greeting)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Kész", g: "ready", lemma: "kész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s22
+    hu: "– Még öt perc! – mondta Kiss úr. – Most én nyerek!"
+    en: "\"Five more minutes!\" said Mr Kiss. \"Now I'm the one who's winning!\""
+    tokens:
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "nyerek", g: "I am winning", lemma: "nyer", parts: ["nyer", "ek"] }
+  - id: s23
+    hu: "– És az ajtót, kérem! – mondta Tóth úr."
+    en: "\"And the door, please!\" said Mr Tóth."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"], tags: ["1sg", "definite", "present"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tóth", g: "Tóth", name: true }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s24
+    hu: "Azóta minden hétfőn a liftben kártyáznak."
+    en: "Since then they have played cards in the lift every Monday."
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "hétfőn", g: "on Monday", lemma: "hétfő", parts: ["hétfő", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "liftben", g: "lift + in", lemma: "lift", parts: ["lift", "ben"] }
+      - { t: "kártyáznak", g: "they play cards", lemma: "kártyázik", parts: ["kártyáz", "nak"] }
+  - id: s25
+    hu: "A többi szomszéd a lépcsőn megy."
+    en: "The other neighbours take the stairs."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "többi", g: "other", lemma: "többi" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "megy", g: "goes", lemma: "megy" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol lakott Tóth úr?"
+      options: [ "A hetedik emeleten", "A nyolcadik emeleten", "Az első emeleten" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csináltak a liftben?"
+      options: [ "Énekeltek.", "Kártyáztak.", "Aludtak." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt Kiss úrnál?"
+      options: [ "Egy körte", "Egy újság", "Egy kis sajt" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért megy a többi szomszéd a lépcsőn?"
+      options: [ "Mert a két férfi a liftben kártyázik.", "Mert rossz a lift.", "Mert szép idő van." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Kér egy almát?", en: "Would you like an apple?" }
+  - { n: 2, hu: "Szeret kártyázni?", en: "Do you like playing cards?" }
+  - { n: 3, hu: "Két óra múlva ott vagyunk.", en: "We'll be there in two hours." }
+  - { n: 4, hu: "Most én nyerek!", en: "Now I'm the one who's winning!" }
