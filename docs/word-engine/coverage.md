@@ -1,18 +1,18 @@
 # Dictionary coverage
 
 Made by `npm run dict:coverage` (from `app/`), for the 5244 live dictionary entries that have a level.
-Dictionary revision `v8 sha256:d451d0aca42075ce`. An "example" is what the word's page shows first: a sentence whose
+Dictionary revision `v9 sha256:d451d0aca42075ce`. An "example" is what the word's page shows first: a sentence whose
 link to the word is certain, else a computer-matched one (labelled so on the page); "example audio"
 means that sentence has a clip. The popover shows certain examples only.
 
 | Has | Words | Missing | Share | Target |
 |---|---|---|---|---|
 | meaning | 5244 | 0 | 100.0% |  |
-| table | 4431 | 813 | 84.5% |  |
-| example | 4062 | 1182 | 77.5% |  |
+| table | 4430 | 814 | 84.5% |  |
+| example | 4061 | 1183 | 77.4% |  |
 | certain example | 3168 | 2076 | 60.4% |  |
 | headword audio | 3872 | 1372 | 73.8% | **below 95%** |
-| example audio | 4062 | 1182 | 77.5% | **below 85%** |
+| example audio | 4057 | 1187 | 77.4% | **below 85%** |
 
 ## Headword audio by kind
 
