@@ -33,6 +33,25 @@ async function signUp(page: Page, context: BrowserContext) {
   return email;
 }
 
+test('a sign-up sent before the scripts load says that it did not work, and can be sent again', async ({ page, context }) => {
+  await context.setExtraHTTPHeaders({}); // a visitor
+  const email = address();
+  const release = await holdScripts(page);
+  await page.goto('/signup', { waitUntil: 'commit' });
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill('a long test password');
+  await page.getByRole('button', { name: 'Create an account' }).click(); // well within the two seconds
+  await expect(page.getByRole('alert')).toHaveText('That did not go through. Please try again.');
+  await expect(page.getByLabel('Email')).toHaveValue(email);
+
+  await release();
+  await expect(page.getByLabel('Email')).toHaveValue(email); // still there once the page has its scripts
+  await page.getByLabel('Password').fill('a long test password');
+  await page.getByRole('button', { name: 'Create an account' }).click(); // the page holds it for the two seconds
+  await page.waitForURL('**/learn');
+  await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
+});
+
 test('an exam takes no answer until it can save it', async ({ page }) => {
   await page.goto('/exams/sample-how-it-works/run');
   await page.getByRole('button', { name: 'Start the exam' }).click();

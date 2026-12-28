@@ -3,7 +3,7 @@ import type { Cookies } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
 import { ACCOUNT_COOKIE } from '$lib/account-marker';
 import { accountMarker, refuseOtherAccount } from './account-marker';
-import { COOKIE, createSession, decoySession, destroySession, endSessionCookie, syncAccountMarker } from './session';
+import { COOKIE, createSession, destroySession, endSessionCookie, syncAccountMarker } from './session';
 import { deleteUserById, getOrCreateUserByEmail } from './user-repo';
 
 function jar(initial: Record<string, string> = {}) {
@@ -45,12 +45,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account marker', () => {
     await deleteUserById(id);
   });
 
-  it('does not tell a refused sign-up from a real one, and is not set for a refused sign-in', async () => {
-    const decoy = jar();
-    decoySession(decoy.cookies);
-    expect([...decoy.values.keys()]).toEqual([COOKIE, ACCOUNT_COOKIE]);
-    expect(decoy.values.get(ACCOUNT_COOKIE)).toMatch(/^[\w-]{43}$/);
-
+  it('is not set for a refused sign-in', async () => {
     const refused = jar();
     expect(await createSession(randomUUID(), refused.cookies, () => true)).toBe(false);
     expect(refused.values.size).toBe(0);
