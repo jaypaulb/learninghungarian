@@ -103,7 +103,7 @@ test('/conjugate finds verbs only, and leads to the tables', { tag: '@a11y' }, a
   await expect(page.getByRole('status')).toContainText('No verb found for “qqqq”');
   await box.fill('vár');
   await expect(page.getByRole('status')).toContainText('found for “vár”');
-  await expect(page.locator('main ul')).not.toContainText('castle');
+  await expect(page.locator('main ul').filter({ hasText: 'castle' })).toHaveCount(0);
   await box.fill('olvasom');
   const olvas = page.getByRole('region', { name: 'Verbs' }).getByRole('link', { name: /olvas/ }).first();
   await expect(olvas).toBeVisible();

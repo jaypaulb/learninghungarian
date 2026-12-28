@@ -201,7 +201,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     const [house] = await wordSections('ház');
     // The dictionary's own three rows for ház: two forms, and a doubtful one that is not shown.
     expect(house.tables.map((t) => t.caption)).toEqual(['Cases', 'With an owner: my, your, …']);
-    expect(house.tables[0].rows.flatMap((r) => r.cells.flat())).toEqual(['ház', 'házakban']);
+    expect(house.tables[0].rows.flatMap((r) => r.cells.flat())).toEqual([{ form: 'ház' }, { form: 'házakban' }]);
     expect(verb.tables).toEqual([]);
     expect(house.lessons).toEqual([{ id: 'waiting', title: 'waiting' }]);
     expect(house.examples).toMatchObject([{ hu: 'Itt egy ház.', certain: true, author: 'a', enAuthor: 'b' }]);
