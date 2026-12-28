@@ -53,8 +53,9 @@ test.describe('signed in', () => {
     expect(seen).toContain(wrong);
     expect(new Set(seen).size).toBe(10);
 
+    // Answers are sent in the background, so the last ones may still be on their way.
+    await expect.poll(async () => (await exported(page.request)).attemptLog.length).toBe(20);
     const { attemptLog } = await exported(page.request);
-    expect(attemptLog).toHaveLength(20);
     expect(attemptLog[0]).toMatchObject({ source: 'drill', ref: expect.stringMatching(/^drill:drill-inessive:/) });
     await page.goto('/practice');
     await expect(page.getByTestId('suggested').getByRole('link')).toHaveCount(1);
@@ -86,7 +87,8 @@ test.describe('signed in', () => {
     expect((await page.request.post('/api/attempts', { data: { result: 'correct' } })).status()).toBe(400);
   });
 
-  test('an answer sent again counts once, and one without its event or account, or from another account, not at all', async ({ page }) => {
+  test('an answer sent again counts once, and one without its event or account, or from another account, not at all', async ({ page, context }) => {
+    await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-practice-replay-${randomUUID()}@example.com` });
     const post = async (data: object) => (await page.request.post('/api/attempts', { data: { ref: 'drill:drill-inessive:i-am:bolt', result: 'wrong', ...data } })).status();
     const event = { eventId: randomUUID(), accountId: (await exported(page.request)).user.id };
     expect(await post({})).toBe(400);
