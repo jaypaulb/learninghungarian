@@ -45,6 +45,8 @@ export interface Candidate extends Explanation {
   composed?: true;
   /** Say so beside the reading ("archaic"). Absent for a form in ordinary use. */
   usage?: Usage[];
+  /** The form of a less common word that is spelled the same and shares this entry (szélek, edges; the first meaning is wind). */
+  otherWord?: true;
   /** How the dictionary spells the form: only where it was found with accents and capitals ignored. */
   spelling?: string;
 }
@@ -83,6 +85,7 @@ export type Resolution =
       formOf?: string[];
       composed?: true;
       usage?: Usage[];
+      otherWord?: true;
     } & Explanation);
 
 /** A reading before it is explained, with the spelling in the dictionary that gave it. */
@@ -93,10 +96,10 @@ async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
   const word = ({ id: entryId, lemma, pos, glosses, level, freqRank: rank, formOf }: typeof dictEntries.$inferSelect) =>
     ({ entryId, lemma, pos, glosses, level, rank, ...(formOf && { formOf }) });
   const [found, entries] = await Promise.all([liveForms(form), lemma ? liveEntries(lemma) : []]);
-  const forms = found.map((f) => ({ ...word(f.entry), spelling: f.form, tags: f.tags, uncertain: f.uncertain }));
+  const forms = found.map((f) => ({ ...word(f.entry), spelling: f.form, tags: f.tags, uncertain: f.uncertain, ...(f.otherWord && { otherWord: true as const }) }));
   const lemmas = entries.map(word);
   const listed = new Set(forms.map((f) => f.entryId));
-  const all = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, spelling: l.lemma, tags: [], uncertain: false }))];
+  const all: (Row & { rank: number | null })[] = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, spelling: l.lemma, tags: [], uncertain: false }))];
   // Two spellings (Vár, vár) can give one reading twice.
   const unique = new Map(all.map((c) => [`${c.entryId} ${c.tags} ${c.uncertain}`, c]));
   return [...unique.values()]
@@ -111,6 +114,7 @@ async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
         (a.rank ?? Infinity) - (b.rank ?? Infinity) ||
         a.lemma.localeCompare(b.lemma, 'hu') ||
         a.pos.localeCompare(b.pos) ||
+        Number(!!a.otherWord) - Number(!!b.otherWord) ||
         a.tags.join().localeCompare(b.tags.join())
     )
     .map(({ rank: _, ...c }) => c);
@@ -353,7 +357,7 @@ function answer(
   chosenByModel = false,
   source: 'dictionary' | 'auto' = 'dictionary'
 ): Resolution {
-  const { lemma, pos, tags, uncertain, glosses, level, formOf, composed, usage, labels, parts } = chosen;
+  const { lemma, pos, tags, uncertain, glosses, level, formOf, composed, usage, otherWord, labels, parts } = chosen;
   const entryId = source === 'auto' ? null : chosen.entryId;
   // The model is often wrong, so its choice never makes an answer certain.
   const certain =
@@ -368,6 +372,7 @@ function answer(
     ...(formOf && { formOf }),
     ...(composed && { composed }),
     ...(usage && { usage }),
+    ...(otherWord && { otherWord }),
     ...(parts && { parts })
   };
   const reading = { lemma, pos, tags, labels, uncertain, glosses, level, entryId, ...optional };

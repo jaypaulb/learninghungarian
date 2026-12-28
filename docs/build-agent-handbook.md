@@ -221,7 +221,7 @@ If `app/drizzle/` conflicts:
 
 5. Stage the files by name and finish the merge with `git commit`.
 
-`verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
+`verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4. It also stops if the dictionary in the database is older than the checkout: another sample file or, for the full dictionary, another importer revision.
 
 ## Pages and caching
 

@@ -1,5 +1,5 @@
 {
-  "id": "9aa7d1bf-a109-4e7e-a341-9021aab29752",
+  "id": "3dd0beeb-71ac-4cdb-a36d-1a9f3749f92a",
   "prevId": "7f27a237-4ae8-4d0f-ad4f-7c8a0b5d9c19",
   "version": "7",
   "dialect": "postgresql",
@@ -842,6 +842,20 @@
         },
         "uncertain": {
           "name": "uncertain",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "position": {
+          "name": "position",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "other_word": {
+          "name": "other_word",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -2923,63 +2937,6 @@
           "onUpdate": "no action"
         }
       },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.speech_clips": {
-      "name": "speech_clips",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "audio": {
-          "name": "audio",
-          "type": "bytea",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "used_at": {
-          "name": "used_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.speech_months": {
-      "name": "speech_months",
-      "schema": "",
-      "columns": {
-        "month": {
-          "name": "month",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "characters": {
-          "name": "characters",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},

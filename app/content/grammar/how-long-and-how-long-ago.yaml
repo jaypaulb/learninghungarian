@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: how-long-and-how-long-ago
+title: "Since, ago, in two days: how time passes"
+summary: "How to say since Monday (hétfő óta), two years ago (két évvel ezelőtt) and in two days (két nap múlva)."
+level: B1
+skill: time-expressions
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Postpositions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [until-and-as-far-as, days-months-and-holidays, postpositions]
+drill: drill-how-long-and-how-long-ago
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hétfő óta beteg vagyok"
+  - "Két éve tanulok magyarul"
+  - "Két hétre utazom Londonba"
+  - "Két éve itt lakom"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Three words after the noun do most of the work. Óta is since: hétfő óta (since
+        Monday). Múlva is in or later, counted from now or from another moment: két nap
+        múlva (in two days). Ezelőtt is ago, and the time before it takes -val or -vel: két
+        évvel ezelőtt (two years ago).
+  - type: prose
+    payload:
+      text: >-
+        For something that began in the past and is still going on, use the present tense,
+        with óta or with the his or her ending on the time word, as in éve, hónapja, hete,
+        napja: Hétfő óta beteg vagyok (I have been ill since Monday), Két éve tanulok
+        magyarul (I have been learning Hungarian for two years).
+  - type: prose
+    payload:
+      text: >-
+        For a stretch with a beginning and an end, -ig is one way to say how long: két hétig
+        (for two weeks). For the planned length of a stay, use -ra or -re: Két hétre utazom
+        Londonba (I am going to London for two weeks). The time something takes to finish
+        goes with alatt: egy óra alatt (in an hour).
+  - type: table
+    lang: [en, hu]
+    payload:
+      headers: ["Meaning", "Hungarian"]
+      handTyped: { why: "phrases of two or three words, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["since Monday", "hétfő óta"]
+        - ["for two years, and still", "két éve"]
+        - ["two years ago", "két évvel ezelőtt"]
+        - ["in two days, from now", "két nap múlva"]
+        - ["for two weeks, from start to end", "két hétig"]
+        - ["for two weeks, the length you plan", "két hétre"]
+        - ["in an hour, the time it takes", "egy óra alatt"]
+  - type: example
+    payload:
+      hungarian: "Öt perc múlva ott vagyok."
+      english: "I'll be there in five minutes."
+  - type: example
+    payload:
+      hungarian: "Két évvel ezelőtt költöztem Budapestre."
+      english: "I moved to Budapest two years ago."
+  - type: example
+    payload:
+      hungarian: "Két éve tanulok magyarul."
+      english: "I have been learning Hungarian for two years."
+  - type: callout
+    payload:
+      text: >-
+        Do not copy the English have been. Két éve itt lakom (I have lived here for two
+        years) is in the present, because I still live here. With a past verb, két éve
+        usually means two years ago.

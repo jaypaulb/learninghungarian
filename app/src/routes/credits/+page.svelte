@@ -6,7 +6,7 @@
     { name: 'Wiktionary, via kaikki.org', use: 'Dictionary', licence: 'CC BY-SA and GFDL', url: 'https://kaikki.org/dictionary/Hungarian/' },
     { name: 'HuSpaCy model', use: 'Language service', licence: 'CC BY-SA 4.0', url: 'https://github.com/huspacy/huspacy' },
     { name: 'hunspell-hu', use: 'Spelling checks', licence: 'GPL, LGPL or MPL', url: 'https://github.com/LibreOffice/dictionaries/tree/master/hu_HU' },
-    { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks and level word lists (our own estimate, shared under CC BY-SA 4.0)', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://github.com/hermitdave/FrequencyWords' },
+    { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks, level word lists and the order of the forms of a word (our own estimates, shared under CC BY-SA 4.0)', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://github.com/hermitdave/FrequencyWords' },
     { name: 'Tatoeba', use: 'Example sentences with English translations (text unchanged; each sentence and translation credited to its author; a few are CC0), and their audio where its contributor allows it', licence: 'CC BY 2.0 FR', licenceUrl: 'https://creativecommons.org/licenses/by/2.0/fr/', url: 'https://tatoeba.org' },
     { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
     { name: 'Mozilla Common Voice 17.0 (Hungarian)', use: 'Transcripts for testing speech recognition', licence: 'CC0', url: 'https://commonvoice.mozilla.org' },
