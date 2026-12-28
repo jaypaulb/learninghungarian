@@ -4,8 +4,8 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
 test.use({
-  // launchOptions here replace the ones in playwright.config.ts, so --mute-audio is repeated.
-  launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
+  // launchOptions here replace the ones in playwright.config.ts, so the two for sound are repeated.
+  launchOptions: { args: ['--mute-audio', '--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
 });
 
 // A new user for every test: each one counts from zero.

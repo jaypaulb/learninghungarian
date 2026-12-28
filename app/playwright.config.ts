@@ -9,11 +9,18 @@ export default defineConfig({
   // over 30 s in all and over 5 s for one answer. Only a failing test ever waits this long.
   timeout: 60_000,
   expect: { timeout: 15_000 },
+  // Every spec runs in Chromium. Firefox runs only what depends on how a browser plays sound.
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' }, testMatch: 'story-audio.spec.ts' }
+  ],
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',
     // Tests must never play sound on the machine that runs them. Each browser ignores the other's setting.
+    // --mute-audio alone still opens a sound device and keeps its time: a null device ends a clip at once.
+    // Firefox needs helpers/test.ts as well.
     launchOptions: {
-      args: ['--mute-audio'],
+      args: ['--mute-audio', '--disable-audio-output'],
       firefoxUserPrefs: { 'media.volume_scale': '0.0' }
     }
   }

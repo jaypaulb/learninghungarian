@@ -1,5 +1,5 @@
 {
-  "id": "b0be1727-4406-4973-82fe-9fa59677116c",
+  "id": "5a724827-826d-44a4-9424-ad84398c350a",
   "prevId": "7b7a595b-b06b-4d5d-9664-d46bcb6e7098",
   "version": "7",
   "dialect": "postgresql",
@@ -842,20 +842,6 @@
         },
         "uncertain": {
           "name": "uncertain",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "position": {
-          "name": "position",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "other_word": {
-          "name": "other_word",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -3204,6 +3190,12 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "audio_url": {
+          "name": "audio_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
