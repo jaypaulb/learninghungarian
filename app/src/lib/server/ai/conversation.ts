@@ -142,9 +142,25 @@ Skill ids: ${SKILLS.join(', ')}`;
   throw new ConversationError(502, 'The feedback could not be prepared. Your conversation is saved: try again in a moment.');
 }
 
+// shortcut: in memory, for the one app process. It stops two requests for one session paying twice.
+const busy = new Set<string>();
+
+async function alone<T>(sessionId: string, work: () => Promise<T>): Promise<T> {
+  if (busy.has(sessionId)) throw new ConversationError(409, 'The last request for this conversation is still being answered.');
+  busy.add(sessionId);
+  try {
+    return await work();
+  } finally {
+    busy.delete(sessionId);
+  }
+}
+
 /** Marks the session finished and returns its feedback, asking for it unless it is there already. */
 export async function finish(userId: string, scenario: Scenario, session: Session): Promise<Feedback> {
-  if (session.feedback) return session.feedback;
+  return session.feedback ?? alone(session.id, () => newFeedback(userId, scenario, session));
+}
+
+async function newFeedback(userId: string, scenario: Scenario, session: Session): Promise<Feedback> {
   const db = getDb();
   // Over from here on, also when the feedback fails.
   await db
@@ -212,9 +228,6 @@ export async function startSession(userId: string, scenario: Scenario, id: strin
   });
 }
 
-// shortcut: in memory, for the one app process. It stops two requests for one session paying twice.
-const busy = new Set<string>();
-
 /**
  * The learner's `n`th line (from 0) and the answer to it. Sent again, it returns the stored answer
  * without a second call to the model.
@@ -224,9 +237,7 @@ export async function say(
   scenario: Scenario,
   { sessionId, n, text, spoken }: { sessionId: string; n: number; text: string; spoken: boolean }
 ): Promise<{ reply: Line; over: boolean }> {
-  if (busy.has(sessionId)) throw new ConversationError(409, 'The last line is still being answered.');
-  busy.add(sessionId);
-  try {
+  return alone(sessionId, async () => {
     let session = await findSession(userId, sessionId);
     const fresh = !session;
     if (!session) {
@@ -252,9 +263,7 @@ export async function say(
     next.push(reply);
     await getDb().update(conversationSessions).set({ transcript: next }).where(eq(conversationSessions.id, sessionId));
     return { reply, over: isOver(next, scenario.maxTurns) };
-  } finally {
-    busy.delete(sessionId);
-  }
+  });
 }
 
 /** "Add to my review": a new card, due now, for a word this conversation's feedback offered. */

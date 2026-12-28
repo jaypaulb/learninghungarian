@@ -179,4 +179,6 @@ test('a visitor is asked to sign up, and the pages are public, light and accessi
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/speak<');
   expect(sitemap).not.toContain('/speak/a1-coffee');
+  await page.goto('/help');
+  await expect(page.getByRole('region', { name: 'Speak', exact: true }).getByRole('img')).toBeVisible();
 });

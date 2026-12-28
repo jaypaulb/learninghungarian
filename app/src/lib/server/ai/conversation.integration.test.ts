@@ -118,6 +118,16 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     await expect(addWord(userId, session, 'vocab:other')).rejects.toThrow('not in this conversation');
   });
 
+  it('pays for one feedback when it is asked for twice at once', async () => {
+    const id = randomUUID();
+    const fetch = model('Rendben.', feedbackJson());
+    await line(id, 0);
+    const session = (await findSession(userId, id))!;
+    const results = await Promise.allSettled([finish(userId, coffee, session), finish(userId, coffee, session)]);
+    expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('does not move a skill for a line sent as speech recognition heard it', async () => {
     const id = randomUUID();
     model('Rendben.', feedbackJson());
