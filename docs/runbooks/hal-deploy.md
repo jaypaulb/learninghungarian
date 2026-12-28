@@ -5,7 +5,7 @@ names, paths and addresses are not in here: they are in a private settings file 
 
 Rehearsed from start to finish on 2026-12-28, on a stand-in for the production stack (its own Docker, Traefik
 in the live version, a shared Postgres): sections 2 to 7, 6.5 and 9, both ways back, and the restore drill. Not
-rehearsed: real certificates, the stack's sign-in, and sections 10, "Language service" and "Speech service".
+rehearsed: real certificates, the stack's sign-in, and sections 10, "Language service" and "Spoken replies".
 
 ## 0. How production is arranged
 
@@ -225,6 +225,23 @@ SQL
   on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
 ```
 
+**If spoken replies are on**, the old dump also forgets characters that ElevenLabs has charged since, and the month's
+allowance could be spent twice. The hard stop is the credit limit of the server's own key at ElevenLabs. As well as that:
+
+1. Before the restore, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`, so the site starts with speech off.
+2. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
+   month (UTC). `eleven_v4_turbo` was charged 48 credits for 200 characters, so this counts 4.2 characters for a credit:
+
+   ```bash
+   CREDITS=1234   # what ElevenLabs shows
+   on 'docker exec -i postgresql psql -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<SQL
+   INSERT INTO speech_months (month, characters) VALUES (to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), $((CREDITS * 42 / 10)))
+   ON CONFLICT (month) DO UPDATE SET characters = excluded.characters;
+   SQL
+   ```
+
+3. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
+
 ### Rolling back the FSRS release
 
 Going back to an image from before FSRS (pull request 212) needs one more step. The
@@ -316,21 +333,25 @@ compose up -d nyolc-nlp
 Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
 (`compose up -d --pull never nyolc`).
 
-## Speech service (`nyolc-tts`)
+## Spoken replies
 
-Needed only once a feature speaks AI replies. `deploy/hal/nyolc-tts.yml` runs Piper on the internal network only.
+ElevenLabs speaks the replies of the conversation partner and the examiner. Off until step 2 is done; what
+the limit counts is in [ai-routing.md](../ai-routing.md#spoken-replies).
 
-```bash
-docker build -t nyolc-tts:latest services/tts
-docker save nyolc-tts:latest | on 'docker load'
-on 'mkdir -p appdata/nyolc-tts'
-put deploy/hal/nyolc-tts.yml "$SERVICES/nyolc-tts.yml"
-on "bash -s -- '$COMPOSE_FILE' nyolc-tts" < deploy/hal/add-include.sh
-compose up -d nyolc-tts
-```
+1. Remove the old speech container `nyolc-tts`, if it is there. Its image and `appdata/nyolc-tts` can go too:
 
-Set `NYOLC_TTS_BASE_URL=http://nyolc-tts:8000` in the stack's `.env` and recreate the site, as above. Roll
-back by removing that line and recreating the site: speaking then answers 503 and nothing else changes.
+   ```bash
+   compose rm -sf nyolc-tts
+   on "sed -i '/\\/nyolc-tts\\.yml\$/d' '$COMPOSE_FILE' && rm -f '$SERVICES/nyolc-tts.yml' && sed -i '/^NYOLC_TTS_BASE_URL=/d' .env"
+   ```
+
+2. Add `ELEVENLABS_API_KEY=…` to `secrets/nyolc.env` by hand (a key of its own with a credit limit, from
+   the password store, never on a command line), and
+   the characters a month, for example `NYOLC_SPEECH_MONTHLY_CHARACTERS=20000`, to the stack's `.env`. One person gets
+   2,000 a day of them; `NYOLC_SPEECH_DAILY_CHARACTERS` changes that. Then recreate
+   the site (`compose up -d --pull never nyolc`).
+
+To switch it off, set the limit to 0 and recreate the site: speaking then answers 503 and nothing else changes.
 
 ## 7. Backup
 
@@ -471,3 +492,19 @@ so build a corpus against that dictionary (`docs/word-engine/README.md`). A late
 another revision also turns every link into a suggestion until the corpus is imported again. The import
 refuses a file with any pair that `content/wordlists/sentence-screening.tsv` does not pass as it stands.
 
+## 12. Dictionary audio
+
+The headword and example clips are ordinary audio files (section 6.5 copies them). The database says which
+word and sentence has which clip, and is filled from `audio-manifest.json` in the image. No key, no downloads.
+Run it after the deploy that first ships the clips, and again after **every** dictionary or sentence import:
+
+```bash
+on 'docker exec nyolc node scripts/dict/build-audio.mjs --link-only'
+```
+
+It prints how many words and sentences have audio, in one transaction. No restart needed.
+
+**A new sentence corpus or dictionary release** can change which sentence is a word's first example. Before
+the site is released with it, make the missing clips on the workstation (`docs/word-engine/README.md`,
+"Audio and coverage": `dict:audio` with a new bundle name, `audio:qa`, `audio:push`, commit the manifest),
+then deploy, copy the files (6.5), import (sections 10 and 11) and run the command above.

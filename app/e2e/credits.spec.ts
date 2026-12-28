@@ -14,9 +14,10 @@ test('the footer and About page link to the credits', async ({ page }) => {
 test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/credits');
   await expectNoA11yViolations(page);
-  await expect(page.getByRole('row', { name: /Speech engine/ })).toContainText('GPL');
   await expect(page.getByRole('row', { name: /Common Voice/ })).toContainText('CC0');
-  await expect(page.getByRole('row', { name: /Piper voices/ })).toContainText('fine-tuned');
+  const speech = page.getByRole('row', { name: /ElevenLabs/ });
+  await expect(speech).toContainText('spoken replies');
+  await shots(page, '336', 'credits', speech);
   await shots(page, 'G12', 'credits');
   await shots(page, 'S01', 'credits');
   await shots(page, 'W03', 'credits');
