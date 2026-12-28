@@ -42,5 +42,3 @@ Thumbs.db
 # scripts/test-stack.sh
 .lh-test-stack.pid
 .lh-test-stack.log
-# deployment bootstrap scripts: placeholders only, never a real password
-!deploy/hal/*.sql

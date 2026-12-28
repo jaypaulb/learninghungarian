@@ -1,0 +1,25 @@
+# The headers of the site and its file server, for the stack's Traefik rule files. The stack keeps the
+# middlewares of single apps together in one rule file: add this one there, if it is not there yet.
+# It is the stack's shared secure-headers middleware with the microphone allowed (speaking exercises).
+http:
+  middlewares:
+    middlewares-nyolc-headers:
+      headers:
+        accessControlAllowMethods: [GET, OPTIONS, PUT, POST, DELETE, PATCH]
+        accessControlMaxAge: 100
+        hostsProxyHeaders: ["X-Forwarded-Host"]
+        stsSeconds: 63072000
+        stsIncludeSubdomains: true
+        stsPreload: true
+        forceSTSHeader: true
+        customFrameOptionsValue: SAMEORIGIN
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "same-origin"
+        permissionsPolicy: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
+        customResponseHeaders:
+          # Keeps the site out of search engines. Remove this line, and only then does the sitemap do anything.
+          X-Robots-Tag: "none,noindex,nofollow,noarchive,nosnippet,notranslate,noimageindex"
+          server: ""
+        customRequestHeaders:
+          X-Forwarded-Proto: https
