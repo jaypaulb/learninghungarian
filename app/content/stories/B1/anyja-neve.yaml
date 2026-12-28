@@ -4,7 +4,7 @@ titleEn: "Your mother's name?"
 level: B1
 series: budapest
 position: 47
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["bank", "ablak", "születik", "ügyfél", "aláír"]
@@ -178,7 +178,7 @@ sentences:
       - { t: "mondja", g: "he says", lemma: "mond" }
       - { t: "végül", g: "in the end", lemma: "végül" }
       - { t: "udvariasan", g: "politely", lemma: "udvariasan" }
-      - { t: "Sokat", g: "a lot (object)", lemma: "sok" }
+      - { t: "Sokat", g: "a lot", lemma: "sok" }
       - { t: "kertészkedik", g: "she gardens", lemma: "kertészkedik", parts: ["kertészked", "ik"] }
   - id: s13
     hu: "– Örülök neki – mondja a nő. – De hogy hívják?"
