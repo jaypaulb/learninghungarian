@@ -221,6 +221,42 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
   await expect(page.getByTestId('exam-notice')).toContainText('not the official exam');
 });
 
+// Issue 242: the reloaded page must not depend on the save having reached the server.
+for (const fault of ['slow', 'failing'] as const) {
+  test(`an answer survives a reload and hand-in while saving is ${fault}`, async ({ page, baseURL }) => {
+    await page.goto(`${SAMPLE}/run`);
+    await start(page);
+
+    // Nothing sent to be saved reaches the server until the exam is over.
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const sent: Record<string, string>[] = [];
+    await page.route('**/run/answer', async (route) => {
+      sent.push(await route.request().allHeaders());
+      if (fault === 'failing') return route.fulfill({ status: 503 });
+      await held;
+      await route.continue().catch(() => {}); // the page that sent it may be gone
+    });
+    await page.getByLabel('Question 2: your answer').fill('sört');
+    await expect.poll(() => sent.length).toBeGreaterThan(0);
+
+    await page.reload();
+    await waitForHydration(page);
+    await expect(page.getByLabel('Question 2: your answer')).toHaveValue('sört');
+    if (fault === 'failing') await expect(page.getByRole('alert')).toContainText('not saved yet');
+    // What goes out as the page unloads must pass the same checks as any other save.
+    await expect.poll(() => sent.length).toBeGreaterThanOrEqual(3); // first save, on leaving, and again
+    for (const headers of sent) expect(headers).toMatchObject({ origin: new URL(baseURL!).origin, 'x-account': expect.any(String) });
+
+    await finish(page);
+    await start(page, /^Start “Listening”/);
+    await finish(page);
+    await page.waitForURL(/\/results\/[^?]+$/);
+    await expect(page.locator('[data-review="beer"]')).toContainText('sört');
+    release();
+  });
+}
+
 test('a learner is told when an answer is too late to count', async ({ page }) => {
   await page.goto(`${FIXTURE}/run`);
   await start(page);
