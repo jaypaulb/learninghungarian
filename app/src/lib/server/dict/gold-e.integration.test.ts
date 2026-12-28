@@ -23,7 +23,7 @@ const EXTRA: [string, string[]][] = [
 ];
 
 // Words of the committed 2,000-word sample, and EXTRA.
-describe.skipIf(!process.env.DATABASE_URL)('gold group: -é forms with a case ending', { timeout: 120_000 }, () => {
+describe.skipIf(!process.env.DATABASE_URL)('gold group: -é forms with a case ending', () => {
   const added: number[] = [];
   beforeAll(async () => {
     for (const [lemma, forms] of EXTRA) {

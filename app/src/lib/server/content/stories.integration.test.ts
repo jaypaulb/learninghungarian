@@ -41,9 +41,11 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
   }
   const clean = async () => {
-    await client.query('DELETE FROM exercise_progress WHERE exercise_id LIKE $1', [`${ID}:%`]);
-    await client.query('DELETE FROM exercises WHERE story_id=$1', [ID]);
-    await client.query('DELETE FROM stories WHERE id=$1', [ID]);
+    // Also the second story of one test, which a killed run leaves behind.
+    const ids = [ID, `${ID}-b`];
+    await client.query('DELETE FROM exercise_progress WHERE exercise_id IN (SELECT id FROM exercises WHERE story_id = ANY($1))', [ids]);
+    await client.query('DELETE FROM exercises WHERE story_id = ANY($1)', [ids]);
+    await client.query('DELETE FROM stories WHERE id = ANY($1)', [ids]);
   };
 
   beforeAll(async () => {
