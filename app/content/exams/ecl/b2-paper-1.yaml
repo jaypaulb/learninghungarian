@@ -1,0 +1,560 @@
+id: ecl-b2-paper-1
+exam: ecl
+level: B2
+title: "ECL B2 mock exam 1"
+description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Format, lengths, times and scoring: docs/exams/ecl.md (https://eclexam.eu/exam-structure/, https://ecl.hu/vizsgastruktura/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+  - "All texts, questions and pictures are original; the official samples were read for their shape only"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-written
+    label: "Exam sat in Hungary, state-recognised certificate for the written part only (reading and writing): at least 40% in each and 60% on average"
+    sections: [reading, writing]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-oral
+    label: "Exam sat in Hungary, state-recognised certificate for the oral part only (listening and speaking): at least 40% in each and 60% on average"
+    sections: [listening, speaking]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: reading
+    kind: reading
+    title: Reading
+    minutes: 45
+    points: 25
+    parts:
+      - text: |-
+          OLVASÁS, 1. RÉSZ
+          Olvassa el a szöveget! Tíz részlet hiányzik belőle. Válassza ki, melyik részlet illik az egyes helyekre! Minden részletet csak egyszer használhat, két részlet kimarad.
+
+          Minta: 0. hogy ezentúl péntekenként a legtöbben otthon maradhatnak
+
+          NÉGY NAP MUNKA, HÁROM NAP PIHENÉS
+
+          Amikor Vadas Katalin bejelentette a kollégáinak, (0) … , először mindenki azt hitte, hogy viccel. A cég vezetője azonban komolyan gondolta a dolgot. A dolgozók fél éven át hetente csak négy napot dolgoztak, (1) … .
+
+          Az ötlet nem volt új: Katalin egy külföldi kísérletről olvasott, (2) … . „Nem voltam benne biztos, hogy nálunk is működhet” – meséli. „A cégünk kicsi, az ügyfeleink pedig hozzászoktak ahhoz, (3) … .” Ezért megegyeztek abban, hogy a hívásokat pénteken is fogadja majd egy kolléga, (4) … .
+
+          Az első hetek nehezen teltek. Kiderült, hogy a napok jelentős részét olyan megbeszélések töltik ki, (5) … . Volt olyan hét, amikor hat órán át ültek együtt, és közben a legtöbben a leveleikre válaszoltak. A cég ezért szigorú szabályt vezetett be: egy megbeszélés legfeljebb húsz percig tarthat, és csak az vesz részt rajta, (6) … . Délelőtt tíz és tizenkettő között pedig senki sem zavarhatja a másikat, (7) … . Ilyesmi fél év alatt csak kétszer fordult elő.
+
+          Fél év után Katalin megnézte, mennyiben mások az eredmények, mint egy évvel korábban. A bevétel még nőtt is egy kicsit, a betegség miatt kiesett napok száma pedig a felére csökkent. Katalin ennek különösen örült, hiszen korábban télen gyakran a fél csapat otthon feküdt. A legjobban mégis az lepte meg, (8) … . „Régen hónapokig kerestünk egy jó munkatársat, most pedig választhatunk” – mondja. Az ügyfelek közül mindössze ketten panaszkodtak, és ők is csak az első hetekben. Azóta az egyikük a saját cégénél is hasonló kísérletre készül.
+
+          Nem mindenki elégedett azonban. Az egyik tervező, Gergely szerint a négy nap sokkal fárasztóbb, mint korábban az öt volt, (9) … . Ő végül azt kérte, hogy inkább öt rövidebb napot dolgozhasson, és a cég beleegyezett ebbe. A kutatók sem ígérnek mindenkinek ilyen sikert: szerintük egy irodában könnyebb változtatni a szabályokon, mint egy kórházban, (10) … .
+
+          Akik négy napot dolgoznak, mind mással töltik a plusz szabadnapjukat: van, aki a gyerekeivel van együtt, van, aki nyelvet tanul, Katalin pedig végre megtanult úszni. Egy dolgot azonban mindannyian megígértek egymásnak: pénteken nem írnak munkahelyi leveleket. A kísérletnek hivatalosan már vége, de a cégnél szinte senki sem akar visszatérni a régi rendhez. „Ha valaki azt kérdezi, megérte-e, csak annyit mondok, hogy nézze meg az arcokat hétfő reggel” – teszi hozzá mosolyogva.
+        items:
+          - id: r1-1
+            type: dropdown
+            points: 1.25
+            explanation: "They worked a four-day week, 'miközben a fizetésük egy forinttal sem lett kevesebb' (while their pay did not go down by a single forint)."
+            payload:
+              prompt: "1. részlet: ___"
+              options: &pieces
+                - ahol a betegeket nem lehet magukra hagyni
+                - aki cserébe hétfőn maradhat otthon
+                - akikkel azóta sem sikerült megegyezni
+                - akinek valóban köze van a témához
+                - amelyben több száz vállalat vett részt
+                - amelyekre valójában nincs is szükség
+                - hacsak nem történik valami rendkívüli
+                - hogy bármikor felhívhatnak minket
+                - mert ugyanannyi feladatot kell rövidebb idő alatt elvégezni
+                - miközben a fizetésük egy forinttal sem lett kevesebb
+                - milyen sokan jelentkeztek az új állásokra
+                - mintha még soha nem hallott volna róla
+
+              correct: miközben a fizetésük egy forinttal sem lett kevesebb
+          - id: r1-2
+            type: dropdown
+            points: 1.25
+            explanation: "'amelyben' (in which, singular) refers back to 'egy külföldi kísérletről' (about an experiment abroad): 'amelyben több száz vállalat vett részt' (in which several hundred companies took part)."
+            payload: { prompt: "2. részlet: ___", options: *pieces, correct: amelyben több száz vállalat vett részt }
+          - id: r1-3
+            type: dropdown
+            points: 1.25
+            explanation: "'hozzászoktak ahhoz' (they have got used to it) needs a clause with 'hogy' (that): 'hogy bármikor felhívhatnak minket' (that they can phone us at any time)."
+            payload: { prompt: "3. részlet: ___", options: *pieces, correct: hogy bármikor felhívhatnak minket }
+          - id: r1-4
+            type: dropdown
+            points: 1.25
+            explanation: "'egy kolléga' (a colleague) answers the calls on Fridays, 'aki cserébe hétfőn maradhat otthon' (who can stay at home on Monday in return)."
+            payload: { prompt: "4. részlet: ___", options: *pieces, correct: aki cserébe hétfőn maradhat otthon }
+          - id: r1-5
+            type: dropdown
+            points: 1.25
+            explanation: "'amelyekre' (which, plural) refers back to 'megbeszélések' (meetings): 'amelyekre valójában nincs is szükség' (which are not really needed)."
+            payload: { prompt: "5. részlet: ___", options: *pieces, correct: amelyekre valójában nincs is szükség }
+          - id: r1-6
+            type: dropdown
+            points: 1.25
+            explanation: "'csak az vesz részt rajta' (only that person takes part) goes with 'akinek valóban köze van a témához' (who really has something to do with the subject)."
+            payload: { prompt: "6. részlet: ___", options: *pieces, correct: akinek valóban köze van a témához }
+          - id: r1-7
+            type: dropdown
+            points: 1.25
+            explanation: "An exception to the rule that nobody may disturb the others: 'hacsak nem történik valami rendkívüli' (unless something extraordinary happens). The next sentence says how often: 'Ilyesmi fél év alatt csak kétszer fordult elő' (such a thing occurred only twice in half a year)."
+            payload: { prompt: "7. részlet: ___", options: *pieces, correct: hacsak nem történik valami rendkívüli }
+          - id: r1-8
+            type: dropdown
+            points: 1.25
+            explanation: "The next sentence is about finding good colleagues easily: 'milyen sokan jelentkeztek az új állásokra' (how many people applied for the new jobs)."
+            payload: { prompt: "8. részlet: ___", options: *pieces, correct: milyen sokan jelentkeztek az új állásokra }
+          - id: r1-9
+            type: dropdown
+            points: 1.25
+            explanation: "The reason why four days are more tiring: 'mert ugyanannyi feladatot kell rövidebb idő alatt elvégezni' (because the same number of tasks has to be done in less time)."
+            payload: { prompt: "9. részlet: ___", options: *pieces, correct: mert ugyanannyi feladatot kell rövidebb idő alatt elvégezni }
+          - id: r1-10
+            type: dropdown
+            points: 1.25
+            explanation: "'ahol' (where) refers back to 'egy kórházban' (in a hospital): 'ahol a betegeket nem lehet magukra hagyni' (where the patients cannot be left alone)."
+            payload: { prompt: "10. részlet: ___", options: *pieces, correct: ahol a betegeket nem lehet magukra hagyni }
+      - text: |-
+          OLVASÁS, 2. RÉSZ
+          Olvassa el Halmos Vera véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Mit dobott ki Vera tegnap este? – fél kenyeret
+
+          A KENYÉR, AMIT SENKI SEM ESZIK MEG
+
+          Tegnap este kidobtam egy fél kenyeret. Nem volt vele semmi baj, csak megszáradt, mert elfelejtettem, hogy a hűtő tetején hagytam. A nagyanyám ilyenkor bocsánatot kért volna a kenyértől. Én csak szégyelltem magam, és eszembe jutott a tavalyi kísérletünk, amikor két hónapon át felírtam, mennyi élelmiszert dobunk ki.
+
+          Az első hónap végén megnéztem a számokat, és az eredmény szomorú volt. Mi négyen négy hét alatt tizenegy kiló élelmiszert dobtunk ki. Azt hittem, hogy főleg kenyeret dobunk ki, de tévedtem: zöldségből dobtuk ki a legtöbbet. Megveszem a salátát, mert egészségesen akarok élni, aztán három nap múlva már nem lehet megenni. A szándék tehát megvan, csak az idő hiányzik, hogy elkészítsem.
+
+          Ilyenkor szokás az üzleteket hibáztatni. Kétségtelen, hogy az akciók arra csábítanak bennünket, hogy többet vegyünk a szükségesnél. Mégis úgy gondolom, hogy ők csak részben felelősek. Én írom a listát, én megyek be a boltba, és én teszem a kosárba a harmadik doboz sajtot is, amelyre semmi szükségünk. Kényelmes dolog másban keresni a hibát, de a hűtőmet nem az üzlet igazgatója tölti meg.
+
+          Sokan félreértik a csomagoláson olvasható dátumokat is. A „minőségét megőrzi” felirat nem azt jelenti, hogy a termék másnap már veszélyes, csupán azt, hogy a gyártó addig garantálja például az ízét. A férjem évekig minden ilyen feliratú joghurtot kidobott, amelyen az előző napi dátum állt, pedig ki sem volt nyitva. Ma már előbb megszagolja, és csak utána dönt. A friss húson és halon viszont általában más felirat áll, a „fogyasztható”, és azt mi is komolyan vesszük: a dátum után már nem esszük meg őket.
+
+          Mit tehetünk? Nálunk három egyszerű szokás vált be. Vásárlás előtt lefényképezem a hűtő belsejét, így a boltban nem kell találgatnom, mi van otthon. A régebben vásárolt élelmiszereket mindig a polc elejére tesszük. Csütörtökönként pedig nem főzök semmi újat: mindenki abból választ, ami a hét elejéről megmaradt. Meglepő módon a gyerekek ezt a napot várják a legjobban, mert ilyenkor ők írják meg az étlapot, mint egy igazi étteremben.
+
+          Az eredmény minket is meglepett. A második hónapban már csak négy kilót dobtunk ki, és körülbelül húszezer forintot spóroltunk. Ennél azonban fontosabbnak tartom, hogy megváltozott a gondolkodásunk. Nem hiszek abban, hogy büntetésekkel kellene rávenni az embereket a takarékosságra. Szerintem az iskolában kellene elkezdeni: aki gyerekként megtanulja, mennyi munka van egy tányér levesben, az felnőttként sem önti ki könnyű szívvel.
+
+          A nagyanyámnak nem volt hűtője, mégsem dobott ki soha semmit. A száraz kenyérből nála mindig lett valami: leves, sütemény vagy a tyúkok vacsorája. Talán nem is új ötletekre van szükségünk, hanem jobb emlékezetre.
+        items:
+          - id: r2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'zöldségből dobtuk ki a legtöbbet' (we threw away more vegetables than anything else). Vera had expected it to be bread."
+            payload:
+              prompt: "Miből dobott ki a család a legtöbbet a kísérlet első hónapjában? ___"
+              answer: zöldségből
+              accept: [zöldségekből, a zöldségekből, a zöldségből, zöldséget, zöldségeket, a zöldségeket, a zöldségek, zöldségek, zöldség, a zöldség, zöldségfélékből, a zöldségfélékből, zöldségféléket, zöldségfélék, a zöldségfélék]
+          - id: r2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'csak az idő hiányzik, hogy elkészítsem' (all I lack is the time to prepare it)."
+            payload:
+              prompt: "Mi hiányzik Verának ahhoz, hogy elkészítse a salátát? ___"
+              answer: az idő
+              accept: [idő, csak az idő, csak idő, az ideje, ideje, elég idő, elegendő idő, az elegendő idő, kellő idő, elég ideje, a szükséges idő, szükséges idő, elegendő ideje, a kellő idő]
+          - id: r2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'a gyártó addig garantálja például az ízét' (until then the maker guarantees its taste, for example)."
+            payload:
+              prompt: "Mit említ Vera példaként arra, amit a gyártó a dátumig garantál? ___"
+              answer: az ízét
+              accept: [ízét, a termék ízét, termék ízét, az íze, íze, az ízt, ízt, például az ízét, az íz, íz, a termék íze, termék íze, a termék ízét például, például az íz, az élelmiszer ízét, élelmiszer ízét, az étel ízét, étel ízét, például az ízt, a joghurt ízét, például a termék ízét]
+          - id: r2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'A férjem évekig minden ilyen feliratú joghurtot kidobott, amelyen az előző napi dátum állt' (for years my husband threw away every yoghurt with this label if the date on it was the previous day's)."
+            payload:
+              prompt: "Milyen terméket dobott ki rendszeresen Vera férje? ___"
+              answer: joghurtot
+              accept: [a joghurtot, joghurt, a joghurt, joghurtokat, a joghurtokat, lejárt joghurtot, a lejárt joghurtot, lejárt joghurtokat, a lejárt joghurtokat, a lejárt joghurt, lejárt joghurt, bontatlan joghurtot, egy napja lejárt joghurtot, bontatlan lejárt joghurtot, a bontatlan joghurtot, előző nap lejárt joghurtot, előző napi dátumú joghurtot]
+          - id: r2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'Ma már előbb megszagolja, és csak utána dönt' (now he smells it first and only then decides)."
+            payload:
+              prompt: "Mit tesz ma már Vera férje az ilyen termékkel, mielőtt dönt? ___"
+              answer: megszagolja
+              accept: [előbb megszagolja, megszagolja azt, szagolja, először megszagolja, megszagolja a terméket, megszagolja előbb, beleszagol, ellenőrzi a szagát, előbb beleszagol, először beleszagol, először megszagolja azt, előbb megszagolja azt, megszagolja a joghurtot, először megszagolja a joghurtot, előbb megszagolja a joghurtot, előbb megszagolja a terméket]
+          - id: r2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'Vásárlás előtt lefényképezem a hűtő belsejét' (before I go shopping I take a photo of the inside of the fridge)."
+            payload:
+              prompt: "Mit fényképez le Vera, mielőtt vásárolni megy? ___"
+              answer: a hűtő belsejét
+              accept: [hűtő belsejét, a hűtője belsejét, hűtője belsejét, a hűtőszekrény belsejét, hűtőszekrény belsejét, a hűtő tartalmát, hűtő tartalmát, a hűtő belseje, hűtő belseje, a hűtőszekrény tartalmát, a hűtője tartalmát, a hűtőt belülről, a hűtőben lévő ételeket, a hűtőben lévő élelmiszereket, a hűtőben lévő élelmiszert, a hűtőszekrénye belsejét, a hűtőszekrényének belsejét, a hűtőszekrényt belülről, a hűtőjét belülről, a hűtőszekrénye tartalmát]
+          - id: r2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'ilyenkor ők írják meg az étlapot' (on that day they write the menu)."
+            payload:
+              prompt: "Mit állíthatnak össze csütörtökönként a gyerekek? ___"
+              answer: az étlapot
+              accept: [étlapot, egy étlapot, étlap, az étlap, a menüt, menüt, egy menüt, az aznapi étlapot, az étlapjukat, az aznapi menüt, a csütörtöki étlapot, a menü, a napi menüt, a csütörtöki menüt, menü, a napi étlapot, a menüjüket, az ételsort, ételsort, a csütörtöki ételsort]
+          - id: r2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "Sixth paragraph: 'A második hónapban már csak négy kilót dobtunk ki' (in the second month we threw away only four kilos). In the first month the family threw away eleven."
+            payload:
+              prompt: "Hány kiló élelmiszert dobott ki a család a második hónapban? ___"
+              answer: négyet
+              accept: [négy, négy kilót, csak négyet, csak négy kilót, négy kiló, "4", "4-et", "4 kilót", "4 kiló", "4 kg", "4 kg-ot", csak 4 kilót, már csak négyet, már csak négy kilót, négy kilogrammot, "4 kilogrammot", négy kilogramm, "4 kilogramm", csak négy kiló, csak 4 kg, csak 4 kiló, négy kiló élelmiszert, csak négy kilogrammot, "4 kiló élelmiszert", "4 kg élelmiszert", négy kg-ot, négy kg, már csak 4 kilót, csak 4-et, már csak 4-et, csak 4 kg-ot]
+          - id: r2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "Sixth paragraph: 'Ennél azonban fontosabbnak tartom, hogy megváltozott a gondolkodásunk' (but I think it more important that our way of thinking has changed)."
+            payload:
+              prompt: "Mi változott meg a családban, ami Verának a megspórolt pénznél is fontosabb? ___"
+              answer: a gondolkodásuk
+              accept: [gondolkodásuk, a gondolkodásmódjuk, gondolkodásmódjuk, a gondolkodás, gondolkodás, a család gondolkodása, a gondolkodásunk, a gondolkodásmód, a szemléletük, szemléletük, a hozzáállásuk, hozzáállásuk, a család gondolkodásmódja, a család szemlélete, a család hozzáállása, a szemléletmódjuk, szemléletmódjuk, a gondolkodásmódunk, gondolkodásunk, gondolkodásmód, a szemlélet, a hozzáállás, a család szemléletmódja]
+          - id: r2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "Sixth paragraph: 'Szerintem az iskolában kellene elkezdeni' (in my opinion it should begin at school)."
+            payload:
+              prompt: "Vera szerint hol kellene elkezdeni a takarékosságra nevelést? ___"
+              answer: az iskolában
+              accept: [iskolában, az iskolákban, iskolákban, már az iskolában, már iskolában, az iskola, iskola, már az iskolákban]
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 60
+    points: 25
+    tasks:
+      - id: w1-training
+        task: e-mail
+        prompt:
+          en: "You have found a training course that would help you in your work, but it takes place in working hours. Write an e-mail of about 150 words to your manager."
+          hu: "Ön talált egy továbbképzést, amely hasznos lenne a munkájához, de munkaidőben tartják. Írjon egy körülbelül 150 szavas e-mailt a főnökének!"
+        points:
+          - { en: "what kind of course it is, when and where", hu: "milyen képzésről van szó, mikor és hol tartják" }
+          - { en: "how the company would benefit from it", hu: "milyen haszna lenne belőle a cégnek" }
+          - { en: "who could do your work while you are away", hu: "ki végezhetné el közben az Ön munkáját" }
+          - { en: "what you ask your manager to do about the cost", hu: "mit kér a főnökétől a költségekkel kapcsolatban" }
+        words: [135, 165]
+        model: |-
+          Tisztelt Molnár Úr!
+
+          Azzal a kéréssel fordulok Önhöz, hogy engedélyezze a részvételemet egy háromnapos továbbképzésen. A tanfolyamot november 10. és 12. között tartják Debrecenben, és arról szól, hogyan kezeljük a vásárlói panaszokat.
+
+          Az utóbbi hónapokban egyre több elégedetlen ügyfelünk volt, és be kell vallanom, hogy nem mindig tudtam megfelelően válaszolni a panaszaikra. A képzésen szakemberek segítségével gyakorolhatnám a kényes helyzetek kezelését. A tanultakat szívesen megosztanám a kollégáimmal is, például egy rövid belső előadáson. Így az egész csapat munkája javulna.
+
+          Tudom, hogy novemberben nálunk különösen sok a munka. Már beszéltem Kiss Eszterrel, aki vállalta, hogy arra a három napra átveszi a feladataimat. A sürgős levelekre esténként magam is tudok válaszolni.
+
+          A részvételi díj nyolcvanezer forint. Azt szeretném kérni, hogy a cég fizesse ki legalább a felét, az utazás és a szállás költségeit pedig én állnám. A jelentkezési határidő október 20., ezért hálás lennék, ha addig megkapnám a válaszát.
+
+          Üdvözlettel:
+          Laura Bauer
+      - id: w2-tourists
+        task: comment
+        prompt:
+          en: "An online newspaper asks its readers: should tourists pay an entrance fee to visit very popular cities? Write a comment of about 150 words."
+          hu: "Egy internetes újság azt kérdezi az olvasóitól: kérjenek-e a legnépszerűbb városok belépődíjat a turistáktól? Írjon hozzászólást körülbelül 150 szóval!"
+        points:
+          - { en: "what problems too many tourists cause", hu: "milyen gondokat okoz a túl sok turista" }
+          - { en: "the arguments in favour of an entrance fee", hu: "mi szól a belépődíj mellett" }
+          - { en: "the arguments against it", hu: "mi szól ellene" }
+          - { en: "your own opinion, and another solution", hu: "mi az Ön véleménye, és milyen más megoldást javasol" }
+        words: [135, 165]
+        model: |-
+          Érdeklődve olvastam a cikket, mert magam is egy olyan városban élek, ahová nyáron rengeteg turista érkezik. A belvárosban ilyenkor alig lehet mozogni, a lakások bérleti díja pedig olyan magas lett, hogy a fiatalok kénytelenek elköltözni.
+
+          A belépődíj mellett szól, hogy a bevételből rendben lehetne tartani az utcákat és a régi épületeket. Az is lehet, hogy néhányan inkább egy kevésbé ismert várost választanának, ami enyhítené a zsúfoltságot.
+
+          Ugyanakkor egy város nem múzeum. Nem tartom igazságosnak, hogy a gazdagok bármikor bejöhessenek, egy diáknak viszont le kelljen mondania az utazásról. Ráadásul az ellenőrzés is sok pénzbe kerülne.
+
+          Mindent megfontolva ellenzem a belépődíjat. Szerintem többet érne, ha korlátoznák a turistáknak kiadott lakások számát, és a nagy buszok csak a város szélén állhatnának meg. Azt is jó ötletnek tartom, hogy a szállodák télen olcsóbbak legyenek. Így a látogatók talán nem mind egyszerre érkeznének, és a helyiek is nyugodtabban élhetnének.
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 35
+    points: 25
+    parts:
+      - text: |-
+          BESZÉDÉRTÉS, 1. RÉSZ
+          Egy rádióinterjút fog hallani kétszer. Először olvassa el a mondatokat! Azután hallgassa meg az interjút, és válassza ki, melyik válasz illik a mondatba!
+
+          Minta: 0. Ádám … fordít. (filmfeliratokat)
+        dialogue: true
+        audioText: |-
+          – Kedves hallgatóink, a vendégem Fodor Ádám, aki filmfeliratokat fordít. Hogyan lett Önből filmfordító?
+          – Véletlenül. Eredetileg jogásznak készültem, de az egyetem mellett egy filmfesztiválon dolgoztam, és az egyik fordító megbetegedett. Egyetlen éjszakám volt a szövegre.
+          – És sikerült?
+          – Tele volt hibával, de a nézők nevettek a vicceken. Akkor döntöttem el, hogy ezt akarom csinálni.
+          – Miben más ez, mint egy regényt fordítani?
+          – Kevés a hely. A néző csak néhány másodpercig látja a sorokat. Ezért nem az a kérdés, hogy mit írok le, hanem az, hogy mit hagyok ki.
+          – Mi a legnehezebb? A szleng?
+          – Azt meg lehet tanulni, a fiaim segítenek benne. Inkább a dalok, mert azoknál a ritmusra is figyelni kell. A vicceket viszont kifejezetten élvezem.
+          – Mennyi idő alatt készül el egy film felirata?
+          – Nagyjából egy hét alatt. A sorozatoknál gyorsabbnak kell lenni: ott egy részre két nap jut.
+          – Előbb megnézi az egész filmet?
+          – Természetesen. A kezdők ezt gyakran kihagyják, aztán a végén derül ki, hogy akit addig férfinak hittek, az valójában nő.
+          – Nem fél attól, hogy a gépek elveszik a munkáját?
+          – Használom őket, de csak szótár helyett. A gép a szavakat érti, a csendet nem. Engem inkább az zavar, hogy az elmúlt tíz évben alig emelkedett a fizetésünk.
+          – Szoktak írni Önnek a nézők?
+          – Főleg akkor, ha hibázom. Egyszer egy szakács írt, mert összekevertem két fűszert. Igaza volt: az én fordításommal egészen más íze lett volna a halászlének. Azóta ilyenkor mindig megkérdezek egy szakembert.
+          – És a szabadidejében is feliratos filmeket néz?
+          – Igen, de a feleségem szerint velem lehetetlen moziba járni, mert félhangosan javítom a feliratot.
+          – Min dolgozik most?
+          – Egy dán dokumentumfilmen, amely egy távoli szigetről szól. Márciusban mutatják be.
+          – Mit tanácsol azoknak, akik kedvet kaptak ehhez a munkához?
+          – Olvassanak sokat magyarul! Az idegen nyelv ismerete csak a munka egyik fele. A másik az, hogy a mondat úgy szóljon, mintha eredetileg is magyarul írták volna.
+          – Köszönöm a beszélgetést!
+        items:
+          - id: l1-1
+            type: mcq
+            points: 1.25
+            explanation: "'Eredetileg jogásznak készültem' (originally I was going to be a lawyer). He worked at a film festival while he was at university."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Ádám eredetileg … szeretett volna lenni."
+              options: [filmrendező, jogász, tanár]
+              correctIndex: 1
+          - id: l1-2
+            type: mcq
+            points: 1.25
+            explanation: "'Egyetlen éjszakám volt a szövegre' (I had a single night for the text). Now he gets two days for an episode and about a week for a film."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A filmfesztiválon … kellett elkészítenie a feliratot."
+              options: [egy éjszaka alatt, két nap alatt, egy hét alatt]
+              correctIndex: 0
+          - id: l1-3
+            type: mcq
+            points: 1.25
+            explanation: "'nem az a kérdés, hogy mit írok le, hanem az, hogy mit hagyok ki' (the question is not what I write down but what I leave out)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Ádám szerint a feliratnál azt kell eldönteni, hogy …"
+              options: [mikor jelenjen meg a szöveg., milyen stílusban beszéljenek a szereplők., mi maradjon ki a szövegből.]
+              correctIndex: 2
+          - id: l1-4
+            type: mcq
+            points: 1.25
+            explanation: "'Inkább a dalok, mert azoknál a ritmusra is figyelni kell' (I'd say songs, because with those you have to think about the rhythm as well). Slang can be learnt, and he enjoys the jokes."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A legnehezebbnek … fordítását tartja."
+              options: [a dalok, a szleng, a viccek]
+              correctIndex: 0
+          - id: l1-5
+            type: mcq
+            points: 1.25
+            explanation: "'ott egy részre két nap jut' (there you get two days for an episode). A week is for a film."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Egy sorozat egy részét … kell lefordítania."
+              options: [egy nap alatt, két nap alatt, egy hét alatt]
+              correctIndex: 1
+          - id: l1-6
+            type: mcq
+            points: 1.25
+            explanation: "The question is whether he watches the whole film first; 'A kezdők ezt gyakran kihagyják' (beginners often leave this out)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A kezdő fordítók gyakran nem …"
+              options: [ellenőrzik a neveket., kérnek segítséget másoktól., nézik meg előre a filmet.]
+              correctIndex: 2
+          - id: l1-7
+            type: mcq
+            points: 1.25
+            explanation: "He uses machines 'csak szótár helyett' (only as a substitute for a dictionary): 'A gép a szavakat érti, a csendet nem' (a machine understands the words but not the silence)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Ádám szerint a gép …"
+              options: ["gyorsabb és pontosabb, mint az ember.", "szótárnak jó, de a kimondatlan dolgokat nem érti.", "túl drága ahhoz, hogy megérje használni."]
+              correctIndex: 1
+          - id: l1-8
+            type: mcq
+            points: 1.25
+            explanation: "'az elmúlt tíz évben alig emelkedett a fizetésünk' (our pay has hardly risen in the past ten years). That bothers him more than the machines, which he uses himself."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Ádámot a gépeknél jobban zavarja, hogy …"
+              options: [alig nő a fizetése., sok kritikát kap a nézőktől., túl rövidek a határidők.]
+              correctIndex: 0
+          - id: l1-9
+            type: mcq
+            points: 1.25
+            explanation: "'egy szakács írt, mert összekevertem két fűszert' (a cook wrote because I had mixed up two spices). 'Azóta ilyenkor mindig megkérdezek egy szakembert' (since then I have always asked an expert in such cases)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A szakács levele óta Ádám …"
+              options: [már nem fordít főzésről szóló filmet., szakembertől is kér tanácsot., többet használja a szótárt.]
+              correctIndex: 1
+          - id: l1-10
+            type: mcq
+            points: 1.25
+            explanation: "'Olvassanak sokat magyarul!' (read a lot in Hungarian). Knowing the foreign language is only half the job."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Azoknak, akik ezt a munkát választanák, azt tanácsolja, hogy …"
+              options: [nézzenek sok feliratos filmet., tanuljanak több idegen nyelvet., olvassanak sokat magyarul.]
+              correctIndex: 2
+      - text: |-
+          BESZÉDÉRTÉS, 2. RÉSZ
+          Egy előadást fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Miről szól a mai előadás? – az emlékezetről
+        audioText: |-
+          Jó estét kívánok mindenkinek! Köszönöm, hogy ilyen sokan eljöttek a könyvtárba. A múlt hónapban a hallásról volt szó, ma pedig az emlékezetről fogok beszélni.
+
+          Kezdjük egy kísérlettel! Csukják be a szemüket, és próbálják felidézni, milyen ajtón léptek be ma este az épületbe. Milyen színű volt? Volt rajta ablak? És merre nyílt, befelé vagy kifelé? Ugye, milyen bizonytalanok vagyunk, pedig alig fél órája léptünk be? Ennek egyszerű oka van: az agyunk főleg arra emlékszik, amire odafigyeltünk. Nem a memóriánk rossz tehát, csak éppen máshol járt az eszünk.
+
+          Sokan úgy képzelik, hogy az emlékezet olyan, mint egy kamera, amely mindent pontosan rögzít. A valóságban inkább egy mesélőhöz hasonlít. Valahányszor felidézünk egy régi történetet, egy kicsit át is írhatjuk. Ezért fordulhat elő, hogy két testvér teljesen másképp emlékszik ugyanarra a nyaralásra, és mindketten biztosak a maguk igazában. Az egyik esküszik rá, hogy végig esett az eső, a másik csak a napsütésre emlékszik. Egyikük sem hazudik.
+
+          A felejtés gyorsabb, mint gondolnánk. Egy német kutató a tizenkilencedik század végén értelmetlen szótagokat tanult meg, majd később újra megtanulta őket, és mérte, mennyi időt takarít meg ezzel. Már egy óra múlva is az eredeti idő több mint felére volt szüksége. Ugyanakkor azt is felfedezte, hogy az ismétlés rengeteget segít, különösen akkor, ha elosztjuk több napra. Hosszú távon jobb hat napon át naponta tíz percet tanulni, mint egyetlen délután egy teljes órát.
+
+          Van egy másik hatékony módszer is, amelyet sok diák nem ismer. Ahelyett, hogy újra meg újra elolvasnák a tankönyvet, inkább csukják be, és mondják el hangosan, mire emlékeznek! Ez fárasztóbb, és az elején kellemetlen is, hiszen azonnal kiderül, mit nem tudunk. Mégis működik, mert maga a felidézés is erősíti az emlékeinket.
+
+          Gyakran megkérdezik tőlem, mit tegyen az, aki állandóan elfelejti az emberek nevét. Régen én is így voltam ezzel. Ma már, amikor bemutatnak nekem valakit, rögtön a nevén szólítom, például így: „Örülök, hogy megismerhetem, Márton!” Azután a névhez társítok egy képet, és minél furcsább ez a kép, annál jobb. A szomszédomat, Rózsát például úgy képzeltem el, hogy egy óriási virág nő a fején. Soha többé nem felejtettem el, hogy hívják. Azt persze nem árultam el neki, miért mosolygok, valahányszor találkozunk a lépcsőházban.
+
+          És mi a helyzet a kulcsokkal? Ott többet ér egy jó szokás, mint a kitűnő memória. Tegyünk egy tálat az ajtó mellé, és mindig abba dobjuk őket, amikor hazaérünk!
+
+          Az életkorról is szeretnék néhány szót szólni. Igaz, hogy idősebb korban lassabban tanulunk, de a szókincsünk még hatvan fölött is gazdagodhat. Sokan ilyenkor keresztrejtvényt fejtenek, és ez nem is árt. Én mégis inkább azt javaslom, hogy mozogjanak, és keressenek hozzá jó társaságot! Nem kell rögtön versenyt futni. Aki hetente többször sétál valakivel, és közben beszélget, az kétszeresen is jól jár.
+
+          Végül egy megnyugtató gondolat. A felejtés általában nem betegség, hanem segítség. Ha minden apróságra emlékeznénk, nem tudnánk megkülönböztetni a fontosat a lényegtelentől. Gondoljanak csak bele, milyen lenne, ha örökre a fejünkben maradna minden mondat, amelyet reggel a villamoson hallunk! Néha tehát hálásak lehetünk azért, amit elfelejtettünk.
+
+          Aki szeretné otthon kipróbálni a módszereimet, a kijáratnál elvihet egy ingyenes füzetet, amelyben hét rövid gyakorlatot talál. Két hét múlva pedig a kollégám az álmokról tart majd előadást. Most szívesen válaszolok a kérdéseikre. Köszönöm a figyelmüket!
+        items:
+          - id: l2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "'A múlt hónapban a hallásról volt szó' (last month we talked about hearing)."
+            payload:
+              prompt: "Miről szólt a múlt havi előadás? ___"
+              answer: a hallásról
+              accept: [hallásról, a hallás, hallás, az emberi hallásról, emberi hallásról, a hallásunkról, hallásunkról, a hallás képességéről, a hallóképességről, hallóképességről]
+          - id: l2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "'A valóságban inkább egy mesélőhöz hasonlít' (in reality it is more like a storyteller). Many people think it is like a camera."
+            payload:
+              prompt: "Mihez hasonlít valójában az emlékezet az előadó szerint? ___"
+              answer: egy mesélőhöz
+              accept: [mesélőhöz, a mesélőhöz, inkább egy mesélőhöz, mesélő, egy mesélő, egy mesemondóhoz, mesemondóhoz, egy történetmesélőhöz, történetmesélőhöz, a mesemondóhoz, egy mesemondó, mesemondó, egy elbeszélőhöz, elbeszélőhöz, egy mesélő emberhez, inkább mesélőhöz, a történetmesélőhöz, egy történetmesélő, történetmesélő, az elbeszélőhöz]
+          - id: l2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "'értelmetlen szótagokat tanult meg' (he learnt meaningless syllables)."
+            payload:
+              prompt: "Milyen szótagokat tanult meg a német kutató? ___"
+              answer: értelmetlen szótagokat
+              accept: [értelmetleneket, értelmetlen, értelmetlenek, az értelmetlen szótagokat, értelmetlen szótagok, jelentés nélküli szótagokat, jelentés nélkülieket, jelentés nélküli, értelem nélküli szótagokat, értelem nélkülieket, értelem nélküli]
+          - id: l2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "'jobb hat napon át naponta tíz percet tanulni, mint egyetlen délután egy teljes órát' (it is better to study ten minutes a day for six days than a whole hour in a single afternoon)."
+            payload:
+              prompt: "Ha hat napra osztjuk el a tanulást, naponta mennyi időt javasol az előadó? ___"
+              answer: tíz percet
+              accept: [tíz perc, tíz percig, naponta tíz percet, naponta tíz percig, napi tíz percet, napi tíz perc, csak tíz percet, csak tíz percig, "10 percig", "10 perc", "10 percet", naponta 10 percet, naponta 10 percig, napi 10 percet, napi 10 perc, tíz percen át, "10 percen át", tíz percen keresztül, "10 percen keresztül", napi tíz percig, csak napi tíz percet, naponta tíz perc, naponta 10 perc, tíz percet naponta, "10 percet naponta"]
+          - id: l2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "'csukják be, és mondják el hangosan, mire emlékeznek' (close it and say aloud what you remember)."
+            payload:
+              prompt: "Mit csináljanak a diákok a tankönyvvel, mielőtt elmondják, mire emlékeznek? ___"
+              answer: csukják be
+              accept: [becsukják, becsukni, be kell csukni, becsukják a könyvet, csukják be a könyvet, csukják be a tankönyvet, becsukják a tankönyvet, be kell csukniuk, zárják be, bezárják, csukják össze, összecsukják, csukják be azt, csukják be a könyvüket, csukják be a tankönyvüket, becsukják a könyvüket, becsukják a tankönyvüket, csukják össze a könyvet, csukják össze a tankönyvet, zárják be a könyvet]
+          - id: l2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "'maga a felidézés is erősíti az emlékeinket' (recalling something in itself strengthens our memories)."
+            payload:
+              prompt: "Mi az, ami már önmagában is erősíti az emlékeinket? ___"
+              answer: a felidézés
+              accept: [felidézés, maga a felidézés, az emlékek felidézése, a tanultak felidézése, az anyag felidézése, a tananyag felidézése, a felidézésük, emlékek felidézése, tanultak felidézése, a dolgok felidézése, az emlékeink felidézése, a visszaidézés, visszaidézés]
+          - id: l2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "'a névhez társítok egy képet, és minél furcsább ez a kép, annál jobb' (I connect a picture with the name, and the stranger the picture, the better)."
+            payload:
+              prompt: "Milyen legyen a kép, amelyet egy névhez társítunk? ___"
+              answer: furcsa
+              accept: [minél furcsább, furcsább, nagyon furcsa, a lehető legfurcsább, különös, minél különösebb, legyen furcsa, furcsa kép, szokatlan, minél szokatlanabb, bizarr, nagyon különös, furcsa legyen, minél furcsább legyen, legyen minél furcsább, minél bizarrabb, nagyon szokatlan, minél furcsább kép, a lehető legszokatlanabb]
+          - id: l2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "'Tegyünk egy tálat az ajtó mellé, és mindig abba dobjuk őket' (put a bowl beside the door and always drop them into that)."
+            payload:
+              prompt: "Mibe tegyük a kulcsokat, amikor hazaérünk? ___"
+              answer: egy tálba
+              accept: [tálba, a tálba, egy tál, tál, egy tálba az ajtónál, az ajtó melletti tálba, ajtó melletti tálba, mindig egy tálba, az ajtónál lévő tálba, egy tálkába, tálkába, a tálkába, az ajtónál elhelyezett tálba, egy ajtó melletti tálba, egy kis tálba]
+          - id: l2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "'a szókincsünk még hatvan fölött is gazdagodhat' (our vocabulary can grow even after sixty)."
+            payload:
+              prompt: "Mi gazdagodhat hatvanéves kor fölött is? ___"
+              answer: a szókincsünk
+              accept: [szókincsünk, a szókincs, szókincs, az emberek szókincse, a szókincse, a szókészletünk, szókészletünk, a szókészlet, szókészlet, szókincse, az ember szókincse, az idősek szókincse, a saját szókincsünk, a szókincsük, szókincsük, az ember szókészlete, az idősek szókészlete]
+          - id: l2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "'A felejtés általában nem betegség, hanem segítség' (forgetting is usually not an illness but a help)."
+            payload:
+              prompt: "Az előadó szerint általában mi a felejtés, ha nem betegség? ___"
+              answer: segítség
+              accept: [inkább segítség, egyfajta segítség, általában segítség, valódi segítség, hasznos dolog, hasznos, a segítségünk]
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 19
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 5
+        prompts:
+          - "Jó napot kívánok! Kérem, meséljen magáról néhány mondatban!"
+          - "Mi volt a legnehezebb döntés, amelyet az utóbbi években hoznia kellett?"
+          - "Mennyiben változott meg az élete, amióta magyarul tanul?"
+          - "Ha bármilyen szakmát kitanulhatna, melyiket választaná, és miért?"
+        samples:
+          - "Jó napot kívánok! Laura Bauer vagyok, Ausztriából jöttem, és egy győri cégnél dolgozom. A legnehezebb döntésem az volt, hogy otthagyjam-e a régi állásomat Bécsben. Végül elfogadtam a győri ajánlatot, és azóta sem bántam meg."
+          - "Amióta magyarul tanulok, a szomszédaimmal is jóban vagyok, mert végre nemcsak köszönünk egymásnak, hanem beszélgetünk is. Ha új szakmát tanulhatnék, asztalos lennék, mert szeretném látni a munkám eredményét."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Az utcájukban üresen áll egy kis üzlethelyiség. A város a lakókra bízza, mire használják. Találjanak ki együtt valamit!"
+          - "Mire lenne a legnagyobb szükségük a környéken élőknek?"
+          - "Mennyibe kerülne az ötletük, és honnan szereznének rá pénzt?"
+          - "Ki tartaná rendben a helyet, és mikor lenne nyitva?"
+          - "Hogyan győznék meg azokat a szomszédokat, akik a zajtól félnek?"
+        samples:
+          - "Szerintem egy közösségi szobára lenne a legnagyobb szükség, ahol délután a gyerekek tanulhatnak, este pedig a felnőttek találkozhatnak. Neked mi a véleményed?"
+          - "Alapvetően egyetértek, de attól tartok, hogy nehéz lenne minden délután felnőttet találni a gyerekek mellé. Mi lenne, ha inkább műhelyt nyitnánk, ahol bárki használhatja a szerszámokat?"
+          - "Ez érdekes, viszont a gépek drágák és hangosak. Köthetnénk kompromisszumot: hétköznap tanulószoba lenne, szombatonként pedig műhely. A gyerekekre a szülők felváltva vigyáznának. Szerintem félmillió forintból be tudnánk rendezni. A bútorokat a lakóktól is összegyűjthetnénk, a többire a várostól kérhetnénk támogatást."
+          - "Rendben, ezzel én is ki tudok békülni. Hétköznap négytől nyolcig lennénk nyitva, és a lakók felváltva takarítanának. A szomszédoknak megígérnénk, hogy a hangos gépeket csak szombat délelőtt használjuk, és meghívnánk őket a megnyitóra is."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen arról, milyen szerepe van a kultúrának az emberek életében!"
+          - "Milyen kulturális programokra jár Ön szívesen, és miért éppen azokra?"
+          - "Ön szerint ingyenesnek kellene lennie a múzeumi belépésnek? Indokolja meg a véleményét!"
+          - "Hogyan lehetne a fiatalok érdeklődését felkelteni a színház vagy a komolyzene iránt?"
+        images:
+          - { file: exams/culture-theatre.webp, alt: "Two actors in old costumes on a stage, seen from behind the audience.", prompt: "Theatre stage with a teal curtain. On the stage two actors face each other: a woman in a long amber gown stands on the left, a man in a feathered hat kneels before her on the right. The backs of the heads of the audience are at the bottom.", seed: 0 }
+          - { file: exams/culture-museum.webp, alt: "A grandfather and his granddaughter looking at a big landscape painting in a museum.", prompt: "A grandfather and his little granddaughter standing in a museum room and looking at a big landscape painting on the wall, an empty bench behind them.", seed: 0 }
+          - { file: exams/culture-street-music.webp, alt: "A young woman playing the violin in a square while a few people listen.", prompt: "A young woman playing the violin in a city square, an open violin case on the ground before her, a man, a woman and a child standing and listening.", seed: 0 }
+          - { file: exams/culture-painting-class.webp, alt: "Three adults painting a bowl of fruit in an evening class.", prompt: "Evening painting class seen from the side: three adults of different ages stand in a row, each in front of an easel with a canvas, each holding a paintbrush. On a small table on the right stands a bowl of fruit.", seed: 0 }
+        samples:
+          - "A képeken a kultúra négy különböző oldalát láthatjuk. Az elsőn színházi előadás folyik, a másodikon egy nagyapa az unokájával egy festményt néz. A harmadikon egy fiatal nő az utcán hegedül, a negyediken pedig felnőttek festenek, vagyis ők nemcsak nézik mások műveit, hanem maguk is alkotnak. A kultúra szerintem közös élményeket ad, és segít megérteni másokat."
+          - "Én leginkább koncertre járok, mert sokkal nagyobb élmény élőben hallgatni a zenét, mint fülhallgatóval. Ha tehetem, kis klubokba megyek, ahol a zenészekkel beszélgetni is lehet."
+          - "Az ingyenes belépés elsőre jól hangzik, hiszen így azok is eljutnának oda, akiknek kevés a pénzük. Másrészt valakinek a múzeum fenntartását is fizetnie kell. Szerintem az lenne a legjobb megoldás, ha hetente egy nap mindenki ingyen mehetne be."
+          - "A fiatalokat szerintem úgy lehetne megnyerni, ha nemcsak nézők lennének. Ha egy osztály bepillanthat a színfalak mögé, vagy maga is előadhat egy jelenetet, akkor a színház többé nem kötelező program, hanem élmény."
