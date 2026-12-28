@@ -1,0 +1,382 @@
+import { createServer, request as forward, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import type { BrowserContext, Page } from '@playwright/test';
+import { test, expect, waitForHydration } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { shots } from './helpers/screens';
+
+// The only spec with a service worker (playwright.config.ts). Every other one sees what the site sends.
+test.use({ serviceWorkers: 'allow' });
+
+const LESSON = '/learn/a1-smoke-test';
+const STORY = '/read/story-reader-test';
+const ENDING = '/read/story-ending-test';
+const PW = 'correct horse battery';
+const email = () => `e2e-offline-${crypto.randomUUID()}@example.com`;
+
+const exercise = (page: Page, n: number) => page.locator(`[data-exercise-id="a1-smoke-test-ex${n}"]`);
+const exported = async (page: Page) => (await page.request.get('/account/export')).json();
+const box = (page: Page) => page.getByTestId('save-offline');
+const mark = (page: Page) => page.getByTestId('offline-mark');
+
+async function signUp(page: Page, address = email()) {
+  await page.goto('/signup');
+  await page.getByLabel('Email').fill(address);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.waitForURL('**/learn');
+  await waitForHydration(page);
+  return address;
+}
+
+async function save(page: Page, path: string) {
+  await page.goto(path);
+  await box(page).getByRole('button', { name: 'Save for offline' }).click();
+  await expect(box(page).getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+}
+
+/** No connection, for the pages and for the service worker. */
+async function goOffline(context: BrowserContext, page: Page) {
+  await context.setOffline(true);
+  expect(await page.evaluate(() => fetch('/health').then(() => 'reached', () => 'no connection'))).toBe('no connection');
+}
+
+/** What the device holds: saved pages, unsent events and recordings. */
+const held = (page: Page) =>
+  page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('lh-offline', 1);
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    const count = (store: string) =>
+      new Promise<number>((resolve) => {
+        const asked = db.transaction(store).objectStore(store).count();
+        asked.onsuccess = () => resolve(asked.result);
+      });
+    const all = { pages: await count('pages'), events: await count('events'), files: (await caches.has('lh-files')) ? (await (await caches.open('lh-files')).keys()).length : 0 };
+    db.close();
+    return all;
+  });
+
+test('a visitor saves a story, and reads and hears it without a connection', { tag: '@a11y' }, async ({ page, context }) => {
+  await page.goto(STORY);
+  await expect(box(page).getByRole('button', { name: /^Save for offline \(\d+\.\d MB\)$/ })).toBeEnabled();
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'save-story', box(page));
+  await save(page, STORY);
+  await shots(page, 'X01', 'saved-story', box(page));
+
+  await goOffline(context, page);
+  await page.goto('/offline');
+  await expect(mark(page)).toBeVisible();
+  await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
+  await page.getByTestId('saved').getByRole('link').click();
+  await page.waitForURL(`**${STORY}`);
+  await waitForHydration(page);
+  await expect(page.getByTestId('interlinear')).toBeVisible();
+  await expect(mark(page)).toBeVisible();
+  await shots(page, 'X01', 'story-offline');
+
+  await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
+  await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0.2);
+  await expect(page.getByTitle('Audio failed to play')).toHaveCount(0);
+  // The recording is whole, so the player can also go to the middle of it.
+  expect(await page.locator('audio').evaluate((a: HTMLAudioElement) => a.seekable.end(0) > 0 && a.duration < Infinity)).toBe(true);
+});
+
+test('an answer given in a lesson without a connection survives a reload and is recorded once', async ({ page, context }) => {
+  await signUp(page);
+  await save(page, LESSON);
+  await goOffline(context, page);
+  await page.goto(LESSON);
+  await exercise(page, 1).getByLabel('answer').fill('szia');
+  await exercise(page, 1).getByRole('button', { name: 'Check' }).click();
+  await expect(exercise(page, 1).getByTestId('feedback')).toBeVisible();
+  await expect.poll(async () => (await held(page)).events).toBe(1);
+  await page.reload();
+  await waitForHydration(page);
+  await page.goto('/offline');
+  await expect(page.getByTestId('unsent')).toContainText('One thing you did is kept');
+  await page.goto(LESSON);
+
+  await context.setOffline(false);
+  await expect.poll(async () => (await exported(page)).attemptLog.length).toBe(1);
+  await expect(mark(page)).toHaveCount(0);
+  await expect.poll(async () => (await held(page)).events).toBe(0);
+  await page.goto(LESSON);
+  const body = await exported(page);
+  expect(body.exerciseProgress).toEqual([expect.objectContaining({ exerciseId: 'a1-smoke-test-ex1', attempts: 1, bestResult: 'correct' })]);
+  expect(body.attemptLog).toHaveLength(1);
+});
+
+test('a visitor answers offline, and the answer joins the account made later', async ({ page, context }) => {
+  await save(page, LESSON);
+  await goOffline(context, page);
+  await page.goto(LESSON);
+  await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
+  await expect(exercise(page, 2).getByTestId('done')).toBeVisible();
+  await page.reload();
+  await expect(exercise(page, 2).getByTestId('done')).toBeVisible();
+  await context.setOffline(false);
+  await signUp(page);
+  await expect.poll(async () => (await exported(page)).attemptLog.length).toBe(1);
+  // What the visitor saved is the learner's now, made for the account.
+  await page.goto('/offline');
+  await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
+  await goOffline(context, page);
+  await page.goto(LESSON);
+  await expect(page.getByText('You are not signed in')).toHaveCount(0);
+});
+
+test('a story finished offline is finished once the connection is back', async ({ page, context }) => {
+  await signUp(page);
+  await save(page, ENDING);
+  await goOffline(context, page);
+  await page.goto(ENDING);
+  await expect(mark(page)).toBeVisible();
+  await page.getByRole('button', { name: 'I have finished the story' }).click();
+  await expect(page.getByTestId('finished')).toContainText('will be sent when you are connected');
+  await context.setOffline(false);
+  await expect.poll(async () => JSON.stringify(await exported(page))).toContain('"finished"');
+  await page.goto(ENDING);
+  await expect(page.getByText('You have read this story')).toBeVisible();
+});
+
+test('without a connection, what is not saved says so', { tag: '@a11y' }, async ({ page, context }) => {
+  await signUp(page);
+  await save(page, LESSON);
+  await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
+  await page.goto('/review');
+  await goOffline(context, page);
+  // open already
+  await expect(page.getByTestId('needs-connection')).toBeVisible();
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'review-open-offline');
+  // a form does not end in the browser's error page
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByTestId('offline-notice')).toContainText('Nothing was sent');
+
+  for (const path of ['/review', STORY, '/', '/account']) {
+    await page.goto(path, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Pipeline smoke test' })).toBeVisible();
+    expect(page.url()).toContain(path);
+  }
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'not-saved');
+
+  // a link in a page that is open, which the browser would not load whole
+  await page.goto(LESSON);
+  await page.getByTestId('next-lesson').click();
+  await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+
+  await context.setOffline(false);
+  await page.getByRole('link', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'This needs a connection' })).toHaveCount(0);
+});
+
+test('the list shows what is saved, and Remove removes it with its recordings', { tag: '@a11y' }, async ({ page, context }) => {
+  await page.goto('/offline');
+  await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+  await save(page, STORY);
+  await save(page, LESSON);
+  await page.goto('/more');
+  await page.getByRole('link', { name: 'Saved for offline' }).click();
+  const rows = page.getByTestId('saved').getByRole('listitem');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.filter({ hasText: 'Story' })).toContainText(/female voice · \d+\.\d MB/);
+  await expect(page.getByTestId('used')).toContainText('MB');
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'saved-list');
+  await rows.filter({ hasText: 'Story' }).getByRole('button', { name: 'Remove' }).click();
+  await expect(rows).toHaveCount(1);
+  await goOffline(context, page);
+  await page.goto(STORY, { waitUntil: 'load' });
+  await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+  await page.goto('/offline');
+  await page.getByRole('button', { name: 'Remove everything' }).click();
+  await page.getByRole('button', { name: 'Really remove everything' }).click();
+  await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+  expect(await held(page)).toEqual({ pages: 0, events: 0, files: 0 });
+});
+
+test('the chosen voice is the one that is saved', async ({ page, context }) => {
+  await page.goto(STORY);
+  await page.getByRole('banner').getByRole('button', { name: 'Male voice', exact: true }).click();
+  await save(page, STORY);
+  const files = await page.evaluate(async () => (await (await caches.open('lh-files')).keys()).map((r) => new URL(r.url).pathname));
+  expect(files.length).toBeGreaterThan(0);
+  expect(files.every((f) => f.startsWith('/audio/m/'))).toBe(true);
+  await page.getByRole('banner').getByRole('button', { name: 'Female voice', exact: true }).click();
+  await expect(box(page).getByRole('button', { name: /^Save for offline/ })).toBeVisible(); // not in this voice
+  await page.getByRole('banner').getByRole('button', { name: 'Male voice', exact: true }).click();
+  await goOffline(context, page);
+  await page.goto(STORY);
+  await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
+  await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0.2);
+});
+
+test('signing out removes saved pages and stored events, and nobody else sees them', async ({ page, context }) => {
+  await signUp(page);
+  await save(page, STORY);
+  // An answer the server cannot take now: signing out says so first.
+  await page.route(/\/api\/(attempts|progress\/merge)$/, (route) => route.fulfill({ status: 503 }));
+  await page.goto(LESSON);
+  await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
+  await expect.poll(async () => (await held(page)).events).toBe(1);
+  expect((await held(page)).files).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByTestId('offline-notice')).toContainText('1 of your answers could not be sent');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL((url) => url.pathname === '/');
+  await expect.poll(() => held(page)).toEqual({ pages: 0, events: 0, files: 0 });
+
+  await signUp(page);
+  await page.goto('/offline');
+  await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+  await goOffline(context, page);
+  await page.goto(STORY, { waitUntil: 'load' });
+  await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+});
+
+test('deleting the account removes them too', async ({ page }) => {
+  await signUp(page);
+  await save(page, LESSON);
+  await page.goto('/account');
+  await page.getByText('Delete my account').click();
+  await page.getByRole('button', { name: /Really delete/ }).click();
+  await page.waitForURL((url) => url.pathname !== '/account');
+  await expect.poll(() => held(page)).toEqual({ pages: 0, events: 0, files: 0 });
+});
+
+test('a page saved in an account is not shown once its session has ended in another way', async ({ page, context }) => {
+  const address = await signUp(page);
+  await save(page, LESSON);
+  // As when it runs out, or an administrator ends it: no sign-out to notice.
+  await context.clearCookies();
+  await goOffline(context, page);
+  await page.goto(LESSON, { waitUntil: 'load' });
+  await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+  await expect(page.getByText(address)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Pipeline smoke test' })).toHaveCount(0);
+
+  // The next account to sign in removes the pages.
+  await context.setOffline(false);
+  await signUp(page);
+  await expect.poll(async () => (await held(page)).pages).toBe(0);
+});
+
+test('nothing covers the save button in a session on a story with a player', async ({ page }) => {
+  await signUp(page);
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Start' }).click();
+  await expect(page.getByTestId('session-bar')).toBeVisible();
+  const id = new URL(page.url()).searchParams.get('session')!;
+  const saveButton = box(page).getByRole('button', { name: 'Save for offline' });
+  for (const size of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    await page.setViewportSize(size);
+    await page.goto(`${STORY}?session=${id}`);
+    await saveButton.click({ trial: true });
+    await page.getByRole('button', { name: 'Play the story' }).click({ trial: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test('the site can be installed', async ({ page, request }) => {
+  await page.goto('/');
+  const address = await page.locator('link[rel=manifest]').getAttribute('href');
+  const manifest = await (await request.get(new URL(address!, page.url()).pathname)).json();
+  expect(manifest).toMatchObject({ start_url: '/', display: 'standalone', theme_color: '#0f766e' });
+  for (const { src } of manifest.icons) expect((await request.get(src)).headers()['content-type']).toBe('image/png');
+  const session = await page.context().newCDPSession(page);
+  expect((await session.send('Page.getInstallabilityErrors')).installabilityErrors).toEqual([]);
+});
+
+test.describe('a site that changes', () => {
+  // Stands before the app, for visitors: it can answer later than the app, or something else.
+  let proxy: Server;
+  let url: string;
+  let slow: boolean;
+  let change: (path: string, body: string) => string;
+  test.beforeEach(async ({ baseURL }) => {
+    slow = false;
+    change = (_, body) => body;
+    const app = new URL(baseURL!);
+    proxy = createServer((req, res) => {
+      if (slow) return; // never answers
+      const headers = { ...req.headers, host: app.host, 'accept-encoding': 'identity' };
+      req.pipe(
+        forward({ host: app.hostname, port: app.port, path: req.url, method: req.method, headers }, async (answer) => {
+          const parts: Buffer[] = [];
+          for await (const part of answer) parts.push(part as Buffer);
+          let body = Buffer.concat(parts);
+          if (/html|javascript|json/.test(answer.headers['content-type'] ?? '')) body = Buffer.from(change(req.url!, body.toString()));
+          const { 'content-length': _, 'transfer-encoding': __, etag: ___, ...rest } = answer.headers;
+          // no-store: a real new build has new file names, here only the contents change
+          res.writeHead(answer.statusCode!, { ...rest, 'cache-control': 'no-store', 'content-length': body.length }).end(body);
+        }).on('error', () => res.destroy())
+      );
+    });
+    await new Promise<void>((resolve) => proxy.listen(0, 'localhost', resolve));
+    url = `http://localhost:${(proxy.address() as AddressInfo).port}`;
+  });
+  test.afterEach(() => {
+    proxy.closeAllConnections();
+    proxy.close();
+  });
+
+  test('a saved page is shown when the site does not answer in time', async ({ page }) => {
+    await save(page, url + LESSON);
+    slow = true;
+    await page.goto(url + LESSON);
+    await expect(exercise(page, 1)).toBeVisible();
+  });
+
+  test('a saved lesson is saved again when its content has a new version', async ({ page, context }) => {
+    await save(page, url + LESSON);
+    const changed = 'Pipeline smoke test, second version';
+    change = (path, body) => (path === '/api/offline' ? body.replace(/("\/learn\/a1-smoke-test":)\d+/, '$1999') : body.replaceAll('Pipeline smoke test', changed));
+    await page.goto(`${url}/about`);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (path) =>
+            new Promise((resolve) => {
+              const open = indexedDB.open('lh-offline', 1);
+              open.onsuccess = () => {
+                const asked = open.result.transaction('pages').objectStore('pages').get(['none', path]);
+                asked.onsuccess = () => {
+                  open.result.close();
+                  resolve(asked.result.version);
+                };
+              };
+            }),
+          LESSON
+        )
+      )
+      .toBe(999);
+    await goOffline(context, page);
+    await page.goto(url + LESSON);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(changed);
+  });
+
+  test('a new version of the site is offered, and saved pages keep working in it', async ({ page, context }) => {
+    await save(page, url + LESSON);
+    const shells = () => page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith('lh-shell-')));
+    const [first] = await shells();
+    const build = first.slice('lh-shell-'.length);
+    change = (path, body) => (/service-worker\.js|_app|^\/(about|learn|offline)/.test(path) ? body.replaceAll(build, `${build}9`) : body);
+    await page.goto(`${url}/about`);
+    await expect(page.getByTestId('update')).toContainText('A new version is ready');
+    await shots(page, 'X01', 'update');
+    await page.getByRole('button', { name: 'Reload' }).click();
+    await expect(page.getByTestId('update')).toHaveCount(0);
+    await expect.poll(shells).toHaveLength(1);
+    expect(await shells()).toEqual([`${first}9`]);
+    await goOffline(context, page);
+    await page.goto(url + LESSON);
+    await expect(exercise(page, 1)).toBeVisible();
+  });
+});

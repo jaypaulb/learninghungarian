@@ -1,0 +1,79 @@
+<!-- “Save for offline” on a lesson or a story. Use it inside {#key path}. -->
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/stores';
+  import { env } from '$env/dynamic/public';
+  import { NOBODY } from '$lib/account-marker';
+  import { voice, type Voice } from '$lib/voice';
+  import { megabytes } from './audio';
+  import type { SavedPage } from './db';
+  import { NotSaved, savedPages, savePage } from './pages';
+  import { NEEDS_CONNECTION, offline, savedHere } from './status';
+
+  let {
+    path,
+    title,
+    titleEn,
+    version,
+    bytes
+  }: { path: string; title: string; titleEn?: string; version: number; /** Of the recordings, where known. */ bytes: Record<Voice, number | null> } = $props();
+
+  let possible = $state(true); // until the browser says otherwise
+  let ready = $state(false);
+  let saved = $state.raw<SavedPage>();
+  let progress = $state('');
+  let failure = $state('');
+  const owner = $derived($page.data.accountMarker ?? NOBODY);
+  // In the other voice it is saved again.
+  const done = $derived(saved?.voice === $voice);
+  $effect(() => {
+    savedHere.set(done);
+    return () => savedHere.set(false);
+  });
+  const size = $derived(bytes[$voice] ? ` (${megabytes(bytes[$voice])})` : '');
+
+  onMount(async () => {
+    possible = 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
+    if (!possible) return;
+    saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined);
+    ready = true;
+  });
+
+  async function save() {
+    if (progress || done) return;
+    failure = '';
+    if ($offline) return void (failure = NEEDS_CONNECTION);
+    progress = 'Saving…';
+    try {
+      saved = await savePage({ owner, path, title, titleEn, version, voice: $voice }, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
+        if (of) progress = `Saving… ${n} of ${of} recordings`;
+      });
+    } catch (e) {
+      failure =
+        e instanceof NotSaved
+          ? e.message
+          : (e as Error).name === 'QuotaExceededError'
+            ? 'There is not enough room on this device. Remove a saved page first.'
+            : 'Couldn’t save this page. Check your connection and try again.';
+    }
+    progress = '';
+  }
+</script>
+
+{#if possible}
+  <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-testid="save-offline">
+    <!-- Not `disabled` once pressed, which would drop the focus. -->
+    <button
+      type="button"
+      class="min-h-11 rounded-md border border-action px-3 font-semibold text-action hover:bg-action-tint disabled:opacity-60 aria-disabled:cursor-default aria-disabled:opacity-60"
+      disabled={!ready}
+      aria-disabled={!!progress || done}
+      onclick={save}>{done ? '✓ Saved for offline' : `Save for offline${size}`}</button
+    >
+    {#if saved}<a href="/offline" class="inline-flex min-h-11 items-center font-semibold text-action underline">Your saved pages</a>{/if}
+    <p role="status" class="text-text-muted">
+      {progress}{#if !progress && done && saved?.missing}{saved.missing === 1 ? 'One recording' : `${saved.missing} recordings`} could not be found, so there is no sound for {saved.missing === 1 ? 'it' : 'them'}.{/if}
+    </p>
+    {#if failure}<p role="alert" class="w-full text-error">{failure}</p>{/if}
+  </div>
+{/if}

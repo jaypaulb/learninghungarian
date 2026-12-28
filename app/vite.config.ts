@@ -16,7 +16,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             // Tappable words travel with the audio button, which the same pages load, and add no
             // file of their own. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress)\.ts|seo\/Meta\.svelte/.test(id)
+              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/(voice|analytics|account-marker|guest-progress|engine\/send-answer|offline\/\w+)\.ts|seo\/Meta\.svelte/.test(id)
                 ? 'framework'
                 : /src\/lib\/(word\/(HuText|KeyboardSwitch|keyboard|split)|engine\/components\/AudioButton)/.test(id)
                   ? 'hungarian'

@@ -350,6 +350,22 @@ test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   await page.waitForURL('**/account/password');
 });
 
+test.describe('with the service worker', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('manual: a lesson saved for offline is in the list and opens without a connection', async ({ page, context }) => {
+    await submit(page, '/signup', email('offline'));
+    await page.goto(site.url + LESSON);
+    await page.getByRole('button', { name: /^Save for offline/ }).click();
+    await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+    await page.getByRole('link', { name: 'Your saved pages' }).click();
+    await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
+    await picture(page, 'offline', undefined, 'X01');
+    await context.setOffline(true);
+    await page.goto(site.url + LESSON);
+    await expect(exercise(page, 1)).toBeVisible();
+  });
+});
+
 test('/help is linked from the footer, shows every picture and is within the budget', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();

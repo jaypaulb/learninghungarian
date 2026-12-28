@@ -10,6 +10,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 - `app/content/drills/*.yaml`: the drills of `/practice`, sentence frames with fillers whose forms come from the dictionary (`docs/content-authoring.md`, "Drills").
 - `app/content/grammar/*.yaml`: the pages of `/grammar`; table forms are checked against the dictionary on import, and a `reviewed` page needs the pass `npm run grammar:check` records (`docs/content-authoring.md`, "Grammar guide pages").
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
+- `app/src/lib/offline/`, `app/src/service-worker.ts`: the installable app, saved pages and answers kept until they are sent (`docs/build-agent-handbook.md`, "Without a connection").
 - `docs/ai-routing.md`: which model each AI job may use and the monthly money cap. Every paid call goes through `chat()` with a `job`.
 - `docs/story-authoring.md`: how to write a story (`stories:new`, `stories:tokens`, `stories:review-prompt`), the story file (`app/content/stories/<level>/`, series bibles in `_series/`), and `npm run stories:check`, the level check a story must pass before `status: reviewed`.
 - `docs/content-authoring.md`: how to write and validate lessons (Codex cross-check before `status: reviewed`).

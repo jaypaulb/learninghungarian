@@ -8,12 +8,15 @@
 -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { page } from '$app/stores';
   import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
   import type { StoryToken } from '$lib/engine/story';
   import HuText from '$lib/word/HuText.svelte';
+  import { keep } from '$lib/offline/queue';
+  import { offline } from '$lib/offline/status';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
   import PlayIcon from './PlayIcon.svelte';
@@ -56,6 +59,7 @@
   let all = $state<'shown' | 'hidden' | null>(null); // "Show all English" or "Hide all English" was pressed
   let revealed = $state<Record<string, true>>({});
   let finished = $state(false);
+  let later = $state(false); // finished without a connection: the server does not know yet
   let busy = $state(false);
   let failure = $state('');
   let ending = $state<HTMLElement>();
@@ -177,6 +181,16 @@
 
   // ---- the end ----
 
+  /** The looks first, as they would have been sent. Throws if this browser keeps nothing. */
+  async function keepForLater(end: Record<string, unknown>) {
+    const accountId = $page.data.user!.id;
+    let at = Date.now();
+    for (const body of unsent) await keep({ eventId: crypto.randomUUID(), accountId, url: '/api/words/reveal', body, at: at++ });
+    unsent.length = 0;
+    await keep({ eventId: readingId, accountId, url: `/read/${story.id}/progress`, body: end, at });
+    later = true;
+  }
+
   async function finish() {
     if (busy) return;
     busy = true;
@@ -186,9 +200,13 @@
     if (mode === 'interlinear') sentences.forEach((s) => meet(s.index));
     try {
       if (signedIn) {
-        if (!(await sendLooks())) throw new Error();
-        const res = await post(`/read/${story.id}/progress`, { position: sentences.length - 1, met: counts, readingId });
-        if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
+        const end = { position: sentences.length - 1, met: counts, readingId };
+        if ($offline) await keepForLater(end);
+        else {
+          if (!(await sendLooks())) throw new Error();
+          const res = await post(`/read/${story.id}/progress`, end);
+          if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
+        }
       }
       finished = true;
       track(EVENTS.storyComplete, { story: story.id });
@@ -372,6 +390,7 @@
   {#if finished}
     <section aria-labelledby="ending" class="rounded-xl bg-success-tint p-4 md:p-6" data-testid="finished">
       <h2 id="ending" bind:this={ending} tabindex="-1" class="text-lg font-semibold text-success-strong"><span lang="hu">Szép munka!</span> (Nice work!) You finished the story.</h2>
+      {#if later}<p class="mt-2 text-sm">This is kept on this device and will be sent when you are connected.</p>{/if}
       {#if story.next}
         <p class="mt-3">
           <a href="/read/{story.next.id}" class={solid}>Next story:&nbsp;<span lang="hu">{story.next.title}</span></a>

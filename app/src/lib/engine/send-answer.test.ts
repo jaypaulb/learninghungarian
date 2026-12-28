@@ -1,8 +1,21 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { answersSent, newAnswerEvent, sendAnswer } from './send-answer';
+import { forget, keep, waiting } from '$lib/offline/queue';
+import type { Waiting } from '$lib/offline/db';
+import { answersSent, newAnswerEvent, sendAnswer, sendWaiting } from './send-answer';
 import { invalidateAll } from '$app/navigation';
 
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
+
+// The device's store, as a list. The real one is tested in e2e/offline.spec.ts.
+let stored: Waiting[] = [];
+vi.mock('$lib/offline/queue', () => ({
+  keep: vi.fn(async (event: Waiting) => void stored.push(event)),
+  forget: vi.fn(async (ids: string[]) => void (stored = stored.filter((e) => !ids.includes(e.eventId)))),
+  waiting: vi.fn(async (accountId: string) => stored.filter((e) => e.accountId === accountId))
+}));
+beforeEach(() => {
+  stored = [];
+});
 
 describe('sendAnswer', () => {
   const fetchMock = vi.fn();
@@ -68,5 +81,101 @@ describe('answersSent', () => {
     arrive(new Response('{}'));
     await wait;
     expect(settled).toBe(true);
+  });
+});
+
+describe('an answer that cannot be sent', () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', fetchMock.mockReset());
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  const answer = async (url = '/api/attempts', what: Record<string, unknown> = { exerciseId: 'x' }) => {
+    const body = { ...what, result: 'correct', ...newAnswerEvent('ann') };
+    const sent = sendAnswer(url, body);
+    await vi.runAllTimersAsync();
+    await sent;
+    return body;
+  };
+  const asked = () => fetchMock.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]);
+
+  it('is on the device before the server has answered, and goes when it has', async () => {
+    let arrive!: (r: Response) => void;
+    fetchMock.mockReturnValue(new Promise<Response>((resolve) => (arrive = resolve)));
+    const sent = sendAnswer('/api/attempts', { exerciseId: 'x', ...newAnswerEvent('ann') });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(stored).toHaveLength(1);
+    arrive(new Response('{}'));
+    await sent;
+    await vi.runAllTimersAsync();
+    expect(stored).toEqual([]);
+  });
+
+  it.each([[400, 0], [404, 0], [409, 0], [412, 0], [401, 1], [429, 1], [503, 1]])('after %i, %i are kept', async (status, left) => {
+    fetchMock.mockImplementation(async () => new Response('', { status }));
+    await answer();
+    expect(stored).toHaveLength(left);
+  });
+
+  it('is sent later, exercises together and anything else to its own address', async () => {
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    const one = await answer();
+    const drill = await answer('/api/attempts', { ref: 'drill:1' });
+    const two = await answer();
+    fetchMock.mockReset().mockImplementation(async () => new Response('{}'));
+    expect(await sendWaiting('bob')).toBe(false);
+    expect(await sendWaiting('ann')).toBe(true);
+    expect(asked()).toEqual([
+      ['/api/attempts', drill],
+      ['/api/progress/merge', { accountId: 'ann', events: [one, two] }]
+    ]);
+    expect(stored).toEqual([]);
+    expect(await sendWaiting('ann')).toBe(false);
+  });
+
+  it('stays when another account turns out to be signed in, or the connection is lost again', async () => {
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    await answer();
+    for (const status of [401, 409, 412, 429, 500]) {
+      fetchMock.mockReset().mockImplementation(async () => new Response('', { status }));
+      expect(await sendWaiting('ann')).toBe(false);
+    }
+    fetchMock.mockReset().mockRejectedValue(new TypeError('offline'));
+    expect(await sendWaiting('ann')).toBe(false);
+    expect(stored).toHaveLength(1);
+  });
+
+  it('is not held back by one that the server cannot read', async () => {
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    await answer('/api/attempts', { exerciseId: 'bad' });
+    const good = await answer();
+    fetchMock.mockReset().mockImplementation(async (_, init) => new Response('{}', { status: init.body.includes('"bad"') ? 400 : 200 }));
+    expect(await sendWaiting('ann')).toBe(true);
+    expect(asked().at(-1)).toEqual(['/api/progress/merge', { accountId: 'ann', events: [good] }]);
+    expect(stored).toEqual([]);
+  });
+
+  it('goes as soon as a later answer gets through', async () => {
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    await answer();
+    fetchMock.mockReset().mockImplementation(async () => new Response('{}'));
+    await answer();
+    expect(asked().map(([url]) => url)).toEqual(['/api/attempts', '/api/progress/merge']);
+    expect(stored).toEqual([]);
+  });
+
+  it('is sent as ever where the browser keeps nothing', async () => {
+    vi.mocked(keep).mockRejectedValueOnce(new Error('blocked'));
+    vi.mocked(forget).mockClear();
+    fetchMock.mockImplementation(async () => new Response('{}'));
+    await answer();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(forget).not.toHaveBeenCalled();
+    vi.mocked(waiting).mockRejectedValueOnce(new Error('blocked'));
+    expect(await sendWaiting('ann')).toBe(false);
   });
 });

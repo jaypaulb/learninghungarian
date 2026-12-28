@@ -131,7 +131,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
   - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
 
   If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
-- **Firefox** runs only `story-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
+- **Firefox** runs only `story-audio.spec.ts` and `offline-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
 - **Six unit test workers** (`app/vite.config.ts`), for the same reason as the four browser workers below. If a unit test times out, look for a wait or for too much work; do not raise its limit.
 - **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
 - **No sound, and no sound device.** Browsers in tests are muted: `--mute-audio` and `--disable-audio-output` for Chromium, and `media.volume_scale` set to `0.0` for Firefox, all in `app/playwright.config.ts`. In Firefox `e2e/helpers/test.ts` also mutes each audio element, because volume 0 still opens a device. The tests pass on a machine that has none. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
@@ -185,7 +185,7 @@ A table that stores anything about a user:
 
 A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
 
-An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. `sendAnswer` keeps it on the device until the server has answered, and `sendWaiting` sends what is left on the next page and when the connection returns, so send anything a learner answers through it. An event made in another account is refused with 409 and the code `wrong_account`, and the page that sent it drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
 `/api/attempts` takes an answer to an exercise (`exerciseId`) or to a drill item (`ref`). See [How an answer is recorded](content-authoring.md#how-an-answer-is-recorded). Whatever stores another kind of answer calls `logEvent`, then `updateSkills` with its skill tags and `reviewItems` with its cards, in one transaction, as `drills/record.ts` does.
 
@@ -227,6 +227,17 @@ If `app/drizzle/` conflicts:
 ## Pages and caching
 
 A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+
+## Without a connection
+
+`app/src/lib/offline/` and `app/src/service-worker.ts`. The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
+
+- **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline`: a saved page is saved again when that version or the build changes.
+- **Leaving nothing behind**: whatever ends a session calls `endSessionCookie`. The next page sees its cookie and removes saved pages, unsent answers and visitor progress (`swept` in `db.ts`). Anything new you keep on the device goes into `wipe` there, and on the About page.
+- **`$offline`** (`status.ts`) is true when the browser says so and the site cannot be reached. Where a request can fail because of that, say `NEEDS_CONNECTION`. A page that is useless without the server goes in the list in `Offline.svelte`; do not promise there something that is switched off.
+- The worker may not import `$app/...` or `$env/dynamic/...`, also not through another module.
+- **Tests run without the worker** (`serviceWorkers: 'block'` in `app/playwright.config.ts`), so no test can pass because of a stored page. `offline.spec.ts`, `offline-audio.spec.ts` and one test of `help.spec.ts` allow it. `npm run dev` has none either. In Firefox `context.setOffline` does not reach the worker: stop the server instead.
+- A recording from another host (`PUBLIC_AUDIO_BASE_URL`) can be saved only if that host sends `Access-Control-Allow-Origin`. Firefox passes one to the worker only if the `<audio>` has `crossorigin`, so a new player sets it from `$savedHere`, as `AudioButton.svelte` does.
 
 ## Adding an endpoint
 

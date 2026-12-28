@@ -11,6 +11,8 @@ export const GUEST_BATCH = 100;
 export const EXERCISE_ID_MAX = 200;
 export const SIGNED_OUT_COOKIE = 'lh_signed_out';
 const OWNER_KEY = 'lh.guest.owner';
+/** Set when a sign-out has been noticed, until `offline/db.ts` has removed the saved pages too, which takes longer. */
+export const SWEEP_COOKIE = 'lh_sweep';
 
 export type GuestEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: string; selfGraded?: SelfGrade };
 
@@ -64,8 +66,16 @@ export const clearGuest = () => save([]);
 function dropIfSignedOut() {
   if (readCookie(SIGNED_OUT_COOKIE) !== '1') return;
   clearGuest();
+  document.cookie = `${SWEEP_COOKIE}=1; Max-Age=${30 * 86400}; Path=/; SameSite=Lax`;
   document.cookie = `${SIGNED_OUT_COOKIE}=; Max-Age=0; Path=/`;
 }
+
+/** Whether someone has signed out here whose saved pages are not removed yet. */
+export function signedOutHere(): boolean {
+  dropIfSignedOut();
+  return readCookie(SWEEP_COOKIE) === '1';
+}
+export const clearSignOut = () => void (document.cookie = `${SWEEP_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`);
 
 /** The account the list belongs to, and whether it has said to add the list. */
 export type GuestOwner = { id: string; add?: boolean };

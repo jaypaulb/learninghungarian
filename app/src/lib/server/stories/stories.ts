@@ -91,9 +91,9 @@ export const sentencesOf = (storyId: string) =>
 export async function getStory(id: string) {
   const [story] = await getDb().select().from(stories).where(and(eq(stories.id, id), live));
   if (!story) return;
-  const { title, titleEn, level, status, minutes } = story;
+  const { title, titleEn, level, status, minutes, contentVersion } = story;
   const [sentences, next] = await Promise.all([sentencesOf(id), nextInSeries(story)]);
-  return { id, title, titleEn, level, status, minutes, sentences, next };
+  return { id, title, titleEn, level, status, minutes, contentVersion, sentences, next };
 }
 
 /** The row of the token's dictionary word; `rows` come most frequent first. */
