@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import { env } from '$env/dynamic/public';
   import { NOBODY } from '$lib/account-marker';
+  import { OFFLINE } from '$lib/features';
   import { voice, type Voice } from '$lib/voice';
   import { megabytes } from './audio';
   import type { SavedPage } from './db';
@@ -20,7 +21,7 @@
     bytes
   }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Each line has its speaker's voice, whichever is chosen. */ oneVoice?: boolean; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
 
-  let possible = $state(true); // until the browser says otherwise
+  let possible = $state(OFFLINE); // until the browser says otherwise
   let ready = $state(false);
   let saved = $state.raw<SavedPage>();
   let progress = $state('');
@@ -32,7 +33,7 @@
   const size = $derived(bytes[asked] ? ` (${megabytes(bytes[asked])})` : '');
 
   onMount(async () => {
-    possible = 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
+    possible = OFFLINE && 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
     if (!possible) return;
     saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined);
     ready = true;
