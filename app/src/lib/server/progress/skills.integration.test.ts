@@ -27,6 +27,7 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
       SELECT e.id FROM exercises e
       LEFT JOIN lessons l ON l.id = e.lesson_id
       WHERE coalesce(l.status <> 'draft', true)
+        AND e.story_id IS NULL -- questions about a story's meaning train no listed skill
         AND NOT EXISTS (SELECT 1 FROM exercise_tags t WHERE t.exercise_id = e.id)`);
     expect(rows).toEqual([]);
   });
