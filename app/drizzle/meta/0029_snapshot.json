@@ -1,5 +1,5 @@
 {
-  "id": "3fd0663a-926e-4c77-9dda-ca4407209d90",
+  "id": "eb11a025-638a-44fb-962f-c345b1f64ff9",
   "prevId": "93c2b032-c2c2-47b9-87f3-b794cca53831",
   "version": "7",
   "dialect": "postgresql",
@@ -2943,116 +2943,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.speech_clips": {
-      "name": "speech_clips",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "audio": {
-          "name": "audio",
-          "type": "bytea",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "used_at": {
-          "name": "used_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.speech_days": {
-      "name": "speech_days",
-      "schema": "",
-      "columns": {
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "day": {
-          "name": "day",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "characters": {
-          "name": "characters",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "speech_days_user_id_users_id_fk": {
-          "name": "speech_days_user_id_users_id_fk",
-          "tableFrom": "speech_days",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "speech_days_user_id_day_pk": {
-          "name": "speech_days_user_id_day_pk",
-          "columns": [
-            "user_id",
-            "day"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.speech_months": {
-      "name": "speech_months",
-      "schema": "",
-      "columns": {
-        "month": {
-          "name": "month",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "characters": {
-          "name": "characters",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.srs_items": {
       "name": "srs_items",
       "schema": "",
@@ -3144,6 +3034,12 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true
+        },
+        "exam_topic": {
+          "name": "exam_topic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "status": {
           "name": "status",

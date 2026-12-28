@@ -1,0 +1,1 @@
+ALTER TABLE "stories" ADD COLUMN "exam_topic" text;
