@@ -18,6 +18,13 @@ describe('pieces', () => {
   });
 });
 
+describe('a time in digits', () => {
+  it('stays one word with its ending', () => {
+    expect(words('Jön 10:00-kor, nem 9.30-kor: jó.').map((w) => w.text)).toEqual(['Jön', '10:00-kor', 'nem', '9.30-kor', 'jó']);
+    expect(joined('10:00-kor.')).toBe('10:00-kor.');
+  });
+});
+
 describe('contextFor', () => {
   it('leaves a short line alone and replaces line breaks', () => {
     expect(contextFor('Ki ez?\nAnna.', 7)).toEqual({ context: 'Ki ez? Anna.', offset: 7 });
