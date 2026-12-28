@@ -14,7 +14,7 @@ An adult reads these aloud to a small child, so the adult is the learner. Levels
 - Péter lives in a house with a garden and a pond.
 - The dog says `vau` (woof), the cat `miau` (miaow), the frog `brekeke` (ribbit). Mark each as `sound: true`. The spelling check of `content:qa` does not know every sound word: `vau` and `brekeke` are excused there for one word list only, so the first story that uses them adds a line for its own file to `app/content/qa-names.txt`.
 - It is evening or night. Nothing happens that needs a grown-up to rescue anyone.
-- `Hol a hold?` (where is the moon?) is the first story (`position: 1`); `Az alma` (the apple) is the second. Both are ported from the owner's prototypes with their sentences kept, so they have forms above A1, such as `keressük meg` (let's find it) and `tónál` (by the pond), declared in `newGrammar`. A new A1 story does without them.
+- `Az alma` (the apple) is the first story (`position: 1`), because the library offers it to every new learner and it is the easier one; `Hol a hold?` (where is the moon?) is the second. Both are ported from the owner's prototypes with their sentences kept, so they have forms above A1, such as `keressük meg` (let's find it) and `tónál` (by the pond), declared in `newGrammar`. A new A1 story does without them.
 
 ## Tone
 
