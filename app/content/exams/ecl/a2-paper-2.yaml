@@ -238,14 +238,14 @@ sections:
         task: e-mail
         prompt:
           en: "You go to a Hungarian course, but you are ill. Write an e-mail of about 50 words to your teacher."
-          hu: "Ön magyartanfolyamra jár, de most beteg. Írjon egy körülbelül 50 szavas e-mailt a tanárának!"
+          hu: "Ön magyar nyelvtanfolyamra jár, de most beteg. Írjon egy körülbelül 50 szavas e-mailt a tanárának!"
         points:
           - { en: "why you cannot come to the lesson", hu: "miért nem tud menni az órára" }
           - { en: "how long you have to stay at home", hu: "meddig kell otthon maradnia" }
           - { en: "what you would like to ask your teacher for", hu: "mit szeretne kérni a tanárától" }
           - { en: "when you will come again", hu: "mikor megy újra" }
         words: [40, 65]
-        model: "Kedves Tanárnő! Sajnos holnap nem tudok menni az órára, mert beteg vagyok. Nagyon fáj a torkom, és lázas vagyok. Az orvos szerint öt napig otthon kell maradnom. Kérem, írja meg, mi a házi feladat, mert itthon is szeretnék tanulni! Jövő kedden már megyek az órára. Köszönöm a segítségét! Üdvözlettel: Daniel Novak"
+        model: "Kedves Tanárnő! Sajnos holnap nem tudok menni az órára, mert beteg vagyok. Nagyon fáj a torkom, és lázas vagyok. Az orvos szerint öt napig otthon kell maradnom. Kérem, írja meg, mi a házi feladat, mert itthon is szeretnék tanulni! Jövő kedden már megyek az órára. Köszönöm a segítségét! Üdvözlettel: Daniel Clark"
       - id: w2-holiday
         task: website comment
         prompt:
@@ -499,7 +499,7 @@ sections:
           - "Mióta tanul magyarul, és miért?"
           - "Mit szokott csinálni hétvégén?"
         samples:
-          - "Jó napot kívánok! Marco Rossi vagyok, Olaszországból jöttem. Két éve tanulok magyarul, mert a feleségem magyar. Hétvégén általában főzök, és a barátaimmal találkozom."
+          - "Jó napot kívánok! Marco Costa vagyok, Olaszországból jöttem. Két éve tanulok magyarul, mert a feleségem magyar. Hétvégén általában főzök, és a barátaimmal találkozom."
       - kind: conversation
         lang: { prompt: hu }
         minutes: 6

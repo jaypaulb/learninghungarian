@@ -134,26 +134,26 @@ sections:
           OLVASÁS, 2. RÉSZ
           Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
 
-          Minta: 0. Hány éves Ana? – harmincegy
+          Minta: 0. Hány éves Anna? – harmincegy
 
           EGY ÚJ ÉLET
 
-          Ana Costa harmincegy éves, és Portugáliából jött Magyarországra. A férje, Balázs magyar. Pár éve Portugáliában dolgozott. Egy buszmegállóban ismerkedtek meg. A busz nem jött, Balázs pedig megállt az autójával, és elvitte Anát dolgozni. Két évvel később már együtt laktak Pécsen, egy kis lakásban.
+          Anna Costa harmincegy éves, és Portugáliából jött Magyarországra. A férje, Balázs magyar. Pár éve Portugáliában dolgozott. Egy buszmegállóban ismerkedtek meg. A busz nem jött, Balázs pedig megállt az autójával, és elvitte Annát dolgozni. Két évvel később már együtt laktak Pécsen, egy kis lakásban.
 
-          Az első hónapok nem voltak könnyűek. Ana nem tudott magyarul, és a boltban csak mutatta, hogy mit kér. Balázs egész nap dolgozott, ezért Ana sokat volt egyedül. „Az első magyar barátom a szomszéd kisfiú, Marci volt” – mondja. „Még csak első osztályba járt, és minden délután együtt olvastunk meséket.”
+          Az első hónapok nem voltak könnyűek. Anna nem tudott magyarul, és a boltban csak mutatta, hogy mit kér. Balázs egész nap dolgozott, ezért Anna sokat volt egyedül. „Az első magyar barátom a szomszéd kisfiú, Marci volt” – mondja. „Még csak első osztályba járt, és minden délután együtt olvastunk meséket.”
 
-          Ana most egy héten háromszor nyelviskolába jár. A tanára szerint gyorsan tanul. Decemberben volt az első vizsgája, és nagyon jól sikerült. A magyar nyelvben a hosszú szavakat szereti a legjobban. A lakásban mindenhol kis papírok vannak magyar szavakkal: az ajtón, a hűtőn, még a macska székén is.
+          Anna most egy héten háromszor nyelviskolába jár. A tanára szerint gyorsan tanul. Decemberben volt az első vizsgája, és nagyon jól sikerült. A magyar nyelvben a hosszú szavakat szereti a legjobban. A lakásban mindenhol kis papírok vannak magyar szavakkal: az ajtón, a hűtőn, még a macska székén is.
 
-          Ősszel Ana munkát kapott egy virágboltban. Az első napokban nagyon félt a telefontól, de a főnöke sokat segített neki. Ma már ő beszél az emberekkel, és sok idős néni csak tőle akar virágot venni.
+          Ősszel Anna munkát kapott egy virágboltban. Az első napokban nagyon félt a telefontól, de a főnöke sokat segített neki. Ma már ő beszél az emberekkel, és sok idős néni csak tőle akar virágot venni.
 
-          Májusban Ana szülei is Pécsre jönnek. Még soha nem voltak Magyarországon. Ana töltött paprikát fog nekik főzni, és megmutatja nekik a várost. „Itt vannak a barátaim, jó a munkám, és szeretem ezt a várost” – mondja. „Csak a tenger hiányzik.”
+          Májusban Anna szülei is Pécsre jönnek. Még soha nem voltak Magyarországon. Anna töltött paprikát fog nekik főzni, és megmutatja nekik a várost. „Itt vannak a barátaim, jó a munkám, és szeretem ezt a várost” – mondja. „Csak a tenger hiányzik.”
         items:
           - id: r2-1
             type: fill_blank
             points: 1.25
             explanation: "First paragraph: 'Egy buszmegállóban ismerkedtek meg' (they met at a bus stop)."
             payload:
-              prompt: "Hol ismerkedett meg Ana és Balázs? ___"
+              prompt: "Hol ismerkedett meg Anna és Balázs? ___"
               answer: egy buszmegállóban
               accept: [buszmegállóban, a buszmegállóban, egy buszmegállónál, a buszmegállónál, buszmegállónál, egy buszmegálló, a buszmegálló, buszmegálló, egy megállóban, a megállóban, megállóban, egy megállónál, a megállónál, megállónál, egy portugál buszmegállóban, "Portugáliában, egy buszmegállóban", egy megálló, megálló, a megálló, egy portugál megállóban, Portugáliában, Portugália]
           - id: r2-2
@@ -161,7 +161,7 @@ sections:
             points: 1.25
             explanation: "Second paragraph: 'Az első magyar barátom a szomszéd kisfiú, Marci volt' (my first Hungarian friend was the little boy next door, Marci)."
             payload:
-              prompt: "Hogy hívták Ana első magyar barátját? ___"
+              prompt: "Hogy hívták Anna első magyar barátját? ___"
               answer: Marci
               accept: [Marcinak, "Marci, a szomszéd kisfiú", Marcinak hívták]
           - id: r2-3
@@ -175,9 +175,9 @@ sections:
           - id: r2-4
             type: fill_blank
             points: 1.25
-            explanation: "Third paragraph: 'Ana most egy héten háromszor nyelviskolába jár' (Ana now goes to a language school three times a week)."
+            explanation: "Third paragraph: 'Anna most egy héten háromszor nyelviskolába jár' (Anna now goes to a language school three times a week)."
             payload:
-              prompt: "Hányszor jár Ana nyelviskolába egy héten? ___"
+              prompt: "Hányszor jár Anna nyelviskolába egy héten? ___"
               answer: háromszor
               accept: [három, hetente háromszor, egy héten háromszor, háromszor egy héten, háromszor hetente, 3-szor, "3", hetente 3-szor, heti háromszor, egy héten 3-szor, heti 3-szor, hetenként háromszor, minden héten háromszor, három alkalommal, 3 alkalommal, 3x]
           - id: r2-5
@@ -185,39 +185,39 @@ sections:
             points: 1.25
             explanation: "Third paragraph: 'A magyar nyelvben a hosszú szavakat szereti a legjobban' (in Hungarian she likes the long words best)."
             payload:
-              prompt: "Mit szeret Ana a legjobban a magyar nyelvben? ___"
+              prompt: "Mit szeret Anna a legjobban a magyar nyelvben? ___"
               answer: a hosszú szavakat
               accept: [hosszú szavakat, a hosszú szavak, hosszú szavak, a hosszú magyar szavakat, hosszú magyar szavakat, a szavakat]
           - id: r2-6
             type: fill_blank
             points: 1.25
-            explanation: "Fourth paragraph: 'Ősszel Ana munkát kapott egy virágboltban' (in autumn Ana got a job in a flower shop)."
+            explanation: "Fourth paragraph: 'Ősszel Anna munkát kapott egy virágboltban' (in autumn Anna got a job in a flower shop)."
             payload:
-              prompt: "Milyen boltban kapott munkát Ana? ___"
+              prompt: "Milyen boltban kapott munkát Anna? ___"
               answer: egy virágboltban
-              accept: [virágboltban, a virágboltban, egy virágbolt, virágbolt, a virágbolt, egy virágüzletben, virágüzletben, a virágüzletben, virágosnál, a virágosnál, egy virágosnál, egy virágüzlet, virágüzlet, a virágüzlet, egy virágos boltban, virágos boltban, virágosban, virágosboltban, egy virágosboltban, virágkereskedésben, egy virágkereskedésben, egy virágosban, virágos, egy virágos]
+              accept: [virágboltban, a virágboltban, egy virágbolt, virágbolt, a virágbolt, egy virágüzletben, virágüzletben, a virágüzletben, virágosnál, a virágosnál, egy virágosnál, egy virágüzlet, virágüzlet, a virágüzlet, egy virágos boltban, virágos boltban, virágosban, virágkereskedésben, egy virágkereskedésben, egy virágosban, virágos, egy virágos]
           - id: r2-7
             type: fill_blank
             points: 1.25
             explanation: "Fourth paragraph: 'Az első napokban nagyon félt a telefontól' (in the first days she was very afraid of the telephone)."
             payload:
-              prompt: "Mitől félt Ana az új munkahelyén? ___"
+              prompt: "Mitől félt Anna az új munkahelyén? ___"
               answer: a telefontól
               accept: [telefontól, telefon, a telefon, telefonálástól, a telefonálástól, telefonálni, a telefonoktól, telefonoktól, telefonálás, a telefonálás, telefonhívásoktól, a telefonhívásoktól, telefonon beszélni, telefonhívások, telefonbeszélgetésektől, a telefonbeszélgetésektől, telefonok]
           - id: r2-8
             type: fill_blank
             points: 1.25
-            explanation: "Last paragraph: 'Májusban Ana szülei is Pécsre jönnek' (in May Ana's parents are coming to Pécs too)."
+            explanation: "Last paragraph: 'Májusban Anna szülei is Pécsre jönnek' (in May Anna's parents are coming to Pécs too)."
             payload:
-              prompt: "Melyik hónapban jönnek Ana szülei Pécsre? ___"
+              prompt: "Melyik hónapban jönnek Anna szülei Pécsre? ___"
               answer: májusban
               accept: [május, május hónapban, az ötödik hónapban, ötödik hónapban, május hónap, 5. hónapban]
           - id: r2-9
             type: fill_blank
             points: 1.25
-            explanation: "Last paragraph: 'Ana töltött paprikát fog nekik főzni' (Ana will cook stuffed peppers for them)."
+            explanation: "Last paragraph: 'Anna töltött paprikát fog nekik főzni' (Anna will cook stuffed peppers for them)."
             payload:
-              prompt: "Mit fog Ana főzni a szüleinek? ___"
+              prompt: "Mit fog Anna főzni a szüleinek? ___"
               answer: töltött paprikát
               accept: [töltött paprika, egy töltött paprikát, a töltött paprikát, töltött paprikákat, a töltött paprika, töltött paprikák]
           - id: r2-10
@@ -225,7 +225,7 @@ sections:
             points: 1.25
             explanation: "Last paragraph: 'Csak a tenger hiányzik' (the only thing I miss is the sea)."
             payload:
-              prompt: "Mi hiányzik Anának Magyarországon? ___"
+              prompt: "Mi hiányzik Annának Magyarországon? ___"
               answer: a tenger
               accept: [tenger, csak a tenger]
   - id: writing
@@ -257,7 +257,7 @@ sections:
           - { en: "what your colleagues are like", hu: "milyenek a kollégái" }
           - { en: "when you two can meet", hu: "mikor tudnak találkozni" }
         words: [40, 65]
-        model: "Szia, Zoli! Képzeld, új munkám van! Egy kis szállodában dolgozom a Duna mellett. Reggel hétkor kezdek, segítek a vendégeknek, és telefonálok. Sokat kell magyarul beszélnem. A kollégáim kedvesek, és mindig segítenek, ha nem értek valamit. Pénteken délután nem dolgozom. Nincs kedved találkozni velem egy kávézóban? Várom a válaszodat! Üdv: Adam"
+        model: "Szia, Zoli! Képzeld, új munkám van! Egy kis szállodában dolgozom a Duna mellett. Reggel hétkor kezdek, segítek a vendégeknek, és telefonálok. Sokat kell magyarul beszélnem. A kollégáim kedvesek, és mindig segítenek, ha nem értek valamit. Pénteken délután nem dolgozom. Nincs kedved találkozni velem egy kávézóban? Várom a válaszodat! Üdv: Tom"
   - id: listening
     kind: listening
     title: Listening
@@ -503,7 +503,7 @@ sections:
           - "Kérem, beszéljen a családjáról!"
           - "Mit szeret csinálni a szabadidejében?"
         samples:
-          - "Jó napot kívánok! Sofia Berg vagyok, Svédországból jöttem. A férjemmel és a két lányommal élek Debrecenben. A szabadidőmben sokat olvasok, és szeretek kirándulni."
+          - "Jó napot kívánok! Sara Berg vagyok, Svédországból jöttem. A férjemmel és a két lányommal élek Debrecenben. A szabadidőmben sokat olvasok, és szeretek kirándulni."
       - kind: conversation
         lang: { prompt: hu }
         minutes: 6
