@@ -1,7 +1,9 @@
 import { createReadStream, readFileSync } from 'node:fs';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { courseVocab } from '../../../../scripts/dict/build-levels.mjs';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
+import { applyLevels, readLevelsFile } from '../../../../scripts/dict/levels.mjs';
 
 // Imports the committed sample inside a transaction that is rolled back, so whatever
 // dictionary this database holds stays as it was.
@@ -74,5 +76,30 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(words.rows.map((r) => r.lemma)).toEqual(['ház', 'ló']);
     expect(await forms('házban', 'ház')).toEqual([]);
     expect(await forms('házakban', 'ház')).toHaveLength(1);
+  }, 120_000);
+
+  it('puts the committed ranks and levels on the words, and another import keeps them', async () => {
+    const levelled = async () =>
+      (
+        await client.query(
+          'SELECT lemma, pos, freq_rank, level FROM dict_entries WHERE level IS NOT NULL ORDER BY lemma, pos'
+        )
+      ).rows;
+    await client.query("UPDATE dict_entries SET freq_rank = 1, level = 'B2' WHERE lemma = 'ló'");
+    await applyLevels(client, readLevelsFile());
+    const first = await levelled();
+    expect(first.length).toBeGreaterThan(1000);
+    expect(first).toContainEqual(expect.objectContaining({ lemma: 'hold', pos: 'noun', level: 'A1' }));
+    expect(first).toContainEqual(expect.objectContaining({ lemma: 'cica', pos: 'noun', level: 'A1' }));
+    // Every A1 `vocab:` word the dictionary has.
+    const a1 = await client.query("SELECT lemma FROM dict_entries WHERE level = 'A1'");
+    const known = new Set(a1.rows.map((r) => r.lemma));
+    const taught = await client.query('SELECT DISTINCT lemma FROM dict_entries WHERE lemma = ANY($1)', [
+      courseVocab('content').filter((c) => c.level === 'A1').map((c) => c.front)
+    ]);
+    expect(taught.rows.map((r) => r.lemma).filter((w) => !known.has(w))).toEqual([]);
+
+    await importDictionary(client, readLines(createReadStream('scripts/dict/sample-hu.jsonl')));
+    expect(await levelled()).toEqual(first);
   }, 120_000);
 });

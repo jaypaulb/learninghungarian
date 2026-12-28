@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { parseLevels, readThemes } from './dict/levels.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -376,5 +377,23 @@ const exams = {
   }
 };
 
+/** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
+/** @type {ContentType} */
+const wordlists = {
+  name: 'wordlists',
+  folders: ['wordlists'],
+  discover(contentDir) {
+    const file = join(contentDir, 'wordlists', 'levels.tsv');
+    return {
+      themes: readThemes(join(contentDir, 'wordlists', 'themes')),
+      levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
+    };
+  },
+  async importAll(_client, { themes, levels }) {
+    return `${levels.length} levelled words, ${themes.length} theme words checked`;
+  },
+  audioStrings: () => []
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams];
+export const contentTypes = [course, exams, wordlists];
