@@ -1,11 +1,23 @@
 // How complete the dictionary is for the words that have a level (W12).
 //   npm run dict:coverage      prints, and writes docs/word-engine/coverage.md
 import { writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { FIRST_EXAMPLES } from './build-audio.mjs';
 import { commonsTitle } from './commons.mjs';
+
+// "Has a table" is what the word page draws, so its own rule is used. Plain node needs help with the
+// app's two kinds of import inside those files.
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier.startsWith('$lib/')) return next(new URL(`../../src/lib/${specifier.slice(5)}.ts`, import.meta.url).href, context);
+    if (specifier === './tags' && context.parentURL?.endsWith('.ts')) return next('./tags.ts', context);
+    return next(specifier, context);
+  }
+});
+const { formTables } = await import('../../src/lib/server/dict/tables.ts');
 
 const REPORT = new URL('../../../docs/word-engine/coverage.md', import.meta.url);
 /** The epic's targets, as shares of the levelled words. */
@@ -15,9 +27,8 @@ const TARGETS = /** @type {Record<string, number>} */ ({ 'headword audio': 0.95,
 export async function coverage(client) {
   const { rows } = await client.query(`
     WITH first AS (${FIRST_EXAMPLES})
-    SELECT e.lemma, e.pos, e.level, e.audio, a.source,
+    SELECT e.id, e.lemma, e.pos, e.level, e.audio, a.source,
       cardinality(ARRAY(SELECT jsonb_array_elements_text(e.glosses))) > 0 AS "meaning",
-      EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id) AS "table",
       first.entry_id IS NOT NULL AS "example",
       coalesce(first.certain, false) AS "certain example",
       a.entry_id IS NOT NULL AS "headword audio",
@@ -27,6 +38,12 @@ export async function coverage(client) {
     LEFT JOIN first ON first.entry_id = e.id
     WHERE e.level IS NOT NULL AND e.retired_at IS NULL
     ORDER BY e.freq_rank NULLS LAST, e.lemma, e.pos`);
+  const forms = await client.query(
+    'SELECT entry_id, form, tags, uncertain FROM dict_forms WHERE entry_id = ANY($1)',
+    [rows.map((r) => r.id)]
+  );
+  const formsOf = Map.groupBy(forms.rows, (f) => f.entry_id);
+  for (const r of rows) r.table = formTables(r.pos, formsOf.get(r.id) ?? []).length > 0;
   const measures = ['meaning', 'table', 'example', 'certain example', 'headword audio', 'example audio'];
   // What a learner hears, each word in one group.
   const heard = { 'human recording': 0, 'generated voice': 0, 'recording still to download': 0, nothing: 0 };

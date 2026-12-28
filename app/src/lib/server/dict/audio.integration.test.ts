@@ -36,6 +36,13 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary audio', () => {
       );
       await client.query('INSERT INTO sentence_lemmas VALUES ($1, $2, $3)', [rows[0].id, word, certain]);
     }
+    // The word page draws no table for a form the dictionary is unsure of.
+    for (const [entryId, form, uncertain] of [[word, 'almát', false], [other, 'körtét', true]] as const) {
+      await client.query(
+        `INSERT INTO dict_forms (entry_id, form, form_plain, tags, raw_tags, uncertain) VALUES ($1, $2, $2, '{accusative,sg}', '{}', $3)`,
+        [entryId, form, uncertain]
+      );
+    }
     addClip(manifest, { text: 'alma', voice: 'commons', bundle: 'd', sha256: '', source: 'commons', author: 'Jane', licence: 'CC0', sourceUrl: 's' });
     addClip(manifest, { text: example, voice: 'n', bundle: 'd', sha256: '' });
   }, 30_000);
@@ -58,7 +65,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary audio', () => {
     expect(report.total).toBe(2);
     expect(report.heard).toEqual({ 'human recording': 1, 'generated voice': 0, 'recording still to download': 0, nothing: 1 });
     expect(Object.fromEntries(report.measures.map((m) => [m.name, m.have]))).toEqual({
-      meaning: 2, table: 0, example: 1, 'certain example': 1, 'headword audio': 1, 'example audio': 1
+      meaning: 2, table: 1, example: 1, 'certain example': 1, 'headword audio': 1, 'example audio': 1
     });
   });
 
