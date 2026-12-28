@@ -6,7 +6,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 
 | Source | Licence | Conditions |
 |---|---|---|
-| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it is shared under the same licence. |
+| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it stays CC BY-SA: the dictionary tables, `app/scripts/dict/sample-hu.jsonl` and every export or bundle of them. See [word-engine](word-engine/README.md). |
 | HuSpaCy model | CC BY-SA 4.0 | Credit it. Anything adapted from the model is shared under the same licence. Language service only. |
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
 | FrequencyWords (OpenSubtitles) | CC BY-SA 4.0 | Frequency ranks. Credit it. Derived data is shared under the same licence. |

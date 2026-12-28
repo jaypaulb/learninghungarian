@@ -1,0 +1,208 @@
+// The help page is the product manual. Each picture is taken here, after doing what its section says,
+// on a copy of the built app set up as on the live site: production mode, no area switched on, no AI.
+import { copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import type { Locator, Page } from '@playwright/test';
+import { test, expect } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { startApp } from './helpers/app';
+import { expectWithinBudget } from './helpers/perf';
+import { shots } from './helpers/screens';
+
+const PW = 'correct horse battery';
+const LESSON = '/learn/a1-alphabet';
+const email = (name: string) => `${name}-${Date.now()}@example.com`;
+
+let site: Awaited<ReturnType<typeof startApp>>;
+test.beforeAll(async () => {
+  site = await startApp({
+    NODE_ENV: 'production',
+    IMPORT_DRAFTS: undefined,
+    PUBLIC_FEATURES: '',
+    AI_PROVIDER: undefined,
+    ANTHROPIC_API_KEY: undefined,
+    AI_BASE_URL: undefined
+  });
+});
+test.afterAll(() => void site?.app.kill());
+
+/** Saves the pictures for the pull request, and the copies that the page shows. */
+async function picture(page: Page, name: string, centre?: Locator) {
+  await shots(page, 'L0', name, centre);
+  for (const width of [390, 1280]) {
+    const file = `${name}-${width}.png`;
+    copyFileSync(
+      fileURLToPath(new URL(`../../docs/screens/L0/${file}`, import.meta.url)),
+      fileURLToPath(new URL(`../src/routes/help/screens/${file}`, import.meta.url))
+    );
+  }
+}
+
+const exercise = (page: Page, n: number) => page.locator(`[data-exercise-id="a1-alphabet-ex${n}"]`);
+const answer = (page: Page) => exercise(page, 1).getByRole('button', { name: "like English 'sh'" }).click();
+
+async function submit(page: Page, path: '/signup' | '/login', address: string) {
+  await page.goto(site.url + path);
+  await page.getByLabel('Email').fill(address);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: path === '/signup' ? 'Create an account' : 'Sign in' }).click();
+  await page.waitForURL('**/learn');
+}
+
+/** A wrong answer makes the exercise's words due for review at once. */
+const fail = async (page: Page, exerciseId: string) =>
+  expect(
+    (await page.request.post(`${site.url}/api/attempts`, { headers: { Origin: site.url }, data: { exerciseId, result: 'wrong' } })).ok()
+  ).toBeTruthy();
+
+test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page }) => {
+  await page.goto(site.url);
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Today', 'Learn', 'Review', 'Tutor']) await expect(menu.getByRole('link', { name })).toBeVisible();
+  await picture(page, 'menu');
+
+  await page.goto(site.url + LESSON);
+  await answer(page);
+  await expect(exercise(page, 1)).toContainText('Correct!');
+  await picture(page, 'lessons', exercise(page, 1));
+
+  await page.goto(`${site.url}/learn/a1-greetings`);
+  await page.getByRole('button', { name: 'Male voice', exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Male voice', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('audio').first()).toHaveAttribute('src', /\/audio\/m\//);
+  await picture(page, 'voice');
+
+  await page.goto(`${site.url}/learn`);
+  await page.getByRole('link', { name: 'A1 checkpoint' }).click();
+  await expect(page.getByText('First attempt counts')).toBeVisible();
+  await picture(page, 'checkpoint');
+
+  await page.goto(`${site.url}/credits`);
+  await expect(page.getByRole('row', { name: /Wiktionary/ })).toBeVisible();
+  await picture(page, 'credits');
+});
+
+test('manual: a visitor’s answers and the account', async ({ page }) => {
+  const address = email('learner');
+  await submit(page, '/signup', address);
+  await fail(page, 'a1-alphabet-ex4');
+  await page.goto(`${site.url}/account`);
+  await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
+  expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(1);
+  await picture(page, 'account', page.getByRole('button', { name: 'Delete my account' }));
+
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(site.url + LESSON);
+  await answer(page);
+  await expect(page.getByTestId('done')).toHaveCount(1);
+  await submit(page, '/login', address);
+  await page.goto(site.url + LESSON); // the question is on every page; /learn would show the draft test lesson
+  await expect(page.getByText('Add it to your account?')).toBeVisible();
+  await picture(page, 'visitor');
+  await page.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByText('Add it to your account?')).toBeHidden();
+  expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(2);
+
+  await page.goto(`${site.url}/account`);
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByRole('button', { name: 'Really delete' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(`${site.url}/account`);
+  await expect(page).toHaveURL(/\/login$/);
+});
+
+test('manual: Today, review, the can-do list and the tutor, signed in', async ({ page }) => {
+  await submit(page, '/signup', email('reader'));
+  await fail(page, 'a1-alphabet-ex4');
+  await page.goto(site.url);
+  await expect(page.getByTestId('card-lesson')).toContainText('Continue where you left off');
+  await expect(page.getByTestId('card-review')).toBeVisible();
+  await picture(page, 'today');
+
+  await page.goto(`${site.url}/review`);
+  await page.getByRole('button', { name: 'flip review card' }).click();
+  for (const name of ["Didn't know", 'Hard', 'Knew it', 'Easy']) await expect(page.getByRole('button', { name })).toBeVisible();
+  await picture(page, 'review');
+  await page.getByRole('button', { name: 'Knew it' }).click();
+  await expect(page.getByTestId('review-done')).toBeVisible();
+
+  await page.goto(`${site.url}/can-do`);
+  const boxes = page.getByRole('checkbox');
+  for (const n of [0, 1]) {
+    const saved = page.waitForResponse((r) => r.url().endsWith('/api/can-do') && r.ok());
+    await boxes.nth(n).check();
+    await saved;
+  }
+  await page.reload();
+  await expect(boxes.nth(1)).toBeChecked();
+  await picture(page, 'can-do');
+
+  await page.goto(`${site.url}/tutor`);
+  await expect(page.getByTestId('tutor-unavailable')).toBeVisible();
+  await picture(page, 'tutor');
+});
+
+test('manual: a passkey and a recovery code sign in', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true }
+  });
+  const address = email('passkey');
+  await submit(page, '/signup', address);
+  await page.goto(`${site.url}/account`);
+  await page.getByLabel('Current password').fill(PW);
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await page.getByLabel('Name this device').fill('My phone');
+  await page.getByRole('button', { name: 'Add a passkey' }).click();
+  const passkeys = page.getByTestId('passkeys');
+  await expect(passkeys.getByRole('listitem')).toContainText('My phone');
+  await picture(page, 'sign-in', passkeys);
+  await page.getByRole('button', { name: 'Create recovery codes' }).click();
+  const code = await page.getByTestId('recovery-codes').getByRole('listitem').first().innerText();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(`${site.url}/login`);
+  await page.getByRole('button', { name: 'Use a passkey' }).click();
+  await page.waitForURL('**/learn');
+
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(`${site.url}/login/recovery`);
+  await page.getByLabel('Email').fill(address);
+  await page.getByLabel('Recovery code').fill(code);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.waitForURL('**/account/password');
+});
+
+test('/help is linked from the footer, shows every picture and is within the budget', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Help' })).toBeVisible();
+  await expectWithinBudget(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const image of await page.locator('main img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBe(width);
+    }
+  }
+  // Every contents entry has its section, and every link in the text opens.
+  const hrefs = await page.locator('main a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  for (const href of new Set(hrefs)) {
+    if (href.startsWith('#')) await expect(page.locator(`h2${href}`)).toHaveCount(1);
+    else expect((await page.request.get(href)).status(), href).toBe(200);
+  }
+});
+
+test('/help is accessible on a phone and a desktop', { tag: '@a11y' }, async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/help');
+    await expectNoA11yViolations(page);
+  }
+});
