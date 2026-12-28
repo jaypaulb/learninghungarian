@@ -56,12 +56,6 @@ export async function withLiveSession<T>(userId: string, cookies: Cookies, write
   });
 }
 
-/** Cookies like the ones above that sign nobody in, for a refused sign-up. */
-export function decoySession(cookies: Cookies): void {
-  const random = () => randomBytes(32).toString('base64url');
-  setSessionCookie(cookies, random(), new Date(Date.now() + DAYS * 864e5), random());
-}
-
 function setSessionCookie(cookies: Cookies, token: string, expiresAt: Date, marker: string): void {
   cookies.set(COOKIE, token, {
     path: '/',
