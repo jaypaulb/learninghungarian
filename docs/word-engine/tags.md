@@ -5,32 +5,41 @@ The only values in `dict_forms.tags`. The list and the mapping are code:
 
 | Group | Tags |
 |---|---|
-| Number (of the word; in possessives, of the thing owned) | `sg` `pl` |
+| Number (of the word; in possessives, of the thing owned; in `-é` forms, of the owner) | `sg` `pl` |
 | Case | `nominative` `accusative` `dative` `instrumental` `causal-final` `translative` `terminative` `essive-formal` `essive-modal` `inessive` `superessive` `adessive` `illative` `sublative` `allative` `elative` `delative` `ablative` |
-| Possessor | `poss-1sg` `poss-2sg` `poss-3sg` `poss-1pl` `poss-2pl` `poss-3pl`; `nonattributive-possessive` (`-é`, "the one of") |
+| Possessor | `poss-1sg` `poss-2sg` `poss-3sg` `poss-1pl` `poss-2pl` `poss-3pl` |
+| The `-é` forms ("the one of") | `nonattributive-possessive`, with `possessed-sg` (`házé`) or `possessed-pl` (`házéi`) |
 | Verb person | `1sg` `2sg` `3sg` `1pl` `2pl` `3pl` |
 | Verb object | `definite` `indefinite` `object-2nd` (the `-lak/-lek` form: I ... you) |
-| Tense and mood | `present` `past` `future` `conditional` `subjunctive` `indicative` |
-| Derived verbs | `potential` (`-hat/-het`) `causative` |
+| Tense and mood | `present` `past` `future` `conditional` `subjunctive` |
+| Derived verbs | `potential` (`-hat/-het`) `causative` `negative` (`-hatatlan`) |
 | Non-finite | `infinitive` `participle` `present-participle` `past-participle` `future-participle` `adverbial-participle` `verbal-noun` |
 | Degree | `comparative` `superlative` |
 | Register | `formal` `informal` `archaic` `dialectal` `rare` `literary` `alternative` |
 
-Conditional and subjunctive forms also carry `present`. `indicative` appears only where the source
-says so (irregular verbs); elsewhere a form with a tense and no mood is indicative.
+Conditional and subjunctive forms also carry `present`; a tense with no mood is indicative.
 
-Source tags that cannot be mapped are kept in `dict_forms.raw_tags` and counted by the importer.
+## Trust: `dict_forms.uncertain`
 
-## Verb tables are read by position
+**A form with `uncertain = true` must never be shown to a learner as fact**, and never be used to mark
+an answer. Filter on the column (`WHERE NOT uncertain`), not on `raw_tags`. It is set when a source
+tag could not be mapped (the tag is kept in `raw_tags` and counted), for bare-ending variants in the
+archaic past (`evék / ők`), and for known source errors (`SOURCE_ERRORS` in the mapper).
 
-For most verbs the extract marks the table `error-unrecognized-form`: its person tags are shifted
-by a column, differently from block to block (`olvasom` is tagged second person). For those tables
-only the order of cells is trusted:
+## Where the analyses come from
 
-- rows of six persons, indefinite, then definite, then the `-lak` form;
-- blocks in order: present, past, the archaic tenses, conditional, subjunctive (told apart by the
-  `past` tag and the ending of the first cell), then infinitives and participles;
-- the "formal you" duplicate rows are dropped;
-- cells of two or more words (`olvasott volna`) and the table's prose are not forms and are skipped;
-- a row that does not have six cells gets no person, and `unaligned-table-cell` in `raw_tags`. Mostly
-  verbs with several stems (`alszik`, `eszik`) and rows where the source lost a cell.
+- **Verbs** are read from the arguments of the `hu-conj` templates, which number every cell of the
+  printed table (`6` is the first person singular present, `13` to `18` the definite present). The
+  tags the extract puts on the printed table are shifted by a column and are not used. The template's
+  `intrans`, `impers` and `no-subj` flags remove cells, as on the page.
+- **Irregular verbs** without a template (`van` and four others), and **nouns and adjectives**, are read
+  from the extract's `forms`.
+- One spelling can carry several analyses (`kérjük` is both indicative and subjunctive): one row each.
+- Periphrastic forms (`olvasott volna`) are not forms of one word and are left out.
+
+## How this is checked
+
+`app/src/lib/server/dict/gold-verbs.txt` and `gold-nouns.txt` are paradigms of 18 verbs and 10 nouns
+written from grammar and checked by a second model. `gold.test.ts` requires the importer's certain
+output for them to match exactly. `~form` marks correct Hungarian that Wiktionary does not list, so
+the dictionary does not have it.

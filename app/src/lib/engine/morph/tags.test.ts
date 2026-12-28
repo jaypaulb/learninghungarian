@@ -33,40 +33,50 @@ describe('mapTags', () => {
   });
 });
 
-/** A verb table as the extract gives it: person tags shifted by one column, formal duplicates. */
-const shifted = (words: string[], ...extra: string[]) => {
-  const columns = [
-    ['second-person', 'singular'],
-    ['third-person', 'singular'],
-    ['first-person', 'plural'],
-    ['second-person', 'plural'],
-    ['third-person', 'plural'],
-    []
-  ];
-  return words.map((form, i) => ({
-    form,
-    source: 'conjugation',
-    tags: ['error-unrecognized-form', ...columns[i], ...extra]
-  }));
-};
+describe('entryForms', () => {
+  const template = (args: Record<string, string>) => ({ inflection_templates: [{ name: 'hu-conj', args }] });
+  const read = (entry: Parameters<typeof entryForms>[0]) =>
+    entryForms(entry).map((f) => `${f.form} ${f.tags}${f.uncertain ? ' ?' : ''}`);
 
-describe('entryForms on a shifted verb table', () => {
-  const table = [
-    { form: 'hu-conj-ok', source: 'conjugation', tags: ['inflection-template'] },
-    ...shifted(['olvasok', 'olvasol', 'olvas', 'olvasunk', 'olvastok', 'olvasnak'], 'indefinite'),
-    ...shifted(['olvasom', 'olvasod', 'olvassa', 'olvassuk', 'olvassátok', 'olvassák'], 'definite')
-  ];
-  const tagsOf = (source: typeof table, form: string) => entryForms(source).find((f) => f.form === form)?.tags;
-
-  it('reads person from the order of the cells', () => {
-    expect(tagsOf(table, 'olvasom')).toEqual(['1sg', 'definite', 'present']);
-    expect(tagsOf(table, 'olvas')).toEqual(['3sg', 'indefinite', 'present']);
-    expect(tagsOf(table, 'olvassák')).toEqual(['3pl', 'definite', 'present']);
+  it('reads a verb from the template cells, not from the printed table', () => {
+    const entry = {
+      ...template({ '13': 'olvasom', '54': 'olvasd or', '55': 'olvassad', '7': 'olvaslak' }),
+      forms: [{ form: 'olvasom', source: 'conjugation', tags: ['second-person', 'singular'] }]
+    };
+    expect(read(entry)).toEqual([
+      'olvaslak 1sg,object-2nd,present',
+      'olvasom 1sg,definite,present',
+      'olvasd 2sg,definite,present,subjunctive',
+      'olvassad 2sg,definite,present,subjunctive'
+    ]);
   });
 
-  it('does not guess when a cell is missing', () => {
-    const cut = entryForms(table.slice(0, -1)).filter((f) => f.tags.includes('definite'));
-    expect(cut).toHaveLength(5);
-    expect(cut.every((f) => f.tags.length === 1 && f.rawTags.includes('unaligned-table-cell'))).toBe(true);
+  it('keeps two analyses of one spelling', () => {
+    expect(read(template({ '16': 'kérjük', '57': 'kérjük' }))).toEqual([
+      'kérjük 1pl,definite,present',
+      'kérjük 1pl,definite,present,subjunctive'
+    ]);
+  });
+
+  it('gives an intransitive verb no definite or -lak cells', () => {
+    expect(read(template({ intrans: 'y', '6': 'megyek', '7': 'x', '13': 'y' }))).toEqual(['megyek 1sg,indefinite,present']);
+  });
+
+  it('gives an impersonal verb the third person only', () => {
+    expect(read(template({ intrans: 'y', impers: 'y', '4': 'x', '6': 'y', '9': 'történik' }))).toEqual([
+      'történik 3sg,indefinite,present'
+    ]);
+  });
+
+  it('tells the number of the owner from the number of the thing owned', () => {
+    const cell = (form: string) => ({ form, source: 'declension', tags: ['error-unrecognized-form', 'singular'] });
+    expect(read({ forms: [cell('házé'), cell('házéi')] })).toEqual([
+      'házé nonattributive-possessive,possessed-sg,sg',
+      'házéi nonattributive-possessive,possessed-pl,sg'
+    ]);
+  });
+
+  it('flags what it cannot analyse', () => {
+    expect(read({ forms: [{ form: 'x', source: 'declension', tags: ['gibberish'] }] })).toEqual(['x  ?']);
   });
 });

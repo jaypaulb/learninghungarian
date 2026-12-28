@@ -10,11 +10,11 @@ import { parseArgs } from 'node:util';
 import { createGunzip } from 'node:zlib';
 import pg from 'pg';
 import { stripDiacritics } from './plain.mjs';
-import { entryForms, key } from './tags.mjs';
+import { entryForms } from './tags.mjs';
 
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again. */
-const IMPORTER = 1;
+const IMPORTER = 2;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
@@ -33,31 +33,27 @@ function entryOf(/** @type {any} */ d) {
 }
 
 /**
- * Replaces the dictionary with these JSON lines, inside the caller's transaction.
+ * Brings the dictionary up to date with these JSON lines, inside the caller's transaction. Words
+ * keep their id, frequency rank and level; a word that left the source is marked retired.
  * @param {import('pg').ClientBase} client
  * @param {AsyncIterable<string> | Iterable<string>} lines
  */
 export async function importDictionary(client, lines) {
-  // DELETE, not TRUNCATE: readers keep seeing the old data until the commit.
-  await client.query('DELETE FROM dict_forms');
-  await client.query('DELETE FROM dict_entries');
+  // The forms are collected in the database, not in memory, and compared with what is there at the end.
+  await client.query(
+    'CREATE TEMP TABLE dict_stage (form text, form_plain text, entry_id integer, tags text[], raw_tags text[], uncertain boolean)'
+  );
 
   /** @type {Map<string, any>} one row per word and part of speech (the source splits by origin) */
   const entries = new Map();
   const merged = new Set();
   /** @type {any[]} */
   let newEntries = [];
-  /** @type {any[]} */
-  let newForms = [];
-  /** @type {number[]} */
-  let ids = [];
-  let forms = 0;
-  let unmapped = 0;
-  /** @type {Map<string, number>} */
-  const unmappedTags = new Map();
+  /** @type {{ entry: any, forms: import('./tags.mjs').Form[] }[]} */
+  let pending = [];
+  let pendingForms = 0;
 
   const row = (/** @type {any} */ e) => ({
-    id: e.id,
     lemma: e.lemma,
     lemma_plain: plain(e.lemma),
     pos: e.pos,
@@ -67,20 +63,37 @@ export async function importDictionary(client, lines) {
     audio: e.audio.length ? e.audio : null,
     source_url: `https://en.wiktionary.org/wiki/${encodeURIComponent(e.lemma.replaceAll(' ', '_'))}#Hungarian`
   });
-  const insert = (/** @type {string} */ table, /** @type {string} */ columns, /** @type {any[]} */ rows) =>
-    client.query(
-      `INSERT INTO ${table} (${columns}) SELECT ${columns} FROM jsonb_populate_recordset(NULL::${table}, $1)`,
-      [JSON.stringify(rows)]
-    );
+  const columns = 'lemma, lemma_plain, pos, glosses, glosses_text, ipa, audio, source_url';
   const flush = async () => {
-    // Entries first: the forms refer to them.
+    // Entries first: the forms need their ids.
     if (newEntries.length) {
-      await insert('dict_entries', 'id, lemma, lemma_plain, pos, glosses, glosses_text, ipa, audio, source_url', newEntries.map(row));
+      const r = await client.query(
+        `INSERT INTO dict_entries (${columns})
+         SELECT ${columns} FROM jsonb_populate_recordset(NULL::dict_entries, $1)
+         ON CONFLICT (lemma, pos) DO UPDATE SET glosses = excluded.glosses, glosses_text = excluded.glosses_text,
+           ipa = excluded.ipa, audio = excluded.audio, source_url = excluded.source_url, retired_at = NULL
+         RETURNING id, lemma, pos`,
+        [JSON.stringify(newEntries.map(row))]
+      );
+      for (const x of r.rows) entries.get(`${x.lemma}\n${x.pos}`).id = x.id;
       newEntries = [];
     }
-    if (newForms.length) {
-      await insert('dict_forms', 'form, form_plain, entry_id, tags, raw_tags', newForms);
-      newForms = [];
+    if (pending.length) {
+      const rows = pending.flatMap(({ entry, forms }) =>
+        forms.map((f) => ({
+          form: f.form,
+          form_plain: plain(f.form),
+          entry_id: entry.id,
+          tags: f.tags,
+          raw_tags: f.rawTags,
+          uncertain: f.uncertain
+        }))
+      );
+      await client.query('INSERT INTO dict_stage SELECT * FROM jsonb_populate_recordset(NULL::dict_stage, $1)', [
+        JSON.stringify(rows)
+      ]);
+      pending = [];
+      pendingForms = 0;
     }
   };
 
@@ -97,25 +110,14 @@ export async function importDictionary(client, lines) {
       entry.ipa ??= found.ipa;
       merged.add(entry);
     } else {
-      if (!ids.length) {
-        const r = await client.query(`SELECT nextval('dict_entries_id_seq')::int AS id FROM generate_series(1, ${BATCH})`);
-        ids = r.rows.map((x) => x.id).reverse();
-      }
-      entry = { ...found, id: ids.pop(), forms: new Set() };
+      entry = found;
       entries.set(id, entry);
       newEntries.push(entry);
     }
-    for (const f of entryForms(d.forms ?? [])) {
-      const k = key(f);
-      if (entry.forms.has(k)) continue;
-      entry.forms.add(k);
-      forms++;
-      if (f.rawTags.length) unmapped++;
-      for (const t of f.rawTags) unmappedTags.set(t, (unmappedTags.get(t) ?? 0) + 1);
-      newForms.push({ form: f.form, form_plain: plain(f.form), entry_id: entry.id, tags: f.tags, raw_tags: f.rawTags });
-      if (newForms.length >= BATCH) await flush();
-    }
-    if (newEntries.length >= BATCH) await flush();
+    const forms = entryForms(d);
+    if (forms.length) pending.push({ entry, forms });
+    pendingForms += forms.length;
+    if (pendingForms >= BATCH || newEntries.length >= BATCH) await flush();
   }
   await flush();
   if (!entries.size) throw new Error('No Hungarian entries in the input: nothing was changed.');
@@ -123,15 +125,44 @@ export async function importDictionary(client, lines) {
   for (const e of merged) {
     const r = row(e);
     await client.query('UPDATE dict_entries SET glosses=$2, glosses_text=$3, ipa=$4, audio=$5 WHERE id=$1', [
-      r.id,
+      e.id,
       JSON.stringify(r.glosses),
       r.glosses_text,
       r.ipa,
       r.audio && JSON.stringify(r.audio)
     ]);
   }
-  const top = [...unmappedTags].sort((a, b) => b[1] - a[1]).slice(0, 10);
-  return { entries: entries.size, forms, unmapped, topUnmapped: top };
+  const ids = [...entries.values()].map((e) => e.id);
+  await client.query('UPDATE dict_entries SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1::int[])', [ids]);
+
+  // One row per (form, entry, tags), the certain reading first. Forms of retired words are left as they are.
+  await client.query(
+    `CREATE TEMP TABLE dict_new AS SELECT DISTINCT ON (form, entry_id, tags) * FROM dict_stage
+     ORDER BY form, entry_id, tags, uncertain`
+  );
+  await client.query('CREATE INDEX ON dict_new (form, entry_id, tags)');
+  await client.query('ANALYZE dict_new');
+  await client.query(
+    `DELETE FROM dict_forms f WHERE f.entry_id = ANY($1::int[]) AND NOT EXISTS
+       (SELECT 1 FROM dict_new n WHERE n.form = f.form AND n.entry_id = f.entry_id AND n.tags = f.tags)`,
+    [ids]
+  );
+  await client.query(
+    `INSERT INTO dict_forms (form, form_plain, entry_id, tags, raw_tags, uncertain)
+     SELECT form, form_plain, entry_id, tags, raw_tags, uncertain FROM dict_new
+     ON CONFLICT (form, entry_id, tags) DO UPDATE SET raw_tags = excluded.raw_tags, uncertain = excluded.uncertain
+     WHERE (dict_forms.raw_tags, dict_forms.uncertain) IS DISTINCT FROM (excluded.raw_tags, excluded.uncertain)`
+  );
+
+  const stats = await client.query(
+    `SELECT count(*)::int AS forms, count(*) FILTER (WHERE uncertain)::int AS uncertain,
+       count(*) FILTER (WHERE raw_tags <> '{}')::int AS unmapped FROM dict_new`
+  );
+  const top = await client.query(
+    'SELECT t, count(*)::int AS n FROM dict_new, unnest(raw_tags) t GROUP BY t ORDER BY n DESC, t LIMIT 10'
+  );
+  await client.query('DROP TABLE dict_stage, dict_new');
+  return { entries: entries.size, ...stats.rows[0], topUnmapped: top.rows.map((r) => [r.t, r.n]) };
 }
 
 /**
@@ -204,7 +235,7 @@ async function main() {
     const share = ((100 * stats.unmapped) / (stats.forms || 1)).toFixed(2);
     console.log(
       `Dictionary import OK in ${Math.round((Date.now() - started) / 1000)} s: ${stats.entries} entries, ` +
-        `${stats.forms} forms, ${stats.unmapped} (${share}%) with an unmapped tag.`
+        `${stats.forms} forms, ${stats.uncertain} flagged uncertain, ${stats.unmapped} (${share}%) with an unmapped tag.`
     );
     for (const [tag, n] of stats.topUnmapped) console.log(`  unmapped ${tag}: ${n}`);
   } catch (e) {

@@ -257,7 +257,7 @@ the deploy:
 ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
 ```
 
-It streams about 3 GB, takes several minutes, needs about 1.5 GB of memory and prints its
+It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
 counts at the end. It runs in one transaction, so a failure leaves the old data in place.
 Running it again with unchanged data does nothing (`--force` imports anyway).
 

@@ -1,5 +1,5 @@
 // The canonical grammar tags (docs/word-engine/tags.md) and how the Wiktionary extract's tags and
-// inflection tables become them. Typed re-export for the app: src/lib/engine/morph/tags.ts.
+// verb templates become them. Typed re-export for the app: src/lib/engine/morph/tags.ts.
 
 export const PERSONS = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl'];
 
@@ -13,11 +13,11 @@ export const CANONICAL_TAGS = [
   'sg', 'pl',
   ...CASES,
   ...PERSONS.map((p) => `poss-${p}`),
-  'nonattributive-possessive',
+  'nonattributive-possessive', 'possessed-sg', 'possessed-pl',
   ...PERSONS,
   'definite', 'indefinite', 'object-2nd',
-  'indicative', 'present', 'past', 'future', 'conditional', 'subjunctive',
-  'potential', 'causative',
+  'present', 'past', 'future', 'conditional', 'subjunctive',
+  'potential', 'causative', 'negative',
   'infinitive', 'participle', 'present-participle', 'past-participle', 'future-participle',
   'adverbial-participle', 'verbal-noun',
   'comparative', 'superlative',
@@ -60,10 +60,20 @@ export function mapTags(source) {
       for (const t of [person, 'possessive', 'singular', 'plural']) left.delete(t);
     }
   }
-  if (left.has('adverbial') && left.has('participle')) {
-    tags.add('adverbial-participle');
-    left.delete('adverbial');
-    left.delete('participle');
+  if (left.has('participle')) {
+    for (const [word, name] of [['adverbial', 'adverbial'], ['present', 'present'], ['past', 'past'], ['future', 'future']]) {
+      if (!left.has(word)) continue;
+      tags.add(`${name}-participle`);
+      left.delete(word);
+      left.delete('participle');
+      break;
+    }
+  }
+  // Only irregular verbs say it; a tense without a mood is indicative everywhere.
+  left.delete('indicative');
+  if (left.has('infinitive')) {
+    left.delete('present');
+    left.delete('definite');
   }
   for (const t of left) {
     const name = RENAME[t] ?? t;
@@ -75,165 +85,155 @@ export function mapTags(source) {
 
 /**
  * @typedef {{ form?: string, tags?: string[], source?: string }} SourceForm
- * @typedef {{ form: string, tags: string[], rawTags: string[] }} Form
+ * @typedef {{ name: string, args?: Record<string, string> }} Template
+ * @typedef {{ word?: string, forms?: SourceForm[], inflection_templates?: Template[] }} Entry
+ * @typedef {{ form: string, tags: string[], rawTags: string[], uncertain: boolean }} Form
  */
 
-const STRUCTURAL = ['table-tags', 'inflection-template', 'class'];
 const BROKEN = 'error-unrecognized-form';
-const UNALIGNED = 'unaligned-table-cell';
 
-/** @param {SourceForm} c */
-const has = (c, /** @type {string} */ tag) => c.tags?.includes(tag) ?? false;
-
-/** A cell's words: variants split. Prose and periphrastic (multi-word) cells give none. */
-function cellWords(/** @type {string} */ form) {
-  const words = form
-    .replace(/^or | or$/g, '')
-    .split(/ \/ | \(|\)/)
-    .map((w) => w.trim())
-    .filter(Boolean);
-  return words.some((w) => /[\s.]/.test(w)) ? [] : words.filter((w) => w !== '-' && w !== 'current' && w !== 'volt');
-}
+/** Errors in the source found with the gold set, as `word|form`: kept, but never shown as fact. */
+const SOURCE_ERRORS = new Set([
+  'vár|várakozó' // the participle of várakozik, another verb
+]);
 
 /**
- * The extract's parser shifts the person tags of most verb tables by a column, differently from
- * block to block, so for those tables only the order of the cells is trusted: six persons per row,
- * indefinite then definite then the -lak form. See docs/word-engine/tags.md.
- * @param {SourceForm[]} cells
- * @param {boolean} first whether this is the word's first table (a later one is the -hat potential)
- * @returns {Form[]}
+ * The cells of the `hu-conj` verb templates: argument number to tags. The template's arguments are
+ * what the printed table is made of, unlike the tags the extract puts on `forms`, which are shifted.
+ * @type {Map<number, string[]>}
  */
-function shiftedTable(cells, first) {
+const CELLS = new Map();
+/** Cells that do not exist for an intransitive verb. */
+const OBJECT_CELLS = new Set();
+const block = (/** @type {number} */ start, /** @type {string} */ labels, /** @type {string[]} */ extra) =>
+  labels.split(' ').forEach((label, i) => {
+    const definite = extra.includes('definite') || extra.includes('indefinite');
+    const tags = label === 'lak' ? ['1sg', 'object-2nd'] : [label, ...(definite ? [] : ['indefinite'])];
+    CELLS.set(start + i, [...tags, ...extra]);
+    if (label === 'lak' || extra.includes('definite')) OBJECT_CELLS.add(start + i);
+  });
+const SIX = PERSONS.join(' ');
+const WITH_TWO_2SG = '1sg 2sg 2sg 3sg 1pl 2pl 3pl';
+for (const [start, definiteStart, tense] of /** @type {[number, number, string[]][]} */ ([
+  [6, 13, ['present']],
+  [19, 26, ['past']],
+  [32, 39, ['conditional', 'present']]
+])) {
+  block(start, '1sg lak 2sg 3sg 1pl 2pl 3pl', tense);
+  block(definiteStart, SIX, ['definite', ...tense]);
+}
+block(45, '1sg lak 2sg 2sg 3sg 1pl 2pl 3pl', ['subjunctive', 'present']);
+block(53, WITH_TWO_2SG, ['definite', 'subjunctive', 'present']);
+// The archaic future and past.
+block(60, SIX, ['future', 'archaic']);
+block(66, SIX, ['definite', 'future', 'archaic']);
+block(84, '1sg lak 2sg 3sg 1pl 2pl 3pl', ['past', 'archaic']);
+block(91, SIX, ['definite', 'past', 'archaic']);
+// The -hat/-het verb repeats every finite cell a hundred higher.
+for (const [n, tags] of [...CELLS]) {
+  CELLS.set(n + 100, [...tags, 'potential']);
+  if (OBJECT_CELLS.has(n)) OBJECT_CELLS.add(n + 100);
+}
+PERSONS.forEach((p, i) => {
+  CELLS.set(72 + i, ['infinitive', p]);
+  CELLS.set(172 + i, ['infinitive', p, 'potential']);
+});
+for (const [n, tags] of /** @type {[number, string[]][]} */ ([
+  [1, ['infinitive']],
+  [2, ['past-participle']],
+  [3, ['present-participle']],
+  [4, ['future-participle']],
+  [5, ['adverbial-participle']],
+  [79, ['verbal-noun']],
+  [83, ['causative']],
+  [105, ['adverbial-participle', 'potential']],
+  [180, ['infinitive', 'potential']],
+  [181, ['present-participle', 'potential']],
+  [182, ['present-participle', 'potential', 'negative']]
+])) CELLS.set(n, tags);
+
+/**
+ * The words in one cell: "eszem (or eszek)" and "egyen or egyék" are two. Multi-word (periphrastic)
+ * forms, prose and broken template syntax give none.
+ * @param {string} value
+ */
+export function cellWords(value) {
+  return value
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[()*}]/g, ' ')
+    .split(/\n|\/|,|(?<!\S)or(?!\S)/)
+    .map((w) => w.trim())
+    .filter((w) => w && w !== '-' && !/[\s.{]/.test(w));
+}
+
+/** @returns {Form} */
+const form = (/** @type {string} */ word, /** @type {string[]} */ tags, rawTags = /** @type {string[]} */ ([]), flag = false) => ({
+  form: word,
+  tags,
+  rawTags,
+  uncertain: flag || rawTags.length > 0
+});
+
+/** @param {Record<string, string>} args one `hu-conj` template */
+function templateForms(args) {
   /** @type {Form[]} */
   const out = [];
-  /** @type {{ words: string[], cell: SourceForm }[]} */
-  const slots = [];
-  let joinNext = false;
-  for (const cell of cells) {
-    // Duplicate rows the parser adds for the formal "you".
-    if (has(cell, 'second-person-semantically')) continue;
-    const form = cell.form ?? '';
-    const words = cellWords(form);
-    const join = joinNext || form.startsWith('or ');
-    joinNext = form.endsWith(' or');
-    if (!words.length) continue;
-    if (join && slots.length) slots[slots.length - 1].words.push(...words);
-    else slots.push({ words, cell });
-  }
-
-  const potential = !first && /h[ae]t(ok|ek)$/.test(slots[0]?.words[0] ?? '') ? ['potential'] : [];
-  const emit = (/** @type {string[]} */ words, /** @type {string[]} */ tags, /** @type {string[]} */ rawTags = []) => {
-    for (const form of words) out.push({ form, tags: [...tags, ...potential], rawTags });
-  };
-
-  const inf = slots.findIndex((s) => has(s.cell, 'infinitive'));
-  const finite = inf < 0 ? slots : slots.slice(0, inf);
-  const infinitives = slots.slice(finite.length).filter((s) => has(s.cell, 'infinitive'));
-  const rest = slots.slice(finite.length + infinitives.length);
-
-  /** @type {string[]} */
-  let tense = ['present'];
-  let seenConditional = false;
-  let rows = 0;
-  let afterDefinite = false;
-  for (let i = 0; i < finite.length; ) {
-    const definite = has(finite[i].cell, 'definite');
-    let end = i;
-    while (end < finite.length && has(finite[end].cell, 'definite') === definite) end++;
-    let run = finite.slice(i, end);
-    i = end;
-    if (!definite && afterDefinite && /l[ae]k$/.test(run[0].words[0])) {
-      emit(run[0].words, ['1sg', 'object-2nd', ...tense]);
-      run = run.slice(1);
-    }
-    afterDefinite = definite;
-    const definiteness = definite ? 'definite' : 'indefinite';
-    if (run.length % 6 !== 0) {
-      // A cell is missing or doubled, so who is who cannot be told. The tense of what follows is unknown too.
-      for (const s of run) emit(s.words, [definiteness], [UNALIGNED]);
-      seenConditional ||= run.some((s) => /nék$/.test(s.words[0]));
-      tense = [];
-      rows++;
-      continue;
-    }
-    for (let r = 0; r < run.length; r += 6) {
-      if (!definite) {
-        const one = run[r].words[0];
-        if (has(run[r].cell, 'past')) tense = ['past'];
-        else if (rows === 0) tense = ['present'];
-        else if (!seenConditional && /n(ék|ém)$/.test(one)) tense = ['conditional', 'present'];
-        else if (/(and|end)(ok|ek|ök|om|em|öm)$/.test(one)) tense = ['future', 'archaic'];
-        else if (seenConditional) tense = ['subjunctive', 'present'];
-        else tense = ['past', 'archaic'];
-        seenConditional ||= tense[0] === 'conditional';
-        rows++;
-      }
-      const unknown = tense.length ? [] : [UNALIGNED];
-      run.slice(r, r + 6).forEach((s, p) => emit(s.words, [PERSONS[p], definiteness, ...tense], unknown));
-    }
-  }
-
-  if (infinitives.length) emit(infinitives[0].words, ['infinitive']);
-  const personal = infinitives.slice(1);
-  personal.forEach((s, p) =>
-    personal.length === 6
-      ? emit(s.words, ['infinitive', PERSONS[p]])
-      : emit(s.words, ['infinitive'], [UNALIGNED])
-  );
-
-  for (const { words, cell } of rest) {
-    for (const w of words) {
-      if (has(cell, 'causative')) emit([w], ['causative']);
-      else if (has(cell, 'noun-from-verb')) emit([w], ['verbal-noun']);
-      else if (has(cell, 'adverbial')) emit([w], ['adverbial-participle']);
-      else if (/(andó|endő)$/.test(w)) emit([w], ['future-participle']);
-      else if (/[óő]$/.test(w)) emit([w], ['present-participle']);
-      else if (/t$/.test(w)) emit([w], ['past-participle']);
-      else emit([w], [], [BROKEN]);
-    }
+  for (const [name, value] of Object.entries(args)) {
+    const match = /^(\d+)(-alt|-elt|-2po)?$/.exec(name);
+    if (!match) continue;
+    // "-2po" is the -lak form of the block that starts at that number.
+    const n = Number(match[1]);
+    const cell = match[2] === '-2po' ? CELLS.get(n)?.map((t) => (t === '1sg' ? 'object-2nd' : t === 'indefinite' ? '1sg' : t)) : CELLS.get(n);
+    if (!cell) continue;
+    // The template is also given cells that its flags keep out of the printed table.
+    if (args.intrans && (match[2] === '-2po' || OBJECT_CELLS.has(n) || (n === 4 && !args['future-participle']))) continue;
+    if (args.impers && cell.some((t) => ['1sg', '2sg', '1pl', '2pl'].includes(t))) continue;
+    if (args['no-subj'] && cell.includes('subjunctive')) continue;
+    // Archaic past cells write a second variant as a bare ending ("evék / ők"): not to be trusted.
+    const shorthand = cell.includes('past') && cell.includes('archaic');
+    cellWords(value).forEach((w, i) => out.push(form(w, cell, [], shorthand && i > 0)));
   }
   return out;
 }
 
 /**
- * All inflected forms of one extract entry with canonical tags, without duplicates.
- * @param {SourceForm[]} source the entry's `forms`
+ * All inflected forms of one extract entry with canonical tags, one per spelling and analysis.
+ * A form that could not be analysed for sure is `uncertain`.
+ * @param {Entry} entry
  * @returns {Form[]}
  */
-export function entryForms(source) {
-  /** @type {Form[]} */
-  const out = [];
-  /** @type {SourceForm[][]} */
-  const tables = [];
-  for (const f of source) {
-    if (f.source === 'conjugation') {
-      if (has(f, 'inflection-template') || !tables.length) tables.push([]);
-    }
-    if (!f.form || f.form === '-' || f.form === 'no-table-tags' || STRUCTURAL.some((t) => has(f, t))) continue;
-    if (f.source === 'conjugation') {
-      tables[tables.length - 1].push(f);
-      continue;
-    }
+export function entryForms(entry) {
+  const templates = (entry.inflection_templates ?? []).filter((t) => /^hu-conj(-potential)?$/.test(t.name) && t.args);
+  const out = templates.flatMap((t) => templateForms(/** @type {Record<string, string>} */ (t.args)));
+  for (const f of entry.forms ?? []) {
+    if (!f.form || f.form === 'no-table-tags') continue;
     let tags = f.tags ?? [];
+    if (tags.some((t) => ['table-tags', 'inflection-template', 'class'].includes(t))) continue;
+    // Where there is a template, it has the whole table; the head line adds only other spellings.
+    if (templates.length && (f.source === 'conjugation' || !tags.includes('alternative'))) continue;
+    // Irregular verbs (van, ...) have no template but correct tags. Their formal "you" rows repeat the 3rd person.
+    if (f.source === 'conjugation' && (tags.includes('second-person-semantically') || (tags.includes('formal') && tags.includes('second-person')))) continue;
+    /** @type {string[]} */
     const extra = [];
-    // The parser does not know the "-é / -éi" (the one of ...) rows of a declension table.
-    if (f.source === 'declension' && has(f, BROKEN) && /éi?$/.test(f.form)) {
+    // The "the one of" rows of a declension table (házé, házéi): the extract's parser does not know them.
+    if (f.source === 'declension' && tags.includes(BROKEN) && /(é|éi)$/.test(f.form)) {
       tags = tags.filter((t) => t !== BROKEN);
-      extra.push('nonattributive-possessive');
+      extra.push('nonattributive-possessive', f.form.endsWith('éi') ? 'possessed-pl' : 'possessed-sg');
     }
     const mapped = mapTags(tags);
-    out.push({ form: f.form, tags: [...mapped.tags, ...extra], rawTags: mapped.rawTags });
+    // The irregular tables mark the familiar "you"; the templates do not, and it is the only "you" kept.
+    if (f.source === 'conjugation') mapped.tags = mapped.tags.filter((t) => t !== 'informal');
+    const words = f.source ? cellWords(f.form) : f.form === '-' ? [] : [f.form];
+    for (const w of words) out.push(form(w, [...mapped.tags, ...extra], mapped.rawTags));
   }
-  tables.forEach((cells, i) => {
-    // Correctly read tables (irregular verbs, some -hat tables) name the mood; shifted ones never do.
-    if (cells.some((c) => has(c, BROKEN)) && !cells.some((c) => has(c, 'indicative'))) return out.push(...shiftedTable(cells, i === 0));
-    for (const c of cells) {
-      if (has(c, 'second-person-semantically') || (has(c, 'formal') && has(c, 'second-person'))) continue;
-      for (const form of cellWords(c.form ?? '')) out.push({ form, ...mapTags(c.tags ?? []) });
-    }
-  });
-  return [...new Map(out.map((f) => [key(f), f])).values()];
+  // One row per (spelling, tags); a certain reading beats an uncertain one.
+  /** @type {Map<string, Form>} */
+  const unique = new Map();
+  for (const f of out) {
+    if (SOURCE_ERRORS.has(`${entry.word}|${f.form}`)) f.uncertain = true;
+    f.tags = [...new Set(f.tags)].sort();
+    const k = `${f.form}|${f.tags}`;
+    if (!unique.has(k) || (unique.get(k)?.uncertain && !f.uncertain)) unique.set(k, f);
+  }
+  return [...unique.values()];
 }
-
-/** @param {Form} f */
-export const key = (f) => `${f.form}|${[...f.tags].sort()}|${[...f.rawTags].sort()}`;

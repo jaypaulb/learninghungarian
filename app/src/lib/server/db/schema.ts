@@ -12,7 +12,8 @@ import {
   bigserial,
   unique,
   index,
-  serial
+  serial,
+  boolean
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -399,7 +400,9 @@ export const dictEntries = pgTable(
     audio: jsonb('audio').$type<string[]>(), // source addresses only
     sourceUrl: text('source_url').notNull(),
     freqRank: integer('freq_rank'), // W03
-    level: text('level') // W03
+    level: text('level'), // W03
+    // Set when the word left the source. Rows are never deleted, so references to them stay good.
+    retiredAt: timestamp('retired_at', { withTimezone: true })
   },
   (t) => [
     unique().on(t.lemma, t.pos),
@@ -416,10 +419,13 @@ export const dictForms = pgTable(
     entryId: integer('entry_id')
       .notNull()
       .references(() => dictEntries.id, { onDelete: 'cascade' }),
-    tags: text('tags').array().notNull(), // docs/word-engine/tags.md
-    rawTags: text('raw_tags').array().notNull() // source tags that could not be mapped
+    tags: text('tags').array().notNull(), // docs/word-engine/tags.md, sorted
+    rawTags: text('raw_tags').array().notNull(), // source tags that could not be mapped
+    // The analysis is not to be trusted: never show it to a learner as fact.
+    uncertain: boolean('uncertain').notNull().default(false)
   },
-  (t) => [index().on(t.formPlain), index().on(t.entryId)]
+  // The key starts with `form`, so it also serves exact (accented) look-ups.
+  (t) => [unique().on(t.form, t.entryId, t.tags), index().on(t.formPlain), index().on(t.entryId)]
 );
 
 export const dictMeta = pgTable('dict_meta', {

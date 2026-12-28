@@ -7,8 +7,15 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { createGunzip } from 'node:zlib';
 import { parse } from 'yaml';
+import { entryForms } from './tags.mjs';
 
 const WORDS = 2000;
+const TEMPLATE = /^hu-conj(-potential)?$/;
+const slim = (/** @type {any} */ f) => ({ form: f.form, tags: f.tags, source: f.source });
+// The words of the gold set (src/lib/server/dict/gold-*.txt) are always in the sample.
+const GOLD = ['gold-verbs.txt', 'gold-nouns.txt'].flatMap((name) =>
+  [...readFileSync(join('src/lib/server/dict', name), 'utf8').matchAll(/^= (.+)$/gm)].map((m) => m[1])
+);
 const [extract, frequency] = process.argv.slice(2);
 if (!frequency) throw new Error('Usage: make-sample.mjs <extract.jsonl.gz> <frequency.txt>');
 
@@ -38,7 +45,13 @@ for await (const line of createInterface({ input: createReadStream(extract).pipe
     sounds: (d.sounds ?? []).flatMap((/** @type {any} */ s) =>
       s.ipa || s.mp3_url || s.ogg_url ? [{ ipa: s.ipa, mp3_url: s.mp3_url, ogg_url: s.mp3_url ? undefined : s.ogg_url }] : []
     ),
-    forms: (d.forms ?? []).map((/** @type {any} */ f) => ({ form: f.form, tags: f.tags, source: f.source }))
+    // Where a verb has a `hu-conj` template the importer reads that, so the printed table is left out.
+    ...(d.inflection_templates ?? []).some((/** @type {any} */ t) => TEMPLATE.test(t.name))
+      ? {
+          inflection_templates: d.inflection_templates.filter((/** @type {any} */ t) => TEMPLATE.test(t.name)),
+          forms: (d.forms ?? []).filter((/** @type {any} */ f) => f.tags?.includes('alternative')).map(slim)
+        }
+      : { forms: (d.forms ?? []).map(slim) }
   });
 }
 
@@ -46,7 +59,7 @@ const lemmas = new Set(entries.map((e) => e.word));
 /** @type {Map<string, Set<string>>} inflected form -> its words */
 const formOf = new Map();
 for (const e of entries) {
-  for (const f of e.forms) formOf.set(f.form, (formOf.get(f.form) ?? new Set()).add(e.word));
+  for (const f of entryForms(e)) formOf.set(f.form, (formOf.get(f.form) ?? new Set()).add(e.word));
 }
 
 const wanted = new Set();
@@ -58,7 +71,7 @@ const want = (/** @type {string} */ token) => {
     if (found) return found.forEach((w) => wanted.add(w));
   }
 };
-for (const w of ['ház', 'olvas', ...vocab]) want(w);
+for (const w of [...GOLD, ...vocab]) want(w);
 for (const line of readFileSync(frequency, 'utf8').split('\n')) {
   if (wanted.size >= WORDS) break;
   const token = line.split(' ')[0];
