@@ -158,7 +158,9 @@ describe('the committed sample', () => {
   });
 
   it('is refused if a credit is missing', () => {
-    expect(() => parseSentences(JSON.stringify({ ...rows[0], author: '\\N' }))).toThrow(/author/);
+    for (const author of ['\\N', '\t', '\u00a0', '\u0085']) {
+      expect(() => parseSentences(JSON.stringify({ ...rows[0], author }))).toThrow(/author/);
+    }
     expect(() => parseSentences('')).toThrow(/nothing was changed/);
   });
 });

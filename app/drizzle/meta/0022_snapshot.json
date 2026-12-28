@@ -1,5 +1,5 @@
 {
-  "id": "927fe5a4-44b2-4d07-8734-e340699a1f6e",
+  "id": "efb4741c-1b1c-48fd-bdef-2bc71c05fb7c",
   "prevId": "b3ae9f68-9164-4858-82d1-d0617b9fc682",
   "version": "7",
   "dialect": "postgresql",
@@ -2583,7 +2583,7 @@
       "checkConstraints": {
         "sentences_credit_not_blank": {
           "name": "sentences_credit_not_blank",
-          "value": "\"sentences\".\"author\" ~ '\\S' and \"sentences\".\"source_id\" ~ '\\S' and \"sentences\".\"licence\" ~ '\\S' and \"sentences\".\"licence_url\" ~ '\\S'\n        and \"sentences\".\"en_author\" ~ '\\S' and \"sentences\".\"en_source_id\" ~ '\\S' and \"sentences\".\"en_licence\" ~ '\\S' and \"sentences\".\"en_licence_url\" ~ '\\S'"
+          "value": "\"sentences\".\"author\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"source_id\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"licence\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"licence_url\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_author\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_source_id\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_licence\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]' and \"sentences\".\"en_licence_url\" ~ '[^\\s\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]'"
         }
       },
       "isRLSEnabled": false

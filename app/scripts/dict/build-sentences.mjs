@@ -14,6 +14,7 @@ import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import pg from 'pg';
 import { createServer } from 'vite';
+import { takeImportTurn } from '../import-lock.mjs';
 import { checkSpelling } from '../qa-checks.mjs';
 import { LICENCE_URLS, sentenceUrl } from './sentence-licences.mjs';
 import { UD_POS } from './build-levels.mjs';
@@ -404,6 +405,9 @@ async function main() {
   /** @type {(typeof pairs[number] & { level: string, words: { lemma: string, pos: string, certain: boolean }[], dictRevision: string })[]} */
   const good = [];
   try {
+    // Held until the connection ends: no dictionary import may change the words between reading the
+    // revision and the last look-up, or links would be labelled with a revision they were not made in.
+    await takeImportTurn(client);
     const meta = (await client.query("SELECT entries, revision FROM dict_meta WHERE source = 'wiktionary-hu'")).rows[0];
     if (!(meta?.entries > 20_000)) throw new Error('Import the full dictionary first: scripts/dev-setup.sh --with-dictionary');
 

@@ -12,10 +12,11 @@ import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { LEVELS } from './levels.mjs';
 import { SCREENING_FILE, parseScreening, screenedOut } from './screen-sentences.mjs';
-import { LICENCE_URLS } from './sentence-licences.mjs';
+import { LICENCE_URLS, WHITE_SPACE } from './sentence-licences.mjs';
 
 const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level', 'sourceUrl', 'licenceUrl', 'enSourceUrl', 'enLicenceUrl', 'dictRevision'];
 const FULL = 5000;
+const NOT_BLANK = new RegExp(`[^${WHITE_SPACE}]`, 'u');
 
 /** The rows of a corpus file. Throws unless every one carries its credit. */
 export function parseSentences(/** @type {string} */ text) {
@@ -24,7 +25,7 @@ export function parseSentences(/** @type {string} */ text) {
     .filter(Boolean)
     .map((line, i) => {
       const row = JSON.parse(line);
-      const missing = FIELDS.filter((f) => typeof row[f] !== 'string' || !row[f].trim() || row[f] === '\\N');
+      const missing = FIELDS.filter((f) => typeof row[f] !== 'string' || !NOT_BLANK.test(row[f]) || row[f] === '\\N');
       if (missing.length) throw new Error(`sentence ${i + 1}: missing ${missing.join(', ')}`);
       const licences = LICENCE_URLS[row.licence] === row.licenceUrl && LICENCE_URLS[row.enLicence] === row.enLicenceUrl && !!row.licenceUrl && !!row.enLicenceUrl;
       const words = Array.isArray(row.words) && row.words.length && row.words.every((/** @type {any} */ w) => w.lemma && w.pos && typeof w.certain === 'boolean');

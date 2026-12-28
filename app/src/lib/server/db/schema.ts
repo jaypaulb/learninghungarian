@@ -20,6 +20,7 @@ import {
   check
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -624,8 +625,12 @@ export const sentences = pgTable(
     // Each needs a character that is not white space: btrim() would let a tab through.
     check(
       'sentences_credit_not_blank',
-      sql`${t.author} ~ '\\S' and ${t.sourceId} ~ '\\S' and ${t.licence} ~ '\\S' and ${t.licenceUrl} ~ '\\S'
-        and ${t.enAuthor} ~ '\\S' and ${t.enSourceId} ~ '\\S' and ${t.enLicence} ~ '\\S' and ${t.enLicenceUrl} ~ '\\S'`
+      sql.join(
+        [t.author, t.sourceId, t.licence, t.licenceUrl, t.enAuthor, t.enSourceId, t.enLicence, t.enLicenceUrl].map(
+          (c) => sql`${c} ~ ${sql.raw(`'[^${WHITE_SPACE}]'`)}`
+        ),
+        sql` and `
+      )
     )
   ]
 );

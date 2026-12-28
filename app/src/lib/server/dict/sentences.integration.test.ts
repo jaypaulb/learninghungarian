@@ -121,7 +121,8 @@ describe.skipIf(!process.env.DATABASE_URL)('example sentences', () => {
 
   it('refuses a sentence without its credit', async () => {
     for (const field of ['author', 'licenceUrl', 'enAuthor']) {
-      for (const blank of [' ', '\t', '\n ']) {
+      // The last one is every other space of the set together, so that none of them is left out.
+      for (const blank of [' ', '\t', '\n ', '\u00a0', '\u0085', '\u1680\u2000\u200a\u2028\u2029\u202f\u205f\u3000\ufeff']) {
         await expect(load([{ ...row('4', 'A1', true), [field]: blank }])).rejects.toThrow(/sentences_credit_not_blank/);
       }
     }
