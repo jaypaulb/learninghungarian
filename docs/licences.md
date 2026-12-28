@@ -58,7 +58,7 @@ What they say about generated audio ("Output"):
 - **Training.** It forbids using Output "to develop, train, fine-tune, or improve any AI model or service, or including Output in a dataset used for any of those purposes, except as expressly permitted under the applicable terms".
 - **Public repositories** and downloadable copies are not mentioned: neither expressly allowed nor forbidden. Nor is what happens to past Output after the plan is cancelled.
 
-Voices in use, all from the ElevenLabs voice library, with the ids in `app/scripts/audio-lib.mjs`. The terms above cover them all: Vica (`f`, `n`) and Miklós (`m`), and for the sound pairs also Noémi (`f2`, `3w3wekuD5gl2p2VY6XPZ`), Csaba (`m2`, `TCjj4QxGBFJeq0ODYm1f`), Aggie (`f3`, `Dme3o25EiC1DfrBQd73f`), Zsófia (`f4`, `LHd1o0sXDSOHnsdcjLbM`) and Attila (`m3`, `3DRcczmb3qwp5aVD9M9E`).
+Voices in use, all from the ElevenLabs voice library, with the ids in `app/scripts/audio-lib.mjs`. The terms above cover them all: Vica (`f`, `n`) and Miklós (`m`), and for the sound pairs also Noémi (`f2`, `3w3wekuD5gl2p2VY6XPZ`), Csaba (`m2`, `TCjj4QxGBFJeq0ODYm1f`), Zsófia (`f3`, `LHd1o0sXDSOHnsdcjLbM`) and Attila (`m3`, `3DRcczmb3qwp5aVD9M9E`).
 
 Reading (ours, not legal advice): serving the clips on the site is covered. Publishing them under an open licence is not safe, because the licence would give others more than we have (they could, for example, train a model on them). That touches this repository: it is public, its [LICENSE](../LICENSE) is MIT, and the 998 clips of bundle `in-git` are committed in it.
 

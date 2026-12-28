@@ -18,4 +18,4 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Inter typeface | The site's lettering | SIL Open Font Licence 1.1 | https://rsms.me/inter/ |
 | FLUX.2 [klein] 4B, by Black Forest Labs | Making the illustrations | Apache 2.0 | https://huggingface.co/black-forest-labs/FLUX.2-klein-4B |
 | OpenAI image generation | Making some of the illustrations | OpenAI terms of use | https://openai.com/policies/row-terms-of-use/ |
-| ElevenLabs | Spoken audio served on the site (voices Vica, Miklós, Noémi, Csaba, Aggie, Zsófia and Attila) | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |
+| ElevenLabs | Spoken audio served on the site (voices Vica, Miklós, Noémi, Csaba, Zsófia and Attila) | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |

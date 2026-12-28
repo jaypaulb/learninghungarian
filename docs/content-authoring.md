@@ -209,7 +209,8 @@ frames:
 ```
 
 - The two words of a pair must differ in **exactly one sound**, which the schema checks (`oneSoundApart` in `drill-frames.mjs`: a doubled letter, or a letter such as `sz`, is one sound). Each must be a dictionary word or a certain form of one, and none may be in `wordlists/excluded.tsv`.
-- Every word gets a clip in seven voices: `f`, `m`, `f2`, `m2`, `f3`, `f4` and `m3`, all ElevenLabs. `n` is left out, because it is the speaker of `f`. `audio:generate` makes them all.
+- Every word gets a clip in six voices: `f`, `m`, `f2`, `m2`, `f3` and `m3`, all ElevenLabs. `n` is left out, because it is the speaker of `f`. `audio:generate` makes them all. There are six and not more because no other Hungarian library voice we tried (seven, on 28 December 2026) kept the long word of a pair longer than the short one with steady clip lengths. Try a new voice on contrast words such as `kor` (age) and `kór` (disease) before buying every word in it; a request with a library voice adds it to the ElevenLabs account.
+- Where a pair differs in length and the clip of the long word is not longer than that of the short one, the clip that is out of line has the verdict `listen` in the manifest, never `pass`. The length of a whole clip is only a rough sign: a listener decides.
 - `npm run audio:commons -- --bundle <name>` adds the Wikimedia Commons recording of a word where the dictionary links one, as the voice `commons`, with its author, licence and address. It needs `COMMONS_USER_AGENT`, a client name with a contact address: Wikimedia refuses a client without one.
 - **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. A round always has 20 questions: with few pairs open they come round again, in other voices. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
 - In a `same` item the two clips are always of two different voices, so that the voice does not give the answer away.
@@ -710,7 +711,7 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
   with both speakers in one clip. Recordings
   from Wikimedia Commons have the key `commons`.
   The list is in `app/scripts/audio-lib.mjs`.
-- `f2`, `m2`, `f3`, `f4` and `m3` are five more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
+- `f2`, `m2`, `f3` and `m3` are four more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
 - The clips of bundle `in-git` are the ones committed before this change. New
   MP3s are ignored by git.
 - A voice added later to a text that has other clips keeps its own `bundle` on

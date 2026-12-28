@@ -14,12 +14,11 @@ export const VOICES = {
   n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
   f2: { name: 'Noémi', id: '3w3wekuD5gl2p2VY6XPZ' },
   m2: { name: 'Csaba', id: 'TCjj4QxGBFJeq0ODYm1f' },
-  f3: { name: 'Aggie', id: 'Dme3o25EiC1DfrBQd73f' },
-  f4: { name: 'Zsófia', id: 'LHd1o0sXDSOHnsdcjLbM' },
+  f3: { name: 'Zsófia', id: 'LHd1o0sXDSOHnsdcjLbM' },
   m3: { name: 'Attila', id: '3DRcczmb3qwp5aVD9M9E' }
 };
 /** Everyone who speaks the words of a sound pair. Not `n`: that is the speaker of `f`. */
-export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'f4', 'm3'];
+export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'm3'];
 /**
  * Which clips a text gets. paired: the f and m voices; single: the n voice only; male: the m voice only,
  * never swapped; dialogue: one clip in both voices, under the key `d`, never swapped; every: all of PAIR_VOICES.
