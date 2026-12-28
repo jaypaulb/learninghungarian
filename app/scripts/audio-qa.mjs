@@ -1,11 +1,5 @@
 // Check each clip by speech round trip: transcribe it and compare with its text.
-//   npm run audio:qa                       every clip without a verdict
-//   ... --no-regen                         judge only, never spend
-//   ... --sample 10                        also copy 10 passing and every `listen` clip to dist-audio/listen/
-//   ... --report <path>                    default audio-qa-report.md
-// Needs ffmpeg and a whisper-asr-webservice (STT_BASE_URL, default http://localhost:9000).
-// A failing clip of a new bundle is bought again up to 3 times (ELEVENLABS_API_KEY, quota
-// guard); committed clips and recordings are never replaced, only marked `listen`.
+// Usage is in HELP below (npm run audio:qa -- --help).
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -16,6 +10,16 @@ import { normalize } from '../src/lib/engine/validate.ts';
 import { quotaCheck, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, api, synth, postProcess } from './audio-synth.mjs';
+
+const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
+  -- --regen           buy failing clips of new bundles again: at most 3 takes per clip, so at most
+                       3 x the characters of the failing texts, within AUDIO_QUOTA_SHARE of the allowance
+  -- --no-regen        never spend (the default); wins over --regen
+  -- --dry-run         show what --regen would buy; writes no verdicts and no files
+  -- --sample <n>      also copy n passing and every listen clip to dist-audio/listen/
+  -- --report <path>   default audio-qa-report.md
+Needs ffmpeg and a whisper-asr-webservice (STT_BASE_URL, default http://localhost:9000); --regen needs
+ELEVENLABS_API_KEY. Committed clips (bundle in-git) and recordings are never replaced.`;
 
 const UNITS = ['', 'egy', 'kettő', 'három', 'négy', 'öt', 'hat', 'hét', 'nyolc', 'kilenc'];
 const TENS = ['', 'tíz', 'húsz', 'harminc', 'negyven', 'ötven', 'hatvan', 'hetven', 'nyolcvan', 'kilencven'];
@@ -32,9 +36,26 @@ export function numberToWords(/** @type {number} */ n) {
   return times(Math.floor(n / 1000), 'ezer') + times(Math.floor(n / 100) % 10, 'száz') + ten + UNITS[units];
 }
 
+const UNIT_ORDINALS = ['', 'egyedik', 'kettedik', 'harmadik', 'negyedik', 'ötödik', 'hatodik', 'hetedik', 'nyolcadik', 'kilencedik'];
+const TEN_ORDINALS = ['', 'tizedik', 'huszadik', 'harmincadik', 'negyvenedik', 'ötvenedik', 'hatvanadik', 'hetvenedik', 'nyolcvanadik', 'kilencvenedik'];
+
+/** Hungarian ordinal for 1 to 31, the numbers of dates and floors. */
+function ordinal(/** @type {number} */ n) {
+  if (n <= 2) return n === 1 ? 'első' : 'második';
+  const [word, stem, form] = n % 10 ? [numberToWords(n), UNITS[n % 10], UNIT_ORDINALS[n % 10]] : [numberToWords(n), TENS[n / 10], TEN_ORDINALS[n / 10]];
+  return word.slice(0, -stem.length) + form;
+}
+
+/** "20-án" is "huszadikán", "1-jén" is "elsején". Endings like "-en" or "-kor" stay cardinals. */
+const DATE = /(?<!\d)(\d{1,2})\.?-(j?(?:án|én|áig|éig|ától|étől|ára|ére|áról|éről|ai|ei|a|e))(?!\p{L})/gu;
+
 /** The words of a text in the form both sides of the comparison share. */
 export function words(/** @type {string} */ text) {
-  return normalize(text.normalize('NFC'))
+  const dated = text
+    .normalize('NFC')
+    .replace(DATE, (all, d, end) => (d >= 1 && d <= 31 ? (Number(d) === 1 ? `else${end}` : `${ordinal(Number(d))}${end}`) : all))
+    .replace(/(?<!\d)(\d{1,2})\.(?=\s+\p{Ll})/gu, (all, d) => (d >= 1 && d <= 31 ? ordinal(Number(d)) : all)); // "3. emeleten"
+  return normalize(dated)
     .replace(/\d+/g, (d) => (d.length <= 4 ? numberToWords(Number(d)) : d))
     .replace(/(?<=\p{L})[-‐'’](?=\p{L})/gu, '') // "öt-kor" and "ötkor" are one word
     .split(/[\s\p{P}\p{S}]+/u)
@@ -47,15 +68,17 @@ export function wordErrorRate(/** @type {string} */ text, /** @type {string} */ 
   const ref = words(text);
   const hyp = words(heard);
   if (!ref.length) return hyp.length ? 1 : 0;
-  // Whisper splits compounds its own way ("kisfiunk", "kis fiunk"): same letters, same words
-  if (ref.join('') === hyp.join('')) return 0;
-  let row = Array.from({ length: hyp.length + 1 }, (_, j) => j);
+  const d = [Array.from({ length: hyp.length + 1 }, (_, j) => j)];
   for (let i = 1; i <= ref.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= hyp.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1));
-    row = next;
+    d[i] = [i];
+    for (let j = 1; j <= hyp.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1));
+      // Whisper splits and joins compounds its own way ("kisfiunk", "kis fiunk"): no error
+      if (j > 1 && ref[i - 1] === hyp[j - 2] + hyp[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 1][j - 2]);
+      if (i > 1 && hyp[j - 1] === ref[i - 2] + ref[i - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 1]);
+    }
   }
-  return row[hyp.length] / ref.length;
+  return d[ref.length][hyp.length] / ref.length;
 }
 
 /**
@@ -71,26 +94,37 @@ export function parseSilence(log) {
   return { duration, silences };
 }
 
-/** generate-audio pads every clip with 0.3 s before and 0.2 s after. */
+/** generate-audio pads every clip it makes with 0.3 s before and 0.2 s after. */
 const PADDING = 0.5;
+
+/** Seconds from the first sound to the last. */
+function soundSpan(/** @type {{ duration: number, silences: { start: number, end: number }[] }} */ { duration, silences }) {
+  const head = silences.find((s) => s.start <= 0.05);
+  const tail = silences.find((s) => s.end >= duration - 0.1);
+  return (tail?.start ?? duration) - (head?.end ?? 0);
+}
 
 /**
  * What is wrong with the sound of a one- or two-word clip.
  * @param {{ duration: number, silences: { start: number, end: number }[] }} audio
+ * @param {number} padding silence added at generation: 0 for a recording
  * @returns {string[]}
  */
-export function shortClipProblems({ duration, silences }) {
-  const head = silences.find((s) => s.start <= 0.05);
-  const tail = silences.find((s) => s.end >= duration - 0.1);
-  const length = duration - PADDING;
+export function shortClipProblems(audio, padding = PADDING) {
+  const { duration, silences } = audio;
+  const length = duration - padding;
   const problems = [];
   if (length < 0.4 || length > 3.5) problems.push(`${length.toFixed(2)} s long`);
   // the length alone cannot tell a padded clip with nothing in it
-  if ((tail?.start ?? duration) - (head?.end ?? 0) < 0.1) problems.push('no sound');
-  const gap = Math.max(0, ...silences.filter((s) => s !== head && s !== tail).map((s) => s.end - s.start));
+  if (soundSpan(audio) < 0.1) problems.push('no sound');
+  const inside = silences.filter((s) => s.start > 0.05 && s.end < duration - 0.1);
+  const gap = Math.max(0, ...inside.map((s) => s.end - s.start));
   if (gap > 0.6) problems.push(`${gap.toFixed(2)} s of silence in the middle`);
   return problems;
 }
+
+/** Three words or more are judged by their transcript. */
+const byTranscript = (/** @type {string} */ text) => words(text).length >= 3;
 
 /**
  * Transcripts of one and two words are not reliable ("nyolc" was once heard as "Dolz"),
@@ -98,71 +132,101 @@ export function shortClipProblems({ duration, silences }) {
  * @param {string} text
  * @param {string} heard
  * @param {Parameters<typeof shortClipProblems>[0]} audio
+ * @param {number} [padding]
  */
-export function judge(text, heard, audio) {
-  if (words(text).length >= 3) {
+export function judge(text, heard, audio, padding) {
+  if (byTranscript(text)) {
     const wer = wordErrorRate(text, heard);
-    return { ok: wer <= 0.15, score: wer, why: `word error rate ${wer.toFixed(2)}` };
+    // a clipped ending is what a bad cut does, and one word of seven is under the threshold
+    const ended = words(heard).join('').endsWith(words(text).at(-1) ?? '');
+    const why = [...(wer > 0.15 ? [`word error rate ${wer.toFixed(2)}`] : []), ...(ended ? [] : ['last word not heard'])];
+    return { ok: !why.length, score: wer + (ended ? 0 : 1), why: why.join(', ') };
   }
-  const problems = shortClipProblems(audio);
+  const problems = shortClipProblems(audio, padding);
   // among equally broken takes, the one that was heard right wins
   return { ok: !problems.length, score: problems.length + Math.min(wordErrorRate(text, heard), 1) / 10, why: problems.join(', ') };
 }
 
+/** An answer without words is a fault of the check, never a verdict on the clip: it stops the run. */
 async function transcribe(/** @type {string} */ file) {
   const form = new FormData();
   form.append('audio_file', new Blob([readFileSync(file)]), 'speech.mp3');
   const base = process.env.STT_BASE_URL ?? 'http://localhost:9000';
   const res = await fetch(`${base}/asr?output=json&language=hu&task=transcribe`, { method: 'POST', signal: AbortSignal.timeout(60_000), body: form });
   if (!res.ok) throw new Error(`whisper HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return String((await res.json()).text ?? '').trim();
+  const text = (await res.json().catch(() => null))?.text;
+  if (typeof text !== 'string' || !text.trim()) {
+    throw new Error(`The transcriber at ${base} gave no transcript for ${file}. Nothing was judged or bought for it: check the service, then run again.`);
+  }
+  return text.trim();
 }
 
-async function check(/** @type {string} */ file, /** @type {string} */ text) {
+async function check(/** @type {string} */ file, /** @type {string} */ text, /** @type {number} */ padding) {
   const run = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'silencedetect=n=-35dB:d=0.05', '-f', 'null', '-'], { encoding: 'utf8' });
   if (run.status !== 0) throw new Error(`ffmpeg could not read ${file}: ${run.stderr?.trim().split('\n').at(-1)}`);
   const audio = parseSilence(run.stderr);
+  // a silent file has no transcript to give: that is the clip's fault, so it is not sent
+  if (soundSpan(audio) < 0.1) return { heard: '', ok: false, score: 9, why: 'no sound' };
   const heard = await transcribe(file);
-  return { heard, ...judge(text, heard, audio) };
+  return { heard, ...judge(text, heard, audio, padding) };
 }
 
 /** @typedef {import('./audio-manifest.mjs').Manifest} Manifest */
 
+const GROUPS = ['May be cut short', 'Long pauses, length or silence', 'Dates and English prompts', 'Only the last word differs', 'Other transcription differences'];
+const DATE_OR_ENGLISH = /(január|február|március|április|május|június|július|augusztus|szeptember|október|november|december|\bwhy\b)/i;
+
+/** Which of GROUPS a failed clip belongs to: the order to listen in. */
+export function group(/** @type {string} */ text, /** @type {string} */ heard, /** @type {string} */ why) {
+  if (byTranscript(text) && why.includes('last word') && words(text).length - words(heard).length >= 2) return GROUPS[0];
+  if (!byTranscript(text) || why === 'no sound') return GROUPS[1];
+  if (DATE_OR_ENGLISH.test(text)) return GROUPS[2];
+  return why === 'last word not heard' ? GROUPS[3] : GROUPS[4];
+}
+
 function report(/** @type {Manifest} */ manifest) {
   const count = { pass: 0, listen: 0, flagged: 0, unchecked: 0 };
-  const rows = [];
+  const rows = /** @type {Record<string, string[]>} */ ({});
   const cell = (/** @type {string} */ s) => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
   for (const [id, entry] of Object.entries(manifest))
     for (const clip of entry.files) {
       count[clip.qa ?? 'unchecked']++;
-      if (clip.qa && clip.qa !== 'pass') rows.push(`| ${clip.qa} | ${cell(entry.text)} | ${cell(clip.heard ?? '')} | ${clip.why ?? ''} | \`${join(AUDIO_DIR, clipName(clip.voice, id))}\` |`);
+      if (!clip.qa || clip.qa === 'pass') continue;
+      (rows[group(entry.text, clip.heard ?? '', clip.why ?? '')] ??= []).push(
+        `| ${clip.qa} | ${cell(entry.text)} | ${cell(clip.heard ?? '')} | ${clip.why ?? ''} | \`${join(AUDIO_DIR, clipName(clip.voice, id))}\` |`
+      );
     }
+  const sections = GROUPS.filter((g) => rows[g]).map(
+    (g) => `### ${g} (${rows[g].length})\n\n| Verdict | Text | Transcript | Why | File |\n|---|---|---|---|---|\n${rows[g].sort().join('\n')}\n`
+  );
   return `# Audio check by speech round trip
 
-Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less;
-one or two words are judged by their length (without the 0.5 s padding) and pauses, not by
-the transcript.
+Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less, and
+only if the last word is heard. One or two words are judged by length and pauses, not by the
+transcript. The length is taken without the 0.5 s padding of generated clips; recordings have
+none deducted.
 
 | Verdict | Clips |
 |---|---|
 ${Object.entries(count).map(([k, n]) => `| ${k} | ${n} |`).join('\n')}
 
-## To hear
+## To hear, most suspect first
 
-| Verdict | Text | Transcript | Why | File |
-|---|---|---|---|---|
-${rows.sort().join('\n')}
-`;
+${sections.join('\n')}`;
 }
 
 async function main() {
-  const { values: args } = parseArgs({ options: { 'no-regen': { type: 'boolean' }, sample: { type: 'string' }, report: { type: 'string' } } });
+  const { values: args } = parseArgs({
+    options: { help: { type: 'boolean' }, regen: { type: 'boolean' }, 'no-regen': { type: 'boolean' }, 'dry-run': { type: 'boolean' }, sample: { type: 'string' }, report: { type: 'string' } }
+  });
+  if (args.help) return console.log(HELP);
   const sample = args.sample === undefined ? undefined : Number(args.sample);
   if (sample !== undefined && !(Number.isInteger(sample) && sample >= 0)) throw new Error(`--sample must be a whole number, not "${args.sample}"`);
-  const regen = !args['no-regen'];
+  const regen = Boolean(args.regen) && !args['no-regen'];
+  const dry = Boolean(args['dry-run']);
   const manifest = loadManifest();
   const todo = Object.entries(manifest).flatMap(([id, entry]) =>
-    entry.files.filter((c) => !c.qa || (c.qa === 'flagged' && regen)).map((clip) => ({ id, entry, clip }))
+    entry.files.filter((c) => !c.qa || (c.qa === 'flagged' && (regen || dry))).map((clip) => ({ id, entry, clip }))
   );
 
   /** @type {any} */
@@ -170,6 +234,7 @@ async function main() {
   let spent = 0;
   let absent = 0;
   let replaced = 0;
+  let wanted = 0;
   const rawDir = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
 
   for (const [n, { id, entry, clip }] of todo.entries()) {
@@ -178,33 +243,55 @@ async function main() {
       absent++;
       continue;
     }
-    let best = await check(file, entry.text);
     const voice = /** @type {Record<string, { id: string }>} */ (VOICES)[clip.voice];
-    const mayBuy = voice && !clip.source && !clip.sourceUrl && bundleOf(entry, clip) !== GIT_BUNDLE;
-    let waiting = !best.ok && mayBuy && !regen;
-    while (!best.ok && mayBuy && regen && (clip.tries ?? 0) < 3) {
-      if (!KEY) {
-        waiting = true;
-        break;
+    const generated = Boolean(voice) && !clip.source && !clip.sourceUrl;
+    const padding = generated ? PADDING : 0;
+    const mayBuy = generated && bundleOf(entry, clip) !== GIT_BUNDLE;
+    const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
+
+    if (dry) {
+      if (!mayBuy || (clip.qa !== 'flagged' && (await check(file, entry.text, padding)).ok)) continue;
+      if (existsSync(raw)) console.log(`  would use the paid download ${raw}`);
+      else if ((clip.tries ?? 0) < 3) {
+        wanted += entry.text.length;
+        console.log(`  would buy ${clip.voice} "${entry.text}": ${entry.text.length} characters, up to ${3 - (clip.tries ?? 0)} takes`);
       }
-      subscription ??= JSON.parse(String(await api('user/subscription')));
-      const quota = quotaCheck(subscription, spent + entry.text.length, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
-      if (!quota.ok) {
-        console.log(`Not regenerating "${entry.text}": ${quota.summary}`);
-        waiting = true;
-        break;
+      continue;
+    }
+
+    let best = await check(file, entry.text, padding);
+    let last = best.heard;
+    let stuck = false;
+    while (!best.ok && !stuck && mayBuy && regen) {
+      // a download already paid for is judged before any limit is looked at
+      if (!existsSync(raw)) {
+        if (!KEY || (clip.tries ?? 0) >= 3) break;
+        subscription ??= JSON.parse(String(await api('user/subscription')));
+        const quota = quotaCheck(subscription, spent + entry.text.length, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
+        if (!quota.ok) {
+          console.log(`Not regenerating "${entry.text}": ${quota.summary}`);
+          break;
+        }
+        // counted before the request: a take that may have been charged is never free
+        spent += entry.text.length;
+        clip.tries = (clip.tries ?? 0) + 1;
+        clip.qa = 'flagged';
+        saveManifest(manifest);
+        mkdirSync(rawDir, { recursive: true });
+        writeFileSync(`${raw}.part`, await synth(voice.id, entry.text));
+        renameSync(`${raw}.part`, raw);
       }
-      // counted before the request: a take that may have been charged is never free
-      spent += entry.text.length;
-      clip.tries = (clip.tries ?? 0) + 1;
-      clip.qa = 'flagged';
-      saveManifest(manifest);
-      mkdirSync(rawDir, { recursive: true });
-      const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`);
       const done = `${raw}.done.mp3`;
-      writeFileSync(raw, await synth(voice.id, entry.text));
-      postProcess(raw, done, entry.text);
-      const take = await check(done, entry.text);
+      let take;
+      try {
+        postProcess(raw, done, entry.text);
+        take = await check(done, entry.text, padding);
+      } catch (e) {
+        throw new Error(`${/** @type {Error} */ (e).message}\nThe paid download is kept in ${raw}: the next --regen run uses it. Delete it to buy the clip again.`);
+      }
+      // the same words from a new take: the transcriber is the problem, so stop paying
+      stuck = !take.ok && byTranscript(entry.text) && words(take.heard).join(' ') === words(last).join(' ');
+      last = take.heard;
       if (take.ok || take.score < best.score) {
         copyFileSync(done, `${file}.part`);
         renameSync(`${file}.part`, file);
@@ -216,16 +303,24 @@ async function main() {
       rmSync(done);
       rmSync(raw);
     }
+    // failing, buyable and not yet tried out: waits for --regen, a key or the allowance
+    const waiting = !best.ok && !stuck && mayBuy && ((clip.tries ?? 0) < 3 || existsSync(raw));
     clip.qa = best.ok ? 'pass' : waiting ? 'flagged' : 'listen';
     if (best.ok) {
       delete clip.heard;
       delete clip.why;
     } else {
       clip.heard = best.heard;
-      clip.why = best.why;
+      clip.why = stuck ? `${best.why}, a new take was heard the same` : best.why;
     }
     saveManifest(manifest);
     if ((n + 1) % 50 === 0 || n + 1 === todo.length) console.log(`  ${n + 1}/${todo.length} checked`);
+  }
+
+  if (dry) {
+    console.log(`Dry run: ${wanted} characters for one take of each, at most ${wanted * 3} in all. Nothing was bought or written.`);
+    if (KEY && wanted) console.log(quotaCheck(JSON.parse(String(await api('user/subscription'))), wanted, Number(process.env.AUDIO_QUOTA_SHARE || 0.8)).summary);
+    return;
   }
 
   const path = args.report ?? 'audio-qa-report.md';

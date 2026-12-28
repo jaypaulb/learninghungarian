@@ -263,7 +263,7 @@ Run from `app/`:
 |---|---|
 | `npm run audio:generate -- --dry-run` | Prints the clips and characters needed and the allowance. |
 | `npm run audio:generate -- --bundle <name>` | Generates what the manifest lacks into bundle `<name>`. `--limit <chars>` caps what is sent. |
-| `npm run audio:qa` | Checks each clip without a verdict by transcribing it (see below). `--no-regen` never spends. |
+| `npm run audio:qa` | Checks each clip without a verdict by transcribing it (see below). Spends nothing unless given `--regen`; `--dry-run` shows what that would buy. |
 | `npm run audio:generate -- --trim` | Cuts the noisy tail off single-word clips and updates their checksums. |
 | `npm run audio:push -- <name>` | Packs the bundle and uploads it to the private repository `jaypaulb/learninghungarian-assets`. `audio:pack` only makes the archive in `dist-audio/`. |
 | `npm run audio:pull` | Downloads every bundle in the manifest whose files are not on disk. |
@@ -283,19 +283,27 @@ docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR
 
 With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
 `ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
-0.15 or less. One and two words are not judged by the transcript, which is
-unreliable for them, but by their length (0.4 to 3.5 s without the 0.5 s padding) and pauses (none
-over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
+0.15 or less, and only if the last word is heard (a clipped ending is what a bad
+cut does). One and two words are not judged by the transcript, which is
+unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
+and pauses (none over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
 
 - `pass`: fine.
 - `listen`: a person has to hear it. The report, `audio-qa-report.md`, lists these.
-- `flagged`: failed and still to be regenerated (`--no-regen`, no key, or the quota
-  guard said no); the next run does it.
+- `flagged`: a new clip that failed and can still be bought again; the next
+  `--regen` run does it.
 
-A failing clip of a new bundle is bought again up to 3 times and the best take is
-kept. Committed clips (`in-git`) and recordings are never replaced. To check a clip
-again, delete its `qa` field. `--sample N` copies N random passing clips and every
-`listen` clip to `dist-audio/listen/` for a person to hear.
+**Buying again.** `audio:qa -- --regen` buys a failing clip of a new bundle again,
+at most 3 times, and keeps the best take: at most 3 x the characters of the failing
+texts, behind the same quota guard. See the cost first with `--dry-run`. It stops
+early when a new take is heard the same as the last, because then the transcriber
+is the likely fault. A paid download that could not be processed stays in
+`app/dist-audio/raw/` and is used before anything is bought. Committed clips
+(`in-git`) and recordings are never replaced. An empty answer from the transcriber
+stops the run.
+
+To check a clip again, delete its `qa` field. `--sample N` copies N random passing
+clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
 
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past
