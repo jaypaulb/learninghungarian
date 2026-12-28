@@ -66,6 +66,8 @@ test('the statistics are the owner’s alone', async ({ page, context }) => {
   const table = page.getByRole('table');
   await expect(table.locator('tbody tr')).toHaveCount(12);
   await expect(table).not.toContainText('@');
+  // The columns say which days they measure.
+  for (const days of ['7 to 13', '30 to 36']) await expect(table.getByRole('columnheader', { name: `Active again in days ${days}` })).toBeVisible();
   await shots(page, 'X02', 'admin-stats');
 });
 
