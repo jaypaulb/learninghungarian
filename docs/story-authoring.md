@@ -21,7 +21,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `newGrammar` | Tags above the level that the story uses on purpose. The check warns about each one. |
 | `sources`, `provenance` | As for lessons. |
 | `sentences` | See below. |
-| `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `optionsLang` and `skills`. |
+| `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
 | `phrases` | None, or 3 to 5 useful phrases, each `hu` and `en`. |
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator) and `tokens`: one per word, in order, without punctuation. A token has:
@@ -36,7 +36,7 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 | `sound: true` | A sound such as `miau` (miaow): not counted, no grammar check. |
 | `pos`, `tags`, `checked` | Answers to the level check. Add them only where it asks. |
 
-**Languages are stated, never guessed.** `lang` is the language of a question's prompt and answers, and `optionsLang` that of its choices or answer when it differs. `translation` and `hint` are English. `languageFields` of the `stories` content type lists every text a learner sees under `hungarian` or `english`.
+**Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
 **Audio.** Each `hu` needs its clip in both voices. The import fails without it.
 

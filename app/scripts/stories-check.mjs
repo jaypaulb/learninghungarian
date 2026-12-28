@@ -44,7 +44,7 @@ function print(/** @type {any} */ story, /** @type {import('./story-check.mjs').
   section('Errors', r.errors.map(line));
   section('Warnings', r.warnings.map(line));
   section('Words not on the list for this level', r.offList.map((w) => `${w.at} "${w.word}" (${w.lemma}): ${w.level}`));
-  section('Forms the language service chose, not proved: check them', r.byModel.map(line));
+  section('Forms not proved, chosen by the language service or worked out: check them', r.byModel.map(line));
   section("Only the author's word for these: check them", r.byAuthor.map(line));
   section('Names and sound words, not counted', r.uncounted.length ? [[...new Set(r.uncounted)].join(', ')] : []);
 }

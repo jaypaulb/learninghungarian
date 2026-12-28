@@ -328,6 +328,9 @@ export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
 export const STORY_SERIES = /** @type {const} */ (['bedtime', 'budapest', 'real-life', 'hungary', 'classics', 'single']);
 /** Not a dictionary tag: a possessive ending with a case ending after it, `könyvemet` (my book, as an object). */
 export const POSSESSIVE_WITH_CASE = 'possessive-with-case';
+/** Nor is this: `látható` (can be seen), which the dictionary tags potential and present-participle. */
+export const POTENTIAL_PARTICIPLE = 'potential-participle';
+const COMBINATIONS = /** @type {const} */ ([POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE]);
 const grammarTag = z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS));
 
 // One accented letter can be written as two characters; clips and look-ups go by the exact text.
@@ -390,13 +393,16 @@ const storyQuestion = z
   .object({
     id: examKey,
     type: z.enum(['mcq', 'dropdown', 'fill_blank']),
-    lang: z.enum(['en', 'hu']), // of the prompt and the answers: nothing may guess it (translation and hint are English)
-    optionsLang: z.enum(['en', 'hu']).optional(), // of the choices or the answer, where it differs from the prompt's
+    // The language of the prompt and of the choices: nothing may guess it. The answer of a fill_blank is
+    // Hungarian; translation and hint are English.
+    lang: z.object({ prompt: z.enum(['en', 'hu']), options: z.enum(['en', 'hu']).optional() }).strict(),
     skills: skillTags,
     payload: z.unknown()
   })
   .strict()
   .superRefine((q, ctx) => {
+    if (q.type !== 'fill_blank' && !q.lang.options)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lang', 'options'], message: `${q.type}: say which language the options are in` });
     const result = examItemPayloads[q.type].safeParse(q.payload);
     if (!result.success)
       for (const issue of result.error.issues)
@@ -416,7 +422,7 @@ export const storySchema = z
     minutes: z.number().int().positive(),
     illustration: illustrationSchema.optional(),
     newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
-    newGrammar: z.array(z.union([grammarTag, z.literal(POSSESSIVE_WITH_CASE)])).default([]),
+    newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
     sources: z.array(z.string()).default([]),
     provenance: z.record(z.string()).default({}),
     sentences: z.array(storySentence).min(1),
@@ -451,7 +457,7 @@ export const grammarLevelsSchema = z
   })
   .strict()
   .superRefine((g, ctx) => {
-    const known = [...CANONICAL_TAGS, POSSESSIVE_WITH_CASE];
+    const known = [...CANONICAL_TAGS, ...COMBINATIONS];
     const missing = known.filter((t) => !(t in g.tags));
     const extra = Object.keys(g.tags).filter((t) => !known.includes(t));
     if (missing.length || extra.length)

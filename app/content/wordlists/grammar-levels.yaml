@@ -1,7 +1,8 @@
 # The lowest level at which a story may use each grammatical form, and the lesson that brings the form in.
 # `npm run stories:check` refuses a form above the story's level unless the story lists it under newGrammar.
 #
-# tags: every tag of the dictionary (scripts/dict/tags.mjs), and possessive-with-case. The level is that of the
+# tags: every tag of the dictionary (scripts/dict/tags.mjs), and two combinations: possessive-with-case, and
+#   potential-participle (potential + present-participle). The level is that of the
 #   first lesson that explains the form, or uses it as its own material when none explains it (then a note says
 #   so). A form that appears earlier only in a fixed phrase, or as one row of a table, does not count.
 #   level: null means that no lesson brings it in, so it is above every story.
@@ -18,7 +19,7 @@ tags:
   translative: { level: null, lesson: null, example: "orvossá (into a doctor)" }
   terminative: { level: B1, lesson: b1-other-cases, example: "péntekig (until Friday)" }
   essive-formal: { level: B1, lesson: b1-work-professions, example: "programozóként (as a programmer)" }
-  essive-modal: { level: A1, lesson: a1-present-tense, example: "magyarul (in Hungarian)", note: "taught for languages only; other words with this ending are rare" }
+  essive-modal: { level: null, lesson: null, example: "barátul (as a friend)", note: "a1-present-tense teaches only magyarul (in Hungarian) and angolul (in English): see setForms. németül (in German) is a word of its own, so the word list judges it" }
   inessive: { level: A1, lesson: a1-vowel-harmony, example: "a házban (in the house)" }
   superessive: { level: A2, lesson: a2-location-cases, example: "az asztalon (on the table)" }
   adessive: { level: A2, lesson: a2-location-cases, example: "az orvosnál (at the doctor's)" }
@@ -48,7 +49,7 @@ tags:
   object-2nd: { level: B2, lesson: b2-complex-sentences, example: "szeretlek (I love you)", note: "used in the lesson (akarlak, felhívlak), not explained" }
   present: { level: A1, lesson: a1-verb-to-be, example: "vagyok (I am)" }
   past: { level: A2, lesson: a2-past-indefinite, example: "tanultam (I learned)" }
-  future: { level: B1, lesson: b1-imperative, example: "lesz (will be)", note: "used in the lesson, not explained; the tag is for the forms of lesz, while fog with an infinitive (b1-future-intentions) has no tag" }
+  future: { level: B1, lesson: b1-imperative, example: "lesz (will be)", note: "used in the lesson, not explained; the tag is for the forms of lesz and for out-of-date futures, while fog with an infinitive (b1-future-intentions) has no tag" }
   conditional: { level: B1, lesson: b1-conditional, example: "olvasna (he or she would read)" }
   subjunctive: { level: B1, lesson: b1-imperative, example: "várj (wait!)" }
   potential: { level: B1, lesson: b1-instrumental, example: "beszélhetnék (could I talk)", note: "used in several B1 lessons, not explained; b2-passive-impersonal explains only -ható/-hető (can be done)" }
@@ -71,7 +72,9 @@ tags:
   literary: { level: B2, lesson: b2-literature-poetry, example: "a form that the dictionary calls literary", note: "a label on a word, not an ending" }
   alternative: { level: B1, lesson: b1-imperative, example: "avval (with that), beside the usual azzal", note: "a label for a second form beside the usual one; the lesson explains the idea with várjál and várj (wait!)" }
   possessive-with-case: { level: B1, lesson: b1-possession-with-cases, example: "a táskámban (in my bag)" }
+  potential-participle: { level: B2, lesson: b2-passive-impersonal, example: "látható (visible, can be seen)" }
 setForms:
+  - { form: angolul, level: A1, lesson: a1-present-tense, en: in English }
   - { form: szépen, level: A1, lesson: a1-greetings, en: "nicely, in köszönöm szépen (thank you very much)" }
   - { form: busszal, level: A2, lesson: a2-transport-travel, en: by bus }
   - { form: villamossal, level: A2, lesson: a2-transport-travel, en: by tram }

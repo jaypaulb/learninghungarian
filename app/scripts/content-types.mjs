@@ -21,10 +21,10 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
- * @property {(docs: any) => LanguageFields[]} [languageFields]
- *   the learner-visible text of each document, by language
- * @typedef {{ text: string, file: string, at: string }} TextField
- * @typedef {{ hungarian: TextField[], english: TextField[] }} LanguageFields
+ * @property {(docs: any) => HungarianString[]} [hungarianStrings] every Hungarian string, for the content checks
+ * @property {(docs: any) => { file: string, at: string, type: string, payload: any }[]} [items]
+ *   exercises and review items, for the content checks
+ * @typedef {{ text: string, file: string, at: string, kind: 'teaching' | 'answer' | 'option' }} HungarianString
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -426,11 +426,11 @@ const stories = {
     const tagsById = new Map();
     for (const s of docs) {
       const questions = s.questions ?? [];
-      // Everything a learner sees. Skill tags stay out, as for lessons.
+      // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
         title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
         newGrammar: s.newGrammar, sentences: s.sentences, phrases: s.phrases,
-        questions: questions.map((/** @type {{ skills?: string[] }} */ { skills, ...q }) => q)
+        questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
       });
       const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
       guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
@@ -484,38 +484,35 @@ const stories = {
     );
   },
 
-  languageFields(docs) {
-    return docs.map((/** @type {any} */ s) => {
-      const hungarian = /** @type {TextField[]} */ ([]);
-      const english = /** @type {TextField[]} */ ([]);
-      const put = (/** @type {'hu' | 'en'} */ lang, /** @type {string | undefined} */ text, /** @type {string} */ at) => {
-        if (text !== undefined) (lang === 'hu' ? hungarian : english).push({ text, file: s.file, at });
-      };
-      put('hu', s.title, 'title');
-      put('en', s.titleEn, 'titleEn');
-      put('en', s.illustration?.alt, 'illustration.alt');
-      s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => put('hu', w, `newWords[${i}]`));
-      for (const x of s.sentences) {
-        put('hu', x.hu, `sentences[${x.id}].hu`);
-        put('en', x.en, `sentences[${x.id}].en`);
-        x.tokens.forEach((/** @type {any} */ w, /** @type {number} */ i) => put('en', w.g, `sentences[${x.id}].tokens[${i}].g`));
-      }
-      (s.phrases ?? []).forEach((/** @type {any} */ p, /** @type {number} */ i) => {
-        put('hu', p.hu, `phrases[${i}].hu`);
-        put('en', p.en, `phrases[${i}].en`);
-      });
-      for (const { id, lang, optionsLang = lang, payload: p } of s.questions ?? []) {
+  // English, so left out: titleEn, illustration.alt, en, g, translation and hint. `lemma` and `parts`
+  // are pieces of what `hu` already has.
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ s) => {
+      const list = /** @type {HungarianString[]} */ ([]);
+      const hu = (/** @type {string} */ text, /** @type {string} */ at, /** @type {HungarianString['kind']} */ kind = 'teaching') =>
+        list.push({ text, file: s.file, at, kind });
+      hu(s.title, 'title');
+      s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => hu(w, `newWords[${i}]`));
+      for (const x of s.sentences) hu(x.hu, `sentences[${x.id}].hu`);
+      (s.phrases ?? []).forEach((/** @type {{ hu: string }} */ p, /** @type {number} */ i) => hu(p.hu, `phrases[${i}].hu`));
+      for (const { id, type, lang, payload: p } of s.questions ?? []) {
         const at = `questions[${id}].payload`;
-        put(lang, p.prompt, `${at}.prompt`);
-        for (const key of ['answer', 'correct']) put(optionsLang, p[key], `${at}.${key}`);
-        for (const key of ['options', 'accept']) {
-          (p[key] ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => put(optionsLang, o, `${at}.${key}[${i}]`));
+        if (lang.prompt === 'hu') hu(p.prompt.replace('___', p.answer ?? p.correct ?? '___'), `${at}.prompt`);
+        if (type === 'fill_blank') [p.answer, ...(p.accept ?? [])].forEach((a, i) => hu(a, `${at}.${i ? `accept[${i - 1}]` : 'answer'}`, 'answer'));
+        else if (lang.options === 'hu') {
+          p.options.forEach((/** @type {string} */ o, /** @type {number} */ i) =>
+            hu(o, `${at}.options[${i}]`, i === p.correctIndex || o === p.correct ? 'answer' : 'option')
+          );
         }
-        put('en', p.translation, `${at}.translation`);
-        put('en', p.hint, `${at}.hint`);
       }
-      return { hungarian, english };
+      return list;
     });
+  },
+
+  items(docs) {
+    return docs.flatMap((/** @type {any} */ s) =>
+      (s.questions ?? []).map((/** @type {any} */ q) => ({ file: s.file, at: `questions[${q.id}]`, type: q.type, payload: q.payload }))
+    );
   }
 };
 

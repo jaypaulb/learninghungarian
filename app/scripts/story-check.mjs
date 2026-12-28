@@ -1,14 +1,15 @@
 // The level gate for stories: what `npm run stories:check` proves about one story. The look-up, the
 // language service and the lists are passed in, so nothing here connects anywhere.
 // What it proves and what it cannot: docs/story-authoring.md, "What the level check proves".
-import { POSSESSIVE_WITH_CASE, STORY_LEVELS } from './content-schema.mjs';
+import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, STORY_LEVELS } from './content-schema.mjs';
 import { CASES } from './dict/tags.mjs';
 import { udTags } from '../src/lib/engine/morph/ud-tags.ts';
 
 /**
  * @typedef {import('../src/lib/engine/story').Story} Story
  * @typedef {import('../src/lib/engine/story').StoryToken} StoryToken
- * @typedef {import('../src/lib/server/dict/lookup').Candidate} Candidate
+ * @typedef {import('../src/lib/server/dict/lookup').Candidate & { composed?: true }} Candidate
+ *   composed: könyvemet, which the look-up works out from könyvem and never calls certain
  * @typedef {import('../src/lib/server/dict/lookup').Candidates} Candidates
  * @typedef {import('../src/lib/server/nlp/client').Analysis} Analysis
  * @typedef {import('../src/lib/server/nlp/client').Token} ServiceToken
@@ -23,7 +24,7 @@ import { udTags } from '../src/lib/engine/morph/ud-tags.ts';
  * @typedef {{ errors: Finding[], warnings: Finding[], total: number, known: number,
  *   offList: { word: string, lemma: string, level: string, at: string }[],
  *   byModel: Finding[], byAuthor: Finding[], uncounted: string[] }} Report
- *   byModel: readings the language service chose; byAuthor: what only the author vouches for
+ *   byModel: readings that the language service chose or the look-up worked out; byAuthor: what only the author vouches for
  */
 
 export const MIN_KNOWN = 0.95;
@@ -108,7 +109,8 @@ export async function checkStory(story, lists, lookup, analyze) {
   };
   /** The tags of one reading that a story of this level may not use. */
   const above = (/** @type {string[]} */ tags) => {
-    const all = [...tags];
+    const canBeDone = tags.includes('potential') && tags.includes('present-participle');
+    const all = canBeDone ? [...tags.filter((t) => t !== 'potential' && t !== 'present-participle'), POTENTIAL_PARTICIPLE] : [...tags];
     if (tags.some((t) => t.startsWith('poss-')) && tags.some((t) => CASES.includes(t) && t !== 'nominative')) all.push(POSSESSIVE_WITH_CASE);
     return all.filter(tooHard);
   };
@@ -233,6 +235,7 @@ export async function checkStory(story, lists, lookup, analyze) {
       } else {
         const hidden = hiddenGrammar(w, meant, exact, model && sameLemma(lemma, model) ? modelTags : null);
         if (hidden.length) error(`uses ${hidden.map(taught).join(', ')}`);
+        else if (readings.every((c) => c.composed)) report.byModel.push({ at, message: `${show(sets[0])}, worked out: the dictionary does not list this form` });
       }
     }
     base += s.hu.length + 2;

@@ -7,7 +7,7 @@ import { CANONICAL_TAGS } from '$lib/engine/morph/tags';
 import type { Story, StoryToken } from '$lib/engine/story';
 import type { Candidate, Candidates } from '$lib/server/dict/lookup';
 import type { Analysis } from '$lib/server/nlp/client';
-import { POSSESSIVE_WITH_CASE, storySchema } from '../../../../scripts/content-schema.mjs';
+import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, storySchema } from '../../../../scripts/content-schema.mjs';
 import { contentTypes, readGrammarLevels, readStory } from '../../../../scripts/content-types.mjs';
 import { storyLists } from '../../../../scripts/stories-check.mjs';
 import { checkStory, storyText } from '../../../../scripts/story-check.mjs';
@@ -56,6 +56,7 @@ describe('the story file', () => {
     ['two questions', (s) => s.questions.pop(), /questions/],
     ['six phrases', (s) => s.phrases.push(...s.phrases), /phrases/],
     ['a question without a language', (s) => delete s.questions[0].lang, /questions\.0\.lang/],
+    ['choices without a language', (s) => delete s.questions[0].lang.options, /which language the options are in/],
     ['a question of a type stories do not have', (s) => (s.questions[0].type = 'match'), /questions\.0\.type/],
     ['a question whose answer is missing', (s) => (s.questions[2].payload = { prompt: 'Ez ___.' }), /fill_blank/],
     ['a question that would move a review card', (s) => (s.questions[0].srs = 'vocab:kave'), /unrecognized key/i]
@@ -105,32 +106,25 @@ describe('the stories folder', () => {
     ]);
   });
 
-  it('says which text is Hungarian and which is English', () => {
-    const [fields] = type.languageFields!(discover(folder((d) =>
-      edit(d, (s) => {
-        s.questions[0].optionsLang = 'hu';
-        s.illustration = { file: 'stories/x.webp', alt: 'A cup of coffee.', prompt: 'coffee', seed: 1 };
-      })
-    )));
-    const at = (list: { at: string; text: string }[]) => Object.fromEntries(list.map((f) => [f.at, f.text]));
-    const [hu, en] = [at(fields.hungarian), at(fields.english)];
-    expect(hu).toMatchObject({
+  it('gives the content checks every Hungarian text, and no English', () => {
+    const docs = discover(folder((d) => edit(d, (s) => (s.newWords = ['kávé']))));
+    const strings = type.hungarianStrings!(docs);
+    expect(Object.fromEntries(strings.map((s) => [s.at, s.text]))).toEqual({
       title: 'Kérek egy kávét',
+      'newWords[0]': 'kávé',
       'sentences[s1].hu': 'Kérek egy kávét és két almát.',
+      'sentences[s2].hu': 'Ez a kávé nagyon finom!',
+      'phrases[0].hu': 'Kérek egy kávét.',
+      'phrases[1].hu': 'Ez a kávé nagyon finom!',
       'phrases[2].hu': 'Köszönöm szépen!',
-      'questions[q1].payload.options[0]': 'One', // optionsLang is believed, never guessed
-      'questions[q2].payload.correct': 'kávét',
+      'questions[q2].payload.prompt': 'Kérek egy kávét és két almát.',
+      'questions[q2].payload.options[0]': 'kávé',
+      'questions[q2].payload.options[1]': 'kávét',
+      'questions[q3].payload.prompt': 'Ez a kávé nagyon finom!',
       'questions[q3].payload.answer': 'finom'
     });
-    expect(en).toMatchObject({
-      titleEn: 'A coffee, please',
-      'illustration.alt': 'A cup of coffee.',
-      'sentences[s1].tokens[0].g': "I'd like",
-      'questions[q1].payload.prompt': 'How many apples does the customer ask for?',
-      'questions[q2].payload.translation': "I'd like a coffee and two apples.",
-      'questions[q3].payload.hint': 'tasty'
-    });
-    expect(Object.keys(hu).filter((k) => k in en)).toEqual([]);
+    expect(strings.filter((s) => s.kind === 'option').map((s) => s.text)).toEqual(['kávé']); // wrong on purpose
+    expect(type.items!(docs).map((i) => [i.at, i.type])).toEqual([['questions[q1]', 'mcq'], ['questions[q2]', 'dropdown'], ['questions[q3]', 'fill_blank']]);
   });
 });
 
@@ -140,7 +134,7 @@ describe('grammar-levels.yaml', () => {
   const { tags, setForms } = readGrammarLevels('content');
 
   it('has a line for every tag of the dictionary', () => {
-    expect(Object.keys(tags).sort()).toEqual([...CANONICAL_TAGS, POSSESSIVE_WITH_CASE].sort());
+    expect(Object.keys(tags).sort()).toEqual([...CANONICAL_TAGS, POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE].sort());
   });
 
   it('names a lesson of the level it gives', () => {
@@ -333,6 +327,13 @@ describe('the level check', () => {
       expect((await run([token], dict, { level: 'B1' })).text).toBe('');
     });
 
+    it('accepts a composed form without asking, and lists it as not proved', async () => {
+      const dict = { könyvemet: [word('könyv', 'noun', ['book'], ['sg', 'poss-1sg', 'accusative'], { composed: true })] };
+      const token = { t: 'könyvemet', g: 'my book', lemma: 'könyv' };
+      expect((await run([token], dict, { level: 'A2' })).text).toMatch(/uses possessive-with-case \(B1/);
+      expect(await run([token], dict, { level: 'B1' })).toMatchObject({ text: '', known: 1, byModel: [{ message: expect.stringMatching(/worked out/) }] });
+    });
+
     it('sees the dative that the lemma neki hides, and the ending of mehet', async () => {
       const nekem = { nekem: [word('neki', 'pron', ['to me'], ['1sg'], { formOf: [] }), word('én', 'pron', ['I'], ['dative', 'sg'])] };
       expect((await run([{ t: 'nekem', g: 'to me', lemma: 'neki' }], nekem)).text).toMatch(/uses dative/);
@@ -344,6 +345,13 @@ describe('the level check', () => {
       const mine = (form: string, lemma: string) => run([{ t: form, g: 'my', lemma }], { [form]: [word(lemma, 'noun', ['x'], ['sg', 'poss-1sg'])] });
       expect((await mine('testvérem', 'testvér')).text).toBe('');
       expect((await mine('házam', 'ház')).text).toMatch(/uses poss-1sg \(A2, a2-possession\)/);
+    });
+
+    it('takes látható (can be seen) at B2, but no other participle at any level', async () => {
+      const see = (tags: string[], level: Story['level']) => run([{ t: 'látható', g: 'can be seen', lemma: 'lát' }], { látható: [word('lát', 'verb', ['to see'], tags)] }, { level });
+      expect((await see(['potential', 'present-participle'], 'B1')).text).toMatch(/uses potential-participle \(B2/);
+      expect((await see(['potential', 'present-participle'], 'B2')).text).toBe('');
+      expect((await see(['present-participle'], 'B2')).text).toMatch(/not taught in the course/);
     });
 
     it('lets a lesson phrase through as fixed wording, but not its form elsewhere', async () => {

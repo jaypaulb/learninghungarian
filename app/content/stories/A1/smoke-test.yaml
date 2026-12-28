@@ -33,14 +33,14 @@ sentences:
 questions:
   - id: q1
     type: mcq
-    lang: en
+    lang: { prompt: en, options: en }
     payload:
       prompt: "How many apples does the customer ask for?"
       options: ["One", "Two", "None"]
       correctIndex: 1
   - id: q2
     type: dropdown
-    lang: hu
+    lang: { prompt: hu, options: hu }
     payload:
       prompt: "Kérek egy ___ és két almát."
       options: ["kávé", "kávét"]
@@ -48,7 +48,7 @@ questions:
       translation: "I'd like a coffee and two apples."
   - id: q3
     type: fill_blank
-    lang: hu
+    lang: { prompt: hu }
     payload:
       prompt: "Ez a kávé nagyon ___!"
       answer: "finom"
