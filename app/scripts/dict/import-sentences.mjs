@@ -8,8 +8,9 @@ import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import pg from 'pg';
 import { LEVELS } from './levels.mjs';
+import { LICENCE_URLS } from './sentence-licences.mjs';
 
-const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level'];
+const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level', 'sourceUrl', 'licenceUrl', 'enSourceUrl', 'enLicenceUrl'];
 const FULL = 5000;
 
 /** The rows of a corpus file. Throws unless every one carries its credit. */
@@ -21,7 +22,7 @@ export function parseSentences(/** @type {string} */ text) {
       const row = JSON.parse(line);
       const missing = FIELDS.filter((f) => typeof row[f] !== 'string' || !row[f].trim() || row[f] === '\\N');
       if (missing.length) throw new Error(`sentence ${i + 1}: missing ${missing.join(', ')}`);
-      const licences = [row.licence, row.enLicence].every((l) => l === 'CC BY 2.0 FR' || l === 'CC0 1.0');
+      const licences = LICENCE_URLS[row.licence] === row.licenceUrl && LICENCE_URLS[row.enLicence] === row.enLicenceUrl && !!row.licenceUrl && !!row.enLicenceUrl;
       const words = Array.isArray(row.words) && row.words.length && row.words.every((/** @type {any} */ w) => w.lemma && w.pos && typeof w.certain === 'boolean');
       if (!licences || !words || !LEVELS.includes(row.level)) throw new Error(`sentence ${i + 1}: bad licence, level or words`);
       return row;
@@ -34,12 +35,12 @@ export function parseSentences(/** @type {string} */ text) {
 export async function importSentences(/** @type {import('pg').ClientBase} */ client, /** @type {any[]} */ rows) {
   const data = JSON.stringify(rows);
   const table = `jsonb_to_recordset($1) AS s(hu text, en text, source text, "sourceId" text, author text, licence text,
-    "enSourceId" text, "enAuthor" text, "enLicence" text, level text, words jsonb)`;
+    "enSourceId" text, "enAuthor" text, "enLicence" text, "licenceUrl" text, "enLicenceUrl" text, level text, words jsonb)`;
   await client.query(
-    `INSERT INTO sentences (hu, en, source, source_id, author, licence, en_source_id, en_author, en_licence, level)
-     SELECT hu, en, source, "sourceId", author, licence, "enSourceId", "enAuthor", "enLicence", level FROM ${table}
+    `INSERT INTO sentences (hu, en, source, source_id, author, licence, licence_url, en_source_id, en_author, en_licence, en_licence_url, level)
+     SELECT hu, en, source, "sourceId", author, licence, "licenceUrl", "enSourceId", "enAuthor", "enLicence", "enLicenceUrl", level FROM ${table}
      ON CONFLICT (source, source_id) DO UPDATE SET hu = excluded.hu, en = excluded.en, author = excluded.author,
-       licence = excluded.licence, en_source_id = excluded.en_source_id, en_author = excluded.en_author,
+       licence = excluded.licence, licence_url = excluded.licence_url, en_licence_url = excluded.en_licence_url, en_source_id = excluded.en_source_id, en_author = excluded.en_author,
        en_licence = excluded.en_licence, level = excluded.level`,
     [data]
   );

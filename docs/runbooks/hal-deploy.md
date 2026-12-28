@@ -438,12 +438,12 @@ this once after the deploy and **after the dictionary import of section 10** (wo
 are not linked):
 
 ```bash
-gh release download data-tatoeba-hu-en-2026-12-28 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+gh release download data-tatoeba-hu-en-2026-12-28-screened -R jaypaulb/learninghungarian-assets -D /tmp/sentences
 on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
 ```
 
 The importer also takes `--url <address>` for a copy it can fetch without signing in (the assets
-repository is private, hence the copy above). About 11,400 sentences (0.7 MB compressed), a few
+repository is private, hence the copy above). About 10,500 sentences (0.8 MB compressed), a few
 seconds, one transaction. It prints how many sentences and word links it loaded. No restart needed.
 

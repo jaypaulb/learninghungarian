@@ -51,7 +51,7 @@ export function pickEntry(candidates, analysis) {
   }
   const wanted = UD_POS[analysis?.pos ?? ''] ?? [];
   const score = (/** @type {Entry} */ e) =>
-    (wanted.includes(e.pos) ? 0 : 100) + (POS_ORDER.indexOf(e.pos) + 1 || 99);
+    (wanted.includes(e.pos) ? wanted.indexOf(e.pos) : 100) * 100 + (POS_ORDER.indexOf(e.pos) + 1 || 99);
   return found.sort((a, b) => score(a) - score(b))[0] ?? null;
 }
 

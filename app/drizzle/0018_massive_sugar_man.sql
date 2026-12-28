@@ -13,11 +13,15 @@ CREATE TABLE IF NOT EXISTS "sentences" (
 	"source_id" text NOT NULL,
 	"author" text NOT NULL,
 	"licence" text NOT NULL,
+	"licence_url" text NOT NULL,
 	"en_source_id" text NOT NULL,
 	"en_author" text NOT NULL,
 	"en_licence" text NOT NULL,
+	"en_licence_url" text NOT NULL,
 	"level" text,
-	CONSTRAINT "sentences_source_source_id_unique" UNIQUE("source","source_id")
+	CONSTRAINT "sentences_source_source_id_unique" UNIQUE("source","source_id"),
+	CONSTRAINT "sentences_credit_not_blank" CHECK (btrim("sentences"."author") <> '' and btrim("sentences"."source_id") <> '' and btrim("sentences"."licence") <> '' and btrim("sentences"."licence_url") <> ''
+        and btrim("sentences"."en_author") <> '' and btrim("sentences"."en_source_id") <> '' and btrim("sentences"."en_licence") <> '' and btrim("sentences"."en_licence_url") <> '')
 );
 --> statement-breakpoint
 DO $$ BEGIN

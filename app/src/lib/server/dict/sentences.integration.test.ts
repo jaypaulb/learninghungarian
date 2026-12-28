@@ -24,6 +24,10 @@ describe.skipIf(!process.env.DATABASE_URL)('example sentences', () => {
     enSourceId: `9${sourceId}`,
     enAuthor: 'translator',
     enLicence: 'CC0 1.0',
+    sourceUrl: `https://tatoeba.org/en/sentences/show/${sourceId}`,
+    licenceUrl: 'https://creativecommons.org/licenses/by/2.0/fr/',
+    enSourceUrl: `https://tatoeba.org/en/sentences/show/9${sourceId}`,
+    enLicenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
     level,
     words: [
       { lemma: lemmas[0], pos: 'noun', certain },
@@ -67,6 +71,20 @@ describe.skipIf(!process.env.DATABASE_URL)('example sentences', () => {
     expect((await examplesFor(ids[0], 5, { suggestions: true })).map((s) => s.certain)).toEqual([true, true, false]);
     expect(await examplesFor(ids[0], 1)).toHaveLength(1);
     expect(await examplesFor(ids[1])).toEqual([]);
+  });
+
+  it('refuses a sentence without its credit', async () => {
+    for (const field of ['author', 'licenceUrl', 'enAuthor']) {
+      await expect(importSentences(client, [{ ...row('4', 'A1', true), [field]: ' ' }])).rejects.toThrow(
+        /sentences_credit_not_blank/
+      );
+    }
+  });
+
+  it('finds nothing for a retired word', async () => {
+    await getDb().update(dictEntries).set({ retiredAt: new Date() }).where(eq(dictEntries.id, ids[0]));
+    expect(await examplesFor(ids[0])).toEqual([]);
+    await getDb().update(dictEntries).set({ retiredAt: null }).where(eq(dictEntries.id, ids[0]));
   });
 
   it('keeps ids across imports and drops what left the corpus', async () => {

@@ -16,6 +16,7 @@ import {
   index,
   serial,
   boolean,
+  check,
   numeric
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
@@ -530,12 +531,22 @@ export const sentences = pgTable(
     author: text('author').notNull(),
     licence: text('licence').notNull(),
     // The translation is a sentence of its own, with its own author and licence.
+    licenceUrl: text('licence_url').notNull(),
     enSourceId: text('en_source_id').notNull(),
     enAuthor: text('en_author').notNull(),
     enLicence: text('en_licence').notNull(),
-    level: text('level')
+    enLicenceUrl: text('en_licence_url').notNull(),
+    level: text('level') // of the vocabulary; grammar is not graded
   },
-  (t) => [unique().on(t.source, t.sourceId)]
+  (t) => [
+    unique().on(t.source, t.sourceId),
+    // No sentence without its credit: the author, what the links are made of, and the licence.
+    check(
+      'sentences_credit_not_blank',
+      sql`btrim(${t.author}) <> '' and btrim(${t.sourceId}) <> '' and btrim(${t.licence}) <> '' and btrim(${t.licenceUrl}) <> ''
+        and btrim(${t.enAuthor}) <> '' and btrim(${t.enSourceId}) <> '' and btrim(${t.enLicence}) <> '' and btrim(${t.enLicenceUrl}) <> ''`
+    )
+  ]
 );
 
 export const sentenceLemmas = pgTable(

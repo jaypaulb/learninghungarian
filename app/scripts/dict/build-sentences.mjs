@@ -1,7 +1,9 @@
 // Builds the example sentence corpus from Tatoeba's weekly exports (text CC BY 2.0 FR, some CC0),
 // keeping each sentence's author and source id in both languages.
 // Needs the full dictionary and the language service (scripts/dev-setup.sh --with-nlp --with-dictionary):
-//   npm run dict:sentences [-- --out <corpus.jsonl.gz>] [--sample]
+//   npm run dict:sentences [-- --out <corpus.jsonl.gz>] [--sample] [--unscreened]
+// Only pairs that screen-sentences.mjs has judged `ok` are kept; --unscreened also takes the ones not
+// yet judged, to make the file to screen next. Which word a link is certain for is the look-up's call.
 // Downloads and cached analyses stay in ~/.cache/magyarul/tatoeba. Selection: docs/word-engine/README.md.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
@@ -11,9 +13,13 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import pg from 'pg';
+import { createServer } from 'vite';
+import { checkSpelling } from '../qa-checks.mjs';
+import { LICENCE_URLS, sentenceUrl } from './sentence-licences.mjs';
 import { UD_POS } from './build-levels.mjs';
 import { readLines } from './import-kaikki.mjs';
 import { LEVELS, readLabelledLists, readLevelsFile } from './levels.mjs';
+import { SCREENING_FILE, parseScreening } from './screen-sentences.mjs';
 
 const BASE = 'https://downloads.tatoeba.org/exports';
 const FILES = [
@@ -53,9 +59,9 @@ export const readBlocklists = (/** @type {string} */ dir) => ({
 
 export const wordsOf = (/** @type {string} */ text) => text.toLowerCase().match(/\p{L}+/gu) ?? [];
 
-/** Self-harm said without any blocklisted word. */
+/** Self-harm or a wish to die said without any blocklisted word. */
 export const SELF_HARM =
-  /\b(?:kill(?:s|ed|ing)?\s+(?:my|your|him|her|them|our)sel(?:f|ves)|(?:take|takes|took|taken|taking)\s+(?:my|your|his|her|their|our)\s+own\s+li(?:fe|ves))\b/i;
+  /\b(?:kill(?:s|ed|ing)?\s+(?:my|your|him|her|them|our)sel(?:f|ves)|(?:take|takes|took|taken|taking)\s+(?:my|your|his|her|their|our)\s+own\s+li(?:fe|ves)|(?:want|wants|wanted|wish to|would rather)\s+(?:to\s+)?die)\b/i;
 
 /**
  * Levels belong to spellings, as in allowedLemmas (src/lib/server/dict/levels.ts): the lowest of the
@@ -85,11 +91,11 @@ export function wellFormed(/** @type {string} */ hu) {
 }
 
 /**
- * The word a token stands for.
+ * The language service's reading of a token: the link stored as a suggestion where the look-up is not
+ * certain.
  * @param {{ text: string, lemma: string, pos: string }} token
  * @param {{ lemma: string, pos: string, reliable: boolean }[]} readings every entry this spelling can be
- * @returns {{ lemma: string, pos: string, certain: boolean } | 'prefix' | null}
- *   certain only when the spelling has one entry, reliably; `prefix` is a detached verbal prefix.
+ * @returns {{ lemma: string, pos: string } | 'prefix' | null} `prefix` is a detached verbal prefix.
  */
 export function resolveToken(token, readings) {
   const words = readings.filter((r) => r.pos !== 'prefix');
@@ -97,16 +103,24 @@ export function resolveToken(token, readings) {
   // A prefix standing alone, unless it is a word of its own here (`tovább`, further).
   const own = words.some((r) => UD_POS[token.pos]?.includes(r.pos) && r.lemma.toLowerCase() === lemma);
   if (!own && PREFIX_POS.has(token.pos) && readings.some((r) => r.pos === 'prefix')) return 'prefix';
-  if (words.length === 1) return words[0].reliable ? { lemma: words[0].lemma, pos: words[0].pos, certain: true } : null;
+  if (words.length === 1) return words[0].reliable ? { lemma: words[0].lemma, pos: words[0].pos } : null;
   // The service's part of speech, in UD_POS's order: `a` as a determiner is the article before the pronoun.
   const found = UD_POS[token.pos]
     ?.map((pos) => words.find((r) => r.reliable && r.pos === pos && r.lemma.toLowerCase() === lemma))
     .find(Boolean);
-  if (!found) return null;
-  return { lemma: found.lemma, pos: found.pos, certain: false };
+  return found ? { lemma: found.lemma, pos: found.pos } : null;
 }
 
-/** The highest level among the words, or null if one has none. */
+/** Ids of the sentences with a word the content checks' spelling rejects. */
+export async function misspelt(
+  /** @type {{ sourceId: string, hu: string }[]} */ pairs,
+  /** @type {(words: string[]) => Promise<{ unknown: string[] }>} */ spell
+) {
+  const strings = pairs.map((p) => ({ text: p.hu, file: p.sourceId, at: 'hu', kind: /** @type {const} */ ('text') }));
+  return new Set((await checkSpelling(strings, spell)).map((f) => f.file));
+}
+
+/** The level of a sentence's vocabulary: the highest among its words, null if one has none. Grammar is not graded. */
 export function sentenceLevel(/** @type {(string | null | undefined)[]} */ levels) {
   if (!levels.length || levels.some((l) => !l)) return null;
   return LEVELS[Math.max(...levels.map((l) => LEVELS.indexOf(/** @type {string} */ (l))))];
@@ -340,23 +354,8 @@ async function analyseAll(/** @type {string} */ base, /** @type {string[]} */ te
   return done;
 }
 
-async function unknownWords(/** @type {string} */ base, /** @type {string[]} */ words) {
-  const unknown = new Set();
-  for (let i = 0; i < words.length; i += 2000) {
-    const res = await fetch(`${base}/spell`, {
-      method: 'POST',
-      signal: AbortSignal.timeout(60_000),
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ words: words.slice(i, i + 2000) })
-    });
-    if (!res.ok) throw new Error(`language service: HTTP ${res.status}`);
-    for (const w of (await res.json()).unknown) unknown.add(w);
-  }
-  return unknown;
-}
-
 async function main() {
-  const { values } = parseArgs({ options: { out: { type: 'string' }, sample: { type: 'boolean' } } });
+  const { values } = parseArgs({ options: { out: { type: 'string' }, sample: { type: 'boolean' }, unscreened: { type: 'boolean' } } });
   const nlp = process.env.NLP_BASE_URL;
   if (!process.env.DATABASE_URL || !nlp) {
     throw new Error('DATABASE_URL and NLP_BASE_URL must be set: scripts/dev-setup.sh --with-nlp --with-dictionary');
@@ -378,6 +377,29 @@ async function main() {
   const drop = (/** @type {string} */ why) => void (dropped[why] = (dropped[why] ?? 0) + 1);
   const pairs = await readPairs(dir, block, dropped);
   console.log(`${pairs.length} pairs pass the checks that need no dictionary.`);
+  const screening = parseScreening(existsSync(SCREENING_FILE) ? readFileSync(SCREENING_FILE, 'utf8') : '');
+  const screened = pairs.filter((p) => {
+    const why = screening.excluded.get(p.sourceId);
+    if (why) drop(`screening: ${why}`);
+    else if (!values.unscreened && !screening.verdicts.has(`${p.sourceId} ${p.enSourceId}`)) drop('not screened yet');
+    else return true;
+    return false;
+  });
+  // The look-up itself decides what is certain. It is TypeScript with the app's aliases, so Vite loads it.
+  const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+  const { resolve } = await vite.ssrLoadModule('/src/lib/server/dict/lookup.ts');
+  const { spell } = await vite.ssrLoadModule('/src/lib/server/nlp/client.ts');
+  /** @type {Map<string, { lemma: string, pos: string } | null>} */
+  const sure = new Map();
+  const certainly = async (/** @type {string} */ form) => {
+    let found = sure.get(form);
+    if (found === undefined) {
+      const r = await resolve(form);
+      found = r.found && r.certain ? { lemma: r.lemma, pos: r.pos } : null;
+      sure.set(form, found);
+    }
+    return found;
+  };
 
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
@@ -389,17 +411,16 @@ async function main() {
 
     // Cheap first: a sentence with a word the dictionary lacks is not worth analysing.
     const surface = (/** @type {string} */ hu) => hu.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [];
-    const readingsBySurface = await readingsOf(client, pairs.flatMap((p) => surface(p.hu)));
-    const known = pairs.filter((p) => {
+    const readingsBySurface = await readingsOf(client, screened.flatMap((p) => surface(p.hu)));
+    const known = screened.filter((p) => {
       if (surface(p.hu).every((w) => readingsBySurface(w).length)) return true;
       drop('a word the dictionary does not have (mostly names)');
       return false;
     });
-    const spellingsToCheck = [...new Set(known.flatMap((p) => surface(p.hu)))];
-    const misspelt = await unknownWords(nlp, spellingsToCheck);
+    const wrong = await misspelt(known, spell);
     const spelt = known.filter((p) => {
-      if (!surface(p.hu).some((w) => misspelt.has(w))) return true;
-      drop('a word hunspell does not know');
+      if (!wrong.has(p.sourceId)) return true;
+      drop('a word the spelling check does not know');
       return false;
     });
     const analyses = await analyseAll(nlp, spelt.map((p) => p.hu), dir);
@@ -411,11 +432,13 @@ async function main() {
       for (const token of analyses.get(pair.hu) ?? []) {
         const found = resolveToken(token, readings(token.text));
         if (found === 'prefix') continue;
-        unsuitable ??= blocked([token.text, token.lemma, found?.lemma ?? ''], block);
-        if (!found) ok = false;
+        const certain = await certainly(token.text);
+        const word = certain ?? found;
+        unsuitable ??= blocked([token.text, token.lemma, word?.lemma ?? ''], block);
+        if (!word) ok = false;
         else {
-          const key = `${found.lemma}\t${found.pos}`;
-          words.set(key, { ...found, certain: found.certain || !!words.get(key)?.certain });
+          const key = `${word.lemma}\t${word.pos}`;
+          words.set(key, { ...word, certain: !!certain || !!words.get(key)?.certain });
         }
       }
       const level = sentenceLevel([...words.values()].map((w) => levels.get(w.lemma)));
@@ -426,13 +449,23 @@ async function main() {
     }
   } finally {
     await client.end();
+    await vite.close();
   }
 
   const length = (/** @type {string} */ s) => s.split(/\s+/).length;
   good.sort(
     (a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || length(a.hu) - length(b.hu) || Number(a.sourceId) - Number(b.sourceId)
   );
-  const chosen = select(good, top).sort((a, b) => Number(a.sourceId) - Number(b.sourceId));
+  const chosen = select(good, top)
+    .sort((a, b) => Number(a.sourceId) - Number(b.sourceId))
+    // The credit goes with every copy, so the file holds the links themselves.
+    .map((r) => ({
+      ...r,
+      sourceUrl: sentenceUrl(r.sourceId),
+      licenceUrl: LICENCE_URLS[r.licence],
+      enSourceUrl: sentenceUrl(r.enSourceId),
+      enLicenceUrl: LICENCE_URLS[r.enLicence]
+    }));
   const lines = (/** @type {object[]} */ rows) => rows.map((r) => `${JSON.stringify(r)}\n`).join('');
   writeFileSync(out, gzipSync(lines(chosen), { level: 9 }));
 

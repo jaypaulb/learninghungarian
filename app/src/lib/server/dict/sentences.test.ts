@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   SELF_HARM,
   blocked,
+  misspelt,
   readBlocklists,
   resolveToken,
   select,
@@ -12,6 +13,7 @@ import {
   wordsOf
 } from '../../../../scripts/dict/build-sentences.mjs';
 import { parseSentences } from '../../../../scripts/dict/import-sentences.mjs';
+import { SCREENING_FILE, parseAnswer, parseScreening } from '../../../../scripts/dict/screen-sentences.mjs';
 
 const lists = readBlocklists('content/wordlists');
 
@@ -24,6 +26,7 @@ describe('example sentence filter', () => {
     expect(blocked(wordsOf('A kutya ugat.'), lists)).toBeNull();
     expect(SELF_HARM.test('He killed himself.')).toBe(true);
     expect(SELF_HARM.test('I want to take my own life.')).toBe(true);
+    expect(SELF_HARM.test('I want to die.')).toBe(true);
     expect(SELF_HARM.test('The killer himself came.')).toBe(false);
   });
 
@@ -35,12 +38,12 @@ describe('example sentence filter', () => {
     expect(wellFormed(`A ${'nagyon '.repeat(12)}nagy.`)).toBe(false);
   });
 
-  it('links a word as certain only when the spelling has one reliable entry', () => {
+  it('suggests a reading only where the service and the dictionary agree', () => {
     const noun = { lemma: 'vár', pos: 'noun', reliable: true };
     const verb = { lemma: 'vár', pos: 'verb', reliable: true };
     const token = { text: 'vár', lemma: 'vár', pos: 'VERB' };
-    expect(resolveToken(token, [noun])).toEqual({ lemma: 'vár', pos: 'noun', certain: true });
-    expect(resolveToken(token, [noun, verb])).toEqual({ lemma: 'vár', pos: 'verb', certain: false });
+    expect(resolveToken(token, [noun])).toEqual({ lemma: 'vár', pos: 'noun' });
+    expect(resolveToken(token, [noun, verb])).toEqual({ lemma: 'vár', pos: 'verb' });
     expect(resolveToken(token, [{ ...noun, reliable: false }])).toBeNull();
     expect(resolveToken({ ...token, pos: 'ADJ' }, [noun, verb])).toBeNull();
     expect(resolveToken(token, [])).toBeNull();
@@ -56,6 +59,15 @@ describe('example sentence filter', () => {
       { lemma: 'tovább-', pos: 'prefix', reliable: true }
     ];
     expect(resolveToken({ text: 'tovább', lemma: 'tovább', pos: 'ADV' }, on)).toMatchObject({ pos: 'adv' });
+  });
+
+  it('drops what the content checks’ spelling rejects', async () => {
+    const spell = async (words: string[]) => ({ unknown: words.filter((w) => w === 'kutyya') });
+    const pairs = [
+      { sourceId: '1', hu: 'A kutya ugat.' },
+      { sourceId: '2', hu: 'A kutyya ugat.' }
+    ];
+    expect([...(await misspelt(pairs, spell))]).toEqual(['2']);
   });
 
   it('takes the highest level of the words, by spelling, and none if a word has none', () => {
@@ -83,6 +95,19 @@ describe('example sentence filter', () => {
   });
 });
 
+describe('the screening record', () => {
+  it('excludes a sentence that any verdict rejects, and reads only whole answer lines', () => {
+    const { verdicts, excluded } = parseScreening('# note\n1\t2\tok\n3\t4\ttranslation\n');
+    expect(verdicts.get('1 2')).toBe('ok');
+    expect([...excluded]).toEqual([['3', 'translation']]);
+    expect(() => parseScreening('1\t2\tfine')).toThrow(/bad line/);
+    expect([...parseAnswer('1 ok\n2 violence\n3 maybe\n9 ok\nok', 3)]).toEqual([
+      [1, 'ok'],
+      [2, 'violence']
+    ]);
+  });
+});
+
 describe('the committed sample', () => {
   const rows = parseSentences(readFileSync('scripts/dict/sample-sentences.jsonl', 'utf8'));
 
@@ -95,6 +120,15 @@ describe('the committed sample', () => {
       expect(row.enSourceId).toMatch(/^\d+$/);
       expect(['CC BY 2.0 FR', 'CC0 1.0']).toContain(row.licence);
       expect(['CC BY 2.0 FR', 'CC0 1.0']).toContain(row.enLicence);
+    }
+  });
+
+  it('holds only pairs judged suitable, with their links', () => {
+    const { verdicts, excluded } = parseScreening(readFileSync(SCREENING_FILE, 'utf8'));
+    for (const row of rows) {
+      expect(verdicts.get(`${row.sourceId} ${row.enSourceId}`), row.sourceId).toBe('ok');
+      expect(excluded.has(row.sourceId), row.sourceId).toBe(false);
+      expect(row.sourceUrl).toBe(`https://tatoeba.org/en/sentences/show/${row.sourceId}`);
     }
   });
 
