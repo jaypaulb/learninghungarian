@@ -4,6 +4,7 @@
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import { lessonCounter } from '$lib/analytics';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import { addGuestEvent, guestEvents } from '$lib/guest-progress';
@@ -107,7 +108,9 @@
     </p>
   {/if}
 
-  <div class="mt-6 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+  <div class="mt-4"><KeyboardSwitch /></div>
+
+  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     <Blocks blocks={data.blocks} />
   </div>
 
