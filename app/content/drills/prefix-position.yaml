@@ -2,26 +2,314 @@ id: drill-prefix-position
 title: "Where does the prefix go?"
 skill: verbal-prefix-position
 level: B2
-version: 3
-status: draft
+version: 4
+status: reviewed
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbal prefixes (preverbs) and their position"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), verbal particles and word order"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), five review passes"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
 frames:
+  - id: neutral-hazamegy-lefekszik
+    ask: order
+    en: "I went home, had dinner and went to bed."
+    words: ["hazamentem,", "megvacsoráztam,", "és", "lefeküdtem"]
+    answer: "Hazamentem, megvacsoráztam, és lefeküdtem."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-felkel-elindul
+    ask: order
+    en: "I got up, got dressed and set off."
+    words: ["felkeltem,", "felöltöztem,", "és", "elindultam"]
+    answer: "Felkeltem, felöltöztem, és elindultam."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-bemegy-leul
+    ask: order
+    en: "We went in, sat down and had lunch."
+    words: ["bementünk,", "leültünk,", "és", "megebédeltünk"]
+    answer: "Bementünk, leültünk, és megebédeltünk."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-kinyit-visszaad
+    ask: order
+    en: "He opened it, read it and gave it back."
+    words: ["kinyitotta,", "elolvasta,", "és", "visszaadta"]
+    answer: "Kinyitotta, elolvasta, és visszaadta."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-leszall-bemegy
+    ask: order
+    en: "I got off, crossed the road and went into the shop."
+    words: ["leszálltam,", "átmentem az úton,", "és", "bementem a boltba"]
+    answer: "Leszálltam, átmentem az úton, és bementem a boltba."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-megir-elkuld
+    ask: order
+    en: "I wrote it, read it through and sent it."
+    words: ["megírtam,", "elolvastam,", "és", "elküldtem"]
+    answer: "Megírtam, elolvastam, és elküldtem."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-megtalal-hazavisz
+    ask: order
+    en: "I found it, picked it up and took it home."
+    words: ["megtaláltam,", "felvettem,", "és", "hazavittem"]
+    answer: "Megtaláltam, felvettem, és hazavittem."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-kimegy-visszajon
+    ask: order
+    en: "I went out, looked around and came back."
+    words: ["kimentem,", "körülnéztem,", "és", "visszajöttem"]
+    answer: "Kimentem, körülnéztem, és visszajöttem."
+    why: "Neutral statement: the prefix stays on the verb, in one word."
+  - id: neutral-elolvas-megert
+    ask: order
+    en: "I read it, but I didn't understand it."
+    words: ["elolvastam,", "de", "nem", "értettem", "meg"]
+    answer: "Elolvastam, de nem értettem meg."
+    why: "Neutral statement: the prefix stays on the verb. After nem it follows the verb."
+  - id: neutral-felhiv-felvesz
+    ask: order
+    en: "I phoned him, but he didn't pick up."
+    words: ["felhívtam,", "de", "nem", "vette", "fel"]
+    answer: "Felhívtam, de nem vette fel."
+    why: "Neutral statement: the prefix stays on the verb. After nem it follows the verb."
   - id: neg-megir
     ask: order
     en: "I haven't written it."
-    words: [nem, írtam, meg]
+    words: ["nem", "írtam", "meg"]
     answer: "Nem írtam meg."
     why: "Negation: after nem the prefix follows the verb."
+  - id: neg-megerkezik
+    ask: order
+    en: "They haven't arrived yet."
+    words: ["még nem", "érkeztek", "meg"]
+    answer: "Még nem érkeztek meg."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-megtalal
+    ask: order
+    en: "I didn't find it."
+    words: ["nem", "találtam", "meg"]
+    answer: "Nem találtam meg."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-felad
+    ask: order
+    en: "I am not giving up."
+    words: ["nem", "adom", "fel"]
+    answer: "Nem adom fel."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-felvesz
+    ask: order
+    en: "I am not putting it on."
+    words: ["nem", "veszem", "fel"]
+    answer: "Nem veszem fel."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-megert
+    ask: order
+    en: "We didn't understand it."
+    words: ["nem", "értettük", "meg"]
+    answer: "Nem értettük meg."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-leszall
+    ask: order
+    en: "We didn't get off."
+    words: ["nem", "szálltunk", "le"]
+    answer: "Nem szálltunk le."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-elad
+    ask: order
+    en: "He didn't sell it."
+    words: ["nem", "adta", "el"]
+    answer: "Nem adta el."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-miert-felhiv
+    ask: order
+    en: "Why didn't you call me?"
+    words: ["miért", "nem", "hívtál", "fel"]
+    answer: "Miért nem hívtál fel?"
+    why: "Negation: after nem the prefix follows the verb."
+  - id: neg-azt-mondta-eljon
+    ask: order
+    en: "He said that he isn't coming."
+    words: ["azt mondta, hogy", "nem", "jön", "el"]
+    answer: "Azt mondta, hogy nem jön el."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: focus-kinyit-anna
+    ask: order
+    en: "It was ANNA who opened it."
+    words: ["Anna", "nyitotta", "ki"]
+    answer: "Anna nyitotta ki."
+    why: "Focus: Anna stands directly before the verb, so the prefix follows the verb."
+  - id: focus-elutazik-holnap
+    ask: order
+    en: "It is TOMORROW that we are leaving."
+    words: ["holnap", "utazunk", "el"]
+    answer: "Holnap utazunk el."
+    why: "Focus: holnap stands directly before the verb, so the prefix follows the verb."
+  - id: focus-eljon-csak-peter
+    ask: order
+    en: "ONLY PÉTER came."
+    words: ["csak Péter", "jött", "el"]
+    answer: "Csak Péter jött el."
+    why: "Focus: csak Péter stands directly before the verb, so the prefix follows the verb."
+  - id: focus-elhagy-busz
+    ask: order
+    en: "It was ON THE BUS that I lost it."
+    words: ["a buszon", "hagytam", "el"]
+    answer: "A buszon hagytam el."
+    why: "Focus: a buszon stands directly before the verb, so the prefix follows the verb."
+  - id: focus-felhiv-nem-en
+    ask: order
+    en: "It wasn't ME who called him, but Péter."
+    words: ["nem", "én", "hívtam", "fel,", "hanem Péter"]
+    answer: "Nem én hívtam fel, hanem Péter."
+    why: "Focus: nem én stands directly before the verb, so the prefix follows the verb."
+  - id: focus-megold-ket-feladat
+    ask: order
+    en: "I solved ONLY TWO problems."
+    words: ["csak két feladatot", "oldottam", "meg"]
+    answer: "Csak két feladatot oldottam meg."
+    why: "Focus: csak két feladatot stands directly before the verb, so the prefix follows the verb."
+  - id: focus-elolvas-ezt
+    ask: order
+    en: "I have read THIS BOOK."
+    words: ["ezt a könyvet", "olvastam", "el"]
+    answer: "Ezt a könyvet olvastam el."
+    why: "Focus: ezt a könyvet stands directly before the verb, so the prefix follows the verb."
+  - id: focus-felir-orvos
+    ask: order
+    en: "It was THE DOCTOR who prescribed it."
+    words: ["az orvos", "írta", "fel"]
+    answer: "Az orvos írta fel."
+    why: "Focus: az orvos stands directly before the verb, so the prefix follows the verb."
+  - id: focus-megjavit-apam
+    ask: order
+    en: "MY FATHER repaired it."
+    words: ["apám", "javította", "meg"]
+    answer: "Apám javította meg."
+    why: "Focus: apám stands directly before the verb, so the prefix follows the verb."
+  - id: focus-leszall-itt
+    ask: order
+    en: "It is HERE that we get off."
+    words: ["itt", "szállunk", "le"]
+    answer: "Itt szállunk le."
+    why: "Focus: itt stands directly before the verb, so the prefix follows the verb."
   - id: aux-fog-elolvas
     ask: order
     en: "I'm going to read it."
-    words: [el, fogom, olvasni]
+    words: ["el", "fogom", "olvasni"]
     answer: "El fogom olvasni."
     why: "Helper verb: in a neutral sentence the prefix goes before fog."
+  - id: aux-akar-megtanul
+    ask: order
+    en: "I want to learn it."
+    words: ["meg", "akarom", "tanulni"]
+    answer: "Meg akarom tanulni."
+    why: "Helper verb: in a neutral sentence the prefix goes before akar."
+  - id: aux-kell-befizet
+    ask: order
+    en: "It has to be paid."
+    words: ["be", "kell", "fizetni"]
+    answer: "Be kell fizetni."
+    why: "Helper verb: in a neutral sentence the prefix goes before kell."
+  - id: aux-tud-felhiv
+    ask: order
+    en: "Can you phone her?"
+    words: ["fel", "tudod", "hívni"]
+    answer: "Fel tudod hívni?"
+    why: "Helper verb: in a neutral sentence the prefix goes before tud."
+  - id: aux-szeretne-leul
+    ask: order
+    en: "I would like to sit down."
+    words: ["le", "szeretnék", "ülni"]
+    answer: "Le szeretnék ülni."
+    why: "Helper verb: the prefix can go before szeretnék, as here. Szeretnék leülni is right too."
+  - id: aux-kell-felkel
+    ask: order
+    en: "I have to get up."
+    words: ["fel", "kell", "kelnem"]
+    answer: "Fel kell kelnem."
+    why: "Helper verb: in a neutral sentence the prefix goes before kell."
+  - id: aux-lehet-kinyit
+    ask: order
+    en: "Can it be opened?"
+    words: ["ki", "lehet", "nyitni"]
+    answer: "Ki lehet nyitni?"
+    why: "Helper verb: in a neutral sentence the prefix goes before lehet."
+  - id: aux-akar-elad
+    ask: order
+    en: "I want to sell it."
+    words: ["el", "akarom", "adni"]
+    answer: "El akarom adni."
+    why: "Helper verb: in a neutral sentence the prefix goes before akar."
+  - id: aux-kell-atszall
+    ask: order
+    en: "I have to change trains."
+    words: ["át", "kell", "szállnom"]
+    answer: "Át kell szállnom."
+    why: "Helper verb: in a neutral sentence the prefix goes before kell."
+  - id: aux-szabad-megnez
+    ask: order
+    en: "Are we allowed to look at it?"
+    words: ["meg", "szabad", "nézni"]
+    answer: "Meg szabad nézni?"
+    why: "Helper word: the prefix can go before szabad (allowed), as here. Szabad megnézni? is right too."
   - id: q-mikor-befejez
     ask: order
     en: "When did you finish it?"
-    words: [mikor, fejezted, be]
+    words: ["mikor", "fejezted", "be"]
     answer: "Mikor fejezted be?"
     why: "Question word: after mikor the prefix follows the verb."
+  - id: q-ki-kinyit
+    ask: order
+    en: "Who opened it?"
+    words: ["ki", "nyitotta", "ki"]
+    answer: "Ki nyitotta ki?"
+    why: "Question word: after ki (who) the prefix follows the verb."
+  - id: q-hol-leszall
+    ask: order
+    en: "Where do we get off?"
+    words: ["hol", "szállunk", "le"]
+    answer: "Hol szállunk le?"
+    why: "Question word: after hol the prefix follows the verb."
+  - id: q-miert-elmegy
+    ask: order
+    en: "Why did she leave?"
+    words: ["miért", "ment", "el"]
+    answer: "Miért ment el?"
+    why: "Question word: after miért the prefix follows the verb."
+  - id: q-mikor-felkel
+    ask: order
+    en: "When do you get up?"
+    words: ["mikor", "kelsz", "fel"]
+    answer: "Mikor kelsz fel?"
+    why: "Question word: after mikor the prefix follows the verb."
+  - id: q-kit-felhiv
+    ask: order
+    en: "Who did you phone?"
+    words: ["kit", "hívtál", "fel"]
+    answer: "Kit hívtál fel?"
+    why: "Question word: after kit the prefix follows the verb."
+  - id: q-hany-megerkezik
+    ask: order
+    en: "What time do we arrive?"
+    words: ["hány órakor", "érkezünk", "meg"]
+    answer: "Hány órakor érkezünk meg?"
+    why: "Question word: after hány órakor the prefix follows the verb."
+  - id: q-hogyan-megold
+    ask: order
+    en: "How did you solve it?"
+    words: ["hogyan", "oldottad", "meg"]
+    answer: "Hogyan oldottad meg?"
+    why: "Question word: after hogyan the prefix follows the verb."
+  - id: q-melyik-elolvas
+    ask: order
+    en: "Which book have you read?"
+    words: ["melyik könyvet", "olvastad", "el"]
+    answer: "Melyik könyvet olvastad el?"
+    why: "Question word: after melyik könyvet the prefix follows the verb."
+  - id: q-mit-felvesz
+    ask: order
+    en: "What did you put on?"
+    words: ["mit", "vettél", "fel"]
+    answer: "Mit vettél fel?"
+    why: "Question word: after mit the prefix follows the verb."

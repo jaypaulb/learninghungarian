@@ -1,0 +1,296 @@
+id: drill-prefix-meaning
+title: "In, out, up, down: which prefix?"
+skill: verbal-prefix-position
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbal prefixes (preverbs) and their position"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), verbal particles and word order"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), five review passes"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+# The options are prefixes: the app drops the hyphen when it joins the picked one to the verb.
+frames:
+  - id: be-megy-bolt
+    ask: choice
+    hu: "Anna ___megy a boltba."
+    en: "Anna goes into the shop."
+    options: ["be-", "ki-", "vissza-"]
+    answer: "be-"
+    why: "be-: in, into."
+  - id: be-jon-terem
+    ask: choice
+    hu: "A tanár ___jön a terembe."
+    en: "The teacher comes into the room."
+    options: ["be-", "ki-", "fel-"]
+    answer: "be-"
+    why: "be-: in, into."
+  - id: be-csuk-ablak
+    ask: choice
+    hu: "___csukom az ablakot."
+    en: "I close the window."
+    options: ["be-", "ki-", "fel-"]
+    answer: "be-"
+    why: "be- with csuk (shut): the thing ends up closed."
+  - id: be-fejez-munka
+    ask: choice
+    hu: "Ma ___fejezem a munkát."
+    en: "I will finish the work today."
+    options: ["be-", "ki-", "vissza-"]
+    answer: "be-"
+    why: "befejez: finish. With ki- it is kifejez, express."
+  - id: ki-megy-kert
+    ask: choice
+    hu: "Péter ___megy a kertbe."
+    en: "Péter goes out into the garden."
+    options: ["ki-", "be-", "fel-"]
+    answer: "ki-"
+    why: "ki-: out."
+  - id: ki-nyit-ablak
+    ask: choice
+    hu: "___nyitom az ablakot."
+    en: "I open the window."
+    options: ["ki-", "be-", "össze-"]
+    answer: "ki-"
+    why: "ki- with nyit (open): the thing ends up open."
+  - id: ki-vesz-konyv
+    ask: choice
+    hu: "Anna ___veszi a könyvet a táskából."
+    en: "Anna takes the book out of the bag."
+    options: ["ki-", "be-", "vissza-"]
+    answer: "ki-"
+    why: "ki-: out. It goes with -ból/-ből (out of)."
+  - id: ki-fizet-szamla
+    ask: choice
+    hu: "___fizetem a számlát."
+    en: "I will pay the bill."
+    options: ["ki-", "vissza-", "össze-"]
+    answer: "ki-"
+    why: "kifizet: pay in full. With vissza- it is pay back."
+  - id: fel-megy-emelet
+    ask: choice
+    hu: "___megyek az emeletre."
+    en: "I am going upstairs."
+    options: ["fel-", "le-", "ki-"]
+    answer: "fel-"
+    why: "fel-: up."
+  - id: fel-kel
+    ask: choice
+    hu: "Reggel hétkor ___kelek."
+    en: "I get up at seven in the morning."
+    options: ["fel-", "le-", "be-"]
+    answer: "fel-"
+    why: "fel-: up. felkel is get up."
+  - id: fel-hiv
+    ask: choice
+    hu: "Este ___hívom Annát."
+    en: "I will phone Anna in the evening."
+    options: ["fel-", "le-", "ki-"]
+    answer: "fel-"
+    why: "felhív: phone. The others are lehív (call down) and kihív (call outside)."
+  - id: fel-maszik
+    ask: choice
+    hu: "A macska ___mászik a fára."
+    en: "The cat climbs up the tree."
+    options: ["fel-", "le-", "be-"]
+    answer: "fel-"
+    why: "fel-: up."
+  - id: le-megy-pince
+    ask: choice
+    hu: "___megyünk a pincébe."
+    en: "We are going down to the cellar."
+    options: ["le-", "fel-", "ki-"]
+    answer: "le-"
+    why: "le-: down."
+  - id: le-ul-pad
+    ask: choice
+    hu: "___ülök a padra."
+    en: "I sit down on the bench."
+    options: ["le-", "át-", "vissza-"]
+    answer: "le-"
+    why: "le-: down. With át- it is move to another seat."
+  - id: le-ir-cim
+    ask: choice
+    hu: "___írom a címet."
+    en: "I will write down the address."
+    options: ["le-", "át-", "vissza-"]
+    answer: "le-"
+    why: "le-: down, also in leír, write down."
+  - id: le-szall
+    ask: choice
+    hu: "A következő megállónál ___szállunk."
+    en: "We are getting off at the next stop."
+    options: ["le-", "fel-", "át-"]
+    answer: "le-"
+    why: "leszáll: get off. The others are felszáll (get on) and átszáll (change)."
+  - id: le-fekszik
+    ask: choice
+    hu: "Este tízkor ___fekszem."
+    en: "I go to bed at ten in the evening."
+    options: ["le-", "fel-", "ki-"]
+    answer: "le-"
+    why: "le-: down. lefekszik is lie down, go to bed."
+  - id: el-utazik
+    ask: choice
+    hu: "Anna holnap ___utazik."
+    en: "Anna is going away tomorrow."
+    options: ["el-", "vissza-", "át-"]
+    answer: "el-"
+    why: "el-: away, off."
+  - id: el-repul
+    ask: choice
+    hu: "A madár ___repül."
+    en: "The bird flies away."
+    options: ["el-", "be-", "vissza-"]
+    answer: "el-"
+    why: "el-: away, off."
+  - id: el-olvas
+    ask: choice
+    hu: "___olvasom a könyvet."
+    en: "I will read the book to the end."
+    options: ["el-", "fel-", "vissza-"]
+    answer: "el-"
+    why: "el- can mean to the end. felolvas is read aloud."
+  - id: el-koltozik
+    ask: choice
+    hu: "___költözünk ebből a városból."
+    en: "We are moving away from this city."
+    options: ["el-", "be-", "vissza-"]
+    answer: "el-"
+    why: "el-: away, off."
+  - id: el-felejt
+    ask: choice
+    hu: "Mindig ___felejtem a jelszót."
+    en: "I always forget the password."
+    options: ["el-", "meg-", "be-"]
+    answer: "el-"
+    why: "elfelejt: forget. Learn it as one word."
+  - id: vissza-ad
+    ask: choice
+    hu: "Holnap ___adom a könyvet."
+    en: "I will give the book back tomorrow."
+    options: ["vissza-", "el-", "be-"]
+    answer: "vissza-"
+    why: "vissza-: back. With el- it is elad, sell."
+  - id: vissza-jon
+    ask: choice
+    hu: "Nyáron ___jövünk."
+    en: "We will come back in the summer."
+    options: ["vissza-", "be-", "le-"]
+    answer: "vissza-"
+    why: "vissza-: back."
+  - id: vissza-kuld
+    ask: choice
+    hu: "Péter ___küldi a csomagot."
+    en: "Péter sends the parcel back."
+    options: ["vissza-", "el-", "ki-"]
+    answer: "vissza-"
+    why: "vissza-: back. With el- it is just send off."
+  - id: at-megy-hid
+    ask: choice
+    hu: "___megyünk a hídon."
+    en: "We go across the bridge."
+    options: ["át-", "be-", "ki-"]
+    answer: "át-"
+    why: "át-: across, over, through."
+  - id: at-szall
+    ask: choice
+    hu: "___szállok a kettes villamosra."
+    en: "I change to tram number two."
+    options: ["át-", "fel-", "le-"]
+    answer: "át-"
+    why: "át-: across, over. átszáll is change, felszáll is get on."
+  - id: at-szalad
+    ask: choice
+    hu: "A gyerek ___szalad az úton."
+    en: "The child runs across the road."
+    options: ["át-", "be-", "vissza-"]
+    answer: "át-"
+    why: "át-: across, over, through."
+  - id: haza-megy
+    ask: choice
+    hu: "Hatkor ___megyek."
+    en: "I am going home at six."
+    options: ["haza-", "el-", "be-"]
+    answer: "haza-"
+    why: "haza-: home."
+  - id: haza-visz
+    ask: choice
+    hu: "___viszem a gyerekeket az iskolából."
+    en: "I am taking the children home from school."
+    options: ["haza-", "vissza-", "fel-"]
+    answer: "haza-"
+    why: "haza-: home."
+  - id: ossze-ad
+    ask: choice
+    hu: "___adom a számokat."
+    en: "I add the numbers together."
+    options: ["össze-", "ki-", "vissza-"]
+    answer: "össze-"
+    why: "össze-: together."
+  - id: ossze-hajt
+    ask: choice
+    hu: "___hajtom a papírt."
+    en: "I fold the paper up."
+    options: ["össze-", "szét-", "ki-"]
+    answer: "össze-"
+    why: "össze-: together. With szét- it is unfold."
+  - id: szet-szed
+    ask: choice
+    hu: "___szedem a régi órát."
+    en: "I take the old clock apart."
+    options: ["szét-", "össze-", "fel-"]
+    answer: "szét-"
+    why: "szét-: apart, in different directions."
+  - id: szet-nez
+    ask: choice
+    hu: "Leszállok, és ___nézek a téren."
+    en: "I get off and look around in the square."
+    options: ["szét-", "át-", "le-"]
+    answer: "szét-"
+    why: "szét-: in different directions. szétnéz is look around."
+  - id: meg-ir-level
+    ask: choice
+    hu: "Ma ___írom a levelet."
+    en: "I will write the letter today."
+    options: ["meg-", "át-", "vissza-"]
+    answer: "meg-"
+    why: "meg-: the action is completed. átír is rewrite."
+  - id: meg-erkezik
+    ask: choice
+    hu: "Éjfélkor ___érkeztünk a szállodába."
+    en: "We arrived at the hotel at midnight."
+    options: ["meg-", "vissza-", "fel-"]
+    answer: "meg-"
+    why: "meg-: the action is completed. megérkezik is arrive."
+  - id: meg-talal
+    ask: choice
+    hu: "___találtam a kulcsomat."
+    en: "I found my key."
+    options: ["meg-", "ki-", "el-"]
+    answer: "meg-"
+    why: "megtalál: find. The others are kitalál (make up) and eltalál (hit)."
+  - id: meg-tanul-vers
+    ask: choice
+    hu: "Holnapra ___tanulom a verset."
+    en: "I will learn the poem by tomorrow."
+    options: ["meg-", "el-", "fel-"]
+    answer: "meg-"
+    why: "meg-: the action is completed. Then I know the poem."
+  - id: oda-ad
+    ask: choice
+    hu: "___adom a kulcsot Annának."
+    en: "I hand the key to Anna."
+    options: ["oda-", "ide-", "vissza-"]
+    answer: "oda-"
+    why: "oda-: there, towards the other person. ide- is here, towards the speaker."
+  - id: ide-jon
+    ask: choice
+    hu: "A kutya ___jön hozzám."
+    en: "The dog comes over here to me."
+    options: ["ide-", "vissza-", "le-"]
+    answer: "ide-"
+    why: "ide-: here, towards the speaker."
