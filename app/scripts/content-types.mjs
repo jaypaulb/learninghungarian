@@ -915,6 +915,7 @@ const stories = {
       docs.map((/** @type {{ id: string }} */ s) => s.id)
     ]);
     for (const row of retired.rows) console.warn(`WARN story retired, as it is no longer in the content: ${row.id}`);
+    await retireExercises(client, 'story_id', retired.rows.map((r) => r.id), []);
     return counted(docs.length, 'stories', refused);
   },
 

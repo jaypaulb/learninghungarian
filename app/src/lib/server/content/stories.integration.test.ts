@@ -144,7 +144,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       await withdraw();
       expect(console.warn).toHaveBeenCalledWith(`WARN story retired, as it is no longer in the content: ${ID}`);
       expect(await read()).toEqual({ listed: false, page: false, saved: false });
-      expect(await answer()).toBe(false);
+      expect(await answer()).toBe('retired');
       expect(await findMistake(me.id, `${ID}:q1`, 'One', 'wrong')).toBeNull();
       expect(await storyProgress(me.id, ID)).toMatchObject({ lastPosition: 1 });
 
