@@ -3,6 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -111,6 +112,6 @@
   {:else if phase === 'signin'}
     <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
   {:else if phase === 'error'}
-    <p class="mt-2 text-sm text-red-600">Couldn't check that. Try again!</p>
+    <p class="mt-2 text-sm text-red-600">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
   {/if}
 </div>

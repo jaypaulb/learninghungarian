@@ -1,0 +1,466 @@
+id: story-mindjart-jovok
+title: "Mindjárt jövök!"
+titleEn: "I'll be right there!"
+level: B1
+series: budapest
+position: 46
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["mindjárt", "fűtés", "szerelő", "takaró", "radiátor"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Hideg januári reggel van. Emma felkel, és azonnal visszamegy az ágyba."
+    en: "It is a cold January morning. Emma gets up and immediately goes back to bed."
+    tokens:
+      - { t: "Hideg", g: "cold", lemma: "hideg" }
+      - { t: "januári", g: "January", lemma: "januári" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "felkel", g: "gets up", lemma: "felkel" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "visszamegy", g: "goes back", lemma: "visszamegy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyba", g: "into bed", lemma: "ágy", parts: ["ágy", "ba"] }
+  - id: s2
+    hu: "– David, nem működik a fűtés! A radiátor olyan hideg, mint a jég."
+    en: "\"David, the heating isn't working! The radiator is as cold as ice.\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "működik", g: "works", lemma: "működik", parts: ["működ", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fűtés", g: "heating", lemma: "fűtés" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "radiátor", g: "radiator", lemma: "radiátor" }
+      - { t: "olyan", g: "as (so)", lemma: "olyan" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jég", g: "ice", lemma: "jég" }
+  - id: s3
+    hu: "David felhívja a szerelőt. A férfi nagyon kedves. – Mindjárt jövök! – mondja."
+    en: "David calls the repairman. The man is very kind. \"I'll be right there!\" he says."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "felhívja", g: "calls", lemma: "felhív" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelőt", g: "repairman (object)", lemma: "szerelő", parts: ["szerelő", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "Mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "jövök", g: "I come", lemma: "jön" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s4
+    hu: "– Jó hír! – mondja David Emmának. – Öt perc múlva itt lesz."
+    en: "\"Good news!\" says David to Emma. \"He'll be here in five minutes.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "hír", g: "news", lemma: "hír" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Emmának", g: "to Emma", name: true }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "in (after)", lemma: "múlva" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+  - id: s5
+    hu: "Öt perc múlva senki sincs itt. Egy óra múlva sem. David a kabátjában ül az ajtó mellett."
+    en: "Five minutes later nobody is here. An hour later nobody either. David is sitting by the door in his coat."
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sincs", g: "is not", lemma: "sincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kabátjában", g: "in his coat", lemma: "kabát", parts: ["kabát", "já", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+  - id: s6
+    hu: "Délben megint telefonál. – Mindjárt ott vagyok! – mondja a szerelő vidáman."
+    en: "At noon he phones again. \"I'll be right there!\" says the repairman cheerfully."
+    tokens:
+      - { t: "Délben", g: "at noon", lemma: "dél", parts: ["Dél", "ben"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "telefonál", g: "phones", lemma: "telefonál" }
+      - { t: "Mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "vidáman", g: "cheerfully", lemma: "vidáman" }
+  - id: s7
+    hu: "– Most én beszélek vele! – mondja Emma, és elveszi a telefont. – Persze, asszonyom, mindjárt jövök! – mondja a szerelő neki is."
+    en: "\"Now I'll talk to him!\" says Emma, and takes the phone. \"Of course, madam, I'll be right there!\" the repairman says to her too."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "beszélek", g: "I talk", lemma: "beszél", parts: ["beszél", "ek"] }
+      - { t: "vele", g: "with him", lemma: "ő" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elveszi", g: "takes", lemma: "elvesz", parts: ["elvesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "asszonyom", g: "madam", lemma: "asszony", parts: ["asszony", "om"] }
+      - { t: "mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "jövök", g: "I come", lemma: "jön" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s8
+    hu: "Délután Lili hazaér az iskolából. Ő is felvesz egy kabátot, aztán még egyet."
+    en: "In the afternoon Lili gets home from school. She puts on a coat as well, and then another one."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "hazaér", g: "gets home", lemma: "hazaér" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolából", g: "from school", lemma: "iskola", parts: ["iskolá", "ból"] }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "felvesz", g: "puts on", lemma: "felvesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", pos: "num", parts: ["egy", "et"] }
+  - id: s9
+    hu: "Paprika, a macska a kenyérpirító mellett alszik, mert az a legmelegebb hely a lakásban."
+    en: "Paprika the cat is asleep beside the toaster, because it is the warmest place in the flat."
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the cat's name" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kenyérpirító", g: "toaster", lemma: "kenyérpirító" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legmelegebb", g: "warmest", lemma: "meleg", parts: ["leg", "meleg", "ebb"] }
+      - { t: "hely", g: "place", lemma: "hely" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "in the flat", lemma: "lakás", parts: ["lakás", "ban"] }
+  - id: s10
+    hu: "Este valaki kopog. – A szerelő! – kiabál David, és az ajtóhoz fut."
+    en: "In the evening somebody knocks. \"The repairman!\" shouts David, and runs to the door."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "kiabál", g: "shouts", lemma: "kiabál" }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóhoz", g: "to the door", lemma: "ajtó", parts: ["ajtó", "hoz"] }
+      - { t: "fut", g: "runs", lemma: "fut" }
+  - id: s11
+    hu: "De Kati néni az, négy meleg takaróval és egy nagy fazék levessel."
+    en: "But it is Auntie Kati, with four warm blankets and a big pot of soup."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "takaróval", g: "with blankets", lemma: "takaró", parts: ["takaró", "val"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fazék", g: "pot", lemma: "fazék" }
+      - { t: "levessel", g: "with soup", lemma: "leves", parts: ["leves", "sel"] }
+  - id: s12
+    hu: "– Mi történt? Miért ültök kabátban? – kérdezi."
+    en: "\"What happened? Why are you sitting in your coats?\" she asks."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "ültök", g: "you sit (several people)", lemma: "ül", parts: ["ül", "tök"] }
+      - { t: "kabátban", g: "in a coat", lemma: "kabát", parts: ["kabát", "ban"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s13
+    hu: "– A szerelőre várunk – mondja David. – Azt mondta, hogy mindjárt jön."
+    en: "\"We're waiting for the repairman,\" says David. \"He said he was coming right away.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szerelőre", g: "for the repairman", lemma: "szerelő", parts: ["szerelő", "re"] }
+      - { t: "várunk", g: "we wait", lemma: "vár", parts: ["vár", "unk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s14
+    hu: "Kati néni leteszi a fazekat, és nevetni kezd. – Mindjárt? Mikor mondta ezt?"
+    en: "Auntie Kati puts down the pot and begins to laugh. \"Right away? When did he say that?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "leteszi", g: "puts down", lemma: "letesz", parts: ["letesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fazekat", g: "pot (object)", lemma: "fazék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "Mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+  - id: s15
+    hu: "– Reggel hétkor. És délben. És ötkor is."
+    en: "\"At seven in the morning. And at noon. And at five too.\""
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hétkor", g: "at seven", lemma: "hét", parts: ["hét", "kor"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "délben", g: "at noon", lemma: "dél", parts: ["dél", "ben"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ötkor", g: "at five", lemma: "öt", parts: ["öt", "kor"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s16
+    hu: "– Jaj, David! Ha egy szerelő azt mondja, hogy „most”, akkor talán ma jön."
+    en: "\"Oh, David! If a repairman says 'now', then perhaps he'll come today.\""
+    tokens:
+      - { t: "Jaj", g: "oh", lemma: "jaj" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s17
+    hu: "– És ha azt mondja, hogy „mindjárt”? – Az azt jelenti, hogy „nem most”."
+    en: "\"And if he says 'right away'?\" \"That means 'not now'.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "most", g: "now", lemma: "most" }
+  - id: s18
+    hu: "– Gyertek át hozzám! Nálam működik a fűtés. Nálam meleg van."
+    en: "\"Come over to my place! The heating works at my place. It's warm at my place.\""
+    tokens:
+      - { t: "Gyertek", g: "come! (several people)", lemma: "jön" }
+      - { t: "át", g: "over", lemma: "át" }
+      - { t: "hozzám", g: "to me", lemma: "hozzá" }
+      - { t: "Nálam", g: "at my place", lemma: "nála" }
+      - { t: "működik", g: "works", lemma: "működik", parts: ["működ", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fűtés", g: "heating", lemma: "fűtés" }
+      - { t: "Nálam", g: "at my place", lemma: "nála" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s19
+    hu: "Kati néni mindenkinek ad egy tányér levest és egy takarót. Paprika is kap egy kis takarót."
+    en: "Auntie Kati gives everybody a bowl of soup and a blanket. Paprika gets a little blanket too."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "mindenkinek", g: "to everybody", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "takarót", g: "blanket (object)", lemma: "takaró", parts: ["takaró", "t"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the cat's name" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kap", g: "gets", lemma: "kap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "takarót", g: "blanket (object)", lemma: "takaró", parts: ["takaró", "t"] }
+  - id: s20
+    hu: "Ezen az éjszakán mind Kati néninél alszanak: Emma és Lili az ágyban, David a fotelban, Paprika a fazék mellett."
+    en: "That night they all sleep at Auntie Kati's: Emma and Lili in the bed, David in the armchair, Paprika beside the pot."
+    tokens:
+      - { t: "Ezen", g: "on this", lemma: "ez", parts: ["Ez", "en"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "éjszakán", g: "on night", lemma: "éjszaka", parts: ["éjszaká", "n"] }
+      - { t: "mind", g: "all", lemma: "mind" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninél", g: "at aunt's (to an older woman)", lemma: "néni", parts: ["néni", "nél"] }
+      - { t: "alszanak", g: "they sleep", lemma: "alszik", parts: ["alsz", "anak"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "in bed", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fotelban", g: "in the armchair", lemma: "fotel", parts: ["fotel", "ban"] }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the cat's name" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fazék", g: "pot", lemma: "fazék" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+  - id: s21
+    hu: "Másnap este végre megérkezik a szerelő, és megjavítja a fűtést. A radiátor mögött egy zoknit is talál."
+    en: "The next evening the repairman comes at last and repairs the heating. Behind the radiator he finds a sock too."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megjavítja", g: "repairs", lemma: "megjavít", parts: ["megjavít", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fűtést", g: "heating (object)", lemma: "fűtés", parts: ["fűtés", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "radiátor", g: "radiator", lemma: "radiátor" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zoknit", g: "sock (object)", lemma: "zokni", parts: ["zokni", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "talál", g: "he finds", lemma: "talál" }
+  - id: s22
+    hu: "– Kész! – mondja. – És megvan Lili zoknija is. Kérnek egy kis meleget?"
+    en: "\"Done!\" he says. \"And Lili's sock has turned up too. Would you like a little warmth?\""
+    tokens:
+      - { t: "Kész", g: "done", lemma: "kész", pos: "adj" }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "megvan", g: "is found", lemma: "megvan" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "zoknija", g: "her sock", lemma: "zokni", parts: ["zokni", "ja"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Kérnek", g: "you ask for (polite, several people)", lemma: "kér", parts: ["Kér", "nek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "meleget", g: "warmth (object)", lemma: "meleg", parts: ["meleg", "et"] }
+  - id: s23
+    hu: "David nagyon örül. Kávét főz, és a szerelő leül a konyhában."
+    en: "David is very glad. He makes coffee, and the repairman sits down in the kitchen."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "örül", g: "is glad", lemma: "örül" }
+      - { t: "Kávét", g: "coffee (object)", lemma: "kávé", parts: ["Kávé", "t"] }
+      - { t: "főz", g: "cooks (makes)", lemma: "főz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "leül", g: "sits down", lemma: "leül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s24
+    hu: "Megszólal a szerelő telefonja. Egy másik család hívja: náluk is hideg van."
+    en: "The repairman's phone rings. It is another family calling: it is cold at their place too."
+    tokens:
+      - { t: "Megszólal", g: "rings (sounds)", lemma: "megszólal" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szerelő", g: "repairman", lemma: "szerelő" }
+      - { t: "telefonja", g: "his phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "hívja", g: "calls him", lemma: "hív" }
+      - { t: "náluk", g: "at their place", lemma: "nála" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s25
+    hu: "– Persze! – mondja a férfi, és kér még egy kávét. – Mindjárt jövök!"
+    en: "\"Of course!\" says the man, and asks for another coffee. \"I'll be right there!\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kér", g: "asks for", lemma: "kér" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "Mindjárt", g: "right away", lemma: "mindjárt" }
+      - { t: "jövök", g: "I come", lemma: "jön" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi nem működik a lakásban?"
+      options: ["A hűtő", "A fűtés", "A telefon"]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mikor jön végül a szerelő?"
+      options: ["Öt perc múlva", "Aznap délután", "Másnap este"]
+      correctIndex: 2
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kati néni szerint a „mindjárt” azt jelenti: ___."
+      options: ["most", "nem most", "soha"]
+      correct: "nem most"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit talál a szerelő a radiátor mögött?"
+      options: ["Egy kulcsot", "Paprika játékát", "Lili zokniját"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Mindjárt jövök!", en: "I'll be right there!" }
+  - { n: 2, hu: "Mi történt?", en: "What happened?" }
+  - { n: 3, hu: "Nálam meleg van.", en: "It's warm at my place." }

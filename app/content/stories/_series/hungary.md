@@ -29,6 +29,24 @@ History:
 
 4. Saint Stephen (`B1/az-elso-kiraly`).
 5. 15 March 1848 and what followed (`B1/egy-esos-nap-marciusban`).
+6. The twentieth century: Trianon, 1956, 1989 (`B1/nagymama-doboza`).
+
+Literature and music:
+
+7. Petőfi and Arany (`B1/a-ket-kolto`).
+8. Bartók and Kodály (`B1/a-doboz-amely-enekel`).
+9. Attila József (`B1/pista-kaveja`).
+
+Institutions:
+
+10. Parliament and its building (`B1/hol-van-a-nagy-terem`).
+11. The President of the Republic (`B1/huszonhet-ev-mulva`).
+12. The government (`B1/a-csaladi-kormany`).
+
+Rights and duties:
+
+13. Rights (`B1/jogom-van-hozza`).
+14. Duties and taxes (`B1/hova-lett-a-penzem`).
 
 Later readers are added here in the pull request that brings them.
 

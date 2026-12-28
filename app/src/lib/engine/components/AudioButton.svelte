@@ -6,6 +6,7 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
+  import { savedHere } from '$lib/offline/status';
   import AudioFailed from './AudioFailed.svelte';
   // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
   // oneVoice: play this very file, whichever voice the visitor chose
@@ -36,6 +37,7 @@
 <audio
   bind:this={audio}
   src={withBase(oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
+  crossorigin={$savedHere ? 'anonymous' : undefined}
   preload="none"
   onplay={() => {
     if (sounding !== audio) sounding?.pause();
