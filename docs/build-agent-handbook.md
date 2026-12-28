@@ -26,7 +26,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
 | Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper through [services/tts](../services/tts/README.md) |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
-| Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
+| Images | Python, `uv`, Codex CLI (Antigravity fallback) | [Making pictures](story-authoring.md#making-pictures). Never use the workstation graphics card. |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
 
 **If `sudo` says "no new privileges"**, your shell is not allowed to use it directly. Put this in front of the command instead of `sudo`:

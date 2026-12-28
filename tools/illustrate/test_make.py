@@ -1,20 +1,21 @@
-# The tool without the model or the graphics card:
+# The tool without a network connection:
 #   uv run --no-project --with pillow --with pyyaml python -m unittest discover -s tools/illustrate
 import contextlib
-import hashlib
 import io
+import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
+from unittest.mock import patch
 
 from PIL import Image
 
 import make
 
 PROMPTS = """
-- {id: cat, prompt: a cat on a roof, alt: A cat on a roof, seed: 1}
-- {id: tram, prompt: a yellow tram, alt: A tram, seed: 2}
+- {id: cat, prompt: a cat on a roof, alt: A cat on a roof}
+- {id: tram, prompt: a yellow tram, alt: A tram}
 """
 
 
@@ -29,12 +30,13 @@ class MakeTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             make.main([str(self.prompts), *args])
 
-    def test_same_seed_same_file_and_only(self):
+    def test_same_prompt_same_file_and_only(self):
         for out in ("a", "b"):
             self.run_tool("--mock", "--out", str(self.dir / out), "--only", "cat")
         self.assertEqual([p.name for p in (self.dir / "a").iterdir()], ["cat.webp"])
         self.assertEqual((self.dir / "a/cat.webp").read_bytes(), (self.dir / "b/cat.webp").read_bytes())
-        self.assertEqual(Image.open(self.dir / "a/cat.webp").size, (800, 600))
+        with Image.open(self.dir / "a/cat.webp") as image:
+            self.assertEqual(image.size, (800, 600))
 
     def test_busy_picture_loses_quality_to_fit(self):
         noise = Image.effect_noise((1024, 768), 14).convert("RGB")
@@ -45,11 +47,11 @@ class MakeTest(unittest.TestCase):
     def test_bad_prompt_files(self):
         for bad in (
             "[]",
-            "- {id: cat, prompt: x, alt: y}",
-            "- {id: ../cat, prompt: x, alt: y, seed: 1}",
-            "- {id: cat, prompt: x, alt: ' ', seed: 1}",
+            "- {id: cat, prompt: x}",
+            "- {id: ../cat, prompt: x, alt: y}",
+            "- {id: cat, prompt: x, alt: ' '}",
             "- {id: cat, prompt: x, alt: y, seed: true}",
-            "- {id: cat, prompt: x, alt: y, seed: 1}\n- {id: cat, prompt: x, alt: y, seed: 1}",
+            "- {id: cat, prompt: x, alt: y}\n- {id: cat, prompt: x, alt: y}",
         ):
             self.prompts.write_text(bad)
             with self.assertRaises(ValueError, msg=bad):
@@ -61,9 +63,9 @@ class MakeTest(unittest.TestCase):
 
     def test_manifest_is_sorted_and_keeps_what_it_had(self):
         path = self.dir / "image-manifest.json"
-        make.record(path, {"stories/b.webp": {"seed": 1}})
-        make.record(path, {"stories/a.webp": {"seed": 2}})
-        self.assertEqual(list(__import__("json").loads(path.read_text())), ["stories/a.webp", "stories/b.webp"])
+        make.record(path, {"stories/b.webp": {}})
+        make.record(path, {"stories/a.webp": {}})
+        self.assertEqual(list(json.loads(path.read_text())), ["stories/a.webp", "stories/b.webp"])
 
     def test_symbolic_links_are_refused(self):
         keep = self.dir / "clip.mp3"
@@ -79,71 +81,47 @@ class MakeTest(unittest.TestCase):
             self.run_tool("--mock", "--out", str(self.dir / "linked"), "--only", "tram")
         self.assertEqual(sorted(p.name for p in out.iterdir()), ["cat.webp"])
 
-    def test_weights_are_checked(self):
-        (self.dir / "vae").mkdir()
-        (self.dir / "vae/w.safetensors").write_text("weights")
-        good = {"vae/w.safetensors": hashlib.sha256(b"weights").hexdigest()}
-        make.verify_weights(self.dir, good)
-        for expected, message in (({"vae/w.safetensors": "0" * 64}, "checksum differs"), ({}, "unexpected"), ({**good, "vae/x.bin": "0"}, "missing")):
-            with self.assertRaises(SystemExit) as raised:
-                make.verify_weights(self.dir, expected)
-            self.assertIn(message, str(raised.exception))
+    @patch("make.subprocess.check_output", return_value="codex-cli 1.2")
+    @patch("make.subprocess.run")
+    def test_codex_skips_unchanged_unless_named(self, run, version):
+        def generate(cmd, cwd, **kwargs):
+            self.assertEqual(list(Path(cwd).iterdir()), [])
+            self.assertEqual(cmd[:-1], ["codex", "exec", "--skip-git-repo-check", "-s", "workspace-write", "-o", "reply.txt"])
+            scene = ["a cat on a roof", "a yellow tram", "a cat on a roof", "a green tram"][run.call_count - 1]
+            self.assertTrue(cmd[-1].endswith(f"{make.STYLE}\n\n{scene}"))
+            (Path(cwd) / "reply.txt").write_text("picture.png")
+            Image.new("RGB", (40, 30)).save(Path(cwd) / "picture.png")
 
+        run.side_effect = generate
+        with patch.object(make, "APP", self.dir):
+            self.run_tool()
+            self.run_tool()
+            self.assertEqual(run.call_count, 2)
+            self.run_tool("--only", "cat")
+            self.assertEqual(run.call_count, 3)
+            self.prompts.write_text(PROMPTS.replace("yellow", "green"))
+            self.run_tool()
+            self.assertEqual(run.call_count, 4)
+        entry = json.loads((self.dir / "image-manifest.json").read_text())["stories/cat.webp"]
+        self.assertIn("codex-cli 1.2", entry["model"])
+        self.assertEqual(entry["seed"], 0)
 
-class FakeCard:
-    """torch.cuda as far as the guard uses it: 24 GiB, some of it held by another program."""
+    @patch("make.subprocess.check_output", return_value="1.0")
+    @patch("make.subprocess.run")
+    def test_antigravity_retries_then_continues(self, run, version):
+        def generate(cmd, cwd, **kwargs):
+            self.assertEqual(cmd[:2], ["agy", "--print"])
+            self.assertEqual(cmd[-1], "--dangerously-skip-permissions")
+            if run.call_count == 1:
+                raise subprocess.CalledProcessError(1, cmd)
+            Image.new("RGB", (40, 30)).save(Path(cwd) / "picture.png")
+            return subprocess.CompletedProcess(cmd, 0, stdout=b"" if run.call_count == 2 else b"picture.png")
 
-    def __init__(self):
-        self.others, self.own = 1, 0
-
-    def mem_get_info(self):
-        return (24 - self.others - self.own) * 2**30, 24 * 2**30
-
-    def memory_reserved(self):
-        return self.own * 2**30
-
-    def empty_cache(self):
-        self.own = 0
-
-
-class FakeModule:
-    def __init__(self, card, log, name):
-        self.card, self.log, self.name, self.device = card, log, name, "cpu"
-        self._hf_hook = SimpleNamespace(pre_forward=self.move)
-
-    def move(self, module, *args, **kwargs):
-        if self.device != "cuda":
-            self.log.append((self.name, self.card.others))
-            self.device, self.card.own = "cuda", 8
-
-    def parameters(self):
-        return iter([SimpleNamespace(device=SimpleNamespace(type=self.device))])
-
-    def to(self, device):
-        self.device = device
-
-
-class CardTest(unittest.TestCase):
-    def test_another_program_claims_the_card_in_the_middle_of_a_batch(self):
-        card, log, waits = FakeCard(), [], []
-        torch = SimpleNamespace(cuda=card)
-        first, second = FakeModule(card, log, "first"), FakeModule(card, log, "second")
-
-        def sleep(seconds):
-            waits.append((first.device, second.device, card.own))
-            if len(waits) == 2:
-                card.others = 1  # the other program finishes
-
-        make.guard_transfers(torch, [first, second], sleep)
-        with contextlib.redirect_stderr(io.StringIO()):
-            first._hf_hook.pre_forward(first)
-            first._hf_hook.pre_forward(first)  # already there: nothing to check
-            card.others = 19
-            first._hf_hook.pre_forward(first)
-            self.assertEqual(waits, [])
-            second._hf_hook.pre_forward(second)
-        self.assertEqual(log, [("first", 1), ("second", 1)])  # nothing moved while the card was taken
-        self.assertEqual(waits, [("cpu", "cpu", 0)] * 2)  # and nothing of ours was held while waiting
+        run.side_effect = generate
+        with patch.object(make, "APP", self.dir), self.assertRaisesRegex(SystemExit, "cat.webp"):
+            self.run_tool("--via", "antigravity")
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(list(json.loads((self.dir / "image-manifest.json").read_text())), ["stories/tram.webp"])
 
 
 if __name__ == "__main__":
