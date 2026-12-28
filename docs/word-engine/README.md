@@ -268,8 +268,8 @@ parameter is 400.
 
 ## Search and word pages
 
-`search(query, limit)` in `app/src/lib/server/dict/search.ts`, used by `/dictionary` and
-`GET /api/dictionary?q=` (public, 240 requests a minute per address), lists in this order:
+`search(query, limit, pos)` in `app/src/lib/server/dict/search.ts`, used by `/dictionary` and
+`GET /api/dictionary?q=` (public, 240 requests a minute per address), and with `pos=verb` by `/conjugate`, lists in this order:
 
 1. the word itself, then the words the query is a form of: both from `candidates()`, so whatever the
    look-up learns to read is found here too. After them the same with accents ignored
@@ -287,7 +287,7 @@ An empty query finds nothing. One of more than 100 characters is 400 from the en
 on the page. Every step uses an index.
 
 `/dictionary/<lemma>` has one section for each part of speech (`wordSections` in `page.ts`; the components are
-in `app/src/lib/dictionary/`, and the table of forms goes in `Forms.svelte`). Only words with a level are
+in `app/src/lib/dictionary/`, and the tables of forms are described [below](#the-tables-on-a-words-page)). Only words with a level are
 in the sitemap; other pages carry `noindex`. A retired word has no page.
 
 - **Examples** are the certain ones. A word that has none (712 of the 4,972 with a level, `nem` and `jó` among them)
