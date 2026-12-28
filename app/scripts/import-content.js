@@ -6,6 +6,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { contentTypes } from './content-types.mjs';
+import { takeImportTurn } from './import-lock.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const connectionString = process.env.DATABASE_URL;
@@ -25,6 +26,7 @@ const found = contentTypes.map((type) => ({ type, docs: type.discover(CONTENT_DI
 const pool = new pg.Pool({ connectionString });
 const client = await pool.connect();
 try {
+  await takeImportTurn(client);
   await client.query('BEGIN');
   const summaries = [];
   for (const { type, docs } of found) summaries.push(await type.importAll(client, docs));
