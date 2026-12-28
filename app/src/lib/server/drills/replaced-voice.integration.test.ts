@@ -4,7 +4,7 @@ import pg from 'pg';
 import { describe, expect, it } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { contentReviews, drillFrames, drills, reviewQueueItems, userSrsState } from '$lib/server/db/schema';
+import { contentReviews, drillFrames, drills, reviewQueueItems, srsItems, userSrsState } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { audioId, PAIR_VOICES } from '../../../../scripts/audio-lib.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
@@ -42,7 +42,9 @@ describe.skipIf(!process.env.DATABASE_URL)('a voice of the sound pairs that is r
   useOwnDatabase('replaced_voice');
 
   it('leaves the queue and is never played again, and a learner keeps their answers', async () => {
-    await getDb().insert(drills).values({ id, title: 'T', skill: 'vowel-length', level: 'A1', status: 'reviewed', srs: [], contentVersion: 1, contentHash: 'x' });
+    const card = `grammar:${id}`;
+    await getDb().insert(srsItems).values({ id: card, kind: 'grammar', payload: {} });
+    await getDb().insert(drills).values({ id, title: 'T', skill: 'vowel-length', level: 'A1', status: 'reviewed', srs: [card], contentVersion: 1, contentHash: 'x' });
     await getDb().insert(drillFrames).values({ drillId: id, id: frame.id, position: 0, frame });
     // `commons` stands for the old voice: any key the manifest still knows will do.
     await importClips(['f', 'm', 'commons']);
@@ -52,6 +54,7 @@ describe.skipIf(!process.env.DATABASE_URL)('a voice of the sound pairs that is r
     expect(await recordDrillAnswer(userId, ref, 'wrong')).toBe(true);
     const cards = () => getDb().select().from(userSrsState).where(eq(userSrsState.userId, userId));
     const before = await cards();
+    expect(before).toMatchObject([{ srsItemId: card, reps: 0 }]);
 
     await importClips(PAIR_VOICES);
     const voices = async (current: boolean) => [...new Set((await clips()).filter((c) => c.current === current).map((c) => c.ref.split('/')[0]))].sort();
@@ -60,11 +63,13 @@ describe.skipIf(!process.env.DATABASE_URL)('a voice of the sound pairs that is r
     // Two confirmed voices are left: closed until a new one is confirmed, and nothing of the learner's is lost.
     expect(await drillItems(id)).toEqual([]);
     expect(await cards()).toEqual(before);
+    // The answer to a question of a round built before the import still counts.
+    expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(true);
+    expect(await cards()).toMatchObject([{ srsItemId: card, reps: 1 }]);
 
     await confirm('f3');
     for (let n = 0; n < 20; n++)
       for (const item of await drillItems(id)) expect((item.exercise.payload as { audioUrl: string }).audioUrl).toMatch(/^\/audio\/(f|m|f3)\//);
     expect((await drillItems(id)).map((i) => i.ref)).toContain(ref);
-    expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(true);
   });
 });

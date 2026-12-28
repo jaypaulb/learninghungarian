@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { inArray, eq } from 'drizzle-orm';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { contentReviews, drillFrames, drills, reviewQueueItems } from '$lib/server/db/schema';
 import { getDrill, listDrills } from './hub';
@@ -45,6 +45,7 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
   beforeAll(async () => {
     mixed = await drill({ ...ok('f', 'f2', 'm2'), m: 'fix' }, { ...ok('f', 'm', 'commons'), f3: 'fix' });
   });
+  afterEach(() => void vi.restoreAllMocks());
   afterAll(async () => {
     await getDb().delete(reviewQueueItems).where(inArray(reviewQueueItems.ownerId, made));
     await getDb().delete(drills).where(inArray(drills.id, made));
@@ -76,10 +77,15 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
   it.each([1, 2])('makes a round of 20 from %i pairs, in several voices, and no clip in two questions running', async (count) => {
     const three = ok('f', 'm', 'f2');
     const id = await drill(three, { ...three, m2: 'fix' }, count === 2 ? { hal: three, hall: three } : undefined);
-    for (let n = 0; n < 10; n++) {
+    for (let seed = 1; seed <= 30; seed++) {
+      // Fixed draws (a Lehmer generator). Some of them leave only questions that would repeat a clip just heard.
+      let state = seed;
+      vi.spyOn(Math, 'random').mockImplementation(() => (state = (state * 48271) % 2147483647) / 2147483647);
       const round = await buildRound(id, null, 20);
       expect(round).toHaveLength(20);
-      expect(new Set(round.map((i) => i.ref)).size).toBe(4 * count);
+      // Every question is asked before any is asked again.
+      const all = 4 * count;
+      for (let i = 0; i + all <= 20; i += all) expect(new Set(round.slice(i, i + all).map((q) => q.ref)).size, `seed ${seed}`).toBe(all);
       const voices = new Set(heard(round).map((url) => url.split('/')[2]));
       expect(voices.size).toBeGreaterThan(1);
       expect(voices).not.toContain('m2');
@@ -101,7 +107,7 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
     expect(await drillItems(await drill({}, {}))).toEqual([]);
   });
 
-  it('stops asking a pair when a confirmation is withdrawn, and refuses answers to it', async () => {
+  it('stops asking a pair when a confirmation is withdrawn, and still takes the answers of a round under way', async () => {
     const id = await drill(ok('f', 'm', 'f2'), ok('f', 'm', 'f2'));
     const { id: userId } = await getOrCreateUserByEmail(`sounds-${randomUUID()}@example.com`);
     const ref = `drill:${id}:which:kor-kór-kór`;
@@ -109,6 +115,12 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
     const [clip] = await getDb().select().from(reviewQueueItems).where(eq(reviewQueueItems.ownerId, id)).limit(1);
     await getDb().update(contentReviews).set({ dismissedAt: new Date() }).where(eq(contentReviews.itemId, clip.id));
     expect(await drillItems(id)).toEqual([]);
+    for (const end of ['which:kor-kór-kór', 'same:kor-kór-same', 'same:kor-kór-different'])
+      expect(await recordDrillAnswer(userId, `drill:${id}:${end}`, 'correct'), end).toBe(true);
+    // Never a question of this drill, clips or not.
+    for (const end of ['which:kor-kór-same', 'same:kor-kór-kór', 'which:kór-kor-kór', 'which:hal-hall-hal', 'nope:kor-kór-kór', 'which'])
+      expect(await recordDrillAnswer(userId, `drill:${id}:${end}`, 'correct'), end).toBe(false);
+    await getDb().update(drills).set({ retiredAt: new Date() }).where(eq(drills.id, id));
     expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(false);
   });
 
