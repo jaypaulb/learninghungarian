@@ -43,6 +43,17 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 50: it is spring. Lili said a poem about a little cloud at school, and David called out the third line. Emma has a boss (`főnök`) at the office.
 - Episode 51: the residents did not vote for a lift, because nobody would stop at Kati néni's door any more. There is a red chair on the second floor instead. László is seventy-nine.
 - Episode 52: it is July. The family went to Lake Balaton with Kati néni. David wanted to swim across and only walked.
+- Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
+- Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
+- Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
+- Episode 65: David has a job: from September he organises events at the library near the flat. At the interview in April he wore Ádám's only tie and took `háttér` (background) for `hát` (back); they gave him a chair. Family news now goes on the fridge, beside the list.
+- Episode 66: David's mother visited for a week in the middle of April, and Lili interpreted between her and Kati néni. Kati néni has an older sister abroad; they have written to each other for forty years.
+- Episode 67: Class five held a debate. Lili had to argue for moving, against her own opinion, and won against Nóra. She wants to stay, but she understands both sides now.
+- Episode 68: Forty years ago Kati néni packed a suitcase to follow her sister abroad and stayed, because her cat had just had kittens; Paprika descends from them. She gave the suitcase to Emma, and Paprika sleeps in it.
+- Episode 69: A power cut on a Tuesday evening in May. Miklós, a tall man who has lived in the building for thirty years, used to sing in a theatre. Lili has fed the birds in the courtyard for two years. The kind gentleman in the second-floor window was a coat.
+- Episode 70: On the last Saturday in May Ádám married Juli, whom he had met at a chess tournament. David was to give the speech and read out the family's list of reasons instead: everybody took it for a speech about marriage.
+- Episode 71: On 31 May the three of them wrote their answers in secret, each for the sake of the others. Kati néni made them write again, for themselves: the family stays. Emma keeps her job in Budapest.
+- Episode 72: The first Saturday in September: three years after they arrived, the family put a proper nameplate on the door, with Paprika on it. Olga, Martin and their little boy Tom moved in at the end of the corridor on the third floor. Martin's first words were `Fáradt vagyok` (I'm tired), as David's were in episode 1. This is the last episode: a new story in the series must come before it, or start again with a new question.
 
 ## Order of episodes
 
@@ -76,6 +87,16 @@ Episodes 21 to 45 are kept for level A2.
 50. Lili's poem (`B1/a-harmadik-sor`).
 51. The residents' meeting about a lift (`B1/egy-szek-a-masodikon`).
 52. A day at Lake Balaton (`B1/seta-a-balatonban`).
+63. Emma's news, half heard through the door (`B2/az-ajanlat`).
+64. The list that went round the building (`B2/mellette-es-ellene`).
+65. The job interview (`B2/az-allasinterju`).
+66. David's mother comes to visit (`B2/a-tolmacs`).
+67. The class debate (`B2/a-vita`).
+68. The suitcase in the attic (`B2/a-borond`).
+69. The evening without electricity (`B2/aramszunet`).
+70. Ádám's wedding (`B2/az-eskuvo`).
+71. The day of the answer (`B2/harom-boritek`).
+72. New neighbours, and new names on the door (`B2/uj-nevek-az-ajton`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
