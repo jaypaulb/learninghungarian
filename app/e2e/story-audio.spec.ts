@@ -306,7 +306,7 @@ test.describe('a real-life dialogue', () => {
       expect([...new Set(asked)]).toEqual([
         HELLO,
         male(HELLO),
-        audioUrlFor('Mennyibe kerül a kenyér?'),
+        audioUrlFor('Mennyibe kerül?'),
         male(audioUrlFor('A kenyér hatszáz forint.')),
         audioUrlFor('Köszönöm szépen, viszontlátásra!')
       ]);

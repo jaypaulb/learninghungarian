@@ -1,6 +1,7 @@
 # A fixture of the browser tests of a real-life dialogue (e2e/story-audio.spec.ts): each line in its speaker's voice.
 # Every clip exists in both voices, and both speakers say the first words, so a wrong voice shows.
-# A draft, so it never ships. Its sentences are reviewed lesson sentences that already have audio.
+# A draft, so it never ships. Its sentences are reviewed lesson sentences whose recordings are kept in git
+# (bundle `in-git` in the manifest): one from a private bundle is missing on a fresh checkout, and the test fails there.
 id: story-dialogue-test
 title: "Mennyibe kerül?"
 titleEn: "How much is it?"
@@ -8,7 +9,7 @@ level: A1
 series: real-life
 register: formal
 position: 900
-version: 1
+version: 2
 status: draft
 minutes: 1
 sentences:
@@ -29,14 +30,12 @@ sentences:
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
       - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
   - id: s3
-    hu: "Mennyibe kerül a kenyér?"
-    en: "How much is the bread?"
+    hu: "Mennyibe kerül?"
+    en: "How much is it?"
     speaker: a
     tokens:
       - { t: "Mennyibe", g: "how much", lemma: "mennyi", parts: ["Mennyi", "be"] }
       - { t: "kerül", g: "costs", lemma: "kerül" }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "kenyér", g: "bread", lemma: "kenyér" }
   - id: s4
     hu: "A kenyér hatszáz forint."
     en: "The bread is six hundred forints."
@@ -56,5 +55,5 @@ sentences:
       - { t: "viszontlátásra", g: "goodbye", lemma: "viszontlátásra" }
 phrases:
   - { n: 1, hu: "Jó napot kívánok!", en: "Good afternoon!" }
-  - { n: 2, hu: "Mennyibe kerül a kenyér?", en: "How much is the bread?" }
+  - { n: 2, hu: "Mennyibe kerül?", en: "How much is it?" }
   - { n: 3, hu: "Köszönöm szépen, viszontlátásra!", en: "Thank you very much, goodbye!" }
