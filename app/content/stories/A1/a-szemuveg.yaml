@@ -1,0 +1,184 @@
+id: story-a-szemuveg
+title: "A szemüveg"
+titleEn: "The glasses"
+level: A1
+series: single
+position: 1
+version: 1
+status: draft
+minutes: 2
+newWords: []
+newGrammar: []
+sentences:
+  - id: s1
+    hu: "Nagypapa szemüveget keres."
+    en: "Grandpa is looking for his glasses."
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "szemüveget", g: "glasses (object)", lemma: "szemüveg", parts: ["szemüveg", "et"] }
+      - { t: "keres", g: "looks for", lemma: "keres" }
+  - id: s2
+    hu: "– Hol van a szemüveg?"
+    en: "\"Where are the glasses?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemüveg", g: "glasses", lemma: "szemüveg" }
+  - id: s3
+    hu: "Juli segít."
+    en: "Juli helps."
+    tokens:
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s4
+    hu: "– A táskában van?"
+    en: "\"Are they in the bag?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s5
+    hu: "– Nincs itt. De van itt sajt!"
+    en: "\"They aren't here. But there is cheese here!\""
+    tokens:
+      - { t: "Nincs", g: "is not", lemma: "nincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+  - id: s6
+    hu: "– Miért van sajt a táskában?"
+    en: "\"Why is there cheese in the bag?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+  - id: s7
+    hu: "– Az ágyban van?"
+    en: "\"Are they in the bed?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s8
+    hu: "– Nincs itt. De van itt egy tojás!"
+    en: "\"They aren't here. But there is an egg here!\""
+    tokens:
+      - { t: "Nincs", g: "is not", lemma: "nincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+  - id: s9
+    hu: "– Miért van tojás az ágyban?"
+    en: "\"Why is there an egg in the bed?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+  - id: s10
+    hu: "Juli gondolkodik."
+    en: "Juli thinks."
+    tokens:
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+  - id: s11
+    hu: "– Sajt a táskában, tojás az ágyban..."
+    en: "\"Cheese in the bag, an egg in the bed...\""
+    tokens:
+      - { t: "Sajt", g: "cheese", lemma: "sajt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+  - id: s12
+    hu: "– Nagypapa! Mi van a hűtőben?"
+    en: "\"Grandpa! What is in the fridge?\""
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "fridge + in", lemma: "hűtő", parts: ["hűtő", "ben"] }
+  - id: s13
+    hu: "– A hűtőben? Itt a szemüveg!"
+    en: "\"In the fridge? Here are the glasses!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "fridge + in", lemma: "hűtő", parts: ["hűtő", "ben"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemüveg", g: "glasses", lemma: "szemüveg" }
+  - id: s14
+    hu: "Nagypapa boldog. A szemüveg nagyon hideg."
+    en: "Grandpa is happy. The glasses are very cold."
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szemüveg", g: "glasses", lemma: "szemüveg" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+  - id: s15
+    hu: "– Köszönöm, Juli! De hol van a telefon?"
+    en: "\"Thank you, Juli! But where is the phone?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s16
+    hu: "– Az is a hűtőben van!"
+    en: "\"That's in the fridge too!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "fridge + in", lemma: "hűtő", parts: ["hűtő", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the bag?"
+      options: ["Cheese", "An egg", "The glasses"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the egg?"
+      options: ["In the fridge", "In the bag", "In the bed"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Juli ask about the fridge?"
+      options: ["She is hungry.", "The food is in the wrong places, so the glasses may be too.", "Grandpa is always cold."]
+      correctIndex: 1
+  - id: q4
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "At the end Grandpa is looking for his ___."
+      options: ["bag", "phone", "cheese"]
+      correct: "phone"
+phrases:
+  - { hu: "Hol van a szemüveg?", en: "Where are the glasses?" }
+  - { hu: "Nincs itt.", en: "They aren't here." }
+  - { hu: "Mi van a hűtőben?", en: "What is in the fridge?" }
+  - { hu: "Itt a szemüveg!", en: "Here are the glasses!" }

@@ -1,0 +1,223 @@
+id: story-hol-van-a-megallo
+title: "Hol van a megálló?"
+titleEn: "Where is the stop?"
+level: A1
+series: budapest
+position: 4
+version: 1
+status: draft
+minutes: 2
+newWords: ["térkép"]
+newGrammar: []
+sentences:
+  - id: s1
+    hu: "David és Lili megállót keresnek."
+    en: "David and Lili are looking for a stop."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "megállót", g: "stop (object)", lemma: "megálló", parts: ["megálló", "t"] }
+      - { t: "keresnek", g: "look for", lemma: "keres", parts: ["keres", "nek"] }
+  - id: s2
+    hu: "David térképet néz."
+    en: "David is looking at a map."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "néz", g: "looks at", lemma: "néz" }
+  - id: s3
+    hu: "– Hol van a megálló?"
+    en: "\"Where is the stop?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+  - id: s4
+    hu: "– Apa, jön egy villamos!"
+    en: "\"Dad, a tram is coming!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+  - id: s5
+    hu: "– Egy perc, Lili! Megállót keresek."
+    en: "\"One minute, Lili! I'm looking for a stop.\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Megállót", g: "stop (object)", lemma: "megálló", parts: ["Megálló", "t"] }
+      - { t: "keresek", g: "I look for", lemma: "keres", parts: ["keres", "ek"] }
+  - id: s6
+    hu: "A villamos elmegy."
+    en: "The tram leaves."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+      - { t: "elmegy", g: "leaves", lemma: "elmegy" }
+  - id: s7
+    hu: "David még mindig térképet néz."
+    en: "David is still looking at a map."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "(still)", lemma: "mindig", pos: "adv" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "néz", g: "looks at", lemma: "néz" }
+  - id: s8
+    hu: "– Itt a bank. Itt a park. De hol van a megálló?"
+    en: "\"Here is the bank. Here is the park. But where is the stop?\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "park", g: "park", lemma: "park" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+  - id: s9
+    hu: "– Apa, jön még egy villamos!"
+    en: "\"Dad, another tram is coming!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+  - id: s10
+    hu: "– Egy perc, Lili! Nem jó ez a térkép!"
+    en: "\"One minute, Lili! This map is no good!\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+  - id: s11
+    hu: "Ez a villamos is elmegy."
+    en: "This tram leaves too."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elmegy", g: "leaves", lemma: "elmegy" }
+  - id: s12
+    hu: "Itt jön Kati néni."
+    en: "Here comes Auntie Kati."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s13
+    hu: "– Jó napot, Kati néni! Hol van a megálló?"
+    en: "\"Hello, Auntie Kati! Where is the stop?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+  - id: s14
+    hu: "– A megálló? Hát itt!"
+    en: "\"The stop? Well, right here!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+      - { t: "Hát", g: "well", lemma: "hát" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s15
+    hu: "Itt egy pad, ott egy tábla."
+    en: "Here is a bench, and there is a sign."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "pad", g: "bench", lemma: "pad" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tábla", g: "sign", lemma: "tábla" }
+  - id: s16
+    hu: "David a megállóban áll!"
+    en: "David is standing at the stop!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "megállóban", g: "stop + at", lemma: "megálló", parts: ["megálló", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s17
+    hu: "– Apa, jön a harmadik villamos!"
+    en: "\"Dad, the third tram is coming!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+  - id: s18
+    hu: "– Gyorsan, Lili! Hol van a térkép?"
+    en: "\"Quick, Lili! Where is the map?\""
+    tokens:
+      - { t: "Gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+  - id: s19
+    hu: "– Nem kell térkép! Itt a villamos!"
+    en: "\"We don't need a map! The tram is here!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villamos", g: "tram", lemma: "villamos" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is David looking for?"
+      options: ["The bank", "The tram stop", "Auntie Kati"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the stop?"
+      options: ["In the park", "Behind the bank", "Where David is standing"]
+      correctIndex: 2
+  - id: q3
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Before Auntie Kati comes, ___ trams leave."
+      options: ["two", "three", "five"]
+      correct: "two"
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who tells David where the stop is?"
+      options: ["Lili", "Auntie Kati", "A policeman"]
+      correctIndex: 1
+phrases:
+  - { hu: "Hol van a megálló?", en: "Where is the stop?" }
+  - { hu: "Apa, jön egy villamos!", en: "Dad, a tram is coming!" }
+  - { hu: "Egy perc, Lili!", en: "One minute, Lili!" }
+  - { hu: "Nem kell térkép!", en: "We don't need a map!" }

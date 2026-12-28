@@ -1,0 +1,296 @@
+# The boy's name is a stand-in that the owner may change. It is in this file only, always without an ending: replace
+# every "Péter" here with the new name, raise `version`, make the audio of the changed sentences and update
+# _series/bedtime.md. The Péter of az-alma.yaml is another boy.
+id: story-hol-a-hold
+title: "Hol a hold?"
+titleEn: "Where is the moon?"
+level: A1
+series: bedtime
+position: 1
+version: 1
+status: draft
+minutes: 2
+newWords: ["ásít", "éj", "kinéz", "felnéz", "beugrik", "lassan", "megnyugszik", "mosakodik"]
+newGrammar: [superessive, adessive, illative, definite, subjunctive, alternative]
+sentences:
+  - id: s1
+    hu: "Este van."
+    en: "It is evening."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s2
+    hu: "Péter nem alszik."
+    en: "Péter is not sleeping."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s3
+    hu: "Péter kinéz az ablakon."
+    en: "Péter looks out of the window."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "kinéz", g: "looks out", lemma: "kinéz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakon", g: "window + through", lemma: "ablak", parts: ["ablak", "on"] }
+  - id: s4
+    hu: "– Hol a hold?"
+    en: "\"Where is the moon?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s5
+    hu: "Nincs hold!"
+    en: "No moon!"
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s6
+    hu: "A kutya alszik."
+    en: "The dog is asleep."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s7
+    hu: "– Kutya, hol a hold?"
+    en: "\"Dog, where is the moon?\""
+    tokens:
+      - { t: "Kutya", g: "dog", lemma: "kutya" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s8
+    hu: "– Vau! Nem tudom."
+    en: "\"Woof! I don't know.\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+  - id: s9
+    hu: "– Gyere, keressük meg!"
+    en: "\"Come on, let's find it!\""
+    tokens:
+      - { t: "Gyere", g: "come", lemma: "jön" }
+      - { t: "keressük", g: "let's look for", lemma: "keres", tags: ["1pl", "definite", "present", "subjunctive"] }
+      - { t: "meg", g: "(and find)", lemma: "meg" }
+  - id: s10
+    hu: "A macska mosakszik."
+    en: "The cat is having a wash."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "mosakszik", g: "washes itself", lemma: "mosakodik", parts: ["mosaksz", "ik"] }
+  - id: s11
+    hu: "– Macska, hol a hold?"
+    en: "\"Cat, where is the moon?\""
+    tokens:
+      - { t: "Macska", g: "cat", lemma: "macska" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s12
+    hu: "– Miau! Nem tudom."
+    en: "\"Meow! I don't know.\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+  - id: s13
+    hu: "– Gyere, keressük meg!"
+    en: "\"Come on, let's find it!\""
+    tokens:
+      - { t: "Gyere", g: "come", lemma: "jön" }
+      - { t: "keressük", g: "let's look for", lemma: "keres", tags: ["1pl", "definite", "present", "subjunctive"] }
+      - { t: "meg", g: "(and find)", lemma: "meg" }
+  - id: s14
+    hu: "A béka ül a tónál."
+    en: "The frog is sitting by the pond."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tónál", g: "pond + by", lemma: "tó", parts: ["tó", "nál"] }
+  - id: s15
+    hu: "– Béka, hol a hold?"
+    en: "\"Frog, where is the moon?\""
+    tokens:
+      - { t: "Béka", g: "frog", lemma: "béka" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s16
+    hu: "– Brekeke! A hold a tóban van!"
+    en: "\"Ribbit! The moon is in the pond!\""
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tóban", g: "pond + in", lemma: "tó", parts: ["tó", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s17
+    hu: "Péter néz. A kutya néz. A macska néz."
+    en: "Péter looks. The dog looks. The cat looks."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+  - id: s18
+    hu: "A hold a tóban van!"
+    en: "The moon IS in the pond!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tóban", g: "pond + in", lemma: "tó", parts: ["tó", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s19
+    hu: "– Hopp! – A béka beugrik a tóba."
+    en: "\"Hup!\" The frog jumps into the pond."
+    tokens:
+      - { t: "Hopp", g: "hup", sound: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "beugrik", g: "jumps in", lemma: "beugrik", checked: "be (in) + ugrik (to jump); the language service reads it the same way" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tóba", g: "pond + into", lemma: "tó", parts: ["tó", "ba"] }
+  - id: s20
+    hu: "Csobb!"
+    en: "SPLASH!"
+    tokens:
+      - { t: "Csobb", g: "splash", sound: true }
+  - id: s21
+    hu: "Nincs hold!"
+    en: "No moon!"
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s22
+    hu: "– Jaj, béka! – mondja a kutya."
+    en: "\"Oh no, frog!\" says the dog."
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s23
+    hu: "– Jaj, béka! – mondja a macska."
+    en: "\"Oh no, frog!\" says the cat."
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s24
+    hu: "Péter vár."
+    en: "Péter waits."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "vár", g: "waits", lemma: "vár" }
+  - id: s25
+    hu: "A víz lassan megnyugszik."
+    en: "The water slowly goes still."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "megnyugszik", g: "settles", lemma: "megnyugszik", parts: ["megnyugsz", "ik"] }
+  - id: s26
+    hu: "Péter felnéz."
+    en: "Péter looks up."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "felnéz", g: "looks up", lemma: "felnéz" }
+  - id: s27
+    hu: "A hold az égen van!"
+    en: "The moon is in the sky!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "égen", g: "sky + in", lemma: "ég", parts: ["ég", "en"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s28
+    hu: "– Hát itt vagy, hold!"
+    en: "\"So THERE you are, moon!\""
+    tokens:
+      - { t: "Hát", g: "so", lemma: "hát", pos: "intj" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s29
+    hu: "A kutya ásít. A macska ásít."
+    en: "The dog yawns. The cat yawns."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s30
+    hu: "Péter is ásít."
+    en: "Péter yawns too."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s31
+    hu: "– Jó éjt, hold."
+    en: "\"Good night, moon.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjt", g: "night (object)", lemma: "éj", parts: ["éj", "t"] }
+      - { t: "hold", g: "moon", lemma: "hold" }
+  - id: s32
+    hu: "– Jó éjt, Péter."
+    en: "\"Good night, Péter.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjt", g: "night (object)", lemma: "éj", parts: ["éj", "t"] }
+      - { t: "Péter", g: "Péter", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is Péter looking for?"
+      options: ["The dog", "The moon", "The frog"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where does the frog say the moon is?"
+      options: ["In the pond", "In the house", "In the sky"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does the moon disappear from the pond?"
+      options: ["The cat drinks the water.", "It is morning.", "The frog jumps into the water."]
+      correctIndex: 2
+  - id: q4
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "In the end the moon is in the ___."
+      options: ["garden", "sky", "window"]
+      correct: "sky"
+phrases:
+  - { hu: "Este van.", en: "It is evening." }
+  - { hu: "Nem tudom.", en: "I don't know." }
+  - { hu: "A hold az égen van!", en: "The moon is in the sky!" }
+  - { hu: "Jó éjt, hold.", en: "Good night, moon." }

@@ -1,0 +1,212 @@
+id: story-a-piros-esernyo
+title: "A piros esernyő"
+titleEn: "The red umbrella"
+level: A1
+series: single
+position: 3
+version: 1
+status: draft
+minutes: 2
+newWords: []
+newGrammar: []
+sentences:
+  - id: s1
+    hu: "Esik az eső."
+    en: "It is raining."
+    tokens:
+      - { t: "Esik", g: "falls", lemma: "esik", parts: ["Es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+  - id: s2
+    hu: "Egy nő és egy férfi a kávézóban ülnek."
+    en: "A woman and a man are sitting in the café."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézóban", g: "café + in", lemma: "kávézó", parts: ["kávézó", "ban"] }
+      - { t: "ülnek", g: "sit", lemma: "ül", parts: ["ül", "nek"] }
+  - id: s3
+    hu: "Az ajtó előtt egy piros esernyő áll."
+    en: "A red umbrella is standing in front of the door."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s4
+    hu: "– Viszlát! Hol van az esernyő? Itt van!"
+    en: "\"Goodbye! Where is the umbrella? Here it is!\""
+    tokens:
+      - { t: "Viszlát", g: "goodbye", lemma: "viszlát" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s5
+    hu: "– Elnézést! Ez az esernyő az enyém!"
+    en: "\"Excuse me! This umbrella is mine!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+  - id: s6
+    hu: "– Nem, ez az enyém! Az enyém piros."
+    en: "\"No, this is mine! Mine is red.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s7
+    hu: "– Az enyém is piros!"
+    en: "\"Mine is red too!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s8
+    hu: "– De az enyém nagyon régi."
+    en: "\"But mine is very old.\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "régi", g: "old", lemma: "régi" }
+  - id: s9
+    hu: "– Az enyém is nagyon régi!"
+    en: "\"Mine is very old too!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "régi", g: "old", lemma: "régi" }
+  - id: s10
+    hu: "Jön a pincér."
+    en: "The waiter comes over."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pincér", g: "waiter", lemma: "pincér" }
+  - id: s11
+    hu: "– Elnézést! Van itt még egy piros esernyő!"
+    en: "\"Excuse me! There is another red umbrella here!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+  - id: s12
+    hu: "Két piros esernyő! A nő nevet. A férfi is nevet."
+    en: "Two red umbrellas! The woman laughs. The man laughs too."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s13
+    hu: "– Melyik az enyém?"
+    en: "\"Which one is mine?\""
+    tokens:
+      - { t: "Melyik", g: "which", lemma: "melyik" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+  - id: s14
+    hu: "De most süt a nap!"
+    en: "But now the sun is shining!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+  - id: s15
+    hu: "– Már nem kell esernyő. Kér egy kávét?"
+    en: "\"We don't need an umbrella any more. Would you like a coffee?\""
+    tokens:
+      - { t: "Már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "Kér", g: "would you like", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+  - id: s16
+    hu: "– Igen, kérek!"
+    en: "\"Yes, please!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s17
+    hu: "A két piros esernyő együtt áll az ajtó előtt."
+    en: "The two red umbrellas stand together in front of the door."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the weather like at the beginning?"
+      options: ["It is sunny.", "It is raining.", "It is snowing."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What do the woman and the man both say?"
+      options: ["The umbrella is new.", "The coffee is cold.", "The umbrella is mine."]
+      correctIndex: 2
+  - id: q3
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "In the café there are ___ red umbrellas."
+      options: ["two", "three", "four"]
+      correct: "two"
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is offered at the end?"
+      options: ["A coffee", "The red umbrella", "A sandwich"]
+      correctIndex: 0
+phrases:
+  - { hu: "Esik az eső.", en: "It is raining." }
+  - { hu: "Elnézést!", en: "Excuse me!" }
+  - { hu: "Nem, ez az enyém!", en: "No, this is mine!" }
+  - { hu: "Kér egy kávét?", en: "Would you like a coffee?" }

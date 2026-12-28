@@ -1,0 +1,198 @@
+id: story-az-alma
+title: "Az alma"
+titleEn: "The apple"
+level: A1
+series: bedtime
+position: 2
+version: 1
+status: draft
+minutes: 1
+newWords: ["éhes", "itthon", "szomorú"]
+newGrammar: [superessive, poss-1sg, possessive-with-case]
+sentences:
+  - id: s1
+    hu: "Ez Anna."
+    en: "This is Anna."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s2
+    hu: "Anna itthon van."
+    en: "Anna is at home."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "itthon", g: "at home (here)", lemma: "itthon" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s3
+    hu: "Ez a ház."
+    en: "This is the house."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ház", g: "house", lemma: "ház" }
+  - id: s4
+    hu: "Anna a házban van."
+    en: "Anna is in the house."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "house + in", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s5
+    hu: "Anna a konyhában van."
+    en: "Anna is in the kitchen."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s6
+    hu: "A konyhában van egy asztal."
+    en: "There is a table in the kitchen."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+  - id: s7
+    hu: "Az asztalon van egy alma."
+    en: "There is an apple on the table."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+  - id: s8
+    hu: "Anna éhes."
+    en: "Anna is hungry."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s9
+    hu: "Anna eszik egy almát."
+    en: "Anna eats an apple."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+  - id: s10
+    hu: "Az alma finom."
+    en: "The apple is tasty."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+  - id: s11
+    hu: "Péter is itthon van."
+    en: "Péter is at home too."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "itthon", g: "at home (here)", lemma: "itthon" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s12
+    hu: "Péter nincs a konyhában."
+    en: "Péter is not in the kitchen."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s13
+    hu: "Péter a kertben van."
+    en: "Péter is in the garden."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s14
+    hu: "A kertben van egy kutya."
+    en: "There is a dog in the garden."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s15
+    hu: "A kutya is éhes."
+    en: "The dog is hungry too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s16
+    hu: "– Anna, hol van az alma?"
+    en: "\"Anna, where is the apple?\""
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+  - id: s17
+    hu: "– Az alma nincs itt."
+    en: "\"The apple isn't here.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s18
+    hu: "– Hol van?"
+    en: "\"Where is it?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s19
+    hu: "– A hasamban!"
+    en: "\"In my stomach!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hasamban", g: "stomach + my + in", lemma: "has", parts: ["has", "am", "ban"] }
+  - id: s20
+    hu: "A kutya szomorú."
+    en: "The dog is sad."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the apple at the beginning?"
+      options: ["In the garden", "On the table", "In the dog's stomach"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is Péter?"
+      options: ["In the garden", "In the kitchen", "He is not at home."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens to the apple?"
+      options: ["The dog eats it.", "Péter eats it.", "Anna eats it."]
+      correctIndex: 2
+  - id: q4
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Like Anna, the dog is ___."
+      options: ["tired", "hungry", "alone"]
+      correct: "hungry"
+phrases:
+  - { hu: "Anna éhes.", en: "Anna is hungry." }
+  - { hu: "Az alma finom.", en: "The apple is tasty." }
+  - { hu: "Az alma nincs itt.", en: "The apple isn't here." }
+  - { hu: "Hol van?", en: "Where is it?" }

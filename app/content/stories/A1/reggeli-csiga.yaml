@@ -1,0 +1,202 @@
+id: story-reggeli-csiga
+title: "Reggeli csiga"
+titleEn: "A snail for breakfast"
+level: A1
+series: budapest
+position: 3
+version: 1
+status: draft
+minutes: 2
+newWords: ["kakaós", "éhes"]
+newGrammar: []
+sentences:
+  - id: s1
+    hu: "Reggel van. Emma nagyon éhes."
+    en: "It is morning. Emma is very hungry."
+    tokens:
+      - { t: "Reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s2
+    hu: "Emma és Lili a pékségben vannak."
+    en: "Emma and Lili are in the bakery."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pékségben", g: "bakery + in", lemma: "pékség", parts: ["pékség", "ben"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s3
+    hu: "– Jó reggelt! Mit kérnek?"
+    en: "\"Good morning! What would you like?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "kérnek", g: "would you like", lemma: "kér", parts: ["kér", "nek"] }
+  - id: s4
+    hu: "– Jó reggelt! Mi ez?"
+    en: "\"Good morning! What is this?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s5
+    hu: "– Ez kakaós csiga. Nagyon finom!"
+    en: "\"This is a cocoa snail. It's very tasty!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "kakaós", g: "with cocoa", lemma: "kakaós" }
+      - { t: "csiga", g: "snail", lemma: "csiga" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+  - id: s6
+    hu: "– Csiga? Nem, köszönöm! Nem kérek csigát!"
+    en: "\"A snail? No, thank you! I don't want a snail!\""
+    tokens:
+      - { t: "Csiga", g: "snail", lemma: "csiga" }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "csigát", g: "snail (object)", lemma: "csiga", parts: ["csigá", "t"] }
+  - id: s7
+    hu: "Egy férfi két kakaós csigát kér."
+    en: "A man asks for two cocoa snails."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kakaós", g: "with cocoa", lemma: "kakaós" }
+      - { t: "csigát", g: "snail (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "kér", g: "asks for", lemma: "kér" }
+  - id: s8
+    hu: "Egy kislány csigát eszik."
+    en: "A little girl is eating a snail."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "csigát", g: "snail (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s9
+    hu: "– Jaj, szegény csiga!"
+    en: "\"Oh no, the poor snail!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "szegény", g: "poor", lemma: "szegény" }
+      - { t: "csiga", g: "snail", lemma: "csiga" }
+  - id: s10
+    hu: "Lili nevet."
+    en: "Lili laughs."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s11
+    hu: "– Anya, ez nem állat! Ez csak tészta és kakaó."
+    en: "\"Mum, this isn't an animal! It's just dough and cocoa.\""
+    tokens:
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "állat", g: "animal", lemma: "állat" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tészta", g: "dough", lemma: "tészta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kakaó", g: "cocoa", lemma: "kakaó" }
+  - id: s12
+    hu: "– Nem állat?"
+    en: "\"Not an animal?\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "állat", g: "animal", lemma: "állat" }
+  - id: s13
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s14
+    hu: "– Akkor egy kakaós csigát kérek!"
+    en: "\"Then I'd like a cocoa swirl!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kakaós", g: "with cocoa", lemma: "kakaós" }
+      - { t: "csigát", g: "swirl (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s15
+    hu: "Emma csigát eszik."
+    en: "Emma eats a cocoa swirl."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "csigát", g: "swirl (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s16
+    hu: "– Nagyon finom! Még hat csigát kérek!"
+    en: "\"It's very tasty! Six more swirls, please!\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "csigát", g: "swirl (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s17
+    hu: "– Hat csigát? Anya, te nagyon éhes vagy!"
+    en: "\"Six swirls? Mum, you are very hungry!\""
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat" }
+      - { t: "csigát", g: "swirl (object)", lemma: "csiga", parts: ["csigá", "t"] }
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+  - id: s18
+    hu: "– Nem, Lili. Az irodában mindenki éhes!"
+    en: "\"No, Lili. Everyone in the office is hungry!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Emma say no at first?"
+      options: ["She isn't hungry.", "She thinks it is a real snail.", "It is too expensive."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is a cocoa snail?"
+      options: ["A pastry", "A drink", "An animal"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who says that it is made of dough and cocoa?"
+      options: ["The man", "The baker", "Lili"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Emma ask for six more?"
+      options: ["For the people in her office", "For Auntie Kati", "For the little girl"]
+      correctIndex: 0
+phrases:
+  - { hu: "Jó reggelt!", en: "Good morning!" }
+  - { hu: "Mi ez?", en: "What is this?" }
+  - { hu: "Nem, köszönöm!", en: "No, thank you!" }
+  - { hu: "Nagyon finom!", en: "It's very tasty!" }
