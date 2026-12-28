@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte';
+  import { goto } from '$app/navigation';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { BLOCK, LEVELS, placement, type Level } from '$lib/placement';
   import type { AnswerClass } from '$lib/engine/validate';
@@ -74,6 +75,10 @@
     result = previous = level;
     await tick();
     heading?.focus();
+    await save(level);
+  }
+
+  async function save(level: Level) {
     if (!data.user) return localStorage.setItem(KEY, level);
     const res = await fetch('/api/placement', {
       method: 'POST',
@@ -81,6 +86,13 @@
       body: JSON.stringify({ level })
     }).catch(() => null);
     saveFailed = !res?.ok;
+  }
+
+  /** The level the learner chooses is their starting point from then on: Today goes on from it, not from the test's result. */
+  async function startBelow(event: MouseEvent, level: Level) {
+    event.preventDefault();
+    await save(level);
+    await goto(`/learn/${data.firstLesson[level]}`);
   }
 
   const below = $derived(result ? LEVELS[LEVELS.indexOf(result) - 1] : undefined);
@@ -125,7 +137,7 @@
           <a class={primary} href="/learn/{data.firstLesson[result]}">Start the first {result} lesson &rarr;</a>
         {/if}
         {#if below && data.firstLesson[below]}
-          <a class={secondary} href="/learn/{data.firstLesson[below]}">Too hard? Start at {below}</a>
+          <a class={secondary} href="/learn/{data.firstLesson[below]}" onclick={(e) => startBelow(e, below)}>Too hard? Start at {below}</a>
         {/if}
       </p>
       {#if saveFailed}

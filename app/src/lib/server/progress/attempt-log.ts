@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { getDb } from '$lib/server/db';
 import type { SelfGrade } from '$lib/engine/scheduler';
 import { attemptLog, users } from '$lib/server/db/schema';
+import { addToDay, answerMs } from '$lib/server/habit/activity';
 
 export type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 type NewEvent = typeof attemptLog.$inferInsert;
@@ -98,6 +99,7 @@ export async function logEvent(
     })
     .onConflictDoNothing({ target: [attemptLog.userId, attemptLog.eventId] })
     .returning({ eventId: attemptLog.eventId, occurredAt: attemptLog.occurredAt });
+  if (inserted[0]) await addToDay(tx, userId, inserted[0].occurredAt, { activeMs: answerMs(event.source) });
   return inserted[0] ?? null;
 }
 

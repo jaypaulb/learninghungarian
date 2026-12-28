@@ -208,7 +208,7 @@
     if (mode === 'interlinear') sentences.forEach((s) => meet(s.index));
     try {
       if (signedIn) {
-        const end = { position: sentences.length - 1, met: counts, readingId };
+        const end = { position: sentences.length - 1, met: counts, readingId, finishedAt: new Date().toISOString() };
         if ($offline) await keepForLater(end);
         else {
           if (!(await sendLooks())) throw new Error();
@@ -337,7 +337,7 @@
   <p class="mt-3 text-sm text-text-muted">Each sentence shows once you have listened to it.</p>
 {/if}
 {#if hasAudio}
-  <StoryPlayer bind:this={player} bind:audio {sentences} {ready} />
+  <StoryPlayer bind:this={player} bind:audio {sentences} {ready} oneVoice={story.series === 'real-life'} />
 {/if}
 
 {#if mode === 'interlinear'}

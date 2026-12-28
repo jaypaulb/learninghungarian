@@ -40,7 +40,7 @@ titleEn: ${q(shape.titleEn.parse(titleEn))}
 level: ${level}
 series: ${series}
 position: ${position}
-version: 1
+${series === 'real-life' ? 'register: formal # or informal\n' : ''}version: 1
 status: draft
 minutes: 1
 newWords: [] # up to 8 dictionary forms above the level
@@ -187,7 +187,7 @@ After the findings, say in one line how many sentences you checked and give your
 BEGIN STORY
 title: ${story.title} = ${story.titleEn}
 ${story.illustration ? `cover picture: ${story.illustration.alt}\n` : ''}level: ${story.level}; series: ${story.series}
-new words above the level (on purpose): ${story.newWords.join(', ') || 'none'}
+${story.register ? `register: ${story.register} (${story.register === 'formal' ? 'ön' : 'te'}) throughout; report every line that breaks it\nspeaker a is a woman and speaker b a man\n` : ''}new words above the level (on purpose): ${story.newWords.join(', ') || 'none'}
 grammar above the level (on purpose): ${story.newGrammar.join(', ') || 'none'}
 
 ${sentences.join('\n\n')}
