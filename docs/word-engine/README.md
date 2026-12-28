@@ -50,7 +50,64 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **`dict_forms` has no stable identity.** Its key is (`form`, `entry_id`, `tags`); do not reference rows.
 - **Check `uncertain`** before showing an analysis ([tags.md](tags.md#trust-dict_formsuncertain)).
 
-`freq_rank` and `level` are empty until package W03.
+`freq_rank` and `level` come from the level word lists, below.
+
+## Level word lists
+
+**The levels are this project's own estimate**, not an official or checked grading. No open graded
+word list for Hungarian exists.
+
+`app/content/wordlists/levels.tsv` (`lemma`, `pos`, `rank`, `level`, `source`; CC BY-SA 4.0) is
+committed, with a row for every ranked word; `level` is empty where a word has a rank only.
+`npm run dict:import` copies it onto the live words after every run, so a fresh import keeps ranks
+and levels. Retired words get neither. Code that grades text uses `allowedLemmas(level)` in
+`app/src/lib/server/dict/levels.ts`, which reads the file, not the database.
+
+A word's level is the lowest of:
+
+1. the level of the first course lesson that teaches it as a `vocab:` item (`course`);
+2. A1 if it is in a theme list, `app/content/wordlists/themes/*.txt` (`theme`);
+3. its frequency rank: 1 to 600 A1, to 1,500 A2, to 3,000 B1, to 5,000 B2 (`frequency`).
+
+**Rank.** Each form in [FrequencyWords](https://github.com/hermitdave/FrequencyWords) `hu_50k.txt`
+(film and TV subtitles) is looked up among the dictionary's words and forms. Where one spelling can
+be several words, the language service's lemma and part of speech of the bare form decide. With the
+dictionary of 2026-10-30, 94.10% of the file's total count was assigned (5.38% not in the
+dictionary, mostly names; 0.51% ambiguous and unresolved), and 11,711 words got a rank.
+
+**Unsuitable words.** `excluded.tsv` (strong swear words, sexual vulgarities, slurs, plain
+insults) takes a word's level away and leaves its rank, so the look-up still explains it.
+`kept.tsv` lists words the dictionary calls vulgar, offensive or derogatory for a secondary sense
+only. `npm run dict:levels` fails and names any levelled word with such a label that is on neither.
+
+**The theme lists** are this project's own selection: written by an AI agent as words a child's story
+might use, then checked by a second model. They are not copied from a published list.
+
+**Where it can be wrong.**
+
+- Subtitles are talk from films: police and violence words rank high, and bookish or classroom words
+  rank low. An unsuitable word the dictionary does not label is found only by review.
+- A bare form has no context, so the service sometimes picks the wrong homograph, and the count
+  then goes to the wrong word or part of speech (the solfège note `mi` ranks 311, from forms of
+  `mi` (we, what)).
+- A course or theme word is matched to the homograph whose meaning shares an English word with the
+  lesson's; with no such match, every homograph gets the level.
+- **Levels belong to spellings** in `allowedLemmas`: `vár` is allowed at A1 as "to wait", and that
+  also lets through `vár` (castle), which is B2. Story checks need to know this.
+- Phrases taught as `vocab:` items, and names, get no level from frequency.
+
+**Rebuilding** (after the course, a theme list or the dictionary changes):
+
+```bash
+scripts/dev-setup.sh --with-nlp --with-dictionary
+source scripts/dev-env.sh && cd app && npm run dict:levels
+```
+
+The command reads the sense labels from the file the dictionary was imported from
+(`~/.cache/magyarul/raw-wiktextract-data.jsonl.gz`, or `--dictionary <file>`).
+
+The frequency file is downloaded to `~/.cache/magyarul/`. Commit the new `levels.tsv`; on the
+production host `npm run dict:import` then applies it.
 
 ## Looking a word up
 

@@ -48,6 +48,7 @@
 
   // The time left comes from the server and is counted down on a clock the learner cannot set.
   onMount(() => {
+    restore(); // before anything can be typed or handed in
     ready = true;
     // From when the server's answer arrived, not from now: loading the scripts takes time off the clock too.
     const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
@@ -74,6 +75,37 @@
   const unconfirmed = new Set<string>();
   let sending = false;
 
+  // Also kept in the tab until the server has them: a reload can be served before the last save
+  // arrives, and the new page must still show it, send it again and hand it in.
+  // shortcut: seen again only by this section while it is open; reporting one that a section closed
+  // on during the reload would need the server to say whether it was counted.
+  // svelte-ignore state_referenced_locally
+  const KEPT = `lh.exam.${attemptId}.${section.id}`;
+  function keep() {
+    try {
+      const kept = [...unconfirmed].map((id) => [id, [answers[id] ?? null, revisions[id]]]);
+      if (kept.length) sessionStorage.setItem(KEPT, JSON.stringify(Object.fromEntries(kept)));
+      else sessionStorage.removeItem(KEPT);
+    } catch {
+      // storage is blocked: only the request sent on leaving is left
+    }
+  }
+  function restore() {
+    try {
+      const kept: Record<string, [Answer, number]> = JSON.parse(sessionStorage.getItem(KEPT) ?? '{}');
+      for (const [id, [value, revision]] of Object.entries(kept)) {
+        if (revision <= (revisions[id] ?? 0)) continue; // saved after all, or a newer one is
+        answers[id] = value;
+        revisions[id] = revision;
+        unconfirmed.add(id);
+      }
+    } catch {
+      return; // storage is blocked
+    }
+    keep();
+    save();
+  }
+
   const post = (ids: string[]) =>
     fetch(`/exams/${examId}/run/answer`, {
       method: 'POST',
@@ -95,13 +127,19 @@
       if (res?.status === 409 || res?.status === 412) {
         // Closed, or another account (412: AccountCheck.svelte did not even send it). The answer in hand was not taken, and the learner must hear it.
         refused = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
+        if (res.status === 409) {
+          unconfirmed.clear(); // closed for good: nothing to bring back after a reload
+          keep();
+        }
         return;
       }
       unsaved = !res?.ok;
-      if (!res || res.status >= 500) await new Promise((resolve) => setTimeout(resolve, 1000));
+      // Whatever else was not accepted is tried again, never dropped.
+      if (!res?.ok) await new Promise((resolve) => setTimeout(resolve, 1000));
       else if (revisions[id] === revision) {
-        if (res.ok && (await res.json()).stale.length) refused = 'A newer answer from another tab is the one saved.';
+        if ((await res.json()).stale.length) refused = 'A newer answer from another tab is the one saved.';
         unconfirmed.delete(id);
+        keep();
       }
     }
     sending = false;
@@ -112,6 +150,7 @@
     // The time of the edit, so that edits made in two tabs keep their order.
     revisions[id] = Math.max(Date.now(), (revisions[id] ?? 0) + 1);
     unconfirmed.add(id);
+    keep();
     save();
   }
 
