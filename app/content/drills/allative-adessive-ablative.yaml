@@ -1,0 +1,223 @@
+id: drill-allative-adessive-ablative
+title: "To the doctor, by the window, from Anna"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:person-nal-hoz-tol"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-go-to
+    ask: form
+    hu: "Holnap a(z) ___ megyek."
+    en: "I'm going to ___ tomorrow."
+    pos: noun
+    tags: [allative, sg]
+    why: "To a person: -hoz, -hez or -höz."
+    fillers: { orvos: the doctor, fogorvos: the dentist, fodrász: the hairdresser, ügyvéd: the lawyer, nagymama: Grandma's, igazgató: the director }
+  - id: walks-over-to
+    ask: form
+    hu: "A gyerek lassan a(z) ___ megy."
+    en: "The child slowly walks over to the ___."
+    pos: noun
+    tags: [allative, sg]
+    fillers: { ablak: window, ajtó: door, asztal: table, kutya: dog, tábla: board, nő: woman, tükör: mirror, tanár: teacher }
+  - id: live-close-to
+    ask: form
+    hu: "Közel lakunk a(z) ___."
+    en: "We live close to the ___."
+    pos: noun
+    tags: [allative, sg]
+    why: "közel (close) goes with -hoz, -hez or -höz."
+    fillers: { iskola: school, folyó: river, erdő: forest, állomás: station, park: park, tenger: sea, híd: bridge, központ: centre }
+  - id: question-for
+    ask: form
+    hu: "Kérdésem van a(z) ___."
+    en: "I have a question for the ___."
+    pos: noun
+    tags: [allative, sg]
+    why: "A question goes to a person: -hoz, -hez or -höz."
+    fillers: { tanár: teacher, orvos: doctor, rendőr: police officer, igazgató: director, ügyvéd: lawyer, polgármester: mayor, szakács: cook }
+  - id: dog-runs-to
+    ask: form
+    hu: "A kutya a(z) ___ fut."
+    en: "The dog is running to the ___."
+    pos: noun
+    tags: [allative, sg]
+    fillers: { kapu: gate, ajtó: door, gyerek: child, kislány: little girl, folyó: river, fa: tree, kerítés: fence }
+  - id: chair-over-to
+    ask: form
+    hu: "A széket a(z) ___ viszem."
+    en: "I'm taking the chair over to the ___."
+    pos: noun
+    tags: [allative, sg]
+    fillers: { ablak: window, asztal: table, ajtó: door, fal: wall, ágy: bed, tükör: mirror, tűz: fire }
+  - id: peter-is-at
+    ask: form
+    hu: "Péter most a(z) ___ van."
+    en: "Péter is at ___ now."
+    pos: noun
+    tags: [adessive, sg]
+    why: "At somebody's place: -nál or -nél."
+    fillers: { orvos: the doctor's, fogorvos: the dentist's, fodrász: the hairdresser's, polgármester: the mayor's, nagymama: Grandma's, ügyvéd: the lawyer's }
+  - id: we-meet-by
+    ask: form
+    hu: "A(z) ___ találkozunk."
+    en: "We're meeting by the ___."
+    pos: noun
+    tags: [adessive, sg]
+    why: "By a place, not in it: -nál or -nél."
+    fillers: { híd: bridge, megálló: stop, kapu: gate, templom: church, mozi: cinema, szökőkút: fountain, bejárat: entrance, iskola: school }
+  - id: child-stands-by
+    ask: form
+    hu: "A gyerek a(z) ___ áll."
+    en: "The child is standing by the ___."
+    pos: noun
+    tags: [adessive, sg]
+    fillers: { ablak: window, ajtó: door, kapu: gate, tábla: board, tükör: mirror, asztal: table, kerítés: fence }
+  - id: lunch-at
+    ask: form
+    hu: "Vasárnap a(z) ___ ebédelünk."
+    en: "On Sunday we're having lunch at ___."
+    pos: noun
+    tags: [adessive, sg]
+    why: "At somebody's place: -nál or -nél."
+    fillers: { nagymama: Grandma's, nagypapa: Grandpa's, nagyi: Granny's, főnök: the boss's, tanárnő: the teacher's, igazgató: the director's }
+  - id: key-is-with
+    ask: form
+    hu: "A kulcs a(z) ___ van."
+    en: "The key is with the ___."
+    pos: noun
+    tags: [adessive, sg]
+    why: "With somebody, meaning they have it: -nál or -nél."
+    fillers: { szomszéd: neighbour, tanár: teacher, sofőr: driver, rendőr: police officer, igazgató: director, gyerek: child, orvos: doctor }
+  - id: car-stands-by
+    ask: form
+    hu: "Egy autó áll a(z) ___."
+    en: "A car is standing by the ___."
+    pos: noun
+    tags: [adessive, sg]
+    fillers: { kapu: gate, ház: house, bejárat: entrance, templom: church, kerítés: fence, bolt: shop, híd: bridge }
+  - id: coming-from
+    ask: form
+    hu: "Most jövök a(z) ___."
+    en: "I'm just coming from ___."
+    pos: noun
+    tags: [ablative, sg]
+    why: "From a person: -tól or -től."
+    fillers: { orvos: the doctor's, fogorvos: the dentist's, fodrász: the hairdresser's, polgármester: the mayor's, nagymama: Grandma's, ügyvéd: the lawyer's }
+  - id: letter-from
+    ask: form
+    hu: "Levelet kaptam a(z) ___."
+    en: "I got a letter from the ___."
+    pos: noun
+    tags: [ablative, sg]
+    why: "From a person: -tól or -től."
+    fillers: { tanár: teacher, ügyvéd: lawyer, igazgató: director, polgármester: mayor, orvos: doctor, szomszéd: neighbour, főnök: boss }
+  - id: far-from
+    ask: form
+    hu: "Messze vagyunk a(z) ___."
+    en: "We are far from the ___."
+    pos: noun
+    tags: [ablative, sg]
+    why: "messze (far) goes with -tól or -től."
+    fillers: { város: city, tenger: sea, állomás: station, központ: centre, iskola: school, folyó: river, falu: village, határ: border }
+  - id: afraid-of
+    ask: form
+    hu: "A gyerek fél a(z) ___."
+    en: "The child is afraid of the ___."
+    pos: noun
+    tags: [ablative, sg]
+    why: "fél (to be afraid) goes with -tól or -től."
+    fillers: { kutya: dog, orvos: doctor, víz: water, kígyó: snake, vihar: storm, pók: spider, egér: mouse, farkas: wolf }
+  - id: one-step-from
+    ask: form
+    hu: "Egy lépésre állok a(z) ___."
+    en: "I'm standing one step away from the ___."
+    pos: noun
+    tags: [ablative, sg]
+    fillers: { ablak: window, ajtó: door, fal: wall, kapu: gate, tábla: board, folyó: river, tűz: fire }
+  - id: ask-for-something
+    ask: form
+    hu: "Kérek valamit a(z) ___."
+    en: "I ask the ___ for something."
+    pos: noun
+    tags: [ablative, sg]
+    why: "You ask for something from a person: -tól or -től."
+    fillers: { tanár: teacher, szomszéd: neighbour, orvos: doctor, főnök: boss, rendőr: police officer, nővér: nurse, igazgató: director }
+  - id: dentist-to
+    ask: choice
+    hu: "Fáj a fogam, ezért ___ megyek."
+    en: "My tooth hurts, so I'm going to the dentist."
+    options: ["a fogorvoshoz", "a fogorvosba"]
+    answer: "a fogorvoshoz"
+    why: "To a person: -hoz, -hez or -höz."
+  - id: doctor-at
+    ask: choice
+    hu: "Anna ___ van."
+    en: "Anna is at the doctor's."
+    options: ["az orvosnál", "az orvosban"]
+    answer: "az orvosnál"
+    why: "At somebody's place: -nál or -nél."
+  - id: doctor-from
+    ask: choice
+    hu: "Péter most jön ___."
+    en: "Péter is just coming from the doctor's."
+    options: ["az orvostól", "az orvosból"]
+    answer: "az orvostól"
+    why: "From a person: -tól or -től."
+  - id: peter-to
+    ask: choice
+    hu: "Este ___ megyek."
+    en: "This evening I'm going to Péter's."
+    options: ["Péterhez", "Péternél"]
+    answer: "Péterhez"
+    why: "To somebody's place: -hoz, -hez or -höz."
+  - id: peter-at
+    ask: choice
+    hu: "Tegnap ___ voltam."
+    en: "Yesterday I was at Péter's."
+    options: ["Péternél", "Péterhez"]
+    answer: "Péternél"
+    why: "At somebody's place: -nál or -nél."
+  - id: shop-by
+    ask: choice
+    hu: "___ találkozunk, nem bent."
+    en: "We're meeting by the shop, not inside."
+    options: ["A boltnál", "A boltban"]
+    answer: "A boltnál"
+    why: "By a place, not in it: -nál or -nél."
+  - id: window-by
+    ask: choice
+    hu: "A macska ___ ül."
+    en: "The cat is sitting by the window."
+    options: ["az ablaknál", "az ablakhoz"]
+    answer: "az ablaknál"
+    why: "Next to something: -nál or -nél. Moving towards it: -hoz, -hez or -höz."
+  - id: door-to
+    ask: choice
+    hu: "Anna ___ fut."
+    en: "Anna is running to the door."
+    options: ["az ajtóhoz", "az ajtótól"]
+    answer: "az ajtóhoz"
+    why: "To it: -hoz, -hez or -höz. Away from it: -tól or -től."
+  - id: anna-from
+    ask: choice
+    hu: "Ezt a virágot ___ kaptam."
+    en: "I got this flower from Anna."
+    options: ["Annától", "Annából"]
+    answer: "Annától"
+    why: "From a person: -tól or -től."
+  - id: school-far-from
+    ask: choice
+    hu: "Nem lakunk messze ___."
+    en: "We don't live far from the school."
+    options: ["az iskolától", "az iskolából"]
+    answer: "az iskolától"
+    why: "messze (far) goes with -tól or -től."

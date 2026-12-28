@@ -3,7 +3,7 @@ id: fixture-short-clock
 exam: ecl
 level: A2
 title: "Test fixture: a very short exam"
-version: 3
+version: 4
 status: draft
 passRule:
   - id: each
@@ -45,4 +45,6 @@ sections:
     stages:
       - kind: introduction
         lang: { prompt: en }
+        minutes: 15
         prompts: ["Introduce yourself."]
+        samples: ["Anna vagyok."]

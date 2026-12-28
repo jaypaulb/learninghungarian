@@ -1,0 +1,203 @@
+id: drill-dative
+title: "To and for someone: the dative"
+skill: dative
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:dative-nak-nek"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: give-apple
+    ask: form
+    hu: "Adok egy almát a(z) ___."
+    en: "I'm giving an apple to the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { gyerek: child, lány: girl, fiú: boy, ló: horse, tanár: teacher, majom: monkey, nő: woman }
+  - id: buy-flowers
+    ask: form
+    hu: "Virágot veszek a(z) ___."
+    en: "I'm buying flowers for ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { tanárnő: the teacher, nagymama: Grandma, szomszéd: the neighbour, menyasszony: the bride, hölgy: the lady, orvos: the doctor }
+  - id: write-letter
+    ask: form
+    hu: "Írok egy levelet a(z) ___."
+    en: "I'm writing a letter to the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { igazgató: director, polgármester: mayor, tanár: teacher, ügyvéd: lawyer, bank: bank, miniszter: minister, szomszéd: neighbour }
+  - id: show-picture
+    ask: form
+    hu: "Megmutatom a képet a(z) ___."
+    en: "I'm showing the picture to the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { orvos: doctor, rendőr: police officer, gyerek: child, nyomozó: detective, művész: artist, vendég: guest, tanár: teacher }
+  - id: make-coffee-for
+    ask: form
+    hu: "Főzök egy kávét a(z) ___."
+    en: "I'm making a coffee for the ___."
+    pos: noun
+    tags: [dative, sg]
+    why: "For somebody: -nak or -nek."
+    fillers: { vendég: guest, szomszéd: neighbour, néni: old lady, kertész: gardener, látogató: visitor, főnök: boss, szakács: cook }
+  - id: not-telling
+    ask: form
+    hu: "Nem mondom meg a(z) ___."
+    en: "I'm not telling the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { tanár: teacher, főnök: boss, rendőr: police officer, szomszéd: neighbour, igazgató: director, orvos: doctor }
+  - id: send-message
+    ask: form
+    hu: "Küldök egy üzenetet a(z) ___."
+    en: "I'm sending a message to the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { főnök: boss, edző: coach, csapat: team, ügyfél: client, tanárnő: teacher, család: family, sofőr: driver }
+  - id: give-water
+    ask: form
+    hu: "Vizet adok a(z) ___."
+    en: "I'm giving water to the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { kutya: dog, macska: cat, virág: flower, ló: horse, növény: plant, beteg: patient, tehén: cow, madár: bird }
+  - id: say-hello
+    ask: form
+    hu: "Köszönök a(z) ___."
+    en: "I say hello to the ___."
+    pos: noun
+    tags: [dative, sg]
+    why: "köszön (to say hello) goes with -nak or -nek."
+    fillers: { szomszéd: neighbour, tanár: teacher, sofőr: driver, vendég: guest, hölgy: lady, bácsi: old man }
+  - id: likes-film
+    ask: form
+    hu: "A film tetszik a(z) ___."
+    en: "The ___ likes the film."
+    pos: noun
+    tags: [dative, sg]
+    why: "The film pleases somebody: the person who likes it takes -nak or -nek."
+    fillers: { közönség: audience, gyerek: child, lány: girl, nő: woman, család: family, vendég: guest, tanár: teacher }
+  - id: good-room-for
+    ask: form
+    hu: "Ez a szoba jó lesz a(z) ___."
+    en: "This room will be good for the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { baba: baby, vendég: guest, gyerek: child, család: family, lány: girl, fiú: boy, beteg: patient }
+  - id: has-a-car
+    ask: form
+    hu: "A(z) ___ van autója."
+    en: "The ___ has a car."
+    pos: noun
+    tags: [dative, sg]
+    why: "The one who has something takes -nak or -nek."
+    fillers: { tanár: teacher, orvos: doctor, szomszéd: neighbour, igazgató: director, nő: woman, színész: actor, cég: company }
+  - id: needs-money
+    ask: form
+    hu: "A(z) ___ sok pénz kell."
+    en: "The ___ needs a lot of money."
+    pos: noun
+    tags: [dative, sg]
+    why: "kell (is needed): the one who needs it takes -nak or -nek."
+    fillers: { cég: company, város: city, kórház: hospital, iskola: school, család: family, csapat: team, színház: theatre }
+  - id: bring-toy
+    ask: form
+    hu: "Hozok egy játékot a(z) ___."
+    en: "I'm bringing a toy for the ___."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { kutya: dog, macska: cat, baba: baby, gyerek: child, kislány: little girl, kisfiú: little boy }
+  - id: i-answer
+    ask: form
+    hu: "Válaszolok a(z) ___."
+    en: "I'm answering the ___."
+    pos: noun
+    tags: [dative, sg]
+    why: "Answering a person: -nak or -nek."
+    fillers: { tanár: teacher, rendőr: police officer, nyomozó: detective, nővér: nurse, ügyfél: client, újságíró: journalist, riporter: reporter }
+  - id: tell-news
+    ask: form
+    hu: "Elmondom a hírt a(z) ___."
+    en: "I'm telling the ___ the news."
+    pos: noun
+    tags: [dative, sg]
+    fillers: { család: family, csapat: team, szomszéd: neighbour, főnök: boss, osztály: class, újságíró: journalist }
+  - id: anna-to
+    ask: choice
+    hu: "___ adom a könyvet."
+    en: "I'm giving the book to Anna."
+    options: ["Annának", "Annát"]
+    answer: "Annának"
+    why: "The person who gets it takes -nak or -nek; the thing takes -t."
+  - id: teacher-object
+    ask: choice
+    hu: "Ismerem ___."
+    en: "I know the teacher."
+    options: ["a tanárt", "a tanárnak"]
+    answer: "a tanárt"
+    why: "The one you know is the object: -t."
+  - id: peter-help
+    ask: choice
+    hu: "Segítek ___."
+    en: "I'm helping Péter."
+    options: ["Péternek", "Pétert"]
+    answer: "Péternek"
+    why: "Here the person who gets help takes -nak or -nek."
+  - id: peter-wait
+    ask: choice
+    hu: "Várom ___."
+    en: "I'm waiting for Péter."
+    options: ["Pétert", "Péternek"]
+    answer: "Pétert"
+    why: "The one you wait for is the object of várom: -t."
+  - id: doctor-go-to
+    ask: choice
+    hu: "Holnap ___ megyek."
+    en: "Tomorrow I'm going to the doctor."
+    options: ["az orvoshoz", "az orvosnak"]
+    answer: "az orvoshoz"
+    why: "Going to a person: -hoz, -hez or -höz."
+  - id: doctor-give-to
+    ask: choice
+    hu: "A papírt ___ adom."
+    en: "I'm giving the paper to the doctor."
+    options: ["az orvosnak", "az orvoshoz"]
+    answer: "az orvosnak"
+    why: "Giving to a person: -nak or -nek."
+  - id: anna-write
+    ask: choice
+    hu: "Levelet írok ___."
+    en: "I'm writing a letter to Anna."
+    options: ["Annának", "Annánál"]
+    answer: "Annának"
+    why: "Writing to a person: -nak or -nek."
+  - id: anna-got-from
+    ask: choice
+    hu: "Virágot kaptam ___."
+    en: "I got flowers from Anna."
+    options: ["Annától", "Annának"]
+    answer: "Annától"
+    why: "From a person: -tól or -től."
+  - id: anna-bought-for
+    ask: choice
+    hu: "Virágot vettem ___."
+    en: "I bought flowers for Anna."
+    options: ["Annának", "Annától"]
+    answer: "Annának"
+    why: "The person you buy something for takes -nak or -nek."
+  - id: family-likes
+    ask: choice
+    hu: "___ tetszik a ház."
+    en: "The family likes the house."
+    options: ["A családnak", "A családot"]
+    answer: "A családnak"
+    why: "The house pleases somebody: the person who likes it takes -nak or -nek."

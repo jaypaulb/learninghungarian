@@ -7,7 +7,7 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Line } from '$lib/conversation';
 import { POST } from '../../../routes/api/conversation/+server';
 import * as budget from './budget';
-import { addWord, findScenario, findSession, finish, MAX_PROMPT_BYTES, say, turn, turnMessages, type Scenario } from './conversation';
+import { addWord, feedbackMessages, findScenario, findSession, finish, MAX_PROMPT_BYTES, promptBytes, say, turn, turnMessages, type Scenario } from './conversation';
 
 vi.mock('./budget', async (original) => {
   const real = await original<typeof import('./budget')>();
@@ -186,6 +186,23 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     expect((await finish(userId, coffee, (await findSession(userId, id))!)).goals).toHaveLength(3);
   });
 
+  it('refuses a turn whose conversation could not get its feedback', async () => {
+    const sessionId = randomUUID();
+    const long = '€'.repeat(MAX_REPLY_CHARS);
+    model(...Array<string>(20).fill(long));
+    const text = '\u0001'.repeat(MAX_LEARNER_CHARS);
+    const roomy = { ...coffee, maxTurns: 30 };
+    let n = 0;
+    await expect(
+      (async () => {
+        for (; n < 30; n++) await say(userId, roomy, { sessionId, n, text, spoken: false });
+      })()
+    ).rejects.toMatchObject({ status: 413 });
+    const session = (await findSession(userId, sessionId))!;
+    expect(session.transcript).toHaveLength(1 + 2 * n);
+    expect(promptBytes(feedbackMessages(coffee, session.transcript))).toBeLessThanOrEqual(MAX_PROMPT_BYTES);
+  });
+
   it('keeps the learner text inside its delimiter', () => {
     const messages = turnMessages(coffee, [
       { role: 'ai', text: coffee.opening.hu },
@@ -202,8 +219,8 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
       if (i < 19) largest.push({ role: 'ai', text: '€'.repeat(MAX_REPLY_CHARS) });
     }
     // The longest scenario the content schema allows adds less than 4,000 characters.
-    const bytes = turnMessages(coffee, largest).reduce((n, m) => n + Buffer.byteLength(m.content), 0);
-    expect(bytes + 4000 * 3).toBeLessThan(MAX_PROMPT_BYTES);
+    expect(promptBytes(turnMessages(coffee, largest)) + 4000 * 3).toBeLessThan(MAX_PROMPT_BYTES);
+    expect(promptBytes(feedbackMessages(coffee, largest)) + 4000 * 3).toBeLessThan(MAX_PROMPT_BYTES);
 
     vi.stubEnv('ANTHROPIC_API_KEY', 'sk-x');
     vi.stubEnv('AI_PRICES', '{"fake":{"inPerMTok":1,"outPerMTok":1}}');

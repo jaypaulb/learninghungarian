@@ -1,0 +1,74 @@
+id: sample-speaking
+exam: ecl
+level: A2
+title: "Sample speaking exam: free time"
+description: "The three stages of the speaking exam: a warm-up, a conversation with another candidate and a talk about four pictures. Our own questions and pictures; an AI takes the part of the examiner and of the other candidate."
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Stages, times and criteria: docs/exams/ecl.md (https://ecl.hu/vizsgastruktura/, https://ecl.hu/a-beszedkeszseg-ertekelesi-kriteriumai/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+passRule:
+  - id: hungary-state
+    label: "40% in the speaking module: the least a module may have for the state-recognised certificate in Hungary, which also needs 60% on average over all four"
+    minEach: 0.4
+  - id: international
+    label: "60% in the speaking module: what each module needs outside Hungary and for the international certificate"
+    minEach: 0.6
+sections:
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 15
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 3
+        prompts:
+          - "Jó napot kívánok! Hogy van ma?"
+          - "Mióta tanul magyarul?"
+          - "Miért tanul magyarul?"
+        samples:
+          - "Jó napot kívánok! Köszönöm, jól vagyok. Egy éve tanulok magyarul, mert szeretem Budapestet."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 6
+        prompts:
+          - "Beszélgessenek a hétvégéről! Mit szeretnek csinálni szombaton?"
+          - "Tervezzenek egy közös programot szombatra!"
+          - "Hova mennek, és hol találkoznak?"
+        samples:
+          - "Szombaton szeretek kirándulni. Te is szeretsz sétálni? Menjünk együtt a Margit-szigetre! Találkozzunk tíz órakor a hídnál."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 6
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen a szabadidőről! Mit csinálnak az emberek?"
+          - "Ön mit szeret csinálni a szabadidejében?"
+          - "Melyik programot választaná, és miért?"
+        images:
+          - file: exams/free-time-bikes.webp
+            alt: Two adults riding bicycles along a path beside a river on a sunny day.
+            prompt: A man and a woman riding bicycles side by side on a path beside a wide river, green trees, sunny day.
+            seed: 411
+          - file: exams/free-time-cooking.webp
+            alt: A man and a child cooking together in a kitchen.
+            prompt: A father and his young daughter cooking together at a kitchen counter, the father chopping vegetables, the girl stirring a pot with a wooden spoon.
+            seed: 512
+          - file: exams/free-time-reading.webp
+            alt: A woman reading a book in an armchair by a window with a cat beside her.
+            prompt: A woman reading a book in a comfortable armchair beside a window, a sleeping grey cat on the armrest, rain outside, a warm lamp.
+            seed: 413
+          - file: exams/free-time-football.webp
+            alt: Two friends playing football in a park.
+            prompt: Four young adults playing football on the grass in a park, running apart from each other with their arms swinging freely, one of them kicking the ball.
+            seed: 517
+        samples:
+          - "A képeken az emberek a szabadidejüket töltik. Az első képen egy nő és egy férfi biciklizik a folyó mellett. A második képen egy apa és a lánya főz a konyhában. A harmadik képen egy nő olvas, mellette egy macska alszik. A negyedik képen két fiatal focizik a parkban."
+          - "Én a szabadidőmben szívesen olvasok, de sportolni is szeretek. A biciklizést választanám, mert egészséges."

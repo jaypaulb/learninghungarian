@@ -3,6 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import { voice } from '$lib/voice';
+  import { startRecording, type Recording } from '$lib/speech/record';
   import {
     HUNGARIAN_LETTERS,
     isOver,
@@ -54,9 +55,10 @@
     autoplay = localStorage.getItem('speak-autoplay') === '1';
   });
   onDestroy(() => {
+    take++;
     player?.pause();
     spoken.forEach((url) => URL.revokeObjectURL(url));
-    recorder?.stream.getTracks().forEach((t) => t.stop());
+    recorder?.cancel();
   });
 
   async function play(text: string) {
@@ -93,7 +95,8 @@
   async function send(e: Event) {
     e.preventDefault();
     const text = input.replace(/\s+/g, ' ').trim();
-    if (!text || busy || over) return;
+    // Not while a recording is on its way: its text would be taken for typed text.
+    if (!text || busy || over || phase !== 'idle') return;
     busy = true;
     problem = '';
     const n = turns;
@@ -120,6 +123,9 @@
   async function end() {
     busy = true;
     problem = '';
+    take++;
+    recorder?.cancel();
+    phase = 'idle';
     try {
       feedback = (await post({ action: 'finish' })).feedback;
     } catch (err) {
@@ -149,14 +155,14 @@
   }
 
   // -- the microphone --------------------------------------------------------
-  let recorder: MediaRecorder | null = null;
+  let recorder: Recording | null = null;
+  // Raised whenever a start still waiting for the microphone is no longer wanted.
+  let take = 0;
 
   async function record() {
     problem = '';
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      return void (problem = "Your browser doesn't support recording here. Type your reply instead.");
-    }
     phase = 'starting';
+    const mine = ++take;
     // The server reads a recording only for a conversation that has been started.
     if (turns === 0) {
       try {
@@ -166,36 +172,33 @@
         return void (problem = (err as Error).message);
       }
     }
-    let stream: MediaStream;
+    if (mine !== take) return;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch {
+      const started = await startRecording(20, transcribe, () => mine === take);
+      if (!started) return;
+      recorder = started;
+      phase = 'recording';
+    } catch (err) {
+      if (mine !== take) return;
       phase = 'idle';
-      return void (problem = 'The microphone is blocked. Allow it in the address bar, or type your reply.');
+      problem = `${(err as Error).message} Type your reply instead.`;
     }
-    const chunks: BlobPart[] = [];
-    const rec = new MediaRecorder(stream, { audioBitsPerSecond: 32_000 }); // 20 s stays well under the server's limit
-    recorder = rec;
-    rec.ondataavailable = (e) => chunks.push(e.data);
-    rec.onstop = async () => {
-      clearTimeout(limit);
-      stream.getTracks().forEach((t) => t.stop());
-      phase = 'transcribing';
-      const form = new FormData();
-      form.append('audio', new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), 'speech.webm');
-      const res = await fetch('/api/conversation/transcribe', { method: 'POST', body: form }).catch(() => null);
-      const body = await res?.json().catch(() => null);
-      phase = 'idle';
-      if (!res?.ok) return void (problem = body?.message ?? 'The recording could not be read. Type your reply instead.');
-      heard = body.transcript.replace(/\s+/g, ' ').trim();
-      if (!heard) return void (problem = 'Nothing was heard. Try again, or type your reply.');
-      input = heard;
-      await tick();
-      box?.focus();
-    };
-    rec.start();
-    const limit = setTimeout(() => rec.state === 'recording' && rec.stop(), 20_000);
-    phase = 'recording';
+  }
+
+  async function transcribe(audio: Blob) {
+    phase = 'transcribing';
+    const form = new FormData();
+    form.append('audio', audio, 'speech.webm');
+    const res = await fetch('/api/conversation/transcribe', { method: 'POST', body: form }).catch(() => null);
+    const body = await res?.json().catch(() => null);
+    phase = 'idle';
+    if (!res?.ok) return void (problem = body?.message ?? 'The recording could not be read. Type your reply instead.');
+    const text = body.transcript.replace(/\s+/g, ' ').trim();
+    // Checked first: an empty take must not strip an earlier one of its "heard" mark.
+    if (!text) return void (problem = 'Nothing was heard. Try again, or type your reply.');
+    input = heard = text;
+    await tick();
+    box?.focus();
   }
 
   const button = 'min-h-11 rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-40';
