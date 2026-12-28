@@ -407,11 +407,13 @@ const course = {
   hungarianStrings({ lessons, assessments }) {
     return [...assessments, ...lessons].flatMap((doc) => {
       const c = collector(doc.file);
+      c.mark(doc.hungarianInEnglish);
       c.en(doc.title, 'title');
       c.en(doc.description, 'description');
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
+      c.unmet();
       // The review cards are not on the lesson page: queued, but not part of its label.
       const cards = collector(doc.file);
       for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
@@ -1192,9 +1194,11 @@ const grammar = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ d) => {
       const c = collector(d.file);
+      c.mark(d.hungarianInEnglish);
       c.en(d.title, 'title');
       c.en(d.summary, 'summary');
       d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      c.unmet();
       return c.list;
     });
   },

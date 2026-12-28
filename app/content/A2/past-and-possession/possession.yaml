@@ -1,6 +1,6 @@
 id: a2-possession
 title: "Possession: my, your, his, our…"
-version: 2
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -20,6 +20,11 @@ sources:
   - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.)"
   - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
 defaultSkills: [possessive-endings]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna autója"
+  - "Van egy kutyám"
+  - "Anna autója."
 blocks:
   - type: prose
     payload:

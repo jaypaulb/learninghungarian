@@ -1,6 +1,6 @@
 id: a2-weather-seasons
 title: "Weather & seasons: Milyen idő van?"
-version: 2
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -21,6 +21,13 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Közel és távol”"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [weather]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Milyen idő van?"
+  - "Húsz fok van"
+  - "Süt a nap"
+  - "Esik az eső"
+  - "Hideg van, mínusz öt fok"
 blocks:
   - type: prose
     payload:

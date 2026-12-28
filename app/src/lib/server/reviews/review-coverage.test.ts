@@ -10,7 +10,7 @@ type Path = (string | number)[];
 type Doc = Record<string, any>;
 
 /** What is deliberately not reviewed: the only list, each entry with its reason. */
-const NOT_REVIEWED: { why: string; path: RegExp }[] = [
+const NOT_REVIEWED: { why: string; path: RegExp; when?: (doc: Doc) => boolean }[] = [
   // Names the files and the importer use; a learner never reads them as text.
   { why: 'ids, keys and file names', path: /(^|\.)(id|file|moduleId|series|skill|drill|redirect|exam|lemmaOf)$|(^|\.)(lessons|related|prerequisites)\.\d+$/ },
   { why: 'settings: which kind of thing, which language, which level', path: /(^|\.)(type|kind|ask|of|mode|status|level|tier|register|voice|speaker)$|(^|\.)lang(\.|$)/ },
@@ -23,7 +23,9 @@ const NOT_REVIEWED: { why: string; path: RegExp }[] = [
   { why: 'who checked a hand-typed table, and why it has no dictionary check', path: /(^|\.)handTyped\./ },
   { why: 'the instruction a picture was drawn from; its alt text is reviewed', path: /(^|\.)images\.\d+\.prompt$|(^|\.)illustration\.prompt$/ },
   // English that frames a page and translates nothing. A Hungarian sentence quoted in it is queued.
-  { why: 'headings and framing in English', path: /^(title|description|objectives\.\d+|summary|setting|aiRole|learnerRole|goals\.\d+)$|^sections\.\d+\.title$|(^|\.)headers\.\d+$/ },
+  { why: 'headings and framing in English', path: /^(description|objectives\.\d+|summary|setting|aiRole|learnerRole|goals\.\d+)$|^sections\.\d+\.title$|(^|\.)headers\.\d+$/ },
+  // A title with a `titleEn` beside it is the Hungarian one, and is checked like any other.
+  { why: 'a title in English', path: /^title$/, when: (doc) => doc.titleEn === undefined },
   // The queue holds whole sentences (docs/content-authoring.md, "Native review").
   { why: 'word tiles: the sentence they build is queued', path: /\.payload\.words\.\d+$|^frames\.\d+\.(words|tiles)\.\d+$/ }
 ];
@@ -134,7 +136,7 @@ describe('the review queue covers all a learner reads', () => {
       const before = hashes(name, doc);
       for (const path of strings(doc)) {
         const where = path.join('.');
-        if (NOT_REVIEWED.some((n) => n.path.test(where)) || wrongChoice(doc, path)) continue;
+        if (NOT_REVIEWED.some((n) => n.path.test(where) && (n.when?.(doc) ?? true)) || wrongChoice(doc, path)) continue;
         const changed = structuredClone(doc);
         set(changed, path, `${at(doc, path)} Zq`);
         if (hashes(name, changed) === before && !alone(name, doc, path)) unseen.push(`${doc.id ?? name} ${where}`);

@@ -1,6 +1,6 @@
 id: b1-news-current-events
 title: "Local news and giving your opinion"
-version: 3
+version: 4
 position: 4
 status: reviewed
 provenance:
@@ -20,6 +20,18 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
 defaultSkills: [opinions]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Úgy gondolom"
+  - "Úgy gondolom, (hogy) ez jó hír."
+  - "Szerintem ez jó hír."
+  - "Úgy gondolom, hogy ez jó hír."
+  - "Egyetértek, a jegy drága."
+  - "Nem értek egyet, a busz is jó."
+  - "Igazad van, ez rossz hír."
+  - "Nem vagyok benne biztos, hogy jó ötlet."
+  - "Nem értek egyet"
+  - "Egyetértek veled."
 blocks:
   - type: prose
     payload:

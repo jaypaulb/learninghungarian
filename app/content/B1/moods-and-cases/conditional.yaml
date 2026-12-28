@@ -1,6 +1,6 @@
 id: b1-conditional
 title: "The conditional: would, could and polite requests"
-version: 2
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -21,6 +21,10 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Miben segíthetek?”"
 defaultSkills: [conditional]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ha lenne időm, elmennék moziba."
+  - "Kérném a számlát"
 blocks:
   - type: prose
     payload:

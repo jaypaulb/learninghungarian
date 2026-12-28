@@ -4,7 +4,7 @@ title: "The present tense: definite endings"
 summary: "With a definite object, like the book, the verb takes a second set of endings: olvasom a könyvet, I am reading the book."
 level: A2
 skill: definite-vs-indefinite
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
@@ -16,6 +16,9 @@ provenance:
 lessons: [a2-definite-conjugation]
 related: [present-indefinite, definite-or-indefinite]
 drill: drill-present-definite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "olvasom a könyvet."
 blocks:
   - type: prose
     payload:
