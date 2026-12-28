@@ -14,12 +14,26 @@ import { takeImportTurn } from '../import-lock.mjs';
 import { applyLevels, readLevelsFile } from './levels.mjs';
 import { stripDiacritics } from './plain.mjs';
 import { entryForms, formPageOf, pageOf } from './tags.mjs';
+import { placeForms, readUsual } from './usual.mjs';
 
 const SOURCE = 'wiktionary-hu';
-/** Part of the revision: raise it when the mapping changes, so the same file is imported again.
+/** Part of the revision: raise it when the mapping or usual-forms.tsv changes, so the same file is imported again.
  * Then run `npm run grammar:check` against the full dictionary and commit the new .pass files. */
-export const IMPORTER = 8;
+export const IMPORTER = 9;
 const BATCH = 1000;
+/** The place in its cell of a form that only a page of its own gives (formPageOf): after the word's table. */
+const FROM_PAGE = 99;
+/** Entries of several words whose commoner word is not the source's first one: its number, from 0. */
+const COMMONER = new Map([
+  ['mi\tpron', 1], // what (we)
+  ['nem\tnoun', 1], // sex, gender (a no)
+  ['házi\tnoun', 1], // homework (the household)
+  ['szak\tnoun', 1], // branch, major (part, stage)
+  ['villi\tnoun', 1], // tram (fairy)
+  ['kölni\tnoun', 1], // cologne (person from Cologne)
+  ['perjel\tnoun', 1], // slash (prior)
+  ['kövi\tadj', 1] // next (petrophilic)
+]);
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
 
@@ -57,7 +71,7 @@ function entryOf(/** @type {any} */ d) {
 export async function importDictionary(client, lines) {
   // The forms are collected in the database, not in memory, and compared with what is there at the end.
   await client.query(
-    'CREATE TEMP TABLE dict_stage (form text, form_plain text, entry_id integer, tags text[], raw_tags text[], uncertain boolean)'
+    'CREATE TEMP TABLE dict_stage (form text, form_plain text, entry_id integer, tags text[], raw_tags text[], uncertain boolean, position smallint, other_word boolean)'
   );
 
   /** @type {Map<string, any>} one row per word and part of speech (the source splits by origin) */
@@ -65,9 +79,13 @@ export async function importDictionary(client, lines) {
   const merged = new Set();
   /** @type {any[]} */
   let newEntries = [];
-  /** @type {{ entry: any, forms: import('./tags.mjs').Form[] }[]} */
+  /** @typedef {import('./tags.mjs').Form & { position: number, otherWord: boolean }} Placed */
+  /** @type {{ entry: any, forms: Placed[] }[]} */
   let pending = [];
   let pendingForms = 0;
+  const usual = readUsual();
+  /** @type {typeof pending} the forms of lines that are only an inflected form (pageOf), until all lines are read */
+  const ofPages = [];
 
   const row = (/** @type {any} */ e) => ({
     lemma: e.lemma,
@@ -104,7 +122,9 @@ export async function importDictionary(client, lines) {
           entry_id: entry.id,
           tags: f.tags,
           raw_tags: f.rawTags,
-          uncertain: f.uncertain
+          uncertain: f.uncertain,
+          position: f.position,
+          other_word: f.otherWord
         }))
       );
       await client.query('INSERT INTO dict_stage SELECT * FROM jsonb_populate_recordset(NULL::dict_stage, $1)', [
@@ -121,6 +141,7 @@ export async function importDictionary(client, lines) {
   const add = async (/** @type {any} */ d) => {
     const found = entryOf(d);
     const id = `${found.lemma}\n${found.pos}`;
+    const word = `${found.lemma}\t${found.pos}`; // the key of usual-forms.tsv and COMMONER
     let entry = entries.get(id);
     if (entry) {
       entry.glosses = [...new Set([...entry.glosses, ...found.glosses])];
@@ -134,9 +155,17 @@ export async function importDictionary(client, lines) {
       entries.set(id, entry);
       newEntries.push(entry);
     }
-    const forms = entryForms(d);
-    if (forms.length) pending.push({ entry, forms });
-    pendingForms += forms.length;
+    const listed = entryForms(d);
+    if (listed.length) {
+      // Words spelled alike share the entry: the forms of all but the commonest are another word's.
+      const page = !!found.formOf?.length;
+      entry.tables ??= 0;
+      const otherWord = !page && entry.tables !== (COMMONER.get(word) ?? 0);
+      if (!page && listed.some((f) => !f.tags.includes('alternative'))) entry.tables++;
+      const forms = placeForms(listed, usual.get(word)).map((f) => ({ ...f, otherWord }));
+      (page ? ofPages : pending).push({ entry, forms });
+      if (!page) pendingForms += forms.length;
+    }
     if (pendingForms >= BATCH || newEntries.length >= BATCH) await flush();
   };
 
@@ -182,9 +211,17 @@ export async function importDictionary(client, lines) {
         entry_id: entry.id,
         tags: form.tags,
         raw_tags: form.rawTags,
-        uncertain: form.uncertain
+        uncertain: form.uncertain,
+        position: FROM_PAGE,
+        other_word: false
       });
     }
+  }
+  // számat is a form of száj (mouth), not of the word szám (number) whose entry its page shares.
+  for (const { entry, forms } of ofPages) {
+    pending.push({ entry, forms: entry.formOf?.length ? forms : forms.map((f) => ({ ...f, uncertain: true })) });
+    pendingForms += forms.length;
+    if (pendingForms >= BATCH) await flush();
   }
   await flush();
   if (!entries.size) throw new Error('No Hungarian entries in the input: nothing was changed.');
@@ -209,10 +246,10 @@ export async function importDictionary(client, lines) {
   const ids = [...entries.values()].map((e) => e.id);
   await client.query('UPDATE dict_entries SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1::int[])', [ids]);
 
-  // One row per (form, entry, tags), the certain reading first. Forms of retired words are left as they are.
+  // One row per (form, entry, tags), the certain reading first, then the first word's. Forms of retired words are left as they are.
   await client.query(
     `CREATE TEMP TABLE dict_new AS SELECT DISTINCT ON (form, entry_id, tags) * FROM dict_stage
-     ORDER BY form, entry_id, tags, uncertain`
+     ORDER BY form, entry_id, tags, uncertain, other_word, position`
   );
   await client.query('CREATE INDEX ON dict_new (form, entry_id, tags)');
   await client.query('ANALYZE dict_new');
@@ -222,10 +259,12 @@ export async function importDictionary(client, lines) {
     [ids]
   );
   await client.query(
-    `INSERT INTO dict_forms (form, form_plain, entry_id, tags, raw_tags, uncertain)
-     SELECT form, form_plain, entry_id, tags, raw_tags, uncertain FROM dict_new
-     ON CONFLICT (form, entry_id, tags) DO UPDATE SET raw_tags = excluded.raw_tags, uncertain = excluded.uncertain
-     WHERE (dict_forms.raw_tags, dict_forms.uncertain) IS DISTINCT FROM (excluded.raw_tags, excluded.uncertain)`
+    `INSERT INTO dict_forms (form, form_plain, entry_id, tags, raw_tags, uncertain, position, other_word)
+     SELECT form, form_plain, entry_id, tags, raw_tags, uncertain, position, other_word FROM dict_new
+     ON CONFLICT (form, entry_id, tags) DO UPDATE SET raw_tags = excluded.raw_tags, uncertain = excluded.uncertain,
+       position = excluded.position, other_word = excluded.other_word
+     WHERE (dict_forms.raw_tags, dict_forms.uncertain, dict_forms.position, dict_forms.other_word)
+       IS DISTINCT FROM (excluded.raw_tags, excluded.uncertain, excluded.position, excluded.other_word)`
   );
 
   const stats = await client.query(
@@ -248,6 +287,13 @@ export async function* readLines(stream) {
   yield* createInterface({ input: stream, crlfDelay: Infinity });
 }
 
+/** The revision `dict_meta` has after an import of this file. */
+export async function revisionOf(/** @type {string} */ file) {
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(file)) hash.update(chunk);
+  return `v${IMPORTER} sha256:${hash.digest('hex').slice(0, 16)}`;
+}
+
 async function main() {
   const { values } = parseArgs({
     options: {
@@ -265,19 +311,17 @@ async function main() {
   let revision;
   let input;
   if (file) {
-    const hash = createHash('sha256');
-    for await (const chunk of createReadStream(file)) hash.update(chunk);
-    revision = `sha256:${hash.digest('hex').slice(0, 16)}`;
+    revision = await revisionOf(file);
     input = () => createReadStream(file);
   } else {
     const response = await fetch(/** @type {string} */ (url));
     if (!response.ok || !response.body) throw new Error(`${url}: HTTP ${response.status}`);
     revision = response.headers.get('etag') ?? response.headers.get('last-modified') ?? '';
     if (!revision) throw new Error(`${url} has no ETag or Last-Modified: download it and use --file.`);
+    revision = `v${IMPORTER} ${revision}`;
     const body = response.body;
     input = () => Readable.fromWeb(/** @type {any} */ (body));
   }
-  revision = `v${IMPORTER} ${revision}`;
 
   const started = Date.now();
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
