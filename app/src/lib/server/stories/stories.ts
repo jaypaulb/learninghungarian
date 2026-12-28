@@ -115,7 +115,7 @@ type Reading = {
 };
 
 /**
- * Keep how far the learner has read; with `finish`, that
+ * Keep the furthest the learner has read, whatever order the requests arrive in; with `finish`, that
  * they finished and the words they met. The same reading finished again changes nothing. False if there
  * is no such story. The page may be older than the story: what the story no longer has is left out,
  * never refused.
@@ -132,7 +132,7 @@ export async function saveReading(userId: string, storyId: string, { position, f
   });
   const last = sentences.length - 1;
   const now = new Date();
-  const { finishedAt, lastReadingId } = userStoryProgress;
+  const { lastPosition, finishedAt, lastReadingId } = userStoryProgress;
   await getDb().transaction(async (tx) => {
     const written = await tx
       .insert(userStoryProgress)
@@ -147,7 +147,7 @@ export async function saveReading(userId: string, storyId: string, { position, f
       .onConflictDoUpdate({
         target: [userStoryProgress.userId, userStoryProgress.storyId],
         set: {
-          lastPosition: sql`excluded.last_position`,
+          lastPosition: sql`least(greatest(${lastPosition}, excluded.last_position), ${last}::int)`, // the story may be shorter now
           ...(finish && { status: 'finished' as const, finishedAt: sql`coalesce(${finishedAt}, excluded.finished_at)`, lastReadingId: finish.readingId })
         },
         setWhere: finish && sql`${lastReadingId} IS DISTINCT FROM excluded.last_reading_id`

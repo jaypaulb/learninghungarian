@@ -82,7 +82,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     const first = await finishedAt();
     expect(first[0].at).toBeInstanceOf(Date);
     await saveReading(me.id, 'story-a', { position: 0 });
-    expect(await storyProgress(me.id, 'story-a')).toEqual({ status: 'finished', lastPosition: 0 });
+    expect(await storyProgress(me.id, 'story-a')).toEqual({ status: 'finished', lastPosition: 1 });
     await saveReading(me.id, 'story-a', { position: 1, finish: done() });
     expect(await finishedAt()).toEqual(first);
     expect((await exportUserData(me)).stories).toEqual([{ storyId: 'story-a', status: 'finished', lastPosition: 1, finishedAt: first[0].at, lastReadingId: expect.any(String) }]);
@@ -101,6 +101,17 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     expect(await waits()).toEqual([2]);
     await saveReading(me.id, 'story-a', { position: 1, finish: second });
     expect(await waits()).toEqual([4]);
+  });
+
+  it('keeps the furthest place when an older request arrives after a newer one, within the story as it is now', async () => {
+    const me = await learner();
+    const place = async () => (await storyProgress(me.id, 'story-a'))!.lastPosition;
+    await saveReading(me.id, 'story-a', { position: 1 });
+    await saveReading(me.id, 'story-a', { position: 0 });
+    expect(await place()).toBe(1);
+    await getDb().delete(storySentences).where(and(eq(storySentences.storyId, 'story-a'), eq(storySentences.position, 1)));
+    await saveReading(me.id, 'story-a', { position: 0 });
+    expect(await place()).toBe(0);
   });
 
   it('at the limit of words, still finishes a story and counts the words it has: only new ones too many are left out', async () => {
