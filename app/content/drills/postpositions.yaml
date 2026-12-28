@@ -1,0 +1,98 @@
+id: drill-postpositions
+title: "Under the table, behind the door"
+skill: postpositions
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Postpositions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: under-bed
+    ask: choice
+    hu: "A macska az ágy ___ alszik."
+    en: "The cat is sleeping under the bed."
+    options: ["alatt", "alá", "fölött"]
+    answer: "alatt"
+    why: "Under, and it is there already: alatt."
+  - id: next-to-window
+    ask: choice
+    hu: "A kanapé az ablak ___ van."
+    en: "The sofa is next to the window."
+    options: ["mellett", "mellé", "mögött"]
+    answer: "mellett"
+    why: "Next to: mellett."
+  - id: behind-door
+    ask: choice
+    hu: "A táska az ajtó ___ van."
+    en: "The bag is behind the door."
+    options: ["mögött", "mögé", "előtt"]
+    answer: "mögött"
+    why: "Behind: mögött."
+  - id: front-of-house
+    ask: choice
+    hu: "Az autó a ház ___ áll."
+    en: "The car is in front of the house."
+    options: ["előtt", "elé", "mögött"]
+    answer: "előtt"
+    why: "In front of: előtt."
+  - id: above-sofa
+    ask: choice
+    hu: "A kép a kanapé ___ van."
+    en: "The picture is above the sofa."
+    options: ["fölött", "fölé", "alatt"]
+    answer: "fölött"
+    why: "Above: fölött."
+  - id: between-windows
+    ask: choice
+    hu: "Az asztal a két ablak ___ van."
+    en: "The table is between the two windows."
+    options: ["között", "közé", "előtt"]
+    answer: "között"
+    why: "Between: között."
+  - id: goes-under-bed
+    ask: choice
+    hu: "A macska az ágy ___ megy."
+    en: "The cat is going under the bed (it is not there yet)."
+    options: ["alá", "alatt"]
+    answer: "alá"
+    why: "It is moving there: alá."
+  - id: sit-next-to-anna
+    ask: choice
+    hu: "Péter már Anna ___ ül."
+    en: "Péter is already sitting next to Anna."
+    options: ["mellett", "mellé", "alatt"]
+    answer: "mellett"
+    why: "He is there already: mellett."
+  - id: put-behind-door
+    ask: choice
+    hu: "A táskát az ajtó ___ teszem."
+    en: "I am putting the bag behind the door."
+    options: ["mögé", "mögött"]
+    answer: "mögé"
+    why: "You put something somewhere, so ask where to: mögé."
+  - id: after-lunch
+    ask: choice
+    hu: "Ebéd ___ sétálunk."
+    en: "After lunch we go for a walk."
+    options: ["után", "előtt", "alatt"]
+    answer: "után"
+    why: "After: után."
+  - id: before-lunch
+    ask: choice
+    hu: "Ebéd ___ dolgozom."
+    en: "Before lunch I work."
+    options: ["előtt", "után", "alatt"]
+    answer: "előtt"
+    why: "Before: előtt."
+  - id: word-order-table
+    ask: choice
+    hu: "A kutya ___ van."
+    en: "The dog is under the table."
+    options: ["az asztal alatt", "alatt az asztal"]
+    answer: "az asztal alatt"
+    why: "Alatt stands after the thing that is above, here az asztal."
