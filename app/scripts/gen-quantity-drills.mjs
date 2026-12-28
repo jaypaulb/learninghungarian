@@ -135,7 +135,7 @@ for (const { file, title, level, of, items } of DRILLS) {
     status: Object.keys(PROVENANCE).length ? 'reviewed' : 'draft',
     sources: [
       'A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)',
-      'Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §3.1 (cardinal numbers) and time expressions'
+      'Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”'
     ],
     ...(Object.keys(PROVENANCE).length && { provenance: PROVENANCE }),
     frames: [{ id: 'bank', ask: 'listen', of, write: true, items }]

@@ -1,6 +1,6 @@
 id: a1-vowel-harmony
 title: "Vowel harmony"
-version: 3
+version: 4
 position: 2
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, listening]
 minutes: 25
 prerequisites: [a1-alphabet]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §1.3 (vowel harmony)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 2"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Vowel harmony”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “A magyar nyelv”"
 defaultSkills: [vowel-harmony]
 blocks:
   - type: prose

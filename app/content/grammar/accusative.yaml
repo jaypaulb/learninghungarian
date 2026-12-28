@@ -1,0 +1,80 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: accusative
+title: "The object: the ending -t"
+summary: "The thing that somebody sees, buys, eats or wants usually takes the ending -t, often with a linking vowel before it."
+level: A1
+skill: accusative
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 5, Nouns"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, The case system"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-accusative]
+related: [vowel-harmony, definite-or-indefinite]
+drill: drill-accusative
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In The dog sees the cat, English shows by the order of the words who sees whom. Hungarian shows
+        it with an ending: a noun that is the object, here the cat, normally takes -t. This form is
+        called the accusative. The subject, here the dog, does not take -t, so the words can move around
+        without changing who does what.
+  - type: prose
+    payload:
+      text: >-
+        After a vowel, usually add only -t. A final -a or -e becomes long first: alma, almát. After most
+        consonants a linking vowel comes before the -t. It is -ot or -at on words that take back
+        endings. On the others it is usually -et, or -öt if the last vowel is ö, ő, ü or ű, but könyv
+        gives könyvet. After j, l, ly, n, ny, r, s, sz, z and zs, many words take -t alone, as in
+        asztalt, but others do not, as in házat.
+  - type: prose
+    payload:
+      text: >-
+        Some words also change inside: étterem gives éttermet, and víz (water) gives vizet. So learn
+        each noun together with its -t form.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "As the object"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [accusative, sg]
+      audioColumns: [2]
+      rows:
+        - ["kávé", "coffee", "kávét"]
+        - ["alma", "apple", "almát"]
+        - ["asztal", "table", "asztalt"]
+        - ["ablak", "window", "ablakot"]
+        - ["ház", "house", "házat"]
+        - ["könyv", "book", "könyvet"]
+        - ["gyümölcs", "fruit", "gyümölcsöt"]
+        - ["étterem", "restaurant", "éttermet"]
+  - type: example
+    payload:
+      hungarian: "Kérek egy kávét és két almát."
+      english: "I'd like a coffee and two apples."
+  - type: example
+    payload:
+      hungarian: "Vettem egy virágot anyámnak."
+      english: "I bought a flower for my mother."
+  - type: example
+    payload:
+      hungarian: "Egy jegyet kérek Szegedre."
+      english: "A ticket to Szeged, please."
+  - type: example
+    payload:
+      hungarian: "Várom a buszt."
+      english: "I am waiting for the bus."
+  - type: callout
+    payload:
+      text: >-
+        English says look for, wait for and look at. In Hungarian the thing you look for, wait for or
+        look at can simply be the object of keres, vár or néz, with -t and no extra word: Várom a buszt.

@@ -4,6 +4,7 @@
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
+  import Endings from '$lib/content/Endings.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import { lessonCounter } from '$lib/analytics';
@@ -74,7 +75,7 @@
     </ol>
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <h1 class="text-2xl font-bold text-teal-700">{data.lesson.title}</h1>
+    <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
     <StatusBadge status={data.lesson.status} />
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
@@ -89,7 +90,7 @@
 
   {#if data.lesson.objectives.length > 0}
     <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
-      {#each data.lesson.objectives as objective}<li>{objective}</li>{/each}
+      {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
 
@@ -97,7 +98,7 @@
     <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
       <span class="text-text-muted">Grammar:</span>
       {#each data.grammar as topic (topic.id)}
-        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline">{topic.title}</a>
+        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
       {/each}
     </p>
   {/if}

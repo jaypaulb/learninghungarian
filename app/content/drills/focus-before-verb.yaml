@@ -1,0 +1,256 @@
+id: drill-focus-before-verb
+title: "Make it stand out: the word before the verb"
+skill: verbal-prefix-position
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI), five review passes"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+# English capitals mark the emphasised part, which goes directly before the verb.
+frames:
+  - id: who-peter-megeszik
+    ask: order
+    en: "PÉTER ate it."
+    words: ["Péter", "ette", "meg"]
+    answer: "Péter ette meg."
+    why: "Focus: Péter stands directly before the verb, and the prefix follows the verb."
+  - id: who-anyam-elkeszit
+    ask: order
+    en: "MY MOTHER made it."
+    words: ["anyám", "készítette", "el"]
+    answer: "Anyám készítette el."
+    why: "Focus: anyám stands directly before the verb, and the prefix follows the verb."
+  - id: who-rendor-megallit
+    ask: order
+    en: "THE POLICEMAN stopped him."
+    words: ["a rendőr", "állította", "meg"]
+    answer: "A rendőr állította meg."
+    why: "Focus: a rendőr stands directly before the verb, and the prefix follows the verb."
+  - id: who-szomszed-megtalal
+    ask: order
+    en: "THE NEIGHBOUR found it."
+    words: ["a szomszéd", "találta", "meg"]
+    answer: "A szomszéd találta meg."
+    why: "Focus: a szomszéd stands directly before the verb, and the prefix follows the verb."
+  - id: who-anna-lekapcsol
+    ask: order
+    en: "ANNA switched it off."
+    words: ["Anna", "kapcsolta", "le"]
+    answer: "Anna kapcsolta le."
+    why: "Focus: Anna stands directly before the verb, and the prefix follows the verb."
+  - id: who-en-kifizet
+    ask: order
+    en: "It was ME who paid it."
+    words: ["én", "fizettem", "ki"]
+    answer: "Én fizettem ki."
+    why: "Focus: én stands directly before the verb, and the prefix follows the verb."
+  - id: who-gyerekek-eltor
+    ask: order
+    en: "THE CHILDREN broke it."
+    words: ["a gyerekek", "törték", "el"]
+    answer: "A gyerekek törték el."
+    why: "Focus: a gyerekek stands directly before the verb, and the prefix follows the verb."
+  - id: who-noverem-megnyer
+    ask: order
+    en: "MY OLDER SISTER won it."
+    words: ["a nővérem", "nyerte", "meg"]
+    answer: "A nővérem nyerte meg."
+    why: "Focus: a nővérem stands directly before the verb, and the prefix follows the verb."
+  - id: what-kave-megiszik
+    ask: order
+    en: "I drank THE COFFEE."
+    words: ["a kávét", "ittam", "meg"]
+    answer: "A kávét ittam meg."
+    why: "Focus: a kávét stands directly before the verb, and the prefix follows the verb."
+  - id: what-auto-elad
+    ask: order
+    en: "We sold THE CAR."
+    words: ["az autót", "adtuk", "el"]
+    answer: "Az autót adtuk el."
+    why: "Focus: az autót stands directly before the verb, and the prefix follows the verb."
+  - id: what-utlevel-elveszit
+    ask: order
+    en: "I lost MY PASSPORT."
+    words: ["az útlevelemet", "veszítettem", "el"]
+    answer: "Az útlevelemet veszítettem el."
+    why: "Focus: az útlevelemet stands directly before the verb, and the prefix follows the verb."
+  - id: what-ruha-felvesz
+    ask: order
+    en: "She put on THE RED DRESS."
+    words: ["a piros ruhát", "vette", "fel"]
+    answer: "A piros ruhát vette fel."
+    why: "Focus: a piros ruhát stands directly before the verb, and the prefix follows the verb."
+  - id: what-tej-kiont
+    ask: order
+    en: "He spilled THE MILK."
+    words: ["a tejet", "öntötte", "ki"]
+    answer: "A tejet öntötte ki."
+    why: "Focus: a tejet stands directly before the verb, and the prefix follows the verb."
+  - id: what-ablak-kinyit
+    ask: order
+    en: "She opened THE WINDOW."
+    words: ["az ablakot", "nyitotta", "ki"]
+    answer: "Az ablakot nyitotta ki."
+    why: "Focus: az ablakot stands directly before the verb, and the prefix follows the verb."
+  - id: when-majus-elkoltozik
+    ask: order
+    en: "We are moving away IN MAY."
+    words: ["májusban", "költözünk", "el"]
+    answer: "Májusban költözünk el."
+    why: "Focus: májusban stands directly before the verb, and the prefix follows the verb."
+  - id: when-nyolc-elindul
+    ask: order
+    en: "It left AT EIGHT."
+    words: ["nyolckor", "indult", "el"]
+    answer: "Nyolckor indult el."
+    why: "Focus: nyolckor stands directly before the verb, and the prefix follows the verb."
+  - id: when-tegnap-megerkezik
+    ask: order
+    en: "She arrived YESTERDAY."
+    words: ["tegnap", "érkezett", "meg"]
+    answer: "Tegnap érkezett meg."
+    why: "Focus: tegnap stands directly before the verb, and the prefix follows the verb."
+  - id: when-pentek-befejez
+    ask: order
+    en: "I finished it ON FRIDAY."
+    words: ["pénteken", "fejeztem", "be"]
+    answer: "Pénteken fejeztem be."
+    why: "Focus: pénteken stands directly before the verb, and the prefix follows the verb."
+  - id: when-hat-felebred
+    ask: order
+    en: "I woke up AT SIX."
+    words: ["hatkor", "ébredtem", "fel"]
+    answer: "Hatkor ébredtem fel."
+    why: "Focus: hatkor stands directly before the verb, and the prefix follows the verb."
+  - id: when-ora-mulva-elindul
+    ask: order
+    en: "We are setting off IN AN HOUR."
+    words: ["egy óra múlva", "indulunk", "el"]
+    answer: "Egy óra múlva indulunk el."
+    why: "Focus: egy óra múlva stands directly before the verb, and the prefix follows the verb."
+  - id: where-agy-megtalal
+    ask: order
+    en: "I found it UNDER THE BED."
+    words: ["az ágy alatt", "találtam", "meg"]
+    answer: "Az ágy alatt találtam meg."
+    why: "Focus: az ágy alatt stands directly before the verb, and the prefix follows the verb."
+  - id: where-allomas-leszall
+    ask: order
+    en: "We got off AT THE STATION."
+    words: ["az állomáson", "szálltunk", "le"]
+    answer: "Az állomáson szálltunk le."
+    why: "Focus: az állomáson stands directly before the verb, and the prefix follows the verb."
+  - id: where-fa-felmaszik
+    ask: order
+    en: "It climbed up THE TREE."
+    words: ["a fára", "mászott", "fel"]
+    answer: "A fára mászott fel."
+    why: "Focus: a fára stands directly before the verb, and the prefix follows the verb."
+  - id: where-budapest-megismerkedik
+    ask: order
+    en: "We first met IN BUDAPEST."
+    words: ["Budapesten", "ismerkedtünk", "meg"]
+    answer: "Budapesten ismerkedtünk meg."
+    why: "Focus: Budapesten stands directly before the verb, and the prefix follows the verb."
+  - id: where-konyha-elalszik
+    ask: order
+    en: "He fell asleep IN THE KITCHEN."
+    words: ["a konyhában", "aludt", "el"]
+    answer: "A konyhában aludt el."
+    why: "Focus: a konyhában stands directly before the verb, and the prefix follows the verb."
+  - id: how-kartya-kifizet
+    ask: order
+    en: "I paid it BY CARD."
+    words: ["kártyával", "fizettem", "ki"]
+    answer: "Kártyával fizettem ki."
+    why: "Focus: kártyával stands directly before the verb, and the prefix follows the verb."
+  - id: how-annaval-megold
+    ask: order
+    en: "I solved it WITH ANNA."
+    words: ["Annával", "oldottam", "meg"]
+    answer: "Annával oldottam meg."
+    why: "Focus: Annával stands directly before the verb, and the prefix follows the verb."
+  - id: how-kez-megir
+    ask: order
+    en: "I wrote it BY HAND."
+    words: ["kézzel", "írtam", "meg"]
+    answer: "Kézzel írtam meg."
+    why: "Focus: kézzel stands directly before the verb, and the prefix follows the verb."
+  - id: how-kes-kinyit
+    ask: order
+    en: "She opened it WITH A KNIFE."
+    words: ["késsel", "nyitotta", "ki"]
+    answer: "Késsel nyitotta ki."
+    why: "Focus: késsel stands directly before the verb, and the prefix follows the verb."
+  - id: why-eso-elkesik
+    ask: order
+    en: "I was late BECAUSE OF THE RAIN."
+    words: ["az eső miatt", "késtem", "el"]
+    answer: "Az eső miatt késtem el."
+    why: "Focus: az eső miatt stands directly before the verb, and the prefix follows the verb."
+  - id: why-anna-megtanul
+    ask: order
+    en: "I learned it FOR ANNA'S SAKE."
+    words: ["Anna kedvéért", "tanultam", "meg"]
+    answer: "Anna kedvéért tanultam meg."
+    why: "Focus: Anna kedvéért stands directly before the verb, and the prefix follows the verb."
+  - id: whom-szomszed-elad
+    ask: order
+    en: "I sold it TO THE NEIGHBOUR."
+    words: ["a szomszédnak", "adtam", "el"]
+    answer: "A szomszédnak adtam el."
+    why: "Focus: a szomszédnak stands directly before the verb, and the prefix follows the verb."
+  - id: only-anna-megert
+    ask: order
+    en: "ONLY ANNA understood it."
+    words: ["csak Anna", "értette", "meg"]
+    answer: "Csak Anna értette meg."
+    why: "Focus with csak (only): csak Anna stands directly before the verb, and the prefix follows the verb."
+  - id: only-ket-muzeum
+    ask: order
+    en: "We visited ONLY TWO MUSEUMS."
+    words: ["csak két múzeumot", "néztünk", "meg"]
+    answer: "Csak két múzeumot néztünk meg."
+    why: "Focus with csak (only): csak két múzeumot stands directly before the verb, and the prefix follows the verb."
+  - id: only-holnap-megerkezik
+    ask: order
+    en: "They are not arriving UNTIL TOMORROW."
+    words: ["csak holnap", "érkeznek", "meg"]
+    answer: "Csak holnap érkeznek meg."
+    why: "Focus with csak (only): csak holnap stands directly before the verb, and the prefix follows the verb."
+  - id: not-peter-elmosogat
+    ask: order
+    en: "It was NOT PÉTER who washed up, but me."
+    words: ["nem", "Péter", "mosogatott", "el,", "hanem én"]
+    answer: "Nem Péter mosogatott el, hanem én."
+    why: "Negated focus: nem goes before Péter, not before the verb, and the prefix follows the verb."
+  - id: not-cipo-elad
+    ask: order
+    en: "It was NOT THE SHOES that I sold."
+    words: ["nem", "a cipőt", "adtam", "el"]
+    answer: "Nem a cipőt adtam el."
+    why: "Negated focus: nem goes before a cipőt, not before the verb, and the prefix follows the verb."
+  - id: not-ma-elutazik
+    ask: order
+    en: "It is NOT TODAY that we are leaving."
+    words: ["nem", "ma", "utazunk", "el"]
+    answer: "Nem ma utazunk el."
+    why: "Negated focus: nem goes before ma, not before the verb, and the prefix follows the verb."
+  - id: hogy-peter-eltor
+    ask: order
+    en: "I know that PÉTER broke it."
+    words: ["tudom, hogy", "Péter", "törte", "el"]
+    answer: "Tudom, hogy Péter törte el."
+    why: "Focus after hogy (that): Péter still stands directly before the verb, and the prefix follows the verb."
+  - id: hogy-holnap-megerkezik
+    ask: order
+    en: "He said that he is arriving TOMORROW."
+    words: ["azt mondta, hogy", "holnap", "érkezik", "meg"]
+    answer: "Azt mondta, hogy holnap érkezik meg."
+    why: "Focus after hogy (that): holnap still stands directly before the verb, and the prefix follows the verb."

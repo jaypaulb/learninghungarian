@@ -1,6 +1,6 @@
 id: a2-location-cases
 title: "Where? The place cases (-ban/-ben, -on/-en/-ön, -nál/-nél)"
-version: 3
+version: 4
 position: 2
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, listening]
 minutes: 30
 prerequisites: [a1-vowel-harmony]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
-  - "MagyarOK A2 (Szita/Pelcz), unit 3"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A2+ (Szita/Pelcz), chapter “Közel és távol”"
 defaultSkills: [inessive-superessive]
 blocks:
   - type: table

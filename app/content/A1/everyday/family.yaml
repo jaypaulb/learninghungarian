@@ -1,6 +1,6 @@
 id: a1-family
 title: "Family & talking about people"
-version: 2
+version: 3
 position: 6
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, listening, speaking]
 minutes: 25
 prerequisites: [a1-verb-to-be]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.4 (possessive, intro)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 5"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Édes otthon”"
 defaultSkills: [family]
 blocks:
   - type: table

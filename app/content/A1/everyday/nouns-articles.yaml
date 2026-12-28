@@ -1,6 +1,6 @@
 id: a1-nouns-articles
 title: "Nouns, articles & plurals"
-version: 2
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing]
 minutes: 25
 prerequisites: [a1-vowel-harmony]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.1 (articles), §2.2 (plural)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 3"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapters “Ismerkedés az irodában” and “A városban”"
 defaultSkills: [articles]
 blocks:
   - type: prose

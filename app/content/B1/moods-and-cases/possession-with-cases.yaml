@@ -1,6 +1,6 @@
 id: b1-possession-with-cases
 title: "In my bag, at my friend's: possession plus cases"
-version: 1
+version: 2
 position: 6
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-other-cases]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings with case endings, and the dative possessor"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), possession and the case system"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about what people have"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Possession” and “The case system”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [possessive-with-cases]
 blocks:
   - type: prose

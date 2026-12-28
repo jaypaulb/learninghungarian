@@ -1,6 +1,6 @@
 id: a2-health-body
 title: "Health & the body: Fáj a fejem"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a2-weather-seasons, a2-possession]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive suffixes"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), the body and health"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), at the doctor's"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Fő az egészség!”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [health-body]
 blocks:
   - type: prose

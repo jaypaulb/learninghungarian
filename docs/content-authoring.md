@@ -123,7 +123,7 @@ level: A2                   # the hub groups by it
 version: 1                  # bump when a frame changes
 status: draft               # draft drills never reach production; the ladder is the same as for lessons
 srs: ["grammar:vowel-harmony-ban-ben"]   # optional: review cards of lessons that every answer reviews
-sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5"]
+sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"]
 frames:
   - id: i-am
     ask: form               # the learner types the word with the right ending
@@ -266,7 +266,6 @@ Delete the file, or set it back to `status: draft`. The next import retires the 
 A package that needs one of these adds it as a [kind of frame](#adding-a-kind-of-frame), with its own `ask`. Do not work around the format or build a second practice page.
 
 - **Two slots in one sentence** (`Budapest___ Szeged___`, from Budapest to Szeged). `fillSlot` and the schema want exactly one `___`. Until then, ask for the two together with `ask: choice`, or write two frames. To add it: a variant with a list of slots, each with its own `pos` and `tags`, and an item of type `dialogue` (one gap per slot, each on a line of its own unless the package changes that). An item's ref has room for one filler, so a frame needs a fixed pair of words, or pairs with a name.
-- **Several correct answers** (`írj` and `írjál`, both "write!"). An item has one `answer`, and the import refuses a filler with two spellings. That rules out nearly every verb in the second person singular of the imperative. Until then, choose another word. To add it: `fill_blank` gets an optional list of further answers in `exercisePayloads`, `classifyAnswer` accepts any of them, and only then may the rule above let such a filler through, for a frame that asks for it.
 
 ### Adding a kind of frame
 
@@ -311,7 +310,7 @@ A published address never just disappears: the import refuses to run if a publis
 
 `prose` (`text`) and `callout` (`text`) are **English**, plain text without markup. A Hungarian word in them is only checked if it has an accented letter, so keep Hungarian sentences in examples and tables. `example` (`hungarian`, `english`) always has audio.
 
-`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. Every table with a `hu` column says how its Hungarian is checked, with one of:
+`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. A table too wide for the screen is shown as cards, one per row, with the column headers as labels (`src/lib/content/table-width.ts`): keep headers short, and put the word and its meaning first. Every table with a `hu` column says how its Hungarian is checked, with one of:
 
 - **`forms` (use this for every paradigm).** `lemma` is the column with the dictionary word, `pos` its part of speech, and `columns` gives each other `hu` column its grammar tags (the tags of [drills](#the-form-comes-from-the-dictionary)). The import compares every cell with the dictionary and refuses the file when a cell differs, the dictionary has two such forms, or only a doubtful one. Type the form; the import proves it. Every `hu` column must be the lemma or be listed. A cell is the bare form, without article or punctuation.
 - **`handTyped`, the exception**, only for what the dictionary cannot check: endings on their own (`-ban`) and phrases. It needs `why` (a sentence) and `reviewedBy` (who checked these cells):
@@ -380,6 +379,9 @@ A page has no field for words. The words of a `forms` table are its `lemma` colu
 - Three to six examples.
 - One callout, for the single trap.
 - Cite a section number only if you have checked it in the book.
+- The commonest fault is a rule stated too broadly ([pilot report](grammar-pilot-report.md)). Write "usually" where a common word breaks the rule, and name one such word if there is room.
+- Say what decides in terms of the Hungarian form ("the object has `a` or `az`"), not of what the speaker means.
+- Say which "you" is meant: `te`, `ti` or the polite `Ön`. This goes for drill frames too: put `te` or `ti` in the sentence, or "(plural)" in the English.
 
 ### A complete example
 
@@ -395,7 +397,7 @@ skill: inessive-superessive
 version: 1
 status: reviewed
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"
@@ -451,6 +453,10 @@ blocks:
         pair of endings, -ba and -be, without the n.
 ```
 
+## Citing sources
+
+Cite the book and, only where its published table of contents confirms it, a chapter by its title; `content:qa` refuses a section, page, chapter or unit number that is not listed, with where it was seen, in `app/content/verified-citations.txt`.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
@@ -474,6 +480,7 @@ blocks:
 | consistency | error | files only | one `srsItems` id with different payloads |
 | translation | warning | files only | an `example` block without English |
 | allowlist | error | files only | an entry without a reason |
+| citation | error | files only | a number in `sources` that is not on the verified list ([Citing sources](#citing-sources)), or a line of that list without where it was seen |
 | spelling | error | language service (`scripts/dev-setup.sh --with-nlp`) | a word hunspell does not know |
 | recognition | warning | database with a dictionary | a word the dictionary lacks, also under the service's lemma. A note to look at, not proof of a mistake |
 | numeral | warning | database with a dictionary | a plural noun after a numeral |
@@ -524,8 +531,8 @@ skills: [reading, listening, speaking]   # which of the 4 skills it trains
 minutes: 20
 prerequisites: [a1-alphabet]             # lesson ids that unlock this one
 sources:                 # REQUIRED before status: reviewed — cite real references
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §…"
-  - "MagyarOK A1 (Szita/Pelcz), unit 1"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 provenance:              # added when MoE validation passes
   authoredBy: "claude-opus-4-8"
   validatedBy: "codex (OpenAI)"

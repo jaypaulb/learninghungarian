@@ -1,6 +1,6 @@
 id: a2-food-restaurant
 title: "Food & ordering in a restaurant"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-accusative, a2-definite-conjugation]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the accusative case and on definite vs indefinite conjugation"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the accusative and the definite conjugation"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Verbs”"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [food-ordering]
 blocks:
   - type: prose

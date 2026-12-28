@@ -1,6 +1,6 @@
 id: a1-greetings
 title: "Greetings & polite phrases"
-version: 2
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, listening, speaking]
 minutes: 20
 prerequisites: [a1-alphabet]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), appendix (everyday expressions)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 1"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.)"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 defaultSkills: [greetings]
 blocks:
   - type: table
