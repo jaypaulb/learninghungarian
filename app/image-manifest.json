@@ -27,6 +27,34 @@
   "seed": 0,
   "sha256": "720e927612c9cb85a9ba3988f6fb4450ef30134efce3767f67add085ff4bbd1e"
  },
+ "exams/culture-museum.webp": {
+  "bundle": "codex-exam-ecl-b2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "A grandfather and his little granddaughter standing in a museum room and looking at a big landscape painting on the wall, an empty bench behind them.",
+  "seed": 0,
+  "sha256": "f9f0156f9909a8c65a8ed6b08314221a1e2a04546b52c2c4262a28054e05db8f"
+ },
+ "exams/culture-painting-class.webp": {
+  "bundle": "codex-exam-ecl-b2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "Evening painting class seen from the side: three adults of different ages stand in a row, each in front of an easel with a canvas, each holding a paintbrush. On a small table on the right stands a bowl of fruit.",
+  "seed": 0,
+  "sha256": "567225d85e330eb7c4eb0f6614c869fcef65a8ebff136c4ed8887238a93857ac"
+ },
+ "exams/culture-street-music.webp": {
+  "bundle": "codex-exam-ecl-b2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "A young woman playing the violin in a city square, an open violin case on the ground before her, a man, a woman and a child standing and listening.",
+  "seed": 0,
+  "sha256": "7314fd5635e04052bad85b1d0b453afae4ee1afe0c2c08543e7db01dcfd20a4c"
+ },
+ "exams/culture-theatre.webp": {
+  "bundle": "codex-exam-ecl-b2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "Theatre stage with a teal curtain. On the stage two actors face each other: a woman in a long amber gown stands on the left, a man in a feathered hat kneels before her on the right. The backs of the heads of the audience are at the bottom.",
+  "seed": 0,
+  "sha256": "881f84deeb719d70a95639197b5a379053b690d22995a269e65cf5b96e9eef93"
+ },
  "exams/free-time-bikes.webp": {
   "bundle": "codex-exam-free-time",
   "model": "codex (codex-cli 0.180.0)",
