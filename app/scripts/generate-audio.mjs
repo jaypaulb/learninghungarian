@@ -1,17 +1,16 @@
 // Pre-generate Hungarian TTS for all content strings (authoring-time tool).
 //   ELEVENLABS_API_KEY=... npm run audio:generate -- --bundle <name>
 //   npm run audio:generate -- --dry-run      what it would cost, and the allowance
-//   TTS_BASE_URL=...                         the speech service, for the Piper voices (they cost nothing)
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
-import { existsSync } from 'node:fs';
+import { existsSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { collectAudio, audioId, quotaCheck, PAIR_VOICES, PIPER_VOICES } from './audio-lib.mjs';
-import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, makeClip, synth, trimTail } from './audio-synth.mjs';
-import { refuseLinks } from './safe-write.mjs';
+import { collectAudio, audioId, quotaCheck, PAIR_VOICES } from './audio-lib.mjs';
+import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
+import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, trimTail, postProcess } from './audio-synth.mjs';
+import { installFile, refuseLinks } from './safe-write.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 /** Paid downloads wait here until their clip is in the manifest. */
@@ -20,6 +19,7 @@ const { values: args } = parseArgs({
   options: { 'dry-run': { type: 'boolean' }, trim: { type: 'boolean' }, limit: { type: 'string' }, bundle: { type: 'string' } }
 });
 
+if (!args['dry-run']) lockDownloads(RAW_DIR);
 const manifest = loadManifest();
 
 if (args.trim) {
@@ -55,12 +55,11 @@ for (const { text, voices } of collectAudio(CONTENT_DIR)) {
     if (hasVoice(manifest, id, voice)) continue;
     const file = join(AUDIO_DIR, clipName(voice, id));
     const raw = join(RAW_DIR, `${voice}-${id}.mp3`);
-    const have = existsSync(file) || existsSync(raw);
-    const cost = have || PIPER_VOICES.includes(voice) ? 0 : text.length;
+    const cost = existsSync(file) ? 0 : unpaid(voice, text, raw);
     if (chars + cost > limit) held++;
     else {
       chars += cost;
-      jobs.push({ voice, text, file, raw, have });
+      jobs.push({ voice, text, file, raw });
     }
   }
 }
@@ -70,7 +69,7 @@ if (args['dry-run'] || chars > 0) {
   if (!KEY && args['dry-run']) console.log('Allowance not checked: ELEVENLABS_API_KEY is not set.');
   else {
     if (!KEY) throw new Error('ELEVENLABS_API_KEY is not set');
-    const quota = quotaCheck(JSON.parse(await api('user/subscription')), chars, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
+    const quota = quotaCheck(await subscription(), chars, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
     console.log(quota.summary);
     if (!quota.ok && !args['dry-run']) throw new Error('Refusing to start: this run would pass AUDIO_QUOTA_SHARE of the allowance.');
   }
@@ -82,8 +81,23 @@ if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) {
   throw new Error(`name the bundle for the new clips: -- --bundle <name> (a-z, 0-9, -; not "${GIT_BUNDLE}")`);
 }
 
-const run = (/** @type {typeof jobs[number]} */ { voice, text, file, raw, have }) =>
-  makeClip(manifest, { voice, text, file, raw, bundle: /** @type {string} */ (bundle), fetch: have ? undefined : () => synth(voice, text) });
+async function run({ voice, text, file, raw }) {
+  if (!existsSync(file) || existsSync(raw)) await buyTake(voice, text, raw);
+  if (existsSync(raw)) {
+    const done = `${raw}.done.mp3`;
+    try {
+      postProcess(raw, done, text);
+    } catch (e) {
+      throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete ${raw}* to buy the clip again.`);
+    }
+    installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));
+    rmSync(done);
+  }
+  addClip(manifest, { text, voice, bundle, sha256: sha256File(file) });
+  saveManifest(manifest); // after every clip: a failed run keeps what it paid for
+  dropTake(raw);
+  console.log(`  + ${file}  "${text}"`);
+}
 
 // 4 at a time stays well inside ElevenLabs' concurrency limit. After a failure no new clip starts.
 const queue = [...jobs];

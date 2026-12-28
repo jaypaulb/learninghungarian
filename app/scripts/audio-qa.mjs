@@ -1,7 +1,7 @@
 // Check each clip by speech round trip: transcribe it and compare with its text.
 // Usage is in HELP below (npm run audio:qa -- --help).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -9,9 +9,9 @@ import { pathToFileURL } from 'node:url';
 import { normalize } from '../src/lib/engine/validate.ts';
 // @ts-ignore: as above
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
-import { quotaCheck, VOICES } from './audio-lib.mjs';
+import { quotaCheck, textParts, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, synth, postProcess } from './audio-synth.mjs';
+import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
 
 const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
@@ -43,11 +43,8 @@ export function words(/** @type {string} */ text) {
     .map((w) => (w === 'két' ? 'kettő' : w));
 }
 
-/** Word edits from `text` to `heard`, over the number of words in `text`. */
-export function wordErrorRate(/** @type {string} */ text, /** @type {string} */ heard) {
-  const ref = words(text);
-  const hyp = words(heard);
-  if (!ref.length) return hyp.length ? 1 : 0;
+/** Row i, column j: the word edits from the first i words of `ref` to the first j of `hyp`. */
+function wordEdits(/** @type {string[]} */ ref, /** @type {string[]} */ hyp) {
   const d = [Array.from({ length: hyp.length + 1 }, (_, j) => j)];
   for (let i = 1; i <= ref.length; i++) {
     d[i] = [i];
@@ -58,7 +55,28 @@ export function wordErrorRate(/** @type {string} */ text, /** @type {string} */ 
       if (i > 1 && hyp[j - 1] === ref[i - 2] + ref[i - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 1]);
     }
   }
-  return d[ref.length][hyp.length] / ref.length;
+  return d;
+}
+
+/** Word edits from `text` to `heard`, over the number of words in `text`. */
+export function wordErrorRate(/** @type {string} */ text, /** @type {string} */ heard) {
+  const ref = words(text);
+  const hyp = words(heard);
+  if (!ref.length) return hyp.length ? 1 : 0;
+  return wordEdits(ref, hyp)[ref.length][hyp.length] / ref.length;
+}
+
+/** The parts of a long text (textParts), but for the last, whose last word is not heard where the part ends. */
+export function cutParts(/** @type {string} */ text, /** @type {string} */ heard) {
+  const ends = [];
+  const ref = /** @type {string[]} */ ([]);
+  for (const part of textParts(text)) ends.push(ref.push(...words(part)));
+  const hyp = words(heard);
+  const edits = wordEdits(ref, hyp);
+  return ends.slice(0, -1).flatMap((end, n) => {
+    const at = edits[end].indexOf(Math.min(...edits[end])); // how much of `heard` fits the text up to here best
+    return hyp.slice(0, at).join('').endsWith(ref[end - 1]) ? [] : [n + 1];
+  });
 }
 
 /**
@@ -119,8 +137,9 @@ export function judge(text, heard, audio, padding) {
     const wer = wordErrorRate(text, heard);
     // a clipped ending is what a bad cut does, and one word of seven is under the threshold
     const ended = words(heard).join('').endsWith(words(text).at(-1) ?? '');
-    const why = [...(wer > 0.15 ? [`word error rate ${wer.toFixed(2)}`] : []), ...(ended ? [] : ['last word not heard'])];
-    return { ok: !why.length, score: wer + (ended ? 0 : 1), why: why.join(', ') };
+    const cut = cutParts(text, heard);
+    const why = [...(wer > 0.15 ? [`word error rate ${wer.toFixed(2)}`] : []), ...cut.map((n) => `end of part ${n} not heard`), ...(ended ? [] : ['last word not heard'])];
+    return { ok: !why.length, score: wer + cut.length + (ended ? 0 : 1), why: why.join(', ') };
   }
   const problems = shortClipProblems(audio, padding);
   // among equally broken takes, the one that was heard right wins
@@ -182,7 +201,7 @@ function report(/** @type {Manifest} */ manifest) {
   return `# Audio check by speech round trip
 
 Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less, and
-only if the last word is heard. One or two words are judged by length and pauses, not by the
+only if the last word is heard (and the last word of each part of a long text). One or two words are judged by length and pauses, not by the
 transcript. The length is taken without the 0.5 s padding of generated clips and headword
 recordings (voice \`commons\`); other recordings have none deducted.
 
@@ -204,18 +223,20 @@ async function main() {
   if (sample !== undefined && !(Number.isInteger(sample) && sample >= 0)) throw new Error(`--sample must be a whole number, not "${args.sample}"`);
   const regen = Boolean(args.regen) && !args['no-regen'];
   const dry = Boolean(args['dry-run']);
+  const rawDir = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
+  if (!dry) lockDownloads(rawDir);
   const manifest = loadManifest();
   const todo = Object.entries(manifest).flatMap(([id, entry]) =>
     entry.files.filter((c) => !c.qa || (c.qa === 'flagged' && (regen || dry))).map((clip) => ({ id, entry, clip }))
   );
 
   /** @type {any} */
-  let subscription;
+  let allowance;
   let spent = 0;
   let absent = 0;
   let replaced = 0;
   let wanted = 0;
-  const rawDir = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
+  let about = ''; // said when a take is partly paid for: the next take of it costs the full text
 
   for (const [n, { id, entry, clip }] of todo.entries()) {
     const file = join(AUDIO_DIR, clipName(clip.voice, id));
@@ -231,7 +252,9 @@ async function main() {
 
     if (dry) {
       if (!mayBuy || (clip.qa !== 'flagged' && (await check(file, entry.text, padding)).ok)) continue;
-      if (existsSync(raw)) console.log(`  would use the paid download ${raw}`);
+      const cost = unpaid(clip.voice, entry.text, raw);
+      if (cost > 0 && cost < entry.text.length) about = 'about ';
+      if (cost === 0) console.log(`  would use the paid download ${raw}`);
       else if ((clip.tries ?? 0) < 3) {
         wanted += entry.text.length;
         console.log(`  would buy ${clip.voice} "${entry.text}": ${entry.text.length} characters, up to ${3 - (clip.tries ?? 0)} takes`);
@@ -244,33 +267,29 @@ async function main() {
     let stuck = false;
     while (!best.ok && !stuck && mayBuy && regen) {
       // a download already paid for is judged before any limit is looked at
-      if (!existsSync(raw)) {
+      const cost = unpaid(clip.voice, entry.text, raw);
+      if (cost > 0) {
         if (!KEY || (clip.tries ?? 0) >= 3) break;
-        subscription ??= JSON.parse(String(await api('user/subscription')));
-        const quota = quotaCheck(subscription, spent + entry.text.length, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
+        allowance ??= await subscription();
+        const quota = quotaCheck(allowance, spent + cost, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
         if (!quota.ok) {
           console.log(`Not regenerating "${entry.text}": ${quota.summary}`);
           break;
         }
         // counted before the request: a take that may have been charged is never free
-        spent += entry.text.length;
+        spent += cost;
         clip.tries = (clip.tries ?? 0) + 1;
         clip.qa = 'flagged';
         saveManifest(manifest);
-        mkdirSync(rawDir, { recursive: true });
-        const audio = await synth(clip.voice, entry.text);
-        // An empty file would be taken for a paid download and stop every later run.
-        if (!audio.length) throw new Error(`empty audio for "${entry.text}"`);
-        writeFileSync(`${raw}.part`, audio);
-        renameSync(`${raw}.part`, raw);
       }
+      await buyTake(clip.voice, entry.text, raw);
       const done = `${raw}.done.mp3`;
       let take;
       try {
         postProcess(raw, done, entry.text);
         take = await check(done, entry.text, padding);
       } catch (e) {
-        throw new Error(`${/** @type {Error} */ (e).message}\nThe paid download is kept in ${raw}: the next --regen run uses it. Delete it to buy the clip again.`);
+        throw new Error(`${/** @type {Error} */ (e).message}\nThe paid download is kept in ${raw}: the next --regen run uses it. Delete ${raw}* to buy the clip again.`);
       }
       // the same words from a new take: the transcriber is the problem, so stop paying
       stuck = !take.ok && byTranscript(entry.text) && words(take.heard).join(' ') === words(last).join(' ');
@@ -283,10 +302,10 @@ async function main() {
         replaced++;
       }
       rmSync(done);
-      rmSync(raw);
+      dropTake(raw);
     }
     // failing, buyable and not yet tried out: waits for --regen, a key or the allowance
-    const waiting = !best.ok && !stuck && mayBuy && ((clip.tries ?? 0) < 3 || existsSync(raw));
+    const waiting = !best.ok && !stuck && mayBuy && ((clip.tries ?? 0) < 3 || unpaid(clip.voice, entry.text, raw) === 0);
     clip.qa = best.ok ? 'pass' : waiting ? 'flagged' : 'listen';
     if (best.ok) {
       delete clip.heard;
@@ -300,8 +319,8 @@ async function main() {
   }
 
   if (dry) {
-    console.log(`Dry run: ${wanted} characters for one take of each, at most ${wanted * 3} in all. Nothing was bought or written.`);
-    if (KEY && wanted) console.log(quotaCheck(JSON.parse(String(await api('user/subscription'))), wanted, Number(process.env.AUDIO_QUOTA_SHARE || 0.8)).summary);
+    console.log(`Dry run: ${about}${wanted} characters for one take of each, at most ${wanted * 3} in all. Nothing was bought or written.`);
+    if (KEY && wanted) console.log(quotaCheck(await subscription(), wanted, Number(process.env.AUDIO_QUOTA_SHARE || 0.8)).summary);
     return;
   }
 

@@ -1,8 +1,11 @@
+import { existsSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { clipFor, plan, rawName, wordVoice } from '../../../../scripts/dict/build-audio.mjs';
 import { CommonsStop, commonsTitle, politeFetch, usable } from '../../../../scripts/dict/commons.mjs';
 import { addClip } from '../../../../scripts/audio-manifest.mjs';
-import { makeClip } from '../../../../scripts/audio-synth.mjs';
+import { buyTake } from '../../../../scripts/audio-synth.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 
 const info = (License: string, Artist: string, LicenseShortName = 'CC BY-SA 4.0') => ({
@@ -53,11 +56,11 @@ describe('what audio is missing', () => {
     expect(plan({}, words, [], {}).jobs.map((j) => j.text)).toEqual(['a', 'ő']);
   });
 
-  it('lists no clip for an empty answer', async () => {
-    const manifest = {};
-    const job = { voice: 'n', text: 'alma', file: 'no/such.mp3', raw: 'no/such.raw', bundle: 'd', fetch: async () => Buffer.alloc(0) };
-    await expect(makeClip(manifest, job)).rejects.toThrow(/empty audio/);
-    expect(manifest).toEqual({});
+  it('keeps no download for an empty answer, so that the clip is bought again', async () => {
+    const raw = join(mkdtempSync(join(tmpdir(), 'w12-')), 'alma.mp3');
+    vi.stubGlobal('fetch', async () => new Response(new Uint8Array()));
+    await expect(buyTake('n', 'alma', raw)).rejects.toThrow(/empty audio/);
+    expect(existsSync(raw)).toBe(false);
   });
 
   it('plays a recording for the word, never for a sentence of the same text', () => {

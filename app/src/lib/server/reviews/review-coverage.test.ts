@@ -21,6 +21,7 @@ const NOT_REVIEWED: { why: string; path: RegExp; when?: (doc: Doc) => boolean }[
   { why: 'how a number is judged: digits, not text', path: /(^|\.)value$/ },
   { why: 'grammar tags and parts of speech the dictionary check reads', path: /(^|\.)(tags|pos)(\.|$)|(^|\.)forms\./ },
   { why: 'who checked a hand-typed table, and why it has no dictionary check', path: /(^|\.)handTyped\./ },
+  { why: 'the note an author leaves for the level check, which no page shows', path: /(^|\.)tokens\.\d+\.checked$/ },
   { why: 'the instruction a picture was drawn from; its alt text is reviewed', path: /(^|\.)images\.\d+\.prompt$|(^|\.)illustration\.prompt$/ },
   // English that frames a page and translates nothing. A Hungarian sentence quoted in it is queued.
   { why: 'headings and framing in English', path: /^(description|objectives\.\d+|summary|setting|aiRole|learnerRole|goals\.\d+)$|^sections\.\d+\.title$|(^|\.)headers\.\d+$/ },

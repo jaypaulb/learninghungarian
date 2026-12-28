@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
-import { lessons, contentBlocks, exercises, modules } from '$lib/server/db/schema';
+import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$lib/server/db/schema';
 import { and, eq, asc, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { topicsForLesson } from '$lib/server/grammar/topics';
@@ -42,7 +42,16 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     .where(and(eq(exercises.lessonId, lesson.id), isNull(exercises.retiredAt)))
     .orderBy(asc(exercises.position));
 
+  const answered = locals.user
+    ? await db
+        .select({ id: exercises.id })
+        .from(exerciseProgress)
+        .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
+        .where(and(eq(exerciseProgress.userId, locals.user.id), eq(exercises.lessonId, lesson.id)))
+    : [];
+
   return {
+    answered: answered.map((a) => a.id),
     lesson: {
       id: lesson.id,
       title: lesson.title,

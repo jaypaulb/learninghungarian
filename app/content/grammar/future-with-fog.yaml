@@ -1,0 +1,85 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: future-with-fog
+title: "The future: the present tense, fog and lesz"
+summary: "For the future, Hungarian mostly uses the present with a time word. There is also fog with the -ni form: Dolgozni fogok, I will work."
+level: B1
+skill: future
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-future-intentions]
+related: [infinitives, present-indefinite, definite-or-indefinite]
+drill: drill-future-with-fog
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Holnap Szegedre megyek"
+  - "Holnap szép idő lesz"
+  - "Esni fog"
+  - "Meg fogom csinálni"
+  - "El fogok menni"
+  - "Moziba fogok menni"
+  - "Nem fogok dolgozni"
+  - "Mit fogsz csinálni?"
+  - "Este otthon leszek"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        When a time word already points to the future, Hungarian usually just uses the
+        present: Holnap Szegedre megyek (Tomorrow I am going to Szeged). Only van (is) has a
+        future of its own, lesz (will be): Holnap szép idő lesz (The weather will be nice
+        tomorrow).
+  - type: prose
+    payload:
+      text: >-
+        You can also use fog with the -ni form of the other verb. This is common in
+        predictions and promises, and when the present alone would not sound like the
+        future: Esni fog (It is going to rain). fog takes the endings of the person, and the
+        -ni form does not change. With a definite object in the third person, such as ezt
+        (this) or a könyvet (the book), fog has its definite endings: Meg fogom csinálni (I
+        will do it).
+  - type: prose
+    payload:
+      text: >-
+        In a plain sentence the -ni form usually comes before fog. If the verb has a prefix,
+        that usually comes before fog instead, and a place to go to can stand there too: El
+        fogok menni (I will go away), Moziba fogok menni (I will go to the cinema). To deny
+        the verb, normally put nem directly before fog: Nem fogok dolgozni (I will not
+        work). In a question, fog usually follows the question word or phrase: Mit fogsz
+        csinálni? (What will you do?).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Who", "Will work", "Will do it"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["I", "Dolgozni fogok.", "Meg fogom csinálni."]
+        - ["you", "Dolgozni fogsz.", "Meg fogod csinálni."]
+        - ["he, she", "Dolgozni fog.", "Meg fogja csinálni."]
+        - ["we", "Dolgozni fogunk.", "Meg fogjuk csinálni."]
+        - ["you (plural)", "Dolgozni fogtok.", "Meg fogjátok csinálni."]
+        - ["they", "Dolgozni fognak.", "Meg fogják csinálni."]
+  - type: example
+    payload:
+      hungarian: "Holnap esni fog az eső, ezért nem megyünk a Balatonra."
+      english: "It's going to rain tomorrow, so we're not going to Lake Balaton."
+  - type: example
+    payload:
+      hungarian: "Mit fogsz csinálni nyáron?"
+      english: "What are you going to do in the summer?"
+  - type: example
+    payload:
+      hungarian: "Azt tervezem, hogy jövőre Pécsre költözöm."
+      english: "I'm planning to move to Pécs next year."
+  - type: callout
+    payload:
+      text: >-
+        Will be is normally lesz, not fog with lenni: Este otthon leszek (I will be at home
+        in the evening).

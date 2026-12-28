@@ -47,7 +47,7 @@
 
   {#if !current}
     <p class="mt-6 text-slate-600" data-testid="review-done">
-      Nothing due. Szép munka, come back later! 🎉
+      {data.due.length ? 'That’s all for now.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
     <p class="mt-1 text-sm text-text-muted">
@@ -65,7 +65,7 @@
     </button>
     {#if current.payload.audioUrl}
       <div class="mt-3 flex justify-center">
-        <AudioButton src={current.payload.audioUrl} label="Hear the word" />
+        <AudioButton src={current.payload.audioUrl} label={current.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word'} />
       </div>
     {/if}
     {#if flipped}

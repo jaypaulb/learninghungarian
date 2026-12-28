@@ -9,6 +9,7 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
 import { fakeNlp } from './helpers/nlp';
 import { answerByEar, testAudio } from './helpers/by-ear';
@@ -125,11 +126,28 @@ test('manual: a visitor’s answers and the account', async ({ page }) => {
 
 test('manual: Today, review, the can-do list and the tutor, signed in', async ({ page }) => {
   await submit(page, '/signup', email('reader'));
-  await fail(page, 'a1-alphabet-ex4');
+  for (const n of [1, 2, 3, 4]) await fail(page, `a1-alphabet-ex${n}`);
   await page.goto(site.url);
   await expect(page.getByTestId('card-lesson')).toContainText('Continue where you left off');
   await expect(page.getByTestId('card-review')).toBeVisible();
-  await picture(page, 'today');
+  await expect(page.getByTestId('step-lesson')).toContainText('exercises 5 to ');
+  await picture(page, 'today', undefined, 'P16');
+
+  await page.getByRole('link', { name: 'Start' }).click();
+  await page.waitForURL('**/review?**');
+  await page.getByRole('button', { name: 'flip review card' }).click();
+  await page.getByRole('button', { name: 'Knew it' }).click();
+  const bar = page.getByTestId('session-bar');
+  await bar.getByRole('link', { name: 'Next' }).click();
+  await expect(page.locator('#continue')).toBeFocused();
+  await expect(bar).toContainText('Step 2 of 2');
+  await picture(page, 'session', exercise(page, 5), 'P16');
+  await exercise(page, 5).getByRole('button').last().click();
+  await startedEarlier(page, 14);
+  await bar.getByRole('link', { name: 'Finish' }).click();
+  await expect(page.getByTestId('session-summary')).toContainText('14 minutes');
+  await picture(page, 'session-end', undefined, 'P16');
+  await fail(page, 'a1-alphabet-ex4'); // a card for the review page
 
   await page.goto(`${site.url}/review`);
   await page.getByRole('button', { name: 'flip review card' }).click();
@@ -244,6 +262,45 @@ test('manual: reading a story', async ({ page }) => {
     await picture(page, 'read', hidden.first(), 'R03');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
+test('manual: after a story', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-story'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/read/story-ending-test`);
+    const words = page.getByTestId('story-words');
+    await words.getByRole('button', { name: /^Add to my review/ }).first().click();
+    await expect(words.getByRole('button', { name: /In your review/ })).toHaveCount(1);
+    await picture(page, 'after-story', words, 'R19');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'After a story' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
+test('manual: dictation and shadowing', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await testAudio(page);
+    await page.goto(`${url}/read/story-reader-test/dictation`);
+    await page.getByLabel('What you hear').fill('Jo napot kívánok! Egy almát kérek. Köszönöm!');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByTestId('marked')).toBeVisible();
+    await picture(page, 'dictation', undefined, 'R17');
+    await page.goto(`${url}/read/story-reader-test/shadow`);
+    await expect(page.getByRole('button', { name: '● Record' })).toBeEnabled();
+    await picture(page, 'shadowing', undefined, 'R17');
+    await page.goto(`${url}/help`);
+    for (const name of ['Dictation', 'Shadowing']) await expect(page.getByRole('heading', { name })).toBeVisible();
   } finally {
     app.kill();
   }

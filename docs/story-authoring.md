@@ -31,9 +31,9 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
    An unfinished file does not load, so while it is unfinished `content:import`, `content:qa` and the tests fail on it. Finish it, or keep it out of the folder.
 
-2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out.
+2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out. A sentence is at most 250 characters.
 
-3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type (it is a test fixture: its question languages do not follow the A1 rule).
+3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type.
 
 4. **Draft the tokens.**
 
@@ -176,7 +176,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `sources`, `provenance` | As for lessons. |
 | `sentences` | See below. |
 | `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
-| `phrases` | None, or 3 to 5 useful phrases, each `hu` and `en`. |
+| `phrases` | None, or 3 to 5 useful phrases, each `n`, `hu` and `en`. `n` is the number of the phrase's review card: [see below](#the-number-of-a-phrase). |
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator) and `tokens`: one per word, in order, without punctuation. A token has:
 
@@ -190,9 +190,20 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 | `sound: true` | A sound such as `miau` (miaow): not counted, no grammar check. |
 | `pos`, `tags`, `checked` | Answers to the level check. Add them only where it asks. |
 
-**Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
+**Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. **The prompt is English at A1 and Hungarian from A2**; a story whose `lang.prompt` says otherwise does not load, so neither `stories:check` nor the import takes it. Nothing checks that the prompt really is in the language it states: that is for the reviewer. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it, and stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own.
+**Audio.** Each sentence's `hu` needs its clip in both voices, and the import fails without it. It stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own. A phrase that no sentence of the story says needs its clip too: its review card plays the clip of exactly that text if there is one, or else the sentence that says it. Take phrases from the story, and they need no clip. `npm run audio:generate` makes the clips of the others.
+
+A sentence says a phrase when it has the same words with the same punctuation between them; capitals and the punctuation at the ends do not matter. `100 helyen` (in 100 places) is not in `a 100. helyen` (in 100th place), a question is only in a question, and a phrase that ends in a digit always needs its own clip.
+
+### The number of a phrase
+
+Learners hold a phrase's review card and its schedule, so its `n` stays with it for good. Number the phrases 1, 2, 3 at first; the order of the list is free.
+
+- **Correct a phrase** under its own number. Correct the Hungarian or the English, not both in one version: the import takes a phrase that changed in both for another one, and refuses it.
+- **Add or replace a phrase** with a number that the story never used. The card of a phrase that left stays with the learners who have it.
+
+The import refuses, and names the story and the phrases, where a number would put another text on a card: the number of a removed phrase, another phrase under a number in use, or a phrase that already has another number.
 
 ## The level check
 
@@ -274,7 +285,8 @@ For a story that passes:
 ## Reading stories from the database
 
 - `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>:<question id>`).
-- **A question that was removed stays in `exercises` with its old `content_version`**, because answers refer to it, and it never moves to another story. Always select `exercises.content_version = stories.content_version`.
+- **A question that was removed stays in `exercises`, retired** (`retired_at`), because answers refer to it, and it never moves to another story. Always select `retired_at IS NULL`.
+- Each phrase is a review card in `srs_items`, `phrase:<story id>:<n>`. `<n>` is the phrase's `n` ([The number of a phrase](#the-number-of-a-phrase)), and every card has sound. The card of a phrase that was removed, or of a withdrawn story, stays with the learners who have it.
 - `story_lemmas` says which dictionary words a story uses and how often. An entry is the most frequent word with that spelling (and `pos`, if the token has one), so it is right for finding stories by word, not as a statement about meaning. It is empty until the content is imported into a database that already has the dictionary: after the first `dict:import`, run the content import again.
 - Serve only stories that `live` (`app/src/lib/server/stories/stories.ts`) lets through, and lead a search engine or a published story only to those of `published`. Check the `/read` switch too (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
 
@@ -284,23 +296,15 @@ Delete the file, or set it back to `status: draft`. As with [drills](content-aut
 
 ## Illustrations
 
-**The style is not approved yet.** The owner checks the ten samples first
-(`docs/screens/R07/samples/`, made from `tools/illustrate/r07-samples.yaml` with
-`--out`, so they are not in the manifest and are never deployed). Do not illustrate
-real stories before that.
+The ten Codex samples in `docs/screens/R07/samples/` use the prompts from
+`tools/illustrate/r07-samples.yaml`. They stay outside the manifest and are never
+deployed. Get the owner's approval for the style before illustrating real stories.
 
-Pictures are made on the workstation with FLUX.2 [klein] 4B (Apache 2.0, see
-[licences.md](licences.md)) by `tools/illustrate/make.py`. The style, size and model
-revision are fixed at the top of that script, and only there.
-
-### What you need
-
-- `uv`, and a 24 GB graphics card. Before the model, and before each part of it goes
-  onto the card, the script looks at the card: while others hold more than 4 GB, it
-  waits and says so. Ctrl+C stops it.
-- About 16 GB of disk for the model, kept in `~/.cache/magyarul/illustrate/`. The first
-  run downloads it (`HF_HOME` moves it). The four weight files are checked against the
-  SHA-256 sums in `make.py` on every run.
+Use Codex CLI and `uv`. The script asks the built-in image tool for a landscape
+picture around 4:3, with the fixed style in `tools/illustrate/make.py`. Use
+`--via antigravity` only for the fallback (`agy`). Never use a local model or the
+workstation’s graphics card. Follow [the terms](licences.md) and never present
+the output as made by a person.
 
 ### Making pictures
 
@@ -309,12 +313,11 @@ revision are fixed at the top of that script, and only there.
 
    ```yaml
    - id: cat-on-roof            # file name
-     seed: 101                  # the same seed and prompt give the same picture
      alt: A cat sitting on a tiled roof under a crescent moon.
      prompt: A small orange cat sitting on a tiled rooftop at night, a crescent moon above.
    ```
 
-   Describe the scene only. Do not ask for text, real people or brands.
+   Describe the scene only. Leave out project names, site addresses and owner names. Do not ask for text, real people or brands.
 
 2. From the repository root:
 
@@ -322,13 +325,18 @@ revision are fixed at the top of that script, and only there.
    uv run tools/illustrate/make.py <prompt file>
    ```
 
-   This writes `app/static/img/stories/<id>.webp` (800 × 600, under 100 kB) and records
+   This writes `app/static/img/stories/<id>.webp` (800 px wide, under 100 kB) and records
    each picture in `app/image-manifest.json`. `--folder exams` uses another folder.
    `--out <dir>` writes somewhere else and records nothing, for trying prompts out.
 
-3. **Look at every picture.** Check for extra or missing limbs, garbled text and a scene
-   that does not match the prompt. For a bad one, change its seed (or prompt) in the
-   file and run again with `--only <id>`.
+   An unchanged prompt in the manifest is skipped. Pull missing files with
+   `npm run assets:pull -- img` in `app/`. Each request costs and cannot reproduce
+   an approved picture. A failed call gets one retry, then the batch continues
+   and reports failures on exit.
+
+3. **Look at every picture.** Check the people and objects against the alt text,
+   including counts and limbs. Reject text, letters, numbers, signs and logos.
+   Adjust the prompt and use `--only <id>` to replace a picture.
 
 4. Upload the files and check, from `app/`:
 
@@ -349,7 +357,7 @@ illustration:
   file: stories/cat-on-roof.webp   # the key in image-manifest.json; served from /img/
   alt: A cat sitting on a tiled roof under a crescent moon.   # required
   prompt: A small orange cat sitting on a tiled rooftop at night.
-  seed: 101
+  seed: 0  # required by the content schema only
 ```
 
 The importer checks it with
@@ -357,10 +365,7 @@ The importer checks it with
 `app/scripts/image-manifest.mjs`. Like `requireAudio`, it reads only the manifest, so
 the picture need not be on the machine, and it fails with the file's name when the
 picture is not listed. The shape alone is `illustrationSchema` in
-`content-schema.mjs`. The same seed
-gives the same picture on the same card, driver and library versions; on other hardware
-it can differ slightly. The manifest's checksum is what counts, so a picture that has
-been approved is pulled, not remade.
+`content-schema.mjs`. The manifest checksum identifies the approved file.
 
 ### Tests
 

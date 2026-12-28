@@ -44,11 +44,12 @@
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
-      <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons and in practice drills. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
+      <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories and in a story’s dictation, where what you typed is kept too. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
-      <li>The words you have added to your review or marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
+      <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
       <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
+      <li>For each day (in UTC) on which you do a session from the Today page: how many minutes you were at work in it, how many reviews, exercises and stories you did, and up to when that has been counted. While a session is open, your browser tab holds its plan and the times you were at work, until you close the tab.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
@@ -74,7 +75,7 @@
       the tab, that you have been invited to create an account. We do not receive the list while you are
       signed out. When you read stories without signing in, your browser also keeps how often you have met each word, so
       that its English can step back; that list is never sent to us. Signed in or not, it remembers after how many times you want
-      a word’s English hidden. Answers to practice drills are not kept at all when you are signed out. Visits are still counted, as described below.
+      a word’s English hidden. Answers to practice drills and a story’s dictation are not kept at all when you are signed out. Visits are still counted, as described below.
     </p>
     <p>
       The list is sent to us only when you create an account or sign in on this device. A new account,
@@ -116,7 +117,8 @@
       on, the task and the text you send are sent to the same provider to be marked, without your email
       address or name. Its corrections can be wrong, and its scores are not an exam mark. The same goes for the
       writing section of a mock exam: your texts are sent only if the page told you so when you started that section. Speaking practice needs an account: without one, the
-      microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
+      microphone is not switched on and no recording leaves your device. Shadowing on a story needs none: its recording stays in
+      your browser and is never uploaded. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
       result is saved. In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same

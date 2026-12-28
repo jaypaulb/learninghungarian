@@ -25,8 +25,10 @@
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
+    ['session', 'The steps of a session'],
+    ['session-end', 'The end of a session'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story']] : []),
+    ...(read ? [['read', 'Reading a story'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -184,15 +186,38 @@
 
   {#snippet today()}
     <p>
-      Signed in, <a href="/" class={link}>Today</a> shows what to do next: the lesson you left off, and your
-      reviews when some are due. It also counts the lessons you have finished.
+      Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
+      of your lesson{#if read}, a story at your level{/if} and, once you have finished a lesson, a phrase from it to say
+      aloud. What has nothing for you today is left out. Choose 10, 20 or 30 minutes, and press Start.
     </p>
     <p>
-      In a new account, it starts with the first A1 lesson. Not a beginner? Choose any lesson under
-      <a href="/learn" class={link}>Learn</a>, and Today carries on from there.
+      The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
+      with the first A1 lesson. Not a beginner? Choose any lesson under <a href="/learn" class={link}>Learn</a>, and
+      Today carries on from there.
     </p>
   {/snippet}
-  {@render section('today', 'today', 'Today with two next steps: a lesson to continue and reviews that are due.', today)}
+  {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
+
+  {#snippet session()}
+    <p>
+      During a session, a bar at the bottom of each page says which step you are at. Press Next when you are ready:
+      you can also skip a step. A lesson you have begun opens at the first exercise you have not answered. Outside a
+      session, “Continue from exercise …” near the top of the lesson takes you there.
+    </p>
+    <p>
+      You can stop at any point, because every answer is saved as you give it. In the same browser tab, Today then
+      offers “Carry on”. In another tab or later, it plans a new session from where you are.
+    </p>
+  {/snippet}
+  {@render section('session', 'session', 'A lesson in a session, open at exercise 5, with a bar at the bottom: step 2 of 2, and the button to go on.', session)}
+
+  {#snippet sessionEnd()}
+    <p>
+      After the last step you see what you did: reviews, exercises, words you met and minutes. Only the time you
+      were at work counts. It stops while the tab is hidden, and when you do nothing for more than five minutes.
+    </p>
+  {/snippet}
+  {@render section('session-end', 'session-end', 'The summary of a session: 1 review, 4 exercises, 1 word met and 14 minutes of study.', sessionEnd)}
 
   {#snippet review()}
     <p>
@@ -235,6 +260,44 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet afterStory()}
+      <p>
+        Most stories end with a few questions: “Check your understanding”. At A1 they are in English, later in Hungarian.
+        Without an account, your answers are kept in this browser, as in a lesson.
+      </p>
+      <p>
+        “Words from this story” lists its new words, and for a dialogue some useful phrases. Signed in, “Add to my review”
+        makes one a card in your <a href="/review" class={link}>Review</a>, and “Add all to my review” takes them all.
+        Nothing is added twice. A word our dictionary has no meaning for cannot be added.
+      </p>
+    {/snippet}
+    {@render section('after-story', 'after-story', 'The new words and useful phrases at the end of a story, one of them added to the review.', afterStory)}
+
+    {#snippet dictationText()}
+      <p>
+        Press “Dictation” at the top of a story to type what you hear, one sentence at a time. Play it as often as you
+        like, at 0.75× if you wish. The buttons under the field type the accented letters. Press Check, and every word is
+        marked: correct, accents only, or wrong. At the end you see your totals. Capitals and punctuation do not matter.
+      </p>
+      <p>
+        Signed in, each checked sentence is saved to your account, with what you typed. It changes no lesson progress.
+        Without an account nothing is kept.
+      </p>
+    {/snippet}
+    {@render section('dictation', 'dictation', 'A checked dictation sentence: each word is marked as correct, accents only or wrong, with the right sentence below.', dictationText)}
+
+    {#snippet shadowingText()}
+      <p>
+        Press “Shadowing” at the top of a story. For each sentence, play the model, press Record and say it the same way,
+        then press “Play both” to hear the model and yourself one after the other. Nothing is scored.
+      </p>
+      <p>
+        Your browser may ask to use the microphone the first time. The recording stays in your browser and is never
+        uploaded. It is gone when you move to another sentence or leave the page, and you need no account.
+      </p>
+    {/snippet}
+    {@render section('shadowing', 'shadowing', 'A sentence in shadowing, with buttons to play it, to record, and to play the model and your recording.', shadowingText)}
   {/if}
 
   {#if paste}

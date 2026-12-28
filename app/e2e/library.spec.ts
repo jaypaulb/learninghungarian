@@ -23,7 +23,8 @@ test.describe('a visitor', () => {
     await expect(page).toHaveURL(/\/read\?level=B1&series=classics&max=5$/);
     await expect(page.getByRole('heading', { level: 2, name: 'B1', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'A1', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: title })).toHaveCount(1); // the card only
+    await expect(page.getByRole('link', { name: title })).toHaveCount(0); // an A1 story
+    await expect(page.getByTestId('start-here')).toContainText('Start here · A1'); // whatever the filters
   });
 
   test('can use a filtered address without scripts; what it cannot mean is ignored', async ({ browser, baseURL }) => {
@@ -45,7 +46,6 @@ test.describe('signed in', () => {
   test('sees what they know and have read, is led on, and gets the story on the Today page', { tag: '@a11y' }, async ({ page }) => {
     await page.goto('/read');
     await expect(page.getByTestId('start-here')).toContainText('Not started');
-    await expect(page.getByTestId('start-here')).toContainText(title);
     await page.goto('/read/story-reader-test');
     await page.getByRole('button', { name: 'I have finished the story' }).click();
     await expect(page.getByTestId('finished')).toBeVisible();

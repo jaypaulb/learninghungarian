@@ -26,7 +26,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
 | Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper through [services/tts](../services/tts/README.md) |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
-| Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
+| Images | Python, `uv`, Codex CLI (Antigravity fallback) | [Making pictures](story-authoring.md#making-pictures). Never use the workstation graphics card. |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
 
 **If `sudo` says "no new privileges"**, your shell is not allowed to use it directly. Put this in front of the command instead of `sudo`:
@@ -349,9 +349,15 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
    ```
 
 2. `area` is an id from `app/src/lib/features.ts`, and the card must link into that area. While the area is switched off, the card is neither loaded nor shown.
-3. `order` sorts the cards, lowest first, and the first one shown gets the large button. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
+3. `order` sorts the cards, lowest first, and the first one shown gets the large button when there is no session to start. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
 4. `load` returns `null` when there is nothing for this learner to do.
 5. Test it in your own browser spec: the card is `page.getByTestId('card-<id>')`.
+
+## The Today session
+
+`composeSession` (`app/src/lib/server/today/compose.ts`) makes the plan on the home page: reviews, the next part of the current lesson, a story, a phrase to say. The session itself is in the browser tab (`app/src/lib/session/session.ts`), and its steps are ordinary pages with `?session=<id>` in their address. The root layout then shows `SessionBar.svelte` with "Next", so a page needs no code for it. A new kind of step needs only an address of its own: the bar finds the step by the page's path.
+
+`user_daily` holds one row per learner and day (UTC). `recordSession` (`app/src/lib/server/today/daily.ts`) is the only thing that writes it. The browser sends when the learner was at work, all stretches since the start. The server cuts them to the time since it started the session itself, which it knows from the signed `start` it gave out, adds only time after `counted_until`, and counts reviews, exercises and stories in its own tables, so a request sent twice or from two tabs adds nothing twice. `minutes` is computed by the database from `active_ms`: add to that one. A row with no minutes is a session that was started and left.
 
 ## Public pages
 

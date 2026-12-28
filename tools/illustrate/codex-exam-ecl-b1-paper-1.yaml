@@ -1,0 +1,14 @@
+# The montage of four pictures for the individual talk of exams/ecl/b1-paper-1.yaml (topic: getting around).
+# Made with: uv run tools/illustrate/make.py <this file> --folder exams
+- id: transport-tram
+  alt: An old man and a schoolboy sitting on a full tram, and a young woman standing and holding on.
+  prompt: 'Inside a tram in the morning, seen from the front: an old man with a white moustache sitting by the window and looking out, a schoolboy with a backpack sitting beside him, a young woman standing in the aisle and holding a handle that hangs from the ceiling, more passengers sitting behind them.'
+- id: transport-bicycle
+  alt: A woman in a helmet riding a bicycle along a river.
+  prompt: A woman in a helmet and a teal coat riding a bicycle on a path along a wide river, a bag in the basket of the bicycle, a bridge and city houses in the distance.
+- id: transport-traffic
+  alt: A tired man sitting in his car in a long line of cars.
+  prompt: A tired man sitting at the wheel of his small amber car, resting his chin on his hand, in a long line of cars that are not moving on a city street, seen from the side.
+- id: transport-station
+  alt: A family with suitcases waiting for a train at a railway station.
+  prompt: A mother, a father and a little girl with suitcases waiting on a railway platform, a teal train arriving, a big round clock without numbers above them.

@@ -6,26 +6,26 @@ import { contentTypes } from './content-types.mjs';
 // One file per voice and text: static/audio/<voice>/<id>.mp3. The id is the hash of
 // the text, so it is the same in every voice and the client can swap f<->m in a URL.
 /** The ElevenLabs voices (eleven_v3). `f` and `m` are the paired default voices;
- *  `n` is single-voice audio, which is never swapped; `f2` and `m2` speak only the sound pairs.
+ *  `n` is single-voice audio, which is never swapped; the numbered ones speak only the sound pairs.
  *  Dialogues have the key `d`. */
 export const VOICES = {
   f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
   m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' },
   n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
   f2: { name: 'Noémi', id: '3w3wekuD5gl2p2VY6XPZ' },
-  m2: { name: 'Csaba', id: 'TCjj4QxGBFJeq0ODYm1f' }
+  m2: { name: 'Csaba', id: 'TCjj4QxGBFJeq0ODYm1f' },
+  f3: { name: 'Zsófia', id: 'LHd1o0sXDSOHnsdcjLbM' },
+  m3: { name: 'Attila', id: '3DRcczmb3qwp5aVD9M9E' }
 };
-/** The voices the speech service (services/tts) makes, for nothing. */
-export const PIPER_VOICES = ['piper-anna', 'piper-berta', 'piper-imre'];
 /** Everyone who speaks the words of a sound pair. Not `n`: that is the speaker of `f`. */
-export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', ...PIPER_VOICES];
+export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'm3'];
 /**
  * Which clips a text gets. paired: the f and m voices; single: the n voice only; male: the m voice only,
  * never swapped; dialogue: one clip in both voices, under the key `d`, never swapped; every: all of PAIR_VOICES.
  * @typedef {'paired' | 'single' | 'male' | 'dialogue' | 'every'} VoiceKind
  */
 /** Every registered voice key: the above, dialogues, and recordings from Wikimedia Commons (commons-audio.mjs). */
-export const VOICE_KEYS = [...Object.keys(VOICES), 'd', ...PIPER_VOICES, 'commons'];
+export const VOICE_KEYS = [...Object.keys(VOICES), 'd', 'commons'];
 export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
@@ -36,6 +36,26 @@ export function audioId(text) {
 /** A dialogue's lines without their dashes: the woman (f) says the first, then the two take turns. */
 export const dialogueLines = (/** @type {string} */ text) =>
   text.trim().split('\n').map((line, i) => ({ text: line.replace(/^– /, ''), voice: /** @type {'f' | 'm'} */ (i % 2 ? 'm' : 'f') }));
+
+/**
+ * A one-voice text as the parts it is bought in, cut at blank lines after the end of a sentence. ElevenLabs
+ * takes 5,000 characters for eleven_v3, but takes of 3,500 turned to nonsense after the middle.
+ * A text within the limit is sent exactly as it is written.
+ * @param {string} text
+ */
+export function textParts(text, limit = 2000) {
+  if (text.length <= limit) return [text];
+  /** @type {string[]} */
+  const parts = [];
+  for (const paragraph of text.trim().split(/(?<=[.!?…][”"’»)]*)\s*\n\s*\n\s*/)) {
+    const longer = `${parts.at(-1)}\n\n${paragraph}`;
+    if (parts.length && longer.length <= limit) parts[parts.length - 1] = longer;
+    else parts.push(paragraph);
+  }
+  const long = parts.find((p) => p.length > 5000);
+  if (long) throw new Error(`ElevenLabs takes at most 5,000 characters at once: put a blank line between sentences in "${long.slice(0, 60)}…"`);
+  return parts;
+}
 
 /** @param {string} text */
 export function audioUrlFor(text, voice = 'f') {

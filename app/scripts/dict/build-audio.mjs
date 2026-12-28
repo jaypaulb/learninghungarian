@@ -16,7 +16,7 @@ import { parseArgs } from 'node:util';
 import pg from 'pg';
 import { audioId, quotaCheck } from '../audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, clipName, hasVoice, loadManifest } from '../audio-manifest.mjs';
-import { KEY, api, makeClip, synth } from '../audio-synth.mjs';
+import { KEY, buyTake, lockDownloads, makeClip, subscription, unpaid } from '../audio-synth.mjs';
 import { takeImportTurn } from '../import-lock.mjs';
 import { CommonsStop, commonsInfo, commonsTitle, politeFetch } from './commons.mjs';
 
@@ -191,6 +191,8 @@ async function main() {
     writeCache(cache);
   }
 
+  // Before the manifest is read: another audio run in this folder could save over it.
+  if (!args['dry-run']) lockDownloads(RAW_DIR);
   const manifest = loadManifest();
   const { jobs: all, spellings, recorded } = plan(manifest, words, examples, cache);
   const jobs = args['no-recordings'] ? all.filter((j) => !j.recording) : all;
@@ -198,7 +200,7 @@ async function main() {
   const rawFile = (/** @type {typeof jobs[number]} */ j) => join(RAW_DIR, rawName(j));
   const fileOf = (/** @type {typeof jobs[number]} */ j) => join(AUDIO_DIR, clipName(j.voice, audioId(j.text)));
   // A file or a paid download already on disk (an interrupted run) costs nothing.
-  const cost = (/** @type {typeof jobs[number]} */ j) => (j.recording || existsSync(fileOf(j)) || existsSync(rawFile(j)) ? 0 : j.text.length);
+  const cost = (/** @type {typeof jobs[number]} */ j) => (j.recording || existsSync(fileOf(j)) ? 0 : unpaid(j.voice, j.text, rawFile(j)));
   const chars = (/** @type {typeof jobs} */ list) => list.reduce((n, j) => n + cost(j), 0);
   const isWord = new Set(words.map((w) => w.lemma));
   const missing = {
@@ -217,7 +219,7 @@ async function main() {
     if (!KEY && args['dry-run']) console.log('Allowance not checked: ELEVENLABS_API_KEY is not set.');
     else {
       if (!KEY) throw new Error('ELEVENLABS_API_KEY is not set');
-      const quota = quotaCheck(JSON.parse(String(await api('user/subscription'))), chars(now), Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
+      const quota = quotaCheck(await subscription(), chars(now), Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
       console.log(quota.summary);
       if (!quota.ok && !args['dry-run']) throw new Error('Refusing to start: this run would pass AUDIO_QUOTA_SHARE of the allowance.');
     }
@@ -233,7 +235,11 @@ async function main() {
     const r = /** @type {NonNullable<typeof j.recording>} */ (j.recording);
     const res = await politeFetch(r.url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return Buffer.from(await res.arrayBuffer());
+    const audio = Buffer.from(await res.arrayBuffer());
+    if (!audio.length) throw new Error('empty download');
+    mkdirSync(RAW_DIR, { recursive: true });
+    writeFileSync(`${rawFile(j)}.part`, audio);
+    renameSync(`${rawFile(j)}.part`, rawFile(j));
   };
   const make = (/** @type {typeof jobs[number]} */ j) =>
     makeClip(manifest, {
@@ -242,7 +248,10 @@ async function main() {
       file: fileOf(j),
       raw: rawFile(j),
       bundle: /** @type {string} */ (bundle),
-      fetch: j.recording ? () => recording(j) : cost(j) ? () => synth(j.voice, j.text) : undefined,
+      // A clip file or a download left by an interrupted run is used, not fetched again.
+      take: j.recording
+        ? existsSync(rawFile(j)) ? undefined : () => recording(j)
+        : existsSync(fileOf(j)) && !existsSync(rawFile(j)) ? undefined : () => buyTake(j.voice, j.text, rawFile(j)),
       ...(j.recording && { credit: { source: 'commons', author: j.recording.author, licence: j.recording.licence, sourceUrl: j.recording.sourceUrl } })
     });
 
