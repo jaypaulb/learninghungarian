@@ -1,5 +1,5 @@
-import { desc, eq, sql } from 'drizzle-orm';
-import { lessonProgress, lessons } from '$lib/server/db/schema';
+import { and, asc, desc, eq, ne, sql } from 'drizzle-orm';
+import { lessonProgress, lessons, modules } from '$lib/server/db/schema';
 import type { TodayCardSource } from '..';
 
 export default {
@@ -10,11 +10,11 @@ export default {
       .select({ lessonId: lessonProgress.lessonId, status: lessonProgress.status, title: lessons.title })
       .from(lessonProgress)
       .innerJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
-      .where(eq(lessonProgress.userId, userId))
+      .where(and(eq(lessonProgress.userId, userId), ne(lessons.status, 'draft')))
       .orderBy(desc(lessonProgress.lastVisitedAt))
       .limit(1);
 
-    // Next lesson: latest in-progress one, or the first not-yet-completed lesson.
+    // Next lesson: latest in-progress one, or the first published lesson not yet completed, in course order.
     let next: { id: string; title: string } | null = null;
     if (latest && latest.status === 'in_progress') {
       next = { id: latest.lessonId, title: latest.title };
@@ -22,10 +22,14 @@ export default {
       const [firstOpen] = await db
         .select({ id: lessons.id, title: lessons.title })
         .from(lessons)
+        .innerJoin(modules, eq(modules.id, lessons.moduleId))
         .where(
-          sql`${lessons.id} NOT IN (SELECT lesson_id FROM lesson_progress WHERE user_id = ${userId} AND status = 'completed')`
+          and(
+            ne(lessons.status, 'draft'),
+            sql`${lessons.id} NOT IN (SELECT lesson_id FROM lesson_progress WHERE user_id = ${userId} AND status = 'completed')`
+          )
         )
-        .orderBy(lessons.position)
+        .orderBy(asc(modules.tier), asc(modules.position), asc(lessons.position))
         .limit(1);
       if (firstOpen) next = firstOpen;
     }

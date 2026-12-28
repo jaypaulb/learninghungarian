@@ -1,10 +1,5 @@
-# nyolc-nlp — language service (HuSpaCy + hunspell) for nyolc.
-#
-# Copy target on hal: ~/docker/compose/hal2020/nyolc-nlp.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker.
-# The image is built locally and loaded on the host (docs/runbooks/hal-deploy.md).
-# No host port, no Traefik rule (container-to-container only).
+# nyolc-nlp — language service (HuSpaCy + hunspell) for the site. Template: docs/runbooks/hal-deploy.md,
+# "Language service". The image is built locally and copied over. Internal network only: no host port, no route.
 
 services:
   nyolc-nlp:

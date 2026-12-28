@@ -1,3 +1,5 @@
+import { promisify } from 'node:util';
+import { gzip } from 'node:zlib';
 import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
@@ -44,6 +46,45 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }
 
+/** Accept-Encoding, with its quality values: `gzip;q=0` is a refusal, and `*` stands for what is not named. */
+function takesGzip(header: string | null): boolean {
+  const quality = new Map(
+    (header ?? '').toLowerCase().split(',').map((part) => {
+      const [name, ...parameters] = part.split(';').map((s) => s.trim());
+      return [name, Number(parameters.find((p) => p.startsWith('q='))?.slice(2) ?? 1)];
+    })
+  );
+  const gzip = quality.get('gzip') ?? quality.get('*') ?? 0;
+  return gzip > 0 && gzip >= (quality.get('identity') ?? 0);
+}
+
+/** Larger answers go out as they are: compressing holds the whole answer in memory a second time. */
+const MAX_COMPRESSED = 4 * 1024 * 1024;
+
+/**
+ * Pages and data go out compressed: neither the Node adapter (which only has its static files ready
+ * compressed) nor the production proxy does it. Audio is left alone, and so is any answer to a range
+ * request, whose byte positions would no longer be true. An answer without a length may come in parts (a
+ * page with streamed data does) and also goes out as it is: compressing it would hold the parts back.
+ */
+async function compress(request: Request, response: Response): Promise<Response> {
+  const { headers } = response;
+  if (response.bodyUsed || response.body?.locked) return response; // read already: there is nothing to compress
+  if (!/^(text\/html|application\/(json|xml))\b/.test(headers.get('content-type') ?? '')) return response;
+  headers.append('vary', 'Accept-Encoding');
+  const partial = request.headers.has('range') || response.status === 206 || headers.has('content-range');
+  const inParts = !headers.has('content-length');
+  const tooLarge = Number(headers.get('content-length')) > MAX_COMPRESSED;
+  if (request.method === 'HEAD' || !response.body || partial || inParts || tooLarge || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
+  const body = await promisify(gzip)(await response.arrayBuffer());
+  headers.set('content-encoding', 'gzip');
+  headers.set('content-length', String(body.length));
+  // Other bytes, so another tag. Not a weak one: SvelteKit takes the W/ off before it compares, and would never answer 304.
+  const etag = headers.get('etag');
+  if (etag) headers.set('etag', etag.replace(/"$/, '-gzip"'));
+  return new Response(body, response);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
   // Before the user lookup, which can create an account in test mode: a refused request changes nothing.
   refuseCrossSite(event);
@@ -56,5 +97,5 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.user = null;
     event.locals.accountMarker = null;
   }
-  return resolve(event);
+  return compress(event.request, await resolve(event));
 };
