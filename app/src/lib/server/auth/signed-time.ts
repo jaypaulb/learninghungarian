@@ -4,19 +4,21 @@ import { getDb } from '$lib/server/db';
 import { appMeta } from '$lib/server/db/schema';
 
 const KEY = 'signing_secret';
+let known: string | undefined; // it never changes, and every signed-in request needs it
 
 /** Made on first use and kept in the database, so that a restart does not void the forms people have open. */
 async function secret(): Promise<string> {
+  if (known) return known;
   const db = getDb();
   const read = async () => (await db.select().from(appMeta).where(eq(appMeta.key, KEY)))[0]?.value;
-  const known = await read();
+  known = await read();
   if (known) return known;
   await db.insert(appMeta).values({ key: KEY, value: randomBytes(32).toString('base64url') }).onConflictDoNothing();
-  return (await read())!;
+  return (known = (await read())!);
 }
 
-const sign = async (purpose: string, time: string) =>
-  createHmac('sha256', await secret()).update(`${purpose}:${time}`).digest('base64url');
+export const sign = async (purpose: string, value: string) =>
+  createHmac('sha256', await secret()).update(`${purpose}:${value}`).digest('base64url');
 
 /** The present moment, signed: proof for `signedAge` that this server handed it out, and when. */
 export async function signedTime(purpose: string): Promise<string> {

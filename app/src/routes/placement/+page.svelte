@@ -100,7 +100,7 @@
 
   {#if item}
     <h2 bind:this={heading} tabindex="-1" class="mt-4 text-sm font-semibold text-text-muted">Question {number}</h2>
-    <div class="mt-2 rounded-xl bg-card p-4 shadow-md">
+    <div class="mt-2 rounded-xl bg-card p-4 shadow-md" data-unsaved>
       {#key item.id}
         <ExerciseHost exercise={item} onResult={(_, r) => (answer ??= r)} />
       {/key}
