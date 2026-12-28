@@ -4035,8 +4035,8 @@
    {
     "voice": "m",
     "sha256": "14e5c0300b0fe7649e9694494ba1eb82e4091431f26cd98f2545f72017b1bb86",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -8896,8 +8896,8 @@
    {
     "voice": "m",
     "sha256": "be176a6a0adb82e0c493736b5f819a50ee11ab8c79c542f8e16cb855547ce228",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -11434,8 +11434,8 @@
    {
     "voice": "f",
     "sha256": "942323b1fbc0216541999107a86421809dcf725f73c8db985cab3175a07fed50",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -22712,8 +22712,8 @@
    {
     "voice": "f",
     "sha256": "e9af05652586495a3f9510744181bac707b4fb3f8da6863eaed1a82bb2460919",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -27500,14 +27500,14 @@
    {
     "voice": "f",
     "sha256": "db2b8108da3318acaa59d3cb8da27fbaf9a040b9c5b2d45ad33233362315a708",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "8c7e75fff53dadc291baa2941da09566a1fc14b6350d5bf4bbbfb8fea85b69f0",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -42324,6 +42324,18 @@
    }
   ]
  },
+ "e6a3eb6de136cdcea806": {
+  "text": "– Kedves hallgatóink, a vendégem Fodor Ádám, aki filmfeliratokat fordít. Hogyan lett Önből filmfordító?\n– Véletlenül. Eredetileg jogásznak készültem, de az egyetem mellett egy filmfesztiválon dolgoztam, és az egyik fordító megbetegedett. Egyetlen éjszakám volt a szövegre.\n– És sikerült?\n– Tele volt hibával, de a nézők nevettek a vicceken. Akkor döntöttem el, hogy ezt akarom csinálni.\n– Miben más ez, mint egy regényt fordítani?\n– Kevés a hely. A néző csak néhány másodpercig látja a sorokat. Ezért nem az a kérdés, hogy mit írok le, hanem az, hogy mit hagyok ki.\n– Mi a legnehezebb? A szleng?\n– Azt meg lehet tanulni, a fiaim segítenek benne. Inkább a dalok, mert azoknál a ritmusra is figyelni kell. A vicceket viszont kifejezetten élvezem.\n– Mennyi idő alatt készül el egy film felirata?\n– Nagyjából egy hét alatt. A sorozatoknál gyorsabbnak kell lenni: ott egy részre két nap jut.\n– Előbb megnézi az egész filmet?\n– Természetesen. A kezdők ezt gyakran kihagyják, aztán a végén derül ki, hogy akit addig férfinak hittek, az valójában nő.\n– Nem fél attól, hogy a gépek elveszik a munkáját?\n– Használom őket, de csak szótár helyett. A gép a szavakat érti, a csendet nem. Engem inkább az zavar, hogy az elmúlt tíz évben alig emelkedett a fizetésünk.\n– Szoktak írni Önnek a nézők?\n– Főleg akkor, ha hibázom. Egyszer egy szakács írt, mert összekevertem két fűszert. Igaza volt: az én fordításommal egészen más íze lett volna a halászlének. Azóta ilyenkor mindig megkérdezek egy szakembert.\n– És a szabadidejében is feliratos filmeket néz?\n– Igen, de a feleségem szerint velem lehetetlen moziba járni, mert félhangosan javítom a feliratot.\n– Min dolgozik most?\n– Egy dán dokumentumfilmen, amely egy távoli szigetről szól. Márciusban mutatják be.\n– Mit tanácsol azoknak, akik kedvet kaptak ehhez a munkához?\n– Olvassanak sokat magyarul! Az idegen nyelv ismerete csak a munka egyik fele. A másik az, hogy a mondat úgy szóljon, mintha eredetileg is magyarul írták volna.\n– Köszönöm a beszélgetést!",
+  "chars": 1993,
+  "bundle": "exam-ecl-b2-paper-1",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "6a2024a59fb425dbd8c6a8cbc93ec197ece3c9a85161b6c06b04682469993bec",
+    "qa": "pass"
+   }
+  ]
+ },
  "e6aa8b0c0f4ad5c5ea32": {
   "text": "– Te? De te nagyon kicsi vagy! – A macska nevet.",
   "chars": 48,
@@ -44377,8 +44389,8 @@
    {
     "voice": "m",
     "sha256": "f68482655e4c5b44b46b60487842799c1bca4e3ffecc3db08f601b561f600d02",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -45101,8 +45113,8 @@
    {
     "voice": "f",
     "sha256": "93c7c325edd34914092f9a9ca882bac4c8157f408ab3eea73945e19dec5bf1ee",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -45124,6 +45136,23 @@
    {
     "voice": "m",
     "sha256": "479e5f22ac52ea154562422b49cb1afc4991b62f4596ff4bf54759dd58b6fb9e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f665bd1356b493e00aa3": {
+  "text": "Jó estét kívánok mindenkinek! Köszönöm, hogy ilyen sokan eljöttek a könyvtárba. A múlt hónapban a hallásról volt szó, ma pedig az emlékezetről fogok beszélni.\n\nKezdjük egy kísérlettel! Csukják be a szemüket, és próbálják felidézni, milyen ajtón léptek be ma este az épületbe. Milyen színű volt? Volt rajta ablak? És merre nyílt, befelé vagy kifelé? Ugye, milyen bizonytalanok vagyunk, pedig alig fél órája léptünk be? Ennek egyszerű oka van: az agyunk főleg arra emlékszik, amire odafigyeltünk. Nem a memóriánk rossz tehát, csak éppen máshol járt az eszünk.\n\nSokan úgy képzelik, hogy az emlékezet olyan, mint egy kamera, amely mindent pontosan rögzít. A valóságban inkább egy mesélőhöz hasonlít. Valahányszor felidézünk egy régi történetet, egy kicsit át is írhatjuk. Ezért fordulhat elő, hogy két testvér teljesen másképp emlékszik ugyanarra a nyaralásra, és mindketten biztosak a maguk igazában. Az egyik esküszik rá, hogy végig esett az eső, a másik csak a napsütésre emlékszik. Egyikük sem hazudik.\n\nA felejtés gyorsabb, mint gondolnánk. Egy német kutató a tizenkilencedik század végén értelmetlen szótagokat tanult meg, majd később újra megtanulta őket, és mérte, mennyi időt takarít meg ezzel. Már egy óra múlva is az eredeti idő több mint felére volt szüksége. Ugyanakkor azt is felfedezte, hogy az ismétlés rengeteget segít, különösen akkor, ha elosztjuk több napra. Hosszú távon jobb hat napon át naponta tíz percet tanulni, mint egyetlen délután egy teljes órát.\n\nVan egy másik hatékony módszer is, amelyet sok diák nem ismer. Ahelyett, hogy újra meg újra elolvasnák a tankönyvet, inkább csukják be, és mondják el hangosan, mire emlékeznek! Ez fárasztóbb, és az elején kellemetlen is, hiszen azonnal kiderül, mit nem tudunk. Mégis működik, mert maga a felidézés is erősíti az emlékeinket.\n\nGyakran megkérdezik tőlem, mit tegyen az, aki állandóan elfelejti az emberek nevét. Régen én is így voltam ezzel. Ma már, amikor bemutatnak nekem valakit, rögtön a nevén szólítom, például így: „Örülök, hogy megismerhetem, Márton!” Azután a névhez társítok egy képet, és minél furcsább ez a kép, annál jobb. A szomszédomat, Rózsát például úgy képzeltem el, hogy egy óriási virág nő a fején. Soha többé nem felejtettem el, hogy hívják. Azt persze nem árultam el neki, miért mosolygok, valahányszor találkozunk a lépcsőházban.\n\nÉs mi a helyzet a kulcsokkal? Ott többet ér egy jó szokás, mint a kitűnő memória. Tegyünk egy tálat az ajtó mellé, és mindig abba dobjuk őket, amikor hazaérünk!\n\nAz életkorról is szeretnék néhány szót szólni. Igaz, hogy idősebb korban lassabban tanulunk, de a szókincsünk még hatvan fölött is gazdagodhat. Sokan ilyenkor keresztrejtvényt fejtenek, és ez nem is árt. Én mégis inkább azt javaslom, hogy mozogjanak, és keressenek hozzá jó társaságot! Nem kell rögtön versenyt futni. Aki hetente többször sétál valakivel, és közben beszélget, az kétszeresen is jól jár.\n\nVégül egy megnyugtató gondolat. A felejtés általában nem betegség, hanem segítség. Ha minden apróságra emlékeznénk, nem tudnánk megkülönböztetni a fontosat a lényegtelentől. Gondoljanak csak bele, milyen lenne, ha örökre a fejünkben maradna minden mondat, amelyet reggel a villamoson hallunk! Néha tehát hálásak lehetünk azért, amit elfelejtettünk.\n\nAki szeretné otthon kipróbálni a módszereimet, a kijáratnál elvihet egy ingyenes füzetet, amelyben hét rövid gyakorlatot talál. Két hét múlva pedig a kollégám az álmokról tart majd előadást. Most szívesen válaszolok a kérdéseikre. Köszönöm a figyelmüket!",
+  "chars": 3496,
+  "bundle": "exam-ecl-b2-paper-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19740c85b4c6f6f136182d41bd2d43d613ef2c3fe21b3b378d542916f99ac248",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "333b2da4b724b43391791157ca7bde56c721bce31853e1861559d165d60e4637",
     "qa": "pass"
    }
   ]
@@ -46475,8 +46504,8 @@
    {
     "voice": "f",
     "sha256": "a256eaf27e5e0136a0514392927f33c469a022736314026aaa1e9268abe4a519",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
