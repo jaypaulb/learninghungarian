@@ -20,7 +20,8 @@ export async function hasProgress(userId: string): Promise<boolean> {
 /**
  * Record one batch of answers that were given without an account, oldest first, in one transaction.
  * Returns how many were new, or null, having done nothing, if a merge into this account is running.
- * An exercise that no longer exists is left out, so that it cannot block the other answers.
+ * An exercise that no longer exists is left out, so that it cannot block the other answers. So is an
+ * answer given after its exercise was retired, in a page that was still open, as in `recordAttempt`.
  */
 export async function mergeEvents(userId: string, events: MergeEvent[]): Promise<number | null> {
   // one after another: the order decides first and best results, scores and review dates
@@ -31,17 +32,19 @@ export async function mergeEvents(userId: string, events: MergeEvent[]): Promise
       sql`SELECT pg_try_advisory_xact_lock(hashtextextended(${`merge:${userId}`}, 0)) AS free`
     );
     if (!rows[0].free) return null;
-    const known = new Set(
+    const known = new Map(
       (
         await tx
-          .select({ id: exercises.id })
+          .select({ id: exercises.id, retiredAt: exercises.retiredAt })
           .from(exercises)
           .where(inArray(exercises.id, [...new Set(events.map((e) => e.exerciseId))]))
-      ).map((e) => e.id)
+      ).map((e) => [e.id, e.retiredAt])
     );
     let added = 0;
     for (const { exerciseId, result, ...event } of ordered) {
-      if (known.has(exerciseId) && (await recordAttemptIn(tx, userId, exerciseId, result, event))) added++;
+      const retiredAt = known.get(exerciseId);
+      if (retiredAt === undefined || (retiredAt && event.occurredAt >= retiredAt)) continue;
+      if (await recordAttemptIn(tx, userId, exerciseId, result, event)) added++;
     }
     return added;
   });
