@@ -1,0 +1,80 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: adjectives
+title: "Big house, big houses: adjectives"
+summary: "In the big houses, the adjective does not change: a nagy házak. In The houses are big, it takes the plural ending: A házak nagyok."
+level: A1
+skill: adjectives
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-adjectives]
+related: [to-be, plural-nouns]
+drill: drill-adjectives
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "a nagy házak"
+  - "A ház nagy"
+  - "A házak nagyok"
+  - "Fáradtak vagyunk"
+  - "A pirosat kérem"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Before a noun an adjective does not change at all, whatever ending the noun has: a nagy
+        ház (the big house), a nagy házak (the big houses), a nagy házban (in the big house).
+  - type: prose
+    payload:
+      text: >-
+        When the adjective is what you say about the noun, it goes with one or many: A ház nagy
+        (The house is big), A házak nagyok (The houses are big). Here Hungarian has no word for is
+        or are. With we it is plural too: Fáradtak vagyunk (We are tired).
+  - type: prose
+    payload:
+      text: >-
+        The plural of an adjective ends in -k, like that of a noun. After a consonant the linking
+        vowel is usually -a- or -e-: újak, szépek. But nagy gives nagyok, and a few others have
+        -o- as well. After a vowel it varies: drágák and kicsik, but régiek. Learn the plural with
+        the word.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "Plural"]
+      forms:
+        lemma: 0
+        pos: adj
+        columns:
+          "2": [nominative, pl]
+      audioColumns: [2]
+      rows:
+        - ["nagy", "big", "nagyok"]
+        - ["szép", "beautiful", "szépek"]
+        - ["új", "new", "újak"]
+        - ["régi", "old (of things)", "régiek"]
+        - ["fáradt", "tired", "fáradtak"]
+        - ["finom", "delicious", "finomak"]
+        - ["érdekes", "interesting", "érdekesek"]
+        - ["drága", "expensive", "drágák"]
+  - type: example
+    payload:
+      hungarian: "Ez a kávé nagyon finom!"
+      english: "This coffee is really good!"
+  - type: example
+    payload:
+      hungarian: "A nagy házak drágák."
+      english: "The big houses are expensive."
+  - type: example
+    payload:
+      hungarian: "Az autóm nagyon régi."
+      english: "My car is very old."
+  - type: callout
+    payload:
+      text: >-
+        When the noun is left out, the adjective takes the ending the noun would have had: A
+        pirosat kérem (I would like the red one).
