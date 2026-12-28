@@ -92,6 +92,8 @@ export function postProcess(/** @type {string} */ raw, /** @type {string} */ don
  *   without `fetch` the file is already on disk and is only listed
  */
 export async function makeClip(manifest, { voice, text, file, raw, bundle, fetch, credit }) {
+  // shortcut: a crash between the paid request and the rename buys the clips in flight again, at most
+  // <concurrency> clips; upgrade when a run's clips cost more than a few cents each
   if (fetch && !existsSync(raw)) {
     const audio = await fetch();
     // An empty file would be taken for a paid download and never bought again.

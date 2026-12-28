@@ -202,6 +202,10 @@ npm run dict:coverage                                            # writes docs/w
 It needs the pinned dictionary and the sentence corpus. It is resumable: a run makes only what the
 manifest lacks, and clips are keyed by their text, so a word whose first example changed needs one
 new clip. **After every new corpus or dictionary release, run it again** (with a new bundle name).
+A run that dies buys again only the clips that were on their way (at most four); what is on disk is
+whole. A refusal from Commons holds every request until its `Retry-After`; beyond 15 minutes the run
+stops fetching recordings and says when to run again.
+
 Recordings are fetched one at a time. A client that gives no contact address is throttled (measured:
 under four files a minute, so 1,878 recordings take some eight hours).
 
