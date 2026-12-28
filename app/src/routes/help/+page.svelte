@@ -1,0 +1,176 @@
+<script lang="ts">
+  // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
+  import type { Snippet } from 'svelte';
+  import Meta from '$lib/seo/Meta.svelte';
+
+  const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
+
+  const contents = [
+    ['menu', 'Finding your way'],
+    ['lessons', 'Lessons'],
+    ['voice', 'Female or male voice'],
+    ['visitor', 'Learning without an account'],
+    ['today', 'Today'],
+    ['review', 'Review'],
+    ['checkpoints', 'Checkpoints'],
+    ['can-do', 'What you can do'],
+    ['tutor', 'Tutor'],
+    ['account', 'Your account'],
+    ['credits', 'Credits']
+  ];
+  const link = 'text-action underline';
+</script>
+
+<Meta title="Help · Magyarul" description="How to use Magyarul: lessons, audio, reviews, checkpoints and your account, with pictures." path="/help" />
+
+{#snippet section(id: string, picture: string, alt: string, text: Snippet)}
+  <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
+    <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
+    <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
+      <img
+        src={screens[`./screens/${picture}-390.png`]}
+        {alt}
+        width="390"
+        height="844"
+        loading="lazy"
+        class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
+      />
+    </picture>
+  </section>
+{/snippet}
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <h1 class="text-2xl font-bold text-action">Help</h1>
+  <p class="mt-4 leading-relaxed">
+    What each part of Magyarul does and how to use it. The pictures show a phone on a small screen, and a
+    computer on a large one.
+  </p>
+
+  <nav aria-label="On this page" class="mt-4">
+    <ul class="grid gap-x-6 sm:grid-cols-2">
+      {#each contents as [id, title]}
+        <li><a href="#{id}" class="{link} inline-flex min-h-11 items-center">{title}</a></li>
+      {/each}
+    </ul>
+  </nav>
+
+  {#snippet menu()}
+    <p>
+      The menu has four places: <a href="/" class={link}>Today</a>, <a href="/learn" class={link}>Learn</a>,
+      <a href="/review" class={link}>Review</a> and <a href="/tutor" class={link}>Tutor</a>, each with its
+      Hungarian name below it. On a phone the menu is at the bottom of the screen, and More holds your account
+      and the page about privacy. On a computer everything is at the top.
+    </p>
+    <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
+  {/snippet}
+  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Review and Tutor.', menu)}
+
+  {#snippet lessons()}
+    <p>
+      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2. A lesson explains one topic,
+      then gives you exercises on it. Your answer is checked at once. If the word is right but an accent is
+      missing, the exercise says so.
+    </p>
+    <p>
+      Speaking exercises ask you to say a phrase into your microphone. They need an account. If something in a
+      lesson looks wrong, sign in and use “Suggest a correction or improvement” at the end of it.
+    </p>
+  {/snippet}
+  {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#snippet voice()}
+    <p>
+      Press “play” to hear the Hungarian. Female and Male at the top of every page choose who
+      speaks. You can change it at any time, also in the middle of a lesson, and this browser remembers your
+      choice. The voices are synthetic.
+    </p>
+  {/snippet}
+  {@render section('voice', 'voice', 'The voice switch at the top of a lesson, set to Male.', voice)}
+
+  {#snippet visitor()}
+    <p>
+      You can do lessons without signing in. Your answers are kept in this browser only, and the exercises you
+      have done are marked. At most 2,000 answers are kept.
+    </p>
+    <p>
+      When you <a href="/signup" class={link}>create an account</a>, they are added to it. If you sign in to an
+      account that already has answers, you are asked first: Add puts them in your account, Discard deletes
+      them. Signing out also clears them from the browser.
+    </p>
+  {/snippet}
+  {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
+
+  {#snippet today()}
+    <p>
+      Signed in, <a href="/" class={link}>Today</a> shows what to do next: the lesson you left off, and your
+      reviews when some are due. It also counts the lessons you have finished.
+    </p>
+    <p>Starting from zero? Open the first A1 lesson under <a href="/learn" class={link}>Learn</a>.</p>
+  {/snippet}
+  {@render section('today', 'today', 'Today with two next steps: a lesson to continue and reviews that are due.', today)}
+
+  {#snippet review()}
+    <p>
+      Words from the exercises you answer come back in <a href="/review" class={link}>Review</a>, just before
+      you are likely to forget them. Think of the answer, tap the card to check, then say how it went:
+    </p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li><strong>Didn’t know</strong>: the word is due again straight away.</li>
+      <li><strong>Hard</strong>: you knew it, but only just. It comes back sooner.</li>
+      <li><strong>Knew it</strong>: the usual choice.</li>
+      <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
+    </ul>
+    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+  {/snippet}
+  {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
+
+  {#snippet checkpoints()}
+    <p>
+      Each level has a checkpoint: a short set of questions, opened from the level’s heading under
+      <a href="/learn" class={link}>Learn</a>. Your first answer to each question counts, and 80% is a pass. You
+      can take it as often as you like.
+    </p>
+  {/snippet}
+  {@render section('checkpoints', 'checkpoint', 'The start of the A1 checkpoint.', checkpoints)}
+
+  {#snippet canDo()}
+    <p>
+      <a href="/can-do" class={link}>What you can do</a> is a checklist for each level, with the lessons that
+      practise each point. Signed in, tick what you can already do. It is your own judgement and changes nothing
+      else.
+    </p>
+  {/snippet}
+  {@render section('can-do', 'can-do', 'The A1 checklist with two points ticked.', canDo)}
+
+  {#snippet tutor()}
+    <p>
+      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
+      switched off, its page says so, as in the picture. Everything else works without it.
+    </p>
+  {/snippet}
+  {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+
+  {#snippet account()}
+    <p>
+      <a href="/account" class={link}>Your account</a> has two buttons. “Export my data” downloads everything
+      stored about you as one file. “Delete my account” asks once more, then removes the account and all its
+      data for good.
+    </p>
+    <p>
+      Forgot your password? <a href="/forgot" class={link}>Ask for a new one</a>. It is sent by hand, usually
+      within a day or two.
+    </p>
+  {/snippet}
+  {@render section('account', 'account', 'The account page with the export and delete buttons.', account)}
+
+  {#snippet credits()}
+    <p>
+      <a href="/credits" class={link}>Credits</a> lists the outside sources the course uses, with their
+      licences. What the site stores about you is on <a href="/about" class={link}>About, privacy and data</a>.
+      Both are linked at the bottom of every page.
+    </p>
+  {/snippet}
+  {@render section('credits', 'credits', 'The credits page, a table of sources and licences.', credits)}
+</main>
