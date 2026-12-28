@@ -93,7 +93,7 @@ curl -fsS "$SITE/health"; echo                                   # {"status":"ok
 on 'docker logs --tail 20 nyolc'                                 # "Migrations applied.", "Content import OK", "Listening on"
 ```
 
-A log line `WARN /grammar/<id> was NOT imported` means the site started, but that page was not updated ([why](../content-authoring.md#what-a-refusal-means)).
+After every release, look for refused content: `on 'docker logs nyolc 2>&1 | grep -E "was NOT imported|REFUSED"'` must print nothing. A line `WARN /grammar/<id> was NOT imported` or `WARN /read/<id> was NOT imported` means the site started, but that grammar page ([why](../content-authoring.md#what-a-refusal-means)) or story ([why](../story-authoring.md#what-the-level-check-proves)) was not updated.
 
 Then prove which image is running. This compares the container's image with the tag, not only names, and
 fails if they differ. After a deploy:

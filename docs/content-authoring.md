@@ -337,7 +337,7 @@ A pass shows that nothing changed since it was written, not that the dictionary 
 | `a forms cell is one bare form: no punctuation` | Remove articles, full stops and brackets from the cell; use an example for a sentence. |
 | Lines like `blocks.2.payload...: ...` | The file does not fit the schema: fix the named field. |
 
-When the running site starts (`docker-entrypoint.sh` sets `KEEP_REFUSED_PAGES`), a page that any of these checks refuses does not stop it: the log says `WARN /grammar/<id> was NOT imported`, the page stays as it was last imported (a new page stays away), and the rest of the content is imported.
+When the running site starts (`docker-entrypoint.sh` sets `KEEP_REFUSED_CONTENT`), a page that any of these checks refuses does not stop it: the log says `WARN /grammar/<id> was NOT imported`, the page stays as it was last imported (a new page stays away), and the rest of the content is imported.
 
 ### Links to words
 

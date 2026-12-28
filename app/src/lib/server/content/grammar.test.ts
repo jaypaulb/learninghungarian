@@ -141,7 +141,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
   });
 
   describe('where the site is starting', () => {
-    beforeEach(() => void vi.stubEnv('KEEP_REFUSED_PAGES', '1'));
+    beforeEach(() => void vi.stubEnv('KEEP_REFUSED_CONTENT', '1'));
     afterEach(() => void vi.unstubAllEnvs());
 
     it.each([
