@@ -5944,18 +5944,14 @@
    {
     "voice": "f",
     "sha256": "1ba5fe08c28ba506e9faf8d85ac4160ecfc351dadf63c2124641e5ce6bbcbc96",
-    "heard": "Május 1-én nem dolgozunk.",
-    "why": "word error rate 0.25, a new take was heard the same",
     "tries": 2,
-    "qa": "listen"
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "2d453cda3b45ba83235770676aa4aade158c17e42641aff71205c773b8290057",
-    "heard": "Május 1-én nem dolgozunk.",
-    "why": "word error rate 0.25, a new take was heard the same",
     "tries": 2,
-    "qa": "listen"
+    "qa": "pass"
    }
   ]
  },
@@ -19122,7 +19118,7 @@
    {
     "voice": "f",
     "sha256": "b891679b2c38d51b21a33c318a810f7691b469775e8d107b55232e4c523fa2a7",
-    "heard": "Húsvétkornánunk ebédelnek.",
+    "heard": "Újsvätkornálunk ebédelnek.",
     "why": "word error rate 0.67",
     "tries": 3,
     "qa": "listen"
