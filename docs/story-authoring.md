@@ -49,7 +49,13 @@ npm run stories:check                                 # every story, drafts too
 npm run stories:check -- content/stories/A1/x.yaml    # one
 ```
 
-It refuses to run without the language service and the full dictionary. It runs when a story is checked, never when a page is shown, and asks the language service once per story. The import does **not** run it (the server has neither at that moment), so **a story may be `reviewed` only after it has passed, and must be checked again after `dict:import`, `dict:levels` or a change to `grammar-levels.yaml`.**
+It refuses to run without the language service and the full dictionary. It runs when a story is checked, never when a page is shown, and asks the language service once per story. The import cannot run it (the server has neither at that moment). So a pass is written to `x.pass` beside `x.yaml`: **commit it with the story.** The import, and with it `scripts/verify.sh`, refuses a story that is `reviewed` or `community_verified` if its pass is missing or older than a change to:
+
+- the story's level, sentences, tokens, `newWords` or `newGrammar`;
+- a level in `levels.tsv` or `grammar-levels.yaml`, or a word in `excluded.tsv`;
+- a lesson phrase that the story contains.
+
+Then run the check again. The record does not know the dictionary, which is not in git: after a `dict:import` with a new source, check every story again.
 
 It looks at two things:
 
@@ -58,11 +64,22 @@ It looks at two things:
 
 It also warns about long sentences (over 8, 12, 18 and 25 words at A1, A2, B1 and B2) and about a new word used fewer than three times.
 
+### Which word a form is
+
+A form can be in the dictionary more than once: `látható` (visible) is a word, and also a form of `lát` (to see). **The verdict comes from the spelling, the gloss, and `pos` and `tags` if given. It never depends on which of the entries you name as `lemma`.** In this order:
+
+1. **A dictionary form that is on the level's list, taught by a lesson or in `newWords` is that word,** whatever it is made of. `lesz` (will be) is fine at A1, and `látható` from B1. Verbs in `-hat/-het` (may, can) are the exception: the list has them all as words, but the ending counts as grammar, except in `lehet` (it is possible).
+2. **Otherwise, if the gloss fits a word the learner knows, that word decides,** ending included. `eszik` (eats) is A1 although a rare verb has the same form. `leszek` (I will be) is the future, B1, and `nagyobb` (bigger) is the comparative of `nagy` (big), B1.
+3. **If the gloss fits no meaning in the dictionary, the form must be fair as every word it can be,** and the strictest reading wins. Use a word of the dictionary's meaning in `g`.
+
+A word made in a way that no lesson teaches, such as `fordító` (translator) from `fordít` (to translate), is not known just because the other word is: below its own level it counts as a word off the list.
+
 ### When it asks you something
 
 | It says | What to do |
 |---|---|
-| Not in the dictionary, only with other accents, only as a form of another word, or the dictionary is not sure | This is **neither "too hard" nor "fine"**. Correct the spelling or the `lemma`, or add `checked: "how you know it is right"`. The word then counts as known only if the language service finds the same lemma and that lemma is on the list. |
+| Not in the dictionary, only with other accents, or the dictionary is not sure | This is **neither "too hard" nor "fine"**. Correct the spelling or the `lemma`, or add `checked: "how you know it is right"`. The word then counts as known only if the language service finds the same lemma and that lemma is on the list. |
+| The dictionary has it as a form of another word, or has no such reading | Correct the `lemma` or the `tags`. `checked` does not help: it answers for what the dictionary lacks, never against what it has. |
 | The word is at the level as one kind of word and not as another | Make `g` clearer, or add `pos`. `vár` is A1 as a verb (to wait) and B2 as a noun (castle). |
 | One spelling, two forms, or the plain present and the command form are spelled the same | Add `tags` for the form you mean. `olvassa` is "reads it" (A2) and also "let him or her read it" (B1). |
 | On the list of unsuitable words | Use another word, or declare it in `newWords`. |
@@ -74,7 +91,7 @@ For a story that passes:
 
 - Every counted word is a dictionary reading of its spelling, for the lemma given, or is listed under "Only the author's word for these".
 - At least 95% of them are on the project's list at that level, as the kind of word that the gloss points to. The rest are listed.
-- No word has a form that the dictionary, with certainty, gives only above the level. This covers endings and forms of single words: cases, possessives, tenses, moods, the definite conjugation, comparatives, participles, `-hat/-het` (may, can).
+- No word has a form that the dictionary, with certainty, gives only above the level, except a dictionary form that is itself on the list or taught (rule 1 above). This covers endings and forms of single words: cases, possessives, tenses, moods, the definite conjugation, comparatives, participles, `-hat/-het` (may, can).
 
 ### What it cannot prove
 
@@ -83,8 +100,9 @@ For a story that passes:
 - **Grammar that is not an ending.** Word order, subordinate clauses, `fog` (will) with an infinitive, postpositions, and idioms made of easy words pass unseen. Sentence length is only a warning.
 - **A verb and its separated prefix** are two words to it: `keressük meg` (let's find it) is looked up as "look for" and a prefix, not as "find".
 - **Meanings within one kind of word.** Levels belong to a spelling as a noun, a verb and so on. A rare meaning of an easy noun counts as easy.
-- **The gloss is trusted.** A wrong `g` can point to the wrong word. A gloss that matches several meanings, or none, is judged on all of them.
-- **What the author states** in `pos`, `tags`, `checked`, `name`, `sound` and `newWords`. The report lists `checked` and `tags` answers, names and sound words. Read those lists. `tags` must be a form that the dictionary has.
+- **A false English gloss.** `g` is trusted. `kávé` (coffee) glossed as "dog" passes, and a wrong `g` can point to the wrong word.
+- **A declared form that exists but is not the one meant.** `tags` must be a reading the dictionary has, but nothing proves that it is the right one here: `olvassa` declared as plain present passes at A2 even where the sentence is a command.
+- **What the author states** in `pos`, `tags`, `checked`, `name`, `sound` and `newWords`. The report lists `checked` and `tags` answers, names and sound words. Read those lists.
 - **What the language service chose**: `volt` (was) as past tense and not as a participle, and the endings of a word that the dictionary lacks. The report lists these under "Forms not proved". It never decides between the plain present and the command form: it takes `olvassa` for plain present even in `azt akarom, hogy olvassa` (I want him or her to read it).
 - **Two-ending words** such as `könyvemet` (my book, as an object) are mostly not in the dictionary itself. Where the look-up works one out (`composed`), the check accepts the word, judges its endings (a possessive with a case ending is B1) and lists it as not proved. Where it does not, the word needs `checked` and the language service reads its endings.
 - **The title, questions and phrases.** They have no tokens, so neither their words nor their grammar are checked.
@@ -93,8 +111,8 @@ For a story that passes:
 
 ## Reading stories from the database
 
-- `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>-<question id>`).
-- **A question that was removed stays in `exercises` with its old `content_version`**, because answers refer to it. Always select `exercises.content_version = stories.content_version`.
+- `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>:<question id>`).
+- **A question that was removed stays in `exercises` with its old `content_version`**, because answers refer to it, and it never moves to another story. Always select `exercises.content_version = stories.content_version`.
 - `story_lemmas` says which dictionary words a story uses and how often. An entry is the most frequent word with that spelling (and `pos`, if the token has one), so it is right for finding stories by word, not as a statement about meaning. It is empty until the content is imported into a database that already has the dictionary: after the first `dict:import`, run the content import again.
 - Orphans: a story whose file is gone stays in the database, and the import warns. List by `status`, and check the `/read` switch (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
 

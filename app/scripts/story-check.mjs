@@ -41,24 +41,46 @@ const DERIVED = new Set([
 ]);
 const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'is', 'in', 'on', 'at', 'it', 'and', 'also', 'before', 'i', 'you', 'my', 'your', 'his', 'her']);
 
+const FILLERS = new Set(['to', 'of', 'or', 'and']);
+
 /** Numbers are built, not learned one by one: 0 to 99 in lesson a1-numbers, hundreds in a2-shopping-money. */
 const UNITS = '(?:egy|kettő|két|három|négy|öt|hat|hét|nyolc|kilenc)';
 const TO_99 = `(?:tizen|huszon|harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven)?${UNITS}?`;
 const numberLevel = (/** @type {string} */ word) =>
   new RegExp(`^${TO_99}$`).test(word) ? 'A1' : new RegExp(`^${UNITS}?száz${TO_99}$`).test(word) ? 'A2' : null;
 
+/** English forms that no ending explains, so that the gloss "went" finds "to go". */
+const IRREGULAR = new Map(
+  [...`am are is was were been:be has had:have does did done:do goes went gone:go said:say saw seen:see came:come took taken:take
+  got gotten:get gave given:give made:make knew known:know thought:think told:tell found:find left:leave felt:feel brought:bring
+  began begun:begin kept:keep held:hold wrote written:write stood:stand heard:hear met:meet ran:run paid:pay sat:sit spoke spoken:speak
+  led:lead grew grown:grow lost:lose fell fallen:fall sent:send built:build understood:understand drew drawn:draw broke broken:break
+  spent:spend rose risen:rise drove driven:drive bought:buy wore worn:wear chose chosen:choose ate eaten:eat drank drunk:drink
+  slept:sleep sang sung:sing swam swum:swim flew flown:fly forgot forgotten:forget taught:teach caught:catch sold:sell threw thrown:throw
+  won:win hid hidden:hide shone:shine lay lain:lie men:man women:woman children:child people:person feet:foot teeth:tooth mice:mouse`.matchAll(/([a-z\s]+):([a-z]+)/g)].flatMap(([, forms, verb]) =>
+    forms.trim().split(/\s+/).map((f) => /** @type {[string, string]} */ ([f, verb]))
+  )
+);
+const ending = (/** @type {string} */ w) =>
+  w.length > 4 ? w.replace(/ie[sd]$/, 'y').replace(/(ing|es|ed|s|e)$/, '').replace(/([^aeiouls])\1$/, '$1') : w.replace(/s$/, '');
+
 /** The English content words of a gloss, without -s, -es, -ed, -ing. A gloss of small words only keeps them. */
 function stems(/** @type {string} */ english) {
-  const words = english.replace(/\([^)]*\)/g, ' ').toLowerCase().match(/[a-z]+/g) ?? [];
+  const words = (english.replace(/\([^)]*\)/g, ' ').toLowerCase().match(/[a-z]{2,}|\b[ai]\b/g) ?? []).map((w) => IRREGULAR.get(w) ?? w);
   const content = words.filter((w) => !STOP.has(w));
-  return new Set((content.length ? content : words).map((w) => (w.length > 4 ? w.replace(/(ing|es|ed|s|e)$/, '') : w.replace(/s$/, ''))));
+  return new Set((content.length ? content : words.filter((w) => !FILLERS.has(w))).map(ending));
 }
 
-/** The readings whose meaning shares a word with the story's gloss; all of them if none does. */
+/** The readings whose meaning shares a word with the story's gloss. */
 function byGloss(/** @type {Candidate[]} */ readings, /** @type {string} */ gloss) {
   const want = stems(gloss);
-  const matching = readings.filter((c) => c.glosses.some((g) => [...stems(g)].some((w) => want.has(w))));
-  return matching.length ? matching : readings;
+  return readings.filter((c) => c.glosses.some((g) => [...stems(g)].some((w) => want.has(w))));
+}
+
+/** Some words are entries of their own and also a form of another, and the first meaning says so: "potential form of megy". */
+function base(/** @type {Candidate} */ c) {
+  const [, compared, potential, future, lemma] = /^(?:(comparative|superlative) degree|(potential) form|(future)) of (\p{L}+)/u.exec(c.glosses[0] ?? '') ?? [];
+  return lemma ? { lemma, tag: compared ?? potential ?? future } : null;
 }
 
 const isLemma = (/** @type {Candidate} */ c, /** @type {string} */ lemma) =>
@@ -122,7 +144,7 @@ export async function checkStory(story, lists, lookup, analyze) {
 
   const analysis = await analyze(storyText(story));
   const service = analysis.sentences.flatMap((s) => s.tokens);
-  let base = 0;
+  let textAt = 0;
 
   for (const s of story.sentences) {
     const starts = offsets(s.hu, s.tokens);
@@ -141,7 +163,7 @@ export async function checkStory(story, lists, lookup, analyze) {
     for (const [i, w] of s.tokens.entries()) {
       const at = `${s.id} "${w.t}"`;
       const error = (/** @type {string} */ message) => report.errors.push({ at, message });
-      const start = base + starts[i];
+      const start = textAt + starts[i];
       const model = service.find((x) => x.start <= start && start < x.end);
       const found = await lookup(w.t);
       const exact = found.accentInsensitive ? [] : found.candidates.filter((c) => !NOT_WORDS.has(c.pos));
@@ -153,91 +175,99 @@ export async function checkStory(story, lists, lookup, analyze) {
       if (w.checked) report.byAuthor.push({ at, message: w.checked });
 
       // ---- which dictionary readings the token can be ----
+      // An uncertain row is about the form's tags. That the word itself exists is not in doubt.
+      const own = (/** @type {Candidate} */ c) => c.lemma === w.t || c.lemma === lower[i];
+      const reliable = exact.filter((c) => (!c.uncertain || own(c)) && (!w.pos || c.pos === w.pos));
       let readings = /** @type {Candidate[]} */ ([]);
+      let glossFits = false;
+      let taughtWord = fixed.has(i);
       if (w.name || w.sound) {
         const kind = w.name ? 'name' : 'intj';
         report.uncounted.push(w.t);
-        readings = exact.filter((c) => c.pos === kind && !c.uncertain);
-        if (exact.length && !readings.length && !w.checked) {
-          const words = [...new Set(exact.map((c) => `${c.lemma} (${c.pos})`))].join(', ');
-          error(`marked as a ${w.name ? 'name' : 'sound word'}, but the dictionary has it as ${words}: give it a lemma, or say in "checked" why it is one here`);
+        readings = reliable.filter((c) => c.pos === kind);
+        // Only a name can also be an ordinary word (Virág, flower), and then the dictionary still knows its endings.
+        if (reliable.length && !readings.length && (w.sound || !w.checked)) {
+          const words = [...new Set(reliable.map((c) => `${c.lemma} (${c.pos})`))].join(', ');
+          error(`marked as a ${w.name ? 'name' : 'sound word'}, but the dictionary has it as ${words}: give it a lemma${w.name ? ', or say in "checked" why it is one here' : ''}`);
         }
         if (w.sound) continue;
+        if (!readings.length) readings = reliable;
       } else {
         if (/^[\p{N}.:]+$/u.test(w.t)) {
           report.total++;
           report.known++;
           continue; // digits
         }
-        const matching = exact.filter((c) => isLemma(c, lemma) && (!w.pos || c.pos === w.pos));
-        // An uncertain row is about the form's tags. That the word itself exists is not in doubt.
-        readings = matching.filter((c) => !c.uncertain || c.lemma === w.t || c.lemma === lower[i]);
-        if (!readings.length && !w.checked) {
-          error(`${missing(w, found, exact, matching, model)} Correct it, or say in "checked" how you know it is right.`);
-          report.total++;
+        report.total++;
+        // `checked` answers for what the dictionary does not know, never against what it does.
+        if (!reliable.some((c) => isLemma(c, lemma)) && (!w.checked || exact.some((c) => !c.uncertain))) {
+          const resolve = exact.some((c) => !c.uncertain) ? 'Correct the lemma.' : 'Correct it, or say in "checked" how you know it is right.';
+          error(`${missing(w, found, exact, exact.filter((c) => isLemma(c, lemma) && (!w.pos || c.pos === w.pos)), model)} ${resolve}`);
           report.offList.push({ word: w.t, lemma, level: 'not confirmed', at: s.id });
           continue;
         }
-        const levels = fixed.has(i) ? 'known' : wordLevel(w, readings, model);
-        if (levels === 'unclear') {
-          const options = [...new Set(readings.map((c) => `${c.pos} (${levelOf(lemma, c.pos) ?? 'above B2'}: ${c.glosses[0]?.slice(0, 40) ?? ''})`))];
-          error(`"${lemma}" is at ${story.level} as one kind of word and not as another, and the gloss "${w.g}" does not tell them apart. Add pos: one of ${options.join('; ')}`);
+        ({ readings, glossFits } = meantBy(w, reliable, own));
+        const taughtAs = readings.filter((c) => own(c) && allowed(c.lemma, c.pos) && !isMay(c));
+        const level = fixed.has(i) ? 'known' : wordLevel(w, readings, glossFits, model);
+        if (level === 'unclear') {
+          const options = [...new Set(readings.map((c) => `${c.lemma}, ${c.pos} (${levelOf(c.lemma, c.pos) ?? 'above B2'}: ${c.glosses[0]?.slice(0, 40) ?? ''})`))];
+          error(`"${w.t}" is at ${story.level} as one word and not as another, and the gloss "${w.g}" does not tell them apart. Use a word of the right meaning in g, or add pos: ${options.join('; ')}`);
         }
-        report.total++;
-        if (levels === 'known') report.known++;
-        else {
-          const wanted = byGloss(readings, w.g)[0]?.pos;
-          report.offList.push({ word: w.t, lemma, level: (wanted && levelOf(lemma, wanted)) || 'above B2', at: s.id });
-        }
+        if (level === 'known') report.known++;
+        else report.offList.push({ word: w.t, lemma, level: (readings[0] && levelOf(readings[0].lemma, readings[0].pos)) || 'above B2', at: s.id });
+        // A dictionary form that the list or the course has at this level is a word to learn, whatever it is made of.
+        taughtWord ||= level === 'known' && taughtAs.length > 0;
       }
 
       // ---- its grammar ----
-      if (fixed.has(i)) continue;
       // The service calls the article `a` definite; the tag is about verbs.
       const modelTags =
         model && model.pos !== 'X' ? udTags(model.feats, model.pos, model.text).filter((t) => model.pos !== 'DET' || !/definite$/.test(t)) : null;
-      const meant = byGloss(readings, w.g);
-      // Nor does an uncertain row, or a page for one inflected form, say anything about the form's grammar.
-      const sets = [...new Map(meant.filter((c) => !c.uncertain && (!c.formOf || c.tags.length)).map((c) => [[...c.tags].sort().join(' '), c.tags])).values()];
 
       if (w.tags) {
-        const same = (/** @type {string[]} */ tags) => [...tags].sort().join() === [...(w.tags ?? [])].sort().join();
-        if (sets.length && !w.checked && !sets.some(same)) {
-          error(`tags: the dictionary has no such reading. It has ${sets.map(show).join(' or ')}`);
+        // Against every reading of the form, whatever the gloss, `checked` or a set phrase says.
+        const all = unique(reliable.filter(hasGrammar).map((c) => c.tags));
+        if (all.length && !all.some((tags) => same(tags, w.tags))) {
+          error(`tags: the dictionary has no such reading. It has ${all.map(show).join(' or ')}`);
           continue;
         }
-        const hard = above(w.tags);
-        if (hard.length) error(`uses ${hard.map(taught).join(', ')}`);
-        else if (sets.length !== 1) report.byAuthor.push({ at, message: `the author reads it as ${show(w.tags)}` });
+        if (!all.length || all.length > 1) report.byAuthor.push({ at, message: `the author reads it as ${show(w.tags)}` });
+      }
+      if (taughtWord) continue;
+      const entries = Map.groupBy(readings.filter(hasGrammar), (c) => `${c.lemma} (${c.pos})`);
+      if (!entries.size) {
+        // Not in the dictionary: only the author or the service can say what the endings are.
+        const tags = w.tags ?? modelTags;
+        if (!tags) error('neither the dictionary nor the language service knows its grammar. Add tags');
+        else if (above(tags).length) error(`uses ${above(tags).map(taught).join(', ')}${w.tags ? '' : ' (read by the language service; if that is wrong, add tags)'}`);
+        else if (!w.tags && tags.some((t) => t !== 'sg' && t !== 'nominative')) report.byModel.push({ at, message: show(tags) });
         continue;
       }
-      if (!sets.length) {
-        // Not in the dictionary: only the service can say what the endings are.
-        if (!modelTags) error('neither the dictionary nor the language service knows its grammar. Add tags');
-        else if (above(modelTags).length) error(`uses ${above(modelTags).map(taught).join(', ')} (read by the language service; if that is wrong, add tags)`);
-        else if (modelTags.some((t) => t !== 'sg' && t !== 'nominative')) report.byModel.push({ at, message: show(modelTags) });
+      const verdicts = [...entries].map(([name, list]) => ({
+        name, known: list.some(fits), own: list.some((c) => [w.t, lower[i]].includes(c.lemma)), ...verdict(list, modelTags, model)
+      }));
+      // The gloss fits these words: it is enough that the learner knows one of them, ending included.
+      // If it fits none, nothing says which word is meant, and the form has to be fair as each of them.
+      const judged = glossFits && verdicts.some((v) => v.known) ? verdicts.filter((v) => v.known) : verdicts;
+      const failed = judged.filter((v) => v.error);
+      if (failed.length < judged.length && (glossFits || !failed.length)) {
+        const note = !judged.some((v) => !v.error && !v.note) && judged.find((v) => v.note)?.note;
+        if (note) report.byModel.push({ at, message: note });
         continue;
       }
-      const hard = sets.map(above);
-      if (hard.every((h) => h.length)) {
-        const [fewest] = hard.sort((a, b) => a.length - b.length);
-        error(`uses ${fewest.map(taught).join(', ')}`);
-      } else if (hard.some((h) => h.length)) {
-        const choice = modelTags && sameLemma(lemma, model) ? closest(sets, modelTags) : null;
-        const options = sets.map((tags) => `tags: [${tags.join(', ')}]`).join(' or ');
-        // The service reads `olvassa` as plain present even in "I want her to read it", so it may not decide this one.
-        const command = choice && !above(choice).length && sets.some((t) => above(t).includes('subjunctive'));
-        if (command) error(`the plain present and the command form (B1) are spelled the same here, and the language service cannot tell them apart. Add ${options}`);
-        else if (!choice) error(`one spelling, two forms, and one of them is above ${story.level}. Add ${options}`);
-        else if (above(choice).length) error(`uses ${above(choice).map(taught).join(', ')} (chosen by the language service). If that is wrong, add ${options}`);
-        else report.byModel.push({ at, message: `${show(choice)}, not ${sets.filter((_, n) => above(sets[n]).length).map(show).join(' or ')}` });
-      } else {
-        const hidden = hiddenGrammar(w, meant, exact, model && sameLemma(lemma, model) ? modelTags : null);
-        if (hidden.length) error(`uses ${hidden.map(taught).join(', ')}`);
-        else if (readings.every((c) => c.composed)) report.byModel.push({ at, message: `${show(sets[0])}, worked out: the dictionary does not list this form` });
+      // fordító (translator) is a word of its own, and no lesson teaches how fordít makes it. So knowing
+      // fordít does not help: it counts as a word that is not on the list, not as an error.
+      if (failed.every((v) => v.untaught) && verdicts.some((v) => v.own && !v.error)) {
+        if (judged !== verdicts) {
+          report.known--;
+          report.offList.push({ word: w.t, lemma, level: 'a word made in a way the course does not teach', at: s.id });
+        }
+        continue;
       }
+      const also = entries.size > 1 ? ` as a form of ${failed[0].name}. If the story means another word, use a word of its meaning in g` : '';
+      error(failed[0].error + also);
     }
-    base += s.hu.length + 2;
+    textAt += s.hu.length + 2;
   }
 
   // ---- the whole story ----
@@ -262,47 +292,84 @@ export async function checkStory(story, lists, lookup, analyze) {
   }
   return report;
 
+  /** At the level itself, or made from a word that is: who knows nagy (big) needs only the ending of nagyobb (bigger). */
+  function fits(/** @type {Candidate} */ c) {
+    return allowed(c.lemma, c.pos) || allowed(base(c)?.lemma ?? '', c.pos);
+  }
+
+  /**
+   * The readings the token can mean, by its spelling, gloss, `pos` and `tags`. Never by the entry the
+   * author names: látható (visible) is a word and also a form of lát (to see), and must be judged alike as both.
+   */
+  function meantBy(/** @type {StoryToken} */ w, /** @type {Candidate[]} */ reliable, /** @type {(c: Candidate) => boolean} */ own) {
+    let all = reliable.filter((c) => !w.tags || same(c.tags, w.tags) || !reliable.some((o) => hasGrammar(o) && same(o.tags, w.tags)));
+    const drop = (/** @type {(c: Candidate) => unknown} */ test) => {
+      const rest = all.filter((c) => !test(c));
+      if (rest.length) all = rest;
+    };
+    drop((c) => c.formOf); // a page that only repeats what a form row says
+    drop((c) => c.usage); // out of date or regional, where there is an everyday reading
+    const meant = byGloss(all, w.g);
+    const glossFits = meant.length > 0;
+    const listed = all.filter((c) => newWords.has(c.lemma) || levelOf(c.lemma, c.pos) !== undefined);
+    // A spelling's frequency is counted for one of its words, so the others can lack a line.
+    if (!glossFits) return { readings: listed.length ? listed : all, glossFits };
+    const derived = (/** @type {Candidate} */ c) => c.tags.some((t) => DERIVED.has(t));
+    const add = (/** @type {boolean} */ when, /** @type {(c: Candidate) => boolean} */ also) => {
+      if (when) meant.push(...all.filter((c) => also(c) && !meant.includes(c)));
+    };
+    const [isWord, isDerived] = [meant.some(own), meant.some(derived)];
+    add(isWord, derived);
+    add(isDerived, own);
+    add(meant.some((c) => c.pos === 'pron'), (c) => c.pos === 'pron'); // nekem (to me): a form of neki, and the dative of én
+    return { readings: meant, glossFits };
+  }
+
   /** @returns {'known' | 'off' | 'unclear'} */
-  function wordLevel(/** @type {StoryToken} */ w, /** @type {Candidate[]} */ readings, /** @type {ServiceToken | undefined} */ model) {
+  function wordLevel(/** @type {StoryToken} */ w, /** @type {Candidate[]} */ readings, /** @type {boolean} */ glossFits, /** @type {ServiceToken | undefined} */ model) {
     const lemma = w.lemma ?? '';
-    if (newWords.has(lemma)) return 'known';
     if (!readings.length) {
+      if (newWords.has(lemma)) return 'known';
       // Only the author says so: it counts as known only if the language service finds the same word.
       const listed = w.pos ? [levelOf(lemma, w.pos)] : [...(lists.words.get(lemma)?.values() ?? [])];
       return sameLemma(lemma, model) && listed.length && listed.every(within) ? 'known' : 'off';
     }
-    const meant = byGloss(readings, w.g).map((c) => c.pos);
-    // A spelling's frequency is counted for one of its parts of speech, so the others can lack a line.
-    const listed = meant.filter((pos) => levelOf(lemma, pos) !== undefined);
-    const ok = (listed.length ? listed : meant).map((pos) => allowed(lemma, pos));
-    return ok.every(Boolean) ? 'known' : ok.some(Boolean) ? 'unclear' : 'off';
+    if (readings.every(fits) || (glossFits && readings.some(fits))) return 'known';
+    return readings.some(fits) ? 'unclear' : 'off';
   }
 
-  /**
-   * Grammar that the choice of lemma hides. `nagyobb` (bigger) and `nekem` (to me) are words of their own
-   * in the dictionary, with no trace of the comparative or the dative, and also forms of `nagy` and `én`.
-   */
-  function hiddenGrammar(
-    /** @type {StoryToken} */ w,
-    /** @type {Candidate[]} */ readings,
-    /** @type {Candidate[]} */ exact,
-    /** @type {string[] | null} */ modelTags
-  ) {
-    const lemma = w.lemma ?? '';
-    if (!lemma || newWords.has(lemma)) return [];
-    const others = exact.filter((c) => !c.uncertain && !isLemma(c, lemma));
-    if (readings.every((c) => c.pos === 'pron')) {
-      const sets = others.filter((c) => c.pos === 'pron').map((c) => above(c.tags));
-      return sets.length && sets.every((h) => h.length) ? sets[0] : [];
+  /** Every -hat/-het verb is in the list as a word (mehet, may go), but the ending is grammar, except in lehet (is possible). */
+  function isMay(/** @type {Candidate} */ c) {
+    return c.pos === 'verb' && c.lemma !== 'lehet' && (c.tags.includes('potential') || base(c)?.tag === 'potential');
+  }
+
+  /** @returns {{ error?: string, untaught?: boolean, note?: string }} whether a form is fair as one dictionary word */
+  function verdict(/** @type {Candidate[]} */ list, /** @type {string[] | null} */ modelTags, /** @type {ServiceToken | undefined} */ model) {
+    const sets = unique(list.map((c) => [...new Set([...c.tags, ...(base(c) ? [/** @type {string} */ (base(c)?.tag)] : [])])]));
+    const hard = sets.map(above);
+    if (hard.every((h) => h.length)) {
+      const [fewest] = hard.sort((a, b) => a.length - b.length);
+      return { error: `uses ${fewest.map(taught).join(', ')}`, untaught: fewest.every((t) => !lists.grammar.tags[t].level) };
     }
-    // A derived word that is on this level's list is vocabulary: `tanuló` (pupil). But every -hat/-het verb is
-    // listed as a word (`mehet`, may go), and that ending is grammar, except in `lehet` (is possible).
-    const vocabulary = readings.some((c) => allowed(lemma, c.pos));
-    const counts = (/** @type {string} */ t) => (vocabulary ? t === 'potential' && lemma !== 'lehet' && readings[0].pos === 'verb' : DERIVED.has(t));
-    const tags = [...others.flatMap((c) => c.tags), ...(modelTags ?? [])];
-    return [...new Set(tags)].filter((t) => counts(t) && lists.grammar.tags[t].level && tooHard(t));
+    if (!hard.some((h) => h.length)) {
+      return list.every((c) => c.composed) ? { note: `${show(sets[0])}, worked out: the dictionary does not list this form` } : {};
+    }
+    const choice = modelTags && sameLemma(list[0].lemma, model) ? closest(sets, modelTags) : null;
+    const options = sets.map((tags) => `tags: [${tags.join(', ')}]`).join(' or ');
+    // The service reads `olvassa` as plain present even in "I want her to read it", so it may not decide this one.
+    if (choice && !above(choice).length && sets.some((t) => above(t).includes('subjunctive'))) {
+      return { error: `the plain present and the command form (B1) are spelled the same here, and the language service cannot tell them apart. Add ${options}` };
+    }
+    if (!choice) return { error: `one spelling, two forms, and one of them is above ${story.level}. Add ${options}` };
+    if (above(choice).length) return { error: `uses ${above(choice).map(taught).join(', ')} (chosen by the language service). If that is wrong, add ${options}` };
+    return { note: `${show(choice)}, not ${sets.filter((_, n) => hard[n].length).map(show).join(' or ')}` };
   }
 }
+
+const same = (/** @type {string[]} */ a, /** @type {string[] | undefined} */ b) => [...a].sort().join() === [...(b ?? [])].sort().join();
+const unique = (/** @type {string[][]} */ sets) => [...new Map(sets.map((tags) => [[...tags].sort().join(), tags])).values()];
+/** Not an uncertain row, nor a page for one inflected form: those say nothing about the form's grammar. */
+const hasGrammar = (/** @type {Candidate} */ c) => !c.uncertain && (!c.formOf || c.tags.length > 0);
 
 export const percent = (/** @type {{ known: number, total: number }} */ r) => `${((100 * r.known) / (r.total || 1)).toFixed(1)}%`;
 

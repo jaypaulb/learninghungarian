@@ -24,10 +24,11 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   const rows = async (query: string, values: unknown[] = [ID]) => (await client.query(query, values)).rows;
 
   /** Imports the fixture story under a test id, after a change. */
-  async function load(change: (story: any) => void = () => {}) {
+  async function load(change: (story: any) => void = () => {}, withLists = false) {
     const dir = mkdtempSync(join(tmpdir(), 'story-import-'));
     cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
     mkdirSync(join(dir, 'stories/A1'), { recursive: true });
+    if (withLists) cpSync('content/wordlists', join(dir, 'wordlists'), { recursive: true });
     const story = parse(readFileSync('content/stories/A1/smoke-test.yaml', 'utf8'));
     story.id = ID;
     story.newWords = ['kávé'];
@@ -36,7 +37,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
   }
   const clean = async () => {
-    await client.query('DELETE FROM exercise_progress WHERE exercise_id LIKE $1', [`${ID}-%`]);
+    await client.query('DELETE FROM exercise_progress WHERE exercise_id LIKE $1', [`${ID}:%`]);
     await client.query('DELETE FROM exercises WHERE story_id=$1', [ID]);
     await client.query('DELETE FROM stories WHERE id=$1', [ID]);
   };
@@ -64,9 +65,9 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
         [1, 's2', 'Ez a kávé nagyon finom!', 5]
       ]);
       expect(await rows('SELECT id, position, type FROM exercises WHERE story_id=$1 ORDER BY position')).toEqual([
-        { id: `${ID}-q1`, position: 0, type: 'mcq' },
-        { id: `${ID}-q2`, position: 1, type: 'dropdown' },
-        { id: `${ID}-q3`, position: 2, type: 'fill_blank' }
+        { id: `${ID}:q1`, position: 0, type: 'mcq' },
+        { id: `${ID}:q2`, position: 1, type: 'dropdown' },
+        { id: `${ID}:q3`, position: 2, type: 'fill_blank' }
       ]);
       expect(await rows('SELECT e.lemma, s.occurrences FROM story_lemmas s JOIN dict_entries e ON e.id = s.entry_id WHERE s.story_id=$1 AND e.lemma = $2', [ID, 'kávé'])).toEqual([
         { lemma: 'kávé', occurrences: 2 }
@@ -101,17 +102,39 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       s.questions[2].id = 'q4';
     });
     expect(await rows('SELECT id, content_version FROM exercises WHERE story_id=$1 ORDER BY id')).toEqual([
-      { id: `${ID}-q1`, content_version: 2 },
-      { id: `${ID}-q2`, content_version: 2 },
-      { id: `${ID}-q3`, content_version: 1 },
-      { id: `${ID}-q4`, content_version: 2 }
+      { id: `${ID}:q1`, content_version: 2 },
+      { id: `${ID}:q2`, content_version: 2 },
+      { id: `${ID}:q3`, content_version: 1 },
+      { id: `${ID}:q4`, content_version: 2 }
     ]);
+  });
+
+  it('never gives a question to another story', async () => {
+    const other = `${ID}-b`;
+    await load();
+    // `story-x` + `b-q1` and `story-x-b` + `q1`
+    await load((s) => ((s.version = 90), (s.questions[0].id = 'b-q1')));
+    await load((s) => (s.id = other));
+    const owners = "SELECT story_id FROM exercises WHERE id = ANY($1) ORDER BY id";
+    try {
+      expect(await rows(owners, [[`${ID}:b-q1`, `${other}:q1`]])).toEqual([{ story_id: other }, { story_id: ID }]);
+      await client.query('UPDATE exercises SET story_id=$1 WHERE id=$2', [other, `${ID}:q2`]);
+      await expect(load((s) => ((s.version = 91), (s.questions[0].id = 'b-q1')))).rejects.toThrow(/exists and is not this story's/);
+      expect(await rows(owners, [[`${ID}:q2`]])).toEqual([{ story_id: other }]);
+    } finally {
+      await client.query('DELETE FROM exercises WHERE story_id = ANY($1)', [[ID, other]]);
+      await client.query('DELETE FROM stories WHERE id = ANY($1)', [[ID, other]]);
+    }
+  });
+
+  it('refuses a reviewed story that has not passed the level check', async () => {
+    await expect(load((s) => (s.status = 'reviewed'), true)).rejects.toThrow(/status reviewed, but it has no recorded pass/);
   });
 
   it('lets an exercise belong to one thing only', async () => {
     await load((s) => (s.version = 3));
-    await expect(client.query("UPDATE exercises SET lesson_id='a1-smoke-test' WHERE id=$1", [`${ID}-q1`])).rejects.toThrow(/exercises_one_owner|foreign key/);
-    await expect(client.query('UPDATE exercises SET story_id=NULL WHERE id=$1', [`${ID}-q1`])).rejects.toThrow(/exercises_one_owner/);
+    await expect(client.query("UPDATE exercises SET lesson_id='a1-smoke-test' WHERE id=$1", [`${ID}:q1`])).rejects.toThrow(/exercises_one_owner|foreign key/);
+    await expect(client.query('UPDATE exercises SET story_id=NULL WHERE id=$1', [`${ID}:q1`])).rejects.toThrow(/exercises_one_owner/);
   });
 
   it('records an answer as a story answer, without lesson progress; and nothing while reading is switched off', async () => {
@@ -123,12 +146,12 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     });
     try {
       features.readIsOff = true;
-      expect(await recordAttempt(user.id, `${ID}-q1`, 'correct')).toBe(false);
+      expect(await recordAttempt(user.id, `${ID}:q1`, 'correct')).toBe(false);
       expect(await count()).toEqual({ events: [], lessons: 0 });
       features.readIsOff = false;
-      expect(await recordAttempt(user.id, `${ID}-q1`, 'correct')).toBe(true);
+      expect(await recordAttempt(user.id, `${ID}:q1`, 'correct')).toBe(true);
       expect(await count()).toEqual({ events: [{ source: 'story' }], lessons: 0 });
-      const explain = () => findMistake(user.id, `${ID}-q1`, 'One', 'wrong');
+      const explain = () => findMistake(user.id, `${ID}:q1`, 'One', 'wrong');
       expect(await explain()).toMatchObject({ title: 'Kérek egy kávét', expected: 'Two' });
       features.readIsOff = true;
       expect(await explain()).toBeNull();

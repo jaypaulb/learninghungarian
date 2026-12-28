@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
@@ -9,7 +9,7 @@ import type { Candidate, Candidates } from '$lib/server/dict/lookup';
 import type { Analysis } from '$lib/server/nlp/client';
 import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, storySchema } from '../../../../scripts/content-schema.mjs';
 import { contentTypes, readGrammarLevels, readStory } from '../../../../scripts/content-types.mjs';
-import { storyLists } from '../../../../scripts/stories-check.mjs';
+import { passFile, passHash, requirePass, storyLists } from '../../../../scripts/story-pass.mjs';
 import { checkStory, storyText } from '../../../../scripts/story-check.mjs';
 import services from './fixtures/story-services.json';
 
@@ -92,7 +92,6 @@ describe('the stories folder', () => {
     ['a level that is not the folder', (d) => edit(d, (s) => (s.level = 'A2')), /level A2 != directory A1/],
     ['a folder that is not a level', (d) => mkdirSync(join(d, 'stories/A3')), /A3: not a story level/],
     ['one id in two files', (d) => edit(d, () => {}, 'again'), /duplicate story id/],
-    ['two questions with one exercise id', (d) => { edit(d, (s) => (s.id = 'story-a', s.questions[0].id = 'b-q1')); edit(d, (s) => (s.id = 'story-a-b', s.questions[0].id = 'q1'), 'b'); }, /duplicate exercise id story-a-b-q1/],
     ['an unknown skill tag', (d) => edit(d, (s) => (s.questions[0].skills = ['juggling'])), /unknown skill tag "juggling"/]
   ])('refuses %s', (_, change, message) => {
     expect(() => discover(folder(change))).toThrow(message);
@@ -104,6 +103,15 @@ describe('the stories folder', () => {
       { text: 'Kérek egy kávét és két almát.', voices: 'paired' },
       { text: 'Ez a kávé nagyon finom!', voices: 'paired' }
     ]);
+  });
+
+  it('leaves an English choice out of a Hungarian prompt', () => {
+    const docs = discover(folder((d) => edit(d, (s) => {
+      s.questions[1].lang.options = 'en';
+      Object.assign(s.questions[1].payload, { prompt: 'A kávé ___.', options: ['tasty', 'cold'], correct: 'tasty' });
+    })));
+    const q2 = type.hungarianStrings!(docs).filter((s) => s.at.startsWith('questions[q2]'));
+    expect(q2.map((s) => s.text)).toEqual(['A kávé ___.']);
   });
 
   it('gives the content checks every Hungarian text, and no English', () => {
@@ -145,6 +153,59 @@ describe('grammar-levels.yaml', () => {
     for (const [name, row] of [...Object.entries(tags), ...setForms.map((f) => [f.form, f] as const)]) {
       if (row.lesson) expect(lessons.get(row.lesson), name).toBe(row.level);
     }
+  });
+});
+
+// ---- the recorded pass ----
+
+describe('the recorded pass', () => {
+  const lists = storyLists();
+  /** The fixture story as reviewed, in a content folder with the real lists, after a pass. */
+  function reviewed() {
+    const dir = mkdtempSync(join(tmpdir(), 'story-pass-'));
+    cpSync('content', dir, { recursive: true });
+    const file = join(dir, 'stories/A1/smoke-test.yaml');
+    const story = { ...readStory(file), status: 'reviewed' as const, file };
+    writeFileSync(passFile(file), `${passHash(story, lists)}\n`);
+    return { dir, story };
+  }
+  const change = (dir: string, name: string, from: RegExp, to: string) => {
+    const file = join(dir, 'wordlists', name);
+    const text = readFileSync(file, 'utf8');
+    expect(text).toMatch(from);
+    writeFileSync(file, text.replace(from, to));
+  };
+
+  it('is needed by a story that is not a draft', () => {
+    const { story } = reviewed();
+    expect(() => requirePass(story)).not.toThrow();
+    rmSync(passFile(story.file));
+    expect(() => requirePass(story)).toThrow(/no recorded pass/);
+    expect(() => requirePass({ ...story, status: 'draft' })).not.toThrow();
+  });
+
+  it('ends when the checked part of the story changes, and only then', () => {
+    const { story } = reviewed();
+    const [first, ...rest] = story.sentences;
+    const gloss = { ...first, tokens: first.tokens.map((w, i) => (i ? w : { ...w, g: 'dog' })) };
+    expect(() => requirePass({ ...story, sentences: [gloss, ...rest] })).toThrow(/has changed since it passed/);
+    expect(() => requirePass({ ...story, level: 'A2' })).toThrow(/has changed/);
+    expect(() => requirePass({ ...story, minutes: 9 })).not.toThrow();
+  });
+
+  it.each<[string, RegExp, string]>([
+    ['levels.tsv', /\tA2\t/, '\tB1\t'],
+    ['excluded.tsv', /$/, 'próbaszó\ttest word\n'],
+    ['grammar-levels.yaml', /accusative: \{ level: A1, lesson: a1-accusative/, 'accusative: { level: A2, lesson: a1-accusative']
+  ])('ends when %s changes', (name, from, to) => {
+    const { dir, story } = reviewed();
+    change(dir, name, from, to);
+    expect(() => requirePass(story)).toThrow(/has changed since it passed/);
+  });
+
+  // Without the services, so scripts/verify.sh finds a story that was not checked again.
+  it('is there and up to date for every story of the course', () => {
+    for (const story of type.discover('content', { includeDrafts: true })) requirePass(story);
   });
 });
 
@@ -239,11 +300,34 @@ describe('the level check', () => {
   it.each<[string, Partial<StoryToken>, RegExp]>([
     ['takes the easy meaning when the gloss says so', { g: 'waits' }, /^$/],
     ['takes the hard meaning when the gloss says so', { g: 'castle' }, /0 of 1 words/],
-    ['asks when the gloss does not decide', { g: 'fort' }, /Add pos: one of verb \(A1/],
+    ['asks when the gloss does not decide', { g: 'fort' }, /add pos: vár, verb \(A1/],
     ['believes the part of speech the author adds', { g: 'fort', pos: 'noun' }, /0 of 1 words/]
   ])('one spelling at two levels: %s', async (_, token, message) => {
     const report = await run([{ t: 'vár', lemma: 'vár', g: '', ...token }], var_);
     expect(report.text).toMatch(message);
+  });
+
+  // The dictionary's own rows and meanings. The verdict may not depend on the entry that the author names.
+  const twins: Record<string, Candidate[]> = {
+    lesz: [word('van', 'verb', ['to be'], ['3sg', 'future', 'indefinite']), word('lesz', 'verb', ['future of van (“to be”): will be'], ['3sg', 'indefinite', 'present'])],
+    leszek: [word('van', 'verb', ['to be'], ['1sg', 'future', 'indefinite']), word('lesz', 'verb', ['future of van (“to be”): will be'], ['1sg', 'indefinite', 'present'])],
+    látható: [word('lát', 'verb', ['to see'], ['potential', 'present-participle']), word('látható', 'adj', ['visible'], ['nominative', 'sg'])],
+    nagyobb: [word('nagy', 'adj', ['big, great'], ['comparative']), word('nagyobb', 'adj', ['comparative degree of nagy'], ['nominative', 'sg'])],
+    fordító: [word('fordít', 'verb', ['to translate'], ['present-participle']), word('fordító', 'noun', ['translator'], ['nominative', 'sg'])],
+    eszik: [word('eszik', 'verb', ['to eat'], ['3sg', 'indefinite', 'present']), word('esz', 'verb', ['to eat'], ['3pl', 'definite', 'present'])]
+  };
+  it.each<[string, string, string[], Story['level'], RegExp]>([
+    ['lesz', 'will be', ['lesz', 'van'], 'A1', /^$/], // on the list as a word
+    ['leszek', 'will be', ['lesz', 'van'], 'A1', /uses future/], // its other forms are the future of van
+    ['látható', 'visible', ['látható', 'lát'], 'A2', /uses potential-participle/],
+    ['látható', 'visible', ['látható', 'lát'], 'B1', /^$/], // on the list as a word from here
+    ['látható', 'can be seen', ['látható', 'lát'], 'B1', /^$/],
+    ['nagyobb', 'bigger', ['nagyobb', 'nagy'], 'A2', /uses comparative/],
+    ['nagyobb', 'bigger', ['nagyobb', 'nagy'], 'B1', /^$/],
+    ['fordító', 'translator', ['fordító', 'fordít'], 'A2', /^0 of 1 words/], // knowing "to translate" does not help
+    ['eszik', 'eats', ['eszik', 'esz'], 'A1', /^$/] // the gloss fits a word the learner knows, and a rare one
+  ])('judges %s (%s) alike as %j at %s', async (t, g, lemmas, level, message) => {
+    for (const lemma of lemmas) expect((await run([{ t, g, lemma }], twins, { level })).text, lemma).toMatch(message);
   });
 
   it('refuses an unsuitable word unless it is declared, and then warns', async () => {
@@ -299,6 +383,20 @@ describe('the level check', () => {
     it('refuses tags the dictionary does not have for the form', async () => {
       expect((await run([{ ...READ, tags: ['past'] }], olvassa, { level: 'A2' })).text).toMatch(/no such reading/);
     });
+    const olvasna = { olvasna: [word('olvas', 'verb', ['to read'], ['3sg', 'conditional', 'indefinite', 'present'])] };
+    it.each<[string, Partial<StoryToken>, RegExp]>([
+      ['other tags', { lemma: 'olvas', tags: [] }, /no such reading. It has 3sg \+ conditional/],
+      ['another lemma', { lemma: 'alma', tags: [] }, /form of olvas \(verb\), not of "alma"\. Correct the lemma\./],
+      ['a sound word', { sound: true }, /marked as a sound word, but/]
+    ])('does not let "checked" speak against the dictionary: %s', async (_, token, message) => {
+      const report = await run([{ t: 'olvasna', g: 'would read', checked: 'Looked it up', ...token }], olvasna);
+      expect(report.text).toMatch(message);
+    });
+    it('reads the endings of a checked name in the dictionary', async () => {
+      const dict = { Kastélyból: [word('kastély', 'noun', ['castle'], ['elative', 'sg'])] };
+      expect((await run([{ t: 'Kastélyból', g: 'Castle', name: true, checked: 'a pub' }], dict)).text).toMatch(/uses elative/);
+    });
+
     it('needs no answer at a level where both are taught', async () => {
       expect((await run([READ], olvassa, { level: 'B1', heard })).errors).toEqual([]);
     });
@@ -337,7 +435,7 @@ describe('the level check', () => {
     it('sees the dative that the lemma neki hides, and the ending of mehet', async () => {
       const nekem = { nekem: [word('neki', 'pron', ['to me'], ['1sg'], { formOf: [] }), word('én', 'pron', ['I'], ['dative', 'sg'])] };
       expect((await run([{ t: 'nekem', g: 'to me', lemma: 'neki' }], nekem)).text).toMatch(/uses dative/);
-      const mehet = { mehet: [word('mehet', 'verb', ['may go'], ['3sg', 'indefinite', 'present']), word('megy', 'verb', ['to go'], ['potential'])] };
+      const mehet = { mehet: [word('mehet', 'verb', ['potential form of megy'], ['3sg', 'indefinite', 'potential', 'present']), word('megy', 'verb', ['to go'], ['3sg', 'indefinite', 'potential', 'present'])] };
       expect((await run([{ t: 'mehet', g: 'may go', lemma: 'mehet' }], mehet)).text).toMatch(/uses potential/);
     });
 

@@ -1,35 +1,17 @@
 // The level gate for stories (docs/story-authoring.md, "The level check"):
 //   npm run stories:check [-- file.yaml ...]     every story, drafts included, without a file
+// Records each pass beside the story (x.pass): commit it.
 // Needs the language service and the full dictionary: scripts/dev-setup.sh --with-nlp --with-dictionary
-import { join } from 'node:path';
+import { rmSync, writeFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { createServer } from 'vite';
-import { contentTypes, readGrammarLevels, readStory } from './content-types.mjs';
-import { courseVocab } from './dict/build-levels.mjs';
-import { readLabelledLists, readLevelsFile } from './dict/levels.mjs';
+import { contentTypes, readStory } from './content-types.mjs';
 import { checkStory, percent } from './story-check.mjs';
+import { passFile, passHash, storyLists } from './story-pass.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const FULL_DICTIONARY = 20_000; // entries; the sample has 2,000 (scripts/dict/import-kaikki.mjs)
 const setup = 'Run scripts/dev-setup.sh --with-nlp --with-dictionary, then source scripts/dev-env.sh.';
-
-/** The lists a story is judged against, read from the committed files. */
-export function storyLists(contentDir = CONTENT_DIR) {
-  /** @type {import('./story-check.mjs').Lists['words']} */
-  const words = new Map();
-  for (const { lemma, pos, level } of readLevelsFile()) {
-    if (!words.has(lemma)) words.set(lemma, new Map());
-    words.get(lemma)?.set(pos, /** @type {any} */ (level));
-  }
-  return {
-    words,
-    excluded: readLabelledLists(join(contentDir, 'wordlists')).excluded,
-    grammar: readGrammarLevels(contentDir),
-    setPhrases: courseVocab(contentDir).map(({ front, level }) => ({
-      words: front.replace(/\([^)]*\)/g, ' ').toLowerCase().match(/[\p{L}\p{N}-]+/gu) ?? [],
-      level: /** @type {any} */ (level)
-    }))
-  };
-}
 
 function print(/** @type {any} */ story, /** @type {import('./story-check.mjs').Report} */ r) {
   const section = (/** @type {string} */ title, /** @type {string[]} */ lines) => {
@@ -54,7 +36,7 @@ if (import.meta.main) {
   if (!process.env.DATABASE_URL) throw new Error(`DATABASE_URL is not set. ${setup}`);
   const files = process.argv.slice(2);
   const type = contentTypes.find((t) => t.name === 'stories');
-  const stories = files.length ? files.map((file) => readStory(file)) : type?.discover(CONTENT_DIR, { includeDrafts: true });
+  const stories = files.length ? files.map((file) => ({ ...readStory(file), file })) : type?.discover(CONTENT_DIR, { includeDrafts: true });
   const lists = storyLists();
 
   // The app's own look-up and client, which are TypeScript and use its path aliases.
@@ -82,6 +64,10 @@ if (import.meta.main) {
         const report = await checkStory(story, lists, lookup, analyze);
         print(story, report);
         if (report.errors.length) failed++;
+        if (!resolve(story.file).startsWith(resolve(CONTENT_DIR, 'stories') + sep)) continue;
+        // The import takes a story that is not a draft only with this record.
+        if (report.errors.length) rmSync(passFile(story.file), { force: true });
+        else writeFileSync(passFile(story.file), `${passHash(story, lists)}\n`);
       }
     } finally {
       await getDb().$client.end();

@@ -574,10 +574,6 @@ const stories = {
         found.push({ ...story, file });
       }
     }
-    // story-a + b-q1 and story-a-b + q1 would be one exercise.
-    const exerciseIds = found.flatMap((s) => (s.questions ?? []).map((/** @type {{ id: string }} */ q) => `${s.id}-${q.id}`));
-    const twice = exerciseIds.find((id, i) => exerciseIds.indexOf(id) !== i);
-    if (twice) throw new Error(`duplicate exercise id ${twice}`);
     return found;
   },
 
@@ -588,7 +584,9 @@ const stories = {
     }
     /** @type {Map<string, string[]>} */
     const tagsById = new Map();
+    const { requirePass } = await import('./story-pass.mjs'); // it needs this module
     for (const s of docs) {
+      requirePass(s);
       const questions = s.questions ?? [];
       // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
@@ -623,14 +621,16 @@ const stories = {
 
       // A question that left the file keeps its row, with the old content_version: answers refer to it.
       for (const [i, q] of questions.entries()) {
-        const id = `${s.id}-${q.id}`;
-        await client.query(
+        const id = `${s.id}:${q.id}`; // no id has a colon in it, so two stories cannot make the same one
+        const { rowCount } = await client.query(
           `INSERT INTO exercises (id, story_id, position, type, payload_schema_version, payload, content_version)
            VALUES ($1,$2,$3,$4,$5,$6,$7)
-           ON CONFLICT (id) DO UPDATE SET story_id=$2, position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7`,
+           ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
+             payload_schema_version=$5, payload=$6, content_version=$7 WHERE exercises.story_id=$2`,
           [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
         );
+        // Learners' answers hang on the exercise, so it never changes hands.
+        if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);
         tagsById.set(id, q.skills ?? []);
       }
       if (dictionary) await writeStoryLemmas(client, s);
@@ -661,7 +661,7 @@ const stories = {
       (s.phrases ?? []).forEach((/** @type {{ hu: string }} */ p, /** @type {number} */ i) => hu(p.hu, `phrases[${i}].hu`));
       for (const { id, type, lang, payload: p } of s.questions ?? []) {
         const at = `questions[${id}].payload`;
-        if (lang.prompt === 'hu') hu(p.prompt.replace('___', p.answer ?? p.correct ?? '___'), `${at}.prompt`);
+        if (lang.prompt === 'hu') hu(p.prompt.replace('___', p.answer ?? (lang.options === 'hu' ? p.correct : undefined) ?? '___'), `${at}.prompt`);
         if (type === 'fill_blank') [p.answer, ...(p.accept ?? [])].forEach((a, i) => hu(a, `${at}.${i ? `accept[${i - 1}]` : 'answer'}`, 'answer'));
         else if (lang.options === 'hu') {
           p.options.forEach((/** @type {string} */ o, /** @type {number} */ i) =>
