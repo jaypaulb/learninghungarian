@@ -12,7 +12,8 @@
   let { drillId, items, onAgain }: { drillId: string; items: DrillItem[]; onAgain: () => Promise<unknown> } = $props();
 
   let index = $state(0);
-  let results = $state<AnswerClass[]>([]); // the first answer to each item counts
+  let results = $state<(AnswerClass | 'skipped')[]>([]); // the first answer to each item counts
+  let unplayable = $state(false);
   let loading = $state(false);
   let next = $state<HTMLButtonElement>();
   let summary = $state<HTMLElement>();
@@ -21,11 +22,12 @@
   const item = $derived(items[index]);
   const answered = $derived(results.length > index);
   const correct = $derived(results.filter((r) => r === 'correct').length);
-  const missed = $derived(items.flatMap((i, n) => (results[n] && results[n] !== 'correct' ? [{ ...i, result: results[n] }] : [])));
+  const skipped = $derived(results.filter((r) => r === 'skipped').length);
+  const missed = $derived(items.flatMap((i, n) => (results[n] === 'wrong' || results[n] === 'accent' ? [{ ...i, result: results[n] }] : [])));
 
   function answer(ref: string, result: AnswerClass, event: AnswerEvent) {
     if (answered) return;
-    if (index === 0) track(EVENTS.drillSession, { drill: drillId });
+    if (results.length === skipped) track(EVENTS.drillSession, { drill: drillId });
     results.push(result);
     // A visitor's drill answers are not kept anywhere.
     if ($page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, ...event }));
@@ -35,8 +37,15 @@
 
   async function goOn() {
     index++;
+    unplayable = false;
     await tick();
     summary?.focus();
+  }
+
+  /** An item that cannot be heard is left out: nothing is recorded. */
+  function skip() {
+    results.push('skipped');
+    goOn();
   }
 
   async function again() {
@@ -53,8 +62,14 @@
   <p class="mt-6 text-sm text-text-muted" data-testid="round-progress">{index + 1} of {items.length}</p>
   <div class="mt-2 rounded-xl bg-card p-4 shadow-md md:p-6">
     {#key item.ref}
-      <ExerciseHost exercise={item.exercise} onResult={answer} />
+      <ExerciseHost exercise={item.exercise} onResult={answer} onAudioFail={() => (unplayable = true)} />
     {/key}
+    {#if unplayable && !answered}
+      <div class="mt-4 flex flex-wrap items-center gap-3" role="alert">
+        <p class="text-sm">The clip will not play.</p>
+        <button onclick={skip} class={button}>Skip this one</button>
+      </div>
+    {/if}
     <div role="status">
       {#if answered}
         <div class="mt-4 rounded-lg bg-action-tint p-4" data-testid="solution">
@@ -70,7 +85,8 @@
   </div>
 {:else}
   <section aria-labelledby="round-score" class="mt-6 rounded-xl bg-card p-6 shadow-md" data-testid="round-result">
-    <h2 id="round-score" bind:this={summary} tabindex="-1" class="text-lg font-semibold text-text-strong">{correct} of {items.length} right first time</h2>
+    <h2 id="round-score" bind:this={summary} tabindex="-1" class="text-lg font-semibold text-text-strong">{correct} of {items.length - skipped} right first time</h2>
+    {#if skipped}<p class="mt-2 text-sm">{skipped} left out: the clip would not play.</p>{/if}
     {#if missed.length > 0}
       <h3 class="mt-4 font-semibold">Look at these again</h3>
       <ul class="mt-2 divide-y divide-line">
@@ -82,7 +98,7 @@
           </li>
         {/each}
       </ul>
-    {:else}
+    {:else if correct > 0}
       <p class="mt-2">Szép munka! (Nice work!)</p>
     {/if}
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">

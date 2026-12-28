@@ -19,11 +19,12 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
-    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -188,6 +189,15 @@
       </p>
     {/snippet}
     {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+
+    {#snippet byEar()}
+      <p>
+        <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        the four. Other questions go the other way: you see the digits and write the Hungarian words.
+      </p>
+    {/snippet}
+    {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
   {/if}
 
   {#if grammar}
@@ -237,6 +247,24 @@
   {/snippet}
   {#if !isSwitchedOff('/write')}
     {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
+
+  {#snippet exams()}
+    <p>
+      <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
+      own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
+      the section is handed in as it stands.
+    </p>
+    <p>
+      In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
+      and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
+      the exam and scored from 0 to 5 on the five criteria ECL marks writing on. That is an AI’s estimate, not an
+      official mark. When it is off, the section is marked “Not scored” and the pass rules are applied to the other
+      sections only: you get a self-check list and a model answer for each task, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
   {/if}
 
   {#snippet tutor()}

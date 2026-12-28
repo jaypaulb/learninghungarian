@@ -49,7 +49,7 @@ const jobs = [];
 let chars = 0;
 let held = 0;
 for (const { text, voices } of collectAudio(CONTENT_DIR)) {
-  for (const voice of voices === 'paired' ? ['f', 'm'] : ['n']) {
+  for (const voice of { paired: ['f', 'm'], single: ['n'], male: ['m'] }[voices]) {
     const id = audioId(text);
     if (hasVoice(manifest, id, voice)) continue;
     const file = join(AUDIO_DIR, clipName(voice, id));

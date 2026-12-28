@@ -6,6 +6,8 @@
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
 import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+// @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
+import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
 export const PAYLOAD_SCHEMA_VERSION = 1;
 
@@ -285,16 +287,24 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('writing'),
+    // The lengths keep the marking prompt small (app/src/lib/server/exams/writing.ts).
     tasks: z
       .array(
-        z.object({
-          lang: marks,
-          prompt: z.string().min(1),
-          points: z.array(z.string().min(1)).min(1), // what the text must cover
-          words: z.tuple([z.number().int().positive(), z.number().int().positive()])
-        })
+        z
+          .object({
+            id: examKey,
+            task: z.string().min(1).max(100), // the kind of text
+            prompt: z.object({ en: z.string().min(1).max(500), hu: z.string().min(1).max(500) }).strict(),
+            points: z.array(z.object({ en: z.string().min(1).max(200), hu: z.string().min(1).max(200) }).strict()).min(1).max(6), // what the text must cover
+            words: z
+              .tuple([z.number().int().positive(), z.number().int().positive().max(200)])
+              .refine(([min, max]) => min <= max, 'the word range is the wrong way round'),
+            model: z.string().min(1).max(2500) // shown with the result
+          })
+          .strict()
       )
       .min(1)
+      .max(2)
   }),
   z.object({
     ...sectionBase,
@@ -347,8 +357,16 @@ export const examSchema = z
     if (p.exam === 'ecl' && !p.level) fail('an ecl paper needs a level');
     const sectionIds = p.sections.map((s) => s.id);
     if (new Set(sectionIds).size !== sectionIds.length) fail('duplicate section id');
-    const itemIds = p.sections.flatMap((s) => ('parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : []));
+    // Writing tasks share the items' ids: an attempt's answers are stored by them.
+    const itemIds = p.sections.flatMap((s) =>
+      'parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : 'tasks' in s ? s.tasks.map((t) => t.id) : []
+    );
     if (new Set(itemIds).size !== itemIds.length) fail('duplicate item id');
+    // The notice about the AI is kept once for the attempt, so there is one place it can be given.
+    if (p.sections.filter((s) => s.kind === 'writing').length > 1) fail('a paper has at most one writing section');
+    if (p.sections.some((s) => s.kind === 'writing') && !(p.exam === 'ecl' && ['A2', 'B1', 'B2'].includes(p.level ?? ''))) {
+      fail('a writing section is marked on the ECL criteria: it needs an ecl paper at A2, B1 or B2');
+    }
     for (const s of p.sections) {
       if (!('parts' in s)) continue;
       const sum = s.parts.flatMap((part) => part.items).reduce((n, i) => n + i.points, 0);
@@ -427,8 +445,42 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
       options: z.array(z.string().min(1)).min(2),
       answer: z.string().min(1)
     })
+    .strict(),
+  z
+    .object({
+      id: kebab,
+      why: frameBase.why,
+      ask: z.literal('listen'),
+      // What was heard is a number, price, time or date: `value` is judged, not the spelling
+      of: z.enum(/** @type {['number', 'price', 'time', 'date']} */ ([...QUANTITY_KINDS])).optional(),
+      write: z.boolean().default(false), // also ask it the other way round: show `en`, type `hu`
+      items: z
+        .array(
+          z
+            .object({
+              hu: z.string().min(1), // what is said
+              en: z.string().min(1), // shown after the answer, and the question of `write`
+              value: z.string().min(1).optional(),
+              options: z.array(z.string().min(1)).min(2).optional(),
+              answer: z.string().min(1).optional(),
+              voice: z.enum(['n', 'm']).default('n'),
+              audio: z.string().optional() // added by the import
+            })
+            .strict()
+        )
+        .min(1)
+    })
     .strict()
 ]);
+
+// How `value` is written for each `of`
+const QUANTITY_VALUE = {
+  number: /^(0|[1-9]\d{0,5})$/,
+  price: /^(0|[1-9]\d{0,5})$/,
+  time: /^([1-9]|1[0-2]):[0-5]\d$/,
+  date: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+};
+const QUANTITY_EXAMPLE = { number: '1500', price: '1500', time: '7:30', date: '03-15' };
 
 export const drillSchema = z
   .object({
@@ -451,6 +503,19 @@ export const drillSchema = z
       if (f.ask === 'choice') {
         if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      if (f.ask === 'listen') {
+        if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);
+        if (!unique(f.items.map((i) => i.value ?? i.hu))) fail(`frame ${f.id}: two items with the same value, which names the item`);
+        if (f.of === 'date' && f.items.some((i) => !i.options)) fail(`frame ${f.id}: a date is picked from options, so every item needs them`);
+        if (f.write && (!f.of || f.items.some((i) => !i.value))) fail(`frame ${f.id}: write needs of, and a value on every item`);
+        for (const i of f.items) {
+          if (i.options ? !i.options.includes(i.answer ?? '') || !unique(i.options) : i.answer !== undefined) {
+            fail(`frame ${f.id}, "${i.hu}": answer must be one of options, which must differ`);
+          }
+          if (f.of && !QUANTITY_VALUE[f.of].test(i.value ?? '')) fail(`frame ${f.id}, "${i.hu}": of ${f.of} needs a value like ${QUANTITY_EXAMPLE[f.of]}`);
+        }
+        continue;
       }
       for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
         if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);

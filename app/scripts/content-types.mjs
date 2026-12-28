@@ -13,8 +13,8 @@ import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings 
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
- * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
- *   paired: the f and m voices; single: the n voice only.
+ * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
+ *   paired: the f and m voices; single: the n voice only; male: the m voice only, never swapped.
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -430,8 +430,15 @@ const exams = {
           }
         });
         for (const t of s.tasks ?? []) {
-          c.text(t.prompt, t.lang?.prompt, `${s.id}.tasks`);
-          for (const point of t.points) c.text(point, t.lang?.points, `${s.id}.tasks`);
+          const at = `${s.id}[${t.id}]`;
+          c.en(t.task, `${at}.task`);
+          c.hu(t.prompt.hu, `${at}.prompt.hu`, 'teaching');
+          c.en(t.prompt.en, `${at}.prompt.en`);
+          for (const [i, point] of t.points.entries()) {
+            c.hu(point.hu, `${at}.points[${i}].hu`, 'teaching');
+            c.en(point.en, `${at}.points[${i}].en`);
+          }
+          c.hu(t.model, `${at}.model`, 'teaching');
         }
         for (const stage of s.stages ?? []) for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
       }
@@ -621,8 +628,19 @@ const drills = {
       );
       await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
       for (const [i, frame] of d.frames.entries()) {
+        // The clip addresses are stored with the frame; the hash above leaves them out.
+        const stored =
+          frame.ask === 'listen'
+            ? {
+                ...frame,
+                items: frame.items.map((/** @type {{ hu: string, voice: 'n' | 'm' }} */ item) => ({
+                  ...item,
+                  audio: requireAudio((manifest ??= loadManifest()), item.hu, item.voice === 'm' ? 'male' : 'single', `${d.file} frame ${frame.id}`)
+                }))
+              }
+            : frame;
         await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
-          d.id, frame.id, i, JSON.stringify(frame)
+          d.id, frame.id, i, JSON.stringify(stored)
         ]);
       }
     }
@@ -634,7 +652,12 @@ const drills = {
     return `${docs.length} drills`;
   },
 
-  audioStrings: () => [],
+  audioStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ d) =>
+      d.frames.flatMap((/** @type {any} */ f) =>
+        f.ask === 'listen' ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' })) : []
+      )
+    ),
   // Parts, not every generated sentence: an inflected form needs the dictionary (the import checks each
   // one, see checkForms) and these hooks have no database. A choice frame's sentence is in the file.
   hungarianStrings(docs) {
@@ -645,7 +668,12 @@ const drills = {
         const at = `frames[${f.id}]`;
         c.en(f.en, `${at}.en`);
         c.en(f.why, `${at}.why`);
-        if (f.ask === 'form') {
+        if (f.ask === 'listen') {
+          for (const [i, item] of f.items.entries()) {
+            c.hu(item.hu, `${at}.items[${i}].hu`);
+            c.en(item.en, `${at}.items[${i}].en`);
+          }
+        } else if (f.ask === 'form') {
           c.hu(f.hu, `${at}.hu`, 'teaching');
           for (const [word, english] of Object.entries(f.fillers)) {
             c.hu(word, `${at}.fillers`);
@@ -663,14 +691,18 @@ const drills = {
   // Form frames have no stored answer to check; the schema and the import check them.
   items: (docs) =>
     docs.flatMap((/** @type {any} */ d) =>
-      d.frames
-        .filter((/** @type {any} */ f) => f.ask === 'choice')
-        .map((/** @type {any} */ f) => ({
-          file: d.file,
-          at: `frames[${f.id}]`,
-          type: 'mcq',
-          payload: { prompt: f.hu, options: f.options, correctIndex: f.options.indexOf(f.answer) }
-        }))
+      d.frames.flatMap((/** @type {any} */ f) => {
+        // What is picked from options: a choice frame, or a listening item with options.
+        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]` }] : (f.ask === 'listen' ? f.items : []);
+        return picks
+          .filter((/** @type {any} */ p) => p.options)
+          .map((/** @type {any} */ p) => ({
+            file: d.file,
+            at: p.at ?? `frames[${f.id}] "${p.hu}"`,
+            type: 'mcq',
+            payload: { prompt: p.hu, options: p.options, correctIndex: p.options.indexOf(p.answer) }
+          }));
+      })
     )
 };
 

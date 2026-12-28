@@ -10,6 +10,7 @@ import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
 import { rightAnswer } from './helpers/drill';
+import { answerByEar, testAudio } from './helpers/by-ear';
 
 const PW = 'correct horse battery';
 const LESSON = '/learn/a1-alphabet';
@@ -168,13 +169,22 @@ test('manual: practice', async ({ page }) => {
     await page.goto(`${url}/practice`);
     await expect(page.getByTestId('suggested')).toBeVisible();
     await expect(page.getByText(/your score is \d+%/)).toBeVisible();
-    await picture(page, 'practice', undefined, 'P03');
+    await picture(page, 'practice', undefined, 'P06');
 
     await page.goto(`${url}/practice/drill-inessive`);
     await page.getByLabel('answer').fill(await rightAnswer(page));
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('solution')).toBeVisible();
     await picture(page, 'drill', undefined, 'P03');
+
+    await testAudio(page);
+    await expect(async () => {
+      await page.goto(`${url}/practice/drill-prices-by-ear`);
+      await expect(page.locator('[data-exercise-type]')).toHaveAttribute('data-exercise-type', 'listening', { timeout: 100 });
+    }).toPass();
+    await answerByEar(page);
+    await expect(page.getByTestId('solution')).toBeVisible();
+    await picture(page, 'by-ear', undefined, 'P06');
   } finally {
     app.kill();
   }

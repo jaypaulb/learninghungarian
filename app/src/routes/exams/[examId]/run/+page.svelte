@@ -4,11 +4,13 @@
   import { page } from '$app/stores';
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import ExamSection from '$lib/exams/ExamSection.svelte';
   import SectionList from '$lib/exams/SectionList.svelte';
 
   let { data } = $props();
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
+  const hasWriting = $derived(data.sections.some((s) => s.kind === 'writing'));
 </script>
 
 <Meta title="{data.paper.title}: exam · Magyarul" description="A timed mock exam." path="/exams/{data.paper.id}/run" noindex />
@@ -20,6 +22,13 @@
   <LateNotice />
 
   {#if data.attempt?.running}
+    {#if next?.kind === 'writing'}
+      <p class="mt-4 rounded-lg bg-info-tint p-3 text-sm text-info-strong" data-testid="writing-marking">
+        {data.attempt.aiNotice
+          ? 'When the exam is over, your texts are sent to an AI provider to be scored, so leave out anything private.'
+          : 'Your texts are not sent to an AI. You get a self-check list and a model answer for each.'}
+      </p>
+    {/if}
     <div class="mt-4">
       {#key data.attempt.sectionId}
         <ExamSection
@@ -32,18 +41,21 @@
     </div>
   {:else}
     <p class="mt-2 text-sm text-text-muted">{EXAM_NOTES[data.paper.exam]}</p>
-    <SectionList sections={data.sections} rules={data.rules} />
+    <SectionList sections={data.sections} rules={data.rules} writingAi={data.writingAi} />
     <h2 class="mt-6 text-lg font-semibold text-text-strong">While you sit it</h2>
     <ul class="mt-2 list-disc space-y-1 pl-5">
       <li>Each section has its own countdown. Once started it keeps running, also if you close the page.</li>
       <li>At zero the section is handed in as it stands. A finished section cannot be opened again.</li>
       <li>Answers are saved as you give them. You see which were right only at the end.</li>
       <li>A recording can be played only the number of times shown next to it.</li>
-      <li>In this mock a written answer scores only with its accents right.</li>
+      <li>In this mock a short answer scores only with its accents right.</li>
+      {#if hasWriting}<li>Writing is typed here, without a dictionary. The real ECL writing module allows a printed general one (<a href="https://eclexam.eu/exam-regulation/" rel="external" class="text-action underline">ECL exam regulations</a>).</li>{/if}
     </ul>
     {#if data.sections.some((s) => s.available)}
       <form method="POST" action={data.attempt ? '?/begin' : '?/start'} class="mt-6">
         {#if data.attempt}<input type="hidden" name="sectionId" value={data.attempt.sectionId} />{/if}
+        <!-- Says that the notice about the AI was on this page: without it no text is sent to one. -->
+        {#if data.writingAi}<input type="hidden" name="ai" value="1" />{/if}
         <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">
           {data.attempt ? `Start “${next!.title}” (${minutesLabel(next!.minutes)})` : 'Start the exam'}
         </button>
@@ -52,4 +64,6 @@
       <p class="mt-6">No part of this exam is available yet.</p>
     {/if}
   {/if}
+
+  <ExamNotice kinds={[data.paper.exam]} />
 </main>
