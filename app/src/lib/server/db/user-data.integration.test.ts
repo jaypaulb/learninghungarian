@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { eq, getTableName, sql } from 'drizzle-orm';
 import type { Cookies } from '@sveltejs/kit';
 import { getDb } from './index';
-import { feedback, passwordResets, sessions, users, type User } from './schema';
+import { feedback, passwordResets, sessions, speechDays, users, type User } from './schema';
 import { USER_DATA, type UserDataEntry } from './user-data';
 import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { hashPassword } from '$lib/server/auth/password';
@@ -109,6 +109,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     const [session] = await getDb().select().from(sessions).where(eq(sessions.userId, id));
     await metered(id, 'tutor_chat', async () => ({ text: 'x', inputTokens: 11, outputTokens: 22, provider: 'mock' }));
     await setSetting(id, 'reviewCap', 12);
+    await getDb().insert(speechDays).values({ userId: id, day: '2026-12-28', characters: 40 });
     const { id: exerciseId } = (await getDb().execute(sql`SELECT id FROM exercises WHERE lesson_id IS NOT NULL ORDER BY id LIMIT 1`)).rows[0];
     await recordAttempt(id, exerciseId as string, 'correct', { answerText: 'my answer' });
 
@@ -126,6 +127,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
       ...USER_DATA.flatMap((entry) => ('export' in entry ? [entry.section] : []))
     ]);
     expect(body.aiUsage).toEqual([expect.objectContaining({ requests: 1, inputTokens: 11, outputTokens: 22 })]);
+    expect(body.speechDays).toEqual([{ day: '2026-12-28', characters: 40 }]);
     expect(body.resetRequests).toEqual([{ createdAt: expect.any(String), handledAt: handledAt.toISOString() }]);
     expect(body.settings).toEqual([{ data: { reviewCap: 12 } }]);
     expect(body.exerciseProgress).toEqual([expect.objectContaining({ userId: id, exerciseId, attempts: 1 })]);
@@ -152,8 +154,10 @@ describe.skipIf(!process.env.DATABASE_URL)('account deletion', () => {
       .insert(passwordResets)
       .values([{ email: user.email }, { email: user.email, handledAt: new Date() }, { email: other.email }, { email: noAccount }]);
 
+    await getDb().insert(speechDays).values({ userId: user.id, day: '2026-12-28', characters: 40 });
     await deleteUserById(user.id);
     expect(await requests(user.email)).toEqual([]);
+    expect(await getDb().select().from(speechDays).where(eq(speechDays.userId, user.id))).toEqual([]);
     expect(await requests(other.email)).toHaveLength(1);
     expect(await requests(noAccount)).toHaveLength(1);
   });

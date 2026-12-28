@@ -7,6 +7,7 @@
   import WordActions from '$lib/word/WordActions.svelte';
   import Examples from './Examples.svelte';
   import Forms from './Forms.svelte';
+  import HeadwordAudio from './HeadwordAudio.svelte';
   import Links from './Links.svelte';
 
   let { section }: { section: WordSection } = $props();
@@ -22,6 +23,7 @@
       <span lang="hu">{section.lemma}</span> <span class="font-normal text-text-muted">{partOfSpeech(section.pos)}</span>
     </h2>
     {#if section.ipa}<span class="text-text-muted"><span class="sr-only">Pronunciation: </span>{section.ipa}</span>{/if}
+    {#if section.audio}<HeadwordAudio word={section.lemma} audio={section.audio} />{/if}
     {#if section.level}
       <span class="text-sm">
         <span class="rounded-full bg-info-tint px-2 py-0.5 text-xs font-semibold text-info-strong">Level {section.level}</span>

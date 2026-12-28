@@ -1,0 +1,14 @@
+# The montage of four pictures for the individual talk of exams/ecl/b2-paper-3.yaml (topic: protecting the environment).
+# Made with: uv run tools/illustrate/make.py <this file> --folder exams
+- id: environment-recycling
+  alt: A father and his son sorting bottles and paper into coloured bins.
+  prompt: A father and his little son putting glass bottles and paper into three big bins of different colours on a street corner.
+- id: environment-wind
+  alt: Wind turbines on green hills above a small village.
+  prompt: Two tall white wind turbines, each with exactly three long thin blades, on green hills above a small village with red roofs, a cyclist on the road in front.
+- id: environment-planting
+  alt: A group of people planting young trees in a park.
+  prompt: Four people of different ages planting young trees in a city park, one holding a shovel, one watering a small tree.
+- id: environment-river
+  alt: Volunteers in gloves collecting rubbish on a river bank.
+  prompt: Three volunteers in rubber gloves collecting plastic bottles into big sacks on the bank of a river, a rowing boat beside them.
