@@ -15,6 +15,11 @@ export const newAnswerEvent = (accountId?: string): AnswerEvent => ({
 });
 
 const RETRIES = 3;
+const sending = new Set<Promise<void>>();
+
+/** Settles when every answer given so far has been stored or given up, or after five seconds. */
+export const answersSent = () =>
+  Promise.race([Promise.all(sending), ...(sending.size ? [new Promise((resolve) => setTimeout(resolve, 5000))] : [])]);
 
 /**
  * Post an answer in the background. If the request fails it is sent again with the same event, so
@@ -23,7 +28,13 @@ const RETRIES = 3;
  * dropped. After a 409 the page's data is loaded again, so that it shows the account and exercises
  * there are now.
  */
-export async function sendAnswer(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
+export function sendAnswer(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
+  const sent = send(url, body).finally(() => sending.delete(sent));
+  sending.add(sent);
+  return sent;
+}
+
+async function send(url: string, body: unknown): Promise<void> {
   for (let retry = 0; ; retry++) {
     const res = await fetch(url, {
       method: 'POST',

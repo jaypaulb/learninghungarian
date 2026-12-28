@@ -244,19 +244,19 @@ Bedtime stories need pictures, and the speaking part of the mock exams includes 
 - Master plan section 14
 
 ## Extra setup
-A workstation with a 24 GB graphics card, `uv`, and about 30 GB of free disk space for model files. Check free space first with `df -h`.
+Updated by #332. Use Codex CLI and `uv`, with Antigravity as the fallback.
 
 ## Steps
-1. Choose a model. It must run in 24 GB, and its licence must be Apache 2.0 or similarly open and must allow public use of generated images. Read the current licence text on the model's page yourself and quote the relevant line in the pull request. Candidates at the time of writing: Z-Image-Turbo and the 4B variant of FLUX.2 klein. Do not use a variant marked non-commercial.
-2. Create `tools/illustrate/` as a `uv` project with a script `make.py` that takes a prompt file and writes images. Fix the style in one place: a style paragraph prepended to every prompt (flat, warm, simple shapes, the site's teal and amber, no text, no real people, friendly for children), a fixed size and a recorded seed per image so that any image can be regenerated.
-3. Output: 1024 px source, converted to WebP at 800 px wide and under 100 kB.
+1. Generate through Codex and record the CLI version. Follow `docs/licences.md`.
+2. Create `tools/illustrate/` as a `uv` project with a script `make.py` that takes a prompt file and writes images. Fix the style in one place: a style paragraph prepended to every prompt (flat, warm, simple shapes, the site's teal and amber, no text, no real people, friendly for children), a fixed output width and a recorded prompt.
+3. Output: landscape source, converted to WebP at 800 px wide and under 100 kB.
 4. Storage: `app/static/img/stories/<id>.webp`, with an image manifest `app/image-manifest.json` and the same pack, push, pull and verify commands as audio, generalised to take a kind (`audio` or `img`). New images are ignored by git, as audio is.
 5. In story YAML, `illustration` becomes an object: `{ file, alt, prompt, seed }`. `alt` is required and is checked by the structural validation.
 6. Make ten sample images for ten different simple scenes (a cat on a roof at night, a family at a kitchen table, a tram, and so on) and attach them to the pull request for a taste check. Say clearly that the style needs Jaypaul's approval before R10 uses it.
 7. Document the procedure in `docs/story-authoring.md`.
 
 ## Done when
-- `uv run tools/illustrate/make.py <prompt file>` produces an image, and running it again with the same seed produces the same picture.
+- `uv run tools/illustrate/make.py <prompt file>` produces an image, and running it again skips an unchanged prompt.
 - The licence line is quoted in the pull request and the model is added to `/credits`.
 - Ten samples are attached.
 - `npm run assets:verify -- img` passes.

@@ -53,6 +53,27 @@
       scroll-padding-bottom: 4.5rem;
     }
   }
+  /* The same for the story player, which is fixed too (above that bar on a phone), and room to scroll the
+     end of the page clear of it. */
+  html:has([data-story-player]) {
+    scroll-padding-bottom: 5rem;
+  }
+  html:has([data-story-player]) body {
+    padding-bottom: 4.5rem;
+  }
+  @media (max-width: 767px) {
+    html:has([data-story-player]) {
+      scroll-padding-bottom: 8.5rem;
+    }
+  }
+  /* And for the bar of a Today session. On a story with audio it stays at the end of the page: two bars
+     would take up too much of a phone's screen. */
+  html:has([data-session-bar]) {
+    scroll-padding-bottom: 10rem;
+  }
+  html:has([data-story-player]) [data-session-bar] {
+    position: static;
+  }
   /* Consistent, on-brand keyboard focus everywhere (WCAG 2.4.7). */
   :focus-visible {
     outline: 2px solid rgb(var(--color-focus));

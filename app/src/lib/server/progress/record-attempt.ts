@@ -165,11 +165,14 @@ export async function touchLesson(userId: string, lessonId: string) {
     });
 }
 
-export async function dueSrsItems(userId: string) {
+/** The most cards one visit to the review page shows. */
+const MAX_DUE = 20;
+
+export async function dueSrsItems(userId: string, limit = MAX_DUE) {
   const db = getDb();
   return db.execute(sql`
     SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload
     FROM user_srs_state s JOIN srs_items i ON i.id = s.srs_item_id
     WHERE s.user_id = ${userId} AND s.due_at <= now()
-    ORDER BY s.due_at ASC LIMIT 20`);
+    ORDER BY s.due_at ASC LIMIT ${Math.min(limit, MAX_DUE)}`);
 }

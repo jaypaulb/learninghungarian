@@ -6,8 +6,8 @@ import { test, expect } from './helpers/test';
 // the API contract test covers the correct path.
 test.use({
   extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${crypto.randomUUID()}@example.com` },
-  // launchOptions here replace the ones in playwright.config.ts, so --mute-audio is repeated.
-  launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
+  // launchOptions here replace the ones in playwright.config.ts, so the two for sound are repeated.
+  launchOptions: { args: ['--mute-audio', '--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
 });
 
 test('speaking exercise records, uploads, and grades', async ({ page }) => {

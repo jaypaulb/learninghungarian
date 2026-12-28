@@ -1,0 +1,65 @@
+# A fixture of the browser tests of what follows a story (e2e/story-ending.spec.ts): questions, new words and phrases.
+# A draft, so it never ships. Its sentences are reviewed lesson sentences that already have audio.
+id: story-ending-test
+title: "Három kávét kérek."
+titleEn: "Three coffees, please."
+level: A1
+series: single
+position: 900
+version: 1
+status: draft
+minutes: 1
+newWords: ["kávé", "alma"]
+sentences:
+  - id: s1
+    hu: "Kérek egy kávét és két almát."
+    en: "I'd like a coffee and two apples."
+    speaker: a
+    tokens:
+      - { t: "Kérek", g: "I'd like", lemma: "kér", parts: ["Kér", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+  - id: s2
+    hu: "Három kávét kérek."
+    en: "Three coffees, please."
+    speaker: b
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s3
+    hu: "Köszönöm szépen!"
+    en: "Thank you very much!"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "szépen", g: "nicely", lemma: "szépen" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many apples does the first customer ask for?"
+      options: ["One", "Two", "Three"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the second customer order?"
+      options: ["Coffee", "Apples", "Nothing"]
+      correctIndex: 0
+  - id: q3
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "The second customer orders ___ coffees."
+      options: ["one", "two", "three"]
+      correct: "three"
+phrases:
+  - { n: 1, hu: "Kérek egy kávét.", en: "A coffee, please." }
+  - { n: 2, hu: "Három kávét kérek.", en: "Three coffees, please." }
+  - { n: 3, hu: "Köszönöm szépen!", en: "Thank you very much!" }

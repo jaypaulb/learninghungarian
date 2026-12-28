@@ -1,198 +1,198 @@
 {
  "exams/celebration-birthday.webp": {
-  "bundle": "exam-ecl-b1-paper-2",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A white-haired grandmother blowing out the candles on a round birthday cake at a table, three grandchildren and two adults smiling around her in a cosy room.",
   "seed": 0,
-  "sha256": "942749c6d82d1525fb93f8521a5d25d13659cee2fd56d05bb487987738efc0f3"
+  "sha256": "2e8c191dec74d91a0d2932a2f418056dce9a58df922f1ea3a3817e9a0265efd1"
  },
  "exams/celebration-christmas.webp": {
-  "bundle": "exam-ecl-b1-paper-2",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
-  "prompt": "A mother, a father with a beard and their two small children, four people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.",
-  "seed": 1,
-  "sha256": "820d43006e8738e5d00619162da2d08a15e9809f05c3ab65aea91f7ff3e61e74"
+  "bundle": "codex-exam-ecl-b1-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "A mother, a father with a beard and their three children, five people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.",
+  "seed": 0,
+  "sha256": "d168aa5617aa662f27dc2be3f6534e86a2474b6e6a1d6a2fdd6b08a48f40b79a"
  },
  "exams/celebration-graduation.webp": {
-  "bundle": "exam-ecl-b1-paper-2",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A teenage boy in a dark suit holding a big bunch of flowers in front of an old school building, his proud mother hugging him and his father standing beside them, spring trees.",
   "seed": 0,
-  "sha256": "9832f5ba2813937b3fa747a8e5246f46a032e33f06047782bb3f46e9a0a81b8e"
+  "sha256": "bd5e4b30a508c573814357ce3e1e1579773e78d7dbf86b0c426eb689a44991c9"
  },
  "exams/celebration-wedding.webp": {
-  "bundle": "exam-ecl-b1-paper-2",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A bride in a white dress and a groom in a teal suit dancing in a garden in the evening, small round lights in the trees, a few guests of different ages clapping around them.",
   "seed": 0,
-  "sha256": "3b2e03ce4490450a48009a1fe0a7fc8ef3d89adfda886f9686a9f478e4d54ffa"
+  "sha256": "720e927612c9cb85a9ba3988f6fb4450ef30134efce3767f67add085ff4bbd1e"
  },
  "exams/free-time-bikes.webp": {
-  "bundle": "exam-free-time",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-free-time",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A man and a woman riding bicycles side by side on a path beside a wide river, green trees, sunny day.",
-  "seed": 411,
-  "sha256": "9af43e62ffa2130824cf2505839ab4e5d820a72e62d4c3d0022476d333292008"
+  "seed": 0,
+  "sha256": "382b91ff0ee3651c8a6c340880613c95e07b5da55199623cc2c4eccc11d27d6a"
  },
  "exams/free-time-cooking.webp": {
-  "bundle": "exam-free-time",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-free-time",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A father and his young daughter cooking together at a kitchen counter, the father chopping vegetables, the girl stirring a pot with a wooden spoon.",
-  "seed": 512,
-  "sha256": "fa54d2f8e181fb9a5b466040d4c732493f26ff405590a71a6517a8cd08987e46"
+  "seed": 0,
+  "sha256": "edab6a7084cb5fa3095b8194861b68fe376df1bb9b3839c9efa9dbeffbbcbd6d"
  },
  "exams/free-time-football.webp": {
-  "bundle": "exam-free-time",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
-  "prompt": "Four young adults playing football on the grass in a park, running apart from each other with their arms swinging freely, one of them kicking the ball.",
-  "seed": 517,
-  "sha256": "327448dbc1c63f233c3ec6eeeca9f350d71eac523e8a247a8fdb8e2b180dcaee"
+  "bundle": "codex-exam-free-time",
+  "model": "codex (codex-cli 0.180.0)",
+  "prompt": "Exactly two friends playing football on the grass in a park, running apart from each other with their arms swinging freely, one of them kicking the ball.",
+  "seed": 0,
+  "sha256": "2db7b42e78f21d45817d77ec1c01a9657e0474657b369353723c8d07f3ba2e2f"
  },
  "exams/free-time-reading.webp": {
-  "bundle": "exam-free-time",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-free-time",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman reading a book in a comfortable armchair beside a window, a sleeping grey cat on the armrest, rain outside, a warm lamp.",
-  "seed": 413,
-  "sha256": "1fe2f7c2b5067f314acffcdaecd76f730fd328ef1d3ae0f910dc309ebb91f8df"
+  "seed": 0,
+  "sha256": "3ad46b50e462506be92f05b4a899c065a444f664b387943003cc0ec1aa4e825e"
  },
  "exams/seasons-autumn.webp": {
-  "bundle": "exam-ecl-a2-paper-3",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A man in a coat holding an umbrella and walking a small brown dog in a park on a rainy autumn day, yellow and red leaves falling from the trees.",
   "seed": 0,
-  "sha256": "d5e7313bae00b0beae7d8416c9527f09739538983021998aaeed1536176ff62e"
+  "sha256": "ba560ee9898fa9cda1eccd443d6f0e2d748b16677ce1ac47fec241f71cad9f5f"
  },
  "exams/seasons-spring.webp": {
-  "bundle": "exam-ecl-a2-paper-3",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A grandmother and a little girl planting flowers in a garden in spring, a blossoming fruit tree beside them, a watering can on the grass.",
   "seed": 0,
-  "sha256": "76c865bfc63b1c3bd9b55d1ac4d845e0207d69835a60d6214848e72294b78a1e"
+  "sha256": "dcf2025d65d9ce2b4992c0925919a363279e815d71c247383665c71a08b110af"
  },
  "exams/seasons-summer.webp": {
-  "bundle": "exam-ecl-a2-paper-3",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "Two children splashing in the shallow water of a lake in summer, their mother sitting on a towel on the grassy shore under a parasol, bright sun.",
   "seed": 0,
-  "sha256": "7514167961194069d1add6e90d9f7f5c463fb36ecb0141e527556bf87048a366"
+  "sha256": "9a5bff9c1a811cf5cb2afba83bdbcf8ef6f9291454460733739be81461a417d2"
  },
  "exams/seasons-winter.webp": {
-  "bundle": "exam-ecl-a2-paper-3",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "Two children in warm hats and scarves building a snowman in front of a small house in winter, snow on the roof and on the trees.",
   "seed": 0,
-  "sha256": "5b8f99190e0e3fe0066a2502179f174ad72d1fa5ce54625ef8cac8be7674efa0"
+  "sha256": "9e0e5d00b4341f6ba010d3ce6fa8d7c7685257f2c441d8aa426e35f387431b01"
  },
  "exams/shopping-bakery.webp": {
-  "bundle": "exam-ecl-a2-paper-1",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "An elderly woman with grey hair at the counter of a small bakery, a baker in a white hat handing her a loaf of bread, shelves with bread and rolls behind him.",
   "seed": 0,
-  "sha256": "c220ae9cc182cc64331f741ddec25cc177856e88b489dd818aa4678b8754fbf1"
+  "sha256": "76842eac2a8a0508342818d5f9023525497668326b5c2a0630e8ef3308c7caee"
  },
  "exams/shopping-clothes.webp": {
-  "bundle": "exam-ecl-a2-paper-1",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A young man trying on a blue jacket in a small clothes shop, standing in front of a tall mirror, a rail of colourful clothes behind him.",
   "seed": 0,
-  "sha256": "67709e65f031fc8ee791bf02355a31d812b9ae94ab1efc42ea6d34353343a2c3"
+  "sha256": "de891ebbf192d6638fb3963567fd32951cb5644d0a1b99d174b3630bd5eec2c3"
  },
  "exams/shopping-market.webp": {
-  "bundle": "exam-ecl-a2-paper-1",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman with a wicker basket buying tomatoes and peppers from a smiling man standing behind a vegetable stall at an outdoor market, striped awning, sunny morning.",
   "seed": 0,
-  "sha256": "f2da083d49acb4bf119031266ce8eeb726f6e13ff0827af91d607326914a8804"
+  "sha256": "9e1863df7aea44a483e3c5f5e87da9188169a60250a5cb0b2739aaf9991f997e"
  },
  "exams/shopping-supermarket.webp": {
-  "bundle": "exam-ecl-a2-paper-1",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A father pushing a shopping trolley full of food along a supermarket aisle, his little son walking beside him holding a loaf of bread, shelves with plain boxes and fruit.",
   "seed": 0,
-  "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
+  "sha256": "18c6f3432dddc6a5407481993efacff4e837c87a3e038ebca72147df23eace76"
  },
  "exams/technology-homework.webp": {
-  "bundle": "exam-ecl-b1-paper-3",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman sitting at a desk in a living room and typing on a plain open laptop, seen from the front so that only the plain back of the screen shows, a small boy playing with wooden blocks on the carpet beside her, a plant and a lamp.",
-  "seed": 3,
-  "sha256": "80caeca0ca390403726d91396fa9c267fdb376c2555a611073be8828c72b9ce9"
+  "seed": 0,
+  "sha256": "7acda5ab9083703afcd72469945bb7561e53cbd2829f18d3becccf86b2f2489b"
  },
  "exams/technology-phones.webp": {
-  "bundle": "exam-ecl-b1-paper-3",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "Four young friends sitting around a café table, all of them looking down at their own phones and not at each other, full cups in front of them.",
   "seed": 0,
-  "sha256": "a6eae12a38d8b5eee4fb1a78042e052854c28d38bc765dedc945304b7df03457"
+  "sha256": "457280aa619fcde92498638c210f00ac2445defa224e767117e57e0b4071bf2f"
  },
  "exams/technology-robot.webp": {
-  "bundle": "exam-ecl-b1-paper-3",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A round robot vacuum cleaner on a living room floor, one single surprised cat sitting on the floor and staring at it, a grown man with a beard reading a book on a sofa behind.",
-  "seed": 1,
-  "sha256": "7e56b56cec77802cacaba511a7e87a4818da15ad0844bc5bbfa470ca63202bcb"
+  "seed": 0,
+  "sha256": "368038f9f54bec5b4f7b4f1e6cce0f0117981b910dfc92615f8a404003ff8a3d"
  },
  "exams/technology-videocall.webp": {
-  "bundle": "exam-ecl-b1-paper-3",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-3",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A grandmother with grey hair in a bun and a grandfather with a white beard sitting at a kitchen table, waving at a tablet that shows the face of a laughing little girl, two cups of tea on the table.",
-  "seed": 3,
-  "sha256": "dfff8d22bef0899ba8bebb400298a83c4b727351fc0cc7b3c50caaa2868d98a2"
+  "seed": 0,
+  "sha256": "d31237e545402fe8b739fbd91dedc23a3be34c0ad775fe378200cf7a33876b0a"
  },
  "exams/transport-bicycle.webp": {
-  "bundle": "exam-ecl-b1-paper-1",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman in a helmet and a teal coat riding a bicycle on a path along a wide river, a bag in the basket of the bicycle, a bridge and city houses in the distance.",
   "seed": 0,
-  "sha256": "c6e75149a81e9a7de65d333e234ac3e7365c0588c62ac6f10592f916c16a71cc"
+  "sha256": "22a59420ffca5cddd1431a7d013c0119d2eadff9946db11827fe0b308d7af7af"
  },
  "exams/transport-station.webp": {
-  "bundle": "exam-ecl-b1-paper-1",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A mother, a father and a little girl with suitcases waiting on a railway platform, a teal train arriving, a big round clock without numbers above them.",
   "seed": 0,
-  "sha256": "e50df2d63b1098368c17119c666456730258a27ac3d69ca34e4a9f11a7d187fb"
+  "sha256": "297b70915a08af6f4336af114b20c3a7b1d0175fccbaf90ef9269b416eb076bb"
  },
  "exams/transport-traffic.webp": {
-  "bundle": "exam-ecl-b1-paper-1",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A tired man sitting at the wheel of his small amber car, resting his chin on his hand, in a long line of cars that are not moving on a city street, seen from the side.",
   "seed": 0,
-  "sha256": "2afe563a4a7adb0c034aab84f030b42405189e99a9182bf3d3f8a22f8c3dc058"
+  "sha256": "e2cf1146bcd11f7679a6f58320402c6bf54ac3a64978cbd64eef1dca4e92b4a4"
  },
  "exams/transport-tram.webp": {
-  "bundle": "exam-ecl-b1-paper-1",
-  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "bundle": "codex-exam-ecl-b1-paper-1",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "Inside a tram in the morning, seen from the front: an old man with a white moustache sitting by the window and looking out, a schoolboy with a backpack sitting beside him, a young woman standing in the aisle and holding a handle that hangs from the ceiling, more passengers sitting behind them.",
-  "seed": 1,
-  "sha256": "f61784c4eb7bf776bcf24d1e99340a8fa80e9cbe3a22805633d6d4bb2933c748"
+  "seed": 0,
+  "sha256": "0b58966fc318a1f733cfeac63687cef5145adbb3e9bdc41554fd2f1859a8ad71"
  },
  "exams/work-builder.webp": {
-  "bundle": "exam-ecl-a2-paper-2",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "Two builders in yellow helmets building a brick wall of a new house, one laying a brick, the other pushing a wheelbarrow, blue sky.",
   "seed": 0,
-  "sha256": "9f07ace942c985454437fb04ffa15853d0b7b8e51c3e5a557e659330d8ba16f3"
+  "sha256": "360c945d5c2d17fc3efb11a694dd83ee956647e2467c7d545e36e00901c8ff55"
  },
  "exams/work-cook.webp": {
-  "bundle": "exam-ecl-a2-paper-2",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman cook in a white hat stirring a large pot of soup in a restaurant kitchen, vegetables on the counter, steam rising.",
   "seed": 0,
-  "sha256": "8dbcd1a565455c44e59d5ceaa48601cb4639b1256f1889eb42fcb296f31a517e"
+  "sha256": "68549d74fff06c0a4695ec18fe99d05367769dbff3a8917fc32ffdb836d5da30"
  },
  "exams/work-doctor.webp": {
-  "bundle": "exam-ecl-a2-paper-2",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A woman doctor in a white coat listening to the chest of a little boy with a stethoscope, the boy sitting on an examination table, a bright doctor's room.",
   "seed": 0,
-  "sha256": "ffa579aadbcaf163745a2106435a59abf5b50b7f9e986a765fa5a0b2a0e52f18"
+  "sha256": "b50ff8febc20b0ad3b2e0fb0dd03349d9904058dde51cc02ac72b9fdf426f648"
  },
  "exams/work-teacher.webp": {
-  "bundle": "exam-ecl-a2-paper-2",
-  "model": "OpenAI image generation (Codex)",
+  "bundle": "codex-exam-ecl-a2-paper-2",
+  "model": "codex (codex-cli 0.180.0)",
   "prompt": "A male teacher with glasses bending over a school desk where two children are drawing with coloured pencils, a classroom with an empty blackboard behind them.",
   "seed": 0,
-  "sha256": "e977a333b5c00e7825d63341cfabdeb32b0e452237d24ee9013bfe601ad35bc2"
+  "sha256": "e932c9f5de29cece6fad96dd809df0973a137b47585fd046d4dcf6122b24f35e"
  }
 }

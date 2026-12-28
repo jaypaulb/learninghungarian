@@ -1,0 +1,14 @@
+# The montage of four pictures for the individual talk of exams/ecl/b1-paper-3.yaml (topic: technology in everyday life).
+# Made with: uv run tools/illustrate/make.py <this file> --folder exams
+- id: technology-videocall
+  alt: Grandparents talking to their grandchild on a tablet at the kitchen table.
+  prompt: A grandmother with grey hair in a bun and a grandfather with a white beard sitting at a kitchen table, waving at a tablet that shows the face of a laughing little girl, two cups of tea on the table.
+- id: technology-phones
+  alt: Four friends sitting at a café table, each looking at their own phone.
+  prompt: Four young friends sitting around a café table, all of them looking down at their own phones and not at each other, full cups in front of them.
+- id: technology-homework
+  alt: A woman working on a laptop at home while a small boy plays beside her.
+  prompt: A woman sitting at a desk in a living room and typing on a plain open laptop, seen from the front so that only the plain back of the screen shows, a small boy playing with wooden blocks on the carpet beside her, a plant and a lamp.
+- id: technology-robot
+  alt: A cat staring at a round robot vacuum cleaner, and a man reading behind it.
+  prompt: A round robot vacuum cleaner on a living room floor, one single surprised cat sitting on the floor and staring at it, a grown man with a beard reading a book on a sofa behind.

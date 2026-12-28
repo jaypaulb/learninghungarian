@@ -1,0 +1,228 @@
+id: story-meg-egy-kicsit
+title: "Még egy kicsit?"
+titleEn: "A little more?"
+level: A1
+series: single
+position: 2
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["üres", "éhes"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Vasárnap van. Az ebéd kész."
+    en: "It is Sunday. Lunch is ready."
+    tokens:
+      - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+      - { t: "kész", g: "ready", lemma: "kész" }
+  - id: s2
+    hu: "Tom, Anna és Nagymama a konyhában ülnek."
+    en: "Tom, Anna and Grandma are sitting in the kitchen."
+    tokens:
+      - { t: "Tom", g: "Tom", name: true }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "ülnek", g: "sit", lemma: "ül", parts: ["ül", "nek"] }
+  - id: s3
+    hu: "– Tom, kérsz levest?"
+    en: "\"Tom, would you like some soup?\""
+    tokens:
+      - { t: "Tom", g: "Tom", name: true }
+      - { t: "kérsz", g: "would you like", lemma: "kér", parts: ["kér", "sz"] }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+  - id: s4
+    hu: "– Igen, kérek!"
+    en: "\"Yes, please!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s5
+    hu: "Tom levest eszik. A tányér üres."
+    en: "Tom eats soup. The plate is empty."
+    tokens:
+      - { t: "Tom", g: "Tom", name: true }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s6
+    hu: "– Kérsz még egy kicsit?"
+    en: "\"Would you like a little more?\""
+    tokens:
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s7
+    hu: "– Köszönöm, nem kérek."
+    en: "\"No, thank you.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s8
+    hu: "– Csak egy kicsit, Tom!"
+    en: "\"Just a little, Tom!\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Tom", g: "Tom", name: true }
+  - id: s9
+    hu: "Nagymama húst hoz. Sok húst!"
+    en: "Grandma brings meat. A lot of meat!"
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
+  - id: s10
+    hu: "A tányér megint üres."
+    en: "The plate is empty again."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s11
+    hu: "– Kérsz még egy kicsit?"
+    en: "\"Would you like a little more?\""
+    tokens:
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s12
+    hu: "– Köszönöm, nem kérek."
+    en: "\"No, thank you.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s13
+    hu: "– Csak egy kicsit, Tom!"
+    en: "\"Just a little, Tom!\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Tom", g: "Tom", name: true }
+  - id: s14
+    hu: "Nagymama tortát hoz."
+    en: "Grandma brings cake."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s15
+    hu: "De a tányér megint üres!"
+    en: "But the plate is empty again!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s16
+    hu: "– Tom, te nagyon éhes vagy!"
+    en: "\"Tom, you are very hungry!\""
+    tokens:
+      - { t: "Tom", g: "Tom", name: true }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+  - id: s17
+    hu: "– Nem vagyok éhes!"
+    en: "\"I'm not hungry!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s18
+    hu: "– Akkor ki éhes?"
+    en: "\"Then who is hungry?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s19
+    hu: "Az asztal alatt egy kutya ül."
+    en: "A dog is sitting under the table."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s20
+    hu: "Nagyon boldog kutya."
+    en: "It is a very happy dog."
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s21
+    hu: "– És te? Kérsz még egy kicsit?"
+    en: "\"And you? Would you like a little more?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s22
+    hu: "– Vau!"
+    en: "\"Woof!\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Tom eat first?"
+      options: ["Cake", "Soup", "Meat"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Tom say when he is offered more?"
+      options: ["No, thank you.", "Yes, please.", "It's too hot."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who probably eats the meat and the cake?"
+      options: ["Tom", "Anna", "The dog under the table"]
+      correctIndex: 2
+  - id: q4
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "At the end more food is offered to ___."
+      options: ["Anna", "the dog", "Tom"]
+      correct: "the dog"
+phrases:
+  - { n: 1, hu: "Kérsz még egy kicsit?", en: "Would you like a little more?" }
+  - { n: 2, hu: "Igen, kérek!", en: "Yes, please!" }
+  - { n: 3, hu: "Köszönöm, nem kérek.", en: "No, thank you." }
+  - { n: 4, hu: "Csak egy kicsit, Tom!", en: "Just a little, Tom!" }
