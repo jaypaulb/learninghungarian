@@ -1,0 +1,236 @@
+id: story-a-nagy-doboz
+title: "A nagy doboz"
+titleEn: "The big box"
+level: A1
+series: budapest
+position: 10
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["emelet", "lift"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "David új asztalt vár. Jön egy férfi. Egy nagy dobozt hoz."
+    en: "David is waiting for a new desk. A man comes. He is bringing a big box."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "asztalt", g: "desk (object)", lemma: "asztal", parts: ["asztal", "t"] }
+      - { t: "vár", g: "waits for", lemma: "vár", pos: "verb" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s2
+    hu: "– Jó napot! Van itt lift?"
+    en: "\"Hello! Is there a lift here?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Van", g: "is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+  - id: s3
+    hu: "– Nincs lift. De én segítek!"
+    en: "\"There is no lift. But I'll help!\""
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "segítek", g: "I'll help", lemma: "segít", parts: ["segít", "ek"] }
+  - id: s4
+    hu: "A doboz nagyon nehéz. David és a férfi lassan mennek."
+    en: "The box is very heavy. David and the man go slowly."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "doboz", g: "box", lemma: "doboz" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "heavy", lemma: "nehéz", pos: "adj" }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "mennek", g: "go", lemma: "megy", parts: ["men", "nek"] }
+  - id: s5
+    hu: "– Első emelet..."
+    en: "\"First floor...\""
+    tokens:
+      - { t: "Első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s6
+    hu: "– Második emelet..."
+    en: "\"Second floor...\""
+    tokens:
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s7
+    hu: "– Harmadik emelet! Itt a lakás!"
+    en: "\"Third floor! Here is the flat!\""
+    tokens:
+      - { t: "Harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakás", g: "flat", lemma: "lakás" }
+  - id: s8
+    hu: "David nagyon fáradt, de boldog."
+    en: "David is very tired, but happy."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+  - id: s9
+    hu: "– Köszönöm! Végre itt az új asztal!"
+    en: "\"Thank you! The new desk is here at last!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "asztal", g: "desk", lemma: "asztal" }
+  - id: s10
+    hu: "– Asztal? De itt van egy név: Kovács Ádám, első emelet."
+    en: "\"A desk? But there is a name here: Ádám Kovács, first floor.\""
+    tokens:
+      - { t: "Asztal", g: "desk", lemma: "asztal" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "Kovács", g: "Kovács", name: true }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s11
+    hu: "– Ádám? Első emelet?!"
+    en: "\"Ádám? First floor?!\""
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "Első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s12
+    hu: "– Második emelet..."
+    en: "\"Second floor...\""
+    tokens:
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s13
+    hu: "– Első emelet..."
+    en: "\"First floor...\""
+    tokens:
+      - { t: "Első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s14
+    hu: "Ádám az ajtóban áll."
+    en: "Ádám is standing in the doorway."
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s15
+    hu: "– Helló, David! Ó, itt a doboz! Köszönöm!"
+    en: "\"Hello, David! Oh, the box is here! Thank you!\""
+    tokens:
+      - { t: "Helló", g: "hello", lemma: "helló" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "doboz", g: "box", lemma: "doboz" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s16
+    hu: "– De miért olyan nehéz?"
+    en: "\"But why is it so heavy?\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "nehéz", g: "heavy", lemma: "nehéz", pos: "adj" }
+  - id: s17
+    hu: "– Sok könyv van a dobozban!"
+    en: "\"There are a lot of books in the box!\""
+    tokens:
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "box + in", lemma: "doboz", parts: ["doboz", "ban"] }
+  - id: s18
+    hu: "A férfi nevet."
+    en: "The man laughs."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s19
+    hu: "– Van még egy nagy doboz! David, harmadik emelet!"
+    en: "\"There is one more big box! David, third floor!\""
+    tokens:
+      - { t: "Van", g: "is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "doboz", g: "box", lemma: "doboz" }
+      - { t: "David", g: "David", name: true }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s20
+    hu: "– Az asztal! De most mindenki segít!"
+    en: "\"The desk! But this time everyone helps!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "desk", lemma: "asztal" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is David waiting for?"
+      options: ["Books", "A desk", "A chair"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why do they go slowly?"
+      options: ["The box is heavy.", "The man is ill.", "It is dark."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is the first box for?"
+      options: ["David", "Auntie Kati", "Ádám"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the first box?"
+      options: ["A desk", "Books", "Bread"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Van itt lift?", en: "Is there a lift here?" }
+  - { n: 2, hu: "Nincs lift.", en: "There is no lift." }
+  - { n: 3, hu: "De én segítek!", en: "But I'll help!" }
+  - { n: 4, hu: "Köszönöm!", en: "Thank you!" }

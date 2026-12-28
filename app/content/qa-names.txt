@@ -23,6 +23,7 @@ Rachel # a name in a model answer of the writing tasks
 Green # a name in a model answer of the writing tasks
 Olivia # a name in a model answer of the writing tasks
 Harris # a name in a model answer of the writing tasks
+Rossi # a name in a model answer of an ECL B2 paper
 # Real words hunspell lacks, allowed only in the list that teaches or excludes them.
 bee @ content/wordlists/themes/sound-words.txt # sound word
 vau @ content/wordlists/themes/sound-words.txt # sound word
@@ -35,6 +36,8 @@ zümm @ content/wordlists/themes/sound-words.txt # sound word
 basz @ content/wordlists/excluded.tsv # swear word, kept off the level lists
 bazmeg @ content/wordlists/excluded.tsv # swear word, kept off the level lists
 kb @ content/exams/ecl/b1-paper-3.yaml # "about", an abbreviation a learner may write in a short answer
+teásdoboz @ content/exams/ecl/b2-paper-2.yaml # tea tin
+teásdobozban @ content/exams/ecl/b2-paper-2.yaml # tea tin
 Vau @ content/stories/A1/hol-a-hold.yaml # the dog's sound
 Brekeke @ content/stories/A1/hol-a-hold.yaml # the frog's sound
 Csobb @ content/stories/A1/hol-a-hold.yaml # the sound of a splash
