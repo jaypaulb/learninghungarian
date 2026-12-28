@@ -157,7 +157,7 @@ describe.skipIf(!process.env.DATABASE_URL)('the review queue', () => {
   });
 
   it('gives a phrase whose only recording is its whole sentence no card by ear', async () => {
-    const phrase = 'phrase:a-hoember:1'; // "Esik a hó.", recorded only inside a longer sentence
+    const phrase = 'phrase:story-a-hoember:1'; // "Esik a hó.", recorded only inside a longer sentence
     const [{ payload }] = await getDb().select({ payload: srsItems.payload }).from(srsItems).where(eq(srsItems.id, phrase));
     const { front, audioUrl } = payload as { front: string; audioUrl: string };
     expect(audioUrl).not.toContain(audioId(front));
