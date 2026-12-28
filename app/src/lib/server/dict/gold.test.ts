@@ -73,10 +73,12 @@ describe('gold set: verbs', () => {
 });
 
 describe('gold set: nouns', () => {
+  // The source tabulates no -kor form.
+  const tabulated = CASES.filter((c) => c !== 'temporal');
   it.each(Object.entries(gold('gold-nouns.txt')))('%s', (noun, lines) => {
     const expected = [
-      ...analyses(lines.sg, CASES.map((c) => [c, 'sg'])),
-      ...analyses(lines.pl, CASES.map((c) => [c, 'pl'])),
+      ...analyses(lines.sg, tabulated.map((c) => [c, 'sg'])),
+      ...analyses(lines.pl, tabulated.map((c) => [c, 'pl'])),
       ...analyses(lines.psg, PERSONS.map((p) => [`poss-${p}`, 'sg'])),
       ...analyses(lines.ppl, PERSONS.map((p) => [`poss-${p}`, 'pl'])),
       ...analyses(

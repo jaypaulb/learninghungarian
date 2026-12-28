@@ -10,6 +10,7 @@ import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
+import { audioUrlFor } from '../../../../scripts/audio-lib.mjs';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
 import { audioUrlFor } from '../../../../scripts/audio-lib.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
@@ -73,10 +74,10 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       expect(await rows('SELECT title_en, level, status, content_version, new_words, jsonb_array_length(phrases) AS phrases FROM stories WHERE id=$1')).toEqual([
         { title_en: 'A coffee, please', level: 'A1', status: 'draft', content_version: 2, new_words: ['kávé'], phrases: 3 }
       ]);
-      const sentences = await rows('SELECT position, sid, hu, tokens FROM story_sentences WHERE story_id=$1 ORDER BY position');
-      expect(sentences.map((s) => [s.position, s.sid, s.hu, s.tokens.length])).toEqual([
-        [0, 's1', 'Kérek egy kávét és két almát.', 6],
-        [1, 's2', 'Ez a kávé nagyon finom!', 5]
+      const sentences = await rows('SELECT position, sid, hu, tokens, audio_url FROM story_sentences WHERE story_id=$1 ORDER BY position');
+      expect(sentences.map((s) => [s.position, s.sid, s.hu, s.tokens.length, s.audio_url])).toEqual([
+        [0, 's1', 'Kérek egy kávét és két almát.', 6, audioUrlFor('Kérek egy kávét és két almát.')],
+        [1, 's2', 'Ez a kávé nagyon finom!', 5, audioUrlFor('Ez a kávé nagyon finom!')]
       ]);
       expect(await rows('SELECT id, position, type FROM exercises WHERE story_id=$1 ORDER BY position')).toEqual([
         { id: `${ID}:q1`, position: 0, type: 'mcq' },

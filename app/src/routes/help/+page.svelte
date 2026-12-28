@@ -225,11 +225,16 @@
         this way. To do it without a mouse, switch on “Look up words with the keyboard”.
       </p>
       <p>
+        The bar at the bottom reads the story to you: play or pause, go back or on by a sentence, slow it down to
+        0.75×, or change the voice. The sentence you hear is highlighted. The small button beside a sentence plays only
+        that one. With “Listen first”, each sentence stays hidden until you have heard it.
+      </p>
+      <p>
         Press “I have finished the story” at the end. Signed in, that saves the words you met, and your place is kept if you stop
         halfway. Without an account, this browser remembers the words.
       </p>
     {/snippet}
-    {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark.', reading)}
+    {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
 
     {#snippet afterStory()}
       <p>

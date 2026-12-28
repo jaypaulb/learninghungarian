@@ -11,7 +11,7 @@ const learner = (name: string) => ({ 'X-Forwarded-User': `e2e-${name}-${crypto.r
 
 // The microphone is Chromium's silent stand-in. launchOptions replace the config's, so muted again.
 test.use({
-  launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--mute-audio'] },
+  launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--mute-audio', '--disable-audio-output'] },
   permissions: ['microphone']
 });
 

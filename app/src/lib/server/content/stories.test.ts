@@ -325,7 +325,7 @@ describe('the level check', () => {
     }
   });
 
-  // -kor is no tag of the dictionary, which lists no such form: the author vouches, and nothing grades the ending.
+  // A number the dictionary lacks: the author vouches, and the value gives the level.
   it('levels tízkor by its numeral', async () => {
     for (const level of ['A1', 'A2', 'B1'] as const) {
       const heard = { tízkor: { lemma: 'tíz', pos: 'NUM', feats: {} } };
