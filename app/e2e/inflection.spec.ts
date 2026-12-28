@@ -81,7 +81,7 @@ test('forms that only another word spelled the same has are marked', { tag: '@a1
   await expect(plural).toHaveText(/^\s*szavak\s*szók\* \(another word\)\s*szó-k\* \(another word\)\s*$/);
   await expect(page.getByTestId('forms').first()).toContainText(ANOTHER);
   await expectNoA11yViolations(page);
-  await shots(page, '319', 'szo', table(page, 'Cases'));
+  await shots(page, '319', 'szo', plural);
   await page.setViewportSize(PHONE);
   expect(await overflow(page)).toBe(0);
 });
