@@ -2,7 +2,10 @@
 
 Every AI call goes through `chat(messages, { job })` in `app/src/lib/server/ai/provider.ts`.
 The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_turn` and
-`exam_scoring`. Only the tutor calls a model today.
+`exam_scoring`. The tutor (`tutor_chat`) and “Explain this” under an exercise (`explain_mistake`)
+call a model today. Both keep the prompt far below 100,000 tokens, where Claude Haiku 5.5 costs five
+times more: a chat sends at most 12 messages and 60,000 bytes of history, an explanation at most 500
+characters of the learner's answer, and at most 8,000 bytes in all.
 
 ## Which model a job may use
 

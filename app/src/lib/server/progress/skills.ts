@@ -2,9 +2,11 @@ import { and, asc, eq, gte, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { userSkillState } from '$lib/server/db/schema';
 import type { AnswerClass } from '$lib/engine/validate';
+import { getPlacement } from '$lib/server/placement';
 
 type Tx = Parameters<Parameters<ReturnType<typeof getDb>['transaction']>[0]>[0];
 
+type Tier = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 const VALUE: Record<AnswerClass, number> = { correct: 1, accent: 0.7, wrong: 0 };
 const NEWEST = 0.2; // weight of the newest answer in the score
 const MIN_ATTEMPTS = 5;
@@ -51,16 +53,25 @@ export async function weakest(userId: string, n: number): Promise<string[]> {
   return rows.map((r) => r.tag);
 }
 
-/** The highest level at which the learner completed at least half the published lessons, or null. */
-export async function levelEstimate(userId: string): Promise<'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2' | null> {
-  const { rows } = await getDb().execute<{ tier: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2' }>(sql`
-    SELECT m.tier FROM lessons l
+/**
+ * The level of the learner's placement result, raised by each following tier of which they completed
+ * at least half the published lessons. Without a result it starts at the first tier. A tier does not
+ * count while an earlier one is unfinished. Null when there is neither.
+ */
+export async function levelEstimate(userId: string): Promise<Tier | null> {
+  const { rows } = await getDb().execute<{ tier: Tier; done: boolean }>(sql`
+    SELECT m.tier, count(p.lesson_id) * 2 >= count(*) AS done FROM lessons l
     JOIN modules m ON m.id = l.module_id
     LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = ${userId} AND p.status = 'completed'
     WHERE l.status <> 'draft'
     GROUP BY m.tier
-    HAVING count(p.lesson_id) * 2 >= count(*)
-    ORDER BY m.tier DESC
-    LIMIT 1`);
-  return rows[0]?.tier ?? null;
+    ORDER BY m.tier`);
+  const placed = (await getPlacement(userId))?.level;
+  let level: Tier | null = placed ?? null;
+  for (const { tier, done } of rows) {
+    if (placed && tier <= placed) continue; // tier names sort in course order
+    if (!done) break;
+    level = tier;
+  }
+  return level;
 }
