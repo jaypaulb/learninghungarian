@@ -53,4 +53,5 @@ it('makes a paragraph of each turn, and of at most five sentences of the narrato
   const s = (hu: string, speaker: string | null = null) => ({ hu, speaker });
   const all = [...'123456'].map((n) => s(n)).concat(s('– a'), s('– b'), s('7'), s('x', 'a'), s('y', 'a'), s('z', 'b'));
   expect(paragraphsOf(all).map((p) => p.map((x) => x.hu).join(' '))).toEqual(['1 2 3 4 5', '6', '– a', '– b', '7', 'x y', 'z']);
+  expect(paragraphsOf([s('1'), { ...s('2'), image: {} }, s('3')]).map((p) => p.length)).toEqual([1, 2]);
 });
