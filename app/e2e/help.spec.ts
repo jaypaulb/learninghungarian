@@ -220,6 +220,20 @@ test('manual: grammar', async ({ page }) => {
   }
 });
 
+test('manual: dictionary', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'dictionary' });
+  try {
+    await page.goto(`${url}/dictionary`);
+    await page.getByRole('searchbox').fill('haz');
+    await expect(page.getByRole('status')).toContainText('found for “haz”');
+    await picture(page, 'dictionary', undefined, 'W08');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Dictionary' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('WebAuthn.enable');

@@ -10,11 +10,13 @@
   // Areas behind a switch are described only while they are on.
   const practice = !isSwitchedOff('/practice');
   const grammar = !isSwitchedOff('/grammar');
+  const dictionary = !isSwitchedOff('/dictionary');
 
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
+    ...(dictionary ? [['dictionary', 'Dictionary']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
@@ -115,6 +117,26 @@
       </p>
     {/snippet}
     {@render section('words', 'words', 'A word of a lesson example tapped: a small box with its meaning, grammar and level.', words)}
+  {/if}
+
+  {#if dictionary}
+    {#snippet dictionaryText()}
+      <p>
+        The <a href="/dictionary" class={link}>dictionary</a> finds a Hungarian word by any of its forms, with or
+        without accents, and by an English word in its meaning. Results appear as you type. The buttons below the
+        box write the nine accented letters.
+      </p>
+      <p>
+        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and
+        grammar pages that use it. A word that is, for instance, both a noun and a verb has a section for each.
+        Signed in, you can add it to your review or mark it as known there.
+      </p>
+      <p>
+        Volunteers wrote the example sentences, and each names its author. If one is wrong or unsuitable, sign in
+        and choose “Report this sentence” below it.
+      </p>
+    {/snippet}
+    {@render section('dictionary', 'dictionary', 'The dictionary after typing a word without its accent: the word itself first, then words that start the same.', dictionaryText)}
   {/if}
 
   {#snippet voice()}
