@@ -62,6 +62,9 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Read <span lang="hu" class="font-normal text-text-muted">Olvasás</span></h1>
   <p class="mt-2 leading-relaxed">Short stories with help for every word. The help steps back as you get to know the words.</p>
+  {#if data.paste}
+    <p><a href="/read/paste" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline">Read your own text</a></p>
+  {/if}
 
   {#if data.next}
     <section class="mt-6 rounded-xl border border-action-line bg-card p-5 shadow-md" aria-labelledby="start-here" data-testid="start-here">

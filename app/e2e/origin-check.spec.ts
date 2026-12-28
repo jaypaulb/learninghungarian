@@ -393,6 +393,14 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/api/words/deck', () => word('/api/words/deck')],
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
   ['/read/[storyId]/progress', () => learner('/read/story-reader-test/progress', { position: 1 })],
+  [
+    '/api/read/analyze',
+    async () => {
+      // It writes nothing, so its answer shows that it ran.
+      const answers = async (res: Response) => expect((await res.json()).summary.words).toBe(1);
+      return { ...(await learner('/api/read/analyze', { text: 'Szia' })), state: nothing, answers };
+    }
+  ],
   ['/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
   ['/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
   ['/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],
