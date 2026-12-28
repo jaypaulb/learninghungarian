@@ -11,7 +11,6 @@ import {
   cleanAnswer,
   cleanText,
   GRACE_MS,
-  isAvailable,
   itemsOf,
   scoreItem,
   scorePaper,
@@ -80,9 +79,9 @@ export async function getAttempt(userId: string, examId: string, attemptId: stri
   return row;
 }
 
-/** The section being sat, or the next one to start. Undefined once every section that can be sat is done. */
+/** The section being sat, or the next one to start. Undefined once all are done. */
 export const currentSection = (state: AttemptState): Section | undefined =>
-  state.paper.sections.find((s) => isAvailable(s) && !state.sections[s.id]?.finishedAt);
+  state.paper.sections.find((s) => !state.sections[s.id]?.finishedAt);
 
 export const deadline = (state: AttemptState, section: Section) => {
   const started = state.sections[section.id]?.startedAt;
@@ -98,7 +97,7 @@ const closeSection = (state: AttemptState, section: Section, at: number) => {
  * whether each was right, and it is in the account export.
  */
 async function logAnswers(tx: Tx, attempt: Attempt) {
-  for (const section of attempt.state.paper.sections.filter(isAvailable)) {
+  for (const section of attempt.state.paper.sections) {
     for (const item of itemsOf(section)) {
       const value = attempt.answers[item.id];
       if (value === undefined) continue;
@@ -134,7 +133,7 @@ export async function changeAttempt<T>(
     const value = work(attempt, section, () => closeSection(state, section!, Math.min(Date.now(), deadline(state, section!)!)));
     if (!attempt.finishedAt && !currentSection(state)) {
       attempt.finishedAt = new Date();
-      attempt.scores = scorePaper(state.paper, attempt.answers);
+      attempt.scores = scorePaper(state.paper, attempt.answers, state.speaking);
       await logAnswers(tx, attempt);
     }
     const { answers, scores, finishedAt } = attempt;
@@ -155,8 +154,7 @@ export function startSection(state: AttemptState, section: Section, aiShown = fa
 
 /** A new attempt with its first section running, or the one already open. */
 export async function startAttempt(userId: string, paper: Paper, aiShown = false): Promise<string> {
-  const first = paper.sections.find(isAvailable);
-  if (!first) error(409, 'No part of this exam is available yet');
+  const first = paper.sections[0]; // the content schema asks for at least one
   return getDb().transaction(async (tx) => {
     // Two clicks at once must not make two attempts.
     await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('no key update');

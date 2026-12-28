@@ -5,11 +5,12 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { allowMicrophone, holdMicrophone } from './helpers/microphone';
 
 const email = () => `e2e-talk-${crypto.randomUUID()}@example.com`;
 // The microphone is Chromium's silent stand-in. launchOptions replace the config's, so muted again.
@@ -185,4 +186,48 @@ test('a visitor is asked to sign up, and the pages are public, light and accessi
   expect(sitemap).not.toContain('/speak/a1-coffee');
   await page.goto('/help');
   await expect(page.getByRole('region', { name: 'Speak', exact: true }).getByRole('img')).toBeVisible();
+});
+
+test('silence after a misheard recording leaves the line marked as heard', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  let heard = 'Kérek egy kávé.';
+  await page.route('**/api/conversation/transcribe', (route) => route.fulfill({ json: { transcript: heard } }));
+  const speak = async () => {
+    await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+    await page.getByRole('button', { name: '■ Stop recording' }).click();
+  };
+  await speak();
+  await expect(reply(page)).toHaveValue(heard);
+  heard = ' ';
+  await speak();
+  await expect(page.getByText('Nothing was heard.')).toBeVisible();
+  await expect(reply(page)).toHaveValue('Kérek egy kávé.');
+  const sent = page.waitForRequest((r) => r.url().endsWith('/api/conversation') && r.postData()!.includes('"say"'));
+  await page.getByRole('button', { name: 'Send' }).click();
+  expect((await sent).postDataJSON()).toMatchObject({ text: 'Kérek egy kávé.', spoken: true });
+});
+
+test('a microphone allowed after the page was left records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await holdMicrophone(page);
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.getByRole('link', { name: /All situations/ }).click();
+  await expect(page.getByRole('link', { name: 'Ordering a coffee' })).toBeVisible();
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
+});
+
+test('a microphone allowed after the conversation was finished records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await holdMicrophone(page);
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  await say(page, 'Jó napot! Kérek egy kávé.', 3);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.getByRole('button', { name: 'Finish and get feedback' }).click();
+  await expect(page.getByRole('button', { name: 'Finish and get feedback' })).toHaveCount(0);
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
 });

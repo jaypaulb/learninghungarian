@@ -1,0 +1,201 @@
+id: drill-elative-delative
+title: "Out of the bag, off the shelf"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:honnan-endings"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: comes-out-of
+    ask: form
+    hu: "Péter kijön a(z) ___."
+    en: "Péter comes out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { ház: house, bolt: shop, szoba: room, bank: bank, iroda: office, templom: church, kórház: hospital, étterem: restaurant }
+  - id: key-out-of
+    ask: form
+    hu: "Kiveszem a kulcsot a(z) ___."
+    en: "I take the key out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { táska: bag, zseb: pocket, doboz: box, szekrény: cupboard, zár: lock, kabát: coat, csomag: parcel }
+  - id: just-coming-from
+    ask: form
+    hu: "Most jövök a(z) ___."
+    en: "I'm just coming out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    why: "Out of a place: -ból or -ből."
+    fillers: { iskola: school, bolt: shop, kórház: hospital, templom: church, könyvtár: library, étterem: restaurant, múzeum: museum }
+  - id: drinks-from
+    ask: form
+    hu: "A gyerek vizet iszik a(z) ___."
+    en: "The child is drinking water from the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { pohár: glass, csésze: cup, bögre: mug, üveg: bottle, csap: tap, folyó: river, tó: lake }
+  - id: know-from
+    ask: form
+    hu: "Ezt a(z) ___ tudom."
+    en: "I know this from the ___."
+    pos: noun
+    tags: [elative, sg]
+    why: "These sources of information take -ból or -ből."
+    fillers: { újság: newspaper, könyv: book, rádió: radio, film: film, levél: letter, cikk: article, műsor: programme }
+  - id: missing-from
+    ask: form
+    hu: "Hiányzik valami a(z) ___."
+    en: "Something is missing from the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { leves: soup, saláta: salad, kávé: coffee, szöveg: text, mondat: sentence, történet: story }
+  - id: go-out-of
+    ask: form
+    hu: "Kimegyek a(z) ___."
+    en: "I go out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { ház: house, szoba: room, konyha: kitchen, terem: hall, épület: building, garázs: garage, fürdőszoba: bathroom }
+  - id: cat-jumps-out-of
+    ask: form
+    hu: "Egy macska ugrik ki a(z) ___."
+    en: "A cat jumps out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { doboz: box, szekrény: cupboard, autó: car, táska: bag, kád: bathtub, zsák: sack }
+  - id: book-off
+    ask: form
+    hu: "Leveszem a könyvet a(z) ___."
+    en: "I take the book off the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { asztal: table, polc: shelf, szék: chair, szekrény: cupboard, hűtő: fridge, ágy: bed, kanapé: sofa }
+  - id: glass-falls-off
+    ask: form
+    hu: "A pohár leesik a(z) ___."
+    en: "The glass falls off the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { asztal: table, polc: shelf, szék: chair, szekrény: cupboard, hűtő: fridge, pad: bench }
+  - id: cat-jumps-off
+    ask: form
+    hu: "A macska most ugrik le a(z) ___."
+    en: "The cat is just jumping down from the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { asztal: table, szék: chair, ágy: bed, kanapé: sofa, fa: tree, tető: roof, kerítés: fence, fal: wall }
+  - id: coming-home-from
+    ask: form
+    hu: "Anna a(z) ___ jön haza."
+    en: "Anna is coming home from the ___."
+    pos: noun
+    tags: [delative, sg]
+    why: "These take -n, -on, -en or -ön for where, so they take -ról or -ről for where from."
+    fillers: { posta: post office, piac: market, állomás: station, rendőrség: police station, egyetem: university, játszótér: playground, koncert: concert, verseny: competition }
+  - id: get-off
+    ask: form
+    hu: "Leszállunk a(z) ___."
+    en: "We get off the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { busz: bus, vonat: train, villamos: tram, metró: metro, hajó: ship, bicikli: bicycle, ló: horse }
+  - id: gone-from
+    ask: form
+    hu: "Eltűnt a kép a(z) ___."
+    en: "The picture has disappeared from the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { fal: wall, asztal: table, ajtó: door, polc: shelf, hűtő: fridge, oldal: page }
+  - id: look-from
+    ask: form
+    hu: "A várost a(z) ___ nézzük."
+    en: "We're looking at the city from the ___."
+    pos: noun
+    tags: [delative, sg]
+    why: "These take -n, -on, -en or -ön for where, so they take -ról or -ről for where from."
+    fillers: { híd: bridge, hegy: hill, tető: roof, sziget: island, part: riverbank, emelet: upper floor }
+  - id: comes-down-from
+    ask: form
+    hu: "A gyerek most jön le a(z) ___."
+    en: "The child is just coming down from the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { hegy: hill, fa: tree, tető: roof, fal: wall, emelet: upper floor, színpad: stage }
+  - id: bag-out
+    ask: choice
+    hu: "Kiveszem a könyvet ___."
+    en: "I take the book out of the bag."
+    options: ["a táskából", "a táskáról"]
+    answer: "a táskából"
+    why: "Out of something: -ból or -ből."
+  - id: shelf-off
+    ask: choice
+    hu: "Leveszem a könyvet ___."
+    en: "I take the book off the shelf."
+    options: ["a polcról", "a polcból"]
+    answer: "a polcról"
+    why: "Off a surface: -ról or -ről."
+  - id: szeged-from
+    ask: choice
+    hu: "A vonat ___ jön."
+    en: "The train is coming from Szeged."
+    options: ["Szegedről", "Szegedből"]
+    answer: "Szegedről"
+    why: "Szegeden (in Szeged), so Szegedről (from Szeged)."
+  - id: london-from
+    ask: choice
+    hu: "A vendégek ___ jöttek."
+    en: "The guests came from London."
+    options: ["Londonból", "Londonról"]
+    answer: "Londonból"
+    why: "Londonban (in London), so Londonból (from London)."
+  - id: post-office-from
+    ask: choice
+    hu: "Anna most jön ___."
+    en: "Anna is just coming from the post office."
+    options: ["a postáról", "a postából"]
+    answer: "a postáról"
+    why: "a postán (at the post office), so a postáról (from the post office)."
+  - id: letter-off
+    ask: choice
+    hu: "A levél leesett ___."
+    en: "The letter fell off the table."
+    options: ["az asztalról", "az asztalból"]
+    answer: "az asztalról"
+    why: "Off a surface: -ról or -ről."
+  - id: car-out-of
+    ask: choice
+    hu: "A kutya kijött ___."
+    en: "The dog came out of the car."
+    options: ["az autóból", "az autóról"]
+    answer: "az autóból"
+    why: "Out of something: -ból or -ből."
+  - id: car-off
+    ask: choice
+    hu: "Eltűnt a hó ___."
+    en: "The snow that was on the car is gone."
+    options: ["az autóról", "az autóból"]
+    answer: "az autóról"
+    why: "The snow was on it: -ról or -ről."
+  - id: fridge-out
+    ask: choice
+    hu: "Kiveszem a sajtot ___."
+    en: "I take the cheese out of the fridge."
+    options: ["a hűtőből", "a hűtőről"]
+    answer: "a hűtőből"
+    why: "Out of something: -ból or -ből."
+  - id: train-off
+    ask: choice
+    hu: "Szegeden szállok le ___."
+    en: "I get off the train in Szeged."
+    options: ["a vonatról", "a vonatból"]
+    answer: "a vonatról"
+    why: "You travel on a train, a vonaton, so you get off it: -ról."

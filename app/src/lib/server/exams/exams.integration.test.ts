@@ -39,6 +39,8 @@ describe.skipIf(!process.env.DATABASE_URL)('exam attempts', () => {
     expect(JSON.stringify(out)).not.toMatch(/correct|explanation/);
 
     const close = () => changeAttempt(user.id, EXAM, id, (_a, s, done) => void (s && done()));
+    await close(); // the listening section
+    await changeAttempt(user.id, EXAM, id, (a, s) => startSection(a.state, s!));
     const { attempt } = await close();
     await close(); // a repeat changes nothing
 

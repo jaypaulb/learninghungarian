@@ -155,6 +155,8 @@ test('the last save at zero says that another tab holds a newer text, and does n
 test('a refusal that the last save resolves lets the section be handed in', async ({ page, context }) => {
   await page.clock.install();
   await toWriting(page);
+  // AccountCheck looks again on `pageshow`: swapped before that, the cookie makes a still empty page reload.
+  await page.waitForLoadState();
   const [mine] = (await context.cookies()).filter((c) => c.name === 'lh_account');
   await context.addCookies([{ ...mine, value: 'somebody-else' }]);
   await box(page, 1).fill(TEXT);

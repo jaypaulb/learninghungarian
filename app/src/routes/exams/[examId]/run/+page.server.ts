@@ -13,6 +13,7 @@ import {
   startAttempt,
   startSection
 } from '$lib/server/exams';
+import { speakingAvailable, stageDeadline } from '$lib/server/exams/speaking';
 
 const results = (examId: string, attemptId: string) => `/exams/${examId}/results/${attemptId}`;
 
@@ -30,6 +31,12 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const { state, answers } = attempt;
   const next = section!;
   const end = deadline(state, next);
+  const talk = end !== undefined && next.kind === 'speaking' ? state.speaking?.[next.id] : undefined;
+  const ai = next.kind === 'speaking' && (await speakingAvailable());
+  // A last line that never got its answer goes back into the box, not into the talk.
+  // One left unanswered in an earlier stage stays in the talk.
+  const open = talk?.lines.at(-1);
+  const unanswered = open?.role === 'learner' && open.stage === talk?.stage ? open : undefined;
   return {
     paper: head,
     sections: outline(state.paper).map((s) => ({ ...s, done: !!state.sections[s.id]?.finishedAt })),
@@ -48,7 +55,19 @@ export const load: PageServerLoad = async ({ locals, params }) => {
               // This section's answers only: the page sends them back when it finishes.
               answers: Object.fromEntries(answerIds(next).flatMap((id) => (id in answers ? [[id, answers[id]]] : []))),
               revisions: Object.fromEntries(answerIds(next).map((id) => [id, state.revisions?.[id] ?? 0])),
-              plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0)
+              plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0),
+              talk:
+                next.kind === 'speaking'
+                  ? {
+                      ai,
+                      stage: talk?.stage ?? 0,
+                      stageRemainingMs: Math.max(0, stageDeadline(state, next) - Date.now()),
+                      lines: (unanswered ? talk!.lines.slice(0, -1) : talk?.lines) ?? [],
+                      draft: unanswered ? { text: unanswered.text, spoken: unanswered.spoken } : undefined,
+                      // Without an AI there is nobody to talk to: the learner compares with these.
+                      samples: ai ? undefined : next.payload.stages!.map((s) => s.samples)
+                    }
+                  : undefined
             }
     }
   };

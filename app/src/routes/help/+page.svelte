@@ -24,7 +24,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -265,6 +265,21 @@
   {/snippet}
   {#if !isSwitchedOff('/exams')}
     {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+  {/if}
+
+  {#snippet speakingExam()}
+    <p>
+      A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
+      and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
+      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
+      your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
+      When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
+      against a list and a sample answer. It is then not scored and not counted.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-speaking', 'exam-speaking', 'The speaking section of a mock exam as self-practice: a notice that it is not scored, the stage and its clock.', speakingExam)}
   {/if}
 
   {#snippet tutor()}
