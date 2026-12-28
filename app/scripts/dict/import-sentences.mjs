@@ -63,7 +63,9 @@ export async function importSentences(
      SELECT hu, en, source, "sourceId", author, licence, "licenceUrl", "enSourceId", "enAuthor", "enLicence", "enLicenceUrl", level FROM ${table}
      ON CONFLICT (source, source_id) DO UPDATE SET hu = excluded.hu, en = excluded.en, author = excluded.author,
        licence = excluded.licence, licence_url = excluded.licence_url, en_licence_url = excluded.en_licence_url, en_source_id = excluded.en_source_id, en_author = excluded.en_author,
-       en_licence = excluded.en_licence, level = excluded.level`,
+       en_licence = excluded.en_licence, level = excluded.level,
+       -- a clip says one text: an edited sentence loses it until dict:audio runs again
+       audio_id = CASE WHEN sentences.hu = excluded.hu THEN sentences.audio_id END`,
     [data]
   );
   // Only sources that are in the file: another source's sentences are left alone.

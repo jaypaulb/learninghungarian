@@ -599,6 +599,29 @@ export const dictMeta = pgTable('dict_meta', {
   forms: integer('forms').notNull()
 });
 
+// The headword's recording (W12), written by `npm run dict:audio` from audio-manifest.json.
+// `audio_id` is the clip's path under /audio without `.mp3`: `<voice>/<id>`. No user data.
+export const dictAudio = pgTable(
+  'dict_audio',
+  {
+    entryId: integer('entry_id')
+      .primaryKey()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    audioId: text('audio_id').notNull(),
+    source: text('source').notNull(), // 'commons' | 'tts'
+    // Set for a recording: its licence asks for the credit wherever it plays.
+    author: text('author'),
+    licence: text('licence'),
+    sourceUrl: text('source_url')
+  },
+  (t) => [
+    check(
+      'dict_audio_credit',
+      sql`${t.source} = 'tts' or (${t.source} = 'commons' and coalesce(${t.author}, '') <> '' and coalesce(${t.licence}, '') <> '' and coalesce(${t.sourceUrl}, '') <> '')`
+    )
+  ]
+);
+
 // Example sentences (W07), from Tatoeba. Seeded by `npm run dict:sentences:import`, never at
 // container start. Every row carries the credit its licence asks for, for both languages.
 export const sentences = pgTable(
@@ -617,7 +640,9 @@ export const sentences = pgTable(
     enAuthor: text('en_author').notNull(),
     enLicence: text('en_licence').notNull(),
     enLicenceUrl: text('en_licence_url').notNull(),
-    level: text('level') // of the vocabulary; grammar is not graded
+    level: text('level'), // of the vocabulary; grammar is not graded
+    // As dict_audio.audio_id. Written by `npm run dict:audio`.
+    audioId: text('audio_id')
   },
   (t) => [
     unique().on(t.source, t.sourceId),
