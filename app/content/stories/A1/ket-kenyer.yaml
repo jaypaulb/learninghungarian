@@ -1,0 +1,201 @@
+id: story-ket-kenyer
+title: "Két kenyér"
+titleEn: "Two loaves of bread"
+level: A1
+series: budapest
+position: 2
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. A hűtő üres."
+    en: "It is evening. The fridge is empty."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hűtő", g: "fridge", lemma: "hűtő", pos: "noun" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s2
+    hu: "David a boltban van."
+    en: "David is in the shop."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s3
+    hu: "– Jó estét! Két kenyeret kérek."
+    en: "\"Good evening! Two loaves of bread, please.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s4
+    hu: "– Hét kenyeret?"
+    en: "\"Seven loaves?\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+  - id: s5
+    hu: "– Igen, két kenyeret."
+    en: "\"Yes, two loaves.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+  - id: s6
+    hu: "– Tessék! Hét kenyér."
+    en: "\"Here you are! Seven loaves.\""
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+  - id: s7
+    hu: "Otthon Emma számol."
+    en: "At home, Emma is counting."
+    tokens:
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "számol", g: "counts", lemma: "számol" }
+  - id: s8
+    hu: "– Egy, kettő, három, négy, öt, hat, hét!"
+    en: "\"One, two, three, four, five, six, seven!\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+  - id: s9
+    hu: "– David, miért van itt hét kenyér?"
+    en: "\"David, why are there seven loaves here?\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+  - id: s10
+    hu: "– Hét kenyér? Nem két kenyér?"
+    en: "\"Seven loaves? Not two loaves?\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+  - id: s11
+    hu: "– Két, hét, két, hét! Nehéz!"
+    en: "\"'Két', 'hét', 'két', 'hét'! It's hard!\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "Nehéz", g: "hard", lemma: "nehéz", pos: "adj" }
+  - id: s12
+    hu: "Itt van Kati néni is."
+    en: "Auntie Kati is here too."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s13
+    hu: "– Két vagy hét? Kettő! Így jó!"
+    en: "\"'Két' or 'hét'? 'Kettő'! That's better!\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s14
+    hu: "– Aha! Kettő, nem hét! Köszönöm!"
+    en: "\"I see! 'Kettő', not 'hét'! Thank you!\""
+    tokens:
+      - { t: "Aha", g: "I see", lemma: "aha" }
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s15
+    hu: "– De mi lesz most? Sok a kenyér!"
+    en: "\"But what now? There is too much bread!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "Sok", g: "too much", lemma: "sok" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+  - id: s16
+    hu: "– Hét kenyér, hét lakás!"
+    en: "\"Seven loaves, seven flats!\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "lakás", g: "flat", lemma: "lakás" }
+  - id: s17
+    hu: "Ma este a házban mindenki kenyeret eszik."
+    en: "This evening everyone in the building is eating bread."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házban", g: "building + in", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many loaves does David want?"
+      options: ["One", "Two", "Seven"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he get seven loaves?"
+      options: ["Seven loaves are cheap.", "He is very hungry.", "The words for \"two\" and \"seven\" sound alike."]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: hu }
+    payload:
+      prompt: "Which word for \"two\" does Auntie Kati teach David?"
+      options: ["kettő", "hét", "három"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens to the bread in the end?"
+      options: ["David takes it back to the shop.", "Everyone in the building eats it.", "Emma puts it all in the fridge."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Két kenyeret kérek.", en: "Two loaves of bread, please." }
+  - { n: 2, hu: "Jó estét!", en: "Good evening!" }
+  - { n: 3, hu: "Tessék!", en: "Here you are!" }
+  - { n: 4, hu: "A hűtő üres.", en: "The fridge is empty." }
