@@ -5,6 +5,7 @@ import { inOrder } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
+import { countStory } from '$lib/server/habit/activity';
 
 /**
  * The stories that are served. Drafts are among them only where they are imported, for development and
@@ -191,8 +192,10 @@ export async function saveReading(userId: string, storyId: string, { position, f
         },
         setWhere: finish && sql`${lastReadingId} IS DISTINCT FROM excluded.last_reading_id`
       })
-      .returning({ storyId: userStoryProgress.storyId });
+      .returning({ finishedAt });
     if (written.length) await recordExposures(tx, userId, exposures);
+    // `finishedAt` is the first finish only, so a story read again is counted once.
+    if (finish && written[0]?.finishedAt?.getTime() === now.getTime()) await countStory(tx, userId, storyId, now);
   });
   return true;
 }

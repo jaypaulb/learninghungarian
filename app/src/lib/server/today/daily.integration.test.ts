@@ -6,6 +6,7 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { attemptLog, userDaily } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
+import { addToDay, answerMs } from '$lib/server/habit/activity';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { POST } from '../../../routes/session/+server';
 import { recordSession as record, union } from './daily';
@@ -29,9 +30,11 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
   const rows = () => getDb().select().from(userDaily).where(eq(userDaily.userId, me.id)).orderBy(asc(userDaily.day));
   /** An answer the server received at this minute. */
   const answered = (minute: number, source: 'review' | 'lesson', exerciseId?: string) =>
-    getDb()
-      .insert(attemptLog)
-      .values({ userId: me.id, eventId: randomUUID(), source, exerciseId, result: 'correct', occurredAt: new Date(at(minute)), receivedAt: new Date(at(minute)) });
+    getDb().transaction(async (tx) => {
+      const when = new Date(at(minute));
+      await tx.insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source, exerciseId, result: 'correct', occurredAt: when, receivedAt: when });
+      await addToDay(tx, me.id, when, { activeMs: answerMs(source) }); // as logEvent does
+    });
 
   it('records the start as a row with nothing in it, also when sent twice', async () => {
     await recordSession(me.id, [], NOON);
@@ -129,6 +132,6 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
     await recordAttempt(me.id, 'a1-smoke-test-ex1', 'correct');
     const summary = await recordSession(me.id, [[from - 1000, Date.now()]]);
     expect(summary).toMatchObject({ exercises: 1, words: 1 });
-    expect((await exportUserData(me)).daily).toEqual([expect.objectContaining({ exercises: 1, minutes: 0 })]);
+    expect((await exportUserData(me)).daily).toEqual([expect.objectContaining({ exercises: 1, minutes: 1 })]);
   });
 });

@@ -316,6 +316,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/session', () => learner('/session', { segments: [[Date.now() - 60_000, Date.now()]] })],
   ['/?/minutes', () => learner('/?/minutes', form({ minutes: '10' }))],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
+  ['/account?/goal', () => learner('/account?/goal', form({ minutes: '20' }), 200)],
   [
     '/account?/confirm',
     async () => {
