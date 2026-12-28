@@ -346,8 +346,7 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const found = await candidates(form);
   const [first] = found.candidates;
   if (!first) return keep({ found: false });
-  // Readings the dictionary does not list are no reason to ask the service.
-  const only = found.candidates.filter((c) => !c.composed).length <= 1;
+  const only = singleReading(found);
   const given = form.normalize('NFC').trim();
   const word = given.replace(EDGES, '');
   const sentence = context?.normalize('NFC');
@@ -365,9 +364,17 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const analysis = await analysisOf(sentence!);
   // Not cached: the next request may get the service.
   if (!analysis) return answer(found, first);
-  const token = analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end);
-  // X: the service knows nothing about the word.
-  if (!token || token.pos === 'X') return keep(answer(found, first));
+  return keep(choose(found, analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end)));
+}
+
+/** Readings the dictionary does not list are no reason to ask the service. */
+const singleReading = ({ candidates }: Candidates) => candidates.filter((c) => !c.composed).length <= 1;
+
+/** The reading among `found`, which holds at least one, that the language service's `token` points to. */
+export function choose(found: Candidates, token: Token | undefined): Resolution {
+  const [first] = found.candidates;
+  // X: the service knows nothing about the word. And it cannot improve on a single reading.
+  if (!token || token.pos === 'X' || singleReading(found)) return answer(found, first);
 
   const tags = udTags(token.feats, token.pos, token.text);
   const score = (c: Candidate) => c.tags.reduce((sum, t) => sum + (tags.includes(t) ? 1 : -1), 0);
@@ -376,10 +383,10 @@ export async function resolve(form: string, context?: string, offset?: number): 
     // Stable sort: ties keep the dictionary's order.
     const [best, next] = [...matches].sort((a, b) => Number(a.uncertain) - Number(b.uncertain) || score(b) - score(a));
     // A tie between every reading of the form means the model chose nothing.
-    return keep(answer(found, best, matches.length < found.candidates.length || score(best) > score(next)));
+    return answer(found, best, matches.length < found.candidates.length || score(best) > score(next));
   }
   // Only one word has this form, so a different lemma is the service's mistake, not another word.
-  if (found.candidates.every((c) => c.entryId === first.entryId)) return keep(answer(found, first));
+  if (found.candidates.every((c) => c.entryId === first.entryId)) return answer(found, first);
   const pos = POS[token.pos]?.[0] ?? token.pos.toLowerCase();
   // Not divided: its word is the model's guess too.
   const guess: Candidate = {
@@ -392,7 +399,7 @@ export async function resolve(form: string, context?: string, offset?: number): 
     level: null,
     uncertain: false
   };
-  return keep(answer(found, guess, false, 'auto'));
+  return answer(found, guess, false, 'auto');
 }
 
 /** The word `form` surely is, asked of the dictionary as it is now: not remembered, and no sentence. */
