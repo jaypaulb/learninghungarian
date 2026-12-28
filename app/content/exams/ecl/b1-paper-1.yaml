@@ -1,0 +1,555 @@
+id: ecl-b1-paper-1
+exam: ecl
+level: B1
+title: "ECL B1 mock exam 1"
+description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the category that fits each small advertisement (two categories are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Format, lengths, times and scoring: docs/exams/ecl.md (https://eclexam.eu/exam-structure/, https://ecl.hu/vizsgastruktura/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+  - "All texts, questions and pictures are original; the official samples were read for their shape only"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-written
+    label: "Exam sat in Hungary, state-recognised certificate for the written part only (reading and writing): at least 40% in each and 60% on average"
+    sections: [reading, writing]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-oral
+    label: "Exam sat in Hungary, state-recognised certificate for the oral part only (listening and speaking): at least 40% in each and 60% on average"
+    sections: [listening, speaking]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: reading
+    kind: reading
+    title: Reading
+    minutes: 35
+    points: 25
+    parts:
+      - text: |-
+          OLVASÁS, 1. RÉSZ
+          Egy újság apróhirdetéseit fogja olvasni. Olvassa el a tíz hirdetést, és válassza ki mindegyikhez a megfelelő témát! Minden témát csak egyszer használhat, két téma kimarad.
+
+          Minta: 0. Keveset használt, piros női kerékpár eladó. A fékeket tavaly cseréltem ki. Kipróbálni este hat után lehet. (Téma: Kerékpár)
+
+          1. Minden pénteken autóval megyek Győrből Pécsre, és vasárnap este jövök vissza. Két szabad hely van az autóban. Az utat együtt fizetjük ki. Csak olyan embert viszek, aki nem dohányzik.
+        items:
+          - id: r1-1
+            type: dropdown
+            points: 1.25
+            explanation: "'autóval megyek Győrből Pécsre' (I drive from Győr to Pécs) and 'Két szabad hely van az autóban' (there are two free seats in the car): the writer offers a lift. The car itself is not for sale."
+            payload:
+              prompt: "1. hirdetés: ___"
+              options: &topics
+                - Állatok
+                - Bútor
+                - Eladó autó
+                - Elveszett tárgy
+                - Gyerekek
+                - Javítás
+                - Kert
+                - Kiadó lakás
+                - Nyelvtanulás
+                - Sport
+                - Utazás
+                - Zene
+              correct: Utazás
+      - text: "2. Múlt szombaton a piac környékén elhagytam egy barna pénztárcát. A pénzt megtarthatja, aki megtalálta, de az irataimra és a benne lévő régi fényképre nagy szükségem van."
+        items:
+          - id: r1-2
+            type: dropdown
+            points: 1.25
+            explanation: "'elhagytam egy barna pénztárcát' (I lost a brown wallet): something lost."
+            payload: { prompt: "2. hirdetés: ___", options: *topics, correct: Elveszett tárgy }
+      - text: "3. Nyáron három hétig nem leszünk itthon. Megbízható embert keresünk, aki naponta kétszer sétál Bodrival, és enni is ad neki. A gyerekeket szereti, de a macskákra mindig ugat."
+        items:
+          - id: r1-3
+            type: dropdown
+            points: 1.25
+            explanation: "'a macskákra mindig ugat' (he always barks at cats): Bodri is a dog, and somebody has to walk and feed him. He likes children, but the advertisement is not about them."
+            payload: { prompt: "3. hirdetés: ___", options: *topics, correct: Állatok }
+      - text: "4. Olyan embert keresünk, aki délutánonként elhozza a két kisfiunkat az iskolából, segít nekik a házi feladatban, és hatig játszik velük. Fontos, hogy sok türelme legyen."
+        items:
+          - id: r1-4
+            type: dropdown
+            points: 1.25
+            explanation: "'elhozza a két kisfiunkat az iskolából' (fetches our two little boys from school): looking after children."
+            payload: { prompt: "4. hirdetés: ___", options: *topics, correct: Gyerekek }
+      - text: "5. Húsz éve tanítok gitározni fiatalokat és időseket. Az első hónapban az én gitáromon is játszhat. Az év végén kis koncertet tartunk a családoknak és a barátoknak."
+        items:
+          - id: r1-5
+            type: dropdown
+            points: 1.25
+            explanation: "'tanítok gitározni' (I teach people to play the guitar) and 'koncertet' (a concert): music."
+            payload: { prompt: "5. hirdetés: ___", options: *topics, correct: Zene }
+      - text: "6. Spanyol diák vagyok, egy éve élek Szegeden. Minden héten egyszer szívesen beszélgetnék valakivel: fél órát spanyolul, fél órát magyarul. Pénzt nem kérek, és nem is adok érte."
+        items:
+          - id: r1-6
+            type: dropdown
+            points: 1.25
+            explanation: "'fél órát spanyolul, fél órát magyarul' (half an hour in Spanish, half an hour in Hungarian): two people help each other to learn a language."
+            payload: { prompt: "6. hirdetés: ___", options: *topics, correct: Nyelvtanulás }
+      - text: "7. Nem működik a mosógép? Hideg a fürdőszoba? Hívjon nyugodtan, hétvégén is! Egy órán belül ott vagyok, és csak akkor kell fizetnie, ha újra minden működik."
+        items:
+          - id: r1-7
+            type: dropdown
+            points: 1.25
+            explanation: "'csak akkor kell fizetnie, ha újra minden működik' (you only have to pay if everything works again): repairs."
+            payload: { prompt: "7. hirdetés: ___", options: *topics, correct: Javítás }
+      - text: "8. Költözünk, ezért olcsón eladó egy nagy asztal hat székkel és egy alig használt kanapé. Házhoz vinni sajnos nem tudjuk őket, de a lépcsőn segítünk levinni mindent."
+        items:
+          - id: r1-8
+            type: dropdown
+            points: 1.25
+            explanation: "'egy nagy asztal hat székkel és egy alig használt kanapé' (a big table with six chairs and a hardly used sofa): furniture. The sellers are moving, but they do not offer their flat."
+            payload: { prompt: "8. hirdetés: ___", options: *topics, correct: Bútor }
+      - text: "9. A város szélén, a busztól öt percre kiadó egy kis terület, ahol zöldséget és virágot termeszthet. Víz van, és néhány gyümölcsfa is áll rajta. Házat építeni nem lehet."
+        items:
+          - id: r1-9
+            type: dropdown
+            points: 1.25
+            explanation: "'egy kis terület, ahol zöldséget és virágot termeszthet' (a small piece of land where you can grow vegetables and flowers): a garden. It is land that is to let, not a flat."
+            payload: { prompt: "9. hirdetés: ___", options: *topics, correct: Kert }
+      - text: "10. Kilencen vagyunk, mindannyian elmúltunk negyven, és minden kedden kosárlabdázunk. Az egyik társunk elköltözött, ezért új játékost keresünk. Nem a győzelem a fontos, hanem a mozgás."
+        items:
+          - id: r1-10
+            type: dropdown
+            points: 1.25
+            explanation: "'minden kedden kosárlabdázunk' (we play basketball every Tuesday) and 'új játékost keresünk' (we are looking for a new player): sport."
+            payload: { prompt: "10. hirdetés: ___", options: *topics, correct: Sport }
+      - text: |-
+          OLVASÁS, 2. RÉSZ
+          Olvassa el a szöveget, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Mi Farkas Judit foglalkozása? – mérnök
+
+          AMIT MÉG MEG LEHET JAVÍTANI
+
+          Minden hónap első szombatján sokan mennek a régi mozi épületébe. Az emberek rossz lámpákat, törött székeket és régi kabátokat hoznak magukkal, de nem kidobni akarják őket. Itt ugyanis önkéntesek segítenek megjavítani azt, ami elromlott. A munkáért nem kérnek pénzt, a vendégek csak a kávét fizetik ki.
+
+          A programot Farkas Judit mérnök indította el négy évvel ezelőtt. „Elromlott a hajszárítóm, és az üzletben azt mondták, hogy olcsóbb újat venni” – meséli. „Nagyon mérges lettem. Este megnéztem egy videót az interneten, és magam javítottam meg a gépet. Ez olyan jó érzés volt, hogy másnap írtam a barátaimnak.”
+
+          Ma már több mint harminc önkéntes dolgozik itt. A legidősebb, Lajos bácsi nyolcvanegy éves, és korábban órásként dolgozott. A legfiatalabb egy tizenhat éves diák, aki telefonokat javít. Egy fontos szabály van: a tulajdonosnak végig az önkéntes mellett kell ülnie, és figyelnie kell. „Azt szeretnénk, hogy legközelebb már egyedül is sikerüljön neki” – magyarázza Judit.
+
+          Persze nem tudnak mindent megmenteni. Tíz tárgyból általában hetet sikerül megjavítani. A legnehezebb dolguk a modern konyhai gépekkel van, mert azokat gyakran ki sem lehet nyitni. A legtöbb vendég azonban nem a gépek, hanem a ruhák miatt jön, ezért olyan segítőre van a legnagyobb szükség, aki tud varrni.
+
+          Judit kedvenc története egy öreg rádióról szól. Egy fiatal férfi hozta be, aki a nagyapjától örökölte. A rádió húsz éve nem működött. Amikor Lajos bácsi bekapcsolta, és megszólalt a zene, a férfi sírni kezdett.
+
+          Ősztől az önkéntesek iskolákba is járnak majd, hogy a gyerekek is megtanuljanak javítani. Juditnak már csak egy gondja van: a terem túl kicsi lett. Nagyobb helyet kértek a várostól, és a polgármester nyárra ígért választ.
+        items:
+          - id: r2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "First paragraph: 'a vendégek csak a kávét fizetik ki' (the guests only pay for the coffee)."
+            payload:
+              prompt: "Mit kell kifizetniük a vendégeknek? ___"
+              answer: a kávét
+              accept: [kávét, csak a kávét, csak kávét, a kávé árát, kávé árát, csak a kávé árát, a kávéjukat, kávéjukat, csak a kávéjukat, a kávé, kávé, csak a kávé, a kávé ára, a kávéért, kávéért, csak a kávéért, csak kávéért, a kávéjuk árát]
+          - id: r2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'Elromlott a hajszárítóm' (my hairdryer broke)."
+            payload:
+              prompt: "Milyen gépe romlott el Juditnak? ___"
+              answer: a hajszárítója
+              accept: [hajszárítója, hajszárító, a hajszárító, egy hajszárító, egy hajszárítója, Judit hajszárítója, hajszárító gépe, a saját hajszárítója, saját hajszárítója, Farkas Judit hajszárítója]
+          - id: r2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'megnéztem egy videót az interneten, és magam javítottam meg a gépet' (I watched a video on the internet and repaired the machine myself)."
+            payload:
+              prompt: "Mit nézett meg Judit a javítás előtt? ___"
+              answer: egy videót
+              accept: [videót, egy videót az interneten, videót az interneten, az interneten egy videót, egy internetes videót, internetes videót, egy videó, videó, egy internetes videó, internetes videó, a videót, egy online videót, online videót, az interneten videót, egy videót az internetről, videót az internetről, egy videót a neten, videót a neten, a neten egy videót, egy videót online]
+          - id: r2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: Lajos bácsi 'korábban órásként dolgozott' (used to work as a watchmaker)."
+            payload:
+              prompt: "Mi volt Lajos bácsi foglalkozása? ___"
+              answer: órás
+              accept: [egy órás, az órás, órás volt, órásként dolgozott, órásként, órásmester]
+          - id: r2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: 'egy tizenhat éves diák, aki telefonokat javít' (a sixteen-year-old pupil who repairs phones)."
+            payload:
+              prompt: "Mit javít a legfiatalabb önkéntes? ___"
+              answer: telefonokat
+              accept: [a telefonokat, telefont, a telefont, telefonokat javít, telefonok, telefon, mobiltelefonokat, mobiltelefont, mobilokat, egy telefont, a mobiltelefonokat, mobilt, a mobilokat, rossz telefonokat, elromlott telefonokat]
+          - id: r2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: 'a tulajdonosnak végig az önkéntes mellett kell ülnie' (the owner has to sit beside the volunteer all the time)."
+            payload:
+              prompt: "Ki mellett kell ülnie a tulajdonosnak a javítás alatt? ___"
+              answer: az önkéntes mellett
+              accept: [önkéntes mellett, végig az önkéntes mellett, egy önkéntes mellett, az önkéntesek mellett, az önkéntes, önkéntes, egy önkéntes, a segítő mellett, segítő mellett, a segítője mellett, az önkéntese mellett, a szerelő mellett, egy segítő mellett, az önkéntes segítő mellett]
+          - id: r2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'Tíz tárgyból általában hetet sikerül megjavítani' (they usually manage to repair seven out of ten objects)."
+            payload:
+              prompt: "Tíz tárgyból általában hányat tudnak megjavítani? ___"
+              answer: hetet
+              accept: [hét, hét tárgyat, "7", "7-et", "7 tárgyat", általában hetet, általában hét, hét darabot, "7 darabot", általában 7-et, általában 7, tízből hetet, hét darab, "7 darab", általában hét tárgyat, általában 7 tárgyat, tízből hét, "10-ből 7", "10-ből 7-et", hét tárgy, "7 tárgy", tízből 7, tízből 7-et, "10-ből hetet", tíz tárgyból hetet]
+          - id: r2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'A legtöbb vendég azonban nem a gépek, hanem a ruhák miatt jön' (most guests, however, come not because of machines but because of clothes)."
+            payload:
+              prompt: "Mit hoz magával a legtöbb vendég? ___"
+              answer: ruhákat
+              accept: [ruhát, a ruhákat, a ruháit, ruháit, a ruháját, ruháját, a ruhájukat, ruhájukat, a ruháikat, ruháikat, ruhák, ruha, a ruhák, egy ruhát, ruhaneműt, régi ruhákat, régi ruhát, rossz ruhákat, rossz ruhát, a ruhát, ruhadarabokat, ruhadarabot, egy ruhadarabot]
+          - id: r2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'aki a nagyapjától örökölte' (who inherited it from his grandfather)."
+            payload:
+              prompt: "Kitől örökölte a fiatal férfi a rádiót? ___"
+              answer: a nagyapjától
+              accept: [nagyapjától, a nagypapájától, nagypapájától, a nagyapától, nagyapától, a nagypapától, nagypapától, a nagyapja, nagyapja, a nagypapája, nagypapája, a saját nagyapjától, saját nagyapjától]
+          - id: r2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'a polgármester nyárra ígért választ' (the mayor promised an answer by the summer). Autumn is when the visits to schools begin."
+            payload:
+              prompt: "Mikorra ígért választ a polgármester? ___"
+              answer: nyárra
+              accept: [a nyárra, nyár, nyáron, a következő nyárra, következő nyárra]
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 40
+    points: 25
+    tasks:
+      - id: w1-order
+        task: e-mail
+        prompt:
+          en: "You ordered some clothes from an online shop, but the shop sent the wrong thing. Write an e-mail of about 100 words to the shop."
+          hu: "Ön ruhát rendelt egy internetes üzletből, de nem azt kapta, amit kért. Írjon egy körülbelül 100 szavas e-mailt az üzletnek!"
+        points:
+          - { en: "what you ordered and when", hu: "mit rendelt, és mikor" }
+          - { en: "what is wrong with the parcel you got", hu: "mi a baj a csomaggal, amit kapott" }
+          - { en: "what you want the shop to do", hu: "mit vár az üzlettől" }
+          - { en: "how and when they can reach you", hu: "hogyan és mikor érhetik el Önt" }
+        words: [90, 110]
+        model: "Tisztelt Hölgyem vagy Uram! Október harmadikán egy fekete télikabátot rendeltem Önöktől. A csomag tegnap megérkezett, de amikor kinyitottam, nagyon meglepődtem. A kabát nem fekete, hanem barna, és sokkal nagyobb, mint amit kértem. Ráadásul az egyik gomb is hiányzik róla. Kérem, küldjék el a megfelelő kabátot, és írják meg, hogyan küldhetem vissza a rosszat! Úgy gondolom, hogy a visszaküldést Önöknek kell kifizetniük, mert nem én hibáztam. Ha két héten belül nem tudnak másik kabátot küldeni, a pénzemet kérem vissza. E-mailben bármikor írhatnak nekem, de délután négy után telefonon is elérnek. A számomat a rendelésben megtalálják. Várom a válaszukat. Üdvözlettel: Emma Martin"
+      - id: w2-advice
+        task: e-mail
+        prompt:
+          en: "A friend of yours is going to start learning Hungarian and asks for your advice. Write them an e-mail of about 100 words in Hungarian."
+          hu: "Egy barátja magyarul fog tanulni, és tanácsot kér Öntől. Írjon neki egy körülbelül 100 szavas e-mailt magyarul!"
+        points:
+          - { en: "why you think it is a good idea", hu: "miért tartja jó ötletnek" }
+          - { en: "what was difficult for you at the beginning", hu: "mi volt nehéz Önnek az elején" }
+          - { en: "how your friend can practise every day", hu: "hogyan gyakorolhat a barátja mindennap" }
+          - { en: "how you can help", hu: "miben tud segíteni Ön" }
+        words: [90, 110]
+        model: "Szia, Tina! Nagyon örülök, hogy magyarul fogsz tanulni! Szerintem ez jó döntés, mert így végre a férjed szüleivel is tudsz majd beszélgetni. Nekem az elején a hosszú szavak voltak a legnehezebbek, és sokáig féltem beszélni. Pedig nem kell félni a hibáktól, mert az emberek örülnek, ha egy külföldi magyarul beszél hozzájuk. Azt tanácsolom, hogy mindennap tanulj egy kicsit, akár csak húsz percet! Én reggel magyar zenét hallgatok, a buszon pedig új szavakat tanulok. Az is sokat segít, ha rövid történeteket olvasol. Ha van kedved, minden héten egyszer felhívlak, és beszélgetünk magyarul. Két jó könyvem is van, szívesen odaadom őket. Mikor kezdődik a tanfolyam? Ölel: Emma"
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 30
+    points: 25
+    parts:
+      - text: |-
+          BESZÉDÉRTÉS, 1. RÉSZ
+          Egy beszélgetést fog hallani kétszer egy nyári munkáról. Először olvassa el a mondatokat! Azután hallgassa meg a beszélgetést, és válassza ki, melyik válasz illik a mondatba!
+
+          Minta: 0. Bence egy … szeretne dolgozni. (kempingben)
+        dialogue: true
+        audioText: |-
+          – Jó napot kívánok! Ön Bence, ugye? Tessék, üljön le! Könnyen megtalálta a kempinget?
+          – Jó napot! Igen, köszönöm, bár a vonat fél órát késett.
+          – Semmi baj. Miért szeretne nálunk dolgozni?
+          – Szeretek emberekkel foglalkozni, és nem akarok egész nyáron a városban maradni. Egyébként turizmust tanulok az egyetemen.
+          – Dolgozott már ilyen helyen?
+          – Kempingben még nem. Tavaly nyáron egy fagylaltozóban voltam eladó, az előző nyáron pedig újságot hordtam ki.
+          – Milyen nyelveken beszél?
+          – Angolul jól, németül csak egy kicsit. Olaszul pedig most kezdtem el tanulni.
+          – Jó, az angolra nagy szükség lesz. A recepcióra keresünk valakit, aki fogadja a vendégeket, és felveszi a telefont.
+          – Értem. Azt hittem, hogy a strandon kell majd segíteni.
+          – Nem, ott már van elég emberünk. Heti öt napot kellene dolgoznia, reggel hattól délután kettőig.
+          – Az nem gond, mindig korán kelek. A hétvégék szabadok?
+          – Sajnos nem, mert akkor jön a legtöbb vendég. Hétfőn és kedden lenne szabad.
+          – Rendben. És hol lakhatnék?
+          – Van egy kis házunk a dolgozóknak. Ketten laknak egy szobában. A szállásért nem kell fizetni, és ebédet is adunk, de vacsorát mindenki magának főz.
+          – Nagyszerű. Mikor kellene kezdenem?
+          – Június tizenötödikén. Addig befejezi a vizsgáit?
+          – Igen, tizedikén lesz az utolsó. És augusztus végéig tudok maradni.
+          – Kitűnő! Van még kérdése?
+          – Igen, kettő is. Elhozhatom a biciklimet?
+          – Persze, jó ötlet, mert a bolt elég messze van. Háziállatot viszont nem lehet hozni.
+          – Az nekem nincs is. És mikor tudom meg, hogy enyém-e a munka?
+          – Holnap, szerdán még beszélek valakivel, és csütörtökön felhívom Önt.
+          – Köszönöm szépen, várom a hívását! Viszontlátásra!
+        items:
+          - id: l1-1
+            type: mcq
+            points: 1.25
+            explanation: "'a vonat fél órát késett' (the train was half an hour late), so he came by train. The bicycle is what he would like to bring in the summer."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bence … ment a kempingbe."
+              options: [autóval, biciklivel, vonattal]
+              correctIndex: 2
+          - id: l1-2
+            type: mcq
+            points: 1.25
+            explanation: "'turizmust tanulok az egyetemen' (I study tourism at university). He has only just started learning Italian, and does not say that it is at university."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bence az egyetemen … tanul."
+              options: [nyelveket, turizmust, zenét]
+              correctIndex: 1
+          - id: l1-3
+            type: mcq
+            points: 1.25
+            explanation: "'Tavaly nyáron egy fagylaltozóban voltam eladó' (last summer I was a shop assistant at an ice-cream parlour). He delivered newspapers the summer before."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Tavaly nyáron Bence …"
+              options: [egy fagylaltozóban dolgozott., egy kempingben dolgozott., újságot hordott ki.]
+              correctIndex: 0
+          - id: l1-4
+            type: mcq
+            points: 1.25
+            explanation: "'németül csak egy kicsit' (German only a little). He speaks English well and has only just started learning Italian."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bence … csak egy kicsit beszél."
+              options: [angolul, németül, spanyolul]
+              correctIndex: 1
+          - id: l1-5
+            type: mcq
+            points: 1.25
+            explanation: "'A recepcióra keresünk valakit' (we are looking for somebody for reception). There are enough people at the beach."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bencének … kellene dolgoznia."
+              options: [a boltban, a recepción, a strandon]
+              correctIndex: 1
+          - id: l1-6
+            type: mcq
+            points: 1.25
+            explanation: "'Hétfőn és kedden lenne szabad' (you would be free on Monday and Tuesday). Most guests come at the weekend."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bence … lenne szabad."
+              options: [hétfőn és kedden, szerdán és csütörtökön, szombaton és vasárnap]
+              correctIndex: 0
+          - id: l1-7
+            type: mcq
+            points: 1.25
+            explanation: "'ebédet is adunk, de vacsorát mindenki magának főz' (we give you lunch too, but everybody cooks their own dinner). The room is free, and two people share it."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A dolgozóknak …"
+              options: [egyedül kell lakniuk egy szobában., fizetniük kell a szobáért., maguknak kell vacsorát főzniük.]
+              correctIndex: 2
+          - id: l1-8
+            type: mcq
+            points: 1.25
+            explanation: "'tizedikén lesz az utolsó' (the last one is on the tenth). The fifteenth is the day the work begins."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Bence utolsó vizsgája június … lesz."
+              options: [ötödikén, tizedikén, tizenötödikén]
+              correctIndex: 1
+          - id: l1-9
+            type: mcq
+            points: 1.25
+            explanation: "'a bolt elég messze van' (the shop is quite far away). That is why a bicycle is a good idea."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A nő szerint … messze van a kempingtől."
+              options: [a bolt, a strand, az állomás]
+              correctIndex: 0
+          - id: l1-10
+            type: mcq
+            points: 1.25
+            explanation: "'csütörtökön felhívom Önt' (I will phone you on Thursday). On Wednesday she is going to talk to somebody else."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A nő … fogja felhívni Bencét."
+              options: [ma, szerdán, csütörtökön]
+              correctIndex: 2
+      - text: |-
+          BESZÉDÉRTÉS, 2. RÉSZ
+          Egy rádióműsort fog hallani kétszer. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Miről szól a mai műsor? – az alvásról
+        audioText: |-
+          Jó estét kívánok! Önök az egészségről szóló műsorunkat hallgatják. Ma arról beszélek, hogyan alhatunk jobban.
+
+          Sokan azt gondolják, hogy elég hétvégén pihenni. Ez sajnos nem igaz. A testünknek az a legjobb, ha mindennap ugyanabban az időben kelünk fel, vasárnap is. Ez még annál is fontosabb, hogy mikor fekszünk le.
+
+          Nézzük először a hálószobát! Sok lakásban éjszaka túl meleg van. Az alváshoz tizennyolc fok a legjobb. Ha fázunk, vegyünk elő inkább még egy takarót! Az is fontos, hogy a szoba sötét és csendes legyen.
+
+          Azt mindenki tudja, hogy a kávé nem segít az alvásban. De azt kevesen tudják, hogy a hatása akár nyolc óráig is tarthat. Ezért ebéd után már ne igyunk kávét! Van, aki lefekvés előtt egy pohár bort iszik. Ettől talán gyorsabban elalszunk, de éjszaka többször felébredünk.
+
+          Mit csináljunk, ha nem tudunk elaludni? Ne nézzük az órát, mert attól csak idegesebbek leszünk! Ha húsz perc után sem tudunk elaludni, keljünk fel, menjünk át egy másik szobába, és olvassunk néhány oldalt! Csak akkor feküdjünk vissza, ha már álmosak vagyunk.
+
+          Egy hallgatónk, Erika azt írta, hogy éjszaka mindig a munkájára gondol. Neki azt tanácsolom, hogy vacsora után írja le egy füzetbe, mit kell másnap elintéznie. Így éjszaka már nem kell rá gondolnia.
+
+          Délután is szabad aludni egy kicsit, de fél óránál ne többet, különben este nem leszünk elég fáradtak! A sport is jó, de ne késő este, mert utána a testünknek idő kell, hogy megnyugodjon.
+
+          Ha valaki már egy hónapja rosszul alszik, menjen el orvoshoz! Altatót pedig ne szedjen orvosi tanács nélkül!
+
+          A jövő heti műsorban a hátfájásról lesz szó. Kérdéseiket csütörtökig várjuk e-mailben. Jó éjszakát és szép álmokat kívánok!
+        items:
+          - id: l2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "'ha mindennap ugyanabban az időben kelünk fel, vasárnap is' (if we get up at the same time every day, on Sundays too)."
+            payload:
+              prompt: "Mit kell mindennap ugyanabban az időben csinálni? ___"
+              answer: felkelni
+              accept: [fölkelni, kelni, felkelés, a felkelés, felkelést, fel kell kelni, reggel felkelni, felkelni reggel, felkelni az ágyból, reggel fölkelni, a fölkelés, fölkelés, reggel kelni, kikelni az ágyból]
+          - id: l2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "'Az alváshoz tizennyolc fok a legjobb' (eighteen degrees is best for sleeping)."
+            payload:
+              prompt: "Hány fok a legjobb az alváshoz? ___"
+              answer: tizennyolc
+              accept: [tizennyolc fok, "18", "18 fok", "18 °C", "18°C", "18 C", tizennyolc fokos, "18°", "18 °", tizennyolc Celsius-fok, "18 Celsius-fok"]
+          - id: l2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "'a hatása akár nyolc óráig is tarthat' (its effect can last as long as eight hours)."
+            payload:
+              prompt: "Hány órán át tarthat a kávé hatása? ___"
+              answer: nyolc óráig
+              accept: [nyolc, nyolc óra, akár nyolc óráig, akár nyolc óráig is, nyolc órán át, nyolc órán keresztül, "8", "8 óráig", "8 óra", akár 8 óráig, akár 8 óráig is, "8 órán át", "8 órán keresztül", nyolc óráig is, "8 óráig is", nyolc órát, "8 órát", akár nyolc órán át, akár 8 órán át, akár nyolc, akár 8, akár nyolc óra, akár 8 óra]
+          - id: l2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "'Van, aki lefekvés előtt egy pohár bort iszik' (some people drink a glass of wine before going to bed)."
+            payload:
+              prompt: "Mit isznak egyesek lefekvés előtt? ___"
+              answer: bort
+              accept: [egy pohár bort, pohár bort, bor, egy pohár bor, egy kis bort, kevés bort, "1 pohár bort", pohár bor, "1 pohár bor", egy kis bor, kevés bor]
+          - id: l2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "'Ne nézzük az órát, mert attól csak idegesebbek leszünk' (let us not look at the clock, because that only makes us more nervous)."
+            payload:
+              prompt: "Milyenek leszünk, ha éjszaka az órát nézzük? ___"
+              answer: idegesebbek
+              accept: [idegesek, ideges, idegesebb, csak idegesebbek, még idegesebbek, csak idegesek, idegesebbek leszünk, idegesek leszünk, csak idegesebbek leszünk, feszültek, feszültebbek, nyugtalanok, nyugtalanabbak, stresszesek, még idegesebbek leszünk, idegesebbé, még idegesebb, egyre idegesebbek]
+          - id: l2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "The presenter says that Erika wrote 'hogy éjszaka mindig a munkájára gondol' (that at night she always thinks of her work)."
+            payload:
+              prompt: "Mire gondol Erika éjszaka? ___"
+              answer: a munkájára
+              accept: [munkájára, a munkára, munkára, mindig a munkájára, mindig a munkára, a saját munkájára, a munkája, munkája, a munka, munka]
+          - id: l2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "The advice to Erika: 'vacsora után írja le egy füzetbe, mit kell másnap elintéznie' (after dinner write down in a notebook what you have to do the next day)."
+            payload:
+              prompt: "Mikor írja le Erika, mit kell másnap csinálnia? ___"
+              answer: vacsora után
+              accept: [a vacsora után, este vacsora után, "este, vacsora után", este a vacsora után, vacsora után este, vacsorája után, a vacsorája után, miután vacsorázott, miután megvacsorázott, miután megvacsorázik, amikor megvacsorázott, ha megvacsorázott]
+          - id: l2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "'Délután is szabad aludni egy kicsit, de fél óránál ne többet' (you may sleep a little in the afternoon too, but not more than half an hour)."
+            payload:
+              prompt: "Legfeljebb mennyi ideig szabad délután aludni? ___"
+              answer: fél óráig
+              accept: [fél óra, fél órát, félóráig, félóra, félórát, fél órán át, legfeljebb fél óráig, legfeljebb fél óra, legfeljebb fél órát, maximum fél óra, maximum fél óráig, harminc percig, harminc perc, harminc percet, "30 percig", "30 perc", "30 percet", fél óránál nem tovább, fél óránál nem többet, "0.5 óra", legfeljebb harminc percig, legfeljebb 30 percig, legfeljebb harminc perc, legfeljebb 30 perc, maximum fél órát, maximum 30 perc, maximum 30 percig, fél óránál ne többet, "0,5 óra", "0,5 óráig", harminc percen át, "30 percen át", legfeljebb 30 percet, legfeljebb harminc percet, "30 percnél nem tovább", "30 percnél nem többet", harminc percnél nem tovább, egy fél órát, egy fél óráig, egy fél óra, maximum harminc perc, maximum harminc percig]
+          - id: l2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "'A jövő heti műsorban a hátfájásról lesz szó' (next week's programme will be about backache)."
+            payload:
+              prompt: "Miről szól a jövő heti műsor? ___"
+              answer: a hátfájásról
+              accept: [hátfájásról, a hátfájás, hátfájás, a hátfájásokról, a fájó hátról, hátfájásokról, fájó hátról, a hátfájdalomról, hátfájdalomról]
+          - id: l2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "'Kérdéseiket csütörtökig várjuk e-mailben' (we are waiting for your questions by e-mail until Thursday)."
+            payload:
+              prompt: "Melyik napig lehet kérdéseket küldeni? ___"
+              answer: csütörtökig
+              accept: [csütörtök, legkésőbb csütörtökig, legkésőbb csütörtökön]
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 19
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 5
+        prompts:
+          - "Jó napot kívánok! Kérem, mutatkozzon be néhány mondatban!"
+          - "Miért kezdett el magyarul tanulni?"
+          - "Milyen munkáról álmodott gyerekkorában, és mivel foglalkozik most?"
+          - "Mit csinálna, ha holnap szabadnapja lenne?"
+        samples:
+          - "Jó napot kívánok! David Moore vagyok, Skóciából jöttem, és két éve élek Pécsen. A feleségem magyar, ezért kezdtem el magyarul tanulni. Gyerekkoromban pilóta akartam lenni, de most tanárként dolgozom."
+          - "Ha holnap nem kellene dolgoznom, sokáig aludnék, utána pedig kirándulnék a hegyekben a családommal."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Egy kedves kollégájuk nyugdíjba megy. Tervezzenek neki együtt búcsúbulit!"
+          - "Hol legyen a buli, és kiket hívjanak meg?"
+          - "Mit adjanak neki ajándékba, és mennyit költsenek rá?"
+          - "Hogyan osszák el egymás között a feladatokat?"
+          - "Mit csinálnának, ha a kolléga nem szeretné az ünneplést?"
+        samples:
+          - "Szerintem ne a munkahelyen legyen a buli, hanem egy étteremben, mert ott nyugodtan beszélgethetünk. Te mit gondolsz?"
+          - "Igazad van, de az étterem elég drága. Mi lenne, ha a kertünkben ünnepelnénk? Mindenki hozhatna valamilyen ételt."
+          - "Ez jobb ötlet! Ajándéknak egy fényképalbumra gondoltam, amelybe mindenki ír néhány kedves mondatot. Tízezer forint elég lesz rá. Én összegyűjtöm a képeket, te pedig meghívhatnád a régi kollégákat is."
+          - "Rendben. Ha kiderül, hogy nem szeretne ünneplést, akkor nem lesz buli, csak odaadjuk neki az ajándékot, és elköszönünk tőle."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen a közlekedésről! Mit lát a képeken?"
+          - "Ön mivel jár munkába vagy iskolába, és miért?"
+          - "Milyen előnyei és hátrányai vannak az autónak egy nagyvárosban?"
+          - "Hogyan lehetne jobb a közlekedés ott, ahol Ön lakik?"
+        images:
+          - file: exams/transport-tram.webp
+            alt: "An old man and a schoolboy sitting on a full tram, and a young woman standing and holding on."
+            prompt: "Inside a tram in the morning, seen from the front: an old man with a white moustache sitting by the window and looking out, a schoolboy with a backpack sitting beside him, a young woman standing in the aisle and holding a handle that hangs from the ceiling, more passengers sitting behind them."
+            seed: 1
+          - file: exams/transport-bicycle.webp
+            alt: "A woman in a helmet riding a bicycle along a river."
+            prompt: "A woman in a helmet and a teal coat riding a bicycle on a path along a wide river, a bag in the basket of the bicycle, a bridge and city houses in the distance."
+            seed: 0
+          - file: exams/transport-traffic.webp
+            alt: "A tired man sitting in his car in a long line of cars."
+            prompt: "A tired man sitting at the wheel of his small amber car, resting his chin on his hand, in a long line of cars that are not moving on a city street, seen from the side."
+            seed: 0
+          - file: exams/transport-station.webp
+            alt: "A family with suitcases waiting for a train at a railway station."
+            prompt: "A mother, a father and a little girl with suitcases waiting on a railway platform, a teal train arriving, a big round clock without numbers above them."
+            seed: 0
+        samples:
+          - "A képek a közlekedésről szólnak. Az első képen sokan utaznak a villamoson. Egy idős férfi ül, és kinéz az ablakon, mellette egy iskolás fiú van. Egy fiatal nő áll. A második képen egy nő biciklivel megy a folyó mellett. Sisak van a fején, ami nagyon fontos."
+          - "A harmadik képen egy férfi az autójában ül, és fáradtnak látszik. Szerintem munkába megy, és már régóta vár. A negyedik képen egy család a vonatot várja. Bőröndök vannak náluk, tehát talán nyaralni mennek."
+          - "Én általában biciklivel járok dolgozni, mert reggel gyorsabb, mint az autó, és egészséges is. Télen, ha esik a hó, inkább a buszt választom."
+          - "Az autó kényelmes, de drága, és nehéz parkolni a központban. Azt szeretném, ha a városunkban több busz járna, és lennének jó utak a bicikliknek."

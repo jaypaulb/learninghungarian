@@ -16,6 +16,18 @@
    }
   ]
  },
+ "006701f6b8ab08d82c57": {
+  "text": "– Jó napot kívánok! Ön Bence, ugye? Tessék, üljön le! Könnyen megtalálta a kempinget?\n– Jó napot! Igen, köszönöm, bár a vonat fél órát késett.\n– Semmi baj. Miért szeretne nálunk dolgozni?\n– Szeretek emberekkel foglalkozni, és nem akarok egész nyáron a városban maradni. Egyébként turizmust tanulok az egyetemen.\n– Dolgozott már ilyen helyen?\n– Kempingben még nem. Tavaly nyáron egy fagylaltozóban voltam eladó, az előző nyáron pedig újságot hordtam ki.\n– Milyen nyelveken beszél?\n– Angolul jól, németül csak egy kicsit. Olaszul pedig most kezdtem el tanulni.\n– Jó, az angolra nagy szükség lesz. A recepcióra keresünk valakit, aki fogadja a vendégeket, és felveszi a telefont.\n– Értem. Azt hittem, hogy a strandon kell majd segíteni.\n– Nem, ott már van elég emberünk. Heti öt napot kellene dolgoznia, reggel hattól délután kettőig.\n– Az nem gond, mindig korán kelek. A hétvégék szabadok?\n– Sajnos nem, mert akkor jön a legtöbb vendég. Hétfőn és kedden lenne szabad.\n– Rendben. És hol lakhatnék?\n– Van egy kis házunk a dolgozóknak. Ketten laknak egy szobában. A szállásért nem kell fizetni, és ebédet is adunk, de vacsorát mindenki magának főz.\n– Nagyszerű. Mikor kellene kezdenem?\n– Június tizenötödikén. Addig befejezi a vizsgáit?\n– Igen, tizedikén lesz az utolsó. És augusztus végéig tudok maradni.\n– Kitűnő! Van még kérdése?\n– Igen, kettő is. Elhozhatom a biciklimet?\n– Persze, jó ötlet, mert a bolt elég messze van. Háziállatot viszont nem lehet hozni.\n– Az nekem nincs is. És mikor tudom meg, hogy enyém-e a munka?\n– Holnap, szerdán még beszélek valakivel, és csütörtökön felhívom Önt.\n– Köszönöm szépen, várom a hívását! Viszontlátásra!",
+  "chars": 1641,
+  "bundle": "exam-ecl-b1-paper-1",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "bc470ff421e3a944761d16be893c366fad666e7f302dede1a59771956a8e1bbe",
+    "qa": "pass"
+   }
+  ]
+ },
  "009751dfa0bca197ad3c": {
   "text": "A kanapé a nappaliban van, az ablak mellett. A macska az ágy alatt alszik.",
   "chars": 74,
@@ -404,6 +416,24 @@
    {
     "voice": "m",
     "sha256": "2a8b28adff58704a5a2c011125ac948ae8a9d940090f29e9af91533d63508f98",
+    "qa": "pass"
+   }
+  ]
+ },
+ "055f9a3a479dab3d1c77": {
+  "text": "Jó estét kívánok! Önök az egészségről szóló műsorunkat hallgatják. Ma arról beszélek, hogyan alhatunk jobban.\n\nSokan azt gondolják, hogy elég hétvégén pihenni. Ez sajnos nem igaz. A testünknek az a legjobb, ha mindennap ugyanabban az időben kelünk fel, vasárnap is. Ez még annál is fontosabb, hogy mikor fekszünk le.\n\nNézzük először a hálószobát! Sok lakásban éjszaka túl meleg van. Az alváshoz tizennyolc fok a legjobb. Ha fázunk, vegyünk elő inkább még egy takarót! Az is fontos, hogy a szoba sötét és csendes legyen.\n\nAzt mindenki tudja, hogy a kávé nem segít az alvásban. De azt kevesen tudják, hogy a hatása akár nyolc óráig is tarthat. Ezért ebéd után már ne igyunk kávét! Van, aki lefekvés előtt egy pohár bort iszik. Ettől talán gyorsabban elalszunk, de éjszaka többször felébredünk.\n\nMit csináljunk, ha nem tudunk elaludni? Ne nézzük az órát, mert attól csak idegesebbek leszünk! Ha húsz perc után sem tudunk elaludni, keljünk fel, menjünk át egy másik szobába, és olvassunk néhány oldalt! Csak akkor feküdjünk vissza, ha már álmosak vagyunk.\n\nEgy hallgatónk, Erika azt írta, hogy éjszaka mindig a munkájára gondol. Neki azt tanácsolom, hogy vacsora után írja le egy füzetbe, mit kell másnap elintéznie. Így éjszaka már nem kell rá gondolnia.\n\nDélután is szabad aludni egy kicsit, de fél óránál ne többet, különben este nem leszünk elég fáradtak! A sport is jó, de ne késő este, mert utána a testünknek idő kell, hogy megnyugodjon.\n\nHa valaki már egy hónapja rosszul alszik, menjen el orvoshoz! Altatót pedig ne szedjen orvosi tanács nélkül!\n\nA jövő heti műsorban a hátfájásról lesz szó. Kérdéseiket csütörtökig várjuk e-mailben. Jó éjszakát és szép álmokat kívánok!",
+  "chars": 1675,
+  "bundle": "exam-ecl-b1-paper-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9c71756129f6bf9aafef7d2967097952dd2aee5a0f49d479c1bce56274d38e2c",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "c4e5b68c0c536345c864bb035445825c3421ce66cd6d716379dab49680d51cb1",
     "qa": "pass"
    }
   ]
