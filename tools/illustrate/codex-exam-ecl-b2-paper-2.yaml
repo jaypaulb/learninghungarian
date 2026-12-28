@@ -1,0 +1,14 @@
+# The montage of four pictures for the individual talk of exams/ecl/b2-paper-2.yaml (topic: friendship).
+# Made with: uv run tools/illustrate/make.py <this file> --folder exams
+- id: friendship-children
+  alt: Two small children building a sandcastle together.
+  prompt: Two small children, a girl with braids and a boy in a cap, kneeling in a sandpit and building a big sandcastle together, buckets beside them.
+- id: friendship-teenagers
+  alt: Three teenagers sitting on a wall, laughing and sharing a pizza.
+  prompt: Three teenagers with backpacks sitting side by side on a low wall in a park, laughing and sharing a pizza.
+- id: friendship-moving
+  alt: Two men carrying a sofa outside a house while a woman stands in the open doorway.
+  prompt: Two men carry a long amber sofa between them, one man lifts the left end, the other man lifts the right end. Behind them a house with one open front door and a smiling woman standing in it. Cardboard boxes on the ground.
+- id: friendship-chess
+  alt: Two old men playing chess at a stone table in an autumn park.
+  prompt: Two old men in coats and hats sitting at a small stone table in an autumn park and playing chess, yellow leaves on the ground.

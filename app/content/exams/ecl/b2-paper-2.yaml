@@ -1,0 +1,566 @@
+id: ecl-b2-paper-2
+exam: ecl
+level: B2
+title: "ECL B2 mock exam 2"
+description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Format, lengths, times and scoring: docs/exams/ecl.md (https://eclexam.eu/exam-structure/, https://ecl.hu/vizsgastruktura/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+  - "All texts, questions and pictures are original; the official samples were read for their shape only"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-written
+    label: "Exam sat in Hungary, state-recognised certificate for the written part only (reading and writing): at least 40% in each and 60% on average"
+    sections: [reading, writing]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-oral
+    label: "Exam sat in Hungary, state-recognised certificate for the oral part only (listening and speaking): at least 40% in each and 60% on average"
+    sections: [listening, speaking]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: reading
+    kind: reading
+    title: Reading
+    minutes: 45
+    points: 25
+    parts:
+      - text: |-
+          OLVASÁS, 1. RÉSZ
+          Olvassa el a szöveget! Tíz részlet hiányzik belőle. Válassza ki, melyik részlet illik az egyes helyekre! Minden részletet csak egyszer használhat, két részlet kimarad.
+
+          Minta: 0. a másikról pedig halk rádiózenét
+
+          EGY TETŐ ALATT
+
+          A Gesztenye utcai ház folyosóján minden reggel két hang keveredik: az egyik oldalról gyerekek nevetését hallani, (0) … . Az épület jobb szárnyában óvoda működik, a bal szárnyában idősek otthona, (1) … .
+
+          Az ötlet szükségből született. Nyolc évvel ezelőtt egy viharban súlyosan megsérült a város óvodájának teteje, (2) … . Az idősek otthonában viszont öt szoba is üresen állt. A polgármester csak néhány hónapra akarta ott elhelyezni a gyerekeket, (3) … .
+
+          „Az első héten mindenki ideges volt” – emlékszik vissza Barta Ildikó óvónő. „Mi attól féltünk, (4) … . Ők pedig attól, hogy nem figyelünk majd eléggé a gyerekekre, és valaki elesik a lépcsőn. Senki sem mert hangosan nevetni a folyosón. Aztán egy reggel Ernő bácsi, aki addig alig szólt valakihez, kiment az udvarra, és leült a homokozó szélére, (5) … . Tíz perc múlva már várat épített a gyerekekkel.”
+
+          Azóta közös programokat is szerveznek. Kedden együtt sütnek, csütörtökön pedig mesedélután van, (6) … . Senkit sem kényszerítenek semmire: aki csendre vágyik, (7) … . Volt olyan lakó, aki az első évben egyetlen programra sem ment el, ma viszont ő tanítja sakkozni a nagyobbakat. A legnépszerűbb program mégis a legegyszerűbb: minden délben együtt ülnek asztalhoz, és ebéd közben megbeszélik a nap legfontosabb híreit.
+
+          Az otthon orvosa hamar észrevette a változást. Azok, akik rendszeresen találkoznak a gyerekekkel, többet mozognak, és jobb az étvágyuk is. Van, aki hosszú évek után újra énekelni vagy rajzolni kezdett. A gyerekek szintén sokat tanulnak: Ildikó szerint türelmesebbek, (8) … . Természetesnek veszik, hogy valaki kerekesszékben ül, vagy egy délelőtt alatt háromszor is megkérdezi a nevüket.
+
+          Akadnak persze nehéz pillanatok is. Tavaly télen meghalt Rózsi néni, (9) … . A gyerekek naponta kérdezték, mikor jön vissza. Az óvónők sokáig vitatkoztak azon, (10) … . Végül leültek velük, és őszintén beszélgettek a történtekről. Tavasszal közösen ültettek egy almafát a kertben Rózsi néni emlékére.
+
+          A régi óvodát közben rendbe hozták, a gyerekek azonban nem költöztek vissza. A szülők egy hosszú gyűlésen szinte mindannyian amellett szavaztak, hogy maradjon minden úgy, ahogy van, és a város ezt el is fogadta. Az üres épületbe végül a könyvtár került, amely addig egy szűk pincében működött. „Mindenki azt kérdezi, mennyi pénzt takarítunk meg ezzel” – mondja a polgármester. „Pedig a legnagyobb hasznát nem lehet pénzben kifejezni.”
+        items:
+          - id: r1-1
+            type: dropdown
+            points: 1.25
+            explanation: "Two parts of one building: 'és a kettőt csak egy üvegajtó választja el egymástól' (and only a glass door separates the two)."
+            payload:
+              prompt: "1. részlet: ___"
+              options: &pieces
+                - a javításra azonban nem volt pénz
+                - akikről évek óta senki sem hallott
+                - akit az egész csoport a nagymamájának tekintett
+                - amelyeket még ki sem csomagoltak
+                - amíg meg nem találják a végleges megoldást
+                - amikor az idősek olvasnak fel a kicsiknek
+                - becsukhatja maga mögött az ajtót
+                - elmondják-e a gyerekeknek az igazat
+                - és a kettőt csak egy üvegajtó választja el egymástól
+                - hogy az idősek nem bírják majd a zajt
+                - mint azok a gyerekek, akikkel korábban dolgozott
+                - mintha mindig is ott lett volna a helye
+
+              correct: és a kettőt csak egy üvegajtó választja el egymástól
+          - id: r1-2
+            type: dropdown
+            points: 1.25
+            explanation: "The roof was damaged, 'a javításra azonban nem volt pénz' (but there was no money for the repairs)."
+            payload: { prompt: "2. részlet: ___", options: *pieces, correct: a javításra azonban nem volt pénz }
+          - id: r1-3
+            type: dropdown
+            points: 1.25
+            explanation: "'csak néhány hónapra' (only for a few months) goes with 'amíg meg nem találják a végleges megoldást' (until they find the permanent solution)."
+            payload: { prompt: "3. részlet: ___", options: *pieces, correct: amíg meg nem találják a végleges megoldást }
+          - id: r1-4
+            type: dropdown
+            points: 1.25
+            explanation: "'attól féltünk' (we were afraid) is followed by a clause with 'hogy' (that): 'hogy az idősek nem bírják majd a zajt' (that the old people would not be able to stand the noise)."
+            payload: { prompt: "4. részlet: ___", options: *pieces, correct: hogy az idősek nem bírják majd a zajt }
+          - id: r1-5
+            type: dropdown
+            points: 1.25
+            explanation: "How Ernő bácsi sat down: 'mintha mindig is ott lett volna a helye' (as if his place had always been there)."
+            payload: { prompt: "5. részlet: ___", options: *pieces, correct: mintha mindig is ott lett volna a helye }
+          - id: r1-6
+            type: dropdown
+            points: 1.25
+            explanation: "What happens on a 'mesedélután' (an afternoon of stories): 'amikor az idősek olvasnak fel a kicsiknek' (when the old people read to the little ones)."
+            payload: { prompt: "6. részlet: ___", options: *pieces, correct: amikor az idősek olvasnak fel a kicsiknek }
+          - id: r1-7
+            type: dropdown
+            points: 1.25
+            explanation: "'aki csendre vágyik' (whoever longs for quiet) is the subject of 'becsukhatja maga mögött az ajtót' (can shut the door behind them)."
+            payload: { prompt: "7. részlet: ___", options: *pieces, correct: becsukhatja maga mögött az ajtót }
+          - id: r1-8
+            type: dropdown
+            points: 1.25
+            explanation: "The comparative 'türelmesebbek' (more patient) goes with 'mint azok a gyerekek, akikkel korábban dolgozott' (than the children she worked with before)."
+            payload: { prompt: "8. részlet: ___", options: *pieces, correct: "mint azok a gyerekek, akikkel korábban dolgozott" }
+          - id: r1-9
+            type: dropdown
+            points: 1.25
+            explanation: "'akit' (whom) refers back to Rózsi néni: 'akit az egész csoport a nagymamájának tekintett' (whom the whole group looked on as their grandmother)."
+            payload: { prompt: "9. részlet: ___", options: *pieces, correct: akit az egész csoport a nagymamájának tekintett }
+          - id: r1-10
+            type: dropdown
+            points: 1.25
+            explanation: "'vitatkoztak azon' (they argued about it) is followed here by a yes-or-no question, marked by '-e': 'elmondják-e a gyerekeknek az igazat' (whether to tell the children the truth)."
+            payload: { prompt: "10. részlet: ___", options: *pieces, correct: elmondják-e a gyerekeknek az igazat }
+      - text: |-
+          OLVASÁS, 2. RÉSZ
+          Olvassa el Révész Tamás véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Mit akart venni Tamás a piacon? – epret
+
+          KÁRTYÁVAL VAGY KÉSZPÉNZZEL?
+
+          Múlt szombaton a piacon álltam, kezemben egy kiló eperrel, és rájöttem, hogy egyetlen forint sincs nálam. A kártyámat hiába mutattam: az eladó, egy idős asszony, csak a fejét rázta. Végül a mögöttem álló férfi fizetett helyettem, én pedig a telefonommal azonnal elküldtem neki az összeget. Az eper egyébként kitűnő volt, a tanulság azonban keserű. Két világ találkozott abban a percben, és azóta azon gondolkodom, melyikben szeretnék élni.
+
+          Bevallom, hosszú ideig a készpénz ellensége voltam. A kártya gyors, kényelmes, és nem kell hozzá pénzt számolni. Ha elveszítem, egy telefonhívással letilthatom. A pénztárcámat viszont, amelyet két éve loptak el a villamoson, soha többé nem láttam. Ráadásul a telefonom minden hónap végén megmutatja, mire költöttem. Így derült ki például, hogy többet adok ki kávéra, mint villanyra.
+
+          Először egy nagy vihar idején kezdtem kételkedni. A környékünkön hat órán át nem volt áram, és a boltban nem lehetett kártyával fizetni. Csak azok tudtak gyertyát és vizet venni, akiknél készpénz volt. Mi, többiek üres kézzel mentünk haza a sötétben. A lépcsőn egy szomszéd világított nekünk a telefonjával. Akkor értettem meg, milyen könnyen elromolhat az, amit természetesnek veszek.
+
+          A második ok az édesapám. Hetvennyolc éves, és borítékokban tartja a pénzét: az egyikben a gyógyszerekre, a másikban az élelmiszerre szánt pénz van, a harmadikban pedig az, amiből az unokáinak vesz ajándékot. Ha üres a boríték, nem költ többet. Régen mosolyogtam ezen, ma már irigylem a fegyelmét. Én hiába nézem a számokat a képernyőn: olyan, mintha nem is az én pénzemről lenne szó. Aki papírpénzt ad ki a kezéből, az szerintem jobban meggondolja, hogy valóban szüksége van-e az ötödik pulóverre.
+
+          Vannak, akik szerint a készpénz csak a csalóknak jó. Ebben van némi igazság, hiszen a kártyás fizetésnek mindig nyoma marad, és így nehezebb eltitkolni a bevételeket. Engem azonban éppen ez a nyom aggaszt. Nem szeretném, ha a bankom pontosan tudná, mikor jártam orvosnál, melyik boltban mennyit költöttem, és milyen gyakran veszek virágot. Nincs semmi titkolnivalóm, este mégis behúzom a függönyt.
+
+          Mit javaslok tehát? Nem vágyom vissza a múltba. Továbbra is kártyával veszem meg a jegyeimet, és a telefonommal fizetem be a számlákat. Azt viszont fontosnak tartom, hogy mindenki maga dönthesse el, hogyan fizet. A tizenkét éves lányom például papírpénzben kapja a zsebpénzét, hogy megtanulja, mit jelent, ha valami elfogy. Remélem, hogy tizennyolc évesen már sokkal okosabb lesz, mint amilyen én voltam. Otthon pedig egy régi teásdobozban mindig van húszezer forintunk. Nem nagy összeg, de a következő viharban legalább gyertyát tudunk majd venni.
+        items:
+          - id: r2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "First paragraph: 'Végül a mögöttem álló férfi fizetett helyettem' (in the end the man standing behind me paid for me)."
+            payload:
+              prompt: "Ki fizette ki az epret az eladónak? ___"
+              answer: a mögötte álló férfi
+              accept: [mögötte álló férfi, egy férfi, egy mögötte álló férfi, egy másik vásárló, egy másik vevő, a mögötte álló, a mögötte álló ember, a mögöttem álló férfi, a mögötte lévő férfi, a mögötte álló vásárló, a mögötte álló vevő, a mögötte sorban álló, egy másik férfi, a mögötte várakozó férfi, a sorban mögötte álló, a következő vásárló, a következő vevő, a mögötte lévő vásárló, a másik vásárló, a másik vevő, Tamás mögött álló férfi]
+          - id: r2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'amelyet két éve loptak el a villamoson' (which was stolen on the tram two years ago)."
+            payload:
+              prompt: "Hol lopták el Tamás pénztárcáját? ___"
+              answer: a villamoson
+              accept: [villamoson, egy villamoson, villamosozás közben, villamos, a villamos, a villamoson utazva]
+          - id: r2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'többet adok ki kávéra, mint villanyra' (I spend more on coffee than on electricity)."
+            payload:
+              prompt: "Mire költ Tamás kevesebbet, mint kávéra? ___"
+              answer: villanyra
+              accept: [a villanyra, villany, áramra, az áramra, a villanyszámlára, villanyszámlára, villanyszámla, a villany, áram, villamos energiára, az áramszámlára, áramszámlára, a villanyszámla, villamosságra, az elektromos áramra, elektromos áramra, az áramdíjra, áramdíjra, elektromosságra, a villamos energiára]
+          - id: r2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: 'A környékünkön hat órán át nem volt áram' (there was no electricity in our neighbourhood for six hours)."
+            payload:
+              prompt: "Mennyi ideig nem volt áram a környéken? ___"
+              answer: hat órán át
+              accept: [hat óra, hat óráig, hat órán keresztül, hat órát, hat órára, "6 óráig", "6 óra", "6 órán át", "6 órán keresztül", "6 órát", "6 órára", "360 percig", "360 percen át", háromszázhatvan percig, hat óra hosszat, "6 óra hosszat"]
+          - id: r2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'borítékokban tartja a pénzét' (he keeps his money in envelopes)."
+            payload:
+              prompt: "Miben tartja a pénzét Tamás apja? ___"
+              answer: borítékokban
+              accept: [borítékban, a borítékokban, három borítékban, "3 borítékban", boríték, borítékok, külön borítékokban, különböző borítékokban, papírborítékokban, három külön borítékban, "3 külön borítékban", külön-külön borítékokban, több borítékban, külön borítékban, külön-külön borítékban, három különböző borítékban, papírborítékban, három boríték, "3 boríték"]
+          - id: r2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'a harmadikban pedig az, amiből az unokáinak vesz ajándékot' (and in the third is the money he uses to buy presents for his grandchildren)."
+            payload:
+              prompt: "Kiknek vesz ajándékot Tamás apja a félretett pénzéből? ___"
+              answer: az unokáinak
+              accept: [unokáinak, az unokáknak, unokáknak, az unokái, unokái, az unokák, unokák, a saját unokáinak, saját unokáinak, az unokái számára, az unokák számára]
+          - id: r2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'ma már irigylem a fegyelmét' (now I envy his discipline)."
+            payload:
+              prompt: "Mit irigyel Tamás az apjától? ___"
+              answer: a fegyelmét
+              accept: [fegyelmét, a fegyelmezettségét, fegyelmezettségét, a fegyelmet, fegyelmet, a fegyelme, fegyelme, az apja fegyelmét, az önfegyelmét, önfegyelmét, a pénzügyi fegyelmét, pénzügyi fegyelmét, a pénzügyi fegyelmet, az önfegyelmet, önfegyelmet, önfegyelem, a fegyelmezettsége, fegyelem, a fegyelem, az önuralmát, önuralmát, a pénzügyi önfegyelmét, pénzügyi önfegyelmét, az anyagi fegyelmét, hogy beosztja a pénzét]
+          - id: r2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'Engem azonban éppen ez a nyom aggaszt' (but it is this very trace that worries me). Card payments always leave one."
+            payload:
+              prompt: "Mi aggasztja Tamást, ami minden kártyás fizetés után megmarad? ___"
+              answer: a nyoma
+              accept: [a nyom, nyoma, nyom, a fizetés nyoma, fizetés nyoma, a kártyás fizetés nyoma, a fizetések nyoma, a nyomok, nyomok, a nyomai, az utána maradó nyom, a hátrahagyott nyom, az a nyom, ez a nyom, hogy nyoma marad, a digitális nyom, a digitális nyoma, a tranzakció nyoma]
+          - id: r2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'A tizenkét éves lányom például papírpénzben kapja a zsebpénzét, hogy megtanulja, mit jelent, ha valami elfogy' (my twelve-year-old daughter, for example, gets her pocket money in notes so that she learns what it means when something runs out)."
+            payload:
+              prompt: "Kinek ad Tamás nevelési célból papírpénzt? ___"
+              answer: a lányának
+              accept: [lányának, a tizenkét éves lányának, tizenkét éves lányának, "a 12 éves lányának", "12 éves lányának", a saját lányának, saját lányának, a kislányának, kislányának, a gyerekének, a gyermekének, a lánya, Tamás lányának]
+          - id: r2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'egy régi teásdobozban mindig van húszezer forintunk' (there are always twenty thousand forints in an old tea tin)."
+            payload:
+              prompt: "Miben tartanak otthon húszezer forintot? ___"
+              answer: egy régi teásdobozban
+              accept: [egy teásdobozban, teásdobozban, régi teásdobozban, a teásdobozban, a régi teásdobozban, teásdoboz, egy teásdoboz, régi teásdoboz, egy régi teásdoboz, egy öreg teásdobozban]
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 60
+    points: 25
+    tasks:
+      - id: w1-noise
+        task: e-mail
+        prompt:
+          en: "A flat in your building has been under renovation for weeks, and the noise is hard to bear. Write an e-mail of about 150 words to the manager of the building."
+          hu: "Az Ön házában hetek óta felújítanak egy lakást, és a zaj nehezen elviselhető. Írjon egy körülbelül 150 szavas e-mailt a ház közös képviselőjének!"
+        points:
+          - { en: "how long the work has been going on, and at what times of day", hu: "mióta tart a felújítás, és milyen napszakokban dolgoznak" }
+          - { en: "how it affects your life and the lives of the other residents", hu: "hogyan hat az Ön és a többi lakó életére" }
+          - { en: "what you have already done about it", hu: "mit tett eddig a probléma megoldása érdekében" }
+          - { en: "what solution you suggest", hu: "milyen megoldást javasol" }
+        words: [135, 165]
+        model: |-
+          Tisztelt Közös Képviselő Úr!
+
+          A harmadik emeletről írok Önnek egy olyan ügyben, amely az egész házat érinti. A fölöttem lévő lakást öt hete újítják fel. A munkások reggel hatkor kezdenek fúrni, és gyakran csak este nyolckor hagyják abba, sőt a múlt vasárnap is dolgoztak.
+
+          Otthonról dolgozom, és naponta több online megbeszélésen veszek részt, de a zaj miatt alig értem, amit a kollégáim mondanak. A szomszédomnak kisbabája van, aki nappal nem tud aludni. A lépcsőházat ráadásul senki sem takarítja, mindent vastag por borít.
+
+          Kétszer is beszéltem a lakás tulajdonosával. Udvarias volt, és türelmet kért, de azóta semmi sem változott.
+
+          Megértem, hogy egy felújítás nem lehet teljesen csendes. Azt javaslom azonban, hogy hétköznap csak reggel nyolc és délután öt óra között lehessen fúrni, hétvégén pedig egyáltalán ne. Arra kérem, hogy beszéljen a tulajdonossal, és tegye ki a szabályokat a bejárathoz is. Azt is jó lenne tudni, mikorra fejezik be a munkát.
+
+          Segítségét előre is köszönöm.
+
+          Üdvözlettel:
+          Marco Rossi
+      - id: w2-gap-year
+        task: forum post
+        prompt:
+          en: "On an internet forum people are discussing whether young people should work for a year before they go to university. Write a post of about 150 words."
+          hu: "Egy internetes fórumon arról vitatkoznak, hogy dolgozzanak-e a fiatalok egy évet, mielőtt egyetemre mennek. Írjon hozzászólást körülbelül 150 szóval!"
+        points:
+          - { en: "what young people can learn from a year of work", hu: "mit tanulhatnak a fiatalok egy munkával töltött évből" }
+          - { en: "what risks it involves", hu: "milyen kockázatai vannak" }
+          - { en: "an example from your own life or from somebody you know", hu: "egy példa a saját életéből vagy egy ismerőse életéből" }
+          - { en: "whom you would and would not recommend it to", hu: "kinek ajánlaná, és kinek nem" }
+        words: [135, 165]
+        model: |-
+          Sziasztok! Elolvastam az eddigi hozzászólásokat, és úgy látom, hogy a többség ellenzi az ötletet. Én inkább mellette vagyok.
+
+          Aki egy évig dolgozik, megtanulja beosztani a pénzét, és ha például boltban kap állást, arra is rájön, milyen érzés fáradtan mosolyogni a vevőkre. Ezt egyetlen tankönyvből sem lehet megtudni. Ráadásul kiderülhet, hogy a kedvenc szakmánk a valóságban egészen más, mint amilyennek elképzeltük.
+
+          Természetesen van kockázata is. Aki megszokja, hogy minden hónapban fizetést kap, annak nehezebb újra tanulni kezdenie. Egy év alatt matematikából is sokat lehet felejteni.
+
+          A bátyám érettségi után egy kórházban dolgozott, pedig eredetileg mérnök akart lenni. Néhány hónap után annyira megszerette a betegeket, hogy végül ápolónak tanult. Ha rögtön egyetemre ment volna, talán sohasem jött volna rá, mennyire szeret emberekkel foglalkozni.
+
+          Ezért azoknak ajánlom, akik még bizonytalanok. Aki viszont gyerekkora óta tudja, mi szeretne lenni, az ne várjon, hanem menjen rögtön egyetemre! Ti hogyan döntenétek?
+
+          Üdv: Marco
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 35
+    points: 25
+    parts:
+      - text: |-
+          BESZÉDÉRTÉS, 1. RÉSZ
+          Egy rádióinterjút fog hallani kétszer. Először olvassa el a mondatokat! Azután hallgassa meg az interjút, és válassza ki, melyik válasz illik a mondatba!
+
+          Minta: 0. Zsolt … ment embereket. (barlangokból)
+        dialogue: true
+        audioText: |-
+          – Kedves hallgatóink, a mai vendégünk Gál Zsolt barlangi mentő. Hogyan került először barlangba?
+          – Tizenhat évesen, egy osztálykiránduláson. A többiek fáztak és unatkoztak, én viszont nem akartam kijönni. A tanárnőnek kétszer kellett értem visszajönnie.
+          – A barlangi mentésből él?
+          – Nem, nálunk mindenki önkéntes, a mentésért senki sem kap fizetést. Én matematikát tanítok egy gimnáziumban.
+          – És ha óra közben riasztják?
+          – Olyankor egy kolléganőm átveszi az osztályomat. Cserébe én javítom ki helyette a dolgozatokat, mert azt ő szívből utálja.
+          – Mi a mentések leggyakoribb oka?
+          – Azt hinné az ember, hogy sokan eltévednek. Van ilyen is, de a legtöbben megsérülnek: elcsúsznak, és eltörik például a lábukat.
+          – Mi a legnagyobb veszély odalent?
+          – Nem a sötét és nem is a szűk hely, hanem a hideg. Sok barlangban nyáron is csak tíz fok van, és minden nedves. A sérült könnyen kihűl, ha órákig mozdulatlanul fekszik, ezért legalább olyan fontos melegen tartani, mint kihozni.
+          – Melyik mentésre a legbüszkébb?
+          – Tavaly egy egyetemistát hoztunk fel. Csak kétszáz méterre feküdt a bejárattól, a mentés mégis tizennégy órán át tartott, mert az egyik járat rendkívül szűk volt.
+          – Hogyan tartották benne a lelket?
+          – Beszélgettünk. Kiderült, hogy ő is sakkozik, így fejben lejátszottunk egy partit. Ő nyert, pedig törött lábbal feküdt ott.
+          – Ön sohasem fél?
+          – Dehogynem. Aki nem fél, azzal nem is megyek le. A félelem óvatossá tesz, a túlzott bátorság viszont hibákhoz vezet.
+          – Hogy viseli mindezt a családja?
+          – A feleségem maga is barlangász, ő megérti. Az anyám viszont minden mentés után arra kér, hogy hagyjam abba.
+          – Mire lenne most a legnagyobb szükségük? Pénzre?
+          – Az mindig jól jön, de felszerelésünk szerencsére van elég. Fiatalokból van kevés: a csapatunk átlagéletkora negyvenhat év.
+          – Mit tanácsol annak, aki kedvet kapott a barlangokhoz?
+          – Soha ne menjen le egyedül, és mindig mondja meg valakinek, mikorra ér vissza!
+          – Köszönöm, hogy eljött hozzánk!
+        items:
+          - id: l1-1
+            type: mcq
+            points: 1.25
+            explanation: "'Tizenhat évesen, egy osztálykiránduláson' (at sixteen, on a school trip)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt … járt először barlangban."
+              options: [a családjával, a feleségével, az osztályával]
+              correctIndex: 2
+          - id: l1-2
+            type: mcq
+            points: 1.25
+            explanation: "'nálunk mindenki önkéntes, a mentésért senki sem kap fizetést' (everybody here is a volunteer; nobody gets paid for a rescue). He earns his living as a teacher."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt csapatának tagjai a mentésért …"
+              options: [havi fizetést kapnak., minden alkalommal pénzt kapnak., nem kapnak pénzt.]
+              correctIndex: 2
+          - id: l1-3
+            type: mcq
+            points: 1.25
+            explanation: "'Cserébe én javítom ki helyette a dolgozatokat' (in return I mark the tests for her). It is she who takes over his class."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt azzal viszonozza a kolléganője segítségét, hogy …"
+              options: [átveszi az osztályát., dolgozatokat javít helyette., pénzt ad neki.]
+              correctIndex: 1
+          - id: l1-4
+            type: mcq
+            points: 1.25
+            explanation: "'a legtöbben megsérülnek' (most of them get injured). Getting lost is what one would expect, but it is not the usual reason."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A mentőket leggyakrabban azért hívják, mert valaki …"
+              options: [eltéved., megsérül., rosszul lesz a félelemtől.]
+              correctIndex: 1
+          - id: l1-5
+            type: mcq
+            points: 1.25
+            explanation: "'Nem a sötét és nem is a szűk hely, hanem a hideg' (not the dark and not the narrow space either, but the cold)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt szerint a barlangban … a legveszélyesebb."
+              options: [a hideg, a sötét, a szűk hely]
+              correctIndex: 0
+          - id: l1-6
+            type: mcq
+            points: 1.25
+            explanation: "'mert az egyik járat rendkívül szűk volt' (because one of the passages was extremely narrow). The student lay only two hundred metres from the entrance."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Az egyetemista mentése azért tartott sokáig, mert …"
+              options: [nagyon messze volt a bejárattól., nem találták meg azonnal., egy szűk járaton kellett átvinni.]
+              correctIndex: 2
+          - id: l1-7
+            type: mcq
+            points: 1.25
+            explanation: "'Aki nem fél, azzal nem is megyek le. A félelem óvatossá tesz' (I do not even go down with somebody who is not afraid. Fear makes you careful)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt úgy gondolja, hogy a félelem …"
+              options: [a kezdőkre jellemző., gyorsan elmúlik., hasznos dolog.]
+              correctIndex: 2
+          - id: l1-8
+            type: mcq
+            points: 1.25
+            explanation: "'Az anyám viszont minden mentés után arra kér, hogy hagyjam abba' (but after every rescue my mother asks me to give it up)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "… azt szeretné, ha Zsolt abbahagyná a barlangi mentést."
+              options: [A felesége, Az anyja, Az igazgatója]
+              correctIndex: 1
+          - id: l1-9
+            type: mcq
+            points: 1.25
+            explanation: "'Fiatalokból van kevés' (it is young people we are short of). They have enough equipment."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "A csapatból leginkább … hiányoznak."
+              options: [a fiatal tagok, a megfelelő eszközök, a női mentők]
+              correctIndex: 0
+          - id: l1-10
+            type: mcq
+            points: 1.25
+            explanation: "'mindig mondja meg valakinek, mikorra ér vissza' (always tell somebody when you will be back)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Zsolt azt tanácsolja a kezdőknek, hogy …"
+              options: ["mondják meg valakinek, mikorra érnek vissza.", tanuljanak elsősegélyt., vigyenek magukkal két lámpát.]
+              correctIndex: 0
+      - text: |-
+          BESZÉDÉRTÉS, 2. RÉSZ
+          Egy előadást fog hallani kétszer arról, hogyan beszéljünk mások előtt. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Hány éves volt az előadó, amikor először tartott előadást? – huszonhárom
+        audioText: |-
+          Jó napot kívánok! Azt a feladatot kaptam, hogy fél óra alatt tanítsam meg Önöket félelem nélkül beszélni mások előtt. Rögtön el kell árulnom, hogy ez lehetetlen. A félelem nem múlik el, de meg lehet vele barátkozni.
+
+          Még ma is izzad a tenyerem, mielőtt színpadra lépek. Az első előadásomat huszonhárom évesen tartottam. Három hétig írtam a szöveget, és szóról szóra megtanultam. A második mondatnál valaki tüsszentett egy nagyot, és én mindent elfelejtettem. Percekig álltam ott, és a cipőmet néztem. Ma már tudom, hogy nem az a szegény ember volt a hibás. Az volt a baj, hogy kívülről megtanultam a szöveget. Önök ne mondatokat tanuljanak meg, hanem a gondolatok sorrendjét! Írjanak fel egy kártyára öt szót! Ennyi elég. Ha elakadnak, egy pillantás a kártyára, és már folytathatják is.
+
+          Mielőtt azonban bármit leírnának, tegyenek fel maguknak egy kérdést: mire emlékezzen holnap a közönség? Ha erre nem tudnak egyetlen mondatban válaszolni, akkor az előadás még nincs kész. Tapasztalatom szerint a legtöbb beszéd nem azért unalmas, mert rossz az előadó, hanem azért, mert mindent el akar mondani egyszerre.
+
+          Ha viszont megvan a mondat, minden további döntés könnyebb lesz. Nézzük az előadás elejét! Sokan bocsánatkéréssel kezdik: elnézést, hogy nem vagyok jó előadó, elnézést a hangomért. Kérem, soha ne tegyék! Kezdjék inkább egy rövid történettel! A hallgatók ugyanis hamar eldöntik, hogy figyelnek-e, vagy inkább előveszik a telefonjukat. Egy jó történetre azonban szinte mindenki felkapja a fejét.
+
+          A következő gond a beszédtempó. Ha izgulunk, sokkal gyorsabban beszélünk, mint máskor. Ez ellen nekem az segít a legjobban, ha a kezem ügyében van egy pohár víz. Nem azért, mert szomjas vagyok, hanem azért, mert amíg iszom, kénytelen vagyok hallgatni. Ez a szünet nekünk nagyon hosszúnak tűnik, a közönségnek viszont pihenés.
+
+          Hová nézzünk? Ne a padlóra és ne is a hátsó falra! Keressenek a teremben három barátságos arcot: egyet elöl, egyet középen és egyet hátul! Beszéd közben felváltva nézzenek rájuk! Így mindenki azt érzi majd, hogy hozzá szólnak. Ha pedig valaki a harmadik sorban ásít, ne vegyék magukra! Lehet, hogy egyszerűen rosszul aludt.
+
+          Most néhány szó a képekről. Ha egy dián sok a szöveg, az emberek olvasni kezdenek, és nem figyelnek Önökre. Egy diára csak egy kép vagy egy szám kerüljön! Egy ügyfelem egyszer hatvan diát hozott egy tízperces beszédhez. Végül csak hetet hagytunk meg belőlük. Meg is kapta a támogatást, amelyre pályázott, pedig eredetileg attól tartott, hogy ilyen kevés képpel senki sem veszi majd komolyan.
+
+          Hogyan gyakoroljunk? Sokan a tükörre esküsznek, de én nem ajánlom, mert közben magunkat figyeljük, nem a mondanivalónkat. Vegyék fel inkább a hangjukat a telefonjukkal, és hallgassák meg séta közben! Az elején kellemetlen lesz, hiszen alig van ember, aki szereti a saját hangját. Ehhez azonban hozzá lehet szokni.
+
+          És mi történik, ha olyat kérdeznek Önöktől, amire nem tudják a választ? Ne ijedjenek meg, és ne találjanak ki semmit! Mondják azt, hogy utánanéznek a dolognak, és másnap írásban válaszolnak! Ettől senki sem fogja Önöket kevésbé komolyan venni, éppen ellenkezőleg.
+
+          Most pedig jöjjön a gyakorlat! Alkossanak párokat, és meséljék el egymásnak két percben, hogyan jutottak el ma ide! Semmi különlegeset nem várok, csak azt, hogy a történetnek legyen eleje és vége. Utána kávészünetet tartunk, majd a bátrabbak a színpadon is kipróbálhatják magukat. Megígérem, hogy senkit sem fogunk kinevetni, és mindenki kap legalább egy hasznos tanácsot. Kezdjük!
+        items:
+          - id: l2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "'A második mondatnál valaki tüsszentett egy nagyot, és én mindent elfelejtettem' (at the second sentence somebody sneezed loudly, and I forgot everything)."
+            payload:
+              prompt: "Mit csinált valaki a teremben, ami megzavarta az első előadást? ___"
+              answer: tüsszentett
+              accept: [tüsszentett egy nagyot, nagyot tüsszentett, egy nagyot tüsszentett, hangosan tüsszentett, tüsszentés, tüsszentett egyet, egyet tüsszentett, egyszer tüsszentett, egy nagy tüsszentés, tüsszentett egy hangosat, tüsszentett egy jó nagyot, egy hangos tüsszentés, egy tüsszentés, egy jó nagyot tüsszentett, jó nagyot tüsszentett]
+          - id: l2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "'Önök ne mondatokat tanuljanak meg, hanem a gondolatok sorrendjét' (do not learn sentences but the order of the ideas)."
+            payload:
+              prompt: "Mit tanuljunk meg a mondatok helyett? ___"
+              answer: a gondolatok sorrendjét
+              accept: [gondolatok sorrendjét, a gondolatok sorrendje, gondolatok sorrendje, a gondolataink sorrendjét, gondolataink sorrendjét, a gondolatmenetet, gondolatmenetet, a gondolatok rendjét, gondolatmenet, az előadás gondolatmenetét, a mondanivaló sorrendjét, a saját gondolataink sorrendjét, a gondolataink rendjét]
+          - id: l2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "'Kezdjék inkább egy rövid történettel' (start with a short story instead). The apology is what one should avoid."
+            payload:
+              prompt: "Mivel kezdjük az előadást az előadó szerint? ___"
+              answer: egy rövid történettel
+              accept: [rövid történettel, történettel, egy történettel, egy rövid történet, rövid történet, történet, egy történet, egy sztorival, sztorival, egy rövid sztorival, inkább egy rövid történettel, inkább egy történettel, rövid sztorival, egy anekdotával, egy rövid anekdotával, egy történet elmesélésével, egy rövid történet elmesélésével, egy jó történettel, jó történettel, anekdotával, rövid anekdotával, történet elmesélésével, történetmeséléssel, egy kis történettel]
+          - id: l2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "'az segít a legjobban, ha a kezem ügyében van egy pohár víz' (it helps most if I have a glass of water at hand)."
+            payload:
+              prompt: "Mit tart a közelében az előadó, hogy ne beszéljen túl gyorsan? ___"
+              answer: egy pohár vizet
+              accept: [pohár vizet, vizet, egy pohár víz, pohár víz, víz, a vizet, a víz, "1 pohár vizet", "1 pohár víz", egy kis vizet, egy poharat vízzel, egy vízzel teli poharat, egy pohárnyi vizet, pohárnyi vizet]
+          - id: l2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "'Keressenek a teremben három barátságos arcot: egyet elöl, egyet középen és egyet hátul' (look for three friendly faces in the room: one at the front, one in the middle and one at the back)."
+            payload:
+              prompt: "Hány barátságos arcot keressünk a teremben? ___"
+              answer: hármat
+              accept: [három, három arcot, három barátságos arcot, három barátságosat, összesen hármat, "3", "3-at", "3 arcot", "3 barátságos arcot", három arc, három barátságos arc, "3 barátságos arc", "3 barátságosat", összesen három]
+          - id: l2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "'Végül csak hetet hagytunk meg belőlük' (in the end we kept only seven of them). There were sixty at first."
+            payload:
+              prompt: "Végül hány dia maradt az ügyfél beszédéhez? ___"
+              answer: hét
+              accept: [hét dia, csak hét, csak hét dia, "7", "7 dia", csak 7, csak 7 dia, hetet, csak hetet, mindössze hét, mindössze 7, hét darab, "7 darab", "7-et", csupán hét, csupán 7, mindössze hét dia, mindössze 7 dia, összesen hét, összesen hét dia, összesen 7 dia, csupán hét dia, csupán 7 dia, összesen 7]
+          - id: l2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "'Sokan a tükörre esküsznek, de én nem ajánlom, mert közben magunkat figyeljük, nem a mondanivalónkat' (many people swear by the mirror, but I do not recommend it, because we focus on ourselves instead of on what we want to say)."
+            payload:
+              prompt: "Mire figyelünk a mondanivalónk helyett, ha tükör előtt gyakorolunk? ___"
+              answer: magunkra
+              accept: [saját magunkra, önmagunkra, magunkat, önmagunkat, saját magunkat, csak magunkra, inkább magunkra, a tükörképünkre, tükörképünkre, a saját tükörképünkre, a külsőnkre, külsőnkre, a megjelenésünkre]
+          - id: l2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "'Vegyék fel inkább a hangjukat a telefonjukkal, és hallgassák meg séta közben' (record your voice with your phone instead and listen to it on a walk)."
+            payload:
+              prompt: "Mi közben hallgassuk meg a felvett hangunkat? ___"
+              answer: séta közben
+              accept: [sétálás közben, a séta közben, séta, sétálva, sétálás, egy séta közben, sétálgatás közben, miközben sétálunk, amikor sétálunk, gyaloglás közben, séta alatt, a séta alatt, sétálás alatt, sétánk közben, sétáláskor, egy séta alatt, a sétánk közben, sétánk alatt, a sétálás közben, séta során, a séta során, egy séta során, sétálgatva]
+          - id: l2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "'Mondják azt, hogy utánanéznek a dolognak, és másnap írásban válaszolnak' (say that you will look into it and answer in writing the next day)."
+            payload:
+              prompt: "Mikor válaszoljunk arra a kérdésre, amelyre nem tudjuk a választ? ___"
+              answer: másnap
+              accept: [a következő napon, következő napon, a következő nap, következő nap, az előadás utáni napon, csak másnap, egy nappal később, miután utánanéztünk, utánanézés után]
+          - id: l2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "'Utána kávészünetet tartunk' (after that we will have a coffee break)."
+            payload:
+              prompt: "Mi következik közvetlenül a páros gyakorlat után? ___"
+              answer: kávészünet
+              accept: [a kávészünet, egy kávészünet, szünet, a szünet, egy szünet, kávészünetet]
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 19
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 5
+        prompts:
+          - "Jó napot kívánok! Kérem, mondja el, ki Ön, és mivel foglalkozik!"
+          - "Milyen magyar szokást vett át, vagy milyet venne át szívesen?"
+          - "Miről változott meg a véleménye az utóbbi években?"
+          - "Hogyan képzeli el a nyugdíjas éveit?"
+        samples:
+          - "Jó napot kívánok! Marco Rossi vagyok, olasz informatikus, és három éve élek Budapesten. A magyaroktól azt a szokást vettem át, hogy látogatóba sohasem megyek üres kézzel."
+          - "Korábban azt hittem, hogy csak nagyvárosban lehet jól élni. Mióta azonban otthonról dolgozom, egyre vonzóbbnak találom a csendet. Nyugdíjasként egy tóparti kis házban szeretnék lakni, és minden este a vízparton ülnék, amíg le nem megy a nap."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Az iskolájukba egy hétre húsz külföldi diák érkezik. Önöknek kell megtervezniük a programjukat!"
+          - "Hol lakjanak a vendégek: családoknál vagy kollégiumban?"
+          - "Mit mutassanak meg nekik a városból és a mindennapi életből?"
+          - "Hogyan segítsék elő, hogy a diákok valóban összebarátkozzanak?"
+          - "Mit tegyenek, ha valamelyik vendég rosszul érzi magát, vagy honvágya van?"
+        samples:
+          - "Én mindenképpen családoknál helyezném el őket, mert így megismernék a mindennapjainkat is. Te mit szólsz hozzá?"
+          - "Jó gondolat, de lehet, hogy nem találunk húsz családot. Esetleg ketten is lakhatnának egy helyen, így nem is éreznék magukat egyedül."
+          - "Ebben igazad van. Ami a programot illeti, ne csak múzeumba vigyük őket! Szervezhetnénk kincskeresést vegyes csapatokban. Így a főteret és a piacot is megismernék, és játék közben könnyebb barátkozni."
+          - "Benne vagyok. Minden vendég mellé választhatnánk egy diákot, akit bármikor felhívhat, ha honvágya van. Ha pedig valaki beteg lesz, azonnal szóljunk a tanároknak. Szerintem már az is sokat segít, ha tudják, hogy mindig van kihez fordulniuk."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen arról, mit jelent a barátság az élet különböző szakaszaiban!"
+          - "Hogyan ismerkedett meg a legjobb barátjával, és mi tartja össze Önöket?"
+          - "Ön szerint lehet valaki igazi barátunk, ha csak az interneten ismerjük? Miért?"
+          - "Miért nehezebb felnőttként új barátokat szerezni, és mit lehet tenni ellene?"
+        images:
+          - { file: exams/friendship-children.webp, alt: "Two small children building a sandcastle together.", prompt: "Two small children, a girl with braids and a boy in a cap, kneeling in a sandpit and building a big sandcastle together, buckets beside them.", seed: 0 }
+          - { file: exams/friendship-teenagers.webp, alt: "Three teenagers sitting on a wall, laughing and sharing a pizza.", prompt: "Three teenagers with backpacks sitting side by side on a low wall in a park, laughing and sharing a pizza.", seed: 0 }
+          - { file: exams/friendship-moving.webp, alt: "Two men carrying a sofa outside a house while a woman stands in the open doorway.", prompt: "Two men carry a long amber sofa between them, one man lifts the left end, the other man lifts the right end. Behind them a house with one open front door and a smiling woman standing in it. Cardboard boxes on the ground.", seed: 0 }
+          - { file: exams/friendship-chess.webp, alt: "Two old men playing chess at a stone table in an autumn park.", prompt: "Two old men in coats and hats sitting at a small stone table in an autumn park and playing chess, yellow leaves on the ground.", seed: 0 }
+        samples:
+          - "A képek a gyerekkortól az öregkorig mutatják be a barátságot. Az elsőn két kisgyerek homokvárat épít, nekik elég egy közös játék. A második képen kamaszok nevetnek: nekik az a fontos, hogy tartozzanak valahová. A harmadikon a barátok költözésnél segítenek, hiszen felnőttként gyakran a gyakorlati segítség számít. Az utolsón két idős férfi sakkozik: nekik talán az a legfontosabb, hogy ne legyenek egyedül."
+          - "A legjobb barátomat az egyetemen ismertem meg. Az első napon azért kezdtünk beszélgetni, mert véletlenül ugyanolyan kabátot viseltünk. Ma már különböző országokban élünk, mégis minden vasárnap beszélünk. Azt hiszem, az tart össze bennünket, hogy egymásnak mindig megmondjuk az igazat."
+          - "Szerintem az interneten is kialakulhat barátság, ha őszinték vagyunk. Ugyanakkor néha arra is szükségünk van, hogy a barátunk ott legyen mellettünk, például ha betegek vagyunk vagy költözünk."
+          - "Felnőttként kevesebb a szabadidőnk, és óvatosabbak is vagyunk. Az segíthet, ha olyan helyre járunk rendszeresen, ahol mindig ugyanazokkal találkozunk, például egy kórusba. A barátsághoz ugyanis nem egyetlen nagy élmény kell, hanem sok közös kis pillanat."
