@@ -112,7 +112,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
-- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
+- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`), and so is the whole site's daily AI limit (`AI_GLOBAL_DAILY_LIMIT`). The limits per account still apply.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
@@ -236,6 +236,9 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - When a test posts to the app with `request.post`, add the header `Origin: baseURL`, using Playwright's `baseURL`. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
+- A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`.
+- A test must pass on a slow machine. Never require it to finish something before a real deadline. Move the clock instead: `page.clock` for the page, and the stored start time for the server, as `exams.spec.ts` does.
+- After a form that loads a new page, call `waitForHydration(page)` before the next click. Only `goto` does it for you.
 - Never use `test.skip`. `verify.sh` fails on it.
 
 ## Screenshots

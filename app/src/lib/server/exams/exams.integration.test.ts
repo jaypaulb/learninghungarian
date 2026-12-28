@@ -21,7 +21,7 @@ describe.skipIf(!process.env.DATABASE_URL)('exam attempts', () => {
     await changeAttempt(user.id, EXAM, id, (a, s) => saveAnswers(a, s!, { beer: 'kávét' }, { beer: 1 }));
     // Move the start back, past the section's time and the grace.
     const [row] = await getDb().select().from(examAttempts).where(eq(examAttempts.id, id));
-    row.state.sections.quick.startedAt = new Date(Date.now() - 4000 - GRACE_MS - 1000).toISOString();
+    row.state.sections.quick.startedAt = new Date(Date.now() - 60_000 - GRACE_MS - 1000).toISOString();
     await getDb().update(examAttempts).set({ state: row.state }).where(eq(examAttempts.id, id));
 
     const { value: next } = await changeAttempt(user.id, EXAM, id, (a, s) => {
