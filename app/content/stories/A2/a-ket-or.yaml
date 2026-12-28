@@ -4,7 +4,7 @@ titleEn: "The two guards"
 level: A2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "őr" ]
@@ -101,7 +101,7 @@ sentences:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "második", g: "second", lemma: "második" }
       - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "régi", g: "old", lemma: "régi" }
       - { t: "szekrény", g: "wardrobe", lemma: "szekrény" }
       - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }

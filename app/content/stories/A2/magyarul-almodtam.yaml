@@ -4,7 +4,7 @@ titleEn: "I dreamed in Hungarian"
 level: A2
 series: budapest
 position: 33
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "álmodik" ]
@@ -50,7 +50,7 @@ sentences:
       - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
       - { t: "voltam", g: "I was", lemma: "van", parts: ["vol", "t", "am"] }
       - { t: "és", g: "and", lemma: "és" }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "néni", g: "older lady", lemma: "néni" }
       - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
       - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }

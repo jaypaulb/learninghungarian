@@ -4,7 +4,7 @@ titleEn: "A letter in the pocket"
 level: A2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "zseb", "kávézó" ]
@@ -23,7 +23,7 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "piacon", g: "market + at", lemma: "piac", parts: ["piac", "on"] }
       - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "régi", g: "old", lemma: "régi" }
       - { t: "kék", g: "blue", lemma: "kék" }
       - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
@@ -99,7 +99,7 @@ sentences:
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "idős", g: "old, elderly", lemma: "idős" }
       - { t: "férfi", g: "man", lemma: "férfi" }
       - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
@@ -186,7 +186,7 @@ sentences:
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "idős", g: "old, elderly", lemma: "idős" }
       - { t: "nő", g: "woman", lemma: "nő" }
       - { t: "és", g: "and", lemma: "és" }

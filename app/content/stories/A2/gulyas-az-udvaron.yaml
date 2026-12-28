@@ -4,7 +4,7 @@ titleEn: "Goulash in the courtyard"
 level: A2
 series: budapest
 position: 32
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "gulyás", "bogrács", "répa" ]
@@ -89,7 +89,7 @@ sentences:
       - { t: "David", g: "David", name: true }
       - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
       - { t: "felírt", g: "wrote down", lemma: "felír", parts: ["felír", "t"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "füzetbe", g: "exercise book + into", lemma: "füzet", parts: ["füzet", "be"] }
       - { t: "hagyma", g: "onion", lemma: "hagyma" }
       - { t: "hús", g: "meat", lemma: "hús" }
@@ -149,7 +149,7 @@ sentences:
     en: "\"Still cold!\" he said. \"Maybe there's too much water.\""
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
-      - { t: "mindig", g: "always (with még: still)", lemma: "mindig" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
       - { t: "hideg", g: "cold", lemma: "hideg" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Talán", g: "maybe", lemma: "talán" }
