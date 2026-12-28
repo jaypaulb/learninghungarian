@@ -13,6 +13,7 @@
 #   GITHUB_FEEDBACK_TOKEN   feedback becomes GitHub issues; without it, it is only logged
 #   SMTP_PASS               outcome emails; without it, they are only logged
 #   ANTHROPIC_API_KEY       AI tutor; also needs NYOLC_AI_MONTHLY_BUDGET_USD above 0
+#   ELEVENLABS_API_KEY      spoken AI replies; also needs NYOLC_SPEECH_MONTHLY_CHARACTERS above 0
 #   ADMIN_EMAILS            administrators, comma-separated; without it nobody is one
 # Never name one of these under `environment:` as well: an empty value there wins over the file.
 
@@ -57,8 +58,10 @@ services:
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
-      # spoken AI replies (nyolc-tts.yml): http://nyolc-tts:8000
-      TTS_BASE_URL: ${NYOLC_TTS_BASE_URL:-}
+      # spoken AI replies: characters a month that ElevenLabs may be sent; 0 = off (docs/ai-routing.md)
+      SPEECH_MONTHLY_CHARACTERS: ${NYOLC_SPEECH_MONTHLY_CHARACTERS:-0}
+      # of those, for one person in a day
+      SPEECH_DAILY_CHARACTERS: ${NYOLC_SPEECH_DAILY_CHARACTERS:-2000}
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"

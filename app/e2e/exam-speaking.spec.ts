@@ -50,6 +50,21 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await send(page, 'Menjünk a parkba!');
   await expect(talk(page).locator('[data-role="partner"]').first()).toContainText('Other candidate');
   await expect(talk(page).locator('[data-role="examiner"]').first()).toContainText('Examiner');
+  // The examiner speaks in the voice the learner chose, the other candidate in the other one.
+  for (const [role, voice] of [['examiner', 'f'], ['partner', 'm']]) {
+    const spoke = page.waitForResponse('**/api/speak');
+    await talk(page).locator(`[data-role="${role}"]`).first().getByRole('button', { name: /^Play:/ }).click();
+    expect((await spoke).status()).toBe(200);
+    expect((await spoke).request().postDataJSON()).toMatchObject({ voice });
+  }
+  // The learner's allowance is used up: said in words, and the talk goes on.
+  const usedUp = 'You have used today’s allowance of spoken replies. The text is still here, and there is more tomorrow.';
+  await page.route('**/api/speak', (route) => route.fulfill({ status: 429, json: { message: usedUp } }));
+  await page.getByRole('banner').getByRole('button', { name: 'Male voice', exact: true }).click();
+  await talk(page).locator('[data-role="examiner"]').first().getByRole('button', { name: /^Play:/ }).click();
+  await expect(page.getByRole('alert')).toHaveText(usedUp);
+  await page.unroute('**/api/speak');
+  await page.getByRole('banner').getByRole('button', { name: 'Female voice' }).click();
 
   // Spoken: what was heard is put in the box, and nothing is sent by itself.
   await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
