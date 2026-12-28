@@ -1,4 +1,4 @@
-<!-- The two buttons of the popover for a signed-in learner: add the word to review, mark it known. -->
+<!-- The two buttons of the popover and of a word's page, for a signed-in learner: add the word to review, mark it known. -->
 <script module lang="ts">
   import type { WordState } from '$lib/server/words/state';
 
@@ -6,7 +6,7 @@
   // The page's account only: a change of account loads the page anew.
   const states = $state<Record<number, WordState>>({});
 
-  /** The state that came with a look-up. */
+  /** The state that came with a look-up or a page. In the browser only: on the server this would be shared by everybody. */
   export const remember = (found: Record<number, WordState>) => void Object.assign(states, found);
 </script>
 

@@ -19,6 +19,7 @@ export async function coverage(client) {
       cardinality(ARRAY(SELECT jsonb_array_elements_text(e.glosses))) > 0 AS "meaning",
       EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id) AS "table",
       first.entry_id IS NOT NULL AS "example",
+      coalesce(first.certain, false) AS "certain example",
       a.entry_id IS NOT NULL AS "headword audio",
       first.audio_id IS NOT NULL AS "example audio"
     FROM dict_entries e
@@ -26,7 +27,7 @@ export async function coverage(client) {
     LEFT JOIN first ON first.entry_id = e.id
     WHERE e.level IS NOT NULL AND e.retired_at IS NULL
     ORDER BY e.freq_rank NULLS LAST, e.lemma, e.pos`);
-  const measures = ['meaning', 'table', 'example', 'headword audio', 'example audio'];
+  const measures = ['meaning', 'table', 'example', 'certain example', 'headword audio', 'example audio'];
   // What a learner hears, each word in one group.
   const heard = { 'human recording': 0, 'generated voice': 0, 'recording still to download': 0, nothing: 0 };
   for (const r of rows) {
@@ -59,8 +60,9 @@ export function report(/** @type {Awaited<ReturnType<typeof coverage>>} */ { tot
   return `# Dictionary coverage
 
 Made by \`npm run dict:coverage\` (from \`app/\`), for the ${total} live dictionary entries that have a level.
-Dictionary revision \`${revision}\`. An "example" is a sentence whose link to the word is certain
-(\`examplesFor\`); "example audio" means the first such sentence has a clip.
+Dictionary revision \`${revision}\`. An "example" is what the word's page shows first: a sentence whose
+link to the word is certain, else a computer-matched one (labelled so on the page); "example audio"
+means that sentence has a clip. The popover shows certain examples only.
 
 | Has | Words | Missing | Share | Target |
 |---|---|---|---|---|

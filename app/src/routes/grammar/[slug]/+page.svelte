@@ -10,7 +10,9 @@
   let { data } = $props();
   const topic = $derived(data.topic);
   const status = $derived(
-    { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
+    topic.verified
+      ? 'verified by a native speaker'
+      : { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
   );
   const link = 'inline-flex min-h-11 items-center font-semibold text-action underline';
 </script>
@@ -34,6 +36,12 @@
   <a href="/grammar" class="inline-flex min-h-11 items-center text-sm text-action hover:underline">&larr; Grammar</a>
   <h1 class="mt-1 text-2xl font-bold text-action"><Endings text={topic.title} /></h1>
   <p class="mt-1 text-sm text-text-muted">{topic.level} · {status}</p>
+  {#if topic.verified}
+    <p class="mt-1 text-sm text-text-muted">
+      Covers every Hungarian sentence on this page; single words quoted in the explanations and the practice round are not included.
+      <a href="/about#verified" class="text-action underline">What this means</a>
+    </p>
+  {/if}
   <p class="mt-3 leading-relaxed"><Endings text={topic.summary} /></p>
 
   <!-- the pages are separate: nothing of one topic's blocks or round may carry over to the next -->
@@ -43,6 +51,16 @@
       <Blocks blocks={topic.blocks} />
     </div>
   {/key}
+
+  {#if data.words.length > 0}
+    <section aria-labelledby="table-words" class="mt-6">
+      <h2 id="table-words" class="text-lg font-semibold text-text-strong">Words in the tables</h2>
+      <p class="mt-1 text-sm text-text-muted">Their pages in the dictionary:</p>
+      <ul class="flex flex-wrap gap-x-5">
+        {#each data.words as word (word.lemma)}<li><a href={word.path} lang="hu" class={link}>{word.lemma}</a></li>{/each}
+      </ul>
+    </section>
+  {/if}
 
   {#if data.items.length > 0}
     <section aria-labelledby="practise" class="mt-8">

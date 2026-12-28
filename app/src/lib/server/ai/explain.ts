@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { getDb } from '$lib/server/db';
 import { assessments, exerciseProgress, exercises, exerciseTags, lessons, stories } from '$lib/server/db/schema';
@@ -94,7 +94,7 @@ export async function findMistake(
     .leftJoin(lessons, eq(lessons.id, exercises.lessonId))
     .leftJoin(assessments, eq(assessments.id, exercises.assessmentId))
     .leftJoin(stories, eq(stories.id, exercises.storyId))
-    .where(eq(exercises.id, exerciseId));
+    .where(and(eq(exercises.id, exerciseId), isNull(exercises.retiredAt)));
   const task = row && taskOf(row.type, row.payload as Payload);
   if (!task || (row.story && isSwitchedOff('/read'))) return null;
   const tags = await db.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));

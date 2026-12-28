@@ -5,7 +5,8 @@
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
     reviewed: { text: 'AI-drafted, provisional', cls: 'bg-sky-100 text-sky-800' },
-    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' }
+    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' },
+    native_verified: { text: 'verified by a native speaker', cls: 'bg-emerald-100 text-emerald-800' }
   };
 </script>
 
@@ -28,8 +29,8 @@
   <h1 class="text-2xl font-bold text-teal-700">Curriculum</h1>
   <p class="mt-1 text-slate-600">Zero to B2, one tier at a time. Kezdjük! (Let's begin!)</p>
   <p class="mt-2 text-sm text-slate-600">
-    Lessons are AI-drafted and cross-checked by a second model, not yet by a native speaker. Only
-    lessons that differ from that are flagged below.
+    Lessons are AI-drafted and cross-checked by a second model. Only lessons that differ from that,
+    for example because a native speaker has verified them, are flagged below.
   </p>
 
   <p class="mt-3 text-sm text-text">

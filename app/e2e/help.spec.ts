@@ -209,12 +209,41 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
   }
 });
 
+// Drafts on: until the first story is published there is only the fixture to show.
+test('manual: reading a story', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/read/story-reader-test`);
+    const hidden = page.getByRole('button', { name: /tap to check/ });
+    await expect(hidden.first()).toBeVisible();
+    await picture(page, 'read', hidden.first(), 'R02');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {
     await page.goto(`${url}/grammar/inessive`);
     await expect(page.getByRole('heading', { name: 'Practise this' })).toBeVisible();
     await picture(page, 'grammar', undefined, 'P10');
+  } finally {
+    app.kill();
+  }
+});
+
+test('manual: dictionary', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'dictionary' });
+  try {
+    await page.goto(`${url}/dictionary`);
+    await page.getByRole('searchbox').fill('haz');
+    await expect(page.getByRole('status')).toContainText('found for “haz”');
+    await picture(page, 'dictionary', undefined, 'W08');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Dictionary' })).toBeVisible();
   } finally {
     app.kill();
   }

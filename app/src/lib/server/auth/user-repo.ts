@@ -23,6 +23,13 @@ export async function getOrCreateUserByEmail(email: string): Promise<User> {
 /** Deletes the account and everything in USER_DATA: by foreign key, or here for rows matched by email address. */
 export async function deleteUserById(id: string): Promise<void> {
   await getDb().transaction(async (tx) => {
+    // Locked first, so that nothing of the user's can be written between the emptying and the delete.
+    await tx.select({ id: users.id }).from(users).where(eq(users.id, id)).for('update');
+    for (const entry of USER_DATA) {
+      if ('erase' in entry && entry.erase && entry.by) {
+        await tx.update(entry.table).set(Object.fromEntries(entry.erase.map((column) => [column, null]))).where(eq(entry.by, id));
+      }
+    }
     const [user] = await tx.delete(users).where(eq(users.id, id)).returning({ email: users.email });
     if (!user) return;
     for (const entry of USER_DATA) {

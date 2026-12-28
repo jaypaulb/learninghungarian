@@ -5,6 +5,7 @@
   import WordAudio from './WordAudio.svelte';
   // Not loaded on its own: a tap is one request.
   import WordActions, { remember } from './WordActions.svelte';
+  import { partOfSpeech } from './entry';
 
   type Reading = Omit<Candidate, 'entryId'> & { entryId: number | null; entryPath: string | null };
   type Answer =
@@ -21,11 +22,6 @@
   // The same word of the same sentence is not asked again; the oldest answer goes first.
   const cache = new Map<string, Answer>();
   const CACHE_MAX = 200;
-
-  const PARTS_OF_SPEECH: Record<string, string> = {
-    adj: 'adjective', adv: 'adverb', conj: 'conjunction', det: 'determiner', intj: 'interjection',
-    name: 'name', num: 'number', postp: 'postposition', prep: 'preposition', pron: 'pronoun'
-  };
 </script>
 
 <script lang="ts">
@@ -37,10 +33,12 @@
     word,
     context,
     offset,
+    gloss,
     anchor,
     onclose
-  }: { word: string; context: string; offset: number; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
+  }: { word: string; context: string; offset: number; gloss?: string; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
 
+  const id = $props.id();
   let box = $state<HTMLElement>();
   let answer = $state<Answer | null>(null);
   let failure = $state('');
@@ -48,6 +46,7 @@
   let request: AbortController | undefined;
 
   async function look() {
+    if (!$page.data.dictionary) return;
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     // Per account, though a change of account loads the page anew.
     const key = `${$page.data.user?.id ?? ''} ${query}`;
@@ -117,8 +116,6 @@
     if (answer.chosenByModel) return `${start}Probably the first reading below, judging by the sentence. It could be wrong.`;
     return `${start}${readings.length > 1 ? 'This spelling can be read in more than one way.' : 'This reading is not certain.'}`;
   });
-
-  const pos = (p: string) => PARTS_OF_SPEECH[p] ?? p;
 </script>
 
 {#snippet details(reading: Reading)}
@@ -163,7 +160,7 @@
 
 {#snippet name(reading: Reading)}
   <span lang="hu" class="text-base font-bold text-text-strong">{reading.lemma}</span>
-  <span class="text-text-muted">{pos(reading.pos)}</span>
+  <span class="text-text-muted">{partOfSpeech(reading.pos)}</span>
   {#each reading.usage ?? [] as usage}<span class="rounded bg-warning-tint px-1.5 text-xs font-semibold text-warning-strong">{usage}</span>{/each}
 {/snippet}
 
@@ -171,6 +168,7 @@
   bind:this={box}
   role="dialog"
   aria-label="About the word {word}"
+  aria-describedby={gloss ? `${id}-gloss` : undefined}
   tabindex="-1"
   lang="en"
   {style}
@@ -178,7 +176,12 @@
   data-testid="word-popover"
   data-word-popover
 >
-  <span class="block" aria-live="polite">
+  <span class="block">
+  {#if gloss}
+    <span id="{id}-gloss" class="block text-base text-text-strong" data-testid="story-gloss">Here: <strong>{gloss}</strong></span>
+  {/if}
+  {#if $page.data.dictionary}
+  <span class="block {gloss ? 'mt-2 border-t border-line pt-2' : ''}" aria-live="polite">
     {#if failure}
       <p class="text-error">{failure}</p>
       <button type="button" class="min-h-11 font-semibold text-action underline" onclick={() => (box?.focus(), look())}>Try again</button>
@@ -208,5 +211,7 @@
         {/each}
       {/if}
     {/if}
+  </span>
+  {/if}
   </span>
 </span>

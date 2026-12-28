@@ -777,3 +777,32 @@ Pictures follow the same pattern (`app/image-manifest.json`, `npm run assets:pul
   above 10 completion rates will suffer.
 - Curriculum sequence lives in `devdocs/curriculum-plan.md` (52-week map,
   A1→B2); pick the next lesson from there rather than inventing scope.
+
+## Native review
+
+Native speakers confirm or correct the Hungarian one sentence at a time at `/review-queue`. An administrator gives the role at `/admin/reviewers` and follows progress at `/admin/reviews`.
+
+**What is in the queue.** At each import, every content type's `hungarianStrings` fills the table `review_items` (`app/scripts/review-items.mjs`), so a new type is covered without further work. Left out:
+
+- wrong options (kind `option`): they are wrong on purpose;
+- strings marked `partial`: single words and fragments inside English text, and the tiles of a `sentence_build` (the whole sentence is queued);
+- the `wordlists` type (`review: false`): single dictionary words, some kept off the site on purpose.
+
+**Sentences inside English text** (explanations, callouts, objectives, instructions) are queued when they are quoted with `'…'`, have two words or more, start with a capital or end like a sentence, and have no `…` gap. A quotation that is English, or Hungarian that is wrong on purpose, goes in `app/content/review-not-hungarian.txt`, one per line. A line is matched against the whole quotation, trimmed, brackets included, and counts in every file. A lesson or grammar page may instead show a sentence bare and list it under `hungarianInEnglish` (at the top level of the file, the wording exactly as the text has it): it is queued and confirmed like a quoted one. `content:qa` warns about a bare Hungarian sentence in a page’s English, and about a listed one that no text holds.
+
+Drill frames that generate inflected forms are queued as their parts (the frame and the words), not as every sentence they can make.
+
+**A confirmation belongs to the wording as displayed and the English that belongs to it.** That is all the English read with it: an exercise’s translation, hint, instruction, explanation and right English option, a matching answer’s own partner, a story sentence’s word glosses, the English cells of a table row, a block’s explanation around a quoted sentence, a drill frame’s `en` and `why` (`unit` in `content-strings.mjs`). The item is the sha256 of the two (Unicode NFC, spaces collapsed). Moving a sentence, or re-importing, keeps it. Changing any letter or punctuation mark, in either language, makes a new, unconfirmed item. The same pair in two places is confirmed once for both. A lesson or grammar page is labelled “verified by a native speaker” when every queued sentence shown on it is confirmed (review cards are not on the lesson page and do not count); its `status:` in the YAML does not change. Never set `community_verified` by hand.
+
+A reviewer can withdraw their own latest answer on the queue page: it stops counting, settles nothing and reaches no older answer. An administrator can press “Ask again” for any answered sentence on `/admin/reviews`, confirmed ones included; if the sentence was answered again since the page was loaded, nothing happens and the page says so.
+
+**Exercises that leave a file.** The next import retires them: they are no longer shown or counted, take no new answers, and learners' earlier answers to them are kept. Lesson completion is worked out again at that import, and when one comes back. A grammar page marked `retired` leaves the queue.
+
+**Applying a correction.** A correction changes nothing on the site by itself. For each one under “Corrections proposed” on `/admin/reviews`:
+
+1. Open the YAML file it names (`content/<file>`) at the place given (`ref`, for example `exercises[ex3].payload.answer`). A wording used in several places lists each of them: change them all.
+2. Check the proposal against the validation gate above. It is a person's suggestion, typed on a phone. The queue shows a fill-in-the-blank with its answer filled in: change the parts of the YAML that make it up.
+3. Bump `version`, run `npm run audio:generate -- --bundle <name>` for the new wording, run the content checks, and open a pull request.
+4. After the release, the corrected sentence comes up in the queue as a new one. Press “Settled” on the old proposal: it stays on the list until you do.
+
+If a proposal is not to be used, press “Settled” (the sentence stays flagged, so its page is not labelled) or “Ask again” (the answers are set aside and the sentence returns to the queue).

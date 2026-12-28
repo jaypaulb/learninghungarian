@@ -27,13 +27,16 @@ const COMMONS_CACHE = 'dist-audio/commons-meta.json';
 export const LEVELLED = `SELECT id, lemma, audio FROM dict_entries WHERE level IS NOT NULL AND retired_at IS NULL
   ORDER BY freq_rank NULLS LAST, id`;
 
-/** Each levelled word's first example, in the order of examplesFor (server/dict/examples.ts). */
-export const FIRST_EXAMPLES = `SELECT DISTINCT ON (e.id) e.id AS entry_id, s.hu, s.audio_id, e.freq_rank
+/**
+ * Each levelled word's first example as its page shows it (server/dict/page.ts): the first certain
+ * sentence, else the first suggested one. The order of examplesFor.
+ */
+export const FIRST_EXAMPLES = `SELECT DISTINCT ON (e.id) e.id AS entry_id, s.hu, s.audio_id, l.certain, e.freq_rank
   FROM dict_entries e
-  JOIN sentence_lemmas l ON l.entry_id = e.id AND l.certain
+  JOIN sentence_lemmas l ON l.entry_id = e.id
   JOIN sentences s ON s.id = l.sentence_id
   WHERE e.level IS NOT NULL AND e.retired_at IS NULL
-  ORDER BY e.id, s.level, length(s.hu), s.id`;
+  ORDER BY e.id, l.certain DESC, s.level, length(s.hu), s.id`;
 
 /** A lone consonant letter: ElevenLabs answers it with an empty file, so it is not sent. */
 const unspeakable = (/** @type {string} */ text) => /^(?![aáeéiíoóöőuúüű])\p{L}$/iu.test(text);

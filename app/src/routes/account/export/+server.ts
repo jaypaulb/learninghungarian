@@ -11,7 +11,7 @@ export const GET: RequestHandler = async ({ locals }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = {
     exportedAt: new Date().toISOString(),
-    user: { id: locals.user.id, email: locals.user.email, displayName: locals.user.displayName, createdAt: locals.user.createdAt },
+    user: { id: locals.user.id, email: locals.user.email, displayName: locals.user.displayName, role: locals.user.role, createdAt: locals.user.createdAt },
     ...(await exportUserData(locals.user))
   };
   return json(body, {

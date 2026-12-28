@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { modules, lessons, lessonProgress, assessments } from '$lib/server/db/schema';
 import { asc, eq } from 'drizzle-orm';
+import { verifiedOwners } from '$lib/server/reviews/status';
 
 export const load: PageServerLoad = async ({ locals }) => {
   const db = getDb();
@@ -24,7 +25,12 @@ export const load: PageServerLoad = async ({ locals }) => {
     })
     .from(lessons)
     .orderBy(asc(lessons.position));
-  const less = lessRows.map((l) => ({ ...l, progress: progressById.get(l.id) ?? null }));
+  const verified = await verifiedOwners('lesson');
+  const less = lessRows.map((l) => ({
+    ...l,
+    status: verified.has(l.id) ? ('native_verified' as const) : l.status,
+    progress: progressById.get(l.id) ?? null
+  }));
 
   const assessRows = await db
     .select({ id: assessments.id, tier: assessments.tier })

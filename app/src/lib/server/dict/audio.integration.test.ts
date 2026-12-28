@@ -58,7 +58,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary audio', () => {
     expect(report.total).toBe(2);
     expect(report.heard).toEqual({ 'human recording': 1, 'generated voice': 0, 'recording still to download': 0, nothing: 1 });
     expect(Object.fromEntries(report.measures.map((m) => [m.name, m.have]))).toEqual({
-      meaning: 2, table: 0, example: 1, 'headword audio': 1, 'example audio': 1
+      meaning: 2, table: 0, example: 1, 'certain example': 1, 'headword audio': 1, 'example audio': 1
     });
   });
 
