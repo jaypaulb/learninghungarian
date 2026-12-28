@@ -161,8 +161,8 @@
     }));
 
   async function reveal(key: string, token: StoryToken, id: string, index: number) {
-    // Meetings up to here end with this look, also in a sentence that scrolled by too fast to be seen.
-    for (let i = 0; i <= index; i++) meet(i);
+    // Meetings up to here end with this look, also in a sentence that scrolled by too fast to be seen, but not in one still covered.
+    for (let i = 0; i <= index; i++) if (!covered(i)) meet(i);
     revealed[key] = true;
     if (!signedIn) changeVisitorCounts((stored) => delete stored[key]);
     else {
