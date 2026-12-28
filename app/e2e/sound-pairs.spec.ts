@@ -60,13 +60,13 @@ test('without confirmed clips the hub and the page say that native speakers are 
   await expectWithinBudget(page);
 });
 
-test('an answer to a pair that is still being checked is refused', async ({ page }) => {
+test('an answer to a real pair counts even while its clips are not confirmed, and to no other pair', async ({ page }) => {
   await page.context().setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-sounds-${randomUUID()}@example.com` });
   const accountId = (await (await page.request.get('/account/export')).json()).user.id;
-  for (const ref of [`drill:${REAL[0].id}:which:hat-hát-hat`, `drill:${FIXTURE}:which:lep-lép-lep`]) {
-    const res = await page.request.post('/api/attempts', { data: { ref, result: 'correct', eventId: randomUUID(), accountId } });
-    expect(res.status(), ref).toBe(404);
-  }
+  const send = (ref: string) => page.request.post('/api/attempts', { data: { ref, result: 'correct', eventId: randomUUID(), accountId } });
+  // The confirmation may have been withdrawn while the learner was in the round.
+  for (const ref of [`drill:${REAL[0].id}:which:hat-hát-hat`, `drill:${FIXTURE}:which:lep-lép-lep`]) expect((await send(ref)).status(), ref).toBe(200);
+  for (const ref of [`drill:${REAL[0].id}:which:lep-lép-lep`, `drill:${FIXTURE}:which:lep-lép-mar`]) expect((await send(ref)).status(), ref).toBe(404);
 });
 
 test('a round of 20 from one confirmed pair: both tasks, scored and recorded', async ({ page }) => {
