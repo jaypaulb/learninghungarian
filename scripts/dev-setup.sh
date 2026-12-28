@@ -136,10 +136,6 @@ npm ci
 step "Database migrations"
 npm run db:migrate || die "the migrations failed.
 If you regenerated a migration, the old one may already be applied here. Run: scripts/dev-setup.sh --reset-db"
-step "Content"
-npm run content:import || die "the content import failed.
-If it says the content changed but the version did not, bump 'version:' in that file.
-If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
 step "Dictionary ($dictionary)"
 cache="$HOME/.cache/magyarul"
 if [ "$dictionary" = full ]; then
@@ -168,6 +164,11 @@ elif [ "$dictionary" = raw ]; then
 else
   npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
 fi
+# After the dictionary, which the importer checks the drills against.
+step "Content"
+npm run content:import || die "the content import failed.
+If it says the content changed but the version did not, bump 'version:' in that file.
+If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
 step "Playwright browsers"
 npx playwright install chromium firefox
 cd ..
