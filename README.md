@@ -32,7 +32,7 @@ Each checkout gets its own database and port, worked out from its path, so sever
 
 ## Status
 
-Content is complete from A1 to B2. Accounts are email and password, handled in the app (scrypt hashes, `session` cookie). There is no email sending: a forgotten password goes through the `/forgot` form, and the admin sets a new one at `/admin/resets` and emails it by hand (`app/scripts/set-password.mjs` does the same from the command line). There is no Google sign-in, on purpose.
+Content is complete from A1 to B2. Accounts are email and password, handled in the app (scrypt hashes, `session` cookie). There is no email sending: a forgotten password goes through the `/forgot` form, and the admin sets a new one at `/admin/resets` and emails it by hand (`app/scripts/set-password.mjs` does the same from the command line). Learners can also add passkeys, and recovery codes that let them set a new password themselves (`/account`). There is no Google sign-in, on purpose.
 
 ## Licence
 
