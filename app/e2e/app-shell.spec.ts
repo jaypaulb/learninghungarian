@@ -46,6 +46,20 @@ test.describe('nothing switched on', () => {
     await expect(page.getByRole('heading', { name: 'Lessons', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Without a connection' })).toHaveCount(0);
   });
+
+  test.describe('a browser that still has the worker from when saving was on', () => {
+    test.use({ serviceWorkers: 'allow' });
+
+    test('loses it on its next visit', async ({ page }) => {
+      const registered = () => page.evaluate(() => navigator.serviceWorker.getRegistration('/').then((r) => !!r));
+      await page.goto(`${site.url}/about`);
+      await waitForHydration(page);
+      await page.evaluate(() => navigator.serviceWorker.register('/service-worker.js').then(() => navigator.serviceWorker.ready));
+      expect(await registered()).toBe(true);
+      await page.reload();
+      await expect.poll(registered).toBe(false);
+    });
+  });
 });
 
 test.describe('read and practice switched on', () => {

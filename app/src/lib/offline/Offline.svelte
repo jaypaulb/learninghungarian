@@ -29,7 +29,7 @@
     notice = '';
     // The page is not loaded again for it: there may be half an answer on it.
     if (userId) await sendWaiting(userId);
-    refresh();
+    if (OFFLINE) refresh(); // off: nothing is saved again, and no worker will ever be ready
   }
 
   const refresh = () => refreshPages(marker ?? NOBODY, version, env.PUBLIC_AUDIO_BASE_URL).catch(() => {}).then(() => refreshed.update((n) => n + 1));
@@ -37,7 +37,8 @@
   afterNavigate(async () => {
     notice = '';
     warned = false;
-    isSaved(marker ?? NOBODY, location.pathname).then((is) => savedHere.set(is), () => savedHere.set(false));
+    // Asked with the switch off too: asking is what removes the pages of an account that signed out.
+    isSaved(marker ?? NOBODY, location.pathname).then((is) => savedHere.set(OFFLINE && is), () => savedHere.set(false));
     if (userId && (await sendWaiting(userId))) await invalidateAll(); // the page was made without them
   });
 
@@ -45,8 +46,8 @@
     if (dev || !('serviceWorker' in navigator)) return;
     if (!OFFLINE) {
       // Switched off after it was on: the worker a browser still has must go, or it keeps answering for the site.
-      const found = await navigator.serviceWorker.getRegistrations().catch(() => []);
-      await Promise.all(found.map((r) => r.unregister()));
+      // Only the one for the whole site, which is ours: another application under a folder keeps its own.
+      await (await navigator.serviceWorker.getRegistration('/'))?.unregister();
       return;
     }
     // Undefined in the browser tests, which run without one unless they ask (playwright.config.ts).
