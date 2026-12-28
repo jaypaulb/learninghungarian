@@ -6,14 +6,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "c6c9cd070cc028be8e97607c3d5ab9241da4911c1bf63810e3ccc2e40fe85199",
-    "qa": "listen",
-    "heard": "A kanapé a nappaliban van, az ablak mellett.",
-    "why": "word error rate 0.43"
+    "sha256": "37fcdd4aaf92f4ec04899c2e3817205a0314401447ec41b6856af31b778e9872",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "88f0938c1efe98f294be9649f060f7a0d1828adbf6ac30482baa7a4c484b30a4",
+    "sha256": "b0d1cabc195ae9bbdfe5f9a40b294ab4478350a922aefbe74c40548fc19c9d99",
     "qa": "pass"
    }
   ]
@@ -43,16 +41,12 @@
    {
     "voice": "f",
     "sha256": "bfae90d056efc9975c2e99e891196bfe847e9611a30b02918f4eccae7fcc1a12",
-    "qa": "listen",
-    "heard": "Március 15-én sokan kokárdát viselnek.",
-    "why": "word error rate 0.20"
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "fd1a545caeda6f06996ba938790dc0660d37467ed44fbf6962cb0ce143910320",
-    "qa": "listen",
-    "heard": "Március 15-én sokan kokárdát viselnek.",
-    "why": "word error rate 0.20"
+    "qa": "pass"
    }
   ]
  },
@@ -321,14 +315,16 @@
    {
     "voice": "f",
     "sha256": "691f5b35f0161e488f668c808f30047c6200c7c2af0e581fa021b673c1a74145",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "Albérletet keresek a belvárosban egy kétszobás lakást erkélyel.",
+    "why": "last word not heard"
    },
    {
     "voice": "m",
     "sha256": "0ee2024f29596984a3e7b274625872a2dd5d2b229feea84237f351d52a20fda2",
     "qa": "listen",
     "heard": "Albérletet keresek a belvárosban, egy kétszobás lakásterkéjjel.",
-    "why": "word error rate 0.25"
+    "why": "word error rate 0.25, last word not heard"
    }
   ]
  },
@@ -427,7 +423,7 @@
     "sha256": "7dae3b6acd2fc4c72d7fd631ca83e71541098f70c5420ec93bd357e8ef3b187d",
     "qa": "listen",
     "heard": "A ház, amely a sarkonban.",
-    "why": "word error rate 0.33"
+    "why": "word error rate 0.33, last word not heard"
    },
    {
     "voice": "m",
@@ -1202,7 +1198,9 @@
    {
     "voice": "f",
     "sha256": "34ada5d4ca382045241f748cb7533b174f6f3033c13e34cf2ca84da238a9ef9e",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "Szeretném kivenni a lakást, ha még kiadul.",
+    "why": "last word not heard"
    },
    {
     "voice": "m",
@@ -1441,14 +1439,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "c0311d5f91c06a9dc4786c93e5c759cb6d65d2c848e1d16afbd39f448a0af450",
-    "qa": "listen",
-    "heard": "Szabadság, szerelem. E kettő kell nekem.",
-    "why": "word error rate 0.54"
+    "sha256": "8a3df59a18b0491897b029b2eaaf119e89ca00197c858555a14dc7771b75eb2c",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "843f083092d6aeacf843a63780dbb76ac3136f61e4a46aaf1ff25cf0314de8cc",
+    "sha256": "398bf7ea169ebe193417c8355cb4d8b4404fca3193e303b9595e80960619fa19",
     "qa": "pass"
    }
   ]
@@ -1885,14 +1881,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "3f37d8ec18d0b2719fc0ffcccfb3cff11bc6b9da56d7add357372efd1738839c",
-    "qa": "listen",
-    "heard": "Hány éves vagy?",
-    "why": "word error rate 0.50"
+    "sha256": "5ddfd5414a77f3e4887fc876c152ee052cde4d4e61c26230d62b287a01786f8d",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "01cc48692b409727dde945aa8f4102a911fcf87ab84c0411357fa469b051d945",
+    "sha256": "d4c333e42e6865290d497f156a9c4f028e7211f421a99098b5eb7e5fd2219343",
     "qa": "pass"
    }
   ]
@@ -2546,14 +2540,14 @@
     "sha256": "c828964d8a5e0342cb1b56a8171b426c187d992d713ceb861f2876d23f52063c",
     "qa": "listen",
     "heard": "Szeretem a kávét. Y. M.",
-    "why": "word error rate 0.40"
+    "why": "word error rate 0.40, last word not heard"
    },
    {
     "voice": "m",
     "sha256": "a15b1fce806cdb05188136f63414546d11e758815f46b310feb9eb9acace6137",
     "qa": "listen",
     "heard": "Szeretem a kávét! YM",
-    "why": "word error rate 0.40"
+    "why": "word error rate 0.40, last word not heard"
    }
   ]
  },
@@ -2567,7 +2561,7 @@
     "sha256": "c6469658341a5ba5c894f3013d2625c862c31bc8e32941167897a9432ffab8e1",
     "qa": "listen",
     "heard": "A kulcs az asztalomban.",
-    "why": "word error rate 0.40"
+    "why": "word error rate 0.40, last word not heard"
    },
    {
     "voice": "m",
@@ -2671,7 +2665,7 @@
     "sha256": "08ec3d5eb7c5e6c3f49759f97e80a3c12e6811073c003ca28793ab72e2a1b105",
     "qa": "listen",
     "heard": "Addig is davashat, amíg menek.",
-    "why": "word error rate 0.67"
+    "why": "word error rate 0.67, last word not heard"
    },
    {
     "voice": "m",
@@ -3088,7 +3082,7 @@
     "sha256": "a07068579d2e3491088c15c9a8dcfe603b6c0d1720146b77c5cd28d02f282dcd",
     "qa": "listen",
     "heard": "Kész kezet most!",
-    "why": "word error rate 0.67"
+    "why": "word error rate 0.67, last word not heard"
    }
   ]
  },
@@ -3099,14 +3093,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "163b5c006466adc18c3f4696bfd13225ed784298357d3c309a0dcb1cb905c3b4",
-    "qa": "listen",
-    "heard": "Delem.",
-    "why": "word error rate 1.00"
+    "sha256": "3173add22f9b3ab6db15aeff74d10d89aba3b97c56c13b8775a249f887d59f16",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "543a1548a6f6a509f877972c9321754e452f14ba5db2c771fcf9d182da01e75f",
+    "sha256": "caf12cb112bfcad23e6216f397faf2f61901ad9048f96558346bbc8405c3b064",
     "qa": "pass"
    }
   ]
@@ -3868,14 +3860,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "43112394a63bb6e5baba0c8afa80d645084af89817e112b51b48eeb17f8b5091",
-    "qa": "listen",
-    "heard": "Ismered Pétert?",
-    "why": "word error rate 0.50"
+    "sha256": "5cf712eff5f8ce866ef205a07c5431c2d6c9d719016b3abe37ed9a0ab9679779",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "2ef8ea045f39d323fef47a73700ba1a1cbfd12f9b62412ae4431eed381fef295",
+    "sha256": "931c5d4339cd2ebf90d0e433f1384a158bea98b8f15f670dbd3fe751cf5302e1",
     "qa": "pass"
    }
   ]
@@ -4145,16 +4135,12 @@
    {
     "voice": "f",
     "sha256": "f25cbc392fa49714017d5a31bc40f9d26504b21a95deb78a865ded3022ded8bc",
-    "qa": "listen",
-    "heard": "Augustus 20-án Budapesten nagy tűzi játék van a Duna fölött.",
-    "why": "word error rate 0.44"
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "d507d609cd17565ee43a3cd9bb9c82405b311d8b295b40a6d53a41497cfd5431",
-    "qa": "listen",
-    "heard": "Augustus 20-án Budapesten nagy tűzi játék van a Duna fölött.",
-    "why": "word error rate 0.44"
+    "qa": "pass"
    }
   ]
  },
@@ -4287,7 +4273,7 @@
     "sha256": "98c60bd217bd55e465a673c77d9aef09e743f5997fc6d31c0e3f8fc99814a807",
     "qa": "listen",
     "heard": "Nagy fába vágja a fejszét.",
-    "why": "word error rate 0.20"
+    "why": "word error rate 0.20, last word not heard"
    },
    {
     "voice": "m",
@@ -5298,7 +5284,7 @@
     "sha256": "e51a4b38174b9e775a289f153b0385d1b0390d52ada8c1f3fe9d991fcad871f9",
     "qa": "listen",
     "heard": "Falra hány porsó?",
-    "why": "word error rate 0.67"
+    "why": "word error rate 0.67, last word not heard"
    },
    {
     "voice": "m",
@@ -5384,14 +5370,12 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "c6519677b114dfd63d94e3a56dfbdba68da7e21f73d5b5cdbe319820db6668c5",
-    "qa": "listen",
-    "heard": "Félsz a kutyától.",
-    "why": "word error rate 0.73"
+    "sha256": "0ae93183500f21692605a7c7d93ae9b74577fab54c334198965d14f758bcc39b",
+    "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "50d90add4774cdbb5675b632ee8f80811839aaa0f22843fee77911cc9215fa44",
+    "sha256": "d1bbffb109cc5abe514485978a87a84a24d8d42a67949ecb30da22ab768765ec",
     "qa": "pass"
    }
   ]
@@ -5918,7 +5902,7 @@
     "sha256": "a7f5ab2a2c53013091f08079c25d912bf4638a2bf7236e8d6287592bbf932914",
     "qa": "listen",
     "heard": "Eső után köpönnyeg.",
-    "why": "word error rate 0.33"
+    "why": "word error rate 0.33, last word not heard"
    },
    {
     "voice": "m",
@@ -6053,15 +6037,13 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "1c98df219efa0bda994d5e335d8c4442bf61a0c12823e2666613dc68ad582afc",
+    "sha256": "216fffc1c05b674c3f3693a2698dc85d11f4ce758dae67469d35f8c003434185",
     "qa": "pass"
    },
    {
     "voice": "m",
-    "sha256": "e7e72f31e146dbbb89035607f708f37556f404b99b9902c00a3c05938c16396e",
-    "qa": "listen",
-    "heard": "Félsz a kutyától? Csak egy kicsit.",
-    "why": "word error rate 0.45"
+    "sha256": "1c0535271d955b87899435640d30917231188cf67bb9881ed2ddbfdf15a3633f",
+    "qa": "pass"
    }
   ]
  },
@@ -6245,7 +6227,7 @@
     "sha256": "74cb3f43a2f1b8b79284e8bb8cdd40825ed58426b2ac38eda699697cb32dc326",
     "qa": "listen",
     "heard": "Fontos, hogy holnap időben érkez.",
-    "why": "word error rate 0.20"
+    "why": "word error rate 0.20, last word not heard"
    },
    {
     "voice": "m",
@@ -7139,7 +7121,7 @@
     "sha256": "e40aab1d710d9e5fe1ef2b3b610411b8cea1b3c535499107edb51b2defba0bfb",
     "qa": "listen",
     "heard": "Itt van a kutya ellásva.",
-    "why": "word error rate 0.20"
+    "why": "word error rate 0.20, last word not heard"
    },
    {
     "voice": "m",
@@ -7173,7 +7155,9 @@
    {
     "voice": "f",
     "sha256": "9fa33c727997f66a9852c82cb46d1f28497050732e3801bc56e7185b05994ac9",
-    "qa": "pass"
+    "qa": "listen",
+    "heard": "Tisztelt Kovács úr, lenne ideje holnap délután egy rövid megbeszérése?",
+    "why": "last word not heard"
    },
    {
     "voice": "m",
@@ -7506,7 +7490,7 @@
     "sha256": "8d345a590597c24bdedda4d82a03f3dcf97bbd96a64a4d9011eb9d02ade700d0",
     "qa": "listen",
     "heard": "Töri a fejét valamint.",
-    "why": "word error rate 0.25"
+    "why": "word error rate 0.25, last word not heard"
    },
    {
     "voice": "m",
@@ -7627,7 +7611,7 @@
     "sha256": "ea29d5929c325c5765c414424905c2b22bace31acabc8bd4e39730d648154ad0",
     "qa": "listen",
     "heard": "Lovat ad valaki a nál.",
-    "why": "word error rate 0.50"
+    "why": "word error rate 0.50, last word not heard"
    },
    {
     "voice": "m",
@@ -7646,7 +7630,7 @@
     "sha256": "b377572c54ab28c9c590afe88507ef4b16bd34194fe5e159252fccd652d96c76",
     "qa": "listen",
     "heard": "busszal megyek dolgozni, mert nincs autón.",
-    "why": "word error rate 0.17"
+    "why": "word error rate 0.17, last word not heard"
    },
    {
     "voice": "m",
@@ -8236,7 +8220,7 @@
     "sha256": "386a5beb9e583f50f4e00c3f6f232bc7fd459d000b72e127d4316e3ab6a877c1",
     "qa": "listen",
     "heard": "Most jövök haza a boetból.",
-    "why": "word error rate 0.20"
+    "why": "word error rate 0.20, last word not heard"
    },
    {
     "voice": "m",
