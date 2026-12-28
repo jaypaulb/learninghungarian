@@ -1,6 +1,6 @@
 id: a2-review
 title: "A2 review: a weekend in Szeged"
-version: 2
+version: 3
 position: 3
 status: reviewed
 provenance:
@@ -30,6 +30,12 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [past-tense]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kérek egy kávét"
+  - "Kérem a számlát"
+  - "Péter kért egy levest"
+  - "Péter kérte a levest"
 blocks:
   - type: prose
     payload:

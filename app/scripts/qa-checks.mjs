@@ -2,11 +2,12 @@
 // type, and generators (drills, stories) can call them on their own strings and items. What needs a
 // service or the database is passed in, so nothing here connects anywhere.
 import { normalize } from '../src/lib/engine/validate.ts';
+import { NOT_HUNGARIAN, QUOTED } from './content-strings.mjs';
 
 /**
  * @typedef {import('./content-strings.mjs').HungarianString} HungarianString
  * @typedef {import('./content-strings.mjs').ContentItem} ContentItem
- * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist' | 'citation'} Check
+ * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist' | 'citation' | 'unmarked'} Check
  * @typedef {{ check: Check, severity: 'error' | 'warning', file: string, at: string, message: string, word?: string }} Finding
  * @typedef {{ form: string, tags: string[] }} FormRow  a reading of a form, `uncertain` ones left out
  */
@@ -144,6 +145,92 @@ export async function checkSpelling(strings, spell, allowed = {}) {
     );
 }
 
+/** The words the dictionary has neither as they stand nor under the service's lemma. */
+async function unrecognised(
+  /** @type {string[]} */ list,
+  /** @type {(words: string[]) => Promise<Set<string>>} */ known,
+  /** @type {((words: string[]) => Promise<Map<string, string>>) | null} */ lemmas
+) {
+  const found = await known(list);
+  let missing = list.filter((w) => !found.has(w));
+  if (lemmas && missing.length) {
+    const lemmaOf = await lemmas(missing);
+    const foundLemmas = await known([...new Set(lemmaOf.values())]);
+    missing = missing.filter((w) => !foundLemmas.has(lemmaOf.get(w) ?? w));
+  }
+  return missing;
+}
+
+// Punctuation that a sentence does not run across. The sentence's own end mark stays with it.
+const BREAK = /(?<=[.!?])\s+|[;:()"“”‘’—–→=/+|\[\]_…]|\.\.\.|(?<!\p{L})'|'(?!\p{L})|(?<=\s)-/u;
+const ACCENT = /[áéíóöőúüű]/i;
+// English words the dictionary also has ("Péter is", "I'm Anna"): they do not make a sentence.
+const ALSO_ENGLISH = new Set(['a', 'i', 'm', 'is', 'has', 'name']);
+
+/** Two words or more, not a list of single words and not a name. */
+function sentenceShaped(/** @type {string} */ s, /** @type {string} */ stop) {
+  const all = s.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [];
+  if (all.filter((w) => !ALSO_ENGLISH.has(w.toLowerCase())).length < 2) return false;
+  if (!s.split(',').some((part) => part.trim().includes(' '))) return false; // "alma, almát"
+  return /[!?]/.test(stop) || !all.every((w) => ALSO_ENGLISH.has(w) || /^\p{Lu}/u.test(w)); // "Petőfi Sándor"
+}
+
+/**
+ * Hungarian sentences standing bare in the English text of a page: two Hungarian words or more, one of
+ * them accented, starting with a capital or ending like a sentence. The review queue cannot see them,
+ * so each is to be quoted with '…' or listed under `hungarianInEnglish` (or, if it is not to be
+ * reviewed, in review-not-hungarian.txt).
+ * @param {HungarianString[]} strings everything a content type returns
+ * @param {(words: string[]) => Promise<Set<string>>} known
+ * @param {((words: string[]) => Promise<Map<string, string>>) | null} lemmas
+ * @param {(file: string) => string} read the file, for the line number
+ * @param {Allowed} [allowed]
+ */
+export async function checkUnmarked(strings, known, lemmas, read, { names } = {}) {
+  const marked = Map.groupBy(strings.filter((s) => s.marked), (s) => s.file);
+  const texts = strings
+    .filter((s) => s.english && !s.offPage)
+    .map((s) => {
+      let rest = /** @type {string} */ (s.english).replace(/\s+/g, ' ').replace(QUOTED, ' | ');
+      // Longest first: a shorter entry inside a longer one would leave the rest of it looking bare.
+      for (const m of [...(marked.get(s.file) ?? [])].sort((a, b) => b.text.length - a.text.length)) rest = rest.replaceAll(m.text, ' | ');
+      return { s, runs: rest.split(BREAK) };
+    });
+  const all = [...new Set(texts.flatMap((t) => t.runs.flatMap(words)))];
+  const missing = new Set(await unrecognised(all, known, lemmas));
+  const hungarian = (/** @type {string} */ w) => !missing.has(w) || names?.has(w) || endedName(w, names);
+
+  // `unmet` entries: listed, but no English text of the page holds them.
+  const out = strings.filter((s) => s.at.startsWith('hungarianInEnglish[')).map((s) => finding('unmarked', 'warning', s, `listed sentence is in no English text of the page: "${s.text}"`));
+  for (const { s, runs } of texts) {
+    for (const run of runs) {
+      // Stretches of Hungarian words with nothing but spaces and commas between them.
+      const stretches = /** @type {{ start: number, end: number, n: number }[]} */ ([]);
+      let open = false;
+      for (const m of run.matchAll(/(?<![-\p{L}\p{N}])\p{L}+(?:-\p{L}+)*/gu)) {
+        if (!words(m[0]).every(hungarian)) {
+          open = false;
+          continue;
+        }
+        const last = stretches.at(-1);
+        if (open && last && /^[\s,]*$/.test(run.slice(last.end, m.index))) Object.assign(last, { end: m.index + m[0].length, n: last.n + 1 });
+        else stretches.push({ start: m.index, end: m.index + m[0].length, n: 1 });
+        open = true;
+      }
+      for (const { start, end, n } of stretches) {
+        const stop = /^[.!?]/.exec(run.slice(end))?.[0] ?? '';
+        const sentence = run.slice(start, end) + stop;
+        if (n < 2 || !sentenceShaped(sentence, stop) || !ACCENT.test(sentence) || !(/^\p{Lu}/u.test(sentence) || stop) || NOT_HUNGARIAN.has(sentence)) continue;
+        const source = read(s.file);
+        const at = new RegExp(sentence.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'u').exec(source)?.index;
+        const line = at === undefined ? '?' : source.slice(0, at).split('\n').length;
+        out.push(finding('unmarked', 'warning', s, `line ${line}: Hungarian sentence neither quoted nor marked: "${sentence}"`));
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * A word the dictionary lacks, also under the service's lemma, is a note for a person: never an error.
  * @param {HungarianString[]} strings
@@ -153,14 +240,7 @@ export async function checkSpelling(strings, spell, allowed = {}) {
  */
 export async function checkRecognition(strings, known, lemmas, allowed = {}) {
   const all = places(strings, allowed);
-  let missing = [...all.keys()];
-  const found = await known(missing);
-  missing = missing.filter((w) => !found.has(w));
-  if (lemmas && missing.length) {
-    const lemmaOf = await lemmas(missing);
-    const foundLemmas = await known([...new Set(lemmaOf.values())]);
-    missing = missing.filter((w) => !foundLemmas.has(lemmaOf.get(w) ?? w));
-  }
+  const missing = await unrecognised([...all.keys()], known, lemmas);
   return missing.flatMap((w) =>
     [...(all.get(w)?.values() ?? [])].map((s) => finding('recognition', 'warning', s, `"${w}" is not in this dictionary`, w))
   );

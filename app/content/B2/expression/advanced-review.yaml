@@ -1,6 +1,6 @@
 id: b2-advanced-review
 title: "B2 review: a broken radiator"
-version: 5
+version: 6
 position: 4
 status: reviewed
 provenance:
@@ -23,6 +23,9 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 task types"
 defaultSkills: [formality]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kovács úr"
 blocks:
   - type: prose
     payload:

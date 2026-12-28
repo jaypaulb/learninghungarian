@@ -1,6 +1,6 @@
 id: b1-review
 title: "B1 review: a weekend in Pécs"
-version: 4
+version: 5
 position: 5
 status: reviewed
 provenance:
@@ -22,6 +22,9 @@ sources:
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 writing and speaking task types"
 defaultSkills: [conditional]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Gábor, aki ott lakik"
 blocks:
   - type: prose
     payload:
