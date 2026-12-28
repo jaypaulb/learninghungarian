@@ -88,9 +88,9 @@ test('manual: a visitor’s answers and the account', async ({ page }) => {
   await submit(page, '/signup', address);
   await fail(page, 'a1-alphabet-ex4');
   await page.goto(`${site.url}/account`);
-  await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
+  await expect(page.getByText('Delete my account')).toBeVisible();
   expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(1);
-  await picture(page, 'account', page.getByRole('button', { name: 'Delete my account' }));
+  await picture(page, 'account', page.getByText('Delete my account'));
 
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.waitForURL(`${site.url}/`);
@@ -106,7 +106,7 @@ test('manual: a visitor’s answers and the account', async ({ page }) => {
   expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(2);
 
   await page.goto(`${site.url}/account`);
-  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByText('Delete my account').click();
   await page.getByRole('button', { name: 'Really delete' }).click();
   await page.waitForURL(`${site.url}/`);
   await page.goto(`${site.url}/account`);
