@@ -1,6 +1,6 @@
 id: a2-definite-conjugation
 title: "The definite conjugation"
-version: 3
+version: 4
 position: 0
 status: reviewed
 provenance:
@@ -19,6 +19,9 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
   - "MagyarOK A2+ (Szita/Pelcz), chapter “Magunkról és másokról”"
 defaultSkills: [definite-vs-indefinite]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Szeretem a kávét"
 blocks:
   - type: prose
     payload:

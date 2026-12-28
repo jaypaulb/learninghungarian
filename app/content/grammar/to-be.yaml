@@ -17,6 +17,18 @@ provenance:
 lessons: [a1-verb-to-be, a2-weather-seasons]
 related: [adjectives, present-indefinite]
 drill: drill-to-be
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna tanár"
+  - "A ház nagy"
+  - "Tanár vagyok"
+  - "Anna itt van"
+  - "Van kávé"
+  - "Jól van"
+  - "Hideg van"
+  - "Két óra van"
+  - "Anna tanár volt"
+  - "Anna tanár lesz"
 blocks:
   - type: prose
     payload:

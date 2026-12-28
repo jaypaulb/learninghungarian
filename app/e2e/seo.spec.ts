@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive'];
+const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test'];
 
 for (const path of PAGES) {
   test(`${path} has exactly one title and one description`, async ({ request }) => {

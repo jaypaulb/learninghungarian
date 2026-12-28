@@ -1,6 +1,6 @@
 id: b2-sayings
 title: "Sayings to fit into your own sentences"
-version: 2
+version: 3
 position: 3
 status: reviewed
 provenance:
@@ -20,6 +20,9 @@ sources:
   - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
 defaultSkills: [idioms]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Töröm a fejem"
 blocks:
   - type: prose
     payload:

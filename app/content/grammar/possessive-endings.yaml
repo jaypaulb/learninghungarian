@@ -4,7 +4,7 @@ title: "My, your, his, her: endings on the thing owned"
 summary: "My, your, his and her are endings on the thing owned: ház is house, and házam is my house."
 level: A2
 skill: possessive-endings
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 8, Possession"
@@ -16,6 +16,11 @@ provenance:
 lessons: [a2-possession]
 related: [vowel-harmony, accusative]
 drill: drill-guide-possessive-endings
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna autója."
+  - "Van egy testvérem"
+  - "Annának van egy autója"
 blocks:
   - type: prose
     payload:

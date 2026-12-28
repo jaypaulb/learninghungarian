@@ -16,6 +16,11 @@ provenance:
 lessons: [a1-numbers, a1-nouns-articles, a2-shopping-money]
 related: [plural-nouns, accusative]
 drill: drill-counting
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Három gyerek játszik"
+  - "Két kávét kérek."
+  - "Kettőt kérek"
 blocks:
   - type: prose
     payload:

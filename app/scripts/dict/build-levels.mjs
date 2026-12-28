@@ -23,7 +23,7 @@ const BATCH = 500;
 // Parts of speech that are not words of running text; used only where a spelling has nothing else.
 const LABELS = ['vulgar', 'offensive', 'derogatory', 'slur'];
 const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'prefix', 'infix', 'interfix', 'circumfix', 'abbrev']);
-const UD_POS = /** @type {Record<string, string[]>} */ ({
+export const UD_POS = /** @type {Record<string, string[]>} */ ({
   NOUN: ['noun'], PROPN: ['name'], VERB: ['verb'], AUX: ['verb'], ADJ: ['adj'], ADV: ['adv'],
   PRON: ['pron'], DET: ['article', 'det', 'pron'], ADP: ['postp'], CCONJ: ['conj'], SCONJ: ['conj'],
   NUM: ['num'], INTJ: ['intj'], PART: ['particle']
@@ -52,7 +52,7 @@ export function pickEntry(candidates, analysis) {
   }
   const wanted = UD_POS[analysis?.pos ?? ''] ?? [];
   const score = (/** @type {Entry} */ e) =>
-    (wanted.includes(e.pos) ? 0 : 100) + (POS_ORDER.indexOf(e.pos) + 1 || 99);
+    (wanted.includes(e.pos) ? wanted.indexOf(e.pos) : 100) * 100 + (POS_ORDER.indexOf(e.pos) + 1 || 99);
   return found.sort((a, b) => score(a) - score(b))[0] ?? null;
 }
 

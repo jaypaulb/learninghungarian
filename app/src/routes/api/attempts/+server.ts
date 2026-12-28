@@ -21,6 +21,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     if (isSwitchedOff('/practice') || !(await recordDrillAnswer(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such drill item');
     return json({ ok: true });
   }
-  await recordAttempt(locals.user.id, body.exerciseId, body.result, event);
+  // 409 makes the page load again, without the exercise (send-answer.ts).
+  if ((await recordAttempt(locals.user.id, body.exerciseId, body.result, event)) === 'retired')
+    throw error(409, { code: 'retired_exercise', message: 'This exercise has been removed since the page was loaded.' });
   return json({ ok: true });
 };

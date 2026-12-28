@@ -23,6 +23,15 @@ const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
 
+/** Another revision may read a word differently: sentence links are suggestions until they are imported again. */
+export async function dropCertainty(
+  /** @type {import('pg').ClientBase} */ client,
+  /** @type {string | undefined} */ before,
+  /** @type {string} */ after
+) {
+  if (before !== after) await client.query('UPDATE sentence_lemmas SET certain = false WHERE certain');
+}
+
 /** The dictionary row fields of one extract entry. */
 function entryOf(/** @type {any} */ d) {
   const glosses = (d.senses ?? []).map((/** @type {any} */ s) => s.glosses?.at(-1)).filter(Boolean);
@@ -299,6 +308,7 @@ async function main() {
        ON CONFLICT (source) DO UPDATE SET revision=$2, imported_at=now(), entries=$3, forms=$4`,
       [SOURCE, revision, stats.entries, stats.forms]
     );
+    await dropCertainty(client, rows[0]?.revision, revision);
     await applyLevels(client, readLevelsFile());
     await client.query('COMMIT');
     const share = ((100 * stats.unmapped) / (stats.forms || 1)).toFixed(2);
