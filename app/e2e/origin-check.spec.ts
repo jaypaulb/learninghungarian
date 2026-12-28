@@ -128,6 +128,12 @@ async function resetRequest(action: string): Promise<Case> {
   };
 }
 
+/** A learner's POST about a dictionary word of the sample. */
+async function word(path: string, more: Record<string, unknown> = {}) {
+  const { entryId } = await (await fetch(`${base}/api/word?form=h%C3%A1z`)).json();
+  return learner(path, { entryId, ...more });
+}
+
 const EXAM = '/exams/sample-how-it-works/run';
 
 /** An exam that is being sat: in its first section, or with that one handed in and `begun` or not the next. */
@@ -333,6 +339,10 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return { path: '/admin/feedback?/resolve', headers: as(ADMIN_EMAIL), body, ok: 303, state: sender.state };
     }
   ],
+  ['/api/words/exposure', () => word('/api/words/exposure')],
+  ['/api/words/reveal', () => word('/api/words/reveal')],
+  ['/api/words/known', () => word('/api/words/known', { known: true })],
+  ['/api/words/deck', () => word('/api/words/deck')],
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
   ['/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
   ['/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],

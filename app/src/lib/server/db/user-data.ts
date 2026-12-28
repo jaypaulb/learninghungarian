@@ -14,6 +14,7 @@ import {
   recoveryCodes,
   reviewLog,
   sessions,
+  userLemmaState,
   userSettings,
   userSkillState,
   userSrsState,
@@ -94,6 +95,7 @@ export const USER_DATA: UserDataEntry[] = [
     'elapsedDays',
     'scheduledDays'
   ]),
+  exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'markedKnownAt', 'updatedAt']),
   exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
     'id',

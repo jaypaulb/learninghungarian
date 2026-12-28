@@ -396,7 +396,7 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
   it('serves the reply over HTTP and limits each address to 120 a minute', async () => {
     delete process.env.AUTH_RATE_LIMIT;
     const get = async (query: string, address = '10.9.0.1') => {
-      const event = { url: new URL(`http://x/api/word?${query}`), getClientAddress: () => address };
+      const event = { url: new URL(`http://x/api/word?${query}`), getClientAddress: () => address, locals: { user: null } };
       try {
         const res = (await GET(event as never)) as Response;
         return { status: res.status, body: await res.json() };
