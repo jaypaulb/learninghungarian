@@ -4,7 +4,7 @@ import { lessonProgress, lessons } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 
 const SYSTEM_PROMPT = `You are a friendly, precise Hungarian tutor on magyarul.nyolc.cc,
-helping an English speaker work from zero toward the B2 residency exam.
+helping an English speaker work from zero toward B2.
 
 Rules:
 - Match the learner's level (given below). At A1-A2, scaffold heavily in English
