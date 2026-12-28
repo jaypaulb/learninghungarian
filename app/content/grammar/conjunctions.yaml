@@ -16,6 +16,13 @@ provenance:
 lessons: [b2-complex-sentences, a2-negation]
 related: [also, negation, definite-or-indefinite]
 drill: drill-conjunctions
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tudom, hogy itt vagy"
+  - "Anna énekel és táncol"
+  - "Nem kávét kérek, hanem teát"
+  - "Otthon maradok, mert beteg vagyok"
+  - "Beteg vagyok, ezért otthon maradok."
 blocks:
   - type: prose
     payload:

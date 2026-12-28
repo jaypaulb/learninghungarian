@@ -116,7 +116,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
     Then run step 6 once more (it writes `hol-a-hold.pass`; only the check may write that file, never you) and `npm run content:import`, which refuses a reviewed story that still has a `??`, whatever its pass file says.
 
-14. **Screenshots** of the story in the reader at 390 px and 1280 px wide, saved in `docs/screens/<package id>/`. The reader is package R02: if `/read` has no story pages yet, say so instead. The reading area is behind `read` in `PUBLIC_FEATURES` (on in `scripts/dev-env.sh` once R02 adds it); make nothing reachable with it off.
+14. **Screenshots** of the story in the reader at 390 px and 1280 px wide, saved in `docs/screens/<package id>/`. Start the test stack and open `/read/<id>` (a draft is imported there). The reading area is behind `read` in `PUBLIC_FEATURES`, on in `scripts/dev-env.sh`; make nothing reachable with it off.
 
 15. **Open the pull request.** Run `scripts/verify.sh` from the repository root. Commit by name the story, its `.pass` file and `app/audio-manifest.json`. In the pull request give the `stories:check` table and its lists, the `content:qa` summary, the `audio:qa` summary, and every review finding with your decision. Write Hungarian there as `magyar szó` (english meaning).
 
@@ -154,7 +154,7 @@ Nothing enforces these; the check's report gives the word count.
 - **Never copy text from any source**, not a sentence (the two prototypes in the repository are the project's own and are ported as they are). A retelling is new sentences written from a plot, of a work whose author is out of copyright.
 - **Never set `community_verified`.**
 - Never write or edit a `.pass` file.
-- A published story keeps its `id`. Retire it; never reuse the id for another story.
+- A published story keeps its `id`. [Withdraw it](#withdrawing-a-story); never reuse the id for another story.
 
 ## The story file
 
@@ -276,7 +276,11 @@ For a story that passes:
 - `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>:<question id>`).
 - **A question that was removed stays in `exercises` with its old `content_version`**, because answers refer to it, and it never moves to another story. Always select `exercises.content_version = stories.content_version`.
 - `story_lemmas` says which dictionary words a story uses and how often. An entry is the most frequent word with that spelling (and `pos`, if the token has one), so it is right for finding stories by word, not as a statement about meaning. It is empty until the content is imported into a database that already has the dictionary: after the first `dict:import`, run the content import again.
-- Orphans: a story whose file is gone stays in the database, and the import warns. List by `status`, and check the `/read` switch (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
+- Serve only stories that `live` (`app/src/lib/server/stories/stories.ts`) lets through, and lead a search engine or a published story only to those of `published`. Check the `/read` switch too (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
+
+### Withdrawing a story
+
+Delete the file, or set it back to `status: draft`. As with [drills](content-authoring.md#removing-a-drill), the next import retires the story (`stories.retired_at`, with a warning): it leaves the list, the sitemap and the "Next story" links, its page is a 404, and neither progress nor answers to its questions are taken. Its rows stay in the database, because learners' progress and answers point at them. A file with the same id brings it back. Where drafts are imported (`IMPORT_DRAFTS=1`, development and tests), a draft is served, with its badge.
 
 ## Illustrations
 

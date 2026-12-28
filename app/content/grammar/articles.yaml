@@ -16,6 +16,10 @@ provenance:
 lessons: [a1-nouns-articles]
 related: [plural-nouns, definite-or-indefinite]
 drill: drill-articles
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tanár vagyok"
+  - "Szeretem a kávét"
 blocks:
   - type: prose
     payload:

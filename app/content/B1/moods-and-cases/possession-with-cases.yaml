@@ -1,6 +1,6 @@
 id: b1-possession-with-cases
 title: "In my bag, at my friend's: possession plus cases"
-version: 2
+version: 3
 position: 6
 status: reviewed
 provenance:
@@ -20,6 +20,9 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [possessive-with-cases]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Annának van egy kutyája"
 blocks:
   - type: prose
     payload:

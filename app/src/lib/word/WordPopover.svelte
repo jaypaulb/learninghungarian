@@ -33,10 +33,12 @@
     word,
     context,
     offset,
+    gloss,
     anchor,
     onclose
-  }: { word: string; context: string; offset: number; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
+  }: { word: string; context: string; offset: number; gloss?: string; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
 
+  const id = $props.id();
   let box = $state<HTMLElement>();
   let answer = $state<Answer | null>(null);
   let failure = $state('');
@@ -44,6 +46,7 @@
   let request: AbortController | undefined;
 
   async function look() {
+    if (!$page.data.dictionary) return;
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     // Per account, though a change of account loads the page anew.
     const key = `${$page.data.user?.id ?? ''} ${query}`;
@@ -164,6 +167,7 @@
   bind:this={box}
   role="dialog"
   aria-label="About the word {word}"
+  aria-describedby={gloss ? `${id}-gloss` : undefined}
   tabindex="-1"
   lang="en"
   {style}
@@ -171,7 +175,12 @@
   data-testid="word-popover"
   data-word-popover
 >
-  <span class="block" aria-live="polite">
+  <span class="block">
+  {#if gloss}
+    <span id="{id}-gloss" class="block text-base text-text-strong" data-testid="story-gloss">Here: <strong>{gloss}</strong></span>
+  {/if}
+  {#if $page.data.dictionary}
+  <span class="block {gloss ? 'mt-2 border-t border-line pt-2' : ''}" aria-live="polite">
     {#if failure}
       <p class="text-error">{failure}</p>
       <button type="button" class="min-h-11 font-semibold text-action underline" onclick={() => (box?.focus(), look())}>Try again</button>
@@ -201,5 +210,7 @@
         {/each}
       {/if}
     {/if}
+  </span>
+  {/if}
   </span>
 </span>

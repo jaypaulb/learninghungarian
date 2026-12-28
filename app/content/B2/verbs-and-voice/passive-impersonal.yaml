@@ -1,6 +1,6 @@
 id: b2-passive-impersonal
 title: "Saying it without a 'who': passive and impersonal"
-version: 2
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -21,6 +21,9 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "ECL Language Examination System: Handbook for Candidates and Language Teachers (eclexam.eu), reading and listening comprehension (announcements and short public texts)"
 defaultSkills: [passive-impersonal]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kinyitották az ablakot"
 blocks:
   - type: prose
     payload:

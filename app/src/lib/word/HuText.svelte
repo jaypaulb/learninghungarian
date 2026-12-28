@@ -3,7 +3,8 @@
   text. Never use it on anything that would give away the answer to an unanswered exercise.
 
   A word is a plain span, so that the sentence reads and tabs as text; one listener on the container
-  finds the word under a tap. With KeyboardSwitch on, the spans are buttons too.
+  finds the word under a tap. With KeyboardSwitch on, the spans are buttons too. A text that brings a
+  `gloss` for each word of its own can be tapped without a dictionary.
 
   A tap looks a word up and selecting text never does: a long press or a selection is not a tap, and
   a mouse's click waits DOUBLE_CLICK ms so that a double click can call it off. Touch, pen and
@@ -25,7 +26,8 @@
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
 
-  let { text }: { text: string } = $props();
+  let { text, gloss }: { text: string; /** What the word at this place means here, if the text says. */ gloss?: (at: number) => string | undefined } =
+    $props();
   const id = $props.id();
   const mine = $derived(!!openKey?.startsWith(`${id}:`));
 
@@ -90,7 +92,7 @@
 <!-- No white space between the tags: the text shown must be exactly the text given. -->
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
-{#if !$page.data.dictionary}{text}{:else}<span
+{#if !$page.data.dictionary && !gloss}{text}{:else}<span
     onpointerdown={(e) => ((down = e.timeStamp), (pointer = e.pointerType))}
     onmousedown={(e) => {
       // The second press of a double click selects the word: call the first tap off now, as the
@@ -127,6 +129,7 @@
           >{piece.text}</span
         >{#if open && anchor}{#await popover() then { default: WordPopover }}<WordPopover
               {...lookupFor(text, piece)}
+              gloss={gloss?.(piece.at)}
               {anchor}
               onclose={close}
             />{:catch}<span role="alert" class="text-sm text-error">Couldn’t open. Reload the page.</span

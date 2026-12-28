@@ -17,6 +17,15 @@ provenance:
 lessons: [a2-negation]
 related: [negation, conjunctions]
 drill: drill-also
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Én is jövök"
+  - "Én is kérek kávét"
+  - "Kávét is kérek"
+  - "Annának is írok"
+  - "Én sem értem"
+  - "Pénzem sincs"
+  - "Anna és Péter"
 blocks:
   - type: prose
     payload:

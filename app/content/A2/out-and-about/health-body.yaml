@@ -1,6 +1,6 @@
 id: a2-health-body
 title: "Health & the body: Fáj a fejem"
-version: 2
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -21,6 +21,11 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Fő az egészség!”"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [health-body]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Fáj a fejem"
+  - "Fáj a szemem"
+  - "Kék a szeme"
 blocks:
   - type: prose
     payload:

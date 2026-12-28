@@ -1,6 +1,6 @@
 id: b2-formal-informal
 title: "Formal and informal: te or Ön?"
-version: 2
+version: 3
 position: 4
 status: reviewed
 provenance:
@@ -21,6 +21,11 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 writing tasks (formal and informal letters)"
 defaultSkills: [formality]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Jó napot kívánok"
+  - "Kedves Kovács Úr!"
+  - "Tisztelt Kovács Úr!"
 blocks:
   - type: prose
     payload:

@@ -24,9 +24,14 @@ export async function holdMicrophone(page: Page) {
   });
 }
 
+/** Waits until the page has put the permission question. */
+export async function microphoneAsked(page: Page) {
+  await page.waitForFunction(() => !!(window as unknown as Held).allow);
+}
+
 /** Grants the permission, and says what came of it: the tracks' states and the recorders started. */
 export async function allowMicrophone(page: Page) {
-  await page.waitForFunction(() => !!(window as unknown as Held).allow);
+  await microphoneAsked(page);
   await page.evaluate(() => (window as unknown as Held).allow!());
   await page.waitForFunction(() => (window as unknown as Held).live.length > 0);
   return page.evaluate(() => {
