@@ -1,0 +1,206 @@
+id: story-beszelsz-magyarul
+title: "Beszélsz magyarul?"
+titleEn: "Do you speak Hungarian?"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["papagáj", "angolul"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Márk a boltban van. Ott ül egy zöld papagáj."
+    en: "Márk is in the shop. A green parrot is sitting there."
+    tokens:
+      - { t: "Márk", g: "Márk", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "papagáj", g: "parrot", lemma: "papagáj" }
+  - id: s2
+    hu: "– Jó napot! Beszél ez a papagáj?"
+    en: "\"Hello! Does this parrot talk?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Beszél", g: "talks", lemma: "beszél" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papagáj", g: "parrot", lemma: "papagáj" }
+  - id: s3
+    hu: "– Igen, nagyon jól beszél!"
+    en: "\"Yes, it talks very well!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "beszél", g: "talks", lemma: "beszél" }
+  - id: s4
+    hu: "– Szia! Beszélsz magyarul?"
+    en: "\"Hi! Do you speak Hungarian?\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Beszélsz", g: "you speak", lemma: "beszél", parts: ["Beszél", "sz"] }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+  - id: s5
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s6
+    hu: "– De most magyarul beszélsz!"
+    en: "\"But you're speaking Hungarian now!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+      - { t: "beszélsz", g: "you speak", lemma: "beszél", parts: ["beszél", "sz"] }
+  - id: s7
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s8
+    hu: "– És beszélsz angolul?"
+    en: "\"And do you speak English?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "beszélsz", g: "you speak", lemma: "beszél", parts: ["beszél", "sz"] }
+      - { t: "angolul", g: "in English", lemma: "angolul" }
+  - id: s9
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s10
+    hu: "– Te papagáj vagy?"
+    en: "\"Are you a parrot?\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "papagáj", g: "parrot", lemma: "papagáj" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s11
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s12
+    hu: "– Akkor mi vagy? Macska?"
+    en: "\"Then what are you? A cat?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "Macska", g: "cat", lemma: "macska" }
+  - id: s13
+    hu: "– Miau!"
+    en: "\"Miaow!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+  - id: s14
+    hu: "Márk nevet, és papagájt vesz."
+    en: "Márk laughs and buys a parrot."
+    tokens:
+      - { t: "Márk", g: "Márk", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "papagájt", g: "parrot (object)", lemma: "papagáj", parts: ["papagáj", "t"] }
+      - { t: "vesz", g: "buys", lemma: "vesz" }
+  - id: s15
+    hu: "Most Márk és a papagáj otthon vannak."
+    en: "Now Márk and the parrot are at home."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "Márk", g: "Márk", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papagáj", g: "parrot", lemma: "papagáj" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s16
+    hu: "– Itt lakunk! Szép a lakás?"
+    en: "\"We live here! Is the flat nice?\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "lakunk", g: "we live", lemma: "lakik", parts: ["lak", "unk"] }
+      - { t: "Szép", g: "nice", lemma: "szép" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakás", g: "flat", lemma: "lakás" }
+  - id: s17
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s18
+    hu: "– Éhes vagy?"
+    en: "\"Are you hungry?\""
+    tokens:
+      - { t: "Éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s19
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+  - id: s20
+    hu: "– Jó. Akkor csak én eszem tortát."
+    en: "\"All right. Then I'll be the only one having cake.\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "eszem", g: "I eat", lemma: "eszik", tags: ["1sg", "indefinite", "present"], parts: ["esz", "em"] }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+  - id: s21
+    hu: "– Tortát kérek! Tortát kérek!"
+    en: "\"I'd like some cake! I'd like some cake!\""
+    tokens:
+      - { t: "Tortát", g: "cake (object)", lemma: "torta", parts: ["Tortá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "Tortát", g: "cake (object)", lemma: "torta", parts: ["Tortá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How does the parrot answer most questions?"
+      options: ["Yes", "No", "Thank you"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which language does the parrot speak in the shop?"
+      options: ["Hungarian", "English", "None"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which animal does the parrot imitate?"
+      options: ["A dog", "A rabbit", "A cat"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the parrot want in the end?"
+      options: ["A new flat", "Cake", "Nothing"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Beszélsz magyarul?", en: "Do you speak Hungarian?" }
+  - { n: 2, hu: "Beszélsz angolul?", en: "Do you speak English?" }
+  - { n: 3, hu: "Éhes vagy?", en: "Are you hungry?" }

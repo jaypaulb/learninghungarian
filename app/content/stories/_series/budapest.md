@@ -28,6 +28,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 10: David got a new desk. Ádám's family name is Kovács, and his flat is on the first floor.
 - Episode 11: David knows `tejföl` (sour cream) now: he had it in his coffee. Kati néni drinks her coffee black.
 - Episode 12: Kati néni taught David `tessék` (here you are, come in, pardon, hello on the phone).
+- Episode 13: it is November. Kati néni's name day is Katalin, in November; Dávid is in December.
+- Episode 14: it is December. The `Mikulás` (Santa Claus) brought Lili chocolate and David potatoes, because David's shoes were dirty.
+- Episode 15: it is January. Kati néni brought New Year lentils, which are said to bring money. Emma found twenty forints.
+- Episode 16: it is winter. Lili built a snowman that looks like David, with David's hat and red scarf.
 
 ## Order of episodes
 
@@ -43,6 +47,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 10. A big box for the wrong floor (`A1/a-nagy-doboz`).
 11. Sour cream in the coffee (`A1/feher-kave`).
 12. One word for everything (`A1/tessek`).
+13. Kati néni's name day (`A1/nevnap`).
+14. Santa Claus and the shoes (`A1/cipo-az-ablakban`).
+15. Lentils for the New Year (`A1/sok-lencse-sok-penz`).
+16. The snowman (`A1/a-hoember`).
 
 Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
 
