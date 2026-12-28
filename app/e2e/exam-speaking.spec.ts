@@ -2,7 +2,9 @@ import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
+import { allowMicrophone, holdMicrophone } from './helpers/microphone';
 import type { Page } from '@playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
 
 const EXAM = '/exams/sample-speaking';
 const learner = (name: string) => ({ 'X-Forwarded-User': `e2e-${name}-${crypto.randomUUID()}@example.com` });
@@ -51,6 +53,9 @@ test('the three stages with an examiner and another candidate, and the marks', a
 
   // Spoken: what was heard is put in the box, and nothing is sent by itself.
   await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await expect(page.getByRole('button', { name: '■ Stop recording' })).toBeVisible();
+  // A clip stopped as it starts holds no audio and is refused as unreadable: talk for a second.
+  await page.waitForTimeout(1000);
   await page.getByRole('button', { name: '■ Stop recording' }).click();
   await expect(page.getByTestId('heard')).toContainText('MOCK_TRANSCRIPT');
   await expect(reply(page)).toHaveValue('MOCK_TRANSCRIPT');
@@ -66,7 +71,12 @@ test('the three stages with an examiner and another candidate, and the marks', a
 
   await page.getByRole('button', { name: /^Go on to stage 3/ }).click();
   await expect(page.getByTestId('montage').getByRole('img')).toHaveCount(4);
+  // The pictures are not in git: a checkout that has not pulled them can only be checked for the names.
+  const listed = Object.keys(JSON.parse(readFileSync(new URL('../image-manifest.json', import.meta.url), 'utf8')));
   for (const img of await page.getByTestId('montage').getByRole('img').all()) {
+    const file = (await img.getAttribute('src'))!.replace('/img/', '');
+    expect(listed).toContain(file);
+    if (!existsSync(new URL(`../static/img/${file}`, import.meta.url))) continue;
     await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
   }
   await send(page, 'A képen emberek bicikliznek.');
@@ -153,27 +163,25 @@ test('silence after a misheard recording leaves the line marked as heard', async
 
 test('a microphone allowed after the stage was left records nothing', async ({ page }) => {
   await page.setExtraHTTPHeaders(learner('oral-late'));
-  // The browser's permission question stays open until the test answers it.
-  await page.addInitScript(() => {
-    const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-    const w = window as unknown as { allow: () => void; live: MediaStreamTrack[] };
-    w.live = [];
-    navigator.mediaDevices.getUserMedia = async (c) => {
-      await new Promise<void>((done) => (w.allow = done));
-      const stream = await real(c);
-      w.live.push(...stream.getTracks());
-      return stream;
-    };
-  });
+  await holdMicrophone(page);
   await start(page);
   await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
   await expect(page.getByRole('button', { name: 'Waiting for the microphone…' })).toBeDisabled();
   await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
   await expect(page.getByRole('heading', { name: /^Stage 2 of 3/ })).toBeVisible();
-  await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
-  await expect.poll(() => page.evaluate(() => (window as unknown as { live: MediaStreamTrack[] }).live.map((t) => t.readyState))).toEqual(['ended']);
-  await expect(page.getByRole('button', { name: '■ Stop recording' })).toHaveCount(0);
-  await expect(reply(page)).toHaveValue('');
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
+  await expect(page.getByRole('button', { name: '🎤 Speak your reply' })).toBeEnabled();
+});
+
+test("a microphone allowed after the stage's time ran out records nothing", async ({ page }) => {
+  await page.setExtraHTTPHeaders(learner('oral-timeout'));
+  await holdMicrophone(page);
+  await page.clock.install();
+  await start(page);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.clock.fastForward('03:01'); // the warm-up is three minutes
+  await expect(page.getByText(/time for this stage is up/i)).toBeVisible();
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
 });
 
 test('a recording and a line are refused outside a speaking section', async ({ page, baseURL }) => {
@@ -186,4 +194,32 @@ test('a recording and a line are refused outside a speaking section', async ({ p
     multipart: { audio: { name: 'a.webm', mimeType: 'audio/webm', buffer: Buffer.from('x') } }
   });
   expect(rec.status()).toBe(404);
+});
+
+test('each pass rule names only the AI estimates it counts', async ({ page }) => {
+  await page.setExtraHTTPHeaders(learner('both'));
+  await page.goto('/exams/fixture-both/run');
+  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await waitForHydration(page);
+  await page.getByLabel('Your text for task 1').fill('Szia Anna! Szombaton jössz a parkba?');
+  await page.getByRole('button', { name: 'Finish section' }).click();
+  await page.getByRole('button', { name: 'Yes, finish this section' }).click();
+  await page.getByRole('button', { name: /^Start “Speaking”/ }).click();
+  await waitForHydration(page);
+  await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
+  await send(page, 'Szombaton szeretek olvasni.');
+  await finish(page);
+  await expect(page.locator('[data-section="writing"]')).toContainText('15 of 25 points');
+  await page.getByRole('button', { name: 'Get feedback on your speaking' }).click();
+  await expect(page.locator('[data-section="talk"]')).toContainText('15 of 25 points');
+
+  const rule = (id: string) => page.locator(`[data-verdict="${id}"]`);
+  await expect(rule('written')).toContainText('AI model’s estimate for Writing.');
+  await expect(rule('written')).toContainText('Passed');
+  await expect(rule('written')).not.toContainText('Speaking');
+  await expect(rule('oral')).toContainText('AI model’s estimate for Speaking.');
+  await expect(rule('oral')).toContainText('without pronunciation and fluency');
+  await expect(rule('oral')).not.toContainText('Writing');
+  await expect(rule('all')).toContainText('AI model’s estimate for Writing, Speaking.');
+  await expect(rule('all')).toContainText('Estimate: at or above this mark');
 });

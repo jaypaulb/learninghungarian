@@ -187,10 +187,14 @@
     const mine = ++take;
     try {
       // What is sent is cut at 20 seconds; what stays here may run as long as the stage.
-      const started = await startRecording(talk.ai ? 20 : stageRemaining / 1000, (audio) => (talk.ai ? transcribe(audio) : keep(at, audio)));
-      if (mine !== take) return started.cancel();
-      recorder = started;
-      phase = 'recording';
+      const started = await startRecording(
+        talk.ai ? 20 : stageRemaining / 1000,
+        (audio) => (talk.ai ? transcribe(audio) : keep(at, audio)),
+        // By the clock itself: `stageOver` follows it only every quarter second.
+        () => mine === take && performance.now() < Math.min(stageEnd, end)
+      );
+      if (started) recorder = started;
+      if (mine === take) phase = started ? 'recording' : 'idle';
     } catch (err) {
       if (mine !== take) return;
       phase = 'idle';
@@ -372,7 +376,8 @@
   {#if busy}<p class="mt-2 text-sm text-text-muted" role="status">One moment…</p>{/if}
 </section>
 
-<form method="POST" action="?/finish" class="mt-6" bind:this={form}>
+<!-- Handing the section in drops a microphone still being asked for. -->
+<form method="POST" action="?/finish" class="mt-6" bind:this={form} onsubmit={() => take++}>
   <input type="hidden" name="attemptId" value={attemptId} />
   <input type="hidden" name="accountId" value={accountId} />
   <input type="hidden" name="sectionId" value={section.id} />

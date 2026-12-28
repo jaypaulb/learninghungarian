@@ -54,9 +54,8 @@
   onMount(() => {
     autoplay = localStorage.getItem('speak-autoplay') === '1';
   });
-  let left = false;
   onDestroy(() => {
-    left = true;
+    take++;
     player?.pause();
     spoken.forEach((url) => URL.revokeObjectURL(url));
     recorder?.cancel();
@@ -124,6 +123,9 @@
   async function end() {
     busy = true;
     problem = '';
+    take++;
+    recorder?.cancel();
+    phase = 'idle';
     try {
       feedback = (await post({ action: 'finish' })).feedback;
     } catch (err) {
@@ -154,10 +156,13 @@
 
   // -- the microphone --------------------------------------------------------
   let recorder: Recording | null = null;
+  // Raised whenever a start still waiting for the microphone is no longer wanted.
+  let take = 0;
 
   async function record() {
     problem = '';
     phase = 'starting';
+    const mine = ++take;
     // The server reads a recording only for a conversation that has been started.
     if (turns === 0) {
       try {
@@ -167,12 +172,14 @@
         return void (problem = (err as Error).message);
       }
     }
+    if (mine !== take) return;
     try {
-      recorder = await startRecording(20, transcribe);
-      // Left while the browser was still asking for the microphone.
-      if (left) return recorder.cancel();
+      const started = await startRecording(20, transcribe, () => mine === take);
+      if (!started) return;
+      recorder = started;
       phase = 'recording';
     } catch (err) {
+      if (mine !== take) return;
       phase = 'idle';
       problem = `${(err as Error).message} Type your reply instead.`;
     }

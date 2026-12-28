@@ -299,6 +299,8 @@ for (const fault of ['refused for another account', 'answered with something tha
   test(`after a save is ${fault}, it and later answers are still sent`, async ({ page, context }) => {
     await page.goto(`${SAMPLE}/run`);
     await start(page);
+    // AccountCheck looks again on `pageshow`: swapped before that, the cookie makes a still empty page reload.
+    await page.waitForLoadState();
     const [mine] = (await context.cookies()).filter((c) => c.name === 'lh_account');
     const other = fault === 'refused for another account';
     let answered = 0;
