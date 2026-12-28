@@ -2,6 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolve } from '$lib/server/dict/lookup';
+import { wordMedia } from '$lib/server/dict/media';
 import { entryPath } from '$lib/word/entry';
 import { wordStates } from '$lib/server/words/state';
 
@@ -30,14 +31,16 @@ export const GET: RequestHandler = async ({ url, getClientAddress, locals, setHe
 
   const word = await resolve(form, context, offset === undefined ? undefined : Number(offset));
   if (!word.found) return json({ found: false, form });
+  const ids = [...new Set([word.entryId, ...word.candidates.map((c) => c.entryId)].filter((id) => id !== null))];
+  const media = await wordMedia(ids);
   let learner;
   if (locals.user) {
-    const ids = [word.entryId, ...word.candidates.map((c) => c.entryId)].filter((id) => id !== null);
-    learner = await wordStates(locals.user.id, [...new Set(ids)]);
+    learner = await wordStates(locals.user.id, ids);
     setHeaders({ 'cache-control': 'private, no-store' });
   }
   return json({
     ...(learner && { learner }),
+    media,
     ...word,
     form,
     glosses: word.glosses.slice(0, 3),

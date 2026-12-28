@@ -1,6 +1,8 @@
 <script module lang="ts">
   import type { Candidate, Resolution } from '$lib/server/dict/lookup';
   import type { WordState } from '$lib/server/words/state';
+  import type { WordMedia } from '$lib/server/dict/media';
+  import WordAudio from './WordAudio.svelte';
   // Not loaded on its own: a tap is one request.
   import WordActions, { remember } from './WordActions.svelte';
   import { partOfSpeech } from './entry';
@@ -13,6 +15,8 @@
         candidates: Reading[];
         /** A signed-in learner's state of each word. Read when it arrives, never from the cache. */
         learner?: Record<number, WordState>;
+        /** The recording and first example of each word that has one. */
+        media?: Record<number, WordMedia>;
       });
 
   // The same word of the same sentence is not asked again; the oldest answer goes first.
@@ -151,6 +155,9 @@
     <ul class="flex flex-wrap gap-1">
       {#each reading.labels as label}<li class="rounded bg-surface px-1.5 py-0.5" title={label.explanation}>{label.label}</li>{/each}
     </ul>
+  {/if}
+  {#if reading.entryId !== null && answer?.found && answer.media?.[reading.entryId]}
+    <WordAudio word={reading.lemma} media={answer.media[reading.entryId]} />
   {/if}
   {#if reading.level}
     <p><span class="rounded-full bg-info-tint px-2 py-0.5 text-xs font-semibold text-info-strong">Level {reading.level}</span> <span class="text-xs">our estimate</span></p>

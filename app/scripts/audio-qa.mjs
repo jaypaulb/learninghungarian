@@ -9,7 +9,8 @@ import { pathToFileURL } from 'node:url';
 import { normalize } from '../src/lib/engine/validate.ts';
 // @ts-ignore: as above
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
-import { quotaCheck, textParts, VOICES } from './audio-lib.mjs';
+import { quotaCheck, textParts } from './audio-lib.mjs';
+import { VOICES } from './voices.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
@@ -213,8 +214,8 @@ function report(/** @type {Manifest} */ manifest) {
 
 Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less (0.01 over 250 words), and
 only if the last word is heard (and the last word of each part of a long text). One or two words are judged by length and pauses, not by the
-transcript. The length is taken without the 0.5 s padding of generated clips; recordings have
-none deducted.
+transcript. The length is taken without the 0.5 s padding of generated clips and headword
+recordings (voice \`commons\`); other recordings have none deducted.
 
 | Verdict | Clips |
 |---|---|
@@ -256,7 +257,8 @@ async function main() {
       continue;
     }
     const generated = !clip.source && !clip.sourceUrl;
-    const padding = generated ? PADDING : 0;
+    // recordings from Commons are padded like generated clips (commons-audio.mjs, dict/build-audio.mjs)
+    const padding = generated || clip.voice === 'commons' ? PADDING : 0;
     const mayBuy = generated && (clip.voice === 'd' || clip.voice in VOICES) && bundleOf(entry, clip) !== GIT_BUNDLE;
     const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
 

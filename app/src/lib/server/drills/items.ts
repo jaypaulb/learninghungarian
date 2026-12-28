@@ -9,6 +9,7 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
 import { liveForms } from '$lib/server/dict/live';
 import { confirmedClips } from '$lib/server/reviews/status';
+import { linked } from './credits';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
 import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
 
@@ -25,7 +26,7 @@ const MIN_VOICES = 3;
 
 const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
 const creditsOf = (...heard: { clip: Clip; word: SoundPair[number] }[]) => {
-  const credits = heard.flatMap(({ clip, word }) => (clip.voice === 'commons' && word.credit ? word.credit : []));
+  const credits = heard.flatMap(({ clip, word }) => (clip.voice === 'commons' && word.credit ? linked(word.credit) : []));
   return credits.length ? { credits } : {};
 };
 

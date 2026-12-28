@@ -25,6 +25,7 @@ export async function examplesFor(entryId: number, limit = 5, { suggestions = fa
     en: s.en,
     level: s.level,
     certain,
+    audio: s.audioId ? `/audio/${s.audioId}.mp3` : null,
     author: s.author,
     sourceUrl: sentenceUrl(s.sourceId),
     licence: s.licence,

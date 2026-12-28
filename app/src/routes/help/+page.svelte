@@ -112,7 +112,9 @@
       <p>
         In a lesson, tap a Hungarian word with a dotted line under it: in the examples, in the word tables, and in
         the sentences of an exercise you have answered. It shows the dictionary form, what the word means, what its
-        ending says and our own estimate of its level. Escape or a tap elsewhere closes it.
+        ending says and our own estimate of its level. Where we have a clip, a play button says the word, and
+        another its first example. A recording made by a person names them and its licence. Escape or a tap
+        elsewhere closes it.
       </p>
       <p>
         With a keyboard, switch on “Look up words with the keyboard” near the top of the page. Each word then
@@ -138,6 +140,7 @@
       <p>
         A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and
         grammar pages that use it. A word that is, for instance, both a noun and a verb has a section for each.
+        Where we have a clip, a play button beside the word and its first example says them; not every word has one.
         Signed in, you can add it to your review or mark it as known there.
       </p>
       <p>
@@ -509,7 +512,8 @@
       <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
       with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
       “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
-      useful phrases, and the speaker button reads a line aloud.
+      useful phrases. The speaker button reads a line aloud in the voice you chose; when that is not available,
+      the page says so and the text is still there.
     </p>
     <p>
       The other person is played by an AI. When you finish, you get your goals, up to three corrections and some

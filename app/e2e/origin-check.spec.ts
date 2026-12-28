@@ -233,7 +233,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   [
     '/api/speak',
     async () => ({
-      ...(await learner('/api/speak', { text: 'Szia!', voice: 'anna' })),
+      ...(await learner('/api/speak', { text: 'Szia!', voice: 'f' })),
       state: nothing,
       answers: async (res) => expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(0)
     })
