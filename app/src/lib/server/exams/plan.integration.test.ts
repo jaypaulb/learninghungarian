@@ -1,0 +1,61 @@
+import { describe, expect, test } from 'vitest';
+import { getDb } from '$lib/server/db';
+import {
+  attemptLog, drills, examAttempts, examSections, exams, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress, users
+} from '$lib/server/db/schema';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { goalCounts } from './plan';
+
+const lesson = (id: string, moduleId: string, status: 'draft' | 'reviewed' = 'reviewed') => ({ id, moduleId, position: 1, title: id, status, estimatedMinutes: 30 });
+const story = (id: string, level: 'A1' | 'B1') => ({
+  id, title: id, titleEn: id, level, series: 'single' as const, position: 1, status: 'reviewed' as const,
+  contentVersion: 1, minutes: 4, newWords: [], phrases: [], provenance: {}
+});
+const paper = (id: string, level: 'B1' | 'B2') => ({
+  id, exam: 'ecl' as const, level, title: id, status: 'reviewed' as const, contentVersion: 1, contentHash: id, passRules: []
+});
+
+describe('what the planner counts', () => {
+  useOwnDatabase('plan');
+
+  test('published content of the goal, and what of it is done', async () => {
+    const db = getDb();
+    const [{ id: userId }] = await db.insert(users).values({ email: 'plan@example.com' }).returning({ id: users.id });
+
+    await db.insert(modules).values([
+      { id: 'a1', tier: 'A1', title: 'a1', position: 1 },
+      { id: 'b1', tier: 'B1', title: 'b1', position: 1 },
+      { id: 'b2', tier: 'B2', title: 'b2', position: 1 }
+    ]);
+    await db.insert(lessons).values([lesson('one', 'a1'), lesson('two', 'b1'), lesson('above', 'b2'), lesson('draft', 'a1', 'draft')]);
+    await db.insert(lessonProgress).values({ userId, lessonId: 'one', status: 'completed' });
+
+    await db.insert(stories).values([story('here', 'B1'), story('read', 'B1'), story('below', 'A1')]);
+    await db.insert(userStoryProgress).values({ userId, storyId: 'read', status: 'finished', finishedAt: new Date() });
+
+    await db.insert(drills).values(
+      ['d1', 'd10'].map((id) => ({ id, title: id, skill: 's', level: 'A1' as const, status: 'reviewed' as const, srs: [], contentVersion: 1, contentHash: id }))
+    );
+    await db.insert(grammarTopics).values(
+      ['d1', 'd10'].map((drillId) => ({
+        id: drillId, title: drillId, summary: '', level: 'A1' as const, skill: 's', status: 'reviewed' as const, drillId,
+        lessons: [], related: [], blocks: [], sources: [], contentVersion: 1, contentHash: drillId
+      }))
+    );
+    await db.insert(attemptLog).values({ userId, eventId: crypto.randomUUID(), source: 'drill', ref: 'drill:d10:f:x', result: 'correct', occurredAt: new Date() });
+
+    await db.insert(exams).values([paper('p1', 'B1'), paper('p2', 'B1'), paper('other', 'B2')]);
+    await db.insert(examSections).values(
+      ['p1', 'p2', 'other'].map((examId) => ({ examId, id: 's', position: 1, kind: 'quiz' as const, title: 's', minutes: 45, points: 1, payload: { parts: [] } }))
+    );
+    await db.insert(examAttempts).values({ userId, examId: 'p1', finishedAt: new Date(), state: {} as never });
+
+    expect(await goalCounts(userId, 'ecl', 'B1')).toEqual({
+      lessons: { total: 2, done: 1, minutesLeft: 30 },
+      stories: { total: 2, done: 1, minutesLeft: 4 },
+      grammar: { total: 2, done: 1, minutesLeft: 10 },
+      mocks: { total: 2, done: 1, minutesLeft: 45 }
+    });
+    expect((await goalCounts(userId, 'origo', 'B1')).mocks).toEqual({ total: 0, done: 0, minutesLeft: 0 });
+  });
+});

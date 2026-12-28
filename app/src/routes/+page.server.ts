@@ -1,6 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
+import { todayPace } from '$lib/server/exams/plan';
 import { lessonProgress, lessons } from '$lib/server/db/schema';
 import { getSetting, setSetting } from '$lib/server/settings';
 import { todayCards } from '$lib/server/today';
@@ -9,7 +10,7 @@ import { LENGTHS } from '$lib/session/session';
 import { eq, and, sql } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  if (!locals.user) return { today: null };
+  if (!locals.user) return { today: null, pace: null };
   const db = getDb();
 
   const [{ completed }] = await db
@@ -21,7 +22,9 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const minutes = await getSetting(locals.user.id, 'sessionMinutes', 20);
   const [cards, steps] = await Promise.all([todayCards(locals.user.id), composeSession(locals.user.id, minutes)]);
+  const pace = await todayPace(locals.user.id);
   return {
+    pace,
     today: { cards, steps, minutes, completed: Number(completed), total: Number(total) }
   };
 };

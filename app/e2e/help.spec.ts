@@ -252,6 +252,33 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
   }
 });
 
+test('manual: the exam pages and the study plan', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams,read,grammar', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
+  try {
+    await page.goto(`${url}/exams/about/ecl`);
+    await picture(page, 'exam-page', undefined, 'E09');
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-plan'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/exams/plan`);
+    await page.getByLabel('Course level to reach').selectOption('B1');
+    await page.getByLabel('ECL exam date').selectOption({ index: 1 });
+    await page.getByRole('button', { name: 'Save the plan' }).click();
+    await expect(page.getByTestId('plan')).toContainText('On pace for');
+    await picture(page, 'planner', undefined, 'E09');
+    await page.goto(url);
+    await expect(page.getByTestId('pace')).toContainText('On pace for');
+    await picture(page, 'pace-line', undefined, 'E09');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Study plan' })).toBeVisible();
+    await expectNoA11yViolations(page);
+  } finally {
+    app.kill();
+  }
+});
+
 // Drafts on: until the first story is published there is only the fixture to show.
 test('manual: reading a story', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
