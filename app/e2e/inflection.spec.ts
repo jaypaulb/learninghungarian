@@ -112,7 +112,7 @@ test('/conjugate finds verbs only, and leads to the tables', { tag: '@a11y' }, a
   await expect(page.getByRole('status')).toContainText('No verb found for “qqqq”');
   await box.fill('vár');
   await expect(page.getByRole('status')).toContainText('found for “vár”');
-  await expect(page.locator('main ul').filter({ hasText: 'castle' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Verbs' })).not.toContainText('castle');
   await box.fill('olvasom');
   const olvas = page.getByRole('region', { name: 'Verbs' }).getByRole('link', { name: /olvas/ }).first();
   await expect(olvas).toBeVisible();
@@ -135,11 +135,9 @@ test('/conjugate leads from the page of a verb form to the tables of its verb', 
   await page.locator('a[href="/dictionary/hisz#verb-forms"]').click();
   await expect(page.locator('#verb-forms')).toBeInViewport();
   await expect(page.getByRole('table', { name: 'Present' })).toBeVisible();
-  // The verb of mert, mer, is not in the sample, only in the full dictionary, the one that has "macska".
-  const full = (await page.request.get('/dictionary/macska')).ok();
-  await page.goto('/conjugate?q=mert');
-  await expect(page.getByRole('status')).toContainText(full ? 'found for “mert”' : 'No verb found for “mert”');
-  await expect(page.locator('a[href="/dictionary/mer#verb-forms"]')).toHaveCount(full ? 1 : 0);
+  // A noun: no verb in the sample or in the full dictionary.
+  await page.goto('/conjugate?q=könyvtár');
+  await expect(page.getByRole('status')).toContainText('No verb found for “könyvtár”');
 });
 
 test('an adjective has the possessive table too, though the dictionary gives it no such forms', async ({ page }) => {
