@@ -160,3 +160,153 @@ export const moduleSchema = z.object({
   description: z.string().optional(),
   position: z.number().int().nonnegative()
 });
+
+// ---- Mock exams (content/exams/<exam>/<slug>.yaml) ----
+
+// Ids are used as object keys, where a name such as `constructor` is already taken.
+const examKey = z
+  .string()
+  .regex(/^[a-z0-9-]+$/, 'id must be kebab-case')
+  .refine((s) => !(s in {}), 'this id is reserved');
+const unique = (/** @type {string[]} */ list) => new Set(list).size === list.length;
+// A key that is only spaces or punctuation would give the point to a blank answer.
+const answerKey = z.string().max(200).regex(/[\p{L}\p{N}]/u, 'an answer needs a letter or a digit');
+const oneGap = (/** @type {{ prompt: string }} */ p) => p.prompt.split('___').length === 2;
+
+const itemBase = {
+  id: examKey,
+  points: z.number().positive(),
+  explanation: z.string().min(1) // shown only in the results
+};
+
+const matchPayload = z
+  .object({
+    ...base,
+    prompt: z.string().min(1),
+    left: z.array(z.string().min(1)).min(2),
+    right: z.array(z.string().min(1)).min(2), // may hold more than `left`, as distractors
+    pairs: z.array(z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()])) // [left, right]
+  })
+  .superRefine((p, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['pairs'], message });
+    if (p.pairs.some(([l, r]) => l >= p.left.length || r >= p.right.length)) fail('a pair points outside left or right');
+    if (p.pairs.length !== p.left.length || new Set(p.pairs.map(([l]) => l)).size !== p.left.length) fail('each left item needs exactly one pair');
+    if (new Set(p.pairs.map(([, r]) => r)).size !== p.pairs.length) fail('a right item is used twice');
+    if (!unique(p.right) || !unique(p.left)) fail('two items on one side read the same');
+  });
+
+export const examItemPayloads = {
+  mcq: exercisePayloads.mcq
+    .refine((p) => p.correctIndex < p.options.length, 'correctIndex is outside options')
+    .refine((p) => unique(p.options), 'two options read the same'),
+  dropdown: exercisePayloads.dropdown
+    .refine((p) => p.options.includes(p.correct), 'correct is not one of the options')
+    .refine((p) => unique(p.options), 'two options read the same')
+    .refine(oneGap, 'the prompt needs exactly one ___'),
+  fill_blank: exercisePayloads.fill_blank
+    .extend({ answer: answerKey, accept: z.array(answerKey).min(1).optional() })
+    .refine(oneGap, 'the prompt needs exactly one ___'),
+  match: matchPayload
+};
+
+const examItem = z
+  .object({ ...itemBase, type: z.enum(['mcq', 'dropdown', 'fill_blank', 'match']), payload: z.unknown() })
+  .superRefine((item, ctx) => {
+    const result = examItemPayloads[item.type].safeParse(item.payload);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['payload', ...issue.path], message: `${item.type}: ${issue.message}` });
+  });
+
+const sectionBase = {
+  id: examKey,
+  title: z.string().min(1),
+  minutes: z.number().positive(),
+  points: z.number().positive()
+};
+const items = z.array(examItem).min(1);
+const sectionSchema = z.discriminatedUnion('kind', [
+  z.object({ ...sectionBase, kind: z.literal('quiz'), parts: z.array(z.object({ items }).strict()).min(1) }),
+  z.object({ ...sectionBase, kind: z.literal('reading'), parts: z.array(z.object({ text: z.string().min(1).optional(), items }).strict()).min(1) }),
+  z.object({
+    ...sectionBase,
+    kind: z.literal('listening'),
+    parts: z.array(z.object({ audioText: z.string().min(1), plays: z.number().int().positive().default(2), items }).strict()).min(1)
+  }),
+  z.object({
+    ...sectionBase,
+    kind: z.literal('writing'),
+    tasks: z
+      .array(
+        z.object({
+          prompt: z.string().min(1),
+          points: z.array(z.string().min(1)).min(1), // what the text must cover
+          words: z.tuple([z.number().int().positive(), z.number().int().positive()])
+        })
+      )
+      .min(1)
+  }),
+  z.object({
+    ...sectionBase,
+    kind: z.literal('speaking'),
+    stages: z
+      .array(
+        z
+          .object({
+            kind: z.enum(['introduction', 'conversation', 'picture']),
+            prompts: z.array(z.string().min(1)).min(1),
+            images: z.array(z.string().startsWith('/')).min(1).optional() // files under app/static
+          })
+          .refine((s) => s.kind !== 'picture' || s.images, 'a picture stage needs images')
+      )
+      .min(1)
+  })
+]);
+
+// A paper says how it is passed (app/src/lib/engine/exam-rules.ts judges it). Every threshold a rule
+// names must be reached; `sections` narrows a rule to some sections, such as the written part.
+const passRule = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    label: z.string().min(1),
+    sections: z.array(z.string()).min(1).optional(),
+    minPoints: z.number().positive().optional(), // of the sections' total
+    minEach: z.number().positive().max(1).optional(), // share of the points, in every section
+    minAverage: z.number().positive().max(1).optional() // mean of the sections' shares
+  })
+  .strict()
+  .refine((r) => r.minPoints ?? r.minEach ?? r.minAverage, 'a pass rule needs minPoints, minEach or minAverage');
+
+export const examSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    exam: z.enum(['cultural', 'ecl']),
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
+    title: z.string().min(1),
+    description: z.string().optional(),
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    passRule: z.array(passRule).min(1),
+    sections: z.array(sectionSchema).min(1)
+  })
+  .superRefine((p, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (p.exam === 'ecl' && !p.level) fail('an ecl paper needs a level');
+    const sectionIds = p.sections.map((s) => s.id);
+    if (new Set(sectionIds).size !== sectionIds.length) fail('duplicate section id');
+    const itemIds = p.sections.flatMap((s) => ('parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : []));
+    if (new Set(itemIds).size !== itemIds.length) fail('duplicate item id');
+    for (const s of p.sections) {
+      if (!('parts' in s)) continue;
+      const sum = s.parts.flatMap((part) => part.items).reduce((n, i) => n + i.points, 0);
+      if (Math.abs(sum - s.points) > 1e-6) fail(`section ${s.id}: says ${s.points} points, its items add up to ${sum}`);
+    }
+    for (const rule of p.passRule) {
+      const named = rule.sections ?? sectionIds;
+      for (const id of named) if (!sectionIds.includes(id)) fail(`pass rule ${rule.id}: no section ${id}`);
+      const max = p.sections.filter((s) => named.includes(s.id)).reduce((n, s) => n + s.points, 0);
+      if ((rule.minPoints ?? 0) > max) fail(`pass rule ${rule.id}: needs more points than there are`);
+    }
+  });

@@ -1,0 +1,182 @@
+/**
+ * Mock exams: what a paper is, how an answer is scored and whether the paper is passed.
+ * Pure. The official rules are in docs/exams/; a paper declares its own as data (`passRule`).
+ */
+import { classifyAnswer, type AnswerClass } from './validate';
+
+export type ItemType = 'mcq' | 'dropdown' | 'fill_blank' | 'match';
+export type Item = {
+  id: string;
+  type: ItemType;
+  points: number;
+  explanation: string;
+  payload: {
+    prompt: string;
+    options?: string[];
+    correctIndex?: number; // mcq
+    correct?: string; // dropdown
+    answer?: string; // fill_blank
+    accept?: string[];
+    left?: string[]; // match
+    right?: string[];
+    pairs?: [number, number][];
+    translation?: string;
+  };
+};
+export type Part = { text?: string; audioText?: string; audioUrl?: string; plays?: number; items: Item[] };
+export type SectionKind = 'quiz' | 'reading' | 'listening' | 'writing' | 'speaking';
+export type SectionPayload = { parts?: Part[]; tasks?: unknown[]; stages?: unknown[] };
+export type Section = { id: string; kind: SectionKind; title: string; minutes: number; points: number; payload: SectionPayload };
+
+export type PassRule = {
+  id: string;
+  label: string;
+  sections?: string[];
+  minPoints?: number;
+  minEach?: number;
+  minAverage?: number;
+};
+export type Paper = {
+  id: string;
+  exam: 'cultural' | 'ecl';
+  level: string | null;
+  title: string;
+  status: string;
+  passRules: PassRule[];
+  sections: Section[];
+};
+
+/** mcq: the option's index. match: the chosen right-hand index for each left item. Else: the text. */
+export type Answer = number | string | (number | null)[];
+export type Answers = Record<string, Answer>;
+
+export type AttemptState = {
+  paper: Paper; // as it was when the attempt started
+  sections: Record<string, { startedAt: string; finishedAt?: string }>;
+  plays: Record<string, number>; // "<sectionId>:<part>"
+};
+
+export type ItemScore = { got: number; result: AnswerClass; given: string; right: string };
+export type SectionScore = { id: string; title: string; got: number; max: number; available: boolean };
+export type Verdict = { id: string; label: string; passed: boolean; leftOut: string[] };
+export type Scores = { sections: SectionScore[]; verdicts: Verdict[]; items: Record<string, ItemScore> };
+
+/** Writing and speaking cannot be sat yet: they are skipped and left out of the score. */
+export const isAvailable = (s: { kind: SectionKind }) => s.kind !== 'writing' && s.kind !== 'speaking';
+
+export const itemsOf = (s: Section) => (s.payload.parts ?? []).flatMap((p) => p.items);
+
+export const MAX_ANSWER = 200;
+
+/** The answer as it may be stored, or null if it is not an answer to this item. Undefined: unanswered. */
+export function cleanAnswer(item: Item, value: unknown): Answer | null | undefined {
+  const p = item.payload;
+  const index = (v: unknown, n: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < n;
+  if (value === null || value === '') return undefined;
+  if (item.type === 'mcq') return index(value, p.options!.length) ? (value as number) : null;
+  if (item.type === 'match') {
+    if (!Array.isArray(value) || value.length !== p.left!.length) return null;
+    if (!value.every((v) => v === null || index(v, p.right!.length))) return null;
+    return value.every((v) => v === null) ? undefined : (value as (number | null)[]);
+  }
+  if (typeof value !== 'string') return null;
+  if (item.type === 'dropdown') return p.options!.includes(value) ? value : null;
+  return value.replaceAll('\0', '').slice(0, MAX_ANSWER) || undefined;
+}
+
+/**
+ * Points are only given for a right answer: missing accents score nothing (the review says so).
+ * A match item shares its points equally between its pairs.
+ */
+export function scoreItem(item: Item, value: Answer | undefined): ItemScore {
+  const p = item.payload;
+  const single = (result: AnswerClass, given: string, right: string) => ({
+    got: result === 'correct' ? item.points : 0,
+    result,
+    given,
+    right
+  });
+  if (item.type === 'mcq') {
+    return single(value === p.correctIndex ? 'correct' : 'wrong', p.options![value as number] ?? '', p.options![p.correctIndex!]);
+  }
+  if (item.type === 'dropdown') {
+    return single(value === p.correct ? 'correct' : 'wrong', (value as string) ?? '', p.correct!);
+  }
+  if (item.type === 'fill_blank') {
+    const given = (value as string) ?? '';
+    const classes = [p.answer!, ...(p.accept ?? [])].map((a) => classifyAnswer(given, a));
+    const result = classes.includes('correct') ? 'correct' : classes.includes('accent') ? 'accent' : 'wrong';
+    return single(result, given, [p.answer!, ...(p.accept ?? [])].join(' / '));
+  }
+  const chosen = (value as (number | null)[] | undefined) ?? [];
+  const rightOf = new Map(p.pairs);
+  const hits = p.left!.filter((_, l) => chosen[l] === rightOf.get(l)).length;
+  const list = (pick: (l: number) => number | null | undefined) =>
+    p.left!.map((left, l) => `${left} → ${p.right![pick(l) ?? -1] ?? '—'}`).join('; ');
+  return {
+    got: (item.points * hits) / p.left!.length,
+    result: hits === p.left!.length ? 'correct' : 'wrong',
+    given: value === undefined ? '' : list((l) => chosen[l]),
+    right: list((l) => rightOf.get(l))
+  };
+}
+
+// Thirds of a point from a match item must not miss a threshold by rounding.
+const atLeast = (value: number, min: number) => value >= min - 1e-9;
+
+/** One verdict per rule, over the sections that could be sat. A rule with none of those is left out. */
+export function judge(rules: PassRule[], sections: SectionScore[]): Verdict[] {
+  return rules.flatMap((rule) => {
+    const scope = sections.filter((s) => !rule.sections || rule.sections.includes(s.id));
+    const sat = scope.filter((s) => s.available);
+    if (!sat.length) return [];
+    const points = sat.reduce((n, s) => n + s.got, 0);
+    const shares = sat.map((s) => s.got / s.max);
+    const passed =
+      (rule.minPoints === undefined || atLeast(points, rule.minPoints)) &&
+      (rule.minEach === undefined || shares.every((s) => atLeast(s, rule.minEach!))) &&
+      (rule.minAverage === undefined || atLeast(shares.reduce((a, b) => a + b, 0) / shares.length, rule.minAverage));
+    return [{ id: rule.id, label: rule.label, passed, leftOut: scope.filter((s) => !s.available).map((s) => s.title) }];
+  });
+}
+
+export function scorePaper(paper: Paper, answers: Answers): Scores {
+  const items: Record<string, ItemScore> = {};
+  const sections = paper.sections.map((s) => {
+    let got = 0;
+    for (const item of isAvailable(s) ? itemsOf(s) : []) {
+      items[item.id] = scoreItem(item, answers[item.id]);
+      got += items[item.id].got;
+    }
+    return { id: s.id, title: s.title, got, max: s.points, available: isAvailable(s) };
+  });
+  return { sections, items, verdicts: judge(paper.passRules, sections) };
+}
+
+/** A section as the learner may see it while sitting it: no answers, no explanations, no recording's text. */
+export function publicSection(s: Section) {
+  return {
+    id: s.id,
+    kind: s.kind,
+    title: s.title,
+    points: s.points,
+    parts: (s.payload.parts ?? []).map((part) => ({
+      text: part.text,
+      plays: part.audioUrl ? (part.plays ?? 2) : undefined,
+      items: part.items.map(({ id, type, points, payload: { prompt, options, left, right } }) => ({
+        id,
+        type,
+        points,
+        payload: { prompt, options, left, right }
+      }))
+    }))
+  };
+}
+export type PublicItem = ReturnType<typeof publicSection>['parts'][number]['items'][number];
+
+/** For the pages before the exam: the sections without their content. */
+export const outline = (paper: Paper) =>
+  paper.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind, minutes: s.minutes, points: s.points, available: isAvailable(s) }));
+
+export const points = (n: number) => String(Math.round(n * 100) / 100);
+export const minutesLabel = (m: number) => (m >= 1 ? `${Math.round(m)} min` : `${Math.round(m * 60)} s`);
