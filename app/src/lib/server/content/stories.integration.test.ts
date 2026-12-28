@@ -89,6 +89,14 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     }
   });
 
+  it('stores the exam topic, and takes it away when it leaves the file', async () => {
+    const topic = () => rows('SELECT exam_topic FROM stories WHERE id=$1');
+    await load((s) => (s.examTopic = 'rights-duties'));
+    expect(await topic()).toEqual([{ exam_topic: 'rights-duties' }]);
+    await load();
+    expect(await topic()).toEqual([{ exam_topic: null }]);
+  });
+
   describe.each<[string, RegExp, 'current' | 'stale', (s: any) => void]>([
     ['a stale pass', /changed since it passed/, 'stale', () => {}],
     // Its record matches: the gloss alone refuses it.

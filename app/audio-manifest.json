@@ -1933,6 +1933,23 @@
    }
   ]
  },
+ "0a4dd4d85c90c96e0346": {
+  "text": "Most a béka is az ágyban van.",
+  "chars": 29,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "80090432a56ce334c9cee3ce4e56e31fd495011c5256db2896c537d4cfbd1477",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4d5feca99b1603c2cbb89e42a909f884a8591411ab217f3dceeaa1c167f645f1",
+    "qa": "pass"
+   }
+  ]
+ },
  "0a4f5b57d6656592aaab": {
   "text": "– Emma vagyok, az új szomszéd.",
   "chars": 30,
@@ -3510,6 +3527,29 @@
    }
   ]
  },
+ "12eb91356795d36229d2": {
+  "text": "– Vau! Én vagyok, a kutya.",
+  "chars": 26,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9411237d08070fd21c2e90e1d0c1409623e9673b5f9ef2e459432b8b8bde5e2b",
+    "qa": "listen",
+    "heard": "Wow! Én vagyok a kutya.",
+    "why": "word error rate 0.20, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "c1264c9ce5b096ccf26838ca142e64a8b7397921352ed097eae4004939c43d1e",
+    "qa": "listen",
+    "heard": "Wow! Én vagyok a kutya!",
+    "why": "word error rate 0.20, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "134defe88cd86157f73f": {
   "text": "kertben",
   "chars": 7,
@@ -3638,6 +3678,23 @@
    {
     "voice": "m",
     "sha256": "1bfdf773d1c0b9d4a8852db576c6835c18f8324e72068ac8a32690dafda4ceb5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "13f138bb620a99f9974f": {
+  "text": "– Nem! Az ég csak éhes.",
+  "chars": 23,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "21a9abae7134b0ae0ac63402b15d362b4150b31ead1a737f7f12e52ea2ccdd2f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0f421464fc00513226c76a09da37213ea7c3773178e5c60fb04d13f8e8a730c3",
     "qa": "pass"
    }
   ]
@@ -5112,6 +5169,23 @@
    }
   ]
  },
+ "1c16eafe293fa6e53984": {
+  "text": "Péter nevet.",
+  "chars": 12,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a44fdb310058b6cc61f4005606a98245809a0f545ca06633b60f81411844f4bd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4eff2af5e0fa1fbf6409a0f2d49b32aa5a51fd52ae29dfb7fb4f472e34363279",
+    "qa": "pass"
+   }
+  ]
+ },
  "1c3e54e4b55ef5672d4f": {
   "text": "– Ma nagyon szép idő lesz! – A férfi a tévében mosolyog.",
   "chars": 56,
@@ -5447,6 +5521,23 @@
    }
   ]
  },
+ "1de3fb4584fd2cce9527": {
+  "text": "Este van. Péter az ágyban van.",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "16450e8bd4ce39fa8632a9586a6c8bf2e2d26581307c9963679d5e43105053b1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e1b484d65dbd7ec42a5201e73b9c3e3267a32290f9f76bf1faa02f2c64b0dfa7",
+    "qa": "pass"
+   }
+  ]
+ },
  "1e0ba7ddc773764df6f6": {
   "text": "– Köszönöm! De itt van még egy torta!",
   "chars": 37,
@@ -5506,6 +5597,23 @@
    {
     "voice": "m",
     "sha256": "86903905788b16f4f9fa91480d66e2f91046bdd0c1bef38d8f191990d67d7cdb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1e7049438baf0e5d7688": {
+  "text": "– Igen, van még hely!",
+  "chars": 21,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6b51ce9d8c36dea07eaf9c8a9f8201616ceceac420c0bd1a67930df76dd5962d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7e5b70a1524059fbcfb27fc897441192bc4ba4fe6bffde1a1d8b5da062257cb3",
     "qa": "pass"
    }
   ]
@@ -7176,6 +7284,23 @@
    }
   ]
  },
+ "26c64680d36217b53296": {
+  "text": "Most Péter olvas mesét.",
+  "chars": 23,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "50bd0cd54b865f6f15d3c52c837b5d980511881fbf8ca8718f5004941e577364",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4c526940a9003e60e2ec128c8e185eb0a74482eb6c15460ea74656bfde3f34e8",
+    "qa": "pass"
+   }
+  ]
+ },
  "27012a9e770899717bdb": {
   "text": "Ők nem beszélnek angolul.",
   "chars": 25,
@@ -7420,6 +7545,27 @@
     "voice": "m",
     "sha256": "b363ec64b8f1b461b2105f21608a52a45ae85db14a3e44dffce36c55f6d24f68",
     "qa": "pass"
+   }
+  ]
+ },
+ "28c0548618d9983d147e": {
+  "text": "– Miau! Én is félek!",
+  "chars": 20,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5659e95fa3e33619106d7a994fa4a657a959ad769cd4f1c70ed132c516f83e64",
+    "qa": "listen",
+    "heard": "Nyáú! Én is félek.",
+    "why": "word error rate 0.25, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "7555d4b3e13494e02e9c929cd71cec9c3117638acdd042d2911eb5eea501b64e",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -9569,6 +9715,23 @@
    }
   ]
  },
+ "34697612025e24ef3348": {
+  "text": "– Jó, de csak egyet!",
+  "chars": 20,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e3d3e321d26eb631af8640a3b476ec2fd0636de0a1cc222ac379fe18270ed892",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "68981e5416c2f8c426c7fc7b17e2a52ff263e3cc6c84a1f78f1ebc0052305ac4",
+    "qa": "pass"
+   }
+  ]
+ },
  "34968f1eb1c92462bb1e": {
   "text": "Péternek írok.",
   "chars": 14,
@@ -10634,6 +10797,23 @@
    }
   ]
  },
+ "3a2f663aac4d5eeed9da": {
+  "text": "Most mindenki az ágyban van.",
+  "chars": 28,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7e7a88f8cd299e70a08656baf239ef0ee2af58376a8480dd5a758777380ae8bf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "191a274732c5ce74bee8fa17d3e62ad7637d6bccd1931a5db3d457d7f57713c7",
+    "qa": "pass"
+   }
+  ]
+ },
  "3a33938cbfc0220352b0": {
   "text": "tanulok",
   "chars": 7,
@@ -10784,6 +10964,23 @@
    {
     "voice": "m",
     "sha256": "f6521d64db26d1a961d7987189bacc4f537677e3224ca686074a52ede6ecc97d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3bac65eafd0e1f474bac": {
+  "text": "– Brekeke! Esik az eső! De szép este van!",
+  "chars": 41,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3ad99a58a0cfe0615f2f8b1b2be1401c79d7704f88ce5ce5ca999825ac5e862c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e9159bbec5f349f685bd1b2d3e65f6f9714f141e6fcd11ab1791ee16d4802fb2",
     "qa": "pass"
    }
   ]
@@ -11406,6 +11603,23 @@
    }
   ]
  },
+ "3dc93ca2e7d8a8cf4f65": {
+  "text": "– Ki vagy te?",
+  "chars": 13,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19a14dfba89dac1342885797be4bef971ca5aabdd47f11b917fb5b9dbac80579",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2a5e1d0c4a5b0b857e31facf204da913602a25935502d22aa4653e0ae9f4f01b",
+    "qa": "pass"
+   }
+  ]
+ },
  "3de74f20cdb2c0c4b1b8": {
   "text": "Péternek nincs autója.",
   "chars": 22,
@@ -11977,6 +12191,23 @@
    }
   ]
  },
+ "4064894b18439028f49a": {
+  "text": "– Hol van a macska?",
+  "chars": 19,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cc2e3f2719a0a0123c1c846bc12d45d68e1845129447fcb83d4fd55d58d58e47",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6444d67bd1e65103824da625f8eae398328c9bf443656064317acf4f38dd6fb6",
+    "qa": "pass"
+   }
+  ]
+ },
  "4074223ccdf324de2448": {
   "text": "főztetek",
   "chars": 8,
@@ -12043,6 +12274,23 @@
    {
     "voice": "m",
     "sha256": "04a12e699046677d29d4a5fe1628b2252e27773b4bf3d8bfec526be4ee971fac",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4099a68c7ae0be68f04f": {
+  "text": "Most nagymama olvas mesét.",
+  "chars": 26,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c3c3cd452d28f6312aad208942f2973fc94bb9733443f5c91be534d6c7fb5c9c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ba267d1b576966d2d4f3cd941cf56e35cb4b191b6310b7172547d91aeae1911f",
     "qa": "pass"
    }
   ]
@@ -12600,6 +12848,23 @@
    }
   ]
  },
+ "43af7ffa2e05d5f66132": {
+  "text": "– Jó reggelt? De most éjszaka van!",
+  "chars": 34,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6bfb11e86df7156d9f0e3423c34226f74d9654a98ed2f1fffa8b874fffe77fe9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4e5d51267e1307f155d94d44412f147e4b4491a33319e1c9192fdc20745a85d9",
+    "qa": "pass"
+   }
+  ]
+ },
  "43b481cbde203d56d5db": {
   "text": "Szeretem a kávét — why -em?",
   "chars": 27,
@@ -12841,6 +13106,23 @@
    }
   ]
  },
+ "4532d7cf499ab78589be": {
+  "text": "Péter nevet. A kutya nevet. A macska is nevet.",
+  "chars": 46,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fba743f18c4d37482ff989d6827d580b13c7e730bf9e6838663377d2ef82d54d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "324f65869aa297e9fa808785b3631ad0dbbb1ffaa24721f4744cbd546939b3b1",
+    "qa": "pass"
+   }
+  ]
+ },
  "454777ff9a736c7c5bed": {
   "text": "– David, miért van itt hét kenyér?",
   "chars": 34,
@@ -12946,6 +13228,29 @@
    }
   ]
  },
+ "45a8f4af02f57b40bd1e": {
+  "text": "– Vau! Ez egy farkas!",
+  "chars": 21,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "70705afa75edd2397954d18bcc18c7d503859292569bc0620de002fa9770486d",
+    "qa": "listen",
+    "heard": "Wow! Ez egy farkas!",
+    "why": "word error rate 0.25, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "31fd57dbbc81af642a6e1267af370daa68af60f8304e2895b54e0e4e28760f2d",
+    "qa": "listen",
+    "heard": "Wow, ez egy farkas!",
+    "why": "word error rate 0.25, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "45af4aa0a73954a24099": {
   "text": "Péter Budapesten lakik.",
   "chars": 23,
@@ -13029,6 +13334,23 @@
    {
     "voice": "m",
     "sha256": "f4f23f0db03e3d7add881ef49baf7b24df994c5a975ab820b5594a2d21949c14",
+    "qa": "pass"
+   }
+  ]
+ },
+ "46301ac3e8bf1cc4ff22": {
+  "text": "Péter az ablakban áll.",
+  "chars": 22,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c5f4bb157a504e2fa9e877b062aab7bca36aca0f952c2ca8bdadf6687476fc19",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f9bb447c1780c76b3ac0f364fddee96e32924de2e511a4c79367e0b636a0335e",
     "qa": "pass"
    }
   ]
@@ -13982,6 +14304,29 @@
     "voice": "m",
     "sha256": "2e8ec1a13fa9fa22643392c1a13899868b326932a63eb1db757338b2248c696e",
     "qa": "pass"
+   }
+  ]
+ },
+ "49e8bff594d7260931c9": {
+  "text": "Hrrr… Apa alszik! Péter nem alszik.",
+  "chars": 35,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6b1700bcdd0f24523cfc0d9106b7e2c38f86a262e0e14389d6645a2316312892",
+    "qa": "listen",
+    "heard": "Hmmm. Apa alszik. Péter nem alszik.",
+    "why": "word error rate 0.17, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "3845064b811cdcf87ba10995590d06853366054f506bb9a5584239861e305f31",
+    "qa": "listen",
+    "heard": "Apa alszik. Péter nem alszik.",
+    "why": "word error rate 0.17, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -15180,6 +15525,23 @@
    }
   ]
  },
+ "4ef36b38ddbf5e77f8ad": {
+  "text": "Most csend van. Csak a hó esik.",
+  "chars": 31,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8adcfb5345d8f7cd7ec8a3c8579bda9777277b3e5fe6e91ab16a60ac6977d5c2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eaecb08086eab78b1acc4e360f8d2bf99262ef4f249a0f9e16d89baaa7230132",
+    "qa": "pass"
+   }
+  ]
+ },
  "4f1ea4f09db2aaafb0a9": {
   "text": "el",
   "chars": 2,
@@ -15324,6 +15686,23 @@
    {
     "voice": "m",
     "sha256": "b44013e1aa59bbb54e0b975c7cc19d2e8b3ed8b2fca526fff965129c5608c4e6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4f7f83f48623b5c5808a": {
+  "text": "– Brekeke! Ez egy elefánt!",
+  "chars": 26,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7b33bcf33fe8df3237f3f75a0d082acbe915ada8e8a3996a35484ea36e154b50",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d462c9d9a09ab760be8ef4d308c8f71185769077352074e3e87b7fec1518566b",
     "qa": "pass"
    }
   ]
@@ -16536,6 +16915,23 @@
    }
   ]
  },
+ "55d65cb16e7183be27d2": {
+  "text": "Anya mesét olvas.",
+  "chars": 17,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3953666b9e8e955cdbf1b948594e1fa937128303baa6548199db9ec267a19d4b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ed430575dcab73ec3e1627f9a2a60f5b2964644f5be325c1e65238501b9f8991",
+    "qa": "pass"
+   }
+  ]
+ },
  "5605cdfaf796de7729b6": {
   "text": "Nekem van egy kutyám.",
   "chars": 21,
@@ -16839,6 +17235,23 @@
    {
     "voice": "m",
     "sha256": "276ddb3b4620c4611cab9fa593cf649e6d1eafe7e99b363afda7e871bb8e4ee4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "56ce45a5b90bef868e14": {
+  "text": "– És? Mit csinál a nyúl?",
+  "chars": 24,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "107307ef4b02256f307b9e090e16f958f99977e5d51bc8a03bf43231362d1df6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c310c009eadcc6734504d1fbb7c1c1d072c2140c58e56f5a2c368057753e6518",
     "qa": "pass"
    }
   ]
@@ -17545,6 +17958,23 @@
    }
   ]
  },
+ "5b96cf155e2be20768dd": {
+  "text": "– Brekeke! Hideg? Akkor ez fagylalt!",
+  "chars": 36,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6a09974849828333241f5fb69b8e16043442ace2689d1490d7125742ff7fe7a6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "79584b68ebdf40c235c84f5c8bd56d68f22df88c19a7939943e3bd535b3e6907",
+    "qa": "pass"
+   }
+  ]
+ },
  "5b993dadc208e9780086": {
   "text": "– Mert Apa nagyon kedves, de nem jó szakács!",
   "chars": 44,
@@ -17800,6 +18230,23 @@
    }
   ]
  },
+ "5cd5115c052b4a54d408": {
+  "text": "– Hapci! Ez nem fagylalt!",
+  "chars": 25,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3ef1d1d377a849b212f5a8de3c38f2af44e6387be6be73d833fd08816703f3a9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "aff82198e086ee17161e11ad7969ba37e188c09528c455b386e01087a284e251",
+    "qa": "pass"
+   }
+  ]
+ },
  "5cf950d2f9e8e23d9a6e": {
   "text": "beszél",
   "chars": 6,
@@ -17839,6 +18286,23 @@
    {
     "voice": "m",
     "sha256": "7fbc7c29817903e86287f948c237f974c714c1f2376789f4936e1a2e7db16113",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5d73c5b025e9a1c69c4b": {
+  "text": "– Miau! Ez liszt!",
+  "chars": 17,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f3a36a47485129912d083aaa6bfa339c56d38c16a44e0238b0fd253327d24e9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c7eb3e59a25d3e9db22ddc18821f4810a0f85a78d9cb3e98ec1992801e3b43ab",
     "qa": "pass"
    }
   ]
@@ -18878,6 +19342,23 @@
    }
   ]
  },
+ "61e60455169f1b605bba": {
+  "text": "– Jaj! Ez nem cukor! Ez hideg!",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2b41cf6310d832564c5db18b7ae5262eb73616b18dee9713cef2ec494af86e5e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2f596a4cc70b29f91176ee821fcc99612226e9aea520f53c9e970cfe5cae3d00",
+    "qa": "pass"
+   }
+  ]
+ },
  "6222d1497bbd050bf93d": {
   "text": "Jön Paprika, a kiscica.",
   "chars": 23,
@@ -19006,6 +19487,23 @@
    }
   ]
  },
+ "6295bd6cba0983a3e332": {
+  "text": "Bumm! Péter már nincs az ágyban.",
+  "chars": 32,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "906bd08932f7f6113b96f352ed321ca8ff19104ea34c47ad6ccaa0140e8081de",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c13dcb2b695b6056223dd8a5e41279cb65ac13c6f16e6ba0a5b96747d0be0597",
+    "qa": "pass"
+   }
+  ]
+ },
  "62a501df4a99c0b6a534": {
   "text": "harmincnyolc",
   "chars": 12,
@@ -19014,6 +19512,23 @@
    {
     "voice": "n",
     "sha256": "b63323c400dd0c3b55662ab2eb66efca5de1ed7d80fc307a0b329baa2a11c319",
+    "qa": "pass"
+   }
+  ]
+ },
+ "62ab6c25ec231de58b91": {
+  "text": "Péter a takaró alatt van.",
+  "chars": 25,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f37e6bb1eeae6a90fa13a13681f95182efa79775cc11e24996cc8ed223290034",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0189d30d2d55ae6f41fd5cc0fc7ae2025d6dcdc13514543931e9281e58eb0da1",
     "qa": "pass"
    }
   ]
@@ -19687,6 +20202,23 @@
    }
   ]
  },
+ "66248be0ec9e7b01fd67": {
+  "text": "– Egy kis nyúl az erdőben él, és…",
+  "chars": 33,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "21a5d38c2bc0951a83d08e1a68e53c90c023e3ef162b7a2f1699856ab482e3c3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a5a41673478deb777fc80fd0cf44ec48b5f31e3e2e7aea3e166c511b4b425724",
+    "qa": "pass"
+   }
+  ]
+ },
  "662677ccdbd85ac37e18": {
   "text": "A posta vasárnap zárva van.",
   "chars": 27,
@@ -20264,6 +20796,23 @@
    }
   ]
  },
+ "6923703434c4bf4741fc": {
+  "text": "A béka sokat eszik.",
+  "chars": 19,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9f6eb07c484d1f69acdee2751d68b32d4d5e61ac7ee9beaebcd625859902658a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f0ebf45f09abadbcf02a808923877b108b25ed805bd134f267fafe93fb985d44",
+    "qa": "pass"
+   }
+  ]
+ },
  "692de2efa238dfcbbc22": {
   "text": "– De mi lesz most? Sok a kenyér!",
   "chars": 32,
@@ -20579,6 +21128,24 @@
    }
   ]
  },
+ "6af68fcb577a67f787f5": {
+  "text": "Vége.",
+  "chars": 5,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9e82a95edada5d1f647c9597270994aad3d7c96124a1fb0068d78cb5e846476d",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "239a37ad76ef7fcfeeab6d148e41efd6052521659442ac178efbe81800c8516f",
+    "qa": "pass"
+   }
+  ]
+ },
  "6af809be63798fdbf808": {
   "text": "fél kilenc",
   "chars": 10,
@@ -20717,6 +21284,29 @@
    }
   ]
  },
+ "6be49fbe6b8f441f0ebc": {
+  "text": "– Vau! Ez cukor!",
+  "chars": 16,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6910161e3f06759ee10a566edb99f6e08e3a4e856f6c24da5268c1a08fdfd299",
+    "qa": "listen",
+    "heard": "Wow, ez cukor!",
+    "why": "word error rate 0.33, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "e6e3e98c586653196f287c04921dca796cda4810c9590367715dba5510c1960c",
+    "qa": "listen",
+    "heard": "Wow, ez cukor!",
+    "why": "word error rate 0.33, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "6beb25642aa5b95d8055": {
   "text": "Emma nem ért semmit. Itt jön Kati néni.",
   "chars": 39,
@@ -20730,6 +21320,23 @@
    {
     "voice": "m",
     "sha256": "823eac069f6af9bc904607059504e5efdcc5544cd02ecedd826f07433d6b88c4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6c017b562e64ee9b8433": {
+  "text": "A macska is eszik egy kicsit.",
+  "chars": 29,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "31a29ed1612e5c4bdefa18ce77070c9ef3f30da6d54c1ece33d3fcdfe913fde2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3a8a04d06b66dc725a9be82f45d2fd8586b6173ad83940c6d73542cd52e5ca13",
     "qa": "pass"
    }
   ]
@@ -21285,6 +21892,23 @@
    {
     "voice": "m",
     "sha256": "7c7d9d892afeb26091e275e7091f259c61ff396dd6b0f940001e5d7e4690592c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6f3af8d983e663e93701": {
+  "text": "– Igen! Én éjszaka nem alszom.",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "92b6a85470d56c490eabbafff0cfe6a6405eff70fc65e47620894b4a22d825b8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "68b43f40ede2069d0e59e5a6855ae6c76d8ab4ef2ca7dcd3bab3ce7ace59708d",
     "qa": "pass"
    }
   ]
@@ -22622,6 +23246,23 @@
    }
   ]
  },
+ "78471bdb64aea4f86ad3": {
+  "text": "Most a kacsa is az ágyban van.",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9d1f12ca1a46dba18ea02c8ae89058f3aae5be14e5e79f0571143614475e8028",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b9d2e6c76b7f8953c453c40cf26db91e58e659ee71988cdb587cc712f311535a",
+    "qa": "pass"
+   }
+  ]
+ },
  "785fd8221e86ef268894": {
   "text": "színész",
   "chars": 7,
@@ -22914,6 +23555,23 @@
    }
   ]
  },
+ "7a6dbbd55ec059296b7a": {
+  "text": "– Brekeke! Én vagyok, a béka.",
+  "chars": 29,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "96a238865f3d84516f49bee9fcc64f6cd5b2db8128532cc572756b0f5ad77406",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "990a18762f0cf52a56aeb332c174c473ac79fd3716395ca49cf49a31ff7a6320",
+    "qa": "pass"
+   }
+  ]
+ },
  "7a9405dbb740ae9ed3c3": {
   "text": "Várom a buszt.",
   "chars": 14,
@@ -23170,6 +23828,23 @@
    }
   ]
  },
+ "7b6e42350d04826a0e2f": {
+  "text": "– Jaj! Ez nem liszt! Ez hideg!",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fe321d5604ce48a0af273d0e3357206a7b56e5ac246bc416a3583833006fe63c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "81f65770254bf8a764af0655b9f2f86e8e63d84c482018c93d2adbb10f8085b1",
+    "qa": "pass"
+   }
+  ]
+ },
  "7b7a0fc7d8624eecfb7e": {
   "text": "Holnap jövök.",
   "chars": 13,
@@ -23220,6 +23895,23 @@
    {
     "voice": "m",
     "sha256": "4b58c872883cb1260ca8fa51315b7302e3f1d4a8135c43ad77a4859fe65a1117",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7bbc21e41289ed777280": {
+  "text": "– Én vagyok, Péter!",
+  "chars": 19,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b1d78016d4ef2e787afff524e94479160e5a17385627379bb228a0a2501226b0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bded4c104b7e81b20e81b01058cfba93fa1f92bfecbce4fe6df38a8374784f19",
     "qa": "pass"
    }
   ]
@@ -23419,6 +24111,23 @@
    {
     "voice": "m",
     "sha256": "0906ae214f2b6de15f7723c7567369134e16a887289ae7f4445e63f1b3624f8d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7d259cf8699b1e41daa6": {
+  "text": "– Én nem félek! Itt jó meleg van.",
+  "chars": 33,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c5cefb6623ce3ca0ab85a7d3a07c5b1a7b849791827f785c1511cc2d5270991b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "36c15a225d600b29ee27326bbfd701d8416ac6c8a5b71a724d3850577ea1b3bf",
     "qa": "pass"
    }
   ]
@@ -23975,6 +24684,23 @@
    {
     "voice": "m",
     "sha256": "6f5c8de0f6ec0abc8735723e0b60be992454ba08afe3c8c934cf74eb1185b458",
+    "qa": "pass"
+   }
+  ]
+ },
+ "80f82e097157c8ab4434": {
+  "text": "– Vau! Félek!",
+  "chars": 13,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f1d0eeeff53320334226ef001bb2b31bdc34e7cafc4b18fe0a787af7643dfa1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c820af3ccd062e109a52bfb4281066ceff773e2b9eb482fd596b2dd4e5c7c22e",
     "qa": "pass"
    }
   ]
@@ -24818,6 +25544,23 @@
    }
   ]
  },
+ "866ff3eaf62939de5533": {
+  "text": "– A kis nyúl is alszik. Vége.",
+  "chars": 29,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ec61bd2dae6f5b0e07643661c54203e6eeb8c55c0709d15b16f5ed58b801fd94",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "013e8240195c930cb5c00d37fc42ef9ffc6c0a7b1fe5cfec57dd3cc45201a562",
+    "qa": "pass"
+   }
+  ]
+ },
  "867afa2f12289b3cdb95": {
   "text": "– A fa alatt van?",
   "chars": 17,
@@ -24866,6 +25609,23 @@
    {
     "voice": "m",
     "sha256": "b4ebed2fe874fe64bacc9b74c953f9b68c60b41b3c9b4fee47e0f50e381b7603",
+    "qa": "pass"
+   }
+  ]
+ },
+ "86b13282a3ce6165fa97": {
+  "text": "– Hol van a kutya?",
+  "chars": 18,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1b6ec55847e51c603fb82bfe946e888914b90d7083b5da0e25c862fc8bed104b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "432f9cc78457b5f8cdac47eca5a9939e91c11d2f7effb587b558c4bf52de4412",
     "qa": "pass"
    }
   ]
@@ -25099,6 +25859,23 @@
    {
     "voice": "m",
     "sha256": "c6deff824fb8140ee638aea4cf7518a975004fed56eabe61c7b113c4aca0b84b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "884a503e957e1fcee73c": {
+  "text": "A kutya nagy. Nagyon nagy!",
+  "chars": 26,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "83d0375391d94d2ef2ebe499c8d8eb77e13d43e636d1555e51279990cdd424ce",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cd8dd6a0399f3261f5387169aa6dde014ae9f5eb14a74610b165d7487fbbb4f7",
     "qa": "pass"
    }
   ]
@@ -26034,6 +26811,23 @@
    }
   ]
  },
+ "8cdb1b012dc33e61954a": {
+  "text": "Éjszaka van. A kertben sötét van.",
+  "chars": 33,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ff41cd2d4f3095896f68d1e2568530c30a7354b827d9105d2217da9bcd14d2f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1c5fc80219bbd6510a1833c1045e0f01cbb521aef000d4a98ec875ffe7a6599c",
+    "qa": "pass"
+   }
+  ]
+ },
  "8d18c932a10ec1630647": {
   "text": "hova?",
   "chars": 5,
@@ -26102,6 +26896,23 @@
    }
   ]
  },
+ "8d81ad313384a32e0faa": {
+  "text": "– Mi ez?",
+  "chars": 8,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d7df9f13c84a53d31ebd1b08e064d7db5dbaa3bd56083d62cf8626955be39176",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e11899dd264f27ca556ce1dfadd4ef6e6e4e620531342133a8f8925cb05fd1b1",
+    "qa": "pass"
+   }
+  ]
+ },
  "8dace52ab17d5bd7fa1a": {
   "text": "tanítottátok",
   "chars": 12,
@@ -26163,6 +26974,23 @@
     "voice": "m",
     "sha256": "efa95a16fc51d0b6c0ced861e65b5c5d42a9cc6635d666bd0f74442481d98669",
     "tries": 3,
+    "qa": "pass"
+   }
+  ]
+ },
+ "8df40ba0f7fdaafc9fce": {
+  "text": "– Jó reggelt, bagoly!",
+  "chars": 21,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "341967eb229dc6d547234c8eaaf8a69a4674362188743f853facfbf664ca9ddb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "13b0c0fd2bdcef4679f1d0f7e69291d8e87e2a613cd16c10f4b66331ecf0c87a",
     "qa": "pass"
    }
   ]
@@ -26518,6 +27346,23 @@
    {
     "voice": "m",
     "sha256": "4479298682cc5502493eed105702d78efee53a911816231a0e0fa2a94392cfce",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9038e804ea20854e4a9f": {
+  "text": "A kutya az ágy alatt van.",
+  "chars": 25,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2930eebb79a9563f319dfb7a52ebe3107b4cc931c3b7369be325a29e8ef3c780",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4b476dd29cfcd5998e43b718ad31a6d2ff7555e6e6a3cd50b01493dc424370b0",
     "qa": "pass"
    }
   ]
@@ -29187,6 +30032,23 @@
    }
   ]
  },
+ "9f8201963ec2336ce911": {
+  "text": "Nem félsz?",
+  "chars": 10,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19441be8020f4d068594ab1cdcb6e592d946c000fa81d7763f651de02756693e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "99ecdafd17a0e5b31f5cf2cf40363aa4db154298fb50a2b6bc5d7a551d99366b",
+    "qa": "pass"
+   }
+  ]
+ },
  "9f8461d16766ecd8b2be": {
   "text": "vagy",
   "chars": 4,
@@ -29467,6 +30329,23 @@
     "heard": "Szia Dávid! Kérek egy kis cukrot.",
     "why": "word error rate 0.17, a new take was heard the same",
     "tries": 1
+   }
+  ]
+ },
+ "a093cf4aced945735644": {
+  "text": "– És hol van a béka?",
+  "chars": 20,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a22001cbda4d5de45512a9ce028c0b3e890b89b6433b3c2f185e6c1d570114d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4fa0c0eb8a87d4cb8dfc4e239c6bbb3f4b0a9cd9bc56bc6e520e096032625342",
+    "qa": "pass"
    }
   ]
  },
@@ -29909,6 +30788,23 @@
    {
     "voice": "m",
     "sha256": "c91571c55b27c58774b2bfcc2d48110fb8a205d43d64d99c54260dae9f834fa6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a2d7e9805e8adb7acbc7": {
+  "text": "– Jó éjszakát, hó!",
+  "chars": 18,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6d3f3240d8b63fc2944e90ace2177e278f1aadc8e9b13b9693373f7c0da42512",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "88e0ca3e3357caa37d094789e2246ee1e21883df3de0023b96ff1160b9e23efd",
     "qa": "pass"
    }
   ]
@@ -33722,6 +34618,23 @@
    }
   ]
  },
+ "b9977f636fbf87f9f7b3": {
+  "text": "A kutya eszik egy kicsit.",
+  "chars": 25,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "920b39b5491f7e102170d02cb059f42ed9329b687d4c958b40d6af32f3c9eef6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "69055cdd808c164c3224b0a8643216e117ddb192f1664d56e4942ebe6a371991",
+    "qa": "pass"
+   }
+  ]
+ },
  "b99b87d59f8a2ed1d329": {
   "text": "a lakásukból",
   "chars": 12,
@@ -34488,6 +35401,23 @@
    {
     "voice": "m",
     "sha256": "b7cf07a3d32703819ca972ad040cbd1b615ad3e7f8e3cc5cc41f0581889a9908",
+    "qa": "pass"
+   }
+  ]
+ },
+ "be585507cbf567ee5289": {
+  "text": "Este van. A kert fehér!",
+  "chars": 23,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "42abc614328f32d9717e3b2aeeed5c6259e9602357eff343dce26ebfb8ead1e0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f53470ad7be6e9d83f60f16f2ad77f18c5de8361a3e656fffc137d09a662323a",
     "qa": "pass"
    }
   ]
@@ -36765,6 +37695,40 @@
    }
   ]
  },
+ "cba1b1efd146a07e3c47": {
+  "text": "Este van. Esik az eső.",
+  "chars": 22,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "386269bd6ef5bba86bcfbbd5c4394c23140aa44cca4ae181fdbffc41984db012",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "976d675f8026e973c827f20c30b40b2e655601cc65d1425fabd7c03fb96b9379",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cbb158d21fa85526a137": {
+  "text": "– Jó éjszakát, béka!",
+  "chars": 20,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d90cf088b172203861890d37d5229f8a709f7cc819d4209baa3b5394735efcff",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6c63293fcd642f9be3262dd9bc843d7d80348385cb35acda0be61b1a93e3b2c7",
+    "qa": "pass"
+   }
+  ]
+ },
  "cbbbe9e37af166073e76": {
   "text": "viszonthallásra",
   "chars": 15,
@@ -36778,6 +37742,23 @@
    {
     "voice": "m",
     "sha256": "7057e82d380ddc58e03bdf07b2ec856640b96638c138a3d2f3214b3de4902a86",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cbbccb56e09f5b823d14": {
+  "text": "Mindenki a kertben játszik.",
+  "chars": 27,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2da51bdbb7be44af1a67aedab4dd422b9de53d708b0df7d50a8244a07bf5277a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a4635309566d3f3d94195fabb9d2967a3ac7c1b91a00efa15ec25b72cdcf589a",
     "qa": "pass"
    }
   ]
@@ -37429,6 +38410,23 @@
    }
   ]
  },
+ "cf6e549c6134326d1aa5": {
+  "text": "– Jó éjszakát!",
+  "chars": 14,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3e55add402d8713e2aad54a683cb01099519543b042cc5fc8b7dda9bb2f4b237",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cf49a210d9e8c1670c3d58806b19e62fc28c0aaa58c3b08e8f0551a12ff7b632",
+    "qa": "pass"
+   }
+  ]
+ },
  "cf73315dcda40190fab8": {
   "text": "várjunk",
   "chars": 7,
@@ -37459,6 +38457,23 @@
    {
     "voice": "m",
     "sha256": "766679125e5956e87d9c2bbdc026ceb165a78914bcaa3ebcc1371d7f3e9787c0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cf95b2ad2a39e603bcfb": {
+  "text": "A macska a szekrényben van.",
+  "chars": 27,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "eb8a3badff6511d73fe507d1019134a23b94f9495704c25dc157d297ca5e805d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f011cd162a72a665870dde0fd61a8a4ce91702b3c9344ef72ba538d481f488a8",
     "qa": "pass"
    }
   ]
@@ -38364,6 +39379,23 @@
    }
   ]
  },
+ "d2f209d59da7ce3c3617": {
+  "text": "– Nem félsz, béka?",
+  "chars": 18,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "39d6064410184a52020b0f1da18d78a16b20537008fe4fc212f02a306bb35f5f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7cf44705dac352cbc3f58ae3598aff1e89507ef2ca7027a4b0af0d83d6e3cbc5",
+    "qa": "pass"
+   }
+  ]
+ },
  "d35039a063b0a60b07e8": {
   "text": "olvasna",
   "chars": 7,
@@ -39187,6 +40219,23 @@
    {
     "voice": "m",
     "sha256": "851402a795c0967e2004263b30e22b8fdd3e2121031b6c246ccab1130537b86c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d85bb72155a88cb29e9e": {
+  "text": "– Ez hó! Az első hó!",
+  "chars": 20,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ac0062675b6a9d2eefa7b359aeaffbd8fc2769e71d67f127f2da1aa8c6f9dd5a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0f6ae84f05e094644122ffdfe9eab1b977b57bbfc7c8a21034beeb2c63e1b3a0",
     "qa": "pass"
    }
   ]
@@ -40225,6 +41274,23 @@
    }
   ]
  },
+ "ddb62bb8ce3cf9a648af": {
+  "text": "– Miau! Ez egy medve!",
+  "chars": 21,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b7b2028b63b19222eed5665a2838ca3f3580f215aa9ca23be42c4ec88e8854ed",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "949b375424312ac400362609f1808739dcdda8c1f2f1c2f6e7d54aa3d4906905",
+    "qa": "pass"
+   }
+  ]
+ },
  "ddbeb28efca461948359": {
   "text": "– Halló, Anna?",
   "chars": 14,
@@ -40685,6 +41751,23 @@
    }
   ]
  },
+ "e0ccdeaa7ca718e73d9a": {
+  "text": "– Még egy mesét kérek!",
+  "chars": 22,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9edd642b5ab106531a4c5ca61f59a382d911b5615d3e41d93252ea65531e9c92",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "248f2fd817bc5c997da0bb6a86c4b240f2a4fafaec9d41e34f224bbf4bcbd821",
+    "qa": "pass"
+   }
+  ]
+ },
  "e0d046dfea480ac95e1e": {
   "text": "harmincöt forint",
   "chars": 16,
@@ -40693,6 +41776,23 @@
    {
     "voice": "n",
     "sha256": "7a3c0b970f853c011fa1fd9eefe8886f19e4b997d449affc0cf8bc00e96b2dfa",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e0d052a1a4fbe2f7ebdc": {
+  "text": "– Huhú! Egy kis bagoly vagyok. Jó reggelt!",
+  "chars": 42,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "375259155c65e24192318f1b2c7e389374be2591e9071f122f187ba2fc38140e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cb353800120a539c8af2ca5da9801a09d356f1ce86d5537010349e469979b870",
     "qa": "pass"
    }
   ]
@@ -40795,6 +41895,23 @@
    {
     "voice": "m",
     "sha256": "31a3f02e38808c360db6b1c3071ac580e7d081a1820ec852e93615441e1190fe",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e199df01f7a5b840f807": {
+  "text": "Péter ásít. A bagoly nem ásít.",
+  "chars": 30,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0a120caf301d7b3250b3c1e2536200189e1868f4bb5a88372749e54e8bc31503",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a0680396ead8cb32c235adb7b063d0eca5a0b6d32f0219df2d34d925caa7534",
     "qa": "pass"
    }
   ]
@@ -41107,6 +42224,23 @@
    {
     "voice": "m",
     "sha256": "d72f1e46f629b5298d9d259f7dd9dbddf50fddbd67968c51837eb12219035c14",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e34d96e110bee7bfc17c": {
+  "text": "– Kopp, kopp! Van még hely?",
+  "chars": 27,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a2c432ac9ccb5e9c25dc766c366867c0708a275dc365580e600db57cc44846e3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0a77bc7ff023db314d014c612050f083fed46b004a1c0b6fc7ed21cb37bafddc",
     "qa": "pass"
    }
   ]
@@ -41670,6 +42804,18 @@
    {
     "voice": "m",
     "sha256": "ca50ce194f670f62dde82bab77f6cc662eba5b6c2807aabc5af6df5a66bd265b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e6a3eb6de136cdcea806": {
+  "text": "– Kedves hallgatóink, a vendégem Fodor Ádám, aki filmfeliratokat fordít. Hogyan lett Önből filmfordító?\n– Véletlenül. Eredetileg jogásznak készültem, de az egyetem mellett egy filmfesztiválon dolgoztam, és az egyik fordító megbetegedett. Egyetlen éjszakám volt a szövegre.\n– És sikerült?\n– Tele volt hibával, de a nézők nevettek a vicceken. Akkor döntöttem el, hogy ezt akarom csinálni.\n– Miben más ez, mint egy regényt fordítani?\n– Kevés a hely. A néző csak néhány másodpercig látja a sorokat. Ezért nem az a kérdés, hogy mit írok le, hanem az, hogy mit hagyok ki.\n– Mi a legnehezebb? A szleng?\n– Azt meg lehet tanulni, a fiaim segítenek benne. Inkább a dalok, mert azoknál a ritmusra is figyelni kell. A vicceket viszont kifejezetten élvezem.\n– Mennyi idő alatt készül el egy film felirata?\n– Nagyjából egy hét alatt. A sorozatoknál gyorsabbnak kell lenni: ott egy részre két nap jut.\n– Előbb megnézi az egész filmet?\n– Természetesen. A kezdők ezt gyakran kihagyják, aztán a végén derül ki, hogy akit addig férfinak hittek, az valójában nő.\n– Nem fél attól, hogy a gépek elveszik a munkáját?\n– Használom őket, de csak szótár helyett. A gép a szavakat érti, a csendet nem. Engem inkább az zavar, hogy az elmúlt tíz évben alig emelkedett a fizetésünk.\n– Szoktak írni Önnek a nézők?\n– Főleg akkor, ha hibázom. Egyszer egy szakács írt, mert összekevertem két fűszert. Igaza volt: az én fordításommal egészen más íze lett volna a halászlének. Azóta ilyenkor mindig megkérdezek egy szakembert.\n– És a szabadidejében is feliratos filmeket néz?\n– Igen, de a feleségem szerint velem lehetetlen moziba járni, mert félhangosan javítom a feliratot.\n– Min dolgozik most?\n– Egy dán dokumentumfilmen, amely egy távoli szigetről szól. Márciusban mutatják be.\n– Mit tanácsol azoknak, akik kedvet kaptak ehhez a munkához?\n– Olvassanak sokat magyarul! Az idegen nyelv ismerete csak a munka egyik fele. A másik az, hogy a mondat úgy szóljon, mintha eredetileg is magyarul írták volna.\n– Köszönöm a beszélgetést!",
+  "chars": 1993,
+  "bundle": "exam-ecl-b2-paper-1",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "6a2024a59fb425dbd8c6a8cbc93ec197ece3c9a85161b6c06b04682469993bec",
     "qa": "pass"
    }
   ]
@@ -42275,6 +43421,23 @@
    }
   ]
  },
+ "eae06fb652d5bdb3e059": {
+  "text": "– Háp, háp! Én vagyok, a kacsa.",
+  "chars": 31,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "657f549a0ce3bea19dea7a434ec6c3a6654a578e2d3b81f835795d5d6639a544",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "687f50244ae7bd000b94b3b51a5c5ed37f6495940079e21e2279386a9b6716de",
+    "qa": "pass"
+   }
+  ]
+ },
  "eae21ff7a5a8abef5bf1": {
   "text": "David levest főz.",
   "chars": 17,
@@ -42388,6 +43551,23 @@
    }
   ]
  },
+ "eb8e6e0093da96d31cf9": {
+  "text": "– Nem, apa! Jó éjszakát!",
+  "chars": 24,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e856b8a18b42bed43434cb795f2feea68dac709a2c315c9ffa422f9ccf05568a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0b34238b1d8608162c685770839a702daa8f5d4d1dfecc0c2a24af5dff5cef2f",
+    "qa": "pass"
+   }
+  ]
+ },
  "eb93d3aee78715384b2e": {
   "text": "Ekkor jött az anyja. Kinyitotta az ajtót, és megállt.",
   "chars": 53,
@@ -42456,6 +43636,27 @@
    }
   ]
  },
+ "ec1253ad4fe17c3b315e": {
+  "text": "– Huhú! Jó éjszakát, Péter!",
+  "chars": 27,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "67eb330625b34f3ca7c557a0beeed2a078491061504cdbbb665e20ad7b6be15f",
+    "qa": "listen",
+    "heard": "Húhú! Jó éjszakát, Péter!",
+    "why": "word error rate 0.25, a new take was heard the same",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "4d9c60b2a336835a203d8793abf4bedac5422cd19650b1da6fcae8c399234f1e",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "ec2512c2afe169554e43": {
   "text": "magát",
   "chars": 5,
@@ -42504,6 +43705,23 @@
    {
     "voice": "m",
     "sha256": "ab178908b968f60ea819e40a122c7d638063b3191fe81204fe6bb080f569c485",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ec5cc266f2f353afcf6a": {
+  "text": "Bumm! Dörög az ég.",
+  "chars": 18,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "13b4d994ba6197ac4adc3c7947351a0f1d6a8611ec21dc1305b14249c3945153",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "91002eb67fb0f1bfefa1c7c7f81bb64d9e4189e76f002716a615baf173127141",
     "qa": "pass"
    }
   ]
@@ -43927,6 +45145,23 @@
    }
   ]
  },
+ "f336399aa53fa7aaff9a": {
+  "text": "– Huhú!",
+  "chars": 7,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7ddc47eb6ddb34911893bed97e5a1611b2851b63320d61c006a130c4b70c8fda",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a40a5614053b5f81f359471dee9ed6b722affc066b124c12e191ec0cba0aa520",
+    "qa": "pass"
+   }
+  ]
+ },
  "f353405b1645234d342a": {
   "text": "Péntek van. Péter tortát eszik.",
   "chars": 31,
@@ -43978,6 +45213,23 @@
    {
     "voice": "m",
     "sha256": "1efa1374dc1ef3c726fde6c8dd93d34dd8044fe383cadcf034341cfa1a1bbd04",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f396b16e4c08ef94c39d": {
+  "text": "– Hol van Péter?",
+  "chars": 16,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "73e51e754091aea5b94295649bb76fb949f2a928afc0f9fe5f247ab5486676d8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b6d8de83501ff871e37ce60fb82e18468901e533d7a872243772a4f59731e7ea",
     "qa": "pass"
    }
   ]
@@ -44525,6 +45777,23 @@
    }
   ]
  },
+ "f665bd1356b493e00aa3": {
+  "text": "Jó estét kívánok mindenkinek! Köszönöm, hogy ilyen sokan eljöttek a könyvtárba. A múlt hónapban a hallásról volt szó, ma pedig az emlékezetről fogok beszélni.\n\nKezdjük egy kísérlettel! Csukják be a szemüket, és próbálják felidézni, milyen ajtón léptek be ma este az épületbe. Milyen színű volt? Volt rajta ablak? És merre nyílt, befelé vagy kifelé? Ugye, milyen bizonytalanok vagyunk, pedig alig fél órája léptünk be? Ennek egyszerű oka van: az agyunk főleg arra emlékszik, amire odafigyeltünk. Nem a memóriánk rossz tehát, csak éppen máshol járt az eszünk.\n\nSokan úgy képzelik, hogy az emlékezet olyan, mint egy kamera, amely mindent pontosan rögzít. A valóságban inkább egy mesélőhöz hasonlít. Valahányszor felidézünk egy régi történetet, egy kicsit át is írhatjuk. Ezért fordulhat elő, hogy két testvér teljesen másképp emlékszik ugyanarra a nyaralásra, és mindketten biztosak a maguk igazában. Az egyik esküszik rá, hogy végig esett az eső, a másik csak a napsütésre emlékszik. Egyikük sem hazudik.\n\nA felejtés gyorsabb, mint gondolnánk. Egy német kutató a tizenkilencedik század végén értelmetlen szótagokat tanult meg, majd később újra megtanulta őket, és mérte, mennyi időt takarít meg ezzel. Már egy óra múlva is az eredeti idő több mint felére volt szüksége. Ugyanakkor azt is felfedezte, hogy az ismétlés rengeteget segít, különösen akkor, ha elosztjuk több napra. Hosszú távon jobb hat napon át naponta tíz percet tanulni, mint egyetlen délután egy teljes órát.\n\nVan egy másik hatékony módszer is, amelyet sok diák nem ismer. Ahelyett, hogy újra meg újra elolvasnák a tankönyvet, inkább csukják be, és mondják el hangosan, mire emlékeznek! Ez fárasztóbb, és az elején kellemetlen is, hiszen azonnal kiderül, mit nem tudunk. Mégis működik, mert maga a felidézés is erősíti az emlékeinket.\n\nGyakran megkérdezik tőlem, mit tegyen az, aki állandóan elfelejti az emberek nevét. Régen én is így voltam ezzel. Ma már, amikor bemutatnak nekem valakit, rögtön a nevén szólítom, például így: „Örülök, hogy megismerhetem, Márton!” Azután a névhez társítok egy képet, és minél furcsább ez a kép, annál jobb. A szomszédomat, Rózsát például úgy képzeltem el, hogy egy óriási virág nő a fején. Soha többé nem felejtettem el, hogy hívják. Azt persze nem árultam el neki, miért mosolygok, valahányszor találkozunk a lépcsőházban.\n\nÉs mi a helyzet a kulcsokkal? Ott többet ér egy jó szokás, mint a kitűnő memória. Tegyünk egy tálat az ajtó mellé, és mindig abba dobjuk őket, amikor hazaérünk!\n\nAz életkorról is szeretnék néhány szót szólni. Igaz, hogy idősebb korban lassabban tanulunk, de a szókincsünk még hatvan fölött is gazdagodhat. Sokan ilyenkor keresztrejtvényt fejtenek, és ez nem is árt. Én mégis inkább azt javaslom, hogy mozogjanak, és keressenek hozzá jó társaságot! Nem kell rögtön versenyt futni. Aki hetente többször sétál valakivel, és közben beszélget, az kétszeresen is jól jár.\n\nVégül egy megnyugtató gondolat. A felejtés általában nem betegség, hanem segítség. Ha minden apróságra emlékeznénk, nem tudnánk megkülönböztetni a fontosat a lényegtelentől. Gondoljanak csak bele, milyen lenne, ha örökre a fejünkben maradna minden mondat, amelyet reggel a villamoson hallunk! Néha tehát hálásak lehetünk azért, amit elfelejtettünk.\n\nAki szeretné otthon kipróbálni a módszereimet, a kijáratnál elvihet egy ingyenes füzetet, amelyben hét rövid gyakorlatot talál. Két hét múlva pedig a kollégám az álmokról tart majd előadást. Most szívesen válaszolok a kérdéseikre. Köszönöm a figyelmüket!",
+  "chars": 3496,
+  "bundle": "exam-ecl-b2-paper-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19740c85b4c6f6f136182d41bd2d43d613ef2c3fe21b3b378d542916f99ac248",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "333b2da4b724b43391791157ca7bde56c721bce31853e1861559d165d60e4637",
+    "qa": "pass"
+   }
+  ]
+ },
  "f6c1a0398849dc155909": {
   "text": "ezt a táskát",
   "chars": 12,
@@ -44780,6 +46049,23 @@
    {
     "voice": "m",
     "sha256": "7cf1fb76b78ef888ef944048cd891c81aad88d4ff234f553babaab1d911842a8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f7ca4b4c868614ec0d31": {
+  "text": "Most apa olvas mesét. Apa ásít.",
+  "chars": 31,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "43e0b0a56666dc744fedfa072e0742e55be739bc4b1cc69191d89775e53129a4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "82eda33e4ca6aa3a4c1f20cec4521376d8b130cc962d5b984befd0aa732ca627",
     "qa": "pass"
    }
   ]
@@ -45909,6 +47195,29 @@
    }
   ]
  },
+ "fda505ee952116e6a9e2": {
+  "text": "– Hrrr… Még egy mesét kérek…",
+  "chars": 28,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "95da41467a996652618268704900a83f8e2a21f6ce8c6e6b03ed9e2a7f279e93",
+    "qa": "listen",
+    "heard": "Hmmm. Még egy mesét kérek.",
+    "why": "word error rate 0.20, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "5c550a804ad9176680230c0d1b0f6cbf0a18ff0da0e0f6362258fa40c4b954b3",
+    "qa": "listen",
+    "heard": "Hmmm. Még egy mesét kérek.",
+    "why": "word error rate 0.20, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "fdb2cb3384801bb4b489": {
   "text": "– Hol van a megálló?",
   "chars": 20,
@@ -46071,6 +47380,23 @@
    {
     "voice": "m",
     "sha256": "b18acbf4f16401d8b9a041f0666a2528f029db2f3ae81421a8926a31fc951e7a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "feaa40af44a3ae937cc0": {
+  "text": "A béka a kertben van.",
+  "chars": 21,
+  "bundle": "bedtime-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c1f05af0f947c9f8ac71f49ee4cfc0e1137d8b54ade26141f3d6d53c81621b5c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "34464fc847a63141d7092d4ae930d313ce6b37803137f6b56a4065df82181821",
     "qa": "pass"
    }
   ]

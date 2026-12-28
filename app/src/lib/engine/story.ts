@@ -5,6 +5,7 @@ import type { grammarLevelsSchema, illustrationSchema, storySchema } from '../..
 
 export type Story = z.infer<typeof storySchema>;
 export type StorySeries = Story['series'];
+export type ExamTopic = NonNullable<Story['examTopic']>;
 export type StoryPhrase = NonNullable<Story['phrases']>[number];
 export type StorySentence = Story['sentences'][number];
 /** One word of a sentence, as stored in `story_sentences.tokens`. */
