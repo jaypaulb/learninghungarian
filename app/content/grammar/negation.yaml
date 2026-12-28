@@ -17,6 +17,18 @@ provenance:
 lessons: [a2-negation]
 related: [to-be, also, conjunctions]
 drill: drill-negation
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nem értem"
+  - "Nem Anna főz"
+  - "Nem veszem meg"
+  - "Nincs kávé"
+  - "A kulcsok nincsenek itt"
+  - "Anna nem tanár"
+  - "Nem látok semmit"
+  - "Én sem értem"
+  - "Pénzem sincs"
+  - "Ne várj!"
 blocks:
   - type: prose
     payload:

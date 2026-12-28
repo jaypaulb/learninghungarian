@@ -16,6 +16,11 @@ provenance:
 lessons: [a1-pronouns-questions]
 related: [to-be, present-indefinite, question-words]
 drill: drill-personal-pronouns
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tanár vagyok"
+  - "Én maradok, te mész"
+  - "Ön hol lakik?"
 blocks:
   - type: prose
     payload:

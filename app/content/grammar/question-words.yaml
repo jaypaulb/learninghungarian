@@ -17,6 +17,15 @@ provenance:
 lessons: [a1-pronouns-questions]
 related: [personal-pronouns]
 drill: drill-question-words
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hol laksz?"
+  - "Péter hol lakik?"
+  - "Kit vársz?"
+  - "Mit kérsz?"
+  - "Kivel jössz?"
+  - "Hány almát kérsz?"
+  - "Beszélsz magyarul?"
 blocks:
   - type: prose
     payload:
