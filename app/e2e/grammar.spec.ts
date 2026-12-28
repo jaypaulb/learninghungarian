@@ -189,6 +189,7 @@ test('screenshots', async ({ page }) => {
   }
   await page.goto('/grammar/in-or-on');
   await shots(page, 'P11', 'endings-unbroken', page.locator('main p', { hasText: 'Vowel harmony usually picks' }));
+  await shots(page, 'P12', 'related-links', page.getByRole('region', { name: 'Related' }));
   await page.goto('/learn/a1-vowel-harmony');
   await shots(page, 'P11', 'lesson-table', page.locator('main table').first());
 });
