@@ -135,7 +135,7 @@
 </div>
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">
-  <label class="mb-4 flex items-center gap-3 text-sm font-semibold">
+  <label class="mb-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
     Theme
     <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
       value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
