@@ -57,6 +57,7 @@
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
+      <li>For each day (in UTC), how many characters were sent to be spoken because you asked to hear a line; not which lines.</li>
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
@@ -141,15 +142,19 @@
       result is saved. In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same
       goes for your lines in the speaking part of a mock exam), so
-      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. The tutor and
-      conversation practice are limited per person and per day.
+      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. When you press the speaker button beside a line, or have
+      replies played aloud, the text of that line is sent to ElevenLabs, which speaks it. It is sent as it is, so
+      anything personal in the line goes with it and stays in the sound, which we keep so that the same line need
+      not be sent again. Your name, email address and account are not attached to either. The tutor,
+      conversation practice and spoken replies are limited per person and per day.
     </p>
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">The voices</h2>
     <p>
-      The spoken audio is synthetic, made with ElevenLabs. You can switch between a female and a male
+      The spoken audio is synthetic, made with ElevenLabs, and so are the replies you have read aloud in a
+      conversation. You can switch between a female and a male
       voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
     </p>

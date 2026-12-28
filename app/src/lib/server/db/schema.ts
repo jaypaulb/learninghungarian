@@ -25,7 +25,7 @@ import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
-import type { Illustration, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
+import type { ExamTopic, Illustration, StoryPhrase, StoryPicture, StorySeries, StoryToken } from '../../engine/story';
 import type { WritingFeedback, WritingScores } from '../../writing';
 
 // Minimal table proving migrations run end-to-end.
@@ -177,6 +177,7 @@ export const stories = pgTable('stories', {
   level: cefrTier('level').notNull(),
   series: text('series').$type<StorySeries>().notNull(),
   position: integer('position').notNull(), // within the series
+  examTopic: text('exam_topic').$type<ExamTopic>(), // null: not a reader for the cultural knowledge exam
   status: lessonStatus('status').notNull(),
   contentVersion: integer('content_version').notNull(),
   minutes: integer('minutes').notNull(),
@@ -652,6 +653,29 @@ export const dictMeta = pgTable('dict_meta', {
   forms: integer('forms').notNull()
 });
 
+// The headword's recording (W12), written by `npm run dict:audio` from audio-manifest.json.
+// `audio_id` is the clip's path under /audio without `.mp3`: `<voice>/<id>`. No user data.
+export const dictAudio = pgTable(
+  'dict_audio',
+  {
+    entryId: integer('entry_id')
+      .primaryKey()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    audioId: text('audio_id').notNull(),
+    source: text('source').notNull(), // 'commons' | 'tts'
+    // Set for a recording: its licence asks for the credit wherever it plays.
+    author: text('author'),
+    licence: text('licence'),
+    sourceUrl: text('source_url')
+  },
+  (t) => [
+    check(
+      'dict_audio_credit',
+      sql`${t.source} = 'tts' or (${t.source} = 'commons' and coalesce(${t.author}, '') <> '' and coalesce(${t.licence}, '') <> '' and coalesce(${t.sourceUrl}, '') <> '')`
+    )
+  ]
+);
+
 // Example sentences (W07), from Tatoeba. Seeded by `npm run dict:sentences:import`, never at
 // container start. Every row carries the credit its licence asks for, for both languages.
 export const sentences = pgTable(
@@ -670,7 +694,9 @@ export const sentences = pgTable(
     enAuthor: text('en_author').notNull(),
     enLicence: text('en_licence').notNull(),
     enLicenceUrl: text('en_licence_url').notNull(),
-    level: text('level') // of the vocabulary; grammar is not graded
+    level: text('level'), // of the vocabulary; grammar is not graded
+    // As dict_audio.audio_id. Written by `npm run dict:audio`.
+    audioId: text('audio_id')
   },
   (t) => [
     unique().on(t.source, t.sourceId),
@@ -849,3 +875,30 @@ export const contentReviews = pgTable(
     byReviewer: index('content_reviews_reviewer_idx').on(t.reviewerId, t.createdAt)
   })
 );
+
+/** Replies spoken by ElevenLabs, kept so that each is bought once (server/speech/tts.ts). About nobody:
+ *  `id` is a hash of the request, and neither the text nor who asked for it is stored. */
+export const speechClips = pgTable('speech_clips', {
+  id: text('id').primaryKey(),
+  audio: bytea('audio').notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }).notNull().defaultNow()
+});
+
+/** Characters sent to ElevenLabs for one person in a day (UTC). A clip that was kept costs nobody anything. */
+export const speechDays = pgTable(
+  'speech_days',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: text('day').notNull(), // YYYY-MM-DD
+    characters: bigint('characters', { mode: 'number' }).notNull()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
+
+/** Characters sent to ElevenLabs in a month, counted before the call. */
+export const speechMonths = pgTable('speech_months', {
+  month: text('month').primaryKey(), // YYYY-MM
+  characters: bigint('characters', { mode: 'number' }).notNull()
+});

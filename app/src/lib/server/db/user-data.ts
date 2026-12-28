@@ -15,6 +15,7 @@ import {
   recoveryCodes,
   reviewLog,
   sessions,
+  speechDays,
   userDaily,
   userLemmaState,
   userSettings,
@@ -145,6 +146,7 @@ export const USER_DATA: UserDataEntry[] = [
   exported('daily', userDaily, ['day', 'minutes', 'activeMs', 'reviews', 'exercises', 'stories', 'countedUntil']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
+  exported('speechDays', speechDays, ['day', 'characters']),
   {
     table: contentReviews,
     by: contentReviews.reviewerId,
