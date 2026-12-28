@@ -7,6 +7,7 @@ export type SavedPage = {
   /** The account it was saved in, as its marker (account-marker.ts), or NOBODY. Shown to no other. */
   owner: string;
   path: string;
+  of?: string; // the page it was saved along with, and goes with, such as a story for its dictation
   title: string;
   titleEn?: string; // when `title` is Hungarian
   version: number; // of the content

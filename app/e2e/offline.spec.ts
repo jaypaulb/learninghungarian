@@ -143,6 +143,37 @@ test('a story finished offline is finished once the connection is back', async (
   await expect(page.getByText('You have read this story')).toBeVisible();
 });
 
+test('a saved story brings its dictation and shadowing, and a dictated sentence is sent later', async ({ page, context }) => {
+  await signUp(page);
+  await save(page, STORY);
+  await goOffline(context, page);
+  await page.goto(STORY);
+  await page.getByRole('link', { name: 'Shadowing' }).click();
+  await expect(page.getByRole('heading', { name: 'Shadowing' })).toBeVisible();
+  await page.goto(STORY);
+  await page.getByRole('link', { name: 'Dictation' }).click();
+  await expect(page.getByRole('heading', { name: 'Dictation' })).toBeVisible();
+  await waitForHydration(page);
+  await page.getByRole('button', { name: 'Play the sentence' }).click();
+  await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0.2);
+  await page.getByLabel('What you hear').fill('Jó napot kívánok');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await expect(page.getByTestId('marked').locator('li').first()).toBeVisible();
+  await expect.poll(async () => (await held(page)).events).toBe(1);
+  await page.reload();
+
+  await context.setOffline(false);
+  await expect.poll(async () => (await exported(page)).attemptLog).toEqual([expect.objectContaining({ source: 'story', ref: expect.stringMatching(/^story:story-reader-test:/), result: 'wrong' })]);
+  await expect.poll(async () => (await held(page)).events).toBe(0);
+
+  // One row in the list, and what came with it goes with it: only the list itself is left.
+  await page.goto('/offline');
+  await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Remove' }).first().click();
+  await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+  expect(await held(page)).toEqual({ pages: 1, events: 0, files: 0 });
+});
+
 test('without a connection, what is not saved says so', { tag: '@a11y' }, async ({ page, context }) => {
   await signUp(page);
   await save(page, LESSON);

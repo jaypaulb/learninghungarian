@@ -189,7 +189,7 @@
     <p>
       Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
       have chosen. It then opens without a connection. Everything you have saved is under
-      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.
+      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it.{/if}
     </p>
     <p>
       Answers you give without a connection are kept on the device and sent when you are connected again. Review,

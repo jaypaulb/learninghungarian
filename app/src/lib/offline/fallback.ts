@@ -6,9 +6,9 @@ const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCode
  * What a page that is not saved shows without a connection. Made by the service worker, so it knows nobody's
  * account and cannot tell which parts of the site are switched on: it promises nothing about them.
  */
-export function fallbackPage(saved: Pick<SavedPage, 'path' | 'title' | 'titleEn'>[], styles: string[]): string {
+export function fallbackPage(saved: Pick<SavedPage, 'path' | 'of' | 'title' | 'titleEn'>[], styles: string[]): string {
   const rows = saved
-    .filter((p) => p.title)
+    .filter((p) => p.title && !p.of)
     .map(
       (p) => `<li><a href="${escape(p.path)}" class="block min-h-14 px-5 py-3 font-semibold hover:bg-action-tint hover:text-action-hover">
         <span${p.titleEn ? ' lang="hu"' : ''}>${escape(p.title)}</span>${p.titleEn ? ` <span class="font-normal text-text-muted">${escape(p.titleEn)}</span>` : ''}</a></li>`

@@ -9,9 +9,9 @@
   import { NOBODY } from '$lib/account-marker';
   import { sendWaiting } from '$lib/engine/send-answer';
   import { isCurrent } from '$lib/features';
-  import { refreshPages } from './pages';
+  import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
-  import { NEEDS_CONNECTION, offline } from './status';
+  import { NEEDS_CONNECTION, offline, savedHere } from './status';
 
   let { marker, userId }: { marker: string | null; userId?: string } = $props();
 
@@ -37,6 +37,7 @@
   afterNavigate(async () => {
     notice = '';
     warned = false;
+    isSaved(marker ?? NOBODY, location.pathname).then((is) => savedHere.set(is), () => savedHere.set(false));
     if (userId && (await sendWaiting(userId))) await invalidateAll(); // the page was made without them
   });
 

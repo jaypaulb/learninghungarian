@@ -125,12 +125,14 @@ describe('an answer that cannot be sent', () => {
     fetchMock.mockRejectedValue(new TypeError('offline'));
     const one = await answer();
     const drill = await answer('/api/attempts', { ref: 'drill:1' });
+    const dictated = await answer('/api/attempts', { ref: 'story:s:s1', answer: 'jo' });
     const two = await answer();
     fetchMock.mockReset().mockImplementation(async () => new Response('{}'));
     expect(await sendWaiting('bob')).toBe(false);
     expect(await sendWaiting('ann')).toBe(true);
     expect(asked()).toEqual([
       ['/api/attempts', drill],
+      ['/api/attempts', dictated],
       ['/api/progress/merge', { accountId: 'ann', events: [one, two] }]
     ]);
     expect(stored).toEqual([]);

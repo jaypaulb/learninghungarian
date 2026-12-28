@@ -34,6 +34,9 @@ test('recordings that another host serves are saved, and play when neither host 
     await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible();
     await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
     await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0.2);
+    await page.goto(`${url}/read/story-reader-test/dictation`);
+    await page.getByRole('button', { name: 'Play the sentence' }).click();
+    await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0.2);
   } finally {
     stop();
   }

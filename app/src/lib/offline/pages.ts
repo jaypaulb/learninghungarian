@@ -3,7 +3,7 @@
 import { ACCOUNT_COOKIE, NOBODY, readCookie } from '$lib/account-marker';
 import { withBase, type Voice } from '$lib/voice';
 import { placesOf, recordingsIn } from './audio';
-import { all, FILES, put, remove, SHELL, swept, type SavedPage } from './db';
+import { all, FILES, get, put, remove, SHELL, swept, type SavedPage } from './db';
 
 /** The list itself, saved along with the first page so that it opens without a connection too. */
 export const LIST = '/offline';
@@ -18,8 +18,10 @@ const alone = <T>(work: () => Promise<T>): Promise<T> => (navigator.locks ? (nav
 
 export async function savedPages(owner: string): Promise<SavedPage[]> {
   await swept();
-  return (await all('pages')).filter((p) => p.owner === owner && p.path !== LIST);
+  return (await all('pages')).filter((p) => p.owner === owner && p.path !== LIST && !p.of);
 }
+
+export const isSaved = async (owner: string, path: string) => (await swept(), !!(await get('pages', [owner, path])));
 
 /** For the learner to read. */
 export class NotSaved extends Error {}
@@ -35,7 +37,7 @@ async function buildOf(html: string): Promise<string> {
   throw new NotSaved('The site has just been updated. Load this page again, then save it.');
 }
 
-type Item = Pick<SavedPage, 'owner' | 'path' | 'title' | 'titleEn' | 'version' | 'voice'>;
+type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice'>;
 
 async function store(item: Item, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   const stale = () => {
@@ -89,8 +91,10 @@ async function store(item: Item, base: string | undefined, renew: boolean, onPro
   return page;
 }
 
-/** Recordings that no saved page uses, such as those of a page that was removed or half saved. */
+/** What nothing uses any more, such as after a page was removed or half saved: pages that went with it, and recordings. */
 async function prune() {
+  const paths = new Set((await all('pages')).map((p) => p.path));
+  await remove('pages', (await all('pages')).filter((p) => p.of && !paths.has(p.of)).map(key));
   const used = new Set((await all('pages')).flatMap((p) => p.files));
   const cache = await caches.open(FILES);
   for (const { url } of await cache.keys()) if (!used.has(url)) await cache.delete(url);
@@ -98,8 +102,8 @@ async function prune() {
 
 const listOf = (owner: string): Item => ({ owner, path: LIST, title: '', version: 0, voice: 'f' });
 
-/** Throws `NotSaved` with something to tell the learner, or whatever else went wrong. */
-export async function savePage(item: Item, base?: string, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
+/** `also`: pages that go with it. Throws `NotSaved` with something to tell the learner, or whatever else went wrong. */
+export async function savePage(item: Item, also: string[], base?: string, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   await swept();
   // Undefined where the browser, or a test, does not allow one.
   const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
@@ -110,6 +114,7 @@ export async function savePage(item: Item, base?: string, onProgress?: (done: nu
     try {
       const before = (await all('pages')).find((p) => p.owner === item.owner && p.path === item.path);
       const page = await store(item, base, !!before && before.version !== item.version, onProgress);
+      for (const path of also) await store({ ...item, path, of: item.path }, base, false);
       await store(listOf(item.owner), base, false);
       return page;
     } finally {
@@ -144,7 +149,7 @@ export async function refreshPages(owner: string, build: string, base?: string):
     for (const old of pages) {
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
       const adopted = old.owner !== owner;
-      const version = versions[old.path] ?? old.version;
+      const version = versions[old.of ?? old.path] ?? old.version;
       if (!adopted && old.build === build && old.version === version) continue;
       const has = adopted && (await all('pages')).some((p) => p.owner === owner && p.path === old.path);
       try {
