@@ -1,0 +1,218 @@
+id: story-negy-macska
+title: "Négy macska"
+titleEn: "Four cats"
+level: A1
+series: budapest
+position: 18
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["kiscica", "szomorú"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Kati néni nagyon szomorú."
+    en: "Auntie Kati is very sad."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+  - id: s2
+    hu: "– Nincs itthon a macska!"
+    en: "\"The cat isn't at home!\""
+    tokens:
+      - { t: "Nincs", g: "isn't", lemma: "nincs" }
+      - { t: "itthon", g: "at home", lemma: "itthon" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s3
+    hu: "– Mi segítünk, Kati néni!"
+    en: "\"We'll help, Auntie Kati!\""
+    tokens:
+      - { t: "Mi", g: "we", lemma: "mi", pos: "pron" }
+      - { t: "segítünk", g: "we help", lemma: "segít", parts: ["segít", "ünk"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s4
+    hu: "Mindenki macskát keres: Emma a ház előtt, David az autó alatt, Lili az ágy alatt."
+    en: "Everyone is looking for the cat: Emma in front of the building, David under the car, Lili under the bed."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "macskát", g: "cat (object)", lemma: "macska", parts: ["macská", "t"] }
+      - { t: "keres", g: "looks for", lemma: "keres" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "autó", g: "car", lemma: "autó" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágy", g: "bed", lemma: "ágy" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s5
+    hu: "De ott nincs macska!"
+    en: "But there is no cat there!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s6
+    hu: "Este van. Lili pizsamát keres."
+    en: "It is evening. Lili is looking for some pyjamas."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "pizsamát", g: "pyjamas (object)", lemma: "pizsama", parts: ["pizsamá", "t"] }
+      - { t: "keres", g: "looks for", lemma: "keres" }
+  - id: s7
+    hu: "– Miau!"
+    en: "\"Miaow!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+  - id: s8
+    hu: "– Anya! Apa! Valaki van a szekrényben!"
+    en: "\"Mum! Dad! Somebody is in the wardrobe!\""
+    tokens:
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrényben", g: "wardrobe + in", lemma: "szekrény", parts: ["szekrény", "ben"] }
+  - id: s9
+    hu: "Ott van a macska, egy meleg pulóver alatt."
+    en: "There is the cat, under a warm pullover."
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "meleg", g: "warm", lemma: "meleg", pos: "adj" }
+      - { t: "pulóver", g: "pullover", lemma: "pulóver" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s10
+    hu: "– Miau, miau, miau!"
+    en: "\"Miaow, miaow, miaow!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "miau", g: "miaow", sound: true }
+      - { t: "miau", g: "miaow", sound: true }
+  - id: s11
+    hu: "– Nem csak egy macska van itt! Egy, kettő, három, négy!"
+    en: "\"There's not just one cat here! One, two, three, four!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "négy", g: "four", lemma: "négy" }
+  - id: s12
+    hu: "Jön Kati néni."
+    en: "Here comes Auntie Kati."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s13
+    hu: "– Három kiscica! De szépek!"
+    en: "\"Three kittens! How beautiful they are!\""
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kiscica", g: "kitten", lemma: "kiscica", checked: "kis (small) + cica (cat), written as one word; it is on the course's own A1 word list" }
+      - { t: "De", g: "how", lemma: "de" }
+      - { t: "szépek", g: "beautiful", lemma: "szép", parts: ["szép", "ek"] }
+  - id: s14
+    hu: "– Kati néni, négy macska nem sok?"
+    en: "\"Auntie Kati, isn't four cats a lot?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "macska", g: "cats", lemma: "macska" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "sok", g: "a lot", lemma: "sok" }
+  - id: s15
+    hu: "– Sok! De egy kiscica itt marad. Jó?"
+    en: "\"It is a lot! But one kitten is staying here. All right?\""
+    tokens:
+      - { t: "Sok", g: "a lot", lemma: "sok" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kiscica", g: "kitten", lemma: "kiscica", checked: "kis (small) + cica (cat), written as one word; it is on the course's own A1 word list" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "marad", g: "stays", lemma: "marad" }
+      - { t: "Jó", g: "all right", lemma: "jó" }
+  - id: s16
+    hu: "– Igen! Igen! Egy kiscica!"
+    en: "\"Yes! Yes! A kitten!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kiscica", g: "kitten", lemma: "kiscica", checked: "kis (small) + cica (cat), written as one word; it is on the course's own A1 word list" }
+  - id: s17
+    hu: "– És milyen nevet kap?"
+    en: "\"And what name does it get?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "milyen", g: "what", lemma: "milyen" }
+      - { t: "nevet", g: "name (object)", lemma: "név", parts: ["nev", "et"] }
+      - { t: "kap", g: "gets", lemma: "kap" }
+  - id: s18
+    hu: "– Paprika! Mert olyan vörös!"
+    en: "\"Paprika! Because it is so ginger!\""
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "olyan", g: "so", lemma: "olyan" }
+      - { t: "vörös", g: "ginger", lemma: "vörös", pos: "adj" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is Auntie Kati sad?"
+      options: ["She is ill.", "Her cat isn't at home.", "She has too many cats."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the cat?"
+      options: ["Under the bed", "Under the car", "In the wardrobe"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many kittens are there?"
+      options: ["Three", "Four", "One"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What name does the kitten get?"
+      options: ["Miau", "Paprika", "Kati"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Mi segítünk!", en: "We'll help!" }
+  - { n: 2, hu: "Három kiscica! De szépek!", en: "Three kittens! How beautiful they are!" }
+  - { n: 3, hu: "Nincs itthon a macska!", en: "The cat isn't at home!" }
