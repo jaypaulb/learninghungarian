@@ -121,7 +121,7 @@ export const exerciseSchema = z
     }
   });
 
-/** A picture in story YAML. `file` is its key in image-manifest.json; `prompt` and `seed` remake it (tools/illustrate). */
+/** A picture in story YAML. `file` is its key in image-manifest.json; seed is a legacy field, zero for new pictures. */
 export const illustrationSchema = z
   .object({
     file: z.string().regex(/^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.webp$/),
