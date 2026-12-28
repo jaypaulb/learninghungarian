@@ -1,4 +1,4 @@
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { expectWithinBudget } from './helpers/perf';
@@ -14,6 +14,12 @@ const clock = (page: Page) => page.getByTestId('clock');
 const seconds = async (page: Page) => {
   const [m, s] = (await clock(page).innerText()).split(':').map(Number);
   return m * 60 + s;
+};
+/** An answer given before the new page's scripts are attached is lost. */
+const start = async (page: Page) => {
+  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await expect(clock(page)).toBeVisible();
+  await waitForHydration(page);
 };
 const finish = async (page: Page) => {
   await page.getByRole('button', { name: 'Finish section' }).click();
@@ -44,7 +50,7 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
   await expectNoA11yViolations(page);
   await shots(page, 'E02', 'start');
 
-  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await start(page);
   await page.waitForURL(`**${SAMPLE}/run`);
   await expect(clock(page)).toBeVisible();
   await page.getByRole('radio', { name: 'Jó napot kívánok!' }).check();
@@ -102,7 +108,7 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
 test('the clock hands a section in at zero, and a recording plays only as often as stated', async ({ page, baseURL }) => {
   await page.goto(`${FIXTURE}/run`);
   await expect(page.getByText('This part is not available yet')).toBeVisible();
-  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await start(page);
   await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
 
   // Four seconds later the section has been handed in as it stood.
@@ -143,7 +149,7 @@ test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
 
 test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
   await page.goto(`${FIXTURE}/run`);
-  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await start(page);
   await expect(clock(page)).toBeVisible();
   const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
   await other.goto(`${FIXTURE}/run`);
@@ -164,7 +170,7 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
 
 test('a learner is told when an answer is too late to count', async ({ page }) => {
   await page.goto(`${FIXTURE}/run`);
-  await page.getByRole('button', { name: 'Start the exam' }).click();
+  await start(page);
   await page.route('**/run/answer', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 8000)); // past the section's end and the grace time
     await route.continue();

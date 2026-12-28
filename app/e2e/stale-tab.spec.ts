@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import pg from 'pg';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -209,6 +209,8 @@ test('an exam under way: the last answer is refused, said so, and what A saved s
   const run = '/exams/sample-how-it-works/run';
   await page.goto(run);
   await page.getByRole('button', { name: 'Start the exam' }).click();
+  await expect(page.getByTestId('clock')).toBeVisible();
+  await waitForHydration(page);
   const answer = page.getByLabel('Question 2: your answer');
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.request().postData()!.includes('"beer":"sört"'));
   await answer.fill('sört');
