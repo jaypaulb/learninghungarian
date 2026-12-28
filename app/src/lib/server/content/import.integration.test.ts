@@ -22,7 +22,8 @@ async function snapshot() {
   const rows = await db.execute(sql`
     SELECT (SELECT count(*) FROM modules) AS modules,
            (SELECT count(*) FROM lessons) AS lessons,
-           (SELECT count(*) FROM exercises) AS exercises,
+           -- stories.integration.test.ts adds and removes a story of its own while this runs
+           (SELECT count(*) FROM exercises WHERE story_id IS NULL OR story_id='story-smoke-test') AS exercises,
            (SELECT count(*) FROM content_blocks) AS blocks,
            (SELECT count(*) FROM srs_items) AS srs,
            (SELECT provenance->>'contentHash' FROM lessons WHERE id='a1-smoke-test') AS hash`);
