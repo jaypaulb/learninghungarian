@@ -72,7 +72,8 @@ test('an answer to a pair that is still being checked is refused', async ({ page
 test('a round with confirmed clips: both tasks, scored and recorded', async ({ page }) => {
   await page.context().setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-sounds-${randomUUID()}@example.com` });
   await testAudio(page);
-  await page.goto(`/practice/${FIXTURE}`);
+  const res = await page.goto(`/practice/${FIXTURE}`);
+  expect(res!.headers()['cache-control']).toBe('private, no-store');
   for (let n = 1; n <= 4; n++) {
     await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 4`);
     const play = page.getByRole('button', { name: /^play: / }).last();
