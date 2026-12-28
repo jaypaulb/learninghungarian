@@ -1,0 +1,68 @@
+# A fixture of the reader's browser tests (e2e/reader.spec.ts), the next of the series and at a level that opens in tap mode.
+# A draft, so it never ships. Its sentences are reviewed lesson sentences that already have audio.
+id: story-reader-test-2
+title: "Most jövök haza a boltból."
+titleEn: "I'm just coming home from the shop."
+level: B1
+series: classics
+position: 901
+version: 1
+status: draft
+minutes: 1
+sentences:
+  - id: s1
+    hu: "Most jövök haza a boltból."
+    en: "I'm just coming home from the shop."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "jövök", g: "I am coming", lemma: "jön", parts: ["jöv", "ök"] }
+      - { t: "haza", g: "homewards", lemma: "haza" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltból", g: "out of the shop", lemma: "bolt", parts: ["bolt", "ból"] }
+  - id: s2
+    hu: "A kulcs az asztalon van."
+    en: "The key is on the table."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "on the table", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s3
+    hu: "A barátomtól jövök."
+    en: "I'm coming from my friend's."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "barátomtól", g: "from my friend", lemma: "barát", parts: ["barát", "om", "tól"] }
+      - { t: "jövök", g: "I am coming", lemma: "jön", parts: ["jöv", "ök"] }
+  - id: s4
+    hu: "Szia, Anna! Gyere be, és ülj le!"
+    en: "Hi Anna! Come in and sit down!"
+    speaker: a
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "Gyere", g: "come", lemma: "jön" }
+      - { t: "be", g: "in", lemma: "be" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ülj", g: "sit", lemma: "ül", parts: ["ül", "j"] }
+      - { t: "le", g: "down", lemma: "le" }
+  - id: s5
+    hu: "Szerintem ez jó hír."
+    en: "I think this is good news."
+    speaker: b
+    tokens:
+      - { t: "Szerintem", g: "I think", lemma: "szerintem" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "hír", g: "news", lemma: "hír" }
+  - id: s6
+    hu: "A kulcs a táskámban van."
+    en: "The key is in my bag."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "táskámban", g: "in my bag", lemma: "táska", parts: ["táská", "m", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
