@@ -1791,6 +1791,25 @@
    }
   ]
  },
+ "09cc563b0425fd69ad19": {
+  "text": "Fúj a szél.",
+  "chars": 11,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2e9cd4a5ce4b345a4e8415aacea7b418efa5b9b1a00712ad27d1f3eca1d54a6c",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fa2172999184ce757f11483596a9ad3e703e65e5e95faf3bda4a9e32521bb81e",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "0a1206a4d493553932ee": {
   "text": "A béka a sapkában ül.",
   "chars": 21,
@@ -4478,10 +4497,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "0b7b3eccb8f7fc94ae5de84c906795d2ca1e349bba92208da89469cd80ef1901",
-    "qa": "flagged",
-    "heard": "Nyau. Ez itt csillog?",
-    "why": "word error rate 0.750, last word not heard"
+    "sha256": "49e7b384f25598f26f01056d348ad3bd7d3d3302f27fb9bdbf0d1fe18d82e6a0",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -7075,16 +7093,18 @@
    {
     "voice": "f",
     "sha256": "858e96fcc5c675e19eb202f467b8622ae3b3133ca233b39bec61c75c73fef55c",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Jó estét!",
-    "why": "word error rate 0.333"
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "2fa2f69873b24b13f5d719b6de889a2e681bcec6a1682e77814564a47f7b0810",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Jó estét!",
-    "why": "word error rate 0.333"
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -7481,27 +7501,6 @@
     "voice": "m",
     "sha256": "fb66face62ffe6d354d76f06c7a0da65f0458c1c2854b7707210169a0a6a131a",
     "qa": "pass"
-   }
-  ]
- },
- "2984e1c7280b70ffe216": {
-  "text": "Fúj a szél. Húúú!",
-  "chars": 17,
-  "bundle": "bedtime-stories-2",
-  "files": [
-   {
-    "voice": "f",
-    "sha256": "54393b46fad9bc7d9fc129b9076f14531af49ef653b1032963eef76bad68b1cc",
-    "qa": "flagged",
-    "heard": "Fú, ja, see! Húúú!",
-    "why": "word error rate 0.750"
-   },
-   {
-    "voice": "m",
-    "sha256": "910bcc9db2271033f321c3334bd9c27769f16effd2feb8acba4eb233c512c608",
-    "qa": "flagged",
-    "heard": "Fúj a szél. Huhh.",
-    "why": "word error rate 0.250, last word not heard"
    }
   ]
  },
@@ -8804,10 +8803,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "7fa7609b50d0aa797fd2332b3f05dbafc88849d8161bbaa0503778e2f867c98e",
-    "qa": "flagged",
-    "heard": "Most a harmadik várrány számol.",
-    "why": "word error rate 0.200"
+    "sha256": "b2b9202b996b8771893d88c31a0960ac26d0fd9ff77fae259aed37663ac65493",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -8962,16 +8960,18 @@
    {
     "voice": "f",
     "sha256": "e78affad39a8e99f9b77175f0918fe8f2aa17b9116ee10bb8799efd3edf9086d",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Pst! Mindenki alszik.",
-    "why": "word error rate 0.333"
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 3
    },
    {
     "voice": "m",
     "sha256": "e6db85d8e44aa122da672f4b34e82e64b4b5d5aad05e44566b0a465ecfcc1a52",
-    "qa": "flagged",
-    "heard": "Psst! Mindenki alszik.",
-    "why": "word error rate 0.333"
+    "qa": "listen",
+    "heard": "Pst! Mindenki alszik.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 2
    }
   ]
  },
@@ -10854,16 +10854,18 @@
    {
     "voice": "f",
     "sha256": "0042ef919ecc117a3ece0ad6a0bf75746ce87ccbb694c6d7572a837ce7ef33d9",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Hova mész, Sön?",
-    "why": "word error rate 0.500, last word not heard"
+    "why": "word error rate 0.500, last word not heard, a new take was heard the same",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "83941547ee90cd2d72cee553e824fb457bbddabe31f999e3521288f77ce566d5",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Hova mész, Sün?",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -11045,9 +11047,10 @@
    {
     "voice": "f",
     "sha256": "20591784f5d4f33c8a58591dfe7b0fbd812ae140f0f4f39285017e111747e79e",
-    "qa": "flagged",
-    "heard": "Miau! Hova mész sun?",
-    "why": "word error rate 0.250, last word not heard"
+    "qa": "listen",
+    "heard": "Nyáó! Hova mésün?",
+    "why": "word error rate 0.750",
+    "tries": 3
    },
    {
     "voice": "m",
@@ -17563,10 +17566,9 @@
    },
    {
     "voice": "m",
-    "sha256": "a8002b053316871b46f7569802f555e37bedc55edd56156ae540fde71822f0ca",
-    "qa": "flagged",
-    "heard": "A sön ásít.",
-    "why": "word error rate 0.333"
+    "sha256": "b1f88c3aa5a24058d0fa4ad8c32002e4418e2232c51133e5eb833ee9c9b997fa",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -18184,16 +18186,18 @@
    {
     "voice": "f",
     "sha256": "6432bbd4f837824a3950a11146a5ddca84b04fbb6425e969384c055c7193405c",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Ez egy csillag?",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "8877478f084bde9e60def796ed4a7c63b5ea941dcbe283d7b19d3bab6d9ef939",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Wow! Ez egy csillag?",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -19201,9 +19205,7 @@
    {
     "voice": "f",
     "sha256": "266f2945784ff4863e1e8dced03ba46f64b09ea5f35034ba3791d27ac9fd491c",
-    "qa": "flagged",
-    "heard": "Hogy hívnak?",
-    "why": "word error rate 1.000, last word not heard"
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -20363,17 +20365,14 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "8e1c439f29ef0064717f6f61c18614a41bdcda497b4eb3d2ddf681c1694c7501",
-    "qa": "flagged",
-    "heard": "Jó reggelt!",
-    "why": "word error rate 0.333, last word not heard"
+    "sha256": "6db9f6cecd4fd2d9a15b395c771c7fd13c337c9c3b0ec6fc4edda2b14c3560a1",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "1386075dbfb4cb297b57f2940c83971137dc94b9c79f1a9ff3cc2655e5bef686",
-    "qa": "flagged",
-    "heard": "Jó reggelt!",
-    "why": "word error rate 0.333, last word not heard"
+    "qa": "pass"
    }
   ]
  },
@@ -20900,10 +20899,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "8b4792593f44259696599b3e3c042573a5b922cf89492bf25a5e4bef78fd2836",
-    "qa": "flagged",
-    "heard": "Hüvely van a labda.",
-    "why": "word error rate 0.250"
+    "sha256": "d06b3e51dc9fe3cca3dc1f593f40c3cd64d5616d8f0909991635e929d42913e8",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -22020,6 +22018,23 @@
    {
     "voice": "m",
     "sha256": "8d8c1cdc0333604ed70e38666c46f1380272630a1d31d496f7101e4661233dec",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7121d4a124ad02551546": {
+  "text": "– Húúú!",
+  "chars": 7,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0ddb86e1814532a33813dfbb537e264f279929b787a87b9df388d0d11b2f2f05",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "698bd36742a4dc0cbdf220e58d2723d1f40185195143d8847444b409db7df66c",
     "qa": "pass"
    }
   ]
@@ -24879,9 +24894,10 @@
    {
     "voice": "f",
     "sha256": "85f2256df2a8cedf45aaf60bd3894a72e5e9d47e19c13bc45f160d64ca73e9b1",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Nyáúú! Jó estét!",
-    "why": "word error rate 0.333"
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 2
    },
    {
     "voice": "m",
@@ -25024,16 +25040,18 @@
    {
     "voice": "f",
     "sha256": "2b71663550d4bc71c7cd4d97fb7bfc2f32e5474e7bdaf23a3df3d468db4e37a9",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Be. Jó éjszakát, Péter!",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250",
+    "tries": 3
    },
    {
     "voice": "m",
     "sha256": "ff9abb6f24e05693cff7398bf2bf128e7701d2769b147a938aec0a78ba9401c8",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Me! Jó éjszakát, Péter!",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 2
    }
   ]
  },
@@ -29244,9 +29262,10 @@
    {
     "voice": "f",
     "sha256": "18139d7b1c58770b5ef04c851179d6f2297c240eca4af40d3f8381843b7f1adf",
-    "qa": "flagged",
-    "heard": "Brekeke! Hova mész, sűn?",
-    "why": "word error rate 0.250, last word not heard"
+    "qa": "listen",
+    "heard": "Brekeke, hova mész sűn?",
+    "why": "word error rate 0.250, last word not heard, a new take was heard the same",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -29467,16 +29486,18 @@
    {
     "voice": "f",
     "sha256": "479af3f821e32fe82179e39cef952755ffc17a9a59a3e6daa0a6974fd93502fa",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Pst! A sün alszik.",
-    "why": "word error rate 0.250"
+    "why": "word error rate 0.250",
+    "tries": 3
    },
    {
     "voice": "m",
     "sha256": "d5abc88049f3ae81c40dc79e505d0c650b79328a16681c9413165c4946da2d15",
-    "qa": "flagged",
-    "heard": "Psst! A sün alszik.",
-    "why": "word error rate 0.250"
+    "qa": "listen",
+    "heard": "Pst! A sün alszik.",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -34187,16 +34208,18 @@
    {
     "voice": "f",
     "sha256": "084b52d7484530816c907d572b63818c3ea904f90d2d77ec0ba790695adcc4cb",
-    "qa": "flagged",
-    "heard": "Pst! Nagypapa alszik.",
-    "why": "word error rate 0.333"
+    "qa": "listen",
+    "heard": "Psst! Nagypapa alszik.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "35bf37fcd41a006aa2f6ca52abce092d6b243b34ea978341f1ac0e76c5ee303c",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Pst! Nagypapa alszik.",
-    "why": "word error rate 0.333"
+    "why": "word error rate 0.333",
+    "tries": 3
    }
   ]
  },
@@ -34749,10 +34772,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "5ac04b6f4103331895e462448f96c90f260366ef56128e42cf3ab42745fe5f01",
-    "qa": "flagged",
-    "heard": "Nem béka, ez egy csapka.",
-    "why": "word error rate 0.200"
+    "sha256": "714dd638e1e275d8f5bbaa6f736c450d4b51dd2c3ac1b420f29bd7054b308b2f",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -42174,17 +42196,17 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "f80065be24f5aaea84a2fe3e22bc6eeadbce0d4c0137199bed32224c0b6928d2",
-    "qa": "flagged",
-    "heard": "Be, én nem ugrom, fáradt vagyok.",
-    "why": "word error rate 0.167"
+    "sha256": "ff8b83a50bb28c6253afbecad5ef579ac4ef618e0609db548b8410450d614feb",
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "958aac68cfc6d27435cc79a3c65703108634ef7a152862a846aa8581c26bb2e6",
-    "qa": "flagged",
+    "qa": "listen",
     "heard": "Beee, én nem ugrom, fáradt vagyok.",
-    "why": "word error rate 0.167"
+    "why": "word error rate 0.167, a new take was heard the same",
+    "tries": 1
    }
   ]
  },

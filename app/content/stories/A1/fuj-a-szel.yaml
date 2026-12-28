@@ -14,14 +14,18 @@ provenance:
   validatedOn: "2026-12-28"
 sentences:
   - id: s1
-    hu: "Fúj a szél. Húúú!"
-    en: "The wind is blowing. Whoosh!"
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
     tokens:
       - { t: "Fúj", g: "blows", lemma: "fúj" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "szél", g: "wind", lemma: "szél" }
-      - { t: "Húúú", g: "whoosh", sound: true }
   - id: s2
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
+      - { t: "Húúú", g: "whoosh", sound: true }
+  - id: s3
     hu: "– Hol van a sapka?"
     en: "\"Where is the hat?\""
     tokens:
@@ -29,7 +33,7 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "sapka", g: "hat", lemma: "sapka" }
-  - id: s3
+  - id: s4
     hu: "– A sapka repül!"
     en: "\"The hat is flying!\""
     image:
@@ -41,15 +45,19 @@ sentences:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "sapka", g: "hat", lemma: "sapka" }
       - { t: "repül", g: "flies", lemma: "repül" }
-  - id: s4
-    hu: "Fúj a szél. Húúú!"
-    en: "The wind is blowing. Whoosh!"
+  - id: s5
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
     tokens:
       - { t: "Fúj", g: "blows", lemma: "fúj" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s6
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
       - { t: "Húúú", g: "whoosh", sound: true }
-  - id: s5
+  - id: s7
     hu: "– Hol van a labda?"
     en: "\"Where is the ball?\""
     tokens:
@@ -57,7 +65,7 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "labda", g: "ball", lemma: "labda" }
-  - id: s6
+  - id: s8
     hu: "– A labda is repül!"
     en: "\"The ball is flying too!\""
     tokens:
@@ -65,15 +73,19 @@ sentences:
       - { t: "labda", g: "ball", lemma: "labda" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "repül", g: "flies", lemma: "repül" }
-  - id: s7
-    hu: "Fúj a szél. Húúú!"
-    en: "The wind is blowing. Whoosh!"
+  - id: s9
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
     tokens:
       - { t: "Fúj", g: "blows", lemma: "fúj" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s10
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
       - { t: "Húúú", g: "whoosh", sound: true }
-  - id: s8
+  - id: s11
     hu: "– Hol van az újság?"
     en: "\"Where is the newspaper?\""
     tokens:
@@ -81,7 +93,7 @@ sentences:
       - { t: "van", g: "is", lemma: "van" }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "újság", g: "newspaper", lemma: "újság" }
-  - id: s9
+  - id: s12
     hu: "– Az újság is repül!"
     en: "\"The newspaper is flying too!\""
     image:
@@ -94,7 +106,7 @@ sentences:
       - { t: "újság", g: "newspaper", lemma: "újság" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "repül", g: "flies", lemma: "repül" }
-  - id: s10
+  - id: s13
     hu: "Csobb! A piros sapka a tóban van."
     en: "Splash! The red hat is in the pond."
     tokens:
@@ -105,7 +117,7 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "tóban", g: "pond + in", lemma: "tó", parts: ["tó", "ban"] }
       - { t: "van", g: "is", lemma: "van" }
-  - id: s11
+  - id: s14
     hu: "– Brekeke! Ez egy ház! Egy piros ház!"
     en: "\"Ribbit! It's a house! A red house!\""
     image:
@@ -121,7 +133,7 @@ sentences:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "piros", g: "red", lemma: "piros" }
       - { t: "ház", g: "house", lemma: "ház" }
-  - id: s12
+  - id: s15
     hu: "– Nem, béka! Ez egy sapka!"
     en: "\"No, frog! It's a hat!\""
     tokens:
@@ -130,7 +142,7 @@ sentences:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "sapka", g: "hat", lemma: "sapka" }
-  - id: s13
+  - id: s16
     hu: "A béka a sapkában ül."
     en: "The frog sits in the hat."
     tokens:
@@ -139,7 +151,7 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "sapkában", g: "hat + in", lemma: "sapka", parts: ["sapká", "ban"] }
       - { t: "ül", g: "sits", lemma: "ül" }
-  - id: s14
+  - id: s17
     hu: "– Nem, Péter! Ez egy szép, meleg ház!"
     en: "\"No, Péter! It's a lovely warm house!\""
     tokens:
@@ -150,7 +162,7 @@ sentences:
       - { t: "szép", g: "lovely", lemma: "szép" }
       - { t: "meleg", g: "warm", lemma: "meleg" }
       - { t: "ház", g: "house", lemma: "ház" }
-  - id: s15
+  - id: s18
     hu: "Este van. A szél már nem fúj. A szél fáradt."
     en: "It is evening. The wind isn't blowing any more. The wind is tired."
     tokens:
@@ -164,7 +176,7 @@ sentences:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szél", g: "wind", lemma: "szél" }
       - { t: "fáradt", g: "tired", lemma: "fáradt" }
-  - id: s16
+  - id: s19
     hu: "A béka a piros házban alszik."
     en: "The frog is asleep in the red house."
     image:
@@ -179,14 +191,14 @@ sentences:
       - { t: "piros", g: "red", lemma: "piros" }
       - { t: "házban", g: "house + in", lemma: "ház", parts: ["ház", "ban"] }
       - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
-  - id: s17
+  - id: s20
     hu: "– Jó éjszakát, szél!"
     en: "\"Good night, wind!\""
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
       - { t: "szél", g: "wind", lemma: "szél" }
-  - id: s18
+  - id: s21
     hu: "– Húúú…"
     en: "\"Whoosh…\""
     tokens:
