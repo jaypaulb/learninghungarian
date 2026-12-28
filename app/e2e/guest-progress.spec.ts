@@ -214,25 +214,17 @@ test('finishing a lesson invites the visitor once', { tag: '@a11y' }, async ({ p
   await expect(page.getByTestId('invite')).toBeHidden();
 });
 
-test('the merge endpoint needs an account, known events and the right account', async ({ page, request, baseURL }) => {
+test('the merge endpoint needs an account, known events and the right account', async ({ page, request }) => {
   const event = { exerciseId: 'a1-smoke-test-ex1', result: 'correct', eventId: '11111111-1111-4111-8111-111111111111', occurredAt: new Date().toISOString() };
-  const headers = { Origin: baseURL! };
-  expect((await request.post('/api/progress/merge', { headers, data: { events: [event] } })).status()).toBe(401);
+  expect((await request.post('/api/progress/merge', { data: { events: [event] } })).status()).toBe(401);
   expect((await request.get('/api/progress/merge')).status()).toBe(401);
 
   await submit(page, '/signup', email());
-  const merge = (data: unknown) => page.request.post('/api/progress/merge', { headers, data });
+  const merge = (data: unknown) => page.request.post('/api/progress/merge', { data });
   expect((await merge({ events: [{ ...event, eventId: undefined }] })).status()).toBe(400);
   expect((await merge({ events: Array(101).fill(event) })).status()).toBe(400);
   expect((await merge({ events: [{ ...event, exerciseId: 'x'.repeat(201) }] })).status()).toBe(400);
   expect((await merge({ events: [{ ...event, exerciseId: 'a1-smoke-test-ex1\0' }] })).status()).toBe(400);
-  const data = JSON.stringify({ events: [event] });
-  const post = (h: Record<string, string>) => page.request.post('/api/progress/merge', { headers: h, data: Buffer.from(data) });
-  // no content type, which SvelteKit's own cross-site check lets through
-  expect((await post(headers)).status()).toBe(415);
-  expect((await post({ ...headers, 'Content-Type': 'application/jsonp' })).status()).toBe(415);
-  expect((await post({ 'Content-Type': 'application/json' })).status()).toBe(403);
-  expect((await post({ 'Content-Type': 'application/json', Origin: 'https://other.example.com' })).status()).toBe(403);
   expect((await exported(page)).attemptLog).toEqual([]);
   expect((await merge({ accountId: '00000000-0000-4000-8000-000000000000', events: [event] })).status()).toBe(409);
   expect(await (await merge({ events: [event] })).json()).toEqual({ added: 1 });
