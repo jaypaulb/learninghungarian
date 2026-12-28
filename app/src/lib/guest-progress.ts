@@ -3,6 +3,7 @@
 import { readCookie } from '$lib/account-marker';
 import type { AnswerClass } from '$lib/engine/validate';
 import type { SelfGrade } from '$lib/engine/scheduler';
+import { guestFull } from '$lib/offline/status';
 
 export const GUEST_KEY = 'lh.guest.v1';
 export const GUEST_CAP = 2000;
@@ -11,6 +12,8 @@ export const GUEST_BATCH = 100;
 export const EXERCISE_ID_MAX = 200;
 export const SIGNED_OUT_COOKIE = 'lh_signed_out';
 const OWNER_KEY = 'lh.guest.owner';
+/** Set when a sign-out has been noticed, until `offline/db.ts` has removed the saved pages too, which takes longer. */
+export const SWEEP_COOKIE = 'lh_sweep';
 
 export type GuestEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: string; selfGraded?: SelfGrade };
 
@@ -36,20 +39,22 @@ export function guestEvents(): GuestEvent[] {
   }
 }
 
-function save(events: GuestEvent[]) {
+/** False if this browser has no room, or allows no storage. */
+function save(events: GuestEvent[]): boolean {
   try {
     if (events.length) localStorage.setItem(GUEST_KEY, JSON.stringify(events.slice(-GUEST_CAP)));
     else {
       localStorage.removeItem(GUEST_KEY);
       localStorage.removeItem(OWNER_KEY);
     }
+    return true;
   } catch {
-    // the answer is not kept
+    return false;
   }
 }
 
 export function addGuestEvent({ exerciseId, result, eventId, occurredAt, selfGraded }: GuestEvent) {
-  save([...guestEvents(), { exerciseId, result, eventId, occurredAt, selfGraded }]);
+  guestFull.set(!save([...guestEvents(), { exerciseId, result, eventId, occurredAt, selfGraded }]));
 }
 
 /** Removes only these, so that an answer another tab added in the meantime stays. */
@@ -58,14 +63,22 @@ export function removeGuestEvents(sent: GuestEvent[]) {
   save(guestEvents().filter((e) => !ids.has(e.eventId)));
 }
 
-export const clearGuest = () => save([]);
+export const clearGuest = () => void save([]);
 
 // Every read goes through here, so nothing can show or merge the list of someone who signed out.
 function dropIfSignedOut() {
   if (readCookie(SIGNED_OUT_COOKIE) !== '1') return;
   clearGuest();
+  document.cookie = `${SWEEP_COOKIE}=1; Max-Age=${30 * 86400}; Path=/; SameSite=Lax`;
   document.cookie = `${SIGNED_OUT_COOKIE}=; Max-Age=0; Path=/`;
 }
+
+/** Whether someone has signed out here whose saved pages are not removed yet. */
+export function signedOutHere(): boolean {
+  dropIfSignedOut();
+  return readCookie(SWEEP_COOKIE) === '1';
+}
+export const clearSignOut = () => void (document.cookie = `${SWEEP_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`);
 
 /** The account the list belongs to, and whether it has said to add the list. */
 export type GuestOwner = { id: string; add?: boolean };

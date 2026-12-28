@@ -24,6 +24,7 @@
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
+    ['offline', 'Without a connection'],
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
@@ -190,6 +191,24 @@
     </p>
   {/snippet}
   {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
+
+  {#snippet offline()}
+    <p>
+      Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
+      have chosen. It then opens without a connection. Everything you have saved is under
+      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it.{/if}
+    </p>
+    <p>
+      Answers you give without a connection are kept on the device and sent when you are connected again. Review,
+      looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
+      any answers that have not been sent.
+    </p>
+    <p>
+      You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
+      browser’s menu.
+    </p>
+  {/snippet}
+  {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
 
   {#snippet today()}
     <p>

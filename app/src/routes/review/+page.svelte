@@ -5,6 +5,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import { offline } from '$lib/offline/status';
   import { track, EVENTS } from '$lib/analytics';
 
   let { data } = $props();
@@ -69,7 +70,15 @@
       </div>
     {/if}
     {#if flipped}
-      <div class="mt-4"><GradeButtons onGrade={grade} /></div>
+      <div class="mt-4">
+        {#if $offline}
+          <p role="status" class="text-center text-sm text-warning-strong" data-testid="no-grading">
+            You are offline. You can grade this card when you are connected again, because your grade decides when it comes back.
+          </p>
+        {:else}
+          <GradeButtons onGrade={grade} />
+        {/if}
+      </div>
     {/if}
   {/if}
 </main>
