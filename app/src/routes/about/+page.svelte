@@ -54,7 +54,7 @@
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
-      <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
+      <li>Any preferences you set for your account (your study plan’s exam, level and date among them), the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
       <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
@@ -104,7 +104,7 @@
       account’s that signs in next.
     </p>{/if}
     <p>
-      Signed in, your browser also keeps each answer, review and finished story until our server has confirmed it: what it was about,
+      Signed in, your browser {#if OFFLINE}also {/if}keeps each answer, review and finished story until our server has confirmed it: what it was about,
       the result, the time, the number of your account and a random number that stops it being counted twice. If your session ends
       in the meantime, it is kept until you sign in again.
       All of this is removed when you sign out{#if OFFLINE}, delete your account or press “Remove everything” on that list{:else} or delete your account{/if}.

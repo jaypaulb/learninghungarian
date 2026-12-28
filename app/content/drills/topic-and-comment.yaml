@@ -1,0 +1,85 @@
+id: drill-topic-and-comment
+title: "What is it about?"
+skill: verbal-prefix-position
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: bill-paid
+    ask: choice
+    hu: "___ Péter fizette ki."
+    en: "The bill was paid by Péter."
+    options: ["A számlának", "A számlát", "A számla"]
+    answer: "A számlát"
+    why: "The bill is what was paid, so it has -t, also at the front."
+  - id: book-bought
+    ask: choice
+    hu: "___ Anna vette meg."
+    en: "The book was bought by Anna."
+    options: ["A könyvnek", "A könyvet", "A könyv"]
+    answer: "A könyvet"
+    why: "The book is what was bought, so it has -t, also at the front."
+  - id: not-coffee
+    ask: choice
+    hu: "A teát szeretem, ___ nem."
+    en: "I like tea, but not coffee."
+    options: ["a kávénak", "a kávét", "a kávé"]
+    answer: "a kávét"
+    why: "Coffee is the object of szeretem too: -t."
+  - id: not-german
+    ask: choice
+    hu: "Angolul beszélek, németül ___."
+    en: "I speak English, but not German."
+    options: ["nincs", "nem", "ne"]
+    answer: "nem"
+    why: "The second half has only its topic and nem."
+  - id: as-for-money
+    ask: choice
+    hu: "Ami a pénzt ___, nincs semmi baj."
+    en: "As for the money, there is no problem."
+    options: ["kéri", "illeti", "jelenti"]
+    answer: "illeti"
+    why: "As for something: ami, the thing with -t, illeti."
+  - id: as-for-work
+    ask: choice
+    hu: "Ami ___ illeti, minden rendben van."
+    en: "As for work, everything is fine."
+    options: ["a munkát", "a munka", "a munkának"]
+    answer: "a munkát"
+    why: "As for something: the thing takes -t."
+  - id: house-built
+    ask: choice
+    hu: "A házat a nagyapám ___."
+    en: "The house was built by my grandfather."
+    options: ["építette", "épült", "építeni"]
+    answer: "építette"
+    why: "The house has -t, so the verb needs somebody who builds it."
+  - id: peter-a-book
+    ask: choice
+    hu: "Annának virágot vettem, ___ könyvet."
+    en: "I bought Anna flowers and Péter a book."
+    options: ["Péternek", "Pétert", "Péter"]
+    answer: "Péternek"
+    why: "Both people who get something take -nak or -nek."
+  - id: today-resting
+    ask: choice
+    hu: "Tegnap dolgoztam, ma ___ pihenek."
+    en: "I worked yesterday, but today I am resting."
+    options: ["mert", "hogy", "viszont"]
+    answer: "viszont"
+    why: "Viszont (but, on the other hand) can stand after the second topic."
+  - id: dont-know-anna
+    ask: choice
+    hu: "___ nem ismerem, csak a nővérét."
+    en: "I don't know Anna, only her older sister."
+    options: ["Annának", "Annát", "Anna"]
+    answer: "Annát"
+    why: "Anna is the one I do not know, so she takes -t."

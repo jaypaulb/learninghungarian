@@ -39,7 +39,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -164,6 +164,9 @@
       <p>
         Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
         with an asterisk belongs to a less common word that is spelled the same.
+        Some pairs are ordered by how often each form appears in film subtitles. Native speakers can check
+        these under “Usual forms only” in the review queue. They can confirm the order, reverse it or say
+        both forms are equally usual. Corrections appear after a maintainer updates the dictionary.
       </p>
       <p>
         Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
@@ -509,6 +512,39 @@
   {/snippet}
   {#if !isSwitchedOff('/write')}
     {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
+
+  {#snippet examGuide()}
+    <p>
+      The <a href="/exams/about/which-exam" class={link}>exam pages</a> explain, in English, which exam each situation
+      leads to, and the cultural knowledge exam, ECL, Origó and the citizenship exam. Each links the official pages and
+      says when it was last checked. They are a study aid, not legal advice. You do not need an account to read them.
+    </p>
+  {/snippet}
+  {#snippet examPlan()}
+    <p>
+      Signed in, open the <a href="/exams/plan" class={link}>study plan</a>, choose an exam, the course level you want to
+      reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
+      over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
+      days ahead), and the page says about how many minutes a day
+      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      the plan at any time.
+    </p>
+  {/snippet}
+  {#snippet examPace()}
+    <p>
+      While you have a plan, the Today page shows one line under the greeting, for example “On pace for 12 June”. It is
+      worked out once a week. If a placement test changes your starting level, the comparison starts again from that day.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
+    {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
+    <div class="mt-3 leading-relaxed">{@render examPace()}</div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={screens['./screens/pace-line-1280.png']} width="1280" height="800" />
+      <img src={screens['./screens/pace-line-390.png']} alt="The Today page with a line under the greeting saying how the study plan is going." width="390" height="844" loading="lazy" class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full" />
+    </picture>
   {/if}
 
   {#snippet exams()}

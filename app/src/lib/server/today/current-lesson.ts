@@ -6,7 +6,7 @@ import { getPlacement, type PlacementResult } from '$lib/server/placement';
 type Lesson = { id: string; title: string };
 
 /** The lessons from the learner's starting point (the placement result) on; all of them without one. */
-const fromStart = (placed: PlacementResult | null) => (placed ? gte(modules.tier, placed.level) : undefined);
+export const fromStart = (placed: PlacementResult | null) => (placed ? gte(modules.tier, placed.level) : undefined);
 
 /** The first published lesson in course order, from the starting point on, that meets `where`. */
 export async function firstFromStart(db: ReturnType<typeof getDb>, userId: string, where: SQL): Promise<Lesson | undefined> {

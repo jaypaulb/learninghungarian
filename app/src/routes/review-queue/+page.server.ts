@@ -11,19 +11,22 @@ const skipped = (url: URL) =>
     .filter((n) => Number.isInteger(n) && n > 0 && n < 2 ** 31)
     .slice(-200);
 
-/** `?kind=audio`: a listener confirms sound clips and nothing else. */
-const onlyClips = (url: URL) => url.searchParams.get('kind') === 'audio';
+function filter(url: URL) {
+  const kind = url.searchParams.get('kind');
+  return kind === 'audio' || kind === 'usual' ? kind : undefined;
+}
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   const user = requireReviewer(locals.user);
   const skip = skipped(url);
   const last = await lastAnswer(user.id);
+  const kind = filter(url);
   return {
-    item: await nextItem(skip, undefined, onlyClips(url)),
-    onlyClips: onlyClips(url),
+    item: await nextItem(skip, undefined, kind),
+    kind,
     skip,
     confirmedToday: await confirmedToday(user.id),
-    last: last && { id: last.id, hu: last.hu, verdict: last.verdict }
+    last: last && { id: last.id, hu: last.hu, verdict: last.verdict, choice: last.kind === 'usual' ? last.correction ?? 'Right order' : null }
   };
 };
 
@@ -39,7 +42,8 @@ function answer(result: keyof typeof MESSAGES | 'saved' | 'forbidden', url: URL)
   const moved = result === 'no-item' || result === 'stale';
   if (result !== 'saved') return fail(moved ? 409 : 400, { error: MESSAGES[result], moved });
   const skip = skipped(url);
-  const query = [...(onlyClips(url) ? ['kind=audio'] : []), ...(skip.length ? [`skip=${skip.join('.')}`] : [])].join('&');
+  const kind = filter(url);
+  const query = [...(kind ? [`kind=${kind}`] : []), ...(skip.length ? [`skip=${skip.join('.')}`] : [])].join('&');
   redirect(303, `/review-queue${query && `?${query}`}`);
 }
 
