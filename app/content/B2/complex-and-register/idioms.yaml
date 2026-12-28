@@ -1,6 +1,6 @@
 id: b2-idioms
 title: "Idioms and sayings"
-version: 4
+version: 5
 position: 1
 status: reviewed
 provenance:
@@ -20,6 +20,13 @@ sources:
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 reading and speaking tasks"
 defaultSkills: [idioms]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kéz kezet mos"
+  - "Kutyából nem lesz szalonna"
+  - "Az alma nem esik messze a fájától"
+  - "Nem esik messze az alma a fájától"
+  - "Ott sincs kolbászból a kerítés"
 blocks:
   - type: prose
     payload:

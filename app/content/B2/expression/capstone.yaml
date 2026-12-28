@@ -1,6 +1,6 @@
 id: b2-capstone
 title: "Capstone: renting a flat in Pécs"
-version: 2
+version: 3
 position: 5
 status: reviewed
 provenance:
@@ -22,6 +22,11 @@ sources:
   - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking task types (the role play here is course practice, not an ECL task format)"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [home, formality]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Meg tudná mutatni?"
+  - "Ön mit gondol?"
+  - "Jöjjön be!"
 blocks:
   - type: prose
     payload:

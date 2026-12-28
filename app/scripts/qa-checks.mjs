@@ -164,6 +164,16 @@ async function unrecognised(
 // Punctuation that a sentence does not run across. The sentence's own end mark stays with it.
 const BREAK = /(?<=[.!?])\s+|[;:()"“”‘’—–→=/+|\[\]_…]|\.\.\.|(?<!\p{L})'|'(?!\p{L})|(?<=\s)-/u;
 const ACCENT = /[áéíóöőúüű]/i;
+// English words the dictionary also has ("Péter is", "I'm Anna"): they do not make a sentence.
+const ALSO_ENGLISH = new Set(['a', 'i', 'm', 'is', 'has', 'name']);
+
+/** Two words or more, not a list of single words and not a name. */
+function sentenceShaped(/** @type {string} */ s, /** @type {string} */ stop) {
+  const all = s.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [];
+  if (all.filter((w) => !ALSO_ENGLISH.has(w.toLowerCase())).length < 2) return false;
+  if (!s.split(',').some((part) => part.trim().includes(' '))) return false; // "alma, almát"
+  return /[!?]/.test(stop) || !all.every((w) => ALSO_ENGLISH.has(w) || /^\p{Lu}/u.test(w)); // "Petőfi Sándor"
+}
 
 /**
  * Hungarian sentences standing bare in the English text of a page: two Hungarian words or more, one of
@@ -182,7 +192,8 @@ export async function checkUnmarked(strings, known, lemmas, read, { names } = {}
     .filter((s) => s.english && !s.offPage)
     .map((s) => {
       let rest = /** @type {string} */ (s.english).replace(/\s+/g, ' ').replace(QUOTED, ' | ');
-      for (const m of marked.get(s.file) ?? []) rest = rest.replaceAll(m.text, ' | ');
+      // Longest first: a shorter entry inside a longer one would leave the rest of it looking bare.
+      for (const m of [...(marked.get(s.file) ?? [])].sort((a, b) => b.text.length - a.text.length)) rest = rest.replaceAll(m.text, ' | ');
       return { s, runs: rest.split(BREAK) };
     });
   const all = [...new Set(texts.flatMap((t) => t.runs.flatMap(words)))];
@@ -209,7 +220,7 @@ export async function checkUnmarked(strings, known, lemmas, read, { names } = {}
       for (const { start, end, n } of stretches) {
         const stop = /^[.!?]/.exec(run.slice(end))?.[0] ?? '';
         const sentence = run.slice(start, end) + stop;
-        if (n < 2 || !ACCENT.test(sentence) || !(/^\p{Lu}/u.test(sentence) || stop) || NOT_HUNGARIAN.has(sentence)) continue;
+        if (n < 2 || !sentenceShaped(sentence, stop) || !ACCENT.test(sentence) || !(/^\p{Lu}/u.test(sentence) || stop) || NOT_HUNGARIAN.has(sentence)) continue;
         const source = read(s.file);
         const at = new RegExp(sentence.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'u').exec(source)?.index;
         const line = at === undefined ? '?' : source.slice(0, at).split('\n').length;

@@ -112,6 +112,17 @@ describe('content checks', () => {
     expect((await checkUnmarked(listed.list, known, null, () => '')).map((f) => f.message)).toEqual([
       'listed sentence is in no English text of the page: "Nincs itt."'
     ]);
+    const nested = collector('a.yaml');
+    nested.mark(['Fáj a', 'Fáj a fejem']);
+    nested.en('Fáj a fejem', 'blocks[0].text');
+    expect(await checkUnmarked(nested.list, known, null, () => '')).toEqual([]);
+  });
+
+  it('does not take a word list, a name or an English "is" for a Hungarian sentence', async () => {
+    const known = async (list: string[]) => new Set(list);
+    const c = collector('a.yaml');
+    c.en('New words: táska, táskám. Meet Szabó Éva. (Péter is) (I, Péter.) Ön is', 'blocks[0].text');
+    expect(await checkUnmarked(c.list, known, null, () => '')).toEqual([]);
   });
 
   it('warns about a plural after a numeral, not about possessives or wrong options', async () => {

@@ -1,6 +1,6 @@
 id: b1-imperative
 title: "The imperative: commands and requests"
-version: 2
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -21,6 +21,14 @@ sources:
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “A koncentráció és a teljesítmény segítői”"
 defaultSkills: [imperative]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nézd meg a képet!"
+  - "Üljön le!"
+  - "Ne várj!"
+  - "Legyen szíves"
+  - "Jöjjön be!"
+  - "Ülj le!"
 blocks:
   - type: prose
     payload:
