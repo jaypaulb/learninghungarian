@@ -833,3 +833,18 @@ export const grammarLevelsSchema = z
     if (missing.length || extra.length)
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
   });
+
+/** content/cultural/<topic>.yaml: one topic of the cultural knowledge exam (docs/content-authoring.md). */
+export const culturalSchema = z
+  .object({
+    id: z.enum(EXAM_TOPICS),
+    title: taskText,
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']),
+    provenance: z.record(z.string()).default({}),
+    words: z
+      .array(z.object({ hu: hungarian, en: z.string().min(1) }).strict())
+      .min(30)
+      .max(50)
+  })
+  .strict();

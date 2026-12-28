@@ -1,0 +1,38 @@
+<script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
+  import { STATUS_LABELS } from '$lib/exams/labels';
+  import Readers from '$lib/exams/Readers.svelte';
+  import Meta from '$lib/seo/Meta.svelte';
+  import WordList from '$lib/word/WordList.svelte';
+
+  let { data } = $props();
+  const topic = $derived(data.topic);
+</script>
+
+<Meta
+  title="{topic.title.en}: cultural knowledge exam · Magyarul"
+  description="{topic.title.en}, one of the six topics of the Hungarian cultural knowledge exam: easy readers and {data.words.length} words with their meaning."
+  path="/exams/cultural-knowledge/{topic.id}"
+/>
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <a href="/exams/cultural-knowledge" class="text-sm text-action hover:underline">&larr; The cultural knowledge exam</a>
+  <h1 class="mt-2 text-2xl font-bold text-action">{topic.title.en} <span lang="hu" class="font-normal">· {topic.title.hu}</span></h1>
+  <p class="mt-1"><span class="rounded-full bg-info-tint px-2 py-0.5 text-xs text-info-strong">{STATUS_LABELS[topic.status]}</span></p>
+
+  {#if data.readers.length}
+    <section aria-labelledby="readers" class="mt-8">
+      <h2 id="readers" class="text-lg font-semibold text-text-strong">Read about it</h2>
+      <Readers readers={data.readers} />
+    </section>
+  {/if}
+
+  <section aria-labelledby="words" class="mt-8" data-testid="topic-words">
+    <h2 id="words" class="text-lg font-semibold text-text-strong">{data.words.length} words for this topic</h2>
+    {#key topic.id}
+      <WordList groups={[{ items: data.words }]} url="/exams/cultural-knowledge/{topic.id}/review" accountId={data.user?.id} tap />
+    {/key}
+  </section>
+
+  <ExamNotice kinds={['cultural']} />
+</main>

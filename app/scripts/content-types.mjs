@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, culturalSchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
 import { audioId } from './audio-lib.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
@@ -553,6 +553,70 @@ const exams = {
       )
     );
   }
+};
+
+/** A topic's word as a review card. The id is known to the app too (src/lib/server/exams/cultural.ts). */
+const culturalCard = (/** @type {{ hu: string, en: string }} */ w) => ({ id: `vocab:cultural:${w.hu}`, payload: { front: w.hu, back: w.en } });
+
+/**
+ * The six topics of the cultural knowledge exam. The app reads the files when it is built
+ * (src/lib/server/exams/cultural.ts); only the words' review cards are imported.
+ * @type {ContentType}
+ */
+const cultural = {
+  name: 'cultural',
+  folders: ['cultural'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'cultural');
+    if (!existsSync(root)) return [];
+    const found = [];
+    const words = new Map();
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = culturalSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      for (const { hu } of parsed.data.words) {
+        if (words.has(hu)) throw new Error(`${file}: the word "${hu}" is in ${words.get(hu)} already`); // one card each
+        words.set(hu, file);
+      }
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, topics) {
+    const cards = topics.flatMap((/** @type {any} */ t) => t.words.map(culturalCard));
+    for (const { id, payload } of cards) {
+      await client.query(
+        `INSERT INTO srs_items (id, kind, payload) VALUES ($1,'vocab',$2) ON CONFLICT (id) DO UPDATE SET payload=$2`, // the front is in the id, so the link to its dictionary word holds
+        [id, JSON.stringify(payload)]
+      );
+    }
+    return `${topics.length} cultural knowledge topics, ${cards.length} words`;
+  },
+
+  audioStrings: () => [],
+
+  hungarianStrings(topics) {
+    return topics.flatMap((/** @type {any} */ t) => {
+      const c = collector(t.file);
+      c.unit(() => {
+        c.hu(t.title.hu, 'title.hu', 'teaching');
+        c.en(t.title.en, 'title.en');
+      });
+      for (const w of t.words) srsStrings(c, culturalCard(w), `words[${w.hu}]`);
+      return c.list;
+    });
+  },
+
+  items: (topics) =>
+    topics.flatMap((/** @type {any} */ t) => t.words.map((/** @type {any} */ w) => ({ file: t.file, at: `words[${w.hu}]`, type: 'srs', ...culturalCard(w) })))
 };
 
 // content/placement.yaml is not imported: the app reads it when it is built. Listed here so that
@@ -1444,7 +1508,7 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
+export const contentTypes = [course, cultural, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

@@ -1,0 +1,63 @@
+import { randomUUID } from 'node:crypto';
+import { eq } from 'drizzle-orm';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '$lib/server/db';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { dictEntries, srsItems, userSrsState } from '$lib/server/db/schema';
+import { addToDeck } from '$lib/server/words/state';
+import { POST } from '../../../routes/exams/cultural-knowledge/[topic]/review/+server';
+import { findTopic, topicWords } from './cultural';
+
+describe.skipIf(!process.env.DATABASE_URL)('the words of a cultural knowledge topic', { timeout: 60_000 }, () => {
+  useOwnDatabase('cultural');
+
+  const topic = findTopic('symbols')!;
+  const card = (i: number) => `vocab:cultural:${topic.words[i].hu}`;
+  let entry: typeof dictEntries.$inferSelect;
+  const learner = () => getOrCreateUserByEmail(`cultural-${randomUUID()}@example.com`);
+  const cards = async (userId: string) =>
+    (await getDb().select({ id: userSrsState.srsItemId }).from(userSrsState).where(eq(userSrsState.userId, userId))).map((r) => r.id).sort();
+  const add = (userId: string | null, body: unknown = {}, id = topic.id as string) =>
+    (POST as unknown as (e: unknown) => Promise<Response>)({
+      locals: { user: userId && { id: userId } },
+      params: { topic: id },
+      request: new Request('http://x', { method: 'POST', body: JSON.stringify(body) })
+    });
+
+  beforeAll(async () => {
+    const lemma = topic.words[0].hu;
+    [entry] = await getDb().insert(dictEntries).values({ lemma, lemmaPlain: lemma, pos: 'noun', glosses: ['x'], glossesText: 'x', sourceUrl: 'x' }).returning();
+    await getDb()
+      .insert(srsItems)
+      .values(topic.words.slice(0, 3).map((w, i) => ({ id: card(i), kind: 'vocab', payload: { front: w.hu, back: w.en }, entryId: i ? null : entry.id })));
+  });
+
+  it('adds one, then all, each once; a word without a card is left out', async () => {
+    const { id } = await learner();
+    expect((await add(id, { cardId: card(1) })).status).toBe(200);
+    expect(await cards(id)).toEqual([card(1)]);
+    await add(id);
+    await add(id);
+    expect(await cards(id)).toEqual([card(0), card(1), card(2)].sort());
+    const words = await topicWords(topic, id);
+    expect(words.map((w) => w.inReview).slice(0, 4)).toEqual([true, true, true, false]);
+    expect(words[3].cardId).toBeNull();
+  });
+
+  it('does not add a word that is in the review as a dictionary word', async () => {
+    const { id } = await learner();
+    await addToDeck(id, entry);
+    await add(id);
+    expect(await cards(id)).toEqual([`dict:${entry.id}`, card(1), card(2)].sort());
+  });
+
+  it('refuses visitors, unknown topics and cards of another topic', async () => {
+    const { id } = await learner();
+    await expect(add(null)).rejects.toMatchObject({ status: 401 });
+    await expect(add(id, {}, 'sport')).rejects.toMatchObject({ status: 404 });
+    await expect(add(id, { cardId: 'vocab:cultural:x' })).rejects.toMatchObject({ status: 404 });
+    await expect(add(id, { cardId: 1 })).rejects.toMatchObject({ status: 400 });
+    expect(await cards(id)).toEqual([]);
+  });
+});
