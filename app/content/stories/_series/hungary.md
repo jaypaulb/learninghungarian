@@ -40,6 +40,13 @@ Literature and music:
 Institutions:
 
 10. Parliament and its building (`B1/hol-van-a-nagy-terem`).
+11. The President of the Republic (`B1/huszonhet-ev-mulva`).
+12. The government (`B1/a-csaladi-kormany`).
+
+Rights and duties:
+
+13. Rights (`B1/jogom-van-hozza`).
+14. Duties and taxes (`B1/hova-lett-a-penzem`).
 
 Later readers are added here in the pull request that brings them.
 
