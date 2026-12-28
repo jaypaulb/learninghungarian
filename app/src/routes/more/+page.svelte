@@ -1,15 +1,12 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { MENU, MORE } from '$lib/features';
-  import { clearGuest } from '$lib/guest-progress';
   let { data } = $props();
 
   const row = 'flex min-h-14 items-center justify-between gap-4 px-5 py-3 font-semibold hover:bg-action-tint hover:text-action-hover';
 </script>
 
-<svelte:head>
-  <title>More · Magyarul</title>
-  <meta name="robots" content="noindex" />
-</svelte:head>
+<Meta title="More · Magyarul" description="The other parts of Magyarul." path="/more" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">{MORE.label} <span lang="hu" class="font-normal text-text-muted">{MORE.hu}</span></h1>
@@ -27,7 +24,7 @@
     <li><a href="/about" class={row}>About, privacy and data</a></li>
     {#if data.user}
       <li>
-        <form method="POST" action="/logout" onsubmit={clearGuest}><button class="{row} w-full">Sign out</button></form>
+        <form method="POST" action="/logout"><button class="{row} w-full">Sign out</button></form>
       </li>
     {/if}
   </ul>

@@ -1,6 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { deleteUserById } from '$lib/server/auth/user-repo';
+import { endSessionCookie } from '$lib/server/auth/session';
 
 export const load: PageServerLoad = async ({ locals }) => {
   if (!locals.user) throw redirect(303, '/login');
@@ -13,7 +14,7 @@ export const actions: Actions = {
   delete: async ({ locals, cookies }) => {
     if (!locals.user) throw error(401, 'Not signed in');
     await deleteUserById(locals.user.id); // sessions cascade
-    cookies.delete('session', { path: '/' });
+    endSessionCookie(cookies);
     throw redirect(303, '/');
   }
 };

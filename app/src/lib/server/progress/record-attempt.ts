@@ -50,7 +50,7 @@ export async function recordAttemptIn(
     source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
   });
   if (!stored) return false;
-  await updateSkills(tx, userId, exerciseId, result);
+  await updateSkills(tx, userId, exerciseId, result, stored.occurredAt);
 
   // -- exercise aggregate --------------------------------------------------
   const existing = (

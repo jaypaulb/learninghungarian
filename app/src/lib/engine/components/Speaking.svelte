@@ -12,7 +12,7 @@
     onResult
   }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
 
-  let phase = $state<'idle' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
+  let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
   let transcript = $state('');
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
@@ -23,6 +23,14 @@
       phase = 'unsupported';
       return;
     }
+    // A visitor's voice stays on the device. The server is asked, because this page may still think
+    // someone is signed in who has signed out in another tab.
+    if (!$page.data.user) return void (phase = 'signin');
+    phase = 'starting';
+    const session = await fetch('/api/progress/merge').catch(() => null);
+    if (session?.status === 401) return void (phase = 'signin');
+    if (!session?.ok) return void (phase = 'error');
+    const { accountId } = await session.json();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       chunks = [];
@@ -30,7 +38,7 @@
       recorder.ondataavailable = (e) => chunks.push(e.data);
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
-        await upload(new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' }));
+        await upload(new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' }), accountId);
       };
       recorder.start();
       phase = 'recording';
@@ -44,16 +52,16 @@
     phase = 'uploading';
   }
 
-  async function upload(blob: Blob) {
+  async function upload(blob: Blob, accountId: string) {
     try {
       // /api/speech records the answer; reporting it with the same event keeps it counted once.
-      const event = newAnswerEvent($page.data.user?.id);
+      const event = newAnswerEvent(accountId); // the account it was recorded in
       const form = new FormData();
       form.append('audio', blob, 'speech.webm');
       form.append('exerciseId', exerciseId);
       form.append('eventId', event.eventId);
       form.append('occurredAt', event.occurredAt);
-      if (event.accountId) form.append('accountId', event.accountId);
+      form.append('accountId', accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (res.status === 401) return void (phase = 'signin');
       if (res.status === 409) await invalidateAll(); // another account is signed in now

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
@@ -21,7 +22,11 @@
   const passed = $derived(correct / Math.max(1, data.exercises.length) >= 0.8);
 </script>
 
-<svelte:head><title>{data.assessment.title} · Magyarul</title></svelte:head>
+<Meta
+  title="{data.assessment.title} · Magyarul"
+  description={data.assessment.description ?? `${data.assessment.title}: a free Hungarian checkpoint.`}
+  path="/assess/{data.assessment.id}"
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; Curriculum</a>

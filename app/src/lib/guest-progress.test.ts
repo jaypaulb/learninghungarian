@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { addGuestEvent, clearGuest, GUEST_CAP, GUEST_KEY, guestEvents, removeGuestEvents, type GuestEvent } from './guest-progress';
+import { addGuestEvent, allowGuestMerge, claimGuest, clearGuest, GUEST_CAP, GUEST_KEY, guestEvents, guestOwner, removeGuestEvents, type GuestEvent } from './guest-progress';
 
 const event = (n: number): GuestEvent => ({ exerciseId: `ex${n}`, result: 'correct', eventId: `id${n}`, occurredAt: '2026-12-28T10:00:00.000Z' });
 
@@ -38,6 +38,25 @@ describe('guest progress', () => {
     removeGuestEvents([event(1)]);
     expect(guestEvents()).toEqual([event(2)]);
     clearGuest();
+    expect(store.size).toBe(0);
+  });
+
+  it('gives the list to the first account only, until it is empty', () => {
+    addGuestEvent(event(1));
+    expect(claimGuest('a')).toBe(true);
+    expect(claimGuest('b')).toBe(false);
+    allowGuestMerge('a');
+    expect(guestOwner()).toEqual({ id: 'a', add: true });
+    removeGuestEvents([event(1)]);
+    expect(guestOwner()).toBeNull();
+  });
+
+  it('clears itself when the server has said signed out', () => {
+    addGuestEvent(event(1));
+    const doc = { cookie: 'voice=m; lh_signed_out=1' };
+    vi.stubGlobal('document', doc);
+    expect(guestEvents()).toEqual([]);
+    expect(doc.cookie).toContain('Max-Age=0');
     expect(store.size).toBe(0);
   });
 

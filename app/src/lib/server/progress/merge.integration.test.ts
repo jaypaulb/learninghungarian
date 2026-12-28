@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { hasProgress, mergeEvents, type MergeEvent } from './merge';
-import { GUEST_CAP } from '$lib/guest-progress';
+import { GUEST_BATCH, GUEST_CAP } from '$lib/guest-progress';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { sql } from 'drizzle-orm';
@@ -62,12 +62,28 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
     expect(await state(userId)).toEqual(first);
   });
 
-  it('takes a full store in reasonable time', async () => {
+  it('refuses a second merge into an account while one is running', async () => {
+    const userId = await newUser('busy');
+    const events = [event('ex1', 'correct', 1)];
+    await getDb().transaction(async (tx) => {
+      // what a running merge holds
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`merge:${userId}`}, 0))`);
+      expect(await mergeEvents(userId, events)).toBeNull();
+    });
+    expect(await mergeEvents(userId, events)).toBe(1);
+  });
+
+  it('takes a full store, a batch at a time, in reasonable time', async () => {
     const userId = await newUser('full');
     const events = Array.from({ length: GUEST_CAP }, (_, i) => event(`ex${(i % 7) + 1}`, 'correct', GUEST_CAP - i));
-    const start = Date.now();
-    expect(await mergeEvents(userId, events)).toBe(GUEST_CAP);
-    console.log(`merged ${GUEST_CAP} answers in ${Date.now() - start} ms`);
+    const times: number[] = [];
+    for (let i = 0; i < events.length; i += GUEST_BATCH) {
+      const start = Date.now();
+      expect(await mergeEvents(userId, events.slice(i, i + GUEST_BATCH))).toBe(GUEST_BATCH);
+      times.push(Date.now() - start);
+    }
+    console.log(`merged ${GUEST_CAP} answers in ${times.reduce((a, b) => a + b)} ms, longest batch ${Math.max(...times)} ms`);
     expect((await state(userId)).events).toBe(GUEST_CAP);
+    expect(await mergeEvents(userId, events.slice(0, GUEST_BATCH))).toBe(0);
   }, 60_000);
 });

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { clearGuest } from '$lib/guest-progress';
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   let confirming = $state(false);
 </script>
 
-<svelte:head><title>Your account · Magyarul</title></svelte:head>
+<Meta title="Your account · Magyarul" description="Your Magyarul account and data." path="/account" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Back</a>
@@ -39,7 +39,7 @@
           >Delete my account</button
         >
       {:else}
-        <form method="POST" action="?/delete" onsubmit={clearGuest}>
+        <form method="POST" action="?/delete">
           <button
             type="submit"
             class="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"

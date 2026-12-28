@@ -7,7 +7,6 @@
   import { voice, restoreVoice, type Voice } from '$lib/voice';
   import { MENU, MORE, isCurrent } from '$lib/features';
   import GuestMerge from '$lib/GuestMerge.svelte';
-  import { clearGuest } from '$lib/guest-progress';
   onMount(restoreVoice);
   let { children, data } = $props();
   onMount(() => {
@@ -29,14 +28,6 @@
   const barItem =
     'flex min-h-14 flex-auto flex-col items-center justify-center border-t-2 border-transparent px-1 text-[0.8125rem] font-semibold leading-tight text-text-muted aria-[current=page]:border-action aria-[current=page]:text-action-hover';
 </script>
-
-<svelte:head>
-  <meta name="description" content="Free Hungarian course from zero to B2: structured lessons, spaced repetition, audio on every example, speaking practice and an AI tutor." />
-  <meta property="og:site_name" content="Magyarul" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Magyarul: learn Hungarian, free, zero to B2" />
-  <meta property="og:description" content="Four skills, spaced repetition, audio everywhere. Honest labels on every lesson." />
-</svelte:head>
 
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-action-hover">Skip to content</a>
 
@@ -97,7 +88,7 @@
       </div>
       {#if data?.user}
         <a href="/account" class="{quiet} hidden md:block">Account</a>
-        <form method="POST" action="/logout" onsubmit={clearGuest} class="hidden md:block">
+        <form method="POST" action="/logout" class="hidden md:block">
           <button class="{quiet} whitespace-nowrap">Sign out</button>
         </form>
       {:else}

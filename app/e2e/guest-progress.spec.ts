@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 
@@ -97,7 +97,93 @@ test('signing out with the question unanswered clears the device', async ({ page
   await expect(page.getByText(QUESTION)).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.waitForURL('**/');
-  expect(await stored(page)).toEqual([]);
+  await expect.poll(() => stored(page)).toEqual([]);
+});
+
+test('another account in a second tab does not get the list', async ({ page, context }) => {
+  const first = await accountWithProgress(page);
+  await answerTwo(page);
+  const second = await context.newPage();
+  await second.goto('/signup'); // the form is open before anyone signs in
+  await waitForHydration(second);
+
+  await submit(page, '/login', first);
+  await expect(page.getByText(QUESTION)).toBeVisible();
+
+  const other = email();
+  await second.getByLabel('Email').fill(other);
+  await second.getByLabel('Password').fill(PW);
+  await second.getByRole('button', { name: 'Create an account' }).click();
+  await second.waitForURL('**/learn');
+  await second.waitForLoadState('networkidle');
+  await expect(second.getByText(QUESTION)).toBeHidden();
+  expect((await exported(second)).attemptLog).toEqual([]);
+
+  // the question still on the first tab cannot add to the account that is signed in now
+  await page.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByText(QUESTION)).toBeHidden();
+  expect((await exported(second)).attemptLog).toEqual([]);
+  expect(await stored(second)).toHaveLength(2);
+});
+
+test('a reload in the middle of adding goes on without asking again', async ({ page }) => {
+  const address = await accountWithProgress(page);
+  await page.goto(LESSON);
+  await page.evaluate(() => {
+    const events = Array.from({ length: 150 }, () => ({ exerciseId: 'a1-smoke-test-ex1', result: 'correct', eventId: crypto.randomUUID(), occurredAt: new Date().toISOString() }));
+    localStorage.setItem('lh.guest.v1', JSON.stringify(events));
+  });
+  let posts = 0;
+  await page.route('**/api/progress/merge', (route) => {
+    if (route.request().method() === 'POST' && ++posts > 1) return route.abort();
+    return route.continue();
+  });
+  await submit(page, '/login', address);
+  await page.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByRole('alert')).toContainText('did not work');
+  expect(await stored(page)).toHaveLength(50);
+  expect((await exported(page)).attemptLog).toHaveLength(101);
+
+  await page.unroute('**/api/progress/merge');
+  await page.reload();
+  await expect.poll(() => stored(page)).toEqual([]);
+  await expect(page.getByText(QUESTION)).toBeHidden();
+  expect((await exported(page)).attemptLog).toHaveLength(151);
+});
+
+test('signing out from a page without scripts still clears the list', async ({ page }) => {
+  const address = await accountWithProgress(page);
+  await answerTwo(page);
+  await submit(page, '/login', address);
+  await expect(page.getByText(QUESTION)).toBeVisible();
+
+  await page.route('**/_app/**/*.js', (route) => route.abort());
+  await page.goto('/account', { waitUntil: 'load' });
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL('**/');
+  expect(await stored(page)).toHaveLength(2); // nothing has run yet
+
+  await page.unroute('**/_app/**/*.js');
+  await page.reload();
+  await expect.poll(() => stored(page)).toEqual([]);
+  expect((await page.context().cookies()).map((c) => c.name)).not.toContain('lh_signed_out');
+});
+
+test('a visitor is told to sign in before the microphone is touched', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = () => {
+      (window as { micAsked?: boolean }).micAsked = true;
+      return Promise.reject(new Error('not in this test'));
+    };
+  });
+  const uploads: string[] = [];
+  page.on('request', (r) => void (r.url().endsWith('/api/speech') && uploads.push(r.url())));
+  await page.goto('/learn/a1-alphabet');
+  const ex = page.locator('[data-exercise-id="a1-alphabet-ex10"]');
+  await ex.getByTestId('record').click();
+  await expect(ex.getByRole('status')).toContainText('signed-in learners');
+  expect(await page.evaluate(() => (window as { micAsked?: boolean }).micAsked)).toBeUndefined();
+  expect(uploads).toEqual([]);
 });
 
 test('finishing a lesson invites the visitor once', { tag: '@a11y' }, async ({ page }) => {
@@ -135,9 +221,19 @@ test('the merge endpoint needs an account, known events and the right account', 
   expect((await request.get('/api/progress/merge')).status()).toBe(401);
 
   await submit(page, '/signup', email());
-  const merge = (data: unknown) => page.request.post('/api/progress/merge', { data });
+  const merge = (data: unknown) => page.request.post('/api/progress/merge', { headers, data });
   expect((await merge({ events: [{ ...event, eventId: undefined }] })).status()).toBe(400);
-  expect((await merge({ events: Array(2001).fill(event) })).status()).toBe(400);
+  expect((await merge({ events: Array(101).fill(event) })).status()).toBe(400);
+  expect((await merge({ events: [{ ...event, exerciseId: 'x'.repeat(201) }] })).status()).toBe(400);
+  expect((await merge({ events: [{ ...event, exerciseId: 'a1-smoke-test-ex1\0' }] })).status()).toBe(400);
+  const data = JSON.stringify({ events: [event] });
+  const post = (h: Record<string, string>) => page.request.post('/api/progress/merge', { headers: h, data: Buffer.from(data) });
+  // no content type, which SvelteKit's own cross-site check lets through
+  expect((await post(headers)).status()).toBe(415);
+  expect((await post({ ...headers, 'Content-Type': 'application/jsonp' })).status()).toBe(415);
+  expect((await post({ 'Content-Type': 'application/json' })).status()).toBe(403);
+  expect((await post({ 'Content-Type': 'application/json', Origin: 'https://other.example.com' })).status()).toBe(403);
+  expect((await exported(page)).attemptLog).toEqual([]);
   expect((await merge({ accountId: '00000000-0000-4000-8000-000000000000', events: [event] })).status()).toBe(409);
   expect(await (await merge({ events: [event] })).json()).toEqual({ added: 1 });
   expect(await (await merge({ events: [event] })).json()).toEqual({ added: 0 });

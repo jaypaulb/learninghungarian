@@ -1,4 +1,8 @@
-<svelte:head><title>About, privacy and data · Magyarul</title></svelte:head>
+<script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
+</script>
+
+<Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">About, privacy and data</h1>
@@ -56,6 +60,12 @@
       delete your account, it is removed from your device. Clearing your browser’s data for this site
       removes it too.
     </p>
+    <p>
+      So that the list cannot pass to someone else, your browser also notes the number of the first
+      account that signs in while there is a list, and whether it chose to add it. Only that account
+      can receive the list. Signing out or deleting an account sets a cookie that tells your browser
+      to clear the list; it is removed as soon as that is done, and lasts 30 days at most.
+    </p>
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
@@ -77,7 +87,8 @@
     <h2 class="text-lg font-semibold text-slate-800">The tutor and speaking practice</h2>
     <p>
       Questions you type to the tutor are sent to an AI provider (Anthropic) to produce an answer, so
-      don’t put anything private in one. When you practise speaking, your recording is turned into
+      don’t put anything private in one. Speaking practice needs an account: without one, the
+      microphone is not switched on and no recording leaves your device. Signed in, your recording is turned into
       text by a speech model running on this site’s own server. The recording is not kept; only the
       result is saved. The tutor is limited per person and per day.
     </p>

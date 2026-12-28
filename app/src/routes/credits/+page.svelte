@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).
   const sources = [
     { name: 'Wiktionary, via kaikki.org', use: 'Dictionary', licence: 'CC BY-SA and GFDL', url: 'https://kaikki.org/dictionary/Hungarian/' },
@@ -15,10 +16,7 @@
   ];
 </script>
 
-<svelte:head>
-  <title>Credits · Magyarul</title>
-  <meta name="description" content="The outside sources Magyarul uses, what each is used for, and its licence." />
-</svelte:head>
+<Meta title="Credits · Magyarul" description="The outside sources Magyarul uses, what each is used for, and its licence." path="/credits" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
