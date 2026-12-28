@@ -1,8 +1,10 @@
 // The most reviews a learner is asked in a day: the setting `reviewCap`, counted since midnight UTC.
 import { and, count, eq, gte } from 'drizzle-orm';
+import { reviewCounts } from '$lib/engine/review-cards';
 import { getDb } from '$lib/server/db';
 import { attemptLog } from '$lib/server/db/schema';
 import { getSetting } from '$lib/server/settings';
+import { dueSrsItems } from './record-attempt';
 
 export const REVIEW_CAP = 30;
 export const MAX_REVIEW_CAP = 500;
@@ -24,4 +26,10 @@ async function reviewsToday(userId: string): Promise<number> {
   return done;
 }
 
-export const reviewsLeft = async (userId: string) => Math.max(0, (await getReviewCap(userId)) - (await reviewsToday(userId)));
+const reviewsLeft = async (userId: string) => Math.max(0, (await getReviewCap(userId)) - (await reviewsToday(userId)));
+
+/** The due cards and the numbers that Today and the review page both show. */
+export async function dueToday(userId: string) {
+  const { rows } = await dueSrsItems(userId);
+  return { rows, ...reviewCounts(rows.length, await reviewsLeft(userId)) };
+}

@@ -31,3 +31,9 @@ function shuffle<T>(list: T[], random: () => number): T[] {
   }
   return copy;
 }
+
+/** How many are due, how many of those fit in what is left of the day's cap, and how many must wait. */
+export function reviewCounts(due: number, left: number) {
+  const today = Math.min(due, left);
+  return { due, today, waiting: due - today };
+}

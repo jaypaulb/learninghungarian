@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { and, eq, sql, type SQLWrapper } from 'drizzle-orm';
 import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
 import { convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '$lib/engine/scheduler';
@@ -24,10 +25,20 @@ const HEAR_AFTER_DAYS = 7;
 export const notSetAside = (userId: string, srsItemId: SQLWrapper) =>
   sql`not exists (select 1 from user_srs_state aside where aside.user_id = ${userId} and aside.srs_item_id = ${srsItemId} and aside.suspended_at is not null)`;
 
+/**
+ * Whether the item's recording says its text and no more: a story phrase may have only the recording of
+ * its whole sentence, and typing what was heard would then be marked wrong. A recording is named by the
+ * hash of its text (audioId in scripts/audio-lib.mjs, which the app cannot import).
+ */
+export function heardAsWritten(payload: unknown): boolean {
+  const { front, audioUrl } = payload as { front?: string; audioUrl?: string };
+  return !!front && !!audioUrl?.endsWith(`/${createHash('sha1').update(front.trim()).digest('hex').slice(0, 20)}.mp3`);
+}
+
 /** The item's first card by ear, due tomorrow: heard right after it was read, it would teach nothing. */
 async function addAudioCard(tx: Tx, userId: string, srsItemId: string, from: Date): Promise<void> {
   const [item] = await tx.select({ payload: srsItems.payload }).from(srsItems).where(eq(srsItems.id, srsItemId));
-  if (!(item?.payload as { audioUrl?: string } | undefined)?.audioUrl) return;
+  if (!item || !heardAsWritten(item.payload)) return;
   const heard = await tx
     .select({ id: userSrsState.srsItemId })
     .from(userSrsState)

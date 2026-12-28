@@ -59,7 +59,7 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
 
   it('caps many due reviews at 40% of the time, and at the day’s cap', async () => {
     await due(50);
-    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews', href: '/review?limit=16', minutes: 4 });
+    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews in this session', href: '/review?limit=16', minutes: 4 });
     expect((await composeSession(me, 30))[0]).toMatchObject({ name: '30 reviews', minutes: 7.5 });
   });
 
@@ -91,7 +91,7 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
   it('has no story when none fits in 10 minutes after the other steps', async () => {
     await due(50);
     await answer('one', [1]);
-    expect(await names(10)).toEqual(['16 reviews', 'Lesson: Lesson one, exercises 2 to 4']);
+    expect(await names(10)).toEqual(['16 reviews in this session', 'Lesson: Lesson one, exercises 2 to 4']);
   });
 
   it('takes the next story of the series at the learner’s level that fits, and none when they are read', async () => {

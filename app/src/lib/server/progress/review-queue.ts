@@ -5,10 +5,9 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, srsItems, userSrsState } from '$lib/server/db/schema';
 import { examplesFor } from '$lib/server/dict/examples';
 import { liveEntries, liveForms } from '$lib/server/dict/live';
-import { dueSrsItems } from './record-attempt';
-import { reviewsLeft } from './review-cap';
+import { dueToday } from './review-cap';
 
-type Payload = { front: string; back: string; audioUrl?: string };
+type Payload = { front: string; back: string; audioUrl?: string; oneVoice?: boolean };
 type Row = { srs_item_id: string; skill: string; modality: string; direction: string; payload: Payload; kind: string; entry_id: number | null };
 
 /** The word's dictionary entry, if it is still there, with every spelling of it that can be trusted. */
@@ -31,15 +30,15 @@ async function sentenceCard(entryId: number) {
 }
 
 /**
- * Today's cards, the most overdue first, and how many more are due than the day allows. `limit`
- * asks for fewer (a Today session). The card's type follows its modality and direction.
+ * Today's cards, the most overdue first, with the numbers of dueToday. `limit` asks for fewer (a Today
+ * session) and changes none of them. The card's type follows its modality and direction.
  */
 export async function reviewQueue(userId: string, limit?: number) {
-  const due = (await dueSrsItems(userId)).rows as unknown as Row[];
-  const left = await reviewsLeft(userId);
+  const { rows, today, waiting } = await dueToday(userId);
+  const due = rows as unknown as Row[];
   const meanings = due.filter((r) => r.kind !== 'grammar').map((r) => r.payload.back);
   const cards = await Promise.all(
-    due.slice(0, Math.min(left, limit ?? left)).map(async (r) => {
+    due.slice(0, Math.min(today, limit ?? today)).map(async (r) => {
       const card = { srsItemId: r.srs_item_id, skill: r.skill, modality: r.modality, direction: r.direction, payload: r.payload };
       if (r.modality === 'audio' && r.payload.audioUrl) {
         const options = r.direction === 'recognition' ? meaningOptions(r.payload.back, meanings) : null;
@@ -49,7 +48,7 @@ export async function reviewQueue(userId: string, limit?: number) {
       return gap ? { ...card, type: 'gap' as const, gap } : { ...card, type: 'flip' as const };
     })
   );
-  return { cards, waiting: Math.max(0, due.length - left) };
+  return { cards, today, waiting };
 }
 
 /** The set-aside words, each with a sentence and its dictionary page where there is one. */

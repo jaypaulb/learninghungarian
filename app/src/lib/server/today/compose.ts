@@ -3,8 +3,7 @@ import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
 import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
-import { dueSrsItems } from '$lib/server/progress/record-attempt';
-import { reviewsLeft } from '$lib/server/progress/review-cap';
+import { dueToday } from '$lib/server/progress/review-cap';
 import { levelEstimate } from '$lib/server/progress/skills';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
@@ -68,9 +67,12 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
   };
   const speech = speechAvailable();
 
-  const allowance = await reviewsLeft(userId);
-  const due = (await dueSrsItems(userId, Math.min(allowance, Math.floor((left * REVIEW_SHARE) / REVIEW)))).rows.length;
-  if (due) add(due * REVIEW, { kind: 'review', name: `${due} review${due === 1 ? '' : 's'}`, href: `/review?limit=${due}` });
+  const { today } = await dueToday(userId);
+  const due = Math.min(today, Math.floor((left * REVIEW_SHARE) / REVIEW));
+  if (due) {
+    const name = `${due} review${due === 1 ? '' : 's'}${due < today ? ' in this session' : ''}`;
+    add(due * REVIEW, { kind: 'review', name, href: `/review?limit=${due}` });
+  }
 
   const lesson = await lessonToDo(userId, speech);
   if (lesson) {

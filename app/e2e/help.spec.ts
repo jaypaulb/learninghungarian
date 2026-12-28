@@ -3,6 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import { copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import pg from 'pg';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
@@ -23,7 +24,7 @@ test.beforeAll(async () => {
   site = await startApp({
     NODE_ENV: 'production',
     IMPORT_DRAFTS: undefined,
-    PUBLIC_FEATURES: '',
+    PUBLIC_FEATURES: 'offline', // no area of the menu: saving pages for use without a connection
     AI_PROVIDER: undefined,
     ANTHROPIC_API_KEY: undefined,
     AI_BASE_URL: undefined
@@ -32,8 +33,8 @@ test.beforeAll(async () => {
 test.afterAll(() => void site?.app.kill());
 
 /** Saves the pictures for the pull request, and the copies that the page shows. */
-async function picture(page: Page, name: string, centre?: Locator, packageId = 'L0') {
-  await shots(page, packageId, name, centre);
+async function picture(page: Page, name: string, centre?: Locator, packageId = 'L0', open?: () => Promise<unknown>) {
+  await shots(page, packageId, name, centre, open);
   for (const width of [390, 1280]) {
     const file = `${name}-${width}.png`;
     copyFileSync(
@@ -64,7 +65,6 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await page.goto(site.url);
   const menu = page.getByRole('navigation', { name: 'Main' });
   for (const name of ['Today', 'Learn', 'Review', 'Tutor']) await expect(menu.getByRole('link', { name })).toBeVisible();
-  await picture(page, 'menu');
 
   await page.goto(site.url + LESSON);
   await answer(page);
@@ -270,6 +270,19 @@ test('manual: reading a story', async ({ page }) => {
   }
 });
 
+test('manual: a real-life dialogue', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/read/story-dialogue-test`);
+    await page.getByRole('button', { name: 'Male voice', exact: true }).click(); // the one at the top: the bar has none
+    await picture(page, 'dialogues', undefined, 'R13');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Real-life dialogues' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: reading aloud to a child', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
   try {
@@ -349,6 +362,51 @@ test('manual: dictionary', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Dictionary' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tables of forms' })).toBeVisible();
   } finally {
+    app.kill();
+  }
+});
+
+// The menu as it is once the dictionary and the stories are switched on, and what came with them.
+test('manual: menu, saving a word and the review queue', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'dictionary,read' });
+  const db = new pg.Client(process.env.DATABASE_URL);
+  try {
+    await db.connect();
+    await page.goto(url);
+    const menu = page.getByRole('navigation', { name: 'Main' });
+    for (const name of ['Today', 'Learn', 'Read', 'Dictionary']) await expect(menu.getByRole('link', { name })).toBeVisible();
+    await picture(page, 'menu', undefined, 'L2');
+
+    const address = email('help-word');
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(address);
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/learn/a1-vowel-harmony`);
+    const word = page.locator('[data-at]').getByText('házban', { exact: true }).first();
+    const popover = page.getByTestId('word-popover');
+    await word.click();
+    await popover.getByRole('button', { name: 'Add to my review' }).click();
+    await expect(popover.getByRole('button', { name: 'In your review' })).toBeVisible();
+    await popover.getByRole('button', { name: 'I know this word' }).click();
+    await expect(popover.getByRole('button', { name: 'I know this word' })).toHaveAttribute('aria-pressed', 'true');
+    // Resizing and scrolling close the box.
+    await picture(page, 'save-word', word, 'L1', async () => {
+      if (await popover.count()) await page.keyboard.press('Escape');
+      await word.click();
+      await expect(popover).toBeInViewport();
+      await popover.getByRole('button', { name: 'I know this word' }).scrollIntoViewIfNeeded(); // the box scrolls
+    });
+
+    expect((await db.query("UPDATE users SET role = 'reviewer' WHERE email = $1", [address])).rowCount).toBe(1);
+    await page.goto(`${url}/review-queue`);
+    await expect(page.getByTestId('review-item')).toBeVisible();
+    await picture(page, 'review-queue', undefined, 'L2');
+    await page.goto(`${url}/help`);
+    for (const name of ['Saving a word', 'Checking the Hungarian']) await expect(page.getByRole('heading', { name })).toBeVisible();
+  } finally {
+    await db.end();
     app.kill();
   }
 });

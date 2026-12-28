@@ -18,7 +18,9 @@
   let result = $state<AnswerClass | null>(null);
   let chosen = $state('');
 
-  const current = $derived(data.due[index] ?? null);
+  // The sitting: it loses the other cards of a word that an answer set aside.
+  let queue = $derived(data.due);
+  const current = $derived(queue[index] ?? null);
   const shown = $derived(current ? (flipped ? current.payload.back : current.payload.front) : '');
   const hear = $derived(current?.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word');
   const NO_CONNECTION = 'You are offline. You can answer this card when you are connected again, because your answer decides when it comes back.';
@@ -27,13 +29,23 @@
     const { srsItemId, skill, modality, direction } = current!;
     if (index === 0) track(EVENTS.reviewSession);
     // Not awaited: retries must not hold up the next card.
-    sendAnswer('/api/review', { srsItemId, skill, modality, direction, result: answer, selfGraded, ...newAnswerEvent(data.user?.id) });
+    sendAnswer('/api/review', { srsItemId, skill, modality, direction, result: answer, selfGraded, ...newAnswerEvent(data.user?.id) }, async (res) => {
+      if (!(await res.json().catch(() => null))?.setAside) return;
+      // Kept: what is behind the learner, and an answered card that is still being looked at.
+      const kept = queue.filter((c, i) => i < index || (i === index && result) || c.srsItemId !== srsItemId);
+      if (kept[index] !== current) reset();
+      queue = kept;
+    });
   }
 
-  function next() {
+  function reset() {
     flipped = false;
     typed = chosen = '';
     result = null;
+  }
+
+  function next() {
+    reset();
     index += 1;
   }
 
@@ -87,19 +99,19 @@
 
   {#if data.waiting}
     <p class="mt-1 text-sm text-text-muted" data-testid="review-cap-note">
-      {data.due.length} today, {data.waiting} more waiting. <a href="/account" class="text-action underline">Change the daily limit</a>
+      {data.today} today, {data.waiting} more waiting. <a href="/account" class="text-action underline">Change the daily limit</a>
     </p>
   {/if}
 
   {#if !current}
     <p class="mt-6 text-slate-600" data-testid="review-done">
-      {data.due.length ? 'That’s all for now.' : data.waiting ? 'That’s all for today.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
+      {queue.length ? 'That’s all for now.' : data.waiting ? 'That’s all for today.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
     <p class="mt-1 text-sm text-text-muted">
-      {data.due.length - index} due.{current.type === 'flip' ? ' Recall each word, then tap the card to check yourself.' : ''}
+      {queue.length - index} {data.due.length < data.today ? 'in this session' : 'due'}.{current.type === 'flip' ? ' Recall each word, then tap the card to check yourself.' : ''}
     </p>
-    {#key index}
+    {#key current}
       {#if current.type === 'flip'}
         <button
           onclick={() => (flipped = !flipped)}
@@ -112,7 +124,7 @@
           {/if}
         </button>
         {#if current.payload.audioUrl}
-          <div class="mt-3 flex justify-center"><AudioButton src={current.payload.audioUrl} label={hear} /></div>
+          <div class="mt-3 flex justify-center"><AudioButton src={current.payload.audioUrl} oneVoice={current.payload.oneVoice} label={hear} /></div>
         {/if}
         {#if flipped}
           <div class="mt-4">
@@ -138,13 +150,14 @@
             <p class="text-lg font-semibold text-text-strong">
               {current.type === 'choice' ? 'Listen: what does it mean?' : 'Listen, and type what you hear.'}
             </p>
-            <div class="mt-3 flex justify-center"><AudioButton src={current.payload.audioUrl!} label={hear} /></div>
+            <div class="mt-3 flex justify-center"><AudioButton src={current.payload.audioUrl!} oneVoice={current.payload.oneVoice} label={hear} /></div>
             {#if current.type === 'choice'}
               <div class="mt-4 grid gap-2">
-                {#each current.options as option (option)}
+                {#each current.options as option, i (option)}
                   <button
                     onclick={() => ((chosen = option), answer(option === current.payload.back ? 'correct' : 'wrong'))}
                     disabled={!!result || $offline}
+                    {@attach index > 0 && i === 0 && focus}
                     aria-pressed={chosen === option}
                     class="min-h-11 rounded-md border px-3 py-2 text-base {result && option === current.payload.back
                       ? 'border-emerald-500 bg-success-tint font-semibold'

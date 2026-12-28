@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutGap, meaningOptions } from './review-cards';
+import { cutGap, meaningOptions, reviewCounts } from './review-cards';
 
 describe('cutGap', () => {
   it('removes exactly the word’s form and nothing around it', () => {
@@ -28,5 +28,13 @@ describe('meaningOptions', () => {
 
   it('is null without three others', () => {
     expect(meaningOptions('dog', ['cat', 'cat', 'house', 'dog'])).toBeNull();
+  });
+});
+
+describe('reviewCounts', () => {
+  it('keeps what is due, what today takes and what waits apart', () => {
+    expect(reviewCounts(42, 30)).toEqual({ due: 42, today: 30, waiting: 12 });
+    expect(reviewCounts(42, 0)).toEqual({ due: 42, today: 0, waiting: 42 });
+    expect(reviewCounts(5, 30)).toEqual({ due: 5, today: 5, waiting: 0 });
   });
 });

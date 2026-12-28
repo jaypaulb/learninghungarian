@@ -194,7 +194,7 @@ A review card is one row of `user_srs_state`: a learner, an item, a skill, a mod
 
 Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
 
-`scheduleReview` also sets a card aside (`suspended_at`) at a wrong answer from its eighth lapse on, and gives an item with audio a card by ear once its text card holds for a week. Whatever lists due cards must leave set-aside items out with `notSetAside`.
+`scheduleReview` also sets a card aside (`suspended_at`) at a wrong answer from its eighth lapse on, and gives an item with audio a card by ear once its text card holds for a week. Whatever lists due cards must leave set-aside items out with `notSetAside`. A card by ear needs a recording of exactly its text (`heardAsWritten`), and the numbers Today and `/review` show come from `dueToday`.
 
 A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
@@ -231,7 +231,7 @@ A page of a signed-in learner has their address in it (the root layout). `app/sr
 
 ## Without a connection
 
-`app/src/lib/offline/` and `app/src/service-worker.ts`. The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
+`app/src/lib/offline/` and `app/src/service-worker.ts`, switched on by `offline` in `PUBLIC_FEATURES` (see "Switching on an area of the menu"). The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
 
 - **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It asks who is signed in last, just before it answers; where it cannot read cookies it sends `askPage` (`fallback.ts`), which holds nothing private and asks itself. Keep that order in anything you add. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
 - **Leaving nothing behind**: whatever ends a session calls `endSessionCookie`. The next page sees its cookie and removes saved pages, unsent answers and visitor progress (`swept` in `db.ts`). Anything new you keep on the device goes into `wipe` there, and on the About page. Work that takes long reads `generation` first and stores with `putPage`, so that nothing comes back after a wipe.
@@ -337,6 +337,8 @@ The package that builds an area:
 1. creates its real route, for example `app/src/routes/read/+page.svelte`, which replaces the "not built yet" page by itself;
 2. adds its name to `PUBLIC_FEATURES` in `scripts/dev-env.sh`, so that every worktree and test sees it;
 3. says in the release notes that `NYOLC_PUBLIC_FEATURES` in the production `.env` needs the name too.
+
+**One switch that is no area: `offline`.** Saving pages for use without a connection has no place in the menu, but `PUBLIC_FEATURES` switches it too (`OFFLINE` in `features.ts`). Without the name no service worker is registered, and one a browser still has is removed; no page offers "Save for offline"; `/offline` answers 404; the manual and the About page leave it out. `scripts/dev-env.sh` has it on, so tests see the feature. A registered worker stays in a visitor's browser, which is why it has its own switch: production gets `offline` in `NYOLC_PUBLIC_FEATURES` only once the app has been tried on the devices it is for (issue 349).
 
 The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
 

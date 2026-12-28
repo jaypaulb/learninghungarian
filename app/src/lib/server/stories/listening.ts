@@ -12,8 +12,8 @@ export async function listeningStory(id: string) {
   const story = await getStory(id);
   const sentences = story?.sentences.flatMap(({ sid, hu, en, audioUrl }) => (audioUrl ? [{ sid, hu, en, audioUrl }] : []));
   if (!story || !sentences) error(404, 'Story not found');
-  const { title, titleEn, level } = story;
-  return { id, title, titleEn, level, sentences };
+  const { title, titleEn, level, series } = story;
+  return { id, title, titleEn, level, series, sentences };
 }
 
 /**

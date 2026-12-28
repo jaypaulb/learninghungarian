@@ -1,0 +1,471 @@
+id: story-orszag-az-asztalon
+title: "Egy ország az asztalon"
+titleEn: "A country on the table"
+level: B1
+series: hungary
+position: 17
+examTopic: everyday-life
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["térkép", "folyó", "határ", "tenger", "szomszéd"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Budapest Government Office, study guide of September 2026 (the seven neighbours; Balaton, Danube, Tisza; about 93,000 square kilometres; 19 counties; paprika of Kalocsa and Szeged, onions of Makó, fish soup of Baja and the Tisza, wine of Tokaj): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Balaton (the largest lake in Central Europe; the 'Hungarian sea'): https://hu.wikipedia.org/wiki/Balaton"
+  - "Wikipedia, Kékes (the highest mountain in Hungary, 1,014 metres): https://hu.wikipedia.org/wiki/K%C3%A9kes"
+  - "Wikipedia, Gulyás (the food of the herdsmen of the Great Plain, cooked in a pot in the open): https://hu.wikipedia.org/wiki/Guly%C3%A1s_(%C3%A9tel)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Borka holnap tesztet ír Magyarország térképéről, és még semmit sem tud."
+    en: "Tomorrow Borka has a test about the map of Hungary, and she knows nothing yet."
+    tokens:
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "tesztet", g: "test (object)", lemma: "teszt", parts: ["teszt", "et"] }
+      - { t: "ír", g: "writes", lemma: "ír" }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "térképéről", g: "about its map", lemma: "térkép", parts: ["térkép", "é", "ről"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "tud", g: "knows", lemma: "tud" }
+  - id: s2
+    hu: "– A könyvem unalmas, és éhes vagyok – mondja az apjának."
+    en: "\"My book is boring, and I'm hungry,\" she says to her father."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "könyvem", g: "my book", lemma: "könyv", parts: ["könyv", "em"] }
+      - { t: "unalmas", g: "boring", lemma: "unalmas" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apjának", g: "to her father", lemma: "apa" }
+  - id: s3
+    hu: "– Akkor tanuljunk vacsora közben! – mondja az apja, Iván. – Nézd csak! Ez az asztal most Magyarország."
+    en: "\"Then let's study during dinner!\" says her father, Iván. \"Just look! This table is Hungary now.\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "tanuljunk", g: "let's study", lemma: "tanul", parts: ["tanul", "j", "unk"] }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "közben", g: "during", lemma: "közben" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "Iván", g: "Iván", name: true }
+      - { t: "Nézd", g: "look at it!", lemma: "néz", parts: ["Néz", "d"] }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "Magyarország", g: "Hungary", name: true }
+  - id: s4
+    hu: "Az apja két kést tesz az asztalra. – Ez a Duna, ez pedig a Tisza. A két nagy folyónk."
+    en: "Her father puts two knives on the table. \"This is the Danube, and this is the Tisza. Our two big rivers.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kést", g: "knife (object)", lemma: "kés", parts: ["kés", "t"] }
+      - { t: "tesz", g: "puts", lemma: "tesz" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalra", g: "on the table", lemma: "asztal", parts: ["asztal", "ra"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Duna", g: "Danube", name: true }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Tisza", g: "Tisza", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "folyónk", g: "our river", lemma: "folyó", parts: ["folyó", "nk"] }
+  - id: s5
+    hu: "– És a leves? – kérdezi Borka."
+    en: "\"And the soup?\" asks Borka."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Borka", g: "Borka", name: true }
+  - id: s6
+    hu: "– A tányér leves a Balaton. Ez Közép-Európa legnagyobb tava. Magyar tengernek is hívjuk."
+    en: "\"The plate of soup is Lake Balaton. It's the largest lake in Central Europe. We also call it the Hungarian sea.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Balaton", g: "Balaton", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "Közép-Európa", g: "Central Europe", name: true }
+      - { t: "legnagyobb", g: "largest", lemma: "nagy", parts: ["leg", "nagy", "obb"] }
+      - { t: "tava", g: "its lake", lemma: "tó" }
+      - { t: "Magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "tengernek", g: "(as) sea", lemma: "tenger", parts: ["tenger", "nek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hívjuk", g: "we call it", lemma: "hív" }
+  - id: s7
+    hu: "– Ez egy forró tenger – mondja Borka, és eszik belőle. – De jó! Miből van?"
+    en: "\"It's a hot sea,\" says Borka, and eats some of it. \"This is so good! What's it made of?\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "forró", g: "hot", lemma: "forró" }
+      - { t: "tenger", g: "sea", lemma: "tenger" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "belőle", g: "from it", lemma: "belőle" }
+      - { t: "De", g: "how", lemma: "de" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Miből", g: "from what", lemma: "mi", parts: ["Mi", "ből"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s8
+    hu: "– Húsból, krumpliból és sok paprikából. Ez gulyásleves. A gulyás régen a pásztorok étele volt, akik az Alföldön éltek az állataikkal."
+    en: "\"Meat, potatoes and a lot of paprika. It's goulash soup. Long ago goulash was the food of the herdsmen, who lived on the Great Plain with their animals.\""
+    tokens:
+      - { t: "Húsból", g: "from meat", lemma: "hús", parts: ["Hús", "ból"] }
+      - { t: "krumpliból", g: "from potato", lemma: "krumpli", parts: ["krumpli", "ból"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "paprikából", g: "from paprika", lemma: "paprika", parts: ["papriká", "ból"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "gulyásleves", g: "goulash soup", lemma: "gulyásleves", checked: "gulyás (goulash) with leves (soup), the usual name of the dish" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gulyás", g: "goulash", lemma: "gulyás" }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pásztorok", g: "herdsmen", lemma: "pásztor", parts: ["pásztor", "ok"] }
+      - { t: "étele", g: "their food", lemma: "étel", parts: ["étel", "e"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "akik", g: "who", lemma: "aki", parts: ["aki", "k"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Alföldön", g: "on the Great Plain", name: true }
+      - { t: "éltek", g: "lived", lemma: "él" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "állataikkal", g: "with their animals", lemma: "állat", parts: ["állat", "aik", "kal"] }
+  - id: s9
+    hu: "– Miért ilyen piros?"
+    en: "\"Why is it so red?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s10
+    hu: "– A paprika miatt. Paprika nélkül nincs magyar konyha. Szegedről és Kalocsáról híres paprika jön. Tedd ide a paprikát, délre!"
+    en: "\"Because of the paprika. There's no Hungarian cooking without paprika. Famous paprika comes from Szeged and Kalocsa. Put the paprika here, in the south!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "paprika", g: "paprika", lemma: "paprika" }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+      - { t: "Paprika", g: "paprika", lemma: "paprika" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "konyha", g: "cooking (kitchen)", lemma: "konyha" }
+      - { t: "Szegedről", g: "from Szeged", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Kalocsáról", g: "from Kalocsa", name: true }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "paprika", g: "paprika", lemma: "paprika" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "Tedd", g: "put it!", lemma: "tesz" }
+      - { t: "ide", g: "here", lemma: "ide" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "paprikát", g: "paprika (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "délre", g: "to the south", lemma: "dél", parts: ["dél", "re"] }
+  - id: s11
+    hu: "Aztán egy hagyma érkezik Makóról, és az apa pohara Tokajból."
+    en: "Then an onion arrives from Makó, and her father's glass from Tokaj."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "hagyma", g: "onion", lemma: "hagyma" }
+      - { t: "érkezik", g: "arrives", lemma: "érkezik", parts: ["érkez", "ik"] }
+      - { t: "Makóról", g: "from Makó", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apa", g: "father", lemma: "apa" }
+      - { t: "pohara", g: "his glass", lemma: "pohár" }
+      - { t: "Tokajból", g: "from Tokaj", name: true }
+  - id: s12
+    hu: "– A bor északról jön, és csak az enyém – mondja gyorsan."
+    en: "\"The wine comes from the north, and it's only for me,\" he says quickly."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bor", g: "wine", lemma: "bor" }
+      - { t: "északról", g: "from the north", lemma: "észak", parts: ["észak", "ról"] }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "enyém", g: "mine", lemma: "enyém" }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+  - id: s13
+    hu: "– Hol vannak a hegyek? – kérdezi Borka."
+    en: "\"Where are the mountains?\" asks Borka."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyek", g: "mountains", lemma: "hegy", parts: ["hegy", "ek"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Borka", g: "Borka", name: true }
+  - id: s14
+    hu: "Az apja egy nagy krumplit tesz északra, a két kés közé. – Ez a Kékes. 1014 méter magas."
+    en: "Her father puts a big potato in the north, between the two knives. \"This is Kékes. It is 1,014 metres high.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "krumplit", g: "potato (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
+      - { t: "tesz", g: "puts", lemma: "tesz" }
+      - { t: "északra", g: "to the north", lemma: "észak", parts: ["észak", "ra"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+      - { t: "közé", g: "(to) between", lemma: "közé" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Kékes", g: "Kékes", name: true, checked: "the name of the mountain; the ordinary word means bluish" }
+      - { t: "1014", g: "1014", lemma: "1014" }
+      - { t: "méter", g: "metre", lemma: "méter" }
+      - { t: "magas", g: "high", lemma: "magas" }
+  - id: s15
+    hu: "– Ilyen kicsi? – nevet Borka. – Tavaly nyáron felmentünk rá, és nagyon elfáradtam!"
+    en: "\"So small?\" laughs Borka. \"Last summer we went up it, and I got very tired!\""
+    tokens:
+      - { t: "Ilyen", g: "so", lemma: "ilyen" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "Tavaly", g: "last year", lemma: "tavaly" }
+      - { t: "nyáron", g: "in summer", lemma: "nyár", parts: ["nyár", "on"] }
+      - { t: "felmentünk", g: "we went up", lemma: "felmegy" }
+      - { t: "rá", g: "onto it", lemma: "ő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "elfáradtam", g: "I got tired", lemma: "elfárad", parts: ["elfárad", "t", "am"] }
+  - id: s16
+    hu: "– Nálunk ez a legmagasabb. Ne nyúlj hozzá!"
+    en: "\"It's the highest we have. Don't touch it!\""
+    tokens:
+      - { t: "Nálunk", g: "we (in our country)", lemma: "mi", pos: "pron" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legmagasabb", g: "highest", lemma: "magas", parts: ["leg", "magas", "abb"] }
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "nyúlj", g: "reach!", lemma: "nyúl", parts: ["nyúl", "j"] }
+      - { t: "hozzá", g: "to it", lemma: "ő" }
+  - id: s17
+    hu: "– És ki lakik a határon túl?"
+    en: "\"And who lives beyond the border?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "határon", g: "on the border", lemma: "határ", parts: ["határ", "on"] }
+      - { t: "túl", g: "beyond", lemma: "túl" }
+  - id: s18
+    hu: "– Hét szomszédunk van. Hozz hét szelet kenyeret!"
+    en: "\"We have seven neighbours. Bring seven slices of bread!\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "szomszédunk", g: "our neighbour", lemma: "szomszéd", parts: ["szomszéd", "unk"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Hozz", g: "bring!", lemma: "hoz", parts: ["Hoz", "z"] }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "szelet", g: "slice", lemma: "szelet", pos: "noun" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér" }
+  - id: s19
+    hu: "Borka a határra, az asztal szélére teszi a kenyereket: Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia és Ausztria."
+    en: "Borka puts the bread on the border, at the edge of the table: Slovakia, Ukraine, Romania, Serbia, Croatia, Slovenia and Austria."
+    tokens:
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "határra", g: "on the border", lemma: "határ", parts: ["határ", "ra"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "szélére", g: "on its edge", lemma: "szél", parts: ["szél", "é", "re"] }
+      - { t: "teszi", g: "puts", lemma: "tesz", parts: ["tesz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kenyereket", g: "(slices of) bread (object)", lemma: "kenyér" }
+      - { t: "Szlovákia", g: "Slovakia", name: true }
+      - { t: "Ukrajna", g: "Ukraine", name: true }
+      - { t: "Románia", g: "Romania", name: true }
+      - { t: "Szerbia", g: "Serbia", name: true }
+      - { t: "Horvátország", g: "Croatia", name: true }
+      - { t: "Szlovénia", g: "Slovenia", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ausztria", g: "Austria", name: true }
+  - id: s20
+    hu: "– És hol van Budapest? – Ez a só Budapest. A város a Duna két partján van. Nélküle semmi sem jó."
+    en: "\"And where is Budapest?\" \"This salt is Budapest. The city is on both banks of the Danube. Nothing is any good without it.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Budapest", g: "Budapest", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "Budapest", g: "Budapest", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "város", g: "city", lemma: "város" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Duna", g: "Danube", name: true }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "partján", g: "on its bank", lemma: "part", parts: ["part", "já", "n"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nélküle", g: "without it", lemma: "nélküle" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s21
+    hu: "– Akkor én most hol ülök? – kérdezi Borka."
+    en: "\"So where am I sitting now?\" asks Borka."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "ülök", g: "I sit", lemma: "ül", parts: ["ül", "ök"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Borka", g: "Borka", name: true }
+  - id: s22
+    hu: "– Te Romániában ülsz, én pedig Ausztriában. Nyugodtan egyél!"
+    en: "\"You're sitting in Romania, and I'm in Austria. Go ahead and eat!\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "Romániában", g: "in Romania", name: true }
+      - { t: "ülsz", g: "you sit", lemma: "ül", parts: ["ül", "sz"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "Ausztriában", g: "in Austria", name: true }
+      - { t: "Nyugodtan", g: "calmly (go ahead)", lemma: "nyugodtan" }
+      - { t: "egyél", g: "eat!", lemma: "eszik" }
+  - id: s23
+    hu: "– Most már mindent tudok! – mondja Borka, és tovább eszik. – Jó étvágyat, Magyarország!"
+    en: "\"Now I know everything!\" says Borka, and goes on eating. \"Enjoy your meal, Hungary!\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "tudok", g: "I know", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tovább", g: "further", lemma: "tovább", pos: "adv" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
+      - { t: "Magyarország", g: "Hungary", name: true }
+  - id: s24
+    hu: "Vacsora után a tenger üres, és a szomszédok is elfogytak. A két folyó piszkos, de a só még ott áll."
+    en: "After dinner the sea is empty, and the neighbours are all gone too. The two rivers are dirty, but the salt is still standing there."
+    tokens:
+      - { t: "Vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tenger", g: "sea", lemma: "tenger" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elfogytak", g: "were all eaten (ran out)", lemma: "elfogy", parts: ["elfogy", "t", "ak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "folyó", g: "river", lemma: "folyó" }
+      - { t: "piszkos", g: "dirty", lemma: "piszkos" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s25
+    hu: "Borka még egyszer megnézi a térképet. – Apa! Hol van a Kékes?"
+    en: "Borka looks at the map once more. \"Dad! Where is Kékes?\""
+    tokens:
+      - { t: "Borka", g: "Borka", name: true }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Kékes", g: "Kékes", name: true, checked: "the name of the mountain; the ordinary word means bluish" }
+  - id: s26
+    hu: "Az apja nem tud válaszolni. Tele van a szája."
+    en: "Her father cannot answer. His mouth is full."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "can", lemma: "tud", pos: "verb" }
+      - { t: "válaszolni", g: "to answer", lemma: "válaszol", parts: ["válaszol", "ni"] }
+      - { t: "Tele", g: "full", lemma: "tele" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szája", g: "his mouth", lemma: "száj", parts: ["száj", "a"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi a Balaton az asztalon?"
+      options: ["Egy pohár tej", "Egy tányér leves", "Egy kék szalvéta"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Magyarországnak ___ szomszédja van."
+      options: ["öt", "hét", "kilenc"]
+      correct: "hét"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi Magyarország legmagasabb hegye?"
+      options: ["A Kékes", "A Tisza", "A Balaton"]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mi történik a végén?"
+      options: ["Iván megeszi a Kékest.", "Az apa kidobja a térképet.", "Borka elfelejti a fővárost."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nézd csak!", en: "Just look!" }
+  - { n: 2, hu: "Ne nyúlj hozzá!", en: "Don't touch it!" }
+  - { n: 3, hu: "Jó étvágyat!", en: "Enjoy your meal!" }

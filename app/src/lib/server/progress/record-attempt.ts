@@ -15,7 +15,7 @@ import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { addToDay } from '$lib/server/habit/activity';
 import { updateSkills } from './skills';
 import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
-import { notSetAside, scheduleReview } from './schedule-review';
+import { heardAsWritten, notSetAside, scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 
@@ -155,7 +155,7 @@ export async function reviewItems(
   const rating = ratingFor(result, selfGraded);
   for (const { srsItemId, payload } of items) {
     // Grammar items have nothing to play in review, so they stay text cards.
-    const audible = !!(payload as { audioUrl?: string }).audioUrl;
+    const audible = heardAsWritten(payload);
     const key = { skill, modality: audible ? modality : 'text', direction };
     await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
   }
@@ -174,11 +174,13 @@ export async function touchLesson(userId: string, lessonId: string) {
 }
 
 /** The learner's due cards, the most overdue first. Set-aside items are not among them. */
-export async function dueSrsItems(userId: string, limit?: number) {
+export async function dueSrsItems(userId: string) {
   const db = getDb();
-  return db.execute(sql`
+  const due = await db.execute(sql`
     SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload, i.kind, i.entry_id
     FROM user_srs_state s JOIN srs_items i ON i.id = s.srs_item_id
     WHERE s.user_id = ${userId} AND s.due_at <= now() AND ${notSetAside(userId, sql`s.srs_item_id`)}
-    ORDER BY s.due_at ASC, s.srs_item_id, s.modality, s.direction LIMIT ${limit ?? null}`);
+    ORDER BY s.due_at ASC, s.srs_item_id, s.modality, s.direction`);
+  // A card by ear whose recording says more than the card cannot be asked. Not SQL: Postgres has no sha1.
+  return { rows: due.rows.filter((r) => r.modality !== 'audio' || !(r.payload as { audioUrl?: string }).audioUrl || heardAsWritten(r.payload)) };
 }

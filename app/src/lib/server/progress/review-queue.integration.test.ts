@@ -1,13 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { and, eq, inArray } from 'drizzle-orm';
+import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
+import { POST } from '../../../routes/api/review/+server';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, reviewLog, sentenceLemmas, sentences, srsItems, userSrsState } from '$lib/server/db/schema';
+import { dictEntries, dictForms, attemptLog, reviewLog, sentenceLemmas, sentences, srsItems, userSrsState } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { setSetting } from '$lib/server/settings';
 import { dueSrsItems } from './record-attempt';
 import { bringBack, reviewQueue, setAsideWords } from './review-queue';
-import { scheduleReview } from './schedule-review';
+import { heardAsWritten, scheduleReview } from './schedule-review';
 import { logEvent } from './attempt-log';
 
 const run = randomUUID().replace(/[^a-f]/g, '') || 'abc';
@@ -53,7 +56,11 @@ describe.skipIf(!process.env.DATABASE_URL)('the review queue', () => {
         id: id(name),
         kind: 'vocab',
         entryId: name === 'gap' ? entryId : null,
-        payload: { front: name === 'gap' ? LEMMA : name, back: `meaning ${name}`, ...(name !== 'plain' && { audioUrl: '/audio/f/x.mp3' }) }
+        payload: {
+          front: name === 'gap' ? LEMMA : name,
+          back: `meaning ${name}`,
+          ...(name !== 'plain' && { audioUrl: audioUrlFor(name === 'gap' ? LEMMA : name) })
+        }
       }))
     );
   });
@@ -147,5 +154,56 @@ describe.skipIf(!process.env.DATABASE_URL)('the review queue', () => {
     await review(userId, 'plain', 4);
     await review(userId, 'plain', 4);
     expect(await getDb().select().from(userSrsState).where(and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, id('plain'))))).toHaveLength(1);
+  });
+
+  it('gives a phrase whose only recording is its whole sentence no card by ear', async () => {
+    const phrase = 'phrase:a-hoember:1'; // "Esik a hó.", recorded only inside a longer sentence
+    const [{ payload }] = await getDb().select({ payload: srsItems.payload }).from(srsItems).where(eq(srsItems.id, phrase));
+    const { front, audioUrl } = payload as { front: string; audioUrl: string };
+    expect(audioUrl).not.toContain(audioId(front));
+    expect(heardAsWritten(payload)).toBe(false);
+    expect(heardAsWritten({ front, audioUrl: audioUrlFor(front) })).toBe(true);
+
+    const userId = await newUser();
+    const row = { userId, srsItemId: phrase, skill: 'reading', modality: 'text', direction: 'recognition' };
+    await getDb().insert(userSrsState).values({ ...row, scheduler: 'fsrs', stability: 0, difficulty: 0, fsrsState: 0 });
+    await getDb().transaction(async (tx) => {
+      const stored = (await logEvent(tx, userId, { source: 'review', ref: 'test', result: 'correct' }))!;
+      await scheduleReview(tx, userId, phrase, row, 4, stored.eventId, stored.occurredAt);
+    });
+    const [text, ...more] = await rows(userId);
+    expect(text.intervalDays).toBeGreaterThanOrEqual(7);
+    expect(more).toEqual([]);
+    // A row that is there all the same is not served; the text card is.
+    await getDb().update(userSrsState).set({ dueAt: new Date(0) }).where(eq(userSrsState.userId, userId));
+    await getDb().insert(userSrsState).values({ ...row, modality: 'audio', dueAt: new Date(0) });
+    expect((await reviewQueue(userId)).cards.map((c) => c.modality)).toEqual(['text']);
+  });
+
+  it('keeps an answer for a set-aside word without moving its card, and says so', async () => {
+    const userId = await newUser();
+    await give(userId, 'a', { lapses: 8, suspendedAt: new Date(0), dueAt: new Date(0), intervalDays: 3 });
+    const before = await rows(userId);
+    const body = { srsItemId: id('a'), skill: 'reading', modality: 'text', direction: 'recognition', result: 'correct', eventId: randomUUID() };
+    for (let sent = 0; sent < 2; sent++) {
+      const res = await POST({
+        locals: { user: { id: userId } },
+        request: new Request('http://localhost/api/review', { method: 'POST', body: JSON.stringify(body) })
+      } as unknown as Parameters<typeof POST>[0]);
+      expect(await res.json()).toEqual({ ok: true, setAside: true });
+    }
+    expect(await rows(userId)).toEqual(before);
+    expect(await getDb().select().from(attemptLog).where(eq(attemptLog.userId, userId))).toHaveLength(1);
+  });
+
+  it('sets aside, in the migration, the rows that already have eight lapses', async () => {
+    const file = readdirSync('drizzle').find((f) => f.startsWith('0034_'))!;
+    const statement = readFileSync(`drizzle/${file}`, 'utf8').split('--> statement-breakpoint')[1].trim().replace(/;$/, '');
+    const userId = await newUser();
+    await give(userId, 'a', { lapses: 7 });
+    await give(userId, 'b', { lapses: 8 });
+    // This learner's rows only: other test files use the same database.
+    await getDb().execute(sql.raw(`${statement} AND "user_id" = '${userId}'`));
+    expect((await rows(userId)).filter((r) => r.suspendedAt).map((r) => r.srsItemId)).toEqual([id('b')]);
   });
 });

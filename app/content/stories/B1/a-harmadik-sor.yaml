@@ -1,0 +1,462 @@
+id: story-a-harmadik-sor
+title: "A harmadik sor"
+titleEn: "The third line"
+level: B1
+series: budapest
+position: 50
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["vers", "sor", "színpad", "felhő", "közönség"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the poem in it is invented and is not quoted"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Tavasz van, és az iskolában nagy ünnep lesz. Lili egy verset fog mondani a színpadon."
+    en: "It is spring, and there is going to be a big celebration at school. Lili is going to recite a poem on the stage."
+    tokens:
+      - { t: "Tavasz", g: "spring", lemma: "tavasz" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "in the school", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "ünnep", g: "celebration", lemma: "ünnep" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "fog", g: "will", lemma: "fog" }
+      - { t: "mondani", g: "say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadon", g: "on the stage", lemma: "színpad", parts: ["színpad", "on"] }
+  - id: s2
+    hu: "A vers egy kis felhőről szól, amely nem akar esőt hozni. Négy sor, nem több."
+    en: "The poem is about a little cloud that does not want to bring rain. Four lines, no more."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "felhőről", g: "about a cloud", lemma: "felhő", parts: ["felhő", "ről"] }
+      - { t: "szól", g: "is about", lemma: "szól" }
+      - { t: "amely", g: "which", lemma: "amely" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "esőt", g: "rain (object)", lemma: "eső", parts: ["eső", "t"] }
+      - { t: "hozni", g: "to bring", lemma: "hoz", parts: ["hoz", "ni"] }
+      - { t: "Négy", g: "four", lemma: "négy" }
+      - { t: "sor", g: "line", lemma: "sor" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "több", g: "more", lemma: "több" }
+  - id: s3
+    hu: "Lili reggel a fürdőszobában gyakorol, délután a lépcsőn, este pedig vacsora közben."
+    en: "In the morning Lili practises in the bathroom, in the afternoon on the stairs, and in the evening during dinner."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobában", g: "in the bathroom", lemma: "fürdőszoba", parts: ["fürdőszobá", "ban"] }
+      - { t: "gyakorol", g: "practises", lemma: "gyakorol" }
+      - { t: "délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "on the stairs", lemma: "lépcső", parts: ["lépcső", "n"] }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "közben", g: "during", lemma: "közben" }
+  - id: s4
+    hu: "Egy hét múlva a verset már Emma is tudja. Az irodában véletlenül a főnökének is elmondja."
+    en: "A week later Emma already knows the poem too. At the office she recites it to her boss too, by accident."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "in the office", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "véletlenül", g: "by accident", lemma: "véletlenül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnökének", g: "to her boss", lemma: "főnök" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elmondja", g: "recites it", lemma: "elmond" }
+  - id: s5
+    hu: "Két hét múlva Kati néni a macskájának is elmondja, Péter pedig a gyerekeinek, a negyediken."
+    en: "Two weeks later Auntie Kati recites it to her cat too, and Péter recites it to his children on the fourth floor."
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "hét", g: "week", lemma: "hét" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macskájának", g: "to her cat", lemma: "macska", parts: ["macská", "já", "nak"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elmondja", g: "recites it", lemma: "elmond" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekeinek", g: "to his children", lemma: "gyerek", parts: ["gyerek", "ei", "nek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "negyediken", g: "on the fourth", lemma: "negyedik", parts: ["negyedik", "en"] }
+  - id: s6
+    hu: "Csak David szomorú. – A harmadik sort sosem értem – mondja. – Miért fut a felhő a hegy mögé?"
+    en: "Only David is sad. \"I never understand the third line,\" he says. \"Why does the cloud run behind the mountain?\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "sosem", g: "never", lemma: "sosem" }
+      - { t: "értem", g: "I understand it", lemma: "ért" }
+      - { t: "mondja", g: "he says", lemma: "mond" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felhő", g: "cloud", lemma: "felhő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegy", g: "mountain", lemma: "hegy" }
+      - { t: "mögé", g: "(to) behind", lemma: "mögé" }
+  - id: s7
+    hu: "– Mert fél, apa! – mondja Lili. – Nem akar sírni a többiek előtt."
+    en: "\"Because it's afraid, Dad!\" says Lili. \"It doesn't want to cry in front of the others.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "fél", g: "is afraid", lemma: "fél" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "akar", g: "wants", lemma: "akar" }
+      - { t: "sírni", g: "to cry", lemma: "sír", parts: ["sír", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s8
+    hu: "David ezt nagyon szépnek találja. Minden este elmondja a harmadik sort, lassan, újra és újra."
+    en: "David finds this very beautiful. Every evening he says the third line, slowly, again and again."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szépnek", g: "beautiful", lemma: "szép", parts: ["szép", "nek"] }
+      - { t: "találja", g: "finds", lemma: "talál" }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "elmondja", g: "he says it", lemma: "elmond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "újra", g: "again", lemma: "újra" }
+  - id: s9
+    hu: "– De te ne mondd a színpadon, apa! – kéri Lili. – Dehogy! Én csak ülök majd, és figyelek."
+    en: "\"But don't you say it on the stage, Dad!\" asks Lili. \"Of course not! I'll just sit and listen.\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "mondd", g: "say it!", lemma: "mond", parts: ["mond", "d"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadon", g: "on the stage", lemma: "színpad", parts: ["színpad", "on"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "kéri", g: "asks", lemma: "kér", parts: ["kér", "i"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Dehogy", g: "of course not", lemma: "dehogy" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "ülök", g: "I sit", lemma: "ül", parts: ["ül", "ök"] }
+      - { t: "majd", g: "(will)", lemma: "majd" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "figyelek", g: "I pay attention", lemma: "figyel", parts: ["figyel", "ek"] }
+  - id: s10
+    hu: "Végre itt az ünnep napja. A terem tele van. Az egész ház ott van, László is, kalapban."
+    en: "At last the day of the celebration is here. The hall is full. The whole building is there, László too, in his hat."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ünnep", g: "celebration", lemma: "ünnep" }
+      - { t: "napja", g: "its day", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "terem", g: "hall", lemma: "terem" }
+      - { t: "tele", g: "full", lemma: "tele" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "László", g: "László", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kalapban", g: "in a hat", lemma: "kalap", parts: ["kalap", "ban"] }
+  - id: s11
+    hu: "Lili a színpad mellett áll, és nagyon fehér az arca. – Mi a baj? – kérdezi Emma."
+    en: "Lili is standing beside the stage, and her face is very white. \"What's the matter?\" asks Emma."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpad", g: "stage", lemma: "színpad" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arca", g: "her face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s12
+    hu: "– Kívülről tudom. De mi lesz, ha mégsem?"
+    en: "\"I know it by heart. But what if I don't after all?\""
+    tokens:
+      - { t: "Kívülről", g: "by heart (from outside)", lemma: "kívülről" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "mégsem", g: "after all not", lemma: "mégsem" }
+  - id: s13
+    hu: "– Ne félj! – mondja Emma. – Mi ott ülünk a harmadik sorban."
+    en: "\"Don't be afraid!\" says Emma. \"We'll be sitting there in the third row.\""
+    tokens:
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "félj", g: "be afraid!", lemma: "fél", parts: ["fél", "j"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ülünk", g: "we sit", lemma: "ül", parts: ["ül", "ünk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "sorban", g: "in the row", lemma: "sor", parts: ["sor", "ban"] }
+  - id: s14
+    hu: "Lili felmegy a színpadra. Mindenki rá néz. Az első sort szépen mondja, a másodikat is."
+    en: "Lili goes up on the stage. Everybody looks at her. She says the first line nicely, and the second one too."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "felmegy", g: "goes up", lemma: "felmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadra", g: "onto the stage", lemma: "színpad", parts: ["színpad", "ra"] }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "rá", g: "at her", lemma: "ő" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "szépen", g: "nicely", lemma: "szép", parts: ["szép", "en"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másodikat", g: "second (object)", lemma: "második", parts: ["második", "at"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s15
+    hu: "Aztán csend lesz. Lili kinyitja a száját, de nem jön ki semmi."
+    en: "Then there is silence. Lili opens her mouth, but nothing comes out."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "lesz", g: "becomes", lemma: "lesz" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "kinyitja", g: "opens", lemma: "kinyit", parts: ["kinyit", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "száját", g: "her mouth (object)", lemma: "száj", parts: ["száj", "á", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+  - id: s16
+    hu: "Egy másodperc. Kettő. Három. Valaki köhög."
+    en: "One second. Two. Three. Somebody coughs."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "másodperc", g: "second", lemma: "másodperc" }
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "köhög", g: "coughs", lemma: "köhög" }
+  - id: s17
+    hu: "Ekkor feláll egy férfi a közönségben. Hangosan, angol akcentussal elmondja a harmadik sort."
+    en: "Then a man in the audience stands up. Loudly, with an English accent, he says the third line."
+    tokens:
+      - { t: "Ekkor", g: "at this time", lemma: "ekkor" }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "közönségben", g: "in the audience", lemma: "közönség", parts: ["közönség", "ben"] }
+      - { t: "Hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "angol", g: "English", lemma: "angol" }
+      - { t: "akcentussal", g: "with an accent", lemma: "akcentus", checked: "akcentus (accent) with -val, a common loan word" }
+      - { t: "elmondja", g: "says", lemma: "elmond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+  - id: s18
+    hu: "Mindenki Davidre néz. David arca olyan piros, mint Kati néni paprikája. De nem ül le."
+    en: "Everybody looks at David. David's face is as red as Auntie Kati's paprika. But he does not sit down."
+    tokens:
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "Davidre", g: "at David", name: true }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "David", g: "David", name: true }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "olyan", g: "as (so)", lemma: "olyan" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "paprikája", g: "her paprika", lemma: "paprika", parts: ["papriká", "ja"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "le", g: "down", lemma: "le" }
+  - id: s19
+    hu: "Lili nevetni kezd. Most már nem fél. Az utolsó sort együtt mondja az egész harmadik sor: Emma, Kati néni, Péter, Zsófi és László."
+    en: "Lili starts to laugh. She is not afraid any more. The whole third row says the last line together: Emma, Auntie Kati, Péter, Zsófi and László."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fél", g: "is afraid", lemma: "fél" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "sor", g: "row", lemma: "sor" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "László", g: "László", name: true }
+  - id: s20
+    hu: "A közönség hosszan tapsol. A tanárnő is nevet, és Davidhez megy."
+    en: "The audience claps for a long time. The teacher is laughing too, and she goes over to David."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "közönség", g: "audience", lemma: "közönség" }
+      - { t: "hosszan", g: "for a long time", lemma: "hosszan" }
+      - { t: "tapsol", g: "claps", lemma: "tapsol" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Davidhez", g: "to David", name: true }
+      - { t: "megy", g: "goes", lemma: "megy" }
+  - id: s21
+    hu: "– Gratulálok! Ezt a sort még soha nem hallottam ilyen szépen. Jövőre is jön?"
+    en: "\"Congratulations! I've never heard that line said so beautifully. Will you come next year too?\""
+    tokens:
+      - { t: "Gratulálok", g: "I congratulate you", lemma: "gratulál", parts: ["Gratulál", "ok"] }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hallottam", g: "I heard", lemma: "hall", parts: ["hall", "ott", "am"] }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "szépen", g: "beautifully", lemma: "szép", parts: ["szép", "en"] }
+      - { t: "Jövőre", g: "next year", lemma: "jövőre" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jön", g: "come (formal)", lemma: "jön" }
+  - id: s22
+    hu: "– Jövőre két sort is megtanulok – mondja David büszkén."
+    en: "\"Next year I'll learn two whole lines,\" says David proudly."
+    tokens:
+      - { t: "Jövőre", g: "next year", lemma: "jövőre" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "sort", g: "line (object)", lemma: "sor", parts: ["sor", "t"] }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "megtanulok", g: "I learn", lemma: "megtanul", parts: ["megtanul", "ok"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "David", g: "David", name: true }
+      - { t: "büszkén", g: "proudly", lemma: "büszke", parts: ["büszké", "n"] }
+  - id: s23
+    hu: "Hazafelé esni kezd. Senkinek sincs esernyője. Lili az égre néz. – Látod, apa? Végül mégis sírt."
+    en: "On the way home it starts to rain. Nobody has an umbrella. Lili looks up at the sky. \"You see, Dad? In the end it did cry.\""
+    tokens:
+      - { t: "Hazafelé", g: "on the way home", lemma: "hazafelé" }
+      - { t: "esni", g: "to rain", lemma: "esik", parts: ["es", "ni"] }
+      - { t: "kezd", g: "begins", lemma: "kezd" }
+      - { t: "Senkinek", g: "nobody (has)", lemma: "senki", parts: ["Senki", "nek"] }
+      - { t: "sincs", g: "there is no", lemma: "sincs" }
+      - { t: "esernyője", g: "his or her umbrella", lemma: "esernyő", parts: ["esernyő", "je"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "égre", g: "at the sky", lemma: "ég", parts: ["ég", "re"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Látod", g: "you see it", lemma: "lát", parts: ["Lát", "od"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "mégis", g: "still (after all)", lemma: "mégis" }
+      - { t: "sírt", g: "it cried", lemma: "sír", parts: ["sír", "t"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miről szól Lili verse?"
+      options: ["Egy kutyáról", "Egy felhőről", "Egy hajóról"]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Hol gyakorol Lili reggel?"
+      options: ["A fürdőszobában", "A lépcsőn", "Az iskolában"]
+      correctIndex: 0
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Lili nem tudja kimondani a ___ sort."
+      options: ["második", "harmadik", "negyedik"]
+      correct: "harmadik"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Ki mondja el hangosan a harmadik sort?"
+      options: ["A tanárnő", "Nóra", "David"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Kívülről tudom.", en: "I know it by heart." }
+  - { n: 2, hu: "Mi a baj?", en: "What's the matter?" }
+  - { n: 3, hu: "Ne félj!", en: "Don't be afraid!" }

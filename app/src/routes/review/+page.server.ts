@@ -7,8 +7,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
   if (!locals.user) throw redirect(303, '/login');
   // `?limit=12`: a Today session asks for as many as fit in it.
   const limit = Number(url.searchParams.get('limit'));
-  const { cards, waiting } = await reviewQueue(locals.user.id, Number.isInteger(limit) && limit > 0 ? limit : undefined);
-  return { due: cards, waiting, setAside: await setAsideWords(locals.user.id), dictionary: !isSwitchedOff('/dictionary') };
+  const { cards, today, waiting } = await reviewQueue(locals.user.id, Number.isInteger(limit) && limit > 0 ? limit : undefined);
+  return { due: cards, today, waiting, setAside: await setAsideWords(locals.user.id), dictionary: !isSwitchedOff('/dictionary') };
 };
 
 export const actions: Actions = {

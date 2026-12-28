@@ -1,3 +1,4 @@
+import { and, eq, isNotNull } from 'drizzle-orm';
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getDb } from '$lib/server/db';
@@ -6,7 +7,12 @@ import { ratingFor } from '$lib/engine/scheduler';
 import { logEvent, readEventOptions } from '$lib/server/progress/attempt-log';
 import { cardWhere, scheduleReview } from '$lib/server/progress/schedule-review';
 
-/** Grade a due card from the review session: self-graded, or a typed or chosen answer the page checked. */
+/**
+ * Grade a due card from the review session: self-graded, or a typed or chosen answer the page checked.
+ * The daily cap is not checked here: it limits what is served, not what is accepted, because an answer
+ * kept without a connection arrives late and must not be lost. `setAside` tells the page that the word
+ * has left review, so that it drops the word's other cards.
+ */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
@@ -20,19 +26,25 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     modality: body.modality ?? 'text',
     direction: body.direction ?? 'recognition'
   };
-  await getDb().transaction(async (tx) => {
+  const setAside = await getDb().transaction(async (tx) => {
     const stored = await logEvent(tx, userId, {
       ...event,
       source: 'review',
       ref: `srs:${key.skill}:${key.direction}:${body.srsItemId}`,
       result: body.result
     });
-    if (!stored) return;
+    // Any of the word's cards: set aside is per word.
+    const isSetAside = async () =>
+      (await tx.select({ id: userSrsState.srsItemId }).from(userSrsState).where(and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, body.srsItemId), isNotNull(userSrsState.suspendedAt))).limit(1)).length > 0;
+    if (!stored) return isSetAside();
     const where = cardWhere(userId, body.srsItemId, key);
     const card = await tx.select({ dueAt: userSrsState.dueAt }).from(userSrsState).where(where);
     if (card.length === 0) throw error(404, 'no such SRS state'); // rolls the event back
+    // A page loaded earlier: the attempt is kept, and the card neither comes back nor moves.
+    if (await isSetAside()) return true;
     const rating = ratingFor(body.result, selfGraded);
     await scheduleReview(tx, userId, body.srsItemId, key, rating, stored.eventId, stored.occurredAt);
+    return isSetAside();
   });
-  return json({ ok: true });
+  return json({ ok: true, setAside });
 };

@@ -59,12 +59,12 @@ test.beforeEach(async ({ context, page }) => {
 });
 
 /** A due text card of the run's word. */
-const give = (lapses = 0) =>
+const give = (lapses = 0, direction = 'production') =>
   withDb((db) =>
     db.query(
       `INSERT INTO user_srs_state (user_id, srs_item_id, skill, modality, direction, lapses)
-       SELECT id, $2, 'reading', 'text', 'production', $3 FROM users WHERE email = $1`,
-      [email, GAP, lapses]
+       SELECT id, $2, 'reading', 'text', $4, $3 FROM users WHERE email = $1`,
+      [email, GAP, lapses, direction]
     )
   );
 const graded = (page: Page) => page.waitForResponse((r) => r.url().endsWith('/api/review') && r.ok());
@@ -132,6 +132,31 @@ test('a word that keeps failing is set aside, listed, and can be tried again', {
   await expect(list).toHaveCount(0);
 });
 
+test('a word that is set aside takes its other card out of the sitting', async ({ page }) => {
+  await give(7);
+  await give(0, 'recognition');
+  await reload(page);
+  await expect(page.getByText('2 due.')).toBeVisible();
+  const saved = graded(page);
+  await page.getByLabel('The missing word').fill('nem');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await saved;
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByTestId('review-done')).toBeVisible();
+});
+
+test('Today says that today’s reviews are done, and starts no more', async ({ page }) => {
+  expect((await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } })).ok()).toBeTruthy();
+  await page.goto('/account');
+  await waitForHydration(page);
+  await page.getByLabel('Reviews a day').fill('0');
+  await page.getByTestId('review-cap').getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByTestId('review-cap')).toContainText('Saved: 0 a day.');
+  await page.goto('/');
+  await expect(page.getByTestId('card-review')).toContainText('Today’s reviews are done, 1 more waiting');
+  await expect(page.locator('a[href^="/review?limit="]')).toHaveCount(0);
+});
+
 test('a card by ear offers four meanings', async ({ page }) => {
   for (const exerciseId of ['a1-smoke-test-ex1', 'a1-nouns-articles-ex7', 'a1-accusative-ex7', 'a1-alphabet-ex10'])
     expect((await page.request.post('/api/attempts', { data: { exerciseId, result: 'wrong' } })).ok()).toBeTruthy();
@@ -153,6 +178,7 @@ test('a card by ear offers four meanings', async ({ page }) => {
   }
   await expect(card.getByRole('button', { name: 'eight' })).toBeVisible();
   await expect(card.locator('button[aria-pressed]')).toHaveCount(4);
+  await expect(card.locator('button[aria-pressed]').first()).toBeFocused();
   await shots(page, 'P09', 'review-choice');
   const saved = graded(page);
   await card.getByRole('button', { name: 'eight' }).click();
