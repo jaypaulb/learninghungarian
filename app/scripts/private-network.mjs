@@ -8,13 +8,17 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
+import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 const UNSHARE = ['--map-current-user', '--keep-caps', '--net'];
 // Loopback alone would make Chromium report that it is offline, so add a pair of
-// interfaces that lead nowhere (192.0.2.0/24 is reserved for documentation).
+// interfaces that lead nowhere (192.0.2.0/24 is reserved for documentation). Without
+// `addrgenmode none` they get an IPv6 address a second or two later, while Chromium is
+// loading its first page: the very change this script is here to prevent.
 const INTERFACES = `ip link set lo up && ip link add t0 type veth peer name t1 &&
-  ip addr add 192.0.2.1/24 dev t0 && ip link set t0 up && ip link set t1 up &&
+  ip link set t0 addrgenmode none && ip link set t1 addrgenmode none &&
+  ip addr add 192.0.2.1/24 dev t0 && ip link set t1 up && ip link set t0 up &&
   ip route add default via 192.0.2.2`;
 
 const inside = process.env.LH_PRIVATE_NETWORK; // the sockets' folder
@@ -25,9 +29,7 @@ function relay(from, to) {
   return new Promise((resolve, reject) => {
     const server = net.createServer((a) => {
       const b = net.connect(to);
-      a.pipe(b).pipe(a);
-      a.on('error', () => b.destroy()).on('close', () => b.destroy());
-      b.on('error', () => a.destroy()).on('close', () => a.destroy());
+      pipeline(a, b, a, () => {}); // a dropped connection is for the browser to report
     });
     server.on('error', reject).listen(from, resolve);
   });
