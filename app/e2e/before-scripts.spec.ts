@@ -52,6 +52,26 @@ test('a sign-up sent before the scripts load says that it did not work, and can 
   await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
 });
 
+for (const { path, email, other, button, error } of [
+  { path: '/login', email: 'nobody@example.com', other: 'Password', button: 'Sign in', error: 'Email or password is not right.' },
+  { path: '/login/recovery', email: 'nobody@example.com', other: 'Recovery code', button: 'Continue', error: 'Email or recovery code is not right' },
+  // the browser accepts an address without a dot, the server does not
+  { path: '/forgot', email: 'nobody@localhost', other: null, button: 'Ask for a new password', error: 'email' }
+]) {
+  test(`${path} keeps the address on an error page before the scripts load`, async ({ page, context }) => {
+    await context.setExtraHTTPHeaders({}); // a visitor
+    const release = await holdScripts(page);
+    await page.goto(path, { waitUntil: 'commit' });
+    await page.getByLabel('Email').fill(email);
+    if (other) await page.getByLabel(other, { exact: true }).fill('wrong-wrong');
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText(error);
+    await expect(page.getByLabel('Email')).toHaveValue(email);
+    await release();
+    await expect(page.getByLabel('Email')).toHaveValue(email);
+  });
+}
+
 test('an exam takes no answer until it can save it', async ({ page }) => {
   await page.goto('/exams/sample-how-it-works/run');
   await page.getByRole('button', { name: 'Start the exam' }).click();
