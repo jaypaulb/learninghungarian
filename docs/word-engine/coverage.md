@@ -11,17 +11,17 @@ means that sentence has a clip. The popover shows certain examples only.
 | table | 4430 | 814 | 84.5% |  |
 | example | 4061 | 1183 | 77.4% |  |
 | certain example | 3168 | 2076 | 60.4% |  |
-| headword audio | 3872 | 1372 | 73.8% | **below 95%** |
-| example audio | 4057 | 1187 | 77.4% | **below 85%** |
+| headword audio | 3871 | 1373 | 73.8% | **below 95%** |
+| example audio | 4061 | 1183 | 77.4% | **below 85%** |
 
 ## Headword audio by kind
 
 | Heard for the word | Words |
 |---|---|
 | human recording | 510 |
-| generated voice | 3362 |
+| generated voice | 3361 |
 | recording still to download | 1369 |
-| nothing | 3 |
+| nothing | 4 |
 
 A recording still to download is a Wikimedia Commons file the dictionary links and the manifest lacks:
 until it arrives the word has no audio button. "Nothing" includes single consonant letters, which the
