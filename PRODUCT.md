@@ -6,8 +6,9 @@ product
 
 ## Users
 
-English speakers working from zero toward the Hungarian B2 residency exam
-(provisionally ECL). Primary user today: an adult learner with a Hungarian
+English speakers working from zero toward B2 (the ECL exam is the provisional
+target) and the cultural knowledge exam required of applicants for a national or
+EU residence card, with some exemptions. Primary user today: an adult learner with a Hungarian
 partner, studying in evenings and spare moments on desktop and phone. Their
 context: tired after work, motivated by a real-life stake (residency, family),
 easily discouraged by Hungarian's difficulty. The job to be done per session:
