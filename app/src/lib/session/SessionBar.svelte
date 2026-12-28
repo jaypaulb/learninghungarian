@@ -27,12 +27,23 @@
   /** Scrolling fires many times a second. A clip that starts counts too: a story can be listened to hands-free. */
   const noteNow = () => (away || Date.now() - noted > 1000) && document.visibilityState === 'visible' && note();
 
+  async function send() {
+    const { id, userId } = session!;
+    const sent = await report(session!);
+    // The start did not reach the server, but this did: from here on time can be counted.
+    // The kept session may have moved on since, to its summary even, so only this is added to it.
+    const kept = readSession(userId);
+    if (!sent || kept?.id !== id || kept.start) return;
+    saveSession({ ...kept, start: sent.start });
+    if (session) session = { ...session, start: sent.start };
+  }
+
   async function visibility() {
     if (document.visibilityState === 'visible') return note();
     await answersSent(); // so that the last answer falls within the time that is sent
     note();
     away = true;
-    if (session && index >= 0) report(session.segments);
+    if (session && index >= 0) send();
   }
 
   function arrive() {
@@ -40,9 +51,9 @@
     session = kept && !kept.summary && kept.id === $page.url.searchParams.get('session') ? kept : null;
     index = session ? stepAt(session, $page.url.pathname) : -1;
     if (!session || index < 0) return;
-    session = { ...session, at: index };
+    session = { ...session, at: index, ended: false }; // back from a summary that could not be fetched
     note();
-    report(session.segments);
+    send();
   }
   afterNavigate(arrive);
   // The learner left the session by another link: what they did here is sent, and the time stops.
@@ -51,7 +62,7 @@
     return () => {
       if (index < 0 || !session) return;
       note();
-      report(session.segments);
+      send();
     };
   });
 </script>

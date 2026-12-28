@@ -3,8 +3,9 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
+import { attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
 import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
+import { setSetting } from '$lib/server/settings';
 import { composeSession } from './compose';
 import { currentLesson } from './current-lesson';
 
@@ -60,6 +61,21 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     await due(50);
     expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews', href: '/review?limit=16', minutes: 4 });
     expect((await composeSession(me, 30))[0]).toMatchObject({ name: '20 reviews', minutes: 5 });
+  });
+
+  it('offers only what is left of the day’s reviews, wherever they were done', async () => {
+    await due(50);
+    const reviewed = (n: number, occurredAt = new Date()) =>
+      getDb()
+        .insert(attemptLog)
+        .values(Array.from({ length: n }, () => ({ userId: me, eventId: randomUUID(), source: 'review' as const, result: 'correct' as const, occurredAt })));
+    await reviewed(40, new Date(Date.now() - 864e5)); // yesterday
+    await reviewed(18);
+    expect((await names(20))[0]).toBe('12 reviews');
+    await setSetting(me, 'reviewCap', 19);
+    expect((await names(20))[0]).toBe('1 review');
+    await reviewed(5);
+    expect((await names(20))[0]).toContain('Lesson: ');
   });
 
   it('goes on with a part-done lesson at the right exercise', async () => {

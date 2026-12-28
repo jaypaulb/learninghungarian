@@ -1,6 +1,8 @@
 // A Today session in the browser. It lives in this tab's sessionStorage, and the pages of its steps
 // carry its id in their address. What the learner answers and reads is saved by those pages, as always.
 
+import { isSwitchedOff } from '$lib/features';
+
 /** One step of the plan. `hu` and `en`: a Hungarian title after the name, and its meaning. */
 export type Step = { kind: 'review' | 'lesson' | 'story' | 'speaking'; name: string; hu?: string; en?: string; href: string; minutes: number };
 /** From and to, in milliseconds of the server's clock. */
@@ -9,6 +11,8 @@ export type Summary = { minutes: number; reviews: number; exercises: number; sto
 export type Session = {
   id: string;
   userId: string;
+  /** The server's proof of when it started the session. Missing until a report has reached it. */
+  start?: string;
   steps: Step[];
   /** The step the learner was at last. */
   at: number;
@@ -16,6 +20,8 @@ export type Session = {
   offset: number;
   /** When the learner was at work. */
   segments: Segment[];
+  /** Set when the learner finishes: `segments` stays as it is, however often it has to be sent. */
+  ended?: boolean;
   /** Set when it is over. */
   summary?: Summary;
 };
@@ -44,15 +50,24 @@ export function stepHref({ id, steps }: Pick<Session, 'id' | 'steps'>, index: nu
 }
 
 /** Which step has this page; -1 if none. No two steps have the same one. */
-export const stepAt = ({ steps }: Session, pathname: string) => steps.findIndex((s) => new URL(s.href, 'http://x').pathname === pathname);
+export const stepAt = ({ steps }: Session, pathname: string) => steps.findIndex((s) => pathOf(s) === pathname);
+const pathOf = (step: Step) => new URL(step.href, 'http://x').pathname;
 
-/** This learner's session in this tab. Another learner's is thrown away. */
+/** Without the steps in areas that have been switched off since the session began. */
+function stillOn(session: Session): Session | null {
+  const on = (s: Step) => !isSwitchedOff(pathOf(s));
+  const steps = session.steps.filter(on);
+  const at = Math.min(session.steps.slice(0, session.at).filter(on).length, steps.length - 1);
+  return steps.length ? { ...session, steps, at } : null;
+}
+
+/** This learner's session in this tab, with the steps that can be opened now. Another learner's is thrown away. */
 export function readSession(userId: string): Session | null {
   try {
     const session: Session | null = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
     if (!session) return null;
     const last = session.segments.at(-1);
-    if (session.userId === userId && last && Date.now() + session.offset - last[1] < STALE_MS) return session;
+    if (session.userId === userId && last && Date.now() + session.offset - last[1] < STALE_MS) return stillOn(session);
     sessionStorage.removeItem(KEY);
   } catch {
     // storage is blocked, or holds something else
@@ -71,11 +86,11 @@ export function saveSession(session: Session): boolean {
 }
 
 /** Sends all the stretches so far: the server adds only what is new to it. Null if it did not arrive. */
-export async function report(segments: Segment[]): Promise<{ now: number; summary: Summary } | null> {
+export async function report({ start, segments }: Pick<Session, 'start' | 'segments'>): Promise<{ now: number; start: string; summary: Summary } | null> {
   const res = await fetch('/session', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ segments }),
+    body: JSON.stringify({ start, segments }),
     keepalive: true // it is also sent while the page closes
   }).catch(() => null);
   return res?.ok ? res.json() : null;
@@ -84,9 +99,10 @@ export async function report(segments: Segment[]): Promise<{ now: number; summar
 /** Starts a session with these steps. Null if this browser cannot keep one. */
 export async function startSession(userId: string, steps: Step[]): Promise<Session | null> {
   const sent = Date.now();
-  const offset = ((await report([]))?.now ?? sent) - sent;
+  const started = await report({ segments: [] });
+  const offset = (started?.now ?? sent) - sent;
   const now = Date.now() + offset;
-  const session: Session = { id: crypto.randomUUID(), userId, steps, at: 0, offset, segments: [[now, now]] };
+  const session: Session = { id: crypto.randomUUID(), userId, start: started?.start, steps, at: 0, offset, segments: [[now, now]] };
   return saveSession(session) ? session : null;
 }
 

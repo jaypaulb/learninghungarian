@@ -11,16 +11,21 @@
 
   async function finish() {
     phase = 'busy';
-    const session = data.user && readSession(data.user.id);
+    let session = data.user && readSession(data.user.id);
     if (!session || session.id !== $page.url.searchParams.get('session')) return void (phase = 'none');
     if (!session.summary) {
-      await answersSent();
-      const segments = extend(session.segments, Date.now() + session.offset, false);
-      const sent = await report(segments);
+      if (!session.ended) {
+        await answersSent();
+        // Kept before it is sent: waiting to try again is not study.
+        session = { ...session, ended: true, segments: extend(session.segments, Date.now() + session.offset, false) };
+        saveSession(session);
+      }
+      const sent = await report(session);
       if (!sent) return void (phase = 'failed');
-      saveSession({ ...session, segments, summary: (session.summary = sent.summary) });
+      session = { ...session, summary: sent.summary };
+      saveSession(session);
     }
-    summary = session.summary;
+    summary = session.summary!;
     phase = 'done';
   }
   onMount(finish);

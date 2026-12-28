@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { extend, readSession, saveSession, stepAt, stepHref, type Segment, type Session } from './session';
 
+const off = vi.hoisted(() => ({ area: '' }));
+vi.mock('$lib/features', () => ({ isSwitchedOff: (path: string) => !!off.area && path.startsWith(off.area) }));
+
 const MIN = 60_000;
 
 describe('extend', () => {
@@ -51,6 +54,20 @@ describe('what the tab keeps', () => {
     expect(readSession('me')).toBeNull(); // thrown away
     saveSession({ ...session, segments: [[0, Date.now() - 13 * 60 * MIN]] });
     expect(readSession('me')).toBeNull();
+  });
+
+  it('leaves out the steps in an area that is switched off now', () => {
+    const story = { ...steps[0], href: '/read/x' };
+    const paths = () => readSession('me')?.steps.map((s) => s.href);
+    off.area = '/read';
+    saveSession({ ...session, steps: [steps[0], story, steps[1]], at: 1 }); // left at the story
+    expect(paths()).toEqual([steps[0].href, steps[1].href]);
+    expect(readSession('me')?.at).toBe(1); // what came after it
+    saveSession({ ...session, steps: [steps[0], story], at: 1 });
+    expect(readSession('me')?.at).toBe(0); // it was the last
+    saveSession({ ...session, steps: [story], at: 0 });
+    expect(readSession('me')).toBeNull();
+    off.area = '';
   });
 
   it('may be nothing', () => {

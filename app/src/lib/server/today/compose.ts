@@ -1,10 +1,11 @@
-import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, count, eq, gte, isNull, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
-import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons, modules } from '$lib/server/db/schema';
+import { attemptLog, contentBlocks, exerciseProgress, exercises, lessonProgress, lessons, modules } from '$lib/server/db/schema';
 import { dueSrsItems } from '$lib/server/progress/record-attempt';
 import { levelEstimate } from '$lib/server/progress/skills';
+import { getSetting } from '$lib/server/settings';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
 import type { Step } from '$lib/session/session';
@@ -16,6 +17,17 @@ const EXERCISE = 90;
 const BLOCK = 30; // one teaching block of a lesson
 const REVIEW_SHARE = 0.4;
 const MIN_EXERCISES = 3;
+/** Reviews a day, unless the learner's setting `reviewCap` (issue #153) says otherwise. */
+const REVIEW_CAP = 30;
+
+/** Those done since midnight UTC, in a session or not. */
+async function reviewsToday(userId: string): Promise<number> {
+  const [{ done }] = await getDb()
+    .select({ done: count() })
+    .from(attemptLog)
+    .where(and(eq(attemptLog.userId, userId), eq(attemptLog.source, 'review'), gte(attemptLog.occurredAt, new Date(new Date().setUTCHours(0, 0, 0, 0)))));
+  return done;
+}
 
 /** The live exercises of a lesson that this learner has not answered, with their number on the page. */
 async function unanswered(userId: string, lessonId: string, speech: boolean) {
@@ -75,7 +87,8 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
   };
   const speech = speechAvailable();
 
-  const due = (await dueSrsItems(userId, Math.floor((left * REVIEW_SHARE) / REVIEW))).rows.length;
+  const allowance = Math.max(0, (await getSetting(userId, 'reviewCap', REVIEW_CAP)) - (await reviewsToday(userId)));
+  const due = (await dueSrsItems(userId, Math.min(allowance, Math.floor((left * REVIEW_SHARE) / REVIEW)))).rows.length;
   if (due) add(due * REVIEW, { kind: 'review', name: `${due} review${due === 1 ? '' : 's'}`, href: `/review?limit=${due}` });
 
   const lesson = await lessonToDo(userId, speech);

@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 
@@ -112,29 +113,63 @@ test('a session left at a step goes on there', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Start' })).toBeVisible();
 });
 
-test('a summary that could not be fetched can be asked for again, and counts once', async ({ page }) => {
-  // No report of the time arrives on the way; the last one does, and its answer is lost.
-  let deliver = false;
+test('a summary that could not be fetched can be asked for again, and the wait is not study', async ({ page }) => {
+  // The start arrives. No report of the time does on the way; the last one does, and its answer is lost.
+  let mode: 'pass' | 'drop' | 'lose' = 'pass';
   await page.route('**/session', async (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
-    if (deliver) await route.fetch();
+    if (route.request().method() !== 'POST' || mode === 'pass') return route.continue();
+    if (mode === 'lose') await route.fetch();
     await route.abort();
   });
   await page.goto('/');
+  const started = page.waitForResponse((r) => r.url().endsWith('/session') && r.request().method() === 'POST');
   await page.getByRole('link', { name: 'Start' }).click();
-  await expect(bar(page)).toContainText('Step 1 of 2');
+  await started;
+  mode = 'drop';
   await bar(page).getByRole('link', { name: 'Next' }).click();
   await expect(bar(page)).toContainText('Step 2 of 2');
-  await startedEarlier(page, 5);
+  // Ten minutes behind the server, so that it would not cut off the wait by itself.
+  await startedEarlier(page, 5, 10);
   await waitForHydration(page);
-  deliver = true;
+  mode = 'lose';
   await bar(page).getByRole('link', { name: 'Finish' }).click();
   await expect(page.getByRole('alert')).toContainText('Your answers are saved');
-  await page.unroute('**/session');
+  const [{ activeMs }] = await daily(page);
+  await page.evaluate(() => {
+    const now = Date.now;
+    Date.now = () => now() + 3 * 60_000; // the learner waits
+  });
+  mode = 'pass';
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByTestId('session-summary')).toContainText('No answers this time');
   await expect(page.getByTestId('session-summary')).toContainText('5 minutes of study');
-  expect((await daily(page))[0].minutes).toBe(5);
+  expect((await daily(page))[0]).toMatchObject({ minutes: 5, activeMs });
+});
+
+test('a step in an area that is switched off since is left out', async ({ page }) => {
+  const { url, app } = await startApp({ PUBLIC_FEATURES: '' });
+  try {
+    await page.goto(url);
+    await page.getByRole('link', { name: 'Start' }).click();
+    await expect(bar(page)).toContainText('Step 1 of 1');
+    await page.getByRole('link', { name: 'magyarul', exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
+    // As it was when the session began with Read switched on, and was left at the story.
+    await page.evaluate(() => {
+      const session = JSON.parse(sessionStorage.getItem('lh.session')!);
+      session.steps.push({ kind: 'story', name: 'Story:', hu: 'T', en: 'E', href: '/read/story-reader-test', minutes: 1 });
+      session.at = 1;
+      sessionStorage.setItem('lh.session', JSON.stringify(session));
+    });
+    await page.reload();
+    await waitForHydration(page);
+    await expect(page.getByTestId('session').locator('ol > li')).toHaveCount(1);
+    await page.getByRole('link', { name: 'Carry on' }).click();
+    await expect(bar(page)).toContainText('Step 1 of 1');
+    await expect(bar(page).getByRole('link', { name: 'Finish' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
 });
 
 test('the length is kept, and shorter means less', async ({ page }) => {

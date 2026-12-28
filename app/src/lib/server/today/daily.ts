@@ -50,10 +50,11 @@ async function doneDuring(tx: Tx, userId: string, segments: Segment[]) {
 /**
  * Adds to the day's row what is new in these stretches of a session, all of them since it started, and
  * returns what the whole session comes to. Time already counted, here or in another tab, is not added
- * again, and none after `now` or more than a day old is. With no stretches it records the start.
+ * again. The stretches are the browser's word, so they are cut to the time this server saw pass since it
+ * started the session at `startedAt`, and to the last day. With no stretches it records the start.
  */
-export async function recordSession(userId: string, segments: Segment[], now = Date.now()): Promise<Summary> {
-  const mine = clip(union(segments), now - DAY_MS, now);
+export async function recordSession(userId: string, segments: Segment[], startedAt: number, now = Date.now()): Promise<Summary> {
+  const mine = clip(union(segments), Math.max(startedAt, now - DAY_MS), now);
   return getDb().transaction(async (tx) => {
     // One at a time per learner, as logEvent does.
     await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('no key update');
