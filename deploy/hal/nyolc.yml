@@ -13,7 +13,7 @@
 #   GITHUB_FEEDBACK_TOKEN   feedback becomes GitHub issues; without it, it is only logged
 #   SMTP_PASS               outcome emails; without it, they are only logged
 #   ANTHROPIC_API_KEY       AI tutor; also needs NYOLC_AI_MONTHLY_BUDGET_USD above 0
-#   ADMIN_EMAILS            administrators, comma-separated; the app has a default
+#   ADMIN_EMAILS            administrators, comma-separated; without it nobody is one
 # Never name one of these under `environment:` as well: an empty value there wins over the file.
 
 services:

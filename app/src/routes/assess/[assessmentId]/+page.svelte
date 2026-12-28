@@ -12,8 +12,8 @@
 
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     if (!(exerciseId in results)) results[exerciseId] = result;
-    if (data.user) sendAnswer('/api/attempts', { exerciseId, result, ...event });
-    else addGuestEvent({ exerciseId, result, ...event });
+    if (data.user) return sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    addGuestEvent({ exerciseId, result, ...event });
   }
 
   const answered = $derived(Object.keys(results).length);
@@ -36,7 +36,7 @@
 
   <div class="mt-6 space-y-4">
     {#each data.exercises as exercise (exercise.id)}
-      <ExerciseHost {exercise} onResult={record} />
+      <ExerciseHost {exercise} explain={data.explain} onResult={record} />
     {/each}
   </div>
 

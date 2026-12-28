@@ -8,6 +8,7 @@ import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { blockStrings, collector, exerciseStrings, srsStrings } from './content-strings.mjs';
+import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -20,14 +21,16 @@ import { blockStrings, collector, exerciseStrings, srsStrings } from './content-
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
- * @property {(docs: any) => import('./content-strings.mjs').HungarianString[]} [hungarianStrings]
- *   every Hungarian string, for `content:qa`
- * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} [items]
+ * @property {(docs: any) => import('./content-strings.mjs').HungarianString[]} hungarianStrings
+ *   every Hungarian string, for `content:qa`; `() => []` if there is none
+ * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} items
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
-  return createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16);
+  // `lang` marks are for content:qa, not content: see content-schema.mjs.
+  const json = JSON.stringify(obj, (key, value) => (key === 'lang' ? undefined : value));
+  return createHash('sha256').update(json).digest('hex').slice(0, 16);
 }
 
 export function loadYaml(/** @type {string} */ path) {
@@ -408,15 +411,18 @@ const exams = {
       c.en(p.description, 'description');
       for (const s of p.sections) {
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
-          c.either(part.text, `${s.id}.parts[${n}].text`);
+          c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
           c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
           for (const item of part.items) {
             exerciseStrings(c, item, `${s.id}[${item.id}]`);
             c.en(item.explanation, `${s.id}[${item.id}].explanation`);
           }
         });
-        for (const t of s.tasks ?? []) for (const text of [t.prompt, ...t.points]) c.either(text, `${s.id}.tasks`);
-        for (const stage of s.stages ?? []) for (const text of stage.prompts) c.either(text, `${s.id}.stages`);
+        for (const t of s.tasks ?? []) {
+          c.text(t.prompt, t.lang?.prompt, `${s.id}.tasks`);
+          for (const point of t.points) c.text(point, t.lang?.points, `${s.id}.tasks`);
+        }
+        for (const stage of s.stages ?? []) for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
       }
       return c.list;
     });
@@ -455,5 +461,39 @@ const placement = {
   items: ({ file, items }) => items.map((/** @type {any} */ i) => ({ file, at: `items[${i.id}]`, type: i.type, payload: i.payload }))
 };
 
+/** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
+/** @type {ContentType} */
+const wordlists = {
+  name: 'wordlists',
+  folders: ['wordlists'],
+  discover(contentDir) {
+    const file = join(contentDir, 'wordlists', 'levels.tsv');
+    return {
+      labelled: readLabelledLists(join(contentDir, 'wordlists')),
+      dir: join(contentDir, 'wordlists'),
+      themes: readThemes(join(contentDir, 'wordlists', 'themes')),
+      levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
+    };
+  },
+  async importAll(_client, { themes, levels }) {
+    return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
+  },
+  audioStrings: () => [],
+  hungarianStrings({ dir, themes, levels, labelled }) {
+    const list = (/** @type {string} */ name, /** @type {Iterable<string>} */ words) => {
+      const c = collector(join(dir, name));
+      for (const word of words) c.hu(word, word, 'teaching');
+      return c.list;
+    };
+    return [
+      ...list('levels.tsv', levels.map((/** @type {{ lemma: string }} */ r) => r.lemma)),
+      ...list('excluded.tsv', labelled.excluded),
+      ...list('kept.tsv', labelled.kept),
+      ...themes.flatMap((/** @type {{ theme: string, word: string }} */ t) => list(`themes/${t.theme}.txt`, [t.word]))
+    ];
+  },
+  items: () => []
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement];
+export const contentTypes = [course, exams, placement, wordlists];
