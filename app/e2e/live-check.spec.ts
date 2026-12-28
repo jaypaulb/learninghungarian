@@ -25,7 +25,7 @@ async function liveCheck(fault: Fault) {
       const parts: Buffer[] = [];
       answer.on('data', (part) => parts.push(part)).on('end', () => {
         const body = Buffer.concat(parts);
-        const isPage = answer.headers['content-type']?.startsWith('text/html');
+        const isPage = /^(text\/html|application\/json)/.test(answer.headers['content-type'] ?? ''); // a form's answer is JSON
         const page = isPage ? fault(request, reply, body.toString()) : body;
         if (page === null) return;
         const { 'content-length': _, ...rest } = answer.headers;
@@ -45,7 +45,7 @@ async function liveCheck(fault: Fault) {
   const folder = mkdtempSync(join(tmpdir(), 'lh-live-check-'));
   try {
     return await new Promise<{ code: number; output: string; address: string }>((resolve) => {
-      execFile(process.execPath, [SCRIPT, url, folder], (error, stdout, stderr) =>
+      execFile(process.execPath, [SCRIPT, url, folder], { env: { ...process.env, DEBUG: 'pw:api' }, maxBuffer: 1e8 }, (error, stdout, stderr) =>
         resolve({ code: error ? Number(error.code) : 0, output: stdout + stderr, address })
       );
     });
@@ -73,6 +73,7 @@ test('a healthy site passes, but for the draft lesson that only this database ha
   const { code, output, address } = await liveCheck((_request, _reply, page) => page);
   expect(output).toContain('ok      a review grade is saved');
   expect(output).toContain('ok      the throwaway account is deleted');
+  expect(output).not.toMatch(UUID); // DEBUG=pw:api is set
   // the proxy above takes the compression out
   expect(output).toMatch(/2 FAILED:\n- pages are sent compressed \(no\)\n- \/learn\/a1-smoke-test answers 404 \(got 200\)\n$/);
   expect(code).toBe(1);
@@ -104,4 +105,15 @@ test('a field that takes no password does not get it printed, and a failed clean
   expect(output).toContain(`- clean-up: the account ${address} may still exist, delete it by hand`);
   expect(output).not.toMatch(UUID);
   expect(await leftBehind(address)).toBe(true);
+});
+
+test('being refused for another reason than the password does not prove that the account is gone', async () => {
+  const { code, output, address } = await liveCheck((_request, _reply, page) =>
+    page.replace('Email or password is not right.', 'Too many attempts. Wait 15 minutes and try again.')
+  );
+  expect(code).toBe(1);
+  expect(output).toContain(`- clean-up: the account ${address} may still exist`);
+  expect(output).toContain('answered "Too many attempts.');
+  expect(output).not.toContain('the throwaway account is deleted');
+  expect(await leftBehind(address)).toBe(false);
 });

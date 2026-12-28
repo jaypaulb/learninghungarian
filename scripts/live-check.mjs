@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+delete process.env.DEBUG; // Playwright's own log would print the password as it is typed
 const { chromium } = createRequire(join(process.cwd(), 'x.js'))('@playwright/test');
 const [base, out] = process.argv.slice(2);
 if (!out) throw new Error('usage: live-check.mjs <address> <folder for the screenshots>');
@@ -139,7 +140,9 @@ if (submitted) {
     await button('Really delete').click();
     await page.waitForURL(`${base}/`);
     await signIn();
-    await page.getByRole('alert').waitFor();
+    // This answer only: "too many attempts", for one, would say nothing about the account.
+    const answer = await page.getByRole('alert').innerText();
+    if (answer.trim() !== 'Email or password is not right.') throw new Error(`signing in after the deletion answered "${answer.trim()}"`);
     check(page.url() === `${base}/login`, 'the throwaway account is deleted, and cannot sign in any more');
   } catch (e) {
     check(false, `clean-up: the account ${email} may still exist, delete it by hand (${safe(e.message)})`);
