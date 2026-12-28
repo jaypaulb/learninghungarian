@@ -1,0 +1,14 @@
+# The montage of four pictures for the individual talk of exams/ecl/b2-paper-1.yaml (topic: culture and the arts).
+# Made with: uv run tools/illustrate/make.py <this file> --folder exams
+- id: culture-theatre
+  alt: Two actors in old costumes on a stage, seen from behind the audience.
+  prompt: 'Theatre stage with a teal curtain. On the stage two actors face each other: a woman in a long amber gown stands on the left, a man in a feathered hat kneels before her on the right. The backs of the heads of the audience are at the bottom.'
+- id: culture-museum
+  alt: A grandfather and his granddaughter looking at a big landscape painting in a museum.
+  prompt: A grandfather and his little granddaughter standing in a museum room and looking at a big landscape painting on the wall, an empty bench behind them.
+- id: culture-street-music
+  alt: A young woman playing the violin in a square while a few people listen.
+  prompt: A young woman playing the violin in a city square, an open violin case on the ground before her, a man, a woman and a child standing and listening.
+- id: culture-painting-class
+  alt: Three adults painting a bowl of fruit in an evening class.
+  prompt: 'Evening painting class seen from the side: three adults of different ages stand in a row, each in front of an easel with a canvas, each holding a paintbrush. On a small table on the right stands a bowl of fruit.'

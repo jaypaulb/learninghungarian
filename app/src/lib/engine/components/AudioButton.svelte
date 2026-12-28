@@ -1,3 +1,8 @@
+<script module lang="ts">
+  // Starting one clip stops the one that is playing.
+  let sounding: HTMLAudioElement | undefined;
+</script>
+
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
@@ -32,7 +37,11 @@
   bind:this={audio}
   src={withBase(oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
   preload="none"
-  onplay={() => (playing = true)}
+  onplay={() => {
+    if (sounding !== audio) sounding?.pause();
+    sounding = audio;
+    playing = true;
+  }}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}
   onemptied={() => (playing = false)}

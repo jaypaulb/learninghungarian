@@ -218,6 +218,63 @@ assets repository (`data-tatoeba-hu-en-2026-12-28-r9`); `--sample` rewrites the 
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
+## Audio and coverage
+
+Each word that has a level gets a recording of the headword and one of its first example sentence
+(the one its page shows first: the first certain sentence, else the first suggested one). Table `dict_audio`, column `sentences.audio_id`; both hold
+`<voice>/<id>`, the clip's path under `/audio` without `.mp3`. Read them with `wordMedia` in
+`app/src/lib/server/dict/media.ts` and show them with `app/src/lib/word/WordAudio.svelte`, which
+carries the credits.
+
+A headword takes a Wikimedia Commons recording when the file is CC0, CC BY or CC BY-SA with a plainly
+stated author (voice `commons`; author, licence and source page are stored and shown). Otherwise it is
+generated, in one of the two voices by turns (`n` or `m`). Examples use `n`. A text that already has a
+clip from the course is not made again.
+
+```bash
+source scripts/dev-env.sh && cd app
+npm run dict:audio -- --dry-run                                  # what is missing, characters, allowance
+ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-2     # --limit <n> clips, --words-only
+npm run audio:qa                                                 # needs a transcriber (STT_BASE_URL)
+npm run audio:push -- dict-2                                     # then commit audio-manifest.json
+npm run dict:coverage                                            # writes docs/word-engine/coverage.md
+```
+
+It needs the pinned dictionary and the sentence corpus. It is resumable: a run makes only what the
+manifest lacks, and clips are keyed by their text, so a word whose first example changed needs one
+new clip. **After every new corpus or dictionary release, run it again** (with a new bundle name).
+A run that dies buys again only the clips that were on their way (at most four); what is on disk is
+whole. A refusal from Commons holds every request until its `Retry-After`; beyond 15 minutes the run
+stops fetching recordings and says when to run again. One audio run at a time per download folder, so a
+long recording download blocks other audio runs there.
+
+Recordings are fetched one at a time. A client that gives no contact address is throttled (measured:
+under four files a minute, so 1,878 recordings take some eight hours).
+
+### Continuing the first build
+
+The first build stopped with recordings still to download. To continue:
+
+1. Needs: `scripts/dev-setup.sh --with-dictionary` (the pinned dictionary), the sentence corpus imported
+   (`dict:sentences:import` with the release file, so that example clips are linked) and ffmpeg.
+2. `source scripts/dev-env.sh && cd app && npm run dict:audio -- --dry-run`. The `Missing` line says what is
+   left: recordings to download, headwords and sentences to generate. The dry run needs no key.
+3. Downloads cost nothing. **The ElevenLabs key is needed whenever the dry run lists anything to generate**
+   (more than 0 characters): a run then stops with `ELEVENLABS_API_KEY is not set` unless it has the key or
+   is told to leave those alone.
+4. `npm run dict:audio -- --bundle dict-2` downloads and generates everything missing. `--no-recordings`
+   generates only and downloads nothing; `--words-only` leaves out the sentences; `--limit <n>` makes at most
+   n clips. There is no downloads-only flag. `--link-only` makes nothing and needs no key: it fills the
+   database from the manifest. Stop a run whenever you like and run it again: it goes on where it stopped.
+   After five failures in a row it stops by itself.
+5. It is finished when the dry run says `Missing: 0 recordings`.
+6. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
+   Then `npm run audio:qa` (needs a transcriber), `npm run audio:push -- dict-2`,
+   `npm run dict:coverage`, and commit the manifest and the report. `audio:verify` wants every clip on
+   disk: `npm run audio:pull` first in another checkout.
+
+The letters `l`, `m` and `n` have no audio: the speech service returns an empty file for them.
+
 ## Looking a word up
 
 `app/src/lib/server/dict/lookup.ts` has the server's two calls. Use them; do not query the tables

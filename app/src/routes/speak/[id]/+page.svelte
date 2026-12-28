@@ -62,17 +62,18 @@
   });
 
   async function play(text: string) {
-    const piper = $voice === 'm' ? 'imre' : 'anna';
-    let url = spoken.get(`${piper}:${text}`);
+    const speaker = $voice;
+    let url = spoken.get(`${speaker}:${text}`);
     if (!url) {
       const res = await fetch('/api/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, voice: piper })
+        body: JSON.stringify({ text, voice: speaker })
       }).catch(() => null);
-      if (!res?.ok) return void (problem = 'The voice is not available right now.');
+      // A 429 says which limit it was: too fast, or today's allowance.
+      if (!res?.ok) return void (problem = (res?.status === 429 && (await res.json().catch(() => null))?.message) || 'The voice is not available right now.');
       url = URL.createObjectURL(await res.blob());
-      spoken.set(`${piper}:${text}`, url);
+      spoken.set(`${speaker}:${text}`, url);
     }
     player!.src = url;
     // A browser may refuse sound that no click asked for: the play button is still there.
