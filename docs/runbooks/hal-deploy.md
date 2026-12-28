@@ -48,6 +48,24 @@ Creates the role, the database and `secrets/nyolc.env`. It refuses to run if tha
 on 'bash -s -- nyolc' < deploy/hal/create-db.sh
 ```
 
+If it was interrupted, `secrets/nyolc.env.unfinished` is left, with the generated password, and every new run
+is refused because of it. See how far it came (for `umami` in section 9, use that name in these commands):
+
+```bash
+admin_sql <<<"SELECT 'role' FROM pg_roles WHERE rolname = 'nyolc' UNION ALL SELECT 'database' FROM pg_database WHERE datname = 'nyolc';"
+```
+
+- **Neither is listed:** `on 'rm secrets/nyolc.env.unfinished'`, and run the script again.
+- **Only the role:** create the database with `admin_sql <<<'CREATE DATABASE nyolc OWNER nyolc;'`, then do as below.
+- **Both:** the file is complete. This tries its password, and gives the file its proper name if it works:
+
+  ```bash
+  on 'docker exec --env-file secrets/nyolc.env.unfinished postgresql sh -c '\''psql -qAtc "SELECT 1" "$DATABASE_URL"'\'' && mv secrets/nyolc.env.unfinished secrets/nyolc.env'
+  ```
+
+  If the password is refused, the role was there before the script ran. Leave the role and the database alone,
+  and find out what uses them.
+
 Add the optional secrets named at the top of `deploy/hal/nyolc.yml` to `secrets/nyolc.env` by hand, and
 `NYOLC_BASE_URL` (the public address) to the stack's `.env`. The address needs a DNS record that points to
 the host; Traefik gets the certificate by itself.
@@ -204,11 +222,11 @@ SQL
 Going back to an image from before FSRS (pull request 212) needs one more step. The
 old review page shows every card but always grades the `text` one, so an `audio`
 card would stay due for ever. Run this in place of stopping the site under
-"Going back" above, then go on there. It first makes one more backup, in a folder of its own, and changes
-nothing if that fails. It does not change `STAMP`:
+"Going back" above, then go on there. It first makes one more backup, in a folder of its own. If that fails,
+nothing has changed and the site is still running: find out why, and run it again. It does not change `STAMP`:
 
 ```bash
-on 'docker stop nyolc' && backup && on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
+backup && on 'docker stop nyolc' && on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
 BEGIN;
 -- An audio card beside a text card of the same item: the text card carries on.
 DELETE FROM user_srs_state a USING user_srs_state t
@@ -223,6 +241,9 @@ WHERE scheduler = 'fsrs';
 COMMIT;
 SQL
 ```
+
+If the SQL itself fails, it has changed nothing, but the site is stopped: run the block again, or start the
+newer version again with `on 'docker start nyolc'`.
 
 Leave the added columns, `review_log` and Drizzle's migration journal alone: the old
 version ignores them, and the next release needs them. Running the SQL again does no harm.
