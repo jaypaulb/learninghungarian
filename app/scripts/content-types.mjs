@@ -20,6 +20,8 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
+ * @property {(docs: any) => { text: string, file: string, at: string, kind: string }[]} [hungarianStrings] for content:qa
+ * @property {(docs: any) => { file: string, at: string, type: string, payload: any }[]} [items] for content:qa
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
