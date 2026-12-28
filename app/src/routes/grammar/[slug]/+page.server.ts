@@ -2,6 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { isSwitchedOff } from '$lib/features';
 import { buildRound } from '$lib/server/drills/round';
+import { isVerified } from '$lib/server/reviews/status';
 import { getTopic } from '$lib/server/grammar/topics';
 
 export const load: PageServerLoad = async ({ params, locals, depends }) => {
@@ -14,7 +15,7 @@ export const load: PageServerLoad = async ({ params, locals, depends }) => {
   }
   const { id, title, summary, level, status, blocks, sources, drillId, taughtIn, relatedTopics } = topic;
   return {
-    topic: { id, title, summary, level, status, blocks, sources, drillId: drillId!, taughtIn, relatedTopics },
+    topic: { id, title, summary, level, status, verified: await isVerified('grammar', id), blocks, sources, drillId: drillId!, taughtIn, relatedTopics },
     // With Practice switched off, /api/attempts refuses drill answers: no round then.
     items: isSwitchedOff('/practice') ? [] : await buildRound(drillId!, locals.user?.id ?? null, 5)
   };

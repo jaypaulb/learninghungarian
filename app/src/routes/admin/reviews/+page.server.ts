@@ -1,0 +1,32 @@
+import { fail, redirect } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
+import { requireAdmin } from '$lib/server/reviews/access';
+import { askAgain, coverage, estimate, flagged, type Place } from '$lib/server/reviews/coverage';
+
+/** The page on the site that shows a place, if there is one. Stories get theirs with the reader. */
+function href({ kind, ownerId, file }: Place): string | null {
+  if (kind === 'lesson') return `${file?.endsWith('_assessment.yaml') ? '/assess' : '/learn'}/${ownerId}`;
+  const area: Record<string, string> = { grammar: '/grammar', drills: '/practice', exams: '/exams', scenarios: '/speak', writing: '/write' };
+  if (kind === 'placement') return '/placement';
+  return area[kind] ? `${area[kind]}/${ownerId}` : null;
+}
+
+export const load: PageServerLoad = async ({ locals }) => {
+  requireAdmin(locals.user);
+  const counts = await coverage();
+  return {
+    ...counts,
+    minutesLeft: await estimate(counts.total.remaining),
+    flagged: (await flagged()).map((f) => ({ ...f, places: f.places.map((p) => ({ ...p, href: href(p) })) }))
+  };
+};
+
+export const actions: Actions = {
+  again: async ({ locals, request }) => {
+    requireAdmin(locals.user);
+    const id = Number((await request.formData()).get('id'));
+    if (!Number.isInteger(id) || id < 1 || id > 2 ** 31 - 1) return fail(400, { error: 'bad form' });
+    await askAgain(id);
+    throw redirect(303, '/admin/reviews');
+  }
+};

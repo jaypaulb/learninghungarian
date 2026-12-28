@@ -49,7 +49,8 @@
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
     reviewed: { text: 'AI-drafted, provisional', cls: 'bg-sky-100 text-sky-800' },
-    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' }
+    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' },
+    native_verified: { text: 'verified by a native speaker', cls: 'bg-emerald-100 text-emerald-800' }
   };
 </script>
 

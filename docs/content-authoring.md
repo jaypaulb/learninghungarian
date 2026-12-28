@@ -707,3 +707,26 @@ Pictures follow the same pattern (`app/image-manifest.json`, `npm run assets:pul
   above 10 completion rates will suffer.
 - Curriculum sequence lives in `devdocs/curriculum-plan.md` (52-week map,
   A1→B2); pick the next lesson from there rather than inventing scope.
+
+## Native review
+
+Native speakers confirm or correct the Hungarian one sentence at a time at `/review-queue`. An administrator gives the role at `/admin/reviewers` and follows progress at `/admin/reviews`.
+
+**What is in the queue.** At each import, every content type's `hungarianStrings` fills the table `review_items` (`app/scripts/review-items.mjs`), so a new type is covered without further work. Left out:
+
+- wrong options (kind `option`): they are wrong on purpose;
+- strings marked `partial`: Hungarian words inside English text, and the tiles of a `sentence_build` (the whole sentence is queued);
+- the `wordlists` type (`review: false`): single dictionary words, some kept off the site on purpose.
+
+Drill frames that generate inflected forms are queued as their parts (the frame and the words), not as every sentence they can make.
+
+**A confirmation belongs to a wording.** It is found by the sha256 of the sentence (Unicode NFC, spaces collapsed). Moving a sentence, or re-importing, keeps it. Changing any letter or punctuation mark makes a new, unconfirmed sentence. The same wording in two places is confirmed once for both. A lesson or grammar page is labelled “verified by a native speaker” when every one of its queued sentences is confirmed; its `status:` in the YAML does not change. Never set `community_verified` by hand.
+
+**Applying a correction.** A correction changes nothing on the site by itself. For each one under “Corrections proposed” on `/admin/reviews`:
+
+1. Open the YAML file it names (`content/<file>`) at the place given (`ref`, for example `exercises[ex3].payload.answer`). A wording used in several places lists each of them: change them all.
+2. Check the proposal against the validation gate above. It is a person's suggestion, typed on a phone. The queue shows a sentence without notes in brackets, and a fill-in-the-blank with its answer filled in: change the parts of the YAML that make it up.
+3. Bump `version`, run `npm run audio:generate -- --bundle <name>` for the new wording, run the content checks, and open a pull request.
+4. After the release, the corrected sentence comes up in the queue as a new one, and the old proposal leaves the list.
+
+If a proposal is not to be used, press “Ask again”: the answer is set aside and the sentence returns to the queue.

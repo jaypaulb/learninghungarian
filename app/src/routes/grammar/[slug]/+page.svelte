@@ -8,7 +8,9 @@
   let { data } = $props();
   const topic = $derived(data.topic);
   const status = $derived(
-    { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
+    topic.verified
+      ? 'verified by a native speaker'
+      : { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
   );
   const link = 'inline-flex min-h-11 items-center font-semibold text-action underline';
 </script>

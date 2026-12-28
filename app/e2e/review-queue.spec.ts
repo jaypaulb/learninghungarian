@@ -1,0 +1,104 @@
+import { test, expect, waitForHydration } from './helpers/test';
+import { ADMIN_EMAIL } from './helpers/admin';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { shots } from './helpers/screens';
+
+const email = () => `e2e-review-${crypto.randomUUID()}@example.com`;
+const as = (who: string) => ({ 'X-Forwarded-User': who });
+
+const PAGES = ['/review-queue', '/admin/reviews', '/admin/reviewers'];
+
+test('a learner and a visitor get nothing: not the page, not the data, not a write', async ({ request }) => {
+  for (const headers of [as(email()), {}]) {
+    for (const path of PAGES) {
+      expect((await request.get(path, { headers })).status(), path).toBe(403);
+      const data = await (await request.get(`${path}/__data.json`, { headers })).text();
+      expect(data, path).toContain('"status":403');
+    }
+    for (const path of ['/review-queue?/review', '/admin/reviewers?/grant', '/admin/reviewers?/remove', '/admin/reviews?/again']) {
+      const res = await request.post(path, {
+        headers: { ...headers, Accept: 'text/html' },
+        form: { item: '1', verdict: 'ok', email: headers['X-Forwarded-User'] ?? email(), id: '1' }
+      });
+      expect(res.status(), path).toBe(403);
+    }
+  }
+});
+
+test.describe('a reviewer on a phone', () => {
+  const reviewer = email();
+  test.use({ extraHTTPHeaders: as(reviewer), viewport: { width: 390, height: 844 } });
+
+  test('confirms two sentences and corrects one', async ({ page, browser }) => {
+    expect((await page.goto('/review-queue'))!.status()).toBe(403);
+
+    const admin = await browser.newContext({ extraHTTPHeaders: as(ADMIN_EMAIL) });
+    const ap = await admin.newPage();
+    await ap.goto('/admin/reviewers');
+    await waitForHydration(ap);
+    await ap.getByLabel('Email address of the account').fill(reviewer);
+    await ap.getByRole('button', { name: 'Make reviewer' }).click();
+    await expect(ap.getByTestId('reviewer').filter({ hasText: reviewer })).toBeVisible();
+
+    await page.goto('/more');
+    await page.getByRole('link', { name: /Review queue/ }).click();
+    await expect(page.getByTestId('review-item')).toBeVisible();
+    await expect(page.getByTestId('today')).toContainText('0');
+    await shots(page, 'R05', 'queue');
+
+    const sentence = page.getByTestId('hu');
+    const one = await sentence.innerText();
+    await page.getByRole('button', { name: /^Jó/ }).click();
+    await expect(sentence).not.toHaveText(one);
+    await expect(page.getByTestId('today')).toContainText('1');
+    await shots(page, 'R05', 'confirmed');
+    const two = await sentence.innerText();
+    await page.getByRole('button', { name: /^Jó/ }).click();
+    await expect(sentence).not.toHaveText(two);
+    await expect(page.getByTestId('today')).toContainText('2');
+
+    const three = await sentence.innerText();
+    await page.getByText('Javítás kell').click();
+    await page.getByRole('button', { name: /^Mentés/ }).click();
+    await expect(page.getByRole('alert')).toContainText('Write the corrected sentence or a note');
+    const note = `e2e note ${crypto.randomUUID()}`;
+    await page.getByLabel(/Note/).fill(note);
+    await expectNoA11yViolations(page);
+    await shots(page, 'R05', 'correcting', page.getByRole('button', { name: /^Mentés/ }));
+    await page.getByRole('button', { name: /^Mentés/ }).click();
+    await expect(sentence).not.toHaveText(three);
+
+    const four = await sentence.innerText();
+    await page.getByRole('link', { name: /skip/ }).click();
+    await expect(sentence).not.toHaveText(four);
+
+    await ap.goto('/admin/reviews');
+    await waitForHydration(ap);
+    const flag = ap.getByTestId('flagged').filter({ hasText: note });
+    await expect(flag).toContainText(three.split('\n')[0]);
+    await expect(ap.getByTestId('coverage-total')).toBeVisible();
+    await expectNoA11yViolations(ap);
+    await shots(ap, 'R05', 'coverage');
+    await shots(ap, 'R05', 'correction', flag);
+    await flag.getByRole('button', { name: /Ask again/ }).click();
+    await expect(flag).toHaveCount(0);
+
+    // Taken away, the role is gone with the next request.
+    await ap.goto('/admin/reviewers');
+    await waitForHydration(ap);
+    await ap.getByRole('button', { name: `Remove ${reviewer}` }).click();
+    await expect(ap.getByTestId('reviewer').filter({ hasText: reviewer })).toHaveCount(0);
+    expect((await page.request.get('/review-queue')).status()).toBe(403);
+    await admin.close();
+  });
+});
+
+test('the review pages are accessible', { tag: '@a11y' }, async ({ browser }) => {
+  const admin = await browser.newContext({ extraHTTPHeaders: as(ADMIN_EMAIL) });
+  const page = await admin.newPage();
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expectNoA11yViolations(page);
+  }
+  await admin.close();
+});

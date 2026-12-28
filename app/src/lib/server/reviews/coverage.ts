@@ -1,0 +1,84 @@
+import { sql } from 'drizzle-orm';
+import { getDb } from '$lib/server/db';
+
+export type Counts = { items: number; confirmed: number; flagged: number; remaining: number };
+
+/** The latest review that counts, per wording. */
+const latest = sql`SELECT DISTINCT ON (content_hash) * FROM content_reviews WHERE dismissed_at IS NULL ORDER BY content_hash, id DESC`;
+
+const counts = sql`
+  count(DISTINCT i.content_hash)::int AS items,
+  count(DISTINCT i.content_hash) FILTER (WHERE r.verdict = 'ok')::int AS confirmed,
+  count(DISTINCT i.content_hash) FILTER (WHERE r.verdict = 'fix')::int AS flagged,
+  count(DISTINCT i.content_hash) FILTER (WHERE r.verdict IS NULL)::int AS remaining`;
+
+/**
+ * Sentences per kind and level. A wording used in two groups is counted in each, so `total` is
+ * counted on its own: each wording once, which is what a reviewer has to do.
+ */
+export async function coverage() {
+  const from = sql`FROM review_items i LEFT JOIN (${latest}) r USING (content_hash) WHERE i.current`;
+  const groups = await getDb().execute<Counts & { kind: string; level: string | null }>(sql`
+    SELECT i.kind, i.level, ${counts} ${from} GROUP BY i.kind, i.level ORDER BY i.kind, i.level NULLS LAST`);
+  const total = await getDb().execute<Counts>(sql`SELECT ${counts} ${from}`);
+  return { groups: groups.rows, total: total.rows[0] };
+}
+
+/** A break this long between two answers is not time spent reviewing. */
+const PAUSE_MS = 5 * 60_000;
+
+/**
+ * Minutes of work left at the pace of the reviews so far: answers per minute, counted over each
+ * reviewer's gaps between two answers. Null until there is something to measure.
+ */
+export function minutesLeft(reviews: { reviewerId: string | null; at: Date }[], remaining: number): number | null {
+  let [answers, ms] = [0, 0];
+  const last = new Map<string | null, number>();
+  for (const { reviewerId, at } of [...reviews].sort((a, b) => a.at.getTime() - b.at.getTime())) {
+    const gap = at.getTime() - (last.get(reviewerId) ?? -Infinity);
+    if (gap <= PAUSE_MS) [answers, ms] = [answers + 1, ms + gap];
+    last.set(reviewerId, at.getTime());
+  }
+  return ms ? Math.ceil((remaining * ms) / answers / 60_000) : null;
+}
+
+export async function estimate(remaining: number) {
+  const { rows } = await getDb().execute<{ reviewer: string | null; at: string }>(
+    sql`SELECT reviewer_id AS reviewer, created_at AS at FROM content_reviews`
+  );
+  return minutesLeft(rows.map((r) => ({ reviewerId: r.reviewer, at: new Date(r.at) })), remaining);
+}
+
+export type Place = { kind: string; ownerId: string; file: string | null; ref: string };
+export type Flagged = {
+  id: number;
+  hu: string;
+  correction: string | null;
+  note: string | null;
+  createdAt: string;
+  places: Place[];
+};
+
+/** Every sentence still in the content whose latest review asks for a correction. */
+export async function flagged(): Promise<Flagged[]> {
+  const { rows } = await getDb().execute<Omit<Flagged, 'places'> & Place>(sql`
+    SELECT r.id, r.hu, r.correction, r.note, r.created_at AS "createdAt",
+           i.kind, i.owner_id AS "ownerId", i.file, i.ref
+    FROM (${latest}) r JOIN review_items i ON i.content_hash = r.content_hash AND i.current
+    WHERE r.verdict = 'fix'
+    ORDER BY r.id DESC, i.kind, i.owner_id, i.id`);
+  const found = new Map<number, Flagged>();
+  for (const { kind, ownerId, file, ref, ...review } of rows) {
+    const entry = found.get(review.id) ?? { ...review, createdAt: new Date(review.createdAt).toISOString(), places: [] };
+    entry.places.push({ kind, ownerId, file, ref });
+    found.set(review.id, entry);
+  }
+  return [...found.values()];
+}
+
+/** Sets aside what was said about a flagged wording, so that it comes up in the queue again. */
+export async function askAgain(reviewId: number) {
+  await getDb().execute(sql`
+    UPDATE content_reviews SET dismissed_at = now()
+    WHERE dismissed_at IS NULL AND content_hash = (SELECT content_hash FROM content_reviews WHERE id = ${reviewId})`);
+}

@@ -42,8 +42,10 @@ export const users = pgTable('users', {
   displayName: text('display_name'),
   // scrypt hash (see auth/password.ts); null for accounts created before in-app sign-up
   passwordHash: text('password_hash'),
+  // `reviewer` may use /review-queue. Admins are the addresses in ADMIN_EMAILS, not a role.
+  role: text('role', { enum: ['learner', 'reviewer'] }).notNull().default('learner'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
-});
+}, (t) => ({ roleValues: check('users_role_check', sql`${t.role} IN ('learner', 'reviewer')`) }));
 
 export type User = typeof users.$inferSelect;
 
@@ -663,4 +665,56 @@ export const writingSubmissions = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
   },
   (t) => [index().on(t.userId, t.createdAt)]
+);
+
+// ---------------------------------------------------------------------------
+// Native review queue (R05). The importer fills review_items from every content type's
+// hungarianStrings; rows are never deleted. A confirmation belongs to a wording: it is found
+// by content_hash, so it survives a re-import and a move, and a changed sentence has none.
+// ---------------------------------------------------------------------------
+export const reviewQueueItems = pgTable(
+  'review_items',
+  {
+    id: serial('id').primaryKey(),
+    kind: text('kind').notNull(), // lesson, story, grammar, audio, or another content type's name
+    ownerId: text('owner_id').notNull(),
+    ref: text('ref').notNull(), // the place in the file
+    file: text('file'), // below app/content
+    level: text('level'),
+    hu: text('hu').notNull(),
+    en: text('en'),
+    audioUrl: text('audio_url'),
+    contentHash: text('content_hash').notNull(), // sha256 of `hu`, or of the audio file for kind `audio`
+    current: boolean('current').notNull().default(true) // false once the content no longer has it
+  },
+  (t) => ({
+    wording: unique('review_items_wording').on(t.kind, t.ownerId, t.ref, t.contentHash),
+    byHash: index('review_items_hash_idx').on(t.contentHash),
+    byOwner: index('review_items_owner_idx').on(t.kind, t.ownerId)
+  })
+);
+
+export const contentReviews = pgTable(
+  'content_reviews',
+  {
+    id: serial('id').primaryKey(),
+    itemId: integer('item_id')
+      .notNull()
+      .references(() => reviewQueueItems.id, { onDelete: 'cascade' }),
+    // Kept when the account goes: see USER_DATA.
+    reviewerId: uuid('reviewer_id').references(() => users.id, { onDelete: 'set null' }),
+    contentHash: text('content_hash').notNull(),
+    hu: text('hu').notNull(), // what was judged, also for the reviewer's data export
+    verdict: text('verdict', { enum: ['ok', 'fix'] }).notNull(),
+    correction: text('correction'),
+    note: text('note'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    // Set when an administrator asks for the sentence to be looked at again.
+    dismissedAt: timestamp('dismissed_at', { withTimezone: true })
+  },
+  (t) => ({
+    verdictValues: check('content_reviews_verdict_check', sql`${t.verdict} IN ('ok', 'fix')`),
+    byHash: index('content_reviews_hash_idx').on(t.contentHash, t.id),
+    byReviewer: index('content_reviews_reviewer_idx').on(t.reviewerId, t.createdAt)
+  })
 );

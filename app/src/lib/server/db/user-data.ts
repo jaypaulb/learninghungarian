@@ -4,6 +4,7 @@ import { getDb } from '$lib/server/db';
 import {
   aiUsage,
   attemptLog,
+  contentReviews,
   conversationSessions,
   examAttempts,
   exerciseProgress,
@@ -32,8 +33,11 @@ export type UserDataEntry =
   | { table: PgTable; byEmail: PgColumn; section: string; export: string[] }
   /** Not in the export, for this reason. Deleted with the account. */
   | { table: PgTable; byEmail?: PgColumn; exclude: string }
-  /** Survives account deletion, with the user reference set to null, for this reason. */
-  | { table: PgTable; keep: string };
+  /**
+   * Survives account deletion, with the user reference set to null, for this reason. With `section`,
+   * it is also in the account export: the rows whose `by` column is the user.
+   */
+  | { table: PgTable; keep: string; by?: PgColumn; section?: string; export?: string[] };
 
 // These two let the compiler check the column names.
 type ColumnNames<T extends PgTable> = (keyof T['_']['columns'] & string)[];
@@ -127,6 +131,13 @@ export const USER_DATA: UserDataEntry[] = [
   exported('conversations', conversationSessions, ['id', 'userId', 'scenarioId', 'transcript', 'feedback', 'startedAt', 'finishedAt']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),
+  {
+    table: contentReviews,
+    by: contentReviews.reviewerId,
+    section: 'contentReviews',
+    export: ['id', 'hu', 'verdict', 'correction', 'note', 'createdAt'] satisfies ColumnNames<typeof contentReviews>,
+    keep: 'a confirmation or correction is about the wording, so it stays, without the reviewer’s identity'
+  },
   // No foreign key: a reset can be requested for an address that has no account.
   exportedByEmail('resetRequests', passwordResets, ['createdAt', 'handledAt']),
   { table: sessions, exclude: 'holds sign-in secrets' },
@@ -139,9 +150,12 @@ export const USER_DATA: UserDataEntry[] = [
 export async function exportUserData(user: Pick<User, 'id' | 'email'>): Promise<Record<string, unknown[]>> {
   const sections: Record<string, unknown[]> = {};
   for (const entry of USER_DATA) {
-    if (!('export' in entry)) continue;
+    if (!('export' in entry) || !entry.export || !entry.section) continue;
     const columns = Object.fromEntries(entry.export.map((c) => [c, (entry.table as unknown as Record<string, PgColumn>)[c]]));
-    const mine = 'byEmail' in entry ? eq(entry.byEmail, user.email) : eq(entry.table.userId, user.id);
+    const mine =
+      'byEmail' in entry && entry.byEmail
+        ? eq(entry.byEmail, user.email)
+        : eq(('by' in entry && entry.by) || (entry.table as UserTable).userId, user.id);
     const { id } = entry.table as unknown as { id?: PgColumn }; // the logs count up, so this is the order of arrival
     const rows = await getDb()
       .select(columns)

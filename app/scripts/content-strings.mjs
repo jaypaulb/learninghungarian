@@ -11,8 +11,10 @@
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
- * @typedef {{ text: string, file: string, at: string, kind: StringKind }} HungarianString
+ * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true }} HungarianString
  *   `text` is only the Hungarian: English notes in brackets are already cut.
+ *   `en` is the English of the same sentence, where the file has it. `partial` marks what is not a
+ *   sentence of its own (Hungarian words picked out of English, word tiles): not in the review queue.
  * @typedef {{ file: string, at: string, type: string, id?: string, payload: any }} ContentItem
  *   an exercise, an exam or placement item, an `example` block or an `srs` item
  */
@@ -32,23 +34,23 @@ const accentedWords = (/** @type {string} */ s) =>
 
 export function collector(/** @type {string} */ file) {
   const list = /** @type {HungarianString[]} */ ([]);
-  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind) => {
-    if (text) list.push({ text, file, at, kind });
+  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true }} */ { en, partial } = {}) => {
+    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }) });
   };
   const c = {
     list,
     /** A field that is always Hungarian. */
-    hu(/** @type {unknown} */ s, /** @type {string} */ at, /** @type {StringKind} */ kind = 'answer') {
-      if (typeof s === 'string') push(bare(s), at, kind);
+    hu(/** @type {unknown} */ s, /** @type {string} */ at, /** @type {StringKind} */ kind = 'answer', /** @type {{ en?: unknown, partial?: true }} */ extra = {}) {
+      if (typeof s === 'string') push(bare(s), at, kind, extra);
     },
     /** English, perhaps with Hungarian words in it. */
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
-      if (typeof s === 'string') push(accentedWords(s), at, 'teaching');
+      if (typeof s === 'string') push(accentedWords(s), at, 'teaching', { partial: true });
     },
     /** A field whose language the file or a default gives. */
-    text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching') {
+    text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching', /** @type {unknown} */ en = undefined) {
       if (typeof s !== 'string') return;
-      if (lang === 'hu') c.hu(s, at, kind);
+      if (lang === 'hu') c.hu(s, at, kind, { en });
       else if (lang === 'en') c.en(s, at);
       else if (lang === 'quoted') {
         for (const [, q] of s.matchAll(QUOTED)) c.hu(q, at, 'teaching');
@@ -88,24 +90,24 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
   c.en(p.translation, `${path}.translation`);
   c.en(p.hint, `${path}.hint`);
   if (type === 'fill_blank') {
-    c.text(filled(p.prompt, p.answer), lang.prompt ?? 'hu', `${path}.prompt`);
+    c.text(filled(p.prompt, p.answer), lang.prompt ?? 'hu', `${path}.prompt`, 'teaching', p.translation);
     if (!attached(p.prompt)) c.hu(p.answer, `${path}.answer`);
     (p.accept ?? []).forEach((/** @type {string} */ a, /** @type {number} */ i) => c.hu(a, `${path}.accept[${i}]`));
   } else if (type === 'dropdown') {
     // An English choice is not part of the Hungarian sentence.
     const sentence = (lang.options ?? 'hu') === 'hu' ? filled(p.prompt, p.correct) : p.prompt;
-    c.text(sentence, lang.prompt ?? 'hu', `${path}.prompt`);
+    c.text(sentence, lang.prompt ?? 'hu', `${path}.prompt`, 'teaching', p.translation);
     // `ház___` with the choices -ban and -ben: endings, not words.
     if (!attached(p.prompt)) c.choices(p.options, lang.options ?? 'hu', `${path}.options`, (i) => p.options[i] === p.correct);
   } else if (type === 'mcq') {
     c.text(p.prompt, lang.prompt, `${path}.prompt`);
     c.choices(p.options, lang.options, `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'card_flip') {
-    c.text(p.front, lang.prompt ?? 'hu', `${path}.front`, 'answer');
+    c.text(p.front, lang.prompt ?? 'hu', `${path}.front`, 'answer', p.back);
     c.en(p.back, `${path}.back`);
   } else if (type === 'sentence_build') {
-    c.hu(p.answer, `${path}.answer`);
-    p.words.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `${path}.words[${i}]`));
+    c.hu(p.answer, `${path}.answer`, 'answer', { en: p.translation });
+    p.words.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `${path}.words[${i}]`, 'answer', { partial: true }));
   } else if (type === 'transform') {
     c.en(p.instruction, `${path}.instruction`);
     c.text(p.prompt, lang.prompt ?? 'hu', `${path}.prompt`);
@@ -118,14 +120,14 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
       const ending = /^(?![as])\p{Ll}$/u.test(g.answer);
       const before = ending || !g.before || /[\s-]$/.test(g.before) ? g.before : `${g.before} `;
       const after = /^[^\s.,!?;:-]/.test(g.after) ? ` ${g.after}` : g.after;
-      c.hu(`${before}${g.answer}${after}`, `${path}.gaps[${i}]`, 'teaching');
+      c.hu(`${before}${g.answer}${after}`, `${path}.gaps[${i}]`, 'teaching', { en: g.translation });
       c.en(g.translation, `${path}.gaps[${i}].translation`);
     });
   } else if (type === 'speaking') {
-    c.hu(p.promptText, `${path}.promptText`);
-    c.hu(p.expected, `${path}.expected`);
+    c.hu(p.promptText, `${path}.promptText`, 'answer', { en: p.translation });
+    c.hu(p.expected, `${path}.expected`, 'answer', { en: p.translation });
   } else if (type === 'listening') {
-    c.hu(p.audioText, `${path}.audioText`);
+    c.hu(p.audioText, `${path}.audioText`, 'answer', { en: p.translation });
     c.hu(p.answer, `${path}.answer`);
     if (p.options) c.choices(p.options, lang.options ?? 'en', `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'match') {
@@ -142,7 +144,7 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
 export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ item, /** @type {string} */ at) {
   const { front, back } = item.payload;
   if (item.id.startsWith('vocab:')) {
-    c.hu(front, `${at}.front`);
+    c.hu(front, `${at}.front`, 'answer', { en: back });
     c.en(back, `${at}.back`);
     return;
   }
@@ -157,7 +159,7 @@ export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @t
 export function blockStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ block, /** @type {string} */ at) {
   const p = block.payload;
   if (block.type === 'example') {
-    c.hu(p.hungarian, `${at}.hungarian`, 'teaching');
+    c.hu(p.hungarian, `${at}.hungarian`, 'teaching', { en: p.english });
     c.en(p.english, `${at}.english`);
   } else if (block.type === 'table') {
     (p.headers ?? []).forEach((/** @type {string} */ h) => c.en(h, `${at}.headers`));

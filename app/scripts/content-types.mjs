@@ -27,6 +27,8 @@ import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
  *   every Hungarian string, for `content:qa`; `() => []` if there is none
  * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} items
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
+ * @property {false} [review] leaves the type out of the native review queue (review-items.mjs)
+ * @property {string} [reviewKind] the kind its sentences have in the queue; the name if not set
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -122,6 +124,7 @@ async function writeTags(
 /** @type {ContentType} */
 const course = {
   name: 'course',
+  reviewKind: 'lesson',
   folders: TIERS,
 
   discover(contentDir, { includeDrafts }) {
@@ -528,7 +531,7 @@ const scenarios = {
       for (const key of ['title', 'setting', 'aiRole', 'learnerRole']) c.en(s[key], key);
       s.goals.forEach((/** @type {string} */ g, /** @type {number} */ i) => c.en(g, `goals[${i}]`));
       for (const [at, line] of [['opening', s.opening], ...s.phrases.map((/** @type {any} */ p, /** @type {number} */ i) => [`phrases[${i}]`, p])]) {
-        c.hu(line.hu, `${at}.hu`, 'teaching');
+        c.hu(line.hu, `${at}.hu`, 'teaching', { en: line.en });
         c.en(line.en, `${at}.en`);
       }
       return c.list;
@@ -663,7 +666,7 @@ const drills = {
         c.en(f.why, `${at}.why`);
         if (f.ask === 'listen') {
           for (const [i, item] of f.items.entries()) {
-            c.hu(item.hu, `${at}.items[${i}].hu`);
+            c.hu(item.hu, `${at}.items[${i}].hu`, 'answer', { en: item.en });
             c.en(item.en, `${at}.items[${i}].en`);
           }
         } else if (f.ask === 'form') {
@@ -673,7 +676,7 @@ const drills = {
             c.en(english, `${at}.fillers[${word}]`);
           }
         } else {
-          c.hu(filled(f.hu, f.answer), `${at}.hu`);
+          c.hu(filled(f.hu, f.answer), `${at}.hu`, 'answer', { en: f.en });
           // `ház___` with the options -ban and -ben: endings, not words.
           if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
         }
@@ -702,6 +705,7 @@ const drills = {
 /** @type {ContentType} */
 const stories = {
   name: 'stories',
+  reviewKind: 'story',
   folders: ['stories'],
 
   discover(contentDir, { includeDrafts }) {
@@ -804,16 +808,16 @@ const stories = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ s) => {
       const c = collector(s.file);
-      c.hu(s.title, 'title', 'teaching');
+      c.hu(s.title, 'title', 'teaching', { en: s.titleEn });
       c.en(s.titleEn, 'titleEn');
       c.en(s.illustration?.alt, 'illustration.alt');
       s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
       for (const x of s.sentences) {
-        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
+        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching', { en: x.en });
         c.en(x.en, `sentences[${x.id}].en`);
       }
       (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
-        c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
+        c.hu(p.hu, `phrases[${i}].hu`, 'teaching', { en: p.en });
         c.en(p.en, `phrases[${i}].en`);
       });
       for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
@@ -1046,6 +1050,8 @@ const grammar = {
 /** @type {ContentType} */
 const wordlists = {
   name: 'wordlists',
+  // Lists of single dictionary words, some of them kept off the site on purpose: not sentences.
+  review: false,
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
@@ -1108,15 +1114,15 @@ const writing = {
   // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
   hungarianStrings(/** @type {any[]} */ prompts) {
     return prompts.flatMap(({ file, id, prompt, points, model }) => {
-      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching') =>
-        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind }] : [];
+      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching', /** @type {object} */ extra = {}) =>
+        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind, ...extra }] : [];
       const en = (/** @type {string} */ text, /** @type {string} */ at) =>
-        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at);
+        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at, 'teaching', { partial: true });
       return [
-        ...hu(prompt.hu, 'prompt.hu'),
+        ...hu(prompt.hu, 'prompt.hu', 'teaching', { en: prompt.en }),
         ...en(prompt.en, 'prompt.en'),
         ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
-          ...hu(p.hu, `points[${i}].hu`),
+          ...hu(p.hu, `points[${i}].hu`, 'teaching', { en: p.en }),
           ...en(p.en, `points[${i}].en`)
         ]),
         ...hu(model, 'model', 'answer')
