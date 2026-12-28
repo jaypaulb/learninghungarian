@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { newAnswerEvent, sendAnswer } from './send-answer';
+import { answersSent, newAnswerEvent, sendAnswer } from './send-answer';
 import { invalidateAll } from '$app/navigation';
 
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
@@ -50,5 +50,23 @@ describe('sendAnswer', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     // 409 means another account is signed in now: the page reads its data again
     expect(invalidateAll).toHaveBeenCalledTimes(status === 409 ? 1 : 0);
+  });
+});
+
+describe('answersSent', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('waits for an answer on its way, and not when there is none', async () => {
+    let arrive!: (r: Response) => void;
+    vi.stubGlobal('fetch', () => new Promise<Response>((resolve) => (arrive = resolve)));
+    await answersSent();
+    sendAnswer('/api/attempts', { ...newAnswerEvent() });
+    let settled = false;
+    const wait = answersSent().then(() => (settled = true));
+    await Promise.resolve();
+    expect(settled).toBe(false);
+    arrive(new Response('{}'));
+    await wait;
+    expect(settled).toBe(true);
   });
 });
