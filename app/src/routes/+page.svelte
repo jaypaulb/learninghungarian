@@ -12,7 +12,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if data.today}
-    {@const { cards, steps, minutes, completed, total } = data.today}
+    {@const { cards, steps, minutes, completed, total, doneFrom } = data.today}
     <h1 class="text-3xl font-bold tracking-tight text-action">Szia! Welcome back.</h1>
     {#if data.pace}
       <p class="mt-2 text-sm"><a href="/exams/plan" class="text-action underline" data-testid="pace">{data.pace}</a></p>
@@ -22,6 +22,10 @@
       {#if completed >= total}
         <p class="mb-4 text-base font-semibold text-success">
           Every published lesson completed. <span lang="hu">Szép munka!</span> (Nice work!) 🎉
+        </p>
+      {:else if doneFrom}
+        <p class="mb-4 text-base font-semibold text-success">
+          Every lesson from {doneFrom} on completed. <span lang="hu">Szép munka!</span> (Nice work!) 🎉
         </p>
       {/if}
       {#if steps.length}<h2 class="mb-4 text-lg font-semibold text-text-strong">Or do one thing</h2>{/if}
