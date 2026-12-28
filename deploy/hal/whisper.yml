@@ -1,17 +1,10 @@
-# whisper — speech-to-text for nyolc speaking exercises.
-#
-# Copy target on hal: ~/docker/compose/hal2020/whisper.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker.
-#
-# Deployed autonomously 2026-07-05. CPU-only faster-whisper 'small' —
-# deliberately NOT on the GPU (Ollama holds it; a short phrase transcribes
-# in ~1-3s on CPU). Reversible: remove include + file + appdata/whisper.
-# No host port, no Traefik rule (container-to-container only).
+# whisper — speech to text for the speaking exercises. Template: docs/runbooks/hal-deploy.md.
+# faster-whisper `small` on the CPU. Internal network only: no host port, no route.
+# The site uses it when NYOLC_STT_BASE_URL is http://whisper:9000.
 
 services:
   whisper:
-    image: onerahmet/openai-whisper-asr-webservice:latest
+    image: onerahmet/openai-whisper-asr-webservice:v1.10.0
     container_name: whisper
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
