@@ -26,6 +26,9 @@ export type Item = {
 };
 export type Part = { text?: string; audioText?: string; audioUrl?: string; plays?: number; items: Item[] };
 export type SectionKind = 'quiz' | 'reading' | 'listening' | 'writing' | 'speaking';
+export type StageKind = 'introduction' | 'conversation' | 'picture';
+export type Picture = { file: string; alt: string };
+export type Stage = { kind: StageKind; minutes: number; prompts: string[]; images?: Picture[]; samples: string[] };
 /** A writing task. `model` is shown only in the results. */
 export type WritingTask = {
   id: string; // the learner's text is stored under it, beside the answers of items
@@ -35,7 +38,7 @@ export type WritingTask = {
   words: [number, number];
   model: string;
 };
-export type SectionPayload = { parts?: Part[]; tasks?: WritingTask[]; stages?: unknown[] };
+export type SectionPayload = { parts?: Part[]; tasks?: WritingTask[]; stages?: Stage[] };
 export type Section = { id: string; kind: SectionKind; title: string; minutes: number; points: number; payload: SectionPayload };
 
 export type PassRule = {
@@ -66,7 +69,34 @@ export type AttemptState = {
   sections: Record<string, { startedAt: string; finishedAt?: string }>;
   plays: Record<string, number>; // "<sectionId>:<part>"
   revisions?: Record<string, number>; // by item id: which edit the stored answer is, so a late one cannot undo it
+  speaking?: Record<string, Talk>; // by section id
 };
+
+export type TalkLine = {
+  stage: number;
+  role: 'examiner' | 'partner' | 'learner';
+  text: string;
+  /** A learner line sent exactly as speech recognition heard it: never evidence of a mistake. */
+  spoken?: true;
+};
+/**
+ * The criteria of the ECL speaking exam that can be judged from a transcript (docs/exams/ecl.md,
+ * "Marking criteria for speaking"). The fifth, oral accuracy, cannot: it is not assessed.
+ */
+export const SPEAKING_CRITERIA = [
+  { id: 'formalAccuracy', name: 'Formal accuracy', hu: 'Nyelvhelyesség', ask: 'Were your word forms and sentences right?' },
+  { id: 'vocabulary', name: 'Vocabulary', hu: 'Szókincs', ask: 'Did you have the words for the topic, and use them correctly?' },
+  { id: 'style', name: 'Style', hu: 'Stílus', ask: 'Did you keep the conversation going, link your ideas and stay polite?' },
+  { id: 'communicativeEffectiveness', name: 'Communicative effectiveness', hu: 'Kommunikatív hatékonyság', ask: 'Did you get your message across and answer what was asked?' }
+] as const;
+export const ORAL_ACCURACY = { name: 'Oral accuracy (pronunciation and fluency)', hu: 'Szóbeliség', ask: 'Listen to yourself: clear sounds, stress on the first syllable, few long pauses?' };
+export type Marks = Record<(typeof SPEAKING_CRITERIA)[number]['id'], { score: number; why: string }>;
+/** One speaking section as it was held. `stageStartedAt` is unset in the first stage: the section's start counts. */
+export type Talk = { stage: number; stageStartedAt?: string; lines: TalkLine[]; marks?: Marks };
+
+/** The section's points, scaled to the criteria that were assessed. */
+export const speakingPoints = (max: number, marks: Marks) =>
+  (max * SPEAKING_CRITERIA.reduce((n, c) => n + marks[c.id].score, 0)) / (SPEAKING_CRITERIA.length * 5);
 
 export type ItemScore = { got: number; result: AnswerClass; given: string; right: string };
 /** `available` false leaves a section out of the pass rules; `notScored` says it was sat all the same. */
@@ -82,8 +112,6 @@ export type Scores = {
   markingFailed?: 'limit' | 'failed';
 };
 
-/** Speaking cannot be sat yet: it is skipped and left out of the score. */
-export const isAvailable = (s: { kind: SectionKind }) => s.kind !== 'speaking';
 
 export const itemsOf = (s: Section) => (s.payload.parts ?? []).flatMap((p) => p.items);
 export const tasksOf = (s: Section) => s.payload.tasks ?? [];
@@ -179,17 +207,22 @@ export function judge(rules: PassRule[], sections: SectionScore[]): Verdict[] {
   });
 }
 
-export function scorePaper(paper: Paper, answers: Answers): Scores {
+export function scorePaper(paper: Paper, answers: Answers, speaking: Record<string, Talk> = {}): Scores {
   const items: Record<string, ItemScore> = {};
   const sections = paper.sections.map((s): SectionScore => {
+    const head = { id: s.id, title: s.title, max: s.points };
+    if (s.kind === 'speaking') {
+      const marks = speaking[s.id]?.marks;
+      return marks ? { ...head, got: speakingPoints(s.points, marks), available: true } : { ...head, got: 0, available: false, notScored: true };
+    }
     let got = 0;
-    for (const item of isAvailable(s) ? itemsOf(s) : []) {
+    for (const item of itemsOf(s)) {
       items[item.id] = scoreItem(item, answers[item.id]);
       got += items[item.id].got;
     }
     // A written text has no score until something has marked it.
     const notScored = s.kind === 'writing';
-    return { id: s.id, title: s.title, got, max: s.points, available: isAvailable(s) && !notScored, ...(notScored && { notScored }) };
+    return { ...head, got, available: !notScored, ...(notScored && { notScored }) };
   });
   return { sections, items, verdicts: judge(paper.passRules, sections) };
 }
@@ -218,6 +251,13 @@ export function publicSection(s: Section) {
     title: s.title,
     points: s.points,
     tasks: tasksOf(s).map(({ id, task, prompt, points, words }) => ({ id, task, prompt, points, words })),
+    // Without the sample answers, and without what a picture was drawn from.
+    stages: (s.payload.stages ?? []).map(({ kind, minutes, prompts, images }) => ({
+      kind,
+      minutes,
+      prompts,
+      images: images?.map(({ file, alt }) => ({ file, alt }))
+    })),
     parts: (s.payload.parts ?? []).map((part) => ({
       text: part.text,
       plays: part.audioUrl ? (part.plays ?? 2) : undefined,
@@ -235,7 +275,7 @@ export type PublicItem = ReturnType<typeof publicSection>['parts'][number]['item
 
 /** For the pages before the exam: the sections without their content. */
 export const outline = (paper: Paper) =>
-  paper.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind, minutes: s.minutes, points: s.points, available: isAvailable(s) }));
+  paper.sections.map((s) => ({ id: s.id, title: s.title, kind: s.kind, minutes: s.minutes, points: s.points }));
 
 export const points = (n: number) => String(Math.round(n * 100) / 100);
 export const minutesLabel = (m: number) => (m >= 1 ? `${Math.round(m)} min` : `${Math.round(m * 60)} s`);

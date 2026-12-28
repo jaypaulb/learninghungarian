@@ -39,6 +39,9 @@ export const STATE_CHANGING = [
   '/exams/[examId]/run?/begin',
   '/exams/[examId]/run/answer',
   '/exams/[examId]/run/play',
+  '/exams/[examId]/run/speak',
+  '/exams/[examId]/run/transcribe',
+  '/exams/[examId]/results/[attemptId]?/mark',
   '/exams/[examId]/results/[attemptId]/mark',
   '/admin/resets?/reset',
   '/admin/resets?/dismiss'

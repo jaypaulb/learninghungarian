@@ -184,6 +184,25 @@ test('manual: practice', async ({ page }) => {
   }
 });
 
+test('manual: the speaking part of a mock exam', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-exam'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/exams/sample-speaking/run`);
+    await page.getByRole('button', { name: 'Start the exam' }).click();
+    await expect(page.getByTestId('speaking-practice')).toBeVisible();
+    await picture(page, 'exam-speaking', undefined, 'E08');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {

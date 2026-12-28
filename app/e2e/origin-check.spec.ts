@@ -142,6 +142,16 @@ async function exam(section: 'questions' | 'listening', begun = true) {
   return { attemptId, finish, begin, json: (path: string, body: Body): Case => ({ ...c, path: EXAM + path, body, ok: 200 }) };
 }
 
+const ORAL = '/exams/sample-speaking';
+
+/** A speaking exam that has just been started. */
+async function oral() {
+  const c = await learner(`${ORAL}/run?/start`, form({}), 303);
+  await own(c);
+  const attemptId: string = (await exported(c.headers!)).examAttempts[0].id;
+  return { c, attemptId };
+}
+
 const answer = { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' };
 
 /** Every form action and endpoint that changes something, and what a normal request to it looks like. */
@@ -340,6 +350,41 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     async () => {
       const { attemptId, json } = await exam('listening');
       return json('/play', { attemptId, sectionId: 'listening', part: 0, voice: 'f' });
+    }
+  ],
+  [
+    '/exams/[examId]/run/speak',
+    async () => {
+      const { c, attemptId } = await oral();
+      return { ...c, ok: 200, path: `${ORAL}/run/speak`, body: { action: 'next', attemptId, sectionId: 'speaking', from: 0 } };
+    }
+  ],
+  [
+    '/exams/[examId]/run/transcribe',
+    async () => {
+      const { c, attemptId } = await oral();
+      const body = new FormData();
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      return {
+        ...c,
+        ok: 200,
+        path: `${ORAL}/run/transcribe?attemptId=${attemptId}&sectionId=speaking`,
+        body,
+        state: nothing,
+        answers: async (res) => expect((await res.json()).transcript).toBeTruthy()
+      };
+    }
+  ],
+  [
+    '/exams/[examId]/results/[attemptId]?/mark',
+    async () => {
+      const { c, attemptId } = await oral();
+      const speak = (body: object) => own({ ...c, path: `${ORAL}/run/speak`, body: { attemptId, sectionId: 'speaking', ...body } });
+      await speak({ action: 'next', from: 0 });
+      await speak({ action: 'say', stage: 1, n: 0, text: 'Szeretek olvasni.', spoken: false });
+      await own({ ...c, path: `${ORAL}/run?/finish`, body: form({ attemptId, sectionId: 'speaking', answers: '{}', revisions: '{}' }) });
+      return { ...c, path: `${ORAL}/results/${attemptId}?/mark`, body: form({}), ok: 200 };
     }
   ],
   [

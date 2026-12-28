@@ -41,12 +41,14 @@
       {#each data.attempts.filter((a) => a.finished) as a}
         <li class="px-4 py-3">
           <a href="/exams/{data.paper.id}/results/{a.id}" class="font-semibold text-action hover:underline">
-            {when(a.startedAt)}: {points(a.got)} of {points(a.max)} points
+            {when(a.startedAt)}: {a.max ? `${points(a.got)} of ${points(a.max)} points` : 'practice, not scored'}
           </a>
-          <p class="text-sm text-text-muted">
-            Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
-            {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
-          </p>
+          {#if a.verdicts.length && !a.speakingEstimate}
+            <p class="text-sm text-text-muted">
+              Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
+              {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
+            </p>
+          {/if}
           {#if a.estimated.length}<p class="text-sm text-text-muted">{a.estimated.join(', ')} was scored by an AI model.</p>{/if}
           {#if a.notScored.length}<p class="text-sm text-text-muted">{a.notScored.join(', ')} was not scored and is left out.</p>{/if}
         </li>
