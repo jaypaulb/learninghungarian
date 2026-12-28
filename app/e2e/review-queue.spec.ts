@@ -1,3 +1,4 @@
+import pg from 'pg';
 import { test, expect, waitForHydration } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
@@ -29,6 +30,27 @@ test.describe('a reviewer on a phone', () => {
   const reviewer = email();
   test.use({ extraHTTPHeaders: as(reviewer), viewport: { width: 390, height: 844 } });
 
+  // Five sentences of the test's own, first in the queue: an answer uses a sentence up for good, and two
+  // of the content can have the same text. One run at a time, as the queue is the same for everyone.
+  const QUEUE = ['Kérek egy kávét és két almát.', 'Ez a kávé nagyon finom!', 'Három kávét kérek.', 'Ez nagyon drága!', 'Köszönöm szépen!'];
+  const db = new pg.Client(process.env.DATABASE_URL);
+  const removeOurs = () => db.query("DELETE FROM review_items WHERE owner_id = 'e2e-review-queue'"); // their answers go with them
+  test.beforeAll(async () => {
+    await db.connect();
+    await db.query("SELECT pg_advisory_lock(hashtext('e2e-review-queue'))"); // until the connection ends
+    await removeOurs(); // what a killed run left
+    for (const hu of QUEUE) {
+      await db.query(
+        "INSERT INTO review_items (kind, owner_id, ref, level, hu, content_hash) VALUES ('story', 'e2e-review-queue', $1, 'A0', $1, $2)",
+        [hu, crypto.randomUUID()]
+      );
+    }
+  });
+  test.afterAll(async () => {
+    await removeOurs();
+    await db.end();
+  });
+
   test('confirms two sentences and corrects one', async ({ page, browser }) => {
     expect((await page.goto('/review-queue'))!.status()).toBe(403);
 
@@ -47,6 +69,7 @@ test.describe('a reviewer on a phone', () => {
     await shots(page, 'R05', 'queue');
 
     const sentence = page.getByTestId('hu');
+    await expect(sentence).toHaveText(QUEUE[0]);
     const one = await sentence.innerText();
     await page.getByRole('button', { name: /^Jó/ }).click();
     await expect(sentence).not.toHaveText(one);
