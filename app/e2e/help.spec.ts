@@ -287,6 +287,25 @@ test('manual: after a story', async ({ page }) => {
   }
 });
 
+test('manual: dictation and shadowing', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await testAudio(page);
+    await page.goto(`${url}/read/story-reader-test/dictation`);
+    await page.getByLabel('What you hear').fill('Jo napot kívánok! Egy almát kérek. Köszönöm!');
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.getByTestId('marked')).toBeVisible();
+    await picture(page, 'dictation', undefined, 'R17');
+    await page.goto(`${url}/read/story-reader-test/shadow`);
+    await expect(page.getByRole('button', { name: '● Record' })).toBeEnabled();
+    await picture(page, 'shadowing', undefined, 'R17');
+    await page.goto(`${url}/help`);
+    for (const name of ['Dictation', 'Shadowing']) await expect(page.getByRole('heading', { name })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: grammar', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice,grammar' });
   try {
