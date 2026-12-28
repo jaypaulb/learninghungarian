@@ -18,6 +18,8 @@
     "dict:levels": "node scripts/dict/build-levels.mjs",
     "dict:sentences": "node scripts/dict/build-sentences.mjs",
     "dict:sentences:import": "node scripts/dict/import-sentences.mjs",
+    "dict:audio": "node scripts/dict/build-audio.mjs",
+    "dict:coverage": "node scripts/dict/coverage.mjs",
     "stories:new": "node scripts/story-tools.mjs new",
     "stories:tokens": "node scripts/story-tools.mjs tokens",
     "stories:review-prompt": "node scripts/story-tools.mjs review-prompt",

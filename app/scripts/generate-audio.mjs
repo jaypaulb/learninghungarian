@@ -4,13 +4,13 @@
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
-import { existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { collectAudio, audioId, quotaCheck } from './audio-lib.mjs';
-import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, synth, trimTail, postProcess } from './audio-synth.mjs';
-import { installFile, refuseLinks } from './safe-write.mjs';
+import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
+import { KEY, api, makeClip, synth, trimTail } from './audio-synth.mjs';
+import { refuseLinks } from './safe-write.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 /** Paid downloads wait here until their clip is in the manifest. */
@@ -80,28 +80,8 @@ if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) {
   throw new Error(`name the bundle for the new clips: -- --bundle <name> (a-z, 0-9, -; not "${GIT_BUNDLE}")`);
 }
 
-async function run({ voice, text, file, raw, cost }) {
-  if (cost) {
-    const audio = await synth(voice, text);
-    mkdirSync(RAW_DIR, { recursive: true });
-    writeFileSync(`${raw}.part`, audio);
-    renameSync(`${raw}.part`, raw);
-  }
-  if (existsSync(raw)) {
-    const done = `${raw}.done.mp3`;
-    try {
-      postProcess(raw, done, text);
-    } catch (e) {
-      throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete it to buy the clip again.`);
-    }
-    installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));
-    rmSync(done);
-  }
-  addClip(manifest, { text, voice, bundle, sha256: sha256File(file) });
-  saveManifest(manifest); // after every clip: a failed run keeps what it paid for
-  rmSync(raw, { force: true });
-  console.log(`  + ${file}  "${text}"`);
-}
+const run = (/** @type {typeof jobs[number]} */ { voice, text, file, raw, cost }) =>
+  makeClip(manifest, { voice, text, file, raw, bundle: /** @type {string} */ (bundle), fetch: cost ? () => synth(voice, text) : undefined });
 
 // 4 at a time stays well inside ElevenLabs' concurrency limit. After a failure no new clip starts.
 const queue = [...jobs];
