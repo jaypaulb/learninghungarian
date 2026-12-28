@@ -11,6 +11,8 @@ import type { EventSource, Tx } from '$lib/server/progress/attempt-log';
 export const ANSWER_MS = 60_000;
 export const REVIEW_MS = 15_000;
 export const answerMs = (source: EventSource) => (source === 'review' ? REVIEW_MS : ANSWER_MS);
+/** Sent this long after it was done, it was done without a connection. */
+export const LATE_MS = 5 * 60_000;
 /** As many answers as a drill's round has (drills/round.ts). */
 export const DRILL_ROUND = 10;
 

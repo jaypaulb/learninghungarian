@@ -111,6 +111,12 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
     expect(await recordSession(me.id, [[at(0), at(2)], [at(7), at(9)]], at(9))).toMatchObject({ minutes: 4, reviews: 1 });
   });
 
+  it('takes no time off a session for an answer given long before and only sent during it', async () => {
+    await getDb().insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source: 'lesson', result: 'correct', occurredAt: new Date(at(-1500)), receivedAt: new Date(at(1)) });
+    await recordSession(me.id, [[at(0), at(5)]], at(5));
+    expect(await rows()).toMatchObject([{ minutes: 5 }]);
+  });
+
   it('counts an exercise tried again once, also after a break', async () => {
     await answered(1, 'lesson', 'x');
     await recordSession(me.id, [[at(0), at(2)]], at(2));

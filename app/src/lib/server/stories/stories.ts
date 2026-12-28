@@ -5,7 +5,8 @@ import { inOrder } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
-import { countStory } from '$lib/server/habit/activity';
+import { countStory, LATE_MS } from '$lib/server/habit/activity';
+import { clampOccurredAt } from '$lib/server/progress/attempt-log';
 
 /**
  * The stories that are served. Drafts are among them only where they are imported, for development and
@@ -151,6 +152,8 @@ type Reading = {
     readingId: string;
     /** How often each `wordKey` was shown since the learner last asked for its meaning. */
     met: Record<string, number>;
+    /** When the learner finished, by their device: heeded when it was sent long after. */
+    at?: Date;
   };
 };
 
@@ -171,7 +174,9 @@ export async function saveReading(userId: string, storyId: string, { position, f
     return times > 0 ? [{ entryId, senseKey: key.slice(key.indexOf('|') + 1), times }] : [];
   });
   const last = sentences.length - 1;
-  const now = new Date();
+  const received = new Date();
+  const late = finish?.at && received.getTime() - finish.at.getTime() > LATE_MS;
+  const now = late ? clampOccurredAt(finish.at!, received) : received;
   const { lastPosition, finishedAt, lastReadingId } = userStoryProgress;
   await getDb().transaction(async (tx) => {
     const written = await tx

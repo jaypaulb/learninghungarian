@@ -37,6 +37,12 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
     expect(await days()).toMatchObject([{ stories: 1, activeMs: story.minutes * 60_000 }]);
   });
 
+  it('counts a story finished without a connection on the day it was finished', async () => {
+    const finishedAt = new Date(Date.now() - 3 * 864e5);
+    await saveReading(me.id, 'story-smoke-test', { position: 99, finish: { readingId: randomUUID(), met: {}, at: finishedAt } });
+    expect(await days()).toMatchObject([{ day: finishedAt.toISOString().slice(0, 10), stories: 1 }]);
+  });
+
   it('counts a lesson completed once, and a drill round for every ten answers', async () => {
     const lessonExercises = await getDb().execute<{ id: string }>(`SELECT id FROM exercises WHERE lesson_id = 'a1-smoke-test' AND retired_at IS NULL` as never);
     for (const { id } of [...lessonExercises.rows, ...lessonExercises.rows]) await recordAttempt(me.id, id, 'correct');
