@@ -107,6 +107,25 @@ test.describe('signed in', () => {
   });
 });
 
+test.describe('signed in, the result is too hard', () => {
+  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-placement-below-${crypto.randomUUID()}@example.com` } });
+
+  test('the level below, once chosen, is the starting point', async ({ page }) => {
+    await page.goto('/placement');
+    await page.getByRole('button', { name: 'Start the test' }).click();
+    for (let i = 0; i < 3; i++) await answerRight(page);
+    const first = page.waitForResponse('**/api/placement');
+    for (let i = 0; i < 3; i++) await dontKnow(page);
+    expect((await first).ok()).toBeTruthy();
+    const chosen = page.waitForResponse((r) => r.url().endsWith('/api/placement') && r.request().postDataJSON()?.level === 'A1');
+    await page.getByRole('link', { name: 'Too hard? Start at A1' }).click();
+    expect((await chosen).ok()).toBeTruthy();
+    await page.waitForURL('**/learn/a1-alphabet');
+    await page.goto('/placement');
+    await expect(page.getByTestId('placement-previous')).toContainText('A1');
+  });
+});
+
 test('a visitor sees the can-do list without checkboxes', async ({ page, request, baseURL }) => {
   await page.goto('/can-do');
   await expect(page.getByRole('heading', { name: 'B2', exact: true })).toBeVisible();
