@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: numbers-and-counting
+title: "Numbers and counting"
+summary: "After a number the noun stays singular: három ház is three houses. Two is usually két before a noun and kettő on its own."
+level: A1
+skill: plural-after-numbers
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-numbers, a1-nouns-articles, a2-shopping-money]
+related: [plural-nouns, accusative]
+drill: drill-counting
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Három gyerek játszik"
+  - "Két kávét kérek."
+  - "Kettőt kérek"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Numbers are built from left to right. From 11 to 19, put tizen- before the unit: tizenegy
+        (11). From 21 to 29, put huszon- before it: huszonegy (21). From 31 on, join the ten and
+        the unit: harmincöt (35). The hundreds work the same way: kétszáz (200), háromszáz (300).
+  - type: prose
+    payload:
+      text: >-
+        After a number the noun stays singular. If these people or things are the subject, the
+        verb is singular too: Három gyerek játszik (Three children are playing). The same is true
+        after hány (how many), sok (many), kevés (few) and néhány (some, a few), and with
+        measures: két kiló alma (two kilos of apples).
+  - type: prose
+    payload:
+      text: >-
+        Two is usually két before the thing counted, and kettő when it stands alone: két kávé (two
+        coffees), but Hány? — Kettő (How many? — Two). People also say kettő before a noun, to
+        keep két apart from hét (seven). Longer numbers do the same: tizenkettő (12), but tizenkét
+        alma (twelve apples).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Number", "With a noun", "Meaning"]
+      handTyped: { why: "a number with its noun, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["1", "egy alma", "one apple"]
+        - ["2", "két alma", "two apples"]
+        - ["3", "három alma", "three apples"]
+        - ["11", "tizenegy alma", "eleven apples"]
+        - ["12", "tizenkét alma", "twelve apples"]
+        - ["20", "húsz alma", "twenty apples"]
+        - ["21", "huszonegy alma", "twenty-one apples"]
+        - ["35", "harmincöt alma", "thirty-five apples"]
+        - ["100", "száz alma", "a hundred apples"]
+        - ["200", "kétszáz alma", "two hundred apples"]
+        - ["1000", "ezer alma", "a thousand apples"]
+  - type: example
+    payload:
+      hungarian: "Két kávét kérek."
+      english: "Two coffees, please."
+  - type: example
+    payload:
+      hungarian: "Hány éves vagy? — Huszonnyolc éves vagyok."
+      english: "How old are you? — I am 28 years old."
+  - type: example
+    payload:
+      hungarian: "Mennyibe kerül két kiló alma?"
+      english: "How much are two kilos of apples?"
+  - type: callout
+    payload:
+      text: >-
+        The ending goes on the noun, not on the number: Két kávét kérek. If the noun is left out,
+        the number takes the ending: Kettőt kérek (Two, please).
