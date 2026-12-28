@@ -1,0 +1,421 @@
+# Written by scripts/gen-quantity-drills.mjs. Change the script, not this file.
+id: drill-dates-by-ear
+title: Dates by ear
+skill: numbers
+level: A2
+version: 1
+status: reviewed
+sources:
+  - A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §3.1 (cardinal numbers) and time expressions"
+provenance:
+  authoredBy: claude-sonnet-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: 2026-12-28
+  moeVerdict: "pass: the Hungarian; the answer-judging findings were fixed"
+frames:
+  - id: bank
+    ask: listen
+    of: date
+    write: true
+    items:
+      - hu: január elseje
+        en: 1 January
+        value: 01-01
+        options:
+          - 1 January
+          - 11 January
+          - 1 February
+          - 3 January
+        answer: 1 January
+        voice: n
+      - hu: január másodika
+        en: 2 January
+        value: 01-02
+        options:
+          - 2 January
+          - 12 January
+          - 2 February
+          - 4 January
+        answer: 2 January
+        voice: m
+      - hu: január huszadika
+        en: 20 January
+        value: 01-20
+        options:
+          - 20 January
+          - 30 January
+          - 20 February
+          - 22 January
+        answer: 20 January
+        voice: n
+      - hu: február másodika
+        en: 2 February
+        value: 02-02
+        options:
+          - 2 February
+          - 12 February
+          - 2 March
+          - 4 February
+        answer: 2 February
+        voice: m
+      - hu: február huszonharmadika
+        en: 23 February
+        value: 02-23
+        options:
+          - 23 February
+          - 13 February
+          - 23 March
+          - 25 February
+        answer: 23 February
+        voice: n
+      - hu: február huszonhetedike
+        en: 27 February
+        value: 02-27
+        options:
+          - 27 February
+          - 17 February
+          - 27 March
+          - 29 February
+        answer: 27 February
+        voice: m
+      - hu: március másodika
+        en: 2 March
+        value: 03-02
+        options:
+          - 2 March
+          - 12 March
+          - 2 April
+          - 4 March
+        answer: 2 March
+        voice: n
+      - hu: március harmadika
+        en: 3 March
+        value: 03-03
+        options:
+          - 3 March
+          - 13 March
+          - 3 April
+          - 5 March
+        answer: 3 March
+        voice: m
+      - hu: március tizenötödike
+        en: 15 March
+        value: 03-15
+        options:
+          - 15 March
+          - 25 March
+          - 15 April
+          - 17 March
+        answer: 15 March
+        voice: n
+      - hu: április negyedike
+        en: 4 April
+        value: 04-04
+        options:
+          - 4 April
+          - 14 April
+          - 4 May
+          - 6 April
+        answer: 4 April
+        voice: m
+      - hu: május elseje
+        en: 1 May
+        value: 05-01
+        options:
+          - 1 May
+          - 11 May
+          - 1 June
+          - 3 May
+        answer: 1 May
+        voice: n
+      - hu: május ötödike
+        en: 5 May
+        value: 05-05
+        options:
+          - 5 May
+          - 15 May
+          - 5 June
+          - 7 May
+        answer: 5 May
+        voice: m
+      - hu: június hatodika
+        en: 6 June
+        value: 06-06
+        options:
+          - 6 June
+          - 16 June
+          - 6 July
+          - 8 June
+        answer: 6 June
+        voice: n
+      - hu: június tizedike
+        en: 10 June
+        value: 06-10
+        options:
+          - 10 June
+          - 20 June
+          - 10 July
+          - 12 June
+        answer: 10 June
+        voice: m
+      - hu: június tizennyolcadika
+        en: 18 June
+        value: 06-18
+        options:
+          - 18 June
+          - 28 June
+          - 18 July
+          - 20 June
+        answer: 18 June
+        voice: n
+      - hu: június huszonegyedike
+        en: 21 June
+        value: 06-21
+        options:
+          - 21 June
+          - 11 June
+          - 21 July
+          - 23 June
+        answer: 21 June
+        voice: m
+      - hu: június huszonkettedike
+        en: 22 June
+        value: 06-22
+        options:
+          - 22 June
+          - 12 June
+          - 22 July
+          - 24 June
+        answer: 22 June
+        voice: n
+      - hu: július harmadika
+        en: 3 July
+        value: 07-03
+        options:
+          - 3 July
+          - 13 July
+          - 3 August
+          - 5 July
+        answer: 3 July
+        voice: m
+      - hu: július hetedike
+        en: 7 July
+        value: 07-07
+        options:
+          - 7 July
+          - 17 July
+          - 7 August
+          - 9 July
+        answer: 7 July
+        voice: n
+      - hu: július tizenharmadika
+        en: 13 July
+        value: 07-13
+        options:
+          - 13 July
+          - 23 July
+          - 13 August
+          - 15 July
+        answer: 13 July
+        voice: m
+      - hu: július harmincadika
+        en: 30 July
+        value: 07-30
+        options:
+          - 30 July
+          - 20 July
+          - 30 August
+          - 28 July
+        answer: 30 July
+        voice: n
+      - hu: augusztus nyolcadika
+        en: 8 August
+        value: 08-08
+        options:
+          - 8 August
+          - 18 August
+          - 8 September
+          - 10 August
+        answer: 8 August
+        voice: m
+      - hu: augusztus huszadika
+        en: 20 August
+        value: 08-20
+        options:
+          - 20 August
+          - 30 August
+          - 20 September
+          - 22 August
+        answer: 20 August
+        voice: n
+      - hu: augusztus huszonkettedike
+        en: 22 August
+        value: 08-22
+        options:
+          - 22 August
+          - 12 August
+          - 22 September
+          - 24 August
+        answer: 22 August
+        voice: m
+      - hu: augusztus huszonötödike
+        en: 25 August
+        value: 08-25
+        options:
+          - 25 August
+          - 15 August
+          - 25 September
+          - 27 August
+        answer: 25 August
+        voice: n
+      - hu: szeptember kilencedike
+        en: 9 September
+        value: 09-09
+        options:
+          - 9 September
+          - 19 September
+          - 9 October
+          - 11 September
+        answer: 9 September
+        voice: m
+      - hu: október tizedike
+        en: 10 October
+        value: 10-10
+        options:
+          - 10 October
+          - 20 October
+          - 10 November
+          - 12 October
+        answer: 10 October
+        voice: n
+      - hu: október tizenhetedike
+        en: 17 October
+        value: 10-17
+        options:
+          - 17 October
+          - 27 October
+          - 17 November
+          - 19 October
+        answer: 17 October
+        voice: m
+      - hu: október huszonharmadika
+        en: 23 October
+        value: 10-23
+        options:
+          - 23 October
+          - 13 October
+          - 23 November
+          - 25 October
+        answer: 23 October
+        voice: n
+      - hu: november elseje
+        en: 1 November
+        value: 11-01
+        options:
+          - 1 November
+          - 11 November
+          - 1 December
+          - 3 November
+        answer: 1 November
+        voice: m
+      - hu: november hetedike
+        en: 7 November
+        value: 11-07
+        options:
+          - 7 November
+          - 17 November
+          - 7 December
+          - 9 November
+        answer: 7 November
+        voice: n
+      - hu: november tizenegyedike
+        en: 11 November
+        value: 11-11
+        options:
+          - 11 November
+          - 21 November
+          - 11 December
+          - 13 November
+        answer: 11 November
+        voice: m
+      - hu: december hatodika
+        en: 6 December
+        value: 12-06
+        options:
+          - 6 December
+          - 16 December
+          - 6 January
+          - 8 December
+        answer: 6 December
+        voice: n
+      - hu: december tizenkettedike
+        en: 12 December
+        value: 12-12
+        options:
+          - 12 December
+          - 22 December
+          - 12 January
+          - 14 December
+        answer: 12 December
+        voice: m
+      - hu: december tizenharmadika
+        en: 13 December
+        value: 12-13
+        options:
+          - 13 December
+          - 23 December
+          - 13 January
+          - 15 December
+        answer: 13 December
+        voice: n
+      - hu: december huszonharmadika
+        en: 23 December
+        value: 12-23
+        options:
+          - 23 December
+          - 13 December
+          - 23 January
+          - 25 December
+        answer: 23 December
+        voice: m
+      - hu: december huszonnegyedike
+        en: 24 December
+        value: 12-24
+        options:
+          - 24 December
+          - 14 December
+          - 24 January
+          - 26 December
+        answer: 24 December
+        voice: n
+      - hu: december huszonötödike
+        en: 25 December
+        value: 12-25
+        options:
+          - 25 December
+          - 15 December
+          - 25 January
+          - 27 December
+        answer: 25 December
+        voice: m
+      - hu: december huszonhatodika
+        en: 26 December
+        value: 12-26
+        options:
+          - 26 December
+          - 16 December
+          - 26 January
+          - 28 December
+        answer: 26 December
+        voice: n
+      - hu: december harmincegyedike
+        en: 31 December
+        value: 12-31
+        options:
+          - 31 December
+          - 21 December
+          - 31 January
+          - 29 December
+        answer: 31 December
+        voice: m

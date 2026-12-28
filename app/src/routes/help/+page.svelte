@@ -17,7 +17,7 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
-    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
@@ -165,6 +165,15 @@
       </p>
     {/snippet}
     {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+
+    {#snippet byEar()}
+      <p>
+        <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        the four. Other questions go the other way: you see the digits and write the Hungarian words.
+      </p>
+    {/snippet}
+    {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
   {/if}
 
   {#if grammar}
