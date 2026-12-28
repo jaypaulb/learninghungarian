@@ -22,6 +22,7 @@
     ['lessons', 'Lessons'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['offline', 'Without a connection'],
@@ -32,6 +33,7 @@
     ['review', 'Review'],
     ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
+    ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
@@ -94,7 +96,7 @@
     </p>
     <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
   {/snippet}
-  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Review and Tutor.', menu)}
+  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Read, Dictionary and More.', menu)}
 
   {#snippet lessons()}
     <p>
@@ -140,8 +142,8 @@
         box write the nine accented letters. Swear words and slurs are listed only when you type the word itself.
       </p>
       <p>
-        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and
-        grammar pages that use it. A word that is, for instance, both a noun and a verb has a section for each.
+        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons{#if grammar} and
+        grammar pages{/if} that use it. A word that is, for instance, both a noun and a verb has a section for each.
         Where we have a clip, a play button beside the word and its first example says them; not every word has one.
         Signed in, you can add it to your review or mark it as known there.
       </p>
@@ -169,6 +171,18 @@
       </p>
     {/snippet}
     {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
+  {/if}
+
+  {#if $page.data.dictionary}
+    {#snippet saveWord()}
+      <p>
+        Signed in, the box of a tapped word{#if dictionary} and a word’s page in the dictionary have{:else} has{/if} two
+        buttons. “Add to my review” makes the word a card in <a href="/review" class={link}>Review</a>, which shows the
+        Hungarian word and, turned over, its meaning. A word our dictionary has no meaning for cannot be added.
+      </p>
+      <p>“I know this word” records that you know it. Press it again to take that back.</p>
+    {/snippet}
+    {@render section('save-word', 'save-word', 'The box of a tapped word after both buttons were pressed: the word is in the review and marked as known.', saveWord)}
   {/if}
 
   {#snippet voice()}
@@ -386,6 +400,23 @@
       </p>
     {/snippet}
     {@render section('paste', 'paste', 'A pasted text with one word tapped: a box with its meaning, marked as worked out automatically.', pasteText)}
+  {/if}
+
+  {#if read}
+    {#snippet reviewQueue()}
+      <p>
+        Native Hungarian speakers can check the course’s Hungarian. No sentence counts as verified until one of them has
+        confirmed it. When an administrator has made your account a reviewer, “Review queue” appears under More.
+      </p>
+      <p>
+        Each screen shows one sentence. Press <span lang="hu">Jó</span> (good), or
+        <span lang="hu">Javítás kell</span> (needs a correction) and type the right sentence.
+        <span lang="hu">Kihagyom</span> (skip) passes over one, and <span lang="hu">Visszavonás</span> (undo) takes back
+        your last answer. For a sound clip the answers are <span lang="hu">Igen</span> (yes) and
+        <span lang="hu">Nem</span> (no).
+      </p>
+    {/snippet}
+    {@render section('review-queue', 'review-queue', 'The review queue on one sentence, with its English, a button to confirm it and one to correct it.', reviewQueue)}
   {/if}
 
   {#if practice}
