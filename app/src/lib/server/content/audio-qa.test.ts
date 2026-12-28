@@ -43,6 +43,21 @@ describe('comparing text and transcript', () => {
     expect(judge(text, [a.replace(' vége.', ''), b, c].join(' '), audio(200))).toMatchObject({ ok: false, why: 'end of part 1 not heard' });
     expect(cutParts('Rövid.\n\nSzöveg.', 'rövid')).toEqual([]); // one part: judged by its last word
   });
+  it('does not let a long text pass with slurred words in it', () => {
+    const talk = (n: number, slurred: number) => [...Array(n)].map((_, i) => (i < slurred ? 'sedítség' : 'segítség')).join(' ') + ' vége.';
+    // over 250 words: 0.01
+    expect(judge(talk(499, 0), talk(499, 5), audio(200)).ok).toBe(true);
+    expect(judge(talk(499, 0), talk(499, 6), audio(200))).toMatchObject({ ok: false, why: 'word error rate 0.012' });
+    // up to 250 words: 0.15
+    expect(judge(talk(249, 0), talk(249, 37), audio(100)).ok).toBe(true);
+    expect(judge(talk(249, 0), talk(249, 38), audio(100)).ok).toBe(false);
+  });
+  it('knows how times, thousands and degrees are written', () => {
+    expect(words('08:00-kor, 09:00 után, 10:00 óra')).toEqual(words('Nyolckor, kilenc után, tíz óra'));
+    expect(words('50 000 méh és 120 000 forint')).toEqual(words('ötvenezer méh és százhúszezer forint'));
+    expect(words('18°C a jó')).toEqual(words('tizennyolc fok a jó'));
+    expect(words('08:30')).not.toEqual(words('nyolc'));
+  });
   it('counts missing, added and changed words', () => {
     expect(wordErrorRate('Ma nem megyek haza.', 'Ma nem megyek')).toBe(0.25);
     expect(wordErrorRate('Ma nem megyek haza.', 'Ma nem megyek haza most')).toBe(0.25);

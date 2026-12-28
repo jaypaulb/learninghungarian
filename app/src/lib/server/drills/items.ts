@@ -14,7 +14,7 @@ import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-fra
 
 export type DrillFrame = z.infer<typeof drillFrameSchema>;
 type FrameOf<A extends DrillFrame['ask']> = Extract<DrillFrame, { ask: A }>;
-type FormRow = { lemma: string; pos: string; form: string; tags: string[]; uncertain: boolean };
+type FormRow = { lemma: string; pos: string; form: string; tags: string[]; uncertain: boolean; otherWord: boolean };
 /** `filler` is what the item's ref ends with. It must differ between the items of one frame. */
 type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; exercise: { type: string; payload: unknown } };
 type Clip = Awaited<ReturnType<typeof confirmedClips>>[number];
@@ -43,12 +43,12 @@ const pairFillers = (ask: 'hear' | 'same', [a, b]: { hu: string }[]) =>
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], clips: Clip[]) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
-      const { form, also } = certainForm(forms.filter((f) => f.lemma === word), frame);
+      const { form, also, rare = [] } = certainForm(forms.filter((f) => f.lemma === word), frame);
       // Not in this dictionary, or no longer certain: never ask it.
       if (!form) return [];
       const translation = frame.en.replace(SLOT, () => english);
       const prompt = fillSlot(frame.hu, form, `${SLOT} (${word})`);
-      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, accept: also, translation } }, sentence: fillSlot(frame.hu, form), translation, also }];
+      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, accept: also || rare.length ? [...(also ?? []), ...rare] : undefined, translation } }, sentence: fillSlot(frame.hu, form), translation, also }];
     }),
   listen: (frame) =>
     frame.items.flatMap(({ hu, en, value, options, answer, audio }) => {

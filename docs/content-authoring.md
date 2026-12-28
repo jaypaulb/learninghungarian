@@ -250,7 +250,7 @@ docker exec pg-dev psql -U hungarian -d "$LH_DB" -c \
 - **no such form**, or only an `uncertain` one;
 - **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word, or read on.
 
-**When nearly every word has two forms**, write `several: true` in the frame. It is there for the informal imperative: `várj` and `várjál` (wait!) are both right. Each certain form with the frame's tags is then accepted, the shortest is the one shown in the sentence, and the others follow as "Also right". Look up every filler first (the query above), because the forms of a homograph are accepted too: `vesz` (to buy) has the past `vettem` (I bought), and also `vesztem`, of another verb. Do not use it to let a doubtful filler through.
+**When nearly every word has two forms**, write `several: true` in the frame. It is there for the informal imperative: `várj` and `várjál` (wait!) are both right. Each certain form with the frame's tags is then accepted, the shortest is the one shown in the sentence, and the others follow as "Also right". Look up every filler first (the query above), because only the most common of the words spelled alike counts: for `szél` that is wind (`szelek`), not edge (`szélek`), whatever the English of the filler says. A frame without `several` refuses such a word. A rare form (`idője` beside `ideje`, his or her time) is accepted as an answer in every frame, but never shown. Do not use `several` to let a doubtful filler through.
 
 Another part of speech does no harm: `vár` is a noun (castle) and a verb (to wait), and `pos` says which one the frame asks for. A spelling with one more tag, such as the `archaic` past `ada` beside `adott` (gave), is a different form and does not count either. `certainForm` in `app/scripts/drill-frames.mjs` is the rule, for the import and for every round.
 
@@ -747,8 +747,8 @@ docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR
 
 With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
 `ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
-0.15 or less, and only if the last word is heard (a clipped ending is what a bad
-cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
+0.15 or less (0.01 in a text of more than 250 words, where 0.15 would hide dozens
+of slurred ones), and only if the last word is heard (a clipped ending is what a bad cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
 unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
 and pauses (none over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
 
@@ -769,9 +769,10 @@ stops the run.
 To check a clip again, delete its `qa` field. `--sample N` copies N random passing
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
 
-**Long texts.** A one-voice text over 2,000 characters is bought in parts, cut at
-blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s. A longer passage without such a blank line
-stays whole, and one over 5,000 is refused, so put blank lines in a long talk.
+**Long texts.** A one-voice text over 1,000 characters is bought in parts, cut at
+blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s.
+A longer passage without such a blank line stays whole, and one over 5,000 is refused,
+so put blank lines in a long talk.
 If a part fails, it is not sent again in that run and no other clip is started; the parts already
 paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones. A download that does not
 match the checksum written beside it is refused until you delete it. A second run in the same folder is refused

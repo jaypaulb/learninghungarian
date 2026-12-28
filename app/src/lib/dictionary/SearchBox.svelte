@@ -136,8 +136,9 @@
               {#if r.form}
                 <span class="block text-sm text-text" data-testid="form-of">
                   <span lang="hu" class="font-semibold">{r.form.spelling}</span>
-                  {r.form.doubtful ? 'may be' : 'is'} {r.form.usage.length ? `a form (${r.form.usage.join(', ')})` : 'a form'} of
-                  <span lang="hu" class="font-semibold">{r.form.of}</span>
+                  {r.form.doubtful ? 'may be' : 'is'} {r.form.usage.length && !r.form.otherWord ? `a form (${r.form.usage.join(', ')})` : 'a form'} of
+                  {#if r.form.otherWord}another word spelled{/if}
+                  <span lang="hu" class="font-semibold">{r.form.of}</span>{#if r.form.otherWord && r.form.usage.length}, and of this one ({r.form.usage.join(', ')}){/if}
                 </span>
               {/if}
               <span class="line-clamp-2 text-sm text-text">{r.glosses.slice(0, 3).join('; ')}</span>
