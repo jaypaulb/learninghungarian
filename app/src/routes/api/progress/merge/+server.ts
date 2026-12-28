@@ -4,7 +4,6 @@ import type { RequestHandler } from './$types';
 import { hasProgress, mergeEvents } from '$lib/server/progress/merge';
 import { readEventOptions } from '$lib/server/progress/attempt-log';
 import { EXERCISE_ID_MAX, GUEST_BATCH } from '$lib/guest-progress';
-import { requireSameOriginJson } from '$lib/server/same-origin-json';
 
 const body = z.object({
   events: z
@@ -30,8 +29,7 @@ export const GET: RequestHandler = async ({ locals }) => {
   return json({ accountId: locals.user.id, hasProgress: await hasProgress(locals.user.id) });
 };
 
-export const POST: RequestHandler = async ({ locals, request, url }) => {
-  requireSameOriginJson(request, url);
+export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const raw = await request.json().catch(() => null);
   const parsed = body.safeParse(raw);
