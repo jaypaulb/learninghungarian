@@ -1,0 +1,136 @@
+import { randomUUID } from 'node:crypto';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '$lib/server/db';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
+import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
+import { composeSession } from './compose';
+import { currentLesson } from './current-lesson';
+
+describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }, () => {
+  useOwnDatabase('today'); // the plan depends on every lesson and story there is
+
+  let me: string;
+  const answer = async (lesson: string, numbers: number[]) => {
+    for (const n of numbers) await recordAttempt(me, `${lesson}-ex${n}`, 'correct');
+  };
+  const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  beforeAll(async () => {
+    const db = getDb();
+    await db.insert(modules).values({ id: 'm', tier: 'A1', title: 'M', position: 1 });
+    // Ten exercises each, the last one spoken, after four teaching blocks.
+    for (const [i, id] of ['one', 'two', 'three'].entries()) {
+      await db.insert(lessons).values({ id, moduleId: 'm', position: i, title: `Lesson ${id}`, status: 'reviewed' });
+      await db.insert(contentBlocks).values([1, 2, 3, 4].map((position) => ({ lessonId: id, position, type: 'prose', payload: { text: 'x' } })));
+      await db
+        .insert(exercises)
+        .values(TEN.map((n) => ({ id: `${id}-ex${n}`, lessonId: id, position: n, type: n === 10 ? 'speaking' : 'mcq', payload: {} })));
+    }
+    await db.insert(lessons).values({ id: 'draft', moduleId: 'm', position: -1, title: 'Draft', status: 'draft' });
+    const story = { title: 'T', titleEn: 'E', series: 'classics' as const, status: 'reviewed' as const, contentVersion: 1, newWords: [], phrases: [], provenance: {} };
+    await db.insert(stories).values([
+      { ...story, id: 'short', level: 'A1', position: 1, minutes: 4 },
+      { ...story, id: 'long', level: 'A1', position: 2, minutes: 9 },
+      { ...story, id: 'hard', level: 'B1', position: 3, minutes: 1 }
+    ]);
+    await db.insert(srsItems).values(Array.from({ length: 50 }, (_, i) => ({ id: `card-${i}`, kind: 'vocab', payload: { front: 'x', back: 'x' } })));
+  });
+  beforeEach(async () => {
+    me = (await getOrCreateUserByEmail(`compose-${randomUUID()}@example.com`)).id;
+  });
+
+  const due = (n: number) =>
+    getDb()
+      .insert(userSrsState)
+      .values(Array.from({ length: n }, (_, i) => ({ userId: me, srsItemId: `card-${i}`, skill: 'reading', modality: 'text', direction: 'recognition' })));
+  const names = async (minutes?: number) => (await composeSession(me, minutes)).map((s) => s.name);
+  const total = async (minutes: number) => (await composeSession(me, minutes)).reduce((sum, s) => sum + s.minutes, 0);
+
+  it('gives a new learner the explanation and first exercises of the first lesson, then a story', async () => {
+    expect(await composeSession(me)).toEqual([
+      // half of 20 minutes, less 2 for four blocks: 5 exercises
+      { kind: 'lesson', name: 'Lesson: Lesson one, the explanation and exercises 1 to 5', href: '/learn/one?from=next', minutes: 9.5 },
+      { kind: 'story', name: 'Story:', hu: 'T', en: 'E', href: '/read/short', minutes: 4 }
+    ]);
+  });
+
+  it('caps many due reviews at 40% of the time, and at what one visit to the review page shows', async () => {
+    await due(50);
+    expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews', href: '/review?limit=16', minutes: 4 });
+    expect((await composeSession(me, 30))[0]).toMatchObject({ name: '20 reviews', minutes: 5 });
+  });
+
+  it('goes on with a part-done lesson at the right exercise', async () => {
+    await answer('one', [1, 2, 3, 4, 5]);
+    expect((await names(10))[0]).toBe('Lesson: Lesson one, exercises 6 to 8');
+    expect((await names(20))[0]).toBe('Lesson: Lesson one, exercises 6 to 10');
+    await answer('one', [7]);
+    expect((await names(20))[0]).toBe('Lesson: Lesson one, 4 exercises, from number 6');
+    await answer('one', [6, 8, 9]);
+    expect((await names(20))[0]).toBe('Lesson: Lesson one, exercise 10');
+  });
+
+  it('has no story when none fits in 10 minutes after the other steps', async () => {
+    await due(50);
+    await answer('one', [1]);
+    expect(await names(10)).toEqual(['16 reviews', 'Lesson: Lesson one, exercises 2 to 4']);
+  });
+
+  it('takes the next story of the series at the learner’s level that fits, and none when they are read', async () => {
+    const read = (storyId: string) => getDb().insert(userStoryProgress).values({ userId: me, storyId, status: 'finished', finishedAt: new Date() });
+    const story = async (minutes: number) => (await composeSession(me, minutes)).find((s) => s.kind === 'story')?.href;
+    await read('short');
+    expect(await story(30)).toBe('/read/long');
+    expect(await story(10)).toBeUndefined();
+    await read('long');
+    expect(await story(30)).toBeUndefined();
+  });
+
+  it('moves on when a lesson is done, and closes with a phrase from it', async () => {
+    await answer('one', TEN);
+    const steps = await composeSession(me, 30);
+    expect(steps.map((s) => s.kind)).toEqual(['lesson', 'story', 'speaking']);
+    expect(steps[0].name).toContain('Lesson two, the explanation');
+    expect(steps[2]).toMatchObject({ name: 'Speaking: a phrase from Lesson one', href: '/learn/one#one-ex10' });
+  });
+
+  it('keeps to the lesson in progress after a finished one was opened again', async () => {
+    await answer('one', TEN);
+    await answer('three', [1]);
+    await touchLesson(me, 'one');
+    expect(await currentLesson(getDb(), me)).toMatchObject({ id: 'three' });
+    await touchLesson(me, 'two'); // opened last, not finished
+    expect(await currentLesson(getDb(), me)).toMatchObject({ id: 'two' });
+  });
+
+  it('asks for no speaking on a server that cannot check it', async () => {
+    await answer('one', TEN);
+    await answer('two', TEN.slice(0, 9));
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('STT_PROVIDER', '');
+    vi.stubEnv('STT_BASE_URL', '');
+    const steps = await composeSession(me, 30);
+    vi.unstubAllEnvs();
+    expect(steps.map((s) => s.kind)).toEqual(['lesson', 'story']);
+    expect(steps[0].href).toContain('/learn/three'); // only the spoken one is left in lesson two
+  });
+
+  it('never plans more than the time asked for', async () => {
+    for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
+    await due(50);
+    for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
+    await answer('one', TEN);
+    for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
+  });
+
+  it('has nothing to offer when everything is done', async () => {
+    await getDb().insert(lessonProgress).values(['one', 'two', 'three'].map((lessonId) => ({ userId: me, lessonId, status: 'completed' as const })));
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('STT_PROVIDER', '');
+    await getDb().insert(userStoryProgress).values(['short', 'long', 'hard'].map((storyId) => ({ userId: me, storyId, status: 'finished' as const, finishedAt: new Date() })));
+    expect(await composeSession(me)).toEqual([]);
+    vi.unstubAllEnvs();
+  });
+});

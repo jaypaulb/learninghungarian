@@ -313,6 +313,8 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return { path: '/forgot', body: form({ email }), ok: 200, state };
     }
   ],
+  ['/session', () => learner('/session', { segments: [[Date.now() - 60_000, Date.now()]] })],
+  ['/?/minutes', () => learner('/?/minutes', form({ minutes: '10' }))],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
   [
     '/account?/confirm',

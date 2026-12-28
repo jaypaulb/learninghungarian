@@ -76,7 +76,9 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   yet shows a plain "not built yet" page.
 - **Today cards** (`/`, signed in): one panel holding an ordered list of next steps. Each
   card is a file in `app/src/lib/server/today/cards/`; a card whose area is switched off is left out.
-  The first gets the solid button, the rest outlined ones. Not a grid of tiles.
+  The session plan above them has the page's one solid button, "Start"; without a plan, the first card gets it. Not a grid of tiles.
+- **Session bar** (`$lib/session/SessionBar.svelte`): on each step of a Today session, a strip in `action-tint` that sticks
+  to the bottom of the screen (above the phone's menu) with "Step 2 of 4", the step's name and "Next".
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion
