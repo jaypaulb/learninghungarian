@@ -120,7 +120,12 @@
 {#snippet details(reading: Reading)}
   {#if reading.formOf}<p>A form of <span lang="hu">{reading.formOf.join(', ')}</span>.</p>{/if}
   {#if reading.uncertain}<p class="text-warning-strong">We are not sure of this analysis.</p>{/if}
-  {#if reading.composed}<p>Worked out from the form with an owner and a case ending.</p>{/if}
+  <!-- A plain -kor form (hatkor) has no owner to speak of. -->
+  {#if reading.composed && reading.tags.some((t) => t.startsWith('poss-') || t === 'nonattributive-possessive')}
+    <p>Worked out from the form with an owner and a case ending.</p>
+  {:else if reading.composed}
+    <p>Worked out from the word and the ending <span lang="hu" class="whitespace-nowrap">-kor</span>.</p>
+  {/if}
   {#if reading.glosses.length}
     <ul class="list-disc pl-5 text-text-strong">
       {#each reading.glosses.slice(0, 3) as gloss}<li>{gloss}</li>{/each}
