@@ -1,9 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { cleanEmail, emailError, passwordError, createUser } from '$lib/server/auth/credentials';
-import { hashPassword } from '$lib/server/auth/password';
 import { signedAge, signedTime } from '$lib/server/auth/signed-time';
-import { createSession, decoySession } from '$lib/server/auth/session';
+import { createSession } from '$lib/server/auth/session';
 import { tooMany, record } from '$lib/server/auth/rate-limit';
 import { isAdminEmail } from '$lib/server/feedback/admin';
 import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '$lib/signup';
@@ -31,11 +30,10 @@ export const actions: Actions = {
     const bad = emailError(email) ?? passwordError(password);
     if (bad) return fail(400, { email, error: bad });
     if (await isScript(form)) {
-      // Looks and takes as long as a sign-up that worked, so a script learns nothing.
+      // A person can end up here too (no scripts yet, a password manager), so say that nothing was made,
+      // but not why. The page comes back with a new stamp.
       record(ipKey);
-      await hashPassword(password);
-      decoySession(cookies);
-      throw redirect(303, '/learn');
+      return fail(400, { email, error: 'That did not go through. Please try again.' });
     }
     // Admin addresses are never claimable from the form: nothing proves who owns an email.
     if (isAdminEmail(email)) return fail(400, { email, error: 'That email is already registered. Sign in instead.' });

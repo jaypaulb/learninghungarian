@@ -1,6 +1,9 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   let { form } = $props();
+  // Bound, so that an error page keeps the address without scripts, and one typed before they load is kept.
+  // svelte-ignore state_referenced_locally
+  let email = $state(form?.email ?? '');
 </script>
 
 <Meta title="Use a recovery code · Magyarul" description="Sign in to Magyarul with a recovery code." path="/login/recovery" noindex />
@@ -18,7 +21,7 @@
         type="email"
         required
         autocomplete="email"
-        defaultValue={form?.email ?? ''}
+        bind:value={email}
         class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
       />
     </label>
