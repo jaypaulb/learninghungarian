@@ -1,0 +1,80 @@
+id: drill-would-have
+title: "If I had known"
+skill: conditional
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: gladly-longer
+    ask: form
+    hu: "Szívesen ___ volna még egy kicsit."
+    en: "I would gladly have ___ a little longer."
+    pos: verb
+    tags: [1sg, indefinite, past]
+    why: "The past form and volna."
+    fillers: { marad: "stayed", táncol: "danced", beszélget: "chatted", olvas: "read", pihen: "rested", játszik: "played" }
+  - id: you-in-my-place
+    ask: form
+    hu: "Te mit ___ volna a helyemben?"
+    en: "What would you have ___ in my place?"
+    pos: verb
+    tags: [2sg, indefinite, past]
+    why: "The past form and volna."
+    fillers: { csinál: "done", ír: "written", választ: "chosen", kér: "asked for", rendel: "ordered" }
+  - id: anna-the-film
+    ask: form
+    hu: "Anna is ___ volna ezt a filmet."
+    en: "Anna too would have ___ this film."
+    pos: verb
+    tags: [3sg, definite, past]
+    why: "Ezt a filmet is a definite object: the definite past form and volna."
+    fillers: { szeret: "liked", élvez: "enjoyed", ajánl: "recommended" }
+  - id: if-i-had-known
+    ask: choice
+    hu: "Ha tudtam ___, szóltam volna."
+    en: "If I had known, I would have said something."
+    options: ["lenne", "volna", "volt"]
+    answer: "volna"
+    why: "After a past form: volna."
+  - id: had-had-time
+    ask: choice
+    hu: "Ha lett volna időm tegnap, ___ moziba."
+    en: "If I had had time yesterday, I would have gone to the cinema."
+    options: ["elmennék", "elmentem volna", "elmentem"]
+    answer: "elmentem volna"
+    why: "About the past: the past form and volna."
+  - id: time-now
+    ask: choice
+    hu: "Ha most lenne időm, ___ moziba."
+    en: "If I had time now, I would go to the cinema."
+    options: ["elmentem volna", "elmennék", "elmentem"]
+    answer: "elmennék"
+    why: "About now: the present conditional."
+  - id: not-bought
+    ask: choice
+    hu: "___ meg ezt az autót."
+    en: "I wouldn't have bought this car."
+    options: ["Nem volna vettem", "Nem vettem volna", "Volna nem vettem"]
+    answer: "Nem vettem volna"
+    why: "Here volna follows vettem and comes before the prefix meg."
+  - id: should-have
+    ask: choice
+    hu: "Szólnod ___ volna."
+    en: "You should have said something."
+    options: ["kell", "kellene", "kellett"]
+    answer: "kellett"
+    why: "Should have: kellett volna."
+  - id: children-glad
+    ask: choice
+    hu: "A gyerekek örültek ___."
+    en: "The children would have been glad."
+    options: ["volnának", "lennének", "volna"]
+    answer: "volna"
+    why: "Volna is the same for every person."

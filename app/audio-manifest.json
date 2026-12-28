@@ -33,6 +33,23 @@
    }
   ]
  },
+ "00468d6a9fe393486f95": {
+  "text": "mehetsz",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "544df16a43468080e18da5786f7482b884e5037e9321c1e4d41e1cdbc0a5ce8e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9978c7982e89add7a0e35142a05e5ab72b95a93341a75b866c058461ef64d83d",
+    "qa": "pass"
+   }
+  ]
+ },
  "005998f91b149d6740ec": {
   "text": "zuhan",
   "chars": 5,
@@ -137,6 +154,23 @@
    }
   ]
  },
+ "00bc679ece41202ac271": {
+  "text": "– Jaj, béka! – mondja a macska.",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d6bef0f6ffbbce90197271ae00483925c7f602552f28d842b94125857172cb1c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "01ea704689d762290ff4926fa008121db4c36cdba9602654636180d502d25728",
+    "qa": "pass"
+   }
+  ]
+ },
  "014db7e9e429f9e86bb8": {
   "text": "menned",
   "chars": 6,
@@ -167,6 +201,40 @@
    {
     "voice": "m",
     "sha256": "21fb57105fd571b9d039312e9c752cb0f51e7e83e91ac13f7c81883d3197dcf1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0178ba45d3d7053462ba": {
+  "text": "kérhetnek",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "78425aeff29cfd5dbef99393900aba902e404da625471ee00baa0c6bb391268e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d31554a256fe3ff61264de894a4132c5f7fe19fe78f6983603683f47857d4d6d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "01c305f18f5e8f1b7d26": {
+  "text": "látta volna",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bafde0498ba04c281006c002d8dcac8ed1db6c1b53a456721f9a0693462cedb9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b8eb3d5df4e439a160df82476da1577d86989f91fa0e442c84fa77ada9f00ba9",
     "qa": "pass"
    }
   ]
@@ -401,6 +469,25 @@
    }
   ]
  },
+ "033e1c6f0e4c0095c72f": {
+  "text": "A béka ül a tónál.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4fc7169472bc0d068599c58d528b89a979ff144b8595b4dec15c9047c87dfa1b",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ee26159a0e88f4c84a3b6b10ca824980695e949f9f3758f7a4848fa5c0c86784",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "034255de35be4ce537aa": {
   "text": "ezernégyszázkilencven forint",
   "chars": 28,
@@ -409,6 +496,23 @@
    {
     "voice": "n",
     "sha256": "fc27b313fad0620a191f03b3706a3b89f53d3ff7a15f65a996d4b8426d3f8c3c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "03658ac02cea07824495": {
+  "text": "– Két, hét, két, hét! Nehéz!",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a725b59e72a3944dbca8b90de39ee7626ead442046e4ee52811dc1aa836aa65c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d566933d95ac4bb494c146f68530626f27049a9b6dae3cddca9b123697227aeb",
     "qa": "pass"
    }
   ]
@@ -447,6 +551,24 @@
    }
   ]
  },
+ "0395458bee9f27049cd7": {
+  "text": "Anna a házban van.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1daf689e59c7395c1fec82080946c5d08bc4100e85a120290b330fe7b1f2a18d",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "98e676bf1b0e2624fd5d18ef476d2a692130fd08752fcb2d7c29c522d2ebdcc1",
+    "qa": "pass"
+   }
+  ]
+ },
  "03a87020bbda7cc912d9": {
   "text": "tegnap",
   "chars": 6,
@@ -460,6 +582,23 @@
    {
     "voice": "m",
     "sha256": "40cbc7f6d6dea1179b47c8e46c96eb56a650a6d3826154a3829d8a0f67a4582d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "03bb2277f6436f0a14d8": {
+  "text": "kérhetsz",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "32877aef061b7f861eb90d8f13324ba2ad1adba8f7253a19ed119317d7e6cacb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b7bbd42366b9e8d39d804589b775c163e242f3af151c54faa598f2811e1bfb13",
     "qa": "pass"
    }
   ]
@@ -570,6 +709,58 @@
    {
     "voice": "m",
     "sha256": "d6f2d10e4d673ffce4f84667a79dad3a14eda8ae46017094595921cce00a8087",
+    "qa": "pass"
+   }
+  ]
+ },
+ "049cfd1c30251c71d57c": {
+  "text": "Meg fogjátok csinálni.",
+  "chars": 22,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "473b9b44a6b4f123875fe7db7e104f42f824fad72c2676980892a544245dbd60",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "73c00c432326b2d211240426022f660af45a79b1569ec80a2571920db584e4f4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "04f182404323cb6c40e1": {
+  "text": "Nagymama tortát hoz.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9b947034bd1bfae566444644bae437689415b0a1cde85c25c32996587e48243c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8c15bb8ffab96afc5374b59950586aaa29ebe86243456ee5d36569a69d417a22",
+    "qa": "pass"
+   }
+  ]
+ },
+ "05186b2def6668a992b8": {
+  "text": "Az ajtó előtt egy piros esernyő áll.",
+  "chars": 36,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1fa6b8b473cbe54438b2277746897b6a7eb2bf1b6744cadb73c0f2c26a9e2cf4",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "289eeb17f03e0694cc9741500db9a8795a1d807e2c199029efb4cb6fbccc6c8c",
     "qa": "pass"
    }
   ]
@@ -739,6 +930,23 @@
    {
     "voice": "m",
     "sha256": "cecbe8b300c77150aae65fee9b3a2d3f3f0fdf418d9126bf75cdc43b7af4aae4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "060b47e83e8bee517dc0": {
+  "text": "Nincs hold!",
+  "chars": 11,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "31906f07ce7657f66adca09fff52b8d1a6b75b4aba4c9691f47062cd802452f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d61de22a46464c315e84bcd9d7ef0590bc37578fdc8c15ada64ff8387d8304f0",
     "qa": "pass"
    }
   ]
@@ -1018,6 +1226,23 @@
    }
   ]
  },
+ "08b7d5759e46c646be1c": {
+  "text": "Várjanak itt!",
+  "chars": 13,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d4216cbd491bc4efdc3051197038b589dfadbfef1de8e208946d80a95881764e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0d6bae7c4de6f951c8f0598a3451ae403e922928c0ab85d9fde4a3c20852037e",
+    "qa": "pass"
+   }
+  ]
+ },
  "08dcf544142c702b2e90": {
   "text": "autóm",
   "chars": 5,
@@ -1043,6 +1268,23 @@
    {
     "voice": "n",
     "sha256": "c284d8bef37639fc7302d46331341dbf77cfe37ded1a330e7ed6f2d7eda33a34",
+    "qa": "pass"
+   }
+  ]
+ },
+ "09632a4fec2568ed21b3": {
+  "text": "válasszon",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "80abc90dccbc13f2f5ea36ed7e45650a5eb02e40dd056c8240f05f105b262968",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "24482c603d312bd56077c94d842ee4e98f4dd6bfc15d238f47db038a913d19f3",
     "qa": "pass"
    }
   ]
@@ -1114,6 +1356,23 @@
    {
     "voice": "piper-imre",
     "sha256": "1f2b341175c76250541da7543e580077e119aedcfb3f3076546b53fe62ebd759",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0a21622260e454785361": {
+  "text": "Nagypapa boldog. A szemüveg nagyon hideg.",
+  "chars": 41,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "108bb68b1aaa8b25497aa441f03c610bed8f62851e28dddc39faaefbe61799e3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "de826d7126210e9911c7c87bc71d974c30044ff345a0ac62a6a65054eaeae203",
     "qa": "pass"
    }
   ]
@@ -1423,6 +1682,23 @@
    }
   ]
  },
+ "0c70286f47a121c20636": {
+  "text": "olvasnának",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d59fe7a8445314ee5d9741e0b83b9eec40ea370823e021bc64e2ded30508b97a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3583f0b645290e9f66eb7d5b01330d5d72ea99a6e6a184f9a33ce3bf282b55b9",
+    "qa": "pass"
+   }
+  ]
+ },
  "0c858d4ac1c8680b1b59": {
   "text": "hatvanhét",
   "chars": 9,
@@ -1574,6 +1850,57 @@
    {
     "voice": "m",
     "sha256": "a516405c3e7d0271d51cb34f08ee2b43d4f1b12442aa9b21b650afd623600e6d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0df24ff38a97a5e12a9f": {
+  "text": "– De az enyém nagyon régi.",
+  "chars": 26,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "12ad62846196a4b506a6b145dc22c2865d41d7eeb9b913c6322c106117b3b498",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5787ca960868f7a972521b4b30a1eba7307e6bdc517ca3021fc8b1057207ed7a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0df56ef4522e5f4e00de": {
+  "text": "– Melyik az enyém?",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a5a0ff560c1f3a383788c022e8ec721277d89f3435c561d80b92a0cdc868827e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "22922de857a064244d540a1af68feb1ac0ec1a511cbde13b0c124507b48e4407",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0df74d6b19ca3f0a23c9": {
+  "text": "mennék",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "41b69b97a1e5fec18df2cefebefdfe804910c907c4ed4bba9901e0a41ffbf540",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a3cd8fd74ad361a5b9fa588cc687587136aed5ff1fa6e26844514e002bc25dab",
     "qa": "pass"
    }
   ]
@@ -1785,6 +2112,23 @@
    }
   ]
  },
+ "0f895365816249b6ab21": {
+  "text": "láttátok volna",
+  "chars": 14,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "307fa4322a99ff366cdc5d4177cb527d178338a76d6feb4a4dd183e62ee12283",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d0b605c074183133ecca2386133113a23c7be59a0dbea2ffd68b05e8b899e622",
+    "qa": "pass"
+   }
+  ]
+ },
  "0f94f619dd3ffab842dd": {
   "text": "A jegyek a pénztárban és online is megvásárolhatók.",
   "chars": 51,
@@ -1840,6 +2184,23 @@
    {
     "voice": "piper-imre",
     "sha256": "5c8f3f33c05eee33dcb7471e21cfff5d1cd066e0ced14dbf2a8a3fbf9fd3a9ef",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0fcab0e8a49b13b7e1a6": {
+  "text": "mondanánk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3eb695ca9b9f169b765319a9a4d73aab17189002252225aaac590cc6a4f99a6c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7d738eb1c5b1a371b35f94083f7c68ee0a455afe9d01bb14636eebeea7d3016e",
     "qa": "pass"
    }
   ]
@@ -1970,6 +2331,40 @@
    }
   ]
  },
+ "105f986f00aba67ebeff": {
+  "text": "maradhatunk",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fda47a4258a15f47d1ae5bfbec2e82f0da37987d58058da2b6a891cbea0dbbe7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c6b617288459002fd09882e272cbdd5cb35055f9748cdf0b721d9b1a9ea6ea63",
+    "qa": "pass"
+   }
+  ]
+ },
+ "10b018a5a4b819f1d4c0": {
+  "text": "segítene",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f80679ab3f765efc8520fa35a36fdb341c85b1b5ae985f8a77cce2089efd7a1c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e29b489522569379e094f5299170b4c00738b4559fce210d1a6d02cb0f378342",
+    "qa": "pass"
+   }
+  ]
+ },
  "10e5866050d20afe8cca": {
   "text": "hat",
   "chars": 3,
@@ -2092,6 +2487,40 @@
    }
   ]
  },
+ "114ca2b0ee4535952592": {
+  "text": "Kérhetem a számlát?",
+  "chars": 19,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7d4728751871c8eaf34734a4d50bca677d3c220bea0c1fb46f1272c9a6318681",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3204df9229ee90c3af2c86cf708c6ac54d29c0f885b142af3be86d00b612bb50",
+    "qa": "pass"
+   }
+  ]
+ },
+ "11822fa5ddf5344a1f96": {
+  "text": "várhatsz",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "aeb6a07ffb94215441403783df60a4e6500caf124f983135137b129bfe1c8e9c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0d38df975ca8b16788ee0892e79d5a85216da804f0731c42aa14939dd1752453",
+    "qa": "pass"
+   }
+  ]
+ },
  "11983981644bf6255bc2": {
   "text": "akkorra",
   "chars": 7,
@@ -2151,6 +2580,23 @@
    }
   ]
  },
+ "122d5659dfcc3eb6e261": {
+  "text": "Este van.",
+  "chars": 9,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9d45e4f519477139262aa2c6b7363718cb55f02e3cb8e11689a35fb2e4b4083e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f1f8847189cd12514ec1b8c15efca6ab92f82c50ab7fd1442f5c8a8254098ba4",
+    "qa": "pass"
+   }
+  ]
+ },
  "1275e7a86a2d3e780c38": {
   "text": "ötszáz",
   "chars": 6,
@@ -2164,6 +2610,23 @@
    {
     "voice": "m",
     "sha256": "36c319129305ba651c1b6330f7c8336393fd502962bb4cc10b05641c5658027c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "127a1de5ce1568943a0b": {
+  "text": "– Köszönöm, nem kérek.",
+  "chars": 22,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9c7f265d3349b362b7f7d9c35a8ebec2f388f9f39875cd2db0b0a8519ec3ceb0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6d50dd8c6380395ff23321a8aaf052faeea7e0f7c2138dc3211685dd3dd58275",
     "qa": "pass"
    }
   ]
@@ -2375,6 +2838,23 @@
    }
   ]
  },
+ "141befa48d5c856c1da0": {
+  "text": "maradhatnak",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c8bc67673be94d7b8e878974d7e1d87557b4a593114e7f985b6cb6fbdc9b45e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "473ce901694f4f5f438a3c10d91d27a564e5debf64e7df4eae52a60e19098722",
+    "qa": "pass"
+   }
+  ]
+ },
  "144875cabce08f0628e1": {
   "text": "várossá",
   "chars": 7,
@@ -2550,6 +3030,24 @@
    }
   ]
  },
+ "16631bae2849b7f77ec0": {
+  "text": "láttam volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "49ebd0b553f9ef8fc765a07f5a2e29fd941722e5f38ae27c186a056fb4ee323e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "14e5c0300b0fe7649e9694494ba1eb82e4091431f26cd98f2545f72017b1bb86",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "16b86d1f1ebf9f792261": {
   "text": "neki",
   "chars": 4,
@@ -2598,6 +3096,24 @@
     "voice": "m",
     "sha256": "be2fcf40d7569f6f39d19b33897ac1726b51f89592dc18ec780c4527a82880d3",
     "qa": "pass"
+   }
+  ]
+ },
+ "176b59187ec4bd8dbe0e": {
+  "text": "Hol van az ing? Hol van a cipő?",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "745aa47ce9774e954eebcb52ac2ccb21f7ab455bf20d5a50ac35c3cfa99324ca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7dc214be8ebfd4e1581bd87d4321eeb709a47d90a74a631aaa9a4a67e86f9957",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -2747,6 +3263,58 @@
    }
   ]
  },
+ "18140719de8f62bd9b91": {
+  "text": "– Éhes? Ez is szép név!",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d43efacf2c5fadd18db2cb43c7edeea719af67a1c97084511ff0272f784042e9",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "b3b6ec688abddf4b8b1f42854a6800dfbbddfd90d5864087b49859aee3c83f18",
+    "qa": "pass"
+   }
+  ]
+ },
+ "18781ad65269a7f7e7d8": {
+  "text": "Péter a kertben van.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2196233c810e320ca91ae7eed3c3320cc223d46b02addf0bb8dd1b239bc95d55",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "38fe641b746a6faf75f6e04cfffaa67150062a5eba48fde5e57b37f33b432106",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1880ff53d2653fec47e6": {
+  "text": "vártunk volna",
+  "chars": 13,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f4308b85a21e11835782fd7630f8d73309907ded2ad7502bea9871ca15445047",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fd0b7ee27363d58b29ec15a47936aaa5fc98a561a16dfea153bcd51df1b62437",
+    "qa": "pass"
+   }
+  ]
+ },
  "188e11ada76305037c01": {
   "text": "kétszázhétezer",
   "chars": 14,
@@ -2852,6 +3420,23 @@
    {
     "voice": "m",
     "sha256": "e334772785051215494df5d2095a9d0256cf6d62090e0119cc755482ec416d0e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "19963f76cb52e1fcd643": {
+  "text": "– Jó estét! Két kenyeret kérek.",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "81888e26d6093e31731d84ea900c1b65b5f2f4078a589951f0f6d98de829d328",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "91ed96d52382edfd07ad00cacdd8dbbb437db6e6db6211f78664a14cf2ffbb7d",
     "qa": "pass"
    }
   ]
@@ -3021,6 +3606,23 @@
    }
   ]
  },
+ "1adb0a08e10c56eaa7cd": {
+  "text": "kérne",
+  "chars": 5,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6d01749f2756d075a1fef1720f1adb1ffac318ed620f7b4a18db25c85cf70f80",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "753b83cf8996ea2d329838083b15f57e89b7b794955cd829d83c335c1e70b470",
+    "qa": "pass"
+   }
+  ]
+ },
  "1adbcb26ee8c4626390d": {
   "text": "nyolc óra",
   "chars": 9,
@@ -3068,6 +3670,23 @@
    }
   ]
  },
+ "1b1d962541813773ec5f": {
+  "text": "Nagypapa szemüveget keres.",
+  "chars": 26,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "470f600101d5a2d463bf839d64350c074521259d0f6145f6384d92efac131bae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e6bb3ff35c3f6ed076f6459783dbcbecec96382edd6bc685390fabecfe91d214",
+    "qa": "pass"
+   }
+  ]
+ },
  "1b1e030e03961f3c5c45": {
   "text": "július tizenharmadika",
   "chars": 21,
@@ -3097,6 +3716,23 @@
    }
   ]
  },
+ "1b2f6aff3a24b57442d9": {
+  "text": "fizessünk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "726b33eb11efa03033e632a4e65d042c3e32eb5325143c624784b4a207f78c53",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ef826dba9bc53bb3c8458dae487ed0d80c2218583db302a6438ef8f76a064868",
+    "qa": "pass"
+   }
+  ]
+ },
  "1b364b267acd8553c5f2": {
   "text": "háromnegyed öt",
   "chars": 14,
@@ -3122,6 +3758,23 @@
    {
     "voice": "m",
     "sha256": "49faa7da12eb928a8a75093323b9886376b3f29130bbf02d54dda0c2d99ea479",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1b7ce7d1630c6171de87": {
+  "text": "maradhatok",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "129d6dee25e7fcb75fdb1fcc8b6a0b5c429d59daccb89ddd2d1bc07d3fa9f218",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "280f687bcb458b4a9e0bf794d5d8362bb2bde7d08d40c4e49ebae06b20ef5af1",
     "qa": "pass"
    }
   ]
@@ -3156,6 +3809,23 @@
    {
     "voice": "m",
     "sha256": "27f8ab51940412c7c345cc01c47f7bd89743cef65d30086ff94982573de4fb42",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1c0c154648dbcaf86ad4": {
+  "text": "mennénk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "69155bd0d1addff31570614d44d18d798112eb513e57363a59ddcb96925b1bc8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0766cb5746d6fbeba95c58dd3166da06685f9334e32e78c93eabc107af5ec6b3",
     "qa": "pass"
    }
   ]
@@ -3259,6 +3929,23 @@
    }
   ]
  },
+ "1cf69eee77339ce31c4f": {
+  "text": "Kérném a számlát.",
+  "chars": 17,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ff37a9ad7d2f39e1b8834fcbc0dc2a72d729cb3797d21c6c25fd2a0725891944",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e158b2f8e423c798459d4705ead11e79bfa95dd367569567628edc13cc3e2252",
+    "qa": "pass"
+   }
+  ]
+ },
  "1d119f249c73bc27c931": {
   "text": "bocsánat",
   "chars": 8,
@@ -3307,6 +3994,41 @@
    }
   ]
  },
+ "1d59e524b5ebd342a03a": {
+  "text": "A kutya is éhes.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "920cadd931a78cab65261830541926c4d1f88faf4e5a5d7c94b0479485005668",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2a761ce8e3ea1d2fbe2559cfc8ee2adff7ac085a6a4f0ab8447af3b1244d9ae0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1d647638069e5f52cd58": {
+  "text": "– Elnézést! Van itt még egy piros esernyő!",
+  "chars": 42,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ab1f4ef19d43b61df6eb8bfb08f09110f575ed3e265100ece3b8b6f18b1f72b7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a62c89c4315b31385165c23e26e93246123c6907eba077d0dd76a8621cac501c",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "1d999e6c71a3e78ebaad": {
   "text": "pihennetek",
   "chars": 10,
@@ -3320,6 +4042,23 @@
    {
     "voice": "m",
     "sha256": "bc904eaabd3ae407a54267f922f0047ed967b4c0bdbe9e40074478f34e2d8be3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1dd2df6dbdff04c12a9f": {
+  "text": "Szívesen maradtam volna még.",
+  "chars": 28,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "18b59b5bb9518aa88073bd5a8087fa0fec059dad4bfd593e9f7d699acc68e205",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7cfb4393e16c69eb81cafe84613133032e67202a7abbaeea80af83dd63fa4403",
     "qa": "pass"
    }
   ]
@@ -3608,6 +4347,23 @@
    }
   ]
  },
+ "20be2b26e8affe688183": {
+  "text": "– Nem kell térkép! Itt a villamos!",
+  "chars": 34,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "901e814a1577cf2b9f022e36c4434669143279ba53414021d63abc06be82eb13",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "27b5a6d19029ee4ca1ccac91ab045b83dc3ac9696410570484a549698584b771",
+    "qa": "pass"
+   }
+  ]
+ },
  "20c19d005ede08952782": {
   "text": "Könyvelő vagyok, egy irodában dolgozom.",
   "chars": 39,
@@ -3640,6 +4396,23 @@
    {
     "voice": "m",
     "sha256": "b33d7bc90bbcd390b43a2b8216d1ddf4d1a125d7bf3ff6ca3857beec51b34218",
+    "qa": "pass"
+   }
+  ]
+ },
+ "20d0d41c95c8f5426560": {
+  "text": "– Elnézést! Ez az esernyő az enyém!",
+  "chars": 35,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "48c14e773735d8553a62baecb4a000c347ef51d6b9908c86167730f9282e58b1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fcab57ac00b02afdf3964cb6de02f4f5ce4ac107c838276f400d478d90539717",
     "qa": "pass"
    }
   ]
@@ -3733,6 +4506,24 @@
    {
     "voice": "m",
     "sha256": "c64954cc41c5317277a4fe45bf9e9ac05199a324df12507649834d21cdd42f4e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2102e888f5e6989ad732": {
+  "text": "Gábor siet. Nagyon siet!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c6de840379f1be75d112b2a633960f90a14d70ed0380266f833deace78ad58cf",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "5c53f87419aa131e990ffe1e16a2402cd230bc76cf1cc57b4f681a8f38ba6a2c",
     "qa": "pass"
    }
   ]
@@ -3859,6 +4650,23 @@
    }
   ]
  },
+ "21fdab40d98255e75175": {
+  "text": "– Egy, kettő, három, négy, öt, hat, hét!",
+  "chars": 40,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "764c0581861a5bce0933860ee114e7f6cb4c45746baa06bafb3dc21a4fdb2d55",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b89f61eac78b91e8172a69f43ce1540059cbb4c0789d80bd7aba1464ef8af656",
+    "qa": "pass"
+   }
+  ]
+ },
  "22076fb3c6153e5b7173": {
   "text": "tavasszal / nyáron / ősszel / télen",
   "chars": 35,
@@ -3954,6 +4762,23 @@
    {
     "voice": "m",
     "sha256": "48ebab31d27bd7b8bfcccc2dd28d0dd6f772889d6530e7d79b9455aee970415a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "22dff9bdb3bf352162db": {
+  "text": "Ez a villamos is elmegy.",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "94237693787449fcf7cb783448beec0ecf2709af77d627ebfe7ddd882b66dac9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a4f58adefec6517ad04ad2364e355226f1b9b3d19d48bea349aed3435566718",
     "qa": "pass"
    }
   ]
@@ -4104,6 +4929,23 @@
    {
     "voice": "m",
     "sha256": "39e700aa19de0c44a8eae0e22700ece5c041824ea0eb42190e3c97b6d3143662",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2402c419308a40f39e9e": {
+  "text": "– Anya, ez nem állat! Ez csak tészta és kakaó.",
+  "chars": 46,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6c04634b9c8f7dab72ede0801a72fa40e26c5da15bba5b996e50c15db46f00e0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8253a82384533fc69ba9bc2ffa9211acac10b7df2870b70e4ded22d295f2021c",
     "qa": "pass"
    }
   ]
@@ -4317,6 +5159,40 @@
    }
   ]
  },
+ "24fe7e86d309100afbd3": {
+  "text": "– Tom, te nagyon éhes vagy!",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fceb5d684c6ac38ad4149fc9346a2db3d95360d95d15e4ea4670edf97a6e498e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3e10cdb4646c703661f9743fd9a1added836ffd1bda3053e0fd768a44bccddc5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "24ff9d41cc11fa47fecd": {
+  "text": "Meg fogják csinálni.",
+  "chars": 20,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9820d6cfb460dc59d2ed771962f11bbdb2c6fb1f167c95939080da1bcec166f8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "64cd87f85328ae4c865cb35a36661aa62e62e8753b233c025d9edeb71978130b",
+    "qa": "pass"
+   }
+  ]
+ },
  "251cd30d2e449e3437a8": {
   "text": "Nincs autód.",
   "chars": 12,
@@ -4330,6 +5206,23 @@
    {
     "voice": "m",
     "sha256": "883618b4570b73ae763fd41923adc8bab031a4a1290bad3ca5da2dcda175516b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "25327b3bd7a59602f323": {
+  "text": "Csobb!",
+  "chars": 6,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "38922c2427c2db56cf8b69b98b7095bb987e86418c82743b4d20094bedcf65a3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "843863a62cbc8de7fa0ad3d160e9ee20d4a56d28d01bf03b9aca655e12cb8f58",
     "qa": "pass"
    }
   ]
@@ -4410,6 +5303,24 @@
    {
     "voice": "m",
     "sha256": "613037d22e4b4be4f6423af2d6a6901b4724dafccf5c8dce46dc671566a37ef3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2674a84cee03edb8ae67": {
+  "text": "De most süt a nap!",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "93f69aa5e74015e3c7382c8bd329fa21b4c6d5a4c9d5be2bcc85336d7847c0d0",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "1391d43b487fe30116667f58f70d566214d9876ef0b2cf681ebe0d3d7495c18b",
     "qa": "pass"
    }
   ]
@@ -4655,6 +5566,24 @@
    }
   ]
  },
+ "2a0d6874ca528fde79d0": {
+  "text": "– A megálló? Hát itt!",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "72d5695b722875c6b3c05029da0cd9da4de802487a6caf9be46d25adb813407c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "049aff30cc78d39b0c755ee04301cf20504b4bb1f221536072a8581328ed0c06",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "2a16d5dc37e4ea6ad457": {
   "text": "ötvenhat",
   "chars": 8,
@@ -4782,6 +5711,40 @@
    {
     "voice": "m",
     "sha256": "9d4a6efe771b4e35628508d74651665e3e30b5b0a196aff9fa9eabc6de886266",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2b9ab7740e289cdf896d": {
+  "text": "– Igen, kérek!",
+  "chars": 14,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52657744405f8b81e50c86573473b942b00a278b085882f63c87396e38cfa2ca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5c5e104776519afc72ece62d22f752a35dad29bef43d7a1aa342c4372268750f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2c0feb99ca44ca3b91da": {
+  "text": "– A hasamban!",
+  "chars": 13,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "22247e445b3b5661461ec7128cca04c7d8678db23ba821a2fb79e360bc0da197",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e032d4190e3abcbacd195a9c5ce79c17263686e43c19e2d64963e96e96c94740",
     "qa": "pass"
    }
   ]
@@ -5210,6 +6173,24 @@
    }
   ]
  },
+ "2e459811077c09341c93": {
+  "text": "– Az enyém is piros!",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "99b1367dffa11e0d9e181e0d0d74a3cee8dacd8d4ed5755e729bf6b5758ba92d",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "60c1a12cca161e8f7a50da6679a1803d838da7d392629cd8230440659de34f80",
+    "qa": "pass"
+   }
+  ]
+ },
  "2e4fc8f6493e318213e2": {
   "text": "elől",
   "chars": 4,
@@ -5269,6 +6250,23 @@
    }
   ]
  },
+ "2e93ffbcef357682c570": {
+  "text": "várhatnak",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6b4ee4aee093e2a5b62880f41e47c916c3c820335e7d8b788accc026587f2966",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f198d0cab63086ed4445ca46f6051ee081873f6e00242339f0eeded353543f13",
+    "qa": "pass"
+   }
+  ]
+ },
  "2ed8c0dfe545da2178b4": {
   "text": "főzött",
   "chars": 6,
@@ -5282,6 +6280,23 @@
    {
     "voice": "m",
     "sha256": "451452fb8a0a02bd22ef26df0ac986d707b4fe1e590dcb943a9327d6f37980c9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2ee635b869aef0296042": {
+  "text": "– Köszönöm! Éhes vagyok!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "833865b12aae1bf224b55c4cc60fdbf466a6cc0850bbd40bcea47ee5852a1a2d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "93053c70c87235178662f73054333fb37c24a2a82fbf8fdf366980114aa0498b",
     "qa": "pass"
    }
   ]
@@ -5397,6 +6412,23 @@
    }
   ]
  },
+ "2fe04b2df2098c6878eb": {
+  "text": "– Nincs itt. De van itt egy tojás!",
+  "chars": 34,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "be953b9a6080d8d5a655410f2d4eadd6d61d4a3e687a54f88e00a7086527a60a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "df0929efffc7d221b73b19f1ef273e562f22e31f801eec218f1304c55b45c048",
+    "qa": "pass"
+   }
+  ]
+ },
  "2ff4cde54fe1cadfd45b": {
   "text": "kosz",
   "chars": 4,
@@ -5436,6 +6468,59 @@
    {
     "voice": "piper-imre",
     "sha256": "eddf3a2354d67868a64c4233544f9b82f64b76cf21f2797ae228310842b78f6a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "30564d3a39ea8f0c14d7": {
+  "text": "maradhattok",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c5544f89cab63f23d92b2be564d3ab13668322ef03e2404b0dbf5bb2a6db73c0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "942acc8ea7eca66b84daec0254817a2a8522bf099961a543236ec71b7c60c59d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "30b0a02632925149ec55": {
+  "text": "– Hopp! – A béka beugrik a tóba.",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4d903ec92602fa02c88872a1ade21114e34bb33446fbe4b09b772137f98bc051",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "f4a8c6fb4daf81b2dc90f5042af738e88c96389b6647249ed8cc223d9ca7a199",
+    "qa": "pass"
+   }
+  ]
+ },
+ "30c9dd0450f606feec4e": {
+  "text": "mehetünk",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f6f635a02da5bdf1aed13a9a2bad579ede3c206dd095c9babfa3c78bc2989eb3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "be176a6a0adb82e0c493736b5f819a50ee11ab8c79c542f8e16cb855547ce228",
+    "tries": 1,
     "qa": "pass"
    }
   ]
@@ -5487,6 +6572,41 @@
    {
     "voice": "m",
     "sha256": "6a0946649a4f1fcd11d065983fa01b72eb703414c1fba4acf804a3850f4e4b0b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "30eb9efe61ea265a699a": {
+  "text": "Egy kislány csigát eszik.",
+  "chars": 25,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4e1e9e083bf67c20e699c5ef044081e8d322238b41e09ad95536aadb2309e6f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "692090011cedac87b1b7578759070185678b7cab69b529454f8ca4ad673aed10",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3103228760e55ae1240f": {
+  "text": "Péter is itthon van.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "904000de41cff78e208be87dd95a149db4a450479540f615fa4d445c0478e756",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "b802853591d8a3253039b3e06af8e5eeeb2d0675f57d9ca07d21382847858774",
     "qa": "pass"
    }
   ]
@@ -5579,6 +6699,23 @@
    }
   ]
  },
+ "31db138151803b686c32": {
+  "text": "Vasárnap van. Az ebéd kész.",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9c956a6c98ec8ddc198d86d04bce5f8147d7f0d953ab28374c5ee71fcbc554ef",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "880bf29e9709a7703cb7782f50687902417974ec1068dd558f13f684323c3fa3",
+    "qa": "pass"
+   }
+  ]
+ },
  "32968a15ede50e5db2b3": {
   "text": "szeretnék",
   "chars": 9,
@@ -5604,6 +6741,23 @@
    {
     "voice": "m",
     "sha256": "c5325fd8e382594bf1c6a26ed2992d3b5f1d0f1682e1c2d422e2b7da558103c3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "32f0c5ade15da2257444": {
+  "text": "kérhetünk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "925444be359ece49c29662e98f58b5bd4ea606097d65d47836f7e4e53a31bcac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8035eefdad76dabf3f780e35486d217ce29b368998f10de5d6ac8960c67bbeb5",
     "qa": "pass"
    }
   ]
@@ -5771,6 +6925,23 @@
    }
   ]
  },
+ "34250df09a6843108b89": {
+  "text": "Otthon Emma számol.",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "eb706273a0c5003b6845c4f2ebcc232b90a846ac915da45abd1401cff2dc690f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "70c4c114b649a516449131afd369d7c5ad9c3411187a1792a8c9d009896b677f",
+    "qa": "pass"
+   }
+  ]
+ },
  "3437cf908acf2b70db03": {
   "text": "tíz",
   "chars": 3,
@@ -5863,6 +7034,23 @@
    }
   ]
  },
+ "35556e52ccbe7ce0baac": {
+  "text": "várt volna",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9e742f6043bc20705f78b5c7a090701455b409acae58513d72dd20744bf4f05a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eaf4fff151f6f517c016b7484db4e1dac5ecad8467e29df347be4ea18cc1d7b8",
+    "qa": "pass"
+   }
+  ]
+ },
  "3565950cb29ca70034b3": {
   "text": "képeslap",
   "chars": 8,
@@ -5904,6 +7092,23 @@
    }
   ]
  },
+ "35e27e71ad0503183d65": {
+  "text": "maradhat",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "096f970a6faa7d7fde91560049cf15e835dd4eb21af75bd06aad5b4811b4416d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "02c8b692fb474ac9c01fce8a0f9b410177a028239335e63fa795972c7b99efd5",
+    "qa": "pass"
+   }
+  ]
+ },
  "35fd103f902824065294": {
   "text": "baráthoz",
   "chars": 8,
@@ -5934,6 +7139,23 @@
    {
     "voice": "m",
     "sha256": "91d1d646c3bff1a1da84a8a230d6a5829c1954b17ba2d88992b1cc5af91ce952",
+    "qa": "pass"
+   }
+  ]
+ },
+ "362e2e60a5548a3fa56e": {
+  "text": "A kutya ásít. A macska ásít.",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9ffe390bf560ade0c7732b123e7f243aa9dbced878c22984edf96309320fc432",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8a812353b48319a9e4270dbf9e8e9bb3e50f46e6efe269f8469ce6ecca43a5e9",
     "qa": "pass"
    }
   ]
@@ -5997,6 +7219,23 @@
    {
     "voice": "n",
     "sha256": "7f0dca7b83cd81e277fcbc5900558e2cf0241fecad6f2a28666c84a910f17506",
+    "qa": "pass"
+   }
+  ]
+ },
+ "36892fefd2c884f41d8c": {
+  "text": "– Jaj, béka! – mondja a kutya.",
+  "chars": 30,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8230fd68ab37af2d223acf0cbc6112d9dd53953c564f6092ec2e3b0c4458ae92",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "34712ea148e576077ed422b82a793f1ce2c2a6f1bded4376f0c1975f8a52b0c9",
     "qa": "pass"
    }
   ]
@@ -6139,6 +7378,23 @@
    {
     "voice": "m",
     "sha256": "5a6b6c7f053265c2757dfa599ceb7e0ee9d327f6634871bb28ab3b4b74847f26",
+    "qa": "pass"
+   }
+  ]
+ },
+ "37c3ad6cf1874ca5b343": {
+  "text": "– Nem, Gábor! Ma hétfő van!",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f8fd58396d84a82928295fda8c2bacc1839986c56b51f9bdd39da504047212d7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "09af56631bb27d42a3ff5f515eff8d7cee1cc42bd8816c3727ec522abc604d70",
     "qa": "pass"
    }
   ]
@@ -6333,6 +7589,23 @@
    {
     "voice": "m",
     "sha256": "5c6a603272cf7f011b5f3929f52262dc421b107fbe815291eed5068b32b7c378",
+    "qa": "pass"
+   }
+  ]
+ },
+ "394c6a8c2cb0e0cc759d": {
+  "text": "jöhettek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "349764f9b43809988939fe38c62877d29d2c2bc51a8f838645b0dd79a99600b6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "28f9c6791fdaba96990c55af824da57c8843527d19d8b2685dd65c0f4f75a2a9",
     "qa": "pass"
    }
   ]
@@ -6590,6 +7863,23 @@
    {
     "voice": "piper-imre",
     "sha256": "917a84d2083c81e4fe438d250cbfca760504a0f638094564c5f62a2cf724f084",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3c43d5d589f1996d6eff": {
+  "text": "kérhettek",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1f4f361256e891b69cbb56a2339cc6d7f1ff83b0136d8a785ab908ed88fcfac1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f86199091ef114ace422e74ad0aa9a63ca1fa9144215d0689f53361e48967a9f",
     "qa": "pass"
    }
   ]
@@ -6986,6 +8276,23 @@
    }
   ]
  },
+ "3d9691995c901f64840c": {
+  "text": "Hozhatom a kutyámat is?",
+  "chars": 23,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a74e2c88d00568fb636a19ea2ad240bc218461ec1e8d0767d8d7b914cabc188b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ffa0987dbea9adf9a491bc630ab3333afe3ec354d0f3f1f8adc3d9b41d468eea",
+    "qa": "pass"
+   }
+  ]
+ },
  "3da0141b4fd5be4a42b8": {
   "text": "hét órakor",
   "chars": 10,
@@ -7016,6 +8323,24 @@
    {
     "voice": "m",
     "sha256": "c4b84270b15edc4dc09b0d33dfcbf226376a221855a8a3e3c33ace36b5fed538",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3da7d134582b8e8768bb": {
+  "text": "várhatunk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "942323b1fbc0216541999107a86421809dcf725f73c8db985cab3175a07fed50",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d861a16a4e80387a051a2d464609f818a22a7e9b7d7d663579bc2119033c015a",
     "qa": "pass"
    }
   ]
@@ -7062,6 +8387,23 @@
    {
     "voice": "m",
     "sha256": "7ac7b83dbc6fbd0653e6b11c601a0fd5d35e610e2e1b5d180186890144864a4e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3e1ea56c83fb49a547d5": {
+  "text": "Meg fogom csinálni.",
+  "chars": 19,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9403ccc663695ab3844399b624c33c09dda8daf1fe5b285b2293b40862c11fec",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "42046d3db35fb08cf05f0609eb4576e35ab9454a40f2dbb0b94a73b47d986322",
     "qa": "pass"
    }
   ]
@@ -7163,6 +8505,23 @@
    }
   ]
  },
+ "3e79156a69b4774ed0ad": {
+  "text": "Péter felnéz.",
+  "chars": 13,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e1f102103d53c23f4d802de5af340e1edb26a4535bffe5daaa25fbd05b16fc16",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3c5f6b2dab09a66665b640d0fb573287379820b0b129e3583166f36a098a740f",
+    "qa": "pass"
+   }
+  ]
+ },
  "3ea4584240af530e3764": {
   "text": "beszélünk",
   "chars": 9,
@@ -7205,6 +8564,23 @@
    {
     "voice": "m",
     "sha256": "b503ae8ed16545a3321d6388019cbdb238ae67f37ab2d1de74a891b5ce2e1df9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3f8f7860ad584f088c90": {
+  "text": "Dolgozni fogsz.",
+  "chars": 15,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5f8ffd4774ecbf064ae24411a9bbc2b244c9757f271abe8399f9aacdd3d23501",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f51586797d36f75d9073c04467b8a39ca81205e4fbbddd7cdf9f89ef27e0c7df",
     "qa": "pass"
    }
   ]
@@ -7439,6 +8815,23 @@
    }
   ]
  },
+ "407eaf36e6602a526c4a": {
+  "text": "– Köszönöm, Juli! De hol van a telefon?",
+  "chars": 39,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4f453c3ca8655e0d9a9f88bd21b40eb19724f0234f6d91dc0ce250f03d97d196",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2963801a709ca7ab2ba0ef1f099a53555c0791c90f50d53389f5721e597af871",
+    "qa": "pass"
+   }
+  ]
+ },
  "40ae7e4cb4d1ebaadb1b": {
   "text": "Petőfi Sándor",
   "chars": 13,
@@ -7646,6 +9039,23 @@
    }
   ]
  },
+ "41af7cf475918971dfd0": {
+  "text": "kérhet",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9b9339d419a2a7a3c8245447ff7c1e37319da6cf29d6c3e416575569b37ed0cc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6f1fca69fd3181a5bc479c0a0e6f06c143dd9bfcf9e036abc66eb10fd299e8ab",
+    "qa": "pass"
+   }
+  ]
+ },
  "41c52a2ecabce29f3292": {
   "text": "hetvenhatezer forint",
   "chars": 20,
@@ -7671,6 +9081,23 @@
    {
     "voice": "m",
     "sha256": "d8f64ebee1e014db59b159858760dbb87dedc77506f079c1c5cdddbba3b52a03",
+    "qa": "pass"
+   }
+  ]
+ },
+ "41cb7790243173ce7eaf": {
+  "text": "Péter kinéz az ablakon.",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6373a9bd2ecff93315417db80fd70df44ee47109a7d7b24899008d256da87383",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b0592946a41f2dd733c278900657f0c49fd93f656f09f610af62d0010980736c",
     "qa": "pass"
    }
   ]
@@ -7798,6 +9225,23 @@
    }
   ]
  },
+ "42a6d3104baaa2013ab8": {
+  "text": "várhat",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b02acaa8fecea605efdbb142295074b22f5d63936d065b12d3bb79ab66f20dc0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9f59f9a36e9b1eaaea851f069f0454c26a39291f67390dcc74a6df465e43ab5f",
+    "qa": "pass"
+   }
+  ]
+ },
  "42d651e0258744b37fd2": {
   "text": "Teát kérek.",
   "chars": 11,
@@ -7849,6 +9293,23 @@
    }
   ]
  },
+ "434891f4960a18b49671": {
+  "text": "olvasnék",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "587dbf42d82c6485f111af98e2bebd6cb45269f198e3925705f4a3312f9f8f20",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bf8780c026ba9f78a3ae4cc405dc7534e7edce0111a08a64ca7281c3e3d5e9c7",
+    "qa": "pass"
+   }
+  ]
+ },
  "436d63632604291692ee": {
   "text": "hatvan",
   "chars": 6,
@@ -7879,6 +9340,23 @@
     "qa": "listen",
     "heard": "Szeretem a kávét! YM",
     "why": "word error rate 0.40, last word not heard"
+   }
+  ]
+ },
+ "43bda46599c814fd91b5": {
+  "text": "Juli gondolkodik.",
+  "chars": 17,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "aa601af83120373d8b333d0ee8554da7768148b00befb67c7988bf8c11c160ed",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "69e90194f884d6a07b18aa5e6c7748d3024b0301d940c761a8f5506fdb1318b1",
+    "qa": "pass"
    }
   ]
  },
@@ -8051,6 +9529,58 @@
    }
   ]
  },
+ "454777ff9a736c7c5bed": {
+  "text": "– David, miért van itt hét kenyér?",
+  "chars": 34,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a7fe490fe92e8c6dca0f25a56210e9e5cb9b5602ec554fea3325d37ed13fa5d7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "aeafb454c0f26fb848dd763eee72c4eaf1f58a32999a39c83f5c644842e46a85",
+    "qa": "pass"
+   }
+  ]
+ },
+ "456731a723984162f49b": {
+  "text": "A két piros esernyő együtt áll az ajtó előtt.",
+  "chars": 45,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6ed63b5f6eb74ea511066838373200e60812c68cc7b1f79f22ddbe9b43b1089f",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "89dc909c943db15ecfd52067020d847d55a2f3887ee7bd62491a3d2348f1cb86",
+    "qa": "pass"
+   }
+  ]
+ },
+ "456a98e7629689cd3af8": {
+  "text": "Itt nem parkolhat.",
+  "chars": 18,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "eef31e6299697a59c778df6c289c0d007bcfc2d71b06d817f1c05a8ec7670d3e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ed3603d7f8430f44cc98692002e03c27d7ba323c817b784d3840555b2da48bd2",
+    "qa": "pass"
+   }
+  ]
+ },
  "456b6c546d8c9054326e": {
   "text": "Az autóm nagyon régi.",
   "chars": 21,
@@ -8066,6 +9596,23 @@
     "voice": "m",
     "sha256": "948a2a39c50a5a8a0f3de60abc2ba08852e7faa03cd26151deaf538c3a8d9ca8",
     "tries": 3,
+    "qa": "pass"
+   }
+  ]
+ },
+ "458ca99338c86ed3a9b3": {
+  "text": "Dolgozni fognak.",
+  "chars": 16,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "76a6aa73e5108f2338b665b04f0503c9196e28c179797eba129da93c8354b8ac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "502b3814def7af39de91c80028a341d1eaf02158f00c6bac1fe2d79e57baf7ed",
     "qa": "pass"
    }
   ]
@@ -8105,6 +9652,23 @@
    }
   ]
  },
+ "45f81c8be6bf1abf1bb2": {
+  "text": "Meg fogjuk csinálni.",
+  "chars": 20,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ecef3f02cfe1bd9ac84aae73cac52451fe5f01a00db6ea6095288710a36259f7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb29f8334b88a6e23cfae4736525095a2615b2b12ecb430c798882d88a7c03b0",
+    "qa": "pass"
+   }
+  ]
+ },
  "461fd43f42985c17c1ce": {
   "text": "Péter nincs itt.",
   "chars": 16,
@@ -8140,6 +9704,23 @@
    }
   ]
  },
+ "463c3defeaa695261ebd": {
+  "text": "nézzünk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6677309afc1f4d4b942c3022253384ce9cb7f911ac265aa9624b4a1c5abd776c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b71283004831d8912525618a7445ab633993d340188b587e509dd4a4e12e97df",
+    "qa": "pass"
+   }
+  ]
+ },
  "464ebfbf22c1c1bbb8c3": {
   "text": "kétezer-négyszázkilencven forint",
   "chars": 32,
@@ -8148,6 +9729,23 @@
    {
     "voice": "n",
     "sha256": "95c3381cbc928119835559a71013b4fa4514ed0bb5e59b0ab97e7cb783d873eb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "46516540e6d9a3f68034": {
+  "text": "mondana",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "abc6595659ccba52b5d778d30f24755ab23f1214135be0467824d5e68b013e60",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "62e0cb72db282a418a55a9269f691f84730a08c83b309f291d3ba50416225103",
     "qa": "pass"
    }
   ]
@@ -8369,6 +9967,24 @@
    }
   ]
  },
+ "4774556d42cf9621655f": {
+  "text": "De a tányér megint üres!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ca9964ead7f5c29b55b30de2a374352ca6f563658fa3fee2491a8f87a66cff8a",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "6833a5a3546f7c0b81f6aa77e90ae889c530b767035773e9c00358cc4442bb80",
+    "qa": "pass"
+   }
+  ]
+ },
  "479474db8fcb57ec7857": {
   "text": "autótok",
   "chars": 7,
@@ -8467,6 +10083,23 @@
    {
     "voice": "m",
     "sha256": "9c97951e08a111a6edf75e393fdfb798c3e422d7ca9eadfd02072f9c606c1ac4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "481adf6abc68c279e2c0": {
+  "text": "– Fáradt? Szép név!",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "481b44bd75f314cb7853052949ad74ef38ef1c7dbc09b5ba0d0664b1df053f37",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3585d1b03d6302db188d4fde40910266c70828353f29a2831e65fe8dfaccb4ea",
     "qa": "pass"
    }
   ]
@@ -8666,6 +10299,40 @@
    {
     "voice": "m",
     "sha256": "d8c7fe135d42e8aa51d9f7f84d0c9d5c5efbab4bcf24a8dfe59bd89767c62880",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4965ddebe40afc2ed6c1": {
+  "text": "Anna a konyhában van.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "556b2dcdc8b23b5878ecce38647c2ca4c868a63ac52bc92345bc6204ca642f2d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7ff1cccc00e7dc3b6e7f4511ad6fd566fa81272a10eb4e8122b18dec0adf9169",
+    "qa": "pass"
+   }
+  ]
+ },
+ "496f0e4b17c7b4182aa4": {
+  "text": "olvasnátok",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "887d13799b6b8dcddd178186fce4fb34f0e57add1f40cecaea8baea10549e7f2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fd21a3cc8df87dbc970797e4c83bee7319738571a58dec8f77677f45b5a50ea5",
     "qa": "pass"
    }
   ]
@@ -8924,6 +10591,23 @@
    }
   ]
  },
+ "4b3e3af3fc8099bfaf47": {
+  "text": "mennél",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f75bf69e3bd21c4ef31a6190fdcca817166005de0b1f5dd9ac07b655f1e24e8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1921afb92a03ca99c1262c8bed7f8c3b2162f726394a8bb9bd132c84ce2294b9",
+    "qa": "pass"
+   }
+  ]
+ },
  "4b4593c3f73625dbfad6": {
   "text": "rím",
   "chars": 3,
@@ -8937,6 +10621,24 @@
    {
     "voice": "m",
     "sha256": "29f399bae62c6eb83c51521e956db771a85eb16f8968952ddc18fdc43562038e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4b52a4a465ab68ef142e": {
+  "text": "– Kérsz még egy kicsit?",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6184dc69a1268d374518d78d00a76046945c091de4d8674cac9242fe105861a8",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "fb6847d6fe42e1858f0c4fc04fca131b4dd9d0ae6910260cafb520e01b21fcad",
     "qa": "pass"
    }
   ]
@@ -9363,6 +11065,23 @@
    }
   ]
  },
+ "4d7df5e9dc77256ed39d": {
+  "text": "mehettek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "69dd6326332216481a76f5a8dd34053f7da6e3be6231e775d3f6a1025be6c736",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6e7c8392368299bf4e7974fd75c1378101432b34378e31838cb59fd99a7394ea",
+    "qa": "pass"
+   }
+  ]
+ },
  "4d8cd627fe5692a2d4f2": {
   "text": "hatvannégy",
   "chars": 10,
@@ -9476,6 +11195,60 @@
    }
   ]
  },
+ "4df4ac212dfd883fafe7": {
+  "text": "segítenék",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a59469537016816273e0f01e157d97dcba9207c8a46fc31f9464abf0e7604e9f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fe1dee99cf292b983ede21215aaed19bc8bd7a8503b8cbf58d757b005af044a2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4e3d2ccbb4190f4c1557": {
+  "text": "– Halló, Éva? Hol van mindenki?",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "605414b720c80b4ea99ae403ef6bc20a4b14f03b433ade971fe92c33c8a0cc50",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a6dec1f39670dac8fe43113a3314a2807fa452944b9ba769aa216ca5de6380ae",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
+ "4e64b0101b2ce5cc1706": {
+  "text": "– Anna, hol van az alma?",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d30f7240e1e72bc402845015419c332ebb67704698b9bcb3369cc380b03443bb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b6f6de47ec02ea1fd7e216ade049720eb782f87ee283ea50d4a5af812d1a33e3",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "4e6f335199652ca4fda4": {
   "text": "légy szíves",
   "chars": 11,
@@ -9552,6 +11325,24 @@
    {
     "voice": "m",
     "sha256": "fca7c5cc65ddf6ac5d32789a58105fae92887bc11c3e4d812e6328c8cb42782b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4eec04f351f600195238": {
+  "text": "Az alma finom.",
+  "chars": 14,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b54d06bd8274fcf73e5103ee20fbce819bd001c9f867a4ac7ac044f099f6d925",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2f7a3975b6ddab16cd8d8a0345b14ef63ee8cf1050f40ee64eac6a7f58d61962",
     "qa": "pass"
    }
   ]
@@ -9716,6 +11507,23 @@
    }
   ]
  },
+ "4f59e9e23658310f0dc0": {
+  "text": "– Jó reggelt! Mit kérnek?",
+  "chars": 25,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9fc7893db9a5be76a7519fe03df4c40ba4b9cd108c7db303e9db00fcaadb4344",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bbe2478798100661193dbf1e241dce4d950bbf2728f6d3eedec8ec80020aec45",
+    "qa": "pass"
+   }
+  ]
+ },
  "4f83d8695016e9f4cd19": {
   "text": "A nyúl a répáért nyúl.",
   "chars": 22,
@@ -9771,6 +11579,40 @@
    {
     "voice": "piper-imre",
     "sha256": "11671246b28ec8b5ae6e65268cf45768ca220291814f47d8fd1bf02dc3cf85f1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4ff7ac21ef1717427a14": {
+  "text": "Kati néni teát és tortát hoz.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "90fdc8d351c7bf32de581ec42fb7bd3e78df0ff8771d8b3bf87fd3e01461fb5a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "38ee999c179842340ee62ee8353418326e374c4fa6a8dca9abd319d89d7d36dd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "50050c34b6d9c1b0fbd0": {
+  "text": "– Hét kenyér, hét lakás!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e495362e493ce06406883894874adbbd26c64b42784f86582feb38324609be41",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fe6545813fc28261f51fb0e51401d4b01b4c9d8106d2f50ae2021b39772e8936",
     "qa": "pass"
    }
   ]
@@ -9851,6 +11693,23 @@
    }
   ]
  },
+ "50ed5319e6f9ac068525": {
+  "text": "Kérjék a számlát!",
+  "chars": 17,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f7ddd2bb711467b1f104e7c8a2608b585cc3d7bf7ff2af41cc65a987f49d3bbd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9ccfcaeb9b2b88721c6cfb678135cef0ee0585be3f7d2b76a43b8723b8a05469",
+    "qa": "pass"
+   }
+  ]
+ },
  "51220d5bd68ce8a4faa9": {
   "text": "Az, amit mondtál, igaz.",
   "chars": 23,
@@ -9864,6 +11723,23 @@
    {
     "voice": "m",
     "sha256": "39036686b6fab8d80c2966c3c99483bdd0e500cacd4b29d0c4c015eff038f551",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5123bcdb538e38bc9b3b": {
+  "text": "– Macska, hol a hold?",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a665180b61a968b7ff07166deade01037133d8152acd94c25888b3aa9ff93947",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6573c8c76a50db44df66583d1a9102d8d4004068ff60e2a0038d3ef8dccdfb72",
     "qa": "pass"
    }
   ]
@@ -10184,6 +12060,23 @@
    }
   ]
  },
+ "5301011675f2783e18b3": {
+  "text": "Meg fogja csinálni.",
+  "chars": 19,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c9171d743b7cb2ee0117a2fb0f7b967ec88edbc3c1fde7bd4ffa38f0d4af6953",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cbd27825cbc56232ab42aa425b0e41ba1ca0570b90eb42c652ce27d13f512ed2",
+    "qa": "pass"
+   }
+  ]
+ },
  "530384432e6f185f30ed": {
   "text": "táskára",
   "chars": 7,
@@ -10248,6 +12141,24 @@
    {
     "voice": "m",
     "sha256": "0c2f6c7e623a7991016aba4583e924fcf864eb7a16d2e394604f97ea02dc8cce",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5358afa034251998ffaf": {
+  "text": "David liftet keres.",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3f9496f0c17ccff4e9ba328ac8815baae410a219814cad8bc991b66894b59108",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "38f3848ec57b18ee7fe02a399a603711243e776fe1c83db1c2fe70bc2455b067",
     "qa": "pass"
    }
   ]
@@ -10442,6 +12353,23 @@
    }
   ]
  },
+ "5522ba2170c4ca4f6b9f": {
+  "text": "– Nem, nem! Ő David. És nagyon fáradt!",
+  "chars": 38,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bf965c113e8689c11e37026d33951a03c69c5645bde4c1a362538a0a0789df29",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a78967a6f240c044b165efba896d435689967b3eb860c717374bf8511e15c1a",
+    "qa": "pass"
+   }
+  ]
+ },
  "554b1593978acbdbe283": {
   "text": "katona",
   "chars": 6,
@@ -10455,6 +12383,23 @@
    {
     "voice": "m",
     "sha256": "706f97a2df9d2a241e42af8a10dc9c5d9dc676d14111da3d2fbc879495783198",
+    "qa": "pass"
+   }
+  ]
+ },
+ "555f5d980d05b211da41": {
+  "text": "– Viszlát! Hol van az esernyő? Itt van!",
+  "chars": 39,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d69ea29bde6ab3e1af1e626c0e460a3c7ebb526b2fe0f714d63aaeb93b0ada19",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ae5c69b36d9ab9deedf42949cec234313ab2f5affac3fa8743279da2e2e86a51",
     "qa": "pass"
    }
   ]
@@ -10651,6 +12596,40 @@
    }
   ]
  },
+ "565f0a3c89d748924346": {
+  "text": "Dolgozni fog.",
+  "chars": 13,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "768af6349fc064ae3a9ef2543946bcf3c33cea2f27144d3fd2f2b2dc76897f04",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "91d7f5ce14f50395a80359d0aed45a1dacaa0d5854730c13fd0cdacd779c3832",
+    "qa": "pass"
+   }
+  ]
+ },
+ "56a4808aec36b40335f7": {
+  "text": "Kérd a számlát!",
+  "chars": 15,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a90c8e915dd1cfd7138e07e8e14da460fe9ab0d2a0609b1756df68c90e945bde",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d9fd4c56ed2a68a1337d74e182c8214ffc0870478aff7d989b3b26dac1780a8d",
+    "qa": "pass"
+   }
+  ]
+ },
  "56aaad226b906e10dd04": {
   "text": "nyomor",
   "chars": 6,
@@ -10690,6 +12669,29 @@
     "voice": "piper-imre",
     "sha256": "a70720363510dffdc3004ae1ec273ea23ef4b272c5f748703d404607f65755b3",
     "qa": "pass"
+   }
+  ]
+ },
+ "56c199e2bb712e135d93": {
+  "text": "– Vau! Nem tudom.",
+  "chars": 17,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "12cf1955a4e67e99db16ba90b10f2d9b6998ecd7bc770a16ac5d1025f1025e76",
+    "tries": 2,
+    "qa": "listen",
+    "heard": "Wow! Nem tudom.",
+    "why": "word error rate 0.33, a new take was heard the same"
+   },
+   {
+    "voice": "m",
+    "sha256": "6e8d5491438ec7eb1e7f7e74ce5f7cbad9cb7b3f2c207477488b7ef8b1e9f05e",
+    "tries": 2,
+    "qa": "listen",
+    "heard": "Wow, nem tudom.",
+    "why": "word error rate 0.33, a new take was heard the same"
    }
   ]
  },
@@ -10803,6 +12805,23 @@
    }
   ]
  },
+ "573abf75cf0bb8413f16": {
+  "text": "jöhetsz",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "82aa20c58dd9dc1e44508c5d8c2c4c31ad41f7ba57ea4f1adb724cdfcd1b67d6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d4c3a03d1b7858252bfa5fdf8b879fad053f7d8fcd3fbc18ca9f63c3c93552a6",
+    "qa": "pass"
+   }
+  ]
+ },
  "574c671e3b994ac58752": {
   "text": "látta",
   "chars": 5,
@@ -10850,6 +12869,23 @@
    {
     "voice": "m",
     "sha256": "afab1ab9c914bf750f68de9f41243f2e74e32101f0abd9885cfc4582500a29d5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5773e85d08dc9425204e": {
+  "text": "Péter nem alszik.",
+  "chars": 17,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dd58b4ca6a26ef107959563bbaef6d9594f8ca8e43cc7e9ef264983ec229df26",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "80905b500ae7c3ed012ab8b47cddf83fe3010ed312893c2804f272ddde7bd51e",
     "qa": "pass"
    }
   ]
@@ -11081,6 +13117,23 @@
    }
   ]
  },
+ "58b429d21bfd75e0a036": {
+  "text": "– Aha! Kettő, nem hét! Köszönöm!",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6e9eacdda62ff1da7903292ed9f0db81e873a41e8d9faeca8a76a0fb25cb1a53",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c63956ab93d49cf99b14518f16996aba4062e425a2054a3b9b8f3347e86d4e52",
+    "qa": "pass"
+   }
+  ]
+ },
  "596588e1e47cfff09122": {
   "text": "megbeszélés",
   "chars": 11,
@@ -11132,6 +13185,23 @@
    }
   ]
  },
+ "59bb45ced7740eedd70b": {
+  "text": "kérnénk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6d866adcaf4e873905a253166d6cc4198cb005e9c2b1855943e8feb929ab6162",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "27dd0e89a74806f3b20e2363f15374a1680f41e8ccae3746a32ad3ee307cefac",
+    "qa": "pass"
+   }
+  ]
+ },
  "59e26b109146ed5682a7": {
   "text": "Hány éves vagy?",
   "chars": 15,
@@ -11145,6 +13215,23 @@
    {
     "voice": "m",
     "sha256": "4ca9020d53b1ef2ca0f3ec5a7a5073f8ece7ddda967bef6cf8e58f89ca6708b3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5a97b339aa8f3f4970fe": {
+  "text": "mehetek",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b75cd3d25dfe7dcb9855247636b5af8957b6d827d88dedff70ee1d267c03aa0f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a4b8b3e0a841e1ed9bce010b7bb43567749fa91e0b652431b8fa3cae19fd8576",
     "qa": "pass"
    }
   ]
@@ -11191,6 +13278,40 @@
    {
     "voice": "m",
     "sha256": "31bdd693faa78f17eec520f3ba61f6c9986d1d79d6100748aa899122bb9f6a0c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5b1976e883316ccdcb3f": {
+  "text": "– Két emelet...",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "af47529e401c9796ee50947a752dc00147bd3c2fc5656cce9bd0a301a9ad66c3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "72315d55a9cde20da2da4e293ef9600c13cfa375e021722ec62f56c70e79817d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5b203159be88ee75f237": {
+  "text": "Lili nevet.",
+  "chars": 11,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "538a6118bf2f7eeedec25387cf0db77e928b9cb1995225981a5f741a0ee64fee",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05ba5a4db821269751e938c17cf8e21ff7ee975bcded1cc54cef96133cbc5769",
     "qa": "pass"
    }
   ]
@@ -11489,6 +13610,23 @@
    }
   ]
  },
+ "5dac389d2695ef28fb6f": {
+  "text": "kérhetek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "84302e75a028ea7e0e1a97ed99a4bf028e732d69044dff79089ffb93584498c2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4489e1e2be39e32c40d3fb3978f7f6a8dd5d0161126e38d04dbce3c4af868869",
+    "qa": "pass"
+   }
+  ]
+ },
  "5dd08a88d46ca1ed7819": {
   "text": "december tizenkettedike",
   "chars": 23,
@@ -11678,6 +13816,23 @@
    {
     "voice": "m",
     "sha256": "d05d2cc78dcd0facf0bf4f952ce536e047e2d26d944ab24bed4ba4d268b5d986",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5efaf4c2f9c070223765": {
+  "text": "– Nincs itt. De van itt sajt!",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "93d5824fd27465fe3e779ac98c6ed756694a776c8f9f6bf38e60ad24e7e848e5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "163f1a86ee4a61a23850404f5effcbacb56962a1a9e6c3257d88295464a64e6d",
     "qa": "pass"
    }
   ]
@@ -11880,6 +14035,40 @@
    }
   ]
  },
+ "602ec436525641e82c55": {
+  "text": "Péter vár.",
+  "chars": 10,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d669ef49c687fc38692abb0a058f1761c3408788855e33b1a8229395261ae1b4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1a65c175d8a311bce139c4034b888c86d886cd6c796adcb1ceb4bd300415acdc",
+    "qa": "pass"
+   }
+  ]
+ },
+ "604cdd98cf3011be0cd3": {
+  "text": "Gábor fut. Itt az iroda!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "30ee54cc4e646e30c54c9c3370309bfed9acd678120b45f8eef657e6407afff9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0acc209e45ce943169a658faa31e90288db13d03b866e7705829b1ec6e5407b3",
+    "qa": "pass"
+   }
+  ]
+ },
  "60cf013549e49356e009": {
   "text": "kozmetikus",
   "chars": 10,
@@ -11910,6 +14099,24 @@
    {
     "voice": "m",
     "sha256": "b44701ec18e6659ca44717a023637453bcf01cc30437d368cade522455e06813",
+    "qa": "pass"
+   }
+  ]
+ },
+ "60d1c6ad77a94a64bbee": {
+  "text": "David a boltban van.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b14eb9c14bf023851e1059f402a0199b08ae7cf7b0ec6b08e8b046732a2a19dc",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "48132d294ec3e9c8d9e3e520816dc7c25796a3bfae1bec10f65404b7113c379e",
     "qa": "pass"
    }
   ]
@@ -12385,6 +14592,25 @@
    }
   ]
  },
+ "63943713cd1cb6ae8d1e": {
+  "text": "– Jó éjt, Péter.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e51b834ae7e2b661b6145790851b2bbb96e717baac5ca8af4248ab5c71b8d328",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "40f389bc592dfbbca69098be67f2b6dce9833042ff224840108fea412df556e3",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "63b3063ffb337e89ce90": {
   "text": "várjuk",
   "chars": 6,
@@ -12575,6 +14801,23 @@
    {
     "voice": "m",
     "sha256": "aac38a372d955b898401584a3c36736404973bdcb065c40f4f02938941b62a7e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "656838ac188bb6aaf87e": {
+  "text": "várhatok",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f5394aa8a2a1e61271467d671b8739895c7a7fde914138ff026ad2d479d89fbd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c73f6070196971868e9fc715d474de5e0341ef99e1fa56ef59accd079e76bd4d",
     "qa": "pass"
    }
   ]
@@ -12805,6 +15048,23 @@
    }
   ]
  },
+ "670c0a957989e30cf3d1": {
+  "text": "– Nem vagyok éhes!",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0c337c63af03cc0c5020ccce923c96215eed9dcdf052c21ea6e6c4681aae56a5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ef574660ec9aaee9595136de6d34a46730635c386af6048470c4f72e61e42725",
+    "qa": "pass"
+   }
+  ]
+ },
  "673512fc8fb191faf0dd": {
   "text": "feleség",
   "chars": 7,
@@ -12830,6 +15090,23 @@
    {
     "voice": "n",
     "sha256": "68f475ed9efa9263543898fcadecf8538b2736b823a04fcad8664b96efe7a1a9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6758f9ddfc3cea3d9efc": {
+  "text": "– Nem!",
+  "chars": 6,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8e192c58c4d0ba54ee8659949b9950eb1f0d125d4219a91c6ee45cc93b4334a3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4db16dce4d3e7d818d4cb1aa09653b6b2ae1b52aec480a17b3690e31a8aaa875",
     "qa": "pass"
    }
   ]
@@ -13036,6 +15313,41 @@
    }
   ]
  },
+ "68e0b79eaa4614b1c0fa": {
+  "text": "– Apa, jön a harmadik villamos!",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1b93f1de7fad92b97ffe8c20aa100af2cc21b856838e49ecf4ddd4512aea1b12",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6e6b726a567a8bd1cd8fac8c15a9205ce81de839c14e266d5a33cdfa3d5eb42d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "68fb0fd2be8c9a8fc452": {
+  "text": "Várjatok itt!",
+  "chars": 13,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "846b9d5aa009d12d5875747690544a3064f2ea267e268fe7ead75db6ac015f48",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0b37ff8e0675a6238474eb64601d9d4e5422cda5008e49ef839af7175518e116",
+    "qa": "pass"
+   }
+  ]
+ },
  "6908e58198e3ef50593f": {
   "text": "könyvek",
   "chars": 7,
@@ -13066,6 +15378,40 @@
    {
     "voice": "m",
     "sha256": "8fcb861418250b414152947fe2b336adabbad0d59250d5caa016e874c587af47",
+    "qa": "pass"
+   }
+  ]
+ },
+ "692de2efa238dfcbbc22": {
+  "text": "– De mi lesz most? Sok a kenyér!",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "550b3fb22f12d229169c089a9f20e1a999a64196b916e0e00fa4144b029a4f11",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "508aebc0f67307bf1a4d526bcf2711a1fef6fc8fa11eec1451195685b75f1d5e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "69729962a2472029abec": {
+  "text": "Egy férfi két kakaós csigát kér.",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e7c0cd8e472d8ee16031e210633d588361f0b6ba9aae8952cd86becc5e0d7d33",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3c2eb812584bff6c5aad2e9996fb43d81360fb79c630f67b7c207f0313e3354b",
     "qa": "pass"
    }
   ]
@@ -13121,6 +15467,23 @@
    }
   ]
  },
+ "6a08d55613fbd9fd922e": {
+  "text": "Gábor nem siet. Gábor alszik.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "39085c4c60dfeb261900d29f130067aabbb139e19e279a889fef9695e284855e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "70d73d3e782e7a29da0c87cb53b5e934b7ffd4784a0fdb3ad02bb80e201d0911",
+    "qa": "pass"
+   }
+  ]
+ },
  "6a1751000c730f17c3ce": {
   "text": "házatok",
   "chars": 7,
@@ -13163,6 +15526,23 @@
    {
     "voice": "m",
     "sha256": "9665520087a97a092bb33a605e8c7096fc735314674e3c39c140cf0693676f48",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6a5cdf26c59f57ae2441": {
+  "text": "Itt van Kati néni is.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "402f672df10ee708d97d2d2b01b8cf137fb44e9f04dfc2c318ec34241f0af78c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3c0ff073350a1c12f0808af5cef0b84d1bda587b07e7787468d50f94cace4b95",
     "qa": "pass"
    }
   ]
@@ -13315,6 +15695,23 @@
    {
     "voice": "m",
     "sha256": "155fc0538dbaf328d21d3110428e7a5eed8b7364ad64ed4ca630e2d8814350a8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6c0b624972ba39c4193c": {
+  "text": "Ez egy régi ház.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "598da5b71733bcd4e6f4c8e3ec984bd5a28d40e16dc6bd5a8b348158bb2cdda4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3e0c3db64593ff5b40f9c76a73c3f70185a775bb0b42e98d52e96f8b094b0fac",
     "qa": "pass"
    }
   ]
@@ -13658,6 +16055,23 @@
    }
   ]
  },
+ "6f30b9e539bbb8febfe9": {
+  "text": "segítenének",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "eb198d17688ab3057a4085de9d19a0349918827968ec12fac69ac1091dea17de",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7c7d9d892afeb26091e275e7091f259c61ff396dd6b0f940001e5d7e4690592c",
+    "qa": "pass"
+   }
+  ]
+ },
  "6f57b4315db066d18125": {
   "text": "Az ördög nem alszik.",
   "chars": 20,
@@ -13735,6 +16149,23 @@
    }
   ]
  },
+ "7068da97e5da31ad6c7f": {
+  "text": "A kutya szomorú.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "246617091e23a9b445e1f79a31510ded909acfb45aca6f9110289cf6cceeda3e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8431e2d004a5ac18cec317bfcf6b54014181ba76956320460e5ffa5150ec08ab",
+    "qa": "pass"
+   }
+  ]
+ },
  "707ce48b7a8f3b504410": {
   "text": "Ismerem őket.",
   "chars": 13,
@@ -13769,6 +16200,23 @@
    }
   ]
  },
+ "70a5cff31c196d9b053c": {
+  "text": "– Egy perc, Lili! Megállót keresek.",
+  "chars": 35,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0e1f072636afbb309eacdfbb6b6794ac7bd987ab89d07eee3492674f8f229b3d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b1451747f9d51d8a5cf493701d11f6b7c7748f6e4e928c93548fe1800e13f3de",
+    "qa": "pass"
+   }
+  ]
+ },
  "70be808ce58cd6f42cb0": {
   "text": "két alma",
   "chars": 8,
@@ -13799,6 +16247,23 @@
    {
     "voice": "m",
     "sha256": "8d8c1cdc0333604ed70e38666c46f1380272630a1d31d496f7101e4661233dec",
+    "qa": "pass"
+   }
+  ]
+ },
+ "71238042b67d139a4d38": {
+  "text": "– Nem, ez az enyém! Az enyém piros.",
+  "chars": 35,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5f7ce20d01ee26e88da8281711ceadbe709f308038040d2fec98521f09e4075c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ba09c69afcb3c3df6ecab8b22a3c9ca339638fbdfcdbf3525bffb85962cb49c8",
     "qa": "pass"
    }
   ]
@@ -13870,6 +16335,23 @@
    {
     "voice": "m",
     "sha256": "c60fd279d419ba155a00e3beb9a92cfea38a78be4d8b77160c5abffad3b08d16",
+    "qa": "pass"
+   }
+  ]
+ },
+ "723097b9897b173a3320": {
+  "text": "Nem vettem volna meg ezt az autót.",
+  "chars": 34,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "216df5690c2f556d0033c234e34de6b8c67a7dcc90e5b6a7d97a023f4be5934d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eb679df0d8063d9cb21493a4892b54752cbe1d73e7f6a3d7f6c86d109244c5ee",
     "qa": "pass"
    }
   ]
@@ -14001,6 +16483,23 @@
    }
   ]
  },
+ "74043929f705cbfaea9e": {
+  "text": "David térképet néz.",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8011cf9400f3e5b3c5d46e2b70475c3e90af26e001db4fa356c56421ed075da1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a2983c56c15e006c6d4cc1b380ac7005931b22f909613023a4bbbabe4bc72b0e",
+    "qa": "pass"
+   }
+  ]
+ },
  "7424dde5707898d50463": {
   "text": "magyarul",
   "chars": 8,
@@ -14122,6 +16621,24 @@
    }
   ]
  },
+ "758ac80634918b3416cf": {
+  "text": "Anna itthon van.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "49efc02ac50b4c7f9ae2496ba7d38326f65aa06ad5a41c6511d2a3deacd8658a",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "243e6bc4152ddd04170214f800e1a917829935d77a383f4abadef2bf1bc9346f",
+    "qa": "pass"
+   }
+  ]
+ },
  "758f055562b23b228883": {
   "text": "Ők itt vannak.",
   "chars": 14,
@@ -14177,6 +16694,41 @@
    {
     "voice": "piper-imre",
     "sha256": "29b2118fdd6300c56db3b4fce6e05af4191d61dbc0e240e1523543bbe8c5b5f7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "765e54c34831ebd78b59": {
+  "text": "Találkozzunk hétkor a mozi előtt!",
+  "chars": 33,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e9af05652586495a3f9510744181bac707b4fb3f8da6863eaed1a82bb2460919",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "76143523c55575e45eb5f42ae35b9c30b9eaaf7f72fe697a023e5b43df0984a2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7670dd4ed02074aa5161": {
+  "text": "várjon",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d03b8ba2ebddbfa036e00ab99db13f130130576c1d9e4f7b531cc68f58e377ed",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6f05a8fde478bf8d14291399c7b3d587706f50dbf717503abd9989dc5363817c",
     "qa": "pass"
    }
   ]
@@ -14579,6 +17131,23 @@
    {
     "voice": "m",
     "sha256": "bc7cc3c2b439c462f9fee16ae17f6074d5567b0f03fb44fee8b189361d05779c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7a1c4b7ca681e2ba0fb2": {
+  "text": "kérnél",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ede6a23eee8e79f757691b827ef623920d74f20a6fd4f26ec156efa36fbf564f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f1ad9bf30a995d51ea97f7e6ab510f975b4532c519daa72f67b0f53191eae179",
     "qa": "pass"
    }
   ]
@@ -15056,6 +17625,41 @@
    }
   ]
  },
+ "7dceecb92547c6e6abfa": {
+  "text": "– Egy emelet...",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ff74d62cdaec046063f635b29569bfa9ad9ddc4c41fd9039de9c9f045bbf85d8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0bdecc639da22b97f774d472becad7d806d2ee09f8422eba2be48855713906a8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7dde3dc60fec87171e87": {
+  "text": "– Miau! Nem tudom.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ea461a4e89c8aa8dc30d3ec28bf9d175e813601b42b353f0358966d58898227f",
+    "qa": "pass",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "80ae1b72a5b1eeb7c023b4bc5f150862e7bda4f018fe3e516663f16ddce3c013",
+    "qa": "pass"
+   }
+  ]
+ },
  "7e08c6ff0a4d5c732aa6": {
   "text": "bemegy",
   "chars": 6,
@@ -15069,6 +17673,23 @@
    {
     "voice": "m",
     "sha256": "d1bb0cf39b88eea334b2e0962d9e36bb01399676cf8d041c3f66818ff9847874",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7e0f95d98b69e8d1b4c4": {
+  "text": "– Igen, két kenyeret.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "34a6cb044115671f6e1f0ca4d5a8d98c3b6c0f69495055d2b8f6c473bb8990f7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb9f9bffacfa9806a7f642689f65ad42323bdcf32750df84ccaa0d64adf9a01d",
     "qa": "pass"
    }
   ]
@@ -15242,6 +17863,23 @@
    {
     "voice": "n",
     "sha256": "3dbe52726230195f4adad3b917dae61340785224d3288584b2a62738a289d52c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7fd11e52b22ea3d43d53": {
+  "text": "– Nem állat?",
+  "chars": 12,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6f9ac7927465e2467b2f26b2db49584e070307462ca0e6faf12b8dbb31de645a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0605d86efa8400bc8c3c4d97e9f73a57ceba992a0f69d61f0573caa0c3f324c7",
     "qa": "pass"
    }
   ]
@@ -15465,6 +18103,40 @@
    }
   ]
  },
+ "81b782f2c9ed827efe7f": {
+  "text": "Péter néz. A kutya néz. A macska néz.",
+  "chars": 37,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "572d2ae2e4c538fab608153113bfbb604b427207246843de5f4619dbc4cb5362",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6548d3744f39e65631462c0935fd2daabc4f672e28c865923e9b0b3efaeedb9e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "81e7786ce8936871acc7": {
+  "text": "Gábor siet.",
+  "chars": 11,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c765837760c09962b3600bf47c50a68e242ee57c1e063cdf49faf0d231627f4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7daaf7f915305124bb2132cc9d71191beb9b58af48cd8a478f557d18e108c5d3",
+    "qa": "pass"
+   }
+  ]
+ },
  "824b4c294f158ebb6d7d": {
   "text": "Mátyás király",
   "chars": 13,
@@ -15511,6 +18183,74 @@
    }
   ]
  },
+ "828fe82a8a3e3837172b": {
+  "text": "Este van. A hűtő üres.",
+  "chars": 22,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b4df9c2ef3ef58ebc182a9ae5e012ea94d8e29b5c514a15ad547ee0dcc324ff2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b54d310bbc95eff4eae996bf72c802ee93c86dc8f7cf57d2226fa9623c23e602",
+    "qa": "pass"
+   }
+  ]
+ },
+ "82c179144add003f806d": {
+  "text": "– Gyere, keressük meg!",
+  "chars": 22,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "67ef464a9ca6e6dcc02fefdd31dcead35983466caf58db05d1d0ae89aec5a99d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ff36d2bd6878b9e86f9d91f8dae77764e05fa10ed100be612b2900fd5ad84162",
+    "qa": "pass"
+   }
+  ]
+ },
+ "82cc4a8a130ddf85fb8c": {
+  "text": "– Béka, hol a hold?",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e514c10794a98f2f3739c886c5db6d5f88546012e47a8b7af931c4dd8ba64dda",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3c68e2fec65cd15224b5bb9520616231d976e5658825872f6be467dca76315ea",
+    "qa": "pass"
+   }
+  ]
+ },
+ "830723a3bec2827a13e3": {
+  "text": "Két piros esernyő! A nő nevet. A férfi is nevet.",
+  "chars": 48,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d38c6c75d21f852f5823f067f5f3086b9788f3cd9fbe8323f8c945e18c40d933",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e478b1aa27b333ac8d53fedeb2fbeed35e699ae8c2455b52370c3d33467a9710",
+    "qa": "pass"
+   }
+  ]
+ },
  "8332d3c71bb01d521b47": {
   "text": "éttermeket",
   "chars": 10,
@@ -15541,6 +18281,23 @@
    {
     "voice": "m",
     "sha256": "23319ec39aeac85e22eb041bcbc203b63a0869e2296354a843cb5211fa2aee0a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "836f4d6b836f43965ad3": {
+  "text": "mondanátok",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c7f197f5c40f56a123bfcd9053ca67487cc87227198a23226e32df0ea9f15319",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "623cbbc20d4c04aab78e449a2f9b501c6b4ea923415a9dd543a260533ea21a4e",
     "qa": "pass"
    }
   ]
@@ -15719,6 +18476,40 @@
    }
   ]
  },
+ "85a8feec41baac1230c5": {
+  "text": "Lili éhes. David nagyon fáradt.",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "caaa07187bfbcedfa44b9dcb8c4b6f715bca816fff827005020a22ab607657d3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "881e4726a21d3e079cda65133c9a0b828cd261747c9d1b305e33be4f669dfd6f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "85c0ce240d983d28fe3a": {
+  "text": "Várj itt!",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d7afd16b6c376baf055bacb457000bcdac78909398ab272cc993c228eddf51ba",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5bc428cb3092d83758cc4ee381d2008c77847e0d35984b837f3b979c3d149347",
+    "qa": "pass"
+   }
+  ]
+ },
  "85c60f579bd2c6479096": {
   "text": "kétezer-huszonhat",
   "chars": 17,
@@ -15790,6 +18581,24 @@
    }
   ]
  },
+ "86821f6abc38f8e0d646": {
+  "text": "A macska mosakszik.",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c60043b25dd6dc7b76f91830702bdb6c91da495463c8732f590b69c56f8ff0c7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "49c99ca81992ab71b0639a44e72e744d5cf30ec6edd3abe63506692a700ee000",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "86a94763e17ef0434b3e": {
   "text": "Harmincnyolc éves vagyok.",
   "chars": 25,
@@ -15858,6 +18667,23 @@
    }
   ]
  },
+ "878d2db6bb16271e01e0": {
+  "text": "– Jó napot! Fáradt vagyok.",
+  "chars": 26,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "444103c1ce7649491668fd89d2fd79a3b11293e867bf12fd2faccb94ca330fc2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1cbb1e8570fb71f50a078781b58d1a90569aee303a84c09547ac176e3240c7b5",
+    "qa": "pass"
+   }
+  ]
+ },
  "87bf2ca403094604d274": {
   "text": "szekrényre",
   "chars": 10,
@@ -15871,6 +18697,23 @@
    {
     "voice": "m",
     "sha256": "9205c508574170710cb205e6f2526083134ed9f2418e70d3a36468dfa5cffb1d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "87d937ac885619898f4a": {
+  "text": "– Itt a bank. Itt a park. De hol van a megálló?",
+  "chars": 47,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1ae7a1d6ded480bdeed4fe92f7fe964d8de58a49f237b3eba68c07cc4c6550a7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9d39e6395e043247b17d47bab4352ef3fe27c868435751e645ab6e2e537fa648",
     "qa": "pass"
    }
   ]
@@ -15917,6 +18760,23 @@
    {
     "voice": "m",
     "sha256": "e52d0216cde4eb8088ef41e89bf7d6b195a6e4431549ee7137e70f9dccabb3b2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "88288cbec585b2ce44a8": {
+  "text": "– És te? Kérsz még egy kicsit?",
+  "chars": 30,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0f413f51eae78ca4e7574acda827730b0a04fabf5c1d09fae3b84d4d7cb8c524",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0fd136d1e0fc6368a40ac3b95c86cebde1f17fd2aad778b4f2e4a409858cb71d",
     "qa": "pass"
    }
   ]
@@ -16181,6 +19041,23 @@
    }
   ]
  },
+ "895d47bebfc71a518f6b": {
+  "text": "– Csiga? Nem, köszönöm! Nem kérek csigát!",
+  "chars": 41,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "695dff6f4cadd5f02a8c1006b2753701fd34389b09ebb996b0f454e6137f1d15",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "16e75237c6c1905988be42d7ea1cb4eec322e2a085738efb885687eeab80b5c0",
+    "qa": "pass"
+   }
+  ]
+ },
  "896a68137524311260bf": {
   "text": "lány",
   "chars": 4,
@@ -16282,6 +19159,24 @@
    {
     "voice": "m",
     "sha256": "29e58cdbb1047aee4352ec4a1a39eb3148e4c3467d88a88982d3030d9d41ba06",
+    "qa": "pass"
+   }
+  ]
+ },
+ "89eee95f71f3ff571b06": {
+  "text": "– Apa, nincs lift!",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "da1301af7708d752a280727a9c165d920b88d6c2e8ca340c64184b8ed174559c",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "b85c1f5be99185b8f4265e18d93d750472c1744b5fac1adfcb2d70525cdce27c",
     "qa": "pass"
    }
   ]
@@ -16561,6 +19456,23 @@
    }
   ]
  },
+ "8c40a28a513bde7b89ae": {
+  "text": "vártam volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7cee8694f4c38ba83a31052e96d74271294449ec5a44611e98a8dc2634722dd9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c4b93585d8cf2e111841659c16875cebb660eaf1a25a812a229ac45ee933b805",
+    "qa": "pass"
+   }
+  ]
+ },
  "8c69123789b3f7ca6329": {
   "text": "Tisztelt Kovács Úr!",
   "chars": 19,
@@ -16638,6 +19550,23 @@
    {
     "voice": "m",
     "sha256": "2125d0819af4c39c3deb2a8f30f8a0d4ea1828a778a374d8f1a783c3296b3420",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8d5439f1fbf0ccf33eca": {
+  "text": "– Hét kenyeret?",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8cc2d68007f10ff4f5e26675f51e6db84232a99fdbc6cdd096a20a12cbe99d4a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8bcf5580be661472a37a95306b62413a9e55cb3dabe3b9f9d72255299eda540d",
     "qa": "pass"
    }
   ]
@@ -17185,6 +20114,25 @@
    }
   ]
  },
+ "912445ec8f54f1c071bd": {
+  "text": "Kérje a számlát!",
+  "chars": 16,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "db2b8108da3318acaa59d3cb8da27fbaf9a040b9c5b2d45ad33233362315a708",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8c7e75fff53dadc291baa2941da09566a1fc14b6350d5bf4bbbfb8fea85b69f0",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "91295f8fc5144a9b1df9": {
   "text": "az ágy mellé",
   "chars": 12,
@@ -17290,6 +20238,23 @@
    }
   ]
  },
+ "91caef37a941428a2dec": {
+  "text": "vártatok volna",
+  "chars": 14,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "94c515daa9a886a0217d414889c496908681bbdc320936846f3127cd883f6315",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b8081969f730b7c6ef79e415d488694a114d96ad3d6af6ba7ad9991e177192a4",
+    "qa": "pass"
+   }
+  ]
+ },
  "9221e5f1136743b39f57": {
   "text": "kéz",
   "chars": 3,
@@ -17379,6 +20344,24 @@
    }
   ]
  },
+ "924cd43db344c030185d": {
+  "text": "– Nem, Lili. Az irodában mindenki éhes!",
+  "chars": 39,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4f13da51ab6a081c9dff60c6f8b28d430d0e51232395481abf0f81c52d05da62",
+    "tries": 2,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d3b6d32972b59df7103a4904e75b64b0bdaa9e52226895df6bdc4e97684b7481",
+    "qa": "pass"
+   }
+  ]
+ },
  "92582ac1b53435dd980f": {
   "text": "Hull a levél, fúj a szél, az ősz halkan mesél.",
   "chars": 46,
@@ -17460,6 +20443,23 @@
    }
   ]
  },
+ "936b1bb1df07c63cb26c": {
+  "text": "Péter is ásít.",
+  "chars": 14,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "18d6a82bdf4629e5782f0c9153777fef891105cc8b27a968204d89427a5c865e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cbdc4f8f9ee3d39c48408272ced2ccff71064a8d6be740a72157611a244a1a85",
+    "qa": "pass"
+   }
+  ]
+ },
  "93b39b99d10a79e8b318": {
   "text": "ezek a táskák",
   "chars": 13,
@@ -17473,6 +20473,23 @@
    {
     "voice": "m",
     "sha256": "5dc4c1cc1d7ac41ab8a4c443bb71d2b8b96e17c881671310d8ef0dc4fd0c96cd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "93f9a079c9fb9af5f172": {
+  "text": "Esik az eső.",
+  "chars": 12,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c27ac6872c3219b37189687fb6090360346115235e4a091c55efb3594fe5f2b6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4da33821a3f8bab21c1ab3a314bd31b72bab049239e09a61a08946a52d2e5b82",
     "qa": "pass"
    }
   ]
@@ -17561,6 +20578,23 @@
    {
     "voice": "m",
     "sha256": "4ff5ca12a80f08a2156c365714bce6877db59ae903296982b62c6743118f2370",
+    "qa": "pass"
+   }
+  ]
+ },
+ "950576a3c386123779a6": {
+  "text": "Kérjétek a számlát!",
+  "chars": 19,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d3adcb2f4bb62fbd7c07bdfc3416647a02c18b385782bba5f5f865ae1a663032",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05375738fb8dd6c9381819255db851c0522b5b02f5d4f01b136495f7e72a351f",
     "qa": "pass"
    }
   ]
@@ -17798,6 +20832,23 @@
    }
   ]
  },
+ "9731c83933f58cad3d02": {
+  "text": "Ha nem esett volna az eső, kirándultunk volna.",
+  "chars": 46,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "25458bdff1479ccaf130d66b825da2a1b2fe728f23d27f4269660378036dcd9b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ea44355380bfecaaf6c64af2e6fc781deb3e8d22b5e46815cbf7f5663d68dabb",
+    "qa": "pass"
+   }
+  ]
+ },
  "977fb74ec7e5acb139ab": {
   "text": "lövés",
   "chars": 5,
@@ -17996,6 +21047,27 @@
    }
   ]
  },
+ "9910d140b7f6936ab9ba": {
+  "text": "Emma, David és Lili itt laknak.",
+  "chars": 31,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "05983833ba16a9a09f2186184a0ebee813c1496ad0bdbabad4ccb926db49c7ed",
+    "tries": 3,
+    "qa": "listen",
+    "heard": "Emma, David és Lily itt laknak.",
+    "why": "word error rate 0.17"
+   },
+   {
+    "voice": "m",
+    "sha256": "869419a60359a0c5ba1b68a1293a01ef3119b18e753e349d6d9bfb321b0fe525",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "997a146b9ffef4f725fc": {
   "text": "Kérem, hogy töltse ki ezt a nyomtatványt.",
   "chars": 41,
@@ -18186,6 +21258,23 @@
    {
     "voice": "n",
     "sha256": "26ecd9676dbb2c05dc670dd88714b3b5a406225e9667b5ad8a9c620a2bc913b7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9b1e66f98ac7201bcc0b": {
+  "text": "segítenél",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "616213c593b241c1103caecbcb8aed60b9aa0ca993064af3aefbee5c1e6cb762",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1c344939f484fbde3876a69328939fd94eb250fdd41a3bd8f87eda870f093924",
     "qa": "pass"
    }
   ]
@@ -18439,6 +21528,23 @@
    }
   ]
  },
+ "9df2dbc4262fe9db0885": {
+  "text": "Dolgozni fogok.",
+  "chars": 15,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d73261117c1f26a282bcaf497f91d28369fd695196444f548345854c3f3e73f5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3bebb1ce2dc47a5b887760f3b3399fb3f97976e591073d95aec95c7482b622a2",
+    "qa": "pass"
+   }
+  ]
+ },
  "9dfd0333d390b6ba0c76": {
   "text": "négyszázharmincegyezer-háromszáztizennyolc",
   "chars": 42,
@@ -18464,6 +21570,23 @@
    {
     "voice": "m",
     "sha256": "66b9e394d5b7afdaee9f337854785431109d368927d42bd2fdd5bd2dbfd7c05e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9e3d73f3152eb9eeedc5": {
+  "text": "– Három emelet! Itt a lakás!",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "20627e2d1bef4091e7e131889d9a61d4f7b289367e659272de625f8b3f7f920a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ffb822b5a046bb760585c25fe4f94a6fe058dba9771c8be02169540f15338ed8",
     "qa": "pass"
    }
   ]
@@ -18523,6 +21646,23 @@
    {
     "voice": "m",
     "sha256": "2fe126cf485c335196e99002218c73fadee9d245e6fe96b20e5e60c5bd4713e5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9f04f246deeacddb1913": {
+  "text": "Reggel hét óra van.",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c7bac77d019bce42265953604479e0669f04c7b08fb7706eb383040088ddee25",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f6a29d2ed3360220e9c01805f98fc8b47161e555548bbd7520d2d5c6c1d75a9e",
     "qa": "pass"
    }
   ]
@@ -18679,6 +21819,23 @@
    }
   ]
  },
+ "9fd3135967f0ab34dd0c": {
+  "text": "segítsünk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52371b84d4d4e530b99dd665b705d9981910016c912890c6045e226e62a7c644",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "efe2daab189ad24da341786b00ed0273889630f52e930f17c1417282af02f49e",
+    "qa": "pass"
+   }
+  ]
+ },
  "9fe3ee42eeab133ee523": {
   "text": "június tizedike",
   "chars": 15,
@@ -18721,6 +21878,23 @@
    {
     "voice": "m",
     "sha256": "0b89f87d20cfa3687315939f5f97995e2f86e1639e83fe5814b7165069828d4e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a02171b3330a37335616": {
+  "text": "– Miért van tojás az ágyban?",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "84b8e020c3ed1592e89d3ca45b570e56698b025b907fb616389879ac85b81b18",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "67224944ad1368050538ea1b998cdc05256312720cfb07667782d1b79e645f62",
     "qa": "pass"
    }
   ]
@@ -18789,6 +21963,23 @@
    {
     "voice": "m",
     "sha256": "5100476f498df572bc6c313ee2828a444ab3c98d35b3f1a0d3a4ebf87d500802",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a0ac1fbb7835ab08423d": {
+  "text": "Reggel van. Emma nagyon éhes.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c4674f0b97a75ce24f0491a911e2912caf5f789ce1f0c6789423503158ee698e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "31158364a68ab57e58fa1cef4181634fae25a8561382ecaaf67f7899b087d7e7",
     "qa": "pass"
    }
   ]
@@ -18905,6 +22096,24 @@
    }
   ]
  },
+ "a11973a24694ef556926": {
+  "text": "– Apa, jön egy villamos!",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "58b00f9af914fc325d74a97a4d91627ab9934dec05d11cabec3a2c9a10efeb18",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "d3b4bb7e8026d30b8b233c90f94311a800d4632a1c7dc22a3fea8d52fe75d628",
+    "qa": "pass"
+   }
+  ]
+ },
  "a199da662c314c6e15be": {
   "text": "dolgozni",
   "chars": 8,
@@ -18959,6 +22168,23 @@
    {
     "voice": "n",
     "sha256": "7b6852bedcc9b85656334321b8f008836d6749258f4d91f1a82429ccd8be44c6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a219eafc61c7c87cb01f": {
+  "text": "Fizessünk, és menjünk haza!",
+  "chars": 27,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4edbb4b485ee8d813ee3b50a271adeb9fb54baee5b1655c61cee0467d94bceb5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "10a6a6e2251265e1627660a57bfa1d4cd37747a6da3f14b946924f2fbe572d2d",
     "qa": "pass"
    }
   ]
@@ -19215,6 +22441,23 @@
    }
   ]
  },
+ "a4bd87b53354aef51a9f": {
+  "text": "Nagyon boldog kutya.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "aee251238cd3ec38b490fe748f8e9577303af1f634ae5e3da2d239d4d0cbc974",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fc8c1533cfe0669aac14ac755294ccef0c1c95c4c9bd53bab808ac748eb4eb79",
+    "qa": "pass"
+   }
+  ]
+ },
  "a4d028e8594dd99c2b2a": {
   "text": "gyümölcsöket",
   "chars": 12,
@@ -19244,6 +22487,23 @@
    }
   ]
  },
+ "a5481f56746540a9b6e6": {
+  "text": "jöhet",
+  "chars": 5,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "416a03ee78f3aa944603d799db0a632cbcbd1c9f7a1b009d1ef3252fc64ade70",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2abe91de949840030ce2c19f4ee7ee267c4f37715250d654a5aaf3b04b7cc170",
+    "qa": "pass"
+   }
+  ]
+ },
  "a57e78c86abc8f4f51c3": {
   "text": "a ház",
   "chars": 5,
@@ -19269,6 +22529,23 @@
    {
     "voice": "n",
     "sha256": "ab4221eac5673274faa4e5685479be27d6dd3faece612cce8a3663d3b4757761",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a5a1f1210076bf6e0510": {
+  "text": "– Nagypapa! Mi van a hűtőben?",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "765a11cedb725a0c1b51246635e1e25006f256fec81d0cded9460e1662c674df",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e5f39512a21817ea67e57d2ba3e40143408fac4b61f7ef1b70b7bbdf013fca38",
     "qa": "pass"
    }
   ]
@@ -19514,6 +22791,40 @@
    }
   ]
  },
+ "a741d1f66204205733aa": {
+  "text": "A villamos elmegy.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ba0ba51fdc9559d79b8b86cd8deb36dba8eccb8a130869d9cc394ddf34e948b9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d7bf9b3a94c0fbc18712b120254a6cd016be5f8c8584023ff5d8efd498ade69c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a75a2eae36bea4623c99": {
+  "text": "olvasnánk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f97c247e73c47bbf1eb53ec1d125c95fd81655d6c1ae7ca82177b06dc299afbc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0a1dc03bda1faad00f060e46f6c73cda7ee45b0a57d1b9748c641f6e045a1c92",
+    "qa": "pass"
+   }
+  ]
+ },
  "a7761f5e1accbcf3d2b7": {
   "text": "táskából",
   "chars": 8,
@@ -19657,6 +22968,23 @@
    }
   ]
  },
+ "a97d2540ed8c21d2989e": {
+  "text": "mehet",
+  "chars": 5,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a9dc925080348b4c0a3ca14a326edb471aebdf37a08ab326193a097696074077",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5c7bffc3887117c0a3d513971f4c165b105fd344adad1f26375e7128634c5da5",
+    "qa": "pass"
+   }
+  ]
+ },
  "a9f04614d0a33c89357b": {
   "text": "kávét",
   "chars": 5,
@@ -19721,6 +23049,23 @@
    {
     "voice": "m",
     "sha256": "ed8c65fac8991e1047ef0bda14d918741c844984fbaa682e1a531098bfe45157",
+    "qa": "pass"
+   }
+  ]
+ },
+ "aab47a93b9b4e19aee3e": {
+  "text": "David még mindig térképet néz.",
+  "chars": 30,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9f878394e3bf0e51c8252b53fa5e92c8c0511cd12e0caace5112120fcdb22d24",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "61c338bf5fe733850e3e76640a2fd8f826665442f0ca6a07579b5f1549789dc6",
     "qa": "pass"
    }
   ]
@@ -19831,6 +23176,41 @@
    {
     "voice": "m",
     "sha256": "d59559fc5f25aae8f9d453abd3aa0ccb9146e8f846c97890905bb8b65f0a255c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "abb92bdc3e181695d4b8": {
+  "text": "Ma este a házban mindenki kenyeret eszik.",
+  "chars": 41,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "07006d20e05b3bc8e3f4ee20221efa9e8234fdb21e039c5b1d10a01482a1c1dd",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "8a549cf4d9ae5207716744cf549e91fe4c4a9a1fc9ebd71ba82a00963fd07eee",
+    "qa": "pass"
+   }
+  ]
+ },
+ "abdf1a5fc64f2f1ae9e8": {
+  "text": "jöhetek",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7dd66a194add8849ab5206f3e4c6979d78b78681538a539a7e93a3072838cb3a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6dc7d68e027fb22514cece52f7d2696337830f0724408125005d2abccd54f3a1",
     "qa": "pass"
    }
   ]
@@ -19969,6 +23349,23 @@
    }
   ]
  },
+ "ac8b789d63bfe9b34198": {
+  "text": "Megint reggel van. Hét óra.",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a3cc89dc7effabda8875514f64bdc64ff08148674f3f159e5cd5db366a08b8f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "27cee4bc5cd42d50ded7b09eca70bfbc79ddbdd803aca2d881727b42858db008",
+    "qa": "pass"
+   }
+  ]
+ },
  "ac8ecc0d1b9369d6fcde": {
   "text": "Van egy autójuk.",
   "chars": 16,
@@ -20034,6 +23431,23 @@
    }
   ]
  },
+ "ace798082122758a7d4b": {
+  "text": "Jön a pincér.",
+  "chars": 13,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0156cd24f10695420e72765da485f61c9c15630a00098612ef7ee8be6034fa60",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a15dcae7062cdd835c01d43aaa6dd573f18dc762aff163d0ebda7ae248528ea2",
+    "qa": "pass"
+   }
+  ]
+ },
  "ad4762416ab8bee9dc0c": {
   "text": "dobozról",
   "chars": 8,
@@ -20047,6 +23461,23 @@
    {
     "voice": "m",
     "sha256": "e6b66b9dfcb25209f2c138bde7228399b03b86c228e7248b1cc4cfe5e79cc6e3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "adae3444dd1ab3ccab5c": {
+  "text": "kérnétek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "76724914feeeb45d0e54378dde76f0fd6487e8eccc49ba8378050ad2ca624601",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "459c2f5dd798dac9d79e99c92bed541805b66cef57f67fc0d071471ae68fbc18",
     "qa": "pass"
    }
   ]
@@ -20092,6 +23523,23 @@
    }
   ]
  },
+ "ae2704f76108ffb103ba": {
+  "text": "– Egy perc, Lili! Nem jó ez a térkép!",
+  "chars": 37,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "91f349d6a8a3ba48861fe5a321df74b1b69eaaba22910f39954c514e4c9582c0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4a0b0b8f1afacaf4577ea0e51d3e5156a7556eb62b388ab4c779444032662da0",
+    "qa": "pass"
+   }
+  ]
+ },
  "ae7f0ebbc328130cf40b": {
   "text": "nyolcezer-nyolcszázkilencven forint",
   "chars": 35,
@@ -20100,6 +23548,40 @@
    {
     "voice": "m",
     "sha256": "b2372e9d7d45809c6f39862f84f498d8c5b4fdeeef15a51bbe2ec7f668aeacd7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ae83cb5763ce1bdd1718": {
+  "text": "tegyen",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5434a57b270edceea5347c16e23189a3ba8629eb213cfbc06b51c467ac117183",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "29e248816895f0e9e27b9988c2551cf4c970345b6ebbea984604d33c2cbbb23c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ae8f7abefa509af55dd9": {
+  "text": "Meg fogod csinálni.",
+  "chars": 19,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a088fcad1f178886ea9798d658032c5a2ea90c2cb4a579b147dfb0ac75f507a9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "24c8ff86f15710af8339e59ac082d72632ee1fbb14592a1b03ab662f2fca8b8c",
     "qa": "pass"
    }
   ]
@@ -20134,6 +23616,23 @@
    {
     "voice": "m",
     "sha256": "7c1f447f7ba7e61cc037a4b11d33cfa6e1ea364eb7341d4b33bc0ddc8ea9bb06",
+    "qa": "pass"
+   }
+  ]
+ },
+ "aee879644bc3ab09c0d5": {
+  "text": "mennétek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0796d2b59c8ac5b57b255d0c36ccca174a102dfc9af4860cb4d3c9b7d1208825",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1396ac38fefee337e356e9578f99e13af8686e26dfe758c6ffd97a45a91d31e3",
     "qa": "pass"
    }
   ]
@@ -20328,6 +23827,24 @@
    }
   ]
  },
+ "b100b0b9c7cb29c65fb0": {
+  "text": "– Az is a hűtőben van!",
+  "chars": 22,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "45a54d31c5ce5449710df85e1c7df252bf79d6b2ffb6af0c2e1b4e43f1cc9070",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "b5bb29472177d20f3d593e1ac49bf921688e187d040f77b6e5090e744e538782",
+    "qa": "pass"
+   }
+  ]
+ },
  "b194ce080d1e3a5369b2": {
   "text": "Nincs autójuk.",
   "chars": 14,
@@ -20341,6 +23858,23 @@
    {
     "voice": "m",
     "sha256": "7196d75fe2e7c2b99fe8fb0141199ecc7591924939a46a455858234f9140b738",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b1e13a51c526306cf7d8": {
+  "text": "mennének",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8bdf6447d1a9b17068c0ecbbeb79887555b6177bf7733d7d00c47ce3bfb31bb0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8098413afc286238131420abe5a9b9762fbf6b0b404c28917cd820a9e5cb28c7",
     "qa": "pass"
    }
   ]
@@ -20527,6 +24061,23 @@
    }
   ]
  },
+ "b2c52546fc5335441fc6": {
+  "text": "Várjunk itt!",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "51150ccc59e4c86c8e4d17196a46dd7f1c808a7d81d6bdf1e2391387bf4252c3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "338202efaa06ff3f303e9be63cd4bcd395d2ea157b5c559e05f0605b588d0720",
+    "qa": "pass"
+   }
+  ]
+ },
  "b2d3090b1ee3a2cc07c6": {
   "text": "örült",
   "chars": 5,
@@ -20583,6 +24134,23 @@
    {
     "voice": "m",
     "sha256": "e8399040cbb28a645b14d964dd481532c09c586070dff71e39ae70b0c759fa10",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b3008dd7b731c9f62264": {
+  "text": "– Már nem kell esernyő. Kér egy kávét?",
+  "chars": 38,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4bb9996600076b1289579c39d2d38344e29a9bd8c112ac0bddd22ff49387203e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "89dc45e91a80b34c945443ecdf3658a2cd862ece4c3b634c92eb8cd7c28faf06",
     "qa": "pass"
    }
   ]
@@ -20756,6 +24324,23 @@
    {
     "voice": "m",
     "sha256": "9e5e8a8aaf1ed9a167e9f2f8abb53c7f5d9cb7136d97c5dc4de838c08fcc69d1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b525df9769993f8f3ec2": {
+  "text": "– Brekeke! A hold a tóban van!",
+  "chars": 30,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "85d834cd8c8e2edcf0706154d362de9ce28f071e3ff8b89732d7843f37d3bad2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f628f87b0109cc367f03630516b18057c7355853f41ab7052c8e42c258534fb1",
     "qa": "pass"
    }
   ]
@@ -21016,6 +24601,23 @@
    }
   ]
  },
+ "b6efda344906dbc7df70": {
+  "text": "segítenénk",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bc5d314a933136a148b7d10b6720d8237b1d05f652da2d6e346c066e8b81991e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5d65eaad689d33aa4a896d50d099731342b2e5a1bd140adbaa12abe7d146e58f",
+    "qa": "pass"
+   }
+  ]
+ },
  "b6f2b785c19a05759887": {
   "text": "Anna olvasta a könyvet.",
   "chars": 23,
@@ -21058,6 +24660,23 @@
    {
     "voice": "m",
     "sha256": "11da9ac193d9ed4a1c6fa778c36b062ab3a9cc5ed0f782dec539be28a5598de1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b7b1f0ad4b3616b3cdc0": {
+  "text": "A tányér megint üres.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "859505f04532fc2fa112709f116ad7fbc04fcfd06292053f6d80b02f70e4999c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "af42e5b7985039f6bdb6d0bf3b6458cfc9ff2e14aefd7d7f92233e4533089886",
     "qa": "pass"
    }
   ]
@@ -21130,6 +24749,42 @@
    }
   ]
  },
+ "b94d3a1eef834db89925": {
+  "text": "Emma csigát eszik.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4dde8e7c910cb394d9848a238fb7b4f220b44f1ba0d08b2dc8c9d1d13eb49a93",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6b52f4badbeb6a34d511ff0d2bdba8a0fa923a09b59820b4f338e87fb8927ec4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b96db79243ebb58d6d62": {
+  "text": "Tom levest eszik. A tányér üres.",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "27f38a20fbfe609541da537d627fe166ebf9cca7da6c8fc82352d3b3d7de2d0c",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "35668c9234c8e08471ff795d4aa85e43973a0da24394cd662655bcbc9302e11a",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "b98df4a9798193870eda": {
   "text": "kar",
   "chars": 3,
@@ -21189,6 +24844,43 @@
    }
   ]
  },
+ "b9c37c3b36851a0d4602": {
+  "text": "– Az ágyban van?",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6647a3e3c6a53d0bf6d4dea8d72f90a20d5946f401bb428544c8b21cc8195dcf",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "b4cda6570276d9a69b17f2810f9f5dbb5590a3ae33eeaafd2b86fc75ba03f590",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b9c5465f2cb869f0c50d": {
+  "text": "A hold a tóban van!",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "68b5ef98a49efdc2c20060038f789ed98df18132782f60613039900250d993cd",
+    "qa": "pass",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "c8979fa6745f65d437118c297a22730438e76be3d764f1eae7e5b5a72c93156c",
+    "qa": "pass",
+    "tries": 2
+   }
+  ]
+ },
  "b9cadae39b66b518226c": {
   "text": "Ezt kérem.",
   "chars": 10,
@@ -21236,6 +24928,42 @@
    {
     "voice": "m",
     "sha256": "6c4e04ff15abd8d8f690b4bedaaea54cb6887ef319306fe3ff6e98f858b0e64a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ba1b73d5f5bd0bee7969": {
+  "text": "– Gyorsan, Lili! Hol van a térkép?",
+  "chars": 34,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "176dcc21e38a65a9bd2dae072b6f4084e453bd65b35dc825429738d0b247f969",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5bc7de6f77cfcdb506a57aa24780aedc95e884fab33ac891bfdcb0272b82609b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ba1b8b3bce29c42d8571": {
+  "text": "– Jaj, szegény csiga!",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "53b258be89f8fd233a6394c7efbd97349b769f8ab2c6aa2eb6c8133deac8ef48",
+    "qa": "pass",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "bfa20c0be1ab01cd2345d73ee786b76fb6c6373bc5c0cd9e8c2708911e27d50a",
     "qa": "pass"
    }
   ]
@@ -21296,6 +25024,23 @@
    {
     "voice": "m",
     "sha256": "cae25243b3a2b5a5e0ff6876e3ee3eaee88736b38967e1c55185e0957cce5b03",
+    "qa": "pass"
+   }
+  ]
+ },
+ "baf317d0a3f07e9f81da": {
+  "text": "– Jó reggelt! Mi ez?",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "99bb71e2676c6d0883bd41ec490b6ec498df69dc3331c873c2fde6243b42c064",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1431f1f0ee9c5d794f12da866cc67eeca4f17e7b3ec89bed32e95b65e9a31801",
     "qa": "pass"
    }
   ]
@@ -21497,6 +25242,23 @@
    }
   ]
  },
+ "bc9b4f61596d7788b7fc": {
+  "text": "– Hol van a szemüveg?",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "97b6205627fc3230040aa5b38bb0fa8afd800db28d707847febae738dd9ed245",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9db73102b2f6a6bd2d58bc0008d3f20e8cfe2caf4ae44447188b77fce4537c6b",
+    "qa": "pass"
+   }
+  ]
+ },
  "bcc9d8af18308b1c74c6": {
   "text": "pihenned",
   "chars": 8,
@@ -21647,6 +25409,41 @@
    }
   ]
  },
+ "be02dba349d3dc67cd91": {
+  "text": "Várjon itt!",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3d41389575b329246d87d8a58b432e3384d9dcdc61d305fea20d99776c2a8874",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "abecd321e7baee5b786641a53c1088eec423cb6a2645042422dbbcfca47865c0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "be14861d6ddaf295f3cf": {
+  "text": "– Hol a hold?",
+  "chars": 13,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "55c9332716b2336de98ebeb8a5ff0de253cfce89494be8c94cbeaa5b323d9e1d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dd776e6b6f41df5663f46eb0fc211b3885bf895fb059098e7bcffae481a76972",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
  "be2ca0bd89b4cd24203e": {
   "text": "Kétezer forintért vettem ezt a könyvet.",
   "chars": 39,
@@ -21715,6 +25512,40 @@
    }
   ]
  },
+ "be8f1e148e6a643e2b41": {
+  "text": "Ez a ház.",
+  "chars": 9,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8c4d13a993d65993cb224098e15b391d1e6e6d0a4c5424309969b9f2950ffab0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b5714582d67c6c9cf7ff48c882fc9fe662eeb24c398648d2ffeb8d7838c69902",
+    "qa": "pass"
+   }
+  ]
+ },
+ "be99a8d5bc08703f1664": {
+  "text": "– Apa, jön még egy villamos!",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a7e50df4ee4ea457b964ea9ca42c14652a6e25ed8a328717f1160927420b6d70",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fdf48d345acb127a586fe3f1860cd641bca0c917a8987efa557b660fbc2b54c9",
+    "qa": "pass"
+   }
+  ]
+ },
  "becc5515d298245d3856": {
   "text": "dolgoznom",
   "chars": 9,
@@ -21745,6 +25576,23 @@
    {
     "voice": "m",
     "sha256": "ae4b811bd1e365421081aedf9b616760bc0b452c94574270dacc7c1b95c03a58",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bf23c064b1965d04af81": {
+  "text": "Nagymama húst hoz. Sok húst!",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1955da0f6a4ec16501c9a7907cdc2f3dde23339c3b93ab522f32e9262865a5fe",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b321e720296b6923579a769c01906f133c064c548dd64de8b39402ca1108f07e",
     "qa": "pass"
    }
   ]
@@ -21824,6 +25672,40 @@
    }
   ]
  },
+ "bfeff22e64ff0161851f": {
+  "text": "– Gábor? Én az ágyban vagyok.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6a1453db19c2bfaada73c46185d1178762e6c9aaf77cfa9c57c3564da5c89619",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "75d61a774852d3d7a833666ead4f5505448f77e93805626728fd9e0c830bb10e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bffdd6c8a0d073a979f4": {
+  "text": "A konyhában van egy asztal.",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "72fc662cfb0b437a4a8e8cd9a94775e6ad2e26e12465477baca94af1b856f30c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "44d8dcebcd5106404c5ff0a908cd88ad6deb4d9590c4036375a233e073fff39c",
+    "qa": "pass"
+   }
+  ]
+ },
  "c02ffdd0239fe13b0f3d": {
   "text": "Beszélhetnék veled egy percre?",
   "chars": 30,
@@ -21840,6 +25722,23 @@
     "qa": "listen",
     "heard": "Beszélhetnénk veled egy percre.",
     "why": "word error rate 0.25"
+   }
+  ]
+ },
+ "c0662f27e85d77e6418b": {
+  "text": "Itt jön Kati néni.",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "db17be1d5addfe6852fdab55525382543a3e972d8406009961ae9b75655ad3f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d7d0133241bb55ff25de299e48c41bbcfb55bb0c95f089321d2c78629f09a45c",
+    "qa": "pass"
    }
   ]
  },
@@ -21924,6 +25823,23 @@
    }
   ]
  },
+ "c14a9159e0e31dfda9d2": {
+  "text": "Itt egy pad, ott egy tábla.",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8f8b905186dd5dc8636f3ae878f1bab3aebe96336148e1381f2720c5d528e46c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "43d87c8b11f1a0c342f2e9f76f323cb2bea462cf57c5322474f61fc75d12d4d7",
+    "qa": "pass"
+   }
+  ]
+ },
  "c181fa45bcf31a9c9052": {
   "text": "fél három",
   "chars": 9,
@@ -21996,6 +25912,23 @@
    }
   ]
  },
+ "c1bb84c29f68f10082cd": {
+  "text": "segítenétek",
+  "chars": 11,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b31e906fc8aae388295948e656e34592d820ff5b606050d42c669c0ec8867d22",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "845ac372f0337318e536fdc6a043841acc4408e2b64a9dabf356228d7865018c",
+    "qa": "pass"
+   }
+  ]
+ },
  "c1c0c8dfd35879165e70": {
   "text": "Ismered Pétert is?",
   "chars": 18,
@@ -22009,6 +25942,23 @@
    {
     "voice": "m",
     "sha256": "01f0310d9ba405e6afb021bd68ce739b43bb3c2720a8d8182c280e91ae13964a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c1d5f52864414955a996": {
+  "text": "Mindenki nevet.",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c93f5594bc98c58435b7de6ad1238504837b0cd1b5bff94c67771cfbf9cf428",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a58a9f84f19301ed3e5ad548cd15ceec940b0f62d65706126b9d8aec77b7e92",
     "qa": "pass"
    }
   ]
@@ -22047,6 +25997,24 @@
    }
   ]
  },
+ "c23add07f403cc98595c": {
+  "text": "– Tom, kérsz levest?",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "49e7b4e4cdc618c8e7f8dd00dd53d257e7e568ced3378e590c69303686fe2c27",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "495c46ee1ff7580c06d70239bb945919364d0c57fb5c0bf90cc57130720ee4ed",
+    "qa": "pass"
+   }
+  ]
+ },
  "c24dbfe85a6393e8835e": {
   "text": "kérték",
   "chars": 6,
@@ -22072,6 +26040,23 @@
    {
     "voice": "n",
     "sha256": "266c1b3e629fe29b746b3ca09f8f5dccadcc9cff110182663c1d59e223d12385",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c2bf1d4e21ec51a2c73c": {
+  "text": "Péter nincs a konyhában.",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "51ded12c2ef747eb8f53c812535b261d9f899add9efa608de5c2b1420f3bb4d4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2d26c08c7a02b351e7f4aaeb4f75db45e44998808b1a8f399ac0fa6c29a5389a",
     "qa": "pass"
    }
   ]
@@ -22110,6 +26095,57 @@
    }
   ]
  },
+ "c35deadb04719887bcf2": {
+  "text": "David a megállóban áll!",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b5b9a1ad851368d4d3dcb3c25d92cd3f7dd676208d7c5af509c3cb9ba6a2af58",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "323b43326399c9f6ffa16ebbca31a34374e8a13cfe3283b15ca291e1e39edeb3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c37a77689cf665a6d640": {
+  "text": "Egy nő és egy férfi a kávézóban ülnek.",
+  "chars": 38,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "14e203ddd5380f1f4a1dd2f8887a5357c15395aaad9fc8cf5d3feeccb8b6f4c4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6c062e1217d091c1be694a14832180415881774f2c851fb6353ecc39b1ba5c0b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c37bab4eccc1f2d402fe": {
+  "text": "De az irodában nincs senki.",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7efb6e36d0aa6bb3e36c6ee83f4a96ccbbe05138fb0ec9a627533c6c04200835",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6598c8724d0e6d1afad754bca0fe7453e90915c0080964ac0df8a3786939f91a",
+    "qa": "pass"
+   }
+  ]
+ },
  "c3b3a33dd74f3ba03510": {
   "text": "fél egy",
   "chars": 7,
@@ -22118,6 +26154,23 @@
    {
     "voice": "m",
     "sha256": "52c87320f5ef8a0e64e315e06c38de0737d29a4b2193cecce70c4370c0fd2985",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c3b54e77eede39be40ab": {
+  "text": "tegyünk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2ebbae1027c2c35f5f271a5a4b41059f87c244875d340ccdd35c5808894aa7ae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "493e11c0d38257d02d38315a1408d9eda9fb4d065a2e5c060ba9ccbc0fa8b68d",
     "qa": "pass"
    }
   ]
@@ -22202,6 +26255,29 @@
    }
   ]
  },
+ "c435de0b7af16558d493": {
+  "text": "David és Lili megállót keresnek.",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "469357c5c02e13d95441c8fd5e149412747600810b940758f4b0ebdf5e846a93",
+    "tries": 2,
+    "qa": "listen",
+    "heard": "David és Lily megállót keresnek.",
+    "why": "word error rate 0.20, a new take was heard the same"
+   },
+   {
+    "voice": "m",
+    "sha256": "bce68be0caca68e49dc6f9dabdb4f018cc41cf6ae28fc51b482e7dd81877a0b5",
+    "tries": 3,
+    "qa": "listen",
+    "heard": "David és Lily megállót keresnek.",
+    "why": "word error rate 0.20, a new take was heard the same"
+   }
+  ]
+ },
  "c4b83ba80c758b0685a9": {
   "text": "a lakásomból",
   "chars": 12,
@@ -22219,6 +26295,23 @@
    }
   ]
  },
+ "c4e449fead8507b41b7b": {
+  "text": "fizessen",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52154a47deeaa0cc59b17da4ad00af9e0c2aef6e50f19af5a209d662d966ee71",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "82545b20faf4c964d277dd64db00163ebbf5ad94006b993eaf0ef28cfc123454",
+    "qa": "pass"
+   }
+  ]
+ },
  "c5136f4bcec24b7ab797": {
   "text": "olvassák",
   "chars": 8,
@@ -22232,6 +26325,23 @@
    {
     "voice": "m",
     "sha256": "4864a4dffc7b0c906c2d47686e15eddade6571adf93781f6bf6dd180ef2e05ab",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c514c94b9cb4b66490d5": {
+  "text": "kérnének",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a5c4d21d3501df28e443ed676d06a6281d79d639ad3903ba55ff65b6fe9f7844",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1a53d58d81fb4a2f3e0563aee968c5a6f9bd9f76d6f98ff4611bbb6a1d036076",
     "qa": "pass"
    }
   ]
@@ -22440,6 +26550,23 @@
    }
   ]
  },
+ "c6b2dca42f11fb8dcbc0": {
+  "text": "– Kutya, hol a hold?",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a97f4c6ac927dea314e97ae4f9121994489a8d662deb8bd6bad27dcb8be91c31",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0fb116cefb09c1b97a6f8a2d2c127fe42bde091454299409713236c555352119",
+    "qa": "pass"
+   }
+  ]
+ },
  "c6ba18e0e6a3ed7a20f2": {
   "text": "kés",
   "chars": 3,
@@ -22482,6 +26609,23 @@
    }
   ]
  },
+ "c6f65e8b9498f79ea390": {
+  "text": "– Akkor ki éhes?",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "27e47d548a6c9dec9ebc54cfd096a7a066bcdf48c9d98cec58f9c91f619da279",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9734f9abed923ccd51cee2e3f9e3381cde0154c57b6239689b3fa429e2e42607",
+    "qa": "pass"
+   }
+  ]
+ },
  "c762ed83d2f6ecd1f89e": {
   "text": "nyolcszáz",
   "chars": 9,
@@ -22502,6 +26646,23 @@
    {
     "voice": "n",
     "sha256": "921908737df5a836c7c43047ff0387dcd04c117828c76c2b042e932a2954e506",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c7866b5663b218f6f7af": {
+  "text": "jöhetnek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c26df1251ede5ed47398d5869e8bd734cf4dc131f2275f08a64311ad127fd6ac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a486507ff247f134ae1725778b06d81439b002f777c5f42104df65882afe8b55",
     "qa": "pass"
    }
   ]
@@ -22694,6 +26855,23 @@
    }
   ]
  },
+ "c8d9eedcf97b69d47215": {
+  "text": "játsszon",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "904e91b4def684a339592d27a83be42e45d2087057ccbdb66a29e36a28752e54",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb9982d263ef6e8eafb247cfe0f7557403c95c5e38e8a21545b606894a6107d5",
+    "qa": "pass"
+   }
+  ]
+ },
  "c8e9c07a78fb43312a05": {
   "text": "főzitek",
   "chars": 7,
@@ -22789,6 +26967,23 @@
    }
   ]
  },
+ "c9dc48986f58908c472c": {
+  "text": "válasszunk",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b29bad178c4792a47c4ec749e35f5428b3aa53c494de4915b071f7d663781a06",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "acf30dfb49ddac5bbd65f70c6e1b086f99765dc2a210e63b50495dd6152d729c",
+    "qa": "pass"
+   }
+  ]
+ },
  "ca1f6c8598250c46752e": {
   "text": "kőr",
   "chars": 3,
@@ -22848,6 +27043,23 @@
    }
   ]
  },
+ "ca35d20ac1401ed39f76": {
+  "text": "játsszunk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d7d085988a44514bd355cca24e28b396335ebfcef276dc1907867328d69a70ee",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "01625097b6b3a5d0b22c190482ee4e0933fff073e73490687734f794789a3e17",
+    "qa": "pass"
+   }
+  ]
+ },
  "cad165ceef6b11301f8f": {
   "text": "születésnap",
   "chars": 11,
@@ -22878,6 +27090,23 @@
    {
     "voice": "m",
     "sha256": "17ca634e5a8fd0dc04931cda584749e7af09150254b7721f64398902151e5219",
+    "qa": "pass"
+   }
+  ]
+ },
+ "caf150dc078063d61f7b": {
+  "text": "– Akkor egy kakaós csigát kérek!",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ca4c4fa9731efbda79d5f1edb368aa474e03f9845c18372ebf1430c0900e3535",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fbb6d224345080f99c0deb378a9d6bf2f1eb47e042daea1562f5282b3157ec56",
     "qa": "pass"
    }
   ]
@@ -22931,6 +27160,23 @@
    {
     "voice": "m",
     "sha256": "7057e82d380ddc58e03bdf07b2ec856640b96638c138a3d2f3214b3de4902a86",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cbe7721993ae301fe89f": {
+  "text": "Mit fogsz csinálni nyáron?",
+  "chars": 26,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4dbfb33dcca6548b744a26cc24836091dfcb829c9a711dd4efacef97cdfd04bd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "321fa88f95eb845acb40c4e5d5e50349a3400be747e0290227283dcbbce1511a",
     "qa": "pass"
    }
   ]
@@ -22990,6 +27236,23 @@
    {
     "voice": "m",
     "sha256": "6c8029fe76831afe1adb004eed2d4784cede28d911152f1c48645be6d8cbf055",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cc3252d73344922ead41": {
+  "text": "nézzen",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d2ab4059f391fbdf2b1da9fbb807a1473b0d4f95765f8582d443449a85cc901b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4095a5bf658565830ed77320c665ba11f5dedbdd8b748d32cdf72153a1f31a61",
     "qa": "pass"
    }
   ]
@@ -23075,6 +27338,23 @@
    {
     "voice": "m",
     "sha256": "7070faa50850b4a4d2641a50e96f50a454d096e4542eb956c5fbff0b336a8cf5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cca3d8cb8abc3ed86e58": {
+  "text": "– Tessék! Hét kenyér.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d2fcd94e01c955beec0759af84cdf32a9da9c8e6c322c2c67165354369b6c6f3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "632ab4c9eac87bf28b9a88003539ca8ffe43e26ccf250a3432c7cac4747c9e75",
     "qa": "pass"
    }
   ]
@@ -23303,6 +27583,23 @@
    }
   ]
  },
+ "ceb9ed1df8a3f35cd969": {
+  "text": "mehetnek",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6416522d7789b569c7d749dc26f827a79c30da5e4324190d4a18054c392fc521",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f8aa588c7e2b3b49e52e73cfe6e22baaebe27875ab26b378438f9f760ce7eab8",
+    "qa": "pass"
+   }
+  ]
+ },
  "cebd6fb70c4dc9bd8bc6": {
   "text": "nyelv",
   "chars": 5,
@@ -23345,6 +27642,23 @@
    {
     "voice": "m",
     "sha256": "4ba849614797d47111334d3e47847305898a7126deb23048111570a8869abd1d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cf73315dcda40190fab8": {
+  "text": "várjunk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "47e972dd1bae6b434326a736ab0c6ff6c137b66b680bbc89e65d312a6dc0c9d3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "23d8d9d4a43d0b9cbafc46bf993b05b766e10ec063a015a1e4eb51b7fa838b36",
     "qa": "pass"
    }
   ]
@@ -23519,6 +27833,23 @@
     "sha256": "3c005a15feea289f5a855fcb97208e00b4d0989af39d51028f760597379d4c01",
     "qa": "pass",
     "tries": 2
+   }
+  ]
+ },
+ "d06ff052181341beadb9": {
+  "text": "Ne felejtsd el a kulcsot!",
+  "chars": 25,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cdf6577b9b0fd255678ec9cfd09587c156e01d0f1494c368b53770d2ca068d12",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5341dde6568394e630653d9cba8600e70d4ce9bae818cb4f5f2cb4ba7f8e3753",
+    "qa": "pass"
    }
   ]
  },
@@ -23725,6 +28056,23 @@
    }
   ]
  },
+ "d0ea9be12e6681a12c7d": {
+  "text": "Az asztal alatt egy kutya ül.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6438aeb6f1a945b3752c723da43b8efb962eed2780372ef9dea8336d9ac4bc85",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c290eba46334b0c2a2ff2f3ec487be27e33210c995170f3db0cf4b6f0bed5501",
+    "qa": "pass"
+   }
+  ]
+ },
  "d0ec5db8f8124973a980": {
   "text": "négy óra",
   "chars": 8,
@@ -23829,6 +28177,23 @@
    {
     "voice": "m",
     "sha256": "96fa397bd77b64b4a1c39ebeb2a98494db4d8396b94deaf4a8faa45352b7c13f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d15669a314a912617a80": {
+  "text": "várhattok",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d816270bc72ab56644cf5189e97aad3b090606ff248c9291e5587aea1cba3267",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fd87c15898d714685deb74f7e9f1fdb22f9a5b7267a0e64d27a2cc255fe2a728",
     "qa": "pass"
    }
   ]
@@ -23989,6 +28354,23 @@
    }
   ]
  },
+ "d246c7f0d1dc5217ccfb": {
+  "text": "olvasnál",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "76c620e1047a38e1e787a50c24278a77376475e8828044770f9e8c702f729219",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3f06e857726eb4d77674955680df69610be692ca6045457535540886d6dca269",
+    "qa": "pass"
+   }
+  ]
+ },
  "d2573a9af5a28493422e": {
   "text": "autóval",
   "chars": 7,
@@ -24002,6 +28384,40 @@
    {
     "voice": "m",
     "sha256": "4360e069d8268c8ea76571c62f4d983be614cd016bcd108323855d3471c9472c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d27e1d74b399a2fba836": {
+  "text": "Cseng a telefon.",
+  "chars": 16,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6dae1c4115c2b42f093bd8e63768e86ed7730325b249896a01caf03e1e98922b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5612b63024e389faf981b5ecf6df0f3d6da78c8e116a9dfc53176ffee879c64d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d28321daa362a15a12b9": {
+  "text": "maradhatsz",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a01ea475835a780f5296f9577a54d82f642842447099d6f6612ba99947db68b7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ab38503b82d236b09559b38366f3de20d6153506f74675a15e2a8bc6548ef966",
     "qa": "pass"
    }
   ]
@@ -24060,6 +28476,23 @@
    {
     "voice": "m",
     "sha256": "2e826ed709d7850ec65503d4b235f010956d7f25725a9bf0f4b20ba3c3cb9902",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d35039a063b0a60b07e8": {
+  "text": "olvasna",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "347d12bce99667ee5889753e02b220d8ca7098eacd8523e46bd07ce57c91a34d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ced28bb8ce366ea093b4811c231d1823042e33210876067c9531dbba6c336b93",
     "qa": "pass"
    }
   ]
@@ -24141,6 +28574,24 @@
     "voice": "m",
     "sha256": "9c206a6d8c1d638cdff2703af129f802c58924585ef2a96b0a8f5f1fabc43c74",
     "qa": "pass"
+   }
+  ]
+ },
+ "d3e945cd72bf8bfab534": {
+  "text": "– Az alma nincs itt.",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2bdca762559e8359e66169257c2f4af756a07d31882517d5ed566446a08176bd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "250ca684c054e4de258571d4f4fe0f55654f781054ed5804d092e36500924be0",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -24390,6 +28841,23 @@
    }
   ]
  },
+ "d5c2689f67658e8824d6": {
+  "text": "olvasson",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "82ff9458a10205bd844a65791daf0b920eb9b121313560c215935584ee220de8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ff220fd39fdaf23bec6c03730704a9fe49e513d3b771468a0ec30cb47ebc7da2",
+    "qa": "pass"
+   }
+  ]
+ },
  "d62d169fe59bee617257": {
   "text": "százharminc forint",
   "chars": 18,
@@ -24410,6 +28878,57 @@
    {
     "voice": "n",
     "sha256": "4cc917bc246f718f8d8a13d5ab96550cc017713fd8d23c0a7fdb306220f4d89d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d66a40265963d5d46a94": {
+  "text": "– Két vagy hét? Kettő! Így jó!",
+  "chars": 30,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1edbc17efd568d31391b391675c8cd1d7190b356eaefd0d3e7b20e1b27820dd0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "657d20066d2e64d0f083991ff1648b237d445805e8231f5ce82021985d0750bd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d699ee0f983ef7de1703": {
+  "text": "vártak volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "caf030b368bce343a461cf55cc4f96bb04dd0481e7f0464599d8dc5a74e22d56",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fe7565bc596b94516db67d36280d0e76cb47754afe6cc85ed0d6046108f3893b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d7003db3cc79b6cbccef": {
+  "text": "segítsen",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "76227d7133476149afa3e8a6af5de9b8fd9b68524f35b17ec18736997d6ce6be",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a8f3d359d35e5820e9976c7952bdbe8162d3e7c6805010d40801f26ec5a34153",
     "qa": "pass"
    }
   ]
@@ -24473,6 +28992,23 @@
    {
     "voice": "m",
     "sha256": "2c5e725730a8c8f24791462b5e106e34227c065ece55508d2d2dc78c8131aada",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d792a9aec6def6a83be0": {
+  "text": "– Nem! Ma vasárnap van!",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b45c2b22989f2e8c1d9960b88d5b5bad3ba711b61ad14f859ac0b4328c36c9fd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "385766c519422f30fddc45e17748d093c76aefe1ae5122463b5981253032e248",
     "qa": "pass"
    }
   ]
@@ -24588,6 +29124,40 @@
    }
   ]
  },
+ "d85d2aae7e4693975eeb": {
+  "text": "Anna eszik egy almát.",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b0f6439f858265add9053214a8873cb2f78feef35ddd95b38242ddc1bcf7de5b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "53d73ac7a24c11c821137f1e54c1d631290e5c077029b91616dd84ad38546ae8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d85ea9bcb1485892f440": {
+  "text": "A víz lassan megnyugszik.",
+  "chars": 25,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e93d9ce6a685d39dea0213906d283c1c471f1525d0e0460cb2ecd673c127d8ac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "58725db6b063dbc27ded8d2621830feb1696825198d8bfde0ed906ab01db5798",
+    "qa": "pass"
+   }
+  ]
+ },
  "d863064a490bd103ccf5": {
   "text": "tízezer",
   "chars": 7,
@@ -24596,6 +29166,23 @@
    {
     "voice": "n",
     "sha256": "45046dd29b68bb5854fe30c62afd56ada8f19d4acac89ab3b2ae5aaeb58b9daa",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d86a8e370225b5386eeb": {
+  "text": "– Sajt a táskában, tojás az ágyban...",
+  "chars": 37,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "43c48c251ffb5238e74142e7051b38b3805765ca96d97538f63a137a06c646d6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "45e090d21d64d6c2ea974fdd1e07f846a63f48f6648e5709cbfadf6ae1f91a64",
     "qa": "pass"
    }
   ]
@@ -24844,6 +29431,23 @@
    }
   ]
  },
+ "da47e85d192ed26cab04": {
+  "text": "Anna éhes.",
+  "chars": 10,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0d2779e3db04277c76adbca78f8fe070d1ada98006eb658e24829747db100d30",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e79e461d5e240e5536e88d4b183b88cf2d961cc8b43a1871281827aa5ac7e5c4",
+    "qa": "pass"
+   }
+  ]
+ },
  "da7ee53bbb051c586cea": {
   "text": "Budapesten dolgozom.",
   "chars": 20,
@@ -24911,6 +29515,23 @@
    {
     "voice": "piper-imre",
     "sha256": "ef9c446a1423775b84631263ffeae667663daa149cdd55c89662342b01572cce",
+    "qa": "pass"
+   }
+  ]
+ },
+ "db308c827262ff59a997": {
+  "text": "Juli segít.",
+  "chars": 11,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "edf8d66c4f0e5015bd85c1ca50cdf2d0b6621d65360f303a4a0ce858428394ac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ffa60cf428557e228b1e1483d92fca17c620c0f1bc145ce63d5b8ba8cd4d3150",
     "qa": "pass"
    }
   ]
@@ -25025,6 +29646,23 @@
    }
   ]
  },
+ "dbd903e15b7e2968d39c": {
+  "text": "Egy néni áll az ajtóban.",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9653d855f27077e82fb15032c63cb88595fec6543c22635e3896461e2675783d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fe91c6c95a296a32a3889645f4adc0a28818069d295267cf11b017913d6a6ebe",
+    "qa": "pass"
+   }
+  ]
+ },
  "dbe0ee7e443e617e4e6e": {
   "text": "nyár",
   "chars": 4,
@@ -25113,6 +29751,23 @@
    }
   ]
  },
+ "dc1e9e820f515c8d7d56": {
+  "text": "– Csak egy kicsit, Tom!",
+  "chars": 23,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "24a8594f4500a602dcc5c48e5994c9e1a2fe57b55037de9bc3da3da221e2460c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "db55bb80986f8454c673f6e13913130285d3357362df68c57102bfb192ae65b1",
+    "qa": "pass"
+   }
+  ]
+ },
  "dcbb33d19a3bfb814bdd": {
   "text": "végül",
   "chars": 5,
@@ -25126,6 +29781,23 @@
    {
     "voice": "m",
     "sha256": "5df328fe97781b0e199b0627c9fbf26bd136ad5aedd6ac40bc2ca0ccc521af8e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "dcefed40a5f11a972cf7": {
+  "text": "– Én az ágyban vagyok.",
+  "chars": 22,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5613e0e5bd59b806a83dfc556cd35809e6aec3adadb25ac897734bd0e739a643",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "90b175cd3dca332c02de4946b69368ee444c94dde266062b49c30b73d9552d4d",
     "qa": "pass"
    }
   ]
@@ -25381,6 +30053,23 @@
    }
   ]
  },
+ "e036ab6a5d59ed80c729": {
+  "text": "Tom, Anna és Nagymama a konyhában ülnek.",
+  "chars": 40,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c302a78c916fa877e6e26ffb85f0ed168af7d8e336036d12f57b80db5717e20c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4a7497db96ecdeae57f917f798e5f8e7be337baf4f3eb1f33da13b4bdbc4a1f5",
+    "qa": "pass"
+   }
+  ]
+ },
  "e0adcf55a1092e93bd64": {
   "text": "nyújt",
   "chars": 5,
@@ -25486,6 +30175,40 @@
    }
   ]
  },
+ "e0ea2c2c7233c08ffb3d": {
+  "text": "Ez Budapest.",
+  "chars": 12,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8142516c6c305d70de8b5f79d2e3e18c52c85fe26906909f50b9a4f54f61e302",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5505fed206e7b096d4b9d7aca587f867901d0359f4466f2c52e4b227de997093",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e0ebab79c660e6b25de1": {
+  "text": "mondanának",
+  "chars": 10,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b7e10ff4555850a9ef53fd93237089755733f69e63f0c92f73f591510f81fbdc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cbd08467ec651d468a336ef0f27db5f770cc9980716751ab4731e179a75b0a98",
+    "qa": "pass"
+   }
+  ]
+ },
  "e124bcd8002b32b9cf79": {
   "text": "Hogy vagy?",
   "chars": 10,
@@ -25550,6 +30273,23 @@
    {
     "voice": "m",
     "sha256": "ec43b2b69ce2d2ad3917d63afec7ba24a3793c0805646e4b23a425b80f2ac7a1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e1c17103365f40425bf3": {
+  "text": "Dolgozni fogtok.",
+  "chars": 16,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "37ca8c5a8bf02cebc5db09ee9691e6bf7328a54b8d11b27882fd4c339b0dcd88",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ccb676a6ad18fc9f3fa5e52eb1badc302fdc1a938775fcb23d4c42df57a592ab",
     "qa": "pass"
    }
   ]
@@ -25764,6 +30504,23 @@
    }
   ]
  },
+ "e3c9fed273b0df8acb27": {
+  "text": "Dolgozni fogunk.",
+  "chars": 16,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "980eb193e21823f43164b5c0099ede1bb248629cd208caadcb85005c1425dfa0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ad3c7a248723f0b887a599111be320049f02e487f0fe479d0604f3fe8d78ace8",
+    "qa": "pass"
+   }
+  ]
+ },
  "e3d6418dae94f3a08f08": {
   "text": "halom",
   "chars": 5,
@@ -25929,6 +30686,23 @@
    {
     "voice": "m",
     "sha256": "5f9f6f8ec316eebf5d900802467d6be3ca42d5820e6404a30398c7d310225ec4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e56b29c244aa0a17a688": {
+  "text": "mondanál",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "738e01d223efdce59c121e50a7902de64024e762e8cd471fefe95a72f14cc53f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "84a1ab7bb9697eedfb040535a3b981d16ae426e1167fc0360d1e764c82402181",
     "qa": "pass"
    }
   ]
@@ -26188,6 +30962,23 @@
    }
   ]
  },
+ "e80981ce1ebdf2335766": {
+  "text": "kérnék",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a930fa7753f037c4cf57b268ae8eef8a739f26d8d5c5c4084bc8f26663ff4cfd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4c37739896f6b502251621659133f1e70d9c77e7dd83d840a017076d8277b2a8",
+    "qa": "pass"
+   }
+  ]
+ },
  "e829f5a09cf4a4af4ef6": {
   "text": "tol",
   "chars": 3,
@@ -26228,6 +31019,23 @@
    {
     "voice": "piper-imre",
     "sha256": "75198cfcae5c194db498c1b3ee29c7061bca7dd4d3c3593fed9c0899fe26b8fa",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e8890638a0a911a8d8b1": {
+  "text": "Ez Anna.",
+  "chars": 8,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7f9fb1d1aa779b3b710f848b44efccebd1d86c56cd9e38a50ae90b34ace0e808",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a5489c1c4975e09ec3e780651102a41be0ee726cb183663141bf3b76d73dd02f",
     "qa": "pass"
    }
   ]
@@ -26308,6 +31116,40 @@
    {
     "voice": "m",
     "sha256": "f1eb2529e57376afc882a662ea27d50bcddfd9a6f8007d5a5f3c946f059cc569",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e9bed920d76479e539c9": {
+  "text": "láttad volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b70d037067534c6c4196ef2d3628dac13793f7fb7e549fb92d7f72d9965086e9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2fe9ed5315ae82517e23dab9b2afe6ce78da15438ced76f3c5ac6eb34b2addc2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ea4884b408e25827719c": {
+  "text": "láttuk volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7b067d08c4eb26c233d0cc9e2a65ab6ae16ff2df80c357ec113f3dd8ab56db88",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "482a3af610fd655b099782c0f067b3af29ac52db9ce324872a6f5e347f2809f9",
     "qa": "pass"
    }
   ]
@@ -26410,6 +31252,57 @@
    }
   ]
  },
+ "eb147d49d9825a628226": {
+  "text": "Gábor nem eszik. Nincs idő!",
+  "chars": 27,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "27db12de2288c730808dc8328f1bf96aef5dd171ed0f36b5b33ecf98dd1d2302",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1ffe9df10414e2d886a7f8eb9fdc5e6df2ae768bee36164195db358aea2c5fd7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "eb706816e38f35bb8fa9": {
+  "text": "A kutya alszik.",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3876a60cb2a74669523714ba922a560bd2056c7328fc9e11bac456723fdac2b8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "90dc547358a546c7d54a57b414007cf8a1dd3d529769c849f84033bb439aaf04",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ec251eaebe911ac69e44": {
+  "text": "Az asztalon van egy alma.",
+  "chars": 25,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a868694fe6bba1daa15f0038627bec9ce0ea6358f953e9ed4ed4eb52589cdcac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ad1f30078a1a0a25f2c04e3072c0165bd415fc73d12019b59de0cd928ebe1c0",
+    "qa": "pass"
+   }
+  ]
+ },
  "ecc700f6f801f31b4c1f": {
   "text": "a fellegekben jár",
   "chars": 17,
@@ -26452,6 +31345,23 @@
    {
     "voice": "m",
     "sha256": "5a44b1f13e2479ab8e46dc5b420a03af21097828ddb208fa605b3dd0416002d1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ecf7eb066238fdd50286": {
+  "text": "– Hát itt vagy, hold!",
+  "chars": 21,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4c402e4be6bd269580605dc845ca2b978a60fb65ce9669cdad2efc0842caee9e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0b6a0dc5951fbe633524b628b219037fe682df906e03aeedd9e6ce5850241982",
     "qa": "pass"
    }
   ]
@@ -26573,6 +31483,23 @@
    {
     "voice": "m",
     "sha256": "52744ed6c4fd1993962eb784c64546b861886b62991562a7689a872d3a10932d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "edd868af718d71e8aeec": {
+  "text": "menne",
+  "chars": 5,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a304086155769a1c689b58bdc3f2faa41c6d337ab9fe971445c9d599078e4c64",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cf243d62ca9d69aa10dca12f53515555799d1c26b8a75e92885bf5c4aa02ba01",
     "qa": "pass"
    }
   ]
@@ -26700,6 +31627,45 @@
    {
     "voice": "m",
     "sha256": "ad612c5d0ea605317a6ed2a202af3054b4f52fd1023e97f55ffa22516dfa8798",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ee7247a943e64d9ecaf7": {
+  "text": "Emma és Lili a pékségben vannak.",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ae8bc1f7caae62f9f51e4e5d86cebb376412e85d04f5246a5c9bd29ad44dd7aa",
+    "tries": 3,
+    "qa": "listen",
+    "heard": "Emma és Lily a pékségben vannak.",
+    "why": "word error rate 0.17"
+   },
+   {
+    "voice": "m",
+    "sha256": "d77019a3d5e8166555b7417a7d8083e4086926a074274d9691826105f308e5bd",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
+ "ee81e57d64142d29de8c": {
+  "text": "– Jó éjt, hold.",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cf65b831f1abc1a9fcab63fd7b2632b80c0f1b45d41a5ca3919d9e27d49debe4",
+    "tries": 3,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ceb9f85a81e719c0a405e215f94b5ae70a4ef34aee37ff65f5fd7facd4a7a227",
     "qa": "pass"
    }
   ]
@@ -26868,6 +31834,40 @@
    {
     "voice": "m",
     "sha256": "8753b2804bec92513df5379620321c704621a497abf1fd6e5862dba52cdb0c87",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ef8f2610c6b5df39ed33": {
+  "text": "– Jó napot! Kati néni vagyok.",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "636058105ff2049945107100bb78c3e1be60217b8f3915d3d54fb107800c2d26",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7f9a7152a284c28f55151b04d76f19ccf5dac650e364d732364b96800beee2fe",
+    "qa": "pass"
+   }
+  ]
+ },
+ "efa2aec0ad6d8d9f4a1d": {
+  "text": "A hold az égen van!",
+  "chars": 19,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f3d120b70743fd404848f8a37b61cc2c072a26ba4d80c2f90479d520efa98f92",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0fb7b9d586cf1d52d15f2214db0f919fe1d78e1776b23e29d98ac31d5863cb93",
     "qa": "pass"
    }
   ]
@@ -27241,6 +32241,41 @@
    }
   ]
  },
+ "f2031cebd7df064dc07e": {
+  "text": "– A hűtőben? Itt a szemüveg!",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f18c7c8b871ba08ad9b02b911ac3c19cb0dad56cffbed8d343a37aa858adf1dc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "083f8398679af22bf3973a6a84935c076dbf968bc671783a3fb117a01a51284a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f20afbe0687865a7d33f": {
+  "text": "vártál volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1716eb4547fff9aaabca0ec7f4723470cd71d8f95f690d1216f557544497b039",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f68482655e4c5b44b46b60487842799c1bca4e3ffecc3db08f601b561f600d02",
+    "tries": 1,
+    "qa": "pass"
+   }
+  ]
+ },
  "f223dab7446bc4947250": {
   "text": "Hétkor megyek érted.",
   "chars": 20,
@@ -27329,6 +32364,23 @@
    }
   ]
  },
+ "f2911a246ea81a417751": {
+  "text": "– Hat csigát? Anya, te nagyon éhes vagy!",
+  "chars": 40,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "93e1b53ea8e9fa38af7bd601074a33938ee9273298ad0c9d94cf17b366907bbd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6e516f9af46206feeedcf17d299e45b3d5fe01f01560282144033975be1284da",
+    "qa": "pass"
+   }
+  ]
+ },
  "f32b83d77707194a65ee": {
   "text": "tíz óra",
   "chars": 7,
@@ -27375,6 +32427,57 @@
    {
     "voice": "m",
     "sha256": "1efa1374dc1ef3c726fde6c8dd93d34dd8044fe383cadcf034341cfa1a1bbd04",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f3a8ee7d440e12631b34": {
+  "text": "– Ez kakaós csiga. Nagyon finom!",
+  "chars": 32,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "71558afd316ba6e546cde8148a6a2b6bf9baa8dee35e5a98733e05de42a63e83",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9f79a388f08441d02dcbda2d466748ea19da12623866dc80a9a0e28734ecb358",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f3bdac1e97ffd63fce21": {
+  "text": "Az iroda sötét.",
+  "chars": 15,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7479f1f131c2d6efb983e94cd8ab5da98960aef8ede1467039c56468f2ea0acf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2508d33e468d77f52ad923b232d236208a350985129ab9a019b1a50c4481bbfc",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f3d26049f06863d687f3": {
+  "text": "mondanék",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5aba9de43c3d198772c01eaf72c933c20f348ba1815ddb8a9656deeeee20baab",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bcc1f35f4765369bf2fb0105187e1d50e6f265c1e044cf5bfd8d99770e8c1973",
     "qa": "pass"
    }
   ]
@@ -27430,6 +32533,23 @@
    }
   ]
  },
+ "f46fb38ecda3b01c6635": {
+  "text": "– A táskában van?",
+  "chars": 17,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b3354da1553a13b3ac7e752c5aed6b8bec8b4c3f233357056bb903bc97fcc8ca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "74448270816b208c41682e4f53b2d7cc5474fe857374ccffe239397798e2a534",
+    "qa": "pass"
+   }
+  ]
+ },
  "f48930ac9937f7a3eb5a": {
   "text": "olvastatok",
   "chars": 10,
@@ -27445,6 +32565,40 @@
     "sha256": "33dc0ed1ec7af7ed9ced3ec8a2d03ce7a6ffbde81e246dd566ea13e055b051f9",
     "qa": "pass",
     "tries": 1
+   }
+  ]
+ },
+ "f523123904b749c5dbec": {
+  "text": "jöhetünk",
+  "chars": 8,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1f499aee7caa2217487c36f9b4c45b68cd76ef9bae29ac1727b25b4f242b99ff",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fb2fd9059f2d2af167d64a700ec86abcce9ab11bd582e671bbcf9a592f07a14b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f55626e8aa33cb66ad2e": {
+  "text": "– Hol van?",
+  "chars": 10,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "765db47a2e7013a21c8764dc27e4d5aa1f364dbf4b5e0f7a73f7dbf774f3ec38",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "701f89a20ab1e6dfa26f20d2547b0e4086a2bf8f46681896a15e17c233c3929e",
+    "qa": "pass"
    }
   ]
  },
@@ -27538,6 +32692,23 @@
    }
   ]
  },
+ "f5cc5718cab15ccab345": {
+  "text": "– Hol van a lift?",
+  "chars": 17,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "51b55b0c81edc46d8656bc64fae4099406eaf9f882c1dc86e72de5a104e1e31b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cc280f19c0b6004d07449edabb6d7b5e8c5169f26881d0e385d6533fa03c065a",
+    "qa": "pass"
+   }
+  ]
+ },
  "f5e9d7d004418146af05": {
   "text": "dolgoznunk",
   "chars": 10,
@@ -27619,6 +32790,24 @@
    {
     "voice": "m",
     "sha256": "4d9bfd1d167a9a388be4d50c6a66688f12c64d453531be88bae0a021acf8872b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f6617480d238121ba69b": {
+  "text": "Kérjük a számlát!",
+  "chars": 17,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "93c7c325edd34914092f9a9ca882bac4c8157f408ab3eea73945e19dec5bf1ee",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e202100f08c49350e79722d236fb090ebd47b0ec015a7759ac75594fc5e0490b",
     "qa": "pass"
    }
   ]
@@ -27762,6 +32951,23 @@
    }
   ]
  },
+ "f75112daf1e20b71852b": {
+  "text": "– Nagyon finom! Még hat csigát kérek!",
+  "chars": 37,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ce7108fe3c22d53383aa1eb22d504c350bfd11eb1d34792f641529d244aa3280",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b9224b8d00ed75521a9e2a3c1e4da8a22ae2245cc04b07aa87a4bf713fe50c07",
+    "qa": "pass"
+   }
+  ]
+ },
  "f779d4318c9eb6807b0b": {
   "text": "Szia! Anna vagyok. Angol vagyok, és tanár vagyok.",
   "chars": 49,
@@ -27845,6 +33051,23 @@
    {
     "voice": "m",
     "sha256": "37804d03589e36465beb0ecea7ce50d81a8ff5ccefa46e7d21253a719eaacde5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f80edf6baf687ada5aed": {
+  "text": "– Jó napot, Kati néni! Hol van a megálló?",
+  "chars": 41,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fc7d290a7cf649189ce97e68e4049b592bff4f646674c07d022c896a1ebae0db",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6d32775bbfe8d0b4d1c396ffd6820f1615facbe58ba34ea51a43fb18d1db67a4",
     "qa": "pass"
    }
   ]
@@ -27943,6 +33166,24 @@
    }
   ]
  },
+ "f929907f4b4a221148e8": {
+  "text": "– Gábor? Hol vagy?",
+  "chars": 18,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3e04f06a38c96d72ad300c61fbb3db9a55d787637bfe41a4623b366c85122a0b",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "831fa23636ad7786d1b53ad72cf2bb43d7bb4f5fbaf2841ae94340acbeb7ef38",
+    "qa": "pass"
+   }
+  ]
+ },
  "f960dd983fac910df71b": {
   "text": "ötvenhétezer forint",
   "chars": 19,
@@ -27968,6 +33209,24 @@
    {
     "voice": "m",
     "sha256": "5e86e0f7d9aa106fe070981a5ab51660c0624e853eeb50bea3647edea545510a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f9d410600ceddf782867": {
+  "text": "– Hét kenyér? Nem két kenyér?",
+  "chars": 29,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "95ac004fffce28555ca13df1f1e0aebcda75a6b9da6b60f8fadf2b6a983c6360",
+    "tries": 2,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "19e96c1ce68d2167bdee776a86dc9a11febdd9f423d1d73dec9f03ebd1648f7a",
     "qa": "pass"
    }
   ]
@@ -28210,6 +33469,23 @@
    }
   ]
  },
+ "fc14f55f86c2944fa21d": {
+  "text": "olvassunk",
+  "chars": 9,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8d1f0887fa2225e3a1bffbff2d4cc027f76452aefc6e4075da41aac46dbcf9f4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "108b9e52d998b69e422e576cc0e83e6dd168d9941f87c842bec6207333e5fbd7",
+    "qa": "pass"
+   }
+  ]
+ },
  "fc30c5309856a44d8a64": {
   "text": "jövő héten",
   "chars": 10,
@@ -28227,6 +33503,23 @@
    }
   ]
  },
+ "fc648feb35c5191ab788": {
+  "text": "– Miért? Beteg vagy?",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3b7fcb97c94fecaf681b381035f88721f51570208f674bdaee89137387853918",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c574cdae531cc4fb3cc5e669946196509ae3378097dbb5259eb0321a94cac209",
+    "qa": "pass"
+   }
+  ]
+ },
  "fc7f4eebebe41945f196": {
   "text": "főznek",
   "chars": 6,
@@ -28240,6 +33533,40 @@
    {
     "voice": "m",
     "sha256": "5a165c09a3f6f824562dd840a6800fd9812b29cea311d3367c3ea5ad6d435c6a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fca244c8867069bc7771": {
+  "text": "A kertben van egy kutya.",
+  "chars": 24,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4218cca03f0f5fd22cf32d8b721020d217d47bd25706f82249e93701de857220",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "88ca7a673dbd523e9bcbbac0fbc1c19ac18a774158198206da791c8301fcd881",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fce8fec927718ee03e3f": {
+  "text": "– Vau!",
+  "chars": 6,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4ef57d23da596517f1f8c99a917718dddc509ef58947e724274683118afb0735",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d8bcf1941dbf61f8dd11285d1cc2ccfb0a5b4426ece506e899e1cf53127d5c8f",
     "qa": "pass"
    }
   ]
@@ -28460,6 +33787,23 @@
    }
   ]
  },
+ "fdb2cb3384801bb4b489": {
+  "text": "– Hol van a megálló?",
+  "chars": 20,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "708f0e028c54c86292ee34a7479759de366e3d4120eef5cc810c42b941a25216",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "addfb67617de2081a1d010a01b4528c3c2424fbbf7e9276329fc46ab92a3ac0d",
+    "qa": "pass"
+   }
+  ]
+ },
  "fdbc0904ca98756f02bb": {
   "text": "Ez a mi házunk.",
   "chars": 15,
@@ -28508,6 +33852,23 @@
    {
     "voice": "m",
     "sha256": "27d6293b78362ebe426a0795142cb60b745ef113d01ab5b7889fd431a507811c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fdf21be3c2af5cb1a89d": {
+  "text": "– Az enyém is nagyon régi!",
+  "chars": 26,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d6ba955962e2714b5242a1a6914297b212c6bef5ba793e160b50a4a86b92ade9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0d2b7f2d6a20298a47804fee0fb048770ed740765cff93b9cab60114512648af",
     "qa": "pass"
    }
   ]
@@ -28697,6 +34058,23 @@
    }
   ]
  },
+ "ff308aaddc2023699065": {
+  "text": "– Miért van sajt a táskában?",
+  "chars": 28,
+  "bundle": "story-pilot",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5b7289f220a7da6c32f11b12426a1ccc6c5213c631bb2c9ddf2825f03c6c2fc9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "272bab82d12c42ce1a253a021255d4d658076ad2204eaf6ac56ddb1f7e21db0d",
+    "qa": "pass"
+   }
+  ]
+ },
  "ff5a30b363c8edcb5ecf": {
   "text": "Magyarul tanulok, és egy kicsit beszélek.",
   "chars": 41,
@@ -28722,6 +34100,23 @@
    {
     "voice": "m",
     "sha256": "6f84b19f83d2b0516f81c082692d5ea4ad4ef38ff1ba6c1b9b0c3ec949cbcf7c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ffd5514850c6944f2662": {
+  "text": "látták volna",
+  "chars": 12,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7a33938d199625a94ac50b66ceb165ed697764918682bfd3a608520ccd7f3fd4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c825c9a5baf3895981a2de822407c1691037476268175abdcd2402bf0b9b0bc6",
     "qa": "pass"
    }
   ]
