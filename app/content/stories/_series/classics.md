@@ -20,3 +20,5 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 14. The shepherd who never lied and the king's bet (`B2/az-igazmondo-juhasz`, folk tale).
 15. The debt of Anna Bede: a girl comes to serve her sister's sentence (`B2/bede-anna-tartozasa`, Kálmán Mikszáth).
 16. Meeting a young man: a writer meets himself at eighteen (`B2/talalkozas-egy-fiatalemberrel`, Frigyes Karinthy).
+17. The foal's egg of Rátót: a village hatches a pumpkin (`B2/a-ratoti-csikotojas`, folk tale).
+18. The thieving translator, who steals from the novel he translates (`B2/a-tolvaj-fordito`, Dezső Kosztolányi).
