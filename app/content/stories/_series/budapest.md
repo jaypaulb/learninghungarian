@@ -37,6 +37,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
 - Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
+- Episode 47: David's mother is called Margaret Brown. She gardens, speaks no Hungarian and asks whether David has eaten. He rings her every Sunday. His full name is David Miller.
 
 ## Order of episodes
 
@@ -64,6 +65,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 Episodes 21 to 45 are kept for level A2.
 
 46. The heating and the repairman (`B1/mindjart-jovok`).
+47. At the bank: "mother's name?" (`B1/anyja-neve`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
