@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-nav-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-nav-${crypto.randomUUID()}@example.com` } });
 
 test('lessons chain forward without returning to the curriculum', async ({ page }) => {
   // smoke-test (position 0) -> alphabet (1) -> vowel-harmony (2) ...

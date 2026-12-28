@@ -21,6 +21,7 @@ sources:
 defaultSkills: [greetings]
 blocks:
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Hungarian", "English", "Register"]
       rows:
@@ -32,6 +33,7 @@ blocks:
         - ["Viszontlátásra! / Viszlát!", "Goodbye! (formal / shortened)", "formal"]
         - ["Szervusz!", "Hello/goodbye (friendly, a bit old-fashioned)", "informal"]
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -63,6 +65,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "You enter a shop at 2pm. What do you say?"
       options: ["Jó napot kívánok!", "Szia!", "Jó éjszakát!"]
@@ -87,6 +90,7 @@ exercises:
     payload: { front: "viszlát", back: "goodbye (formal, short for viszontlátásra)" }
   - id: ex5
     type: mcq
+    lang: { prompt: quoted, options: hu }
     payload:
       prompt: "A friend says 'Köszönöm!' — the natural reply?"
       options: ["Szívesen.", "Elnézést.", "Jó estét."]

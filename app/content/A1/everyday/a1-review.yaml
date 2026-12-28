@@ -68,6 +68,7 @@ exercises:
       translation: "My wife is Hungarian and I'm learning Hungarian."
   - id: ex4
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Leaving the shop, you say:"
       options: ["Viszontlátásra!", "Szia!", "Jó reggelt!"]

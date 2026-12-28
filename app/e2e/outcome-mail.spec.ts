@@ -20,7 +20,7 @@ test.beforeAll(async () => {
 test.afterAll(() => void app?.kill());
 
 test('a failed outcome email says the decision is saved and who to write to @a11y', async ({ browser }) => {
-  const learner = `e2e-mail-${Date.now()}@example.com`;
+  const learner = `e2e-mail-${crypto.randomUUID()}@example.com`;
   const message = `Suggestion whose email fails ${Date.now()}.`;
   const learnerCtx = await browser.newContext({ baseURL: url, extraHTTPHeaders: { 'X-Forwarded-User': learner } });
   const lp = await learnerCtx.newPage();

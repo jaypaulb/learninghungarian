@@ -1,0 +1,959 @@
+# Writing tasks for /write. Schema: writingSchema in scripts/content-schema.mjs; how to add one:
+# docs/content-authoring.md, "Writing tasks". `kind: exam` follows the shape of an ECL writing task
+# (docs/exams/ecl.md, "Writing": four points to cover; A2 50, B1 100, B2 150 words). The texts are our
+# own: ECL's papers are copyrighted and nothing here is copied or adapted from them.
+status: reviewed
+version: 1
+sources:
+  - "docs/exams/ecl.md, \"The four modules\" (lengths) and \"Writing\" (task types, four points)"
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI); the Gemini review is still to be done"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+prompts:
+  # --- A1: 30 to 50 words -------------------------------------------------------------------------
+  - id: a1-introduce-yourself
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Introduce yourself to a new classmate.
+      hu: Mutatkozz be egy új csoporttársnak!
+    points:
+      - { en: "your name and where you are from", hu: "a neved és hogy honnan jöttél" }
+      - { en: "where you live now", hu: "hol laksz most" }
+      - { en: "what you do", hu: "mivel foglalkozol" }
+      - { en: "something you like", hu: "valami, amit szeretsz" }
+    model: >-
+      Szia! Anna vagyok, angol vagyok, Londonból jöttem. Most Budapesten lakom. Diák vagyok, és magyarul
+      tanulok. Nagyon szeretem a kávét és a zenét. Szeretek sétálni is. Te honnan jöttél? Mit csinálsz
+      itt? Örülök, hogy megismerhetlek!
+  - id: a1-describe-your-flat
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Describe your flat.
+      hu: Írd le a lakásodat!
+    points:
+      - { en: "how big it is", hu: "mekkora" }
+      - { en: "what rooms it has", hu: "milyen helyiségek vannak benne" }
+      - { en: "something in your room", hu: "mi van a szobádban" }
+      - { en: "whether you like it", hu: "tetszik-e neked" }
+    model: >-
+      A lakásom kicsi, de szép. Van benne egy szoba, egy konyha és egy fürdőszoba. A szobában van egy ágy,
+      egy asztal, két szék és sok könyv. A konyha nagyon kicsi. Az ablak nagy, és a szoba világos.
+      Szeretem a lakásomat, mert csendes.
+  - id: a1-your-family
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Write about your family.
+      hu: Írj a családodról!
+    points:
+      - { en: "who is in your family", hu: "kik vannak a családodban" }
+      - { en: "their names", hu: "hogy hívják őket" }
+      - { en: "what one of them does", hu: "mivel foglalkozik valamelyikük" }
+      - { en: "what one of them is like", hu: "milyen valamelyikük" }
+    model: >-
+      A családom nem nagy. Van egy anyukám, egy apukám és egy öcsém. Anyukámat Marynek hívják, ő tanár.
+      Apukámat Davidnek hívják, ő mérnök. Az öcsémet Tomnak hívják, tízéves. Ő nagyon vidám, és sokat beszél. Van egy kutyánk is, a
+      neve Bodri.
+  - id: a1-your-day
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Write about an ordinary day of yours.
+      hu: Írj egy átlagos napodról!
+    points:
+      - { en: "when you get up", hu: "mikor kelsz fel" }
+      - { en: "what you have for breakfast", hu: "mit reggelizel" }
+      - { en: "what you do during the day", hu: "mit csinálsz napközben" }
+      - { en: "what you do in the evening", hu: "mit csinálsz este" }
+    model: >-
+      Hétkor kelek fel. Reggelire kenyeret eszem és teát iszom. Nyolckor megyek dolgozni. Egy kis irodában dolgozom Budapesten. Délben levest ebédelek. Ötkor hazamegyek. Este főzök, olvasok vagy filmet nézek. Tizenegykor
+      lefekszem. Jó éjszakát!
+  - id: a1-food-you-like
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Write about what you like to eat and drink.
+      hu: Írj arról, mit szeretsz enni és inni!
+    points:
+      - { en: "a food you like", hu: "egy étel, amit szeretsz" }
+      - { en: "a food you do not like", hu: "egy étel, amit nem szeretsz" }
+      - { en: "what you drink", hu: "mit iszol" }
+      - { en: "who cooks at home", hu: "ki főz otthon" }
+    model: >-
+      Szeretem a levest és a salátát. Nagyon szeretem az almát is. A halat nem szeretem. Reggel kávét iszom,
+      délben vizet, este teát. Otthon én főzök, de hétvégén a barátom főz. Ő nagyon finom pizzát csinál.
+  - id: a1-your-town
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Write about your town or city.
+      hu: Írj a városodról!
+    points:
+      - { en: "its name and where it is", hu: "mi a neve és hol van" }
+      - { en: "whether it is big or small", hu: "nagy vagy kicsi" }
+      - { en: "what there is in it", hu: "mi van benne" }
+      - { en: "your favourite place", hu: "a kedvenc helyed" }
+    model: >-
+      Yorkban lakom. York Angliában van. Nem nagy város, de nagyon régi és szép. Van itt sok templom,
+      múzeum, bolt és étterem. Van egy folyó is. A kedvenc helyem egy kis kávézó a folyónál. Ott mindig
+      jó a kávé.
+  - id: a1-meet-a-friend
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Send a friend a message to arrange a meeting.
+      hu: Írj üzenetet egy barátodnak, és beszéljetek meg egy találkozót!
+    points:
+      - { en: "say hello and ask how they are", hu: "köszönj, és kérdezd meg, hogy van" }
+      - { en: "suggest a day and a time", hu: "javasolj egy napot és egy időpontot" }
+      - { en: "say where to meet", hu: "írd meg, hol találkozzatok" }
+      - { en: "say what you will do", hu: "írd meg, mit fogtok csinálni" }
+    model: >-
+      Szia, Peti! Hogy vagy? Én jól vagyok. Ráérsz szombaton? Találkozzunk délután négykor a park előtt!
+      Sétálunk egy kicsit, és utána iszunk egy kávét. A park mellett van egy jó kávézó. Várom a válaszod!
+      Üdv, Kate
+  - id: a1-free-time
+    level: A1
+    kind: free
+    task: message
+    minWords: 30
+    maxWords: 50
+    prompt:
+      en: Write about what you do in your free time.
+      hu: Írj arról, mit csinálsz szabadidődben!
+    points:
+      - { en: "what you like doing", hu: "mit szeretsz csinálni" }
+      - { en: "when you do it", hu: "mikor csinálod" }
+      - { en: "who you do it with", hu: "kivel csinálod" }
+      - { en: "something you do not like doing", hu: "mit nem szeretsz csinálni" }
+    model: >-
+      Szabadidőmben szeretek futni és olvasni. Reggel futok a parkban, este otthon olvasok. Hétvégén a
+      barátaimmal moziba megyünk. Gyakran főzünk is együtt. Néha úszom is. Takarítani nem szeretek, de szombaton mindig
+      takarítok. És te mit szoktál csinálni?
+
+  # --- A2: 45 to 70 words -------------------------------------------------------------------------
+  - id: a2-message-landlord
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Something in your rented flat is broken. Write to your landlord.
+      hu: Elromlott valami az albérletedben. Írj a főbérlődnek!
+    points:
+      - { en: "what is broken", hu: "mi romlott el" }
+      - { en: "since when", hu: "mióta" }
+      - { en: "why it is a problem", hu: "miért baj ez" }
+      - { en: "when you are at home", hu: "mikor vagy otthon" }
+    model: >-
+      Kedves Kovács úr! Sajnos tegnap este óta nem működik a fűtés a lakásban. Nagyon hideg van, és este
+      nem tudtam aludni. A radiátorok teljesen hidegek. Kérem, küldjön egy szerelőt minél hamarabb! Holnap
+      egész délelőtt otthon vagyok, délután pedig öt órától. Telefonon is elér. Köszönöm a segítségét!
+      Üdvözlettel: John Smith
+  - id: a2-postcard
+    level: A2
+    kind: free
+    task: postcard
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Write a postcard to a friend from your holiday.
+      hu: Írj képeslapot egy barátodnak a nyaralásról!
+    points:
+      - { en: "where you are", hu: "hol vagy" }
+      - { en: "what the weather is like", hu: "milyen az idő" }
+      - { en: "what you have done", hu: "mit csináltál eddig" }
+      - { en: "when you are coming home", hu: "mikor jössz haza" }
+    model: >-
+      Kedves Zsófi! Üdvözlet Egerből! Hétfő óta vagyok itt, és nagyon jól érzem magam. Az idő meleg és
+      napos, csak tegnap este esett egy kicsit. Már megnéztem a várat, és sétáltam a belvárosban. Ettem
+      finom lángost is. Holnap strandra megyek. Vasárnap este jövök haza. Sok puszi: Emma
+  - id: a2-yesterday
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Write about what you did yesterday.
+      hu: Írd le, mit csináltál tegnap!
+    points:
+      - { en: "the morning", hu: "a délelőttöd" }
+      - { en: "the afternoon", hu: "a délutánod" }
+      - { en: "the evening", hu: "az estéd" }
+      - { en: "what was good or bad about the day", hu: "mi volt jó vagy rossz a napban" }
+    model: >-
+      Tegnap korán keltem, mert dolgozni mentem. Délelőtt sok e-mailt írtam, és volt egy hosszú
+      megbeszélés. Délben a kollégáimmal ebédeltem egy kis étteremben. Délután bevásároltam a piacon. Este
+      megfőztem a vacsorát, aztán felhívtam anyukámat. Sokat beszélgettünk. Fáradt voltam, de jó napom
+      volt, csak a megbeszélés volt unalmas.
+  - id: a2-party-invitation
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Invite a friend to your birthday party.
+      hu: Hívd meg egy barátodat a születésnapi bulidra!
+    points:
+      - { en: "when the party is", hu: "mikor lesz a buli" }
+      - { en: "where it is and how to get there", hu: "hol lesz, és hogyan lehet odajutni" }
+      - { en: "what there will be", hu: "mi lesz ott" }
+      - { en: "what your friend could bring", hu: "mit hozhat a barátod" }
+    model: >-
+      Szia, Bence! Jövő szombaton harmincéves leszek, és szeretnélek meghívni a bulimra. Hét órakor kezdünk
+      nálam, a Kossuth utca 5-ben. A négyes villamossal jöhetsz, a megálló közel van. Lesz sok étel, torta
+      és jó zene. Ha van kedved, hozz egy üveg bort vagy valami édességet. Írd meg, hogy tudsz-e jönni!
+      Üdv, Sam
+  - id: a2-cannot-come
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: You cannot go to your Hungarian lesson. Write to your teacher.
+      hu: Nem tudsz elmenni a magyarórára. Írj a tanárodnak!
+    points:
+      - { en: "say that you cannot come", hu: "írd meg, hogy nem tudsz menni" }
+      - { en: "why", hu: "miért" }
+      - { en: "ask about the homework", hu: "kérdezz a házi feladatról" }
+      - { en: "suggest another time", hu: "javasolj másik időpontot" }
+    model: >-
+      Kedves Tanárnő! Sajnos ma nem tudok elmenni az órára, mert beteg vagyok. Fáj a torkom, és lázam van.
+      Ma orvoshoz megyek, és utána otthon maradok. Meg tudná írni, mi a házi feladat? Ha lehet, jövő héten
+      szeretnék pótolni egy órát. Szerda délután vagy péntek reggel jó nekem. Köszönöm szépen! Üdvözlettel:
+      Laura
+  - id: a2-new-home
+    level: A2
+    kind: free
+    task: email
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: You have moved. Write to a friend about your new home.
+      hu: Elköltöztél. Írj egy barátodnak az új otthonodról!
+    points:
+      - { en: "where you live now", hu: "hol laksz most" }
+      - { en: "what the home is like", hu: "milyen az új otthonod" }
+      - { en: "what is near it", hu: "mi van a közelben" }
+      - { en: "invite your friend", hu: "hívd meg a barátodat" }
+    model: >-
+      Kedves Dóri! Múlt héten elköltöztem. Most a tizedik kerületben lakom, egy harmadik emeleti lakásban.
+      Két szoba van, egy nagy konyha és egy kis erkély. A lakás világos, de még nincs elég bútorom. A
+      közelben van egy park, egy bolt és a metró. Gyere el hozzám a hétvégén! Főzök neked valami finomat.
+      Puszi: Nina
+  - id: a2-shop-problem
+    level: A2
+    kind: free
+    task: email
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Shoes you ordered online are the wrong size. Write to the shop.
+      hu: A neten rendelt cipőd nem jó méretű. Írj az üzletnek!
+    points:
+      - { en: "what you ordered and when", hu: "mit rendeltél és mikor" }
+      - { en: "what is wrong", hu: "mi a probléma" }
+      - { en: "what you would like", hu: "mit szeretnél" }
+      - { en: "ask who pays the postage", hu: "kérdezd meg, ki fizeti a postaköltséget" }
+    model: >-
+      Tisztelt Ügyfélszolgálat! Május harmadikán rendeltem önöktől egy fekete cipőt. Tegnap megkaptam, de sajnos nem jó
+      a méret. Harmincnyolcast kértem, és harminchatost küldtek. A cipő nagyon szép, ezért szeretném
+      kicserélni. Kérem, küldjék el a jó méretet! Meg tudnák írni, ki fizeti a postaköltséget? Köszönöm a
+      választ. Üdvözlettel: Kiss Julie
+  - id: a2-last-weekend
+    level: A2
+    kind: free
+    task: post
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: Post about your last weekend.
+      hu: Írj bejegyzést az elmúlt hétvégédről!
+    points:
+      - { en: "where you went", hu: "hol jártál" }
+      - { en: "who you were with", hu: "kivel voltál" }
+      - { en: "what you did there", hu: "mit csináltál ott" }
+      - { en: "what you thought of it", hu: "hogy tetszett" }
+    model: >-
+      A hétvégén Szentendrén voltam a barátommal. Szombat reggel vonattal mentünk. Sétáltunk a Duna
+      partján, megnéztünk egy múzeumot, és sok képet csináltunk. Ebédre halászlét ettünk, ami nagyon csípős
+      volt. Délután vettem egy szép bögrét. Az idő kellemes volt. Nagyon tetszett a város, nyáron is elmegyünk oda.
+  - id: a2-ask-for-help
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: You are going away. Ask a neighbour to look after your cat.
+      hu: Elutazol. Kérd meg a szomszédodat, hogy vigyázzon a macskádra!
+    points:
+      - { en: "when you are away", hu: "mikor nem leszel otthon" }
+      - { en: "what the neighbour has to do", hu: "mit kell csinálnia a szomszédnak" }
+      - { en: "where the things are", hu: "hol vannak a dolgok" }
+      - { en: "offer something in return", hu: "ajánlj fel valamit cserébe" }
+    model: >-
+      Kedves Éva néni! Péntektől hétfőig Bécsben leszek. Tudna addig vigyázni a macskámra? Naponta
+      kétszer kell ennie, reggel és este, és mindig legyen friss vize. Az étel a konyhában van, a hűtő
+      melletti szekrényben. A kulcsot holnap átviszem. Cserébe szívesen megöntözöm a virágait, amikor nyaralni megy. Köszönöm: Peter
+  - id: a2-weather-and-plans
+    level: A2
+    kind: free
+    task: message
+    minWords: 45
+    maxWords: 70
+    prompt:
+      en: A friend visits you next week. Tell them what to expect.
+      hu: Egy barátod jövő héten meglátogat. Írd meg neki, mire számítson!
+    points:
+      - { en: "what the weather will be like", hu: "milyen idő lesz" }
+      - { en: "what to pack", hu: "mit hozzon magával" }
+      - { en: "two things you will do", hu: "két program, amit terveztek" }
+      - { en: "how you will meet", hu: "hogyan találkoztok" }
+    model: >-
+      Szia, Marci! Nagyon várom, hogy jöjj! Jövő héten itt hűvös és esős idő lesz, ezért hozz magaddal
+      esőkabátot és meleg pulóvert. Kényelmes cipő is kell, mert sokat fogunk sétálni. Szombaton
+      elmegyünk a fürdőbe, vasárnap pedig kirándulunk a hegyekben. A vonatod délben érkezik, én a
+      pályaudvaron foglak várni. Jó utat! Üdv, Alex
+
+  # --- B1: 90 to 130 words, half in exam style ----------------------------------------------------
+  - id: b1-memorable-trip
+    level: B1
+    kind: free
+    task: post
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Write about a journey you still remember well.
+      hu: Írj egy utazásról, amelyre ma is jól emlékszel!
+    points:
+      - { en: "where and when you went", hu: "hova és mikor utaztál" }
+      - { en: "something that happened there", hu: "mi történt ott" }
+      - { en: "the people you met", hu: "kikkel találkoztál" }
+      - { en: "why you remember it", hu: "miért emlékszel rá" }
+    model: >-
+      Három évvel ezelőtt nyáron Erdélyben jártam a húgommal. Először Kolozsvárra mentünk vonattal, aztán
+      busszal egy kis faluba. Az egyik este eltévedtünk az erdőben, mert a telefonunk lemerült. Nagyon
+      megijedtünk, hiszen már sötétedett. Szerencsére találkoztunk egy idős bácsival, aki a teheneit hajtotta
+      haza. Elvitt minket a házukba, és a felesége vacsorát főzött nekünk. Én akkor még csak néhány szót tudtam magyarul, a húgom pedig semmit, de kézzel-lábbal sikerült megértetnünk magunkat. Azért emlékszem erre az útra olyan jól, mert
+      akkor döntöttem el, hogy rendesen megtanulom a nyelvet. Azóta kétszer is visszamentünk hozzájuk. Az a bácsi azóta is küld nekünk képeslapot karácsonykor.
+  - id: b1-learning-hungarian
+    level: B1
+    kind: free
+    task: post
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Tell other learners how you study Hungarian.
+      hu: Írd meg más nyelvtanulóknak, hogyan tanulsz magyarul!
+    points:
+      - { en: "why you started", hu: "miért kezdtél bele" }
+      - { en: "what you do every week", hu: "mit csinálsz hétről hétre" }
+      - { en: "what is hardest", hu: "mi a legnehezebb" }
+      - { en: "your advice", hu: "mit tanácsolsz" }
+    model: >-
+      Két éve kezdtem magyarul tanulni, mert a férjem családja Pécsen él, és szeretnék velük beszélgetni.
+      Hetente kétszer járok órára, és minden reggel ismétlem a szavakat a villamoson. Esténként gyakran
+      magyar rádiót hallgatok, akkor is, ha nem értek mindent. Nekem az igeragozás a legnehezebb, főleg az,
+      hogy mikor kell a tárgyas alakot használni. A szórend is sok gondot okoz. Azt tanácsolom, hogy ne
+      féljetek a hibáktól! Az anyósom türelmesen kijavít, és így sokkal gyorsabban tanulok. Érdemes minden
+      nap egy kicsit foglalkozni a nyelvvel, még ha csak tíz percet is. Ti hogyan tanultok?
+  - id: b1-a-person-you-admire
+    level: B1
+    kind: free
+    task: post
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Write about a person who matters to you.
+      hu: Írj egy emberről, aki fontos neked!
+    points:
+      - { en: "who the person is", hu: "ki ez az ember" }
+      - { en: "what the person is like", hu: "milyen ember" }
+      - { en: "something you did together", hu: "mit csináltatok együtt" }
+      - { en: "what you have learned from the person", hu: "mit tanultál tőle" }
+    model: >-
+      A nagymamám nagyon fontos nekem. Nyolcvankét éves, de még mindig egyedül él egy kis faluban, és maga
+      műveli a kertjét. Alacsony, ősz hajú asszony, aki mindig mosolyog, és soha nem siet sehova. Gyerekkoromban
+      minden nyarat nála töltöttem. Reggelente együtt mentünk a piacra, délután pedig süteményt sütöttünk.
+      Ő tanított meg biciklizni és sakkozni is. Sokat tanultam tőle a türelemről. Azt szokta mondani, hogy
+      ami ma nem sikerül, az holnap még sikerülhet. Ha valami bánt, ma is őt hívom fel először, mert mindig
+      meghallgat, és ritkán ad kéretlen tanácsot. Nagyon várom a nyarat, amikor újra meglátogatom.
+  - id: b1-work-or-studies
+    level: B1
+    kind: free
+    task: email
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Write to an old friend about your work or studies.
+      hu: Írj egy régi barátodnak a munkádról vagy a tanulmányaidról!
+    points:
+      - { en: "what you do now", hu: "mivel foglalkozol most" }
+      - { en: "a typical day", hu: "egy átlagos napod" }
+      - { en: "what you like and dislike", hu: "mit szeretsz benne, és mit nem" }
+      - { en: "your plans", hu: "mik a terveid" }
+    model: >-
+      Szia, Gergő! Régen hallottunk egymásról. Tavaly ősz óta egy nyelviskolában dolgozom, az irodát vezetem.
+      Reggel kilenckor kezdek, először a leveleket olvasom el, aztán beosztom a tanárokat és a tantermeket.
+      Délután sokan jönnek beiratkozni, ilyenkor alig van időm leülni. A kollégáimat nagyon szeretem, és
+      élvezem, hogy sok emberrel találkozom. Azt viszont nem szeretem, hogy gyakran este nyolcig bent kell
+      maradnom. Jövőre szeretnék elvégezni egy tanfolyamot, hogy magam is taníthassak angolt. Te mit csinálsz
+      mostanában? Még mindig a kórházban vagy? Írj, ha van időd! Jó lenne egyszer meginni együtt egy kávét. Üdv: Dan
+  - id: b1-city-or-countryside
+    level: B1
+    kind: free
+    task: post
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Where is it better to live, in a city or in the countryside? Give your view.
+      hu: Hol jobb élni, városban vagy vidéken? Írd le a véleményedet!
+    points:
+      - { en: "where you live now", hu: "hol élsz most" }
+      - { en: "one good side of the city", hu: "a város egyik előnye" }
+      - { en: "one good side of the countryside", hu: "a vidéki élet egyik előnye" }
+      - { en: "your choice and why", hu: "melyiket választanád, és miért" }
+    model: >-
+      Én most egy nagyvárosban élek, de gyerekkoromban falun laktunk, ezért mindkettőt ismerem. A városban
+      minden közel van: gyorsan eljutok dolgozni, este moziba vagy színházba mehetek, és rengeteg üzlet van.
+      Falun viszont tiszta a levegő, és csendesek az éjszakák. Az emberek ismerik egymást, és segítenek, ha
+      baj van. A városban sokszor a szomszédom nevét sem tudom. Ha most választhatnék, mégis a városban
+      maradnék, mert a munkám ide köt, és nem szeretek sokat vezetni. Idősebb koromban azonban szívesen
+      költöznék egy kis házba, ahol lenne kert, és tarthatnék kutyát. Addig hétvégenként kirándulok a környéken.
+  - id: b1-language-course-enquiry
+    level: B1
+    kind: exam
+    task: email
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: You have seen an advertisement for a summer Hungarian course in Debrecen. Write an e-mail to the school.
+      hu: Látta egy debreceni nyári magyar nyelvtanfolyam hirdetését. Írjon e-mailt az iskolának!
+    points:
+      - { en: "introduce yourself and say what Hungarian you know", hu: "mutatkozzon be, és írja meg, mennyire tud magyarul" }
+      - { en: "ask about the dates and the price", hu: "érdeklődjön az időpontról és az árról" }
+      - { en: "ask about accommodation", hu: "kérdezzen a szállásról" }
+      - { en: "say what you hope to get from the course", hu: "írja meg, mit vár a tanfolyamtól" }
+    model: >-
+      Tisztelt Hölgyem/Uram! Láttam a hirdetésüket a debreceni nyári magyar nyelvtanfolyamról, és nagyon
+      érdekel. Martin Brown vagyok. Manchesterben élek, és informatikusként dolgozom. A munkámban egyre gyakrabban kell magyar ügyfelekkel beszélnem. Másfél éve tanulok magyarul,
+      egyszerű beszélgetéseket már tudok folytatni, de lassan beszélek. Szeretném megkérdezni, mikor kezdődik
+      a tanfolyam, meddig tart, és mennyibe kerül. Tudnak szállást is biztosítani? Ha igen, egyágyas szobát
+      szeretnék, lehetőleg az iskola közelében. A tanfolyamtól elsősorban azt várom, hogy bátrabban szólaljak meg, és jobban megértsem a gyorsan beszélő embereket. Előre is köszönöm a válaszukat. Kérem, írják meg azt is, hány diák jár egy csoportba, és lesznek-e délutáni programok.
+      Üdvözlettel: Martin Brown
+  - id: b1-friend-advice
+    level: B1
+    kind: exam
+    task: email
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: A Hungarian friend wants to visit your country and has asked for advice. Write them an e-mail.
+      hu: Magyar barátja az Ön hazájába készül, és tanácsot kért. Írjon neki e-mailt!
+    points:
+      - { en: "the best time to come", hu: "mikor érdemes jönni" }
+      - { en: "what to see", hu: "mit nézzen meg" }
+      - { en: "what to bring", hu: "mit hozzon magával" }
+      - { en: "how you can help", hu: "miben tud Ön segíteni" }
+    model: >-
+      Kedves Balázs! Nagyon örülök, hogy végre eljössz Írországba. Szerintem májusban vagy szeptemberben
+      a legjobb jönni, mert ilyenkor kevesebb a turista, és viszonylag szép az idő. Dublinban nézd meg az
+      egyetem régi könyvtárát, de mindenképpen utazz el a nyugati partra is, ott gyönyörű a táj. Hozz magaddal
+      vízálló kabátot és kényelmes cipőt, mert egy nap alatt többször is eshet. Nálunk nyugodtan megszállhatsz,
+      van egy üres szobánk. Ha szeretnéd, egy hétvégén elviszlek autóval Galwaybe. Írd meg, mikor érkezel,
+      és kimegyek eléd a repülőtérre! Ne felejtsd el, hogy nálunk másfajta konnektor van, ezért hozz átalakítót is! Üdvözlettel: Sean
+  - id: b1-neighbourhood-forum
+    level: B1
+    kind: exam
+    task: post
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: A local website asks readers what should change in their neighbourhood. Write a post.
+      hu: Egy helyi honlap azt kérdezi az olvasóktól, min változtatnának a környékükön. Írjon bejegyzést!
+    points:
+      - { en: "where you live", hu: "hol lakik" }
+      - { en: "what you like there", hu: "mit szeret ott" }
+      - { en: "a problem", hu: "mi okoz gondot" }
+      - { en: "your suggestion", hu: "mit javasol" }
+    model: >-
+      Kedves Olvasók! Öt éve lakom a vasútállomás melletti lakótelepen. Azt szeretem benne, hogy sok a fa,
+      és minden fontos üzlet gyalog is elérhető. A gyerekek biztonságosan játszhatnak a házak között. Van
+      azonban egy komoly gondunk: este alig van világítás a parkban és a buszmegálló környékén. Sokan félnek
+      arra járni, főleg télen, amikor már ötkor sötét van. Azt javaslom, hogy az önkormányzat szereltessen
+      fel néhány új lámpát, és tegyen ki padokat is. Ha világos lenne, többen ülnének ki beszélgetni, és a
+      park is élettel telne meg. Ti mit gondoltok erről? Írjátok meg!
+  - id: b1-event-report
+    level: B1
+    kind: exam
+    task: report
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: Your club held a charity event. Write a short report for its website.
+      hu: Egyesülete jótékonysági rendezvényt tartott. Írjon rövid beszámolót a honlapra!
+    points:
+      - { en: "when and where it was", hu: "mikor és hol volt" }
+      - { en: "what happened", hu: "mi történt" }
+      - { en: "the result", hu: "mi lett az eredménye" }
+      - { en: "your opinion and thanks", hu: "mondja el a véleményét, és mondjon köszönetet" }
+    model: >-
+      Múlt szombaton jótékonysági vásárt rendeztünk a városi művelődési házban, hogy pénzt gyűjtsünk a helyi
+      állatmenhelynek. A tagjaink süteményeket sütöttek, régi könyveket és játékokat árultak, délután pedig
+      egy diákzenekar lépett fel. A kisebb gyerekek kutyákat rajzolhattak, a legszebb rajzokat ki is állítottuk.
+      Több mint kétszázan jöttek el, és háromszázezer forint gyűlt össze. Ebből a menhely új kenneleket vesz.
+      Szerintem nagyon jól sikerült a nap, bár a terem egy kicsit szűknek bizonyult. Köszönjük mindenkinek,
+      aki segített vagy vásárolt! Jövőre tavasszal újra megrendezzük, várunk mindenkit. A rendezvényen készült képek hamarosan felkerülnek a honlapunkra.
+  - id: b1-complaint-gym
+    level: B1
+    kind: exam
+    task: email
+    minWords: 90
+    maxWords: 130
+    prompt:
+      en: You are not satisfied with your gym. Write an e-mail to the manager.
+      hu: Nem elégedett az edzőtermével. Írjon e-mailt a vezetőnek!
+    points:
+      - { en: "how long you have been a member", hu: "mióta tagja az edzőteremnek" }
+      - { en: "what the problems are", hu: "milyen problémák vannak" }
+      - { en: "what you want the manager to do", hu: "mit kér a vezetőtől" }
+      - { en: "what you will do if nothing changes", hu: "mit tesz, ha semmi sem változik" }
+    model: >-
+      Tisztelt Vezető Úr! Tavaly január óta vagyok az edzőterem tagja, és eddig elégedett voltam. Az utóbbi
+      két hónapban azonban több gond is volt. Az egyik futópad már hetek óta nem működik, a zuhanyzóban
+      gyakran nincs meleg víz, és az esti órákat többször is előzetes értesítés nélkül törölték. Mivel
+      munka után csak ilyenkor tudok jönni, ez nagyon bosszantó. Kérem, javíttassa meg a futópadot, gondoskodjon a meleg vízről, és az órarend változásairól értesítsen e-mailben. Ha a helyzet a hónap végéig nem javul, sajnos
+      kénytelen leszek felmondani a tagságomat. Várom mielőbbi válaszát. Üdvözlettel: Sarah Jones
+
+  # --- B2: 135 to 180 words, exam style, the practical task and the opinion piece in turn ---------
+  - id: b2-job-application
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: A museum in Budapest is looking for summer guides who speak English. Write an e-mail to apply.
+      hu: Egy budapesti múzeum angolul beszélő nyári idegenvezetőket keres. Jelentkezzen e-mailben!
+    points:
+      - { en: "say why you are writing and who you are", hu: "írja meg, miért ír, és mutatkozzon be" }
+      - { en: "describe relevant experience", hu: "számoljon be idevágó tapasztalatairól" }
+      - { en: "explain why you want the job", hu: "indokolja meg, miért szeretné ezt a munkát" }
+      - { en: "ask about the conditions", hu: "érdeklődjön a feltételekről" }
+    model: >-
+      Tisztelt Igazgató Asszony! A múzeum honlapján olvastam, hogy a nyári hónapokra angolul beszélő
+      idegenvezetőket keresnek, ezért szeretnék jelentkezni. Emily Carter vagyok, az anyanyelvem angol, és
+      harmadéves művészettörténet szakos hallgatóként jelenleg Budapesten tanulok egy csereprogram keretében.
+
+
+      Tavaly nyáron Edinburghban egy várban dolgoztam, ahol naponta több csoportot vezettem végig a
+      kiállításon. Megtanultam, hogyan lehet egy hosszú történetet röviden és érdekesen elmondani, és hogyan
+      kell válaszolni a váratlan kérdésekre. Magyarul középfokon beszélek, így a kollégákkal is könnyen szót
+      értek.
+
+
+      Azért vonz ez az állás, mert az önök gyűjteménye szorosan kapcsolódik a tanulmányaimhoz, és szeretném a látogatókkal
+      is megszerettetni. Meg tudná írni, heti hány órát kellene dolgozni, mennyi a fizetés, és szükség van-e
+      hétvégi beosztásra? Az önéletrajzomat csatoltam. Személyes beszélgetésre bármikor szívesen elmegyek. Júniustól augusztus végéig teljes munkaidőben rendelkezésre állok, és szükség esetén ünnepnapokon is szívesen vállalok munkát.
+
+
+      Tisztelettel: Emily Carter
+  - id: b2-phones-at-school
+    level: B2
+    kind: exam
+    task: comment
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: A news site has published an article about banning phones in schools. Write a comment.
+      hu: Egy hírportál cikket közölt arról, hogy betiltanák a telefonokat az iskolákban. Írjon hozzászólást!
+    points:
+      - { en: "say what you think of the ban", hu: "mondja el, mit gondol a tilalomról" }
+      - { en: "give an argument for your view", hu: "indokolja meg az álláspontját" }
+      - { en: "answer an argument of the other side", hu: "válaszoljon a másik oldal egyik érvére" }
+      - { en: "suggest what schools should do", hu: "javasoljon megoldást az iskoláknak" }
+    model: >-
+      Érdeklődéssel olvastam a cikket, és bár sokan túl szigorúnak tartják az ötletet, én alapvetően egyetértek
+      a tilalommal. Tanárként nap mint nap látom, hogy a telefon akkor is elvonja a diákok figyelmét, amikor
+      csak a padon fekszik. Elég egyetlen rezgés, és a fél osztály máris máshol jár gondolatban. A szünetekben
+      pedig sokan egymás mellett ülnek, mégsem beszélgetnek.
+
+
+      Gyakran hallani azt az érvet, hogy a gyerekeknek meg kell tanulniuk felelősen használni az eszközöket,
+      és ezt tiltással nem lehet elérni. Ez részben igaz, csakhogy még a felnőtteknek is nehéz mértéket tartaniuk. Egy tizenkét évestől nem várhatjuk el, hogy egyedül birkózzon meg vele.
+
+
+      Szerintem az a legjobb megoldás, ha a készülékeket reggel le kell adni, de azokon az órákon, ahol a tanár
+      kéri, elő lehet venni őket. Emellett érdemes lenne a szünetekre játékokat és sportolási lehetőséget
+      biztosítani, hiszen a tiltás önmagában keveset ér.
+  - id: b2-delayed-flight
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Your flight was badly delayed and you missed an important event. Write an e-mail of complaint to the airline.
+      hu: A repülőjárata sokat késett, és emiatt lemaradt egy fontos eseményről. Írjon panaszlevelet a légitársaságnak!
+    points:
+      - { en: "give the details of the flight", hu: "adja meg a járat adatait" }
+      - { en: "describe what happened", hu: "írja le, mi történt" }
+      - { en: "explain what it cost you", hu: "fejtse ki, milyen kára származott belőle" }
+      - { en: "say what you expect", hu: "közölje, mit vár a társaságtól" }
+    model: >-
+      Tisztelt Ügyfélszolgálat! Panaszt szeretnék tenni a június tizennegyedikén Londonból Budapestre induló
+      járatukkal kapcsolatban. A foglalási számomat a levél végén találják.
+
+
+      A gépnek reggel hét órakor kellett volna felszállnia, ám csak délután kettőkor indult el. A repülőtéren
+      sokáig semmilyen tájékoztatást nem kaptunk, a kijelzőn pedig óránként új időpont jelent meg. Sem ételt,
+      sem italt nem ajánlottak fel, holott több kisgyerekes család is várakozott.
+
+
+      A késés miatt nem értem oda a húgom esküvőjére, ahol én lettem volna az egyik tanú. Ezt természetesen
+      semmilyen összeg nem pótolhatja. Ezenkívül ki kellett fizetnem egy drága taxit, és elveszett az előre
+      lefoglalt vonatjegyem ára is.
+
+
+      Elvárom, hogy a jogszabályban előírt kártérítést fizessék ki, és térítsék meg a felmerült költségeimet.
+      A számlákat mellékelem. Kérem, harminc napon belül válaszoljanak, ellenkező esetben a fogyasztóvédelmi
+      hatósághoz fordulok. Bízom a mielőbbi, érdemi válaszukban.
+
+
+      Üdvözlettel: David Wilson
+
+
+      Foglalási szám: ABC123
+  - id: b2-working-from-home
+    level: B2
+    kind: exam
+    task: essay
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Is working from home good for society? Write a short essay.
+      hu: Jót tesz-e a társadalomnak az otthoni munkavégzés? Írjon rövid esszét!
+    points:
+      - { en: "introduce the question", hu: "vesse fel a kérdést" }
+      - { en: "discuss the advantages", hu: "tárgyalja az előnyöket" }
+      - { en: "discuss the disadvantages", hu: "tárgyalja a hátrányokat" }
+      - { en: "draw your own conclusion", hu: "vonja le a saját következtetését" }
+    model: >-
+      Néhány évvel ezelőtt még kivételnek számított, ha valaki a konyhaasztalnál dolgozott, ma viszont sok cégnél ez a megszokott rend. De vajon hasznunkra válik-e ez a változás?
+
+
+      Az előnyök nyilvánvalók. Aki otthon dolgozik, megspórolja az ingázást, ami naponta akár két órát is
+      jelenthet. Kevesebb az autó az utakon, tisztább a levegő, és a szülők könnyebben össze tudják egyeztetni
+      a munkát a családdal. Ráadásul a kisebb településeken élők is hozzájuthatnak jól fizető állásokhoz.
+
+
+      Ugyanakkor a hátrányokról sem szabad megfeledkezni. A munka és a magánélet határa elmosódik, sokan még
+      este is a leveleikre válaszolnak. A fiatal kollégák nehezebben tanulnak bele a feladatokba, ha nincs
+      mellettük senki, akitől kérdezhetnének. Nem utolsósorban pedig az egyedüllét sokakat megvisel.
+
+
+      Véleményem szerint a vegyes megoldás a legészszerűbb. Ha hetente néhány napot együtt töltenek a
+      munkatársak, a többit pedig otthon, az előnyök megmaradnak, a károk viszont jóval kisebbek lesznek.
+  - id: b2-invite-speaker
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Your society wants a Hungarian writer to give a talk. Write an e-mail to invite them.
+      hu: Egyesülete meg szeretne hívni egy magyar írót előadást tartani. Írja meg a meghívó e-mailt!
+    points:
+      - { en: "present your society", hu: "mutassa be az egyesületet" }
+      - { en: "say why you chose this writer", hu: "indokolja meg, miért éppen őt hívják" }
+      - { en: "give the practical details", hu: "közölje a gyakorlati tudnivalókat" }
+      - { en: "ask for an answer and offer help", hu: "kérjen választ, és ajánlja fel a segítségét" }
+    model: >-
+      Tisztelt Írónő! A bristoli magyar kulturális egyesület titkáraként fordulok Önhöz. Körülbelül nyolcvan
+      tagunk van, köztük Angliában élő magyarok és olyanok is, akik felnőttként kezdték tanulni a nyelvet.
+      Havonta rendezünk irodalmi estet, filmvetítést vagy táncházat.
+
+
+      Tavaly közösen olvastuk el a legutóbbi regényét, és ritkán alakult ki körünkben ilyen élénk vita. Sokan
+      úgy érezték, hogy a könyv az ő történetüket meséli el: azt, milyen két ország között élni. Ezért nagyon
+      örülnénk, ha előadást tartana nálunk a regényéről, és beszélgetne az olvasókkal.
+
+
+      Az estet október második péntekén, hat órakor tartanánk a városi könyvtár nagytermében. Az utazás és a
+      szállás költségeit természetesen mi fedezzük, és tiszteletdíjat is tudunk fizetni. A beszélgetést egyik
+      tagunk vezetné magyarul, rövid angol összefoglalóval.
+
+
+      Kérem, augusztus végéig jelezze, elfogadja-e a meghívást. Ha más időpont volna alkalmasabb, szívesen
+      alkalmazkodunk, és a jegyek lefoglalásában is örömmel segítünk. Nagy megtiszteltetés volna számunkra.
+
+
+      Tisztelettel: Helen Taylor
+  - id: b2-tourism-blog
+    level: B2
+    kind: exam
+    task: post
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Are too many tourists harming old city centres? Write a blog post.
+      hu: Ártanak-e a turisták tömegei a régi belvárosoknak? Írjon blogbejegyzést!
+    points:
+      - { en: "describe something you have seen", hu: "írjon le egy saját tapasztalatot" }
+      - { en: "say what tourism gives a city", hu: "mit ad a turizmus egy városnak" }
+      - { en: "say what it takes away", hu: "mit vesz el tőle" }
+      - { en: "propose what could be done", hu: "tegyen javaslatot a probléma megoldására" }
+    model: >-
+      Tavaly nyáron visszamentem abba a velencei utcába, ahol diákkoromban laktam. A sarki pékség helyén
+      hűtőmágneseket árultak, a házakból pedig szinte csak gurulós bőröndök jöttek ki. Azóta sokat
+      gondolkodom azon, kié is egy óváros.
+
+
+      Igazságtalan volna csak szidni a turizmust. Munkát ad vendéglősöknek, idegenvezetőknek és
+      kézműveseknek, és sok régi épületet éppen a látogatók pénzéből újítottak fel. Egy elnéptelenedett,
+      omladozó belváros aligha lenne jobb.
+
+
+      Csakhogy a mérleg könnyen átbillen. Amikor a lakásokat egyre inkább rövid távra adják ki, a bérleti
+      díjak az egekbe szöknek, a helyiek elköltöznek, velük együtt pedig eltűnnek az iskolák és a boltok is.
+      Ami marad, az díszlet, nem város.
+
+
+      Szerintem a megoldás nem a látogatók elriasztása, hanem a szabályozás. Korlátozni kellene a rövid távú
+      kiadást, és az idegenforgalmi adót a lakók javára kellene fordítani. Mi, utazók pedig alhatnánk néhány
+      éjszakát ott, ahová ma csak egy fényképért ugrunk be.
+  - id: b2-landlord-dispute
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Your former landlord will not return your deposit. Write a formal e-mail.
+      hu: A korábbi főbérlője nem adja vissza a kauciót. Írjon hivatalos e-mailt!
+    points:
+      - { en: "remind them of the facts", hu: "idézze fel a tényeket" }
+      - { en: "answer their objection that you damaged the flat", hu: "reagáljon arra az állításra, hogy kárt okozott a lakásban" }
+      - { en: "refer to your evidence", hu: "hivatkozzon a bizonyítékaira" }
+      - { en: "set a deadline", hu: "szabjon határidőt" }
+    model: >-
+      Tisztelt Szabó Úr! Az Ön Ráday utcai lakását két éven át béreltem, a szerződés március végén járt le.
+      Beköltözéskor kéthavi bérleti díjnak megfelelő kauciót fizettem, amelyet a megállapodásunk szerint a
+      kiköltözéstől számított harminc napon belül vissza kellett volna kapnom. A kiköltözésem óta két hónap telt el.
+
+
+      Telefonon azt mondta, hogy a pénzt azért tartja vissza, mert megrongáltam a parkettát. Ezt
+      határozottan visszautasítom. A nappaliban látható karcolások már a beköltözésemkor is megvoltak, és
+      szerepelnek az akkor felvett jegyzőkönyvben, amelyet mindketten aláírtunk. Ami a falakat illeti,
+      távozás előtt saját költségemen kifestettem őket.
+
+
+      A jegyzőkönyv másolatát, valamint a beköltözéskor és a kiköltözéskor készült, keltezett fényképeket
+      mellékelem.
+
+
+      Kérem, hogy a teljes összeget legkésőbb június tizenötödikéig utalja át a szerződésben szereplő
+      számlámra. Amennyiben ez nem történik meg, jogi útra terelem az ügyet, és a költségek megtérítését is
+      követelni fogom.
+
+
+      Üdvözlettel: James Evans
+  - id: b2-ai-and-languages
+    level: B2
+    kind: exam
+    task: essay
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Now that machines translate, is it still worth learning languages? Write a short essay.
+      hu: Érdemes-e még nyelvet tanulni, ha a gépek is fordítanak? Írjon rövid esszét!
+    points:
+      - { en: "say what translation tools can do today", hu: "mire képesek ma a fordítóprogramok" }
+      - { en: "say where they are not enough", hu: "hol nem elegendőek" }
+      - { en: "give an example of your own", hu: "hozzon saját példát" }
+      - { en: "state your position", hu: "foglaljon állást" }
+    model: >-
+      A telefonunk ma már pillanatok alatt lefordít egy étlapot, egy használati utasítást vagy akár egy
+      hivatalos levelet. Jogosan vetődik fel a kérdés: minek gyötörnénk magunkat évekig az igeragozással?
+
+
+      Nem tagadom, hogy ezek a programok óriási segítséget jelentenek. Aki három napra utazik külföldre,
+      remekül boldogul velük. Egy kapcsolat azonban nem áll meg az információcserénél. A vicc, a célzás vagy
+      az a félmondat, amelyből kiderül, hogy a másik szomorú, könnyen elvész a gépi fordításban.
+
+
+      Én akkor értettem meg ezt, amikor először ültem a magyar rokonaim asztalánál. Amíg telefonnal
+      próbálkoztunk, udvariasan bólogattunk egymásnak. Amikor viszont hibásan, de magam kezdtem mesélni, a
+      nagybácsi felnevetett, és attól fogva családtagként bántak velem.
+
+
+      Meggyőződésem, hogy a fordítóprogramok nem teszik fölöslegessé a nyelvtanulást, csupán átalakítják a
+      célját. A hangsúly a tájékozódásról az emberi kapcsolatokra kerül át, azokat pedig nem lehet gépre
+      bízni. Ezért én biztosan tovább tanulok.
+  - id: b2-event-organiser
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: You have to move a conference you organise. Write an e-mail to the people who registered.
+      hu: Az Ön által szervezett konferencia időpontja megváltozik. Írjon e-mailt a jelentkezőknek!
+    points:
+      - { en: "announce the change", hu: "jelentse be a változást" }
+      - { en: "explain the reason", hu: "indokolja meg" }
+      - { en: "set out what participants can do", hu: "ismertesse a résztvevők lehetőségeit" }
+      - { en: "apologise and say how to reach you", hu: "kérjen elnézést, és adja meg, hogyan érhető el" }
+    model: >-
+      Tisztelt Résztvevők! Ezúton tájékoztatom Önöket, hogy a szeptember ötödikére meghirdetett
+      környezetvédelmi konferenciánkat kénytelenek vagyunk elhalasztani. Az új időpont október harmadika, a
+      helyszín és a program nem változik.
+
+
+      A döntés oka, hogy a nyári vihar súlyosan megrongálta az egyetem főépületének tetejét. A felújítás
+      a tervek szerint csak szeptember végére fejeződik be, másik, megfelelő méretű termet pedig ilyen rövid
+      határidőn belül nem sikerült találnunk.
+
+
+      Jelentkezésük az új időpontra is érvényes, ezzel tehát nincs teendőjük. Aki októberben nem tud eljönni,
+      szeptember tizedikéig díjmentesen lemondhatja a részvételt, és a befizetett összeget két héten belül
+      visszautaljuk. Lehetőség van arra is, hogy maguk helyett egy kollégát küldjenek. A lefoglalt szállás
+      módosításában szívesen segítünk.
+
+
+      Őszintén sajnáljuk a kellemetlenséget, és köszönjük a megértésüket. Kérdéseikkel hétköznaponként kilenc
+      és öt óra között a titkárságon, illetve e-mailben bármikor kereshetnek. Bízunk benne, hogy októberben találkozunk.
+
+
+      Tisztelettel: Rachel Green, szervező
+  - id: b2-volunteering
+    level: B2
+    kind: exam
+    task: report
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Your town council asks how to get more young people to volunteer. Write a report.
+      hu: A városi önkormányzat azt kérdezi, hogyan lehetne több fiatalt bevonni az önkéntes munkába. Írjon jelentést!
+    points:
+      - { en: "state the aim of the report", hu: "ismertesse a jelentés célját" }
+      - { en: "describe the present situation", hu: "írja le a jelenlegi helyzetet" }
+      - { en: "explain what puts young people off", hu: "mi tartja vissza a fiatalokat" }
+      - { en: "make recommendations", hu: "tegyen javaslatokat" }
+    model: >-
+      Jelentés a fiatalok önkéntes munkába való bevonásáról
+
+
+      A jelentés célja, hogy bemutassa, miért vesz részt kevés fiatal a város önkéntes programjaiban, és
+      javaslatokat tegyen a változtatásra. Megállapításaim negyven középiskolással és egyetemistával folytatott
+      beszélgetésen alapulnak.
+
+
+      Jelenleg a városban tizenkét civil szervezet fogad önkénteseket, a segítők többsége azonban negyven év
+      feletti. A megkérdezettek közül mindössze hatan vállaltak már ilyen feladatot, noha huszonheten
+      mondták, hogy szívesen kipróbálnák.
+
+
+      A legfőbb akadály a tájékozatlanság: a fiatalok nem tudják, hova fordulhatnának. Sokan attól is
+      tartanak, hogy hosszú időre el kell kötelezniük magukat, ami a tanulás mellett nem fér bele. Néhányan
+      úgy vélik, a munkájukat senki sem veszi komolyan.
+
+
+      Javaslom, hogy az önkormányzat hozzon létre egy közös honlapot, ahol egyetlen alkalomra is lehet
+      jelentkezni. Érdemes volna igazolást adni az önkéntes munkával töltött órákról, és évente nyilvánosan megköszönni a
+      segítséget. Végül az iskolák is szervezhetnének látogatásokat a civil szervezetekhez.
+  - id: b2-recommendation-request
+    level: B2
+    kind: exam
+    task: email
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Ask a former teacher for a reference for a scholarship.
+      hu: Kérjen ajánlólevelet egy korábbi tanárától egy ösztöndíjpályázathoz!
+    points:
+      - { en: "remind the teacher who you are", hu: "emlékeztesse a tanárt arra, hogy ki Ön" }
+      - { en: "describe the scholarship", hu: "mutassa be az ösztöndíjat" }
+      - { en: "say what the letter should mention", hu: "írja meg, mire térjen ki a levél" }
+      - { en: "give the deadline politely", hu: "udvariasan közölje a határidőt" }
+    model: >-
+      Kedves Tanárnő! Remélem, jól van, és nem veszi zokon, hogy ilyen hosszú idő után jelentkezem. Olivia
+      Harris vagyok, két évvel ezelőtt jártam az Ön haladó magyar kurzusára, és a népmesékről írtam a
+      záródolgozatomat.
+
+
+      Azért keresem, mert szeretnék megpályázni egy egyéves ösztöndíjat a szegedi egyetemre. A program azoknak
+      a külföldi hallgatóknak szól, akik magyar néprajzzal kívánnak foglalkozni, és fedezi a tandíjat meg a
+      megélhetés egy részét. A pályázathoz két ajánlás szükséges.
+
+
+      Nagy segítség lenne, ha vállalná az egyiket. Különösen fontos volna, ha kitérne a nyelvtudásomra, az
+      önálló kutatásra való képességemre és arra, hogy az órákon rendszeresen tartottam kiselőadást magyarul.
+      Az emlékeztetőül mellékelt dolgozatot és az önéletrajzomat talán hasznosnak találja.
+
+
+      A leveleket május huszadikáig kell feltölteni a pályázati oldalra. Tudom, hogy ez az időszak nagyon
+      sűrű, ezért teljesen megértem, ha nem fér bele az idejébe. Előre is hálásan köszönöm.
+
+
+      Üdvözlettel: Olivia Harris
+  - id: b2-local-library
+    level: B2
+    kind: exam
+    task: comment
+    minWords: 135
+    maxWords: 180
+    prompt:
+      en: Your council plans to close a small library to save money. Write a comment for its website.
+      hu: Az önkormányzat takarékosságból bezárna egy kis könyvtárat. Írjon hozzászólást a honlapjukra!
+    points:
+      - { en: "say what you think of the plan", hu: "mondja el a véleményét a tervről" }
+      - { en: "show who uses the library", hu: "mutassa be, kik használják a könyvtárat" }
+      - { en: "deal with the question of money", hu: "térjen ki a pénz kérdésére" }
+      - { en: "offer an alternative", hu: "kínáljon más megoldást" }
+    model: >-
+      Megdöbbenéssel értesültem arról, hogy bezárnák a Petőfi téri fiókkönyvtárat. Úgy gondolom, ez rossz
+      döntés volna, amelynek az árát éppen azok fizetnék meg, akiknek a legkevesebb a lehetőségük.
+
+
+      Aki hétköznap délután benéz oda, láthatja, hogy szó sincs kihalt raktárról. Nyugdíjasok olvassák az
+      újságokat, iskolások írják a leckéjüket, mert otthon nincs hol, és kisgyerekes anyák a gyerekeikkel együtt mesét hallgatnak. Sokuknak a központi könyvtár túl messze van.
+
+
+      Megértem, hogy a város nehéz helyzetben van, és valahol takarékoskodni kell. Csakhogy a fiók
+      fenntartása az éves költségvetés elenyésző részét teszi ki, a bezárással okozott kárt viszont később
+      sokkal drágább lenne helyrehozni.
+
+
+      Javaslom, hogy a könyvtár csak heti négy napon tartson nyitva, az üresen álló hátsó termet pedig adják bérbe tanfolyamok szervezőinek. Az olvasók közül bizonyára sokan vállalnának önkéntes ügyeletet is. Kérem a
+      képviselőket, hogy a döntés előtt hallgassák meg a környéken élőket. Egy város nem csak utakból és épületekből áll.

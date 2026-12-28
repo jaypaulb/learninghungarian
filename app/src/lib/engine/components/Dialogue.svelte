@@ -1,6 +1,6 @@
 <script lang="ts">
   import HuText from '$lib/word/HuText.svelte';
-  import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
 
   type Gap = { before: string; answer: string; after: string; translation?: string };
   let { payload, onResult }: { payload: { intro?: string; gaps: Gap[] }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
@@ -32,6 +32,7 @@
         {gap.after}
         <button onclick={() => check(i)} class="ml-2 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800">Check</button>
         {#if results[i]}<span class="ml-2 text-sm" role="status" data-testid="feedback-{i}">{FEEDBACK[results[i]!]}</span>{/if}
+        {#if results[i] === 'correct' && normalize(values[i]) !== normalize(gap.answer)}<span class="ml-2 text-sm font-semibold text-teal-700">{gap.answer}</span>{/if}
         <!-- The finished line, to tap its words: only once the gap is right, as it shows the answer.
              A gap can split a word (almá + t), so the two halves above are never tappable. -->
         {#if results[i] === 'correct'}

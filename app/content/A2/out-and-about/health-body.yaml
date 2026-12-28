@@ -30,6 +30,7 @@ blocks:
         the head-my'. The ending is the 'my' ending from the possession
         lesson. Watch two stems that change: torok → a torkom, kéz → a kezem.
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Body part", "'my …'", "English"]
       rows:
@@ -43,6 +44,7 @@ blocks:
         - ["kéz", "a kezem", "hand(s)"]
         - ["láb", "a lábam", "leg(s), foot/feet"]
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -78,6 +80,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:faj"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Fáj a fejem' means:"
       options: ["My head hurts.", "My stomach hurts.", "I have a fever."]

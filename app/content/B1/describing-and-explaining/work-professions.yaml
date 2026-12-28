@@ -39,6 +39,7 @@ blocks:
         use te, and a request in the conditional sounds polite: 'Elküldenéd a
         jelentést?' (Could you send the report?).
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Job", "English", "Where they work"]
       rows:
@@ -90,6 +91,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:profession-no-article"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "What is the neutral way to state your job: 'I'm a teacher'?"
       options: ["Tanár vagyok.", "Egy tanár vagyok.", "Tanárt vagyok."]

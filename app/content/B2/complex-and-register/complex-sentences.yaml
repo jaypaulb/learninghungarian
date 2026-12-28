@@ -39,6 +39,7 @@ blocks:
         normally follows the main clause; mivel (since, as) can open the
         sentence.
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Word", "Meaning", "Example"]
       rows:
@@ -97,6 +98,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:bar"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Bár esett az eső, elmentünk sétálni.' What does bár mean here?"
       options: ["although", "because", "so", "after"]

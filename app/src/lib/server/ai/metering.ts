@@ -44,10 +44,10 @@ async function claimSlot(userId: string): Promise<string> {
 }
 
 /** Runs one model call within the learner's daily allowance. A call that fails does not count. */
-export async function metered(userId: string, job: Job, call: () => Promise<ChatResult>): Promise<ChatResult> {
+export async function metered<T extends ChatResult>(userId: string, job: Job, call: () => Promise<T>): Promise<T> {
   const day = await claimSlot(userId);
   const mine = and(eq(aiUsage.userId, userId), eq(aiUsage.day, day));
-  let reply: ChatResult;
+  let reply: T;
   try {
     reply = await call();
   } catch (e) {

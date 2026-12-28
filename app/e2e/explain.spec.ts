@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
 
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-explain-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-explain-${crypto.randomUUID()}@example.com` } });
 
 const LESSON = '/learn/a1-greetings';
 const exercise = (page: Page) => page.locator('[data-exercise-id="a1-greetings-ex3"]');

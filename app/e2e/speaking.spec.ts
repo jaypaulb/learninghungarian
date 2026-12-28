@@ -5,7 +5,7 @@ import { test, expect } from './helpers/test';
 // component doesn't send one, so this exercises the WRONG path end-to-end;
 // the API contract test covers the correct path.
 test.use({
-  extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${Date.now()}@example.com` },
+  extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${crypto.randomUUID()}@example.com` },
   // launchOptions here replace the ones in playwright.config.ts, so --mute-audio is repeated.
   launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
 });

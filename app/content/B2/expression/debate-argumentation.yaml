@@ -35,6 +35,7 @@ blocks:
         but…). The topics here are friendly ones: city or village, bike or
         car, office or home.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["To…", "Hungarian", "English"]
       rows:
@@ -81,6 +82,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:szerintem"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Szerintem a biciklizés egészséges.' means:"
       options:

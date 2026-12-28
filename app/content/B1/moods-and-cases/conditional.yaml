@@ -40,6 +40,7 @@ blocks:
         For a real possibility, the present is the usual choice: Ha holnap esik, otthon
         maradok (If it rains tomorrow, I'll stay at home).
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Person", "olvas — indefinite", "olvas — definite", "néz — indefinite", "néz — definite"]
       rows:
@@ -85,6 +86,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:szeretnek"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Szeretnék egy kávét' means:"
       options: ["I'd like a coffee.", "I like coffee.", "I wanted a coffee."]

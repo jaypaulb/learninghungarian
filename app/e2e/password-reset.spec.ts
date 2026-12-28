@@ -1,7 +1,7 @@
 import { test, expect, waitForHydration } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 
-const email = `e2e-reset-${Date.now()}@example.com`;
+const email = `e2e-reset-${crypto.randomUUID()}@example.com`;
 
 test('forgot password: request, admin sets a new one, user signs in with it', async ({ page, browser }) => {
   // account exists with an old password

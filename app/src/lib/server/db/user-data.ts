@@ -18,6 +18,7 @@ import {
   userSkillState,
   userSrsState,
   webauthnChallenges,
+  writingSubmissions,
   type User
 } from './schema';
 
@@ -122,6 +123,7 @@ export const USER_DATA: UserDataEntry[] = [
     // The copy of the paper holds the answer key and the recordings' texts: only once the exam is over.
     redact: (row) => (row.finishedAt ? row : { ...row, state: { ...(row.state as object), paper: undefined } })
   } as UserDataEntry,
+  exported('writing', writingSubmissions, ['id', 'userId', 'promptId', 'text', 'feedback', 'scores', 'createdAt']),
   exported('conversations', conversationSessions, ['id', 'userId', 'scenarioId', 'transcript', 'feedback', 'startedAt', 'finishedAt']),
   exported('settings', userSettings, ['data']),
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens', 'jobs']),

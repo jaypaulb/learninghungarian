@@ -1,6 +1,6 @@
 id: b2-subjunctive
 title: "The subjunctive after hogy, and wishes"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
@@ -46,6 +46,7 @@ blocks:
         bárcsak with the conditional: 'Bárcsak itt lennél!' (I wish you were
         here!).
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Person (indefinite forms)", "megy", "jön", "vár", "olvas"]
       rows:
@@ -81,7 +82,7 @@ srsItems:
   - id: "grammar:barcsak-conditional"
     payload: { front: "I wish you were here!", back: "Bárcsak itt lennél! — bárcsak takes the conditional" }
   - id: "vocab:gyere"
-    payload: { front: "gyere", back: "come! (te form of jön; gyertek = come, you all)" }
+    payload: { front: "gyere", back: "come! (to a friend; formal: jöjjön)" }
   - id: "vocab:fontos"
     payload: { front: "fontos", back: "important (fontos, hogy… = it's important that…)" }
   - id: "vocab:barcsak"
@@ -92,6 +93,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:hogy-indicative-vs-subjunctive"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which sentence means 'He told me to come'?"
       options:
