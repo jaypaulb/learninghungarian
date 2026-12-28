@@ -114,6 +114,28 @@ test.describe('signed in', () => {
     await expect(card).toContainText('A coffee, please.');
   });
 
+  for (const size of [{ width: 390, height: 844 }, { width: 1280, height: 800 }])
+    test(`the audio player covers no question and no card, ${size.width} px wide`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto(STORY);
+      await waitForHydration(page);
+      const player = page.getByRole('region', { name: 'Listen to the story' });
+      await expect(player).toBeInViewport({ ratio: 1 });
+      const controls = page.locator('[data-testid=story-questions], [data-testid=story-words]').locator('button, select');
+      expect(await controls.count()).toBeGreaterThan(8);
+      for (const control of await controls.all()) {
+        await control.focus();
+        const [it, bar] = [(await control.boundingBox())!, (await player.boundingBox())!];
+        expect(it.y + it.height).toBeLessThanOrEqual(bar.y);
+      }
+      // Both work on the one page.
+      await question(page, 1).getByRole('button', { name: 'Two' }).click();
+      await expect(question(page, 1).getByTestId('feedback')).toHaveText(/Correct/);
+      await player.getByRole('button', { name: 'Next sentence' }).click();
+      await addAll(page).click();
+      await expect(allAdded(page)).toBeVisible();
+    });
+
   test('a card that could not be added says so, and can be added again', async ({ page }) => {
     await page.goto(STORY);
     let down = true;
