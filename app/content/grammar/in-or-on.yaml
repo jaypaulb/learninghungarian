@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: in-or-on
+title: "In or on: -ban, -ben or -on, -en, -ön"
+summary: "Being inside something is usually -ban or -ben. Being on a surface is -on, -en or -ön, or after a vowel usually only -n."
+level: A2
+skill: inessive-superessive
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, The case system"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-location-cases]
+related: [inessive, vowel-harmony]
+drill: drill-inessive-superessive
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English has the words in and on. Hungarian has endings, and both answer the question where?.
+        Being inside something is usually -ban or -ben: a dobozban (in the box). Being on the surface of
+        something is -on, -en or -ön: a dobozon (on the box).
+  - type: prose
+    payload:
+      text: >-
+        Vowel harmony usually picks the shape. -ban and -on go with back words, -ben with front words.
+        For on, front words take -ön if their last vowel is ö, ő, ü or ű, and -en if it is not. After a
+        vowel, on is usually only -n. A final -a or -e becomes long before either ending. A few words
+        lose a vowel before the on ending, but not before the in ending: tükör (mirror) gives tükrön,
+        but tükörben.
+  - type: prose
+    payload:
+      text: >-
+        Some places take the on ending where English says in or at: az utcán (in the street), a postán
+        (at the post office), Magyarországon (in Hungary). Learn such places together with their ending.
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "In", "On"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [inessive, sg]
+          "3": [superessive, sg]
+      audioColumns: [2, 3]
+      rows:
+        - ["doboz", "box", "dobozban", "dobozon"]
+        - ["szekrény", "cupboard", "szekrényben", "szekrényen"]
+        - ["bőrönd", "suitcase", "bőröndben", "bőröndön"]
+        - ["autó", "car", "autóban", "autón"]
+        - ["hűtő", "fridge", "hűtőben", "hűtőn"]
+        - ["táska", "bag", "táskában", "táskán"]
+  - type: example
+    payload:
+      hungarian: "A kulcs a táskámban van."
+      english: "The key is in my bag."
+  - type: example
+    payload:
+      hungarian: "A kulcs az asztalon van."
+      english: "The key is on the table."
+  - type: example
+    payload:
+      hungarian: "Budapesten élek, de Londonban dolgozom."
+      english: "I live in Budapest, but I work in London."
+  - type: example
+    payload:
+      hungarian: "Anna a postán dolgozik."
+      english: "Anna works at the post office."
+  - type: callout
+    payload:
+      text: >-
+        In a town can be either ending. Most Hungarian towns take on, as in Budapesten, but some take
+        in, as in Debrecenben. Most cities abroad take in: Londonban.

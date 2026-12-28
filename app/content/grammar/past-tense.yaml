@@ -1,0 +1,86 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: past-tense
+title: "The past tense: -t and -tt"
+summary: "One past tense covers I read, I was reading and I have read. Its mark is -t or -tt, before the ending that says who."
+level: A2
+skill: past-tense
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-past-indefinite, a2-past-definite]
+related: [present-indefinite, definite-or-indefinite]
+drill: drill-guide-past-tense
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has one past tense where English has several: tanultam is I studied, I was studying or
+        I have studied. Its mark is -t or -tt, and after it comes the ending that says who.
+  - type: prose
+    payload:
+      text: >-
+        Verbs fall into three groups. Some have -t in every form: tanultam, tanult. Some have -t except
+        in the indefinite he or she form, which has -ott, -ett or -ött: olvastam, but olvasott. Some
+        have a vowel and -tt in every form: tanítottam, tanított. The end of the verb gives a hint but
+        no safe rule, so learn the I form and the he or she form of each verb.
+  - type: prose
+    payload:
+      text: >-
+        The table shows the indefinite endings. With a definite object, the endings after the mark are
+        -am, -ad, -a, -uk, -átok, -ák, or with front vowels -em, -ed, -e, -ük, -étek, -ék: Anna olvasta
+        a könyvet (Anna read the book). The I form is the same in both sets. To somebody you call Ön
+        (the polite you), use the he or she form.
+  - type: prose
+    payload:
+      text: >-
+        Some common verbs change more: megy (go) gives mentem, van (be) gives voltam, eszik (eat) gives
+        ettem. For something that is still going on, use the present: Két éve itt lakom (I have lived
+        here for two years).
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, indefinite, past]
+          "3": [2sg, indefinite, past]
+          "4": [3sg, indefinite, past]
+          "5": [1pl, indefinite, past]
+          "6": [2pl, indefinite, past]
+          "7": [3pl, indefinite, past]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["tanul", "learn", "tanultam", "tanultál", "tanult", "tanultunk", "tanultatok", "tanultak"]
+        - ["beszél", "speak", "beszéltem", "beszéltél", "beszélt", "beszéltünk", "beszéltetek", "beszéltek"]
+        - ["olvas", "read", "olvastam", "olvastál", "olvasott", "olvastunk", "olvastatok", "olvastak"]
+        - ["főz", "cook", "főztem", "főztél", "főzött", "főztünk", "főztetek", "főztek"]
+        - ["tanít", "teach", "tanítottam", "tanítottál", "tanított", "tanítottunk", "tanítottatok", "tanítottak"]
+  - type: example
+    payload:
+      hungarian: "Tegnap moziba mentem."
+      english: "Yesterday I went to the cinema."
+  - type: example
+    payload:
+      hungarian: "Tegnap magyarul tanultunk."
+      english: "Yesterday we studied Hungarian."
+  - type: example
+    payload:
+      hungarian: "Láttad a filmet? — Igen, tegnap láttam."
+      english: "Did you see the film? — Yes, I saw it yesterday."
+  - type: example
+    payload:
+      hungarian: "Anna sokat olvasott."
+      english: "Anna read a lot."
+  - type: callout
+    payload:
+      text: >-
+        Do not build the he or she form from the I form. Olvastam is I read, but the indefinite he or
+        she form is olvasott, not olvast. With a definite object it is olvasta.

@@ -1,0 +1,74 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: definite-or-indefinite
+title: "Definite or indefinite: olvasom or olvasok"
+summary: "The book, Anna, this or my bag as the object: definite endings. No object, a book or something: indefinite endings."
+level: A2
+skill: definite-vs-indefinite
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-definite-conjugation]
+related: [present-indefinite, present-definite]
+drill: drill-guide-definite-or-indefinite
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Verbs that can have an object have two sets of endings, in the present and in the past. To
+        choose, look at the object: the person or thing that is read, seen, bought or wanted. What
+        counts is its form in Hungarian, not whether you mean a certain thing.
+  - type: prose
+    payload:
+      text: >-
+        Take the indefinite endings if there is no object, or if it is a noun with egy (a), with only a
+        number, or a common noun on its own, as in könyvet olvasok. Valamit (something) and mit (what)
+        are indefinite too. Take the definite endings if the object has a or az (the), is a person's
+        name, is a táskámat (my bag) or another noun with a possessive ending, even after egy, or is ezt
+        (this), azt (that), őt (him, her), őket (them) or melyiket (which one).
+  - type: prose
+    payload:
+      text: >-
+        The object can also be a whole sentence with hogy (that). It usually counts as definite: Tudom,
+        hogy itt vagy (I know that you are here). If you leave out it, him, her or them, the verb still
+        takes the definite endings: Olvasom (I am reading it).
+  - type: table
+    lang: [en, en, hu, en]
+    payload:
+      headers: ["Object", "Endings", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [2]
+      rows:
+        - ["none", "indefinite", "Otthon tanulok.", "I study at home."]
+        - ["a book", "indefinite", "Olvasok egy könyvet.", "I am reading a book."]
+        - ["two films", "indefinite", "Két filmet nézünk.", "We are watching two films."]
+        - ["something", "indefinite", "Péter keres valamit.", "Péter is looking for something."]
+        - ["the book", "definite", "Olvasom a könyvet.", "I am reading the book."]
+        - ["a name", "definite", "Várom Annát.", "I am waiting for Anna."]
+        - ["this", "definite", "Ezt kérem.", "I'd like this one."]
+        - ["them", "definite", "Ismerem őket.", "I know them."]
+        - ["my bag", "definite", "Keresem a táskámat.", "I am looking for my bag."]
+  - type: example
+    payload:
+      hungarian: "Tudom, hogy sokat dolgozol."
+      english: "I know that you work a lot."
+  - type: example
+    payload:
+      hungarian: "Mit nézel? — Egy filmet nézek."
+      english: "What are you watching? — I am watching a film."
+  - type: example
+    payload:
+      hungarian: "Anna ismer engem."
+      english: "Anna knows me."
+  - type: callout
+    payload:
+      text: >-
+        Engem (me), minket (us), téged and titeket (informal you) do not take the definite endings: Anna
+        ismer engem. If the subject is I and the object is téged or titeket, the ending is -lak or -lek:
+        ismerlek (I know you). In the past it is -alak or -elek after the mark: láttalak (I saw you).
+        But the polite Önt and Önöket (you) take the definite endings.

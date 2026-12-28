@@ -1,0 +1,71 @@
+id: drill-guide-past-tense
+title: "What happened yesterday?"
+skill: past-tense
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:past-indefinite"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-yesterday
+    ask: form
+    hu: "Tegnap ___."
+    en: "Yesterday I ___."
+    pos: verb
+    tags: [1sg, indefinite, past]
+    fillers: { tanul: studied, főz: cooked, pihen: rested, olvas: read, takarít: cleaned }
+  - id: you-what
+    ask: form
+    hu: "Te mit ___?"
+    en: "What did you ___?"
+    pos: verb
+    tags: [2sg, indefinite, past]
+    fillers: { néz: watch, olvas: read, főz: cook, ír: write, kér: ask for }
+  - id: peter-a-lot
+    ask: form
+    hu: "Péter tegnap sokat ___."
+    en: "Péter ___ a lot yesterday."
+    pos: verb
+    tags: [3sg, indefinite, past]
+    fillers: { tanul: studied, olvas: read, beszél: talked, pihen: rested, énekel: sang }
+  - id: we-together
+    ask: form
+    hu: "Tegnap együtt ___."
+    en: "Yesterday we ___ together."
+    pos: verb
+    tags: [1pl, indefinite, past]
+    fillers: { tanul: studied, főz: cooked, ebédel: had lunch, énekel: sang, takarít: cleaned }
+  - id: you-when
+    ask: form
+    hu: "Ti mikor ___?"
+    en: "When did you (plural) ___?"
+    pos: verb
+    tags: [2pl, indefinite, past]
+    fillers: { ebédel: have lunch, takarít: clean, vásárol: go shopping, tanul: study }
+  - id: children-garden
+    ask: form
+    hu: "A gyerekek a kertben ___."
+    en: "The children ___ in the garden."
+    pos: verb
+    tags: [3pl, indefinite, past]
+    fillers: { tanul: studied, ül: sat, énekel: sang, ebédel: had lunch, fut: ran }
+  - id: anna-the-letter
+    ask: form
+    hu: "Anna ___ a levelet."
+    en: "Anna ___ the letter."
+    pos: verb
+    tags: [3sg, definite, past]
+    fillers: { olvas: read, ír: wrote, küld: sent, hoz: brought, keres: looked for }
+  - id: you-the-film
+    ask: form
+    hu: "Te ___ a filmet?"
+    en: "Did you ___ the film?"
+    pos: verb
+    tags: [2sg, definite, past]
+    fillers: { lát: see, néz: watch, ért: understand, szeret: like }

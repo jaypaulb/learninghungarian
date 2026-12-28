@@ -1,0 +1,70 @@
+id: drill-guide-present-indefinite
+title: "Who is doing it? Verbs without a definite object"
+skill: present-tense
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-now
+    ask: form
+    hu: "Most ___."
+    en: "I am ___ now."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { tanul: studying, olvas: reading, főz: cooking, ír: writing, pihen: resting }
+  - id: you-too
+    ask: form
+    hu: "Te is ___?"
+    en: "Are you ___ too?"
+    pos: verb
+    tags: [2sg, indefinite, present]
+    fillers: { tanul: studying, olvas: reading, főz: cooking, énekel: singing, pihen: resting }
+  - id: the-children
+    ask: form
+    hu: "A gyerekek ___."
+    en: "The children are ___."
+    pos: verb
+    tags: [3pl, indefinite, present]
+    fillers: { tanul: studying, olvas: reading, főz: cooking, énekel: singing, pihen: resting }
+  - id: we-at-home
+    ask: form
+    hu: "Ma este otthon ___."
+    en: "We are ___ at home tonight."
+    pos: verb
+    tags: [1pl, indefinite, present]
+    fillers: { tanul: studying, olvas: reading, főz: cooking, pihen: resting }
+  - id: you-where
+    ask: form
+    hu: "Ti hol ___?"
+    en: "Where do you (plural) ___?"
+    pos: verb
+    tags: [2pl, indefinite, present]
+    fillers: { tanul: study, ebédel: have lunch, vásárol: shop, dolgozik: work }
+  - id: i-nothing
+    ask: form
+    hu: "Nem ___ semmit."
+    en: "I don't ___ anything."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { lát: see, hall: hear, ért: understand, kér: want }
+  - id: i-a-book
+    ask: form
+    hu: "Egy könyvet ___."
+    en: "I am ___ a book."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { olvas: reading, keres: looking for, vesz: buying, ír: writing }
+  - id: you-what
+    ask: form
+    hu: "Te mit ___?"
+    en: "What are you ___?"
+    pos: verb
+    tags: [2sg, indefinite, present]
+    fillers: { néz: watching, olvas: reading, keres: looking for, főz: cooking, ír: writing }
