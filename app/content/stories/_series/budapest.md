@@ -36,6 +36,9 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 18: Kati néni's cat had three kittens in the family's wardrobe. The family keeps one, ginger, called Paprika.
 - Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
+- Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
+- Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
+- Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
 
 ## Order of episodes
 
@@ -59,6 +62,8 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 18. Kati néni's cat is missing (`A1/negy-macska`).
 19. A dinner with too few chairs (`A1/tiz-szek`).
 20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
+63. Emma's news, half heard through the door (`B2/az-ajanlat`).
+64. The list that went round the building (`B2/mellette-es-ellene`).
 
 Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
 

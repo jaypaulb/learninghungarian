@@ -1,0 +1,17 @@
+# Series bible: classics (`series: classics`)
+
+Retold Hungarian classics: folk tales, and short stories and poems by authors who died before 1956. Each one stands alone, so there are no shared characters. The format is in [story authoring](../../../../docs/story-authoring.md#the-story-file).
+
+## Rules
+
+- **Only works in the public domain**: the author died more than seventy years ago. Confirm the year of death at a source before writing.
+- **New sentences.** Read the original for the plot, then write from memory of the plot at the level of the story. No sentence is copied from an edition or a translation, not even a famous one. A set phrase of a folk tale (`Hol volt, hol nem volt`) is common property.
+- `sources` names the work and the author with the years: "Retelling in new sentences of the plot of the short story ... by ... (1825–1904)". For a folk tale: "Hungarian folk tale, retold in new sentences".
+- Keep the point of the original and its ending. Leave out side plots, and leave out what would need a note to be understood today.
+- Old words only when the story needs them (`cipész`, shoemaker). They go in `newWords`.
+
+## Positions
+
+1 to 10 are for B1, 11 to 20 for B2.
+
+11. Which of the nine? A poor shoemaker, nine children and a rich neighbour (`B2/melyiket-a-kilenc-kozul`, Mór Jókai).
