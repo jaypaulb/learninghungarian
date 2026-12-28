@@ -61,7 +61,7 @@ Describe the situation and link the official page. Never tell a person what they
 - "You are applying for a national or EU residence card": the cultural knowledge exam (1 to 12). Link C1.
 - "You are applying for citizenship by ordinary naturalisation": the constitutional basics exam (13 to 17). Link Z3.
 - "You are applying for citizenship by simplified naturalisation, because an ancestor was a Hungarian citizen": no constitutional basics exam, but knowledge of Hungarian (18, 20). Link Z1.
-- "You are married to a Hungarian citizen": it depends on how long and on your case. After at least ten years of marriage, or five with a child born to you both, there is a route without the exam that asks for knowledge of Hungarian. The route after three years of marriage and three years of residence includes the exam. Link Z1.
+- "You are married to a Hungarian citizen": it depends on how long and on your case. After at least ten years of marriage, or five with a child born to you both, there is a route without the exam that asks for knowledge of Hungarian. The route after at least three years of valid marriage and three years of continuous residence in Hungary before applying includes the exam. Link Z1.
 - "You want a certificate of your Hungarian for work, study or yourself": ECL or Origó (22 to 31). Ask whoever wants the certificate which one, and which level, they accept.
 
 ## Do not say
