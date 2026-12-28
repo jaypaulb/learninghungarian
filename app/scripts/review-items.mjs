@@ -71,7 +71,8 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
         level: c.level,
         hu: c.text,
         en: c.en,
-        audio_url: audioUrlFor(c.text, clip.voice),
+        // The address is made from the text and cached for 30 days: without `v`, an older take could be heard in place of this file.
+        audio_url: `${audioUrlFor(c.text, clip.voice)}?v=${clip.sha256.slice(0, 12)}`,
         content_hash: clip.sha256,
         on_page: true
       };

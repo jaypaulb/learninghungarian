@@ -21,8 +21,10 @@ describe('sound clips', () => {
   it('are one row a file, under its checksum: made again, a clip is a new row', () => {
     // `n` is the speaker of `f` again, and is not played.
     expect(clips('1').map((r) => r.ref)).toEqual(['f/kor', 'commons/kor', 'piper-anna/kor']);
-    expect(clips('1')[0]).toMatchObject({ owner_id: 'd', hu: 'kor', en: 'English of kor\nnot “kór” (English of kór)', audio_url: `/audio/f/${audioId('kor')}.mp3`, content_hash: 'f-1' });
+    expect(clips('1')[0]).toMatchObject({ owner_id: 'd', hu: 'kor', en: 'English of kor\nnot “kór” (English of kór)', audio_url: `/audio/f/${audioId('kor')}.mp3?v=f-1`, content_hash: 'f-1' });
     expect(clips('2')[0].content_hash).toBe('f-2');
+    // The address too, or a browser could play the old take from its cache.
+    expect(clips('2')[0].audio_url).toBe(`/audio/f/${audioId('kor')}.mp3?v=f-2`);
   });
 });
 
