@@ -208,7 +208,7 @@
     if (mode === 'interlinear') sentences.forEach((s) => meet(s.index));
     try {
       if (signedIn) {
-        const end = { position: sentences.length - 1, met: counts, readingId };
+        const end = { position: sentences.length - 1, met: counts, readingId, finishedAt: new Date().toISOString() };
         if ($offline) await keepForLater(end);
         else {
           if (!(await sendLooks())) throw new Error();

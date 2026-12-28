@@ -28,6 +28,7 @@
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
+    ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
     ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
@@ -246,6 +247,25 @@
     </p>
   {/snippet}
   {@render section('session-end', 'session-end', 'The summary of a session: 1 review, 4 exercises, 1 word met and 14 minutes of study.', sessionEnd)}
+
+  {#snippet progress()}
+    <p>
+      Today shows your minutes against your daily goal. Choose 5, 10, 20 or 30 minutes on your
+      <a href="/account#habit" class={link}>account page</a>. An answered exercise counts as a minute, a review as a
+      quarter of one and a finished story as its reading time; a session from Today counts the time you spend in it.
+      Days change at midnight UTC.
+    </p>
+    <p>
+      <a href="/progress" class={link}>Your progress</a> shows the words you know and are learning, lessons and stories,
+      minutes, your strongest grammar points and those worth practising, and what you have ticked as things you can do.
+      On the first day you come in a new week, Today also sums up the week before.
+    </p>
+    <p>
+      For a reminder, choose a time on your account page and add the calendar file to your own calendar. We send no
+      emails or notifications.
+    </p>
+  {/snippet}
+  {@render section('progress', 'progress', 'The progress page: how many words are known and being learned, stories read, minutes, and lessons completed at each level.', progress)}
 
   {#snippet review()}
     <p>

@@ -1,6 +1,7 @@
 import { eq, max, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { userDaily, users } from '$lib/server/db/schema';
+import { ANSWER_MS, REVIEW_MS } from '$lib/server/habit/activity';
 import type { Tx } from '$lib/server/progress/attempt-log';
 import type { Segment, Summary } from '$lib/session/session';
 
@@ -31,8 +32,12 @@ async function doneDuring(tx: Tx, userId: string, segments: Segment[]) {
   const list = (i: 0 | 1) => `{${segments.map((s) => new Date(s[i]).toISOString()).join(',')}}`;
   const during = (column: string) =>
     sql`EXISTS (SELECT 1 FROM unnest(${list(0)}::timestamptz[], ${list(1)}::timestamptz[]) AS w(f, t) WHERE ${sql.raw(column)} > w.f AND ${sql.raw(column)} <= w.t)`;
-  const { rows } = await tx.execute<{ reviews: number; exercises: number; stories: number; words: number }>(sql`
+  const { rows } = await tx.execute<{ credit: number; reviews: number; exercises: number; stories: number; words: number }>(sql`
     SELECT
+      (SELECT coalesce(sum(CASE a.source WHEN 'review' THEN ${REVIEW_MS}::int ELSE ${ANSWER_MS}::int END), 0)::int FROM attempt_log a
+        WHERE a.user_id = ${userId} AND ${during('a.occurred_at')}) -- when it was given: one sent late is no part of this time
+      + (SELECT coalesce(sum(t.minutes), 0)::int * 60000 FROM user_story_progress s JOIN stories t ON t.id = s.story_id
+        WHERE s.user_id = ${userId} AND ${during('s.finished_at')}) AS credit,
       (SELECT count(*)::int FROM attempt_log a WHERE a.user_id = ${userId} AND a.source = 'review' AND ${during('a.received_at')}) AS reviews,
       (SELECT count(DISTINCT a.exercise_id)::int FROM attempt_log a
         WHERE a.user_id = ${userId} AND a.source IN ('lesson', 'story') AND ${during('a.received_at')}) AS exercises,
@@ -67,11 +72,12 @@ export async function recordSession(userId: string, segments: Segment[], started
       if (start !== today && length(part) === length(before)) continue; // nothing new for yesterday
       const [all, old] = [await doneDuring(tx, userId, part), await doneDuring(tx, userId, before)];
       const end = part.at(-1)?.[1] ?? 0;
+      // What was answered in these stretches is counted already (habit/activity.ts): only the time beyond it is added.
+      // shortcut: a report with more answers than time adds nothing, so the day can come to a little more than was spent.
       const more = {
-        activeMs: length(part) - length(before),
+        activeMs: Math.max(0, length(part) - length(before) - (all.credit - old.credit)),
         reviews: all.reviews - old.reviews,
-        exercises: all.exercises - old.exercises,
-        stories: all.stories - old.stories
+        exercises: all.exercises - old.exercises
       };
       await tx
         .insert(userDaily)
@@ -82,11 +88,11 @@ export async function recordSession(userId: string, segments: Segment[], started
             activeMs: sql`${userDaily.activeMs} + excluded.active_ms`,
             reviews: sql`${userDaily.reviews} + excluded.reviews`,
             exercises: sql`${userDaily.exercises} + excluded.exercises`,
-            stories: sql`${userDaily.stories} + excluded.stories`,
             countedUntil: sql`greatest(${userDaily.countedUntil}, excluded.counted_until)`
           }
         });
     }
-    return { minutes: Math.floor(length(mine) / 60_000), ...(await doneDuring(tx, userId, mine)) };
+    const { credit: _, ...done } = await doneDuring(tx, userId, mine);
+    return { minutes: Math.floor(length(mine) / 60_000), ...done };
   });
 }
