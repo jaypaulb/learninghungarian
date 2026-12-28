@@ -347,6 +347,102 @@ export const examSchema = z
     }
   });
 
+/** content/writing/prompts.yaml: the tasks of /write. */
+const taskText = z.object({ en: z.string().min(1), hu: z.string().min(1) }).strict();
+export const writingSchema = z
+  .object({
+    status: z.enum(['draft', 'reviewed', 'community_verified']),
+    version: z.number().int().min(1),
+    sources: z.array(z.string()).min(1),
+    provenance: z.record(z.unknown()).optional(),
+    prompts: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[a-z0-9-]+$/),
+            level: z.enum(['A1', 'A2', 'B1', 'B2']),
+            kind: z.enum(['free', 'exam']),
+            task: z.enum(['message', 'email', 'postcard', 'post', 'report', 'comment', 'essay']),
+            prompt: taskText,
+            points: z.array(taskText).min(3).max(6),
+            minWords: z.number().int().min(1),
+            maxWords: z.number().int().min(1),
+            model: z.string().optional()
+          })
+          .strict()
+          .refine((p) => p.minWords < p.maxWords, 'minWords must be below maxWords')
+          .refine((p) => p.kind !== 'exam' || p.model, 'an exam task needs a model answer')
+      )
+      .min(1)
+      .refine((all) => new Set(all.map((p) => p.id)).size === all.length, 'duplicate prompt id')
+  })
+  .strict();
+
+// ---- Drills (content/drills/*.yaml) ----
+
+const kebab = z.string().regex(/^[a-z0-9-]+$/, 'id must be kebab-case');
+const frameBase = {
+  id: kebab,
+  hu: z.string().min(1).refine(oneSlot, `hu needs exactly one ${SLOT}`),
+  en: z.string().min(1),
+  why: z.string().min(1).optional() // one line, shown after the answer
+};
+
+/** One variant per `ask`. What the app makes of each is in src/lib/server/drills/items.ts. */
+export const drillFrameSchema = z.discriminatedUnion('ask', [
+  z
+    .object({
+      ...frameBase,
+      ask: z.literal('form'),
+      en: frameBase.en.refine(oneSlot, `en needs exactly one ${SLOT}`),
+      pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
+      tags: z
+        .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
+        .min(1)
+        .refine(unique, 'the same tag twice'),
+      fillers: z // dictionary word: its English in this sentence
+        .record(z.string().min(1), z.string().min(1))
+        .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')
+    })
+    .strict(),
+  z
+    .object({
+      ...frameBase,
+      ask: z.literal('choice'),
+      options: z.array(z.string().min(1)).min(2),
+      answer: z.string().min(1)
+    })
+    .strict()
+]);
+
+export const drillSchema = z
+  .object({
+    id: kebab,
+    title: z.string().min(1),
+    skill: z.string().min(1), // an id from content/skills.yaml
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    srs: z.array(z.string()).default([]), // review cards that every answer counts for
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    frames: z.array(drillFrameSchema).min(1)
+  })
+  .strict()
+  .superRefine((drill, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (!unique(drill.frames.map((f) => f.id))) fail('duplicate frame id');
+    for (const f of drill.frames) {
+      if (f.ask === 'choice') {
+        if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
+        if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
+        if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);
+      }
+    }
+  });
+
 // ---- stories (docs/story-authoring.md, "The story file") ----
 
 export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
@@ -487,69 +583,4 @@ export const grammarLevelsSchema = z
     const extra = Object.keys(g.tags).filter((t) => !known.includes(t));
     if (missing.length || extra.length)
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
-  });
-
-// ---- Drills (content/drills/*.yaml) ----
-
-const kebab = z.string().regex(/^[a-z0-9-]+$/, 'id must be kebab-case');
-const frameBase = {
-  id: kebab,
-  hu: z.string().min(1).refine(oneSlot, `hu needs exactly one ${SLOT}`),
-  en: z.string().min(1),
-  why: z.string().min(1).optional() // one line, shown after the answer
-};
-
-/** One variant per `ask`. What the app makes of each is in src/lib/server/drills/items.ts. */
-export const drillFrameSchema = z.discriminatedUnion('ask', [
-  z
-    .object({
-      ...frameBase,
-      ask: z.literal('form'),
-      en: frameBase.en.refine(oneSlot, `en needs exactly one ${SLOT}`),
-      pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
-      tags: z
-        .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
-        .min(1)
-        .refine(unique, 'the same tag twice'),
-      fillers: z // dictionary word: its English in this sentence
-        .record(z.string().min(1), z.string().min(1))
-        .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')
-    })
-    .strict(),
-  z
-    .object({
-      ...frameBase,
-      ask: z.literal('choice'),
-      options: z.array(z.string().min(1)).min(2),
-      answer: z.string().min(1)
-    })
-    .strict()
-]);
-
-export const drillSchema = z
-  .object({
-    id: kebab,
-    title: z.string().min(1),
-    skill: z.string().min(1), // an id from content/skills.yaml
-    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
-    version: z.number().int().positive(),
-    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
-    srs: z.array(z.string()).default([]), // review cards that every answer counts for
-    sources: z.array(z.string()).default([]),
-    provenance: z.record(z.string()).default({}),
-    frames: z.array(drillFrameSchema).min(1)
-  })
-  .strict()
-  .superRefine((drill, ctx) => {
-    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
-    if (!unique(drill.frames.map((f) => f.id))) fail('duplicate frame id');
-    for (const f of drill.frames) {
-      if (f.ask === 'choice') {
-        if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
-        if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
-      }
-      for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
-        if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);
-      }
-    }
   });

@@ -71,6 +71,10 @@ passRule:
 
 Never present our cultural exam's question types or points per question as the official format: they are not published.
 
+## Writing tasks
+
+`content/writing/prompts.yaml` holds the tasks of `/write` (`writingSchema` in `scripts/content-schema.mjs`). Each has `id`, `level`, `kind` (`free` or `exam`), `task`, `prompt` and `points` in English and Hungarian, `minWords`, `maxWords` and a `model` answer of that length. Exam-style tasks follow the shape in `docs/exams/ecl.md`; write our own, never copy an ECL paper. Nothing is imported: the app reads the file when it is built. While the file is `status: draft` the tasks exist only where `IMPORT_DRAFTS` is set. Never rename an id: learners' texts are stored under it. For `content:qa`, the Hungarian is `prompt.hu`, `points[].hu` and `model` at every level, and `prompt.en` and `points[].en` are English; a task has no items to check for structure.
+
 ## Conversation scenarios
 
 `content/scenarios/<id>.yaml`, one role-play per file, shown at `/speak`. The schema is `scenarioSchema` in `scripts/content-schema.mjs`. The model plays `aiRole` and never gets more than what is in this file and the conversation itself. The content process is the same as for lessons: `draft` until a second model has checked every Hungarian string, translation and goal. Bump `version` on any change. No audio is generated: lines are spoken by the Piper service when asked for.

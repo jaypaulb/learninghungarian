@@ -2,12 +2,14 @@
 
 Every AI call goes through `chat(messages, { job })` in `app/src/lib/server/ai/provider.ts`.
 The jobs are `tutor_chat`, `explain_mistake`, `writing_feedback`, `conversation_turn` and
-`exam_scoring`. The tutor (`tutor_chat`), “Explain this” under an exercise (`explain_mistake`) and
-conversation practice call a model today. Conversation practice calls `conversation_turn` for each
+`exam_scoring`. The tutor (`tutor_chat`), “Explain this” under an exercise (`explain_mistake`), the
+writing lab (`server/ai/writing.ts`, `writing_feedback`) and conversation practice call a model today. Conversation practice calls `conversation_turn` for each
 line and `explain_mistake` for the feedback at the end; it needs both routes, or it is switched off.
 All keep the prompt far below 100,000 tokens, where Claude Haiku 5.5 costs five times more: a chat
 sends at most 12 messages and 60,000 bytes of history, an explanation at most 500 characters of the
-learner's answer and at most 8,000 bytes in all, a conversation at most 60,000 bytes.
+learner's answer and at most 8,000 bytes in all, a conversation at most 60,000 bytes. A writing submission is under 12,000 bytes; the lab asks once
+more when it cannot read the reply, so one submission is at most two calls, each reserved, settled and
+counted against the learner's day by itself.
 The worst case for one 12-turn conversation of the two samples, feedback retry included, is about
 0.03 US dollars on `claude-haiku-5-5` and 0.59 on `claude-sonnet-5-6`.
 
