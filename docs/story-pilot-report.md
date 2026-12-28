@@ -95,7 +95,7 @@ Go ahead, with these changes first:
 5. **Read the clips' verdicts with the names in mind.** Give the characters names that the transcriber writes the same way, or expect them in the listening list.
 6. **Write "one model review (Codex)" into the procedure** if the owner's instruction stands. Step 9 of the authoring guide still says "both, every time".
 
-No tool was changed. One test, `review-coverage.test.ts`, needed a line, because these are the first stories that use the `checked` note of a word.
+No tool was changed. Two tests needed a change: `review-coverage.test.ts` one line, because these are the first stories that use the `checked` note of a word, and `library.spec.ts`, because it expected a test story to be the first in the library.
 
 Suggested tool changes, not made here because the pilot was not to change tools:
 
