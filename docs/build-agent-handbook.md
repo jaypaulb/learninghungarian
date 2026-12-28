@@ -160,6 +160,7 @@ needs a particular sense must wait for a sense-level key. Never show a form with
 Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
 To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
 Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
+Each reading says what its endings mean (`labels`) and, where that is certain for the reading, how the word divides (`parts`): [Explaining the endings](word-engine/README.md#explaining-the-endings).
 
 ## Adding a migration
 

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
@@ -462,6 +462,71 @@ const placement = {
   items: ({ file, items }) => items.map((/** @type {any} */ i) => ({ file, at: `items[${i.id}]`, type: i.type, payload: i.payload }))
 };
 
+/** @type {ContentType} */
+const scenarios = {
+  name: 'scenarios',
+  folders: ['scenarios'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'scenarios');
+    if (!existsSync(root)) return [];
+    const found = [];
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = scenarioSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      // The file is named after the id, so two files cannot claim one.
+      if (`${parsed.data.id}.yaml` !== f) throw new Error(`${file}: the file must be named ${parsed.data.id}.yaml`);
+      if (parsed.data.status === 'draft' && !includeDrafts) continue;
+      found.push({ ...parsed.data, file });
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    for (const s of docs) {
+      const { version, status, sources, provenance, file, ...content } = s;
+      const hash = contentHash(content);
+      const row = (await client.query('SELECT content_version, content_hash FROM scenarios WHERE id=$1', [s.id])).rows[0];
+      guardVersion('scenario', s.id, version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO scenarios (id, title, level, register, setting, ai_role, learner_role, goals, opening,
+                                phrases, max_turns, status, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+         ON CONFLICT (id) DO UPDATE SET title=$2, level=$3, register=$4, setting=$5, ai_role=$6, learner_role=$7,
+           goals=$8, opening=$9, phrases=$10, max_turns=$11, status=$12, content_version=$13, content_hash=$14`,
+        [
+          s.id, s.title, s.level, s.register, s.setting, s.aiRole, s.learnerRole, JSON.stringify(s.goals),
+          JSON.stringify(s.opening), JSON.stringify(s.phrases), s.maxTurns, status, version, hash
+        ]
+      );
+    }
+    return `${docs.length} scenarios`;
+  },
+
+  // Spoken by the Piper service when asked for, never pre-generated.
+  audioStrings: () => [],
+
+  // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything
+  // else is English: title, setting, the two roles, the goals and every `en`.
+  hungarianStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ s) => {
+      const c = collector(s.file);
+      for (const key of ['title', 'setting', 'aiRole', 'learnerRole']) c.en(s[key], key);
+      s.goals.forEach((/** @type {string} */ g, /** @type {number} */ i) => c.en(g, `goals[${i}]`));
+      for (const [at, line] of [['opening', s.opening], ...s.phrases.map((/** @type {any} */ p, /** @type {number} */ i) => [`phrases[${i}]`, p])]) {
+        c.hu(line.hu, `${at}.hu`, 'teaching');
+        c.en(line.en, `${at}.en`);
+      }
+      return c.list;
+    }),
+  // No exercises or review items.
+  items: () => []
+};
+
 /**
  * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
  * @param {import('pg').PoolClient} client
@@ -634,7 +699,7 @@ const wordlists = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, wordlists, drills];
+export const contentTypes = [course, exams, placement, wordlists, drills, scenarios];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

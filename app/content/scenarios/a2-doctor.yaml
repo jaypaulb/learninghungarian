@@ -1,0 +1,32 @@
+id: a2-doctor
+title: At the doctor's
+level: A2
+register: formal
+setting: A doctor's surgery. The doctor has just called you in.
+aiRole: the doctor
+learnerRole: a patient who feels unwell
+goals:
+  - say what is wrong
+  - say since when
+  - find out what you should do
+opening:
+  hu: Jó napot kívánok! Mi a panasza?
+  en: Good day! What seems to be the problem?
+phrases:
+  - { hu: Fáj a fejem., en: I have a headache. }
+  - { hu: Fáj a torkom., en: I have a sore throat. }
+  - { hu: Lázas vagyok., en: I have a fever. }
+  - { hu: Köhögök., en: I have a cough. }
+  - { hu: Tegnap óta rosszul érzem magam., en: I have felt ill since yesterday. }
+  - { hu: Két napja fáj., en: It's been hurting for two days. }
+  - { hu: Mit tegyek?, en: What should I do? }
+  - { hu: Kaphatok receptet?, en: Could I have a prescription? }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "MagyarOK A2 — units on health and the doctor"
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

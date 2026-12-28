@@ -21,6 +21,7 @@
     ['can-do', 'What you can do'],
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
+    ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
@@ -202,6 +203,23 @@
     </p>
   {/snippet}
   {@render section('explain', 'explain', 'A fill-in exercise answered without its accent, with the Explain this button and the explanation under it.', explain)}
+
+  {#snippet speak()}
+    <p>
+      <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
+      with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
+      “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
+      useful phrases, and the speaker button reads a line aloud.
+    </p>
+    <p>
+      The other person is played by an AI. When you finish, you get your goals, up to three corrections and some
+      words you can add to your review. When the AI is switched off, the page says so: you can still study each
+      situation’s phrases and do the written dialogues in the lessons.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/speak')}
+    {@render section('speak', 'speak', 'A conversation at a café: the other person greets you and asks what you would like, and you order a coffee.', speak)}
+  {/if}
 
   {#snippet signIn()}
     <p>
