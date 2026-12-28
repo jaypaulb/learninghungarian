@@ -34,6 +34,12 @@ export function classifyAnswer(input: string, expected: string): AnswerClass {
   return 'wrong';
 }
 
+/** The best class that any of several right answers gives. */
+export function classifyAny(input: string, expected: string[]): AnswerClass {
+  const classes = expected.map((e) => classifyAnswer(input, e));
+  return classes.includes('correct') ? 'correct' : classes.includes('accent') ? 'accent' : 'wrong';
+}
+
 /** Word-order check for sentence building: exact sequence after normalize. */
 export function classifySequence(words: string[], expected: string): AnswerClass {
   return classifyAnswer(words.join(' '), expected);

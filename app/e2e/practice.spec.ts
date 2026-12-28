@@ -24,6 +24,15 @@ async function answer(page: Page, text: string, feedback: string) {
   return sentence;
 }
 
+test('either form of a word that has two is right, and the other one is named', async ({ page }) => {
+  await page.goto('/practice/drill-smoke-test');
+  await page.getByLabel('answer').fill('várjál');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('feedback')).toContainText('Correct!');
+  await expect(page.getByTestId('solution')).toContainText('Várj egy kicsit!');
+  await expect(page.getByTestId('solution')).toContainText('Also right: várjál');
+});
+
 test.describe('signed in', () => {
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-practice-${Date.now()}-${Math.random()}@example.com` } });
 

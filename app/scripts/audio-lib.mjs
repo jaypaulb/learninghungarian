@@ -6,20 +6,29 @@ import { contentTypes } from './content-types.mjs';
 // One file per voice and text: static/audio/<voice>/<id>.mp3. The id is the hash of
 // the text, so it is the same in every voice and the client can swap f<->m in a URL.
 /** The ElevenLabs voices (eleven_v3). `f` and `m` are the paired default voices;
- *  `n` is single-voice audio, which is never swapped. */
+ *  `n` is single-voice audio, which is never swapped. Dialogues have the key `d`. */
 export const VOICES = {
   f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
   m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' },
   n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' }
 };
-/** Every registered voice key: the above, then voices this script does not generate. */
-export const VOICE_KEYS = [...Object.keys(VOICES), 'piper-anna', 'piper-berta', 'piper-imre', 'commons'];
+/**
+ * Which clips a text gets. paired: the f and m voices; single: the n voice only; male: the m voice only,
+ * never swapped; dialogue: one clip in both voices, under the key `d`, never swapped.
+ * @typedef {'paired' | 'single' | 'male' | 'dialogue'} VoiceKind
+ */
+/** Every registered voice key: the above, dialogues, then voices this script does not generate. */
+export const VOICE_KEYS = [...Object.keys(VOICES), 'd', 'piper-anna', 'piper-berta', 'piper-imre', 'commons'];
 export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
 export function audioId(text) {
   return createHash('sha1').update(text.trim()).digest('hex').slice(0, 20);
 }
+
+/** A dialogue's lines without their dashes: the woman (f) says the first, then the two take turns. */
+export const dialogueLines = (/** @type {string} */ text) =>
+  text.trim().split('\n').map((line, i) => ({ text: line.replace(/^– /, ''), voice: /** @type {'f' | 'm'} */ (i % 2 ? 'm' : 'f') }));
 
 /** @param {string} text */
 export function audioUrlFor(text, voice = 'f') {
@@ -55,7 +64,7 @@ export function quotaCheck(subscription, needed, share) {
  * @returns {import('./content-types.mjs').AudioString[]}
  */
 export function collectAudio(contentDir, types = contentTypes) {
-  /** @type {Map<string, 'paired' | 'single' | 'male'>} */
+  /** @type {Map<string, VoiceKind>} */
   const found = new Map();
   for (const type of types) {
     for (const { text, voices } of type.audioStrings(type.discover(contentDir, { includeDrafts: true }))) {
@@ -64,7 +73,7 @@ export function collectAudio(contentDir, types = contentTypes) {
       found.set(key, before && before !== voices ? 'paired' : voices);
     }
   }
-  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {'paired' | 'single' | 'male'} */ (found.get(text)) }));
+  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {VoiceKind} */ (found.get(text)) }));
 }
 
 /** @param {string} contentDir */

@@ -1,0 +1,125 @@
+id: drill-past-indefinite
+title: "What did you do yesterday? The past without a definite object"
+skill: past-tense
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:past-indefinite"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-a-book
+    ask: form
+    hu: "Tegnap ___ egy könyvet."
+    en: "Yesterday I ___ a book."
+    pos: verb
+    tags: [1sg, indefinite, past]
+    fillers: { olvas: read, lát: saw, kap: got, kér: asked for, keres: looked for, talál: found, hoz: brought, választ: chose }
+  - id: i-yesterday-evening
+    ask: form
+    hu: "Én tegnap este ___."
+    en: "I ___ yesterday evening."
+    pos: verb
+    tags: [1sg, indefinite, past]
+    fillers: { dolgozik: worked, tanul: studied, olvas: read, főz: cooked, énekel: sang, pihen: rested, táncol: danced, alszik: slept }
+  - id: i-nothing
+    ask: form
+    hu: "Én nem ___ semmit."
+    en: "I didn't ___ anything."
+    pos: verb
+    tags: [1sg, indefinite, past]
+    fillers: { lát: see, hall: hear, talál: find, csinál: do, ért: understand, kap: get, eszik: eat, iszik: drink }
+  - id: you-what
+    ask: form
+    hu: "Te mit ___ tegnap?"
+    en: "What did you ___ yesterday?"
+    pos: verb
+    tags: [2sg, indefinite, past]
+    why: "Mit (what) as the object goes with the indefinite forms, in the past too."
+    fillers: { csinál: do, olvas: read, néz: watch, kér: ask for, eszik: eat, iszik: drink, főz: cook, tanul: study }
+  - id: you-a-letter
+    ask: form
+    hu: "Te ___ egy levelet?"
+    en: "Did you ___ a letter?"
+    pos: verb
+    tags: [2sg, indefinite, past]
+    fillers: { ír: write, kap: get, küld: send, olvas: read, talál: find, hoz: bring, lát: see, visz: take }
+  - id: you-something-too
+    ask: form
+    hu: "Te is ___ valamit?"
+    en: "Did you ___ something too?"
+    pos: verb
+    tags: [2sg, indefinite, past]
+    why: "Valamit (something) as the object goes with the indefinite forms, in the past too."
+    fillers: { lát: see, hall: hear, eszik: eat, iszik: drink, kap: get, talál: find, kér: ask for }
+  - id: peter-a-lot
+    ask: form
+    hu: "Péter tegnap sokat ___."
+    en: "Péter ___ a lot yesterday."
+    pos: verb
+    tags: [3sg, indefinite, past]
+    why: "In the past, the indefinite he/she form ends in -t or -tt, often with a vowel before it: -ott, -ett, -ött. Learn it with each verb."
+    fillers: { dolgozik: worked, tanul: studied, olvas: read, alszik: slept, beszél: talked, eszik: ate, sétál: walked, játszik: played }
+  - id: anna-a-picture
+    ask: form
+    hu: "Anna tegnap ___ egy képet."
+    en: "Yesterday Anna ___ a picture."
+    pos: verb
+    tags: [3sg, indefinite, past]
+    why: "In the past, the indefinite he/she form ends in -t or -tt, often with a vowel before it: -ott, -ett, -ött. Learn it with each verb."
+    fillers: { fest: painted, rajzol: drew, küld: sent, kap: got, mutat: showed, talál: found, készít: made, választ: chose }
+  - id: anna-a-song
+    ask: form
+    hu: "Anna egy szép dalt ___."
+    en: "Anna ___ a beautiful song."
+    pos: verb
+    tags: [3sg, indefinite, past]
+    why: "In the past, the indefinite he/she form ends in -t or -tt, often with a vowel before it: -ott, -ett, -ött. Learn it with each verb."
+    fillers: { énekel: sang, ír: wrote, hall: heard, hallgat: listened to, tanul: learned, választ: chose, játszik: played, kér: asked for }
+  - id: we-a-film
+    ask: form
+    hu: "Mi tegnap ___ egy filmet."
+    en: "Yesterday we ___ a film."
+    pos: verb
+    tags: [1pl, indefinite, past]
+    fillers: { néz: watched, lát: saw, keres: looked for, választ: chose, kap: got, rendel: ordered, mutat: showed }
+  - id: we-in-the-garden
+    ask: form
+    hu: "Mi tegnap a kertben ___."
+    en: "Yesterday we ___ in the garden."
+    pos: verb
+    tags: [1pl, indefinite, past]
+    fillers: { ül: sat, dolgozik: worked, játszik: played, eszik: ate, pihen: rested, énekel: sang, táncol: danced, beszélget: chatted }
+  - id: you-all-where
+    ask: form
+    hu: "Ti tegnap hol ___?"
+    en: "Where did you (plural) ___ yesterday?"
+    pos: verb
+    tags: [2pl, indefinite, past]
+    fillers: { dolgozik: work, alszik: sleep, eszik: eat, játszik: play, tanul: study, vár: wait, sétál: walk, táncol: dance }
+  - id: you-all-a-room
+    ask: form
+    hu: "Ti ___ egy szobát?"
+    en: "Did you (plural) ___ a room?"
+    pos: verb
+    tags: [2pl, indefinite, past]
+    fillers: { foglal: book, kér: ask for, kap: get, talál: find, keres: look for, lát: see, választ: choose }
+  - id: children-afternoon
+    ask: form
+    hu: "A gyerekek tegnap délután ___."
+    en: "The children ___ yesterday afternoon."
+    pos: verb
+    tags: [3pl, indefinite, past]
+    fillers: { tanul: studied, alszik: slept, játszik: played, rajzol: drew, énekel: sang, fut: ran, olvas: read, pihen: rested }
+  - id: they-a-house
+    ask: form
+    hu: "Ők tegnap ___ egy házat."
+    en: "Yesterday they ___ a house."
+    pos: verb
+    tags: [3pl, indefinite, past]
+    fillers: { lát: saw, néz: looked at, talál: found, keres: looked for, rajzol: drew, mutat: showed, választ: chose }
