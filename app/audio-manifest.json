@@ -12865,17 +12865,17 @@
     "voice": "f",
     "sha256": "a956ad6e3eafb88144fdcc6ec5a7f7d864b0d34325c405aa7d55686b9579c8da",
     "heard": "Építetek egy házat.",
-    "why": "word error rate 0.33",
-    "tries": 2,
-    "qa": "flagged"
+    "why": "word error rate 0.33, a new take was heard the same",
+    "tries": 3,
+    "qa": "listen"
    },
    {
     "voice": "m",
     "sha256": "34d6ea30f40c3457b140278da44b2e184c7d3a87c01dbc9eea2106b6af9c3f4b",
     "heard": "Építetek egy házat.",
-    "why": "word error rate 0.33",
-    "tries": 2,
-    "qa": "flagged"
+    "why": "word error rate 0.33, a new take was heard the same",
+    "tries": 3,
+    "qa": "listen"
    }
   ]
  },
