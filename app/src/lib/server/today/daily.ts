@@ -41,7 +41,7 @@ async function doneDuring(tx: Tx, userId: string, segments: Segment[]) {
         SELECT coalesce(i.entry_id::text, i.id) FROM review_log r
           JOIN attempt_log a ON a.user_id = r.user_id AND a.event_id = r.event_id
           JOIN srs_items i ON i.id = r.srs_item_id
-          WHERE r.user_id = ${userId} AND i.kind <> 'grammar' AND ${during('a.received_at')}
+          WHERE r.user_id = ${userId} AND i.kind = 'vocab' AND ${during('a.received_at')}
         UNION SELECT l.entry_id::text FROM user_lemma_state l WHERE l.user_id = ${userId} AND ${during('l.updated_at')}
       ) met) AS words`);
   return rows[0];

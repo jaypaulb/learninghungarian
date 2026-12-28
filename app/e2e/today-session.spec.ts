@@ -91,6 +91,45 @@ test('a session from Start to the summary', { tag: '@a11y' }, async ({ page }) =
   await expect(page.getByRole('link', { name: 'Start' })).toBeVisible();
 });
 
+for (const size of [{ width: 390, height: 844 }, { width: 1280, height: 800 }])
+  test(`the bar, the audio player and what follows a story cover nothing of one another, ${size.width} px wide`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Start' }).click();
+    await expect(bar(page)).toBeVisible();
+    // The plan chooses its own story, so this session is given the one with questions and new words.
+    const address = await page.evaluate(() => {
+      const session = JSON.parse(sessionStorage.getItem('lh.session')!);
+      session.steps = [{ kind: 'story', name: 'Story:', href: '/read/story-ending-test', minutes: 3 }, ...session.steps];
+      sessionStorage.setItem('lh.session', JSON.stringify(session));
+      Storage.prototype.setItem = () => {}; // the page saves its own copy as it closes
+      return `/read/story-ending-test?session=${session.id}`;
+    });
+    await page.goto(address);
+    await waitForHydration(page);
+    await expect(bar(page)).toContainText('Step 1 of');
+    const player = page.getByRole('region', { name: 'Listen to the story' });
+    await expect(player).toBeInViewport({ ratio: 1 });
+
+    const ending = page.locator('[data-testid=story-questions], [data-testid=story-words]');
+    await expect(ending).toHaveCount(2);
+    const controls = await ending.locator('button, select').all();
+    expect(controls.length).toBeGreaterThan(8);
+    for (const control of [...controls, bar(page).getByRole('link', { name: 'Next' })]) {
+      await control.focus();
+      await expect(control).toBeInViewport({ ratio: 1 });
+      const [it, below] = [(await control.boundingBox())!, (await player.boundingBox())!];
+      expect(it.y + it.height).toBeLessThanOrEqual(below.y);
+    }
+    // At the end of the page: the two sections, then the bar, then the player.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const [words, session, listen] = await Promise.all([ending.last(), bar(page), player].map(async (l) => (await l.boundingBox())!));
+    expect(words.y + words.height).toBeLessThanOrEqual(session.y);
+    expect(session.y + session.height).toBeLessThanOrEqual(listen.y);
+    await bar(page).getByRole('link', { name: 'Next' }).click();
+    await expect(bar(page)).toContainText('Step 2 of');
+  });
+
 test('a session left at a step goes on there', async ({ page }) => {
   await partWay(page);
   await page.goto('/');
