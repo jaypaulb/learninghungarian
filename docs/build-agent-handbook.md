@@ -121,6 +121,8 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
+- **`verify.sh` names every failed test**, with the first line of its error, under its summary table. Keep those lines when you report a failure.
+- **Imports take turns.** `import-content.js`, `dict:import` and `dict:levels` wait for each other in one database (`app/scripts/import-lock.mjs`), on the production site too. A new script that writes the same tables calls `takeImportTurn` before its `BEGIN`.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
 - **The browser tests have a network of their own.** Chromium drops every open request (`net::ERR_NETWORK_CHANGED`) when a network interface of the machine comes or goes, which happens whenever anyone starts or stops a container. It has no setting against that. So `npm run test:e2e` runs Playwright through `app/scripts/private-network.mjs`, in a Linux network namespace where it cannot see the machine's interfaces. It needs no `sudo`. Two things follow:
   - Only the test stack and the database can be reached from a browser test, both at their usual `localhost` addresses. A server that a spec starts itself also works. The internet does not.
@@ -277,6 +279,7 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - The app refuses a post without the site's own `Origin`. `request` and `page.request` from `./helpers/test` send it for you; for a context you open yourself, call `sendOrigin(context.request, baseURL)` first. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
+- **All unit and database test files of a run use one database at the same time.** Write only rows of your own there (`crypto.randomUUID()` in the id), and never count or change rows that other files add or read. A test that must do so calls `useOwnDatabase('<name>')` (`app/src/lib/server/db/own-database.ts`) in its `describe`. The content is imported once, before the first test file (`app/scripts/test-content.mjs`): do not import it in a test file.
 - A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`. Make it with `crypto.randomUUID()`, not from the time: with `--repeat-each`, several workers start in the same millisecond.
 - A test must pass on a slow machine. Never require it to finish something before a real deadline. Move the clock instead: `page.clock` for the page, and the stored start time for the server, as `exams.spec.ts` does.
 - After a form that loads a new page, call `waitForHydration(page)` before the next click. Only `goto` does it for you.

@@ -1,5 +1,5 @@
 import { eq, inArray } from 'drizzle-orm';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms } from '$lib/server/db/schema';
 import { analyze, type Analysis } from '$lib/server/nlp/client';
@@ -21,6 +21,8 @@ function replies(context: string, word: string, lemma: string, pos: string, feat
 // The import test's open transaction locks every word that is not in the sample, so a write here can wait for it.
 describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 }, () => {
   beforeEach(() => service.mockReset());
+  // Words that a killed run left behind: every word made here has this address, and no imported one has.
+  beforeAll(async () => void (await getDb().delete(dictEntries).where(eq(dictEntries.sourceUrl, 'x'))));
 
   it('finds házakban as the inessive plural of ház, without the service', async () => {
     const r = await resolve('házakban', 'A házakban laknak.');

@@ -16,6 +16,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     }
   },
   test: {
-    include: ['src/**/*.{test,spec}.{js,ts}']
+    include: ['src/**/*.{test,spec}.{js,ts}'],
+    globalSetup: 'scripts/test-content.mjs'
   }
 }));
