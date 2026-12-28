@@ -1,4 +1,6 @@
 <script lang="ts">
+  import HuText from '$lib/word/HuText.svelte';
+  import { dialogueSentence } from '../../../../scripts/content-strings.mjs';
   import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
 
   type Gap = { before: string; answer: string; after: string; translation?: string };
@@ -24,6 +26,7 @@
         {gap.before}
         <input
           bind:value={values[i]}
+          oninput={() => (results[i] = null)}
           onkeydown={(e) => e.key === 'Enter' && check(i)}
           class="mx-1 w-28 rounded-md border border-slate-300 px-2 py-1 text-center"
           aria-label={`gap ${i + 1}`}
@@ -32,6 +35,12 @@
         <button onclick={() => check(i)} class="ml-2 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800">Check</button>
         {#if results[i]}<span class="ml-2 text-sm" role="status" data-testid="feedback-{i}">{FEEDBACK[results[i]!]}</span>{/if}
         {#if results[i] === 'correct' && normalize(values[i]) !== normalize(gap.answer)}<span class="ml-2 text-sm font-semibold text-teal-700">{gap.answer}</span>{/if}
+        <!-- The finished line, to tap its words: only once every gap is right, as a line can hold the
+             answer to another gap. A gap can split a word (almá + t), so the halves are never tappable. -->
+        {#if results.every((r) => r === 'correct')}
+          {@const [, speaker = '', said] = /^([A-Z]: )?(.*)$/s.exec(dialogueSentence(gap))!}
+          <p class="mt-1" data-testid="line">{speaker}<span lang="hu"><HuText text={said} /></span></p>
+        {/if}
         {#if gap.translation}<p class="text-xs italic text-slate-600">{gap.translation}</p>{/if}
       </li>
     {/each}
