@@ -60,7 +60,7 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 - Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam), `plays` (default 2) and may have a `text` with its instructions, shown above the recording. With `dialogue: true` it is one recording with two speakers: each line of `audioText` starts with `– `, the woman says the first and the two take turns, 2,000 characters at most. `writing` has `tasks` (below); `speaking` has `stages` (below).
 - `npm run exams:level -- <file>` (needs `--with-nlp --with-dictionary`) says how many words of each section are off the word lists of the paper's level, and which forms are above it. Keep the share under 5%. It guesses which word is meant, so it is a measure to read, not a pass. The instructions of a reading task are left out: they end with a line that starts with `Minta:` (example).
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
-- A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; make them with `tools/illustrate/make.py <file> --folder exams` (`docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
+- A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; use zero for the legacy content seed. Make pictures through Codex with `uv run tools/illustrate/make.py <file> --folder exams` (omit the seed from the job file, see `docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
 - A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
 
@@ -278,6 +278,8 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 ```
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
+
+A story's dictation posts there too, one sentence at a time, with `ref: 'story:<story id>:<sentence id>'`. The answer is only stored in `attempt_log`, with source `story`: no lesson progress, score or review card changes.
 
 `ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
@@ -745,7 +747,7 @@ docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR
 With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
 `ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
 0.15 or less, and only if the last word is heard (a clipped ending is what a bad
-cut does). One and two words are not judged by the transcript, which is
+cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
 unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
 and pauses (none over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
 
@@ -765,6 +767,14 @@ stops the run.
 
 To check a clip again, delete its `qa` field. `--sample N` copies N random passing
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
+
+**Long texts.** A one-voice text over 2,000 characters is bought in parts, cut at
+blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s. A longer passage without such a blank line
+stays whole, and one over 5,000 is refused, so put blank lines in a long talk.
+If a part fails, it is not sent again in that run and no other clip is started; the parts already
+paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones. A download that does not
+match the checksum written beside it is refused until you delete it. A second run in the same folder is refused
+while the file `lock` is there; after a kill, delete that file.
 
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past

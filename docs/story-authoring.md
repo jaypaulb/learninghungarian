@@ -31,7 +31,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
    An unfinished file does not load, so while it is unfinished `content:import`, `content:qa` and the tests fail on it. Finish it, or keep it out of the folder.
 
-2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out.
+2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out. A sentence is at most 250 characters.
 
 3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type.
 
@@ -296,23 +296,15 @@ Delete the file, or set it back to `status: draft`. As with [drills](content-aut
 
 ## Illustrations
 
-**The style is not approved yet.** The owner checks the ten samples first
-(`docs/screens/R07/samples/`, made from `tools/illustrate/r07-samples.yaml` with
-`--out`, so they are not in the manifest and are never deployed). Do not illustrate
-real stories before that.
+The ten Codex samples in `docs/screens/R07/samples/` use the prompts from
+`tools/illustrate/r07-samples.yaml`. They stay outside the manifest and are never
+deployed. Get the owner's approval for the style before illustrating real stories.
 
-Pictures are made on the workstation with FLUX.2 [klein] 4B (Apache 2.0, see
-[licences.md](licences.md)) by `tools/illustrate/make.py`. The style, size and model
-revision are fixed at the top of that script, and only there.
-
-### What you need
-
-- `uv`, and a 24 GB graphics card. Before the model, and before each part of it goes
-  onto the card, the script looks at the card: while others hold more than 4 GB, it
-  waits and says so. Ctrl+C stops it.
-- About 16 GB of disk for the model, kept in `~/.cache/magyarul/illustrate/`. The first
-  run downloads it (`HF_HOME` moves it). The four weight files are checked against the
-  SHA-256 sums in `make.py` on every run.
+Use Codex CLI and `uv`. The script asks the built-in image tool for a landscape
+picture around 4:3, with the fixed style in `tools/illustrate/make.py`. Use
+`--via antigravity` only for the fallback (`agy`). Never use a local model or the
+workstation’s graphics card. Follow [the terms](licences.md) and never present
+the output as made by a person.
 
 ### Making pictures
 
@@ -321,12 +313,11 @@ revision are fixed at the top of that script, and only there.
 
    ```yaml
    - id: cat-on-roof            # file name
-     seed: 101                  # the same seed and prompt give the same picture
      alt: A cat sitting on a tiled roof under a crescent moon.
      prompt: A small orange cat sitting on a tiled rooftop at night, a crescent moon above.
    ```
 
-   Describe the scene only. Do not ask for text, real people or brands.
+   Describe the scene only. Leave out project names, site addresses and owner names. Do not ask for text, real people or brands.
 
 2. From the repository root:
 
@@ -334,13 +325,18 @@ revision are fixed at the top of that script, and only there.
    uv run tools/illustrate/make.py <prompt file>
    ```
 
-   This writes `app/static/img/stories/<id>.webp` (800 × 600, under 100 kB) and records
+   This writes `app/static/img/stories/<id>.webp` (800 px wide, under 100 kB) and records
    each picture in `app/image-manifest.json`. `--folder exams` uses another folder.
    `--out <dir>` writes somewhere else and records nothing, for trying prompts out.
 
-3. **Look at every picture.** Check for extra or missing limbs, garbled text and a scene
-   that does not match the prompt. For a bad one, change its seed (or prompt) in the
-   file and run again with `--only <id>`.
+   An unchanged prompt in the manifest is skipped. Pull missing files with
+   `npm run assets:pull -- img` in `app/`. Each request costs and cannot reproduce
+   an approved picture. A failed call gets one retry, then the batch continues
+   and reports failures on exit.
+
+3. **Look at every picture.** Check the people and objects against the alt text,
+   including counts and limbs. Reject text, letters, numbers, signs and logos.
+   Adjust the prompt and use `--only <id>` to replace a picture.
 
 4. Upload the files and check, from `app/`:
 
@@ -361,7 +357,7 @@ illustration:
   file: stories/cat-on-roof.webp   # the key in image-manifest.json; served from /img/
   alt: A cat sitting on a tiled roof under a crescent moon.   # required
   prompt: A small orange cat sitting on a tiled rooftop at night.
-  seed: 101
+  seed: 0  # required by the content schema only
 ```
 
 The importer checks it with
@@ -369,10 +365,7 @@ The importer checks it with
 `app/scripts/image-manifest.mjs`. Like `requireAudio`, it reads only the manifest, so
 the picture need not be on the machine, and it fails with the file's name when the
 picture is not listed. The shape alone is `illustrationSchema` in
-`content-schema.mjs`. The same seed
-gives the same picture on the same card, driver and library versions; on other hardware
-it can differ slightly. The manifest's checksum is what counts, so a picture that has
-been approved is pulled, not remade.
+`content-schema.mjs`. The manifest checksum identifies the approved file.
 
 ### Tests
 

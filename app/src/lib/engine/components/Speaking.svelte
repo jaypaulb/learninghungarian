@@ -32,18 +32,20 @@
     if (session?.status === 401) return void (phase = 'signin');
     if (!session?.ok) return void (phase = 'error');
     const { accountId } = await session.json();
+    let stream: MediaStream | undefined;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       chunks = [];
       recorder = new MediaRecorder(stream);
       recorder.ondataavailable = (e) => chunks.push(e.data);
       recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
+        stream!.getTracks().forEach((t) => t.stop());
         await upload(new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' }), accountId);
       };
       recorder.start();
       phase = 'recording';
     } catch {
+      stream?.getTracks().forEach((t) => t.stop()); // the recorder can fail after access was given
       phase = 'denied';
     }
   }

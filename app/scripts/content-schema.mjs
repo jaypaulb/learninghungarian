@@ -121,7 +121,7 @@ export const exerciseSchema = z
     }
   });
 
-/** A picture in story YAML. `file` is its key in image-manifest.json; `prompt` and `seed` remake it (tools/illustrate). */
+/** A picture in story YAML. `file` is its key in image-manifest.json; seed is a legacy field, zero for new pictures. */
 export const illustrationSchema = z
   .object({
     file: z.string().regex(/^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.webp$/),
@@ -731,7 +731,8 @@ function tokenProblem(/** @type {string} */ hu, /** @type {{ t: string }[]} */ t
 const storySentence = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/, 'sentence id must be kebab-case'),
-    hu: hungarian,
+    // One sentence, said in one clip; a dictation answer may be twice as long (src/lib/read/dictation.ts).
+    hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
     tokens: z.array(storyTokenSchema).min(1)

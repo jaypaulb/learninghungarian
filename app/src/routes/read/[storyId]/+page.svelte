@@ -42,6 +42,14 @@
     <p class="mt-2 text-sm text-text-muted">You are not signed in: how often you have met each word, and your answers, are kept in this browser only.</p>
   {/if}
 
+  {#if story.sentences.some((s) => s.audioUrl)}
+    <p class="mt-3 flex flex-wrap gap-2">
+      {#each [['dictation', 'Dictation'], ['shadow', 'Shadowing']] as [mode, name]}
+        <a href="/read/{story.id}/{mode}" class="inline-flex min-h-11 items-center rounded-md border border-action-line bg-card px-4 text-sm font-semibold text-action hover:bg-action-tint">{name}</a>
+      {/each}
+    </p>
+  {/if}
+
   {#key story.id}
     <SaveOffline path="/read/{story.id}" title={story.title} titleEn={story.titleEn} {...data.offline} />
     <Reader {story} words={data.words} progress={data.progress} signedIn={!!data.user} />
