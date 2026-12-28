@@ -26,7 +26,7 @@
   {#if data.paper.description}<p class="mt-2">{data.paper.description}</p>{/if}
   <p class="mt-2 text-sm text-text-muted">{EXAM_NOTES[data.paper.exam]}</p>
 
-  <SectionList sections={data.sections} rules={data.rules} />
+  <SectionList sections={data.sections} rules={data.rules} writingAi={data.writingAi} />
 
   <p class="mt-6">
     <!-- A full load: the run page counts time from when the server answered. -->

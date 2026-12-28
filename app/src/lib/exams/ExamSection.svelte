@@ -4,6 +4,7 @@
   import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
+  import WritingTask from './WritingTask.svelte';
 
   let {
     examId,
@@ -176,6 +177,9 @@
 {/if}
 
 <fieldset class="mt-4 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
+  {#each section.tasks as task, t (task.id)}
+    <WritingTask {task} number={t + 1} value={(answers[task.id] as string | undefined) ?? ''} onanswer={(v) => answer(task.id, v)} />
+  {/each}
   {#each section.parts as part, p}
     <div class="space-y-3">
       {#if part.text}<p class="whitespace-pre-line rounded-lg bg-card p-4 leading-relaxed" lang="hu">{part.text}</p>{/if}

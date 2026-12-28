@@ -1,4 +1,4 @@
-/** Marks one piece of writing with the `writing_feedback` job. */
+/** Marks one piece of writing: the writing lab (`writing_feedback`) and mock exams (`exam_scoring`). */
 import { parse } from 'yaml';
 import { z } from 'zod';
 import skillsYaml from '../../../../content/skills.yaml?raw';
@@ -93,12 +93,17 @@ export function readReply(raw: string, prompt: WritingPrompt, text: string) {
  * learner's day and reserves its own cost. Throws what `metered` and `chat` throw, and AiReplyError
  * when both replies were unreadable.
  */
-export async function review(userId: string, prompt: WritingPrompt, text: string) {
+export async function review(
+  userId: string,
+  prompt: WritingPrompt,
+  text: string,
+  { job = 'writing_feedback', maxBytes = MAX_PROMPT_BYTES }: { job?: 'writing_feedback' | 'exam_scoring'; maxBytes?: number } = {}
+) {
   const messages = messagesFor(prompt, text);
   const bytes = Buffer.byteLength(JSON.stringify(messages)); // escaping counts too
-  if (bytes > MAX_PROMPT_BYTES) throw new Error(`writing: a prompt of ${bytes} bytes is over the limit`);
+  if (bytes > maxBytes) throw new Error(`writing: a prompt of ${bytes} bytes is over the limit`);
   for (let attempt = 0; attempt < 2; attempt++) {
-    const result = await metered(userId, 'writing_feedback', () => chat(messages, { job: 'writing_feedback' }));
+    const result = await metered(userId, job, () => chat(messages, { job }));
     const marked = readReply(result.text, prompt, text);
     if (marked) return marked;
   }
