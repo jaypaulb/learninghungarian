@@ -1,7 +1,7 @@
 import { eq, inArray } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
 import { analyze, type Analysis } from '$lib/server/nlp/client';
 import { GET } from '../../../routes/api/word/+server';
 import { candidates, resolve } from './lookup';
@@ -340,16 +340,19 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
     } finally {
       await remove();
     }
-    // As estét: a listed form that could also be read as "the one of zzest".
-    const listed = await ensure([
-      { lemma: 'zzest', pos: 'noun', gloss: 'x', forms: ['zzestnek dative,sg', 'zzesté nonattributive-possessive,possessed-sg,sg'] },
-      { lemma: 'zzeste', pos: 'noun', gloss: 'x', forms: ['zzestét accusative,sg'] }
-    ]);
+  });
+
+  it('calls nothing certain while the dictionary is from an older import', async () => {
+    const remove = await ensure([{ lemma: 'zzrégi', pos: 'noun', gloss: 'x', forms: ['zzréginek dative,sg'] }]);
+    const meta = eq(dictMeta.source, 'wiktionary-hu');
+    const [{ revision }] = await getDb().select().from(dictMeta).where(meta);
     try {
-      expect(await resolve('zzestét')).toMatchObject({ certain: true, lemma: 'zzeste' });
-      expect(await resolve('zzestéből')).toMatchObject({ certain: false, composed: true, lemma: 'zzest' });
+      // As between the deploy and the re-import: no form_of markers, so a form's page passes for a word.
+      await getDb().update(dictMeta).set({ revision: 'v4 sha256:x' }).where(meta);
+      expect(await resolve('zzrégi')).toMatchObject({ found: true, certain: false });
     } finally {
-      await listed();
+      await getDb().update(dictMeta).set({ revision }).where(meta);
+      await remove();
     }
   });
 

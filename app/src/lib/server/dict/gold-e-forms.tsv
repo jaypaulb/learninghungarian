@@ -118,3 +118,8 @@ lovakében	ló	inessive	NONE
 # singular, but its plural (férfiak) only a back one.
 férfiakéban	férfi	inessive	férfi|ak|é|ban
 férfiakében	férfi	inessive	NONE
+# Added after the second review: an -é reading stands beside a listed word unless that word has a level
+# (est and este are levelled or not as the level lists say). estét is blocked by the levelled este.
+estét	est	accusative	NONE
+szakét	szak	accusative	szak|é|t
+sörét	sör	accusative	sör|é|t

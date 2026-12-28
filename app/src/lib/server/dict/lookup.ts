@@ -5,9 +5,12 @@
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
 import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
+import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { getDb } from '$lib/server/db';
+import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
+import { allowedLemmas } from '$lib/server/dict/levels';
 import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
 
@@ -160,6 +163,12 @@ async function composed(spellings: string[]): Promise<Row[]> {
   );
 }
 
+/** Whether the dictionary was imported by an importer that marks the pages of inflected forms. */
+async function marksFormPages(): Promise<boolean> {
+  const [meta] = await getDb().select().from(dictMeta).where(eq(dictMeta.source, 'wiktionary-hu'));
+  return Number(/^v(\d+) /.exec(meta?.revision ?? '')?.[1]) >= FORM_OF_REVISION;
+}
+
 /** A form's page calls its own spelling a dictionary form, which it is not. */
 const unmarkOwnSpelling = (spellings: string[]) => (c: Row) =>
   c.formOf && spellings.includes(c.lemma) ? { ...c, tags: [] } : c;
@@ -190,13 +199,20 @@ async function spelled(word: string): Promise<Candidates> {
     composed(spellings)
   ]);
   const doubtful = (c: Row) => c.uncertain || c.usage || c.formOf;
-  // A noun that only exists with an owner (volta) is listed with its cases already. An -é reading is
-  // too far-fetched to put beside a listed word: estét (good evening) stays certain.
-  const listedWord = listed.some((c) => !c.formOf);
-  const extra = made.filter(
-    (c) => !listed.some((l) => l.entryId === c.entryId) && !(listedWord && c.tags.includes('nonattributive-possessive'))
-  );
-  const exact = [...listed.filter((c) => !doubtful(c)), ...extra, ...listed.filter(doubtful)];
+  // An -é reading is far-fetched beside a word a learner knows: estét (good evening) stays certain.
+  // Beside any other listed word it is a second reading, after all the listed ones (szakét).
+  const words = listed.filter((c) => !c.formOf);
+  const known = words.some((c) => allowedLemmas('B2').has(c.lemma));
+  const theOneOf = (c: Row) => c.tags.includes('nonattributive-possessive');
+  const last = (c: Row) => theOneOf(c) && words.length > 0;
+  // A noun that only exists with an owner (volta) is listed with its cases already.
+  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)));
+  const exact = [
+    ...listed.filter((c) => !doubtful(c)),
+    ...extra.filter((c) => !last(c)),
+    ...listed.filter(doubtful),
+    ...extra.filter(last)
+  ];
   if (exact.length) {
     const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
     return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
@@ -331,7 +347,12 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const lead = given.length - given.replace(/^[^\p{L}\p{N}]+/u, '').length;
   const at = sentence === undefined ? undefined : position(word, sentence, offset === undefined ? undefined : offset + lead);
   // The service cannot improve on a single reading, and nothing can be chosen without the sentence.
-  if (at === undefined || only) return keep(answer(found, first));
+  if (at === undefined || only) {
+    const reply = answer(found, first);
+    // Only a single reading can be certain. Between a deploy and the re-import none is.
+    if (reply.found && reply.certain) reply.certain = await marksFormPages();
+    return keep(reply);
+  }
 
   const analysis = await analysisOf(sentence!);
   // Not cached: the next request may get the service.

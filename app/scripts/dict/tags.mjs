@@ -225,6 +225,9 @@ export function formPageOf(entry) {
   });
 }
 
+/** The first importer revision that fills dict_entries.form_of: before it, a form's page passes for a word. */
+export const FORM_OF_REVISION = 5;
+
 /** Senses that say "form of" but make a word of their own: tehet, alvás, ingat, helyecske. */
 const DERIVES = ['causative', 'potential', 'passive', 'noun-from-verb', 'diminutive'];
 /** The words that may stand before "of" in a meaning that only says which form this is. */

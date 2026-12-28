@@ -127,6 +127,9 @@ page). A reading that the language model picked among several is a suggestion: `
 it comes first in `candidates`, every other reading is kept, and `certain` is false. Show it as a
 suggestion ("probably"), with the alternatives.
 
+**An older import.** While `dict_meta.revision` is below `FORM_OF_REVISION` (between a deploy and the
+re-import), nothing is `certain`: the pages of inflected forms are not marked yet.
+
 **The order of `candidates`.** The model's choice moves to the front; otherwise:
 
 1. forms the dictionary lists, in ordinary use;
@@ -155,9 +158,10 @@ word's table lists; asking for proof costs none.
 
 **An `-é` form with a case ending** such as `házéban` (in the one belonging to the house) is composed the
 same way from `házé`. `-é` never shows the vowel, so only the word's own `-nak`/`-nek` form proves it, and a
-plural's linking vowel must agree (`férfiakéban`). No `-é` reading is added where the dictionary lists a
-word under the spelling: it is too far-fetched to make `estét` (good evening) uncertain with "the one
-belonging to `est`". `-ul`/`-ül` after `-é` is not composed. The gold group is
+plural's linking vowel must agree (`férfiakéban`). Where the dictionary lists a word with a level under the
+spelling, no `-é` reading is added: `estét` (good evening) is not made uncertain by "the one belonging to
+`est`". Beside a listed word without a level (`szaké`, sake) the `-é` reading comes second and nothing is
+certain. `-ul`/`-ül` after `-é` is not composed. The gold group is
 `app/src/lib/server/dict/gold-e-forms.tsv`.
 
 A wrong table in the source gives a wrong reading: the adjective `végi` (at the end) has `véginak` for
