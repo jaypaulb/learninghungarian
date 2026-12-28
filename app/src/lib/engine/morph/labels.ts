@@ -36,6 +36,7 @@ const TAGS: Record<string, Text> = {
   elative: ['out of', 'Elative: movement from the inside.'],
   delative: ['off, about', 'Delative: movement off a surface. Also "about" a topic.'],
   ablative: ['from', 'Ablative: movement away from somebody or something.'],
+  temporal: ['at (a time)', 'Temporal: at that time, as in "at six" or "at Christmas". The ending -kor has one form.'],
 
   'poss-1sg': ['my', 'Possessive, first person singular: it belongs to me.'],
   'poss-2sg': ['your', 'Possessive, second person singular: it belongs to you, one person you know well.'],

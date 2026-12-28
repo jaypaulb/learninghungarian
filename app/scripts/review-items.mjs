@@ -2,7 +2,7 @@
 // `hungarianStrings`. A type added later is covered without a change here.
 import { createHash } from 'node:crypto';
 import { relative } from 'node:path';
-import { audioId, audioUrlFor } from './audio-lib.mjs';
+import { audioId, audioUrlFor, PAIR_VOICES } from './audio-lib.mjs';
 import { hasVoice } from './audio-manifest.mjs';
 
 const LEVEL = /(?:^|\/)([ABC][12])\//;
@@ -59,6 +59,25 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
     };
     rows.set(JSON.stringify([row.kind, row.owner_id, row.ref, row.content_hash]), row);
   }
+  // One row a clip. Its hash is the file's, so a clip made again has to be confirmed again.
+  for (const c of type.clips?.(docs) ?? [])
+    for (const clip of manifest[audioId(c.text)]?.files ?? []) {
+      if (![...PAIR_VOICES, 'commons'].includes(clip.voice)) continue;
+      const row = {
+        kind: 'audio',
+        owner_id: c.owner,
+        ref: `${clip.voice}/${c.text}`,
+        file: relative(contentDir, c.file),
+        level: c.level,
+        hu: c.text,
+        en: c.en,
+        // The address is made from the text and cached for 30 days: without `v`, an older take could be heard in place of this file.
+        audio_url: `${audioUrlFor(c.text, clip.voice)}?v=${clip.sha256.slice(0, 12)}`,
+        content_hash: clip.sha256,
+        on_page: true
+      };
+      rows.set(JSON.stringify([row.kind, row.owner_id, row.ref]), row);
+    }
   return [...rows.values()];
 }
 
@@ -71,8 +90,8 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
  */
 export async function syncReviewItems(client, found, options) {
   const rows = found.flatMap(({ type, docs }) => reviewRows(type, docs, options));
-  // Only the kinds of these types: rows of another kind (audio clips) are not ours to retire.
-  const kinds = found.map(({ type }) => type.reviewKind ?? type.name);
+  // Only the kinds of these types: other rows are not ours to retire.
+  const kinds = found.flatMap(({ type }) => [type.reviewKind ?? type.name, ...(type.clips ? ['audio'] : [])]);
   // A document the import refused is still served as it was, so its rows stay as they are.
   const refused = found.flatMap(({ type, docs }) =>
     withFiles(docs).filter((d) => d.refused).map((d) => `${type.reviewKind ?? type.name}/${d.id}`)
@@ -89,5 +108,6 @@ export async function syncReviewItems(client, found, options) {
        DO UPDATE SET current = true, file = excluded.file, level = excluded.level, en = excluded.en, audio_url = excluded.audio_url, on_page = excluded.on_page`,
     [JSON.stringify(rows)]
   );
-  return `${rows.length} sentences for review`;
+  const clips = rows.filter((r) => r.kind === 'audio').length;
+  return `${rows.length - clips} sentences and ${clips} clips for review`;
 }

@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
+import { audioId } from './audio-lib.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
@@ -28,6 +29,8 @@ import { passFile, passProblem } from './pass.mjs';
  *   every Hungarian string, for `content:qa`; `() => []` if there is none
  * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} items
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
+ * @property {(docs: any) => { text: string, en: string, file: string, owner: string, level: string }[]} [clips]
+ *   words whose every clip a native listener confirms before it is used; `en` is shown with it
  * @property {false} [review] leaves the type out of the native review queue (review-items.mjs)
  * @property {string} [reviewKind] the kind its sentences have in the queue; the name if not set
  */
@@ -642,8 +645,21 @@ const scenarios = {
   items: () => []
 };
 
+const hasPairs = (/** @type {{ ask: string }} */ f) => f.ask === 'hear' || f.ask === 'same';
+
+/** A word of a sound pair, with whom to credit if a clip of it is somebody's recording. */
+function withCredit(/** @type {{ hu: string }} */ word, /** @type {string} */ context) {
+  manifest ??= loadManifest();
+  requireAudio(manifest, word.hu, 'every', context);
+  const clip = manifest[audioId(word.hu)].files.find((f) => f.voice === 'commons');
+  if (!clip) return word;
+  const { author, licence, licenceUrl, sourceUrl: url } = clip;
+  return { ...word, credit: { author, licence, licenceUrl, url } };
+}
+
 /**
  * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
+ * The words of sound pairs must be in the dictionary, as words or as forms.
  * @param {import('pg').PoolClient} client
  * @param {any[]} docs
  */
@@ -657,6 +673,22 @@ async function checkForms(client, docs) {
   const errors = [];
   for (const d of docs) {
     for (const f of d.frames) {
+      if (hasPairs(f)) {
+        const words = [...new Set(f.pairs.flat().map((/** @type {{ hu: string }} */ w) => w.hu))];
+        const { rows } = await client.query(
+          `SELECT w FROM unnest($1::text[]) w
+           WHERE NOT EXISTS (SELECT 1 FROM dict_entries e WHERE e.lemma = w AND e.retired_at IS NULL)
+             AND NOT EXISTS (SELECT 1 FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
+                             WHERE f.form = w AND NOT f.uncertain AND e.retired_at IS NULL)`,
+          [words]
+        );
+        for (const { w } of rows) {
+          const problem = `${d.file} frame ${f.id}: "${w}" is not in the dictionary`;
+          if (full) errors.push(problem);
+          else console.warn(`WARN ${problem} sample.`);
+        }
+        continue;
+      }
       if (f.ask !== 'form') continue;
       const words = Object.keys(f.fillers);
       const { rows } = await client.query(
@@ -736,7 +768,9 @@ const drills = {
                   audio: requireAudio((manifest ??= loadManifest()), item.hu, item.voice === 'm' ? 'male' : 'single', `${d.file} frame ${frame.id}`)
                 }))
               }
-            : frame;
+            : hasPairs(frame)
+              ? { ...frame, pairs: frame.pairs.map((/** @type {{ hu: string }[]} */ pair) => pair.map((w) => withCredit(w, `${d.file} frame ${frame.id}`))) }
+              : frame;
         await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
           d.id, frame.id, i, JSON.stringify(stored)
         ]);
@@ -753,9 +787,23 @@ const drills = {
   audioStrings: (docs) =>
     docs.flatMap((/** @type {any} */ d) =>
       d.frames.flatMap((/** @type {any} */ f) =>
-        f.ask === 'listen' ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' })) : []
+        f.ask === 'listen'
+          ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' }))
+          : hasPairs(f)
+            ? f.pairs.flat().map((/** @type {{ hu: string }} */ w) => ({ text: w.hu, voices: 'every' }))
+            : []
       )
     ),
+  clips: (docs) =>
+    docs.flatMap((/** @type {any} */ d) => {
+      const words = /** @type {Map<string, Set<string>>} */ (new Map());
+      for (const pair of d.frames.filter(hasPairs).flatMap((/** @type {any} */ f) => f.pairs))
+        for (const [word, other] of [pair, [...pair].reverse()]) {
+          const lines = words.get(word.hu) ?? new Set([word.en]);
+          words.set(word.hu, lines.add(`not “${other.hu}” (${other.en})`));
+        }
+      return [...words].map(([text, lines]) => ({ text, en: [...lines].join('\n'), file: d.file, owner: d.id, level: d.level }));
+    }),
   // Parts, not every generated sentence: an inflected form needs the dictionary (the import checks each
   // one, see checkForms) and these hooks have no database. A choice frame's sentence is in the file.
   hungarianStrings(docs) {
@@ -773,6 +821,14 @@ const drills = {
               c.en(f.why, `${at}.why`);
               // Options in English: the right one says what was heard.
               if (item.options) c.en(item.answer, `${at}.items[${i}].answer`);
+            });
+        } else if (hasPairs(f)) {
+          c.en(f.why, `${at}.why`);
+          for (const [i, word] of f.pairs.flat().entries())
+            c.unit(() => {
+              c.hu(word.hu, `${at}.pairs[${i >> 1}][${i % 2}].hu`);
+              c.en(word.en, `${at}.pairs[${i >> 1}][${i % 2}].en`);
+              c.en(f.why, `${at}.why`);
             });
         } else
           c.unit(() => {
@@ -870,7 +926,7 @@ const stories = {
       const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
       guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
       if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
-      for (const x of s.sentences) withAudio(x.hu, `${s.file} ${x.id}`);
+      const sentences = s.sentences.map((/** @type {{ id: string, hu: string }} */ x) => ({ ...x, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`) }));
 
       await client.query(
         `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
@@ -886,10 +942,10 @@ const stories = {
       );
       await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
       await client.query(
-        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens)
-         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens'
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens, audio_url)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens', x->>'audioUrl'
          FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
-        [s.id, JSON.stringify(s.sentences)]
+        [s.id, JSON.stringify(sentences)]
       );
 
       // A question that left the file keeps its row, with the old content_version: answers refer to it.

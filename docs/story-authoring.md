@@ -192,7 +192,7 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 
 **Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it.
+**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it, and stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own.
 
 ## The level check
 
@@ -222,7 +222,7 @@ It also warns about long sentences (over 8, 12, 18 and 25 words at A1, A2, B1 an
 
 ### Numbers
 
-A cardinal written as a word, such as `tíz` (10), `huszonkét` (22, before a noun) or `kétmillió` (two million), has **the easier of two levels: the one the word list gives it as a numeral, if it gives one, and the one its value gives (up to 100 A1, larger A2, as in the listening drills)**. So `ezer` (1,000) is A1 (the list), `ezerötszáz` (1,500) and `tízezer` (10,000) are A2 (their value), and `milliárd` (billion) is B1 (only the list knows it). Standing alone it needs no dictionary entry and no `checked`. A numeral by value is whatever `numberToWords` in `app/src/lib/engine/numbers-hu.ts` writes, the same spelling the drills use, up to 999,999,999. Its `lemma` must be a number of the same value. A case ending has its own level on top: `ezerért` (for a thousand) is B1. The dictionary lists no forms in `-kor`, so `tízkor` (at ten) needs `checked`, and nothing grades that ending.
+A cardinal written as a word, such as `tíz` (10), `huszonkét` (22, before a noun) or `kétmillió` (two million), has **the easier of two levels: the one the word list gives it as a numeral, if it gives one, and the one its value gives (up to 100 A1, larger A2, as in the listening drills)**. So `ezer` (1,000) is A1 (the list), `ezerötszáz` (1,500) and `tízezer` (10,000) are A2 (their value), and `milliárd` (billion) is B1 (only the list knows it). Standing alone it needs no dictionary entry and no `checked`. A numeral by value is whatever `numberToWords` in `app/src/lib/engine/numbers-hu.ts` writes, the same spelling the drills use, up to 999,999,999. Its `lemma` must be a number of the same value. A case ending has its own level on top: `ezerért` (for a thousand) is B1. A form in `-kor`, such as `tízkor` (at ten), is worked out by the look-up and needs no `checked`. The ending is `temporal`, A2 (the first lesson that uses it), so an A1 story lists `temporal` under `newGrammar`.
 
 Everything else is an ordinary word, judged by the word lists: ordinals such as `harmadik` (third), fractions such as `fél` (half), and `millió` (million) or `milliárd` (billion) by itself. `hat` (six, or to have an effect) and `hét` (seven, or week) are two words each, so your gloss decides.
 

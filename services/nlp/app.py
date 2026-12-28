@@ -1,5 +1,6 @@
 """Hungarian language service: lemmas and grammatical tags (HuSpaCy), spell check (hunspell)."""
 
+import logging
 import subprocess
 import threading
 from contextlib import asynccontextmanager
@@ -76,13 +77,18 @@ def analyze(body: AnalyzeBody):
     sentences = []
     # The zone frees the strings this text added to the model. spaCy objects die with it,
     # so only plain Python values may leave this block.
-    with nlp_lock, nlp.memory_zone():
-        for sentence in nlp(body.text).sents:
-            tokens = [token_json(t) for t in sentence if not t.is_space]
-            if not tokens:
-                continue
-            start, end = tokens[0]["start"], tokens[-1]["end"]
-            sentences.append({"text": body.text[start:end], "start": start, "end": end, "tokens": tokens})
+    try:
+        with nlp_lock, nlp.memory_zone():
+            for sentence in nlp(body.text).sents:
+                tokens = [token_json(t) for t in sentence if not t.is_space]
+                if not tokens:
+                    continue
+                start, end = tokens[0]["start"], tokens[-1]["end"]
+                sentences.append({"text": body.text[start:end], "start": start, "end": end, "tokens": tokens})
+    # The server would log the traceback, and an error's message can quote the text, which may be a learner's own.
+    except Exception as error:
+        logging.getLogger("uvicorn.error").error("analysis failed: %s", type(error).__name__)
+        raise HTTPException(500, "analysis failed") from None
     return {"sentences": sentences}
 
 

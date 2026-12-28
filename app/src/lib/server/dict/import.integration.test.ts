@@ -81,6 +81,22 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(await forms('házakban', 'ház')).toHaveLength(1);
   }, 120_000);
 
+  it('takes no row from a -kor page: the look-up composes every -kor form alike', async () => {
+    const lines = [
+      { word: 'qqo', pos: 'num', lang_code: 'hu', senses: [{ glosses: ['x'] }] },
+      {
+        word: 'qqokor',
+        pos: 'num',
+        lang_code: 'hu',
+        senses: [{ glosses: ['temporal singular of qqo'], tags: ['form-of', 'singular', 'temporal'], form_of: [{ word: 'qqo' }] }]
+      }
+    ];
+    const stats = await importDictionary(client, lines.map((l) => JSON.stringify(l)));
+    expect(stats.formPages).toBe(1);
+    expect((await client.query("SELECT form FROM dict_forms WHERE form = 'qqokor'")).rows).toEqual([]);
+    expect((await client.query("SELECT lemma FROM dict_entries WHERE lemma = 'qqokor'")).rows).toEqual([]);
+  }, 120_000);
+
   it('does not make entries of pages for one inflected form, and keeps their spellings', async () => {
     // Made-up words, so that the expected rows are only these.
     const line = (word: string, extra: object) => JSON.stringify({ word, pos: 'noun', lang_code: 'hu', ...extra });
@@ -169,7 +185,7 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
     dictImport(sample);
     expect(await certain()).toEqual([true]);
     // An earlier importer's import of the same file is redone.
-    await client.query("UPDATE dict_meta SET revision = replace(revision, 'v5 ', 'v4 ')");
+    await client.query("UPDATE dict_meta SET revision = regexp_replace(revision, '^v[0-9]+ ', 'v4 ')");
     expect(dictImport(sample)).toContain('Dictionary import OK');
     // Another revision: the sentence links made in the old one are only suggestions.
     expect(await certain()).toEqual([false]);

@@ -5,7 +5,7 @@
 // additive — no schema migration.
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
-import { SLOT, dangling, fillSlot, tilesMake, wrongArticle } from './drill-frames.mjs';
+import { SLOT, dangling, fillSlot, oneSoundApart, tilesMake, wrongArticle } from './drill-frames.mjs';
 // @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
 import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
@@ -445,6 +445,17 @@ const frameBase = {
   why: z.string().min(1).optional() // one line, shown after the answer
 };
 
+/** One word of a sound pair. */
+const pairWord = z
+  .object({
+    hu: z.string().regex(/^\p{Ll}+$/u, 'a sound pair is made of single words in lower case'),
+    en: z.string().min(1),
+    // Added by the import: whose recording the `commons` clip is.
+    credit: z.object({ author: z.string(), licence: z.string(), licenceUrl: z.string().optional(), url: z.string() }).optional()
+  })
+  .strict();
+const soundPairs = z.array(z.tuple([pairWord, pairWord])).min(1);
+
 /** One variant per `ask`. What the app makes of each is in src/lib/server/drills/items.ts. */
 export const drillFrameSchema = z.discriminatedUnion('ask', [
   z
@@ -507,7 +518,11 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
         )
         .min(1)
     })
-    .strict()
+    .strict(),
+  // Which of the two words was said?
+  z.object({ id: kebab, why: frameBase.why, ask: z.literal('hear'), pairs: soundPairs }).strict(),
+  // Two clips: the same word twice, or both?
+  z.object({ id: kebab, why: frameBase.why, ask: z.literal('same'), pairs: soundPairs }).strict()
 ]);
 
 // How `value` is written for each `of`
@@ -547,6 +562,13 @@ export const drillSchema = z
       if (f.ask === 'order') {
         if (!tilesMake(f.words, f.answer)) {
           fail(`frame ${f.id}: the words, joined in the order they are listed, are not the answer; only the answer has the first capital and the closing . ? or !, after a letter`);
+        }
+        continue;
+      }
+      if (f.ask === 'hear' || f.ask === 'same') {
+        if (!unique(f.pairs.map((p) => p.map((w) => w.hu).sort().join()))) fail(`frame ${f.id}: the same pair twice`);
+        for (const [a, b] of f.pairs) {
+          if (!oneSoundApart(a.hu, b.hu)) fail(`frame ${f.id}: "${a.hu}" and "${b.hu}" do not differ in exactly one sound`);
         }
         continue;
       }

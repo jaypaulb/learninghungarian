@@ -1,0 +1,83 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: word-order
+title: "Word order: what stands before the verb"
+summary: "To make one thing stand out, such as the answer to a question, put it right before the verb: Hol laksz? — Budapesten lakom."
+level: A2
+skill: question-words
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-pronouns-questions, a2-weather-seasons, a2-health-body]
+related: [question-words, negation, also]
+drill: drill-word-order
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hol laksz?"
+  - "Budapesten lakom"
+  - "Péter Budapesten lakik"
+  - "Ki főz ma?"
+  - "Ma Anna főz"
+  - "Nem veszem meg"
+  - "Süt a nap"
+  - "Esik az eső"
+  - "Fáj a fejem"
+  - "Anna főz ma"
+  - "Ma főz Anna"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Endings show who does what, so the order of the words is free for another job: it shows
+        what matters. The strongest place is directly before the verb. A question word usually
+        stands there, and so does the answer to it: Hol laksz? — Budapesten lakom (Where do you
+        live? — I live in Budapest).
+  - type: prose
+    payload:
+      text: >-
+        What the sentence is about, the person or the time you already have in mind, usually comes
+        first: Péter Budapesten lakik. If the news is who does it, that person goes before the
+        verb: Ki főz ma? — Ma Anna főz (Who is cooking today? — Anna is cooking today). To deny
+        the verb, put nem directly before it. When nem, a question word or a word you single out
+        stands before the verb, a prefix such as meg- usually moves behind the verb: Nem veszem
+        meg (I am not buying it).
+  - type: prose
+    payload:
+      text: >-
+        If the sentence simply reports that something happens, the verb often comes first. This is
+        usual for the weather and for what hurts: Süt a nap (The sun is shining), Esik az eső (It
+        is raining), Fáj a fejem (My head hurts).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Question", "Answer", "Meaning of the answer"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Hol laksz?", "Budapesten lakom.", "I live in Budapest."]
+        - ["Mit kérsz?", "Teát kérek.", "I'd like tea."]
+        - ["Mikor jössz?", "Holnap jövök.", "I am coming tomorrow."]
+        - ["Ki főz ma?", "Ma Anna főz.", "Anna is cooking today."]
+        - ["Kinek írsz?", "Péternek írok.", "I am writing to Péter."]
+  - type: example
+    payload:
+      hungarian: "Péter Budapesten lakik."
+      english: "Péter lives in Budapest."
+  - type: example
+    payload:
+      hungarian: "Fáj a fejem."
+      english: "My head hurts."
+  - type: example
+    payload:
+      hungarian: "Nem Anna főz, hanem Péter."
+      english: "It is not Anna who is cooking, but Péter."
+  - type: callout
+    payload:
+      text: >-
+        Do not copy the English order. For Who is cooking today?, Anna főz ma is a good answer. Ma
+        főz Anna sounds like the answer to another question: When is Anna cooking?

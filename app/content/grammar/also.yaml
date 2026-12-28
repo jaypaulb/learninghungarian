@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: also
+title: "Also and too: is"
+summary: "Is means also or too. It stands right after the word it belongs to, so its place changes what the sentence says."
+level: A2
+skill: negation
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-negation]
+related: [negation, conjunctions]
+drill: drill-also
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Én is jövök"
+  - "Én is kérek kávét"
+  - "Kávét is kérek"
+  - "Annának is írok"
+  - "Én sem értem"
+  - "Pénzem sincs"
+  - "Anna és Péter"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Also, too and as well are is in Hungarian. It normally stands directly after the word or
+        phrase that is added: Én is jövök (I am coming too). It does not stand first in the
+        sentence.
+  - type: prose
+    payload:
+      text: >-
+        Moving it changes the meaning. Én is kérek kávét (I would like coffee too) says that
+        somebody else wants coffee. Kávét is kérek (I would like coffee as well) says that I want
+        something else besides. If the word has an ending, is comes after the ending: Annának is
+        írok (I am writing to Anna too).
+  - type: prose
+    payload:
+      text: >-
+        For not either, use sem: Én sem értem (I do not understand either). When sem stands before
+        the verb, as here, no nem is needed. Nincs becomes sincs: Pénzem sincs (I have no money
+        either).
+  - type: table
+    lang: [hu, en]
+    payload:
+      headers: ["Hungarian", "English"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0]
+      rows:
+        - ["Én is kérek teát.", "I would like tea too (not only you, or Anna)."]
+        - ["Teát is kérek.", "I would like tea as well (not only coffee)."]
+        - ["Anna is magyar.", "Anna is Hungarian too."]
+        - ["Holnap is dolgozom.", "I am working tomorrow as well."]
+        - ["Budapesten is laktam.", "I have lived in Budapest too."]
+        - ["Én sem dolgozom ma.", "I am not working today either."]
+  - type: example
+    payload:
+      hungarian: "Ismered Pétert is?"
+      english: "Do you know Péter too?"
+  - type: example
+    payload:
+      hungarian: "Ez a lakás szép és olcsó is."
+      english: "This flat is nice, and cheap too."
+  - type: example
+    payload:
+      hungarian: "Nincs időm, és pénzem sincs."
+      english: "I have no time, and no money either."
+  - type: callout
+    payload:
+      text: >-
+        Two traps: is has nothing to do with the English word is, and it is not the same as és
+        (and): Anna és Péter is Anna and Péter, and Péter is means Péter too.

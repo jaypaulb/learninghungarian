@@ -23,13 +23,38 @@ async function recentlyWrong(userId: string, drillId: string): Promise<Set<strin
   return new Set(latest.filter((a) => a.result === 'wrong').map((a) => a.ref));
 }
 
+/** The clips of a sound pair item; none for any other item. */
+const pairClips = ({ exercise }: DrillItem) => {
+  const { oneVoice, audioUrl, secondUrl } = exercise.payload as { oneVoice?: boolean; audioUrl?: string; secondUrl?: string };
+  return oneVoice ? [audioUrl, secondUrl].filter((url) => url !== undefined) : [];
+};
+
+/**
+ * `size` items from the few pairs that may be asked: round them again, with voices drawn anew, until
+ * there are enough. No clip is heard in two questions running.
+ */
+async function goRound(drillId: string, first: DrillItem[], size: number): Promise<DrillItem[]> {
+  const round: DrillItem[] = [];
+  // Empty when a confirmation is withdrawn meanwhile. Three voices a word always leave a next question to be drawn.
+  for (let left = first; left.length && round.length < size; left = shuffle(await drillItems(drillId)))
+    while (round.length < size) {
+      const last = round.length ? pairClips(round[round.length - 1]) : [];
+      const next = left.findIndex((item) => !pairClips(item).some((clip) => last.includes(clip)));
+      if (next < 0) break;
+      round.push(...left.splice(next, 1));
+    }
+  return round;
+}
+
 /**
  * Up to `size` different items of a drill in random order, first of all those the learner last got
- * wrong. `userId` is null for a visitor. Empty if the drill has nothing to ask.
+ * wrong. `userId` is null for a visitor. Empty if the drill has nothing to ask. Sound pairs come
+ * again until there are `size`.
  */
 export async function buildRound(drillId: string, userId: string | null, size = 10): Promise<DrillItem[]> {
   const items = shuffle(await drillItems(drillId));
   const wrong = userId ? await recentlyWrong(userId, drillId) : new Set();
   const preferred = [...items.filter((i) => wrong.has(i.ref)), ...items.filter((i) => !wrong.has(i.ref))];
-  return shuffle(preferred.slice(0, size));
+  const round = shuffle(preferred.slice(0, size));
+  return round.some((item) => pairClips(item).length) ? goRound(drillId, round, size) : round;
 }

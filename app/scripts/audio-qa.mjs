@@ -223,10 +223,10 @@ async function main() {
       absent++;
       continue;
     }
-    const generated = (clip.voice === 'd' || clip.voice in VOICES) && !clip.source && !clip.sourceUrl;
-    // headword recordings are padded like generated clips (dict/build-audio.mjs)
+    const generated = !clip.source && !clip.sourceUrl;
+    // recordings from Commons are padded like generated clips (commons-audio.mjs, dict/build-audio.mjs)
     const padding = generated || clip.voice === 'commons' ? PADDING : 0;
-    const mayBuy = generated && bundleOf(entry, clip) !== GIT_BUNDLE;
+    const mayBuy = generated && (clip.voice === 'd' || clip.voice in VOICES) && bundleOf(entry, clip) !== GIT_BUNDLE;
     const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
 
     if (dry) {

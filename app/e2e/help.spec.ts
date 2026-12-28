@@ -10,6 +10,7 @@ import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
 import { rightAnswer } from './helpers/drill';
+import { fakeNlp } from './helpers/nlp';
 import { answerByEar, testAudio } from './helpers/by-ear';
 
 const PW = 'correct horse battery';
@@ -190,6 +191,30 @@ test('manual: practice', async ({ page }) => {
   }
 });
 
+test('manual: reading your own text', async ({ page }) => {
+  const nlp = await fakeNlp();
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'read', NLP_BASE_URL: nlp.url });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-paste'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Reading your own text' })).toBeVisible();
+    await page.goto(`${url}/read/paste`);
+    await page.getByLabel('Your Hungarian text').fill('Ez a kávé nagyon finom!\nMost jövök haza a boltból.');
+    await page.getByRole('button', { name: 'Read', exact: true }).click();
+    const word = page.getByTestId('tap').locator('[data-at]', { hasText: /^kávé$/ });
+    await word.click();
+    await expect(page.getByTestId('word-popover')).toContainText('coffee');
+    await picture(page, 'paste', word, 'R18');
+  } finally {
+    app.kill();
+    nlp.close();
+  }
+});
+
 test('manual: the speaking part of a mock exam', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
   try {
@@ -216,7 +241,7 @@ test('manual: reading a story', async ({ page }) => {
     await page.goto(`${url}/read/story-reader-test`);
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
-    await picture(page, 'read', hidden.first(), 'R02');
+    await picture(page, 'read', hidden.first(), 'R03');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
   } finally {
@@ -242,8 +267,11 @@ test('manual: dictionary', async ({ page }) => {
     await page.getByRole('searchbox').fill('haz');
     await expect(page.getByRole('status')).toContainText('found for “haz”');
     await picture(page, 'dictionary', undefined, 'W08');
+    await page.goto(`${url}/dictionary/olvas`);
+    await picture(page, 'forms', page.getByRole('table', { name: 'Present' }), 'W09');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Dictionary' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tables of forms' })).toBeVisible();
   } finally {
     app.kill();
   }

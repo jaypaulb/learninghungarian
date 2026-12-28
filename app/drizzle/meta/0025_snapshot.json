@@ -1,5 +1,5 @@
 {
-  "id": "8d57f514-6311-43b8-9a40-ba281e75fbc7",
+  "id": "5a724827-826d-44a4-9424-ad84398c350a",
   "prevId": "7b7a595b-b06b-4d5d-9664-d46bcb6e7098",
   "version": "7",
   "dialect": "postgresql",
@@ -672,74 +672,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.dict_audio": {
-      "name": "dict_audio",
-      "schema": "",
-      "columns": {
-        "entry_id": {
-          "name": "entry_id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "audio_id": {
-          "name": "audio_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source": {
-          "name": "source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author": {
-          "name": "author",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "licence": {
-          "name": "licence",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "source_url": {
-          "name": "source_url",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "dict_audio_entry_id_dict_entries_id_fk": {
-          "name": "dict_audio_entry_id_dict_entries_id_fk",
-          "tableFrom": "dict_audio",
-          "tableTo": "dict_entries",
-          "columnsFrom": [
-            "entry_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "dict_audio_credit": {
-          "name": "dict_audio_credit",
-          "value": "\"dict_audio\".\"source\" = 'tts' or (\"dict_audio\".\"source\" = 'commons' and coalesce(\"dict_audio\".\"author\", '') <> '' and coalesce(\"dict_audio\".\"licence\", '') <> '' and coalesce(\"dict_audio\".\"source_url\", '') <> '')"
-        }
-      },
       "isRLSEnabled": false
     },
     "public.dict_entries": {
@@ -2928,12 +2860,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
-        },
-        "audio_id": {
-          "name": "audio_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {},
@@ -3264,6 +3190,12 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "audio_url": {
+          "name": "audio_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},

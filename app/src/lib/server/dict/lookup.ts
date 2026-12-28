@@ -4,6 +4,7 @@
  */
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
+import { numberToWords } from '$lib/engine/numbers-hu';
 import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
 import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
@@ -134,8 +135,7 @@ function againstPlural({ spelling, tags }: Row, vowel: Cut['vowel']): boolean {
  * Readings as a possessive or -é form with a case ending, which the dictionary does not list
  * (könyvemet, házéban).
  */
-async function composed(spellings: string[]): Promise<Row[]> {
-  const cuts = spellings.flatMap(cutCase);
+async function ownedWithCase(cuts: Cut[]): Promise<Row[]> {
   if (!cuts.length) return [];
   // -é never shows the vowel, so an -é form always needs the word's own -nak/-nek form.
   // The word's own -nak/-nek form says whether it takes -ban or -ben. Without it the vowels of the
@@ -165,6 +165,26 @@ async function composed(spellings: string[]): Promise<Row[]> {
   );
 }
 
+/** The parts of speech that name a time or an hour. */
+const NAMING = ['noun', 'name', 'num'];
+
+/** Readings as a word with -kor on it (hatkor, karácsonykor), which the dictionary does not list. */
+async function atTime(cuts: Cut[]): Promise<Row[]> {
+  const bases = cuts.map((c) => c.base);
+  if (!bases.length) return [];
+  const found = await rows(inArray(dictForms.form, bases), and(inArray(dictEntries.lemma, bases), inArray(dictEntries.pos, NAMING))!);
+  const words = found.filter((c) => c.lemma === c.spelling && NAMING.includes(c.pos) && !c.formOf && !c.uncertain && !c.usage);
+  // A word has a row for its nominative and may have one for itself.
+  return [...new Map(words.map((c) => [c.entryId, { ...c, tags: ['sg', 'temporal'], composed: true as const }])).values()];
+}
+
+/** Readings that the dictionary does not list, worked out from forms that it does. */
+async function composed(spellings: string[]): Promise<Row[]> {
+  const cuts = spellings.flatMap(cutCase);
+  const [owned, plain] = await Promise.all([ownedWithCase(cuts.filter((c) => !c.plain)), atTime(cuts.filter((c) => c.plain))]);
+  return [...plain, ...owned];
+}
+
 /** Whether the dictionary was imported by an importer that marks the pages of inflected forms. */
 async function marksFormPages(): Promise<boolean> {
   const [meta] = await getDb().select().from(dictMeta).where(eq(dictMeta.source, 'wiktionary-hu'));
@@ -190,6 +210,22 @@ function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
   return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
 }
 
+/**
+ * A time in digits (10-kor, 10:00-kor) is said as the numeral with the ending (tízkor), and read as that.
+ * shortcut: whole hours only; 10:30-kor is said another way and is not found.
+ */
+async function inDigits(word: string): Promise<Candidates | null> {
+  const [, hour, ending] = /^([1-9]\d?)((?:[.:]00)?-)kor$/.exec(word) ?? [];
+  if (!hour || Number(hour) > 24) return null;
+  const base = numberToWords(Number(hour));
+  const found = await atTime([{ base, case: 'temporal', plain: true }]);
+  const candidates = found.map((row) => {
+    const read = explained(row, `${base}kor`);
+    return { ...read, ...(read.parts && { parts: [{ ...read.parts[0], text: hour + ending }, ...read.parts.slice(1)] }) };
+  });
+  return { candidates, accentInsensitive: false };
+}
+
 /** Every reading of these spellings with accents and capitals ignored, by rank, each with the dictionary's spelling. */
 export async function plainReadings(...words: string[]): Promise<Candidate[]> {
   const plain = words.map((w) => stripDiacritics(w.toLowerCase()));
@@ -199,6 +235,8 @@ export async function plainReadings(...words: string[]): Promise<Candidate[]> {
 }
 
 async function spelled(word: string): Promise<Candidates> {
+  const time = await inDigits(word);
+  if (time) return time;
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
   // A verbal prefix is filed as `meg-`, but stands alone in a sentence (`értem meg`).
@@ -215,8 +253,12 @@ async function spelled(word: string): Promise<Candidates> {
   const known = words.some((c) => allowedLemmas('B2').has(c.lemma));
   const theOneOf = (c: Row) => c.tags.includes('nonattributive-possessive');
   const last = (c: Row) => theOneOf(c) && words.length > 0;
+  // A word that ends in -kor keeps its own reading: ilyenkor, gyerekkor (childhood) are not split.
+  const isWord = words.some((c) => !c.uncertain);
   // A noun that only exists with an owner (volta) is listed with its cases already.
-  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)));
+  const extra = made.filter(
+    (c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)) && !(isWord && c.tags.includes('temporal'))
+  );
   const exact = [
     ...listed.filter((c) => !doubtful(c)),
     ...extra.filter((c) => !last(c)),
@@ -346,8 +388,7 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const found = await candidates(form);
   const [first] = found.candidates;
   if (!first) return keep({ found: false });
-  // Readings the dictionary does not list are no reason to ask the service.
-  const only = found.candidates.filter((c) => !c.composed).length <= 1;
+  const only = singleReading(found);
   const given = form.normalize('NFC').trim();
   const word = given.replace(EDGES, '');
   const sentence = context?.normalize('NFC');
@@ -365,9 +406,17 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const analysis = await analysisOf(sentence!);
   // Not cached: the next request may get the service.
   if (!analysis) return answer(found, first);
-  const token = analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end);
-  // X: the service knows nothing about the word.
-  if (!token || token.pos === 'X') return keep(answer(found, first));
+  return keep(choose(found, analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end)));
+}
+
+/** Readings the dictionary does not list are no reason to ask the service. */
+const singleReading = ({ candidates }: Candidates) => candidates.filter((c) => !c.composed).length <= 1;
+
+/** The reading among `found`, which holds at least one, that the language service's `token` points to. */
+export function choose(found: Candidates, token: Token | undefined): Resolution {
+  const [first] = found.candidates;
+  // X: the service knows nothing about the word. And it cannot improve on a single reading.
+  if (!token || token.pos === 'X' || singleReading(found)) return answer(found, first);
 
   const tags = udTags(token.feats, token.pos, token.text);
   const score = (c: Candidate) => c.tags.reduce((sum, t) => sum + (tags.includes(t) ? 1 : -1), 0);
@@ -376,10 +425,10 @@ export async function resolve(form: string, context?: string, offset?: number): 
     // Stable sort: ties keep the dictionary's order.
     const [best, next] = [...matches].sort((a, b) => Number(a.uncertain) - Number(b.uncertain) || score(b) - score(a));
     // A tie between every reading of the form means the model chose nothing.
-    return keep(answer(found, best, matches.length < found.candidates.length || score(best) > score(next)));
+    return answer(found, best, matches.length < found.candidates.length || score(best) > score(next));
   }
   // Only one word has this form, so a different lemma is the service's mistake, not another word.
-  if (found.candidates.every((c) => c.entryId === first.entryId)) return keep(answer(found, first));
+  if (found.candidates.every((c) => c.entryId === first.entryId)) return answer(found, first);
   const pos = POS[token.pos]?.[0] ?? token.pos.toLowerCase();
   // Not divided: its word is the model's guess too.
   const guess: Candidate = {
@@ -392,7 +441,7 @@ export async function resolve(form: string, context?: string, offset?: number): 
     level: null,
     uncertain: false
   };
-  return keep(answer(found, guess, false, 'auto'));
+  return answer(found, guess, false, 'auto');
 }
 
 /** The word `form` surely is, asked of the dictionary as it is now: not remembered, and no sentence. */

@@ -1,0 +1,36 @@
+id: drill-sounds-gy-ty-ny
+title: "Hearing gy, ty and ny"
+skill: gy-ty-ny
+level: A1
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+frames:
+  - id: which
+    ask: hear
+    why: "gy, ty and ny are single sounds, made with the middle of the tongue against the roof of the mouth. ly sounds like English y."
+    pairs: &pairs
+      - [{ hu: gyár, en: "factory" }, { hu: nyár, en: "summer" }]
+      - [{ hu: agya, en: "his or her brain" }, { hu: anya, en: "mother" }]
+      - [{ hu: agya, en: "his or her brain" }, { hu: atya, en: "father (in religion)" }]
+      - [{ hu: anya, en: "mother" }, { hu: atya, en: "father (in religion)" }]
+      - [{ hu: lágy, en: "soft" }, { hu: lány, en: "girl" }]
+      - [{ hu: gyomor, en: "stomach" }, { hu: nyomor, en: "misery, extreme poverty" }]
+      - [{ hu: gyújt, en: "to light, to switch on" }, { hu: nyújt, en: "to stretch, to hand over" }]
+      - [{ hu: légy, en: "fly (insect)" }, { hu: lény, en: "creature, being" }]
+      - [{ hu: agyag, en: "clay" }, { hu: anyag, en: "material" }]
+      - [{ hu: vád, en: "accusation" }, { hu: vágy, en: "desire" }]
+      - [{ hu: ad, en: "to give" }, { hu: agy, en: "brain" }]
+      - [{ hu: hegy, en: "mountain" }, { hu: hely, en: "place" }]
+      - [{ hu: zuhan, en: "to plummet" }, { hu: zuhany, en: "shower (for washing)" }]
+      - [{ hu: villan, en: "to flash" }, { hu: villany, en: "electric light, electricity" }]
+  - id: same
+    ask: same
+    why: "gy, ty and ny are single sounds, made with the middle of the tongue against the roof of the mouth. ly sounds like English y."
+    pairs: *pairs

@@ -1,0 +1,1 @@
+ALTER TABLE "story_sentences" ADD COLUMN "audio_url" text;

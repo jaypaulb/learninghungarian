@@ -25,9 +25,19 @@
   import { page } from '$app/stores';
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
+  import type { Answer } from './WordPopover.svelte';
 
-  let { text, gloss }: { text: string; /** What the word at this place means here, if the text says. */ gloss?: (at: number) => string | undefined } =
-    $props();
+  let {
+    text,
+    gloss,
+    known
+  }: {
+    text: string;
+    /** What the word at this place means here, if the text says. */
+    gloss?: (at: number) => string | undefined;
+    /** What is already known about the word at this place. With it, the popover asks the server nothing. */
+    known?: (from: number, to: number) => Answer;
+  } = $props();
   const id = $props.id();
   const mine = $derived(!!openKey?.startsWith(`${id}:`));
 
@@ -92,7 +102,7 @@
 <!-- No white space between the tags: the text shown must be exactly the text given. -->
 <!-- A span is focusable only when it is a button. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
-{#if !$page.data.dictionary && !gloss}{text}{:else}<span
+{#if !$page.data.dictionary && !gloss && !known}{text}{:else}<span
     onpointerdown={(e) => ((down = e.timeStamp), (pointer = e.pointerType))}
     onmousedown={(e) => {
       // The second press of a double click selects the word: call the first tap off now, as the
@@ -130,6 +140,7 @@
         >{#if open && anchor}{#await popover() then { default: WordPopover }}<WordPopover
               {...lookupFor(text, piece)}
               gloss={gloss?.(piece.at)}
+              ready={known?.(piece.at, piece.at + piece.text.length)}
               {anchor}
               onclose={close}
             />{:catch}<span role="alert" class="text-sm text-error">Couldn’t open. Reload the page.</span
