@@ -677,6 +677,8 @@ export const grammarSchema = z
 
 export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
 export const STORY_SERIES = /** @type {const} */ (['bedtime', 'budapest', 'real-life', 'hungary', 'classics', 'single']);
+/** The six topics of the cultural knowledge exam, in the official order (docs/exams/cultural-knowledge-exam.md, "The six topics"). */
+export const EXAM_TOPICS = /** @type {const} */ (['symbols', 'history', 'literature-music', 'institutions', 'rights-duties', 'everyday-life']);
 /** Not a dictionary tag: a possessive ending with a case ending after it, `könyvemet` (my book, as an object). */
 export const POSSESSIVE_WITH_CASE = 'possessive-with-case';
 /** Nor is this: `látható` (can be seen), which the dictionary tags potential and present-participle. */
@@ -772,6 +774,7 @@ export const storySchema = z
     level: z.enum(STORY_LEVELS),
     series: z.enum(STORY_SERIES),
     position: z.number().int().nonnegative().default(0), // order within the series
+    examTopic: z.enum(EXAM_TOPICS).optional(), // a reader for the cultural knowledge exam
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     minutes: z.number().int().positive(),

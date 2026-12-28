@@ -167,7 +167,8 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `level` | The same as the folder. |
 | `series` | `bedtime`, `budapest`, `real-life`, `hungary`, `classics` or `single`. |
 | `position` | Order in the series. Optional, 0 if left out. |
-| `version` | Raise it on any change a learner sees. The import stops on changed text with the same number (it does not compare `series`, `position` or `minutes`). |
+| `examTopic` | Only for a reader that prepares for the [cultural knowledge exam](exams/cultural-knowledge-exam.md#the-six-topics): its topic, one of `symbols` (national symbols and holidays), `history`, `literature-music`, `institutions`, `rights-duties`, `everyday-life` (Europe and Hungary in everyday life). List the source of every fact in `sources`. |
+| `version` | Raise it on any change a learner sees. The import stops on changed text with the same number (it does not compare `series`, `position`, `examTopic` or `minutes`). |
 | `status` | `draft` (never shipped), `reviewed` or `community_verified`, as for lessons. |
 | `minutes` | Reading time. |
 | `illustration` | Optional, [as below](#in-story-yaml). It must be in the image manifest. |
