@@ -146,7 +146,7 @@ describe('cutCase', () => {
       const [stem, owner] = division.split('|');
       const owned = stem + owner.replace(/á$/, 'a').replace(/é$/, 'e');
       const name = tags.find((t) => !t.startsWith('poss-') && t !== 'sg' && t !== 'pl');
-      expect(cutCase(form)).toContainEqual(expect.objectContaining({ owned, case: name }));
+      expect(cutCase(form)).toContainEqual(expect.objectContaining({ base: owned, case: name }));
     }
   });
 
@@ -154,7 +154,7 @@ describe('cutCase', () => {
     const pairs = 'kezemben kezem, kezét keze, lovával lova, nevében neve, anyjának anyja, fiával fia, szüleimmel szüleim, ajtajában ajtaja, tetején teteje, utunkon utunk, álmomban álmom, bokraiban bokrai';
     for (const pair of pairs.split(', ')) {
       const [form, owned] = pair.split(' ');
-      expect(cutCase(form).map((c) => c.owned)).toContain(owned);
+      expect(cutCase(form).map((c) => c.base)).toContain(owned);
     }
   });
 
@@ -167,18 +167,18 @@ describe('cutCase', () => {
     }
     // No vowel at all, or a foreign y, decides nothing.
     for (const form of ['DVD-mben', 'DVD-mban', 'ladymnek', 'ladymnak']) expect(cutCase(form)).toMatchObject([{ unproven: true }]);
-    expect(cutCase('kávémban')).toEqual([{ owned: 'kávém', case: 'inessive', vowel: 'back', unproven: true }]);
-    expect(cutCase('kávémben')).toEqual([{ owned: 'kávém', case: 'inessive', vowel: 'front', unproven: true }]);
+    expect(cutCase('kávémban')).toEqual([{ base: 'kávém', case: 'inessive', vowel: 'back', unproven: true }]);
+    expect(cutCase('kávémben')).toEqual([{ base: 'kávém', case: 'inessive', vowel: 'front', unproven: true }]);
     // The possessive itself shows it, also in a word that has both kinds.
-    expect(cutCase('hoteljaimban')).toEqual([{ owned: 'hoteljaim', case: 'inessive', vowel: 'back' }]);
+    expect(cutCase('hoteljaimban')).toEqual([{ base: 'hoteljaim', case: 'inessive', vowel: 'back' }]);
     expect(cutCase('hoteljaimben')).toEqual([]);
     expect(cutCase('eleimban')).toEqual([]);
-    expect(cutCase('kávémért')).toEqual([{ owned: 'kávém', case: 'causal-final' }]);
+    expect(cutCase('kávémért')).toEqual([{ base: 'kávém', case: 'causal-final' }]);
   });
 
   it('refuses an ending that does not fit the word', () => {
     for (const wrong of ['könyvemat', 'házamnek', 'könyvünkhez', 'házamval', 'házaban', 'házámban'])
-      expect(cutCase(wrong).filter((c) => ['könyvem', 'házam', 'könyvünk', 'háza'].includes(c.owned))).toEqual([]);
+      expect(cutCase(wrong).filter((c) => ['könyvem', 'házam', 'könyvünk', 'háza'].includes(c.base))).toEqual([]);
     expect(cutCase('kertben')).toEqual([]);
   });
 });
