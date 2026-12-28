@@ -1,0 +1,86 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: subjunctive-after-hogy
+title: "I want you to come: the command form after hogy"
+summary: "After a wish, a request or a suggestion, the verb after hogy takes the command form: Azt akarom, hogy gyere velem, I want you to come with me."
+level: B2
+skill: subjunctive
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-subjunctive]
+related: [that-clauses, commands-and-requests, command-sound-changes, why-and-what-for]
+drill: drill-subjunctive-after-hogy
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Azt akarom, hogy gyere velem"
+  - "Fontos, hogy mindenki ott legyen"
+  - "Kinyissam az ablakot?"
+  - "Azt akarom, hogy elolvasd"
+  - "Azt mondta, hogy jön"
+  - "Azt mondta, hogy jöjjek"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English says I want you to come. Hungarian says I want that you come, and the second verb
+        has the form of a command, called the subjunctive: Azt akarom, hogy gyere velem (I want
+        you to come with me). Use it when the first part says what somebody wants, asks for,
+        suggests or allows.
+  - type: prose
+    payload:
+      text: >-
+        It also follows fontos (important), szükséges (necessary) and similar words when they say
+        what should happen: Fontos, hogy mindenki ott legyen (It is important that everybody
+        should be there).
+  - type: prose
+    payload:
+      text: >-
+        Unlike an order, this form is used in every person: hogy menjek (that I should go), hogy
+        menjünk (that we should go). In a question of its own it can ask what to do: Kinyissam az
+        ablakot? (Shall I open the window?) A prefix usually stays before the verb, as in Azt
+        akarom, hogy elolvasd (I want you to read it), but in requests it often goes behind it.
+  - type: table
+    lang: [hu, en, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "that I …", "that he, she …", "that we …"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, indefinite, subjunctive, present]
+          "3": [3sg, indefinite, subjunctive, present]
+          "4": [1pl, indefinite, subjunctive, present]
+      audioColumns: [2, 3, 4]
+      rows:
+        - ["vár", "wait", "várjak", "várjon", "várjunk"]
+        - ["megy", "go", "menjek", "menjen", "menjünk"]
+        - ["tesz", "do, put", "tegyek", "tegyen", "tegyünk"]
+        - ["olvas", "read", "olvassak", "olvasson", "olvassunk"]
+        - ["segít", "help", "segítsek", "segítsen", "segítsünk"]
+        - ["van", "be", "legyek", "legyen", "legyünk"]
+  - type: example
+    payload:
+      hungarian: "Azt akarom, hogy gyere velem a koncertre."
+      english: "I want you to come to the concert with me."
+  - type: example
+    payload:
+      hungarian: "Kérem, hogy töltse ki ezt a nyomtatványt."
+      english: "Please fill in this form."
+  - type: example
+    payload:
+      hungarian: "Javaslom, hogy menjünk haza."
+      english: "I suggest that we go home."
+  - type: callout
+    payload:
+      text: >-
+        Hogy alone does not decide. Azt mondta, hogy jön (She said that she was coming) reports
+        what she said, with the ordinary verb. Azt mondta, hogy jöjjek (She told me to come)
+        passes on a request.

@@ -1,0 +1,85 @@
+id: drill-prefixes-and-aspect
+title: "Still doing it, or done?"
+skill: verbal-prefix-position
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: letter-in-two-hours
+    ask: choice
+    hu: "___ megírtam a levelet."
+    en: "I wrote the letter in two hours."
+    options: ["Két órája", "Két óra alatt", "Két órán át"]
+    answer: "Két óra alatt"
+    why: "Megírtam reaches the end of the action, so it goes with két óra alatt (in two hours)."
+  - id: letter-for-two-hours
+    ask: choice
+    hu: "Két órán át ___ a levelet."
+    en: "I was writing the letter for two hours."
+    options: ["írtam", "megírtam", "megírom"]
+    answer: "írtam"
+    why: "Két órán át (for two hours) goes with an action that simply lasts: írtam."
+  - id: reading-now
+    ask: choice
+    hu: "Most nem érek rá, éppen ___ a könyvet."
+    en: "I haven't got time now; I am just reading the book."
+    options: ["elolvastam", "olvasom", "elolvasom"]
+    answer: "olvasom"
+    why: "Going on right now: olvas, without el-."
+  - id: read-by-tomorrow
+    ask: choice
+    hu: "Holnapra ___ a könyvet."
+    en: "By tomorrow I'll have read the whole book."
+    options: ["elolvasom", "olvasom", "olvastam"]
+    answer: "elolvasom"
+    why: "Done to the end by a point in time: elolvas."
+  - id: words-known
+    ask: choice
+    hu: "Már ___ a szavakat, mindet tudom."
+    en: "I have learnt the words; I know them all."
+    options: ["megtanultam", "tanulom", "megtanulom"]
+    answer: "megtanultam"
+    why: "With a result: megtanul (learn)."
+  - id: words-not-known
+    ask: choice
+    hu: "Egész délután ___ a szavakat, de egyet sem tudok."
+    en: "I studied the words all afternoon, but I don't know a single one."
+    options: ["megtanultam", "megtanulom", "tanultam"]
+    answer: "tanultam"
+    why: "It went on all afternoon, but without a result: tanul (study)."
+  - id: having-lunch
+    ask: choice
+    hu: "Éppen ___, amikor megszólalt a telefon."
+    en: "I was having lunch when the phone rang."
+    options: ["megebédelek", "ebédeltem", "megebédeltem"]
+    answer: "ebédeltem"
+    why: "Going on when something else happened: ebédel, without meg-."
+  - id: on-the-way-home
+    ask: choice
+    hu: "Péter éppen ___, amikor találkoztunk."
+    en: "Péter was on his way home when we met."
+    options: ["hazamegy", "ment haza", "hazament"]
+    answer: "ment haza"
+    why: "Still on the way: the prefix goes behind the verb."
+  - id: lunch-in-an-hour
+    ask: choice
+    hu: "Péter egy óra alatt ___ az ebédet."
+    en: "Péter cooked lunch in an hour."
+    options: ["főzi", "megfőzte", "megfőzi"]
+    answer: "megfőzte"
+    why: "It was done to the end, and in the past: megfőzte."
+  - id: anna-is-cooking
+    ask: choice
+    hu: "Anna a konyhában van, éppen ___ az ebédet."
+    en: "Anna is in the kitchen; she is cooking lunch."
+    options: ["főzi", "megfőzi", "megfőzte"]
+    answer: "főzi"
+    why: "Going on right now: főz, without meg-."
