@@ -13,6 +13,10 @@
   const dictionary = !isSwitchedOff('/dictionary');
   const read = !isSwitchedOff('/read');
 
+  let { data } = $props();
+  // Also needs the language service, which a site may run without.
+  const paste = $derived(read && data.paste);
+
   const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
@@ -25,6 +29,7 @@
     ['session-end', 'The end of a session'],
     ['review', 'Review'],
     ...(read ? [['read', 'Reading a story']] : []),
+    ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
     ['checkpoints', 'Checkpoints'],
@@ -250,6 +255,23 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark.', reading)}
+  {/if}
+
+  {#if paste}
+    {#snippet pasteText()}
+      <p>
+        Under <a href="/read" class={link}>Read</a>, “<a href="/read/paste" class={link}>Read your own text</a>” takes any
+        Hungarian text of up to 5,000 characters: a letter, a news article, a note from school. Paste it, press Read and
+        tap a word. Above the text you see how many words it has, their levels and how many of them you know. It needs a
+        free account, and you can have 30 texts read in an hour.
+      </p>
+      <p>
+        A computer works the meanings out, so a meaning can be wrong. Your text is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged. So
+        copy it from where you got it if you want to read it again. “Dictionary page” opens in a new tab, so that your text
+        stays where it is.
+      </p>
+    {/snippet}
+    {@render section('paste', 'paste', 'A pasted text with one word tapped: a box with its meaning, marked as worked out automatically.', pasteText)}
   {/if}
 
   {#if practice}

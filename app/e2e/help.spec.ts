@@ -11,6 +11,7 @@ import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
 import { startedEarlier } from './helpers/session';
 import { rightAnswer } from './helpers/drill';
+import { fakeNlp } from './helpers/nlp';
 import { answerByEar, testAudio } from './helpers/by-ear';
 
 const PW = 'correct horse battery';
@@ -205,6 +206,30 @@ test('manual: practice', async ({ page }) => {
     await picture(page, 'by-ear', undefined, 'P06');
   } finally {
     app.kill();
+  }
+});
+
+test('manual: reading your own text', async ({ page }) => {
+  const nlp = await fakeNlp();
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'read', NLP_BASE_URL: nlp.url });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-paste'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Reading your own text' })).toBeVisible();
+    await page.goto(`${url}/read/paste`);
+    await page.getByLabel('Your Hungarian text').fill('Ez a kávé nagyon finom!\nMost jövök haza a boltból.');
+    await page.getByRole('button', { name: 'Read', exact: true }).click();
+    const word = page.getByTestId('tap').locator('[data-at]', { hasText: /^kávé$/ });
+    await word.click();
+    await expect(page.getByTestId('word-popover')).toContainText('coffee');
+    await picture(page, 'paste', word, 'R18');
+  } finally {
+    app.kill();
+    nlp.close();
   }
 });
 

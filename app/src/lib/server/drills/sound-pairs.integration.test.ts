@@ -1,0 +1,133 @@
+import { randomUUID } from 'node:crypto';
+import { inArray, eq } from 'drizzle-orm';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { getDb } from '$lib/server/db';
+import { contentReviews, drillFrames, drills, reviewQueueItems } from '$lib/server/db/schema';
+import { getDrill, listDrills } from './hub';
+import { buildRound } from './round';
+import { drillItems, itemsOf } from './items';
+import { recordingCredits } from './credits';
+import { recordDrillAnswer } from './record';
+import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import type { DrillFrame } from './items';
+
+const VOICES = ['f', 'm', 'f2', 'm2', 'piper-anna', 'commons'];
+const credit = { author: `Author ${randomUUID()}`, licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0', url: 'https://commons.wikimedia.org/wiki/File:x.ogg' };
+const pairs = [[{ hu: 'kor', en: 'age', credit }, { hu: 'kór', en: 'disease' }]] as Extract<DrillFrame, { ask: 'hear' }>['pairs'];
+const twoPairs = [...pairs, [{ hu: 'hal', en: 'fish' }, { hu: 'hall', en: 'to hear' }]] as typeof pairs;
+const framesOf = (of: typeof pairs): DrillFrame[] => [{ id: 'which', ask: 'hear', pairs: of }, { id: 'same', ask: 'same', pairs: of }];
+const frames = framesOf(pairs);
+const made: string[] = [];
+
+type Reviews = Record<string, 'ok' | 'fix'>;
+/** A drill of its own, whose clips have these latest reviews: `ok`, `fix`, or none. `more` is for the words of a second pair. */
+async function drill(kor: Reviews, kór: Reviews, more?: { hal: Reviews; hall: Reviews }) {
+  const id = `sounds-${randomUUID()}`;
+  made.push(id);
+  await getDb().insert(drills).values({ id, title: 'T', skill: 'vowel-length', level: 'A1', status: 'draft', srs: [], contentVersion: 1, contentHash: 'x' });
+  await getDb().insert(drillFrames).values(framesOf(more ? twoPairs : pairs).map((frame, position) => ({ drillId: id, id: frame.id, position, frame })));
+  for (const [word, reviews] of Object.entries({ kor, kór, ...more }))
+    for (const voice of VOICES) {
+      const [item] = await getDb()
+        .insert(reviewQueueItems)
+        .values({ kind: 'audio', ownerId: id, ref: `${voice}/${word}`, hu: word, audioUrl: `/audio/${voice}/${word}.mp3`, contentHash: randomUUID() })
+        .returning();
+      if (reviews[voice]) await getDb().insert(contentReviews).values({ itemId: item.id, contentHash: item.contentHash, hu: word, verdict: reviews[voice] });
+    }
+  return id;
+}
+const ok = (...voices: string[]) => Object.fromEntries(voices.map((v) => [v, 'ok' as const]));
+const heard = (items: { exercise: { payload: unknown } }[]) =>
+  items.flatMap((i) => Object.entries(i.exercise.payload as object).flatMap(([k, v]) => (k.endsWith('Url') ? [v as string] : [])));
+
+describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, () => {
+  let mixed: string;
+  beforeAll(async () => {
+    mixed = await drill({ ...ok('f', 'f2', 'm2'), m: 'fix' }, { ...ok('f', 'm', 'commons'), 'piper-anna': 'fix' });
+  });
+  afterAll(async () => {
+    await getDb().delete(reviewQueueItems).where(inArray(reviewQueueItems.ownerId, made));
+    await getDb().delete(drills).where(inArray(drills.id, made));
+  });
+
+  it('asks both tasks both ways, and never plays a clip whose latest review is not ok', async () => {
+    const allowed = ['f/kor', 'f2/kor', 'm2/kor', 'f/kór', 'm/kór', 'commons/kór'].map((c) => `/audio/${c}.mp3`);
+    const played = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      const items = await drillItems(mixed);
+      expect(items.map((item) => item.ref.split(':').slice(2).join(':'))).toEqual([
+        'which:kor-kór-kor', 'which:kor-kór-kór', 'same:kor-kór-same', 'same:kor-kór-different'
+      ]);
+      for (const item of items) {
+        const p = item.exercise.payload as { audioUrl: string; secondUrl?: string; options: string[]; correctIndex: number };
+        const words = [p.audioUrl, p.secondUrl].flatMap((u) => u?.split('/')[3].replace('.mp3', '') ?? []);
+        if (!p.secondUrl) expect(p.options[p.correctIndex]).toBe(words[0]);
+        else {
+          expect(p.options[p.correctIndex]).toBe(words[0] === words[1] ? 'Same' : 'Different');
+          // The same voice twice would give the answer away.
+          expect(p.audioUrl.split('/')[2]).not.toBe(p.secondUrl.split('/')[2]);
+        }
+      }
+      heard(items).forEach((url) => played.add(url));
+    }
+    expect([...played].filter((url) => !allowed.includes(url))).toEqual([]);
+  });
+
+  it.each([1, 2])('makes a round of 20 from %i pairs, in several voices, and no clip in two questions running', async (count) => {
+    const three = ok('f', 'm', 'f2');
+    const id = await drill(three, { ...three, m2: 'fix' }, count === 2 ? { hal: three, hall: three } : undefined);
+    for (let n = 0; n < 10; n++) {
+      const round = await buildRound(id, null, 20);
+      expect(round).toHaveLength(20);
+      expect(new Set(round.map((i) => i.ref)).size).toBe(4 * count);
+      const voices = new Set(heard(round).map((url) => url.split('/')[2]));
+      expect(voices.size).toBeGreaterThan(1);
+      expect(voices).not.toContain('m2');
+      round.slice(1).forEach((item, i) => expect(heard([item]).filter((url) => heard([round[i]]).includes(url))).toEqual([]));
+    }
+  });
+
+  it('asks first what was last answered wrong', async () => {
+    const id = await drill(ok('f', 'm', 'f2'), ok('f', 'm', 'f2'));
+    const { id: userId } = await getOrCreateUserByEmail(`sounds-${randomUUID()}@example.com`);
+    const ref = `drill:${id}:which:kor-kór-kór`;
+    await recordDrillAnswer(userId, ref, 'wrong');
+    for (let n = 0; n < 5; n++) expect((await buildRound(id, userId, 1)).map((i) => i.ref)).toEqual([ref]);
+  });
+
+  it('needs three confirmed voices for each word', async () => {
+    const two = await drill(ok('f', 'm', 'f2'), ok('f', 'm'));
+    expect(await drillItems(two)).toEqual([]);
+    expect(await drillItems(await drill({}, {}))).toEqual([]);
+  });
+
+  it('stops asking a pair when a confirmation is withdrawn, and refuses answers to it', async () => {
+    const id = await drill(ok('f', 'm', 'f2'), ok('f', 'm', 'f2'));
+    const { id: userId } = await getOrCreateUserByEmail(`sounds-${randomUUID()}@example.com`);
+    const ref = `drill:${id}:which:kor-kór-kór`;
+    expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(true);
+    const [clip] = await getDb().select().from(reviewQueueItems).where(eq(reviewQueueItems.ownerId, id)).limit(1);
+    await getDb().update(contentReviews).set({ dismissedAt: new Date() }).where(eq(contentReviews.itemId, clip.id));
+    expect(await drillItems(id)).toEqual([]);
+    expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(false);
+  });
+
+  it('is shown as being checked until something can be asked', async () => {
+    const none = await drill({}, {});
+    const listed = await listDrills(null);
+    expect(listed.find((d) => d.id === none)).toMatchObject({ sounds: true, checking: true });
+    expect(listed.find((d) => d.id === mixed)).toMatchObject({ sounds: true, checking: false });
+    expect(listed.find((d) => d.id === 'drill-inessive')).toMatchObject({ sounds: false, checking: false });
+    expect(await getDrill(none)).toMatchObject({ sounds: true });
+  });
+
+  it('credits a recording where it is played, and on the credits page', async () => {
+    const id = await drill(ok('commons', 'f', 'm'), ok('f', 'm', 'f2'));
+    for (let i = 0; i < 30; i++)
+      for (const item of await itemsOf(id, frames)) {
+        const recordings = heard([item]).filter((url) => url === '/audio/commons/kor.mp3').length;
+        expect(item.credits ?? []).toEqual(Array(recordings).fill(credit));
+      }
+    expect((await recordingCredits()).find((r) => r.author === credit.author)).toMatchObject({ licence: 'CC BY-SA 3.0', words: [{ hu: 'kor', url: credit.url }] });
+  });
+});

@@ -47,6 +47,7 @@
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons and in practice drills. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>The words you have added to your review or marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
+      <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
       <li>For each day (in UTC) on which you do a session from the Today page: how many minutes you were at work in it, how many reviews, exercises and stories you did, and up to when that has been counted. While a session is open, your browser tab holds its plan and the times you were at work, until you close the tab.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>

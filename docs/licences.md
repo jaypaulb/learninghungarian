@@ -11,9 +11,9 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
 | FrequencyWords (OpenSubtitles) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Frequency ranks. Credit it. Derived data is shared under the same licence: `app/content/wordlists/levels.tsv` and the ranks and levels in the dictionary tables. |
 | Tatoeba | Text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), some sentences [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); audio per contributor | Credit each author and link the sentence's page and the licence text. A translation is a sentence of its own, with its own author. Say if the text was changed. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
-| Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
-| Piper voices (anna, berta, imre) | CC0 (model cards) | None. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
-| Piper engine (`piper-tts`) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |
+| Wikimedia Commons recordings | Per file | Use only files whose licence allows it: `audio:commons` takes CC0, public domain, CC BY and CC BY-SA. We convert them to MP3 and add a short silence, and say so on `/credits`. Per-item rule below. |
+| Piper voices (anna, berta, imre) | CC0: each model card says "License: CC0" (read 2026-12-28, revision `6992629d6fdfcf57cbf19cae34e747a532a390f6` of `rhasspy/piper-voices`) | None. Files `hu_HU-anna-medium`, `hu_HU-berta-medium` and `hu_HU-imre-medium`, checksums in `services/tts/voices.sha256`. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
+| Piper engine (`piper-tts` 1.9.2) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |
 | Mozilla Common Voice 17.0, Hungarian | CC0 | Speech recognition test. Only transcripts and clip ids are committed (`tools/stt-bench/clips.json`), no audio. Do not try to identify speakers. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
@@ -57,6 +57,8 @@ What they say about generated audio ("Output"):
 - **Passing it on.** The policy forbids "Making our Services or Output available to your own end users or other third parties on terms more permissive than those that apply to you".
 - **Training.** It forbids using Output "to develop, train, fine-tune, or improve any AI model or service, or including Output in a dataset used for any of those purposes, except as expressly permitted under the applicable terms".
 - **Public repositories** and downloadable copies are not mentioned: neither expressly allowed nor forbidden. Nor is what happens to past Output after the plan is cancelled.
+
+Voices in use, all from the ElevenLabs voice library, with the ids in `app/scripts/audio-lib.mjs`. The terms above cover them all: Vica (`f`, `n`) and Miklós (`m`), and for the sound pairs also Noémi (`f2`, `3w3wekuD5gl2p2VY6XPZ`) and Csaba (`m2`, `TCjj4QxGBFJeq0ODYm1f`).
 
 Reading (ours, not legal advice): serving the clips on the site is covered. Publishing them under an open licence is not safe, because the licence would give others more than we have (they could, for example, train a model on them). That touches this repository: it is public, its [LICENSE](../LICENSE) is MIT, and the 998 clips of bundle `in-git` are committed in it.
 

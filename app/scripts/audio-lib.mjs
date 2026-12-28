@@ -6,19 +6,26 @@ import { contentTypes } from './content-types.mjs';
 // One file per voice and text: static/audio/<voice>/<id>.mp3. The id is the hash of
 // the text, so it is the same in every voice and the client can swap f<->m in a URL.
 /** The ElevenLabs voices (eleven_v3). `f` and `m` are the paired default voices;
- *  `n` is single-voice audio, which is never swapped. Dialogues have the key `d`. */
+ *  `n` is single-voice audio, which is never swapped; `f2` and `m2` speak only the sound pairs.
+ *  Dialogues have the key `d`. */
 export const VOICES = {
   f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
   m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' },
-  n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' }
+  n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
+  f2: { name: 'Noémi', id: '3w3wekuD5gl2p2VY6XPZ' },
+  m2: { name: 'Csaba', id: 'TCjj4QxGBFJeq0ODYm1f' }
 };
+/** The voices the speech service (services/tts) makes, for nothing. */
+export const PIPER_VOICES = ['piper-anna', 'piper-berta', 'piper-imre'];
+/** Everyone who speaks the words of a sound pair. Not `n`: that is the speaker of `f`. */
+export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', ...PIPER_VOICES];
 /**
  * Which clips a text gets. paired: the f and m voices; single: the n voice only; male: the m voice only,
- * never swapped; dialogue: one clip in both voices, under the key `d`, never swapped.
- * @typedef {'paired' | 'single' | 'male' | 'dialogue'} VoiceKind
+ * never swapped; dialogue: one clip in both voices, under the key `d`, never swapped; every: all of PAIR_VOICES.
+ * @typedef {'paired' | 'single' | 'male' | 'dialogue' | 'every'} VoiceKind
  */
-/** Every registered voice key: the above, dialogues, then voices this script does not generate. */
-export const VOICE_KEYS = [...Object.keys(VOICES), 'd', 'piper-anna', 'piper-berta', 'piper-imre', 'commons'];
+/** Every registered voice key: the above, dialogues, and recordings from Wikimedia Commons (commons-audio.mjs). */
+export const VOICE_KEYS = [...Object.keys(VOICES), 'd', ...PIPER_VOICES, 'commons'];
 export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
@@ -59,7 +66,7 @@ export function quotaCheck(subscription, needed, share) {
 
 /**
  * Every Hungarian string that needs audio, once each, as each content type reports it.
- * A string wanted `paired` anywhere is paired, and so is one wanted both `single` and `male`. Drafts are included.
+ * A string wanted by `every` voice anywhere is so; else one wanted `paired`, or both `single` and `male`, is paired. Drafts are included.
  * @param {string} contentDir
  * @returns {import('./content-types.mjs').AudioString[]}
  */
@@ -70,7 +77,7 @@ export function collectAudio(contentDir, types = contentTypes) {
     for (const { text, voices } of type.audioStrings(type.discover(contentDir, { includeDrafts: true }))) {
       const key = text.trim();
       const before = found.get(key);
-      found.set(key, before && before !== voices ? 'paired' : voices);
+      found.set(key, !before || before === voices ? voices : [before, voices].includes('every') ? 'every' : 'paired');
     }
   }
   return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {VoiceKind} */ (found.get(text)) }));

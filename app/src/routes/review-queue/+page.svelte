@@ -8,7 +8,10 @@
   let busy = $state(false);
   let lost = $state(false);
 
-  const query = $derived(data.skip.length ? `&skip=${data.skip.join('.')}` : '');
+  const kind = $derived(data.onlyClips ? '&kind=audio' : '');
+  const query = $derived(`${kind}${data.skip.length ? `&skip=${data.skip.join('.')}` : ''}`);
+  const start = $derived(data.onlyClips ? '/review-queue?kind=audio' : '/review-queue');
+  const isClip = $derived(data.item?.kind === 'audio');
   const action = $derived(`?/review${query}`);
 
   const send: SubmitFunction = () => {
@@ -40,6 +43,15 @@
     </p>
   </div>
 
+  <p class="mt-1 text-sm">
+    {#if data.onlyClips}
+      <span lang="hu">Csak hangfelvételek</span> (sound clips only).
+      <a href="/review-queue" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Minden</span>&nbsp;(everything)</a>
+    {:else}
+      <a href="/review-queue?kind=audio" class="inline-flex min-h-11 items-center text-action underline"><span lang="hu">Csak hangfelvételek</span>&nbsp;(sound clips only)</a>
+    {/if}
+  </p>
+
   <!-- always in the page, so that screen readers hear it -->
   <div role="alert">
     {#if lost}
@@ -51,7 +63,7 @@
         {form.error}
         <!-- the typed text stays until the reviewer moves on -->
         {#if form.moved}
-          <a href="/review-queue" data-sveltekit-reload class="mt-1 block font-semibold underline"><span lang="hu">Tovább</span> (continue)</a>
+          <a href={start} data-sveltekit-reload class="mt-1 block font-semibold underline"><span lang="hu">Tovább</span> (continue)</a>
         {/if}
       </p>
     {/if}
@@ -66,15 +78,32 @@
           <!-- the browser's own player: sharing AudioButton with this page costs the lesson pages a request -->
           <audio controls preload="none" src={(env.PUBLIC_AUDIO_BASE_URL ?? '').replace(/\/+$/, '') + data.item.audioUrl} aria-label="Meghallgatás (listen)" class="mt-4 w-full"></audio>
         {/if}
+        {#if isClip}
+          <p class="mt-4 font-semibold text-text-strong">{@render label('Jól hallható a különbség?', 'Can the difference be heard clearly?')}</p>
+        {/if}
       </div>
 
       <form method="POST" {action} use:enhance={send} class="mt-4">
         <input type="hidden" name="item" value={data.item.id} />
         <input type="hidden" name="state" value={data.item.state} />
         <button name="verdict" value="ok" disabled={busy} class="{big} bg-success text-on-action hover:bg-success-strong">
-          {@render label('Jó', 'Good')}
+          {#if isClip}{@render label('Igen', 'Yes')}{:else}{@render label('Jó', 'Good')}{/if}
         </button>
       </form>
+
+      {#if isClip}
+      <form method="POST" {action} use:enhance={send} class="mt-3 space-y-3">
+        <input type="hidden" name="item" value={data.item.id} />
+        <input type="hidden" name="state" value={data.item.state} />
+        <button name="verdict" value="fix" disabled={busy} class="{big} border-2 border-action-line bg-card text-action-hover">
+          {@render label('Nem', 'No')}
+        </button>
+        <label class="block font-semibold text-text-strong">
+          {@render label('Megjegyzés (nem kötelező, magyarul vagy angolul)', 'Note (optional, in Hungarian or English), sent with “No”')}
+          <textarea name="note" rows="2" maxlength="4000" class={field}></textarea>
+        </label>
+      </form>
+      {:else}
 
       <details class="mt-3">
         <summary class="{big} cursor-pointer list-none border-2 border-action-line bg-card text-center text-action-hover">
@@ -95,9 +124,10 @@
           <button disabled={busy} class="{big} bg-action text-on-action hover:bg-action-hover">{@render label('Mentés', 'Save')}</button>
         </form>
       </details>
+      {/if}
 
       <p class="mt-4 text-center">
-        <a href="/review-queue?skip={[...data.skip, data.item.id].join('.')}" class="inline-flex min-h-11 items-center px-4 text-action underline">
+        <a href="/review-queue?skip={[...data.skip, data.item.id].join('.')}{kind}" class="inline-flex min-h-11 items-center px-4 text-action underline">
           <span lang="hu">Kihagyom</span>&nbsp;(skip)
         </a>
       </p>
@@ -106,7 +136,7 @@
     <p class="mt-6 rounded-xl bg-card p-5 shadow-md" data-testid="done">
       <span lang="hu" class="block text-xl font-semibold text-text-strong">Nincs több ellenőrizendő mondat. Köszönjük!</span>
       There is nothing left to check. Thank you!
-      {#if data.skip.length}<a href="/review-queue" class="mt-2 block text-action underline"><span lang="hu">Kihagyott mondatok újbóli megjelenítése</span> (show the skipped sentences again)</a>{/if}
+      {#if data.skip.length}<a href={start} class="mt-2 block text-action underline"><span lang="hu">Kihagyott mondatok újbóli megjelenítése</span> (show the skipped sentences again)</a>{/if}
     </p>
   {/if}
 

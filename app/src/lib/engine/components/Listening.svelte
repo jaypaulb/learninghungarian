@@ -5,6 +5,11 @@
 
   type Payload = {
     audioUrl?: string;
+    /** A second clip, to compare with the first. */
+    secondUrl?: string;
+    /** Play these very files: the visitor's choice of voice does not apply. */
+    oneVoice?: boolean;
+    optionsLang?: 'hu';
     mode: 'transcribe' | 'meaning';
     answer?: string;
     options?: string[];
@@ -13,7 +18,7 @@
     hint?: string;
     /** A number, price, time or date: judged by its value, however it is written. */
     quantity?: { of: QuantityKind; value: string; said: string };
-    /** What to do, instead of "type exactly what you hear". */
+    /** What to do, instead of "type exactly what you hear" or "what does it mean?". */
     instruction?: string;
   };
   let { payload, onResult, onAudioFail }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
@@ -38,10 +43,13 @@
 <div>
   <div class="flex items-center gap-3">
     {#if payload.audioUrl}
-      <AudioButton src={payload.audioUrl} label="Play the Hungarian" onFail={onAudioFail} />
+      <AudioButton src={payload.audioUrl} oneVoice={payload.oneVoice} label={payload.secondUrl ? 'Play the first word' : 'Play the Hungarian'} onFail={onAudioFail} />
+    {/if}
+    {#if payload.secondUrl}
+      <AudioButton src={payload.secondUrl} oneVoice={payload.oneVoice} label="Play the second word" onFail={onAudioFail} />
     {/if}
     <p class="text-sm font-semibold text-slate-600">
-      🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : ': what does it mean?'}
+      🎧 Listen{payload.mode === 'transcribe' ? `, then ${payload.instruction ?? 'type exactly what you hear'}.` : `: ${payload.instruction ?? 'what does it mean?'}`}
     </p>
   </div>
   {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
@@ -70,7 +78,8 @@
       {#each payload.options ?? [] as option, i}
         <button
           onclick={() => choose(i)}
-          class="rounded-md border px-3 py-1 text-sm {picked === i
+          lang={payload.optionsLang}
+          class="{payload.oneVoice ? 'min-h-11 min-w-20 font-semibold ' : ''}rounded-md border px-3 py-1 text-sm {picked === i
             ? result === 'correct'
               ? 'border-emerald-500 bg-emerald-50'
               : 'border-red-400 bg-red-50'
