@@ -22,10 +22,10 @@ export const lockWording = (tx: Tx, hash: string) => tx.execute(sql`SELECT pg_ad
 
 /**
  * The next sentence nobody has judged, one per wording. `skip` holds the ids this reviewer passed
- * over; `clips` leaves only the sound clips, for a listener; `owners` narrows the queue (tests).
+ * over; `kind` selects a single kind; `owners` narrows the queue (tests).
  */
-export async function nextItem(skip: number[] = [], owners?: string[], clips = false): Promise<QueueItem | null> {
-  const among = sql`${owners ? sql`AND i.owner_id IN ${owners}` : sql``} ${clips ? sql`AND i.kind = 'audio'` : sql``}`;
+export async function nextItem(skip: number[] = [], owners?: string[], kind?: 'audio' | 'usual'): Promise<QueueItem | null> {
+  const among = sql`${owners ? sql`AND i.owner_id IN ${owners}` : sql``} ${kind ? sql`AND i.kind = ${kind}` : sql``}`;
   const skipped = skip.length
     ? sql`AND content_hash NOT IN (SELECT content_hash FROM review_items WHERE id IN ${skip})`
     : sql``;
@@ -51,8 +51,12 @@ export async function confirmedToday(reviewerId: string): Promise<number> {
 /** This reviewer's latest answer, if it still counts: the only one they may undo. */
 export async function lastAnswer(reviewerId: string, db: Pick<Tx, 'select'> = getDb()) {
   const [last] = await db
-    .select({ id: contentReviews.id, hu: contentReviews.hu, verdict: contentReviews.verdict, contentHash: contentReviews.contentHash, dismissedAt: contentReviews.dismissedAt })
+    .select({
+      id: contentReviews.id, hu: contentReviews.hu, verdict: contentReviews.verdict, correction: contentReviews.correction,
+      kind: reviewQueueItems.kind, contentHash: contentReviews.contentHash, dismissedAt: contentReviews.dismissedAt
+    })
     .from(contentReviews)
+    .innerJoin(reviewQueueItems, eq(contentReviews.itemId, reviewQueueItems.id))
     .where(eq(contentReviews.reviewerId, reviewerId))
     .orderBy(desc(contentReviews.id))
     .limit(1);
@@ -87,8 +91,8 @@ export async function recordReview(
   reviewerId: string,
   input: { itemId: number; state: string; verdict: string; correction?: unknown; note?: unknown }
 ): Promise<ReviewResult> {
-  const { itemId, verdict } = input;
-  if (verdict !== 'ok' && verdict !== 'fix') return 'bad';
+  const { itemId } = input;
+  let { verdict } = input;
   if (!Number.isInteger(itemId) || itemId < 1 || itemId > 2 ** 31 - 1) return 'no-item';
   const current = and(eq(reviewQueueItems.id, itemId), eq(reviewQueueItems.current, true));
   return getDb().transaction(async (tx) => {
@@ -105,7 +109,11 @@ export async function recordReview(
     if (state !== input.state) return 'stale';
     let correction: string | null = null;
     let note: string | null = null;
-    if (verdict === 'fix') {
+    if (kind === 'usual' && verdict !== 'ok') {
+      if (verdict !== 'Other order' && verdict !== 'Both equally usual') return 'bad';
+      correction = verdict;
+      verdict = 'fix';
+    } else if (verdict === 'fix') {
       const [c, n] = [clean(input.correction), clean(input.note)];
       if (c === 'bad' || n === 'bad') return 'bad';
       // The box starts with the sentence itself: left as it was, it proposes nothing.
@@ -114,6 +122,7 @@ export async function recordReview(
       // A clip is good or it is not: there is no sentence to correct.
       if (!correction && !note && kind !== 'audio') return 'empty';
     }
+    if (verdict !== 'ok' && verdict !== 'fix') return 'bad';
     await tx.insert(contentReviews).values({ itemId, reviewerId, verdict, correction, note, ...wording });
     return 'saved';
   });

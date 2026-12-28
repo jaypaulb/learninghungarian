@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 15
 examTopic: rights-duties
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["lámpa", "panasz", "polgármester", "hivatal", "aláír"]
@@ -240,7 +240,7 @@ sentences:
       - { t: "ha", g: "if", lemma: "ha" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "értünk", g: "we agree", lemma: "ért" }
-      - { t: "egyet", g: "in one (agree)", lemma: "egyet" }
+      - { t: "egyet", g: "(completes the expression)", lemma: "egy" }
       - { t: "kérhetjük", g: "we can ask", lemma: "kérhet" }
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "döntsenek", g: "they should decide", lemma: "dönt", parts: ["dönt", "s", "enek"] }
