@@ -1,7 +1,7 @@
 import { test, expect, waitForHydration } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
 
-const learner = `e2e-fb-${Date.now()}@example.com`;
+const learner = `e2e-fb-${crypto.randomUUID()}@example.com`;
 
 test('non-admin cannot open the triage page', async ({ request }) => {
   const res = await request.get('/admin/feedback', {
