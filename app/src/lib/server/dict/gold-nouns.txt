@@ -1,0 +1,75 @@
+# Hand-written from Hungarian grammar, not from the importer's output. sg/pl: the 18 cases in the
+# order nom acc dat ins cau tra ter esf esm ine sup ade ill sub all ela del abl; "|" variants.
+# psg/ppl: one thing / several things owned, by owner 1sg 2sg 3sg 1pl 2pl 3pl.
+# e: the -é forms: noun sg + one owned, sg + several, pl + one, pl + several.
+# "~form": correct, but Wiktionary does not list it, so the importer must not produce it.
+
+= ház
+sg ház házat háznak házzal házért házzá házig házként ~házul házban házon háznál házba házra házhoz házból házról háztól
+pl házak házakat házaknak házakkal házakért házakká házakig házakként - házakban házakon házaknál házakba házakra házakhoz házakból házakról házaktól
+psg házam házad háza házunk házatok házuk
+ppl házaim házaid házai házaink házaitok házaik
+e házé házéi házaké házakéi
+
+= ló
+sg ló lovat lónak lóval lóért lóvá lóig lóként ~lóul lóban lovon lónál lóba lóra lóhoz lóból lóról lótól
+pl lovak lovakat lovaknak lovakkal lovakért lovakká lovakig lovakként - lovakban lovakon lovaknál lovakba lovakra lovakhoz lovakból lovakról lovaktól
+psg lovam lovad lova lovunk lovatok lovuk
+ppl lovaim lovaid lovai lovaink lovaitok lovaik
+e lóé lóéi lovaké lovakéi
+
+= kéz
+sg kéz kezet kéznek kézzel kézért kézzé kézig kézként - kézben kézen kéznél kézbe kézre kézhez kézből kézről kéztől
+pl kezek kezeket kezeknek kezekkel kezekért kezekké kezekig kezekként - kezekben kezeken kezeknél kezekbe kezekre kezekhez kezekből kezekről kezektől
+psg kezem kezed keze kezünk kezetek kezük
+ppl kezeim kezeid kezei kezeink kezeitek kezeik
+e kézé kézéi kezeké kezekéi
+
+= bokor
+sg bokor bokrot bokornak bokorral bokorért bokorrá bokorig bokorként - bokorban bokron bokornál bokorba bokorra bokorhoz bokorból bokorról bokortól
+pl bokrok bokrokat bokroknak bokrokkal bokrokért bokrokká bokrokig bokrokként - bokrokban bokrokon bokroknál bokrokba bokrokra bokrokhoz bokrokból bokrokról bokroktól
+psg bokrom bokrod bokra bokrunk bokrotok bokruk
+ppl bokraim bokraid bokrai bokraink bokraitok bokraik
+e bokoré bokoréi bokroké bokrokéi
+
+= tó
+sg tó tavat|~tót tónak tóval tóért tóvá tóig tóként - tóban tavon tónál tóba tóra tóhoz tóból tóról tótól
+pl tavak tavakat tavaknak tavakkal tavakért tavakká tavakig tavakként - tavakban tavakon tavaknál tavakba tavakra tavakhoz tavakból tavakról tavaktól
+psg tavam tavad tava tavunk tavatok tavuk
+ppl tavaim tavaid tavai tavaink tavaitok tavaik
+e tóé tóéi tavaké tavakéi
+
+= fiú
+sg fiú fiút fiúnak fiúval fiúért fiúvá fiúig fiúként ~fiúul fiúban fiún fiúnál fiúba fiúra fiúhoz fiúból fiúról fiútól
+pl fiúk fiúkat fiúknak fiúkkal fiúkért fiúkká fiúkig fiúkként - fiúkban fiúkon fiúknál fiúkba fiúkra fiúkhoz fiúkból fiúkról fiúktól
+psg fiam|fiúm fiad|fiúd fia|fiúja fiunk|fiúnk fiatok|fiútok fiuk|fiújuk
+ppl fiaim|fiúim fiaid|fiúid fiai|fiúi fiaink|fiúink fiaitok|fiúitok fiaik|fiúik
+e fiúé fiúéi fiúké fiúkéi
+
+= könyv
+sg könyv könyvet könyvnek könyvvel könyvért könyvvé könyvig könyvként ~könyvül könyvben könyvön könyvnél könyvbe könyvre könyvhöz könyvből könyvről könyvtől
+pl könyvek könyveket könyveknek könyvekkel könyvekért könyvekké könyvekig könyvekként - könyvekben könyveken könyveknél könyvekbe könyvekre könyvekhez könyvekből könyvekről könyvektől
+psg könyvem könyved könyve könyvünk könyvetek könyvük
+ppl könyveim könyveid könyvei könyveink könyveitek könyveik
+e könyvé könyvéi könyveké könyvekéi
+
+= alma
+sg alma almát almának almával almáért almává almáig almaként almául almában almán almánál almába almára almához almából almáról almától
+pl almák almákat almáknak almákkal almákért almákká almákig almákként - almákban almákon almáknál almákba almákra almákhoz almákból almákról almáktól
+psg almám almád almája almánk almátok almájuk
+ppl almáim almáid almái almáink almáitok almáik
+e almáé almáéi almáké almákéi
+
+= híd
+sg híd hidat hídnak híddal hídért híddá hídig hídként ~hídul hídban hídon hídnál hídba hídra hídhoz hídból hídról hídtól
+pl hidak hidakat hidaknak hidakkal hidakért hidakká hidakig hidakként - hidakban hidakon hidaknál hidakba hidakra hidakhoz hidakból hidakról hidaktól
+psg hidam hidad hídja hidunk hidatok hídjuk
+ppl hídjaim|~hidaim hídjaid|~hidaid hídjai|~hidai hídjaink|~hidaink hídjaitok|~hidaitok hídjaik|~hidaik
+e hídé hídéi hidaké hidakéi
+
+= férfi
+sg férfi férfit férfinak|férfinek férfival|férfivel férfiért férfivá|férfivé férfiig férfiként ~férfiul férfiban|férfiben férfin férfinál|férfinél férfiba|férfibe férfira|férfire férfihoz|férfihez férfiból|férfiből férfiról|férfiről férfitól|férfitől
+pl férfiak férfiakat férfiaknak férfiakkal férfiakért férfiakká férfiakig férfiakként - férfiakban férfiakon férfiaknál férfiakba férfiakra férfiakhoz férfiakból férfiakról férfiaktól
+psg férfim férfid férfija|férfia férfink férfitok férfijuk|férfiuk
+ppl ~férfijaim|férfiaim|férfiim ~férfijaid|férfiaid|férfiid ~férfijai|férfiai|férfii ~férfijaink|férfiaink|férfiink ~férfijaitok|férfiaitok|férfiitok ~férfijaik|férfiaik|férfiik
+e férfié férfiéi férfiaké férfiakéi
