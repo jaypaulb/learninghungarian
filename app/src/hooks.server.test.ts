@@ -201,4 +201,16 @@ describe('compression', () => {
     expect((await get('text/html', { accept, extra: { 'content-encoding': 'br' } })).headers.get('content-encoding')).toBe('br');
     expect((await get('text/html', { accept, body: null })).headers.get('content-encoding')).toBeNull();
   });
+
+  it('stops quietly when the visitor leaves halfway, and stops making the page', async () => {
+    let stopped = false;
+    const endless = new ReadableStream({
+      pull: (page) => page.enqueue(crypto.getRandomValues(new Uint8Array(65_536))),
+      cancel: () => void (stopped = true)
+    });
+    const reader = (await get('text/html', { accept: 'gzip', body: endless })).body!.getReader();
+    await reader.read();
+    await reader.cancel();
+    await vi.waitFor(() => expect(stopped).toBe(true)); // an error nobody handles would fail the run
+  });
 });
