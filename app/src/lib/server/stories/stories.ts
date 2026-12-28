@@ -45,14 +45,16 @@ export async function listStories(userId: string | null = null) {
  * down. A story with no rows in story_lemmas (no dictionary at import) is not in the map.
  */
 export async function knownShares(userId: string): Promise<Map<string, number>> {
-  const known = `{${[...(await knownEntryIds(userId))].join(',')}}`; // one parameter, however many words
+  const ids = `{${[...(await knownEntryIds(userId))].join(',')}}`; // one parameter, however many words
+  // Joined, not `= ANY(ids)`: that takes the array apart for every row, seconds at the library's full size.
   const rows = await getDb()
     .select({
       storyId: storyLemmas.storyId,
-      share: sql<number>`(100 * coalesce(sum(${storyLemmas.occurrences}) FILTER (WHERE ${storyLemmas.entryId} = ANY(${known}::int[])), 0) / sum(${storyLemmas.occurrences}))::int`
+      share: sql<number>`(100 * coalesce(sum(${storyLemmas.occurrences}) FILTER (WHERE known.id IS NOT NULL), 0) / sum(${storyLemmas.occurrences}))::int`
     })
     .from(storyLemmas)
     .innerJoin(stories, eq(stories.id, storyLemmas.storyId))
+    .leftJoin(sql`(SELECT DISTINCT unnest(${ids}::int[]) AS id) AS known`, sql`known.id = ${storyLemmas.entryId}`)
     .where(live)
     .groupBy(storyLemmas.storyId);
   return new Map(rows.map((r) => [r.storyId, r.share]));
