@@ -1,11 +1,10 @@
 import { fail, redirect, type Cookies } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
 import { sessions, users, type User } from '$lib/server/db/schema';
 import { passwordError } from '$lib/server/auth/credentials';
 import { hashPassword } from '$lib/server/auth/password';
-import { createSession, endProof, hasProof } from '$lib/server/auth/session';
+import { createSession, endProof, hasProof, withLiveSession } from '$lib/server/auth/session';
 
 /** Only straight after a recovery code, in the session that it started. */
 async function recovered(user: User | null, cookies: Cookies): Promise<User> {
@@ -27,12 +26,13 @@ export const actions: Actions = {
     if (bad) return fail(400, { error: bad });
     const passwordHash = await hashPassword(password);
     // Signs out every other browser, as the admin's reset does.
-    await getDb().transaction(async (tx) => {
+    const saved = await withLiveSession(user.id, cookies, async (tx) => {
       await tx.update(users).set({ passwordHash }).where(eq(users.id, user.id));
       await tx.delete(sessions).where(eq(sessions.userId, user.id));
+      return true;
     });
     endProof('new_password', cookies);
-    await createSession(user.id, cookies);
-    throw redirect(303, '/account');
+    const signedIn = saved && (await createSession(user.id, cookies, (now) => now.passwordHash === passwordHash));
+    throw redirect(303, signedIn ? '/account' : '/login');
   }
 };

@@ -20,10 +20,14 @@ export const actions: Actions = {
     }
     keys.forEach(record); // before the check, because each try costs eight hashes
     const user = await findByEmail(email);
-    if (!(await useRecoveryCode(user?.id, String(form.get('code') ?? ''))) || !user) {
+    const ok =
+      (await useRecoveryCode(user?.id, String(form.get('code') ?? ''))) &&
+      user &&
+      // a reset always changes this, and removes the codes
+      (await createSession(user.id, cookies, (now) => now.passwordHash === user.passwordHash));
+    if (!ok) {
       return fail(400, { email, error: 'Email or recovery code is not right, or the code was used before.' });
     }
-    await createSession(user.id, cookies);
     await grantProof('new_password', cookies);
     throw redirect(303, '/account/password');
   }

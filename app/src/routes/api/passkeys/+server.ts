@@ -19,6 +19,6 @@ export const PUT: RequestHandler = async ({ locals, request, cookies }) => {
   const body = await request.json().catch(() => null);
   if (typeof body?.name !== 'string' || !body.response) throw error(400, 'expected { name, response }');
   const name = body.name.replaceAll('\0', '').trim().slice(0, 60) || 'Passkey';
-  if (!(await addPasskey(locals.user, name, body.response))) throw error(400, 'That passkey could not be added. Try again.');
+  if (!(await addPasskey(locals.user, cookies, name, body.response))) throw error(400, 'That passkey could not be added. Try again.');
   return json({ ok: true });
 };

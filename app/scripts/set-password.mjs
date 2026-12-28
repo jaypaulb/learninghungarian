@@ -23,7 +23,7 @@ try {
      ON CONFLICT (email) DO UPDATE SET password_hash=$2 RETURNING id`,
     [email, hash]
   );
-  for (const table of ['passkeys', 'recovery_codes', 'sessions']) {
+  for (const table of ['passkeys', 'recovery_codes', 'webauthn_challenges', 'sessions']) {
     await client.query(`DELETE FROM ${table} WHERE user_id=$1`, [res.rows[0].id]);
   }
   await client.query('COMMIT');

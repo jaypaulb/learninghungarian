@@ -6,9 +6,12 @@ import {
   type AuthenticationResponseJSON,
   type RegistrationResponseJSON
 } from '@simplewebauthn/server';
+import type { Cookies } from '@sveltejs/kit';
 import { and, asc, eq, gt, isNull, lt } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { passkeys, users, webauthnChallenges, type User } from '$lib/server/db/schema';
+import type { Tx } from '$lib/server/progress/attempt-log';
+import { withLiveSession } from './session';
 
 const CHALLENGE_MS = 5 * 60_000;
 // EdDSA, ES256, RS256. The library's own list starts with one that Node still calls experimental.
@@ -60,8 +63,8 @@ export async function registrationOptions(user: User) {
   return options;
 }
 
-/** False if the browser's answer does not hold up, or the passkey is already registered. */
-export async function addPasskey(user: User, name: string, response: RegistrationResponseJSON): Promise<boolean> {
+/** False if the browser's answer does not hold up, the passkey is already registered or the session has ended. */
+export async function addPasskey(user: User, cookies: Cookies, name: string, response: RegistrationResponseJSON): Promise<boolean> {
   const { origin, rpID } = relyingParty();
   const result = await verifyRegistrationResponse({
     response,
@@ -72,12 +75,14 @@ export async function addPasskey(user: User, name: string, response: Registratio
   }).catch(refused);
   if (!result?.verified) return false;
   const { id, publicKey, counter, transports } = result.registrationInfo.credential;
-  const added = await getDb()
-    .insert(passkeys)
-    .values({ userId: user.id, name, credentialId: id, publicKey, counter, transports: transports ?? [] })
-    .onConflictDoNothing({ target: passkeys.credentialId })
-    .returning();
-  return added.length > 0;
+  const added = await withLiveSession(user.id, cookies, (tx) =>
+    tx
+      .insert(passkeys)
+      .values({ userId: user.id, name, credentialId: id, publicKey, counter, transports: transports ?? [] })
+      .onConflictDoNothing({ target: passkeys.credentialId })
+      .returning()
+  );
+  return !!added?.length;
 }
 
 /** For signing in, or for `user` to confirm that it is them. */
@@ -131,6 +136,10 @@ export async function userIdForPasskey(response: AuthenticationResponseJSON, use
 function refused(e: unknown): null {
   console.warn('passkey refused:', e instanceof Error ? e.message : e);
   return null;
+}
+
+export async function hasPasskey(tx: Tx, userId: string, credentialId: string): Promise<boolean> {
+  return (await tx.$count(passkeys, and(eq(passkeys.userId, userId), eq(passkeys.credentialId, credentialId)))) > 0;
 }
 
 export async function listPasskeys(userId: string) {

@@ -4,17 +4,54 @@ import { eq, and, gt } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { sessions, users, type User } from '$lib/server/db/schema';
 import { SIGNED_OUT_COOKIE } from '$lib/guest-progress';
+import type { Tx } from '$lib/server/progress/attempt-log';
 import { signedAge, signedTime } from './signed-time';
 
 export const COOKIE = 'session';
 const DAYS = 30;
 const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
 
-export async function createSession(userId: string, cookies: Cookies): Promise<void> {
+/**
+ * Every change to who can sign in holds this lock: a password reset comes wholly before or wholly
+ * after it. What was read before the lock may be out of date, so check it again on what this returns.
+ */
+async function lockUser(tx: Tx, userId: string): Promise<User | undefined> {
+  return (await tx.select().from(users).where(eq(users.id, userId)).for('update'))[0];
+}
+
+/**
+ * Signs in. `stillValid` looks again, under the lock, at what was verified, so that a sign-in under
+ * way during a reset gets no session. False if it no longer holds.
+ */
+export async function createSession(
+  userId: string,
+  cookies: Cookies,
+  stillValid: (user: User, tx: Tx) => boolean | Promise<boolean>
+): Promise<boolean> {
   const token = randomBytes(32).toString('base64url');
   const expiresAt = new Date(Date.now() + DAYS * 864e5);
-  await getDb().insert(sessions).values({ id: hashToken(token), userId, expiresAt });
-  setSessionCookie(cookies, token, expiresAt);
+  const created = await getDb().transaction(async (tx) => {
+    const user = await lockUser(tx, userId);
+    if (!user || !(await stillValid(user, tx))) return false;
+    await tx.insert(sessions).values({ id: hashToken(token), userId, expiresAt });
+    return true;
+  });
+  if (created) setSessionCookie(cookies, token, expiresAt);
+  return created;
+}
+
+/** Runs `write` only if the session that authorised it still exists; a reset ends every session. Null if not. */
+export async function withLiveSession<T>(userId: string, cookies: Cookies, write: (tx: Tx) => Promise<T>): Promise<T | null> {
+  const token = cookies.get(COOKIE);
+  if (!token) return null;
+  return getDb().transaction(async (tx) => {
+    await lockUser(tx, userId);
+    const live = await tx
+      .select({ id: sessions.id })
+      .from(sessions)
+      .where(and(eq(sessions.id, hashToken(token)), eq(sessions.userId, userId), gt(sessions.expiresAt, new Date())));
+    return live.length > 0 ? write(tx) : null;
+  });
 }
 
 /** A cookie like the one above that signs nobody in, for a refused sign-up. */

@@ -5,7 +5,7 @@ import { endSessionCookie, grantProof, hasProof } from '$lib/server/auth/session
 import { verifyPassword } from '$lib/server/auth/password';
 import { listPasskeys, removePasskey } from '$lib/server/auth/passkeys';
 import { createRecoveryCodes, unusedRecoveryCodes } from '$lib/server/auth/recovery-codes';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
+import { record, tooMany, unrecord } from '$lib/server/auth/rate-limit';
 
 const CONFIRM_AGAIN = 'That was a while ago. Confirm that it is you again.';
 
@@ -30,15 +30,14 @@ export const actions: Actions = {
     throw redirect(303, '/');
   },
   // Before any change to how the account signs in. A passkey does the same at /api/passkeys/confirm.
-  confirm: async ({ locals, request, cookies }) => {
+  confirm: async ({ locals, request, cookies, getClientAddress }) => {
     if (!locals.user) throw error(401, 'Not signed in');
-    const key = `confirm:${locals.user.id}`;
-    if (tooMany(key)) return fail(429, { confirmError: 'Too many attempts. Wait 15 minutes and try again.' });
     const password = String((await request.formData()).get('password') ?? '');
-    if (!(await verifyPassword(password, locals.user.passwordHash))) {
-      record(key);
-      return fail(400, { confirmError: 'That password is not right.' });
-    }
+    const keys = [`confirm:user:${locals.user.id}`, `confirm:ip:${getClientAddress()}`];
+    if (keys.some((k) => tooMany(k))) return fail(429, { confirmError: 'Too many attempts. Wait 15 minutes and try again.' });
+    keys.forEach(record); // before the check, or a burst of guesses would all get past the limit
+    if (!(await verifyPassword(password, locals.user.passwordHash))) return fail(400, { confirmError: 'That password is not right.' });
+    keys.forEach(unrecord);
     await grantProof('confirmed', cookies);
   },
   removePasskey: async ({ locals, request, cookies }) => {
@@ -57,6 +56,8 @@ export const actions: Actions = {
     const key = `recovery-codes:${locals.user.id}`;
     if (tooMany(key)) return fail(429, { codesError: 'Too many new sets of codes. Wait 15 minutes and try again.' });
     record(key);
-    return { codes: await createRecoveryCodes(locals.user.id) };
+    const codes = await createRecoveryCodes(locals.user.id, cookies);
+    if (!codes) throw redirect(303, '/login');
+    return { codes };
   }
 };

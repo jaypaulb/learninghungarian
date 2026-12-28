@@ -12,3 +12,7 @@ export function tooMany(key: string, max = 8, windowMs = 15 * 60_000): boolean {
 export function record(key: string): void {
   hits.set(key, [...(hits.get(key) ?? []), Date.now()]);
 }
+/** Takes back one record(), for an attempt that was counted before it was checked and turned out right. */
+export function unrecord(key: string): void {
+  hits.get(key)?.pop();
+}

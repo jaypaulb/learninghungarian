@@ -1,8 +1,10 @@
 import { randomInt } from 'node:crypto';
+import type { Cookies } from '@sveltejs/kit';
 import { and, count, eq, isNull } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { recoveryCodes, users } from '$lib/server/db/schema';
+import { recoveryCodes } from '$lib/server/db/schema';
 import { hashPassword, verifyPassword } from './password';
+import { withLiveSession } from './session';
 
 const COUNT = 8;
 const LENGTH = 10;
@@ -10,18 +12,17 @@ const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0 O 1 I L
 
 const clean = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, LENGTH + 1);
 
-/** Replaces the user's codes. The only time they exist in clear text. */
-export async function createRecoveryCodes(userId: string): Promise<string[]> {
+/** Replaces the user's codes. The only time they exist in clear text. Null if the session has ended. */
+export async function createRecoveryCodes(userId: string, cookies: Cookies): Promise<string[] | null> {
   const codes = Array.from({ length: COUNT }, () =>
     Array.from({ length: LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
   );
   const rows = await Promise.all(codes.map(async (code) => ({ userId, codeHash: await hashPassword(code) })));
-  await getDb().transaction(async (tx) => {
-    await tx.select().from(users).where(eq(users.id, userId)).for('update'); // two requests at once must not leave two sets
+  return withLiveSession(userId, cookies, async (tx) => {
     await tx.delete(recoveryCodes).where(eq(recoveryCodes.userId, userId));
     await tx.insert(recoveryCodes).values(rows);
+    return codes.map((code) => `${code.slice(0, LENGTH / 2)}-${code.slice(LENGTH / 2)}`);
   });
-  return codes.map((code) => `${code.slice(0, LENGTH / 2)}-${code.slice(LENGTH / 2)}`);
 }
 
 export async function unusedRecoveryCodes(userId: string): Promise<number> {

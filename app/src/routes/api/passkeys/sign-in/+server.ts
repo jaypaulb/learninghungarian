@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { assertionOptions, userIdForPasskey } from '$lib/server/auth/passkeys';
+import { assertionOptions, hasPasskey, userIdForPasskey } from '$lib/server/auth/passkeys';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { createSession } from '$lib/server/auth/session';
 
@@ -20,10 +20,10 @@ export const PUT: RequestHandler = async ({ request, cookies, getClientAddress }
   if (tooMany(key)) throw error(429, TOO_MANY);
   const body = await request.json().catch(() => null);
   const userId = await userIdForPasskey(body?.response, null);
-  if (!userId) {
+  const ok = userId && (await createSession(userId, cookies, (_, tx) => hasPasskey(tx, userId, body.response.id)));
+  if (!ok) {
     record(key);
     throw error(400, 'That passkey did not work here. Use your password or a recovery code.');
   }
-  await createSession(userId, cookies);
   return json({ ok: true });
 };

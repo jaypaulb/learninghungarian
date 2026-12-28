@@ -1,23 +1,31 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { eq } from 'drizzle-orm';
-import { verifyAuthenticationResponse } from '@simplewebauthn/server';
+import { eq, sql } from 'drizzle-orm';
+import type { Cookies } from '@sveltejs/kit';
+import { verifyAuthenticationResponse, verifyRegistrationResponse } from '@simplewebauthn/server';
 import { getDb } from '$lib/server/db';
 import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges, type User } from '$lib/server/db/schema';
 import { assertionOptions, listPasskeys, registrationOptions, removePasskey, useChallenge, userIdForPasskey } from './passkeys';
 import { createRecoveryCodes, unusedRecoveryCodes, useRecoveryCode } from './recovery-codes';
 import { signedAge, signedTime } from './signed-time';
 import { deleteUserById, getOrCreateUserByEmail } from './user-repo';
-import { verifyPassword } from './password';
+import { hashPassword, verifyPassword } from './password';
+import { createSession, grantProof } from './session';
 import { actions } from '../../../routes/login/recovery/+page.server';
+import { actions as loginActions } from '../../../routes/login/+page.server';
+import { actions as accountActions } from '../../../routes/account/+page.server';
+import { actions as newPasswordActions } from '../../../routes/account/password/+page.server';
+import { PUT as addPasskeyRoute } from '../../../routes/api/passkeys/+server';
+import { PUT as passkeySignInRoute } from '../../../routes/api/passkeys/sign-in/+server';
 import { actions as resetActions } from '../../../routes/admin/resets/+page.server';
 import { actions as signupActions } from '../../../routes/signup/+page.server';
 
 vi.hoisted(() => (process.env.ADMIN_EMAILS = 'admin@example.com')); // read when the module loads
 vi.mock('@simplewebauthn/server', async (original) => ({
   ...(await original<typeof import('@simplewebauthn/server')>()),
-  verifyAuthenticationResponse: vi.fn()
+  verifyAuthenticationResponse: vi.fn(),
+  verifyRegistrationResponse: vi.fn()
 }));
 
 // The ceremonies themselves need an authenticator: see e2e/passkeys.spec.ts.
@@ -42,6 +50,24 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
         .values({ userId, name: 'Test', credentialId: randomUUID(), publicKey: new Uint8Array([1, 2, 255]), counter: 0, transports: ['internal'] })
         .returning()
     )[0];
+
+  /** A browser's cookies, signed in as `u` if given. */
+  const browser = async (u?: User) => {
+    const jar = new Map<string, string>();
+    const cookies = {
+      get: (name: string) => jar.get(name),
+      set: (name: string, value: string) => void jar.set(name, value),
+      delete: (name: string) => void jar.delete(name)
+    } as unknown as Cookies;
+    if (u) await createSession(u.id, cookies, () => true);
+    return cookies;
+  };
+  const newCodes = async (u: User) => (await createRecoveryCodes(u.id, await browser(u)))!;
+  const post = (fields: Record<string, string>) => {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(fields)) form.set(k, v);
+    return new Request('https://learn.example.com/', { method: 'POST', body: form });
+  };
 
   it('takes the relying party from ORIGIN', async () => {
     expect((await assertionOptions(null)).rpId).toBe('learn.example.com');
@@ -89,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
   });
 
   it('makes eight codes, stores only hashes, and takes each once', async () => {
-    const codes = await createRecoveryCodes(user.id);
+    const codes = await newCodes(user);
     expect(new Set(codes).size).toBe(8);
     for (const code of codes) expect(code).toMatch(/^[2-9A-HJKMNP-Z]{5}-[2-9A-HJKMNP-Z]{5}$/);
     const rows = await getDb().select().from(recoveryCodes).where(eq(recoveryCodes.userId, user.id));
@@ -105,15 +131,15 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
   });
 
   it('drops the old codes when new ones are made', async () => {
-    const [old] = await createRecoveryCodes(user.id);
-    await Promise.all([createRecoveryCodes(user.id), createRecoveryCodes(user.id)]);
+    const [old] = await newCodes(user);
+    await Promise.all([newCodes(user), newCodes(user)]);
     expect(await useRecoveryCode(user.id, old)).toBe(false);
     expect(await unusedRecoveryCodes(user.id)).toBe(8);
   });
 
   it('stops after eight tries for one email, from any address', async () => {
     vi.stubEnv('AUTH_RATE_LIMIT', '');
-    const [code] = await createRecoveryCodes(user.id);
+    const [code] = await newCodes(user);
     const attempt = (value: string, address: string) => {
       const form = new FormData();
       form.set('email', user.email);
@@ -180,41 +206,160 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
   });
 
   describe('a password set by the admin removes every other way in', () => {
-    const fill = async (userId: string) => {
-      await store(userId);
-      await createRecoveryCodes(userId);
-      await getDb().insert(sessions).values({ id: randomUUID(), userId, expiresAt: new Date(Date.now() + 60_000) });
+    const fill = async (u: User) => {
+      await store(u.id);
+      await newCodes(u);
+      await registrationOptions(u); // a challenge
     };
     const left = async (userId: string) => {
       const counts = [];
-      for (const table of [passkeys, recoveryCodes, sessions]) counts.push(await getDb().$count(table, eq(table.userId, userId)));
+      for (const table of [passkeys, recoveryCodes, webauthnChallenges, sessions]) counts.push(await getDb().$count(table, eq(table.userId, userId)));
       return counts;
     };
     const passwordHash = async () => (await getDb().select().from(users).where(eq(users.id, user.id)))[0].passwordHash;
 
     it('on the resets page', async () => {
-      await fill(user.id);
-      await getDb().delete(passkeys).where(eq(passkeys.userId, other.id));
-      await fill(other.id);
+      await fill(user);
+      for (const table of [passkeys, webauthnChallenges, sessions]) await getDb().delete(table).where(eq(table.userId, other.id));
+      await fill(other);
       const [row] = await getDb().insert(passwordResets).values({ email: user.email }).returning();
       const form = new FormData();
       form.set('id', row.id);
       const request = new Request('https://learn.example.com/', { method: 'POST', body: form });
       const result = await resetActions.reset({ locals: { user: { email: 'admin@example.com' } }, request } as never);
-      expect(await left(user.id)).toEqual([0, 0, 0]);
-      expect(await left(other.id)).toEqual([1, 8, 1]);
+      expect(await left(user.id)).toEqual([0, 0, 0, 0]);
+      expect(await left(other.id)).toEqual([1, 8, 1, 1]);
       expect(await verifyPassword((result as { password: string }).password, await passwordHash())).toBe(true);
       const [after] = await getDb().select().from(passwordResets).where(eq(passwordResets.id, row.id));
       expect(after.handledAt).not.toBeNull();
     });
 
     it('from the command line', async () => {
-      await fill(user.id);
+      await fill(user);
       execFileSync(process.execPath, ['scripts/set-password.mjs', user.email], { input: 'set from the shell' });
-      expect(await left(user.id)).toEqual([0, 0, 0]);
-      expect(await left(other.id)).toEqual([1, 8, 1]);
+      expect(await left(user.id)).toEqual([0, 0, 0, 0]);
+      expect(await left(other.id)).toEqual([1, 8, 1, 1]);
       expect(await verifyPassword('set from the shell', await passwordHash())).toBe(true);
     });
+  });
+
+  describe('a reset at the same moment', () => {
+    const OLD = 'the old password';
+
+    /** Waits until `n` transactions queue for the lock on the user's row. */
+    const queued = async (n: number) =>
+      expect
+        .poll(async () => {
+          const { rows } = await getDb().execute<{ n: number }>(sql`
+            SELECT count(*)::int AS n FROM pg_locks l JOIN users u
+              ON l.page = (u.ctid::text::point)[0]::int AND l.tuple = (u.ctid::text::point)[1]::int
+            WHERE l.locktype = 'tuple' AND l.relation = 'users'::regclass AND u.id = ${user.id}`);
+          return rows[0].n;
+        }, { timeout: 4000 })
+        .toBe(n);
+
+    /** Runs `request` so that it is authorised before the admin's reset, but writes after it. Returns its outcome. */
+    async function overtaken(request: () => unknown): Promise<unknown> {
+      const [row] = await getDb().insert(passwordResets).values({ email: user.email }).returning();
+      let reset: Promise<unknown> | undefined;
+      let outcome: Promise<unknown> | undefined;
+      await getDb().transaction(async (tx) => {
+        await tx.select().from(users).where(eq(users.id, user.id)).for('update');
+        reset = Promise.resolve(resetActions.reset({ locals: { user: { email: 'admin@example.com' } }, request: post({ id: row.id }) } as never));
+        await queued(1);
+        outcome = (async () => request())().catch((e: unknown) => e);
+        await queued(2);
+      });
+      const { password } = (await reset) as { password: string };
+      const result = await outcome;
+      const [now] = await getDb().select().from(users).where(eq(users.id, user.id));
+      expect(await verifyPassword(password, now.passwordHash)).toBe(true);
+      for (const table of [passkeys, recoveryCodes, sessions]) expect(await getDb().$count(table, eq(table.userId, user.id))).toBe(0);
+      return result;
+    }
+
+    beforeEach(async () => {
+      vi.stubEnv('AUTH_RATE_LIMIT', 'off');
+      for (const table of [passkeys, recoveryCodes, sessions]) await getDb().delete(table).where(eq(table.userId, user.id));
+      [user] = await getDb().update(users).set({ passwordHash: await hashPassword(OLD) }).where(eq(users.id, user.id)).returning();
+    });
+    const event = { getClientAddress: () => '10.1.1.1' };
+
+    it('beats a new password chosen after a recovery code', async () => {
+      const cookies = await browser(user);
+      await grantProof('new_password', cookies);
+      const request = post({ password: 'chosen by the intruder' });
+      const result = await overtaken(() => newPasswordActions.default({ locals: { user }, cookies, request } as never));
+      expect(result).toMatchObject({ status: 303, location: '/login' });
+    });
+
+    it('beats a passkey being added', async () => {
+      const cookies = await browser(user);
+      await grantProof('confirmed', cookies);
+      vi.mocked(verifyRegistrationResponse).mockResolvedValue({
+        verified: true,
+        registrationInfo: { credential: { id: randomUUID(), publicKey: new Uint8Array([1]), counter: 0 } }
+      } as never);
+      const request = new Request('https://learn.example.com/', { method: 'PUT', body: JSON.stringify({ name: 'x', response: {} }) });
+      const result = await overtaken(() => addPasskeyRoute({ locals: { user }, cookies, request } as never));
+      expect(result).toMatchObject({ status: 400 });
+    });
+
+    it('beats recovery codes being made', async () => {
+      const cookies = await browser(user);
+      await grantProof('confirmed', cookies);
+      const result = await overtaken(() => accountActions.recoveryCodes({ locals: { user }, cookies } as never));
+      expect(result).toMatchObject({ status: 303, location: '/login' });
+    });
+
+    it('beats a sign-in with the old password', async () => {
+      const cookies = await browser();
+      const request = post({ email: user.email, password: OLD });
+      const result = await overtaken(() => loginActions.default({ ...event, cookies, request } as never));
+      expect(result).toMatchObject({ status: 400 });
+      expect(cookies.get('session')).toBeUndefined();
+    });
+
+    it('beats a sign-in with a passkey', async () => {
+      const { credentialId } = await store(user.id);
+      vi.mocked(verifyAuthenticationResponse).mockImplementation(async () => verified(1));
+      const cookies = await browser();
+      const body = JSON.stringify({ response: answer(credentialId, handleOf(user)) });
+      const request = new Request('https://learn.example.com/', { method: 'PUT', body });
+      const result = await overtaken(() => passkeySignInRoute({ ...event, cookies, request } as never));
+      expect(result).toMatchObject({ status: 400 });
+      expect(cookies.get('session')).toBeUndefined();
+    });
+
+    it('beats a sign-in with a recovery code', async () => {
+      const [code] = await newCodes(user);
+      const cookies = await browser();
+      const result = await overtaken(() => actions.default({ ...event, cookies, request: post({ email: user.email, code }) } as never));
+      expect(result).toMatchObject({ status: 400 });
+      expect(cookies.get('session')).toBeUndefined();
+    });
+  });
+
+  it('counts a burst of wrong passwords to confirm, for the account and for the address', async () => {
+    vi.stubEnv('AUTH_RATE_LIMIT', '');
+    const passwordHash = await hashPassword('right');
+    const cookies = await browser(user);
+    const confirm = async (id: string, address: string, password: string) => {
+      const locals = { user: { ...user, id, passwordHash } };
+      const result = await accountActions.confirm({ locals, cookies, request: post({ password }), getClientAddress: () => address } as never);
+      return (result as { status: number } | undefined)?.status ?? 200;
+    };
+    const burst = async (who: () => [id: string, address: string]) => {
+      const statuses = await Promise.all(Array.from({ length: 20 }, () => confirm(...who(), 'wrong')));
+      return statuses.filter((s) => s === 400).length;
+    };
+    const [id, address] = [randomUUID(), randomUUID()];
+    // right ones do not use up the limit
+    for (let i = 0; i < 10; i++) expect(await confirm(id, address, 'right')).toBe(200);
+    expect(await burst(() => [id, randomUUID()])).toBe(8);
+    expect(await confirm(id, randomUUID(), 'right')).toBe(429);
+    expect(await burst(() => [randomUUID(), address])).toBe(8);
+    expect(await confirm(randomUUID(), address, 'right')).toBe(429);
   });
 
   it('takes a sign-up form between two seconds and an hour old, and refuses others alike', async () => {

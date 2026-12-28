@@ -42,7 +42,7 @@ export const actions: Actions = {
     record(ipKey);
     const user = await createUser(email, password);
     if (!user) return fail(400, { email, error: 'That email is already registered. Sign in instead.' });
-    await createSession(user.id, cookies);
+    await createSession(user.id, cookies, (now) => now.passwordHash === user.passwordHash);
     throw redirect(303, '/learn');
   }
 };

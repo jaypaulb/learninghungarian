@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { desc, eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
-import { passkeys, passwordResets, recoveryCodes, sessions, users } from '$lib/server/db/schema';
+import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges } from '$lib/server/db/schema';
 import { hashPassword } from '$lib/server/auth/password';
 import { isAdminEmail } from '$lib/server/feedback/admin';
 
@@ -40,11 +40,13 @@ export const actions: Actions = {
     }
     const password = randomBytes(9).toString('base64url');
     const passwordHash = await hashPassword(password);
-    // Every other way in goes too, or whoever had added one would keep it.
+    // Every other way in goes too, or whoever had added one would keep it. The user's row comes first:
+    // it is the lock that sign-ins and changes under way wait for (auth/session.ts).
     await db.transaction(async (tx) => {
       await tx.update(users).set({ passwordHash }).where(eq(users.id, user.id));
       await tx.delete(passkeys).where(eq(passkeys.userId, user.id));
       await tx.delete(recoveryCodes).where(eq(recoveryCodes.userId, user.id));
+      await tx.delete(webauthnChallenges).where(eq(webauthnChallenges.userId, user.id));
       await tx.delete(sessions).where(eq(sessions.userId, user.id));
       await tx.update(passwordResets).set(handled).where(eq(passwordResets.id, id));
     });
