@@ -139,3 +139,43 @@ describe('pageOf', () => {
     expect(pageOf({ word: 'w', senses: [] })).toEqual([]);
   });
 });
+
+describe('a page that is more than a form', () => {
+  const page = (word: string, pos: string, gloss: string, of: string) => ({
+    word,
+    pos,
+    senses: [{ glosses: [gloss], tags: ['form-of'], form_of: [{ word: of }] }]
+  });
+
+  // The meanings as the source has them; the first is the issue's.
+  it.each([
+    ['javak', 'noun', 'plural of jó (“good”): goods', 'jó'],
+    ['ideig', 'noun', 'terminative singular of idő, for a time, for a while', 'idő'],
+    ['futótűzként', 'noun', 'essive-formal singular of futótűz, like wildfire', 'futótűz'],
+    ['fűnek-fának', 'noun', 'dative singular of fű-fa: to everybody, to everyone and their brother', 'fű-fa'],
+    ['készenlétben', 'noun', 'inessive singular of készenlét: at the ready', 'készenlét'],
+    ['viszonzásul', 'noun', 'essive-modal singular of viszonzás: in exchange, in return', 'viszonzás'],
+    ['holtiglan', 'adv', 'archaic form of halálig, terminative singular of holt: till death', 'holt']
+  ])('keeps %s as a word', (word, pos, gloss, of) => {
+    expect(formPageOf(page(word, pos, gloss, of))).toBeNull();
+    expect(pageOf(page(word, pos, gloss, of))).toBeNull();
+  });
+
+  it.each([
+    ['jók', 'noun', 'nominative plural of jó', 'jó'],
+    ['bolyhok', 'noun', 'nominative plural of bolyh or boholy', 'bolyh'],
+    ['minket', 'pron', 'accusative of mi (“we”): us (as the direct object of a verb)', 'mi'],
+    ['ezek', 'det', 'nominative plural of ez: these', 'ez'],
+    ['evő', 'verb', 'present participle of eszik: eating', 'eszik']
+  ])('leaves %s as a form of its word', (word, pos, gloss, of) => {
+    expect(pageOf(page(word, pos, gloss, of))).toEqual([of]);
+  });
+});
+
+describe('a table that is wrong in the source', () => {
+  it('gives végi (final) the front vowel of vég (end)', () => {
+    const forms = ['végi', 'végiek', 'véginak', 'végiekat', 'végival', 'végiekon', 'végiból', 'végiért', 'végiéi'];
+    const read = entryForms({ word: 'végi', forms: forms.map((form) => ({ form, source: 'declension', tags: ['dative'] })) });
+    expect(read.map((f) => f.form)).toEqual(['végi', 'végiek', 'véginek', 'végieket', 'végivel', 'végieken', 'végiből', 'végiért', 'végiéi']);
+  });
+});

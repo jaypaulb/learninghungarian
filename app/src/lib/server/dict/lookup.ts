@@ -132,8 +132,7 @@ function againstPlural({ spelling, tags }: Row, vowel: Cut['vowel']): boolean {
  * Readings as a possessive or -é form with a case ending, which the dictionary does not list
  * (könyvemet, házéban).
  */
-async function composed(spellings: string[]): Promise<Row[]> {
-  const cuts = spellings.flatMap(cutCase);
+async function ownedWithCase(cuts: Cut[]): Promise<Row[]> {
   if (!cuts.length) return [];
   // -é never shows the vowel, so an -é form always needs the word's own -nak/-nek form.
   // The word's own -nak/-nek form says whether it takes -ban or -ben. Without it the vowels of the
@@ -161,6 +160,26 @@ async function composed(spellings: string[]): Promise<Row[]> {
       // könyvét is "his or her book" far more often than "the book's one".
       .sort((a, b) => Number(a.tags.includes('nonattributive-possessive')) - Number(b.tags.includes('nonattributive-possessive')))
   );
+}
+
+/** The parts of speech that name a time or an hour. */
+const NAMING = ['noun', 'name', 'num'];
+
+/** Readings as a word with -kor on it (hatkor, karácsonykor), which the dictionary does not list. */
+async function atTime(cuts: Cut[]): Promise<Row[]> {
+  const bases = cuts.map((c) => c.base);
+  if (!bases.length) return [];
+  const found = await rows(inArray(dictForms.form, bases), and(inArray(dictEntries.lemma, bases), inArray(dictEntries.pos, NAMING))!);
+  const words = found.filter((c) => c.lemma === c.spelling && NAMING.includes(c.pos) && !c.formOf && !c.uncertain && !c.usage);
+  // A word has a row for its nominative and may have one for itself.
+  return [...new Map(words.map((c) => [c.entryId, { ...c, tags: ['sg', 'temporal'], composed: true as const }])).values()];
+}
+
+/** Readings that the dictionary does not list, worked out from forms that it does. */
+async function composed(spellings: string[]): Promise<Row[]> {
+  const cuts = spellings.flatMap(cutCase);
+  const [owned, plain] = await Promise.all([ownedWithCase(cuts.filter((c) => !c.plain)), atTime(cuts.filter((c) => c.plain))]);
+  return [...plain, ...owned];
 }
 
 /** Whether the dictionary was imported by an importer that marks the pages of inflected forms. */
@@ -205,8 +224,12 @@ async function spelled(word: string): Promise<Candidates> {
   const known = words.some((c) => allowedLemmas('B2').has(c.lemma));
   const theOneOf = (c: Row) => c.tags.includes('nonattributive-possessive');
   const last = (c: Row) => theOneOf(c) && words.length > 0;
+  // A word that ends in -kor keeps its own reading: ilyenkor, gyerekkor (childhood) are not split.
+  const isWord = words.some((c) => !c.uncertain);
   // A noun that only exists with an owner (volta) is listed with its cases already.
-  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)));
+  const extra = made.filter(
+    (c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)) && !(isWord && c.tags.includes('temporal'))
+  );
   const exact = [
     ...listed.filter((c) => !doubtful(c)),
     ...extra.filter((c) => !last(c)),

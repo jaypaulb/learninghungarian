@@ -5,6 +5,10 @@ import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
 import { analyze, type Analysis } from '$lib/server/nlp/client';
 import { GET } from '../../../routes/api/word/+server';
 import { candidates, resolve } from './lookup';
+import type { Story } from '$lib/engine/story';
+import { readStory } from '../../../../scripts/content-types.mjs';
+import { checkStory } from '../../../../scripts/story-check.mjs';
+import { storyLists } from '../../../../scripts/story-pass.mjs';
 
 vi.mock('$lib/server/nlp/client', () => ({ analyze: vi.fn() }));
 const service = vi.mocked(analyze);
@@ -337,6 +341,53 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     try {
       // The table has no -nak/-nek form, so nothing proves -ban.
       expect(await resolve('zzházéban')).toEqual({ found: false });
+    } finally {
+      await remove();
+    }
+  });
+
+  it('works out -kor on a word, never as certain, and leaves a word that ends in kor alone', async () => {
+    const remove = await ensure([
+      { lemma: 'tíz', pos: 'num', gloss: 'ten', forms: ['tíz nominative,sg'] },
+      { lemma: 'hat', pos: 'num', gloss: 'six', forms: ['hat nominative,sg'] },
+      { lemma: 'fél', pos: 'num', gloss: 'half', forms: ['fél nominative,sg'] },
+      { lemma: 'karácsony', pos: 'noun', gloss: 'Christmas', forms: ['karácsony nominative,sg'] },
+      { lemma: 'bokor', pos: 'noun', gloss: 'bush', forms: ['bokor nominative,sg'] },
+      { lemma: 'ilyen', pos: 'pron', gloss: 'such', forms: [] },
+      { lemma: 'ilyenkor', pos: 'adv', gloss: 'at such times', forms: [] },
+      // Both a word of its own and a numeral with -kor: the dictionary lists the two, so neither is composed.
+      { lemma: 'egy', pos: 'num', gloss: 'one', forms: ['egy nominative,sg'] },
+      { lemma: 'egykor', pos: 'adv', gloss: 'formerly', forms: [] }
+    ]);
+    try {
+      for (const [form, lemma] of [['tízkor', 'tíz'], ['Hatkor', 'hat'], ['karácsonykor', 'karácsony']]) {
+        const r = await resolve(form);
+        expect(r, form).toMatchObject({ found: true, certain: false, composed: true, lemma, tags: ['sg', 'temporal'] });
+        if (r.found) expect(r.candidates).toHaveLength(1);
+        if (r.found) expect(r.parts?.map((p) => p.text.toLowerCase())).toEqual([lemma, 'kor']);
+      }
+      for (const word of ['bokor', 'ilyenkor', 'egykor']) {
+        const r = await candidates(word);
+        expect(r.candidates.some((c) => c.composed || c.tags.includes('temporal')), word).toBe(false);
+        expect(r.candidates.map((c) => c.lemma)).toContain(word);
+      }
+
+      const words: [string, string, string][] = [['Fél', 'half', 'fél'], ['hatkor', 'at six', 'hat'], ['tízkor', 'at ten', 'tíz'], ['karácsonykor', 'at Christmas', 'karácsony']];
+      const hu = `${words.map(([t]) => t).join(' ')}.`;
+      const story = {
+        ...readStory('content/stories/A1/smoke-test.yaml'),
+        id: 'story-kor',
+        newWords: ['karácsony'],
+        newGrammar: [] as string[],
+        sentences: [{ id: 's1', hu, en: 'x', speaker: null, tokens: words.map(([t, g, lemma]) => ({ t, g, lemma })) }]
+      } as Story;
+      const analyze = async () => ({ sentences: [] });
+      const graded = await checkStory({ ...story, level: 'A2' }, storyLists(), candidates, analyze);
+      expect(graded).toMatchObject({ errors: [], known: 4, total: 4, byAuthor: [] });
+      // No lesson of A1 has -kor, so an A1 story declares it.
+      const at1 = await checkStory(story, storyLists(), candidates, analyze);
+      expect(at1.errors.map((e) => e.message)).toEqual(Array(3).fill(expect.stringContaining('uses temporal (A2, a2-transport-travel)')));
+      expect((await checkStory({ ...story, newGrammar: ['temporal'] }, storyLists(), candidates, analyze)).errors).toEqual([]);
     } finally {
       await remove();
     }

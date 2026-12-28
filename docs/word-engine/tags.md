@@ -6,7 +6,7 @@ The only values in `dict_forms.tags`. The list and the mapping are code:
 | Group | Tags |
 |---|---|
 | Number (of the word; in possessives, of the thing owned; in `-é` forms, of the owner) | `sg` `pl` |
-| Case | `nominative` `accusative` `dative` `instrumental` `causal-final` `translative` `terminative` `essive-formal` `essive-modal` `inessive` `superessive` `adessive` `illative` `sublative` `allative` `elative` `delative` `ablative` |
+| Case | `nominative` `accusative` `dative` `instrumental` `causal-final` `translative` `terminative` `essive-formal` `essive-modal` `inessive` `superessive` `adessive` `illative` `sublative` `allative` `elative` `delative` `ablative` `temporal` (-kor; only ever composed by the look-up, never tabulated) |
 | Possessor | `poss-1sg` `poss-2sg` `poss-3sg` `poss-1pl` `poss-2pl` `poss-3pl` |
 | The `-é` forms ("the one of") | `nonattributive-possessive`, with `possessed-sg` (`házé`) or `possessed-pl` (`házéi`) |
 | Verb person | `1sg` `2sg` `3sg` `1pl` `2pl` `3pl` |

@@ -18,7 +18,7 @@ import { entryForms, formPageOf, pageOf } from './tags.mjs';
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again.
  * Then run `npm run grammar:check` against the full dictionary and commit the new .pass files. */
-export const IMPORTER = 5;
+export const IMPORTER = 6;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
@@ -174,6 +174,8 @@ export async function importDictionary(client, lines) {
     }
     formPages++;
     for (const { entry, form } of targets) {
+      // The source has a -kor page for six words only. The look-up composes them all alike.
+      if (form.tags.includes('temporal')) continue;
       attach.push({
         form: form.form,
         form_plain: plain(form.form),
