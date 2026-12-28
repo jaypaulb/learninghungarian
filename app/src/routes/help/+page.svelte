@@ -179,8 +179,8 @@
 
     {#snippet drill()}
       <p>
-        Open a drill to start a round of ten sentences. Type the word in brackets with the right ending, or
-        choose between the answers. Your first answer counts. You then see the whole sentence, and can try
+        Open a drill to start a round of ten sentences. Type the word in brackets with the right ending,
+        choose between the answers, or put the words in order. Your first answer counts. You then see the whole sentence, and can try
         again before you press “Next”.
       </p>
       <p>

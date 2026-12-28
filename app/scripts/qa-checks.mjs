@@ -191,6 +191,8 @@ export function checkAnswerKeys(/** @type {ContentItem[]} */ items) {
         error(`correctIndex ${p.correctIndex} is not the number of an option`);
       if (repeated(p.options)) error('two options read the same');
     }
+    if (type === 'order' && /^\p{Lu}/u.test(p.words[0]))
+      out.push(finding('answer-key', 'warning', item, `the first tile "${p.words[0]}" has a capital, which shows its place: right only for a name`));
     if (type === 'dropdown' && !p.options.includes(p.correct)) error(`"${p.correct}" is not one of the options`);
     if (type === 'fill_blank' && p.prompt.split('___').length !== 2) error('the prompt needs exactly one ___');
     if (type === 'fill_blank' || type === 'transform')
