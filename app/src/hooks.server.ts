@@ -1,3 +1,5 @@
+import { Duplex } from 'node:stream';
+import { constants, createGzip } from 'node:zlib';
 import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 
@@ -42,6 +44,22 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }
 
+/**
+ * Pages and data go out compressed: neither the Node adapter (which only has its static files ready
+ * compressed) nor the production proxy does it. Audio is left alone, so byte ranges keep working.
+ */
+function compress(request: Request, response: Response): Response {
+  const { headers } = response;
+  if (!/^(text\/html|application\/(json|xml))\b/.test(headers.get('content-type') ?? '')) return response;
+  headers.append('vary', 'Accept-Encoding');
+  if (!response.body || headers.has('content-encoding') || !/\bgzip\b/.test(request.headers.get('accept-encoding') ?? '')) return response;
+  headers.set('content-encoding', 'gzip');
+  headers.delete('content-length');
+  // Z_SYNC_FLUSH: a page that arrives in parts is passed on part by part
+  const gzip = Duplex.toWeb(createGzip({ flush: constants.Z_SYNC_FLUSH })) as ReadableWritablePair<Uint8Array, Uint8Array>;
+  return new Response(response.body.pipeThrough(gzip), response);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
   // Before the user lookup, which can create an account in test mode: a refused request changes nothing.
   refuseCrossSite(event);
@@ -51,5 +69,5 @@ export const handle: Handle = async ({ event, resolve }) => {
   } else {
     event.locals.user = null;
   }
-  return resolve(event);
+  return compress(event.request, await resolve(event));
 };

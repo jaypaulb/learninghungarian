@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { STATE_CHANGING } from '../e2e/helpers/state-changing';
@@ -135,5 +136,38 @@ describe('the list of what changes something', () => {
   it('would find an endpoint in JavaScript and a re-exported handler', () => {
     const fixtures = import.meta.glob<Module>('../e2e/fixtures/origin-check/**/+server.{js,ts}', { eager: true });
     expect(handlers(fixtures)).toEqual(['/fixture-js', 'PATCH /fixture-re-export']);
+  });
+});
+
+describe('compression', () => {
+  const PAGE = '<p>Szia!</p>'.repeat(200);
+  async function get(type: string, acceptEncoding?: string, body: BodyInit | null = PAGE) {
+    const url = new URL('/learn', SITE);
+    const request = new Request(url, { headers: acceptEncoding ? { 'accept-encoding': acceptEncoding } : {} });
+    const event = { request, url, route: { id: '/learn' }, locals: {} };
+    const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"' };
+    resolve.mockResolvedValueOnce(new Response(body, { headers }));
+    return handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
+  }
+
+  it('sends pages and data gzipped to a browser that takes it', async () => {
+    for (const type of ['text/html', 'application/json; charset=utf-8', 'application/xml']) {
+      const res = await get(type, 'gzip, deflate, br');
+      expect(res.headers.get('content-encoding'), type).toBe('gzip');
+      expect(res.headers.get('vary')).toBe('Accept-Encoding');
+      expect(res.headers.get('content-length')).toBeNull();
+      expect(res.headers.get('etag')).toBe('"x"');
+      const sent = Buffer.from(await res.arrayBuffer());
+      expect(sent.length).toBeLessThan(PAGE.length / 10);
+      expect(gunzipSync(sent).toString()).toBe(PAGE);
+    }
+  });
+
+  it('leaves everything else as it is', async () => {
+    const plain = await get('text/html');
+    expect(plain.headers.get('content-encoding')).toBeNull();
+    expect(await plain.text()).toBe(PAGE);
+    expect((await get('audio/mpeg', 'gzip')).headers.get('content-encoding')).toBeNull();
+    expect((await get('text/html', 'gzip', null)).headers.get('content-encoding')).toBeNull();
   });
 });
