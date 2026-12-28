@@ -82,6 +82,15 @@ describe('the stories folder', () => {
     writeFileSync(join(dir, `stories/A1/${to}.yaml`), stringify(story));
   };
 
+  it('leaves folders that begin with _ to the authors', () => {
+    const dir = folder((d) => {
+      mkdirSync(join(d, 'stories/_series'));
+      writeFileSync(join(d, 'stories/_series/bedtime.md'), '# Bedtime');
+      writeFileSync(join(d, 'stories/_series/not-a-story.yaml'), 'x: 1');
+    });
+    expect(discover(dir).map((s: Story) => s.id)).toEqual(['story-smoke-test']);
+  });
+
   it('finds a draft only when drafts are asked for', () => {
     const dir = folder(() => {});
     expect(discover(dir).map((s: Story) => s.id)).toEqual(['story-smoke-test']);
@@ -256,6 +265,18 @@ describe('the level check', () => {
     const report = await checkStory(story, lists, lookup, analyze);
     expect(report).toMatchObject({ errors: [], total: 11, known: 11, byAuthor: [] });
     expect(analyze.mock.calls).toEqual([[storyText(story)]]);
+  });
+
+  it('refuses a drafted gloss until the author takes the ?? off', async () => {
+    const story = readStory(SMOKE);
+    story.sentences[0].tokens[0].g += ' ??';
+    const { errors } = await checkStory(story, lists, ...recorded(story.id));
+    expect(errors.map((e) => e.message)).toEqual([expect.stringContaining('is a draft')]);
+  });
+
+  it('does not let a numeral above the level pass as a number', async () => {
+    const { known, total } = await run([{ t: 'milliárd', g: 'billion', lemma: 'milliárd' }], { milliárd: [word('milliárd', 'num', ['billion'], ['nominative', 'sg'])] });
+    expect([known, total]).toEqual([0, 1]);
   });
 
   it('refuses a conditional at A1', async () => {

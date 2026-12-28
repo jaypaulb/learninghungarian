@@ -10,7 +10,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 - `app/content/drills/*.yaml`: the drills of `/practice`, sentence frames with fillers whose forms come from the dictionary (`docs/content-authoring.md`, "Drills").
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `docs/ai-routing.md`: which model each AI job may use and the monthly money cap. Every paid call goes through `chat()` with a `job`.
-- `docs/story-authoring.md`: the story file (`app/content/stories/<level>/`), and `npm run stories:check`, the level check a story must pass before `status: reviewed`.
+- `docs/story-authoring.md`: how to write a story (`stories:new`, `stories:tokens`, `stories:review-prompt`), the story file (`app/content/stories/<level>/`, series bibles in `_series/`), and `npm run stories:check`, the level check a story must pass before `status: reviewed`.
 - `docs/content-authoring.md`: how to write and validate lessons (Codex cross-check before `status: reviewed`).
 - `docs/runbooks/hal-deploy.md`: build locally and ship to hal.
 - The root `index.md`, `_layouts/`, `lessons/` and `docs/*.html` are the original Jekyll site on GitHub Pages. Leave them alone.

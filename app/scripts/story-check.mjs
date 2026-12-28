@@ -47,7 +47,8 @@ const FILLERS = new Set(['to', 'of', 'or', 'and']);
 const UNITS = '(?:egy|kettő|két|három|négy|öt|hat|hét|nyolc|kilenc)';
 const TO_99 = `(?:tizen|huszon|harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven)?${UNITS}?`;
 const numberLevel = (/** @type {string} */ word) =>
-  new RegExp(`^${TO_99}$`).test(word) ? 'A1' : new RegExp(`^${UNITS}?száz${TO_99}$`).test(word) ? 'A2' : null;
+  // Every part of TO_99 is optional: without `word &&`, no word at all was an A1 number, so every `num` passed.
+  !word ? null : new RegExp(`^${TO_99}$`).test(word) ? 'A1' : new RegExp(`^${UNITS}?száz${TO_99}$`).test(word) ? 'A2' : null;
 
 /** English forms that no ending explains, so that the gloss "went" finds "to go". */
 const IRREGULAR = new Map(
@@ -163,6 +164,8 @@ export async function checkStory(story, lists, lookup, analyze) {
     for (const [i, w] of s.tokens.entries()) {
       const at = `${s.id} "${w.t}"`;
       const error = (/** @type {string} */ message) => report.errors.push({ at, message });
+      // `npm run stories:tokens` marks what it drafted; only the author may take the mark off.
+      if (w.g.includes('??')) error(`the gloss "${w.g}" is a draft: confirm it (and the lemma) in this sentence, then remove the ??`);
       const start = textAt + starts[i];
       const model = service.find((x) => x.start <= start && start < x.end);
       const found = await lookup(w.t);
