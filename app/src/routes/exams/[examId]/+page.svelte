@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { points } from '$lib/engine/exam-rules';
   import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
   import SectionList from '$lib/exams/SectionList.svelte';
@@ -8,10 +9,11 @@
   const when = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 </script>
 
-<svelte:head>
-  <title>{data.paper.title} · Magyarul</title>
-  <meta name="description" content={data.paper.description ?? `${EXAM_NAMES[data.paper.exam]}: ${data.paper.title}`} />
-</svelte:head>
+<Meta
+  title="{data.paper.title} · Magyarul"
+  description={data.paper.description ?? `${EXAM_NAMES[data.paper.exam]}: ${data.paper.title}`}
+  path="/exams/{data.paper.id}"
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams" class="text-sm text-action hover:underline">&larr; All mock exams</a>

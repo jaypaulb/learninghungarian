@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
@@ -9,10 +10,7 @@
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
 </script>
 
-<svelte:head>
-  <title>{data.paper.title}: exam · Magyarul</title>
-  <meta name="robots" content="noindex" />
-</svelte:head>
+<Meta title="{data.paper.title}: exam · Magyarul" description="A timed mock exam." path="/exams/{data.paper.id}/run" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline">&larr; About this exam</a>

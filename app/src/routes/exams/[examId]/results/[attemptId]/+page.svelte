@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { itemsOf, points } from '$lib/engine/exam-rules';
 
   let { data } = $props();
@@ -13,10 +14,7 @@
   );
 </script>
 
-<svelte:head>
-  <title>Result: {data.paper.title} · Magyarul</title>
-  <meta name="robots" content="noindex" />
-</svelte:head>
+<Meta title="Result: {data.paper.title} · Magyarul" description="Your mock exam result." path="/exams/{data.paper.id}" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/exams/{data.paper.id}" class="text-sm text-action hover:underline">&larr; About this exam</a>

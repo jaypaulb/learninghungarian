@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { EXAM_NAMES, EXAM_NOTES, STATUS_LABELS } from '$lib/exams/labels';
 
   let { data } = $props();
@@ -9,10 +10,7 @@
   );
 </script>
 
-<svelte:head>
-  <title>Mock exams · Magyarul</title>
-  <meta name="description" content="Timed Hungarian mock exams: practise with a clock and a pass rule, then see every answer explained." />
-</svelte:head>
+<Meta title="Mock exams · Magyarul" description="Timed Hungarian mock exams: practise with a clock and a pass rule, then see every answer explained." path="/exams" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Mock exams <span lang="hu" class="font-normal">· Vizsgák</span></h1>

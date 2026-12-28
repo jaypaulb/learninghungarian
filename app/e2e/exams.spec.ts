@@ -1,6 +1,7 @@
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+import { expectWithinBudget } from './helpers/perf';
 import type { Page } from '@playwright/test';
 
 const SAMPLE = '/exams/sample-how-it-works';
@@ -24,9 +25,17 @@ test('a visitor sees the hub and is asked to sign in to sit an exam', async ({ b
   const page = await context.newPage();
   await page.goto('/exams');
   await expect(page.getByRole('link', { name: 'Sample exam: how a mock exam works' })).toBeVisible();
+  await expectWithinBudget(page);
   await page.goto(`${SAMPLE}/run`);
   await expect(page).toHaveURL(/\/login/);
   await context.close();
+});
+
+test('the sitemap lists the hub and published papers, not drafts', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml).toContain(`${SAMPLE}</loc>`);
+  expect(xml).toContain('/exams</loc>');
+  expect(xml).not.toContain('fixture-short-clock');
 });
 
 test('the sample exam from start to result', async ({ page, baseURL }) => {
