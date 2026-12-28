@@ -395,6 +395,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/api/words/deck', () => word('/api/words/deck')],
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
   ['/read/[storyId]/progress', () => learner('/read/story-reader-test/progress', { position: 1 })],
+  ['/read/[storyId]/review', () => learner('/read/story-ending-test/review', {})],
   [
     '/api/read/analyze',
     async () => {

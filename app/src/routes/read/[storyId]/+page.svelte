@@ -2,6 +2,7 @@
   import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Reader from '$lib/read/Reader.svelte';
+  import StoryEnding from '$lib/read/StoryEnding.svelte';
   import Meta from '$lib/seo/Meta.svelte';
 
   let { data } = $props();
@@ -37,11 +38,12 @@
     {#if data.progress?.status === 'finished'}<span class="text-success-strong">✓ You have read this story</span>{/if}
   </p>
   {#if !data.user}
-    <p class="mt-2 text-sm text-text-muted">You are not signed in: how often you have met each word is kept in this browser only.</p>
+    <p class="mt-2 text-sm text-text-muted">You are not signed in: how often you have met each word, and your answers, are kept in this browser only.</p>
   {/if}
 
   {#key story.id}
     <Reader {story} words={data.words} progress={data.progress} signedIn={!!data.user} />
+    {#if data.ending}<StoryEnding storyId={story.id} ending={data.ending} accountId={data.user?.id} />{/if}
     {#if data.user}
       <FeedbackForm context="About the story /read/{story.id}: " />
     {:else}

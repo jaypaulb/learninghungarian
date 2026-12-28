@@ -56,6 +56,10 @@ describe('the story file', () => {
     ['new grammar that is not a tag', (s) => (s.newGrammar = ['imperative']), /newGrammar/],
     ['two questions', (s) => s.questions.pop(), /questions/],
     ['six phrases', (s) => s.phrases.push(...s.phrases), /phrases/],
+    ['a phrase without a number', (s) => delete s.phrases[0].n, /phrases\.0\.n/],
+    ['two phrases with one number', (s) => (s.phrases[1].n = 1), /two phrases have the same number/],
+    ['a Hungarian question at A1', (s) => (s.questions[0].lang.prompt = 'hu'), /q1: at A1 a question is asked in English/],
+    ['an English question from A2', (s) => (s.level = 'A2'), /q1: at A2 a question is asked in Hungarian/],
     ['a question without a language', (s) => delete s.questions[0].lang, /questions\.0\.lang/],
     ['choices without a language', (s) => delete s.questions[0].lang.options, /which language the options are in/],
     ['a question of a type stories do not have', (s) => (s.questions[0].type = 'match'), /questions\.0\.type/],
@@ -99,7 +103,7 @@ describe('the stories folder', () => {
   });
 
   it.each<[string, (dir: string) => void, RegExp]>([
-    ['a level that is not the folder', (d) => edit(d, (s) => (s.level = 'A2')), /level A2 != directory A1/],
+    ['a level that is not the folder', (d) => edit(d, (s) => ((s.level = 'A2'), delete s.questions)), /level A2 != directory A1/],
     ['a folder that is not a level', (d) => mkdirSync(join(d, 'stories/A3')), /A3: not a story level/],
     ['one id in two files', (d) => edit(d, () => {}, 'again'), /duplicate story id/],
     ['an unknown skill tag', (d) => edit(d, (s) => (s.questions[0].skills = ['juggling'])), /unknown skill tag "juggling"/]
@@ -107,19 +111,40 @@ describe('the stories folder', () => {
     expect(() => discover(folder(change))).toThrow(message);
   });
 
-  it('lists every sentence for both voices', () => {
+  it('lists every sentence for both voices, and a phrase that no sentence says', () => {
     const strings = type.audioStrings(discover(folder(() => {})));
     expect(strings).toEqual([
       { text: 'Kérek egy kávét és két almát.', voices: 'paired' },
-      { text: 'Ez a kávé nagyon finom!', voices: 'paired' }
+      { text: 'Ez a kávé nagyon finom!', voices: 'paired' },
+      { text: 'Köszönöm szépen!', voices: 'paired' }
     ]);
   });
 
+  it.each([
+    ['100 helyen', 'Van 100 helyen kávé.', true],
+    ['100 helyen', 'A 100. helyen van.', false], // in the hundredth place
+    ['100. helyen', 'A 100. helyen van.', true],
+    ['100. helyen', 'Van 100 helyen kávé.', false],
+    ['Ez 100.', 'Ez 100.', false], // a digit at the end: by its own clip only
+    ['5 óra', 'Az 2,5 óra.', false],
+    ['100 kávé', 'Ez 2 100 kávé.', false],
+    ['Kérek egy kávét.', 'Kérek egy kávét és két almát.', true],
+    ['„Két almát!”', 'Kérek egy kávét és két almát.', true],
+    ['Igen kérek', 'Igen, kérek.', false],
+    ['kávé', 'Kérek egy kávét.', false],
+    ['Kérsz kávét?', 'Kérsz kávét? Igen.', true],
+    ['Kérsz kávét?', 'Kérsz kávét.', false],
+    ['Kérsz kávét.', 'Kérsz kávét?', false]
+  ])('the phrase "%s" is said by "%s": %s', (phrase, hu, said) => {
+    const strings = type.audioStrings([{ sentences: [{ hu }], phrases: [{ hu: phrase }] }]);
+    expect(strings.map((s) => s.text)).toEqual(said ? [hu] : [hu, phrase]);
+  });
+
   it('leaves an English choice out of a Hungarian prompt', () => {
-    const docs = discover(folder((d) => edit(d, (s) => {
-      s.questions[1].lang.options = 'en';
-      Object.assign(s.questions[1].payload, { prompt: 'A kávé ___.', options: ['tasty', 'cold'], correct: 'tasty' });
-    })));
+    const docs = discover(folder(() => {}));
+    const [, q] = docs[0].questions;
+    q.lang = { prompt: 'hu', options: 'en' }; // as from A2
+    Object.assign(q.payload, { prompt: 'A kávé ___.', options: ['tasty', 'cold'], correct: 'tasty' });
     const q2 = type.hungarianStrings!(docs).filter((s) => s.at.startsWith('questions[q2]'));
     expect(q2.map((s) => s.text)).toEqual(['A kávé ___.']);
   });
@@ -135,13 +160,12 @@ describe('the stories folder', () => {
       'phrases[0].hu': 'Kérek egy kávét.',
       'phrases[1].hu': 'Ez a kávé nagyon finom!',
       'phrases[2].hu': 'Köszönöm szépen!',
-      'questions[q2].payload.prompt': 'Kérek egy kávét és két almát.',
-      'questions[q2].payload.options[0]': 'kávé',
-      'questions[q2].payload.options[1]': 'kávét',
-      'questions[q3].payload.prompt': 'Ez a kávé nagyon finom!',
+      'questions[q2].payload.prompt': 'két', // the answer in its English sentence
+      'questions[q2].payload.options[0]': 'egy',
+      'questions[q2].payload.options[1]': 'két',
       'questions[q3].payload.answer': 'finom'
     });
-    expect(strings.filter((s) => s.kind === 'option').map((s) => s.text)).toEqual(['kávé']); // wrong on purpose
+    expect(strings.filter((s) => s.kind === 'option').map((s) => s.text)).toEqual(['egy']); // wrong on purpose
     expect(type.items!(docs).map((i) => [i.at, i.type])).toEqual([['questions[q1]', 'mcq'], ['questions[q2]', 'dropdown'], ['questions[q3]', 'fill_blank']]);
   });
 });
