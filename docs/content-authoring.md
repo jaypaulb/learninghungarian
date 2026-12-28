@@ -311,7 +311,7 @@ A published address never just disappears: the import refuses to run if a publis
 
 `prose` (`text`) and `callout` (`text`) are **English**, plain text without markup. A Hungarian word in them is only checked if it has an accented letter, so keep Hungarian sentences in examples and tables. `example` (`hungarian`, `english`) always has audio.
 
-`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. Every table with a `hu` column says how its Hungarian is checked, with one of:
+`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. A table too wide for the screen is shown as cards, one per row, with the column headers as labels (`src/lib/content/table-width.ts`): keep headers short, and put the word and its meaning first. Every table with a `hu` column says how its Hungarian is checked, with one of:
 
 - **`forms` (use this for every paradigm).** `lemma` is the column with the dictionary word, `pos` its part of speech, and `columns` gives each other `hu` column its grammar tags (the tags of [drills](#the-form-comes-from-the-dictionary)). The import compares every cell with the dictionary and refuses the file when a cell differs, the dictionary has two such forms, or only a doubtful one. Type the form; the import proves it. Every `hu` column must be the lemma or be listed. A cell is the bare form, without article or punctuation.
 - **`handTyped`, the exception**, only for what the dictionary cannot check: endings on their own (`-ban`) and phrases. It needs `why` (a sentence) and `reviewedBy` (who checked these cells):
@@ -380,6 +380,9 @@ A page has no field for words. The words of a `forms` table are its `lemma` colu
 - Three to six examples.
 - One callout, for the single trap.
 - Cite a section number only if you have checked it in the book.
+- The commonest fault is a rule stated too broadly ([pilot report](grammar-pilot-report.md)). Write "usually" where a common word breaks the rule, and name one such word if there is room.
+- Say what decides in terms of the Hungarian form ("the object has `a` or `az`"), not of what the speaker means.
+- Say which "you" is meant: `te`, `ti` or the polite `Ön`. This goes for drill frames too: put `te` or `ti` in the sentence, or "(plural)" in the English.
 
 ### A complete example
 
