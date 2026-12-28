@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HabitToday from '$lib/habit/HabitToday.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import TodaySession from '$lib/session/TodaySession.svelte';
   let { data } = $props();
@@ -17,6 +18,7 @@
     {#if data.pace}
       <p class="mt-2 text-sm"><a href="/exams/plan" class="text-action underline" data-testid="pace">{data.pace}</a></p>
     {/if}
+    {#if data.habit}<HabitToday habit={data.habit} />{/if}
     {#if data.user && steps.length}<TodaySession userId={data.user.id} {steps} {minutes} />{/if}
     <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label={steps.length ? 'Or do one thing' : 'Next up'} data-testid="momentum">
       {#if completed >= total}

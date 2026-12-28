@@ -28,6 +28,8 @@ describe('stories:new', () => {
     expect(file).toBe(join(dir, 'stories/A1/where-is-it.yaml'));
     expect(parse(readFileSync(file, 'utf8'))).toMatchObject({ id: 'story-where-is-it', title: story.title, titleEn: story.titleEn, status: 'draft', version: 1 });
     expect(() => readStory(file)).toThrow('sentences.0.hu');
+    expect(readFileSync(file, 'utf8')).not.toContain('register');
+    expect(parse(readFileSync(newStory({ ...story, slug: 'talk', series: 'real-life' }, dir), 'utf8'))).toMatchObject({ register: 'formal' });
   });
 
   it('never takes over a slug, at any level', () => {
@@ -115,6 +117,8 @@ describe('stories:review-prompt', () => {
     expect(prompt).toContain('q1 (mcq): ');
     expect(prompt).toContain('sentence id | severity | problem | correction');
     expect(prompt).not.toContain('picture: ');
+    expect(prompt).not.toContain('register: ');
+    expect(reviewPrompt({ ...story, register: 'formal' })).toContain('register: formal (ön) throughout');
     const picture = (alt: string) => ({ file: 'stories/x.webp', alt, prompt: 'p', seed: 0 });
     const pictured = reviewPrompt({ ...story, illustration: picture('The cover.'), sentences: [{ ...story.sentences[0], image: picture('A cat.') }] });
     expect(pictured).toContain('cover picture: The cover.\n');

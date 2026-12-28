@@ -47,8 +47,13 @@ Rights and duties:
 
 13. Rights (`B1/jogom-van-hozza`).
 14. Duties and taxes (`B1/hova-lett-a-penzem`).
+15. Complaints and the local council (`B1/a-sotet-utca`).
 
-Later readers are added here in the pull request that brings them.
+Everyday life:
+
+16. Budapest and the Chain Bridge (`B1/harom-varosbol-egy`).
+17. The map and the food of Hungary (`B1/orszag-az-asztalon`).
+18. The European Union and a border without checks (`B1/utlevel-a-fiokban`).
 
 ## Tone
 

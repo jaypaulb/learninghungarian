@@ -73,25 +73,29 @@ export function quotaCheck(subscription, needed, share) {
 }
 
 /**
- * Every Hungarian string that needs audio, once each, as each content type reports it.
- * A string wanted by `every` voice anywhere is so; else one wanted `paired`, or both `single` and `male`, is paired. Drafts are included.
+ * Every Hungarian string that needs audio, as each content type reports it, once for each kind it is wanted in.
+ * A string wanted by `every` voice anywhere is only that; else one wanted `paired` anywhere is only paired. One wanted
+ * `single` and `male` stays both: a pair would buy `f`, the voice of `n` again. Drafts are included.
  * @param {string} contentDir
  * @returns {import('./content-types.mjs').AudioString[]}
  */
 export function collectAudio(contentDir, types = contentTypes) {
-  /** @type {Map<string, VoiceKind>} */
+  /** @type {Map<string, Set<VoiceKind>>} */
   const found = new Map();
   for (const type of types) {
     for (const { text, voices } of type.audioStrings(type.discover(contentDir, { includeDrafts: true }))) {
       const key = text.trim();
-      const before = found.get(key);
-      found.set(key, !before || before === voices ? voices : [before, voices].includes('every') ? 'every' : 'paired');
+      found.set(key, (found.get(key) ?? new Set()).add(voices));
     }
   }
-  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {VoiceKind} */ (found.get(text)) }));
+  return [...found.keys()].sort().flatMap((text) => {
+    const kinds = /** @type {Set<VoiceKind>} */ (found.get(text));
+    const widest = /** @type {const} */ (['every', 'paired']).find((kind) => kinds.has(kind));
+    return (widest ? [widest] : [...kinds].sort()).map((voices) => ({ text, voices }));
+  });
 }
 
 /** @param {string} contentDir */
 export function collectAudioStrings(contentDir) {
-  return collectAudio(contentDir).map((a) => a.text);
+  return [...new Set(collectAudio(contentDir).map((a) => a.text))];
 }
