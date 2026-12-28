@@ -286,6 +286,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
       .array(
         z
           .object({
+            text: z.string().min(1).optional(), // the instructions, shown above the recording
             audioText: z.string().min(1),
             dialogue: z.literal(true).optional(), // two voices: see dialogueLines in audio-lib.mjs
             plays: z.number().int().positive().default(2),

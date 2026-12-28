@@ -118,7 +118,7 @@ describe('content validation', () => {
   });
   it('takes a dialogue only when every line starts with a dash', () => {
     const sections = (audioText: string) => [
-      { id: 's', kind: 'listening', title: 'S', minutes: 1, points: 3, parts: [{ dialogue: true, audioText, items: [{ id: 'i', type: 'match', points: 3, explanation: 'e', payload: ok }] }] }
+      { id: 's', kind: 'listening', title: 'S', minutes: 1, points: 3, parts: [{ text: 'T', dialogue: true, audioText, items: [{ id: 'i', type: 'match', points: 3, explanation: 'e', payload: ok }] }] }
     ];
     const paper = { id: 'x', exam: 'cultural', title: 'X', version: 1, passRule: [{ id: 'r', label: 'R', minEach: 0.6 }] };
     for (const [text, right] of [['– Szia!\n– Szia!\n', true], ['– Szia!\nSzia!', false], ['– Szia!', false], ['– Szia!\n\n– Szia!', false]] as const) {

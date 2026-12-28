@@ -16,7 +16,7 @@ import { withServices } from './stories-check.mjs';
 export function examTexts(/** @type {import('zod').infer<typeof examSchema>} */ paper) {
   return paper.sections.map((s) => {
     const texts =
-      'parts' in s ? s.parts.map((p) => ('text' in p && p.text) || ('audioText' in p && p.audioText) || '')
+      'parts' in s ? s.parts.map((p) => ('audioText' in p ? p.audioText : 'text' in p && p.text) || '')
       : 'tasks' in s ? s.tasks.map((t) => t.model)
       : s.stages.flatMap((stage) => stage.samples);
     return {
