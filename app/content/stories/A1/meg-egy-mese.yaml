@@ -1,0 +1,204 @@
+id: story-meg-egy-mese
+title: "Még egy mese"
+titleEn: "One more story"
+level: A1
+series: bedtime
+position: 5
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["ásít"]
+newGrammar: [poss-3sg]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. Péter az ágyban van."
+    en: "It is evening. Péter is in bed."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s2
+    hu: "Anya mesét olvas."
+    en: "Mum reads a story."
+    image:
+      file: stories/one-more-1-mum.webp
+      alt: "A mother reading a story to a boy in bed."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp. A mother with long dark brown hair in a loose plait and an amber cardigan sits on the edge of a wooden bed and reads from an open picture book whose pages show only soft patches of colour. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, lies in the bed under an amber blanket and listens, wide awake. Exactly two people. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+  - id: s3
+    hu: "Vége."
+    en: "The end."
+    tokens:
+      - { t: "Vége", g: "the end", lemma: "vég", parts: ["Vég", "e"] }
+  - id: s4
+    hu: "– Még egy mesét kérek!"
+    en: "\"One more story, please!\""
+    tokens:
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s5
+    hu: "– Jó, de csak egyet!"
+    en: "\"All right, but only one!\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+  - id: s6
+    hu: "Most nagymama olvas mesét."
+    en: "Now Grandma reads a story."
+    image:
+      file: stories/one-more-2-grandma.webp
+      alt: "A grandmother reading to the boy, who is wide awake."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp. A grandmother with white hair in a bun, round glasses and a teal shawl sits in a chair beside a wooden bed and reads from an open picture book whose pages show only soft patches of colour. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits up in the bed under an amber blanket, wide awake and smiling. Exactly two people. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+  - id: s7
+    hu: "Vége."
+    en: "The end."
+    tokens:
+      - { t: "Vége", g: "the end", lemma: "vég", parts: ["Vég", "e"] }
+  - id: s8
+    hu: "– Még egy mesét kérek!"
+    en: "\"One more story, please!\""
+    tokens:
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s9
+    hu: "– Jó, de csak egyet!"
+    en: "\"All right, but only one!\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", parts: ["egy", "et"] }
+  - id: s10
+    hu: "Most apa olvas mesét. Apa ásít."
+    en: "Now Dad reads a story. Dad yawns."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s11
+    hu: "– Egy kis nyúl az erdőben él, és…"
+    en: "\"A little rabbit lives in the forest, and…\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erdőben", g: "forest + in", lemma: "erdő", parts: ["erdő", "ben"] }
+      - { t: "él", g: "lives", lemma: "él" }
+      - { t: "és", g: "and", lemma: "és" }
+  - id: s12
+    hu: "– És? Mit csinál a nyúl?"
+    en: "\"And? What does the rabbit do?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csinál", g: "does", lemma: "csinál" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+  - id: s13
+    hu: "Hrrr… Apa alszik! Péter nem alszik."
+    en: "Zzz… Dad is asleep! Péter is not asleep."
+    image:
+      file: stories/one-more-3-dad.webp
+      alt: "The father asleep in the chair with the book, and the boy looking at him from the bed."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp. A father with a short dark beard and a cream jumper has fallen asleep in a chair beside a wooden bed, his head tilted back, his mouth a little open, an open book with blank pages on his lap. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits up in the bed, wide awake, and looks at him in surprise. Exactly two people. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Hrrr", g: "(snoring)", sound: true }
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s14
+    hu: "Most Péter olvas mesét."
+    en: "Now Péter reads a story."
+    image:
+      file: stories/one-more-4-boy-reads.webp
+      alt: "The boy reading the book to his sleeping father."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits on the edge of a wooden bed holding an open book whose pages show only soft patches of colour, and reads aloud from it. Beside him a father with a short dark beard and a cream jumper sleeps in a chair, eyes closed, covered with an amber blanket. Exactly two people. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+  - id: s15
+    hu: "– A kis nyúl is alszik. Vége."
+    en: "\"The little rabbit is asleep too. The end.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "Vége", g: "the end", lemma: "vég", parts: ["Vég", "e"] }
+  - id: s16
+    hu: "– Hrrr… Még egy mesét kérek…"
+    en: "\"Zzz… One more story, please…\""
+    tokens:
+      - { t: "Hrrr", g: "(snoring)", sound: true }
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "mesét", g: "story (object)", lemma: "mese", parts: ["mesé", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s17
+    hu: "– Nem, apa! Jó éjszakát!"
+    en: "\"No, Dad! Good night!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who reads the first story?"
+      options: ["Mum", "Grandma", "Dad"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who falls asleep?"
+      options: ["Péter", "Dad", "Grandma"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the rabbit doing at the end?"
+      options: ["It is eating.", "It is reading.", "It is sleeping."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Még egy mesét kérek!", en: "One more story, please!" }
+  - { n: 2, hu: "Jó, de csak egyet!", en: "All right, but only one!" }
+  - { n: 3, hu: "Mit csinál a nyúl?", en: "What does the rabbit do?" }

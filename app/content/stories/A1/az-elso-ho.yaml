@@ -1,0 +1,207 @@
+id: story-az-elso-ho
+title: "Az első hó"
+titleEn: "The first snow"
+level: A1
+series: bedtime
+position: 7
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["nevet"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. A kert fehér!"
+    en: "It is evening. The garden is white!"
+    image:
+      file: stories/first-snow-1-white-garden.webp
+      alt: "A garden, white all over in the evening, and a boy, a dog, a cat and a frog looking at it from the door."
+      prompt: "Evening, a garden completely covered in smooth white under a dark teal sky, a few white flakes falling. In the open lit doorway of a small house, seen from the garden, stand exactly four characters looking out in wonder: a small boy of about five with short messy dark brown hair in a teal winter coat and an amber scarf; a big shaggy light-brown dog with floppy dark-brown ears and no collar; a slim grey cat with a white chest and white paws; and a small round bright green frog with a cream belly wearing a tiny amber scarf. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kert", g: "garden", lemma: "kert" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+  - id: s2
+    hu: "– Mi ez?"
+    en: "\"What is this?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s3
+    hu: "– Vau! Ez cukor!"
+    en: "\"Woof! It's sugar!\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "cukor", g: "sugar", lemma: "cukor" }
+  - id: s4
+    hu: "A kutya eszik egy kicsit."
+    en: "The dog eats a little."
+    image:
+      file: stories/first-snow-2-dog.webp
+      alt: "The dog in the white garden with white on its nose."
+      prompt: "Evening in a garden covered in white. A big shaggy light-brown dog with floppy dark-brown ears and no collar stands in it with a little heap of white on its nose, its tongue out and a puzzled, chilly face. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little (object)", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s5
+    hu: "– Jaj! Ez nem cukor! Ez hideg!"
+    en: "\"Oh dear! It isn't sugar! It's cold!\""
+    tokens:
+      - { t: "Jaj", g: "oh dear", lemma: "jaj" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "cukor", g: "sugar", lemma: "cukor" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+  - id: s6
+    hu: "– Mi ez?"
+    en: "\"What is this?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s7
+    hu: "– Miau! Ez liszt!"
+    en: "\"Miaow! It's flour!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "liszt", g: "flour", lemma: "liszt" }
+  - id: s8
+    hu: "A macska is eszik egy kicsit."
+    en: "The cat eats a little too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little (object)", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s9
+    hu: "– Jaj! Ez nem liszt! Ez hideg!"
+    en: "\"Oh dear! It isn't flour! It's cold!\""
+    tokens:
+      - { t: "Jaj", g: "oh dear", lemma: "jaj" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "liszt", g: "flour", lemma: "liszt" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+  - id: s10
+    hu: "– Mi ez?"
+    en: "\"What is this?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s11
+    hu: "– Brekeke! Hideg? Akkor ez fagylalt!"
+    en: "\"Ribbit! Cold? Then it's ice cream!\""
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Hideg", g: "cold", lemma: "hideg" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "fagylalt", g: "ice cream", lemma: "fagylalt" }
+  - id: s12
+    hu: "A béka sokat eszik."
+    en: "The frog eats a lot."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "sokat", g: "a lot (object)", lemma: "sok", parts: ["sok", "at"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s13
+    hu: "– Hapci! Ez nem fagylalt!"
+    en: "\"Atishoo! It isn't ice cream!\""
+    image:
+      file: stories/first-snow-3-frog.webp
+      alt: "The frog in a scarf sneezing beside a heap of white."
+      prompt: "Evening in a garden covered in white. A small round bright green frog with a cream belly wearing a tiny amber scarf sits beside a small heap of white and sneezes with closed eyes, a spoon in its hand. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Hapci", g: "atishoo", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fagylalt", g: "ice cream", lemma: "fagylalt" }
+  - id: s14
+    hu: "Péter nevet."
+    en: "Péter laughs."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s15
+    hu: "– Ez hó! Az első hó!"
+    en: "\"It's snow! The first snow!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+  - id: s16
+    hu: "Mindenki a kertben játszik."
+    en: "Everybody plays in the garden."
+    image:
+      file: stories/first-snow-4-playing.webp
+      alt: "The boy, the dog, the cat and the frog playing in the snow."
+      prompt: "Evening in a snowy garden, large snowflakes, a small house with one lit window behind. Exactly four characters play happily close together: a small boy of about five with short messy dark brown hair in a teal winter coat and an amber scarf throws snow into the air; a big shaggy light-brown dog with floppy dark-brown ears and no collar jumps; a slim grey cat with a white chest and white paws pats a snowball; a small round bright green frog with a cream belly wearing a tiny amber scarf slides on its belly. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "játszik", g: "plays", lemma: "játszik", parts: ["játsz", "ik"] }
+  - id: s17
+    hu: "Most csend van. Csak a hó esik."
+    en: "Now it is quiet. Only the snow is falling."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+  - id: s18
+    hu: "– Jó éjszakát, hó!"
+    en: "\"Good night, snow!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "hó", g: "snow", lemma: "hó" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the dog think the snow is?"
+      options: ["Flour", "Sugar", "Milk"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who eats a lot of snow?"
+      options: ["The cat", "Péter", "The frog"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What do they do in the snow?"
+      options: ["They play in the garden.", "They bake a cake.", "They eat ice cream."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Mi ez?", en: "What is this?" }
+  - { n: 2, hu: "Ez hideg!", en: "It's cold!" }
+  - { n: 3, hu: "Az első hó!", en: "The first snow!" }
