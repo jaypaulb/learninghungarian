@@ -1,0 +1,216 @@
+# Learner questions and the facts a right answer must contain.
+# any: case-insensitive regular expressions; one match means the fact is present.
+
+- id: definite-verb
+  level: A2
+  reviewedBy: [codex]
+  question: "Why is it \"Látok egy házat\" but \"Látom a házat\"?"
+  facts:
+    - fact: "The verb ending depends on the object"
+      any: ["object"]
+    - fact: "Indefinite object (egy): indefinite conjugation"
+      any: ["\\bindefinite", "subjective conjugation"]
+    - fact: "Definite object (a, az): definite conjugation"
+      any: ["\\bdefinite", "objective conjugation"]
+- id: no-van
+  level: A1
+  reviewedBy: [codex]
+  question: "Why do I say \"Ő tanár\" and not \"Ő van tanár\"?"
+  facts:
+    - fact: "Only in the third person"
+      any: ["third[- ]person", "3rd[- ]person", "with ő", "he, she", "he/she", "\\bők\\b"]
+    - fact: "Only in the present tense"
+      any: ["present"]
+    - fact: "When the predicate is a noun or adjective"
+      any: ["noun", "adjective", "nominal", "profession"]
+- id: ba-ban
+  level: A1
+  reviewedBy: [codex]
+  question: "What is the difference between \"iskolába\" and \"iskolában\"?"
+  facts:
+    - fact: "-ba/-be is movement into"
+      any: ["movement", "motion", "direction", "\\binto\\b", "going to", "to (the |a )?school", "destination", "where to"]
+    - fact: "-ban/-ben is being inside"
+      any: ["location", "static", "\\binside\\b", "being in", "are in", "(in|at) (the |a )?school", "position", "where (something|you|someone)"]
+- id: ban-ben
+  level: A1
+  reviewedBy: [codex]
+  question: "Why is it \"házban\" but \"kertben\"?"
+  facts:
+    - fact: "The rule is vowel harmony"
+      any: ["vowel harmony", "vowels? .*match", "match.* vowel"]
+    - fact: "Back vowels take -ban"
+      any: ["back"]
+    - fact: "Front vowels take -ben"
+      any: ["front"]
+- id: singular-number
+  level: A1
+  reviewedBy: [codex]
+  question: "Why is it \"három könyv\" and not \"három könyvek\"?"
+  facts:
+    - fact: "The noun stays singular after a number"
+      any: ["singular", "no plural", "without (the |a )?plural", "not (use |take |add )?(the |a )?plural", "(drop|leave off|omit)[a-z]* the (plural|-k)"]
+- id: prefix-question
+  level: B1
+  reviewedBy: [codex]
+  question: "Why is it \"Mikor jössz haza?\" and not \"Mikor hazajössz?\""
+  facts:
+    - fact: "The prefix moves behind the verb"
+      any: ["(after|behind|follows?) (the )?(main |conjugated )?verb", "separat", "detach", "split", "verb (comes|goes|stands) (before|in front of) the prefix", "prefix (comes|goes) (last|after|behind)", "mov(es?|ed)"]
+    - fact: "The question word takes the place directly before the verb"
+      any: ["focus", "(directly|immediately|right|just) (before|in front of|precede)", "(directly|immediately|right|straight) (follow|after)", "nothing .*between"]
+- id: have
+  level: A1
+  reviewedBy: [codex]
+  question: "How do I say \"I have a car\" in Hungarian, and why does the sentence use \"van\"?"
+  facts:
+    - fact: "Van egy autóm"
+      any: ["van (egy )?(autóm|kocsim)"]
+    - fact: "The thing owned takes a possessive ending"
+      any: ["possessive", "possession (suffix|ending|marker)", "-m\\b.*\\bmy\\b", "\\bmy\\b.*-m\\b"]
+    - fact: "van means there is: \"there is my car\""
+      any: ["there is", "exists?\\b", "existential", "literally"]
+- id: nincs
+  level: A1
+  reviewedBy: [codex]
+  question: "Why can't I say \"nem van\", and what do I say for more than one thing?"
+  facts:
+    - fact: "nincs replaces nem + van"
+      any: ["nincs"]
+    - fact: "The plural is nincsenek"
+      any: ["nincsenek"]
+- id: city-endings
+  level: A2
+  reviewedBy: [codex]
+  question: "Why is it \"Budapesten\" but \"Londonban\"?"
+  facts:
+    - fact: "Most Hungarian towns take -n/-on/-en/-ön"
+      any: ["-on\\b", "-en\\b", "-n\\b", "-ön\\b", "superessive"]
+    - fact: "Foreign towns take -ban/-ben"
+      any: ["foreign", "outside (of )?hungary", "non-hungarian", "abroad", "international", "other countries"]
+- id: szeretlek
+  level: A2
+  reviewedBy: [codex]
+  question: "When I talk to a friend, why is \"I love you\" \"szeretlek\" and not \"szeretek\" or \"szeretem\"?"
+  facts:
+    - fact: "The ending is -lak/-lek"
+      any: ["-?l[ae]k\\b.*(ending|suffix|form)", "(ending|suffix|form).*-?l[ae]k\\b"]
+    - fact: "The subject is I"
+      any: ["\\bén\\b", "\\bI\\b.*you", "subject", "first[- ]person", "1st[- ]person"]
+    - fact: "The object is you (téged)"
+      any: ["téged", "second[- ]person", "2nd[- ]person", "\\bI\\b.*\\byou\\b", "\"?you\"? .*object", "object .*\"?you\"?"]
+- id: formal
+  level: A1
+  reviewedBy: [codex]
+  question: "When do I use \"ön\" and when \"te\", and which verb forms go with \"ön\"?"
+  facts:
+    - fact: "te is informal"
+      any: ["informal", "friends", "family", "children", "casual", "familiar"]
+    - fact: "ön is formal"
+      any: ["\\bformal", "polite", "respect", "strangers", "official"]
+    - fact: "ön takes third-person verb forms"
+      any: ["third[- ]person", "3rd[- ]person"]
+- id: szeretnek-akarok
+  level: A2
+  reviewedBy: [codex]
+  question: "What is the difference between \"akarok\" and \"szeretnék\" when I order food?"
+  facts:
+    - fact: "szeretnék is more polite"
+      any: ["polite", "courteous", "softer", "tactful", "less forceful", "less direct"]
+    - fact: "szeretnék is a conditional form, \"would like\""
+      any: ["conditional", "would like", "I['’]d like"]
+    - fact: "akarok is direct, \"I want\""
+      any: ["\\bi want\\b", "direct", "blunt", "rude", "pushy", "bossy", "abrupt", "forceful", "harsh", "demanding", "strong"]
+- id: accusative-vowel
+  level: A1
+  reviewedBy: [codex]
+  question: "Why is it \"kávét\" but \"házat\"?"
+  facts:
+    - fact: "Both have the accusative -t for the direct object"
+      any: ["accusative", "object (marker|ending|suffix|case)", "direct object"]
+    - fact: "ház needs a linking vowel (a) before the -t"
+      any: ["link(ing)? vowel", "connecting vowel", "helping vowel", "binding vowel", "buffer vowel", "bridge vowel", "(insert|add)[a-z]* (an?|the)? ?(extra )?(\"?a\"?\\b|vowel)"]
+    - fact: "kávé ends in a vowel, so -t is added directly"
+      any: ["ends? (in|with) (a|the) (long )?vowel", "already ends", "after (a )?vowels?", "vowel[- ](final|ending)", "final é", "directly"]
+- id: val-vel
+  level: A2
+  reviewedBy: [codex]
+  question: "Why is it \"Péterrel\" and not \"Pétervel\"?"
+  facts:
+    - fact: "The ending is -val/-vel, \"with\""
+      any: ["-val", "-vel"]
+    - fact: "The v becomes the same as the consonant before it"
+      any: ["assimilat", "cop(y|ies)", "match", "replaced", "becomes?", "changes? (in)?to", "turns? into"]
+    - fact: "The consonant is doubled"
+      any: ["doubl", "\\brr\\b", "rel\\b", "long r", "two r", "same (consonant|letter|sound)", "identical"]
+- id: kell
+  level: A2
+  reviewedBy: [codex]
+  question: "How do I say \"I have to go\", and why does the infinitive in it have an ending?"
+  facts:
+    - fact: "Mennem kell"
+      any: ["(mennem|indulnom) kell", "kell (mennem|indulnom)"]
+    - fact: "The infinitive takes a personal ending"
+      any: ["personal (ending|suffix)", "possessive", "person(al)?[- ]mark", "infinitive .*(ending|suffix)", "who (has|have|must|needs)"]
+- id: tud-ismer
+  level: A2
+  reviewedBy: [codex]
+  question: "What is the difference between \"tudni\" and \"ismerni\"?"
+  facts:
+    - fact: "tud: knowing facts"
+      any: ["fact", "information", "knowledge", "know(ing)? that", "answer"]
+    - fact: "tud: also being able to, knowing how"
+      any: ["how to", "ability", "able to", "skill", "\\bcan\\b", "know(ing)?[- ]how", "capable"]
+    - fact: "ismer: being acquainted with people or places"
+      any: ["acquaint", "familiar", "people", "person", "some(one|body|where)", "places?"]
+- id: azt-hiszem
+  level: B1
+  reviewedBy: [codex]
+  question: "In \"Azt hiszem, hogy igazad van\", what is \"azt\" doing?"
+  facts:
+    - fact: "It points forward to the clause with hogy"
+      any: ["clause", "points?", "refers?", "anticipat", "placeholder", "forward", "dummy", "stands? (in )?for", "what follows", "what comes next", "following"]
+    - fact: "It is the object of hiszem"
+      any: ["object", "accusative"]
+- id: focus
+  level: B1
+  reviewedBy: [codex]
+  question: "What changes between \"Péter megírta a levelet\" and \"Péter írta meg a levelet\"?"
+  facts:
+    - fact: "The second one stresses that it was Péter"
+      any: ["emphas", "stress", "focus", "singl", "highlight", "identif"]
+    - fact: "The second means Péter and nobody else"
+      any: ["not (someone|somebody|anyone|anybody) else", "no(body| one) else", "only péter", "it was péter", "péter (was|is) the one", "rather than", "and not", "alone", "exclusiv", "péter (was|is) the"]
+    - fact: "With focus the prefix goes behind the verb"
+      any: ["(after|behind|follows?) (the )?verb", "(before|precedes) the prefix", "after írta", "separat", "detach", "split", "mov(es?|ed)"]
+- id: ek
+  level: A2
+  reviewedBy: [codex]
+  question: "What does \"Péterék\" mean, and does it take a singular or a plural verb?"
+  facts:
+    - fact: "Péter and his family or the people with him"
+      any: ["family", "group", "friends", "people", "company", "associat", "household", "others", "and co\\b"]
+    - fact: "It takes a plural verb"
+      any: ["plural"]
+- id: wait-for
+  level: B1
+  reviewedBy: [codex]
+  question: "Why is it \"Várok a buszra\" but \"Várom a buszt\"?"
+  facts:
+    - fact: "vár can take -ra/-re"
+      any: ["-ra\\b", "-re\\b", "buszra", "sublative"]
+    - fact: "vár can also take a direct object in the accusative"
+      any: ["accusative", "direct object"]
+    - fact: "With a definite object the verb is definite: várom"
+      any: ["\\bdefinite", "objective conjugation"]
+- id: comparative
+  level: A2
+  reviewedBy: [codex]
+  question: "What are the two ways to say \"bigger than Péter\" in Hungarian?"
+  facts:
+    - fact: "The comparative is nagyobb, with -bb"
+      any: ["nagyobb"]
+    - fact: "mint is used for than"
+      any: ["\\bmint\\b"]
+    - fact: "Or the ending -nál/-nél instead of mint"
+      any: ["-nál", "-nél", "péternél", "adessive"]
