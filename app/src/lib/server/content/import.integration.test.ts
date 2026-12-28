@@ -25,8 +25,7 @@ async function snapshot() {
            (SELECT count(*) FROM lessons) AS lessons,
            (SELECT count(*) FROM exercises) AS exercises,
            (SELECT count(*) FROM content_blocks) AS blocks,
-           -- words/state.integration.test.ts does the same with cards of its own
-           (SELECT count(*) FROM srs_items WHERE id NOT LIKE 'dict:%' AND id NOT LIKE 'vocab:zz-%') AS srs,
+           (SELECT count(*) FROM srs_items) AS srs,
            (SELECT provenance->>'contentHash' FROM lessons WHERE id='a1-smoke-test') AS hash`);
   return rows.rows[0];
 }

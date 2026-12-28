@@ -1,31 +1,24 @@
 <!-- The two buttons of the popover for a signed-in learner: add the word to review, mark it known. -->
 <script module lang="ts">
-  // By entry, so that two readings of one word in a popover show the same state.
-  const states = $state<Record<number, { marked: boolean; inReview: boolean }>>({});
+  import type { WordState } from '$lib/server/words/state';
+
+  // By entry, so that two readings of one word show the same state, and a reopened popover the saved one.
+  // The page's account only: a change of account loads the page anew.
+  const states = $state<Record<number, WordState>>({});
+
+  /** The state that came with a look-up. */
+  export const remember = (found: Record<number, WordState>) => void Object.assign(states, found);
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   let { entryId, hasMeaning }: { entryId: number; hasMeaning: boolean } = $props();
 
-  let loaded = $state(false);
   let busy = $state(false);
   let failure = $state('');
   const word = $derived(states[entryId] ?? { marked: false, inReview: false });
 
-  onMount(async () => {
-    try {
-      const res = await fetch(`/api/words/state?entryId=${entryId}`);
-      if (res.ok) states[entryId] = await res.json();
-    } catch {
-      // The buttons still work: adding twice changes nothing.
-    }
-    loaded = true;
-  });
-
   async function save(path: string, body: Record<string, unknown>, set: Partial<typeof word>) {
-    if (busy || !loaded) return;
+    if (busy) return;
     busy = true;
     failure = '';
     try {
@@ -51,7 +44,7 @@
   {#if word.inReview}
     <button type="button" class={button} aria-disabled="true">✓ In your review</button>
   {:else if hasMeaning}
-    <button type="button" class={button} aria-disabled={!loaded || busy} onclick={() => save('deck', {}, { inReview: true })}>
+    <button type="button" class={button} aria-disabled={busy} onclick={() => save('deck', {}, { inReview: true })}>
       Add to my review
     </button>
   {/if}
@@ -59,7 +52,7 @@
     type="button"
     class="{button} aria-pressed:bg-action-tint"
     aria-pressed={word.marked}
-    aria-disabled={!loaded || busy}
+    aria-disabled={busy}
     onclick={() => save('known', { known: !word.marked }, { marked: !word.marked })}
   >
     {#if word.marked}<span aria-hidden="true">✓&nbsp;</span>{/if}I know this word

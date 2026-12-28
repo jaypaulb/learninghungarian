@@ -25,7 +25,11 @@ function senseKeyOf(value: unknown): string {
 /** The signed-in learner and the fields of a POST to /api/words/*. */
 export async function wordRequest(locals: App.Locals, request: Request) {
   if (!locals.user) error(401, 'Sign in to keep your words');
-  const body = await request.json().catch(() => null);
+  // The server's own size limit (BODY_SIZE_LIMIT, 512 kB) shows while reading: keep its 413.
+  const body = await request.json().catch((e) => {
+    if (e?.status === 413) throw e;
+    return null;
+  });
   const word = await wordOf(body?.entryId);
   return { userId: locals.user.id, word, senseKey: senseKeyOf(body.senseKey), known: body.known as unknown };
 }

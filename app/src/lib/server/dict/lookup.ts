@@ -386,3 +386,11 @@ export async function resolve(form: string, context?: string, offset?: number): 
   };
   return keep(answer(found, guess, false, 'auto'));
 }
+
+/** The word `form` surely is, asked of the dictionary as it is now: not remembered, and no sentence. */
+export async function certainEntry(form: string): Promise<number | null> {
+  const found = await candidates(form);
+  if (!found.candidates.length) return null;
+  const reply = answer(found, found.candidates[0]);
+  return reply.found && reply.certain && (await marksFormPages()) ? reply.entryId : null;
+}

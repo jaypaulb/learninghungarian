@@ -1,10 +1,18 @@
 <script module lang="ts">
   import type { Candidate, Resolution } from '$lib/server/dict/lookup';
+  import type { WordState } from '$lib/server/words/state';
+  // Not loaded on its own: a tap is one request.
+  import WordActions, { remember } from './WordActions.svelte';
 
   type Reading = Omit<Candidate, 'entryId'> & { entryId: number | null; entryPath: string | null };
   type Answer =
     | { found: false }
-    | (Omit<Extract<Resolution, { found: true }>, 'candidates'> & { entryPath: string | null; candidates: Reading[] });
+    | (Omit<Extract<Resolution, { found: true }>, 'candidates'> & {
+        entryPath: string | null;
+        candidates: Reading[];
+        /** A signed-in learner's state of each word. Read when it arrives, never from the cache. */
+        learner?: Record<number, WordState>;
+      });
 
   // The same word of the same sentence is not asked again; the oldest answer goes first.
   const cache = new Map<string, Answer>();
@@ -37,8 +45,10 @@
 
   async function look() {
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
+    // Per account, though a change of account loads the page anew.
+    const key = `${$page.data.user?.id ?? ''} ${query}`;
     failure = '';
-    answer = cache.get(query) ?? null;
+    answer = cache.get(key) ?? null;
     if (answer) return;
     request = new AbortController();
     try {
@@ -47,7 +57,8 @@
       if (res.status === 429) return void (failure = 'Too many look-ups. Try again in a minute.');
       if (!res.ok) throw new Error(String(res.status));
       const data: Answer = await res.json();
-      cache.set(query, data);
+      cache.set(key, data);
+      if (data.found && data.learner) remember(data.learner);
       if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
       answer = data;
     } catch {
@@ -136,10 +147,7 @@
     <p><span class="rounded-full bg-info-tint px-2 py-0.5 text-xs font-semibold text-info-strong">Level {reading.level}</span> <span class="text-xs">our estimate</span></p>
   {/if}
   {#if $page.data.user && reading.entryId !== null && !reading.formOf}
-    <!-- Loaded only for a signed-in learner. -->
-    {#await import('./WordActions.svelte') then { default: WordActions }}
-      <WordActions entryId={reading.entryId} hasMeaning={reading.glosses.length > 0} />
-    {/await}
+    <WordActions entryId={reading.entryId} hasMeaning={reading.glosses.length > 0} />
   {/if}
   {#if reading.entryPath && !isSwitchedOff(reading.entryPath)}
     <p><a href={reading.entryPath} class="inline-flex min-h-11 items-center font-semibold text-action underline">Dictionary page</a></p>

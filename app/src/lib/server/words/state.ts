@@ -2,7 +2,7 @@
  * What a learner has met and knows of the dictionary's words. Exposures alone never make a word known.
  * Retired words are never found, added or counted.
  */
-import { and, count, eq, gte, isNotNull, isNull, like, sql } from 'drizzle-orm';
+import { and, count, eq, gte, inArray, isNotNull, isNull, like, or, sql } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';
 import { NEW_CARD } from '$lib/engine/scheduler';
 import { getDb } from '$lib/server/db';
@@ -80,52 +80,66 @@ export async function knownEntryIds(userId: string): Promise<Set<number>> {
   return new Set((await marked.union(reviewed)).map((r) => r.id));
 }
 
-/** What the word's two buttons show. */
-export async function wordState(userId: string, entryId: number): Promise<{ marked: boolean; inReview: boolean }> {
+export type WordState = { marked: boolean; inReview: boolean };
+
+/** What each word's two buttons show. */
+export async function wordStates(userId: string, entryIds: number[]): Promise<Record<number, WordState>> {
   const db = getDb();
   const [marked, cards] = await Promise.all([
     db
       .select({ id: userLemmaState.entryId })
       .from(userLemmaState)
-      .where(and(eq(userLemmaState.userId, userId), eq(userLemmaState.entryId, entryId), isNotNull(userLemmaState.markedKnownAt)))
-      .limit(1),
+      .where(and(eq(userLemmaState.userId, userId), inArray(userLemmaState.entryId, entryIds), isNotNull(userLemmaState.markedKnownAt))),
     db
-      .select({ id: srsItems.id })
+      .select({ id: srsItems.entryId })
       .from(userSrsState)
       .innerJoin(srsItems, eq(srsItems.id, userSrsState.srsItemId))
-      .where(and(eq(userSrsState.userId, userId), eq(srsItems.entryId, entryId)))
-      .limit(1)
+      .where(and(eq(userSrsState.userId, userId), inArray(srsItems.entryId, entryIds)))
   ]);
-  return { marked: marked.length > 0, inReview: cards.length > 0 };
+  const has = (rows: { id: number | null }[], id: number) => rows.some((r) => r.id === id);
+  return Object.fromEntries(entryIds.map((id) => [id, { marked: has(marked, id), inReview: has(cards, id) }]));
 }
 
+type Word = typeof dictEntries.$inferSelect;
+
+/** The card item of a dictionary word, made if it is not there. It is shared by all learners. */
+export async function deckItem(word: Word, db: Tx | ReturnType<typeof getDb> = getDb()): Promise<string> {
+  const id = `dict:${word.id}`;
+  await db
+    .insert(srsItems)
+    .values({ id, kind: 'vocab', payload: { front: word.lemma, back: word.glosses[0] }, entryId: word.id })
+    .onConflictDoNothing();
+  return id;
+}
+
+/** Cards of dictionary words: ours, and those conversations made before them. */
+export const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
+
 /**
- * Give the learner a review card for the word, due now. The card's item (`dict:<entryId>`) is shared
- * by all learners. Calling it again changes nothing. `word` is a live entry with at least one meaning.
+ * Give the learner the card of a dictionary word, due now: the only way one is added, so that
+ * MAX_DECK_WORDS holds. Calling it again changes nothing.
  */
-export async function addToDeck(userId: string, word: typeof dictEntries.$inferSelect): Promise<void> {
-  const srsItemId = `dict:${word.id}`;
-  await getDb().transaction(async (tx) => {
-    await lockUser(tx, userId);
-    await tx
-      .insert(srsItems)
-      .values({ id: srsItemId, kind: 'vocab', payload: { front: word.lemma, back: word.glosses[0] }, entryId: word.id })
-      .onConflictDoNothing();
-    const mine = and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId));
-    if ((await tx.select({ id: userSrsState.srsItemId }).from(userSrsState).where(mine)).length) return;
-    const [{ n }] = await tx
-      .select({ n: count() })
-      .from(userSrsState)
-      .where(and(eq(userSrsState.userId, userId), like(userSrsState.srsItemId, 'dict:%')));
-    if (n >= MAX_DECK_WORDS) throw new TooManyWords();
-    await tx.insert(userSrsState).values({
-      userId,
-      srsItemId,
-      skill: 'reading',
-      modality: 'text',
-      direction: 'recognition',
-      ...NEW_CARD,
-      scheduler: 'fsrs'
-    });
+export async function addCard(tx: Tx, userId: string, srsItemId: string): Promise<void> {
+  await lockUser(tx, userId);
+  const mine = and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId));
+  if ((await tx.select({ id: userSrsState.srsItemId }).from(userSrsState).where(mine)).length) return;
+  const [{ n }] = await tx
+    .select({ n: count() })
+    .from(userSrsState)
+    .where(and(eq(userSrsState.userId, userId), or(like(userSrsState.srsItemId, 'dict:%'), like(userSrsState.srsItemId, 'vocab:dict:%'))));
+  if (n >= MAX_DECK_WORDS) throw new TooManyWords();
+  await tx.insert(userSrsState).values({
+    userId,
+    srsItemId,
+    skill: 'reading',
+    modality: 'text',
+    direction: 'recognition',
+    ...NEW_CARD,
+    scheduler: 'fsrs'
   });
+}
+
+/** `word` is a live entry with at least one meaning. */
+export async function addToDeck(userId: string, word: Word): Promise<void> {
+  await getDb().transaction(async (tx) => addCard(tx, userId, await deckItem(word, tx)));
 }

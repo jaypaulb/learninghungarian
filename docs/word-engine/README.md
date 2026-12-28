@@ -249,8 +249,11 @@ the word was met (`recordExposure`) and looked up (`recordReveal`, which starts 
 more out (`user_srs_state.interval_days`). Meeting a word never makes it known.
 
 A course card gets its word (`srs_items.entry_id`) when the app starts, after the content import, and
-only where the look-up is certain (`words/link.ts`). So restart the app after a dictionary import.
-A word added from the popover has the card `dict:<entry id>`, shared by all learners.
+only where the look-up is certain (`words/link.ts`). The same pass clears a link that is no longer
+certain, holds the import turn, and does nothing without a dictionary. So restart the app after a
+dictionary import. A word added from the popover or a conversation has the card `dict:<entry id>`,
+shared by all learners, and each learner can have 5,000 of them.
 
-`GET /api/words/state?entryId=`, `POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`,
-`POST /api/words/known` `{ entryId, known }`, `POST /api/words/deck` `{ entryId }`: signed in only.
+A signed-in learner's `GET /api/word` also answers `learner`, their state of each word in it.
+`POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`, `POST /api/words/known`
+`{ entryId, known }`, `POST /api/words/deck` `{ entryId }`: signed in only.

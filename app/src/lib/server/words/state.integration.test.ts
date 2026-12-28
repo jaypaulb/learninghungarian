@@ -1,23 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq, inArray, like } from 'drizzle-orm';
-import { afterAll, describe, expect, it } from 'vitest';
+import { and, eq, inArray } from 'drizzle-orm';
+import { describe, expect, it } from 'vitest';
 import { getDb } from '$lib/server/db';
-import { dictEntries, srsItems, userLemmaState, userSrsState } from '$lib/server/db/schema';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { dictEntries, dictMeta, srsItems, userLemmaState, userSrsState } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { POST as deck } from '../../../routes/api/words/deck/+server';
 import { POST as reveal } from '../../../routes/api/words/reveal/+server';
 import { linkCourseWords } from './link';
-import { knownEntryIds, markKnown, recordExposure, recordReveal, wordState } from './state';
+import { knownEntryIds, markKnown, recordExposure, recordReveal, wordStates } from './state';
 
 describe.skipIf(!process.env.DATABASE_URL)('known words', { timeout: 60_000 }, () => {
-  const made: number[] = [];
-  const cards: string[] = [];
-  // Words of this test's own, so that nothing else in the database has them.
+  useOwnDatabase('words'); // the linking pass reads and changes every card, and needs an empty dictionary
   async function word(lemma = `zzw${randomUUID().replaceAll('-', '')}`, pos = 'noun') {
     const row = { lemma, lemmaPlain: lemma, pos, glosses: ['first', 'second'], glossesText: 'first second', sourceUrl: 'x' };
     const [added] = await getDb().insert(dictEntries).values(row).returning();
-    made.push(added.id);
-    cards.push(`dict:${added.id}`);
     return added;
   }
   const learner = async () => (await getOrCreateUserByEmail(`words-${randomUUID()}@example.com`)).id;
@@ -28,12 +25,23 @@ describe.skipIf(!process.env.DATABASE_URL)('known words', { timeout: 60_000 }, (
       request: new Request('http://x', { method: 'POST', body: JSON.stringify(body) })
     });
 
-  afterAll(async () => {
-    const db = getDb();
-    await db.delete(userSrsState).where(inArray(userSrsState.srsItemId, cards));
-    await db.delete(srsItems).where(inArray(srsItems.id, cards));
-    await db.delete(userLemmaState).where(inArray(userLemmaState.entryId, made));
-    await db.delete(dictEntries).where(inArray(dictEntries.id, made));
+  const card = async (front: string, entryId: number | null = null) => {
+    const id = `vocab:${randomUUID()}`;
+    await getDb().insert(srsItems).values({ id, kind: 'vocab', payload: { front, back: 'x' }, entryId });
+    return id;
+  };
+  const links = async (ids: string[]) => {
+    const found = await getDb().select().from(srsItems).where(inArray(srsItems.id, ids));
+    return ids.map((id) => found.find((i) => i.id === id)!.entryId);
+  };
+
+  // First: the database is still without a dictionary.
+  it('does nothing with an empty dictionary', async () => {
+    const id = await card('ház');
+    expect(await linkCourseWords()).toBe(0);
+    expect(await links([id])).toEqual([null]);
+    // What the importer leaves, so that a look-up can be certain.
+    await getDb().insert(dictMeta).values({ source: 'wiktionary-hu', revision: 'v5 sha256:test', entries: 0, forms: 0 });
   });
 
   it('a reveal starts the count of exposures again, for that sense only', async () => {
@@ -79,9 +87,9 @@ describe.skipIf(!process.env.DATABASE_URL)('known words', { timeout: 60_000 }, (
     expect(await read()).toEqual(first);
     expect(first).toHaveLength(1);
     expect(first[0].dueAt.getTime()).toBeLessThanOrEqual(Date.now() + 1000);
-    const [item] = await getDb().select().from(srsItems).where(like(srsItems.id, `dict:${w.id}`));
+    const [item] = await getDb().select().from(srsItems).where(eq(srsItems.id, `dict:${w.id}`));
     expect(item).toMatchObject({ kind: 'vocab', entryId: w.id, payload: { front: w.lemma, back: 'first' } });
-    expect(await wordState(user, w.id)).toEqual({ marked: false, inReview: true });
+    expect(await wordStates(user, [w.id])).toEqual({ [w.id]: { marked: false, inReview: true } });
   });
 
   it('refuses a visitor, a bad id, a retired word and a bad sense key', async () => {
@@ -95,18 +103,25 @@ describe.skipIf(!process.env.DATABASE_URL)('known words', { timeout: 60_000 }, (
     expect(await rows(user)).toEqual([]);
   });
 
-  it('links a course card to the one word its front surely is', async () => {
+  it('links a course card to the one word its front surely is, and clears a link no longer sure', async () => {
     const [sure, twice] = [await word(), await word()];
     await word(twice.lemma, 'verb');
-    const card = async (front: string) => {
-      const id = `vocab:zz-${randomUUID()}`;
-      cards.push(id);
-      await getDb().insert(srsItems).values({ id, kind: 'vocab', payload: { front, back: 'x' } });
-      return id;
-    };
-    const ids = [await card(sure.lemma), await card(twice.lemma), await card('zz nothing here')];
+    const ids = [await card(sure.lemma), await card(twice.lemma, twice.id), await card('zz nothing here')];
     await linkCourseWords();
-    const linked = await getDb().select().from(srsItems).where(inArray(srsItems.id, ids));
-    expect(new Map(linked.map((i) => [i.id, i.entryId]))).toEqual(new Map([[ids[0], sure.id], [ids[1], null], [ids[2], null]]));
+    expect(await links(ids)).toEqual([sure.id, null, null]);
+
+    // A later dictionary import gives the spelling a second reading.
+    await word(sure.lemma, 'verb');
+    await linkCourseWords();
+    expect(await links(ids)).toEqual([null, null, null]);
+  });
+
+  it('ends with the same links when two passes run at once, and leaves dict: cards alone', async () => {
+    const [user, chosen, sure] = [await learner(), await word(), await word()];
+    await word(chosen.lemma, 'verb');
+    await post(deck, user, { entryId: chosen.id });
+    const ids = [await card(sure.lemma), `dict:${chosen.id}`];
+    await Promise.all([linkCourseWords(), linkCourseWords()]);
+    expect(await links(ids)).toEqual([sure.id, chosen.id]);
   });
 });
