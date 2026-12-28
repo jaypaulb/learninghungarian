@@ -443,18 +443,18 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
-**The release that carries importer revision 7** (issue #270) needs, in this order: the new image; the
+**The release that carries importer revision 8** (issue #270) needs, in this order: the new image; the
 dictionary import of section 10 from the pinned copy; this corpus import; then the restart
 (`docker restart nyolc`). Until the corpus is imported every example link is only a suggestion.
 
 **The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
-`v7 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
+`v8 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
 corpus was built with. If the live one is another revision, load the pinned copy first and restart the app.
 The pinned
 `--file` command of section 10 does nothing if that copy is already loaded.
 
 ```bash
-gh release download data-tatoeba-hu-en-2026-12-28-r7 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+gh release download data-tatoeba-hu-en-2026-12-28-r8 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
 on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
 ```
