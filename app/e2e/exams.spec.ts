@@ -9,8 +9,7 @@ import { GRACE_MS } from '../src/lib/engine/exam-rules';
 const SAMPLE = '/exams/sample-how-it-works';
 const FIXTURE = '/exams/fixture-short-clock';
 // A new address on every run: the database keeps what earlier runs did.
-let n = 0;
-test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-exam-${Date.now()}-${n++}@example.com` }));
+test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-exam-${crypto.randomUUID()}@example.com` }));
 
 const clock = (page: Page) => page.getByTestId('clock');
 const seconds = async (page: Page) => {
@@ -267,4 +266,70 @@ test('a learner is told when an answer is too late to count', async ({ page }) =
   });
   await page.getByLabel('Question 1: your answer').fill('sört');
   await expect(page.getByRole('alert')).toContainText('was not counted');
+});
+
+// Issue 256: the save loop must neither forget an answer nor stop.
+test('a choice made while the save of the one before is being confirmed is saved too', async ({ page }) => {
+  // The first confirmation has arrived, but the page has not finished reading it.
+  await page.addInitScript(() => {
+    const json = Response.prototype.json;
+    Response.prototype.json = async function () {
+      const body = await json.call(this);
+      Response.prototype.json = json;
+      await new Promise<void>((resolve) => Object.assign(window, { finishReading: resolve }));
+      return body;
+    };
+  });
+  await page.goto(`${SAMPLE}/run`);
+  await start(page);
+  const choose = (left: string, label: string) => page.getByLabel(left, { exact: false }).and(page.locator('select')).selectOption({ label });
+  await choose('Jó reggelt!', 'Good morning!');
+  await page.waitForFunction(() => 'finishReading' in window);
+  await choose('Jó éjszakát!', 'Good night!');
+  const both = page.waitForRequest((r) => r.url().endsWith('/run/answer') && /"greetings":\[\d+,\d+,/.test(r.postData()!), { timeout: 15_000 });
+  await page.evaluate(() => (window as unknown as { finishReading: () => void }).finishReading());
+  expect((await (await both).response())!.status()).toBe(200);
+});
+
+for (const fault of ['refused for another account', 'answered with something that is not JSON'] as const) {
+  test(`after a save is ${fault}, it and later answers are still sent`, async ({ page, context }) => {
+    await page.goto(`${SAMPLE}/run`);
+    await start(page);
+    const [mine] = (await context.cookies()).filter((c) => c.name === 'lh_account');
+    const other = fault === 'refused for another account';
+    let answered = 0;
+    if (other) await context.addCookies([{ ...mine, value: 'somebody-else' }]);
+    else
+      await page.route('**/run/answer', (route) => {
+        answered++;
+        return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Sign in to this network</p>' });
+      }, { times: 1 });
+    await page.getByLabel('Question 2: your answer').fill('sört');
+    if (other) await expect(page.getByText('was not counted')).toBeVisible();
+    else await expect.poll(() => answered).toBe(1);
+
+    if (other) await context.addCookies([mine]); // signed in again, in another tab
+    await page.getByRole('radio', { name: 'Jó napot kívánok!' }).check();
+    await expect(page.locator('[data-unsaved]')).toHaveCount(0);
+    await expect(page.getByText('was not counted')).toHaveCount(0);
+    await expect
+      .poll(() => page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('lh.exam.'))))
+      .toEqual([]); // nothing is left to send
+    await page.reload();
+    await expect(page.getByLabel('Question 2: your answer')).toHaveValue('sört');
+    await expect(page.getByRole('radio', { name: 'Jó napot kívánok!' })).toBeChecked();
+  });
+}
+
+test('an answer the server refuses for another account is still there after a reload', async ({ page }) => {
+  await page.goto(`${SAMPLE}/run`);
+  await start(page);
+  await page.route('**/run/answer', (route) => route.fulfill({ status: 409, json: { code: 'wrong_account', message: 'refused' } }));
+  await page.getByLabel('Question 2: your answer').fill('sört');
+  await expect(page.getByText('was not counted')).toBeVisible();
+  await page.unroute('**/run/answer');
+  const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.ok());
+  await page.reload();
+  await expect(page.getByLabel('Question 2: your answer')).toHaveValue('sört');
+  await saved;
 });
