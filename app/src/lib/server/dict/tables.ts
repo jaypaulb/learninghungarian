@@ -42,7 +42,12 @@ export function formTables(pos: string, forms: { form: string; tags: string[]; u
           { caption: 'Infinitive and participles', columns: ['Form'], rows: NON_FINITE.map((t) => ({ ...named(t), cells: [cell(t)] })) }
         ]
       : [
-          { caption: 'Cases', columns: ['Singular', 'Plural'], rows: CASES.map((c) => ({ ...named(c), cells: [cell(c, 'sg'), cell(c, 'pl')] })) },
+          {
+            caption: 'Cases',
+            columns: ['Singular', 'Plural'],
+            // The importer drops -kor pages, so a temporal row only where a word's own table lists one: elsewhere it is always empty.
+            rows: CASES.map((c) => ({ ...named(c), cells: [cell(c, 'sg'), cell(c, 'pl')] })).filter((r) => r.term !== 'temporal' || r.cells.flat().length)
+          },
           {
             caption: 'With an owner: my, your, …',
             columns: ['One thing', 'Several things'],

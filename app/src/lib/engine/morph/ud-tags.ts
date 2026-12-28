@@ -25,6 +25,7 @@ export const UD_TAGS: Record<string, string[]> = {
   'Case=Ela': ['elative'],
   'Case=Del': ['delative'],
   'Case=Abl': ['ablative'],
+  'Case=Tem': ['temporal'],
   'Definite=Def': ['definite'],
   'Definite=Ind': ['indefinite'],
   'Definite=2': ['object-2nd'],
