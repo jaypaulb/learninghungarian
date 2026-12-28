@@ -1101,6 +1101,23 @@
    }
   ]
  },
+ "0256036270b4a2da6422": {
+  "text": "Csobb! A piros sapka a tóban van.",
+  "chars": 33,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a845abcab5e8ee74641b59129788059e607c12afa33a8c7f3260bd5ccb57a207",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d5f7ae25de6629b476ee88d2200ec7cc3fc682f0387187320530513627610c58",
+    "qa": "pass"
+   }
+  ]
+ },
  "02595bdb8fbdea22e689": {
   "text": "létra",
   "chars": 5,
@@ -4872,6 +4889,23 @@
    }
   ]
  },
+ "0996cf3fc6d05f2cb185": {
+  "text": "– Hol van az újság?",
+  "chars": 19,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "06d8ed71be2a6d909ff9274b8604b37c1d5e4735212d58599d6fe526b4ad79fc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dc87e452b20bb5beb4aabafdbb144bf07579a09fbd2c837d3c247d33c657ea32",
+    "qa": "pass"
+   }
+  ]
+ },
  "09acfa24845cb1895873": {
   "text": "hála",
   "chars": 4,
@@ -4962,6 +4996,25 @@
    {
     "voice": "m",
     "sha256": "e0bc11910b617ef2e32d173b9c1736e46e69aa4055c123aef2ae52ad52037474",
+    "qa": "pass"
+   }
+  ]
+ },
+ "09cc563b0425fd69ad19": {
+  "text": "Fúj a szél.",
+  "chars": 11,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2e9cd4a5ce4b345a4e8415aacea7b418efa5b9b1a00712ad27d1f3eca1d54a6c",
+    "tries": 1,
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fa2172999184ce757f11483596a9ad3e703e65e5e95faf3bda4a9e32521bb81e",
+    "tries": 1,
     "qa": "pass"
    }
   ]
@@ -5114,6 +5167,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-azt%C3%A1n.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0a1206a4d493553932ee": {
+  "text": "A béka a sapkában ül.",
+  "chars": 21,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4dbfa7e295fed68808a64aca4488e9c175e61ba2869c6a4ed307387ceea4545b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "778587de4647c5f3b4a0c31a0fd1a00c916496c74517f712dd3e7065f42cf025",
     "qa": "pass"
    }
   ]
@@ -8453,6 +8523,23 @@
    }
   ]
  },
+ "101cccfe8dcb7219eaca": {
+  "text": "– Hol van Péter? És hol van a kutya?",
+  "chars": 36,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5e780cea3af389c981e691c347283002d94db49dc5a96f9fd60f6871f8fda067",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fcae2daa574c7131ac1c61861c190624ae1b06135b5f75825ce10f82c7526f76",
+    "qa": "pass"
+   }
+  ]
+ },
  "101d3aef19feb0cc36a9": {
   "text": "meglepetés",
   "chars": 10,
@@ -9147,6 +9234,23 @@
    }
   ]
  },
+ "117b788455dcf65eee8f": {
+  "text": "Péter alszik. A kutya alszik. A macska alszik.",
+  "chars": 46,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e4e890f11a19351e0c17f9d6b54e230a53b76e28952aa1f56e003da373f14c0e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "83d386cb933bc6e7d1f788af1baec486d7f58859ce1eb58942606ba42ef84b67",
+    "qa": "pass"
+   }
+  ]
+ },
  "118224fe8f8840dd0bb0": {
   "text": "életem",
   "chars": 6,
@@ -9602,6 +9706,23 @@
    {
     "voice": "n",
     "sha256": "9338414cedd7ff2ad4e18570d6ff7fee8ea5b93aee168e8c6a74593946ff741e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "125f923217d1247394b3": {
+  "text": "– Jó estét! Én vagyok az, a nagypapa!",
+  "chars": 37,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "16b924ef28f2cfbb96ac4ae50d418faf0eaeb3c788895752ef684a04151d3855",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c774f0f32921b3be0f5026aefd8c90b5a35cf79da01e087265401750732a3c6d",
     "qa": "pass"
    }
   ]
@@ -11747,8 +11868,8 @@
    {
     "voice": "m",
     "sha256": "14e5c0300b0fe7649e9694494ba1eb82e4091431f26cd98f2545f72017b1bb86",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -13221,6 +13342,24 @@
    {
     "voice": "n",
     "sha256": "5d28322fa5de249af62a1a1e34c2734617f448328f9ff2ec9dcbdca6b4921d30",
+    "qa": "pass"
+   }
+  ]
+ },
+ "190fb1ec12552b7f513d": {
+  "text": "– Miau! Ez egy csillag?",
+  "chars": 23,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "49e7b384f25598f26f01056d348ad3bd7d3d3302f27fb9bdbf0d1fe18d82e6a0",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "af2f3ce061bbac617e24a79612e50d7d4fd44216591dcb518cb18a3994cec786",
     "qa": "pass"
    }
   ]
@@ -16853,6 +16992,23 @@
    }
   ]
  },
+ "1fef90297134234728e4": {
+  "text": "A második bárány is ugrik. Hopp!",
+  "chars": 32,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6625c8c46c4f56a8d5c4ca694d55e4c1137df702d03cb7141187883a9c813891",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dedbd4053e615d493bcc7569e5ddb85e40493b0bc15972bb49ad36c1716f1c2c",
+    "qa": "pass"
+   }
+  ]
+ },
  "1ff1feb5f421a7414512": {
   "text": "mennyire",
   "chars": 8,
@@ -17484,6 +17640,23 @@
    }
   ]
  },
+ "2115b51459a79ed5b861": {
+  "text": "– Egy!",
+  "chars": 6,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7d213f82ef96488c950173748d0570ccd271424ebde7d8aedd69060e6e1a456b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e5ba9411baa00544927211f73d0a67f14c439acb5411770465d316a92764642b",
+    "qa": "pass"
+   }
+  ]
+ },
  "2119c6ff4527edf1428d": {
   "text": "Néha kissé szórakozott vagyok.",
   "chars": 30,
@@ -17782,6 +17955,23 @@
    {
     "voice": "n",
     "sha256": "95887381214dad408a51fa3ef0dcd3d9e17ecd487d4072162afa128e056ab5ec",
+    "qa": "pass"
+   }
+  ]
+ },
+ "21e406fae49286c4552d": {
+  "text": "A béka a piros házban alszik.",
+  "chars": 29,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9082d2583a2c9f6c1f286a891e8597925d0316aadcff9b1419a5e9aecd0dc18c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1119ef385ef756c18af8dde4667c26596daef3cf24e2de51a719420cfa79a94d",
     "qa": "pass"
    }
   ]
@@ -18132,6 +18322,23 @@
    }
   ]
  },
+ "22591cc2d9442d1e287c": {
+  "text": "Tél van. Esik a hó. A sün alszik.",
+  "chars": 33,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b51d5b86db6adf04d6d68477bcbc8edf39794545c62c002dd2de7a3aa1c5d243",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "593983928902ec3d270277f0edabaebbe8a6298161bd5f74c82b3daf15fede61",
+    "qa": "pass"
+   }
+  ]
+ },
  "22597bf2f04e0185ab6d": {
   "text": "halló",
   "chars": 5,
@@ -18479,6 +18686,23 @@
    {
     "voice": "n",
     "sha256": "8058cca1ede28ed9f0389610ad3577459133f645bac6bb27528a1b2fa0624832",
+    "qa": "pass"
+   }
+  ]
+ },
+ "23184dc82a3a215ae866": {
+  "text": "– Brekeke! Ez egy ház! Egy piros ház!",
+  "chars": 37,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "45d6f2c13fb14b68ffbb78731d2943042c5dddfa298bc90780f00a1092d2f994",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5251a60c5f5226ae32cd6bcdbc3bcf29c96415b0e94aba47c036fedc1bd68653",
     "qa": "pass"
    }
   ]
@@ -20206,6 +20430,29 @@
    }
   ]
  },
+ "263a5434cfff3ce0f668": {
+  "text": "– Vau! Jó estét!",
+  "chars": 16,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "858e96fcc5c675e19eb202f467b8622ae3b3133ca233b39bec61c75c73fef55c",
+    "qa": "listen",
+    "heard": "Wow! Jó estét!",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "2fa2f69873b24b13f5d719b6de889a2e681bcec6a1682e77814564a47f7b0810",
+    "qa": "listen",
+    "heard": "Wow! Jó estét!",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "263c0a6ecb7fc6685998": {
   "text": "elismerés",
   "chars": 9,
@@ -21041,6 +21288,23 @@
    {
     "voice": "n",
     "sha256": "bf16816b6173780b7e520ef95a311c6b8bd1027026f6463f0c83182f6c4d20b9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "281221c5016077370bac": {
+  "text": "Ősz van. A sün a kertben van.",
+  "chars": 29,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a32470fd5b1df974b0d5c0b24e3a93c3447f2c59633fe69bc1dd0bcbd6bf817f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "db46d59704102dbf212756187701d1429ba08e3b484a1aa2daf8db15ba50c126",
     "qa": "pass"
    }
   ]
@@ -22571,6 +22835,23 @@
    {
     "voice": "n",
     "sha256": "213962dc6f50f35c2030052dacd8f9d0928e0d443cfb3e66bea0354f269fbe75",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2afee35acecaa5cb38a4": {
+  "text": "– Az újság is repül!",
+  "chars": 20,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b286095ba68478bf120887ca888822e9edb4615d3f23beb899143f73b8224f17",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7a1218f488dae3f1483398579244b11cccbd485fc6167104d694d27afde5b9bb",
     "qa": "pass"
    }
   ]
@@ -24667,6 +24948,23 @@
    }
   ]
  },
+ "2e672f021a24e0a6dbd4": {
+  "text": "– Jó éjszakát, szél!",
+  "chars": 20,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9458caa602bdb4f352eafce19bf6677520808e8413419886784ce7e141d99a40",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3f702e604ca01206e0651540a24b0795c5cf9f2e864c557ed045736682f1d892",
+    "qa": "pass"
+   }
+  ]
+ },
  "2e769b7227fcca43e2cd": {
   "text": "Nagyon erős a sodrás.",
   "chars": 21,
@@ -25502,6 +25800,24 @@
    }
   ]
  },
+ "3041e984108198aeddce": {
+  "text": "Most a harmadik bárány számol.",
+  "chars": 30,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b2b9202b996b8771893d88c31a0960ac26d0fd9ff77fae259aed37663ac65493",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "67d4c024d012faa4216014eb5f8a6a946103d0f8ab929e8e69ef3a0578fbbdb4",
+    "qa": "pass"
+   }
+  ]
+ },
  "30440ff20fa00398cce9": {
   "text": "– Jobbra, és megint jobbra! Köszönöm, jó éjszakát!",
   "chars": 50,
@@ -25743,8 +26059,8 @@
    {
     "voice": "m",
     "sha256": "be176a6a0adb82e0c493736b5f819a50ee11ab8c79c542f8e16cb855547ce228",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -25893,6 +26209,29 @@
     "voice": "n",
     "sha256": "ce23051783ba8c09f7477729993e21170b5034f5234b7b5f934d185540f44656",
     "qa": "pass"
+   }
+  ]
+ },
+ "30e6393e2581652be610": {
+  "text": "– Pszt! Mindenki alszik!",
+  "chars": 24,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e78affad39a8e99f9b77175f0918fe8f2aa17b9116ee10bb8799efd3edf9086d",
+    "qa": "listen",
+    "heard": "Pst! Mindenki alszik.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "e6db85d8e44aa122da672f4b34e82e64b4b5d5aad05e44566b0a465ecfcc1a52",
+    "qa": "listen",
+    "heard": "Pst! Mindenki alszik.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 2
    }
   ]
  },
@@ -28518,6 +28857,23 @@
    {
     "voice": "m",
     "sha256": "2a0b303916fd33166b738d29d579b005f39970ee367de492b8ad3845bdf0775c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3524d038702d014f69ff": {
+  "text": "– Nem! Ez csak egy lámpa.",
+  "chars": 25,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "29e705d2ebc640a1787b4b0ff891a1d8b100a9c5435da10765f546dbe96a5007",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5aed91f1bee17c96670dadd6dbdaac42f649874c1c790d1a34cd6fb33c306723",
     "qa": "pass"
    }
   ]
@@ -31787,6 +32143,23 @@
    }
   ]
  },
+ "3b5c2ae8f1bd29ba8e17": {
+  "text": "Este van. Nagypapa a fotelben ül.",
+  "chars": 33,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c0d5fdfc13decc5caa5ec6fd8ed71a45b6e4580cdbc127dff0b0d36c1cebab9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4618e7cd2492f7af87c559dea984c7b14faf80b38efe15c34c4b34eaef05dcce",
+    "qa": "pass"
+   }
+  ]
+ },
  "3b6f20e153832d2ad12a": {
   "text": "Valójában igazad volt.",
   "chars": 22,
@@ -32099,6 +32472,29 @@
     "voice": "n",
     "sha256": "889511bbc63e0bb0f63e2edad92efc35747b12472c01ea450fd51af9135bd4e7",
     "qa": "pass"
+   }
+  ]
+ },
+ "3c23aa2df3ac38c3cfc6": {
+  "text": "– Vau! Hova mész, sün?",
+  "chars": 22,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0042ef919ecc117a3ece0ad6a0bf75746ce87ccbb694c6d7572a837ce7ef33d9",
+    "qa": "listen",
+    "heard": "Wow! Hova mész, Sön?",
+    "why": "word error rate 0.500, last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "83941547ee90cd2d72cee553e824fb457bbddabe31f999e3521288f77ce566d5",
+    "qa": "listen",
+    "heard": "Wow! Hova mész, Sün?",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -32501,6 +32897,26 @@
    {
     "voice": "n",
     "sha256": "8e4f16cbf4ebd43c3e143b1c611ba73c1aac2fee84a9fadd2480c429c6f1d97e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3cdf591e47f5ea1d971e": {
+  "text": "– Miau! Hova mész, sün?",
+  "chars": 23,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "20591784f5d4f33c8a58591dfe7b0fbd812ae140f0f4f39285017e111747e79e",
+    "qa": "listen",
+    "heard": "Nyáó! Hova mésün?",
+    "why": "word error rate 0.750",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "7f14c52b7e751df98706d32665da4fae0278863830c5bc4ef43cd9183e31fee7",
     "qa": "pass"
    }
   ]
@@ -33116,8 +33532,8 @@
    {
     "voice": "f",
     "sha256": "942323b1fbc0216541999107a86421809dcf725f73c8db985cab3175a07fed50",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -47166,6 +47582,23 @@
    }
   ]
  },
+ "55b9ce37220fc8a656d7": {
+  "text": "– Mit csinálsz a kertben?",
+  "chars": 25,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5c8a2296338be679dc438a03394b7983c2d1cf58d3e0e77fe0645a7cdba5654e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "62127c26961937055071dfd9281bb11ba987ea3872fac84cae7e99970a4bc313",
+    "qa": "pass"
+   }
+  ]
+ },
  "55bbcb892e6a09a6c693": {
   "text": "Sikeres akart lenni.",
   "chars": 20,
@@ -47298,6 +47731,23 @@
    {
     "voice": "n",
     "sha256": "de4907a450c8b13c034ad123b5acdaeef4803a3fe056c500eb2804dff4a81dcb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "56149de862594f299c82": {
+  "text": "– De még nincs éjszaka!",
+  "chars": 23,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6bad7473a8750dc1ec39785d07a326d6e0787d0ccaa20e97a2038d4f3165686f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "89f09f435dacf854e9c04e1183e064ba38e862cf3b2dd2aa2345e522e8abb9d8",
     "qa": "pass"
    }
   ]
@@ -48283,6 +48733,23 @@
    }
   ]
  },
+ "577e0ca19dfc8e091be9": {
+  "text": "A sün a levelek alatt alszik.",
+  "chars": 29,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "749ad03090c875cff948685db8d57cf1af354c519d0069f6cfdafb90221c3bdc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "679a2eced8e1e06942bab85e89d4e1a6e6bd8e9fb3bf1aec7aa071710d5b762f",
+    "qa": "pass"
+   }
+  ]
+ },
  "578667dce10b413064bd": {
   "text": "megtagad",
   "chars": 8,
@@ -49001,6 +49468,23 @@
    }
   ]
  },
+ "589f726d1ae1051e5c0b": {
+  "text": "– Húúú…",
+  "chars": 7,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3803b934b590fb8b6dbba7c7321bcc440fefc17994bc4fa59c1a1ef71af91ca7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ab435734743897288c00c081a1fd4a4658b093266138075068ba06f300389e17",
+    "qa": "pass"
+   }
+  ]
+ },
  "58a7d0c62d1390bf5a63": {
   "text": "szekrényből",
   "chars": 11,
@@ -49151,6 +49635,23 @@
    {
     "voice": "n",
     "sha256": "22c6ff2515ab1a419e5e605936c040b9856949b1dabc232b75cd61bbef6201c7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "58fc4af345ba1450dd2a": {
+  "text": "– A sapka repül!",
+  "chars": 16,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e7c36392b0fc052329ea8e4b6cc0eebf83dd3a9e28483fee7d1c6e2bbb0fe13a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "49168a676cc327a20ff8fb55e9e286af40631a7aafbc066ead6e1c737b60ce49",
     "qa": "pass"
    }
   ]
@@ -49551,6 +50052,24 @@
     "voice": "m",
     "sha256": "5855c7d2669f9a6242873618439b468966c8e8e2128efce8067998ea987795be",
     "qa": "pass"
+   }
+  ]
+ },
+ "59af135ba0b33fe24aa0": {
+  "text": "A sün ásít.",
+  "chars": 11,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2d25aac974a9e578fce51919a729883155afe2674ebe1b3d76b2704a18b21651",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b1f88c3aa5a24058d0fa4ad8c32002e4418e2232c51133e5eb833ee9c9b997fa",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -50258,6 +50777,23 @@
    {
     "voice": "n",
     "sha256": "4872f1c025981cbcf3d30badfdc2bb2d82f9def178ab378bac40305995318f2e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5b494344ca9ed79e3165": {
+  "text": "Este van. A szél már nem fúj. A szél fáradt.",
+  "chars": 44,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f0c7a582ea23b73082978da584ca57d8eb9f53b2ac8f707fffff43b91eaca34f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4fcad8873aef45d33f2020bcdf4c0891682b57edd0e26250d7a94b711b3a1858",
     "qa": "pass"
    }
   ]
@@ -51723,6 +52259,29 @@
     "voice": "n",
     "sha256": "44df81248f5cf2e4c0feb5af7f5acf93cea0ffc6cdb6023cd73f1cc407bda742",
     "qa": "pass"
+   }
+  ]
+ },
+ "5dbd9aabd28cb2cfea68": {
+  "text": "– Vau! Ez egy csillag?",
+  "chars": 22,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6432bbd4f837824a3950a11146a5ddca84b04fbb6425e969384c055c7193405c",
+    "qa": "listen",
+    "heard": "Wow! Ez egy csillag?",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "8877478f084bde9e60def796ed4a7c63b5ea941dcbe283d7b19d3bab6d9ef939",
+    "qa": "listen",
+    "heard": "Wow! Ez egy csillag?",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -54345,6 +54904,23 @@
    {
     "voice": "n",
     "sha256": "9854962942648ebc9270fae89af5534693b2e179176a259b0eda0d0e50fbf6e8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6254b79b97dcddc0ae81": {
+  "text": "– Hol van a sapka?",
+  "chars": 18,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "266f2945784ff4863e1e8dced03ba46f64b09ea5f35034ba3791d27ac9fd491c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e97d5dae3fad2eb208903dc07ab6b81b6764a2b83f0534bf6887402f2bf8a396",
     "qa": "pass"
    }
   ]
@@ -57536,6 +58112,24 @@
    }
   ]
  },
+ "685a411cb44ca669e13d": {
+  "text": "– Jó reggelt, sün!",
+  "chars": 18,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6db9f6cecd4fd2d9a15b395c771c7fd13c337c9c3b0ec6fc4edda2b14c3560a1",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "1386075dbfb4cb297b57f2940c83971137dc94b9c79f1a9ff3cc2655e5bef686",
+    "qa": "pass"
+   }
+  ]
+ },
  "68618a0539fad1d02be3": {
   "text": "Májusban sokat esik az eső.",
   "chars": 27,
@@ -58781,6 +59375,24 @@
    }
   ]
  },
+ "6ad9f7eb0123335560df": {
+  "text": "– Hol van a labda?",
+  "chars": 18,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d06b3e51dc9fe3cca3dc1f593f40c3cd64d5616d8f0909991635e929d42913e8",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "682cf1d4104fd794aa572effd1096cbb3e372e9b4961b19086c819376ff77743",
+    "qa": "pass"
+   }
+  ]
+ },
  "6adc3a43b150885e3cb0": {
   "text": "ezalatt",
   "chars": 7,
@@ -59466,6 +60078,23 @@
    {
     "voice": "m",
     "sha256": "eddd0b55f6612e3cde20d2fb88504ee16c6e4519c7fd7981a92787367069f6cf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6c2df186757e4df6830a": {
+  "text": "– A labda is repül!",
+  "chars": 19,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2bf339347577f69076e987bd2a18a835789831226b4fe35a75ddc28ad425707e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8cf2c11989fa222e45d0712d005205996aa1673cfb3c69ab2ea1fc9aed46aae3",
     "qa": "pass"
    }
   ]
@@ -61585,6 +62214,23 @@
    }
   ]
  },
+ "7121d4a124ad02551546": {
+  "text": "– Húúú!",
+  "chars": 7,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0ddb86e1814532a33813dfbb537e264f279929b787a87b9df388d0d11b2f2f05",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "698bd36742a4dc0cbdf220e58d2723d1f40185195143d8847444b409db7df66c",
+    "qa": "pass"
+   }
+  ]
+ },
  "712200f7df737afe6f2f": {
   "text": "A cicám fehér.",
   "chars": 14,
@@ -62205,6 +62851,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-dolog.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "724f500072fd7564c25d": {
+  "text": "Csend van. Péter alszik.",
+  "chars": 24,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "79e52657ac9f3a9cb622aa3d0ecd5c896d774163e5bc736d824dab08983dbbb0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1bc3518583b512b7fa0ec9da7865bbe8c649a9e47b6a08191addccd615c5c8fa",
     "qa": "pass"
    }
   ]
@@ -64058,8 +64721,8 @@
    {
     "voice": "f",
     "sha256": "e9af05652586495a3f9510744181bac707b4fb3f8da6863eaed1a82bb2460919",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -67186,6 +67849,23 @@
    }
   ]
  },
+ "7c5fc113fcd04fd2044a": {
+  "text": "– De én nem vagyok fáradt!",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2783a49c130fbef80410567f5e7803de75f08849157e1fe7fa12b3db09b6e5b0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "157d50383ac4716d2eb848f96c75fa2ad3d522970ec08d4fe510508b6334daa8",
+    "qa": "pass"
+   }
+  ]
+ },
  "7c6331cf8d34b597991d": {
   "text": "Nem volt semmilyen problémánk.",
   "chars": 30,
@@ -69422,6 +70102,23 @@
    }
   ]
  },
+ "80a0ea90bc9fa9d83a22": {
+  "text": "– Bee! Egy gyerek, két gyerek, három gyerek…",
+  "chars": 44,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e18ba3030d3fa13bb0b148eae8d6a89244debf3b228dc711626a34daea456ff1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c0a71656d67358a9c804cb8adc992bb46b0c88b6ae3d7dfa90cb8af9c04ee318",
+    "qa": "pass"
+   }
+  ]
+ },
  "80a20b4a81cc51dd5c95": {
   "text": "beszélt",
   "chars": 7,
@@ -70830,6 +71527,26 @@
    }
   ]
  },
+ "834a2d881167f2b70ede": {
+  "text": "– Miau! Jó estét!",
+  "chars": 17,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "85f2256df2a8cedf45aaf60bd3894a72e5e9d47e19c13bc45f160d64ca73e9b1",
+    "qa": "listen",
+    "heard": "Nyáúú! Jó estét!",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "c90beb67bdb6659a730d3b5bb8f94443fcc91bb879190722c7f2b23836c4823c",
+    "qa": "pass"
+   }
+  ]
+ },
  "83563e564ffdd621026b": {
   "text": "Előbb ezt olvasd el.",
   "chars": 20,
@@ -71285,6 +72002,29 @@
     "voice": "n",
     "sha256": "75cdc699b12779707b427acbce5bf253cbd045d3ccd1d2fb0c3d9e916c12abe7",
     "qa": "pass"
+   }
+  ]
+ },
+ "848351377c8efeaf6c93": {
+  "text": "– Bee! Jó éjszakát, Péter!",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2b71663550d4bc71c7cd4d97fb7bfc2f32e5474e7bdaf23a3df3d468db4e37a9",
+    "qa": "listen",
+    "heard": "Be. Jó éjszakát, Péter!",
+    "why": "word error rate 0.250",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "ff9abb6f24e05693cff7398bf2bf128e7701d2769b147a938aec0a78ba9401c8",
+    "qa": "listen",
+    "heard": "Me! Jó éjszakát, Péter!",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 2
    }
   ]
  },
@@ -72136,6 +72876,23 @@
    }
   ]
  },
+ "863c593be94aaac4d0e9": {
+  "text": "– Hazamegyek. Jó éjszakát!",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5749d3c6ec1d0a11baea18d71c9e6d075c59cbc098f349f16920c79efa1f8c5d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d890334f170a9068749d5c62882374849d7db8aa03f9fcb691e7f528b9005dce",
+    "qa": "pass"
+   }
+  ]
+ },
  "863e074bf7194ad27208": {
   "text": "tönk",
   "chars": 4,
@@ -72864,6 +73621,23 @@
    }
   ]
  },
+ "8780f0c75a7435d0668a": {
+  "text": "Péter ásít. A kutya is ásít.",
+  "chars": 28,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "735be1b15fd5e1a008c3b068a29294e1116bef3532199a6b80b94b2a45aec470",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4fdb5c227ff222f0788a12a251236eaafe7a89d077e5bd0dcd406315f71c22c6",
+    "qa": "pass"
+   }
+  ]
+ },
  "878c702bd976616c81e0": {
   "text": "Hasonlít az apjára.",
   "chars": 19,
@@ -73570,6 +74344,23 @@
    {
     "voice": "m",
     "sha256": "562f08a6277ce45f807a71afedb51be9b099eff832fccfa8122a996969601c42",
+    "qa": "pass"
+   }
+  ]
+ },
+ "889254faa4f6b755420c": {
+  "text": "Jön a csillag!",
+  "chars": 14,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a1e85ad590eb61dfc963dbf737654dbc75694363dc8cc35a092d25f9b6ebf597",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d660474eaa540406a27a03566a6abc995b50e84fc7e7c29cac58e22bcb44f841",
     "qa": "pass"
    }
   ]
@@ -75774,6 +76565,23 @@
    {
     "voice": "n",
     "sha256": "d34c47265ddcfb8b33cdbf6aa95b012c16b50ec42fc486b6d552ae036568bd33",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8c83ee17053459e8b1e7": {
+  "text": "A harmadik bárány nem ugrik.",
+  "chars": 28,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c78df35de5c8717661147a2b8e65b0fcf8ff2c6ee61729891f9807794222e87c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0f37b065456a0e5687f758263b5d679b841fe52261313365567b9dd47c08cb57",
     "qa": "pass"
    }
   ]
@@ -78386,14 +79194,14 @@
    {
     "voice": "f",
     "sha256": "db2b8108da3318acaa59d3cb8da27fbaf9a040b9c5b2d45ad33233362315a708",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "8c7e75fff53dadc291baa2941da09566a1fc14b6350d5bf4bbbfb8fea85b69f0",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -79992,6 +80800,23 @@
    {
     "voice": "n",
     "sha256": "14c1a014eb5d99308f14bbdf1e37ff2863813957349e0cae2aba3e71a44d4ee9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "943a0e3934c40305eb83": {
+  "text": "Az első bárány ugrik. Hopp!",
+  "chars": 27,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "67e587ad7e7526215dfa912dd1f37b5da924a319d18d3a5ddd4eca9df0fdb281",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c9b919579a1b9d6faeebf501603c3c62bd77f3374e269081ec30ec7cf378b5ab",
     "qa": "pass"
    }
   ]
@@ -82397,6 +83222,23 @@
    }
   ]
  },
+ "9921cb3e128e31ed9ee4": {
+  "text": "A csillag papucsban van!",
+  "chars": 24,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "968d7ad4c55cb02becdcc9023d0dabca99cdd4b40e63557894d3bfb2574e220d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d5ddb6e45e361e4aeda36b64408b25a324c04289c4c6e308b8e0d3f604bf68b8",
+    "qa": "pass"
+   }
+  ]
+ },
  "992269e714b7107daa00": {
   "text": "sál",
   "chars": 3,
@@ -83575,6 +84417,23 @@
    }
   ]
  },
+ "9b8989861b322bebd647": {
+  "text": "Tavasz van. Süt a nap. A sün már nem alszik.",
+  "chars": 44,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9976d36214645df76ac9210139de428b26d1383667673938e234cfd0f12de139",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c59f7e9a25fbf421f23dbebbb21d32ef1fab3728ddb10ecaae37267a7a9dc0d5",
+    "qa": "pass"
+   }
+  ]
+ },
  "9b8a83c8b562ad225b8a": {
   "text": "Nem vagyok tudós.",
   "chars": 17,
@@ -84186,6 +85045,26 @@
    }
   ]
  },
+ "9cff9a9063eebe40f7c2": {
+  "text": "– Brekeke! Hova mész, sün?",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "18139d7b1c58770b5ef04c851179d6f2297c240eca4af40d3f8381843b7f1adf",
+    "qa": "listen",
+    "heard": "Brekeke, hova mész sűn?",
+    "why": "word error rate 0.250, last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "5c5ddb1ce6bb7aff7a9af6f6e5a9c13cbfdd1a069aaeb3ce3d5c978bb5b8145c",
+    "qa": "pass"
+   }
+  ]
+ },
  "9d07ba5969f996f79f96": {
   "text": "Te egy szökevény vagy, igaz?",
   "chars": 28,
@@ -84727,6 +85606,29 @@
    }
   ]
  },
+ "9de81c8f2e74221cc84b": {
+  "text": "– Pszt! A sün alszik!",
+  "chars": 21,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "479af3f821e32fe82179e39cef952755ffc17a9a59a3e6daa0a6974fd93502fa",
+    "qa": "listen",
+    "heard": "Pst! A sün alszik.",
+    "why": "word error rate 0.250",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "d5abc88049f3ae81c40dc79e505d0c650b79328a16681c9413165c4946da2d15",
+    "qa": "listen",
+    "heard": "Pst! A sün alszik.",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
+   }
+  ]
+ },
  "9df2a76d0df842abb659": {
   "text": "Hogy megy a meló?",
   "chars": 17,
@@ -85254,6 +86156,23 @@
    {
     "voice": "n",
     "sha256": "37241ee034b1bf55a29850cbf8786b9e070e3ad0025bde4c093d1878dd7a752c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9eeefd431721f7b9243a": {
+  "text": "– Jó éjszakát, csillagok!",
+  "chars": 25,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0fc849d1c2e3bec843c930b2c167078e8038a2abb8baee3a0039eaa52be8cf04",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7cfa0d0233c8f1778bddf6acdc40a60373b06a429000c36a97fe6c1281a9e499",
     "qa": "pass"
    }
   ]
@@ -88033,6 +88952,23 @@
    }
   ]
  },
+ "a42c8c5bdbc96a8bae98": {
+  "text": "– Egy csillag van a kertben!",
+  "chars": 28,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "785c6dbbd66ea514a927937de2233870f151fb24e45e8d9885ef57e45a1d2901",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5755ed5a8612f02b30e34cabb5762e8ccd16950cf780d32360a029d937520271",
+    "qa": "pass"
+   }
+  ]
+ },
  "a4350489166089427679": {
   "text": "izzad",
   "chars": 5,
@@ -90084,6 +91020,23 @@
    }
   ]
  },
+ "a81d71405ea2e790063c": {
+  "text": "– Egy bárány, két bárány, három bárány…",
+  "chars": 39,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "94065e09fcf20d99e9b369286487d23515ee3d1865e7d44c58bdea52590a0a45",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d2ee0b750b50cda546bff119ea4dd0a885d63f225001a84dc6150e6c603305c4",
+    "qa": "pass"
+   }
+  ]
+ },
  "a82106f6546837d20b6b": {
   "text": "kihal",
   "chars": 5,
@@ -90739,6 +91692,23 @@
    {
     "voice": "n",
     "sha256": "4915e9b8d59464d59aca78f2eefd9054caa0c15a1cc29cc101f2d325821eea3c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a988ce2545b93c4a5fb7": {
+  "text": "Most csend van. Nagy csend.",
+  "chars": 27,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "12d66396e577c926dd3c795e7dcee26380b1300817bc05c8eab871c2ad40a566",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "181e621a2b9a1c286fcc286293474b2e1199f3ac18b484da9f47f391ba33b268",
     "qa": "pass"
    }
   ]
@@ -91975,6 +92945,23 @@
    {
     "voice": "n",
     "sha256": "9129509fe9c5e0624dc46c2af770e00bcdee0e6d7e3f7625053938d74afd621d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ac4fd40b46ec7e257199": {
+  "text": "– Nagypapa! Nem vagy csillag?",
+  "chars": 29,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d18142adc2ac10d05d9f3c740a1abecb9597df9fef9856459f6699e16c11b729",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ea9d7ebdae30f00c498502fbd110745c0102f5208db9e04d0efaf25b4ebb6a5",
     "qa": "pass"
    }
   ]
@@ -93804,6 +94791,23 @@
    }
   ]
  },
+ "afd32b0f5d1e6202ee44": {
+  "text": "– Brekeke! Jó estét!",
+  "chars": 20,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a4a8ff6915a3933482a859611d593616aafea33d9def64f3d772c211b1f825b2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ed38f0bf261126b05b36191d4a897dda64d9f139105eea204a1c376b7f780579",
+    "qa": "pass"
+   }
+  ]
+ },
  "afd51ac4a32c9fec96b8": {
   "text": "lement",
   "chars": 6,
@@ -94334,6 +95338,23 @@
    {
     "voice": "m",
     "sha256": "6ba1c90941a9dbbc47f539bd8751e14a151bb27bf44cf08f300539586277e7d5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b0c3f77e9d536d2bfc44": {
+  "text": "Most mindenki csillagokat néz.",
+  "chars": 30,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "82459772b2f50c66996e2a17658aab2b065d0a79d2f931c992cdf677fa9bb586",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d18bf5392f048f55335cc2e24bea8532901ad193d1ce2110ba0cd62667f0960e",
     "qa": "pass"
    }
   ]
@@ -98567,6 +99588,23 @@
    }
   ]
  },
+ "b8a44f8a94fc9ae41cea": {
+  "text": "Csosz, csosz!",
+  "chars": 13,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f425360bc4997d56769e6f335cafefcf41a311eab783afc509a25f47a3506f3e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05316e177d0eaa815394e8f7b3ab7e324bedb2509a2199f6e473d2ace2228945",
+    "qa": "pass"
+   }
+  ]
+ },
  "b8c107414a4b440e15b7": {
   "text": "figyelme",
   "chars": 8,
@@ -98931,6 +99969,29 @@
     "voice": "m",
     "sha256": "95b494ae52bce9b9636f84bfe9bdca8fd7d2e62c91d93b32d5068b22e83eca23",
     "qa": "pass"
+   }
+  ]
+ },
+ "b975eb545c4a9d0328d8": {
+  "text": "– Pszt! Nagypapa alszik!",
+  "chars": 24,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "084b52d7484530816c907d572b63818c3ea904f90d2d77ec0ba790695adcc4cb",
+    "qa": "listen",
+    "heard": "Psst! Nagypapa alszik.",
+    "why": "word error rate 0.333, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "35bf37fcd41a006aa2f6ca52abce092d6b243b34ea978341f1ac0e76c5ee303c",
+    "qa": "listen",
+    "heard": "Pst! Nagypapa alszik.",
+    "why": "word error rate 0.333",
+    "tries": 3
    }
   ]
  },
@@ -100452,6 +101513,24 @@
    }
   ]
  },
+ "bc55624ceb19c5e3d029": {
+  "text": "– Nem, béka! Ez egy sapka!",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "714dd638e1e275d8f5bbaa6f736c450d4b51dd2c3ac1b420f29bd7054b308b2f",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "a0cf788bf2a9b0e5affdac37eb7a5e3c12080d09c10bf8b53313e277ea28edb6",
+    "qa": "pass"
+   }
+  ]
+ },
  "bc556ba1328586b59057": {
   "text": "az asztal fölé",
   "chars": 14,
@@ -101130,6 +102209,23 @@
    {
     "voice": "n",
     "sha256": "f096c112cc0494a923cdb0ce290f9fa9f2431e1c1acf69820444591b33f64e1c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bdc97b290ea9813c2439": {
+  "text": "– Nem, Péter! Ez egy szép, meleg ház!",
+  "chars": 37,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4593270b23a72a306d109be89b5d7a8833ad67491ad59c14ed6c8517de0ad7d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "937a9ffacbf53076f781528c0a9037fd427e3cd063a98149b088d8fc4143829b",
     "qa": "pass"
    }
   ]
@@ -115891,6 +116987,23 @@
    }
   ]
  },
+ "d98c9e67ffea79fe1147": {
+  "text": "A béka is alszik.",
+  "chars": 17,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bf694b5246c72839ff2e0843005fd90cc972b9785956761fe8ce2d9268127879",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6e2549a91f041396bfe40e12beaf38b2e715e186064cbca1cafcee72ef48664f",
+    "qa": "pass"
+   }
+  ]
+ },
  "d98d0630e39998841106": {
   "text": "Mi okozhatta ezt?",
   "chars": 17,
@@ -118097,6 +119210,23 @@
    }
   ]
  },
+ "de0eed1696f96be2b887": {
+  "text": "Nagypapa már nem alszik.",
+  "chars": 24,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7ad6efca0e4d791955225edb64a34a0fc883b794b5de4adfbdef05629de249db",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "04307a917fa0b469c9ddf9579d15e80b3cdb097400711cd5fe5f7b71373a0e51",
+    "qa": "pass"
+   }
+  ]
+ },
  "de101f310603c1ff55f8": {
   "text": "koponya",
   "chars": 7,
@@ -118492,6 +119622,23 @@
    }
   ]
  },
+ "df3ddfcbce0886ee7992": {
+  "text": "– Brekeke! Ez egy csillag?",
+  "chars": 26,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "327a1a29116cc9a4d3defe904b446ddc19aadc7fc10093f58d086272ef90326e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "754160de8736558b66d43fd88999c958fe751d852fcdd08957054f54ab305f53",
+    "qa": "pass"
+   }
+  ]
+ },
  "df3e4b3326c8b4163f95": {
   "text": "Azt a zsákot akarom.",
   "chars": 20,
@@ -118857,6 +120004,23 @@
    }
   ]
  },
+ "dfefbc6cb2473448fab1": {
+  "text": "– Csillagokat nézek!",
+  "chars": 20,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9bc920fe3bd0681ffdb53ec8a6edeb8d4acb1b9cae10c50160cb495035898344",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4566f30fcf1d7c7657ca7b87924d0bdd52d354ff1ed9a88ac2f2ecb166b137fa",
+    "qa": "pass"
+   }
+  ]
+ },
  "dffc4a43acf86d8d6c0f": {
   "text": "memória",
   "chars": 7,
@@ -118985,6 +120149,23 @@
    {
     "voice": "n",
     "sha256": "f4245aaaea17a7c6bf17d731ef82cbd62136d318acf14c6fa0e90015f21a8d27",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e0338e460c96687ddfb0": {
+  "text": "Éjszaka van. Péter az ablakban áll.",
+  "chars": 35,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7a8c2b5665912342836e2e2f6a33c9a07fe3dca713a6529261b250eb4b92f34c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "17214739d7dad62952159f3379c5578ea9a72cc162be2a5938d172eadda2025d",
     "qa": "pass"
    }
   ]
@@ -121265,6 +122446,23 @@
    }
   ]
  },
+ "e44529ecffbc4b890f00": {
+  "text": "– Kettő!",
+  "chars": 8,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b47b488fcba95e715726f2569f70aa14a15031844d948c486299a19472e98b93",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bc5f9b83a22da061a5819368e8fb53bfe8fa8baf370c63877a9d40029c8f1917",
+    "qa": "pass"
+   }
+  ]
+ },
  "e44545adcac61b6a6d74": {
   "text": "ugyan",
   "chars": 5,
@@ -121973,6 +123171,27 @@
     "sha256": "040256cfe89065e5884f9032443c575c067d3b3b78d4d97e8c08e5c5199bf3df",
     "bundle": "sound-pairs-zsofia-attila",
     "qa": "pass"
+   }
+  ]
+ },
+ "e5a72020f3030ef8783a": {
+  "text": "– Bee! Én nem ugrom. Fáradt vagyok!",
+  "chars": 35,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ff8b83a50bb28c6253afbecad5ef579ac4ef618e0609db548b8410450d614feb",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "958aac68cfc6d27435cc79a3c65703108634ef7a152862a846aa8581c26bb2e6",
+    "qa": "listen",
+    "heard": "Beee, én nem ugrom, fáradt vagyok.",
+    "why": "word error rate 0.167, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -126038,6 +127257,23 @@
    }
   ]
  },
+ "ed9d7d0fa8561ad9dfd8": {
+  "text": "Az első bárány is fáradt. A második bárány is fáradt.",
+  "chars": 53,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3cb7aee2c182274c1b529b77b78312cb908090485b6fd0691bb3582f75212860",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "01b9842d633c592c87c964950ca0c11e43970f47f1ce01c88ed306599745dbbf",
+    "qa": "pass"
+   }
+  ]
+ },
  "edb10388beacf7d72a3e": {
   "text": "Egy fiú segít.",
   "chars": 14,
@@ -127190,6 +128426,23 @@
    {
     "voice": "m",
     "sha256": "32c7291e2cecf3c4d0e64ce49c4c765bda208dac1118b9c219cf3e917ee091b2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ef83a381e2c9202568d1": {
+  "text": "Éjszaka van. Péter nem alszik.",
+  "chars": 30,
+  "bundle": "bedtime-stories-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "762d25999eb8eb2154ebbe08e7129995c7efcd37483d1e01c37a7d7ae9256c3e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3066d1925e1dd80c9589f09aa4284a1be416d073475a69d09ffd1761235d6920",
     "qa": "pass"
    }
   ]
@@ -128647,8 +129900,8 @@
    {
     "voice": "m",
     "sha256": "f68482655e4c5b44b46b60487842799c1bca4e3ffecc3db08f601b561f600d02",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -130603,8 +131856,8 @@
    {
     "voice": "f",
     "sha256": "93c7c325edd34914092f9a9ca882bac4c8157f408ab3eea73945e19dec5bf1ee",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -134720,8 +135973,8 @@
    {
     "voice": "f",
     "sha256": "a256eaf27e5e0136a0514392927f33c469a022736314026aaa1e9268abe4a519",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
