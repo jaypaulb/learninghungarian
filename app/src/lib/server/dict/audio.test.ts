@@ -1,11 +1,11 @@
-import { existsSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { clipFor, plan, rawName, wordVoice } from '../../../../scripts/dict/build-audio.mjs';
-import { CommonsStop, commonsTitle, politeFetch, usable } from '../../../../scripts/dict/commons.mjs';
+import { CommonsStop, commonsTitle, download, politeFetch, usable } from '../../../../scripts/dict/commons.mjs';
 import { addClip } from '../../../../scripts/audio-manifest.mjs';
-import { buyTake } from '../../../../scripts/audio-synth.mjs';
+import { buyTake, makeClip } from '../../../../scripts/audio-synth.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 
 const info = (License: string, Artist: string, LicenseShortName = 'CC BY-SA 4.0') => ({
@@ -86,6 +86,47 @@ describe('a resumed build', () => {
     expect(rawName(job('A.ogg', 'Ann'))).toBe(rawName(job('A.ogg', 'Ann')));
     expect(rawName(job('B.ogg', 'Ann'))).not.toBe(rawName(job('A.ogg', 'Ann')));
     expect(rawName(job('A.ogg', 'Ben'))).not.toBe(rawName(job('A.ogg', 'Ann')));
+  });
+});
+
+describe('a downloaded recording', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const good = 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Hu-x.ogg';
+  const answer = (body: Uint8Array, { status = 200, url = good, headers = {} } = {}) => {
+    const res = new Response(body, { status, headers: { 'content-type': 'audio/mpeg', ...headers } });
+    Object.defineProperty(res, 'url', { value: url });
+    vi.stubGlobal('fetch', async () => res);
+    return download(good, 0);
+  };
+  const bytes = new Uint8Array([1, 2, 3]);
+
+  it('is taken when whole, audio and from upload.wikimedia.org', async () => {
+    await expect(answer(bytes, { headers: { 'content-length': '3' } })).resolves.toEqual(Buffer.from(bytes));
+    await expect(answer(bytes, { headers: { 'content-type': 'application/ogg' } })).resolves.toHaveLength(3);
+  });
+
+  it.each([
+    ['another status', { status: 206 }, /HTTP 206/],
+    ['another host', { url: 'https://example.com/x.mp3' }, /ended at/],
+    ['another content type', { headers: { 'content-type': 'text/html' } }, /content type/],
+    ['a size said to be too large', { headers: { 'content-length': '6000000' } }, /6000000 bytes/],
+    ['a cut-off file', { headers: { 'content-length': '4' } }, /3 of 4 bytes/]
+  ])('is refused for %s', async (_, how, why) => {
+    await expect(answer(bytes, how)).rejects.toThrow(why);
+  });
+
+  it('is refused when more arrives than one word takes, or nothing', async () => {
+    await expect(answer(new Uint8Array(5_000_001))).rejects.toThrow(/more than/);
+    await expect(answer(new Uint8Array())).rejects.toThrow(/empty/);
+  });
+
+  it('is not kept when no clip can be made of it', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'w12-'));
+    const raw = join(dir, 'x.mp3');
+    writeFileSync(raw, 'not audio');
+    const credit = { source: 'commons', author: 'a', licence: 'CC0', sourceUrl: 's' };
+    await expect(makeClip({}, { voice: 'commons', text: 'vár', file: join(dir, 'no.mp3'), raw, bundle: 'd', credit })).rejects.toThrow();
+    expect(existsSync(raw)).toBe(false);
   });
 });
 

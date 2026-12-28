@@ -186,6 +186,12 @@ export async function makeClip(manifest, { voice, text, file, raw, bundle, take,
     try {
       postProcess(raw, done, text);
     } catch (e) {
+      // A recording costs nothing: a bad download is fetched again, not kept for every later run.
+      if (credit) {
+        dropTake(raw);
+        rmSync(done, { force: true });
+        throw e;
+      }
       throw new Error(`${/** @type {Error} */ (e).message}\nThe download is kept in ${raw}: the next run uses it. Delete ${raw}* to fetch the clip again.`);
     }
     installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));

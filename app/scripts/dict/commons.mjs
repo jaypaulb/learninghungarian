@@ -83,6 +83,40 @@ export async function politeFetch(/** @type {string} */ url, pause = FILE_PAUSE)
   }
 }
 
+/** One recorded word; anything near this is not one. */
+const MAX_BYTES = 5_000_000;
+
+/**
+ * The bytes of one recording. Only a whole, small audio file from upload.wikimedia.org is taken:
+ * what is kept here is used by every later run.
+ */
+export async function download(/** @type {string} */ url, pause = FILE_PAUSE) {
+  const res = await politeFetch(url, pause);
+  const type = res.headers.get('content-type') ?? '';
+  const length = res.headers.get('content-length');
+  const refuse = (/** @type {string} */ why) => {
+    res.body?.cancel().catch(() => {});
+    return new Error(`download refused: ${why}`);
+  };
+  if (res.status !== 200) throw refuse(`HTTP ${res.status}`);
+  if (!res.url.startsWith('https://upload.wikimedia.org/')) throw refuse(`it ended at ${res.url || 'an unknown address'}`);
+  if (!/^(audio\/|application\/ogg\b)/i.test(type)) throw refuse(`content type "${type}"`);
+  if (Number(length) > MAX_BYTES) throw refuse(`${length} bytes`);
+  const parts = [];
+  let received = 0;
+  for await (const part of res.body ?? []) {
+    received += part.length;
+    if (received > MAX_BYTES) throw new Error(`download refused: more than ${MAX_BYTES} bytes`);
+    parts.push(part);
+  }
+  // A compressed answer's length is that of the compressed bytes, which are not what arrives here.
+  if (length !== null && !res.headers.has('content-encoding') && received !== Number(length)) {
+    throw new Error(`download refused: ${received} of ${length} bytes`);
+  }
+  if (!received) throw new Error('download refused: empty');
+  return Buffer.concat(parts);
+}
+
 /**
  * `usable` of every title, 50 to a request. A missing file is null.
  * @param {string[]} titles

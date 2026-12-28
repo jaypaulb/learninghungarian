@@ -18,7 +18,7 @@ import { audioId, quotaCheck } from '../audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, clipName, hasVoice, loadManifest } from '../audio-manifest.mjs';
 import { KEY, buyTake, lockDownloads, makeClip, subscription, unpaid } from '../audio-synth.mjs';
 import { takeImportTurn } from '../import-lock.mjs';
-import { CommonsStop, commonsInfo, commonsTitle, politeFetch } from './commons.mjs';
+import { CommonsStop, commonsInfo, commonsTitle, download } from './commons.mjs';
 
 const RAW_DIR = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
 /** What Commons said about each file, so that a second run does not ask again. */
@@ -233,10 +233,7 @@ async function main() {
 
   const recording = async (/** @type {typeof jobs[number]} */ j) => {
     const r = /** @type {NonNullable<typeof j.recording>} */ (j.recording);
-    const res = await politeFetch(r.url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const audio = Buffer.from(await res.arrayBuffer());
-    if (!audio.length) throw new Error('empty download');
+    const audio = await download(r.url);
     mkdirSync(RAW_DIR, { recursive: true });
     writeFileSync(`${rawFile(j)}.part`, audio);
     renameSync(`${rawFile(j)}.part`, rawFile(j));
