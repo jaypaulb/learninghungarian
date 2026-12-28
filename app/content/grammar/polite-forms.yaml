@@ -1,0 +1,82 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: polite-forms
+title: "Being polite: Ön, kérek, legyen szíves"
+summary: "With Ön, the polite you, use the he or she form of the verb and the his or her ending on things: Hogy van? Mi az Ön neve?"
+level: A2
+skill: greetings
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-greetings, a2-food-restaurant]
+related: [personal-pronouns, possessive-endings]
+drill: drill-polite-forms
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "legyen szíves"
+  - "Hogy van?"
+  - "Mi az Ön neve?"
+  - "Ön hol lakik?"
+  - "Önök mit kérnek?"
+  - "Hogy vagy?"
+  - "Egy kávét kérek"
+  - "Kérem a számlát!"
+  - "Szeretnék fizetni"
+  - "Jó napot kívánok"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To officials, older people and adults you do not know, Ön (you) is the safe choice, and
+        Önök to several people. The verb then has the he or she form, or the they form: Ön hol
+        lakik? (Where do you live?), Önök mit kérnek? (What would you like?). With friends, family
+        and children, use te and ti.
+  - type: prose
+    payload:
+      text: >-
+        Ön is usually left out. Then the verb shows that you are being polite: Hogy van? (How are
+        you?), beside Hogy vagy? to a friend. Things that belong to the person have the his or her
+        ending: az Ön neve (your name).
+  - type: prose
+    payload:
+      text: >-
+        To ask for something, use kérek (I would like) with an indefinite object, and kérem with a
+        definite one: Egy kávét kérek, but Kérem a számlát! (The bill, please!) Please is legyen
+        szíves to a person you call Ön, and légy szíves to a friend. Szeretnék is also polite:
+        Szeretnék fizetni (I would like to pay).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Meaning", "To a friend", "Polite"]
+      handTyped: { why: "whole phrases, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["How are you?", "Hogy vagy?", "Hogy van?"]
+        - ["Where do you live?", "Hol laksz?", "Hol lakik?"]
+        - ["What would you like?", "Mit kérsz?", "Mit kér?"]
+        - ["Do you speak English?", "Beszélsz angolul?", "Beszél angolul?"]
+        - ["please", "légy szíves", "legyen szíves"]
+        - ["hello, good day", "Szia!", "Jó napot kívánok!"]
+  - type: example
+    payload:
+      hungarian: "Jó napot kívánok! Egy kávét kérek."
+      english: "Good day! A coffee, please."
+  - type: example
+    payload:
+      hungarian: "Kérem a számlát!"
+      english: "The bill, please!"
+  - type: example
+    payload:
+      hungarian: "Elnézést, Ön beszél angolul?"
+      english: "Excuse me, do you speak English?"
+  - type: callout
+    payload:
+      text: >-
+        Keep to one of the two with the same person. After Jó napot kívánok, ask Hogy van?, not
+        Hogy vagy? If the other person offers to use te, change everything.
