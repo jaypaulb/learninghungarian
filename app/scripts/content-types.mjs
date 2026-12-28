@@ -623,7 +623,7 @@ const scenarios = {
     return `${docs.length} scenarios`;
   },
 
-  // Spoken by the Piper service when asked for, never pre-generated.
+  // Spoken by ElevenLabs when asked for (server/speech/tts.ts), never pre-generated.
   audioStrings: () => [],
 
   // For content:qa. Hungarian: the partner's opening line and the hint phrases (`hu`). Everything

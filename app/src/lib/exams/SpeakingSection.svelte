@@ -5,6 +5,7 @@
   import { onDestroy, onMount, tick } from 'svelte';
   import { invalidateAll } from '$app/navigation';
   import { startRecording, type Recording } from '$lib/speech/record';
+  import { voice as chosen } from '$lib/voice';
   import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '$lib/conversation';
   import {
     GRACE_MS,
@@ -92,9 +93,9 @@
   // -- the other two voices --------------------------------------------------
   const player = typeof Audio === 'undefined' ? null : new Audio();
   const spoken = new Map<string, string>();
-  const VOICES = { examiner: 'imre', partner: 'anna' } as const;
   async function play({ role, text }: Pick<TalkLine, 'role' | 'text'>) {
-    const voice = VOICES[role as keyof typeof VOICES];
+    // The examiner has the voice the learner chose, the other candidate the other one.
+    const voice = (role === 'examiner') === ($chosen === 'f') ? 'f' : 'm';
     let url = spoken.get(`${voice}:${text}`);
     if (!url) {
       const res = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice }) }).catch(() => null);

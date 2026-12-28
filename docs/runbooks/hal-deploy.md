@@ -5,7 +5,7 @@ names, paths and addresses are not in here: they are in a private settings file 
 
 Rehearsed from start to finish on 2026-12-28, on a stand-in for the production stack (its own Docker, Traefik
 in the live version, a shared Postgres): sections 2 to 7, 6.5 and 9, both ways back, and the restore drill. Not
-rehearsed: real certificates, the stack's sign-in, and sections 10, "Language service" and "Speech service".
+rehearsed: real certificates, the stack's sign-in, and sections 10, "Language service" and "Spoken replies".
 
 ## 0. How production is arranged
 
@@ -314,21 +314,24 @@ compose up -d nyolc-nlp
 Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
 (`compose up -d --pull never nyolc`).
 
-## Speech service (`nyolc-tts`)
+## Spoken replies
 
-Needed only once a feature speaks AI replies. `deploy/hal/nyolc-tts.yml` runs Piper on the internal network only.
+ElevenLabs speaks the replies of the conversation partner and the examiner. Off until step 2 is done; what
+the limit counts is in [ai-routing.md](../ai-routing.md#spoken-replies).
 
-```bash
-docker build -t nyolc-tts:latest services/tts
-docker save nyolc-tts:latest | on 'docker load'
-on 'mkdir -p appdata/nyolc-tts'
-put deploy/hal/nyolc-tts.yml "$SERVICES/nyolc-tts.yml"
-on "bash -s -- '$COMPOSE_FILE' nyolc-tts" < deploy/hal/add-include.sh
-compose up -d nyolc-tts
-```
+1. Remove the old speech container `nyolc-tts`, if it is there. Its image and `appdata/nyolc-tts` can go too:
 
-Set `NYOLC_TTS_BASE_URL=http://nyolc-tts:8000` in the stack's `.env` and recreate the site, as above. Roll
-back by removing that line and recreating the site: speaking then answers 503 and nothing else changes.
+   ```bash
+   compose rm -sf nyolc-tts
+   on "sed -i '/\\/nyolc-tts\\.yml\$/d' '$COMPOSE_FILE' && rm -f '$SERVICES/nyolc-tts.yml' && sed -i '/^NYOLC_TTS_BASE_URL=/d' .env"
+   ```
+
+2. Add `ELEVENLABS_API_KEY=…` to `secrets/nyolc.env` by hand (a key of its own with a credit limit, from
+   the password store, never on a command line), and
+   the characters a month, for example `NYOLC_SPEECH_MONTHLY_CHARACTERS=20000`, to the stack's `.env`. Then recreate
+   the site (`compose up -d --pull never nyolc`).
+
+To switch it off, set the limit to 0 and recreate the site: speaking then answers 503 and nothing else changes.
 
 ## 7. Backup
 

@@ -13,7 +13,7 @@ import { unpack } from '../../../../scripts/asset-bundles.mjs';
 import { loadManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { VOICES } from '../../../../scripts/audio-lib.mjs';
+import { VOICES } from '../../../../scripts/voices.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'audio-scripts-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));

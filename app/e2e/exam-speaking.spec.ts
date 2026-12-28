@@ -50,6 +50,13 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await send(page, 'Menjünk a parkba!');
   await expect(talk(page).locator('[data-role="partner"]').first()).toContainText('Other candidate');
   await expect(talk(page).locator('[data-role="examiner"]').first()).toContainText('Examiner');
+  // The examiner speaks in the voice the learner chose, the other candidate in the other one.
+  for (const [role, voice] of [['examiner', 'f'], ['partner', 'm']]) {
+    const spoke = page.waitForResponse('**/api/speak');
+    await talk(page).locator(`[data-role="${role}"]`).first().getByRole('button', { name: /^Play:/ }).click();
+    expect((await spoke).status()).toBe(200);
+    expect((await spoke).request().postDataJSON()).toMatchObject({ voice });
+  }
 
   // Spoken: what was heard is put in the box, and nothing is sent by itself.
   await page.getByRole('button', { name: '🎤 Speak your reply' }).click();

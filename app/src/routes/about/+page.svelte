@@ -123,7 +123,10 @@
       result is saved. In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same
       goes for your lines in the speaking part of a mock exam), so
-      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. The tutor and
+      don’t say anything private there either: personal details you type or say in a line go to it as written. Your email address is not sent with them. When you press the speaker button beside a line, or have
+      replies played aloud, the text of that line is sent to ElevenLabs, which speaks it, without your name,
+      email address or account. The sound is kept, without the text and without a note of who asked, so that
+      the same line need not be sent again. The tutor and
       conversation practice are limited per person and per day.
     </p>
   </section>
@@ -131,7 +134,8 @@
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">The voices</h2>
     <p>
-      The spoken audio is synthetic, made with ElevenLabs. You can switch between a female and a male
+      The spoken audio is synthetic, made with ElevenLabs, and so are the replies you have read aloud in a
+      conversation. You can switch between a female and a male
       voice in the header; your choice is remembered in this browser only. Synthetic voices can slip
       on stress or rhythm, so treat them as a guide, not a native speaker.
     </p>

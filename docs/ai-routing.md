@@ -78,3 +78,49 @@ Amounts are rounded up to 0.0001 USD, so very cheap calls are counted a little h
 `/admin/ai` shows the month's cap, reserved and spent amounts and the answered requests per job.
 The tutor is shown as unavailable when the largest possible request would no longer fit under the cap.
 The learner's daily limits (`AI_DAILY_LIMIT`, `AI_GLOBAL_DAILY_LIMIT`) apply as before.
+
+## Spoken replies
+
+The conversation partner on `/speak` and the examiner of a mock exam can be heard. `POST /api/speak`
+(`server/speech/tts.ts`) has ElevenLabs speak one line, of at most 400 characters, in the voice the visitor
+chose. It is not a job of `chat()`: ElevenLabs bills characters, not tokens, and a clip that is played must not
+use up a learner's daily AI requests. So it has a limit of its own, **beside** `AI_MONTHLY_BUDGET_USD`:
+
+- `SPEECH_MONTHLY_CHARACTERS`: the characters that may be sent in a calendar month (UTC). **Default 0:
+  spoken replies are off**, also those already bought. Anything but a whole number of 0 or more is off too.
+- `ELEVENLABS_API_KEY`: without it, production answers 503. Elsewhere a silent clip is played, so no test calls ElevenLabs.
+
+Off, over the limit, or with ElevenLabs failing, `/api/speak` answers 503 and the page keeps showing the text.
+The log says which it was.
+
+**The limit is taken before the call**, in one update of the month's row in `speech_months`, so requests at the
+same moment cannot pass it together. A request that ElevenLabs turned away (400, 401, 402, 403, 404, 422, 429)
+is given back. Every other failure stays counted, because it may have been billed. To see the month:
+`SELECT * FROM speech_months`.
+
+**A clip is bought once.** The MP3 is kept in the table `speech_clips` under a hash of the request (text, voice,
+model and settings), so a new container still has it. A clip that is there costs nothing, and two requests
+for the same line at the same moment buy one. The table holds at most 200 MB, about three and a half hours of
+speech; the clips not played for longest go first. `backup` leaves their data out of its dump;
+the production stack's own nightly dump has them. The text is not stored.
+
+A learner may ask for 60 clips a minute, and nothing else limits one person: a single account could use up
+the month. **Give the server an ElevenLabs key of its
+own, with a credit limit**: the account also pays for the course audio.
+
+**The model** is `REPLY_MODEL` in `app/scripts/voices.mjs`, where the voices are too. Measured on 2026-12-28
+from the workstation, with the request the site sends. The first byte is timed for a reply of 200 characters,
+three times; the replies were read back by the speech check:
+
+| Model | First byte, 200 characters | First byte, ten short replies | Heard right | Credits for 200 characters |
+|---|---|---|---|---|
+| `eleven_v3` (course audio) | 4.5 to 4.9 s | 1.2 to 2.0 s | 9 of 10 | 97 |
+| `eleven_v4_turbo` | 2.6 to 3.4 s | 0.7 to 1.6 s | 10 of 10 | 48 |
+| `eleven_v3_conversational` | 1.9 to 2.3 s | 0.4 to 0.8 s | 9 of 10 | 48 |
+| `eleven_flash_v2_5` | 0.5 to 2.0 s | 0.2 to 1.2 s | 10 of 10 | 48 |
+
+"Heard right" ignores how a number is written (`500` for `ötszáz` (five hundred)). Both misses were a price
+heard as another price. The two models without a miss then read eight lines full of numbers and abbreviations, and three
+lines four times more. `eleven_v4_turbo` had all 20 right. `eleven_flash_v2_5` had 14 of 20: twice it said another year,
+and four times it turned `pl.` (for example) into another word. In a course a wrong number is worse than a second's
+wait, so the site uses `eleven_v4_turbo`.

@@ -1,16 +1,16 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { MAX_SPEAK_CHARS, PIPER_VOICES, speak } from '$lib/server/speech/tts';
+import { MAX_SPEAK_CHARS, speak } from '$lib/server/speech/tts';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
-  // Line breaks are normal in a reply; the service refuses any control character.
-  const text = typeof body?.text === 'string' ? body.text.replace(/\s+/g, ' ').trim() : '';
-  const voice = PIPER_VOICES.find((v) => v === body?.voice);
+  // Line breaks are normal in a reply. The model acts out [tags] instead of reading them.
+  const text = typeof body?.text === 'string' ? body.text.replace(/[\s<>[\]]+/g, ' ').trim() : '';
+  const voice = (['f', 'm'] as const).find((v) => v === body?.voice);
   if (!/[\p{L}\p{N}]/u.test(text) || /[\p{Cc}\p{Cs}]/u.test(text) || !voice) {
-    throw error(400, `expected { text, voice: ${PIPER_VOICES.join('|')} }`);
+    throw error(400, 'expected { text, voice: f|m }');
   }
   if (text.length > MAX_SPEAK_CHARS) throw error(413, `text is longer than ${MAX_SPEAK_CHARS} characters`);
 
