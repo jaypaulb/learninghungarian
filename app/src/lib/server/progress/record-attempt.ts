@@ -2,6 +2,7 @@ import { getDb } from '$lib/server/db';
 import {
   exercises,
   exerciseProgress,
+  exerciseTags,
   lessonProgress,
   exerciseSrsItems,
   lessons,
@@ -10,7 +11,7 @@ import {
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { isSwitchedOff } from '$lib/features';
-import { PRACTISES, ratingFor } from '$lib/engine/scheduler';
+import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
 import { logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { scheduleReview } from './schedule-review';
@@ -53,7 +54,8 @@ export async function recordAttemptIn(
     source: source ?? (ex.lessonId ? 'lesson' : ex.storyId ? 'story' : 'assessment')
   });
   if (!stored) return false;
-  await updateSkills(tx, userId, exerciseId, result, stored.occurredAt);
+  const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
+  await updateSkills(tx, userId, tags.map((t) => t.tag), result, stored.occurredAt);
 
   // -- exercise aggregate --------------------------------------------------
   const existing = (
@@ -113,22 +115,35 @@ export async function recordAttemptIn(
   // -- SRS advance -----------------------------------------------------------
   const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
   const skill = lesson.skillTags[0] ?? 'reading';
-  const { modality, direction } = PRACTISES[ex.type] ?? { modality: 'text', direction: 'production' };
-  const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
-
   const linked = await tx
     .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
     .from(exerciseSrsItems)
     .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
     .where(eq(exerciseSrsItems.exerciseId, exerciseId));
 
-  for (const { srsItemId, payload } of linked) {
+  await reviewItems(tx, userId, linked, skill, ex.type, result, stored, ex.type === 'card_flip' ? selfGraded : undefined);
+  return true;
+}
+
+/** Review the cards that one stored answer practised. `type` is the exercise type it was asked with. */
+export async function reviewItems(
+  tx: Tx,
+  userId: string,
+  items: { srsItemId: string; payload: unknown }[],
+  skill: string,
+  type: string,
+  result: AnswerClass,
+  stored: { eventId: string; occurredAt: Date },
+  selfGraded?: SelfGrade
+): Promise<void> {
+  const { modality, direction } = PRACTISES[type] ?? { modality: 'text', direction: 'production' };
+  const rating = ratingFor(result, selfGraded);
+  for (const { srsItemId, payload } of items) {
     // Grammar items have nothing to play in review, so they stay text cards.
     const audible = !!(payload as { audioUrl?: string }).audioUrl;
     const key = { skill, modality: audible ? modality : 'text', direction };
     await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
   }
-  return true;
 }
 
 /** Touch last-visited (lesson page load). */

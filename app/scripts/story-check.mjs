@@ -8,8 +8,7 @@ import { udTags } from '../src/lib/engine/morph/ud-tags.ts';
 /**
  * @typedef {import('../src/lib/engine/story').Story} Story
  * @typedef {import('../src/lib/engine/story').StoryToken} StoryToken
- * @typedef {import('../src/lib/server/dict/lookup').Candidate & { composed?: true }} Candidate
- *   composed: könyvemet, which the look-up works out from könyvem and never calls certain
+ * @typedef {import('../src/lib/server/dict/lookup').Candidate} Candidate
  * @typedef {import('../src/lib/server/dict/lookup').Candidates} Candidates
  * @typedef {import('../src/lib/server/nlp/client').Analysis} Analysis
  * @typedef {import('../src/lib/server/nlp/client').Token} ServiceToken

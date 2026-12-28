@@ -20,6 +20,7 @@ import {
   check
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 import type { Illustration, StoryPhrase, StorySeries, StoryToken } from '../../engine/story';
 
@@ -472,6 +473,33 @@ export const examAttempts = pgTable(
     scores: jsonb('scores').$type<Scores>() // set when the attempt is finished
   },
   (t) => [index().on(t.userId, t.examId)]
+);
+
+// Drills (content/drills/). Frames are replaced on every import. Answers are in attempt_log, with
+// source `drill` and ref `drill:<drill id>:<frame id>:<filler>`.
+export const drills = pgTable('drills', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  skill: text('skill').notNull(), // an id from content/skills.yaml
+  level: cefrTier('level').notNull(),
+  status: lessonStatus('status').notNull(),
+  srs: jsonb('srs').$type<string[]>().notNull(), // srs_items that every answer reviews
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull(),
+  retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such drill
+});
+
+export const drillFrames = pgTable(
+  'drill_frames',
+  {
+    drillId: text('drill_id')
+      .notNull()
+      .references(() => drills.id, { onDelete: 'cascade' }),
+    id: text('id').notNull(),
+    position: integer('position').notNull(),
+    frame: jsonb('frame').$type<DrillFrame>().notNull()
+  },
+  (t) => [primaryKey({ columns: [t.drillId, t.id] })]
 );
 
 // ---------------------------------------------------------------------------

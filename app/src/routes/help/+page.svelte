@@ -2,8 +2,12 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import { isSwitchedOff, MENU } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
+
+  // Areas behind a switch are described only while they are on.
+  const practice = !isSwitchedOff('/practice');
 
   const contents = [
     ['menu', 'Finding your way'],
@@ -12,6 +16,7 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ['tutor', 'Tutor'],
@@ -60,10 +65,12 @@
 
   {#snippet menu()}
     <p>
-      The menu has four places: <a href="/" class={link}>Today</a>, <a href="/learn" class={link}>Learn</a>,
-      <a href="/review" class={link}>Review</a> and <a href="/tutor" class={link}>Tutor</a>, each with its
-      Hungarian name below it. On a phone the menu is at the bottom of the screen, and More holds your account
-      and the page about privacy. On a computer everything is at the top.
+      The menu has four places: {#each MENU.primary as place, i}{i === 0 ? '' : i < MENU.primary.length - 1 ? ', ' : ' and '}<a
+          href={place.href}
+          class={link}>{place.label}</a
+        >{/each}, each with its Hungarian name below it. {#if MENU.overflow.length > 0}The other parts of the course are under More.{/if}
+      On a phone the menu is at the bottom of the screen, and More also holds your account and the page about
+      privacy. On a computer everything is at the top.
     </p>
     <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
   {/snippet}
@@ -130,6 +137,31 @@
     <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
   {/snippet}
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
+
+  {#if practice}
+    {#snippet hub()}
+      <p>
+        <a href="/practice" class={link}>Practice</a> has short drills on one point at a time, by level. Signed
+        in, each shows your score for its point. After five answers on a point, “Suggested for you” lists
+        drills for the points you find hardest, and Today may offer one too.
+      </p>
+      <p>You can use the drills without an account, but then your answers are not kept.</p>
+    {/snippet}
+    {@render section('practice', 'practice', 'The Practice page, with a suggested drill and your score for its point.', hub)}
+
+    {#snippet drill()}
+      <p>
+        Open a drill to start a round of ten sentences. Type the word in brackets with the right ending, or
+        choose between the answers. Your first answer counts. You then see the whole sentence, and can try
+        again before you press “Next”.
+      </p>
+      <p>
+        At the end you see your score and the sentences to look at again. “Another round” starts with the ones
+        you got wrong, and adds new ones.
+      </p>
+    {/snippet}
+    {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+  {/if}
 
   {#snippet checkpoints()}
     <p>

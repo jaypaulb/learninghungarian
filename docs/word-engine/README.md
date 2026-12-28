@@ -125,22 +125,44 @@ page). A reading that the language model picked among several is a suggestion: `
 it comes first in `candidates`, every other reading is kept, and `certain` is false. Show it as a
 suggestion ("probably"), with the alternatives.
 
-The candidates come in a stable order (except that the model's choice moves to the front): reliable analyses first, then by frequency rank, archaic and dialectal last, then by word, part of speech and tags. Retired words are never
-returned. `source: 'auto'` is the service's guess for a word that none of the candidates match; it has
-no meanings and no `entryId`.
+**The order of `candidates`.** The model's choice moves to the front; otherwise:
 
-`{ found: false }` means "not in our dictionary", never "not Hungarian". Many correct forms are
-missing, among them possessives with a case ending such as `könyvemet` (my book, as an object).
+1. forms the dictionary lists, in ordinary use;
+2. forms worked out from a possessive (`composed`, below);
+3. listed forms with a `usage` (`archaic`, `rare`, `dialectal`), then forms' pages and `uncertain` ones.
+
+Within a group they go by frequency rank, then word, part of speech and tags. `halászának` shows why
+group 3 is last: the dictionary lists only the archaic verb "they fished", but in modern text it is "to
+his or her fisherman". Nothing is left out, and `usage` is there to be shown beside the reading. Retired
+words are never returned. `source: 'auto'` is the service's guess for a word that none of the candidates
+match; it has no meanings and no `entryId`.
+
+`{ found: false }` means "not in our dictionary", never "not Hungarian". Many correct forms are missing.
+
+**A possessive with a case ending** such as `könyvemet` (my book, as an object) is not in the dictionary,
+but `könyvem` (my book) is. The look-up takes a fitting case ending off (`cutCase`) and looks up the rest.
+Such a reading has `composed: true` and is never certain. It is also listed beside a dictionary word
+spelled the same: `szemét` is "garbage" and "his or her eye" as an object, so it is not certain either
+(4,569 of 1.8 million spellings). It never causes a call to the language service by itself.
+
+The vowel of the ending (`-ban` or `-ben`) needs proof: the word's own `-nak`/`-nek` form, or the vowels of
+the possessive where they decide (not `i`, `í`, `é`). With no proof, or where the two disagree, there is no
+such reading: `aknamezőimban` and `keresztelőjában` are not words. Of the 77,904 such forms that
+Wiktionary itself tabulates, 76,752 (98.5%) are found this way. The other 1,152 belong to possessives that no
+word's table lists; asking for proof costs none. Not covered: the `-é` forms ("the one belonging to") with
+a further ending.
 
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
-**Inflected-form pages.** The import leaves most of Wiktionary's pages such as `házakban` ("inessive
-plural of ház") out. Some stay (those with a table of their own, or whose word is missing). A look-up drops such a row when the word it points to is a candidate.
-Otherwise it returns it with `formOf: ['ház']`: never certain, no `entryPath`, and not a headword
-(show "a form of ház"). Search and drills must filter these rows themselves.
+**Inflected-form pages.** The importer leaves out 30,278 of Wiktionary's pages such as `házakban`
+("inessive plural of ház"). About 6,700 stay as entries without a mark: those with a table of their own
+(most are possessives such as `könyvem`) or whose word is missing. The look-up recognises them by
+their meaning (a comparative such as `régebben` only if it has no table) and drops one when the word it points to is a candidate. Otherwise it returns it with
+`formOf: ['ház']`: never certain, no `entryPath`, and not a headword (show "a form of ház"). Search
+and drills must filter these rows themselves.
 
-**Service calls.** None without a context, and none for a form with one reading. Otherwise one per
+**Service calls.** None without a context, and none for a form with one reading in the dictionary. Otherwise one per
 distinct sentence, however many of its words are asked about; so a page of text costs nothing until a
 word is tapped, and at most one call per sentence. At most four calls wait at a time: beyond that, or
 if the service fails, the answer comes from the dictionary with `certain: false`. Results (5,000) and
@@ -156,8 +178,49 @@ parameter is 400.
 { found: false, form }
 // or
 { found: true, form, certain, chosenByModel, formOf?, source: 'dictionary' | 'auto', accentInsensitive,
-  lemma, pos, tags, uncertain, glosses /* first three */, level, entryId, entryPath,
-  candidates: [{ entryId, lemma, pos, tags, uncertain, formOf?, glosses, level, entryPath }] }
+  lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, glosses /* first three */, level, entryId, entryPath,
+  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, formOf?, glosses, level, entryPath }] }
 ```
 
 `entryPath` (`/dictionary/<lemma>`) exists only while the dictionary area is switched on.
+
+## Explaining the endings
+
+`app/src/lib/engine/morph/`: `labels.ts` says what each tag means, `suffixes.ts` divides the word.
+Every reading of the look-up carries both. They cost no call to the language service.
+
+- **`labels`** (`[{ tags, label, explanation }]`), one per ending, in the order of the endings:
+  `házakban` gives "plural", "in". Show these always. `sg`, `nominative` and the `present` of a mood
+  are left out when there is something else to say. Empty when the reading has no tags.
+- **`parts`** (`[{ text, label, tags, stem? }]`), the division `ház|ak|ban`. It is there only when it is
+  certain *for that reading*: what is left must be the dictionary form, apart from a final `a`/`e` made
+  long (`almá|t`) and the `-ik` of an `-ik` verb (`dolgoz|om`). Never there for an uncertain analysis, an
+  inflected-form page, a match that ignores accents, or the language model's own guess (`auto`).
+- **A division is only as sure as its reading.** Where the reply is not `certain`, show the first
+  reading's division as "probably", with the other candidates and theirs.
+
+The conventions are in the header of `explain.gold.tsv`. The stem is the dictionary's word, which can have
+an ending of its own (`nagyobb` (bigger) in `nagyobb|ak`).
+
+### How accurate it is
+
+`explain.test.ts` runs 391 hand-divided forms and fails on any wrong division, or if fewer than 90% of the
+forms that can be divided are.
+
+| Group | Divided correctly | Refused correctly | Wrong | Missed |
+|---|---|---|---|---|
+| All 391 | 284 | 107 | 0 | 0 |
+| Nouns, without the next row | 118 | 52 | 0 | 0 |
+| Nouns with an owner and a case ending | 52 | 15 | 0 | 0 |
+| Verbs | 93 | 32 | 0 | 0 |
+| Adjectives, numbers, pronouns, names | 21 | 8 | 0 | 0 |
+
+The gold set was written from grammar before the code, by the same agent. Codex and Gemini each divided
+all 391 forms blind; Codex differed on 2 and Gemini on 1 (the file header has them).
+**No native speaker has reviewed it.** Because one author wrote both, a second check used 240 random forms of the
+full dictionary: Codex divided them blind and agreed with 179 of the 180 the code had divided. The other,
+`engedelmévé`, belongs to an inflected-form page, which the look-up never divides.
+
+Known to be refused although they could be divided: `-hat/-het` with the subjunctive (`olvashassak`), the
+older `-nők` and `-ék` forms, and `-val/-vá` after a two-letter or double consonant (`heggyel`, `tollal`),
+where the spelling hides the stem.
