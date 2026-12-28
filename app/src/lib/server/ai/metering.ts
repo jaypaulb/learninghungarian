@@ -1,6 +1,7 @@
 import { getDb } from '$lib/server/db';
 import { aiUsage } from '$lib/server/db/schema';
 import { and, eq, sql } from 'drizzle-orm';
+import type { Job } from './routes';
 
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT ?? 100);
 // Whole-site ceiling per day, so a public launch cannot run up an unbounded API bill.
@@ -28,17 +29,26 @@ export async function checkQuota(userId: string): Promise<{ used: number; limit:
   return { used, limit: DAILY_LIMIT };
 }
 
-export async function recordUsage(userId: string, inputTokens: number, outputTokens: number) {
+export async function recordUsage(userId: string, job: Job, inputTokens: number, outputTokens: number) {
   const db = getDb();
   await db
     .insert(aiUsage)
-    .values({ userId, day: today(), requests: 1, inputTokens, outputTokens })
+    .values({ userId, day: today(), requests: 1, inputTokens, outputTokens, jobs: { [job]: 1 } })
     .onConflictDoUpdate({
       target: [aiUsage.userId, aiUsage.day],
       set: {
         requests: sql`${aiUsage.requests} + 1`,
         inputTokens: sql`${aiUsage.inputTokens} + ${inputTokens}`,
-        outputTokens: sql`${aiUsage.outputTokens} + ${outputTokens}`
+        outputTokens: sql`${aiUsage.outputTokens} + ${outputTokens}`,
+        jobs: sql`jsonb_set(${aiUsage.jobs}, ARRAY[${job}::text], to_jsonb(coalesce((${aiUsage.jobs}->>${job}::text)::int, 0) + 1))`
       }
     });
+}
+
+/** Answered requests per job in a month ('2026-12'). */
+export async function callsByJob(month: string): Promise<Record<string, number>> {
+  const { rows } = await getDb().execute(sql`
+    SELECT j.key AS job, sum(j.value::int) AS calls FROM ai_usage, jsonb_each_text(ai_usage.jobs) j
+    WHERE ai_usage.day LIKE ${month + '-%'} GROUP BY j.key`);
+  return Object.fromEntries(rows.map((r) => [r.job as string, Number(r.calls)]));
 }

@@ -1,0 +1,42 @@
+# The ten pictures for the owner's taste check of the style. They are not site content,
+# so they stay out of the manifest: uv run tools/illustrate/make.py <this file> --out docs/screens/R07/samples
+- id: cat-on-roof
+  seed: 101
+  alt: A cat sitting on a tiled roof under a crescent moon.
+  prompt: A small orange cat sitting on a tiled rooftop at night, a crescent moon and a few stars above, quiet town roofs behind.
+- id: family-at-table
+  seed: 202
+  alt: A family eating soup together at a kitchen table.
+  prompt: Exactly three people at a round wooden kitchen table eating soup, namely a mother on the left, a father on the right and their one little daughter between them in the middle. A lamp hangs above the table.
+- id: yellow-tram
+  seed: 303
+  alt: A yellow tram going along a street with trees.
+  prompt: A long low yellow European city tram made of two joined carriages with many large windows, gliding on steel rails in a tree-lined street, a pantograph on its roof touching an overhead wire. Its bottom edge skirts the rails and no rubber tyres are visible. A few simple old buildings behind, sunny morning.
+- id: child-asleep
+  seed: 104
+  alt: A child asleep in bed with a teddy bear.
+  prompt: A little boy fast asleep in a cosy bed, hugging a brown teddy bear, moonlight coming through the window.
+- id: dog-in-garden
+  seed: 105
+  alt: A dog running after a red ball in a garden.
+  prompt: A happy puppy running across a green garden after a red ball, flowers and a wooden fence behind.
+- id: market-stall
+  seed: 106
+  alt: A woman selling apples at a market stall.
+  prompt: A kind grandmother with a headscarf handing a red apple to a child at a market stall full of apples and pumpkins, striped awning.
+- id: boat-on-lake
+  seed: 207
+  alt: A small boat on a calm lake at sunset.
+  prompt: A small sailing boat on a wide calm lake at sunset, gentle hills on the far shore, two ducks swimming in the foreground, their lower halves hidden under the water with small ripples around them.
+- id: rainy-window
+  seed: 108
+  alt: A girl watching the rain from a window.
+  prompt: A little girl with her chin on her hands watching raindrops through a window, a mug of cocoa beside her, a cat on the sill.
+- id: forest-path
+  seed: 109
+  alt: A hedgehog and a rabbit walking along a forest path.
+  prompt: A hedgehog and a rabbit walking side by side along a winding forest path in autumn, tall trees and fallen leaves, a few mushrooms.
+- id: snowy-house
+  seed: 310
+  alt: A little house in the snow with a light in the window.
+  prompt: A little house with a warm lit window in deep snow on a winter evening, exactly one snowman standing in the snow well in front of the house. A thin curl of smoke rises only from the brick chimney on the roof.

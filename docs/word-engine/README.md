@@ -17,8 +17,9 @@ node scripts/dict/make-sample.mjs <extract.jsonl.gz> <hu_50k.txt>   # rebuild th
 
 `scripts/dev-setup.sh` imports `scripts/dict/sample-hu.jsonl` (2,000 words: every course `vocab:` word,
 filled up with frequent ones chosen with [FrequencyWords](https://github.com/hermitdave/FrequencyWords),
-CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports the full file
-(cached in `~/.cache/magyarul/`; delete the file there to get a newer one).
+CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` imports the Hungarian lines of the extract below
+(fetched from the private assets repository, cached in `~/.cache/magyarul/`). `--raw-dictionary`
+downloads and imports the raw 3 GB file instead, for moving to a newer source.
 
 ## The imported data
 
@@ -28,9 +29,9 @@ CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports th
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 77,180 words, 2,258,658 forms |
-| Forms flagged `uncertain` | 1,768 |
-| Forms with an unmapped tag | 227 |
+| Rows after import | 46,902 words, 2,252,103 forms (30,278 pages for a single inflected form left out) |
+| Forms flagged `uncertain` | 1,773 |
+| Forms with an unmapped tag | 232 |
 
 ## What later packages can rely on
 
@@ -41,6 +42,11 @@ CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports th
 - **Words spelled alike with the same part of speech are one entry** (`vesz` is both "take" and "be
   lost"; their meanings and forms are together). Anything that needs one particular sense must wait
   for a sense-level key.
+- **A page for one inflected form is not an entry.** The source has pages such as "inessive plural of
+  `ház`"; the importer (`formPageOf`) leaves them out and adds any spelling the word's own table lacks
+  to the word. A page with its own inflection table (comparatives, verbal nouns) is a word and stays.
+- **Read through `app/src/lib/server/dict/live.ts`** (`liveEntries`, `liveForms`), which leaves out
+  retired words. A query of your own must filter `retired_at IS NULL`; a retired word keeps its forms.
 - **`dict_forms` has no stable identity.** Its key is (`form`, `entry_id`, `tags`); do not reference rows.
 - **Check `uncertain`** before showing an analysis ([tags.md](tags.md#trust-dict_formsuncertain)).
 
@@ -80,8 +86,8 @@ belonging to") with a further ending.
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
-**Inflected-form pages.** The tables also hold Wiktionary's pages such as `házakban` ("inessive
-plural of ház") as words. A look-up drops such a row when the word it points to is a candidate.
+**Inflected-form pages.** The import leaves most of Wiktionary's pages such as `házakban` ("inessive
+plural of ház") out. Some stay (those with a table of their own, or whose word is missing). A look-up drops such a row when the word it points to is a candidate.
 Otherwise it returns it with `formOf: ['ház']`: never certain, no `entryPath`, and not a headword
 (show "a form of ház"). Search and drills must filter these rows themselves.
 

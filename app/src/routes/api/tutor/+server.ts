@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { tutorReply } from '$lib/server/ai/tutor';
-import { AiUnavailableError } from '$lib/server/ai/provider';
+import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
 import { checkQuota, recordUsage, QuotaError } from '$lib/server/ai/metering';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
@@ -19,16 +19,21 @@ export const POST: RequestHandler = async ({ locals, request }) => {
     throw error(400, 'expected { history: [{role: user|assistant, content}] }');
   }
 
+  // Before the quota: a tutor that is off says so, whatever the learner has used today.
+  const unavailable = () => json({ error: 'ai_unavailable' }, { status: 503 });
+  if (!(await aiAvailable('tutor_chat'))) return unavailable();
+
   try {
     await checkQuota(locals.user.id);
     const result = await tutorReply(locals.user.id, history);
-    await recordUsage(locals.user.id, result.inputTokens, result.outputTokens);
+    await recordUsage(locals.user.id, 'tutor_chat', result.inputTokens, result.outputTokens);
     return json({ reply: result.text, provider: result.provider });
   } catch (e) {
     if (e instanceof QuotaError) throw error(429, e.message);
     // Thrown before recordUsage, so it does not count against the daily quota.
-    if (e instanceof AiUnavailableError) return json({ error: 'ai_unavailable' }, { status: 503 });
+    if (e instanceof AiUnavailableError) return unavailable();
     console.error('tutor error:', e);
+    if (e instanceof AiReplyError) throw error(502, 'The tutor could not finish its answer. Try again, or ask something shorter.');
     throw error(502, 'The tutor is unavailable right now — try again in a minute.');
   }
 };

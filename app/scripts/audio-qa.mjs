@@ -1,7 +1,7 @@
 // Check each clip by speech round trip: transcribe it and compare with its text.
 // Usage is in HELP below (npm run audio:qa -- --help).
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -10,6 +10,7 @@ import { normalize } from '../src/lib/engine/validate.ts';
 import { quotaCheck, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, api, synth, postProcess } from './audio-synth.mjs';
+import { installFile } from './safe-write.mjs';
 
 const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
   -- --regen           buy failing clips of new bundles again: at most 3 takes per clip, so at most
@@ -293,8 +294,7 @@ async function main() {
       stuck = !take.ok && byTranscript(entry.text) && words(take.heard).join(' ') === words(last).join(' ');
       last = take.heard;
       if (take.ok || take.score < best.score) {
-        copyFileSync(done, `${file}.part`);
-        renameSync(`${file}.part`, file);
+        installFile(done, AUDIO_DIR, clipName(clip.voice, id));
         clip.sha256 = sha256File(file);
         saveManifest(manifest);
         best = take;
@@ -343,7 +343,7 @@ async function main() {
       const file = join(AUDIO_DIR, clipName(clip.voice, id));
       if (!existsSync(file)) continue;
       const name = `${clip.qa}-${clip.voice}-${id}.mp3`;
-      copyFileSync(file, join(out, name));
+      installFile(file, out, name);
       index.push(`- \`${name}\`: ${entry.text}`);
     }
     writeFileSync(join(out, 'index.md'), `${index.join('\n')}\n`);

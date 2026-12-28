@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CANONICAL_TAGS, CASES, PERSONS, entryForms, mapTags } from './tags';
+import { CANONICAL_TAGS, CASES, PERSONS, entryForms, formPageOf, mapTags } from './tags';
 
 // One source tag set for every canonical tag.
 const person = { '1': 'first-person', '2': 'second-person', '3': 'third-person' } as Record<string, string>;
@@ -68,6 +68,20 @@ describe('entryForms', () => {
     ]);
   });
 
+  it('reads the causative only where the template declares one', () => {
+    expect(read(template({ '83': 'mos' }))).toEqual([]);
+    expect(read(template({ caus: 'at', '83': 'adat' }))).toEqual(['adat causative']);
+    expect(read(template({ fullcaus: 'etet', '83': 'etet' }))).toEqual(['etet causative']);
+  });
+
+  it('renumbers the templates that skip cell 192', () => {
+    expect(read(template({ '193': 'ehetéd', '197': 'eheték' }))).toEqual([
+      'ehetéd 2sg,archaic,definite,past,potential',
+      'eheték 3pl,archaic,definite,past,potential'
+    ]);
+    expect(read(template({ '192': 'x', '193': 'eheté' }))[1]).toBe('eheté 3sg,archaic,definite,past,potential');
+  });
+
   it('tells the number of the owner from the number of the thing owned', () => {
     const cell = (form: string) => ({ form, source: 'declension', tags: ['error-unrecognized-form', 'singular'] });
     expect(read({ forms: [cell('házé'), cell('házéi')] })).toEqual([
@@ -78,5 +92,22 @@ describe('entryForms', () => {
 
   it('flags what it cannot analyse', () => {
     expect(read({ forms: [{ form: 'x', source: 'declension', tags: ['gibberish'] }] })).toEqual(['x  ?']);
+  });
+});
+
+describe('formPageOf', () => {
+  const senses = [{ tags: ['form-of', 'inessive', 'singular'], form_of: [{ word: 'ház' }] }];
+
+  it('gives the word a page is a form of, with the other spellings of the page', () => {
+    const page = { word: 'házban', senses, forms: [{ form: 'házba', tags: ['alternative'] }] };
+    expect(formPageOf(page)?.map((r) => `${r.lemma} ${r.form.form} ${r.form.tags}`)).toEqual([
+      'ház házban inessive,sg',
+      'ház házba alternative,inessive,sg'
+    ]);
+  });
+
+  it('leaves a word with its own table, or with a meaning of its own, alone', () => {
+    expect(formPageOf({ word: 'nagyobb', senses, forms: [{ form: 'nagyobbat', source: 'declension' }] })).toBeNull();
+    expect(formPageOf({ word: 'vár', senses: [...senses, {}] })).toBeNull();
   });
 });

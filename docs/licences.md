@@ -18,6 +18,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
+| FLUX.2 [klein] 4B (image model) | Apache 2.0 | Illustrations, made on the workstation by `tools/illustrate`. The model card says "Open weights available for commercial use under the Apache 2.0 license" (read 2026-12-28). Do not use its 9B variant: non-commercial. The card also forbids harmful, deceptive and unlawful uses. |
 | ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used
@@ -30,6 +31,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | emMorph database | Non-commercial. |
 | ARASAAC symbols | Non-commercial. |
 | XTTS, F5 and MMS speech models | Non-commercial. |
+| FLUX.2 [klein] 9B and FLUX dev image models | Non-commercial. |
 
 ## Per-item credit
 

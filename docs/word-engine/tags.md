@@ -34,6 +34,8 @@ archaic past (`evék / ők`), and for known source errors (`SOURCE_ERRORS` in th
   `intrans`, `impers` and `no-subj` flags remove cells, as on the page.
 - **Irregular verbs** without a template (`van` and four others), and **nouns and adjectives**, are read
   from the extract's `forms`.
+- The second spelling of the definite conditional 1pl (`olvasnók` beside `olvasnánk`) is tagged `archaic`.
+- The causative is read only where the template declares one (`caus` or `fullcaus`).
 - One spelling can carry several analyses (`kérjük` is both indicative and subjunctive): one row each.
 - Periphrastic forms (`olvasott volna`) are not forms of one word and are left out.
 
