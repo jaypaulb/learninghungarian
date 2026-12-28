@@ -19,6 +19,7 @@
     "dict:sentences": "node scripts/dict/build-sentences.mjs",
     "dict:sentences:import": "node scripts/dict/import-sentences.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
+    "content:qa": "node scripts/content-qa.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:qa": "node scripts/audio-qa.mjs",
     "audio:verify": "node scripts/audio-manifest.mjs verify",

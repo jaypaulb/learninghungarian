@@ -28,6 +28,7 @@ blocks:
         reading a book — indefinite) but 'Olvasom a könyvet' (I'm reading
         THE book — definite). Same verb, different ending.
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["Person", "olvas — indefinite", "olvas — definite"]
       rows:
@@ -71,6 +72,7 @@ exercises:
       correct: "Olvasom"
   - id: ex3
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which object forces the DEFINITE conjugation?"
       options: ["Pétert (a name)", "egy almát", "két kávét"]
@@ -99,4 +101,5 @@ exercises:
   - id: ex7
     type: card_flip
     srs: ["grammar:definite-trigger"]
+    lang: { prompt: en }
     payload: { front: "Szeretem a kávét — why -em?", back: "definite conjugation: 'a kávét' is a definite object" }

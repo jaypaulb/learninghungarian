@@ -33,6 +33,7 @@ blocks:
         take the past endings: dolgozik → dolgoztam (I worked). A few common
         -ik verbs are irregular and are learned separately.
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tanul (study)", "beszél (speak)", "olvas (read)"]
       rows:
@@ -81,6 +82,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:past-indefinite"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Péter olvasott.' Who read, and when?"
       options: ["Péter read (in the past)", "Péter is reading (now)", "I read (in the past)"]

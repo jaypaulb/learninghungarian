@@ -40,6 +40,7 @@ blocks:
         start with Legyen szíves… (Would you be so kind…). You will also hear
         longer te forms such as várjál and nézzed; they mean the same.
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Verb", "te — indefinite", "te — definite", "Ön — indefinite", "Ön — definite"]
       rows:
@@ -86,6 +87,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:imperative-on"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Üljön le, kérem.' Who would you say this to?"
       options: ["A customer or a stranger (formal)", "A close friend", "Your little brother"]
