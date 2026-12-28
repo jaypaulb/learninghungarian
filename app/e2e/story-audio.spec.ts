@@ -184,6 +184,56 @@ test('a clip that cannot be loaded is marked and skipped, and its text is not ke
   await expect(play(page)).toBeVisible();
 });
 
+for (const [voice, first] of [['Female', S1], ['Male', male(S1)]] as const) {
+  test(`${voice} voice: a clip that fails after Pause leaves the story paused until Play`, async ({ page }) => {
+    const asked: string[] = [];
+    let answer = () => {};
+    const late = new Promise<void>((done) => (answer = done));
+    await page.route('**/audio/**', async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      asked.push(path);
+      if (path !== first) return route.fulfill({ contentType: 'audio/mpeg', body: TWO });
+      await late;
+      await route.fulfill({ status: 404 });
+    });
+    await page.clock.install();
+    await page.goto(STORY);
+    await bar(page).getByRole('button', { name: `${voice} voice`, exact: true }).click();
+    const seen = await highlighted(page);
+    await play(page).click();
+    await expect.poll(() => asked).toContain(first);
+    await pause(page).click();
+    answer();
+    await expect.poll(() => element(page, (a) => a.error?.code)).toBe(4); // it has failed
+    await page.clock.runFor(1000); // the next sentence would start after 300 ms
+    await expect(play(page)).toBeVisible();
+    expect(await element(page, (a) => [a.paused, new URL(a.src).pathname])).toEqual([true, first]);
+    expect(await seen()).toEqual(['s1']);
+
+    await play(page).click();
+    await expect.poll(async () => (await seen()).at(-1)).toBe('s10');
+    // In the female voice the clip is missing altogether; the male voice has the female one to fall back on.
+    await expect(chip(page)).toHaveCount(voice === 'Female' ? 1 : 0);
+    if (voice === 'Male') expect(asked).toContain(S1);
+  });
+}
+
+test('listen first: a look at a meaning counts no word of a sentence that is still hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await shortClips(page);
+  await page.goto(STORY);
+  await page.getByRole('button', { name: 'Listen first' }).click();
+  await page.getByRole('button', { name: 'Hide all English' }).click();
+  const met = (key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem('lh.read.words.v1') ?? '{}')[k] ?? 0, key);
+  await one(page, 4).click();
+  await sentence(page, 4).getByRole('button', { name: /^tanár/ }).click();
+  await expect(sentence(page, 4)).toContainText('teacher');
+  await expect.poll(() => met('ki|who')).toBe(1);
+  expect(await met('alma|apple (object)')).toBe(0); // only in the second, still hidden
+  await one(page, 2).click();
+  await expect.poll(() => met('alma|apple (object)')).toBe(1);
+});
+
 test('a sentence without a clip has no button, is skipped, and is never hidden', async ({ page }) => {
   await shortClips(page);
   await page.route('**/__data.json*', async (route) => {
@@ -285,7 +335,11 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
     if (browserName === 'chromium') await shots(page, 'R03', 'player', sentence(page, 1));
     await page.setViewportSize({ width, height });
     await page.keyboard.press('Space');
-    await expect(status).toHaveText('Paused');
+    await expect(status).toHaveText('Sentence 1 of 10, paused');
+    for (const [name, n] of [['Next sentence', 2], ['Next sentence', 3], ['Previous sentence', 2]] as const) {
+      await bar(page).getByRole('button', { name }).press('Enter');
+      await expect(status).toHaveText(`Sentence ${n} of 10, paused`);
+    }
 
     const clear = async (what: ReturnType<typeof sentence>) => {
       const [it, over] = [(await what.boundingBox())!, (await bar(page).boundingBox())!];
