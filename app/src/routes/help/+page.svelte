@@ -2,6 +2,7 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import { page } from '$app/stores';
   import { isSwitchedOff, MENU } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
@@ -9,9 +10,10 @@
   // Areas behind a switch are described only while they are on.
   const practice = !isSwitchedOff('/practice');
 
-  const contents = [
+  const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
@@ -25,7 +27,7 @@
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
-  ];
+  ]);
   const link = 'text-action underline';
 </script>
 
@@ -89,6 +91,22 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if $page.data.dictionary}
+    {#snippet words()}
+      <p>
+        In a lesson, tap a Hungarian word with a dotted line under it: in the examples, in the word tables, and in
+        the sentences of an exercise you have answered. It shows the dictionary form, what the word means, what its
+        ending says and our own estimate of its level. Escape or a tap elsewhere closes it.
+      </p>
+      <p>
+        “Worked out automatically” means it is not certain: the spelling can be read in more than one way, or a
+        computer chose or guessed the reading. The other readings are listed below the first. “Unknown word” means
+        only that our dictionary does not have it.
+      </p>
+    {/snippet}
+    {@render section('words', 'words', 'A word of a lesson example tapped: a small box with its meaning, grammar and level.', words)}
+  {/if}
 
   {#snippet voice()}
     <p>

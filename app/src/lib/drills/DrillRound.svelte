@@ -5,6 +5,7 @@
   import { EVENTS, track } from '$lib/analytics';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
+  import HuText from '$lib/word/HuText.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import type { DrillItem } from './types';
 
@@ -57,7 +58,7 @@
     <div role="status">
       {#if answered}
         <div class="mt-4 rounded-lg bg-action-tint p-4" data-testid="solution">
-          <p lang="hu" class="text-lg font-semibold text-text-strong">{item.sentence}</p>
+          <p lang="hu" class="text-lg font-semibold text-text-strong"><HuText text={item.sentence} /></p>
           <p class="text-sm italic">{item.translation}</p>
           {#if item.why}<p class="mt-2 text-sm">{item.why}</p>{/if}
         </div>
@@ -75,7 +76,7 @@
       <ul class="mt-2 divide-y divide-line">
         {#each missed as m (m.ref)}
           <li class="py-2">
-            <p lang="hu" class="font-semibold text-text-strong">{m.sentence}</p>
+            <p lang="hu" class="font-semibold text-text-strong"><HuText text={m.sentence} /></p>
             <p class="text-sm italic">{m.translation}</p>
             {#if m.result === 'accent'}<p class="text-sm text-warning-strong">You had the right word. Check the accents.</p>{/if}
           </li>
