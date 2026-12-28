@@ -4,7 +4,9 @@ Measures how well a language model corrects, explains and scores learner Hungari
 
 ## Where the cases come from
 
-**The cases are constructed. They are not taken from real learners, and no native speaker has reviewed them.** They were written by one language model (Claude Opus 5.6) and then checked by two others from different families, one after the other: OpenAI's through the Codex CLI, then Google's through the Gemini CLI. Every finding was judged by the author. A case that the reviewers disagreed about and that could not be settled was dropped. `reviewedBy` on each case names who checked it.
+**The cases are constructed. They are not taken from real learners, and no native speaker has reviewed them.** They were written by one language model (Claude Opus 5.6) and checked by a second from another family: OpenAI's, through the Codex CLI, in two passes. The author judged every finding. The first pass led to 9 sentences being replaced because they could be defended in some reading. Many accepted answers were added, and facts that a right answer does not need were removed.
+
+**The planned second check by Google's model (Gemini CLI) has not been done:** the account was rate-limited on 2026-12-28. `reviewedBy` on each case names who has checked it, so today it says only `codex`. After the first model runs, valid corrections that the models gave and the lists lacked were added too (word-order variants such as `Mikor indul a vonat?` (When does the train leave?)). Those additions have not been through Codex.
 
 So a score says how a model does on clean, short, typical mistakes. Real learners make several mistakes at once and write less predictably. Treat small differences between models as noise: with 60 to 70 cases, one model must lead by about 15 points before the lead means much.
 
@@ -58,7 +60,7 @@ CUDA_VISIBLE_DEVICES=-1 OLLAMA_VULKAN=false OLLAMA_HOST=127.0.0.1:11435 OLLAMA_C
 | `maxTokens` | Reply limit. Default 700, as in the app. A model that always thinks needs more |
 | `extraBody` | Extra request fields. `{"reasoning_effort": "none"}` turns thinking off in Ollama |
 | `sendSeed`, `warmUp` | For local models: a fixed seed, and one unrecorded call first so that loading is not counted |
-| `timeoutMs` | Default 300,000 |
+| `timeoutMs` | Default 300,000, which is also the most: Node's `fetch` gives up after five minutes. If a model takes longer than that to load, load it first with `ollama run <model> Szia` |
 
 `providers.json` is not committed.
 

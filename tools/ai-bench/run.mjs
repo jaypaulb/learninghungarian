@@ -140,7 +140,8 @@ const replies = [];
 const startedAt = new Date().toISOString();
 
 // One call first, not recorded, so that loading a local model is not counted as latency.
-if (provider.warmUp) await ask({ level: 'A1' }, 'Szia!', 1);
+if (provider.warmUp)
+  await ask({ level: 'A1' }, 'Szia!', 1).catch((e) => fail(`the first call failed (${e.message}). Is the server up, and the model loaded?`));
 
 run: for (const category of chosen) {
   const { ask: prompt, score, repeats = 1 } = categories[category];
