@@ -39,6 +39,14 @@ const rows = async (userId: string, table: 'attempt_log' | 'user_skill_state' | 
   (await getDb().execute(sql`SELECT * FROM ${sql.identifier(table)} WHERE user_id = ${userId}`)).rows;
 
 describe.skipIf(!process.env.DATABASE_URL)('writing submissions', () => {
+  it('drops a quotation of half a letter, which the database would refuse', async () => {
+    const corrections = [{ original: '\ud83d', corrected: 'x', reason: 'r', skill: null }];
+    vi.mocked(chat).mockResolvedValue(answer(JSON.stringify({ ...good, corrections })));
+    const userId = await newUser();
+    const id = await submitWriting(userId, prompt, 'Szia 😀', { eventId: randomUUID() }, true);
+    expect((await getSubmission(userId, id))!.feedback).toMatchObject({ ai: 'ok', marking: { corrections: [] } });
+  });
+
   beforeAll(() => {
     execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
   });
