@@ -56,6 +56,10 @@ describe('audio manifest', () => {
     expect(requireAudio(manifest, 'nem', 'single', 'here')).toBe(audioUrlFor('nem', 'f'));
     addClip(manifest, { ...clip('n', 'nem'), bundle: 'one' });
     expect(requireAudio(manifest, 'nem', 'single', 'here')).toBe(`/audio/n/${audioId('nem')}.mp3`);
+    // a dialogue read by one voice is not a dialogue
+    expect(() => requireAudio(manifest, 'nem', 'dialogue', 'here')).toThrow('missing d audio');
+    addClip(manifest, { ...clip('d', 'nem'), bundle: 'one' });
+    expect(requireAudio(manifest, 'nem', 'dialogue', 'here')).toBe(`/audio/d/${audioId('nem')}.mp3`);
   });
 });
 

@@ -1,0 +1,124 @@
+id: drill-present-definite
+title: "I read the book: verbs with a definite object"
+skill: definite-vs-indefinite
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:definite-trigger"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-the-book
+    ask: form
+    hu: "Én ___ a könyvet."
+    en: "I ___ the book."
+    pos: verb
+    tags: [1sg, definite, present]
+    fillers: { olvas: am reading, keres: am looking for, hoz: am bringing, visz: am taking, kér: am asking for, ismer: know, szeret: like, ír: am writing }
+  - id: i-not-this-song
+    ask: form
+    hu: "Ezt a dalt nem ___."
+    en: "I don't ___ this song."
+    pos: verb
+    tags: [1sg, definite, present]
+    fillers: { ismer: know, ért: understand, szeret: like, hall: hear, kér: want, hallgat: listen to, játszik: play }
+  - id: i-my-bag
+    ask: form
+    hu: "Én a táskámat ___."
+    en: "I am ___ my bag."
+    pos: verb
+    tags: [1sg, definite, present]
+    fillers: { keres: looking for, visz: taking, hoz: bringing, mutat: showing, kér: asking for, árul: selling, küld: sending, nyit: opening }
+  - id: you-anna
+    ask: form
+    hu: "Te is ___ Annát?"
+    en: "Do you ___ Anna too?"
+    pos: verb
+    tags: [2sg, definite, present]
+    why: "A person's name on its own as the object goes with the definite forms."
+    fillers: { ismer: know, szeret: love, lát: see, hall: hear, hív: call, ért: understand, utál: hate, követ: follow }
+  - id: you-this-film
+    ask: form
+    hu: "Te ___ ezt a filmet?"
+    en: "Do you ___ this film?"
+    pos: verb
+    tags: [2sg, definite, present]
+    fillers: { ismer: know, szeret: like, ért: understand, imád: love, ajánl: recommend, utál: hate, élvez: enjoy }
+  - id: peter-the-soup
+    ask: form
+    hu: "Péter ___ a levest."
+    en: "Péter is ___ the soup."
+    pos: verb
+    tags: [3sg, definite, present]
+    fillers: { főz: cooking, hoz: bringing, eszik: eating, készít: making, kér: asking for, visz: taking, vár: waiting for, fizet: paying for }
+  - id: anna-the-children
+    ask: form
+    hu: "Anna ___ a gyerekeket."
+    en: "Anna is ___ the children."
+    pos: verb
+    tags: [3sg, definite, present]
+    fillers: { vár: waiting for, keres: looking for, hív: calling, hallgat: listening to, tanít: teaching, hoz: bringing, visz: taking, figyel: watching }
+  - id: peter-this
+    ask: form
+    hu: "Péter ezt ___."
+    en: "Péter ___ this."
+    pos: verb
+    tags: [3sg, definite, present]
+    why: "Ezt (this) as the object goes with the definite forms."
+    fillers: { akar: wants, kér: is asking for, szeret: likes, tud: knows, olvas: is reading, használ: uses, csinál: does, mond: says }
+  - id: we-the-house
+    ask: form
+    hu: "Mi ___ a házat."
+    en: "We are ___ the house."
+    pos: verb
+    tags: [1pl, definite, present]
+    fillers: { keres: looking for, néz: looking at, árul: selling, mutat: showing, fizet: paying for, fest: painting, épít: building, rajzol: drawing }
+  - id: we-peter
+    ask: form
+    hu: "Mi is ___ Pétert."
+    en: "We ___ Péter too."
+    pos: verb
+    tags: [1pl, definite, present]
+    why: "A person's name on its own as the object goes with the definite forms."
+    fillers: { ismer: know, szeret: love, vár: are waiting for, keres: are looking for, hív: are calling, lát: see, hall: hear, visz: are taking }
+  - id: you-all-the-city
+    ask: form
+    hu: "Ti ___ ezt a várost?"
+    en: "Do you (plural) ___ this city?"
+    pos: verb
+    tags: [2pl, definite, present]
+    fillers: { ismer: know, szeret: like, imád: love, utál: hate, ajánl: recommend, élvez: enjoy, lát: see }
+  - id: you-all-the-tickets
+    ask: form
+    hu: "Ti ___ a jegyeket?"
+    en: "Are you (plural) ___ the tickets?"
+    pos: verb
+    tags: [2pl, definite, present]
+    fillers: { hoz: bringing, vesz: buying, küld: sending, kér: asking for, keres: looking for, fizet: paying for, árul: selling, visz: taking }
+  - id: children-the-teacher
+    ask: form
+    hu: "A gyerekek ___ a tanárt."
+    en: "The children ___ the teacher."
+    pos: verb
+    tags: [3pl, definite, present]
+    fillers: { ismer: know, szeret: love, hall: hear, lát: see, vár: are waiting for, figyel: are watching, hallgat: are listening to, kérdez: are asking }
+  - id: they-the-money
+    ask: form
+    hu: "Ők a pénzt ___."
+    en: "They are ___ the money."
+    pos: verb
+    tags: [3pl, definite, present]
+    fillers: { számol: counting, kér: asking for, visz: taking, hoz: bringing, keres: looking for, vár: waiting for, küld: sending, ad: giving }
+  - id: anna-that-i-am-here
+    ask: form
+    hu: "Anna ___, hogy itt vagyok."
+    en: "Anna ___ that I am here."
+    pos: verb
+    tags: [3sg, definite, present]
+    why: "The object is a whole clause with hogy (that), and that goes with the definite forms."
+    fillers: { tud: knows, lát: sees, hall: hears, érez: feels, remél: hopes, elhisz: believes, elfelejt: forgets }
