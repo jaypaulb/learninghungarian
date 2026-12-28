@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-feedback-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-feedback-${crypto.randomUUID()}@example.com` } });
 
 test('suggest-a-correction flow on a lesson page', async ({ page }) => {
   await page.goto('/learn/a1-smoke-test');
