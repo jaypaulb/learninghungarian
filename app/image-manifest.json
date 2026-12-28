@@ -1,4 +1,32 @@
 {
+ "exams/celebration-birthday.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A white-haired grandmother blowing out the candles on a round birthday cake at a table, three grandchildren and two adults smiling around her in a cosy room.",
+  "seed": 0,
+  "sha256": "942749c6d82d1525fb93f8521a5d25d13659cee2fd56d05bb487987738efc0f3"
+ },
+ "exams/celebration-christmas.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A mother, a father with a beard and their two small children, four people in all, sitting on a carpet beside a decorated Christmas tree and opening presents wrapped in plain amber and teal paper, snow outside the window.",
+  "seed": 1,
+  "sha256": "820d43006e8738e5d00619162da2d08a15e9809f05c3ab65aea91f7ff3e61e74"
+ },
+ "exams/celebration-graduation.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A teenage boy in a dark suit holding a big bunch of flowers in front of an old school building, his proud mother hugging him and his father standing beside them, spring trees.",
+  "seed": 0,
+  "sha256": "9832f5ba2813937b3fa747a8e5246f46a032e33f06047782bb3f46e9a0a81b8e"
+ },
+ "exams/celebration-wedding.webp": {
+  "bundle": "exam-ecl-b1-paper-2",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A bride in a white dress and a groom in a teal suit dancing in a garden in the evening, small round lights in the trees, a few guests of different ages clapping around them.",
+  "seed": 0,
+  "sha256": "3b2e03ce4490450a48009a1fe0a7fc8ef3d89adfda886f9686a9f478e4d54ffa"
+ },
  "exams/free-time-bikes.webp": {
   "bundle": "exam-free-time",
   "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
