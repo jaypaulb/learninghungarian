@@ -179,7 +179,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-strict`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-r6`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
