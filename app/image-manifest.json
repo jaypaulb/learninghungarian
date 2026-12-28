@@ -54,5 +54,33 @@
   "prompt": "A father pushing a shopping trolley full of food along a supermarket aisle, his little son walking beside him holding a loaf of bread, shelves with plain boxes and fruit.",
   "seed": 0,
   "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
+ },
+ "exams/work-builder.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "Two builders in yellow helmets building a brick wall of a new house, one laying a brick, the other pushing a wheelbarrow, blue sky.",
+  "seed": 0,
+  "sha256": "9f07ace942c985454437fb04ffa15853d0b7b8e51c3e5a557e659330d8ba16f3"
+ },
+ "exams/work-cook.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman cook in a white hat stirring a large pot of soup in a restaurant kitchen, vegetables on the counter, steam rising.",
+  "seed": 0,
+  "sha256": "8dbcd1a565455c44e59d5ceaa48601cb4639b1256f1889eb42fcb296f31a517e"
+ },
+ "exams/work-doctor.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A woman doctor in a white coat listening to the chest of a little boy with a stethoscope, the boy sitting on an examination table, a bright doctor's room.",
+  "seed": 0,
+  "sha256": "ffa579aadbcaf163745a2106435a59abf5b50b7f9e986a765fa5a0b2a0e52f18"
+ },
+ "exams/work-teacher.webp": {
+  "bundle": "exam-ecl-a2-paper-2",
+  "model": "OpenAI image generation (Codex)",
+  "prompt": "A male teacher with glasses bending over a school desk where two children are drawing with coloured pencils, a classroom with an empty blackboard behind them.",
+  "seed": 0,
+  "sha256": "e977a333b5c00e7825d63341cfabdeb32b0e452237d24ee9013bfe601ad35bc2"
  }
 }
