@@ -29,6 +29,7 @@ blocks:
         fixed: noun + owner + place. So lakás (flat) → lakásom (my flat) →
         lakásomban (in my flat).
   - type: table
+    lang: [en, hu, hu, hu]
     payload:
       headers: ["English", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
       audioColumns: [1, 2, 3]
@@ -50,6 +51,7 @@ blocks:
         kutyám' (I have a dog). To say WHO has something, or to stress it, put
         the owner in the dative. The thing owned keeps its possessive ending.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       audioColumns: [0]
@@ -77,6 +79,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:in-my-bag"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'a lakásomban' means:"
       options: ["in the flat", "in my flat", "into my flat"]

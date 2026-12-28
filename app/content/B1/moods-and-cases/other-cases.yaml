@@ -46,6 +46,7 @@ blocks:
         far as' (péntekig, Szegedig). -tól/-től and -ig often pair up:
         hétfőtől péntekig (from Monday to Friday).
   - type: table
+    lang: [en, hu, hu, hu]
     payload:
       headers: ["Family", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
       rows:
@@ -96,6 +97,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:person-nal-hoz-tol"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Péternél vagyok' means:"
       options: ["I'm at Péter's.", "I'm going to Péter's.", "I'm coming from Péter's."]

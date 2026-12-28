@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { shots } from './helpers/screens';
 
 // Real browser interactions against the containerized stack.
 test.use({ extraHTTPHeaders: { 'X-Forwarded-User': 'e2e-lesson@example.com' } });
@@ -25,6 +26,16 @@ test('fill-in-blank: correct, accent, and wrong feedback', async ({ page }) => {
   await input.fill('kutya');
   await ex.getByRole('button', { name: 'Check' }).click();
   await expect(ex.getByTestId('feedback')).toContainText('Not quite');
+});
+
+test('an answer that differs only in punctuation is right, and shows the model answer', async ({ page }) => {
+  const ex = page.locator('[data-exercise-id="a1-smoke-test-ex6"]');
+  await ex.getByLabel('transformed sentence').fill('Szia,');
+  await ex.getByRole('button', { name: 'Check' }).click();
+  await expect(ex.getByTestId('feedback')).toContainText('Correct');
+  await expect(ex.getByText('Szia', { exact: true })).toBeVisible();
+  await ex.scrollIntoViewIfNeeded();
+  await shots(page, 'W11', 'punctuation');
 });
 
 test('mcq: picking right and wrong options', async ({ page }) => {

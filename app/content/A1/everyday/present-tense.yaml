@@ -27,6 +27,7 @@ blocks:
         shortest form, with no ending: tanul (he/she learns), beszél (he/she
         speaks). Endings attach to this stem and harmonise with its vowels.
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tanul (back)", "beszél (front)", "ül (front rounded)"]
       rows:
@@ -78,6 +79,7 @@ exercises:
   - id: ex4
     skills: [present-tense, vowel-harmony]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "Why 'ülök' but 'tanulok'?"
       options:

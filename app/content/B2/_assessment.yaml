@@ -11,6 +11,7 @@ exercises:
   - id: q1
     skills: [wordplay]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Hogy vagy? — Megvagyok.' The answer means:"
       options: ["I'm getting by.", "I'm very well, thanks.", "I'm tired."]
@@ -18,6 +19,7 @@ exercises:
   - id: q2
     skills: [proverbs]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Kutyából nem lesz szalonna' means:"
       options: ["A bad character won't change.", "Act while you have the chance.", "Don't criticise a present."]
@@ -25,6 +27,7 @@ exercises:
   - id: q3
     skills: [literature]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "In Petőfi's line 'E kettő kell nekem', 'e kettő' means:"
       options: ["these two (literary for 'ez a kettő')", "each of the two", "the second one"]
@@ -60,6 +63,7 @@ exercises:
   - id: q8
     skills: [future, verbal-prefix-position]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'I'm going to read the book (to the end)':"
       options: ["El fogom olvasni a könyvet.", "Fogom elolvasni a könyvet.", "El olvasni fogom a könyvet."]

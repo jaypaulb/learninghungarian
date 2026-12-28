@@ -21,6 +21,7 @@ sources:
 defaultSkills: [adjectives]
 blocks:
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Hungarian", "English", "Opposite"]
       rows:
@@ -53,6 +54,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: quoted, options: hu }
     payload:
       prompt: "The opposite of 'drága':"
       options: ["olcsó", "régi", "rossz"]
@@ -68,6 +70,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["grammar:adjective-agreement"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'The big houses' — correct form?"
       options: ["a nagy házak", "a nagyok házak", "a nagy ház"]

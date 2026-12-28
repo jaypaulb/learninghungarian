@@ -95,7 +95,7 @@ might use, then checked by a second model. They are not copied from a published 
 - A course or theme word is matched to the homograph whose meaning shares an English word with the
   lesson's; with no such match, every homograph gets the level.
 - **Levels belong to spellings** in `allowedLemmas`: `vár` is allowed at A1 as "to wait", and that
-  also lets through `vár` (castle), which is B2. Story checks need to know this.
+  also lets through `vár` (castle), which is B2. `stories:check` therefore judges a word by its part of speech as well ([story-authoring](../story-authoring.md)).
 - Phrases taught as `vocab:` items, and names, get no level from frequency.
 
 **Rebuilding** (after the course, a theme list or the dictionary changes):

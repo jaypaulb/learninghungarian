@@ -91,6 +91,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
+| `npm run content:qa` (in `app/`) | [Content checks](content-authoring.md#content-checks-contentqa). `verify.sh` runs them, and says `PARTIAL` unless the language service and the full dictionary are there. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
 | `source scripts/dev-env.sh` | Puts this worktree's settings in your shell. Needed before any `npm` command that uses the database or the browser. |
 
@@ -102,6 +103,7 @@ With `source scripts/dev-env.sh` done, and from `app/`:
 | `npm run test:unit -- src/lib/engine` | Some of the unit tests. |
 | `npm run test:e2e -- lesson.spec.ts` | One browser test file, against a running test stack. |
 | `npm run content:import` | Checks and imports the lessons, including drafts. |
+| `npm run stories:check [-- <file>]` | Checks the words and the grammar of the stories against their level, and records the pass (`x.pass`), which the import needs for a `reviewed` story. Needs `--with-nlp --with-dictionary`. [What it proves, and what not](story-authoring.md#what-the-level-check-proves). |
 
 The browser tests use the built app, so run `scripts/test-stack.sh up` again after you change the app.
 

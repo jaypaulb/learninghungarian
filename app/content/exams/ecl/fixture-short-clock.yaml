@@ -35,6 +35,7 @@ sections:
             type: mcq
             points: 1
             explanation: "A daytime greeting."
+            lang: { prompt: en, options: en }
             payload: { prompt: "What did you hear?", options: ["Good day!", "Good night!"], correctIndex: 0 }
   - id: letter
     kind: writing
@@ -42,6 +43,7 @@ sections:
     minutes: 35
     points: 25
     tasks:
-      - prompt: "Write to a friend."
+      - lang: { prompt: en, points: en }
+        prompt: "Write to a friend."
         points: ["where you are", "what you do", "when you come home", "a question"]
         words: [40, 60]

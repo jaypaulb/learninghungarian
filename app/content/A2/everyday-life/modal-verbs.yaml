@@ -35,6 +35,7 @@ blocks:
         Tud also works with a language adverb: 'Tudsz magyarul?' (Can you
         speak Hungarian?)
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tud (can)", "akar (want)", "kell (must) + dolgozni"]
       rows:
@@ -71,6 +72,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:tud"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Tudok úszni.' means:"
       options: ["I can swim.", "I want to swim.", "I have to swim."]

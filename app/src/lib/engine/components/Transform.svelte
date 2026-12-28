@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
 
   let { payload, onResult }: { payload: { prompt: string; instruction: string; answer: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
@@ -32,5 +32,7 @@
       <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
     {/if}
     {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+    <!-- Right but for punctuation: show how it is written. -->
+    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
   </div>
 </div>
