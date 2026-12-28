@@ -5,11 +5,17 @@ export const SLOT = '___';
 const ARTICLE = /(?<!\p{L})(a|az|a\(z\)) (?=___)/iu;
 const VOWEL = /^[aáeéiíoóöőuúüű]/i;
 
+/** An ending without its leading `-` or `—`. */
+export const bare = (/** @type {string} */ part) => part.replace(/^[-—]/, '');
+
+/** `part` as it is written after `before`: an ending (`-ban`) joins a word without its hyphen. `-` or `—` alone means no ending. */
+export const joined = (/** @type {string} */ before, /** @type {string} */ part) => (/\p{L}$/u.test(before) ? bare(part) : part);
+
 /** The sentence with `word` in the slot (or `shown` in its place), and `a(z)` as the article the word needs. */
 export function fillSlot(/** @type {string} */ sentence, /** @type {string} */ word, shown = word) {
   const filled = sentence
     .replace(/(a)\(z\)(?= ___)/i, (_, a) => (VOWEL.test(word) ? `${a}z` : a))
-    .replace(SLOT, () => shown);
+    .replace(SLOT, (_, at, whole) => joined(whole.slice(0, at), shown));
   return filled.charAt(0).toUpperCase() + filled.slice(1);
 }
 

@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { APIRequestContext, Page } from '@playwright/test';
+import { parse } from 'yaml';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { rightAnswer } from './helpers/drill';
@@ -154,3 +156,17 @@ test('the Practice pages are accessible on a phone and a desktop', { tag: '@a11y
     await expectNoA11yViolations(page);
   }
 });
+
+for (const right of [true, false]) {
+  test(`an ending picked ${right ? 'rightly' : 'wrongly'} is marked so, and joins its word without the hyphen`, async ({ page }) => {
+    const { frames } = parse(readFileSync('content/drills/vowel-harmony.yaml', 'utf8'));
+    await page.goto('/practice/drill-vowel-harmony');
+    const item = page.locator('[data-exercise-type="mcq"]');
+    const shown = await item.locator('p').first().innerText();
+    const { options, answer } = frames.find((f: { hu: string }) => f.hu === shown);
+    const picked: string = right ? answer : options.find((o: string) => o !== answer);
+    await item.getByRole('button', { name: picked, exact: true }).click();
+    await expect(page.getByTestId('feedback')).toContainText(right ? 'Correct!' : 'Not quite');
+    await expect(page.getByTestId('solution').locator('[lang="hu"]')).toHaveText(shown.replace('___', answer.slice(1)));
+  });
+}
