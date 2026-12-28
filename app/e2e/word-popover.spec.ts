@@ -150,6 +150,8 @@ test('a form with an owner and a case ending is worked out, not certain', async 
 });
 
 test('a word the dictionary lacks is called unknown', async ({ page }) => {
+  // Answered here: the full dictionary has every word of the lessons, the sample does not.
+  await page.route('**/api/word*', (route) => route.fulfill({ json: { found: false, form: 'tanár' } }));
   await page.goto('/learn/a1-pronouns-questions');
   const button = word(page, 'tanár');
   await button.click();
