@@ -1,0 +1,443 @@
+# The 48 questions of the placement test (/placement), 12 per level. The test draws three at a time.
+# Not imported into the database: the app reads this file when it is built.
+# While status is draft, only development and tests (IMPORT_DRAFTS=1) show the test.
+# Held to the stricter standard of checkpoints: every item has exactly one right answer.
+status: draft
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes; Gemini review outstanding"
+sources:
+  - "Rounds, Carol: Hungarian: An Essential Grammar (Routledge, 2nd ed.)"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill)"
+items:
+  # ---- A1 ----
+  - id: a1-thanks
+    level: A1
+    skills: [greetings]
+    type: mcq
+    payload:
+      prompt: "'Köszönöm szépen' means:"
+      options: ["You're welcome.", "Thank you very much.", "Excuse me."]
+      correctIndex: 1
+  - id: a1-where
+    level: A1
+    skills: [question-words]
+    type: dropdown
+    payload:
+      prompt: "___ laksz?"
+      options: ["Mikor", "Hova", "Hol"]
+      correct: "Hol"
+      translation: "Where do you live?"
+  - id: a1-we
+    level: A1
+    skills: [pronouns]
+    type: dropdown
+    payload:
+      prompt: "___ diákok vagyunk."
+      options: ["Ti", "Mi", "Ők"]
+      correct: "Mi"
+      translation: "We are students."
+  - id: a1-you-are
+    level: A1
+    skills: [to-be]
+    type: fill_blank
+    payload:
+      prompt: "Te magyar ___?"
+      answer: "vagy"
+      translation: "Are you Hungarian? (to a friend)"
+      hint: "One word: a form of the verb 'to be'."
+  - id: a1-article
+    level: A1
+    skills: [articles]
+    type: dropdown
+    payload:
+      prompt: "___ alma piros."
+      options: ["Egy", "A", "Az"]
+      correct: "Az"
+      translation: "The apple is red."
+  - id: a1-two-books
+    level: A1
+    skills: [plural-after-numbers]
+    type: dropdown
+    payload:
+      prompt: "___ van az asztalon."
+      options: ["Két könyvek", "Két könyv", "Két könyvet"]
+      correct: "Két könyv"
+      translation: "There are two books on the table."
+  - id: a1-houses
+    level: A1
+    skills: [plural]
+    type: fill_blank
+    payload:
+      prompt: "Ezek ___."
+      answer: "házak"
+      translation: "These are houses."
+      hint: "One word: the plural of ház."
+  - id: a1-coffee
+    level: A1
+    skills: [accusative]
+    type: fill_blank
+    payload:
+      prompt: "Kérek egy ___."
+      answer: "kávét"
+      translation: "I'd like a coffee."
+      hint: "Use kávé in the form this sentence needs."
+  - id: a1-learn
+    level: A1
+    skills: [present-tense]
+    type: fill_blank
+    payload:
+      prompt: "Én magyarul ___."
+      answer: "tanulok"
+      translation: "I'm learning Hungarian."
+      hint: "One word: a form of tanul."
+  - id: a1-in-shop
+    level: A1
+    skills: [vowel-harmony]
+    type: dropdown
+    payload:
+      prompt: "a bolt___"
+      options: ["-ben", "-ban"]
+      correct: "-ban"
+      translation: "in the shop"
+  - id: a1-sister
+    level: A1
+    skills: [family]
+    type: mcq
+    payload:
+      prompt: "Which word means 'older sister'?"
+      options: ["báty", "öcs", "nővér"]
+      correctIndex: 2
+  - id: a1-seventeen
+    level: A1
+    skills: [numbers]
+    type: mcq
+    payload:
+      prompt: "'tizenhét' is:"
+      options: ["17", "70", "27"]
+      correctIndex: 0
+
+  # ---- A2 ----
+  - id: a2-letter
+    level: A2
+    skills: [definite-vs-indefinite]
+    type: dropdown
+    payload:
+      prompt: "Anna ___ a levelet."
+      options: ["ír", "írja", "írok"]
+      correct: "írja"
+      translation: "Anna is writing the letter."
+  - id: a2-on-table
+    level: A2
+    skills: [inessive-superessive]
+    type: dropdown
+    payload:
+      prompt: "A kulcs az asztal___ van."
+      options: ["-ban", "-nál", "-on"]
+      correct: "-on"
+      translation: "The key is on the table."
+  - id: a2-post-office
+    level: A2
+    skills: [direction-endings]
+    type: dropdown
+    payload:
+      prompt: "Holnap reggel ___ megyek."
+      options: ["a postán", "a postára", "a postáról"]
+      correct: "a postára"
+      translation: "Tomorrow morning I'm going to the post office."
+  - id: a2-no-money
+    level: A2
+    skills: [negation]
+    type: mcq
+    payload:
+      prompt: "'I have no money':"
+      options: ["Nem van pénzem.", "Nincs pénzed.", "Nincs pénzem."]
+      correctIndex: 2
+  - id: a2-at-eight
+    level: A2
+    skills: [time-expressions]
+    type: dropdown
+    payload:
+      prompt: "A vonat ___ indul."
+      options: ["nyolcban", "nyolckor", "nyolcon"]
+      correct: "nyolckor"
+      translation: "The train leaves at eight o'clock."
+  - id: a2-cannot-swim
+    level: A2
+    skills: [modal-verbs]
+    type: fill_blank
+    payload:
+      prompt: "Nem ___ úszni."
+      answer: "tudok"
+      translation: "I can't swim. (I don't know how.)"
+      hint: "One word: a form of tud."
+  - id: a2-watched
+    level: A2
+    skills: [past-tense]
+    type: fill_blank
+    payload:
+      prompt: "Tegnap este tévét ___."
+      answer: "néztem"
+      translation: "Yesterday evening I watched TV."
+      hint: "One word: a form of néz."
+  - id: a2-our-house
+    level: A2
+    skills: [possessive-endings]
+    type: mcq
+    payload:
+      prompt: "'Our house':"
+      options: ["a házuk", "a házunk", "a házatok"]
+      correctIndex: 1
+  - id: a2-waiter
+    level: A2
+    skills: [food-ordering]
+    type: mcq
+    payload:
+      prompt: "A waiter asks you 'Mit kér?' What do they want to know?"
+      options: ["what you would like", "who you are with", "how you want to pay"]
+      correctIndex: 0
+  - id: a2-snow
+    level: A2
+    skills: [weather]
+    type: mcq
+    payload:
+      prompt: "'Esik a hó' means:"
+      options: ["It's raining.", "It's windy.", "It's snowing."]
+      correctIndex: 2
+  - id: a2-tooth
+    level: A2
+    skills: [health-body, possessive-endings]
+    type: dropdown
+    payload:
+      prompt: "Fáj a ___."
+      options: ["fogad", "fogam", "fogat"]
+      correct: "fogam"
+      translation: "My tooth hurts."
+  - id: a2-wrote
+    level: A2
+    skills: [past-tense, definite-vs-indefinite]
+    type: dropdown
+    payload:
+      prompt: "Péter tegnap ___ egy e-mailt."
+      options: ["írta", "ír", "írt"]
+      correct: "írt"
+      translation: "Péter wrote an email yesterday."
+
+  # ---- B1 ----
+  - id: b1-more-interesting
+    level: B1
+    skills: [comparison]
+    type: fill_blank
+    payload:
+      prompt: "Ez a könyv ___, mint az."
+      answer: "érdekesebb"
+      translation: "This book is more interesting than that one."
+      hint: "One word, from érdekes."
+  - id: b1-tallest
+    level: B1
+    skills: [comparison]
+    type: dropdown
+    payload:
+      prompt: "Anna a ___ az osztályban."
+      options: ["magasabb", "legmagasabb", "magas"]
+      correct: "legmagasabb"
+      translation: "Anna is the tallest in the class."
+  - id: b1-who
+    level: B1
+    skills: [relative-clauses]
+    type: dropdown
+    payload:
+      prompt: "Az a nő, ___ ott áll, a tanárom."
+      options: ["ami", "amit", "aki"]
+      correct: "aki"
+      translation: "The woman standing there is my teacher."
+  - id: b1-would-read
+    level: B1
+    skills: [conditional]
+    type: fill_blank
+    payload:
+      prompt: "Ha lenne időm, többet ___."
+      answer: "olvasnék"
+      translation: "If I had time, I would read more."
+      hint: "One word: a form of olvas."
+  - id: b1-be-quiet
+    level: B1
+    skills: [imperative]
+    type: dropdown
+    payload:
+      prompt: "Gyerekek, ___ csendben!"
+      options: ["vagytok", "legyetek", "voltatok"]
+      correct: "legyetek"
+      translation: "Children, be quiet!"
+  - id: b1-to-teacher
+    level: B1
+    skills: [dative]
+    type: dropdown
+    payload:
+      prompt: "Anna virágot ad ___."
+      options: ["a tanárát", "a tanárával", "a tanárának"]
+      correct: "a tanárának"
+      translation: "Anna gives her teacher flowers."
+  - id: b1-with-milk
+    level: B1
+    skills: [instrumental]
+    type: fill_blank
+    payload:
+      prompt: "A kávét ___ iszom."
+      answer: "tejjel"
+      translation: "I drink my coffee with milk."
+      hint: "Use the noun tej with the right ending."
+  - id: b1-will-not-work
+    level: B1
+    skills: [future]
+    type: dropdown
+    payload:
+      prompt: "Holnap nem ___ dolgozni."
+      options: ["fogjuk", "fogunk", "fogok"]
+      correct: "fogunk"
+      translation: "We won't be working tomorrow."
+  - id: b1-under-bed
+    level: B1
+    skills: [postpositions]
+    type: dropdown
+    payload:
+      prompt: "A macska az ágy ___ alszik."
+      options: ["alá", "alól", "alatt"]
+      correct: "alatt"
+      translation: "The cat is sleeping under the bed."
+  - id: b1-from-doctor
+    level: B1
+    skills: [place-cases]
+    type: dropdown
+    payload:
+      prompt: "Most jövök ___."
+      options: ["az orvostól", "az orvosról", "az orvosból"]
+      correct: "az orvostól"
+      translation: "I've just come from the doctor's."
+  - id: b1-in-my-bag
+    level: B1
+    skills: [possessive-with-cases]
+    type: fill_blank
+    payload:
+      prompt: "A telefonom a ___ van."
+      answer: "táskámban"
+      translation: "My phone is in my bag."
+      hint: "One word, from táska."
+  - id: b1-i-think
+    level: B1
+    skills: [opinions]
+    type: mcq
+    payload:
+      prompt: "'Szerintem igazad van' means:"
+      options: ["I thought you were right.", "I think you're right.", "I think you're wrong."]
+      correctIndex: 1
+
+  # ---- B2 ----
+  - id: b2-asks-fill-in
+    level: B2
+    skills: [subjunctive]
+    type: dropdown
+    payload:
+      prompt: "A tanár azt kéri, hogy mindenki ___ ki a lapot."
+      options: ["tölti", "töltse", "töltötte"]
+      correct: "töltse"
+      translation: "The teacher asks everyone to fill in the sheet."
+  - id: b2-suggest-train
+    level: B2
+    skills: [subjunctive]
+    type: fill_blank
+    payload:
+      prompt: "Azt javaslom, hogy ___ vonattal."
+      answer: "menjünk"
+      translation: "I suggest that we go by train."
+      hint: "One word: a form of megy."
+  - id: b2-bridge
+    level: B2
+    skills: [passive-impersonal]
+    type: dropdown
+    payload:
+      prompt: "A hidat 1950-ben ___."
+      options: ["épült", "építettek", "építették"]
+      correct: "építették"
+      translation: "The bridge was built in 1950."
+  - id: b2-written
+    level: B2
+    skills: [passive-impersonal]
+    type: fill_blank
+    payload:
+      prompt: "A levél már meg van ___."
+      answer: "írva"
+      translation: "The letter has already been written."
+      hint: "One word: a form of ír."
+  - id: b2-who-opened
+    level: B2
+    skills: [verbal-prefix-position]
+    type: dropdown
+    payload:
+      prompt: "Ki ___ az ablakot?"
+      options: ["kinyitotta", "nyitotta ki", "ki nyitotta"]
+      correct: "nyitotta ki"
+      translation: "Who opened the window?"
+  - id: b2-not-take-back
+    level: B2
+    skills: [verbal-prefix-position]
+    type: dropdown
+    payload:
+      prompt: "Holnap nem ___ a könyvet."
+      options: ["fogok visszavinni", "fogom visszavinni", "visszafogom vinni"]
+      correct: "fogom visszavinni"
+      translation: "I'm not going to take the book back tomorrow."
+  - id: b2-yet
+    level: B2
+    skills: [complex-sentences]
+    type: dropdown
+    payload:
+      prompt: "A munkám fárasztó, ___ nagyon érdekes."
+      options: ["ezért", "mivel", "ugyanakkor"]
+      correct: "ugyanakkor"
+      translation: "My job is tiring, yet at the same time very interesting."
+  - id: b2-the-more
+    level: B2
+    skills: [complex-sentences]
+    type: fill_blank
+    payload:
+      prompt: "Minél többet gyakorolsz, ___ jobban beszélsz."
+      answer: "annál"
+      translation: "The more you practise, the better you speak."
+      hint: "One word: the partner of minél."
+  - id: b2-ticket-formal
+    level: B2
+    skills: [formality, conditional]
+    type: dropdown
+    payload:
+      prompt: "Elnézést, uram, ___ a jegyét?"
+      options: ["megmutatnád", "megmutatnám", "megmutatná"]
+      correct: "megmutatná"
+      translation: "Excuse me, sir, would you show me your ticket?"
+  - id: b2-two-flies
+    level: B2
+    skills: [idioms]
+    type: mcq
+    payload:
+      prompt: "'Két legyet üt egy csapásra' means:"
+      options: ["to make a problem twice as bad", "to get two things done with one action", "to miss both chances"]
+      correctIndex: 1
+  - id: b2-agenda
+    level: B2
+    skills: [meetings]
+    type: mcq
+    payload:
+      prompt: "In a meeting, 'Térjünk rá a következő napirendi pontra' means:"
+      options: ["Let's go back to the last point.", "Let's finish the meeting here.", "Let's move on to the next item on the agenda."]
+      correctIndex: 2
+  - id: b2-glad-about
+    level: B2
+    skills: [relative-clauses]
+    type: dropdown
+    payload:
+      prompt: "Felvettek az egyetemre, ___ nagyon örülök."
+      options: ["amit", "aminek", "ami"]
+      correct: "aminek"
+      translation: "I've got into university, which I'm very happy about."
