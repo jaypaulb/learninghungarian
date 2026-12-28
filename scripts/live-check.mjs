@@ -2,7 +2,8 @@
 // From app/ (it uses the Playwright there):
 //   node ../scripts/live-check.mjs https://magyarul.example.com ../docs/screens/L0/live
 // PUBLIC_IP=<address> goes in by the host's public address instead of what the local resolver says.
-// It signs up a throwaway account, answers, grades a review, signs out and in, and deletes the account.
+// It signs up a throwaway account, answers, grades a review, signs out and in, and deletes the account,
+// whatever failed in between. Exits with 1 if anything failed, the clean-up included, and lists what.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,12 +16,22 @@ const { PUBLIC_IP, INSECURE } = process.env;
 const map = PUBLIC_IP ? [`--host-resolver-rules=MAP ${new URL(base).hostname} ${PUBLIC_IP}`] : [];
 const browser = await chromium.launch({ args: ['--mute-audio', ...map] });
 // INSECURE=1: for a rehearsal stack without a real certificate
-const page = await (await browser.newContext({ ignoreHTTPSErrors: !!INSECURE, viewport: { width: 1280, height: 800 } })).newPage();
+const newPage = async () => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: !!INSECURE, viewport: { width: 1280, height: 800 } });
+  context.setDefaultTimeout(15_000);
+  return context.newPage();
+};
+let page = await newPage();
 
-let failed = 0;
+const email = `release-check-${Date.now()}-${crypto.randomUUID().slice(0, 8)}@example.com`;
+const password = crypto.randomUUID();
+/** The first line only: the rest of a Playwright error repeats typed values and request headers. */
+const safe = (text) => String(text).split('\n')[0].replaceAll(password, '<password>').replace(/cookie\s*:.*/i, 'cookie: <hidden>');
+
+const failures = [];
 const check = (ok, what) => {
-  console.log(ok ? 'ok     ' : 'FAILED ', what);
-  if (!ok) failed++;
+  console.log(ok ? 'ok     ' : 'FAILED ', safe(what));
+  if (!ok) failures.push(safe(what));
 };
 page.on('pageerror', (e) => check(false, `script error on ${page.url()}: ${e.message}`));
 async function go(path, status = 200) {
@@ -41,18 +52,17 @@ async function saves(button, path, what) {
 }
 const button = (name, exact = false) => page.getByRole('button', { name, exact });
 
-const email = `release-check-${Date.now()}@example.com`;
-const password = crypto.randomUUID();
+let submitted = false; // from here on the account may exist, whatever this page got to see
 async function submit(path, name) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
+  submitted ||= path === '/signup';
   await button(name, true).click();
   await page.waitForURL(`${base}/learn`);
   await page.goto(`${base}/account`);
   check(await page.getByText(email).first().isVisible(), `${path} signs in`);
 }
 
-let account = false;
 try {
   const home = await go('/');
   check(!!home.headers()['content-encoding'], `pages are sent compressed (${home.headers()['content-encoding'] ?? 'no'})`);
@@ -78,7 +88,6 @@ try {
 
   await go('/signup');
   await submit('/signup', 'Create an account');
-  account = true;
   await go('/');
   check((await page.getByTestId('continue').getAttribute('href')) === '/learn/a1-alphabet', 'a new learner starts at the first A1 lesson');
 
@@ -108,21 +117,34 @@ try {
   await submit('/login', 'Sign in');
 } catch (e) {
   check(false, e.message);
-} finally {
-  if (account) {
-    try {
-      await page.goto(`${base}/account`);
-      if (page.url() === `${base}/login`) await submit('/login', 'Sign in');
-      await page.getByText('Delete my account').click();
-      await button('Really delete').click();
-      await page.waitForURL(`${base}/`);
-      await page.goto(`${base}/account`);
-      check(page.url() === `${base}/login`, 'the throwaway account is deleted');
-    } catch (e) {
-      check(false, `the throwaway account ${email} may still exist: ${e.message}`);
-    }
-  }
-  await browser.close();
 }
-console.log(failed ? `\n${failed} FAILED` : '\nAll live checks passed');
-process.exit(failed ? 1 : 0);
+
+// Clean up in a browser of its own: the one above may have been left in any state.
+if (submitted) {
+  try {
+    await page.context().close();
+    page = await newPage();
+    const signIn = async () => {
+      await page.goto(`${base}/login`, { waitUntil: 'networkidle' });
+      await page.getByLabel('Email').fill(email);
+      await page.getByLabel('Password').fill(password);
+      await button('Sign in', true).click();
+    };
+    await signIn();
+    await page.waitForURL(`${base}/learn`);
+    const owner = await page.evaluate(async () => (await (await fetch('/account/export')).json()).user.email);
+    if (owner !== email) throw new Error('signed in to another account than the one made here, so nothing was deleted');
+    await page.goto(`${base}/account`, { waitUntil: 'networkidle' });
+    await page.getByText('Delete my account').click();
+    await button('Really delete').click();
+    await page.waitForURL(`${base}/`);
+    await signIn();
+    await page.getByRole('alert').waitFor();
+    check(page.url() === `${base}/login`, 'the throwaway account is deleted, and cannot sign in any more');
+  } catch (e) {
+    check(false, `clean-up: the account ${email} may still exist, delete it by hand (${safe(e.message)})`);
+  }
+}
+await browser.close();
+console.log(failures.length ? `\n${failures.length} FAILED:\n- ${failures.join('\n- ')}` : '\nAll live checks passed');
+process.exit(failures.length ? 1 : 0);
