@@ -13,7 +13,7 @@ type Doc = Record<string, any>;
 const NOT_REVIEWED: { why: string; path: RegExp; when?: (doc: Doc) => boolean }[] = [
   // Names the files and the importer use; a learner never reads them as text.
   { why: 'ids, keys and file names', path: /(^|\.)(id|file|moduleId|series|skill|drill|redirect|exam|lemmaOf)$|(^|\.)(lessons|related|prerequisites)\.\d+$/ },
-  { why: 'settings: which kind of thing, which language, which level', path: /(^|\.)(type|kind|ask|of|mode|status|level|tier|register|voice|speaker)$|(^|\.)lang(\.|$)/ },
+  { why: 'settings: which kind of thing, which language, which level', path: /(^|\.)(type|kind|ask|of|mode|status|level|tier|register|voice|speaker|examTopic)$|(^|\.)lang(\.|$)/ },
   { why: 'skill tags and review card links', path: /(^|\.)(skills|defaultSkills|srs|newGrammar)\.\d+$/ },
   { why: 'audio paths', path: /(^|\.)(audio|audioUrl)(\.|$)/ },
   { why: 'source citations and authoring records', path: /(^|\.)(sources|provenance)(\.|$)/ },
