@@ -26,17 +26,25 @@ export async function startRecording(
     return null;
   }
   const chunks: BlobPart[] = [];
-  const rec = new MediaRecorder(stream, { audioBitsPerSecond: 32_000 }); // 20 s stays well under the server's limit
   let dropped = false;
+  let limit: ReturnType<typeof setTimeout> | undefined;
+  const release = () => stream.getTracks().forEach((t) => t.stop());
+  let rec: MediaRecorder;
   const stop = () => void (rec.state === 'recording' && rec.stop());
-  const limit = setTimeout(stop, seconds * 1000);
-  rec.ondataavailable = (e) => chunks.push(e.data);
-  rec.onstop = () => {
-    clearTimeout(limit);
-    stream.getTracks().forEach((t) => t.stop());
-    if (!dropped) done(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
-  };
-  rec.start();
+  try {
+    rec = new MediaRecorder(stream, { audioBitsPerSecond: 32_000 }); // 20 s stays well under the server's limit
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = () => {
+      clearTimeout(limit);
+      release();
+      if (!dropped) done(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
+    };
+    rec.start();
+  } catch {
+    release(); // the caller gets no handle, so nobody else can
+    throw new Error("Your browser couldn't start recording here.");
+  }
+  limit = setTimeout(stop, seconds * 1000);
   return {
     stop,
     cancel: () => {
