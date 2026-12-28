@@ -202,8 +202,25 @@ npm run dict:coverage                                            # writes docs/w
 It needs the pinned dictionary and the sentence corpus. It is resumable: a run makes only what the
 manifest lacks, and clips are keyed by their text, so a word whose first example changed needs one
 new clip. **After every new corpus or dictionary release, run it again** (with a new bundle name).
-Recordings are fetched one at a time, about ten a minute, which is what Wikimedia allows a client
-that gives no contact address: a full first build takes about three hours.
+Recordings are fetched one at a time. A client that gives no contact address is throttled (measured:
+under four files a minute, so 1,878 recordings take some eight hours).
+
+### Continuing the first build
+
+The first build stopped with recordings still to download. To continue:
+
+1. Needs: `scripts/dev-setup.sh --with-dictionary` (the pinned dictionary), the sentence corpus imported
+   (`dict:sentences:import` with the release file, so that example clips are linked), ffmpeg. Downloads
+   need **no ElevenLabs key**.
+2. `source scripts/dev-env.sh && cd app && npm run dict:audio -- --bundle dict-2`. Stop it whenever you
+   like and run it again: it goes on where it stopped. After five failures in a row it stops by itself.
+3. It is finished when `npm run dict:audio -- --dry-run` says `Missing: 0 recordings`.
+4. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
+   Then `npm run audio:qa` (needs a transcriber), `npm run audio:push -- dict-2`,
+   `npm run dict:coverage`, and commit the manifest and the report. `audio:verify` wants every clip on
+   disk: `npm run audio:pull` first in another checkout.
+
+The letters `l`, `m` and `n` have no audio: the speech service returns an empty file for them.
 
 ## Looking a word up
 

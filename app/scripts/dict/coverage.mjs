@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { FIRST_EXAMPLES } from './build-audio.mjs';
+import { commonsTitle } from './commons.mjs';
 
 const REPORT = new URL('../../../docs/word-engine/coverage.md', import.meta.url);
 /** The epic's targets, as shares of the levelled words. */
@@ -14,7 +15,7 @@ const TARGETS = /** @type {Record<string, number>} */ ({ 'headword audio': 0.95,
 export async function coverage(client) {
   const { rows } = await client.query(`
     WITH first AS (${FIRST_EXAMPLES})
-    SELECT e.lemma, e.pos, e.level,
+    SELECT e.lemma, e.pos, e.level, e.audio, a.source,
       cardinality(ARRAY(SELECT jsonb_array_elements_text(e.glosses))) > 0 AS "meaning",
       EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id) AS "table",
       first.entry_id IS NOT NULL AS "example",
@@ -26,7 +27,16 @@ export async function coverage(client) {
     WHERE e.level IS NOT NULL AND e.retired_at IS NULL
     ORDER BY e.freq_rank NULLS LAST, e.lemma, e.pos`);
   const measures = ['meaning', 'table', 'example', 'headword audio', 'example audio'];
+  // What a learner hears, each word in one group.
+  const heard = { 'human recording': 0, 'generated voice': 0, 'recording still to download': 0, nothing: 0 };
+  for (const r of rows) {
+    if (r.source === 'commons') heard['human recording']++;
+    else if (r.source === 'tts') heard['generated voice']++;
+    else if ((r.audio ?? []).some(commonsTitle)) heard['recording still to download']++;
+    else heard.nothing++;
+  }
   return {
+    heard,
     total: rows.length,
     measures: measures.map((name) => ({
       name,
@@ -36,7 +46,7 @@ export async function coverage(client) {
   };
 }
 
-export function report(/** @type {Awaited<ReturnType<typeof coverage>>} */ { total, measures }, /** @type {string} */ revision) {
+export function report(/** @type {Awaited<ReturnType<typeof coverage>>} */ { total, measures, heard }, /** @type {string} */ revision) {
   const pc = (/** @type {number} */ n) => `${(total ? (100 * n) / total : 0).toFixed(1)}%`;
   const rows = measures.map(({ name, have }) => {
     const target = TARGETS[name];
@@ -55,6 +65,16 @@ Dictionary revision \`${revision}\`. An "example" is a sentence whose link to th
 | Has | Words | Missing | Share | Target |
 |---|---|---|---|---|
 ${rows.join('\n')}
+
+## Headword audio by kind
+
+| Heard for the word | Words |
+|---|---|
+${Object.entries(heard).map(([kind, n]) => `| ${kind} | ${n} |`).join('\n')}
+
+A recording still to download is a Wikimedia Commons file the dictionary links and the manifest lacks:
+until it arrives the word has no audio button. "Nothing" includes single consonant letters, which the
+speech service cannot say.
 
 ## What is missing
 

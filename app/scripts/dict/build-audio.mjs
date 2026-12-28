@@ -35,6 +35,9 @@ export const FIRST_EXAMPLES = `SELECT DISTINCT ON (e.id) e.id AS entry_id, s.hu,
   WHERE e.level IS NOT NULL AND e.retired_at IS NULL
   ORDER BY e.id, s.level, length(s.hu), s.id`;
 
+/** A lone consonant letter: ElevenLabs answers it with an empty file, so it is not sent. */
+const unspeakable = (/** @type {string} */ text) => /^(?![aáeéiíoóöőuúüű])\p{L}$/iu.test(text);
+
 /** The voice a generated headword gets: the two voices by turns, the same on every run. */
 export const wordVoice = (/** @type {string} */ lemma) => (parseInt(audioId(lemma).slice(0, 2), 16) % 2 ? 'm' : 'n');
 
@@ -109,7 +112,7 @@ export function plan(manifest, words, examples, commons) {
       const recording = { .../** @type {NonNullable<typeof commons[string]>} */ (commons[/** @type {string} */ (commonsTitle(address))]), url: address };
       usableWords.push(text);
       if (!hasVoice(manifest, audioId(text), 'commons')) jobs.push({ voice: 'commons', text, recording });
-    } else if (!clipFor(manifest, text)) jobs.push({ voice: wordVoice(text), text });
+    } else if (!clipFor(manifest, text) && !unspeakable(text)) jobs.push({ voice: wordVoice(text), text });
   }
   const planned = new Set(jobs.filter((j) => j.voice !== 'commons').map((j) => j.text));
   for (const text of new Set(examples)) {

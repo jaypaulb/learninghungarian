@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { clipFor, plan, wordVoice } from '../../../../scripts/dict/build-audio.mjs';
 import { commonsTitle, usable } from '../../../../scripts/dict/commons.mjs';
 import { addClip } from '../../../../scripts/audio-manifest.mjs';
+import { makeClip } from '../../../../scripts/audio-synth.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 
 const info = (License: string, Artist: string, LicenseShortName = 'CC BY-SA 4.0') => ({
@@ -45,6 +46,18 @@ describe('what audio is missing', () => {
       { 'File:Hu-var.ogg': recording, 'File:refused.ogg': null }
     );
     expect(jobs.map((j) => [j.voice, j.text])).toEqual([['commons', 'vár'], [wordVoice('ház'), 'ház'], ['n', 'Vár a ház.']]);
+  });
+
+  it('never sends a lone consonant to be spoken', () => {
+    const words = ['l', 'a', 'ő'].map((lemma) => ({ lemma, audio: null }));
+    expect(plan({}, words, [], {}).jobs.map((j) => j.text)).toEqual(['a', 'ő']);
+  });
+
+  it('lists no clip for an empty answer', async () => {
+    const manifest = {};
+    const job = { voice: 'n', text: 'alma', file: 'no/such.mp3', raw: 'no/such.raw', bundle: 'd', fetch: async () => Buffer.alloc(0) };
+    await expect(makeClip(manifest, job)).rejects.toThrow(/empty audio/);
+    expect(manifest).toEqual({});
   });
 
   it('plays a recording for the word, never for a sentence of the same text', () => {
