@@ -767,7 +767,8 @@ To check a clip again, delete its `qa` field. `--sample N` copies N random passi
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
 
 **Long texts.** A one-voice text over 2,000 characters is bought in parts, cut at
-blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s.
+blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s. A longer passage without such a blank line
+stays whole, and one over 5,000 is refused, so put blank lines in a long talk.
 If a part fails, it is not sent again in that run and no other clip is started; the parts already
 paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones.
 

@@ -211,6 +211,7 @@ describe('audio:generate', () => {
     expect(pauses).toHaveLength(1); // only the pause between the parts: their own silences are gone
     expect(Math.abs(pauses[0][0] - 1.35)).toBeLessThan(0.1); // after the padding and the short tone: the order is right
     expect(Math.abs(pauses[0][1] - 0.7)).toBeLessThan(0.1);
+    expect(Math.abs(Number(log.match(/Duration: 00:00:([\d.]+)/)![1]) - 4.3)).toBeLessThan(0.2); // and the long tone follows
     expect(log).toContain('44100 Hz, mono');
   }, 60_000);
 });

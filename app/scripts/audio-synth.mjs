@@ -75,13 +75,15 @@ function joinParts(/** @type {string[]} */ files, /** @type {string} */ out) {
   const edge = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB';
   const chains = files.map((_, i) => `[${i}]aresample=44100,aformat=channel_layouts=mono,${edge},areverse,${edge},areverse${i < files.length - 1 ? ',apad=pad_dur=0.6' : ''}[p${i}];`);
   const graph = `${chains.join('')}${files.map((_, i) => `[p${i}]`).join('')}concat=n=${files.length}:v=0:a=1`;
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', graph, '-codec:a', 'libmp3lame', '-b:a', '128k', '-f', 'mp3', out]);
+  const run = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', graph, '-codec:a', 'libmp3lame', '-b:a', '128k', '-f', 'mp3', out], { encoding: 'utf8' });
+  // ffmpeg skips damaged sound, says so and still succeeds
+  if (run.status !== 0 || run.stderr) throw new Error(`ffmpeg could not join the parts: ${run.stderr?.trim().split('\n').at(-1) ?? run.error?.message}`);
 }
 
 /** The files a take is bought in: `raw` itself, or for a long one-voice text its parts, in a folder beside it. */
 function takeFiles(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
   const parts = voice in VOICES ? textParts(text) : [text];
-  return parts.length === 1 ? [{ part: text, file: raw }] : parts.map((part) => ({ part, file: join(`${raw}.parts`, `${audioId(part)}.mp3`) }));
+  return parts.length === 1 ? [{ part: parts[0], file: raw }] : parts.map((part) => ({ part, file: join(`${raw}.parts`, `${audioId(part)}.mp3`) }));
 }
 
 /** The characters still to pay for to have the take `raw`: a kept download, or a kept part of one, costs nothing. */
@@ -93,8 +95,8 @@ export async function buyTake(/** @type {string} */ voice, /** @type {string} */
   const files = takeFiles(voice, text, raw);
   for (const { part, file } of files) {
     if (existsSync(file)) continue;
+    mkdirSync(dirname(file), { recursive: true }); // before paying
     const audio = await synth(voice, part);
-    mkdirSync(dirname(file), { recursive: true });
     writeFileSync(`${file}.part`, audio);
     renameSync(`${file}.part`, file);
   }
