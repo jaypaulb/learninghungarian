@@ -3,6 +3,8 @@
 #
 # Written by hand from Hungarian grammar by the agent that built the feature, before its code existed,
 # and never changed to agree with the code. Words are from the committed 2,000-word sample.
+# One row was wrong and was corrected after the first run: férfiének was listed as NONE, but férfi (man)
+# takes both vowels (férfinak and férfinek are both in its table), so -nek after its -é form is right too.
 # Columns: form, dictionary form, case, division.
 # Division: "|" divides, with the conventions of engine/morph/explain.gold.tsv.
 #   -     a real form whose stem changes (lovaké): it must be found, and not divided.
@@ -100,7 +102,7 @@ nőéban	nő	inessive	NONE
 emberéban	ember	inessive	NONE
 hídében	híd	inessive	NONE
 kézéban	kéz	inessive	NONE
-férfiének	férfi	dative	NONE
+férfiének	férfi	dative	férfi|é|nek
 lóének	ló	dative	NONE
 autóében	autó	inessive	NONE
 kocsiével	kocsi	instrumental	NONE
@@ -112,3 +114,7 @@ házéion	ház	superessive	NONE
 házakében	ház	inessive	NONE
 kertekéban	kert	inessive	NONE
 lovakében	ló	inessive	NONE
+# Added after the Codex review, which pointed out that the plural decides the vowel: férfi takes both in the
+# singular, but its plural (férfiak) only a back one.
+férfiakéban	férfi	inessive	férfi|ak|é|ban
+férfiakében	férfi	inessive	NONE

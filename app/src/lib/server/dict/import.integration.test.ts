@@ -102,6 +102,35 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(await forms('qqban', 'qq')).toEqual([['inessive', 'sg']]);
     expect(await forms('qqnak', 'qq')).toEqual([['dative', 'sg']]);
   }, 120_000);
+
+  it('marks the kept pages with the words they are forms of, and keeps that across imports', async () => {
+    const line = (word: string, gloss: string, extra: object = {}) =>
+      JSON.stringify({ word, pos: 'noun', lang_code: 'hu', senses: [{ glosses: [gloss] }], ...extra });
+    const table = { forms: [{ form: 'qqkarát', source: 'declension', tags: ['accusative', 'singular'] }] };
+    const source = [
+      line('qqkar', 'faculty'),
+      // Kept for its table, and for want of its word.
+      line('qqkara', 'third-person singular single-possession possessive of qqkar', table),
+      line('qqzt', 'accusative singular of qqz'),
+      // One meaning of its own makes a word.
+      line('qqvár', 'accusative singular of qqv', table),
+      line('qqvár', 'castle')
+    ];
+    const marked = async () =>
+      (await client.query("SELECT lemma, id, form_of FROM dict_entries WHERE lemma LIKE 'qq%' AND retired_at IS NULL ORDER BY lemma")).rows;
+    await importDictionary(client, source);
+    const first = await marked();
+    expect(first.map((r) => [r.lemma, r.form_of])).toEqual([
+      ['qqkar', null],
+      ['qqkara', ['qqkar']],
+      ['qqvár', null],
+      ['qqzt', ['qqz']]
+    ]);
+    // As after the migration: the column is empty until the file is imported again.
+    await client.query('UPDATE dict_entries SET form_of = NULL');
+    await importDictionary(client, source);
+    expect(await marked()).toEqual(first);
+  }, 120_000);
 });
 
 // The command a person runs, in a database of its own, because it commits.
@@ -137,6 +166,9 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
   it('ranks and levels live words only, and another import gives the same', async () => {
     const sample = 'scripts/dict/sample-hu.jsonl';
     dictImport(sample);
+    // An earlier importer's import of the same file is redone.
+    await client.query("UPDATE dict_meta SET revision = replace(revision, 'v5 ', 'v4 ')");
+    expect(dictImport(sample)).toContain('Dictionary import OK');
     const hold = await word('hold');
     expect(hold).toMatchObject({ level: 'A1', freq_rank: expect.any(Number) });
     expect(await word('cica')).toMatchObject({ level: 'A1' });

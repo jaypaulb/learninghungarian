@@ -45,6 +45,8 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **A page for one inflected form is not an entry.** The source has pages such as "inessive plural of
   `ház`"; the importer (`formPageOf`) leaves them out and adds any spelling the word's own table lacks
   to the word. A page with its own inflection table (comparatives, verbal nouns) is a word and stays.
+- **`dict_entries.form_of`** is set on the pages that stay but are no headword (`könyvem`): the words
+  they are forms of. Search, drills and word lists can filter on it. Empty (NULL) for a real word.
 - **Read through `app/src/lib/server/dict/live.ts`** (`liveEntries`, `liveForms`), which leaves out
   retired words. A query of your own must filter `retired_at IS NULL`; a retired word keeps its forms.
 - **`dict_forms` has no stable identity.** Its key is (`form`, `entry_id`, `tags`); do not reference rows.
@@ -149,18 +151,28 @@ The vowel of the ending (`-ban` or `-ben`) needs proof: the word's own `-nak`/`-
 the possessive where they decide (not `i`, `í`, `é`). With no proof, or where the two disagree, there is no
 such reading: `aknamezőimban` and `keresztelőjában` are not words. Of the 77,904 such forms that
 Wiktionary itself tabulates, 76,752 (98.5%) are found this way. The other 1,152 belong to possessives that no
-word's table lists; asking for proof costs none. Not covered: the `-é` forms ("the one belonging to") with
-a further ending.
+word's table lists; asking for proof costs none.
+
+**An `-é` form with a case ending** such as `házéban` (in the one belonging to the house) is composed the
+same way from `házé`. `-é` never shows the vowel, so only the word's own `-nak`/`-nek` form proves it, and a
+plural's linking vowel must agree (`férfiakéban`). No `-é` reading is added where the dictionary lists a
+word under the spelling: it is too far-fetched to make `estét` (good evening) uncertain with "the one
+belonging to `est`". `-ul`/`-ül` after `-é` is not composed. The gold group is
+`app/src/lib/server/dict/gold-e-forms.tsv`.
+
+A wrong table in the source gives a wrong reading: the adjective `végi` (at the end) has `véginak` for
+`véginek`, so `végiéban` follows it.
 
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
 **Inflected-form pages.** The importer leaves out 30,278 of Wiktionary's pages such as `házakban`
-("inessive plural of ház"). About 6,700 stay as entries without a mark: those with a table of their own
-(most are possessives such as `könyvem`) or whose word is missing. The look-up recognises them by
-their meaning (a comparative such as `régebben` only if it has no table) and drops one when the word it points to is a candidate. Otherwise it returns it with
-`formOf: ['ház']`: never certain, no `entryPath`, and not a headword (show "a form of ház"). Search
-and drills must filter these rows themselves.
+("inessive plural of ház"). About 6,800 stay as entries: those with a table of their own (most are
+possessives such as `könyvem`) or whose word is missing. The importer marks them in
+`dict_entries.form_of` (`pageOf`: the source's `form_of`, else the wording of the meaning; a comparative
+with a table stays a word). The look-up drops such a page when the words it points to are candidates.
+Otherwise it returns it with `formOf: ['ház']`: never certain, no `entryPath`, and not a headword (show
+"a form of ház").
 
 **Service calls.** None without a context, and none for a form with one reading in the dictionary. Otherwise one per
 distinct sentence, however many of its words are asked about; so a page of text costs nothing until a

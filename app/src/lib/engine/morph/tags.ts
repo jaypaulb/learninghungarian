@@ -1,3 +1,3 @@
 // The canonical grammar tags of the dictionary (docs/word-engine/tags.md). The code is plain JS
 // because the importer runs without a TypeScript step.
-export { CANONICAL_TAGS, CASES, PERSONS, mapTags, entryForms, formPageOf } from '../../../../scripts/dict/tags.mjs';
+export { CANONICAL_TAGS, CASES, PERSONS, mapTags, entryForms, formPageOf, pageOf } from '../../../../scripts/dict/tags.mjs';
