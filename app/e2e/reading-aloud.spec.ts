@@ -117,7 +117,8 @@ for (const [name, leave] of [
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0);
     await leave(page);
     await expect(dialog(page)).toHaveCount(0);
-    expect(await audio.evaluate((a: HTMLAudioElement) => a.paused && !a.ended)).toBe(true);
+    // The dialog is gone a moment before its close event, which stops the sound.
+    await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.paused && !a.ended)).toBe(true);
   });
 }
 
