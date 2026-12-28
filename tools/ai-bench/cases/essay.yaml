@@ -1,0 +1,87 @@
+# Constructed learner texts with planted errors. Each is scored twice by the same model.
+# errors: the planted error, and expressions of which one in the reply means it was corrected.
+
+- id: a2-weekend
+  level: A2
+  reviewedBy: [codex]
+  task: "Write about your weekend."
+  text: "Szombaton a barátommal moziba mentünk. Megnéztünk egy vicces filmet. A film után ettünk pizza egy kis étteremben. Vasárnap otthon voltam, és olvastam egy könyvet. A könyv nagyon érdekes volt. Este felhívtam a anyámat, mert beteg van. Vettem neki két könyveket is."
+  errors:
+    - wrong: "ettünk pizza"
+      any: ["pizzát"]
+    - wrong: "a anyámat"
+      any: ["az anyámat"]
+    - wrong: "mert beteg van"
+      any: ["mert beteg(?! van)"]
+    - wrong: "két könyveket"
+      any: ["két könyvet"]
+- id: a2-home
+  level: A2
+  reviewedBy: [codex]
+  task: "Describe where you live."
+  text: "Egy kis lakásban lakom Budapestben. A lakás a harmadik emeleten van. Van benne két szobák és egy konyha. A szobám nem nagy, de nagyon szép van. Minden reggel a konyhában iszom egy kávé. A szomszédom kedves, gyakran beszélgetek vele."
+  errors:
+    - wrong: "Budapestben"
+      any: ["budapesten"]
+    - wrong: "két szobák"
+      any: ["két szoba"]
+    - wrong: "nagyon szép van"
+      any: ["nagyon szép(?! van)"]
+    - wrong: "iszom egy kávé"
+      any: ["egy kávét"]
+- id: b1-balaton
+  level: B1
+  reviewedBy: [codex]
+  task: "Write about a holiday."
+  text: "Tavaly nyáron a családommal a Balatonra utaztunk. Egy hétig maradtunk, és majdnem mindennap úsztunk. Az első napon nem megtaláltuk a szállást, mert rossz volt a térkép. Szerencsére egy kedves néni segített nekünk. Este egy étteremben halászlét ettünk, és hallgattunk a zenét. Nekem legjobban a naplementét tetszett. Jövőre szeretném ott egy hosszabb időt tölteni, és remélem, hogy a barátaim is velünk jönnek."
+  errors:
+    - wrong: "nem megtaláltuk"
+      any: ["nem találtuk meg"]
+    - wrong: "a naplementét tetszett"
+      any: ["a naplemente tetszett", "naplemente(?!t)"]
+    - wrong: "hallgattunk a zenét"
+      any: ["hallgattuk a zenét", "hallgattunk zenét", "zenét hallgattunk"]
+    - wrong: "szeretném ott egy hosszabb időt"
+      any: ["szeretnék"]
+- id: b1-learning
+  level: B1
+  reviewedBy: [codex]
+  task: "Write about how you learn Hungarian."
+  text: "Két éve tanulok magyarul, mert a feleségem magyar. Az elején nagyon nehéz volt, mert nem értettem semmit. Most már tudok beszélgetni az emberekkel, de még sokat hibázom. Minden héten olvasok egy rövid cikk, és felírom az új szavakat. Legjobban a magyar dalok szeretem. Ha több időm lenne, járnám egy nyelvtanfolyamra. Már nem félek a hibákat, mert a tanárom türelmes."
+  errors:
+    - wrong: "egy rövid cikk"
+      any: ["rövid cikket"]
+    - wrong: "a magyar dalok szeretem"
+      any: ["magyar dalokat"]
+    - wrong: "járnám egy nyelvtanfolyamra"
+      any: ["járnék"]
+    - wrong: "félek a hibákat"
+      any: ["hibáktól"]
+- id: b2-remote-work
+  level: B2
+  reviewedBy: [codex]
+  task: "Is working from home a good thing? Give your opinion."
+  text: "Az utóbbi években egyre több ember dolgozik otthonról. Véleményem szerint ennek több előnye van, mint hátránya. Egyrészt nem kell mindennap órákat tölteni az utazásban, másrészt az emberek jobban be tudják osztani az idejüket. Ugyanakkor nem lehet figyelmen kívül hagyni a hátrányokról sem. Sokan úgy érzik, hogy elszigetelődnek a kollégáiktól, és nehezen elválasztják a munkát a magánélettől. Azt gondolok, hogy a legjobb megoldás a kettő kombinációja lenne. Ha a cégek bíznának a dolgozóikban, mindkét fél jól járna."
+  errors:
+    - wrong: "órákat tölteni az utazásban"
+      any: ["utazással"]
+    - wrong: "a hátrányokról sem"
+      any: ["a hátrányokat"]
+    - wrong: "nehezen elválasztják"
+      any: ["nehezen választják el"]
+    - wrong: "Azt gondolok"
+      any: ["azt gondolom", "úgy gondolom"]
+- id: b2-environment
+  level: B2
+  reviewedBy: [codex]
+  task: "What should we do to protect the environment?"
+  text: "Manapság sokat beszélünk a környezetvédelemről, de keveset teszünk érte. Szerintem a változás a mindennapi szokásainkkal kezdődik. Ha például kevesebb húst ennénk, és többet utaznánk vonattal, jelentősen csökkenthetnénk a károsanyag-kibocsátást. Természetesen nemcsak az egyének felelősek, hanem a nagyvállalatoknak is. A kormányoknak olyan törvényeket kellene hozniuk, amelyek büntetnek a szennyező cégeket. Sajnos az emberek többsége csak akkor elkezd cselekedni, amikor már túl késő. Remélem, hogy a gyerekeink egy tisztább világon fognak élni."
+  errors:
+    - wrong: "hanem a nagyvállalatoknak is"
+      any: ["a nagyvállalatok is"]
+    - wrong: "büntetnek a szennyező cégeket"
+      any: ["büntetik"]
+    - wrong: "csak akkor elkezd"
+      any: ["akkor kezd el", "akkor kezd "]
+    - wrong: "egy tisztább világon"
+      any: ["világban"]

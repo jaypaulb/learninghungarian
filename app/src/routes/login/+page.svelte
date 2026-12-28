@@ -4,6 +4,9 @@
   import { onMount } from 'svelte';
   import { passkeyProblem, usePasskey } from '$lib/passkeys';
   let { form } = $props();
+  // Bound, so that an error page keeps the address without scripts, and one typed before they load is kept.
+  // svelte-ignore state_referenced_locally
+  let email = $state(form?.email ?? '');
 
   let supported = $state(false);
   let busy = $state(false);
@@ -36,7 +39,7 @@
         type="email"
         required
         autocomplete="email"
-        defaultValue={form?.email ?? ''}
+        bind:value={email}
         class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
       />
     </label>
