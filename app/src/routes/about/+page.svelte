@@ -46,7 +46,8 @@
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons and in practice drills. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
-      <li>The words you have added to your review or marked as known, and, for a word you have met or looked up while reading, how many times.</li>
+      <li>The words you have added to your review or marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
+      <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Each mock exam you start: when, the paper as you saw it, your answers, how often you played each recording, and the result, including the AI’s corrections and scores for a written text if it marked it. For a speaking part also what you typed or corrected and what the AI examiner and other candidate said, as text, with the AI’s comments. While an AI is switched on, a recording you make there is turned into text on this site’s own server and not kept, and the text is sent to the AI model; with no AI, a recording never leaves your device. While you sit one, your browser tab also holds any answer that has not reached us yet, so that reloading the page does not lose it, until it arrives or you close the tab.</li>
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
@@ -70,7 +71,9 @@
       and a random number that stops it being counted twice. What you typed is not kept. The list
       holds at most 2,000 answers, and the oldest go first. Your browser also notes, until you close
       the tab, that you have been invited to create an account. We do not receive the list while you are
-      signed out. Answers to practice drills are not kept at all when you are signed out. Visits are still counted, as described below.
+      signed out. When you read stories without signing in, your browser also keeps how often you have met each word, so
+      that its English can step back; that list is never sent to us. Signed in or not, it remembers after how many times you want
+      a word’s English hidden. Answers to practice drills are not kept at all when you are signed out. Visits are still counted, as described below.
     </p>
     <p>
       The list is sent to us only when you create an account or sign in on this device. A new account,
@@ -97,7 +100,7 @@
     </p>
     <p>
       It also counts a few actions: creating an account, starting and finishing a lesson (with the
-      lesson’s name), and starting a review. These never include your email address, an account
+      lesson’s name), opening and finishing a story (with the story’s name), and starting a review. These never include your email address, an account
       number or anything you typed. If your browser sends “Do Not Track”, nothing is counted.
     </p>
   </section>

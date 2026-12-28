@@ -392,6 +392,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/api/words/known', () => word('/api/words/known', { known: true })],
   ['/api/words/deck', () => word('/api/words/deck')],
   ['/api/placement', () => learner('/api/placement', { level: 'A2' })],
+  ['/read/[storyId]/progress', () => learner('/read/story-reader-test/progress', { position: 1 })],
   ['/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
   ['/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
   ['/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],

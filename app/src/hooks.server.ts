@@ -52,6 +52,14 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }
 
+/**
+ * The root layout puts the learner's address into every page of theirs, so no copy of one may be kept,
+ * by a proxy or by the browser. A route that sets the header itself is left alone.
+ */
+function keepPrivate(user: App.Locals['user'], { headers }: Response): void {
+  if (user && !headers.has('cache-control') && /^text\/html\b/.test(headers.get('content-type') ?? '')) headers.set('cache-control', 'private, no-store');
+}
+
 /** Accept-Encoding, with its quality values: `gzip;q=0` is a refusal, and `*` stands for what is not named. */
 function takesGzip(header: string | null): boolean {
   const quality = new Map(
@@ -108,5 +116,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.user = null;
     event.locals.accountMarker = null;
   }
-  return compress(event.request, await resolve(event));
+  const response = await resolve(event);
+  keepPrivate(event.locals.user, response);
+  return compress(event.request, response);
 };

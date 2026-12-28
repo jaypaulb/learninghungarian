@@ -1,6 +1,7 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
+  import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
   import Endings from '$lib/content/Endings.svelte';
@@ -48,12 +49,6 @@
       // storage is blocked: no progress is kept either, so there is nothing to invite for
     }
   }
-  const statusLabel: Record<string, { text: string; cls: string }> = {
-    draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
-    reviewed: { text: 'AI-drafted, provisional', cls: 'bg-sky-100 text-sky-800' },
-    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' },
-    native_verified: { text: 'verified by a native speaker', cls: 'bg-emerald-100 text-emerald-800' }
-  };
 </script>
 
 <Meta
@@ -81,9 +76,7 @@
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
     <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
-    <span class="rounded-full px-2 py-0.5 text-xs {statusLabel[data.lesson.status].cls}"
-      >{statusLabel[data.lesson.status].text}</span
-    >
+    <StatusBadge status={data.lesson.status} />
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
 

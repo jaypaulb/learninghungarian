@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { senseKey } from '$lib/engine/reader';
 import { liveWord, TooManyWords } from './state';
 
 export const MAX_SENSE_KEY = 200;
@@ -19,17 +20,20 @@ function senseKeyOf(value: unknown): string {
   // No control characters (Postgres refuses the zero byte) and no half of a surrogate pair.
   if (typeof value !== 'string' || value.length > MAX_SENSE_KEY || /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(value))
     error(400, `\`senseKey\` is one line of at most ${MAX_SENSE_KEY} characters`);
-  return value.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+  return senseKey(value);
 }
+
+/** The JSON of a request, or null. The server's own size limit (BODY_SIZE_LIMIT, 512 kB) shows while reading: its 413 is kept. */
+export const jsonBody = (request: Request) =>
+  request.json().catch((e) => {
+    if (e?.status === 413) throw e;
+    return null;
+  });
 
 /** The signed-in learner and the fields of a POST to /api/words/*. */
 export async function wordRequest(locals: App.Locals, request: Request) {
   if (!locals.user) error(401, 'Sign in to keep your words');
-  // The server's own size limit (BODY_SIZE_LIMIT, 512 kB) shows while reading: keep its 413.
-  const body = await request.json().catch((e) => {
-    if (e?.status === 413) throw e;
-    return null;
-  });
+  const body = await jsonBody(request);
   const word = await wordOf(body?.entryId);
   return { userId: locals.user.id, word, senseKey: senseKeyOf(body.senseKey), known: body.known as unknown };
 }

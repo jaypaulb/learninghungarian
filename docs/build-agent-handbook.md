@@ -223,6 +223,10 @@ If `app/drizzle/` conflicts:
 
 `verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
 
+## Pages and caching
+
+A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+
 ## Adding an endpoint
 
 `app/src/hooks.server.ts` already protects every POST, PUT, PATCH and DELETE against other sites, before the user is looked up. Never repeat the check in an endpoint or a form action. It refuses:
