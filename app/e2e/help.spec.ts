@@ -24,7 +24,7 @@ test.beforeAll(async () => {
   site = await startApp({
     NODE_ENV: 'production',
     IMPORT_DRAFTS: undefined,
-    PUBLIC_FEATURES: '',
+    PUBLIC_FEATURES: 'offline', // no area of the menu: saving pages for use without a connection
     AI_PROVIDER: undefined,
     ANTHROPIC_API_KEY: undefined,
     AI_BASE_URL: undefined

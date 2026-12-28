@@ -8,7 +8,7 @@
   import { env } from '$env/dynamic/public';
   import { NOBODY } from '$lib/account-marker';
   import { sendWaiting } from '$lib/engine/send-answer';
-  import { isCurrent } from '$lib/features';
+  import { isCurrent, OFFLINE } from '$lib/features';
   import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
   import { guestFull, NEEDS_CONNECTION, offline, refreshed, savedHere, unsaved } from './status';
@@ -43,6 +43,12 @@
 
   async function register() {
     if (dev || !('serviceWorker' in navigator)) return;
+    if (!OFFLINE) {
+      // Switched off after it was on: the worker a browser still has must go, or it keeps answering for the site.
+      const found = await navigator.serviceWorker.getRegistrations().catch(() => []);
+      await Promise.all(found.map((r) => r.unregister()));
+      return;
+    }
     // Undefined in the browser tests, which run without one unless they ask (playwright.config.ts).
     const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
     if (!worker) return;
