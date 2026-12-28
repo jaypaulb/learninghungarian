@@ -20,14 +20,21 @@ test('a word added from a lesson is on the review page, and a marked word stays 
   const add = popover(page).getByRole('button', { name: 'Add to my review' });
   await expect(add).not.toHaveAttribute('aria-disabled', 'true');
   await expect(know(page)).toHaveAttribute('aria-pressed', 'false');
-  await shots(page, 'W10', 'popover', button);
+  const open = async () => {
+    if (await popover(page).count()) await page.keyboard.press('Escape');
+    await button.click();
+    await expect(know(page)).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(popover(page)).toBeInViewport();
+  };
+  await shots(page, 'W10', 'popover', button, open);
+  await open();
 
   await add.click();
   await expect(popover(page).getByRole('button', { name: 'In your review' })).toBeVisible();
   await know(page).click();
   await expect(know(page)).toHaveAttribute('aria-pressed', 'true');
   await expectNoA11yViolations(page);
-  await shots(page, 'W10', 'popover-saved', button);
+  await shots(page, 'W10', 'popover-saved', button, open);
 
   await page.reload();
   await waitForHydration(page);

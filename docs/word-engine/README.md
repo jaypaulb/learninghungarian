@@ -252,5 +252,5 @@ A course card gets its word (`srs_items.entry_id`) when the app starts, after th
 only where the look-up is certain (`words/link.ts`). So restart the app after a dictionary import.
 A word added from the popover has the card `dict:<entry id>`, shared by all learners.
 
-`GET /api/words?entryId=`, `POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`,
+`GET /api/words/state?entryId=`, `POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`,
 `POST /api/words/known` `{ entryId, known }`, `POST /api/words/deck` `{ entryId }`: signed in only.

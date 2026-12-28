@@ -16,7 +16,7 @@
 
   onMount(async () => {
     try {
-      const res = await fetch(`/api/words?entryId=${entryId}`);
+      const res = await fetch(`/api/words/state?entryId=${entryId}`);
       if (res.ok) states[entryId] = await res.json();
     } catch {
       // The buttons still work: adding twice changes nothing.
@@ -62,7 +62,7 @@
     aria-disabled={!loaded || busy}
     onclick={() => save('known', { known: !word.marked }, { marked: !word.marked })}
   >
-    {#if word.marked}<span aria-hidden="true">✓ </span>{/if}I know this word
+    {#if word.marked}<span aria-hidden="true">✓&nbsp;</span>{/if}I know this word
   </button>
 </div>
 {#if failure}<p role="alert" class="text-error">{failure}</p>{/if}
