@@ -225,7 +225,10 @@ If `app/drizzle/` conflicts:
 
 ## Pages and caching
 
-A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+The root layout includes the learner's address. `app/src/hooks.server.ts` overrides route headers with
+`private, no-store` on signed-in responses and any response setting a cookie. Only successful visitor HTML
+for the lesson, story, dictionary and grammar routes in `PUBLIC_PAGES` gets shared caching, varying by cookie.
+Keep personalised routes out of that list. See the [runbook](runbooks/hal-deploy.md#caching-proxy-owner-step).
 
 ## Without a connection
 
