@@ -776,6 +776,7 @@ export const storySchema = z
     series: z.enum(STORY_SERIES),
     position: z.number().int().nonnegative().default(0), // order within the series
     examTopic: z.enum(EXAM_TOPICS).optional(), // a reader for the cultural knowledge exam
+    register: z.enum(['formal', 'informal']).optional(), // of a real-life dialogue: ön or te. For the reviewer; not stored
     version: z.number().int().positive(),
     status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
     minutes: z.number().int().positive(),
@@ -792,6 +793,10 @@ export const storySchema = z
   .strict()
   .superRefine((s, ctx) => {
     const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (s.series === 'real-life') {
+      if (!s.register) fail('a real-life dialogue says its register (formal or informal)');
+      for (const x of s.sentences) if (!x.speaker) fail(`${x.id}: every sentence of a real-life dialogue has a speaker (a or b)`);
+    } else if (s.register) fail('only a real-life dialogue has a register');
     if (!unique(s.sentences.map((x) => x.id))) fail('duplicate sentence id');
     if (!unique((s.questions ?? []).map((q) => q.id))) fail('duplicate question id');
     if (!unique(s.newWords)) fail('a new word is listed twice');

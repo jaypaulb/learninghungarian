@@ -267,6 +267,19 @@ test('manual: reading a story', async ({ page }) => {
   }
 });
 
+test('manual: a real-life dialogue', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/read/story-dialogue-test`);
+    await page.getByRole('button', { name: 'Male voice', exact: true }).click(); // the one at the top: the bar has none
+    await picture(page, 'dialogues', undefined, 'R13');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Real-life dialogues' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: reading aloud to a child', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
   try {

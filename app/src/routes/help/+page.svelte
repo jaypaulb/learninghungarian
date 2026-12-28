@@ -29,7 +29,7 @@
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -196,7 +196,7 @@
     <p>
       Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
       have chosen. It then opens without a connection. Everything you have saved is under
-      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it.{/if}
+      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it, and a real-life dialogue is kept in both voices.{/if}
     </p>
     <p>
       Answers you give without a connection are kept on the device and sent when you are connected again. Review,
@@ -288,6 +288,15 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet dialogues()}
+      <p>
+        The real-life dialogues are conversations between two people: at the market, at the doctor’s, at the bank. They
+        always play both voices, a woman for speaker A and a man for speaker B, whichever voice you chose. That is why the
+        bar has no voice switch there.
+      </p>
+    {/snippet}
+    {@render section('dialogues', 'dialogues', 'A dialogue with speakers A and B. The bar at the bottom has the play buttons, the speed and the words “In a dialogue each speaker keeps their own voice.” It has no voice switch, although Male is chosen at the top of the page.', dialogues)}
 
     {#snippet readingAloud()}
       <p>

@@ -337,7 +337,7 @@
   <p class="mt-3 text-sm text-text-muted">Each sentence shows once you have listened to it.</p>
 {/if}
 {#if hasAudio}
-  <StoryPlayer bind:this={player} bind:audio {sentences} {ready} />
+  <StoryPlayer bind:this={player} bind:audio {sentences} {ready} oneVoice={story.series === 'real-life'} />
 {/if}
 
 {#if mode === 'interlinear'}

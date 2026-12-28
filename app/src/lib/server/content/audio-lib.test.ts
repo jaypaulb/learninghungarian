@@ -65,5 +65,8 @@ describe('audio pipeline', () => {
       { text: 'a', voices: 'paired' },
       { text: 'b', voices: 'single' }
     ]);
+    // the woman and the man each say it once: two clips, and no pair, whose `f` would be the voice of `n` again
+    expect(collectAudio('content', [type('male', 'a'), type('single', 'a')] as any)).toEqual([{ text: 'a', voices: 'male' }, { text: 'a', voices: 'single' }]);
+    expect(collectAudio('content', [type('male', 'a'), type('single', 'a'), type('paired', 'a')] as any)).toEqual([{ text: 'a', voices: 'paired' }]);
   });
 });
