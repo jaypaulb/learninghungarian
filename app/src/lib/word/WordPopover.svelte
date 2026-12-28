@@ -6,7 +6,7 @@
   import { partOfSpeech } from './entry';
 
   type Reading = Omit<Candidate, 'entryId'> & { entryId: number | null; entryPath: string | null };
-  type Answer =
+  export type Answer =
     | { found: false }
     | (Omit<Extract<Resolution, { found: true }>, 'candidates'> & {
         entryPath: string | null;
@@ -30,9 +30,10 @@
     context,
     offset,
     gloss,
+    ready,
     anchor,
     onclose
-  }: { word: string; context: string; offset: number; gloss?: string; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
+  }: { word: string; context: string; offset: number; gloss?: string; /** The answer, where the page has it already. */ ready?: Answer; anchor: HTMLElement; onclose: (refocus: boolean) => void } = $props();
 
   const id = $props.id();
   let box = $state<HTMLElement>();
@@ -42,6 +43,8 @@
   let request: AbortController | undefined;
 
   async function look() {
+    // A word of a learner's own text is never put into an address.
+    if (ready) return void (answer = ready);
     if (!$page.data.dictionary) return;
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     // Per account, though a change of account loads the page anew.
@@ -110,6 +113,7 @@
     if (answer.source === 'auto') return 'This is a computer’s guess, not an entry in our dictionary.';
     const start = answer.accentInsensitive ? 'We have no word spelled exactly like this; these differ in accents or capitals. ' : '';
     if (answer.chosenByModel) return `${start}Probably the first reading below, judging by the sentence. It could be wrong.`;
+    if (ready) return `${start}Nobody has checked this reading, so it may be wrong.`;
     return `${start}${readings.length > 1 ? 'This spelling can be read in more than one way.' : 'This reading is not certain.'}`;
   });
 </script>
@@ -152,7 +156,8 @@
     <WordActions entryId={reading.entryId} hasMeaning={reading.glosses.length > 0} />
   {/if}
   {#if reading.entryPath && !isSwitchedOff(reading.entryPath)}
-    <p><a href={reading.entryPath} class="inline-flex min-h-11 items-center font-semibold text-action underline">Dictionary page</a></p>
+    <!-- A new tab where leaving would lose the learner's text. -->
+    <p><a href={reading.entryPath} target={ready ? '_blank' : undefined} class="inline-flex min-h-11 items-center font-semibold text-action underline">Dictionary page</a></p>
   {/if}
 {/snippet}
 
@@ -178,7 +183,7 @@
   {#if gloss}
     <span id="{id}-gloss" class="block text-base text-text-strong" data-testid="story-gloss">Here: <strong>{gloss}</strong></span>
   {/if}
-  {#if $page.data.dictionary}
+  {#if $page.data.dictionary || ready}
   <span class="block {gloss ? 'mt-2 border-t border-line pt-2' : ''}" aria-live="polite">
     {#if failure}
       <p class="text-error">{failure}</p>
@@ -188,6 +193,7 @@
     {:else if !answer.found}
       <p class="text-base font-bold text-text-strong"><span lang="hu">Ismeretlen szó</span> (unknown word)</p>
       <p>We have no entry for this yet.</p>
+      {#if ready}<p>Worked out automatically.</p>{/if}
     {:else}
       {#if doubt}
         <p class="mb-2 rounded bg-warning-tint px-2 py-1 text-warning-strong" data-testid="doubt">Worked out automatically. {doubt}</p>

@@ -487,6 +487,11 @@ test.describe('with an empty dictionary, as the live site has', () => {
     await admin(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   });
 
+  test('pasting a text is not offered: every word would be unknown', async ({ page }) => {
+    await page.goto(`${site.url}/read/paste`);
+    await expect(page.getByText('not switched on just now')).toBeVisible();
+  });
+
   test('lessons show plain text, with nothing to tap', async ({ page }) => {
     await page.goto(`${site.url}/learn/a1-vowel-harmony`);
     await expect(page.getByText('a házban — a kertben')).toBeVisible();
