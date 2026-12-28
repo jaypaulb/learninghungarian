@@ -42,10 +42,10 @@ test.describe('admin pages', () => {
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': ADMIN_EMAIL } });
 
   // One open row on each page, so that their buttons and fields are checked too.
-  test('/admin/feedback has no serious accessibility violations', { tag: '@a11y' }, async ({ page, request, baseURL }) => {
-    // A new learner on every run: one account may only send 5 suggestions an hour.
+  test('/admin/feedback has no serious accessibility violations', { tag: '@a11y' }, async ({ page, request }) => {
     const res = await request.post('/api/feedback', {
-      headers: { Origin: baseURL!, 'X-Forwarded-User': `e2e-a11y-fb-${Date.now()}@example.com` },
+      // a new learner on every run: one account may send five an hour
+      headers: { 'X-Forwarded-User': `e2e-a11y-feedback-${Date.now()}@example.com` },
       data: { lessonId: 'a1-smoke-test', message: 'Accessibility test suggestion.' }
     });
     expect(res.ok()).toBeTruthy();

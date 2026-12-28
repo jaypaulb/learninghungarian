@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test';
+import { test as base, type APIRequestContext, type Page } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
@@ -12,11 +12,29 @@ export async function waitForHydration(page: Page) {
 }
 
 /**
- * Playwright's `test`, with a `page` whose `goto` also waits for hydration. Pass `waitUntil` to
- * opt out. Pages you open yourself with `browser.newContext()` need `waitForHydration`.
+ * Makes posts from a request context carry the `Origin` a page of that site would send, which the
+ * app requires. A test that passes its own `Origin` keeps it.
+ */
+export function sendOrigin(request: APIRequestContext, baseURL?: string) {
+  for (const method of ['post', 'put', 'patch', 'delete'] as const) {
+    const send = request[method].bind(request);
+    request[method] = (url, options) =>
+      send(url, { ...options, headers: { Origin: new URL(url, baseURL).origin, ...options?.headers } });
+  }
+}
+
+/**
+ * Playwright's `test`, with a `page` whose `goto` also waits for hydration (pass `waitUntil` to opt
+ * out), and with `request` and `page.request` sending an `Origin`. Pages you open yourself with
+ * `browser.newContext()` need `waitForHydration`, and `sendOrigin` if you post with their `request`.
  */
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  request: async ({ request, baseURL }, use) => {
+    sendOrigin(request, baseURL);
+    await use(request);
+  },
+  page: async ({ page, baseURL }, use) => {
+    sendOrigin(page.request, baseURL);
     const goto = page.goto.bind(page);
     page.goto = async (url, options) => {
       const response = await goto(url, options);

@@ -113,6 +113,8 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`), and so is the whole site's daily AI limit (`AI_GLOBAL_DAILY_LIMIT`). The limits per account still apply.
+- **Sign-up needs two seconds.** The server treats a faster form as a script: it answers as if it had worked, and makes no account. The page waits by itself, so sign up through the page in tests, not with `request.post`.
+- **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
@@ -121,7 +123,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
   - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
 
   If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
-- **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`.
+- **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
 - **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
 
 `docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
@@ -147,6 +149,12 @@ Audio and images are not mocked. The app serves them from `app/static/`. Audio o
 
 New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
 
+## Using the dictionary
+
+Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
+rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
+needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+
 ## Adding a migration
 
 Only packages labelled `schema` do this, and they are merged one at a time.
@@ -165,7 +173,7 @@ A table that holds an email address instead of a `user_id` (because the address 
 
 An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
-Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. An endpoint that takes JSON on the strength of the session cookie calls `requireSameOriginJson` (`app/src/lib/server/same-origin-json.ts`). What the browser keeps is described on the About page.
+Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. What the browser keeps is described on the About page.
 
 A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
 
@@ -200,6 +208,21 @@ If `app/drizzle/` conflicts:
 
 `verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
 
+## Adding an endpoint
+
+`app/src/hooks.server.ts` already protects every POST, PUT, PATCH and DELETE against other sites, before the user is looked up. Never repeat the check in an endpoint or a form action. It refuses:
+
+- with 403, a request whose `Origin` is missing or is not the site's own (`url.origin`, which is the `ORIGIN` setting in the built app, never the `Host` or a forwarded header). In production without `ORIGIN` it refuses every such request, and the log says so;
+- with 415, a request with the wrong content type. For a `+server` file that is anything but `application/json`; for a page's form actions, anything but a form;
+- with 403 and a line in the log, a request to a page that has no `+page.server` file.
+
+So:
+
+1. Send `Content-Type: application/json` from the page, even for a request without a body.
+2. An endpoint that takes something else, as `/api/speech` takes a multipart upload, goes in `NOT_JSON` in the hook.
+3. A GET must not change anything: the hook lets it through.
+4. Add the action or method to `app/e2e/helpers/state-changing.ts`, and a case for it to `CASES` in `app/e2e/origin-check.spec.ts`. A unit test and a browser test fail until you have.
+
 ## Adding a test
 
 New logic gets a test.
@@ -233,7 +256,7 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - Import `test` from `./helpers/test`, not from Playwright. Its `page.goto` waits until the page's scripts are attached. Without that, a click can be lost, and the test fails now and then on a busy machine.
 - For a page you open with `browser.newContext()`, call `waitForHydration(page)` after `goto`.
 - Leave the header out to test as a visitor.
-- When a test posts to the app with `request.post`, add the header `Origin: baseURL`, using Playwright's `baseURL`. Never write a port in a test.
+- The app refuses a post without the site's own `Origin`. `request` and `page.request` from `./helpers/test` send it for you; for a context you open yourself, call `sendOrigin(context.request, baseURL)` first. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
 - A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`.

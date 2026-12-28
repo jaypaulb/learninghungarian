@@ -5,6 +5,10 @@ export default defineConfig({
   // Playwright's default, half the cores, makes tests time out when several worktrees run at once.
   // More than 4 saves no time even on an idle 24-core machine.
   workers: Number(process.env.LH_E2E_WORKERS || 4),
+  // Twice and three times Playwright's defaults: at a load of 98 on 24 cores, correct tests needed
+  // over 30 s in all and over 5 s for one answer. Only a failing test ever waits this long.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',
     // Tests must never play sound on the machine that runs them. Each browser ignores the other's setting.

@@ -17,8 +17,8 @@ const seconds = async (page: Page) => {
   const [m, s] = (await clock(page).innerText()).split(':').map(Number);
   return m * 60 + s;
 };
-/** Starts the exam or its next section, a full page load, and waits until the new page takes clicks. */
-const start = async (page: Page, name: string | RegExp) => {
+/** Starts the exam or a section. The form loads a new page, and what is done before its scripts are attached is lost. */
+const start = async (page: Page, name: string | RegExp = 'Start the exam') => {
   await page.getByRole('button', { name }).click();
   await expect(clock(page)).toBeVisible();
   await waitForHydration(page);
@@ -71,8 +71,7 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
   await expectNoA11yViolations(page);
   await shots(page, 'E02', 'start');
 
-  await start(page, 'Start the exam');
-  await page.waitForURL(`**${SAMPLE}/run`);
+  await start(page);
   await page.getByRole('radio', { name: 'Jó napot kívánok!' }).check();
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.request().postData()!.includes('"beer":"sört"'));
   await page.getByLabel('Question 2: your answer').fill('sört');
@@ -132,7 +131,7 @@ test('the clock hands a section in at zero, and a recording plays only as often 
   await page.clock.install();
   await page.goto(`${FIXTURE}/run`);
   await expect(page.getByText('This part is not available yet')).toBeVisible();
-  await start(page, 'Start the exam');
+  await start(page);
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer'));
   await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
   expect((await saved).ok()).toBe(true);
@@ -185,7 +184,7 @@ test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
 test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
   await page.clock.install(); // one clock for both tabs
   await page.goto(`${FIXTURE}/run`);
-  await start(page, 'Start the exam');
+  await start(page);
   const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
   await other.goto(`${FIXTURE}/run`);
   await waitForHydration(other);
@@ -224,7 +223,7 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
 
 test('a learner is told when an answer is too late to count', async ({ page }) => {
   await page.goto(`${FIXTURE}/run`);
-  await start(page, 'Start the exam');
+  await start(page);
   const id = await attemptId(page);
   await page.route('**/run/answer', async (route) => {
     await serverPastEnd(id, GRACE_MS + 1000);

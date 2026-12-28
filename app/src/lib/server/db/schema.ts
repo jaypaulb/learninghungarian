@@ -9,10 +9,15 @@ import {
   real,
   jsonb,
   primaryKey,
+  bigint,
   bigserial,
+  customType,
   unique,
-  index
+  index,
+  serial,
+  boolean
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 
 // Minimal table proving migrations run end-to-end.
@@ -52,6 +57,52 @@ export const passwordResets = pgTable('password_resets', {
   email: text('email').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   handledAt: timestamp('handled_at', { withTimezone: true })
+});
+
+const bytea = customType<{ data: Uint8Array<ArrayBuffer>; driverData: Buffer }>({
+  dataType: () => 'bytea',
+  fromDriver: (value) => new Uint8Array(value),
+  toDriver: (value) => Buffer.from(value)
+});
+
+export const passkeys = pgTable(
+  'passkeys',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    credentialId: text('credential_id').notNull().unique(),
+    publicKey: bytea('public_key').notNull(),
+    counter: bigint('counter', { mode: 'number' }).notNull(),
+    transports: text('transports').array().notNull(),
+    name: text('name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true })
+  },
+  (t) => ({ byUser: index('passkeys_user_idx').on(t.userId) })
+);
+
+// One-time codes for signing in without the password. Only scrypt hashes are stored.
+export const recoveryCodes = pgTable(
+  'recovery_codes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    codeHash: text('code_hash').notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true })
+  },
+  (t) => ({ byUser: index('recovery_codes_user_idx').on(t.userId) })
+);
+
+// Passkey ceremonies under way. user_id is null when signing in: nobody is known yet.
+export const webauthnChallenges = pgTable('webauthn_challenges', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  challenge: text('challenge').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull()
 });
 
 // ---------------------------------------------------------------------------
@@ -378,3 +429,57 @@ export const examAttempts = pgTable(
   },
   (t) => [index().on(t.userId, t.examId)]
 );
+
+// ---------------------------------------------------------------------------
+// Dictionary (W02), derived from Wiktionary (CC BY-SA). Seeded by
+// `npm run dict:import`, never at container start. No extensions: the
+// production role may not create them.
+// ---------------------------------------------------------------------------
+export const dictEntries = pgTable(
+  'dict_entries',
+  {
+    id: serial('id').primaryKey(),
+    lemma: text('lemma').notNull(),
+    lemmaPlain: text('lemma_plain').notNull(), // lowercased, accents stripped
+    pos: text('pos').notNull(),
+    glosses: jsonb('glosses').$type<string[]>().notNull(),
+    glossesText: text('glosses_text').notNull(),
+    ipa: text('ipa'),
+    audio: jsonb('audio').$type<string[]>(), // source addresses only
+    sourceUrl: text('source_url').notNull(),
+    freqRank: integer('freq_rank'), // W03
+    level: text('level'), // W03
+    // Set when the word left the source. Rows are never deleted, so references to them stay good.
+    retiredAt: timestamp('retired_at', { withTimezone: true })
+  },
+  (t) => [
+    unique().on(t.lemma, t.pos),
+    index('dict_entries_lemma_plain_idx').on(t.lemmaPlain.op('text_pattern_ops')),
+    index('dict_entries_glosses_fts_idx').using('gin', sql`to_tsvector('english', ${t.glossesText})`)
+  ]
+);
+
+export const dictForms = pgTable(
+  'dict_forms',
+  {
+    form: text('form').notNull(),
+    formPlain: text('form_plain').notNull(),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    tags: text('tags').array().notNull(), // docs/word-engine/tags.md, sorted
+    rawTags: text('raw_tags').array().notNull(), // source tags that could not be mapped
+    // The analysis is not to be trusted: never show it to a learner as fact.
+    uncertain: boolean('uncertain').notNull().default(false)
+  },
+  // The key starts with `form`, so it also serves exact (accented) look-ups.
+  (t) => [unique().on(t.form, t.entryId, t.tags), index().on(t.formPlain), index().on(t.entryId)]
+);
+
+export const dictMeta = pgTable('dict_meta', {
+  source: text('source').primaryKey(),
+  revision: text('revision').notNull(),
+  importedAt: timestamp('imported_at', { withTimezone: true }).notNull().defaultNow(),
+  entries: integer('entries').notNull(),
+  forms: integer('forms').notNull()
+});
