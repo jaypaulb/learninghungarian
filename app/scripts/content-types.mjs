@@ -721,7 +721,8 @@ const stories = {
     const ids = new Set();
     for (const dir of readdirSync(root).sort()) {
       const dirPath = join(root, dir);
-      if (!statSync(dirPath).isDirectory()) continue;
+      // `_series/` and other `_` folders are notes for authors.
+      if (dir.startsWith('_') || !statSync(dirPath).isDirectory()) continue;
       if (!STORY_LEVELS.some((l) => l === dir)) throw new Error(`${dirPath}: not a story level (${STORY_LEVELS.join(', ')})`);
       for (const f of readdirSync(dirPath).sort()) {
         if (!f.endsWith('.yaml')) continue;

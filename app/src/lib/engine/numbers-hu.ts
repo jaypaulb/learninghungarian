@@ -21,17 +21,44 @@ function underThousand(n: number): string {
 }
 
 /**
- * The cardinal from 0 to 999,999, as it stands alone ("kettő"). Spelled by AkH 12 §291 a: one word up to
+ * The cardinal from 0 to 999,999,999, as it stands alone ("kettő"). Spelled by AkH 12 §291 a: one word up to
  * 2000, and above that a hyphen between the groups of three digits (kétezer-egy, but kétezer).
  */
 export function numberToWords(n: number): string {
-  if (!Number.isInteger(n) || n < 0 || n > 999_999) throw new RangeError(`numberToWords: ${n} is not 0 to 999999`);
+  if (!Number.isInteger(n) || n < 0 || n > 999_999_999) throw new RangeError(`numberToWords: ${n} is not 0 to 999999999`);
   if (n === 0) return 'nulla';
+  const millions = Math.floor(n / 1_000_000);
+  if (millions) {
+    const rest = n % 1_000_000;
+    return `${attributive(underThousand(millions))}millió${rest ? `-${numberToWords(rest)}` : ''}`;
+  }
   const thousands = Math.floor(n / 1000);
   const rest = underThousand(n % 1000);
   if (!thousands) return rest;
   const head = `${thousands === 1 ? '' : attributive(underThousand(thousands))}ezer`;
   return head + (rest && n > 2000 ? '-' : '') + rest;
+}
+
+let small: Map<string, number> | undefined;
+
+/** The number a cardinal spells, in the form it has alone or before a noun; null for any other word. */
+export function numberValue(word: string): number | null {
+  if (!small) {
+    small = new Map();
+    for (let n = 0; n < 1000; n++) {
+      const words = numberToWords(n);
+      small.set(words, n).set(attributive(words), n);
+    }
+  }
+  const split = /^(?:(.+?)millió-?)?(?:(.*?)(ezer)-?)?(.*)$/.exec(word);
+  if (!split) return null;
+  const [, millions, thousands, ezer, rest] = split;
+  const part = (w: string | undefined, none: number) => (w ? (small!.get(w) ?? NaN) : none);
+  const n = part(millions, 0) * 1_000_000 + (ezer ? part(thousands, 1) * 1000 : 0) + part(rest, 0);
+  // Only what numberToWords itself would write: it decides the hyphens and what is left out.
+  if (!word || !(n >= 0 && n <= 999_999_999)) return null;
+  const said = numberToWords(n);
+  return word === said || word === attributive(said) ? n : null;
 }
 
 /** The form before a noun: a final "kettő" becomes "két" (két forint, tizenkét óra). */

@@ -3,13 +3,14 @@
 // story (x.yaml, x.pass) as a hash of what was checked, and the import compares that.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { isDraftGloss } from './content-schema.mjs';
 import { contentHash, readGrammarLevels } from './content-types.mjs';
 import { courseVocab } from './dict/build-levels.mjs';
 import { parseLevels, readLabelledLists } from './dict/levels.mjs';
 import { passFile, passProblem } from './pass.mjs';
 
 /** Raise it when `story-check.mjs` becomes stricter: every story must then be checked again. */
-const CHECK = 1;
+const CHECK = 4;
 
 /** The lists a story is judged against, read from the committed files. */
 export function storyLists(contentDir = process.env.CONTENT_DIR ?? 'content') {
@@ -52,6 +53,9 @@ export { passFile };
 /** Throws unless a story that is not a draft has passed the check as it is now. */
 export function requirePass(/** @type {import('../src/lib/engine/story').Story & { file: string }} */ story) {
   if (story.status === 'draft') return;
+  // The record can be written without the check having run, so this is not left to it.
+  const unconfirmed = story.sentences.flatMap((s) => s.tokens).find((w) => isDraftGloss(w.g));
+  if (unconfirmed) throw new Error(`${story.file}: status ${story.status}, but the gloss of "${unconfirmed.t}" is still a draft (??)`);
   const contentDir = join(dirname(story.file), '..', '..');
   if (!listsOf.has(contentDir)) listsOf.set(contentDir, storyLists(contentDir));
   const lists = /** @type {ReturnType<typeof storyLists>} */ (listsOf.get(contentDir));
