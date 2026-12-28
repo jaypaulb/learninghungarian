@@ -10,7 +10,9 @@
   let { data } = $props();
   const topic = $derived(data.topic);
   const status = $derived(
-    { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
+    topic.verified
+      ? 'verified by a native speaker'
+      : { draft: 'draft', reviewed: 'AI-drafted, provisional', community_verified: 'community-verified' }[topic.status]
   );
   const link = 'inline-flex min-h-11 items-center font-semibold text-action underline';
 </script>
@@ -34,6 +36,12 @@
   <a href="/grammar" class="inline-flex min-h-11 items-center text-sm text-action hover:underline">&larr; Grammar</a>
   <h1 class="mt-1 text-2xl font-bold text-action"><Endings text={topic.title} /></h1>
   <p class="mt-1 text-sm text-text-muted">{topic.level} · {status}</p>
+  {#if topic.verified}
+    <p class="mt-1 text-sm text-text-muted">
+      Covers every Hungarian sentence on this page; single words quoted in the explanations and the practice round are not included.
+      <a href="/about#verified" class="text-action underline">What this means</a>
+    </p>
+  {/if}
   <p class="mt-3 leading-relaxed"><Endings text={topic.summary} /></p>
 
   <!-- the pages are separate: nothing of one topic's blocks or round may carry over to the next -->

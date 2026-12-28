@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
+import { exerciseSrsItems, reviewLog, userSrsState } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { dueSrsItems, recordAttempt } from './record-attempt';
@@ -60,7 +60,12 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
     } as unknown as Parameters<typeof POST>[0]);
 
   beforeAll(async () => {
-    const items = await getDb().select({ id: srsItems.id }).from(srsItems).orderBy(asc(srsItems.id)).limit(NAMES.length);
+    // Cards of the course only: other test files add temporary cards, and delete them, while this one runs.
+    const items = await getDb()
+      .selectDistinct({ id: exerciseSrsItems.srsItemId })
+      .from(exerciseSrsItems)
+      .orderBy(asc(exerciseSrsItems.srsItemId))
+      .limit(NAMES.length);
     NAMES.forEach((name, i) => (item[name] = items[i].id));
   });
 
