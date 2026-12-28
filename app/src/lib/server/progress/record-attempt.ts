@@ -10,6 +10,7 @@ import {
 } from '$lib/server/db/schema';
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
+import { isSwitchedOff } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
 import { logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
@@ -20,7 +21,8 @@ const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 /**
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and review the cards of linked SRS items.
- * Returns false, and changes nothing, if this user's `eventId` is already stored.
+ * Returns false, and changes nothing, if this user's `eventId` is already stored, or if the exercise
+ * is a story's and the reading area is switched off.
  */
 export async function recordAttempt(
   userId: string,
@@ -43,12 +45,13 @@ export async function recordAttemptIn(
 ): Promise<boolean> {
   const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
+  if (ex.storyId && isSwitchedOff('/read')) return false;
 
   const stored = await logEvent(tx, userId, {
     ...event,
     exerciseId,
     result,
-    source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
+    source: source ?? (ex.lessonId ? 'lesson' : ex.storyId ? 'story' : 'assessment')
   });
   if (!stored) return false;
   const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
@@ -76,7 +79,7 @@ export async function recordAttemptIn(
     });
   }
 
-  // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
+  // -- lesson recompute (lesson exercises only; assessments and stories skip) ---
   if (!ex.lessonId) return true;
   const lessonExercises = await tx
     .select({ id: exercises.id })

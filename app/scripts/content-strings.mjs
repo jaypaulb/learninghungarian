@@ -92,7 +92,9 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
     if (!attached(p.prompt)) c.hu(p.answer, `${path}.answer`);
     (p.accept ?? []).forEach((/** @type {string} */ a, /** @type {number} */ i) => c.hu(a, `${path}.accept[${i}]`));
   } else if (type === 'dropdown') {
-    c.text(filled(p.prompt, p.correct), lang.prompt ?? 'hu', `${path}.prompt`);
+    // An English choice is not part of the Hungarian sentence.
+    const sentence = (lang.options ?? 'hu') === 'hu' ? filled(p.prompt, p.correct) : p.prompt;
+    c.text(sentence, lang.prompt ?? 'hu', `${path}.prompt`);
     // `ház___` with the choices -ban and -ben: endings, not words.
     if (!attached(p.prompt)) c.choices(p.options, lang.options ?? 'hu', `${path}.options`, (i) => p.options[i] === p.correct);
   } else if (type === 'mcq') {

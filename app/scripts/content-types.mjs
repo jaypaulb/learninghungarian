@@ -5,9 +5,10 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
@@ -664,6 +665,180 @@ const drills = {
     )
 };
 
+/** @type {ContentType} */
+const stories = {
+  name: 'stories',
+  folders: ['stories'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'stories');
+    const found = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return found;
+    const known = new Set(loadSkills(contentDir).map((s) => s.id));
+    const ids = new Set();
+    for (const dir of readdirSync(root).sort()) {
+      const dirPath = join(root, dir);
+      if (!statSync(dirPath).isDirectory()) continue;
+      if (!STORY_LEVELS.some((l) => l === dir)) throw new Error(`${dirPath}: not a story level (${STORY_LEVELS.join(', ')})`);
+      for (const f of readdirSync(dirPath).sort()) {
+        if (!f.endsWith('.yaml')) continue;
+        const file = join(dirPath, f);
+        const story = readStory(file);
+        if (story.level !== dir) throw new Error(`${file}: level ${story.level} != directory ${dir}`);
+        if (ids.has(story.id)) throw new Error(`${file}: duplicate story id ${story.id}`);
+        ids.add(story.id);
+        const bad = (story.questions ?? []).flatMap((q) => q.skills ?? []).find((tag) => !known.has(tag));
+        if (bad !== undefined) throw new Error(`${file}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+        if (story.status === 'draft' && !includeDrafts) continue;
+        found.push({ ...story, file });
+      }
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    const dictionary = (await client.query('SELECT 1 FROM dict_entries LIMIT 1')).rows.length > 0;
+    if (docs.length && !dictionary) {
+      console.warn('WARN the dictionary is empty: story_lemmas was not filled. Run dict:import, then import the content again.');
+    }
+    /** @type {Map<string, string[]>} */
+    const tagsById = new Map();
+    const { requirePass } = await import('./story-pass.mjs'); // it needs this module
+    for (const s of docs) {
+      requirePass(s);
+      const questions = s.questions ?? [];
+      // Everything a learner sees. Skill tags and language marks stay out.
+      const hash = contentHash({
+        title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
+        newGrammar: s.newGrammar, sentences: s.sentences, phrases: s.phrases,
+        questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
+      });
+      const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
+      guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
+      if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
+      for (const x of s.sentences) withAudio(x.hu, `${s.file} ${x.id}`);
+
+      await client.query(
+        `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
+                              illustration, new_words, phrases, provenance)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+         ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13`,
+        [
+          s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
+          s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
+          JSON.stringify({ ...s.provenance, contentHash: hash })
+        ]
+      );
+      await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
+      await client.query(
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens'
+         FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
+        [s.id, JSON.stringify(s.sentences)]
+      );
+
+      // A question that left the file keeps its row, with the old content_version: answers refer to it.
+      for (const [i, q] of questions.entries()) {
+        const id = `${s.id}:${q.id}`; // no id has a colon in it, so two stories cannot make the same one
+        const { rowCount } = await client.query(
+          `INSERT INTO exercises (id, story_id, position, type, payload_schema_version, payload, content_version)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)
+           ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
+             payload_schema_version=$5, payload=$6, content_version=$7 WHERE exercises.story_id=$2`,
+          [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
+        );
+        // Learners' answers hang on the exercise, so it never changes hands.
+        if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);
+        tagsById.set(id, q.skills ?? []);
+      }
+      if (dictionary) await writeStoryLemmas(client, s);
+    }
+    await writeTags(client, tagsById);
+
+    const orphans = await client.query('SELECT id FROM stories WHERE NOT (id = ANY($1))', [docs.map((/** @type {{ id: string }} */ s) => s.id)]);
+    for (const row of orphans.rows) console.warn(`WARN orphan story in DB not in repo: ${row.id}`);
+    return `${docs.length} stories`;
+  },
+
+  audioStrings(docs) {
+    return docs.flatMap((/** @type {any} */ s) =>
+      s.sentences.map((/** @type {{ hu: string }} */ x) => ({ text: x.hu, voices: 'paired' }))
+    );
+  },
+
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ s) => {
+      const c = collector(s.file);
+      c.hu(s.title, 'title', 'teaching');
+      c.en(s.titleEn, 'titleEn');
+      c.en(s.illustration?.alt, 'illustration.alt');
+      s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
+      for (const x of s.sentences) {
+        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
+        c.en(x.en, `sentences[${x.id}].en`);
+      }
+      (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
+        c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
+        c.en(p.en, `phrases[${i}].en`);
+      });
+      for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
+      return c.list;
+    });
+  },
+
+  items(docs) {
+    return docs.flatMap((/** @type {any} */ s) =>
+      (s.questions ?? []).map((/** @type {any} */ q) => ({ file: s.file, at: `questions[${q.id}]`, type: q.type, payload: q.payload }))
+    );
+  }
+};
+
+/**
+ * How often each dictionary word occurs in the story: the highest-ranked word with the lemma's
+ * spelling, of the token's part of speech if it names one.
+ */
+async function writeStoryLemmas(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
+  const used = story.sentences
+    .flatMap((/** @type {any} */ x) => x.tokens)
+    .filter((/** @type {any} */ w) => w.lemma && !w.name && !w.sound)
+    .map((/** @type {any} */ w) => ({ lemma: w.pos === 'prefix' ? `${w.lemma.replace(/-$/, '')}-` : w.lemma, pos: w.pos ?? null }));
+  await client.query('DELETE FROM story_lemmas WHERE story_id=$1', [story.id]);
+  const { rows } = await client.query(
+    `WITH used AS (SELECT lemma, pos, count(*)::int AS n FROM jsonb_to_recordset($2) AS u(lemma text, pos text) GROUP BY 1, 2),
+     matched AS (
+       SELECT u.lemma, u.n, (SELECT e.id FROM dict_entries e
+         WHERE e.lemma = u.lemma AND (u.pos IS NULL OR e.pos = u.pos) AND e.retired_at IS NULL
+         ORDER BY e.freq_rank NULLS LAST, e.id LIMIT 1) AS entry_id
+       FROM used u),
+     written AS (
+       INSERT INTO story_lemmas (story_id, entry_id, occurrences)
+       SELECT $1, entry_id, sum(n) FROM matched WHERE entry_id IS NOT NULL GROUP BY entry_id)
+     SELECT DISTINCT lemma FROM matched WHERE entry_id IS NULL ORDER BY lemma`,
+    [story.id, JSON.stringify(used)]
+  );
+  if (rows.length) console.warn(`WARN ${story.id}: not in the dictionary, so not in story_lemmas: ${rows.map((r) => r.lemma).join(', ')}`);
+}
+
+/** One story file, valid on its own. */
+export function readStory(/** @type {string} */ file) {
+  const parsed = storySchema.safeParse(loadYaml(file));
+  if (!parsed.success) {
+    throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+  }
+  return parsed.data;
+}
+
+/** The forms each level may use (content/wordlists/grammar-levels.yaml). */
+export function readGrammarLevels(/** @type {string} */ contentDir) {
+  const file = join(contentDir, 'wordlists', 'grammar-levels.yaml');
+  const parsed = grammarLevelsSchema.safeParse(loadYaml(file));
+  if (!parsed.success) {
+    throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+  }
+  return parsed.data;
+}
+
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
 /** @type {ContentType} */
 const wordlists = {
@@ -671,6 +846,7 @@ const wordlists = {
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
+    if (existsSync(join(contentDir, 'wordlists'))) readGrammarLevels(contentDir);
     return {
       labelled: readLabelledLists(join(contentDir, 'wordlists')),
       dir: join(contentDir, 'wordlists'),
@@ -752,7 +928,7 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, wordlists, drills, scenarios, writing];
+export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {
