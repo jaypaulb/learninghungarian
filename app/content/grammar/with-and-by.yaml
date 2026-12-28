@@ -1,0 +1,80 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: with-and-by
+title: "With and by: -val and -vel"
+summary: "With Anna is Annával, and by car is autóval. After a consonant the v of the ending becomes that consonant: vonattal, by train."
+level: B1
+skill: instrumental
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-instrumental]
+related: [to-and-for-someone, vowel-harmony]
+drill: drill-instrumental
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Szombaton találkozom Annával"
+  - "Most a buszon ülök"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -val or -vel says who is with you or what you use: Annával (with Anna), késsel (with
+        a knife), busszal (by bus). The questions are kivel? (with whom?) and mivel? (with
+        what, by what?).
+  - type: prose
+    payload:
+      text: >-
+        A word that takes -nak usually takes -val, and a word that takes -nek usually takes
+        -vel. After a vowel, the ending keeps its v, and a final -a or -e becomes long
+        first: autóval, kutyával. After a consonant that you hear, the v turns into that
+        consonant: vonat, vonattal and kés, késsel. A consonant written with two letters
+        doubles only the first of them: busz, busszal. An ordinary word that already ends in
+        a double consonant does not get a third: toll, tollal.
+  - type: prose
+    payload:
+      text: >-
+        With me, with you and so on are velem, veled, vele, velünk, veletek, velük. Some
+        verbs take this ending where English has a plain object, such as találkozik (meet):
+        Szombaton találkozom Annával (I am meeting Anna on Saturday).
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "With, by"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [instrumental, sg]
+      audioColumns: [2]
+      rows:
+        - ["autó", "car", "autóval"]
+        - ["kutya", "dog", "kutyával"]
+        - ["vonat", "train", "vonattal"]
+        - ["kés", "knife", "késsel"]
+        - ["barát", "friend", "baráttal"]
+        - ["busz", "bus", "busszal"]
+        - ["lány", "girl", "lánnyal"]
+        - ["toll", "pen", "tollal"]
+  - type: example
+    payload:
+      hungarian: "Busszal megyek dolgozni, mert nincs autóm."
+      english: "I go to work by bus because I haven't got a car."
+  - type: example
+    payload:
+      hungarian: "Kézzel írtam a levelet."
+      english: "I wrote the letter by hand."
+  - type: example
+    payload:
+      hungarian: "Beszélhetnék veled egy percre?"
+      english: "Could I talk to you for a minute?"
+  - type: callout
+    payload:
+      text: >-
+        Busszal says how you travel, not where you are. On the bus, as the place where you
+        are sitting, is a buszon: Most a buszon ülök (I am sitting on the bus now).

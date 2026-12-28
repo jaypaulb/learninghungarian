@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: until-and-as-far-as
+title: "Until and as far as: -ig"
+summary: "With -ig you say until when, how far or for how long: péntekig is until Friday. It has only one shape."
+level: B1
+skill: place-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-other-cases]
+related: [for-and-to-fetch, to-at-and-from, telling-the-time]
+drill: drill-until-and-as-far-as
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Péntekig dolgozom"
+  - "Péntekig elküldöm a levelet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -ig marks the end point. With a time it means until: péntekig (until Friday), este
+        hatig (until six in the evening). With a place it means as far as: Szegedig (as far
+        as Szeged), az állomásig (as far as the station). With a length of time it says for
+        how long: két hétig (for two weeks).
+  - type: prose
+    payload:
+      text: >-
+        The question is meddig?, which asks both until when and how far. For the starting
+        point of a stretch of time or of a route, use -tól or -től: hétfőtől péntekig (from
+        Monday to Friday), Budapesttől Szegedig (from Budapest to Szeged).
+  - type: prose
+    payload:
+      text: >-
+        The ending has only one shape, whatever the vowels of the word. A final -a or -e
+        usually becomes long first: óra, óráig. Learn este (evening) by itself: until the
+        evening is estig.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "Until, as far as, for"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [terminative, sg]
+      audioColumns: [2]
+      rows:
+        - ["péntek", "Friday", "péntekig"]
+        - ["reggel", "morning", "reggelig"]
+        - ["nyár", "summer", "nyárig"]
+        - ["hét", "week", "hétig"]
+        - ["óra", "hour", "óráig"]
+        - ["állomás", "station", "állomásig"]
+        - ["sarok", "corner", "sarokig"]
+  - type: example
+    payload:
+      hungarian: "A bolt hétfőtől péntekig van nyitva."
+      english: "The shop is open from Monday to Friday."
+  - type: example
+    payload:
+      hungarian: "Meddig maradsz? — Vasárnapig."
+      english: "How long are you staying? — Until Sunday."
+  - type: example
+    payload:
+      hungarian: "Ez a busz az állomásig megy."
+      english: "This bus goes as far as the station."
+  - type: callout
+    payload:
+      text: >-
+        Péntekig is until Friday, but also by Friday. The verb and the situation show which:
+        Péntekig dolgozom (I am working until Friday), but Péntekig elküldöm a levelet (I
+        will send the letter by Friday).

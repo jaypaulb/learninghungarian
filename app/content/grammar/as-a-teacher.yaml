@@ -1,0 +1,80 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: as-a-teacher
+title: "As a teacher, as a child: -ként"
+summary: "With -ként you say as what: in which job, role or time of life. Tanárként is as a teacher. It has only one shape."
+level: B1
+skill: essive-formal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-work-professions, b1-more-professions]
+related: [to-be, comparison]
+drill: drill-as-a-teacher
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ezt a szobát irodaként használjuk"
+  - "Fordítóként dolgozom"
+  - "Anna tanár"
+  - "Anna tanárként dolgozik"
+  - "Péter olyan magas, mint az apja"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -ként means as, in the sense of being something. It names a job, a role or a time of
+        life: tanárként (as a teacher), vendégként (as a guest), gyerekként (as a child). It
+        also says what a thing is used as: Ezt a szobát irodaként használjuk (We use this
+        room as an office).
+  - type: prose
+    payload:
+      text: >-
+        The ending has only one shape, and unlike most endings it does not make a final -a
+        or -e long: katona (soldier), katonaként. English usually needs a or an here.
+        Hungarian usually has no article: Fordítóként dolgozom (I work as a translator).
+  - type: prose
+    payload:
+      text: >-
+        To say only what somebody is, use the plain word: Anna tanár (Anna is a teacher).
+        Use -ként for the role in which somebody does something: Anna tanárként dolgozik
+        (Anna works as a teacher).
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "As"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [essive-formal, sg]
+      audioColumns: [2]
+      rows:
+        - ["tanár", "teacher", "tanárként"]
+        - ["orvos", "doctor", "orvosként"]
+        - ["gyerek", "child", "gyerekként"]
+        - ["vendég", "guest", "vendégként"]
+        - ["katona", "soldier", "katonaként"]
+        - ["iroda", "office", "irodaként"]
+        - ["ajándék", "present", "ajándékként"]
+  - type: example
+    payload:
+      hungarian: "Mérnökként dolgozom egy budapesti cégnél."
+      english: "I work as an engineer at a company in Budapest."
+  - type: example
+    payload:
+      hungarian: "A nővérem fodrászként dolgozik."
+      english: "My older sister works as a hairdresser."
+  - type: example
+    payload:
+      hungarian: "Gyerekként sokat olvastam."
+      english: "As a child I read a lot."
+  - type: callout
+    payload:
+      text: >-
+        As tall as, as good as and so on do not use -ként but olyan … mint: Péter olyan
+        magas, mint az apja (Péter is as tall as his father).
