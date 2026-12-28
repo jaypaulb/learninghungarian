@@ -58,7 +58,7 @@ blocks:
         - ["fizet", "pay", "fizessen", "fizessünk"]
         - ["segít", "help", "segítsen", "segítsünk"]
         - ["választ", "choose", "válasszon", "válasszunk"]
-        - ["eszik", "eat", "egyen", "együnk"]
+        - ["tesz", "put, do", "tegyen", "tegyünk"]
   - type: example
     payload:
       hungarian: "Találkozzunk hétkor a mozi előtt!"

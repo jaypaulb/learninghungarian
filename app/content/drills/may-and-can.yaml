@@ -26,8 +26,8 @@ frames:
     en: "You can ___ at our place tonight. (to a friend)"
     pos: verb
     tags: [2sg, indefinite, potential, present]
-    why: "-hat or -het, then the te ending. Alszik changes: alhatsz."
-    fillers: { alszik: "sleep", marad: "stay", dolgozik: "work", főz: "cook", tanul: "study" }
+    why: "-hat or -het, then the te ending."
+    fillers: { marad: "stay", pihen: "rest", főz: "cook", tanul: "study", olvas: "read" }
   - id: children-garden
     ask: form
     hu: "A gyerekek a kertben ___."
