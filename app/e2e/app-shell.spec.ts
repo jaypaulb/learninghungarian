@@ -88,15 +88,20 @@ test.describe('read and practice switched on', () => {
   });
 
   test('an area without a page yet says so, and search engines are told to skip it', async ({ page, request }) => {
-    await page.goto(`${site.url}/read`);
-    await expect(page.getByText('not built yet')).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    await expectNoA11yViolations(page);
-    expect((await request.get(`${site.url}/dictionary`)).status()).toBe(404);
+    const { url, app } = await startApp({ PUBLIC_FEATURES: 'dictionary' });
+    try {
+      await page.goto(`${url}/dictionary`);
+      await expect(page.getByText('not built yet')).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expectNoA11yViolations(page);
+      expect((await request.get(`${url}/read`)).status()).toBe(404);
+    } finally {
+      app.kill();
+    }
   });
 });
 
-// No area with a switch has routes yet, so this builds a copy of the app that has some.
+// A copy of the app with routes of its own under /read, which are open without the server's help.
 test.describe('an area whose routes exist', () => {
   const PATHS = ['/read', '/read/a-story', '/%72ead', '/read/a-story/data'];
   let copy: string;

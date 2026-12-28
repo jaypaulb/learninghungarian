@@ -407,11 +407,13 @@ const course = {
   hungarianStrings({ lessons, assessments }) {
     return [...assessments, ...lessons].flatMap((doc) => {
       const c = collector(doc.file);
+      c.mark(doc.hungarianInEnglish);
       c.en(doc.title, 'title');
       c.en(doc.description, 'description');
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
+      c.unmet();
       // The review cards are not on the lesson page: queued, but not part of its label.
       const cards = collector(doc.file);
       for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
@@ -875,7 +877,7 @@ const stories = {
                               illustration, new_words, phrases, provenance)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
          ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
-           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13`,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13, retired_at=NULL`,
         [
           s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
           s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
@@ -909,8 +911,13 @@ const stories = {
     await writeTags(client, tagsById);
     await retireExercises(client, 'story_id', docs.filter((/** @type {any} */ s) => !refused.has(s)).map((/** @type {{ id: string }} */ s) => s.id), [...tagsById.keys()]);
 
-    const orphans = await client.query('SELECT id FROM stories WHERE NOT (id = ANY($1))', [docs.map((/** @type {{ id: string }} */ s) => s.id)]);
-    for (const row of orphans.rows) console.warn(`WARN orphan story in DB not in repo: ${row.id}`);
+    // Removed, or a draft again. The rows stay: learners' progress and answers point at them. A refused
+    // story is still in the content, so what was published of it stays.
+    const retired = await client.query('UPDATE stories SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1) RETURNING id', [
+      docs.map((/** @type {{ id: string }} */ s) => s.id)
+    ]);
+    for (const row of retired.rows) console.warn(`WARN story retired, as it is no longer in the content: ${row.id}`);
+    await retireExercises(client, 'story_id', retired.rows.map((r) => r.id), []);
     return counted(docs.length, 'stories', refused);
   },
 
@@ -1187,9 +1194,11 @@ const grammar = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ d) => {
       const c = collector(d.file);
+      c.mark(d.hungarianInEnglish);
       c.en(d.title, 'title');
       c.en(d.summary, 'summary');
       d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      c.unmet();
       return c.list;
     });
   },

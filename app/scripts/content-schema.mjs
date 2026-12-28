@@ -157,6 +157,7 @@ export const lessonSchema = z.object({
   sources: z.array(z.string()).default([]),
   provenance: z.record(z.string()).default({}),
   blocks: z.array(contentBlockSchema).default([]),
+  hungarianInEnglish: z.array(z.string().min(1)).default([]),
   srsItems: z.array(srsItemSchema).default([]),
   exercises: z.array(exerciseSchema).default([])
 });
@@ -167,6 +168,7 @@ export const assessmentSchema = z.object({
   title: z.string().min(1),
   description: z.string().optional(),
   version: z.number().int().positive(),
+  hungarianInEnglish: z.array(z.string().min(1)).default([]),
   exercises: z.array(exerciseSchema).min(1)
 });
 
@@ -620,7 +622,8 @@ export const grammarSchema = z
     drill: kebab,
     retired: z.boolean().default(false), // the address answers "gone", or leads to `redirect`
     redirect: kebab.optional(),
-    blocks: z.array(grammarBlockSchema).min(1)
+    blocks: z.array(grammarBlockSchema).min(1),
+    hungarianInEnglish: z.array(words).default([])
   })
   .strict()
   .superRefine((topic, ctx) => {

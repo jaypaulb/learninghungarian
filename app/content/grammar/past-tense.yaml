@@ -4,7 +4,7 @@ title: "The past tense: -t and -tt"
 summary: "One past tense covers I read, I was reading and I have read. Its mark is -t or -tt, before the ending that says who."
 level: A2
 skill: past-tense
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
@@ -16,6 +16,10 @@ provenance:
 lessons: [a2-past-indefinite, a2-past-definite]
 related: [present-indefinite, definite-or-indefinite]
 drill: drill-past-indefinite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna olvasta a könyvet"
+  - "Két éve itt lakom"
 blocks:
   - type: prose
     payload:

@@ -15,24 +15,25 @@ import { joined } from './drill-frames.mjs';
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
- * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true, shown?: string }} HungarianString
+ * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true, shown?: string, english?: string, marked?: true }} HungarianString
  *   `text` is only the Hungarian: English notes in brackets are already cut.
  *   `en` is the English that belongs to it (see `unit`). `shown` is the wording as displayed, where
  *   `text` has something cut. `partial` marks what is not a
  *   sentence of its own (Hungarian words picked out of English, word tiles): not in the review queue.
  *   `offPage` marks what the owner's page does not show.
+ *   `english` is the whole English text a `partial` string was picked from.
  * @typedef {{ file: string, at: string, type: string, id?: string, payload: any }} ContentItem
  *   an exercise, an exam or placement item, an `example` block or an `srs` item
  */
 
 const ACCENTED = /[áéíóöőúüű]/i;
-const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
+export const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
 
 /** Without the English notes in brackets. */
 const bare = (/** @type {string} */ s) => s.replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Quotations in English text that are not Hungarian to be reviewed: English, or wrong on purpose. */
-const NOT_HUNGARIAN = new Set(
+export const NOT_HUNGARIAN = new Set(
   readFileSync(new URL('../content/review-not-hungarian.txt', import.meta.url), 'utf8')
     .split('\n')
     .map((line) => line.trim())
@@ -64,11 +65,25 @@ export function collector(/** @type {string} */ file) {
   let unit = /** @type {{ english: string[], deep: boolean } | null} */ (null);
   const joinEnglish = (/** @type {unknown[]} */ parts) =>
     [...new Set(parts.flatMap((p) => (typeof p === 'string' && p ? p.split('\n') : [])))].join('\n');
-  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, shown?: string }} */ { en, partial, shown } = {}) => {
-    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(shown && shown !== text && { shown }) });
+  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, shown?: string, english?: string, marked?: true }} */ { en, partial, shown, english, marked } = {}) => {
+    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(shown && shown !== text && { shown }), ...(english && { english }), ...(marked && { marked }) });
   };
+  let marked = /** @type {string[]} */ ([]);
+  const unseen = new Set(/** @type {string[]} */ ([]));
   const c = {
     list,
+    /**
+     * The sentences a page shows unquoted inside its English (`hungarianInEnglish`): listed, not quoted
+     * in place, so that what the learner reads does not change. Say this before reading the page, and
+     * `unmet` after it: an entry that no text holds is still queued, and content:qa warns about it.
+     */
+    mark(/** @type {string[] | undefined} */ sentences = []) {
+      marked = sentences;
+      for (const m of sentences) unseen.add(m);
+    },
+    unmet() {
+      for (const m of unseen) push(m, `hungarianInEnglish[${marked.indexOf(m)}]`, 'teaching', { marked: true });
+    },
     /** A field that is always Hungarian. */
     hu(/** @type {unknown} */ s, /** @type {string} */ at, /** @type {StringKind} */ kind = 'answer', /** @type {{ en?: unknown, partial?: true }} */ extra = {}) {
       if (typeof s === 'string') push(bare(s), at, kind, { ...extra, shown: s.trim() });
@@ -77,7 +92,14 @@ export function collector(/** @type {string} */ file) {
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
       if (typeof s !== 'string') return;
       unit?.english.push(s);
-      push(accentedWords(s), at, 'teaching', { partial: true });
+      push(accentedWords(s), at, 'teaching', { partial: true, english: s });
+      // Marked sentences standing bare in this text, confirmed with it like quoted ones.
+      const flat = s.replace(/\s+/g, ' ');
+      for (const m of marked)
+        if (flat.includes(m)) {
+          push(m, at, 'teaching', { en: s, marked: true });
+          unseen.delete(m);
+        }
       // A quotation's translation is somewhere in the text around it.
       for (const q of quoted(s)) push(bare(q), at, 'teaching', { en: s, shown: q });
     },

@@ -182,7 +182,8 @@ export const stories = pgTable('stories', {
   illustration: jsonb('illustration').$type<Illustration>(),
   newWords: jsonb('new_words').$type<string[]>().notNull(), // dictionary forms
   phrases: jsonb('phrases').$type<StoryPhrase[]>().notNull(),
-  provenance: jsonb('provenance').$type<Record<string, string>>().notNull()
+  provenance: jsonb('provenance').$type<Record<string, string>>().notNull(),
+  retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such story
 });
 
 export const storySentences = pgTable(
@@ -199,6 +200,24 @@ export const storySentences = pgTable(
     tokens: jsonb('tokens').$type<StoryToken[]>().notNull()
   },
   (t) => [primaryKey({ columns: [t.storyId, t.position] })]
+);
+
+// How far a learner has read a story. Once finished it stays finished, also while it is read again.
+export const userStoryProgress = pgTable(
+  'user_story_progress',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    storyId: text('story_id')
+      .notNull()
+      .references(() => stories.id, { onDelete: 'cascade' }),
+    status: text('status', { enum: ['started', 'finished'] }).notNull(),
+    lastPosition: integer('last_position').notNull().default(0), // a position of story_sentences
+    finishedAt: timestamp('finished_at', { withTimezone: true }), // the first time
+    lastReadingId: uuid('last_reading_id') // of the last finish: the same one sent again counts nothing
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.storyId] })]
 );
 
 // An exercise belongs to exactly one of a lesson, an assessment or a story. A story's current questions
