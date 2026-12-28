@@ -141,10 +141,10 @@ describe('the list of what changes something', () => {
 
 describe('compression', () => {
   const PAGE = '<p>Szia!</p>'.repeat(200);
-  type Options = { accept?: string; range?: string; status?: number; extra?: Record<string, string>; body?: BodyInit | null };
-  async function get(type: string, { accept, range, status = 200, extra = {}, body = PAGE }: Options = {}) {
+  type Options = { method?: string; accept?: string; range?: string; status?: number; extra?: Record<string, string>; body?: BodyInit | null };
+  async function get(type: string, { method, accept, range, status = 200, extra = {}, body = PAGE }: Options = {}) {
     const url = new URL('/learn', SITE);
-    const request = new Request(url, { headers: { ...(accept !== undefined && { 'accept-encoding': accept }), ...(range && { range }) } });
+    const request = new Request(url, { method, headers: { ...(accept !== undefined && { 'accept-encoding': accept }), ...(range && { range }) } });
     const event = { request, url, route: { id: '/learn' }, locals: {}, cookies: { get: () => undefined } };
     const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"', ...extra };
     if (!headers['content-length']) delete (headers as Partial<typeof headers>)['content-length'];
@@ -201,6 +201,37 @@ describe('compression', () => {
     expect((await get('audio/mpeg', { accept })).headers.get('content-encoding')).toBeNull();
     expect((await get('text/html', { accept, extra: { 'content-encoding': 'br' } })).headers.get('content-encoding')).toBe('br');
     expect((await get('text/html', { accept, body: null })).headers.get('content-encoding')).toBeNull();
+  });
+
+  it('compresses up to 4 MiB, and sends anything larger as it is', async () => {
+    const limit = 4 * 1024 * 1024;
+    for (const [size, encoding] of [[limit, 'gzip'], [limit + 1, null]] as const) {
+      const res = await get('application/json', { accept: 'gzip', body: 'x'.repeat(size), extra: { 'content-length': String(size) } });
+      expect(res.headers.get('content-encoding')).toBe(encoding);
+      expect(res.headers.get('etag')).toBe(encoding ? '"x-gzip"' : '"x"');
+      if (!encoding) expect((await res.arrayBuffer()).byteLength).toBe(size);
+    }
+  });
+
+  it('does not compress for HEAD', async () => {
+    const res = await get('text/html', { method: 'HEAD', accept: 'gzip' });
+    expect(res.headers.get('content-encoding')).toBeNull();
+    expect(res.headers.get('content-length')).toBe(String(PAGE.length));
+  });
+
+  it('passes a response whose body was read already through untouched', async () => {
+    const headers = { 'content-type': 'text/html', 'content-length': String(PAGE.length) };
+    const read = new Response(PAGE, { headers });
+    await read.text();
+    const locked = new Response(PAGE, { headers });
+    locked.body!.getReader();
+    for (const response of [read, locked]) {
+      const request = new Request(SITE, { headers: { 'accept-encoding': 'gzip' } });
+      const event = { request, url: new URL(SITE), route: { id: '/' }, locals: {}, cookies: { get: () => undefined } };
+      resolve.mockResolvedValueOnce(response);
+      expect(await handle({ event, resolve } as unknown as Parameters<typeof handle>[0])).toBe(response);
+      expect(Object.fromEntries(response.headers)).toEqual(headers);
+    }
   });
 
   it('passes a page that comes in parts on, part by part', async () => {

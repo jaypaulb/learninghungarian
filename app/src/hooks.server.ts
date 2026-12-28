@@ -58,6 +58,9 @@ function takesGzip(header: string | null): boolean {
   return gzip > 0 && gzip >= (quality.get('identity') ?? 0);
 }
 
+/** Larger answers go out as they are: compressing holds the whole answer in memory a second time. */
+const MAX_COMPRESSED = 4 * 1024 * 1024;
+
 /**
  * Pages and data go out compressed: neither the Node adapter (which only has its static files ready
  * compressed) nor the production proxy does it. Audio is left alone, and so is any answer to a range
@@ -66,11 +69,13 @@ function takesGzip(header: string | null): boolean {
  */
 async function compress(request: Request, response: Response): Promise<Response> {
   const { headers } = response;
+  if (response.bodyUsed || response.body?.locked) return response; // read already: there is nothing to compress
   if (!/^(text\/html|application\/(json|xml))\b/.test(headers.get('content-type') ?? '')) return response;
   headers.append('vary', 'Accept-Encoding');
   const partial = request.headers.has('range') || response.status === 206 || headers.has('content-range');
   const inParts = !headers.has('content-length');
-  if (!response.body || partial || inParts || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
+  const tooLarge = Number(headers.get('content-length')) > MAX_COMPRESSED;
+  if (request.method === 'HEAD' || !response.body || partial || inParts || tooLarge || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
   const body = await promisify(gzip)(await response.arrayBuffer());
   headers.set('content-encoding', 'gzip');
   headers.set('content-length', String(body.length));
