@@ -71,7 +71,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     for (const _ of [1, 2]) {
       expect(await load()).toBe('1 stories');
       expect(await rows('SELECT title_en, level, status, content_version, new_words, jsonb_array_length(phrases) AS phrases FROM stories WHERE id=$1')).toEqual([
-        { title_en: 'A coffee, please', level: 'A1', status: 'draft', content_version: 1, new_words: ['kávé'], phrases: 3 }
+        { title_en: 'A coffee, please', level: 'A1', status: 'draft', content_version: 2, new_words: ['kávé'], phrases: 3 }
       ]);
       const sentences = await rows('SELECT position, sid, hu, tokens FROM story_sentences WHERE story_id=$1 ORDER BY position');
       expect(sentences.map((s) => [s.position, s.sid, s.hu, s.tokens.length])).toEqual([
@@ -95,7 +95,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     ['a drafted gloss', /still a draft/, 'current', (s) => (s.sentences[0].tokens[0].g += ' ??')]
   ])('a reviewed story with %s', (_, message, pass, spoil) => {
     const changed = (s: any) => {
-      Object.assign(s, { status: 'reviewed', version: 2, title: 'New' });
+      Object.assign(s, { status: 'reviewed', version: 3, title: 'New' });
       spoil(s);
     };
     const published = async () => {
@@ -175,14 +175,14 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   it('refuses a sentence without audio and a picture that is not in the manifest', async () => {
     await expect(
       load((s) => {
-        s.version = 2;
+        s.version = 3;
         s.sentences = [{ ...s.sentences[1], hu: 'Ez a kávé nagyon finom?' }];
         delete s.phrases;
       })
     ).rejects.toThrow(/x\.yaml s2/);
     await expect(
       load((s) => {
-        s.version = 2;
+        s.version = 3;
         s.illustration = { file: 'stories/nowhere.webp', alt: 'x', prompt: 'x', seed: 1 };
       })
     ).rejects.toThrow(/nowhere\.webp/);
@@ -191,14 +191,14 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   it('keeps a question that left the story, with its old version', async () => {
     await load();
     await load((s) => {
-      s.version = 2;
+      s.version = 3;
       s.questions[2].id = 'q4';
     });
     expect(await rows('SELECT id, content_version FROM exercises WHERE story_id=$1 ORDER BY id')).toEqual([
-      { id: `${ID}:q1`, content_version: 2 },
-      { id: `${ID}:q2`, content_version: 2 },
-      { id: `${ID}:q3`, content_version: 1 },
-      { id: `${ID}:q4`, content_version: 2 }
+      { id: `${ID}:q1`, content_version: 3 },
+      { id: `${ID}:q2`, content_version: 3 },
+      { id: `${ID}:q3`, content_version: 2 },
+      { id: `${ID}:q4`, content_version: 3 }
     ]);
   });
 

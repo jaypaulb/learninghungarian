@@ -770,6 +770,9 @@ export const storySchema = z
     if (!unique(s.newWords)) fail('a new word is listed twice');
     if (!unique((s.phrases ?? []).map((p) => p.hu))) fail('a phrase is listed twice');
     if (!unique((s.phrases ?? []).map((p) => p.n))) fail('two phrases have the same number (n)');
+    const asked = s.level === 'A1' ? 'en' : 'hu';
+    for (const q of s.questions ?? [])
+      if (q.lang.prompt !== asked) fail(`${q.id}: at ${s.level} a question is asked in ${asked === 'en' ? 'English' : 'Hungarian'} (lang.prompt: ${asked})`);
     const lemmas = new Set(s.sentences.flatMap((x) => x.tokens.map((w) => w.lemma)));
     for (const word of s.newWords) if (!lemmas.has(word)) fail(`new word "${word}" is the lemma of no token`);
   });

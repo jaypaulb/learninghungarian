@@ -5,7 +5,7 @@ title: "Kérek egy kávét"
 titleEn: "A coffee, please"
 level: A1
 series: single
-version: 1
+version: 2
 status: draft
 minutes: 1
 sentences:
@@ -40,17 +40,16 @@ questions:
       correctIndex: 1
   - id: q2
     type: dropdown
-    lang: { prompt: hu, options: hu }
+    lang: { prompt: en, options: hu }
     payload:
-      prompt: "Kérek egy ___ és két almát."
-      options: ["kávé", "kávét"]
-      correct: "kávét"
-      translation: "I'd like a coffee and two apples."
+      prompt: "The customer asks for ___ apples."
+      options: ["egy", "két"]
+      correct: "két"
   - id: q3
     type: fill_blank
-    lang: { prompt: hu }
+    lang: { prompt: en }
     payload:
-      prompt: "Ez a kávé nagyon ___!"
+      prompt: "What is the coffee like? Write the Hungarian word from the story: ___"
       answer: "finom"
       hint: "tasty"
 phrases:

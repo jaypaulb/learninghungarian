@@ -33,7 +33,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
 2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out.
 
-3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type (it is a test fixture: its question languages do not follow the A1 rule).
+3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type.
 
 4. **Draft the tokens.**
 
@@ -190,7 +190,7 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 | `sound: true` | A sound such as `miau` (miaow): not counted, no grammar check. |
 | `pos`, `tags`, `checked` | Answers to the level check. Add them only where it asks. |
 
-**Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
+**Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. **The prompt is English at A1 and Hungarian from A2**; a story whose `lang.prompt` says otherwise does not load, so neither `stories:check` nor the import takes it. Nothing checks that the prompt really is in the language it states: that is for the reviewer. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
 **Audio.** Each sentence's `hu` needs its clip in both voices, and the import fails without it. So does a phrase that no sentence of the story says: its review card plays the clip of exactly that text if there is one, or else the sentence that says it. Take phrases from the story, and they need no clip. `npm run audio:generate` makes the clips of the others.
 
