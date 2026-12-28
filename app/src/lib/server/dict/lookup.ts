@@ -2,14 +2,14 @@
  * Word look-up (docs/word-engine/README.md, "Looking a word up"). The dictionary answers first; the
  * language service is asked only to choose between readings, one call per sentence.
  */
-import { and, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
 import { cutCase, explain, type Explanation } from '$lib/engine/morph/suffixes';
 import { CASES } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
-import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
 
 /**
@@ -71,8 +71,9 @@ const MARKED = ['archaic', 'dialectal', 'rare'];
 const marked = (c: { tags: string[] }) => Number(c.tags.some((t) => MARKED.includes(t)));
 
 /**
- * The dictionary also holds Wiktionary's pages for inflected forms ("inessive plural of ház") as
- * words. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
+ * The importer leaves out Wiktionary's pages for inflected forms ("inessive plural of ház"), except
+ * some 6,700 with a table of their own or whose word is missing. It does not mark those, so they are
+ * recognised here by their meaning. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
  * the ... of verbs") and meanings that merely mention a form are words of their own.
  */
 const GRAMMAR = new Set(
@@ -87,7 +88,7 @@ const INFLECTED = new RegExp(`\\b(?:singular|plural|participle|infinitive|posses
 /** The word a gloss says this is a form of, if the gloss says nothing else. */
 function target(gloss: string): string | undefined {
   // "alternative form of falvak, nominative plural of falu": the second half says it.
-  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,]+, /, '');
+  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
   const [head, rest] = said.split(/ of (.*)/s);
   const words = head.toLowerCase().split(/[\s/]+/);
   if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
@@ -103,26 +104,13 @@ function formOf(glosses: string[]): string[] | undefined {
 /** A reading before it is explained, with the spelling in the dictionary that gave it. */
 type Row = Omit<Candidate, keyof Explanation> & { spelling: string };
 
-/** The only reader of the dictionary tables here: retired words never get out. */
+/** What `form` and `lemma` find, in a stable order. */
 async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
-  const db = getDb();
-  const entry = {
-    entryId: dictEntries.id,
-    lemma: dictEntries.lemma,
-    pos: dictEntries.pos,
-    glosses: dictEntries.glosses,
-    level: dictEntries.level,
-    rank: dictEntries.freqRank
-  };
-  const live = isNull(dictEntries.retiredAt);
-  const [forms, lemmas] = await Promise.all([
-    db
-      .select({ ...entry, spelling: dictForms.form, tags: dictForms.tags, uncertain: dictForms.uncertain })
-      .from(dictForms)
-      .innerJoin(dictEntries, eq(dictEntries.id, dictForms.entryId))
-      .where(and(form, live)),
-    lemma ? db.select(entry).from(dictEntries).where(and(lemma, live)) : []
-  ]);
+  const word = ({ id: entryId, lemma, pos, glosses, level, freqRank: rank }: typeof dictEntries.$inferSelect) =>
+    ({ entryId, lemma, pos, glosses, level, rank });
+  const [found, entries] = await Promise.all([liveForms(form), lemma ? liveEntries(lemma) : []]);
+  const forms = found.map((f) => ({ ...word(f.entry), spelling: f.form, tags: f.tags, uncertain: f.uncertain }));
+  const lemmas = entries.map(word);
   const listed = new Set(forms.map((f) => f.entryId));
   const all = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, spelling: l.lemma, tags: [], uncertain: false }))];
   // Two spellings (Vár, vár) can give one reading twice.
@@ -149,8 +137,8 @@ async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
  * házát may point to háza instead: `also` has the possessive forms that were found.
  */
 function dropPages(readings: Row[], also: string[] = []): Row[] {
-  const words = new Set([...readings.filter((c) => !c.formOf).map((c) => c.lemma), ...also]);
-  return readings.filter((c) => !c.formOf?.every((t) => words.has(t)));
+  const words = new Set([...readings.filter((c) => !c.formOf).map((c) => `${c.lemma} ${c.pos}`), ...also]);
+  return readings.filter((c) => !c.formOf?.every((t) => words.has(`${t} ${c.pos}`)));
 }
 
 /** Readings as a possessive form with a case ending, which the dictionary does not list (könyvemet). */
@@ -211,7 +199,7 @@ async function spelled(word: string): Promise<Candidates> {
   const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId));
   const exact = extra.length ? [...listed.filter((c) => !doubtful(c)), ...extra, ...listed.filter(doubtful)] : listed;
   if (exact.length) {
-    const readings = dropPages(exact, made.map((c) => c.spelling)).map(unmarkOwnSpelling(spellings));
+    const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
     return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
   }
   const plain = [stripDiacritics(word.toLowerCase())];

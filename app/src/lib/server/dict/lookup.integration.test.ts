@@ -219,6 +219,10 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
       const other = 'alternative form of zzfát, accusative singular of zzfa';
       await db.update(dictEntries).set({ glosses: [other] }).where(eq(dictEntries.id, ids[0]));
       expect((await candidates('zzfát')).candidates).toMatchObject([{ formOf: ['zzfa'] }]);
+      // Another word spelled like the target, of another kind, does not explain the page.
+      ids.push((await db.insert(dictEntries).values({ lemma: 'zzfa', lemmaPlain: 'zzfa', pos: 'verb', glosses: ['x'], glossesText: 'x', sourceUrl: 'x' }).returning())[0].id);
+      await db.insert(dictForms).values({ form: 'zzfát', formPlain: 'zzfat', entryId: ids[2], tags: ['past'], rawTags: [] });
+      expect((await candidates('zzfát')).candidates.map((c) => `${c.lemma} ${c.pos}`)).toEqual(['zzfa verb', 'zzfát noun']);
       // A suffix that describes forms is a word of its own.
       expect(await resolve('zzrag')).toMatchObject({ certain: true });
     } finally {

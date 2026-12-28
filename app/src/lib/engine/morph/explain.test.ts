@@ -77,7 +77,8 @@ describe('explainTags', () => {
   it('reads a personal ending and an owner by the kind of word', () => {
     expect(labels('pron', '3pl')).toEqual(['them']); // nekik
     expect(labels('postp', 'sg')).toEqual(['one person']); // szerintem
-    expect(labels('num', 'poss-1pl', 'sg')).toEqual(['our, of us']); // kettőnk
+    expect(labels('num', 'poss-1pl', 'sg')).toEqual(['of us']); // kettőnk
+    expect(labels('pron', 'poss-1pl', 'sg')).toEqual(['our, of us']); // egyikünk
     expect(labels('pron', 'accusative', 'pl')).toEqual(['plural', 'object marker']); // azokat
     expect(explain('azok', 'az', 'pron', ['nominative', 'pl']).parts?.[1].label).toBe('plural');
   });
@@ -160,6 +161,10 @@ describe('cutCase', () => {
   it('says when only the word itself can decide the vowel', () => {
     expect(cutCase('kávémban')).toEqual([{ owned: 'kávém', case: 'inessive', ifWord: 'back' }]);
     expect(cutCase('kávémben')).toEqual([{ owned: 'kávém', case: 'inessive', ifWord: 'front' }]);
+    // The possessive itself shows it, also in a word that has both kinds.
+    expect(cutCase('hoteljaimban')).toEqual([{ owned: 'hoteljaim', case: 'inessive' }]);
+    expect(cutCase('hoteljaimben')).toEqual([]);
+    expect(cutCase('eleimban')).toEqual([]);
     expect(cutCase('kávémért')).toEqual([{ owned: 'kávém', case: 'causal-final' }]);
   });
 

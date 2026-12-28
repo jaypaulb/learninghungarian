@@ -86,10 +86,12 @@ belonging to") with a further ending.
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
-**Inflected-form pages.** The import leaves most of Wiktionary's pages such as `házakban` ("inessive
-plural of ház") out. Some stay (those with a table of their own, or whose word is missing). A look-up drops such a row when the word it points to is a candidate.
-Otherwise it returns it with `formOf: ['ház']`: never certain, no `entryPath`, and not a headword
-(show "a form of ház"). Search and drills must filter these rows themselves.
+**Inflected-form pages.** The importer leaves out 30,278 of Wiktionary's pages such as `házakban`
+("inessive plural of ház"). About 6,700 stay as entries without a mark: those with a table of their own
+(most are possessives such as `könyvem`) or whose word is missing. The look-up recognises them by
+their meaning and drops one when the word it points to is a candidate. Otherwise it returns it with
+`formOf: ['ház']`: never certain, no `entryPath`, and not a headword (show "a form of ház"). Search
+and drills must filter these rows themselves.
 
 **Service calls.** None without a context, and none for a form with one reading in the dictionary. Otherwise one per
 distinct sentence, however many of its words are asked about; so a page of text costs nothing until a
@@ -144,7 +146,8 @@ forms that can be divided are.
 | Verbs | 93 | 32 | 0 | 0 |
 | Adjectives, numbers, pronouns, names | 21 | 8 | 0 | 0 |
 
-The gold set was written from grammar before the code, by the same agent, and @GEMINIDOC@.
+The gold set was written from grammar before the code, by the same agent. Codex and Gemini each divided
+all 391 forms blind; Codex differed on 2 and Gemini on 1 (the file header has them).
 **No native speaker has reviewed it.** Because one author wrote both, a second check used 240 random forms of the
 full dictionary: Codex divided them blind and agreed with 179 of the 180 the code had divided. The other,
 `engedelmévé`, belongs to an inflected-form page, which the look-up never divides.

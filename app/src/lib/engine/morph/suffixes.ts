@@ -256,8 +256,8 @@ export function splitForm(form: string, lemma: string, pos: string, tags: string
     ...row.map((e, i) => ({ text: texts[i], tags: e.tags, label: '' }))
   ];
   let at = 0;
-  // A part of a pronoun has no case tag beside it, but its -k is a plain plural (az|ok).
-  const kind = pos === 'pron' ? 'num' : pos;
+  // Taken by itself the -k of a pronoun has no case tag beside it, but it is a plain plural (az|ok).
+  const kind = pos === 'pron' ? 'adj' : pos;
   return pieces.map((p) => ({
     ...p,
     text: form.slice(at, (at += p.text.length)),
@@ -276,7 +276,8 @@ export function explain(form: string, lemma: string, pos: string, tags: string[]
  * i and é go either way (kávém, barátném; kocsim, akim).
  */
 function harmony(word: string): 'back' | 'front' | undefined {
-  const last = [...word.toLowerCase()].filter(isVowel).at(-1) ?? '';
+  // Several things owned: the a or e before the i shows it (hoteljaim, eleim).
+  const last = /([ae])i[mdnk]*$/.exec(word)?.[1] ?? [...word.toLowerCase()].filter(isVowel).at(-1) ?? '';
   return 'eöőüű'.includes(last) ? 'front' : 'aáoóuú'.includes(last) ? 'back' : undefined;
 }
 

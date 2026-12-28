@@ -54,7 +54,7 @@ const TAGS: Record<string, Text> = {
   '2pl': ['you (several people)', 'Second person plural: you do it, several people.'],
   '3pl': ['they', 'Third person plural: they do it. Also a formal "you" to several people.'],
   definite: ['… it', 'Definite: the object is a particular thing, such as "the book" or "it".'],
-  indefinite: ['no particular object', 'Indefinite: there is no object, or it is not a particular one ("a book"). Also used with "me", "us" and "you".'],
+  indefinite: ['no particular object', 'Indefinite: there is no object, or it is not a particular one ("a book"). Also used with "me" and "us".'],
   'object-2nd': ['… you', 'The object is "you".'],
 
   present: ['now', 'Present tense: it happens now, or regularly.'],
@@ -95,14 +95,18 @@ const TOGETHER: [tags: string[], ...Text][] = [
   [['nonattributive-possessive', 'possessed-pl'], 'the ones belonging to', 'The -éi ending: "the ones that belong to", used instead of naming the things.'],
   ...(
     [
-      ['1sg', 'I', 'me'], ['2sg', 'you', 'you'], ['3sg', 'he, she, it', 'him, her, it'],
-      ['1pl', 'we', 'us'], ['2pl', 'you (several people)', 'you (several people)'], ['3pl', 'they', 'them']
+      ['1sg', 'I', 'me', ''],
+      ['2sg', 'you', 'you', ', or it is "me" or "us"'],
+      ['3sg', 'he, she, it', 'him, her, it', ', or it is "me", "us" or "you"'],
+      ['1pl', 'we', 'us', ', or it is "you"'],
+      ['2pl', 'you (several people)', 'you (several people)', ', or it is "me" or "us"'],
+      ['3pl', 'they', 'them', ', or it is "me", "us" or "you"']
     ] as const
-  ).flatMap(([person, subject, object]): [string[], ...Text][] => [
+  ).flatMap(([person, subject, object, people]): [string[], ...Text][] => [
     [['infinitive', person], `for ${object} to (do)`, `Infinitive with a person: it says who is to do it, as in "it is good for ${object} to do it".`],
     [[person, 'definite'], `${subject} … it`, `${TAGS[person][1]} The object is a particular thing, such as "the book" or "it" (the definite endings).`],
     [[person, 'object-2nd'], `${subject} … you`, 'I do it to you: one ending says both "I" and "you".'],
-    [[person, 'indefinite'], subject, `${TAGS[person][1]} There is no object, or not a particular one, or it is "me", "us" or "you" (the indefinite endings).`]
+    [[person, 'indefinite'], subject, `${TAGS[person][1]} There is no object, or not a particular one${people} (the indefinite endings).`]
   ])
 ];
 
@@ -114,16 +118,26 @@ const PERSONAL_TEXT: Record<string, Text> = {
   '3sg': ['him, her, it', 'It has the ending for "him", "her" or "it". Also a formal "you".'],
   '3pl': ['them', 'It has the ending for "them". Also a formal "you" to several people.']
 };
-/** With a number or the like, an owner is a group: kettőnk (the two of us). */
-const COUNTED = ['num', 'adj', 'pron'];
-const COUNTED_TEXT: Record<string, string> = { 'poss-3sg': 'of it', 'poss-1pl': 'of us', 'poss-2pl': 'of you', 'poss-3pl': 'of them' };
+/** With a number the "owner" is the whole that is counted: kettőnk (two of us). */
+const COUNTED: Record<string, Text> = {
+  'poss-3sg': ['of it, of them', 'Possessive ending on a number: so many of something, as in "two of the books".'],
+  'poss-1pl': ['of us', 'Possessive ending on a number: "two of us".'],
+  'poss-2pl': ['of you', 'Possessive ending on a number: "two of you".'],
+  'poss-3pl': ['of them', 'Possessive ending on a number: "two of them".']
+};
+/** Pronouns and adjectives go either way: egyikünk (one of us), sajátunk (our own). */
+const EITHER: Record<string, Text> = {
+  'poss-3sg': ['his, her, its, of', 'Possessive, third person singular: his, her or its. After "one", "each" and the like: "one of the books".'],
+  'poss-1pl': ['our, of us', 'Possessive, first person plural: our. After "one", "each" and the like: "one of us".'],
+  'poss-2pl': ['your, of you', 'Possessive, second person plural: your. After "one", "each" and the like: "one of you".'],
+  'poss-3pl': ['their, of them', 'Possessive, third person plural: their. After "one", "each" and the like: "one of them".']
+};
 
-function textOf(tag: string, pos: string, personal: boolean): Text | undefined {
-  if (personal && PERSONAL_TEXT[tag]) return PERSONAL_TEXT[tag];
-  const text = TAGS[tag];
-  const group = COUNTED.includes(pos) && COUNTED_TEXT[tag];
-  return group ? [`${text[0]}, ${group}`, `${text[1]} With numbers and the like: "${group}", as in "two ${group}".`] : text;
-}
+const textOf = (tag: string, pos: string, personal: boolean): Text | undefined =>
+  (personal && PERSONAL_TEXT[tag]) ||
+  (pos === 'num' && COUNTED[tag]) ||
+  (['pron', 'adj'].includes(pos) && EITHER[tag]) ||
+  TAGS[tag];
 
 /** The order of the endings in a word: nouns first, then verbs, then remarks on use. */
 const ORDER = [

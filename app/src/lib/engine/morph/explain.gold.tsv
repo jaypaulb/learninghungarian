@@ -5,7 +5,8 @@
 # before any code of the divider existed, and never changed to agree with the code. Reference: the
 # ending tables of Wikipedia, "Hungarian noun phrase" and "Hungarian verbs", and of Wiktionary,
 # "Appendix: Hungarian possessive suffixes".
-# How it was checked: Codex divided all items blind, from form, dictionary form and tags only. @GEMINI@
+# How it was checked: Codex and Gemini each divided all 391 items blind, from form, dictionary form,
+# tags and the conventions below only. Codex differed on 2 items and Gemini on 1.
 #
 # Conventions: "|" divides. NONE: no clean division, because what is left is not the dictionary form
 # (only a final a/e made long, almá|t, and the -ik of an -ik verb, dolgoz|om, may differ).
@@ -14,9 +15,9 @@
 # and person (olvas|nom). An ending changed by the letter before it is written as it stands
 # (ház|zal, olvas|sa); where the stem's own spelling changes or loses a letter it is NONE (heggyel, tollal).
 #
-# Disagreements: bátyám (my older brother): Codex gave báty|ám. Kept as NONE: no table has an
-# ending -ám; the word comes from the older bátya. olvashassak (that I may read): Codex gave
-# olvas|ha|ss|ak. Kept as NONE: -hat has lost its t, so the pieces are not the endings a learner knows.
+# Disagreements. Settled: bátyám (my older brother), Codex báty|ám. NONE, as Gemini also says: no
+# table has an ending -ám; the word comes from the older bátya. Not settled: olvashassak (that I may
+# read), Codex olvas|ha|ss|ak, Gemini olvas|has|s|ak. NONE, because the division is disputed.
 # nouns: one case ending
 házat	ház	noun	accusative,sg	ház|at
 házban	ház	noun	inessive,sg	ház|ban
