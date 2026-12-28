@@ -17,6 +17,7 @@ The only values in `dict_forms.tags`. The list and the mapping are code:
 | Degree | `comparative` `superlative` |
 | Register | `formal` `informal` `archaic` `dialectal` `rare` `literary` `alternative` |
 
+`rare` also comes from [usual-forms.tsv](README.md#usual-forms), not only from the source.
 Conditional and subjunctive forms also carry `present`; a tense with no mood is indicative.
 
 ## Trust: `dict_forms.uncertain`
@@ -24,7 +25,8 @@ Conditional and subjunctive forms also carry `present`; a tense with no mood is 
 **A form with `uncertain = true` must never be shown to a learner as fact**, and never be used to mark
 an answer. Filter on the column (`WHERE NOT uncertain`), not on `raw_tags`. It is set when a source
 tag could not be mapped (the tag is kept in `raw_tags` and counted), for bare-ending variants in the
-archaic past (`evék / ők`), and for known source errors (`SOURCE_ERRORS` in the mapper).
+archaic past (`evék / ők`), and for known source errors (`SOURCE_ERRORS` in the mapper), and for the forms of an inflected form's page that shares its entry
+with a word (`számat`, my mouth, in the entry of `szám`, number).
 
 ## Where the analyses come from
 

@@ -160,11 +160,11 @@ test('the Practice pages are accessible on a phone and a desktop', { tag: '@a11y
 
 const ORDER = parse(readFileSync('content/drills/prefix-position.yaml', 'utf8'));
 
-/** Presses the tiles of the word-order item on the page, in the right order or backwards, and gives its frame. */
+/** Presses the tiles of the word-order item on the page, in the right order or the first one last, and gives its frame. */
 async function arrange(page: Page, right = true) {
   const shown = await page.locator('[data-exercise-type="sentence_build"] p').first().innerText();
   const frame = ORDER.frames.find((f: { en: string }) => f.en === shown);
-  for (const word of right ? frame.words : [...frame.words].reverse()) {
+  for (const word of right ? frame.words : [...frame.words.slice(1), frame.words[0]]) {
     await page.getByRole('group', { name: 'word tiles' }).getByRole('button', { name: word, exact: true }).first().click();
   }
   await page.getByRole('button', { name: 'Check' }).click();
