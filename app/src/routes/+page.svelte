@@ -1,8 +1,13 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
 </script>
 
-<svelte:head><title>Magyarul: learn Hungarian, free, zero to B2</title></svelte:head>
+<Meta
+  title="Magyarul: learn Hungarian, free, zero to B2"
+  description="Free Hungarian course from zero to B2: structured lessons, spaced repetition, audio on every example, speaking practice and an AI tutor."
+  path="/"
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if data.today}

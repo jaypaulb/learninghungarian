@@ -1,4 +1,8 @@
-<svelte:head><title>About, privacy and data · Magyarul</title></svelte:head>
+<script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
+</script>
+
+<Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">About, privacy and data</h1>
