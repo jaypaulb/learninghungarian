@@ -5407,18 +5407,18 @@
    {
     "voice": "f",
     "sha256": "1ba5fe08c28ba506e9faf8d85ac4160ecfc351dadf63c2124641e5ce6bbcbc96",
-    "qa": "listen",
     "heard": "Május 1-én nem dolgozunk.",
     "why": "word error rate 0.25, a new take was heard the same",
-    "tries": 1
+    "tries": 2,
+    "qa": "listen"
    },
    {
     "voice": "m",
     "sha256": "2d453cda3b45ba83235770676aa4aade158c17e42641aff71205c773b8290057",
-    "qa": "listen",
     "heard": "Május 1-én nem dolgozunk.",
     "why": "word error rate 0.25, a new take was heard the same",
-    "tries": 1
+    "tries": 2,
+    "qa": "listen"
    }
   ]
  },
@@ -17457,10 +17457,10 @@
    {
     "voice": "f",
     "sha256": "b891679b2c38d51b21a33c318a810f7691b469775e8d107b55232e4c523fa2a7",
-    "qa": "listen",
     "heard": "Húsvétkornánunk ebédelnek.",
-    "why": "word error rate 0.67, a new take was heard the same",
-    "tries": 1
+    "why": "word error rate 0.67",
+    "tries": 3,
+    "qa": "listen"
    },
    {
     "voice": "m",
@@ -21639,11 +21639,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "ae38f44df7f1b8ee76770ce602aae64f25fc5fcdc6ac680a28de3791506ace1c",
-    "qa": "listen",
-    "heard": "Szombaton buli volt Pól lakásában.",
-    "why": "word error rate 0.20, a new take was heard the same",
-    "tries": 1
+    "sha256": "1357b2c21cafca54b1725af17c3f60f9d44e7b4654ad9d5404ea2aeb74f89ded",
+    "tries": 2,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -27915,8 +27913,8 @@
    {
     "voice": "m",
     "sha256": "8ffe238cb4101638aaef95fbfd10ba73f8f5b7a2494119881960bfeb56abbdaa",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -29412,8 +29410,8 @@
    {
     "voice": "f",
     "sha256": "332f0b11bc222015682ce0cdbcdf8bb0167d82eaa0aa5cfc95f5225e2122f513",
-    "qa": "pass",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",

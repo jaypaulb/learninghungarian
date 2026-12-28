@@ -49,7 +49,7 @@ frames:
     ask: choice
     hu: "A gyerekek a ___ játszanak."
     en: "The children are playing in our garden."
-    options: ["kertükben", "kertünkbe", "kertünkben"]
+    options: ["kertemben", "kertünkbe", "kertünkben"]
     answer: "kertünkben"
   - id: with-my-boss
     ask: choice
