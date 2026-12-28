@@ -76,7 +76,11 @@
 
   const met = new Set<number>(); // sentences
   const counts: Counts = {}; // a learner's, since the last look at each word's meaning
-  let reached = -1;
+  // From the saved place on, so that a story opened again does not put it back to the first sentences.
+  // svelte-ignore state_referenced_locally
+  let reached = progress?.lastPosition ?? -1;
+  // Goes with the finish, so that one sent again, after its answer was lost, counts once.
+  const readingId = crypto.randomUUID();
   let placeTimer: ReturnType<typeof setTimeout> | undefined;
   let observer: IntersectionObserver | undefined;
 
@@ -156,7 +160,7 @@
     try {
       if (signedIn) {
         if (!(await sendLooks())) throw new Error();
-        const res = await post(`/read/${story.id}/progress`, { position: sentences.length - 1, met: counts });
+        const res = await post(`/read/${story.id}/progress`, { position: sentences.length - 1, met: counts, readingId });
         if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
       }
       finished = true;

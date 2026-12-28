@@ -272,6 +272,49 @@ test.describe('signed in', () => {
     expect(data.words.find((w: { senseKey: string }) => w.senseKey === 'coffee (object)').exposures).toBe(3);
   });
 
+  test('a finish whose answer was lost counts once when it is sent again, and a second reading counts again', async ({ page }) => {
+    await page.goto(STORY);
+    const very = async () => (await exported(page)).words.find((w: { senseKey: string }) => w.senseKey === 'very')?.exposures;
+    let lost = 0;
+    await page.route('**/progress', async (route) => {
+      if (lost || !route.request().postDataJSON().met) return route.continue();
+      lost = (await route.fetch()).status(); // the server has it, the page never hears so
+      await route.abort();
+    });
+    await finish(page).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    expect(lost).toBe(200);
+    expect(await very()).toBe(5);
+    await finish(page).click();
+    await expect(page.getByTestId('finished')).toBeVisible();
+    expect(await very()).toBe(5);
+
+    await page.reload();
+    await finish(page).click();
+    await expect(page.getByTestId('finished')).toBeVisible();
+    expect(await very()).toBe(10);
+  });
+
+  test('a story opened again keeps its saved place, however long the first sentences are on the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    await page.goto(STORY);
+    await waitForHydration(page);
+    expect((await page.request.post(`${STORY}/progress`, { headers: { Origin: new URL(page.url()).origin }, data: { position: 6 } })).ok()).toBe(true);
+    const sent: number[] = [];
+    await page.clock.install();
+    await page.reload();
+    await waitForHydration(page);
+    page.on('request', (r) => void (r.url().endsWith('/progress') && sent.push(r.postDataJSON().position)));
+    await expect(sentence(page, 1)).toBeInViewport();
+    await page.clock.runFor(5000); // the place is sent after 1.5 s
+    expect(sent).toEqual([]);
+    await page.getByRole('link', { name: 'Go on from where you stopped' }).click();
+    await expect(sentence(page, 7)).toBeInViewport();
+    // Reading on moves it.
+    await sentence(page, 10).scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await page.clock.runFor(2000), sent)).toEqual([9]);
+  });
+
   test('a story left halfway offers the way back to that place', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 600 });
     await page.goto(STORY);
