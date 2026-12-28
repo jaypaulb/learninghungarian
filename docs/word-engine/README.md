@@ -177,6 +177,34 @@ assets repository (`data-tatoeba-hu-en-2026-12-28-strict`); `--sample` rewrites 
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
+## Audio and coverage
+
+Each word that has a level gets a recording of the headword and one of its first example sentence
+(the first that `examplesFor` returns). Table `dict_audio`, column `sentences.audio_id`; both hold
+`<voice>/<id>`, the clip's path under `/audio` without `.mp3`. Read them with `wordMedia` in
+`app/src/lib/server/dict/media.ts` and show them with `app/src/lib/word/WordAudio.svelte`, which
+carries the credits.
+
+A headword takes a Wikimedia Commons recording when the file is CC0, CC BY or CC BY-SA with a plainly
+stated author (voice `commons`; author, licence and source page are stored and shown). Otherwise it is
+generated, in one of the two voices by turns (`n` or `m`). Examples use `n`. A text that already has a
+clip from the course is not made again.
+
+```bash
+source scripts/dev-env.sh && cd app
+npm run dict:audio -- --dry-run                                  # what is missing, characters, allowance
+ELEVENLABS_API_KEY=... npm run dict:audio -- --bundle dict-2     # --limit <n> clips, --words-only
+npm run audio:qa                                                 # needs a transcriber (STT_BASE_URL)
+npm run audio:push -- dict-2                                     # then commit audio-manifest.json
+npm run dict:coverage                                            # writes docs/word-engine/coverage.md
+```
+
+It needs the pinned dictionary and the sentence corpus. It is resumable: a run makes only what the
+manifest lacks, and clips are keyed by their text, so a word whose first example changed needs one
+new clip. **After every new corpus or dictionary release, run it again** (with a new bundle name).
+Recordings are fetched one at a time, about ten a minute, which is what Wikimedia allows a client
+that gives no contact address: a full first build takes about three hours.
+
 ## Looking a word up
 
 `app/src/lib/server/dict/lookup.ts` has the server's two calls. Use them; do not query the tables

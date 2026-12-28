@@ -461,3 +461,19 @@ so build a corpus against that dictionary (`docs/word-engine/README.md`). A late
 another revision also turns every link into a suggestion until the corpus is imported again. The import
 refuses a file with any pair that `content/wordlists/sentence-screening.tsv` does not pass as it stands.
 
+## 12. Dictionary audio
+
+The headword and example clips are ordinary audio files (section 6.5 copies them). The database says which
+word and sentence has which clip, and is filled from `audio-manifest.json` in the image. No key, no downloads.
+Run it after the deploy that first ships the clips, and again after **every** dictionary or sentence import:
+
+```bash
+on 'docker exec nyolc node scripts/dict/build-audio.mjs --link-only'
+```
+
+It prints how many words and sentences have audio, in one transaction. No restart needed.
+
+**A new sentence corpus or dictionary release** can change which sentence is a word's first example. Before
+the site is released with it, make the missing clips on the workstation (`docs/word-engine/README.md`,
+"Audio and coverage": `dict:audio` with a new bundle name, `audio:qa`, `audio:push`, commit the manifest),
+then deploy, copy the files (6.5), import (sections 10 and 11) and run the command above.
