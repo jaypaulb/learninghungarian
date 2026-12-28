@@ -9,7 +9,7 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
 import { liveForms } from '$lib/server/dict/live';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
-import { certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
+import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
 
 export type DrillFrame = z.infer<typeof drillFrameSchema>;
 type FrameOf<A extends DrillFrame['ask']> = Extract<DrillFrame, { ask: A }>;
@@ -50,7 +50,8 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
     const options = shuffle(frame.options);
     return [
       {
-        filler: frame.answer,
+        // Without the hyphen, so that writing `ban` as `-ban` keeps the ref. A hyphen alone stays as it is.
+        filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
           payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en }
