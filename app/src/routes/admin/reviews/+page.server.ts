@@ -27,9 +27,11 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 export const actions: Actions = {
   again: async ({ locals, request }) => {
     requireAdmin(locals.user);
-    const hash = String((await request.formData()).get('hash') ?? '');
+    const form = await request.formData();
+    const hash = String(form.get('hash') ?? '');
     if (!/^[0-9a-f-]{1,64}$/.test(hash)) return fail(400, { error: 'bad form' });
-    await askAgain(hash);
+    if (!(await askAgain(hash, String(form.get('state') ?? ''))))
+      return fail(409, { error: 'This sentence has been answered again since the page was loaded. Reload the page and look before asking again.' });
     throw redirect(303, '/admin/reviews');
   },
   settle: async ({ locals, request }) => {

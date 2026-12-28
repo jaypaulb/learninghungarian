@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyAnswer, classifySequence, normalize, scrambledOrder, stripDiacritics } from './validate';
+import { classifyAnswer, classifyAny, classifySequence, normalize, scrambledOrder, stripDiacritics } from './validate';
 
 describe('normalize', () => {
   it('trims, lowercases, collapses whitespace', () => {
@@ -82,6 +82,14 @@ describe('classifySequence', () => {
   });
 });
 
+describe('classifyAny', () => {
+  it('takes the best class of several right answers', () => {
+    expect(classifyAny('várjál!', ['várj', 'várjál'])).toBe('correct');
+    expect(classifyAny('varjal', ['várj', 'várjál'])).toBe('accent');
+    expect(classifyAny('várjon', ['várj', 'várjál'])).toBe('wrong');
+  });
+});
+
 describe('scrambledOrder', () => {
   const show = (words: string[]) => scrambledOrder(words, words.join(' ')).map((i) => words[i]);
   it('keeps every tile but never shows the answer', () => {
@@ -91,5 +99,7 @@ describe('scrambledOrder', () => {
   });
   it('reverses when the alphabetical order is the answer', () => {
     expect(show(['Anna', 'Paul', 'vagy'])).toEqual(['vagy', 'Paul', 'Anna']);
+    const tiles = ['fog', 'jönni', 'ma']; // a drill's tiles have no capital and no full stop
+    expect(scrambledOrder(tiles, 'Fog jönni ma.')).toEqual([2, 1, 0]);
   });
 });

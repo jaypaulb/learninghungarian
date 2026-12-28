@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: present-definite
+title: "The present tense: definite endings"
+summary: "With a definite object, like the book, the verb takes a second set of endings: olvasom a könyvet, I am reading the book."
+level: A2
+skill: definite-vs-indefinite
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-definite-conjugation]
+related: [present-indefinite, definite-or-indefinite]
+drill: drill-present-definite
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        In English the verb is the same in I read a book and I read the book. In Hungarian it usually is
+        not: olvasok egy könyvet, but olvasom a könyvet. The second set of endings goes with a definite
+        object, such as the book. If it is clear what you mean, you can leave the object out: olvasom on
+        its own means I am reading it.
+  - type: prose
+    payload:
+      text: >-
+        Back verbs take -om, -od, -ja, -juk, -játok, -ják. Front verbs take -em, -ed, -i, -jük, -itek,
+        -ik. If the last vowel of the stem is ö, ő, ü or ű, I and you are -öm and -öd, and the rest are
+        as for other front verbs. To somebody you call Ön (the polite you), use the he or she form.
+  - type: prose
+    payload:
+      text: >-
+        After s, sz, z and dz the j of the ending turns into that sound, which is then long: olvas gives
+        olvassa, and néz gives nézzük. A long sz is written ssz: vesz (buy) gives vesszük (we are buying
+        it).
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, definite, present]
+          "3": [2sg, definite, present]
+          "4": [3sg, definite, present]
+          "5": [1pl, definite, present]
+          "6": [2pl, definite, present]
+          "7": [3pl, definite, present]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["vár", "wait for", "várom", "várod", "várja", "várjuk", "várjátok", "várják"]
+        - ["kér", "ask for", "kérem", "kéred", "kéri", "kérjük", "kéritek", "kérik"]
+        - ["olvas", "read", "olvasom", "olvasod", "olvassa", "olvassuk", "olvassátok", "olvassák"]
+        - ["néz", "watch", "nézem", "nézed", "nézi", "nézzük", "nézitek", "nézik"]
+        - ["főz", "cook", "főzöm", "főzöd", "főzi", "főzzük", "főzitek", "főzik"]
+  - type: example
+    payload:
+      hungarian: "Olvasom az újságot."
+      english: "I am reading the newspaper."
+  - type: example
+    payload:
+      hungarian: "Ismered Pétert? — Igen, ismerem."
+      english: "Do you know Péter? — Yes, I know him."
+  - type: example
+    payload:
+      hungarian: "A gyerekek nézik a filmet."
+      english: "The children are watching the film."
+  - type: example
+    payload:
+      hungarian: "Szeretlek."
+      english: "I love you."
+  - type: callout
+    payload:
+      text: >-
+        If the subject is I and the object is téged or titeket (informal you), the ending is neither -ok
+        nor -om. It is -lak or -lek: várlak (I am waiting for you), szeretlek (I love you). Some verbs
+        put a vowel before it: tanítalak (I teach you).

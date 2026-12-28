@@ -1,6 +1,6 @@
 id: b2-sayings
 title: "Sayings to fit into your own sentences"
-version: 1
+version: 2
 position: 3
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-proverbs]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
   - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive endings"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
 defaultSkills: [idioms]
 blocks:
   - type: prose

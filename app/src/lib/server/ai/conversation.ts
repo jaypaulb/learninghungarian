@@ -2,12 +2,13 @@
  * Conversation role-plays. The model plays the other person (job `conversation_turn`) and gives the
  * feedback at the end (job `explain_mistake`). Sessions are stored; recordings never are.
  */
-import { and, asc, eq, gte, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, gte, isNull, sql, notLike } from 'drizzle-orm';
 import { z } from 'zod';
 import { parse } from 'yaml';
 import skillsYaml from '../../../../content/skills.yaml?raw';
 import { getDb } from '$lib/server/db';
 import { conversationSessions, dictEntries, scenarios, srsItems, users, userSrsState } from '$lib/server/db/schema';
+import { addCard, deckItem, isDictionaryCard, TooManyWords } from '$lib/server/words/state';
 import { liveEntries } from '$lib/server/dict/live';
 import { correctSkill } from '$lib/server/progress/skills';
 import { isOver, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Feedback, type Line, type Word } from '$lib/conversation';
@@ -124,16 +125,13 @@ async function itemFor(word: string): Promise<string | null> {
   const own = await db
     .select({ id: srsItems.id })
     .from(srsItems)
-    .where(and(eq(srsItems.kind, 'vocab'), sql`lower(${srsItems.payload}->>'front') = lower(${word})`))
+    .where(and(eq(srsItems.kind, 'vocab'), notLike(srsItems.id, 'dict:%'), sql`lower(${srsItems.payload}->>'front') = lower(${word})`))
     .orderBy(asc(srsItems.id))
     .limit(1);
   if (own.length) return own[0].id;
   const [entry] = await liveEntries(eq(dictEntries.lemma, word));
   if (!entry || !entry.glosses.length) return null;
-  const id = `vocab:dict:${entry.lemma}:${entry.pos}`;
-  const payload = { front: entry.lemma, back: entry.glosses.slice(0, 3).join('; ') };
-  await db.insert(srsItems).values({ id, kind: 'vocab', payload }).onConflictDoNothing();
-  return id;
+  return deckItem(entry);
 }
 
 export function feedbackMessages(scenario: Scenario, lines: Line[]): ChatMessage[] {
@@ -309,6 +307,16 @@ export async function addWord(userId: string, session: Session, itemId: string):
   if (!session.feedback?.words.some((w) => w.itemId === itemId)) {
     throw new ConversationError(404, 'That word is not in this conversation.');
   }
+  if (isDictionaryCard(itemId)) {
+    try {
+      await getDb().transaction((tx) => addCard(tx, userId, itemId));
+    } catch (e) {
+      if (e instanceof TooManyWords) throw new ConversationError(422, 'You have saved as many words as an account can hold');
+      throw e;
+    }
+    return;
+  }
+  // A course card: there are only as many as the course has.
   await getDb()
     .insert(userSrsState)
     .values({

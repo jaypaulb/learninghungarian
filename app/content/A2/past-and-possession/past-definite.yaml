@@ -1,6 +1,6 @@
 id: a2-past-definite
 title: "The past tense (definite)"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a2-past-indefinite, a2-definite-conjugation]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the past tense, definite conjugation"
-  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), past tense, definite conjugation"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), past tense"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.)"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
 defaultSkills: [past-tense, definite-vs-indefinite]
 blocks:
   - type: prose

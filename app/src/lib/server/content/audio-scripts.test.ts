@@ -11,6 +11,9 @@ import { unpack } from '../../../../scripts/asset-bundles.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { loadManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import { VOICES } from '../../../../scripts/audio-lib.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'audio-scripts-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -102,6 +105,7 @@ describe('audio:generate', () => {
       globalThis.fetch = async (url, init) => {
         if (init.method !== 'POST') return new Response('{"character_count":0,"character_limit":100000}');
         appendFileSync(${JSON.stringify(posts)}, 'x');
+        if (url.includes('text-to-dialogue')) appendFileSync(${JSON.stringify(posts)} + '.dialogue', init.body);
         ${speech}
       };`
     );
@@ -149,5 +153,24 @@ describe('audio:generate', () => {
     const clips = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { files: unknown[] }>).flatMap((e) => e.files);
     expect(again.posts).toBe(clips.length - kept.length);
     expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
+  }, 60_000);
+
+  it('buys a dialogue of an exam as one clip, its lines in turn in the two voices', () => {
+    mkdirSync(join(content, 'exams', 'ecl'), { recursive: true });
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'x.yaml'),
+      `{ id: x, exam: ecl, level: A2, title: X, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
+        { dialogue: true, audioText: "– Szia!\\n– Jó napot!\\n– Hogy van?", items: [{ id: i, type: fill_blank, points: 1, explanation: e, payload: { prompt: ___, answer: szia } }] }] }] }`
+    );
+    const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
+    const run = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
+    expect(run).toMatchObject({ status: 0, posts: 1 });
+    expect(JSON.parse(readFileSync(`${posts}.dialogue`, 'utf8')).inputs).toEqual([
+      { text: 'Szia!', voice_id: VOICES.f.id },
+      { text: 'Jó napot!', voice_id: VOICES.m.id },
+      { text: 'Hogy van?', voice_id: VOICES.f.id }
+    ]);
+    const entry = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find((e) => e.text.startsWith('–'));
+    expect(entry?.files.map((f) => f.voice)).toEqual(['d']);
   }, 60_000);
 });

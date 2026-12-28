@@ -10,7 +10,7 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
-import { allowMicrophone, holdMicrophone } from './helpers/microphone';
+import { allowMicrophone, holdMicrophone, microphoneAsked } from './helpers/microphone';
 
 const email = () => `e2e-talk-${crypto.randomUUID()}@example.com`;
 // The microphone is Chromium's silent stand-in. launchOptions replace the config's, so muted again.
@@ -243,6 +243,8 @@ test('a microphone allowed after the page was left records nothing', async ({ pa
   await page.goto(`${on.url}/speak/a1-coffee`);
   await waitForHydration(page);
   await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  // The conversation is started before the microphone is asked for: leave only once it has been.
+  await microphoneAsked(page);
   await page.getByRole('link', { name: /All situations/ }).click();
   await expect(page.getByRole('link', { name: 'Ordering a coffee' })).toBeVisible();
   expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });

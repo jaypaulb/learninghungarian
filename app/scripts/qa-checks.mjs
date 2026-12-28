@@ -7,7 +7,7 @@ import { NOT_HUNGARIAN, QUOTED } from './content-strings.mjs';
 /**
  * @typedef {import('./content-strings.mjs').HungarianString} HungarianString
  * @typedef {import('./content-strings.mjs').ContentItem} ContentItem
- * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist' | 'unmarked'} Check
+ * @typedef {'spelling' | 'recognition' | 'answer-key' | 'consistency' | 'numeral' | 'translation' | 'allowlist' | 'citation' | 'unmarked'} Check
  * @typedef {{ check: Check, severity: 'error' | 'warning', file: string, at: string, message: string, word?: string }} Finding
  * @typedef {{ form: string, tags: string[] }} FormRow  a reading of a form, `uncertain` ones left out
  */
@@ -86,6 +86,46 @@ export function parseAllowlist(text, file = 'content/qa-allowlist.txt') {
   return { words: allowed, errors };
 }
 
+// A section, page, chapter or unit number inside a citation: "§2.5", "p. 34", "unit 1-2", "12. fejezet", "6.2".
+const LOCATOR =
+  /§+\s*\d+(?:\.\d+)*|(?<![\p{L}\p{N}])(?:pp?\.|pages?|sections?|chapters?|ch\.|units?|lessons?)\s*(?:\d+|[IVXL]+(?!\p{L}))(?:[.–-]\d+)*|\d+\.\s*(?:fejezet|lecke|oldal|pont)|(?<![\p{L}\p{N}.])\d+(?:\.\d+)+/giu;
+const bare = (/** @type {string} */ s) => s.replace(/\s+/g, '').toLowerCase();
+
+/**
+ * A number in a `sources` entry claims that somebody looked it up, so it must be listed in
+ * content/verified-citations.txt: `book | number # where it was seen`.
+ * @param {{ file: string, doc: unknown }[]} docs
+ * @param {string} list the text of verified-citations.txt
+ * @returns {Finding[]}
+ */
+export function checkCitations(docs, list) {
+  const findings = /** @type {Finding[]} */ ([]);
+  const verified = /** @type {{ book: string, locator: string }[]} */ ([]);
+  list.split('\n').forEach((line, i) => {
+    if (!line.trim() || line.startsWith('#')) return;
+    const [, book, locator, seen] = /^([^|#]+)\|([^#]+)(?:#(.*))?$/.exec(line) ?? [];
+    if (book?.trim() && locator?.trim() && seen?.trim()) verified.push({ book: book.trim().normalize('NFC'), locator: bare(locator) });
+    else findings.push(finding('citation', 'error', { file: 'content/verified-citations.txt', at: `line ${i + 1}` }, 'write "book | number # where it was seen"'));
+  });
+  const walk = (/** @type {unknown} */ node, /** @type {string} */ file, /** @type {string} */ at) => {
+    if (!node || typeof node !== 'object') return;
+    for (const [key, value] of Object.entries(node)) {
+      const here = Array.isArray(node) ? `${at}[${key}]` : at ? `${at}.${key}` : key;
+      if (key !== 'sources' && key !== 'source') walk(value, file, here);
+      else
+        for (const source of [value].flat()) {
+          if (typeof source !== 'string') continue;
+          const text = source.normalize('NFC');
+          for (const [number] of text.matchAll(LOCATOR))
+            if (!verified.some((v) => v.locator === bare(number) && text.includes(v.book)))
+              findings.push(finding('citation', 'error', { file, at: here }, `"${number}" is not a verified number: cite the book, or the chapter by its title (content/verified-citations.txt)`));
+        }
+    }
+  };
+  for (const { file, doc } of docs) walk(doc, file, '');
+  return findings;
+}
+
 /**
  * Every word the spelling checker does not know is an error, unless allowlisted.
  * @param {HungarianString[]} strings
@@ -137,7 +177,7 @@ const ACCENT = /[áéíóöőúüű]/i;
  * @param {Allowed} [allowed]
  */
 export async function checkUnmarked(strings, known, lemmas, read, { names } = {}) {
-  const marked = Map.groupBy(strings.filter((s) => s.at.startsWith('hungarianInEnglish[')), (s) => s.file);
+  const marked = Map.groupBy(strings.filter((s) => s.marked), (s) => s.file);
   const texts = strings
     .filter((s) => s.english && !s.offPage)
     .map((s) => {
@@ -149,7 +189,8 @@ export async function checkUnmarked(strings, known, lemmas, read, { names } = {}
   const missing = new Set(await unrecognised(all, known, lemmas));
   const hungarian = (/** @type {string} */ w) => !missing.has(w) || names?.has(w) || endedName(w, names);
 
-  const out = /** @type {Finding[]} */ ([]);
+  // `unmet` entries: listed, but no English text of the page holds them.
+  const out = strings.filter((s) => s.at.startsWith('hungarianInEnglish[')).map((s) => finding('unmarked', 'warning', s, `listed sentence is in no English text of the page: "${s.text}"`));
   for (const { s, runs } of texts) {
     for (const run of runs) {
       // Stretches of Hungarian words with nothing but spaces and commas between them.
@@ -259,6 +300,8 @@ export function checkAnswerKeys(/** @type {ContentItem[]} */ items) {
         error(`correctIndex ${p.correctIndex} is not the number of an option`);
       if (repeated(p.options)) error('two options read the same');
     }
+    if (type === 'order' && /^\p{Lu}/u.test(p.words[0]))
+      out.push(finding('answer-key', 'warning', item, `the first tile "${p.words[0]}" has a capital, which shows its place: right only for a name`));
     if (type === 'dropdown' && !p.options.includes(p.correct)) error(`"${p.correct}" is not one of the options`);
     if (type === 'fill_blank' && p.prompt.split('___').length !== 2) error('the prompt needs exactly one ___');
     if (type === 'fill_blank' || type === 'transform')

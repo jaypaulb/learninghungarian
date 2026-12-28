@@ -1,6 +1,6 @@
 id: b2-poets-and-books
 title: "Poets, writers and talking about books"
-version: 1
+version: 2
 position: 1
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-literature-poetry]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), texts and literature"
-  - "Czigány, Lóránt: The Oxford History of Hungarian Literature (Oxford University Press), Petőfi, Ady, Móricz and József Attila"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
+  - "Czigány, Lóránt: The Oxford History of Hungarian Literature (Oxford University Press), chapters “Comet of the Revolution: Petőfi”, “Revolt Turned into Style”, “The Writers of the Nyugat (II)” and “The Avant-Garde, Class-Consciousness, and Alienation”"
 defaultSkills: [literature]
 blocks:
   - type: prose

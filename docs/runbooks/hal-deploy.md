@@ -432,3 +432,32 @@ gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-
 on "docker exec -i nyolc sh -c 'cat > /tmp/dict.jsonl.gz'" < /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/dict.jsonl.gz'
 ```
+
+## 11. Example sentences
+
+Not loaded at container start either. The release that first ships them, or ships a newer corpus, runs
+this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
+are not linked):
+
+**The dictionary must be the pinned copy** of section 10 (`data-wiktionary-hu-2026-10-30`, revision
+`v5 sha256:d451d0aca42075ce`), not the download from kaikki.org: a link is certain only in the dictionary the
+corpus was built with. If the live one is another revision, load the pinned copy first and restart the app.
+The pinned
+`--file` command of section 10 does nothing if that copy is already loaded.
+
+```bash
+gh release download data-tatoeba-hu-en-2026-12-28-strict -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
+on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
+```
+
+The importer also takes `--url <address>` for a copy it can fetch without signing in (the assets
+repository is private, hence the copy above). About 10,000 sentences (0.7 MB compressed), a few
+seconds, one transaction. It prints how many sentences and word links it loaded. No restart needed.
+
+The corpus and the dictionary go together. The import prints a second line, "certain links are suggestions
+only", if the corpus was built with another dictionary revision: nothing then counts as a certain example,
+so build a corpus against that dictionary (`docs/word-engine/README.md`). A later dictionary import of
+another revision also turns every link into a suggestion until the corpus is imported again. The import
+refuses a file with any pair that `content/wordlists/sentence-screening.tsv` does not pass as it stands.
+

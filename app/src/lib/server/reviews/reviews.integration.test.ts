@@ -130,7 +130,12 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     expect(await answer(id, { itemId: item.id, verdict: 'ok' })).toBe('saved');
     expect((await flagged()).some((f) => f.hu === hu)).toBe(true);
 
-    await askAgain(mine.hash);
+    // Two tabs: an answer given after the page was loaded is not set aside unseen.
+    const shown = mine.state;
+    expect(await answer(id, { itemId: item.id, verdict: 'fix', note: 'newer' })).toBe('saved');
+    expect(await askAgain(mine.hash, shown)).toBe(false);
+    expect((await flagged()).filter((f) => f.hu === hu)).toHaveLength(2);
+    expect(await askAgain(mine.hash, (await flagged()).find((f) => f.hu === hu)!.state)).toBe(true);
     expect((await nextItem([], [owner]))?.hu).toBe(hu);
     expect((await flagged()).some((f) => f.hu === hu)).toBe(false);
     // Skipped: the queue passes over that wording.
@@ -169,24 +174,35 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     expect(named).toEqual([]);
   });
 
-  it('undoes only one’s own latest answer, and lets a confirmed sentence be asked again', async () => {
+  it('withdraws only one’s own latest answer, and settles nothing', async () => {
     const [a, b] = [await reviewer(), await reviewer()];
     const hu = `Jó napot, ${randomUUID()}!`;
     await importLines([hu]);
     const item = await rowOf(hu);
-    await answer(a.id, { itemId: item.id, verdict: 'fix', note: 'n' });
+    await answer(b.id, { itemId: item.id, verdict: 'fix', note: 'theirs' });
+    await answer(a.id, { itemId: item.id, verdict: 'fix', note: 'older' });
+    await answer(a.id, { itemId: item.id, verdict: 'fix', note: 'latest' });
     const mine = (await lastAnswer(a.id))!;
     expect(await undoReview(b.id, mine.id)).toBe('stale');
     expect(await undoReview(a.id, mine.id)).toBe('saved');
+    // Nothing further back can be undone, and the older corrections are still open.
+    expect(await lastAnswer(a.id)).toBeNull();
     expect(await undoReview(a.id, mine.id)).toBe('stale');
-    expect((await flagged()).some((f) => f.hu === hu)).toBe(false);
-    expect((await nextItem([], [owner]))?.hu).toBe(hu);
+    const open = async () => (await flagged()).filter((f) => f.hu === hu).map((f) => f.note);
+    expect(await open()).toEqual(['older', 'theirs']);
+    const [withdrawn] = await getDb().select().from(contentReviews).where(eq(contentReviews.id, mine.id));
+    expect(withdrawn).toMatchObject({ settledAt: null, dismissedAt: expect.any(Date) });
+  });
 
-    expect(await answer(a.id, { itemId: item.id, verdict: 'ok' })).toBe('saved');
-    expect(await isVerified(kind, owner)).toBe(true);
-    expect((await answered(hu))[0]).toMatchObject({ hu, verdict: 'ok' });
-    await askAgain(item.contentHash);
-    expect(await isVerified(kind, owner)).toBe(false);
+  it('lets a confirmed sentence be asked again', async () => {
+    const { id } = await reviewer();
+    const hu = `Jó reggelt, ${randomUUID()}!`;
+    await importLines([hu]);
+    const item = await rowOf(hu);
+    expect(await answer(id, { itemId: item.id, verdict: 'ok' })).toBe('saved');
+    const shown = (await answered(hu))[0];
+    expect(shown).toMatchObject({ hu, verdict: 'ok' });
+    expect(await askAgain(item.contentHash, shown.state)).toBe(true);
     expect(await answered(hu)).toEqual([]);
   });
 

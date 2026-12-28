@@ -21,4 +21,24 @@ describe('the ref of a choice item', () => {
     expect(item.ref).toBe(`drill:d:f:${answer}`);
     expect(item.sentence).toBe('A ház');
   });
+
+  it.each(['be', 'be-'])('is the same for the prefix %s', async (answer) => {
+    const frame: DrillFrame = { id: 'f', ask: 'choice', hu: 'Anna ___megy.', en: 'Anna goes in.', options: [answer, 'ki-'], answer };
+    const [item] = await itemsOf('d', [frame]);
+    expect(item).toMatchObject({ ref: 'drill:d:f:be', sentence: 'Anna bemegy.', exercise: { payload: { prompt: 'Anna ___megy.' } } });
+  });
+});
+
+it('an order frame is one item, whose ref does not depend on its sentence', async () => {
+  const words = ['nem', 'olvastam', 'el'];
+  const frame: DrillFrame = { id: 'f', ask: 'order', en: "I didn't read it.", words, answer: 'Nem olvastam el.', why: 'After nem.' };
+  expect(await itemsOf('d', [frame])).toEqual([
+    {
+      ref: 'drill:d:f:order',
+      exercise: { id: 'drill:d:f:order', type: 'sentence_build', payload: { words, answer: frame.answer, translation: "I didn't read it." } },
+      sentence: 'Nem olvastam el.',
+      translation: "I didn't read it.",
+      why: 'After nem.'
+    }
+  ]);
 });

@@ -35,7 +35,7 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
   const byFile = Map.groupBy(withFiles(docs), (d) => d.file);
   const rows = new Map();
   for (const s of type.hungarianStrings(docs)) {
-    const hu = normalizeWording(s.text);
+    const hu = normalizeWording(s.shown ?? s.text);
     if (s.kind === 'option' || s.partial || !hu) continue;
     const file = relative(contentDir, s.file);
     const inFile = byFile.get(s.file) ?? [];
@@ -44,6 +44,7 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
     const audio = audioId(hu);
     const voice = ['f', 'n', 'm'].find((v) => hasVoice(manifest, audio, v));
     if (doc?.refused) continue;
+    if (doc?.retired) continue; // a page taken down shows nothing to review
     const row = {
       kind: type.reviewKind ?? type.name,
       owner_id: String(doc?.id ?? file.replace(/\.[^./]+$/, '')),

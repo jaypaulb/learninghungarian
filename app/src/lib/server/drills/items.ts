@@ -22,12 +22,12 @@ type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; e
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
-      const { form } = certainForm(forms.filter((f) => f.lemma === word), frame);
+      const { form, also } = certainForm(forms.filter((f) => f.lemma === word), frame);
       // Not in this dictionary, or no longer certain: never ask it.
       if (!form) return [];
       const translation = frame.en.replace(SLOT, () => english);
       const prompt = fillSlot(frame.hu, form, `${SLOT} (${word})`);
-      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, translation } }, sentence: fillSlot(frame.hu, form), translation }];
+      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, accept: also, translation } }, sentence: fillSlot(frame.hu, form), translation, also }];
     }),
   listen: (frame) =>
     frame.items.flatMap(({ hu, en, value, options, answer, audio }) => {
@@ -50,7 +50,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
     const options = shuffle(frame.options);
     return [
       {
-        // Without the hyphen, so that writing `ban` as `-ban` keeps the ref. A hyphen alone stays as it is.
+        // Without the hyphen, so that writing `ban` as `-ban`, or `be` as `be-`, keeps the ref. A hyphen alone stays as it is.
         filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
@@ -60,7 +60,19 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
         translation: frame.en
       }
     ];
-  }
+  },
+  order: (frame) => [
+    {
+      // Not the sentence, so that correcting a letter in it keeps the ref: the frame's id already names the item.
+      filler: 'order',
+      exercise: {
+        type: 'sentence_build',
+        payload: { words: frame.words, answer: frame.answer, translation: frame.en }
+      },
+      sentence: frame.answer,
+      translation: frame.en
+    }
+  ]
 };
 
 export function shuffle<T>(list: T[]): T[] {

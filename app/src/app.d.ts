@@ -5,7 +5,7 @@ declare global {
   namespace App {
     interface Error {
       message: string;
-      code?: 'wrong_account';
+      code?: 'wrong_account' | 'retired_exercise';
     }
     interface Locals {
       user: User | null;

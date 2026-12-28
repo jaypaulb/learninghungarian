@@ -57,7 +57,8 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 
 `content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
 
-- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` (below); `speaking` has `stages` (below).
+- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam), `plays` (default 2) and may have a `text` with its instructions, shown above the recording. With `dialogue: true` it is one recording with two speakers: each line of `audioText` starts with `– `, the woman says the first and the two take turns, 2,000 characters at most. `writing` has `tasks` (below); `speaking` has `stages` (below).
+- `npm run exams:level -- <file>` (needs `--with-nlp --with-dictionary`) says how many words of each section are off the word lists of the paper's level, and which forms are above it. Keep the share under 5%. It guesses which word is meant, so it is a measure to read, not a pass. The instructions of a reading task are left out: they end with a line that starts with `Minta:` (example).
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
 - A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; make them with `tools/illustrate/make.py <file> --folder exams` (`docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
@@ -112,7 +113,7 @@ Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints
 
 A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
 
-A complete drill, with a frame of each of the sentence kinds (for listening, see [Listening](#listening-asking-by-ear)) (`drills/inessive.yaml` is a real one):
+A complete drill, with a frame of each of the kinds that have a slot (see also [Listening](#listening-asking-by-ear) and [Word order](#word-order-tiles-to-arrange)) (`drills/inessive.yaml` is a real one):
 
 ```yaml
 id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
@@ -122,7 +123,7 @@ level: A2                   # the hub groups by it
 version: 1                  # bump when a frame changes
 status: draft               # draft drills never reach production; the ladder is the same as for lessons
 srs: ["grammar:vowel-harmony-ban-ben"]   # optional: review cards of lessons that every answer reviews
-sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5"]
+sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"]
 frames:
   - id: i-am
     ask: form               # the learner types the word with the right ending
@@ -142,9 +143,9 @@ frames:
 
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
-A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
+A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). A slot written straight before a word (`Anna ___megy a boltba.`) takes prefixes in the same way: `be-` gives `bemegy` (goes in). `—` as an option there means no ending, or no prefix. Where the slot touches no word (`Nem megy ___.`) write `be`: the import refuses an option whose hyphen would stay in the sentence, and two options that give the same sentence (`be` and `be-`). The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
 
-**One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
+**One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` or `ask: order` frame gives one. An unknown field stops the import.
 
 ### Listening: asking by ear
 
@@ -190,6 +191,25 @@ A date item has `options`; there is no typed date. If a clip will not play, the 
 
 The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
 
+### Word order: tiles to arrange
+
+An `ask: order` frame shows the English and the words as tiles, and the learner puts them in order. One frame is one item.
+
+```yaml
+frames:
+  - id: nem-megir
+    ask: order
+    en: "I haven't written it."   # what the learner sees; capitals can mark the emphasis: "ANNA wrote it."
+    words: [nem, írtam, meg]      # the tiles, in the right order; the page mixes them
+    answer: "Nem írtam meg."      # the sentence as it is written, and the only order that counts as right
+    why: "Negation: after nem the prefix follows the verb."   # required here
+```
+
+- The import checks that `words`, joined with spaces, are the `answer` without its first capital and its closing `.`, `?` or `!`. A tile with a closing mark is refused, because it would show the last place. A comma inside the sentence stays on its tile (`"megírtam,"`).
+- Write the first tile in lower case. **Only a name has a capital**, as anything else would show the first place. `content:qa` warns about every first tile with a capital: check that it is a name.
+- **There must be only one right order for that meaning and emphasis**, and the sentence itself must see to it: there is no field for a hint or a second answer. Hungarian lets most nouns, names and time words move to the front as the topic, or behind the verb: beside `Nem írtam meg az e-mailt` (I haven't written the email), `Az e-mailt nem írtam meg` is right too. So write short sentences in which the only free choice is the one being drilled: the verb and its prefix, `nem` or a helper verb, and at most one other part. Leave out the subject and any second noun phrase or adverb, and keep words that belong together on one tile. Ask the reviewing model about every item: "Is any other order also correct for this exact meaning and emphasis?" If the answer is yes, rewrite or drop the item.
+- The ref is `drill:<drill>:<frame>:order`. It does not contain the sentence, so a spelling can be corrected after the release. For a different sentence, use a new frame id: the old one's recorded answers were about the old sentence.
+
 ### The form comes from the dictionary
 
 You never write the inflected form. `pos` is the part of speech, as the dictionary writes it: `noun`, `verb`, `adj`, `num`, `pron`, `name`, `det`, `adv` or `postp`. `tags` are the canonical tags of [tags.md](word-engine/tags.md), and must be **all** the tags of the form: `pos: noun` with `[inessive, sg]`, or `pos: verb` with `[1sg, indefinite, present]` for `olvasok` (I read). To see a word's parts of speech and tags:
@@ -203,7 +223,9 @@ docker exec pg-dev psql -U hungarian -d "$LH_DB" -c \
 
 - **not that part of speech:** `olvas` (to read) in a `pos: noun` frame;
 - **no such form**, or only an `uncertain` one;
-- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word.
+- **two spellings:** `hotel` (hotel) has `hotelben` and `hotelban`, both right, so one of them would be marked wrong. Choose another word, or read on.
+
+**When nearly every word has two forms**, write `several: true` in the frame. It is there for the informal imperative: `várj` and `várjál` (wait!) are both right. Each certain form with the frame's tags is then accepted, the shortest is the one shown in the sentence, and the others follow as "Also right". Look up every filler first (the query above), because the forms of a homograph are accepted too: `vesz` (to buy) has the past `vettem` (I bought), and also `vesztem`, of another verb. Do not use it to let a doubtful filler through.
 
 Another part of speech does no harm: `vár` is a noun (castle) and a verb (to wait), and `pos` says which one the frame asks for. A spelling with one more tag, such as the `archaic` past `ada` beside `adott` (gave), is a different form and does not count either. `certainForm` in `app/scripts/drill-frames.mjs` is the rule, for the import and for every round.
 
@@ -213,7 +235,7 @@ The app looks the form up again for each round. If a later dictionary import bre
 
 ### What `content:qa` checks in a drill
 
-Hungarian: each frame's `hu`, each filler word, and a choice frame's finished sentence and options. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
+Hungarian: each frame's `hu`, each filler word, a choice frame's finished sentence and options (not endings or prefixes: `-ban`, `be-`), and an order frame's `answer`. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
 
 ### Choosing sentences and fillers
 
@@ -233,7 +255,7 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
 
-`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without a leading hyphen (a hyphen alone stays). `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
+`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
 ### Removing a drill
 
@@ -244,15 +266,13 @@ Delete the file, or set it back to `status: draft`. The next import retires the 
 A package that needs one of these adds it as a [kind of frame](#adding-a-kind-of-frame), with its own `ask`. Do not work around the format or build a second practice page.
 
 - **Two slots in one sentence** (`Budapest___ Szeged___`, from Budapest to Szeged). `fillSlot` and the schema want exactly one `___`. Until then, ask for the two together with `ask: choice`, or write two frames. To add it: a variant with a list of slots, each with its own `pos` and `tags`, and an item of type `dialogue` (one gap per slot, each on a line of its own unless the package changes that). An item's ref has room for one filler, so a frame needs a fixed pair of words, or pairs with a name.
-- **Several correct answers** (`írj` and `írjál`, both "write!"). An item has one `answer`, and the import refuses a filler with two spellings. That rules out nearly every verb in the second person singular of the imperative. Until then, choose another word. To add it: `fill_blank` gets an optional list of further answers in `exercisePayloads`, `classifyAnswer` accepts any of them, and only then may the rule above let such a filler through, for a frame that asks for it.
-- **An ordering task** (put the words in order). To add it: a variant with the words and the sentence, and an item of type `sentence_build`. That type accepts one order only, so the sentence must have no other natural order.
 
 ### Adding a kind of frame
 
 A new `ask` needs no table, page or endpoint, only:
 
 1. a variant in `drillFrameSchema` (`app/scripts/content-schema.mjs`), and in `drillSchema` any rule about the whole frame;
-2. an entry in `ITEMS` (`app/src/lib/server/drills/items.ts`), which turns a frame into items. An item names one of the [exercise types](#exercises--the-nine-types) and its payload, and `ExerciseHost` shows it. `ask: form` is a `fill_blank` and `ask: choice` an `mcq`. The type also decides whether the `srs` cards count as recognition or production;
+2. an entry in `ITEMS` (`app/src/lib/server/drills/items.ts`), which turns a frame into items. An item names one of the [exercise types](#exercises--the-nine-types) and its payload, and `ExerciseHost` shows it. `ask: form` is a `fill_blank`, `ask: choice` an `mcq` and `ask: order` a `sentence_build`. The type also decides whether the `srs` cards count as recognition or production;
 3. if it has audio: its strings in the `audioStrings` of `drills` (`app/scripts/content-types.mjs`), and the clip addresses added in `importAll`;
 4. a test of each, and a line here.
 
@@ -290,7 +310,7 @@ A published address never just disappears: the import refuses to run if a publis
 
 `prose` (`text`) and `callout` (`text`) are **English**, plain text without markup. A Hungarian word in them is only checked if it has an accented letter, so keep Hungarian sentences in examples and tables. `example` (`hungarian`, `english`) always has audio.
 
-`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. Every table with a `hu` column says how its Hungarian is checked, with one of:
+`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. A table too wide for the screen is shown as cards, one per row, with the column headers as labels (`src/lib/content/table-width.ts`): keep headers short, and put the word and its meaning first. Every table with a `hu` column says how its Hungarian is checked, with one of:
 
 - **`forms` (use this for every paradigm).** `lemma` is the column with the dictionary word, `pos` its part of speech, and `columns` gives each other `hu` column its grammar tags (the tags of [drills](#the-form-comes-from-the-dictionary)). The import compares every cell with the dictionary and refuses the file when a cell differs, the dictionary has two such forms, or only a doubtful one. Type the form; the import proves it. Every `hu` column must be the lemma or be listed. A cell is the bare form, without article or punctuation.
 - **`handTyped`, the exception**, only for what the dictionary cannot check: endings on their own (`-ban`) and phrases. It needs `why` (a sentence) and `reviewedBy` (who checked these cells):
@@ -359,6 +379,9 @@ A page has no field for words. The words of a `forms` table are its `lemma` colu
 - Three to six examples.
 - One callout, for the single trap.
 - Cite a section number only if you have checked it in the book.
+- The commonest fault is a rule stated too broadly ([pilot report](grammar-pilot-report.md)). Write "usually" where a common word breaks the rule, and name one such word if there is room.
+- Say what decides in terms of the Hungarian form ("the object has `a` or `az`"), not of what the speaker means.
+- Say which "you" is meant: `te`, `ti` or the polite `Ön`. This goes for drill frames too: put `te` or `ti` in the sentence, or "(plural)" in the English.
 
 ### A complete example
 
@@ -374,7 +397,7 @@ skill: inessive-superessive
 version: 1
 status: reviewed
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"
@@ -430,6 +453,10 @@ blocks:
         pair of endings, -ba and -be, without the n.
 ```
 
+## Citing sources
+
+Cite the book and, only where its published table of contents confirms it, a chapter by its title; `content:qa` refuses a section, page, chapter or unit number that is not listed, with where it was seen, in `app/content/verified-citations.txt`.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
@@ -449,10 +476,11 @@ blocks:
 | Check | Level | Needs | What |
 |---|---|---|---|
 | answer-key | error | files only | `sentence_build` tiles that cannot be joined to the answer, `correctIndex` not a whole number of an option, two options that read the same, `correct` not among the options, a `fill_blank` prompt without exactly one `___` |
-| answer-key | warning | files only | a comma in a `fill_blank` or `transform` answer (a learner who leaves it out is still right) |
+| answer-key | warning | files only | a comma in a `fill_blank` or `transform` answer (a learner who leaves it out is still right); a capital on the first tile of an `ask: order` drill frame, which only a name has |
 | consistency | error | files only | one `srsItems` id with different payloads |
 | translation | warning | files only | an `example` block without English |
 | allowlist | error | files only | an entry without a reason |
+| citation | error | files only | a number in `sources` that is not on the verified list ([Citing sources](#citing-sources)), or a line of that list without where it was seen |
 | spelling | error | language service (`scripts/dev-setup.sh --with-nlp`) | a word hunspell does not know |
 | recognition | warning | database with a dictionary | a word the dictionary lacks, also under the service's lemma. A note to look at, not proof of a mistake |
 | numeral | warning | database with a dictionary | a plural noun after a numeral |
@@ -503,8 +531,8 @@ skills: [reading, listening, speaking]   # which of the 4 skills it trains
 minutes: 20
 prerequisites: [a1-alphabet]             # lesson ids that unlock this one
 sources:                 # REQUIRED before status: reviewed — cite real references
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §…"
-  - "MagyarOK A1 (Szita/Pelcz), unit 1"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 provenance:              # added when MoE validation passes
   authoredBy: "claude-opus-4-8"
   validatedBy: "codex (OpenAI)"
@@ -654,7 +682,8 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
 
 - A clip's address is `/audio/<voice>/<id>.mp3`; the id is the hash of the text.
 - Voices: `f` and `m` are the paired default voices, which the visitor switches
-  between. `n` is **single-voice** audio that is never swapped. Extra voices
+  between. `n` is **single-voice** audio that is never swapped, and `d` a dialogue
+  with both speakers in one clip. Extra voices
   (`piper-anna`, `piper-berta`, `piper-imre`, `commons`) have their own keys.
   The list is in `app/scripts/audio-lib.mjs`.
 - The clips of bundle `in-git` are the ones committed before this change. New
@@ -759,20 +788,20 @@ Native speakers confirm or correct the Hungarian one sentence at a time at `/rev
 - strings marked `partial`: single words and fragments inside English text, and the tiles of a `sentence_build` (the whole sentence is queued);
 - the `wordlists` type (`review: false`): single dictionary words, some kept off the site on purpose.
 
-**Sentences inside English text** (explanations, callouts, objectives, instructions) are queued when they are quoted with `'…'`, have two words or more, start with a capital or end like a sentence, and have no `…` gap. A quotation that is English, or Hungarian that is wrong on purpose, goes in `app/content/review-not-hungarian.txt`, one per line, exactly as quoted. Always quote a Hungarian sentence: one that is not quoted is not found.
+**Sentences inside English text** (explanations, callouts, objectives, instructions) are queued when they are quoted with `'…'`, have two words or more, start with a capital or end like a sentence, and have no `…` gap. A quotation that is English, or Hungarian that is wrong on purpose, goes in `app/content/review-not-hungarian.txt`, one per line. A line is matched against the whole quotation, trimmed, brackets included, and counts in every file. A lesson or grammar page may instead show a sentence bare and list it under `hungarianInEnglish` (at the top level of the file, the wording exactly as the text has it): it is queued and confirmed like a quoted one. `content:qa` warns about a bare Hungarian sentence in a page’s English, and about a listed one that no text holds.
 
 Drill frames that generate inflected forms are queued as their parts (the frame and the words), not as every sentence they can make.
 
-**A confirmation belongs to a wording and its translation.** It is found by the sha256 of the sentence and, where the file has one, the English shown with it (Unicode NFC, spaces collapsed). Moving a sentence, or re-importing, keeps it. Changing any letter or punctuation mark, in either language, makes a new, unconfirmed item. The same pair in two places is confirmed once for both. A lesson or grammar page is labelled “verified by a native speaker” when every queued sentence shown on it is confirmed (review cards are not on the lesson page and do not count); its `status:` in the YAML does not change. Never set `community_verified` by hand.
+**A confirmation belongs to the wording as displayed and the English that belongs to it.** That is all the English read with it: an exercise’s translation, hint, instruction, explanation and right English option, a matching answer’s own partner, a story sentence’s word glosses, the English cells of a table row, a block’s explanation around a quoted sentence, a drill frame’s `en` and `why` (`unit` in `content-strings.mjs`). The item is the sha256 of the two (Unicode NFC, spaces collapsed). Moving a sentence, or re-importing, keeps it. Changing any letter or punctuation mark, in either language, makes a new, unconfirmed item. The same pair in two places is confirmed once for both. A lesson or grammar page is labelled “verified by a native speaker” when every queued sentence shown on it is confirmed (review cards are not on the lesson page and do not count); its `status:` in the YAML does not change. Never set `community_verified` by hand.
 
-A reviewer can undo their own latest answer on the queue page. An administrator can press “Ask again” for any answered sentence on `/admin/reviews`, confirmed ones included.
+A reviewer can withdraw their own latest answer on the queue page: it stops counting, settles nothing and reaches no older answer. An administrator can press “Ask again” for any answered sentence on `/admin/reviews`, confirmed ones included; if the sentence was answered again since the page was loaded, nothing happens and the page says so.
 
-**Exercises that leave a file.** The next import retires them: they are no longer shown or counted, and learners' answers to them are kept.
+**Exercises that leave a file.** The next import retires them: they are no longer shown or counted, take no new answers, and learners' earlier answers to them are kept. Lesson completion is worked out again at that import, and when one comes back. A grammar page marked `retired` leaves the queue.
 
 **Applying a correction.** A correction changes nothing on the site by itself. For each one under “Corrections proposed” on `/admin/reviews`:
 
 1. Open the YAML file it names (`content/<file>`) at the place given (`ref`, for example `exercises[ex3].payload.answer`). A wording used in several places lists each of them: change them all.
-2. Check the proposal against the validation gate above. It is a person's suggestion, typed on a phone. The queue shows a sentence without notes in brackets, and a fill-in-the-blank with its answer filled in: change the parts of the YAML that make it up.
+2. Check the proposal against the validation gate above. It is a person's suggestion, typed on a phone. The queue shows a fill-in-the-blank with its answer filled in: change the parts of the YAML that make it up.
 3. Bump `version`, run `npm run audio:generate -- --bundle <name>` for the new wording, run the content checks, and open a pull request.
 4. After the release, the corrected sentence comes up in the queue as a new one. Press “Settled” on the old proposal: it stays on the list until you do.
 

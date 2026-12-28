@@ -6,17 +6,16 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
-import { certainForm } from './drill-frames.mjs';
+import { certainForm, fillSlot } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
-import { attached, blockStrings, collector, exerciseStrings, filled, markedStrings, quotedSentences, srsStrings } from './content-strings.mjs';
+import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 import { IMPORTER } from './dict/import-kaikki.mjs';
 import { passFile, passProblem } from './pass.mjs';
 
 /**
- * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
- *   paired: the f and m voices; single: the n voice only; male: the m voice only, never swapped.
+ * @typedef {{ text: string, voices: import('./audio-lib.mjs').VoiceKind }} AudioString
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -67,8 +66,8 @@ export function guardVersion(kind, id, version, hash, previous) {
 // 404s in lessons. The file itself need not be on this machine.
 /** @type {import('./audio-manifest.mjs').Manifest | undefined} */
 let manifest;
-function withAudio(/** @type {string} */ text, /** @type {string} */ context) {
-  return requireAudio((manifest ??= loadManifest()), text, 'paired', context);
+function withAudio(/** @type {string} */ text, /** @type {string} */ context, /** @type {'dialogue' | undefined} */ kind = undefined) {
+  return requireAudio((manifest ??= loadManifest()), text, kind ?? 'paired', context);
 }
 function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
   if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };
@@ -131,7 +130,34 @@ async function writeTags(
  * @param {string[]} kept
  */
 async function retireExercises(client, column, owners, kept) {
-  await client.query(`UPDATE exercises SET retired_at = now() WHERE retired_at IS NULL AND ${column} = ANY($1) AND id <> ALL($2)`, [owners, kept]);
+  const { rows } = await client.query(
+    `UPDATE exercises SET retired_at = now() WHERE retired_at IS NULL AND ${column} = ANY($1) AND id <> ALL($2) RETURNING ${column} AS owner`,
+    [owners, kept]
+  );
+  return rows.map((r) => /** @type {string} */ (r.owner));
+}
+
+/**
+ * Works out again who has completed these lessons: their set of exercises changed. The same rule as
+ * record-attempt.ts, which otherwise does it only at the learner's next answer.
+ * @param {import('pg').PoolClient} client
+ * @param {string[]} lessonIds
+ */
+async function recomputeProgress(client, lessonIds) {
+  if (!lessonIds.length) return;
+  await client.query(
+    `UPDATE lesson_progress lp
+     SET status = (CASE WHEN s.done >= s.total THEN 'completed' ELSE 'in_progress' END)::lesson_progress_status, first_accuracy = s.accuracy
+     FROM (SELECT p.user_id, e.lesson_id,
+                  count(*) FILTER (WHERE e.retired_at IS NULL) AS done,
+                  (SELECT count(*) FROM exercises x WHERE x.lesson_id = e.lesson_id AND x.retired_at IS NULL) AS total,
+                  avg((p.first_result = 'correct')::int) FILTER (WHERE e.retired_at IS NULL) AS accuracy
+           FROM exercise_progress p JOIN exercises e ON e.id = p.exercise_id
+           WHERE e.lesson_id = ANY($1)
+           GROUP BY p.user_id, e.lesson_id) s
+     WHERE lp.user_id = s.user_id AND lp.lesson_id = s.lesson_id`,
+    [lessonIds]
+  );
 }
 
 /**
@@ -230,6 +256,11 @@ const course = {
   async importAll(client, { modules, lessons, assessments, exerciseCount }) {
     /** @type {Map<string, string[]>} */
     const tagsById = new Map();
+    // Read before the upserts: what was retired and may be about to come back.
+    const { rows: wasRetired } = await client.query(
+      'SELECT id, lesson_id FROM exercises WHERE retired_at IS NOT NULL AND lesson_id = ANY($1)',
+      [lessons.map((/** @type {{ id: string }} */ l) => l.id)]
+    );
     for (const m of modules) {
       await client.query(
         `INSERT INTO modules (id, tier, title, description, position)
@@ -286,7 +317,9 @@ const course = {
             : s.payload;
         await client.query(
           `INSERT INTO srs_items (id, kind, payload) VALUES ($1,$2,$3)
-           ON CONFLICT (id) DO UPDATE SET kind=$2, payload=$3`,
+           ON CONFLICT (id) DO UPDATE SET kind=$2, payload=$3,
+             -- A new front text is another word: the app links it again when it starts.
+             entry_id = CASE WHEN srs_items.payload->>'front' = $3::jsonb->>'front' THEN srs_items.entry_id END`,
           [s.id, s.id.split(':')[0], JSON.stringify(payload)]
         );
       }
@@ -336,7 +369,9 @@ const course = {
     }
 
     await writeTags(client, tagsById);
-    await retireExercises(client, 'lesson_id', lessons.map((/** @type {{ id: string }} */ l) => l.id), [...tagsById.keys()]);
+    const left = await retireExercises(client, 'lesson_id', lessons.map((/** @type {{ id: string }} */ l) => l.id), [...tagsById.keys()]);
+    const back = wasRetired.filter((r) => tagsById.has(r.id)).map((r) => r.lesson_id);
+    await recomputeProgress(client, [...new Set([...left, ...back])]);
     await retireExercises(client, 'assessment_id', assessments.map((/** @type {{ id: string }} */ a) => a.id), [...tagsById.keys()]);
 
     // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
@@ -372,12 +407,13 @@ const course = {
   hungarianStrings({ lessons, assessments }) {
     return [...assessments, ...lessons].flatMap((doc) => {
       const c = collector(doc.file);
+      c.mark(doc.hungarianInEnglish);
       c.en(doc.title, 'title');
       c.en(doc.description, 'description');
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
-      markedStrings(c, doc);
+      c.unmet();
       // The review cards are not on the lesson page: queued, but not part of its label.
       const cards = collector(doc.file);
       for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
@@ -448,9 +484,9 @@ const exams = {
       for (let i = 0; i < p.sections.length; i++) {
         const { id, kind, title, minutes, points, ...payload } = p.sections[i];
         if (kind === 'listening') {
-          payload.parts = payload.parts.map((/** @type {{ audioText: string }} */ part) => ({
+          payload.parts = payload.parts.map((/** @type {{ audioText: string, dialogue?: true }} */ part) => ({
             ...part,
-            audioUrl: withAudio(part.audioText, `${p.file} ${id}`)
+            audioUrl: withAudio(part.audioText, `${p.file} ${id}`, part.dialogue && 'dialogue')
           }));
         }
         await client.query(
@@ -465,7 +501,7 @@ const exams = {
   audioStrings(papers) {
     return papers.flatMap((/** @type {any} */ p) =>
       p.sections.flatMap((/** @type {any} */ s) =>
-        examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: 'paired' }] : []))
+        examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: part.dialogue ? 'dialogue' : 'paired' }] : []))
       )
     );
   },
@@ -477,14 +513,14 @@ const exams = {
       c.en(p.description, 'description');
       for (const s of p.sections) {
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
-          c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
-          c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
-          for (const item of part.items) {
-            exerciseStrings(c, item, `${s.id}[${item.id}]`);
-            c.en(item.explanation, `${s.id}[${item.id}].explanation`);
-          }
+          // The questions are about the text: their English belongs to it.
+          c.unit(() => {
+            c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
+            c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
+            for (const item of part.items) exerciseStrings(c, item, `${s.id}[${item.id}]`);
+          }, { deep: true });
         });
-        for (const t of s.tasks ?? []) {
+        for (const t of s.tasks ?? []) c.unit(() => {
           const at = `${s.id}[${t.id}]`;
           c.en(t.task, `${at}.task`);
           c.hu(t.prompt.hu, `${at}.prompt.hu`, 'teaching');
@@ -494,12 +530,12 @@ const exams = {
             c.en(point.en, `${at}.points[${i}].en`);
           }
           c.hu(t.model, `${at}.model`, 'teaching');
-        }
-        for (const stage of s.stages ?? []) {
+        });
+        for (const stage of s.stages ?? []) c.unit(() => {
           for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
           for (const text of stage.samples) c.hu(text, `${s.id}.stages.samples`, 'teaching');
           for (const picture of stage.images ?? []) c.en(picture.alt, `${s.id}.stages.images`);
-        }
+        });
       }
       return c.list;
     });
@@ -595,8 +631,10 @@ const scenarios = {
       for (const key of ['title', 'setting', 'aiRole', 'learnerRole']) c.en(s[key], key);
       s.goals.forEach((/** @type {string} */ g, /** @type {number} */ i) => c.en(g, `goals[${i}]`));
       for (const [at, line] of [['opening', s.opening], ...s.phrases.map((/** @type {any} */ p, /** @type {number} */ i) => [`phrases[${i}]`, p])]) {
-        c.hu(line.hu, `${at}.hu`, 'teaching', { en: line.en });
-        c.en(line.en, `${at}.en`);
+        c.unit(() => {
+          c.hu(line.hu, `${at}.hu`, 'teaching');
+          c.en(line.en, `${at}.en`);
+        });
       }
       return c.list;
     }),
@@ -726,24 +764,35 @@ const drills = {
       c.en(d.title, 'title');
       for (const f of d.frames) {
         const at = `frames[${f.id}]`;
-        c.en(f.en, `${at}.en`);
-        c.en(f.why, `${at}.why`);
         if (f.ask === 'listen') {
-          for (const [i, item] of f.items.entries()) {
-            c.hu(item.hu, `${at}.items[${i}].hu`, 'answer', { en: item.en });
-            c.en(item.en, `${at}.items[${i}].en`);
-          }
-        } else if (f.ask === 'form') {
-          c.hu(f.hu, `${at}.hu`, 'teaching');
-          for (const [word, english] of Object.entries(f.fillers)) {
-            c.hu(word, `${at}.fillers`);
-            c.en(english, `${at}.fillers[${word}]`);
-          }
-        } else {
-          c.hu(filled(f.hu, f.answer), `${at}.hu`, 'answer', { en: f.en });
-          // `ház___` with the options -ban and -ben: endings, not words.
-          if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
-        }
+          c.en(f.why, `${at}.why`);
+          for (const [i, item] of f.items.entries())
+            c.unit(() => {
+              c.hu(item.hu, `${at}.items[${i}].hu`, 'answer');
+              c.en(item.en, `${at}.items[${i}].en`);
+              c.en(f.why, `${at}.why`);
+              // Options in English: the right one says what was heard.
+              if (item.options) c.en(item.answer, `${at}.items[${i}].answer`);
+            });
+        } else
+          c.unit(() => {
+            c.en(f.en, `${at}.en`);
+            c.en(f.why, `${at}.why`);
+            if (f.ask === 'form') {
+              c.hu(f.hu, `${at}.hu`, 'teaching');
+              for (const [word, english] of Object.entries(f.fillers))
+                c.unit(() => {
+                  c.hu(word, `${at}.fillers`);
+                  c.en(english, `${at}.fillers[${word}]`);
+                });
+            } else if (f.ask === 'order') {
+              c.hu(f.answer, `${at}.answer`); // the import checks that the tiles make it
+            } else {
+              c.hu(filled(f.hu, f.answer), `${at}.hu`, 'answer');
+              // `ház___` with the options -ban and -ben: endings, not words.
+              if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
+            }
+          });
       }
       return c.list;
     });
@@ -752,8 +801,9 @@ const drills = {
   items: (docs) =>
     docs.flatMap((/** @type {any} */ d) =>
       d.frames.flatMap((/** @type {any} */ f) => {
+        if (f.ask === 'order') return [{ file: d.file, at: `frames[${f.id}]`, type: 'order', payload: { words: f.words } }];
         // What is picked from options: a choice frame, or a listening item with options.
-        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]` }] : (f.ask === 'listen' ? f.items : []);
+        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]`, options: f.options.map((/** @type {string} */ o) => fillSlot(f.hu, o)), answer: fillSlot(f.hu, f.answer) }] : (f.ask === 'listen' ? f.items : []);
         return picks
           .filter((/** @type {any} */ p) => p.options)
           .map((/** @type {any} */ p) => ({
@@ -875,17 +925,28 @@ const stories = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ s) => {
       const c = collector(s.file);
-      c.hu(s.title, 'title', 'teaching', { en: s.titleEn });
-      c.en(s.titleEn, 'titleEn');
+      c.unit(() => {
+        c.hu(s.title, 'title', 'teaching');
+        c.en(s.titleEn, 'titleEn');
+      });
       c.en(s.illustration?.alt, 'illustration.alt');
       s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
       for (const x of s.sentences) {
-        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching', { en: x.en });
-        c.en(x.en, `sentences[${x.id}].en`);
+        c.unit(() => {
+          c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
+          c.en(x.en, `sentences[${x.id}].en`);
+          // What a tap on a word shows.
+          for (const t of x.tokens) {
+            for (const shown of [t.t, t.lemma, ...(t.parts ?? [])]) c.beside(shown);
+            c.en(t.g, `sentences[${x.id}].tokens`);
+          }
+        });
       }
       (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
-        c.hu(p.hu, `phrases[${i}].hu`, 'teaching', { en: p.en });
-        c.en(p.en, `phrases[${i}].en`);
+        c.unit(() => {
+          c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
+          c.en(p.en, `phrases[${i}].en`);
+        });
       });
       for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
       return c.list;
@@ -1128,10 +1189,11 @@ const grammar = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ d) => {
       const c = collector(d.file);
+      c.mark(d.hungarianInEnglish);
       c.en(d.title, 'title');
       c.en(d.summary, 'summary');
       d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
-      markedStrings(c, d);
+      c.unmet();
       return c.list;
     });
   },
@@ -1209,23 +1271,22 @@ const writing = {
   // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
   // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
   hungarianStrings(/** @type {any[]} */ prompts) {
-    return prompts.flatMap(({ file, id, prompt, points, model }) => {
-      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching', /** @type {object} */ extra = {}) =>
-        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind, ...extra }] : [];
-      const en = (/** @type {string} */ text, /** @type {string} */ at) =>
-        [
-          ...hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at, 'teaching', { partial: true }),
-          ...quotedSentences(text).flatMap((q) => hu(q, at))
-        ];
-      return [
-        ...hu(prompt.hu, 'prompt.hu', 'teaching', { en: prompt.en }),
-        ...en(prompt.en, 'prompt.en'),
-        ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
-          ...hu(p.hu, `points[${i}].hu`, 'teaching', { en: p.en }),
-          ...en(p.en, `points[${i}].en`)
-        ]),
-        ...hu(model, 'model', 'answer')
-      ];
+    return prompts.flatMap(({ file, id, task, prompt, points, model }) => {
+      const c = collector(file);
+      const at = `prompts[${id}]`;
+      const pair = (/** @type {{ hu: string, en: string }} */ p, /** @type {string} */ place) =>
+        c.unit(() => {
+          c.hu(p.hu, `${place}.hu`, 'teaching');
+          c.en(p.en, `${place}.en`);
+        });
+      c.unit(() => {
+        c.en(task, `${at}.task`); // the kind of text asked for
+        pair(prompt, `${at}.prompt`);
+      }, { deep: true });
+      points.forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => pair(p, `${at}.points[${i}]`));
+      // The model answer has no English of its own: it answers the prompt.
+      c.hu(model, `${at}.model`, 'answer', { en: prompt.en });
+      return c.list;
     });
   },
 

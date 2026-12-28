@@ -2,14 +2,19 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolve } from '$lib/server/dict/lookup';
+import { wordStates } from '$lib/server/words/state';
 
 export const _MAX_CONTEXT = 500;
 export const _PER_MINUTE = 120;
 
 const entryPath = (lemma: string) => `/dictionary/${encodeURIComponent(lemma)}`;
 
-/** Public and read-only: `?form=házban&context=<sentence>&offset=<index of the form in it>`. */
-export const GET: RequestHandler = async ({ url, getClientAddress }) => {
+/**
+ * Public and read-only: `?form=házban&context=<sentence>&offset=<index of the form in it>`.
+ * A signed-in learner also gets `learner`, their own state of each word in the answer: it is added
+ * here, never to what `resolve` remembers, and such a reply is not to be cached.
+ */
+export const GET: RequestHandler = async ({ url, getClientAddress, locals, setHeaders }) => {
   const key = `word:${getClientAddress()}`;
   if (tooMany(key, _PER_MINUTE, 60_000)) error(429, 'Too many look-ups. Try again in a minute.');
   record(key);
@@ -26,7 +31,14 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
 
   const word = await resolve(form, context, offset === undefined ? undefined : Number(offset));
   if (!word.found) return json({ found: false, form });
+  let learner;
+  if (locals.user) {
+    const ids = [word.entryId, ...word.candidates.map((c) => c.entryId)].filter((id) => id !== null);
+    learner = await wordStates(locals.user.id, [...new Set(ids)]);
+    setHeaders({ 'cache-control': 'private, no-store' });
+  }
   return json({
+    ...(learner && { learner }),
     ...word,
     form,
     glosses: word.glosses.slice(0, 3),

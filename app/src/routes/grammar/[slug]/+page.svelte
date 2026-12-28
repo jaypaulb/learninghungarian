@@ -1,6 +1,7 @@
 <script lang="ts">
   import { invalidate } from '$app/navigation';
   import Blocks from '$lib/content/Blocks.svelte';
+  import Endings from '$lib/content/Endings.svelte';
   import DrillRound from '$lib/drills/DrillRound.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Meta from '$lib/seo/Meta.svelte';
@@ -33,7 +34,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/grammar" class="inline-flex min-h-11 items-center text-sm text-action hover:underline">&larr; Grammar</a>
-  <h1 class="mt-1 text-2xl font-bold text-action">{topic.title}</h1>
+  <h1 class="mt-1 text-2xl font-bold text-action"><Endings text={topic.title} /></h1>
   <p class="mt-1 text-sm text-text-muted">{topic.level} · {status}</p>
   {#if topic.verified}
     <p class="mt-1 text-sm text-text-muted">
@@ -41,7 +42,7 @@
       <a href="/about#verified" class="text-action underline">What this means</a>
     </p>
   {/if}
-  <p class="mt-3 leading-relaxed">{topic.summary}</p>
+  <p class="mt-3 leading-relaxed"><Endings text={topic.summary} /></p>
 
   <!-- the pages are separate: nothing of one topic's blocks or round may carry over to the next -->
   <div class="mt-4"><KeyboardSwitch /></div>
@@ -74,7 +75,7 @@
     <section aria-labelledby="related" class="mt-8">
       <h2 id="related" class="text-lg font-semibold text-text-strong">Related</h2>
       <ul class="mt-1">
-        {#each topic.relatedTopics as other (other.id)}<li><a href="/grammar/{other.id}" class={link}>{other.title}</a></li>{/each}
+        {#each topic.relatedTopics as other (other.id)}<li><a href="/grammar/{other.id}" class={link}><Endings text={other.title} /></a></li>{/each}
       </ul>
     </section>
   {/if}

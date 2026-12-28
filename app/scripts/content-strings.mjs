@@ -15,9 +15,10 @@ import { joined } from './drill-frames.mjs';
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
- * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true, english?: string }} HungarianString
+ * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true, shown?: string, english?: string, marked?: true }} HungarianString
  *   `text` is only the Hungarian: English notes in brackets are already cut.
- *   `en` is the English of the same sentence, where the file has it. `partial` marks what is not a
+ *   `en` is the English that belongs to it (see `unit`). `shown` is the wording as displayed, where
+ *   `text` has something cut. `partial` marks what is not a
  *   sentence of its own (Hungarian words picked out of English, word tiles): not in the review queue.
  *   `offPage` marks what the owner's page does not show.
  *   `english` is the whole English text a `partial` string was picked from.
@@ -43,12 +44,13 @@ export const NOT_HUNGARIAN = new Set(
  * The whole sentences quoted with '…' in English text: two words or more, starting with a capital or
  * ending like a sentence, and not a pattern with a gap (…). Single words and fragments are left out.
  */
-export const quotedSentences = (/** @type {string} */ s) =>
+export const quotedSentences = (/** @type {string} */ s) => quoted(s).map(bare).filter(Boolean);
+
+/** The same, as they are displayed. */
+const quoted = (/** @type {string} */ s) =>
   [...s.matchAll(QUOTED)]
     .map((m) => m[1].trim())
-    .filter((q) => /\s/.test(q) && (/^\p{Lu}/u.test(q) || /[.!?]$/.test(q)) && !/…|\.\.\./.test(q) && !NOT_HUNGARIAN.has(q))
-    .map(bare)
-    .filter(Boolean);
+    .filter((q) => /\s/.test(q) && (/^\p{Lu}/u.test(q) || /[.!?]$/.test(q)) && !/…|\.\.\./.test(q) && !NOT_HUNGARIAN.has(q));
 
 /** The words of English text that can only be Hungarian. Suffixes (`-ban`) and single letters are left out. */
 const accentedWords = (/** @type {string} */ s) =>
@@ -59,20 +61,70 @@ const accentedWords = (/** @type {string} */ s) =>
 
 export function collector(/** @type {string} */ file) {
   const list = /** @type {HungarianString[]} */ ([]);
-  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, english?: string }} */ { en, partial, english } = {}) => {
-    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(english && { english }) });
+  /** What belongs to the unit being read, or null outside one. `deep` takes in its inner units' too. */
+  let unit = /** @type {{ english: string[], deep: boolean } | null} */ (null);
+  const joinEnglish = (/** @type {unknown[]} */ parts) =>
+    [...new Set(parts.flatMap((p) => (typeof p === 'string' && p ? p.split('\n') : [])))].join('\n');
+  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, shown?: string, english?: string, marked?: true }} */ { en, partial, shown, english, marked } = {}) => {
+    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(shown && shown !== text && { shown }), ...(english && { english }), ...(marked && { marked }) });
   };
+  let marked = /** @type {string[]} */ ([]);
+  const unseen = new Set(/** @type {string[]} */ ([]));
   const c = {
     list,
+    /**
+     * The sentences a page shows unquoted inside its English (`hungarianInEnglish`): listed, not quoted
+     * in place, so that what the learner reads does not change. Say this before reading the page, and
+     * `unmet` after it: an entry that no text holds is still queued, and content:qa warns about it.
+     */
+    mark(/** @type {string[] | undefined} */ sentences = []) {
+      marked = sentences;
+      for (const m of sentences) unseen.add(m);
+    },
+    unmet() {
+      for (const m of unseen) push(m, `hungarianInEnglish[${marked.indexOf(m)}]`, 'teaching', { marked: true });
+    },
     /** A field that is always Hungarian. */
     hu(/** @type {unknown} */ s, /** @type {string} */ at, /** @type {StringKind} */ kind = 'answer', /** @type {{ en?: unknown, partial?: true }} */ extra = {}) {
-      if (typeof s === 'string') push(bare(s), at, kind, extra);
+      if (typeof s === 'string') push(bare(s), at, kind, { ...extra, shown: s.trim() });
     },
     /** English, perhaps with Hungarian words in it. */
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
       if (typeof s !== 'string') return;
+      unit?.english.push(s);
       push(accentedWords(s), at, 'teaching', { partial: true, english: s });
-      for (const q of quotedSentences(s)) push(q, at, 'teaching');
+      // Marked sentences standing bare in this text, confirmed with it like quoted ones.
+      const flat = s.replace(/\s+/g, ' ');
+      for (const m of marked)
+        if (flat.includes(m)) {
+          push(m, at, 'teaching', { en: s, marked: true });
+          unseen.delete(m);
+        }
+      // A quotation's translation is somewhere in the text around it.
+      for (const q of quoted(s)) push(bare(q), at, 'teaching', { en: s, shown: q });
+    },
+    /**
+     * Reads what belongs together (an exercise, a table row, a block): every Hungarian string read
+     * in `read` is confirmed together with all the English read in it, so that no change to the
+     * English leaves an old confirmation standing. Wrong options and word tiles are not included.
+     * A `deep` unit also takes in the English of the units inside it (an exam text and its questions).
+     */
+    unit(/** @type {() => void} */ read, { deep = false } = {}) {
+      const [from, outer] = [list.length, unit];
+      const mine = { english: /** @type {string[]} */ ([]), deep };
+      unit = mine;
+      read();
+      for (const s of list.slice(from))
+        if (!s.partial && s.kind !== 'option') {
+          const en = joinEnglish([s.en, ...mine.english]);
+          if (en) s.en = en;
+        }
+      unit = outer;
+      if (outer?.deep) outer.english.push(...mine.english);
+    },
+    /** Something shown with the unit's Hungarian that is not queued itself: the other half of a pair. */
+    beside(/** @type {unknown} */ s) {
+      if (typeof s === 'string') unit?.english.push(s);
     },
     /** A field whose language the file or a default gives. */
     text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching', /** @type {unknown} */ en = undefined) {
@@ -80,20 +132,25 @@ export function collector(/** @type {string} */ file) {
       if (lang === 'hu') c.hu(s, at, kind, { en });
       else if (lang === 'en') c.en(s, at);
       else if (lang === 'quoted') {
-        for (const [, q] of s.matchAll(QUOTED)) c.hu(q, at, 'teaching');
+        for (const [, q] of s.matchAll(QUOTED)) c.hu(q, at, 'teaching', { en: s });
         c.en(s.replace(QUOTED, ' '), at);
       } else throw new Error(`${file}: ${at}: say which language this is with \`lang\` (hu, en or quoted)`);
     },
     /** Choices, one language for the set. Those `right` says no to are wrong on purpose. */
     choices(/** @type {string[]} */ options, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {(i: number) => boolean} */ right) {
-      options.forEach((o, i) => c.text(o, lang, `${at}[${i}]`, right(i) ? 'answer' : 'option'));
+      options.forEach((o, i) => {
+        const inUnit = unit;
+        if (!right(i)) unit = null; // a wrong option's English belongs to nothing
+        c.text(o, lang, `${at}[${i}]`, right(i) ? 'answer' : 'option');
+        unit = inUnit;
+      });
     }
   };
   return c;
 }
 
-/** Whether the blank finishes a word (`Budapest___`), so that its answers are endings, not words. */
-export const attached = (/** @type {string} */ prompt) => /\p{L}___/u.test(prompt);
+/** Whether the blank finishes or starts a word (`Budapest___`, `___megy`), so that its answers are endings or prefixes, not words. */
+export const attached = (/** @type {string} */ prompt) => /\p{L}___|___\p{L}/u.test(prompt);
 
 /** The sentence a learner ends up with. `-en / -ban` fills two blanks. */
 export function filled(/** @type {string} */ prompt, /** @type {string} */ answer) {
@@ -101,7 +158,7 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
   const parts = answer.split(' / ').length === blanks.length - 1 ? answer.split(' / ') : [answer];
   return blanks.reduce((done, next, i) => {
     const part = parts[i - 1] ?? '___';
-    return done + joined(done, part) + next;
+    return done + joined(done, part, next) + next;
   });
 }
 
@@ -111,8 +168,14 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
  * @param {{ type: string, payload: any, lang?: Record<string, string> }} item
  * @param {string} at
  */
-export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
+export function exerciseStrings(c, item, at) {
+  c.unit(() => readExercise(c, item, at));
+}
+
+/** @param {ReturnType<typeof collector>} c @param {{ type: string, payload: any, lang?: Record<string, string>, explanation?: string }} item @param {string} at */
+function readExercise(c, { type, payload: p, lang = {}, explanation }, at) {
   const path = `${at}.payload`;
+  c.en(explanation, `${at}.explanation`);
   c.en(p.translation, `${path}.translation`);
   c.en(p.hint, `${path}.hint`);
   if (type === 'fill_blank') {
@@ -140,10 +203,12 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
     c.hu(p.answer, `${path}.answer`);
   } else if (type === 'dialogue') {
     c.en(p.intro, `${path}.intro`);
-    p.gaps.forEach((/** @type {any} */ g, /** @type {number} */ i) => {
-      c.hu(dialogueSentence(g), `${path}.gaps[${i}]`, 'teaching', { en: g.translation });
-      c.en(g.translation, `${path}.gaps[${i}].translation`);
-    });
+    p.gaps.forEach((/** @type {any} */ g, /** @type {number} */ i) =>
+      c.unit(() => {
+        c.hu(dialogueSentence(g), `${path}.gaps[${i}]`, 'teaching');
+        c.en(g.translation, `${path}.gaps[${i}].translation`);
+      })
+    );
   } else if (type === 'speaking') {
     c.hu(p.promptText, `${path}.promptText`, 'answer', { en: p.translation });
     c.hu(p.expected, `${path}.expected`, 'answer', { en: p.translation });
@@ -153,9 +218,16 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
     if (p.options) c.choices(p.options, lang.options ?? 'en', `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'match') {
     c.text(p.prompt, lang.prompt ?? 'en', `${path}.prompt`);
+    // Each answer is confirmed with its own partner, so that two that change places are seen.
+    for (const [l, r] of p.pairs)
+      c.unit(() => {
+        c.beside(p.left[l]);
+        c.beside(p.right[r]);
+        c.text(p.left[l], lang.left, `${path}.left[${l}]`, 'answer');
+        c.text(p.right[r], lang.right, `${path}.right[${r}]`, 'answer');
+      });
     const paired = new Set(p.pairs.map((/** @type {number[]} */ pair) => pair[1]));
-    c.choices(p.left, lang.left, `${path}.left`, () => true);
-    c.choices(p.right, lang.right, `${path}.right`, (i) => paired.has(i));
+    p.right.forEach((/** @type {string} */ o, /** @type {number} */ i) => paired.has(i) || c.text(o, lang.right, `${path}.right[${i}]`, 'option'));
   } else {
     throw new Error(`${at}: content:qa does not know the exercise type "${type}" (content-strings.mjs)`);
   }
@@ -163,6 +235,10 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
 
 /** A `vocab:` front is Hungarian; a `grammar:` back is Hungarian, then an English note after a dash. */
 export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ item, /** @type {string} */ at) {
+  c.unit(() => readCard(c, item, at));
+}
+
+function readCard(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ item, /** @type {string} */ at) {
   const { front, back } = item.payload;
   if (item.id.startsWith('vocab:')) {
     c.hu(front, `${at}.front`, 'answer', { en: back });
@@ -176,16 +252,12 @@ export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @t
   c.en(note.join(' '), `${at}.back`);
 }
 
-/**
- * The sentences a lesson or grammar page shows unquoted inside its English text (`hungarianInEnglish`).
- * They are listed, not quoted in place, so that what the learner reads does not change.
- */
-export function markedStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {{ hungarianInEnglish?: string[] }} */ doc) {
-  (doc.hungarianInEnglish ?? []).forEach((s, i) => c.hu(s, `hungarianInEnglish[${i}]`, 'teaching'));
-}
-
 /** A lesson's teaching block. */
 export function blockStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ block, /** @type {string} */ at) {
+  c.unit(() => readBlock(c, block, at));
+}
+
+function readBlock(/** @type {ReturnType<typeof collector>} */ c, /** @type {any} */ block, /** @type {string} */ at) {
   const p = block.payload;
   if (block.type === 'example') {
     c.hu(p.hungarian, `${at}.hungarian`, 'teaching', { en: p.english });
@@ -193,8 +265,12 @@ export function blockStrings(/** @type {ReturnType<typeof collector>} */ c, /** 
   } else if (block.type === 'table') {
     (p.headers ?? []).forEach((/** @type {string} */ h) => c.en(h, `${at}.headers`));
     p.rows.forEach((/** @type {string[]} */ row, /** @type {number} */ r) =>
-      // `lang` names each column's language.
-      row.forEach((cell, col) => c.text(cell, block.lang?.[col], `${at}.rows[${r}][${col}]`))
+      // `lang` names each column's language. A row's English columns translate its Hungarian ones.
+      c.unit(() => {
+        // Two Hungarian columns are partners too (a person and its form).
+        if (block.lang?.filter((/** @type {string} */ l) => l === 'hu').length > 1) row.forEach((cell) => c.beside(cell));
+        row.forEach((cell, col) => c.text(cell, block.lang?.[col], `${at}.rows[${r}][${col}]`));
+      })
     );
   } else {
     c.en(p.text, `${at}.text`);

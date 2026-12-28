@@ -1,6 +1,6 @@
 id: a2-review
 title: "A2 review: a weekend in Szeged"
-version: 1
+version: 2
 position: 3
 status: reviewed
 provenance:
@@ -26,9 +26,9 @@ prerequisites:
   - a2-weather-seasons
   - a2-health-body
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), review units"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), past tense and definite conjugation"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [past-tense]
 blocks:
   - type: prose

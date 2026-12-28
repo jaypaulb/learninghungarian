@@ -1,9 +1,10 @@
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
+import { error, type Handle, type RequestEvent, type ServerInit } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
+import { linkCourseWords } from '$lib/server/words/link';
 
 const MULTIPART = 'multipart/form-data';
 const FORM = ['application/x-www-form-urlencoded', MULTIPART];
@@ -89,6 +90,11 @@ async function compress(request: Request, response: Response): Promise<Response>
   if (etag) headers.set('etag', etag.replace(/"$/, '-gzip"'));
   return new Response(body, response);
 }
+
+// The content is imported before the app starts (docker-entrypoint.sh). Not awaited: pages do not wait.
+export const init: ServerInit = () => {
+  linkCourseWords().catch((err) => console.error('linking course words to the dictionary failed:', err));
+};
 
 export const handle: Handle = async ({ event, resolve }) => {
   // Before the user lookup, which can create an account in test mode: a refused request changes nothing.

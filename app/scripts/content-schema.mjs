@@ -5,7 +5,7 @@
 // additive — no schema migration.
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
-import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+import { SLOT, dangling, fillSlot, tilesMake, wrongArticle } from './drill-frames.mjs';
 // @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
 import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
@@ -284,7 +284,20 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('listening'),
-    parts: z.array(z.object({ audioText: z.string().min(1), plays: z.number().int().positive().default(2), items }).strict()).min(1)
+    parts: z
+      .array(
+        z
+          .object({
+            text: z.string().min(1).optional(), // the instructions, shown above the recording
+            audioText: z.string().min(1),
+            dialogue: z.literal(true).optional(), // two voices: see dialogueLines in audio-lib.mjs
+            plays: z.number().int().positive().default(2),
+            items
+          })
+          .strict()
+          .refine((p) => !p.dialogue || /^– \S.*(\n– \S.*)+$/.test(p.audioText.trim()), 'every line of a dialogue starts with "– ", and there are at least two')
+      )
+      .min(1)
   }),
   z.object({
     ...sectionBase,
@@ -444,6 +457,7 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
         .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
         .min(1)
         .refine(unique, 'the same tag twice'),
+      several: z.literal(true).optional(), // take fillers with more than one right form: each is accepted
       fillers: z // dictionary word: its English in this sentence
         .record(z.string().min(1), z.string().min(1))
         .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')
@@ -455,6 +469,18 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
       ask: z.literal('choice'),
       options: z.array(z.string().min(1)).min(2),
       answer: z.string().min(1)
+    })
+    .strict(),
+  z
+    .object({
+      id: kebab,
+      why: z.string().min(1), // required here: the order alone does not say which rule made it
+      ask: z.literal('order'),
+      en: frameBase.en,
+      words: z // the tiles, in the right order
+        .array(z.string().regex(/^\S+( \S+)*$/, 'a tile has no space at its ends').regex(/[^.?!…]$/, 'a tile has no closing . ? or !: it would show the last place'))
+        .min(3),
+      answer: z.string().min(1) // the sentence as it is written; the only order that counts as right
     })
     .strict(),
   z
@@ -512,8 +538,17 @@ export const drillSchema = z
     if (!unique(drill.frames.map((f) => f.id))) fail('duplicate frame id');
     for (const f of drill.frames) {
       if (f.ask === 'choice') {
-        if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
+        if (!unique(f.options.map((o) => fillSlot(f.hu, o)))) fail(`frame ${f.id}: two options give the same sentence`);
+        for (const o of f.options) {
+          if (dangling(f.hu, o)) fail(`frame ${f.id}: "${o}" would leave its hyphen in the sentence, as the slot does not touch a word there; write it without`);
+        }
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      if (f.ask === 'order') {
+        if (!tilesMake(f.words, f.answer)) {
+          fail(`frame ${f.id}: the words, joined in the order they are listed, are not the answer; only the answer has the first capital and the closing . ? or !, after a letter`);
+        }
+        continue;
       }
       if (f.ask === 'listen') {
         if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);

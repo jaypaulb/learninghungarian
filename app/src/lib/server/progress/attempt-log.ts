@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
-import { eq } from 'drizzle-orm';
+import { eq, and } from 'drizzle-orm';
 import { z } from 'zod';
 import type { getDb } from '$lib/server/db';
 import type { SelfGrade } from '$lib/engine/scheduler';
@@ -99,4 +99,10 @@ export async function logEvent(
     .onConflictDoNothing({ target: [attemptLog.userId, attemptLog.eventId] })
     .returning({ eventId: attemptLog.eventId, occurredAt: attemptLog.occurredAt });
   return inserted[0] ?? null;
+}
+
+/** Whether this user's event is stored already: a submission sent again. */
+export async function isLogged(tx: Tx, userId: string, eventId: string): Promise<boolean> {
+  const rows = await tx.select({ id: attemptLog.id }).from(attemptLog).where(and(eq(attemptLog.userId, userId), eq(attemptLog.eventId, eventId)));
+  return rows.length > 0;
 }

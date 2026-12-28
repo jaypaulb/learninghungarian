@@ -160,9 +160,19 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
   it('ranks and levels live words only, and another import gives the same', async () => {
     const sample = 'scripts/dict/sample-hu.jsonl';
     dictImport(sample);
+    await client.query(
+      `WITH s AS (INSERT INTO sentences (hu, en, source, source_id, author, licence, licence_url, en_source_id, en_author, en_licence, en_licence_url)
+         VALUES ('h', 'e', 't', '1', 'a', 'l', 'u', '2', 'a', 'l', 'u') RETURNING id)
+       INSERT INTO sentence_lemmas SELECT s.id, e.id, true FROM s, dict_entries e WHERE e.lemma = 'hold' AND e.pos = 'noun'`
+    );
+    const certain = async () => (await client.query('SELECT certain FROM sentence_lemmas')).rows.map((r) => r.certain);
+    dictImport(sample);
+    expect(await certain()).toEqual([true]);
     // An earlier importer's import of the same file is redone.
     await client.query("UPDATE dict_meta SET revision = replace(revision, 'v5 ', 'v4 ')");
     expect(dictImport(sample)).toContain('Dictionary import OK');
+    // Another revision: the sentence links made in the old one are only suggestions.
+    expect(await certain()).toEqual([false]);
     const hold = await word('hold');
     expect(hold).toMatchObject({ level: 'A1', freq_rank: expect.any(Number) });
     expect(await word('cica')).toMatchObject({ level: 'A1' });
