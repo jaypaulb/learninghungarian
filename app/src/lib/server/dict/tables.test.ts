@@ -11,12 +11,22 @@ const cells = (tables: ReturnType<typeof formTables>, caption: string) =>
 describe('formTables', () => {
   it('leaves every cell empty that the dictionary does not fill', () => {
     const tables = formTables('noun', [row('ház', 'nominative sg'), row('házakban', 'pl inessive')]);
-    expect(tables.map((t) => t.caption)).toEqual(['Cases']);
+    expect(tables.map((t) => t.caption)).toEqual(['Cases', 'With an owner: my, your, …']);
     const { nominative, inessive, ...rest } = cells(tables, 'Cases');
     expect(nominative).toEqual([['ház'], []]);
     expect(inessive).toEqual([[], ['házakban']]);
     expect(Object.keys(rest)).toHaveLength(16);
     expect(Object.values(rest).flat(2)).toEqual([]);
+    // A whole table without a form is there too, all dashes.
+    expect(tables[1].collapsed).toBe(true);
+    expect(tables[1].rows.map((r) => r.cells)).toEqual(Array(6).fill([[], []]));
+  });
+
+  it('gives every noun, adjective and verb with a form all its tables, and other words only filled ones', () => {
+    const captions = (pos: string, tags: string) => formTables(pos, [row('x', tags)]).map((t) => t.caption);
+    expect(captions('adj', 'nominative sg')).toEqual(['Cases', 'With an owner: my, your, …']);
+    expect(captions('verb', 'infinitive')).toHaveLength(5);
+    expect(captions('pron', 'nominative sg')).toEqual(['Cases']);
   });
 
   it('puts each verb form under its own conjugation, tense and person', () => {
@@ -27,7 +37,8 @@ describe('formTables', () => {
       row('olvasni', 'infinitive'),
       row('olvasnom', '1sg infinitive')
     ]);
-    expect(tables.map((t) => t.caption)).toEqual(['Present', 'Commands and wishes (subjunctive)', 'Infinitive and participles']);
+    expect(tables.map((t) => t.caption)).toEqual(['Present', 'Past', 'Conditional: would', 'Commands and wishes (subjunctive)', 'Infinitive and participles']);
+    expect(Object.values(cells(tables, 'Past')).flat(2)).toEqual([]);
     expect(tables[0].columns).toEqual(['Indefinite', 'Definite']);
     expect(cells(tables, 'Present').I).toEqual([['olvasok'], ['olvasom']]);
     expect(cells(tables, 'Present')['he, she, it']).toEqual([[], []]);
@@ -45,7 +56,7 @@ describe('formTables', () => {
     ]);
     expect(cells(tables, 'Commands')['you']).toEqual([[], ['olvasd', 'olvassad']]);
     expect(cells(tables, 'Conditional').we).toEqual([[], ['olvasnánk']]);
-    expect(tables.map((t) => t.caption)).not.toContain('Past');
+    expect(Object.values(cells(tables, 'Past')).flat(2)).toEqual([]);
   });
 
   it('has no table for a word without forms', () => {

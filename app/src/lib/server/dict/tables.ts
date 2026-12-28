@@ -20,7 +20,10 @@ const TENSES = [
 ] as const;
 const NON_FINITE = ['infinitive', 'present-participle', 'past-participle', 'future-participle', 'adverbial-participle'];
 
-/** The tables that have at least one form, for the forms of one word; none for a word without any. */
+/**
+ * The tables for the forms of one word; none for a word without any. A noun, adjective or verb with some form
+ * has all the tables of its kind, even an empty one; other words (pronouns, numbers) only those with a form.
+ */
 export function formTables(pos: string, forms: { form: string; tags: string[]; uncertain: boolean }[]): FormTable[] {
   const listed = Map.groupBy(forms.filter((f) => !f.uncertain), (f) => [...f.tags].sort().join());
   const cell = (...tags: string[]) =>
@@ -47,5 +50,6 @@ export function formTables(pos: string, forms: { form: string; tags: string[]; u
             collapsed: true
           }
         ];
-  return tables.filter((t) => t.rows.some((r) => r.cells.some((c) => c.length)));
+  const filled = tables.filter((t) => t.rows.some((r) => r.cells.some((c) => c.length)));
+  return filled.length && ['noun', 'adj', 'verb'].includes(pos) ? tables : filled;
 }
