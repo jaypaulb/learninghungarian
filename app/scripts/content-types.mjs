@@ -1076,8 +1076,14 @@ function says(/** @type {string} */ sentence, /** @type {string} */ phrase) {
   const after = /\?[^\p{L}\p{N}]*$/u.test(phrase) ? '(?=\\?)' : '(?![\\p{L}\\p{N}-]|\\?)';
   return new RegExp(`(?<![\\p{L}\\p{N}–−-]|\\d[.,:\\s](?=\\d))${literal}${after}`, 'u').test(sentence.toLowerCase());
 }
+/**
+ * The first sentence that says the phrase. In a real-life dialogue it decides the speaker, so there a line that is
+ * the phrase, word for word, goes before one that only contains it, and may end in a digit.
+ * @returns {import('../src/lib/engine/story').StorySentence | undefined}
+ */
 const sentenceSaying = (/** @type {any} */ story, /** @type {string} */ phrase) =>
-  /** @type {import('../src/lib/engine/story').StorySentence | undefined} */ (story.sentences.find((/** @type {{ hu: string }} */ x) => says(x.hu, phrase)));
+  (story.series === 'real-life' && story.sentences.find((/** @type {{ hu: string }} */ x) => x.hu.trim() === phrase.trim())) ||
+  story.sentences.find((/** @type {{ hu: string }} */ x) => says(x.hu, phrase));
 
 /**
  * In a real-life dialogue `a` is always the woman and `b` the man; everything else gets both voices, for the learner to choose.

@@ -275,7 +275,7 @@
         bar has no voice switch there.
       </p>
     {/snippet}
-    {@render section('dialogues', 'dialogues', 'A dialogue with speakers A and B. The bar at the bottom has the play buttons and the speed, and no voice switch, although Male is chosen at the top of the page.', dialogues)}
+    {@render section('dialogues', 'dialogues', 'A dialogue with speakers A and B. The bar at the bottom has the play buttons, the speed and the words “In a dialogue each speaker keeps their own voice.” It has no voice switch, although Male is chosen at the top of the page.', dialogues)}
 
     {#snippet readingAloud()}
       <p>

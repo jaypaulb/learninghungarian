@@ -147,8 +147,9 @@ Nothing enforces these; the check's report gives the word count.
 
 - [bedtime](../app/content/stories/_series/bedtime.md): an adult reading aloud to a small child.
 - [budapest](../app/content/stories/_series/budapest.md): a family newly arrived in Budapest.
+- [hungary](../app/content/stories/_series/hungary.md): readers about the country, for the cultural knowledge exam at B1.
 - [real-life](../app/content/stories/_series/real-life.md): two people in an everyday situation, always in two voices.
-- `hungary` and `classics` have no bible yet: the first package that writes one adds it. `single` needs none.
+- `classics` has no bible yet: the first package that writes one adds it. `single` needs none.
 
 ## Rules
 
@@ -195,11 +196,13 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 
 **Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. **The prompt is English at A1 and Hungarian from A2**; a story whose `lang.prompt` says otherwise does not load, so neither `stories:check` nor the import takes it. Nothing checks that the prompt really is in the language it states: that is for the reviewer. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices, and the import fails without it. It stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own. A phrase that no sentence of the story says needs its clip too: its review card plays the clip of exactly that text if there is one, or else the sentence that says it. Take phrases from the story, and they need no clip. `npm run audio:generate` makes the clips of the others.
+**Audio.** Each sentence's `hu` needs its clip in both voices (in the series `real-life` one clip, in the voice of its speaker), and the import fails without it. It stores the clip's address with the sentence. The reader's player plays the clips in order, so each must make sense on its own. A phrase that no sentence of the story says needs its clip too: its review card plays the clip of exactly that text if there is one, or else the sentence that says it. Take phrases from the story, and they need no clip. `npm run audio:generate` makes the clips of the others.
 
 **A real-life dialogue has two voices.** In the series `real-life` every sentence has a speaker: `a` is always the woman and `b` always the man, whichever voice the learner chose. Each line is bought once, in the voice of its speaker, so a dialogue costs about half as much as another story of its length. The reader, dictation, shadowing and the review cards of its phrases play that voice, and the reader's bar has no voice switch. In every other series `speaker` is only a label: the clips are in both voices and the learner chooses.
 
-A sentence says a phrase when it has the same words with the same punctuation between them; capitals and the punctuation at the ends do not matter. `100 helyen` (in 100 places) is not in `a 100. helyen` (in 100th place), a question is only in a question, and a phrase that ends in a digit always needs its own clip.
+Two rules for the phrases of a dialogue: a phrase that both speakers say takes the voice of the one who says it first, and a phrase that no line says is bought in both voices and follows the learner's choice.
+
+A sentence says a phrase when it has the same words with the same punctuation between them; capitals and the punctuation at the ends do not matter. `100 helyen` (in 100 places) is not in `a 100. helyen` (in 100th place), a question is only in a question, and a phrase that ends in a digit always needs its own clip. In a real-life dialogue a phrase that is a whole line, word for word, is always said by that line, also when it ends in a digit.
 
 ### The number of a phrase
 

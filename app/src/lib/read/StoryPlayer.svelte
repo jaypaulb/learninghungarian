@@ -193,7 +193,8 @@
     </div>
     {@render choice('Speed', SPEEDS.map((n) => ({ text: `${n}×`, on: speed === n, choose: () => (speed = player.playbackRate = n) })))}
     <!-- The header's switch again. A component for both would be one more file for every page to load. -->
-    {#if !oneVoice}{@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}{/if}
+    {#if !oneVoice}{@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}
+    {:else}<p class="text-xs text-text-muted">In a dialogue each speaker keeps their own voice.</p>{/if}
   </div>
   <!-- Names the sentence only while paused: at each one that plays it would talk over the story. -->
   <p role="status" class="sr-only">{audio.playing ? 'Playing' : audio.current >= 0 ? `Sentence ${audio.current + 1} of ${sentences.length}, paused` : ''}</p>

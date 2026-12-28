@@ -132,6 +132,11 @@ describe('the stories folder', () => {
     expect(strings.map((s) => s.voices)).toEqual(['single', 'male', 'paired']); // the last is a phrase that nobody says
   });
 
+  it('takes a phrase that is a whole line of a real-life dialogue from that line, also with a digit at the end', () => {
+    const strings = type.audioStrings([{ series: 'real-life', sentences: [{ hu: 'Ez 100.', speaker: 'b' }], phrases: [{ hu: 'Ez 100.' }] }]);
+    expect(strings).toEqual([{ text: 'Ez 100.', voices: 'male' }]);
+  });
+
   it.each([
     ['100 helyen', 'Van 100 helyen kávé.', true],
     ['100 helyen', 'A 100. helyen van.', false], // in the hundredth place

@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: reported-speech
+title: "She said that: reporting what people say"
+summary: "Hungarian usually keeps the tense of the original words: Anna azt mondta, hogy fáradt is Anna said that she was tired."
+level: B1
+skill: complex-sentences
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [that-clauses, commands-and-requests, question-words]
+drill: drill-reported-speech
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Fáradt vagyok"
+  - "Anna azt mondta, hogy fáradt"
+  - "Megkérdezte, hogy hol lakom"
+  - "Megkérdezte, hogy otthon vagyok-e"
+  - "Azt mondta, hogy várjak"
+  - "Anna azt mondta, hogy beteg volt"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To report what somebody said, use azt mondta, hogy (he or she said that). The person
+        changes as in English, but a past verb such as mondta does not move the tense back:
+        Fáradt vagyok (I am tired) becomes Anna azt mondta, hogy fáradt (Anna said that she
+        was tired).
+  - type: prose
+    payload:
+      text: >-
+        For a question with a question word, use megkérdezte, hogy (he or she asked) and
+        keep the question word: Megkérdezte, hogy hol lakom (She asked where I lived). For a
+        yes or no question, whether is -e, joined with a hyphen to the conjugated verb, or
+        to the word that says what somebody is when there is no verb, as in beteg-e (whether
+        she is ill): Megkérdezte, hogy otthon vagyok-e (She asked whether I was at home).
+  - type: prose
+    payload:
+      text: >-
+        A command or request keeps its command form, in the person it is meant for: Azt
+        mondta, hogy várjak (She told me to wait).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["What it was", "The words", "Reported"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["statement", "Fáradt vagyok.", "Anna azt mondta, hogy fáradt."]
+        - ["past", "Beteg voltam.", "Anna azt mondta, hogy beteg volt."]
+        - ["plan", "Nyáron utazom.", "Anna azt mondta, hogy nyáron utazik."]
+        - ["question", "Hol laksz?", "Anna megkérdezte, hogy hol lakom."]
+        - ["yes or no?", "Otthon vagy?", "Anna megkérdezte, hogy otthon vagyok-e."]
+        - ["command", "Várj egy kicsit!", "Anna azt mondta, hogy várjak egy kicsit."]
+  - type: example
+    payload:
+      hungarian: "Mondd meg Péternek, hogy később jövök."
+      english: "Tell Péter I'm coming later."
+  - type: example
+    payload:
+      hungarian: "Nem tudom, hogy nyitva van-e a bolt."
+      english: "I don't know whether the shop is open."
+  - type: example
+    payload:
+      hungarian: "Az orvos azt mondta, hogy sokat pihenjek."
+      english: "The doctor told me to rest a lot."
+  - type: callout
+    payload:
+      text: >-
+        Do not move the tense back only because English does. Anna azt mondta, hogy beteg
+        volt means that she had been ill before that. If she was ill at that time, say hogy
+        beteg.
