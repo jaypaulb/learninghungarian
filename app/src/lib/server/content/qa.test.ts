@@ -7,6 +7,7 @@ import { collector, exerciseStrings } from '../../../../scripts/content-strings.
 import { contentTypes, requireQaHooks } from '../../../../scripts/content-types.mjs';
 import {
   checkAnswerKeys,
+  checkCitations,
   checkConsistency,
   checkNumerals,
   checkRecognition,
@@ -31,6 +32,17 @@ describe('content checks', () => {
     ['a prompt with two blanks', 'fill_blank', { prompt: '___ ___', answer: 'van' }]
   ])('reports %s', (_, type, payload) => {
     expect(checkAnswerKeys([item(type, payload)])).toMatchObject([{ severity: 'error', check: 'answer-key' }]);
+  });
+
+  it('reports a section, page or unit number that is not on the verified list', () => {
+    const verified = 'Rulebook, 12th edition | §291 # https://example.com/rules\n';
+    const run = (...sources: string[]) => checkCitations([{ file: 'a.yaml', doc: { frames: [{ sources }] } }], verified);
+    expect(run('Rulebook, 12th edition, §291 (numbers)', 'Grammar (2nd ed.), chapter "The case system"', 'This course, lesson a1-numbers (Numbers 0–100)')).toEqual([]);
+    for (const made of ['§2.5', 'p. 34', 'pp. 3-4', 'page 7', 'section 4', 'chapter 6', 'ch. 1', 'unit 1-2', '12. fejezet', '6.2'])
+      expect(run(`Grammar, ${made}`), made).toMatchObject([{ severity: 'error', check: 'citation', at: 'frames[0].sources' }]);
+    // A verified number is verified for its own book only.
+    expect(run('Grammar, §291', 'Rulebook, 12th edition, §292')).toHaveLength(2);
+    expect(checkCitations([], 'Rulebook | §1')).toMatchObject([{ severity: 'error' }]);
   });
 
   it('takes tiles in any order, and warns about a comma', () => {

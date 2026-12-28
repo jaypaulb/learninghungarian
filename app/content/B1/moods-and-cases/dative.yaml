@@ -1,6 +1,6 @@
 id: b1-dative
 title: "To and for someone: the dative -nak/-nek"
-version: 4
+version: 5
 position: 3
 status: reviewed
 provenance:
@@ -17,10 +17,10 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-imperative]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the dative case and personal pronouns with case endings"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), verbs and their cases"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), giving and buying presents"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Pronouns”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [dative]
 blocks:
   - type: prose

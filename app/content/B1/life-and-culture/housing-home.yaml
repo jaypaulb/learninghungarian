@@ -1,6 +1,6 @@
 id: b1-housing-home
 title: "Housing and the home"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-work-professions]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), postpositions and the superessive case (-on/-en/-ön)"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), postpositions"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Postpositions” and “The case system”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
 defaultSkills: [home]
 blocks:
