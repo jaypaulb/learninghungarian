@@ -5,6 +5,7 @@
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import HuText from '$lib/word/HuText.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import { lessonCounter } from '$lib/analytics';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import { addGuestEvent, guestEvents } from '$lib/guest-progress';
@@ -99,7 +100,9 @@
     </ul>
   {/if}
 
-  <div class="mt-6 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+  <div class="mt-4"><KeyboardSwitch /></div>
+
+  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     {#each data.blocks as block}
       {#if block.type === 'prose'}
         <p class="text-base leading-relaxed text-slate-700">{(block.payload as { text: string }).text}</p>

@@ -101,6 +101,11 @@
         ending says and our own estimate of its level. Escape or a tap elsewhere closes it.
       </p>
       <p>
+        With a keyboard, switch on “Look up words with the keyboard” near the top of the page. Each word then
+        takes a Tab stop, and Enter or Space opens it. It is off until you switch it on, so that the page reads
+        and tabs as plain text, and this browser remembers your choice.
+      </p>
+      <p>
         “Worked out automatically” means it is not certain: the spelling can be read in more than one way, or a
         computer chose or guessed the reading. The other readings are listed below the first. “Unknown word” means
         only that our dictionary does not have it.

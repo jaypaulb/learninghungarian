@@ -6,8 +6,9 @@
     | { found: false }
     | (Omit<Extract<Resolution, { found: true }>, 'candidates'> & { entryPath: string | null; candidates: Reading[] });
 
-  // The same word of the same sentence is asked once per visit.
+  // The same word of the same sentence is not asked again; the oldest answer goes first.
   const cache = new Map<string, Answer>();
+  const CACHE_MAX = 200;
 
   const PARTS_OF_SPEECH: Record<string, string> = {
     adj: 'adjective', adv: 'adverb', conj: 'conjunction', det: 'determiner', intj: 'interjection',
@@ -17,7 +18,6 @@
 
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { beforeNavigate } from '$app/navigation';
   import { isSwitchedOff } from '$lib/features';
 
   let {
@@ -34,8 +34,6 @@
   let style = $state('visibility:hidden');
   let request: AbortController | undefined;
 
-  beforeNavigate(() => onclose(false));
-
   async function look() {
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     failure = '';
@@ -49,6 +47,7 @@
       if (!res.ok) throw new Error(String(res.status));
       const data: Answer = await res.json();
       cache.set(query, data);
+      if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
       answer = data;
     } catch {
       if (!request.signal.aborted) failure = 'Couldn’t look that up. Check your connection and try again.';
@@ -87,9 +86,6 @@
     };
   });
 
-  // The path as it was at the time: "Try again" is already gone from the page when the click arrives here.
-  const outside = (e: Event) => !e.composedPath().some((n) => n === box || n === anchor);
-
   /** The readings to show, the first one opened. The guess of `auto` is not among the candidates. */
   const readings = $derived.by((): Reading[] => {
     if (!answer?.found) return [];
@@ -107,15 +103,6 @@
 
   const pos = (p: string) => PARTS_OF_SPEECH[p] ?? p;
 </script>
-
-<svelte:window
-  onkeydown={(e) => e.key === 'Escape' && onclose(true)}
-  onclick={(e) => {
-    // A tap on another control keeps the focus there.
-    if (outside(e)) onclose(!(e.target as Element).closest('a, button, input, select, textarea, summary, label, [tabindex]'));
-  }}
-  onfocusin={(e) => outside(e) && onclose(false)}
-/>
 
 {#snippet details(reading: Reading)}
   {#if reading.formOf}<p>A form of <span lang="hu">{reading.formOf.join(', ')}</span>.</p>{/if}
@@ -164,8 +151,9 @@
   tabindex="-1"
   lang="en"
   {style}
-  class="fixed z-40 block overflow-y-auto whitespace-normal rounded-lg border border-line bg-card p-3 text-left text-sm font-normal not-italic leading-normal text-text shadow-md"
+  class="fixed z-40 block cursor-auto overflow-y-auto whitespace-normal rounded-lg border border-line bg-card p-3 text-left text-sm font-normal not-italic leading-normal text-text shadow-md"
   data-testid="word-popover"
+  data-word-popover
 >
   <span class="block" aria-live="polite">
     {#if failure}

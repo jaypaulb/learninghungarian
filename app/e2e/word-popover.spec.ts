@@ -13,7 +13,24 @@ test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-${Date.now()}@examp
 
 const popover = (page: Page) => page.getByTestId('word-popover');
 /** A tappable word, by its exact spelling. */
-const word = (page: Page, text: string) => page.locator('button[aria-haspopup="dialog"]').getByText(text, { exact: true }).first();
+const word = (page: Page, text: string) => page.locator('[data-at]').getByText(text, { exact: true }).first();
+const keyboardSwitch = (page: Page) => page.getByRole('switch', { name: 'Look up words with the keyboard' });
+
+/** Every element the Tab key stops at, from the top of the page until it comes round again. */
+async function tabStops(page: Page) {
+  const stops: string[] = [];
+  for (;;) {
+    await page.keyboard.press('Tab');
+    const stop = await page.evaluate(() => {
+      const e = document.activeElement as HTMLElement;
+      if (e === document.body || e.dataset.seen) return null;
+      e.dataset.seen = '1';
+      return e.getAttribute('aria-label') || e.innerText || e.tagName;
+    });
+    if (stop === null) return stops;
+    stops.push(stop.trim());
+  }
+}
 const lookups = (page: Page) => {
   const sent: string[] = [];
   page.on('request', (r) => void (new URL(r.url()).pathname === '/api/word' && sent.push(r.url())));
@@ -32,27 +49,38 @@ test('a tapped word shows its meaning, endings and level; Escape closes it', { t
   await expect(popover(page).getByTestId('parts')).toHaveText('ház·ban');
   await expect(popover(page)).toContainText('our estimate');
   await expect(popover(page)).not.toContainText('Worked out automatically');
-  await expect(button).toHaveAttribute('aria-expanded', 'true');
   await expectNoA11yViolations(page);
   await shots(page, 'W06', 'certain', button);
 
   await page.keyboard.press('Escape');
   await expect(popover(page)).toHaveCount(0);
   await expect(button).toBeFocused();
-  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Tab');
+  await expect(button).not.toHaveAttribute('tabindex');
 });
 
-test('it works with the keyboard alone', async ({ page }) => {
+test('with the switch on it works with the keyboard alone, and the choice is remembered', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/learn/a1-vowel-harmony');
   const button = word(page, 'kertben');
+  await expect(button).not.toHaveAttribute('role');
+  await keyboardSwitch(page).focus();
+  await page.keyboard.press('Space');
+  await expect(keyboardSwitch(page)).toBeChecked();
+  await page.reload();
+  await waitForHydration(page);
+  await expect(page.getByRole('button', { name: 'kertben', exact: true })).toBeVisible();
+  await expectNoA11yViolations(page);
   await button.focus();
   await page.keyboard.press('Enter');
+  await expect(popover(page)).toContainText('garden');
+  await shots(page, 'W06', 'keyboard', button);
   await expect(page.getByRole('dialog', { name: 'About the word kertben' })).toBeFocused();
   await expect(popover(page)).toContainText('garden');
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
   await page.keyboard.press('Space');
   await expect(popover(page)).toBeVisible();
+  await expectNoA11yViolations(page);
 });
 
 test('one popover at a time, one request a tap, and the same word is not asked twice', async ({ page }) => {
@@ -140,15 +168,42 @@ test('a failed look-up says so and can be tried again', async ({ page }) => {
   await expect(popover(page)).toContainText('house');
 });
 
-test('a sentence with tappable words is still the same sentence', { tag: '@a11y' }, async ({ page }) => {
+test('a sentence with tappable words is still plain text', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/learn/a1-pronouns-questions');
   const sentence = page.locator('p[lang="hu"]').filter({ hasText: 'Ki ez' });
   await expect(sentence).toHaveText('Ki ez? — Ő Anna. Ő tanár.', { useInnerText: true });
-  // A button's name is the word alone, so nothing but "button" comes between the words and their punctuation.
-  expect(await sentence.getByRole('button').allInnerTexts()).toEqual(['Ki', 'ez', 'Ő', 'Anna', 'Ő', 'tanár']);
-  for (const button of await sentence.getByRole('button').all()) await expect(button).not.toHaveAttribute('aria-label');
+  await expect(sentence.getByRole('button')).toHaveCount(0);
+  await expect(sentence.locator('[tabindex], [role], [aria-label]')).toHaveCount(0);
   await expectNoA11yViolations(page);
 });
+
+for (const [name, dismiss] of [
+  ['Escape', (page: Page) => page.keyboard.press('Escape')],
+  ['a click elsewhere', (page: Page) => page.getByRole('heading', { level: 1 }).click()]
+] as const) {
+  test(`${name} while the popover’s code is still coming opens nothing`, async ({ page }) => {
+    await page.goto('/learn/a1-vowel-harmony');
+    await page.waitForLoadState('networkidle');
+    let release!: () => void;
+    const held = new Promise<void>((r) => (release = r));
+    let asked = 0;
+    await page.route('**/*.js', async (route) => {
+      asked++;
+      await held;
+      await route.continue();
+    });
+    await word(page, 'házban').click();
+    await expect.poll(() => asked).toBeGreaterThan(0);
+    await dismiss(page);
+    release();
+    await page.waitForLoadState('networkidle');
+    // The code is here now: a second tap shows it, so the first one had its chance.
+    await expect(popover(page)).toHaveCount(0);
+    await word(page, 'kertben').click();
+    await expect(popover(page)).toHaveCount(1);
+    await expect(popover(page)).toContainText('garden');
+  });
+}
 
 test('a word tapped before the scripts have run does not break the page', async ({ page }) => {
   let release!: () => void;
@@ -167,57 +222,66 @@ test('a word tapped before the scripts have run does not break the page', async 
 
 test('no word of an exercise can be tapped before it is answered', async ({ page }) => {
   await page.goto('/learn/a1-greetings');
-  await expect(page.locator('button[aria-haspopup="dialog"]').first()).toBeVisible();
-  await expect(page.locator('[data-exercise-id] [aria-haspopup="dialog"]')).toHaveCount(0);
+  await expect(page.locator('[data-at]').first()).toBeVisible();
+  await expect(page.locator('[data-exercise-id] [data-at]')).toHaveCount(0);
 
   const card = page.locator('[data-exercise-type="card_flip"]');
   await card.getByRole('button', { name: 'flip card:' }).click();
-  await expect(card.locator('[aria-haspopup="dialog"]')).toHaveCount(0);
+  await expect(card.locator('[data-at]')).toHaveCount(0);
   await card.getByRole('button', { name: 'Knew it' }).click();
-  await expect(card.locator('[aria-haspopup="dialog"]').first()).toBeVisible();
+  await expect(card.locator('[data-at]').first()).toBeVisible();
 
-  const dialogue = page.locator('[data-exercise-type="dialogue"]');
-  await dialogue.getByRole('textbox').first().fill('zzz');
-  await dialogue.getByRole('button', { name: 'Check' }).first().click();
-  await expect(dialogue.getByTestId('feedback-0')).toBeVisible();
-  await expect(dialogue.locator('[aria-haspopup="dialog"]')).toHaveCount(0);
 });
 
-test('a finished dialogue line can be tapped, whole words and all', async ({ page }) => {
-  await page.goto('/learn/a1-smoke-test');
-  const dialogue = page.locator('[data-exercise-type="dialogue"]');
-  await expect(dialogue.locator('[aria-haspopup="dialog"]')).toHaveCount(0);
-  const db = new pg.Client(process.env.DATABASE_URL);
-  await db.connect();
-  const { rows } = await db.query("select payload from exercises where lesson_id = 'a1-smoke-test' and type = 'dialogue'");
-  await db.end();
-  await dialogue.getByRole('textbox').first().fill(rows[0].payload.gaps[0].answer);
-  await dialogue.getByRole('button', { name: 'Check' }).first().click();
-  await expect(dialogue.locator('[aria-haspopup="dialog"]').first()).toBeVisible();
-});
+// Written out, not computed: the page builds them from the fragments around each gap.
+const DIALOGUES: [lesson: string, answers: string[], lines: string[]][] = [
+  ['a1-greetings', ['napot', 'Köszönöm'], ['A: Jó napot kívánok! Egy teát kérek.', 'B: Tessék. A: Köszönöm szépen!']],
+  ['a1-accusative', ['t', 't'], ['A: Kérek két almát és egy körtét.', 'B: Tessék! Köszönöm a vásárlást!']],
+  ['a1-verb-to-be', ['vagyok', 'vagy'], ['A: Szia! Anna vagyok. És te?', 'B: Péter vagyok. Hol vagy?']]
+];
+
+for (const [lesson, answers, lines] of DIALOGUES) {
+  test(`the dialogue of ${lesson} can be tapped only when every gap is right, as whole sentences`, async ({ page }) => {
+    await page.goto(`/learn/${lesson}`);
+    const dialogue = page.locator('[data-exercise-type="dialogue"]');
+    const answer = async (i: number, value: string) => {
+      await dialogue.getByRole('textbox').nth(i).fill(value);
+      await dialogue.getByRole('button', { name: 'Check' }).nth(i).click();
+      await expect(dialogue.getByTestId(`feedback-${i}`)).toBeVisible();
+    };
+    // The last gap first, then a wrong try: neither shows a line, which could hold the other answer.
+    await answer(1, answers[1]);
+    await answer(0, 'zzz');
+    await expect(dialogue.getByTestId('line')).toHaveCount(0);
+    await expect(dialogue.locator('[data-at]')).toHaveCount(0);
+    await answer(0, answers[0]);
+    await expect(dialogue.getByTestId('line')).toHaveText(lines, { useInnerText: true });
+    await expect(dialogue.locator('[data-at]').first()).toBeVisible();
+  });
+}
 
 test('a drill’s sentence can be tapped only after the answer', async ({ page }) => {
   await page.goto('/practice/drill-inessive');
   await expect(page.getByTestId('round-progress')).toBeVisible();
-  await expect(page.locator('main [aria-haspopup="dialog"]')).toHaveCount(0);
+  await expect(page.locator('main [data-at]')).toHaveCount(0);
   await page.getByLabel('answer').fill(await rightAnswer(page));
   await page.keyboard.press('Enter');
-  await page.getByTestId('solution').locator('[aria-haspopup="dialog"]').first().click();
+  await page.getByTestId('solution').locator('[data-at]').first().click();
   await expect(popover(page)).toBeVisible();
 });
 
 test('checkpoints and the placement test start with nothing to tap', async ({ page }) => {
   await page.goto('/assess/a1-assessment');
   await expect(page.locator('[data-exercise-type]').first()).toBeVisible();
-  await expect(page.locator('main [aria-haspopup="dialog"]')).toHaveCount(0);
+  await expect(page.locator('main [data-at]')).toHaveCount(0);
   await page.goto('/placement');
-  await expect(page.locator('main [aria-haspopup="dialog"]')).toHaveCount(0);
+  await expect(page.locator('main [data-at]')).toHaveCount(0);
 });
 
 test('a lesson with tappable words stays within the budget', async ({ page }) => {
   // A lesson with examples and word tables; the alphabet lesson of the release check has none.
   await page.goto('/learn/a1-greetings');
-  await expect(page.locator('button[aria-haspopup="dialog"]').first()).toBeVisible();
+  await expect(page.locator('[data-at]').first()).toBeVisible();
   await expectWithinBudget(page);
 });
 
@@ -247,11 +311,27 @@ test.describe('with an empty dictionary, as the live site has', () => {
     await admin(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   });
 
-  test('lessons show plain text, with no buttons on the words', async ({ page }) => {
+  test('lessons show plain text, with nothing to tap', async ({ page }) => {
     await page.goto(`${site.url}/learn/a1-vowel-harmony`);
     await expect(page.getByText('a házban — a kertben')).toBeVisible();
-    await expect(page.locator('[aria-haspopup="dialog"]')).toHaveCount(0);
+    await expect(page.locator('[data-at]')).toHaveCount(0);
+    await expect(keyboardSwitch(page)).toHaveCount(0);
     await page.goto(`${site.url}/help`);
     await expect(page.getByRole('heading', { name: 'Tap a word' })).toHaveCount(0);
+  });
+
+  // Plain text is what a lesson page was before words could be tapped, so it is the measure.
+  test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
+    for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {
+      await page.goto(`${site.url}/learn/${lesson}`);
+      const stops = await tabStops(page);
+      const read = await page.locator('main').ariaSnapshot();
+      await page.goto(`/learn/${lesson}`);
+      await expect(page.locator('[data-at]').first()).toBeVisible();
+      expect(await page.locator('main').ariaSnapshot()).toContain('Look up words with the keyboard');
+      expect((await page.locator('main').ariaSnapshot()).replace(/^.*(switch|Look up words with the keyboard).*\n/gm, '')).toBe(read);
+      const withWords = await tabStops(page);
+      expect(withWords.length).toBe(stops.length + 1);
+    }
   });
 });

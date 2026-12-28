@@ -69,7 +69,7 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await picture(page, 'lessons', exercise(page, 1));
 
   await page.goto(`${site.url}/learn/a1-vowel-harmony`);
-  const word = page.getByRole('button', { name: 'házban', exact: true }).first();
+  const word = page.locator('[data-at]').getByText('házban', { exact: true }).first();
   await word.click();
   await expect(page.getByTestId('word-popover')).toContainText('house');
   await picture(page, 'words', word, 'W06');

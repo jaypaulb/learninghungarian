@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { contextFor, runs } from './split';
+import { contextFor, pieces } from './split';
 
-const words = (text: string) => runs(text).flatMap((r) => (typeof r === 'string' ? [] : r.filter((p) => p.word)));
-const joined = (text: string) => runs(text).map((r) => (typeof r === 'string' ? r : r.map((p) => p.text).join(''))).join('');
+const words = (text: string) => pieces(text).filter((p) => p.word);
+const joined = (text: string) => pieces(text).map((p) => p.text).join('');
 
-describe('runs', () => {
+describe('pieces', () => {
   it('gives the text back exactly', () => {
     for (const text of ['Jó napot kívánok! Egy kávét kérek.', ' „Ki ez?” — Ő Anna (tanár);  igen…\n', 'ír / megír', '']) {
       expect(joined(text)).toBe(text);

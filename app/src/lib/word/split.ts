@@ -8,22 +8,13 @@ export interface Piece {
 // Dashes are – and —. A hyphen belongs to its word (e-mail, the ending -ban).
 const BETWEEN = /([\s.,!?:;„“”"‘’'«»()[\]/…=+→–—]+)/u;
 
-/**
- * The text as runs without white space, each a list of pieces. A run is kept on one line, so that
- * punctuation never wraps away from its word. All pieces in order are the text again.
- */
-export function runs(text: string): (Piece[] | string)[] {
+/** The text cut into pieces. All of them in order are the text again. */
+export function pieces(text: string): Piece[] {
   let at = 0;
-  return text.split(/(\s+)/).map((run) => {
-    const start = at;
-    at += run.length;
-    if (/^\s*$/.test(run)) return run;
-    let from = start;
-    return run.split(BETWEEN).flatMap((part) => {
-      const piece = { text: part, at: from, word: /\p{L}/u.test(part) };
-      from += part.length;
-      return part ? [piece] : [];
-    });
+  return text.split(BETWEEN).flatMap((part) => {
+    const piece = { text: part, at, word: /\p{L}/u.test(part) };
+    at += part.length;
+    return part ? [piece] : [];
   });
 }
 
