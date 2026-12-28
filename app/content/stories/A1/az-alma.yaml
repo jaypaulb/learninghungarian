@@ -197,7 +197,7 @@ questions:
       options: ["tired", "hungry", "alone"]
       correct: "hungry"
 phrases:
-  - { hu: "Anna éhes.", en: "Anna is hungry." }
-  - { hu: "Az alma finom.", en: "The apple is tasty." }
-  - { hu: "Az alma nincs itt.", en: "The apple isn't here." }
-  - { hu: "Hol van?", en: "Where is it?" }
+  - { n: 1, hu: "Anna éhes.", en: "Anna is hungry." }
+  - { n: 2, hu: "Az alma finom.", en: "The apple is tasty." }
+  - { n: 3, hu: "Az alma nincs itt.", en: "The apple isn't here." }
+  - { n: 4, hu: "Hol van?", en: "Where is it?" }

@@ -295,7 +295,7 @@ questions:
       options: ["garden", "sky", "window"]
       correct: "sky"
 phrases:
-  - { hu: "Este van.", en: "It is evening." }
-  - { hu: "Nem tudom.", en: "I don't know." }
-  - { hu: "A hold az égen van!", en: "The moon is in the sky!" }
-  - { hu: "Jó éjt, hold.", en: "Good night, moon." }
+  - { n: 1, hu: "Este van.", en: "It is evening." }
+  - { n: 2, hu: "Nem tudom.", en: "I don't know." }
+  - { n: 3, hu: "A hold az égen van!", en: "The moon is in the sky!" }
+  - { n: 4, hu: "Jó éjt, hold.", en: "Good night, moon." }

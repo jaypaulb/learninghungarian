@@ -197,8 +197,8 @@ questions:
       options: ["coffee", "tea", "bread"]
       correct: "tea"
 phrases:
-  - { hu: "Hol van a lift?", en: "Where is the lift?" }
-  - { hu: "Itt a lakás!", en: "Here is the flat!" }
-  - { hu: "Kati néni vagyok.", en: "I'm Auntie Kati." }
-  - { hu: "Fáradt vagyok.", en: "I'm tired." }
-  - { hu: "Éhes vagyok!", en: "I'm hungry!" }
+  - { n: 1, hu: "Hol van a lift?", en: "Where is the lift?" }
+  - { n: 2, hu: "Itt a lakás!", en: "Here is the flat!" }
+  - { n: 3, hu: "Kati néni vagyok.", en: "I'm Auntie Kati." }
+  - { n: 4, hu: "Fáradt vagyok.", en: "I'm tired." }
+  - { n: 5, hu: "Éhes vagyok!", en: "I'm hungry!" }

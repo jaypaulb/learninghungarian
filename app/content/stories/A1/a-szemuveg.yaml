@@ -183,7 +183,7 @@ questions:
       options: ["bag", "phone", "cheese"]
       correct: "phone"
 phrases:
-  - { hu: "Hol van a szemüveg?", en: "Where are the glasses?" }
-  - { hu: "Nincs itt.", en: "They aren't here." }
-  - { hu: "Mi van a hűtőben?", en: "What is in the fridge?" }
-  - { hu: "Itt a szemüveg!", en: "Here are the glasses!" }
+  - { n: 1, hu: "Hol van a szemüveg?", en: "Where are the glasses?" }
+  - { n: 2, hu: "Nincs itt.", en: "They aren't here." }
+  - { n: 3, hu: "Mi van a hűtőben?", en: "What is in the fridge?" }
+  - { n: 4, hu: "Itt a szemüveg!", en: "Here are the glasses!" }

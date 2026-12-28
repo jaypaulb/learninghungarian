@@ -201,7 +201,7 @@ questions:
       options: ["For the people in her office", "For Auntie Kati", "For the little girl"]
       correctIndex: 0
 phrases:
-  - { hu: "Jó reggelt!", en: "Good morning!" }
-  - { hu: "Mi ez?", en: "What is this?" }
-  - { hu: "Nem, köszönöm!", en: "No, thank you!" }
-  - { hu: "Nagyon finom!", en: "It's very tasty!" }
+  - { n: 1, hu: "Jó reggelt!", en: "Good morning!" }
+  - { n: 2, hu: "Mi ez?", en: "What is this?" }
+  - { n: 3, hu: "Nem, köszönöm!", en: "No, thank you!" }
+  - { n: 4, hu: "Nagyon finom!", en: "It's very tasty!" }

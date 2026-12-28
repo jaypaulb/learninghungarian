@@ -210,7 +210,7 @@ questions:
       options: ["Saturday", "Sunday", "Monday"]
       correct: "Monday"
 phrases:
-  - { hu: "Nincs idő!", en: "There is no time!" }
-  - { hu: "Hol van mindenki?", en: "Where is everyone?" }
-  - { hu: "Beteg vagy?", en: "Are you ill?" }
-  - { hu: "Ma hétfő van!", en: "Today is Monday!" }
+  - { n: 1, hu: "Nincs idő!", en: "There is no time!" }
+  - { n: 2, hu: "Hol van mindenki?", en: "Where is everyone?" }
+  - { n: 3, hu: "Beteg vagy?", en: "Are you ill?" }
+  - { n: 4, hu: "Ma hétfő van!", en: "Today is Monday!" }

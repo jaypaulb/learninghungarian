@@ -195,7 +195,7 @@ questions:
       options: ["David takes it back to the shop.", "Everyone in the building eats it.", "Emma puts it all in the fridge."]
       correctIndex: 1
 phrases:
-  - { hu: "Két kenyeret kérek.", en: "Two loaves of bread, please." }
-  - { hu: "Jó estét!", en: "Good evening!" }
-  - { hu: "Tessék!", en: "Here you are!" }
-  - { hu: "A hűtő üres.", en: "The fridge is empty." }
+  - { n: 1, hu: "Két kenyeret kérek.", en: "Two loaves of bread, please." }
+  - { n: 2, hu: "Jó estét!", en: "Good evening!" }
+  - { n: 3, hu: "Tessék!", en: "Here you are!" }
+  - { n: 4, hu: "A hűtő üres.", en: "The fridge is empty." }

@@ -222,7 +222,7 @@ questions:
       options: ["Lili", "Auntie Kati", "A policeman"]
       correctIndex: 1
 phrases:
-  - { hu: "Hol van a megálló?", en: "Where is the stop?" }
-  - { hu: "Apa, jön egy villamos!", en: "Dad, a tram is coming!" }
-  - { hu: "Egy perc, Lili!", en: "One minute, Lili!" }
-  - { hu: "Nem kell térkép!", en: "We don't need a map!" }
+  - { n: 1, hu: "Hol van a megálló?", en: "Where is the stop?" }
+  - { n: 2, hu: "Apa, jön egy villamos!", en: "Dad, a tram is coming!" }
+  - { n: 3, hu: "Egy perc, Lili!", en: "One minute, Lili!" }
+  - { n: 4, hu: "Nem kell térkép!", en: "We don't need a map!" }

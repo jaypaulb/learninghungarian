@@ -211,7 +211,7 @@ questions:
       options: ["A coffee", "The red umbrella", "A sandwich"]
       correctIndex: 0
 phrases:
-  - { hu: "Esik az eső.", en: "It is raining." }
-  - { hu: "Elnézést!", en: "Excuse me!" }
-  - { hu: "Nem, ez az enyém!", en: "No, this is mine!" }
-  - { hu: "Kér egy kávét?", en: "Would you like a coffee?" }
+  - { n: 1, hu: "Esik az eső.", en: "It is raining." }
+  - { n: 2, hu: "Elnézést!", en: "Excuse me!" }
+  - { n: 3, hu: "Nem, ez az enyém!", en: "No, this is mine!" }
+  - { n: 4, hu: "Kér egy kávét?", en: "Would you like a coffee?" }

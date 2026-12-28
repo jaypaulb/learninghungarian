@@ -222,7 +222,7 @@ questions:
       options: ["Anna", "the dog", "Tom"]
       correct: "the dog"
 phrases:
-  - { hu: "Kérsz még egy kicsit?", en: "Would you like a little more?" }
-  - { hu: "Igen, kérek!", en: "Yes, please!" }
-  - { hu: "Köszönöm, nem kérek.", en: "No, thank you." }
-  - { hu: "Csak egy kicsit, Tom!", en: "Just a little, Tom!" }
+  - { n: 1, hu: "Kérsz még egy kicsit?", en: "Would you like a little more?" }
+  - { n: 2, hu: "Igen, kérek!", en: "Yes, please!" }
+  - { n: 3, hu: "Köszönöm, nem kérek.", en: "No, thank you." }
+  - { n: 4, hu: "Csak egy kicsit, Tom!", en: "Just a little, Tom!" }
