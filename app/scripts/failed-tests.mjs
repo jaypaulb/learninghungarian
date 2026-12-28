@@ -17,7 +17,7 @@ const walk = (suite, titles) => {
     for (const test of spec.tests) {
       if (test.status !== 'unexpected' && test.status !== 'flaky') continue;
       const error = test.results.find((/** @type {any} */ r) => r.error)?.error.message;
-      failures.push(`[${test.projectName}] ${spec.file}:${spec.line} ${[...titles, spec.title].join(' > ')}: ${line(error)}`);
+      failures.push(`${spec.file}:${spec.line} ${[...titles, spec.title].join(' > ')}: ${line(error)}`);
     }
   }
   for (const inner of suite.suites ?? []) walk(inner, [...titles, inner.title]);

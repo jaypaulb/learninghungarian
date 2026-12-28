@@ -25,10 +25,10 @@ it('names the failed tests of a vitest report, and a file whose hook failed', ()
 
 it('names the failed and flaky tests of a Playwright report', () => {
   const spec = (title: string, status: string, message?: string) => ({
-    title, file: 'x.spec.ts', line: 7, tests: [{ projectName: 'chromium', status, results: [message ? { error: { message } } : {}, {}] }]
+    title, file: 'x.spec.ts', line: 7, tests: [{ status, results: [message ? { error: { message } } : {}, {}] }]
   });
   const suites = [{ title: 'x.spec.ts', specs: [spec('works', 'expected')], suites: [{ title: 'exam', specs: [spec('saves', 'unexpected', '\nError: gone\nCall log:'), spec('loads', 'flaky', 'Error: slow')] }] }];
-  expect(failures({ suites, errors: [] })).toEqual(['[chromium] x.spec.ts:7 exam > saves: Error: gone', '[chromium] x.spec.ts:7 exam > loads: Error: slow']);
+  expect(failures({ suites, errors: [] })).toEqual(['x.spec.ts:7 exam > saves: Error: gone', 'x.spec.ts:7 exam > loads: Error: slow']);
 });
 
 it('gives the last error of the output when the run failed outside every test', () => {
