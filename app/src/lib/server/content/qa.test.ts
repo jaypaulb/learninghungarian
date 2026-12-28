@@ -101,6 +101,12 @@ describe('content checks', () => {
     expect(() => exerciseStrings(c, { type: 'mcq', payload }, 'd')).toThrow('say which language');
   });
 
+  it('leaves an English choice out of a Hungarian prompt', () => {
+    const c = collector('a.yaml');
+    exerciseStrings(c, { type: 'dropdown', lang: { options: 'en' }, payload: { prompt: 'A kávé ___.', options: ['tasty', 'cold'], correct: 'tasty' } }, 'a');
+    expect(c.list.map((s) => s.text)).toEqual(['A kávé ___.']);
+  });
+
   it('covers every content type, and the content has no structural fault', () => {
     const found = contentTypes.map((type) => ({ type, docs: type.discover('content', { includeDrafts: true }) }));
     // Every type has both hooks and every string a language (a missing one throws).

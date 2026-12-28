@@ -1,0 +1,23 @@
+# Fails the word check at A1, and has no grammar above it. The sentence is from lesson b2-literature-poetry.
+id: story-off-list-words
+title: "Hull a levél"
+titleEn: "The leaves are falling"
+level: A1
+series: single
+version: 1
+minutes: 1
+sentences:
+  - id: s1
+    hu: "Hull a levél, fúj a szél, az ősz halkan mesél."
+    en: "The leaves are falling, the wind is blowing, autumn quietly tells its tales."
+    tokens:
+      - { t: "Hull", g: "falls", lemma: "hull" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levél", g: "leaf", lemma: "levél" }
+      - { t: "fúj", g: "blows", lemma: "fúj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ősz", g: "autumn", lemma: "ősz" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+      - { t: "mesél", g: "tells tales", lemma: "mesél" }
