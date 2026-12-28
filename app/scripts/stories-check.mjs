@@ -31,14 +31,10 @@ function print(/** @type {any} */ story, /** @type {import('./story-check.mjs').
   section('Names and sound words, not counted', r.uncounted.length ? [[...new Set(r.uncounted)].join(', ')] : []);
 }
 
-if (import.meta.main) {
+/** Runs `work` with the app's look-up and language client, after making sure that both are the real ones. */
+export async function withServices(/** @type {(services: { candidates: any, resolve: any, analyze: any }) => Promise<void>} */ work) {
   if (!process.env.NLP_BASE_URL) throw new Error(`NLP_BASE_URL is not set, and the mock knows no grammar. ${setup}`);
   if (!process.env.DATABASE_URL) throw new Error(`DATABASE_URL is not set. ${setup}`);
-  const files = process.argv.slice(2);
-  const type = contentTypes.find((t) => t.name === 'stories');
-  const stories = files.length ? files.map((file) => ({ ...readStory(file), file })) : type?.discover(CONTENT_DIR, { includeDrafts: true });
-  const lists = storyLists();
-
   // The app's own look-up and client, which are TypeScript and use its path aliases.
   const vite = await createServer({
     server: { middlewareMode: true, ws: false, hmr: false, watch: null },
@@ -46,35 +42,45 @@ if (import.meta.main) {
     appType: 'custom',
     logLevel: 'error'
   });
-  let failed = 0;
   try {
-    const { candidates } = await vite.ssrLoadModule('/src/lib/server/dict/lookup.ts');
+    const { candidates, resolve } = await vite.ssrLoadModule('/src/lib/server/dict/lookup.ts');
     const { analyze } = await vite.ssrLoadModule('/src/lib/server/nlp/client.ts');
     const { getDb } = await vite.ssrLoadModule('/src/lib/server/db/index.ts');
     try {
       const { rows } = await getDb().execute('SELECT coalesce(sum(entries), 0)::int AS n FROM dict_meta');
       if (rows[0].n < FULL_DICTIONARY) throw new Error(`the database has ${rows[0].n} dictionary words, not the full dictionary. ${setup}`);
-      /** @type {Map<string, Promise<any>>} */
-      const seen = new Map();
-      const lookup = (/** @type {string} */ form) => {
-        if (!seen.has(form)) seen.set(form, candidates(form));
-        return /** @type {Promise<any>} */ (seen.get(form));
-      };
-      for (const story of stories) {
-        const report = await checkStory(story, lists, lookup, analyze);
-        print(story, report);
-        if (report.errors.length) failed++;
-        if (!resolve(story.file).startsWith(resolve(CONTENT_DIR, 'stories') + sep)) continue;
-        // The import takes a story that is not a draft only with this record.
-        if (report.errors.length) rmSync(passFile(story.file), { force: true });
-        else writeFileSync(passFile(story.file), `${passHash(story, lists)}\n`);
-      }
+      await work({ candidates, resolve, analyze });
     } finally {
       await getDb().$client.end();
     }
   } finally {
     await vite.close();
   }
+}
+
+if (import.meta.main) {
+  const files = process.argv.slice(2);
+  const type = contentTypes.find((t) => t.name === 'stories');
+  const stories = files.length ? files.map((file) => ({ ...readStory(file), file })) : type?.discover(CONTENT_DIR, { includeDrafts: true });
+  const lists = storyLists();
+  let failed = 0;
+  await withServices(async ({ candidates, analyze }) => {
+    /** @type {Map<string, Promise<any>>} */
+    const seen = new Map();
+    const lookup = (/** @type {string} */ form) => {
+      if (!seen.has(form)) seen.set(form, candidates(form));
+      return /** @type {Promise<any>} */ (seen.get(form));
+    };
+    for (const story of stories) {
+      const report = await checkStory(story, lists, lookup, analyze);
+      print(story, report);
+      if (report.errors.length) failed++;
+      if (!resolve(story.file).startsWith(resolve(CONTENT_DIR, 'stories') + sep)) continue;
+      // The import takes a story that is not a draft only with this record.
+      if (report.errors.length) rmSync(passFile(story.file), { force: true });
+      else writeFileSync(passFile(story.file), `${passHash(story, lists)}\n`);
+    }
+  });
   console.log(`\nstories:check: ${stories.length - failed} of ${stories.length} stories passed.`);
   process.exitCode = failed ? 1 : 0;
 }
