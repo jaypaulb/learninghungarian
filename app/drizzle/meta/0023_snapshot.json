@@ -1,5 +1,5 @@
 {
-  "id": "f3ab590a-d5df-409e-8e84-cfeb06ccfda0",
+  "id": "4e2b82cb-84d7-47d3-9e7a-63c0e9aaf12d",
   "prevId": "efb4741c-1b1c-48fd-bdef-2bc71c05fb7c",
   "version": "7",
   "dialect": "postgresql",
@@ -2767,6 +2767,12 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "retired_at": {
+          "name": "retired_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},

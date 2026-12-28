@@ -5,8 +5,13 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { recordExposures, type Met } from '$lib/server/words/state';
 
-/** Stories a visitor of the live site can open. Drafts are imported only for development and tests. */
-export const published = ne(stories.status, 'draft');
+/**
+ * The stories that are served. Drafts are among them only where they are imported, for development and
+ * tests: the production import skips them, and retires a story that was withdrawn (as with drills).
+ */
+export const live = isNull(stories.retiredAt);
+/** The live stories that are not drafts: what a search engine or a published story may lead to. */
+export const published = and(live, ne(stories.status, 'draft'));
 
 const summary = {
   id: stories.id,
@@ -18,7 +23,7 @@ const summary = {
 };
 
 export const listStories = () =>
-  getDb().select(summary).from(stories).orderBy(asc(stories.level), asc(stories.series), asc(stories.position), asc(stories.id));
+  getDb().select(summary).from(stories).where(live).orderBy(asc(stories.level), asc(stories.series), asc(stories.position), asc(stories.id));
 
 /** The story after this one in its series; none for a story on its own. A published story never leads to a draft. */
 async function nextInSeries(story: typeof stories.$inferSelect) {
@@ -30,7 +35,7 @@ async function nextInSeries(story: typeof stories.$inferSelect) {
       and(
         eq(stories.series, story.series),
         or(gt(stories.position, story.position), and(eq(stories.position, story.position), gt(stories.id, story.id))),
-        story.status === 'draft' ? undefined : published
+        story.status === 'draft' ? live : published
       )
     )
     .orderBy(asc(stories.position), asc(stories.id))
@@ -38,16 +43,18 @@ async function nextInSeries(story: typeof stories.$inferSelect) {
   return next ?? null;
 }
 
+/** None if there is no such story, or it is retired. */
 const sentencesOf = (storyId: string) =>
   getDb()
     .select({ sid: storySentences.sid, hu: storySentences.hu, en: storySentences.en, speaker: storySentences.speaker, tokens: storySentences.tokens })
     .from(storySentences)
-    .where(eq(storySentences.storyId, storyId))
+    .innerJoin(stories, eq(stories.id, storySentences.storyId))
+    .where(and(eq(storySentences.storyId, storyId), live))
     .orderBy(asc(storySentences.position));
 
-/** A story as the reader shows it; undefined if there is none. */
+/** A story as the reader shows it; undefined if there is none, or it is retired. */
 export async function getStory(id: string) {
-  const [story] = await getDb().select().from(stories).where(eq(stories.id, id));
+  const [story] = await getDb().select().from(stories).where(and(eq(stories.id, id), live));
   if (!story) return;
   const { title, titleEn, level, status, minutes } = story;
   const [sentences, next] = await Promise.all([sentencesOf(id), nextInSeries(story)]);

@@ -180,7 +180,8 @@ export const stories = pgTable('stories', {
   illustration: jsonb('illustration').$type<Illustration>(),
   newWords: jsonb('new_words').$type<string[]>().notNull(), // dictionary forms
   phrases: jsonb('phrases').$type<StoryPhrase[]>().notNull(),
-  provenance: jsonb('provenance').$type<Record<string, string>>().notNull()
+  provenance: jsonb('provenance').$type<Record<string, string>>().notNull(),
+  retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such story
 });
 
 export const storySentences = pgTable(

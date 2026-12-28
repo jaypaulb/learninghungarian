@@ -6,7 +6,8 @@ import {
   lessonProgress,
   exerciseSrsItems,
   lessons,
-  srsItems
+  srsItems,
+  stories
 } from '$lib/server/db/schema';
 import { eq, and, sql } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
@@ -22,7 +23,7 @@ const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and review the cards of linked SRS items.
  * Returns false, and changes nothing, if this user's `eventId` is already stored, or if the exercise
- * is a story's and the reading area is switched off.
+ * is a story's and the story is retired or the reading area is switched off.
  */
 export async function recordAttempt(
   userId: string,
@@ -43,9 +44,16 @@ export async function recordAttemptIn(
   result: AnswerClass,
   { source, selfGraded, ...event }: AttemptOptions = {}
 ): Promise<boolean> {
-  const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
-  if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
-  if (ex.storyId && isSwitchedOff('/read')) return false;
+  const found = (
+    await tx
+      .select({ ex: exercises, storyRetired: stories.retiredAt })
+      .from(exercises)
+      .leftJoin(stories, eq(stories.id, exercises.storyId))
+      .where(eq(exercises.id, exerciseId))
+  )[0];
+  if (!found) throw new Error(`unknown exercise ${exerciseId}`);
+  const { ex, storyRetired } = found;
+  if (ex.storyId && (storyRetired || isSwitchedOff('/read'))) return false;
 
   const stored = await logEvent(tx, userId, {
     ...event,

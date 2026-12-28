@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { randomUUID } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,6 +8,8 @@ import { parse, stringify } from 'yaml';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
 import { passHash, storyLists } from '../../../../scripts/story-pass.mjs';
@@ -21,12 +24,14 @@ const type = contentTypes.find((t) => t.name === 'stories')!;
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
 describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
-  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  useOwnDatabase('story_import'); // an import retires every story it does not bring
+
+  let client: pg.Client;
   const ID = 'story-import-test';
   const rows = async (query: string, values: unknown[] = [ID]) => (await client.query(query, values)).rows;
 
-  /** Imports the fixture story under a test id, after a change. */
-  async function load(change: (story: any) => void = () => {}, withLists = false, pass?: 'current' | 'stale') {
+  /** Imports the fixture story under a test id, after a change; without drafts as the live site does. */
+  async function load(change: (story: any) => void = () => {}, withLists = false, pass?: 'current' | 'stale', includeDrafts = true) {
     const dir = mkdtempSync(join(tmpdir(), 'story-import-'));
     cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
     mkdirSync(join(dir, 'stories/A1'), { recursive: true });
@@ -38,7 +43,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     const file = join(dir, 'stories/A1/x.yaml');
     writeFileSync(file, stringify(story));
     if (pass) recordPass(file, pass === 'stale' ? 'stale' : passHash(readStory(file), storyLists(dir)));
-    return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
+    return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts }));
   }
   const clean = async () => {
     // Also the second story of one test, which a killed run leaves behind.
@@ -49,9 +54,10 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   };
 
   beforeAll(async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {}); // the other stories in the database are "orphans" here
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    client = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await client.connect();
-    await clean();
+    await client.query("INSERT INTO dict_entries (lemma, lemma_plain, pos, glosses, glosses_text, source_url) VALUES ('kávé', 'kave', 'noun', '[]', '', 'x')");
   });
   afterAll(async () => {
     await clean();
@@ -106,6 +112,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       vi.stubEnv('KEEP_REFUSED_CONTENT', '1');
       try {
         expect(await load(changed, true, pass)).toBe('0 stories, 1 REFUSED (see WARN)');
+        expect(await getStory(ID)).toBeDefined(); // refused is not withdrawn
         expect(await rows('SELECT title, content_version, status FROM stories WHERE id=$1')).toEqual(before);
         expect(console.warn).toHaveBeenCalledWith(expect.stringContaining(`WARN /read/${ID} was NOT imported`));
         await clean();
@@ -114,6 +121,47 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       } finally {
         vi.unstubAllEnvs();
       }
+    });
+  });
+
+  describe('a story that is withdrawn', () => {
+    const reviewed = (s: any) => (s.status = 'reviewed');
+    const asLive = (change: (s: any) => void) => load(change, true, 'current', false);
+    const nothing = () => type.importAll(client as unknown as pg.PoolClient, []);
+
+    it.each([
+      ['removed from the content', nothing],
+      ['a draft again', () => asLive(() => {})]
+    ])('is served no more once it is %s, keeps its rows, and comes back', async (_, withdraw) => {
+      await clean();
+      await asLive(reviewed);
+      const me = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
+      const read = async () => ({ listed: (await listStories()).some((s) => s.id === ID), page: !!(await getStory(ID)), saved: await saveReading(me.id, ID, { position: 1 }) });
+      const answer = () => recordAttempt(me.id, `${ID}:q1`, 'correct');
+      expect(await read()).toEqual({ listed: true, page: true, saved: true });
+      expect(await answer()).toBe(true);
+
+      await withdraw();
+      expect(console.warn).toHaveBeenCalledWith(`WARN story retired, as it is no longer in the content: ${ID}`);
+      expect(await read()).toEqual({ listed: false, page: false, saved: false });
+      expect(await answer()).toBe(false);
+      expect(await findMistake(me.id, `${ID}:q1`, 'One', 'wrong')).toBeNull();
+      expect(await storyProgress(me.id, ID)).toMatchObject({ lastPosition: 1 });
+
+      await asLive(reviewed);
+      expect(await read()).toEqual({ listed: true, page: true, saved: true });
+      expect(await findMistake(me.id, `${ID}:q1`, 'One', 'wrong')).not.toBeNull();
+      await deleteUserById(me.id);
+    });
+
+    it('was never more than a draft: the live site has nothing of it, and development serves it', async () => {
+      await clean();
+      await asLive(() => {});
+      expect(await rows('SELECT 1 FROM stories WHERE id=$1')).toEqual([]);
+      await load();
+      expect(await getStory(ID)).toMatchObject({ status: 'draft' });
+      await asLive(() => {}); // the same database, now imported as the live site does
+      expect(await getStory(ID)).toBeUndefined();
     });
   });
 

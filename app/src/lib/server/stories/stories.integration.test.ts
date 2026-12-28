@@ -9,7 +9,7 @@ import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, user
 import { exportUserData } from '$lib/server/db/user-data';
 import { MAX_WORD_ROWS, recordExposure, recordReveal, TooManyWords } from '$lib/server/words/state';
 import { POST } from '../../../routes/read/[storyId]/progress/+server';
-import { getStory, learnerWords, saveReading, storyProgress } from './stories';
+import { getStory, learnerWords, listStories, saveReading, storyProgress } from './stories';
 import '../seo/sources/stories';
 
 const sources = vi.hoisted(() => new Map<string, { count(): Promise<number>; page(offset: number, limit: number): Promise<{ path: string }[]> }>());
@@ -131,6 +131,21 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     const next = async (id: string) => (await getStory(id))!.next?.id;
     expect(await Promise.all(['story-a', 'story-b', 'story-c', 'story-e'].map(next))).toEqual(['story-c', 'story-c', undefined, undefined]);
     expect(await getStory('story-none')).toBeUndefined();
+  });
+
+  it('keeps a retired story out of the list, the reader, the progress, the next story and the sitemap', async () => {
+    const me = await learner();
+    await story('story-b', { position: 1, retiredAt: new Date() });
+    await story('story-c', { position: 2, status: 'draft', retiredAt: new Date() });
+    await story('story-d', { position: 3, status: 'draft' });
+    expect((await listStories()).map((s) => s.id)).toEqual(['story-a', 'story-d']);
+    expect((await getStory('story-a'))!.next).toBeNull();
+    for (const id of ['story-b', 'story-c']) {
+      expect(await getStory(id)).toBeUndefined();
+      expect(await saveReading(me.id, id, { position: 1, met: {} })).toBe(false);
+    }
+    expect((await exportUserData(me)).stories).toEqual([]);
+    expect((await sources.get('stories')!.page(0, 9)).map((p) => p.path)).toEqual(['/read', '/read/story-a']);
   });
 
   it('lists the published stories in the sitemap, page by page', async () => {
