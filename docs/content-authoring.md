@@ -279,6 +279,8 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
 
+A story's dictation posts there too, one sentence at a time, with `ref: 'story:<story id>:<sentence id>'`. The answer is only stored in `attempt_log`, with source `story`: no lesson progress, score or review card changes.
+
 `ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
 ### Removing a drill
@@ -745,7 +747,7 @@ docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR
 With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
 `ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
 0.15 or less, and only if the last word is heard (a clipped ending is what a bad
-cut does). One and two words are not judged by the transcript, which is
+cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
 unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
 and pauses (none over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
 
@@ -765,6 +767,14 @@ stops the run.
 
 To check a clip again, delete its `qa` field. `--sample N` copies N random passing
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
+
+**Long texts.** A one-voice text over 2,000 characters is bought in parts, cut at
+blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s. A longer passage without such a blank line
+stays whole, and one over 5,000 is refused, so put blank lines in a long talk.
+If a part fails, it is not sent again in that run and no other clip is started; the parts already
+paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones. A download that does not
+match the checksum written beside it is refused until you delete it. A second run in the same folder is refused
+while the file `lock` is there; after a kill, delete that file.
 
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past
