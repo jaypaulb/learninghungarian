@@ -209,9 +209,10 @@ frames:
 ```
 
 - The two words of a pair must differ in **exactly one sound**, which the schema checks (`oneSoundApart` in `drill-frames.mjs`: a doubled letter, or a letter such as `sz`, is one sound). Each must be a dictionary word or a certain form of one, and none may be in `wordlists/excluded.tsv`.
-- Every word gets a clip in seven voices: `f`, `m`, `f2`, `m2`, `piper-anna`, `piper-berta` and `piper-imre`. `n` is left out, because it is the speaker of `f`. `audio:generate` makes them all, and needs `TTS_BASE_URL` for the Piper voices (`scripts/dev-setup.sh --with-tts`).
+- Every word gets a clip in six voices: `f`, `m`, `f2`, `m2`, `f3` and `m3`, all ElevenLabs. `n` is left out, because it is the speaker of `f`. `audio:generate` makes them all. There are six and not more because no other Hungarian library voice we tried (seven, on 28 December 2026) kept the long word of a pair longer than the short one with steady clip lengths. Try a new voice on contrast words such as `kor` (age) and `kór` (disease) before buying every word in it; a request with a library voice adds it to the ElevenLabs account.
+- Where a pair differs in length and the clip of the long word is not longer than that of the short one, the clip that is out of line has the verdict `listen` in the manifest, never `pass`. The length of a whole clip is only a rough sign: a listener decides.
 - `npm run audio:commons -- --bundle <name>` adds the Wikimedia Commons recording of a word where the dictionary links one, as the voice `commons`, with its author, licence and address. It needs `COMMONS_USER_AGENT`, a client name with a contact address: Wikimedia refuses a client without one.
-- **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. A round always has 20 questions: with few pairs open they come round again, in other voices. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
+- **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. A round always has 20 questions: with few pairs open they come round again, in other voices, but only after every question has been asked. An answer still counts if a clip loses its confirmation while the learner is in the round. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
 - In a `same` item the two clips are always of two different voices, so that the voice does not give the answer away.
 - The refs are `drill:<drill>:<frame>:<word>-<word>-<played word>` and `…-same` or `…-different`.
 
@@ -279,7 +280,9 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
 
-`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
+A story's dictation posts there too, one sentence at a time, with `ref: 'story:<story id>:<sentence id>'`. The answer is only stored in `attempt_log`, with source `story`: no lesson progress, score or review card changes.
+
+`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404); a sound pair counts even when its clips may not be played now. In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
 ### Removing a drill
 
@@ -707,10 +710,10 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
 - A clip's address is `/audio/<voice>/<id>.mp3`; the id is the hash of the text.
 - Voices: `f` and `m` are the paired default voices, which the visitor switches
   between. `n` is **single-voice** audio that is never swapped, and `d` a dialogue
-  with both speakers in one clip. Extra voices
-  (`piper-anna`, `piper-berta`, `piper-imre`, `commons`) have their own keys.
+  with both speakers in one clip. Recordings
+  from Wikimedia Commons have the key `commons`.
   The list is in `app/scripts/audio-lib.mjs`.
-- `f2` and `m2` are two more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
+- `f2`, `m2`, `f3` and `m3` are four more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
 - The clips of bundle `in-git` are the ones committed before this change. New
   MP3s are ignored by git.
 - A voice added later to a text that has other clips keeps its own `bundle` on
@@ -830,7 +833,7 @@ Drill frames that generate inflected forms are queued as their parts (the frame 
 
 A reviewer can withdraw their own latest answer on the queue page: it stops counting, settles nothing and reaches no older answer. An administrator can press “Ask again” for any answered sentence on `/admin/reviews`, confirmed ones included; if the sentence was answered again since the page was loaded, nothing happens and the page says so.
 
-**Sound clips.** Each clip of a [sound pair](#sound-pairs-which-of-two-words) is an item of its own (kind `audio`), and the listener answers “Jól hallható a különbség?” (Can the difference be heard clearly?) with yes or no. `/review-queue?kind=audio` asks for clips only. The confirmation belongs to the sha256 of the **file**: a clip made again has to be confirmed again. Its address in the queue and the drills ends in `?v=` and the start of that checksum, so that no browser plays an older take from its cache. `/admin/reviews` counts clips on a line of their own, outside the totals and the time left. A refused clip is never played. To replace it, take its voice out of the word's entry in `audio-manifest.json`, delete the MP3, and run `audio:generate` and `audio:push`. The speech service keeps its takes, so for a Piper voice also empty its cache (`TTS_CACHE_DIR`), or the same take comes back.
+**Sound clips.** Each clip of a [sound pair](#sound-pairs-which-of-two-words) is an item of its own (kind `audio`), and the listener answers “Jól hallható a különbség?” (Can the difference be heard clearly?) with yes or no. `/review-queue?kind=audio` asks for clips only. The confirmation belongs to the sha256 of the **file**: a clip made again has to be confirmed again. Its address in the queue and the drills ends in `?v=` and the start of that checksum, so that no browser plays an older take from its cache. `/admin/reviews` counts clips on a line of their own, outside the totals and the time left. A refused clip is never played. To replace it, take its voice out of the word's entry in `audio-manifest.json`, delete the MP3, and run `audio:generate` and `audio:push`.
 
 **Exercises that leave a file.** The next import retires them: they are no longer shown or counted, take no new answers, and learners' earlier answers to them are kept. Lesson completion is worked out again at that import, and when one comes back. A grammar page marked `retired` leaves the queue.
 

@@ -9,14 +9,14 @@
     { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks and level word lists (our own estimate, shared under CC BY-SA 4.0)', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://github.com/hermitdave/FrequencyWords' },
     { name: 'Tatoeba', use: 'Example sentences with English translations (text unchanged; each sentence and translation credited to its author; a few are CC0), and their audio where its contributor allows it', licence: 'CC BY 2.0 FR', licenceUrl: 'https://creativecommons.org/licenses/by/2.0/fr/', url: 'https://tatoeba.org' },
     { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
-    { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0 (anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one)', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
+    { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site', licence: 'CC0 (anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one)', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
     { name: 'Piper 1.9.2', use: 'Speech engine inside the speech service', licence: 'GPL-3.0-or-later', url: 'https://github.com/OHF-Voice/piper1-gpl' },
     { name: 'Mozilla Common Voice 17.0 (Hungarian)', use: 'Transcripts for testing speech recognition', licence: 'CC0', url: 'https://commonvoice.mozilla.org' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
     { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
     { name: 'OpenAI image generation through Codex', use: 'Making the illustrations', licence: 'OpenAI terms of use', url: 'https://openai.com/policies/row-terms-of-use/' },
-    { name: 'ElevenLabs', use: 'Spoken audio served on this site (voices Vica, Miklós, Noémi and Csaba)', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
+    { name: 'ElevenLabs', use: 'Spoken audio served on this site (voices Vica, Miklós, Noémi, Csaba, Zsófia and Attila)', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
   ];
 </script>
 
