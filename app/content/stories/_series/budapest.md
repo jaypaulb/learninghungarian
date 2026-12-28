@@ -32,6 +32,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 14: it is December. The `Mikulás` (Santa Claus) brought Lili chocolate and David potatoes, because David's shoes were dirty.
 - Episode 15: it is January. Kati néni brought New Year lentils, which are said to bring money. Emma found twenty forints.
 - Episode 16: it is winter. Lili built a snowman that looks like David, with David's hat and red scarf.
+- Episode 17: David knows that `fél nyolc` is half past seven, not half past eight: he missed the start of a film.
+- Episode 18: Kati néni's cat had three kittens in the family's wardrobe. The family keeps one, ginger, called Paprika.
+- Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
+- Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
 
 ## Order of episodes
 
@@ -51,6 +55,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 14. Santa Claus and the shoes (`A1/cipo-az-ablakban`).
 15. Lentils for the New Year (`A1/sok-lencse-sok-penz`).
 16. The snowman (`A1/a-hoember`).
+17. Half past seven at the cinema (`A1/fel-nyolc`).
+18. Kati néni's cat is missing (`A1/negy-macska`).
+19. A dinner with too few chairs (`A1/tiz-szek`).
+20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
 
 Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
 

@@ -9,7 +9,8 @@ import { pathToFileURL } from 'node:url';
 import { normalize } from '../src/lib/engine/validate.ts';
 // @ts-ignore: as above
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
-import { quotaCheck, textParts, VOICES } from './audio-lib.mjs';
+import { quotaCheck, textParts } from './audio-lib.mjs';
+import { VOICES } from './voices.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
