@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { eq, sql } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -19,8 +18,6 @@ const DRILL = 'drill-inessive';
 const newUser = async () => (await getOrCreateUserByEmail(`drills-${randomUUID()}@example.com`)).id;
 
 describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => {
-  beforeAll(() => void execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } }));
-
   describe('import', () => {
     const type = contentTypes.find((t) => t.name === 'drills')!;
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL });

@@ -1,7 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aiAvailable, chat } from '$lib/server/ai/provider';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
@@ -36,9 +35,6 @@ async function finished(aiShown = true, forum = 'Sziasztok!') {
 }
 
 describe.skipIf(!process.env.DATABASE_URL)('marking an exam', () => {
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content', IMPORT_DRAFTS: '1' } });
-  });
   beforeEach(() => {
     vi.mocked(aiAvailable).mockReset().mockResolvedValue(true);
     vi.mocked(chat).mockReset().mockResolvedValue(good);

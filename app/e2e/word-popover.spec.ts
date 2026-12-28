@@ -150,8 +150,12 @@ test('a form with an owner and a case ending is worked out, not certain', async 
 });
 
 test('a word the dictionary lacks is called unknown', async ({ page }) => {
-  // Answered here: the full dictionary has every word of the lessons, the sample does not.
-  await page.route('**/api/word*', (route) => route.fulfill({ json: { found: false, form: 'tanár' } }));
+  // The full dictionary has every word of a lesson, so the look-up asks for a word that no dictionary has.
+  await page.route('**/api/word?*', (route) => {
+    const url = new URL(route.request().url());
+    url.searchParams.set('form', 'xqzzyx');
+    return route.continue({ url: url.href });
+  });
   await page.goto('/learn/a1-pronouns-questions');
   const button = word(page, 'tanár');
   await button.click();

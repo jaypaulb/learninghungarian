@@ -227,6 +227,18 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
 // Issue 242: the reloaded page must not depend on the save having reached the server.
 for (const fault of ['slow', 'failing'] as const) {
   test(`an answer survives a reload and hand-in while saving is ${fault}`, async ({ page, baseURL }) => {
+    // Counted in the page: Playwright now and then does not see the request a page sends as it unloads.
+    await page.addInitScript(() => {
+      const real = window.fetch;
+      window.fetch = (input, init) => {
+        const request = new Request(input, init);
+        if (request.url.endsWith('/run/answer')) {
+          const accounts = JSON.parse(sessionStorage.getItem('test.sent') ?? '[]');
+          sessionStorage.setItem('test.sent', JSON.stringify([...accounts, request.headers.get('x-account')]));
+        }
+        return real(input, init);
+      };
+    });
     await page.goto(`${SAMPLE}/run`);
     await start(page);
 
@@ -248,7 +260,9 @@ for (const fault of ['slow', 'failing'] as const) {
     await expect(page.getByLabel('Question 2: your answer')).toHaveValue('sört');
     if (fault === 'failing') await expect(page.getByRole('alert')).toContainText('not saved yet');
     // What goes out as the page unloads must pass the same checks as any other save.
-    await expect.poll(() => sent.length).toBeGreaterThanOrEqual(3); // first save, on leaving, and again
+    const accounts = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('test.sent') ?? '[]') as (string | null)[]);
+    await expect.poll(async () => (await accounts()).length).toBeGreaterThanOrEqual(3); // first save, on leaving, and again
+    for (const account of await accounts()) expect(account).toEqual(expect.any(String));
     for (const headers of sent) expect(headers).toMatchObject({ origin: new URL(baseURL!).origin, 'x-account': expect.any(String) });
 
     await finish(page);
