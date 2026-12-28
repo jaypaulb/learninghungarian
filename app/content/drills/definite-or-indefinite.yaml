@@ -3,10 +3,15 @@ title: "A book, the book, my book: which verb form?"
 skill: definite-vs-indefinite
 level: A2
 version: 1
-status: draft
+status: reviewed
 srs: ["grammar:definite-trigger"]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
 frames:
   - id: none-in-bed
     ask: choice
@@ -74,7 +79,7 @@ frames:
   - id: a-dog
     ask: choice
     hu: "Mi ___ egy kutyát."
-    en: "We can see a dog."
+    en: "We see a dog."
     options: ["látunk", "látjuk"]
     answer: "látunk"
     why: "The object is egy kutyát (a dog), with egy (a): indefinite."
@@ -98,70 +103,70 @@ frames:
     en: "I am looking for books."
     options: ["keresek", "keresem"]
     answer: "keresek"
-    why: "The object is könyveket (books), a plural noun with no a or az (the): indefinite."
+    why: "The object is könyveket (books), a plural with no a or az (the) and no owner: indefinite."
   - id: old-films
     ask: choice
     hu: "Te régi filmeket ___?"
     en: "Do you watch old films?"
     options: ["nézel", "nézed"]
     answer: "nézel"
-    why: "The object is régi filmeket (old films), a plural noun with no a or az (the): indefinite."
+    why: "The object is régi filmeket (old films), a plural with no a or az (the) and no owner: indefinite."
   - id: letters
     ask: choice
     hu: "Anna leveleket ___."
     en: "Anna is writing letters."
     options: ["ír", "írja"]
     answer: "ír"
-    why: "The object is leveleket (letters), a plural noun with no a or az (the): indefinite."
-  - id: apples
+    why: "The object is leveleket (letters), a plural with no a or az (the) and no owner: indefinite."
+  - id: presents
     ask: choice
-    hu: "Mi almákat ___."
-    en: "We are buying apples."
+    hu: "Mi ajándékokat ___."
+    en: "We are buying presents."
     options: ["veszünk", "vesszük"]
     answer: "veszünk"
-    why: "The object is almákat (apples), a plural noun with no a or az (the): indefinite."
+    why: "The object is ajándékokat (presents), a plural with no a or az (the) and no owner: indefinite."
   - id: hungarian-songs
     ask: choice
     hu: "Ők magyar dalokat ___."
     en: "They are singing Hungarian songs."
     options: ["énekelnek", "éneklik"]
     answer: "énekelnek"
-    why: "The object is magyar dalokat (Hungarian songs), a plural noun with no a or az (the): indefinite."
+    why: "The object is magyar dalokat (Hungarian songs), a plural with no a or az (the) and no owner: indefinite."
   - id: two-coffees
     ask: choice
     hu: "Két kávét ___."
     en: "I'd like two coffees."
     options: ["kérek", "kérem"]
     answer: "kérek"
-    why: "The object is két kávét (two coffees), a number with no a or az (the): indefinite."
+    why: "The object is két kávét (two coffees), a number and a noun with no a or az (the) and no owner: indefinite."
   - id: three-books
     ask: choice
     hu: "Te három könyvet ___?"
     en: "Are you reading three books?"
     options: ["olvasol", "olvasod"]
     answer: "olvasol"
-    why: "The object is három könyvet (three books), a number with no a or az (the): indefinite."
+    why: "The object is három könyvet (three books), a number and a noun with no a or az (the) and no owner: indefinite."
   - id: five-tickets
     ask: choice
     hu: "Péter öt jegyet ___."
     en: "Péter is buying five tickets."
     options: ["vesz", "veszi"]
     answer: "vesz"
-    why: "The object is öt jegyet (five tickets), a number with no a or az (the): indefinite."
+    why: "The object is öt jegyet (five tickets), a number and a noun with no a or az (the) and no owner: indefinite."
   - id: two-films
     ask: choice
     hu: "Mi ma két filmet ___."
     en: "We are watching two films today."
     options: ["nézünk", "nézzük"]
     answer: "nézünk"
-    why: "The object is két filmet (two films), a number with no a or az (the): indefinite."
+    why: "The object is két filmet (two films), a number and a noun with no a or az (the) and no owner: indefinite."
   - id: ten-guests
     ask: choice
     hu: "Ők tíz vendéget ___."
     en: "They are expecting ten guests."
     options: ["várnak", "várják"]
     answer: "várnak"
-    why: "The object is tíz vendéget (ten guests), a number with no a or az (the): indefinite."
+    why: "The object is tíz vendéget (ten guests), a number and a noun with no a or az (the) and no owner: indefinite."
   - id: what
     ask: choice
     hu: "Te mit ___?"
@@ -207,7 +212,7 @@ frames:
   - id: the-dog
     ask: choice
     hu: "Mi ___ a kutyát."
-    en: "We can see the dog."
+    en: "We see the dog."
     options: ["látjuk", "látunk"]
     answer: "látjuk"
     why: "The object is a kutyát (the dog), with a (the): definite."
@@ -277,7 +282,7 @@ frames:
   - id: we-see-peter
     ask: choice
     hu: "Mi ___ Pétert."
-    en: "We can see Péter."
+    en: "We see Péter."
     options: ["látjuk", "látunk"]
     answer: "látjuk"
     why: "The object is a person's name, Pétert: definite."
@@ -340,7 +345,7 @@ frames:
   - id: that-you-sing
     ask: choice
     hu: "A szomszédok ___, hogy énekelsz."
-    en: "The neighbours can hear that you are singing."
+    en: "The neighbours hear that you are singing."
     options: ["hallják", "hallanak"]
     answer: "hallják"
     why: "The object is the clause hogy énekelsz (that you are singing): definite."

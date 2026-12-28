@@ -3,10 +3,15 @@ title: "I read the book: verbs with a definite object"
 skill: definite-vs-indefinite
 level: A2
 version: 1
-status: draft
+status: reviewed
 srs: ["grammar:definite-trigger"]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
 frames:
   - id: i-the-book
     ask: form
@@ -35,7 +40,7 @@ frames:
     en: "Do you ___ Anna too?"
     pos: verb
     tags: [2sg, definite, present]
-    why: "A person's name as the object goes with the definite forms."
+    why: "A person's name on its own as the object goes with the definite forms."
     fillers: { ismer: know, szeret: love, lát: see, hall: hear, hív: call, ért: understand, utál: hate, követ: follow }
   - id: you-this-film
     ask: form
@@ -79,8 +84,8 @@ frames:
     en: "We ___ Péter too."
     pos: verb
     tags: [1pl, definite, present]
-    why: "A person's name as the object goes with the definite forms."
-    fillers: { ismer: know, szeret: love, vár: are waiting for, keres: are looking for, hív: are calling, lát: can see, hall: can hear, visz: are taking }
+    why: "A person's name on its own as the object goes with the definite forms."
+    fillers: { ismer: know, szeret: love, vár: are waiting for, keres: are looking for, hív: are calling, lát: see, hall: hear, visz: are taking }
   - id: you-all-the-city
     ask: form
     hu: "Ti ___ ezt a várost?"
@@ -101,7 +106,7 @@ frames:
     en: "The children ___ the teacher."
     pos: verb
     tags: [3pl, definite, present]
-    fillers: { ismer: know, szeret: love, hall: can hear, lát: can see, vár: are waiting for, figyel: are watching, hallgat: are listening to, kérdez: are asking }
+    fillers: { ismer: know, szeret: love, hall: hear, lát: see, vár: are waiting for, figyel: are watching, hallgat: are listening to, kérdez: are asking }
   - id: they-the-money
     ask: form
     hu: "Ők a pénzt ___."
@@ -116,4 +121,4 @@ frames:
     pos: verb
     tags: [3sg, definite, present]
     why: "The object is a whole clause with hogy (that), and that goes with the definite forms."
-    fillers: { tud: knows, lát: can see, hall: can hear, érez: can feel, remél: hopes, elhisz: believes, elfelejt: forgets }
+    fillers: { tud: knows, lát: sees, hall: hears, érez: feels, remél: hopes, elhisz: believes, elfelejt: forgets }

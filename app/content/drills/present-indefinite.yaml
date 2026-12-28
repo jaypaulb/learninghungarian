@@ -3,10 +3,15 @@ title: "I read, you read: verbs in the present"
 skill: present-tense
 level: A1
 version: 1
-status: draft
+status: reviewed
 srs: ["vocab:tanul"]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
 frames:
   - id: i-a-book
     ask: form
@@ -17,11 +22,11 @@ frames:
     fillers: { olvas: reading, ír: writing, keres: looking for, kér: asking for, vesz: buying, hoz: bringing, kap: getting, visz: taking }
   - id: i-at-home
     ask: form
-    hu: "Délután otthon ___."
-    en: "In the afternoon I ___ at home."
+    hu: "Én ma otthon ___."
+    en: "I am ___ at home today."
     pos: verb
     tags: [1sg, indefinite, present]
-    fillers: { tanul: study, olvas: read, segít: help, rajzol: draw, tanít: teach, ír: write, süt: bake }
+    fillers: { tanul: studying, olvas: reading, segít: helping, rajzol: drawing, tanít: teaching, ír: writing, süt: baking }
   - id: i-nothing
     ask: form
     hu: "Én nem ___ semmit."
@@ -58,7 +63,7 @@ frames:
     en: "Péter is ___ a picture."
     pos: verb
     tags: [3sg, indefinite, present]
-    why: "The dictionary form of a verb is its he/she form, so nothing changes here."
+    why: "In the present, with an object like egy képet (a picture), the he/she form is the dictionary form."
     fillers: { néz: looking at, rajzol: drawing, keres: looking for, mutat: showing, küld: sending, vesz: buying, készít: making, választ: choosing }
   - id: anna-a-lot
     ask: form
@@ -66,7 +71,7 @@ frames:
     en: "Anna ___ a lot."
     pos: verb
     tags: [3sg, indefinite, present]
-    why: "The dictionary form of a verb is its he/she form, so nothing changes here, not even in verbs with -ik."
+    why: "In the present, with no definite object, the he/she form is the dictionary form, also in verbs with -ik."
     fillers: { dolgozik: works, énekel: sings, olvas: reads, tanul: studies, beszél: talks, eszik: eats, játszik: plays, fut: runs }
   - id: we-a-house
     ask: form
@@ -74,7 +79,7 @@ frames:
     en: "We ___ a house."
     pos: verb
     tags: [1pl, indefinite, present]
-    fillers: { keres: are looking for, vesz: are buying, néz: are looking at, lát: can see, rajzol: are drawing, választ: are choosing, mutat: are showing }
+    fillers: { keres: are looking for, vesz: are buying, néz: are looking at, lát: see, rajzol: are drawing, választ: are choosing, mutat: are showing }
   - id: we-together
     ask: form
     hu: "Mi együtt ___."
@@ -88,7 +93,7 @@ frames:
     en: "We are ___ bread today."
     pos: verb
     tags: [1pl, indefinite, present]
-    why: "Bread with no a or az (the) goes with the indefinite forms."
+    why: "Kenyeret (bread) on its own, not the bread or my bread, goes with the indefinite forms."
     fillers: { süt: baking, vesz: buying, eszik: eating, hoz: bringing, kap: getting, visz: taking, kér: asking for }
   - id: you-all-a-coffee
     ask: form
@@ -103,7 +108,7 @@ frames:
     en: "Where do you (plural) ___?"
     pos: verb
     tags: [2pl, indefinite, present]
-    fillers: { dolgozik: work, lakik: live, tanul: study, énekel: sing, játszik: play, eszik: eat, ül: sit, vár: wait }
+    fillers: { dolgozik: work, lakik: live, tanul: study, énekel: sing, eszik: eat, ül: sit, vár: wait }
   - id: children-a-story
     ask: form
     hu: "A gyerekek ___ egy mesét."
@@ -111,10 +116,10 @@ frames:
     pos: verb
     tags: [3pl, indefinite, present]
     fillers: { hallgat: listening to, olvas: reading, ír: writing, kér: asking for, választ: choosing, keres: looking for, tanul: learning }
-  - id: anna-and-peter-now
+  - id: children-now
     ask: form
-    hu: "Anna és Péter most ___."
-    en: "Anna and Péter are ___ now."
+    hu: "A gyerekek most ___."
+    en: "The children are ___ now."
     pos: verb
     tags: [3pl, indefinite, present]
     fillers: { tanul: studying, dolgozik: working, olvas: reading, eszik: eating, énekel: singing, beszélget: chatting, játszik: playing, indul: leaving }
