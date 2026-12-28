@@ -1,7 +1,7 @@
 import { eq, max, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { userDaily, users } from '$lib/server/db/schema';
-import { ANSWER_MS, LATE_MS, REVIEW_MS } from '$lib/server/habit/activity';
+import { ANSWER_MS, REVIEW_MS } from '$lib/server/habit/activity';
 import type { Tx } from '$lib/server/progress/attempt-log';
 import type { Segment, Summary } from '$lib/session/session';
 
@@ -35,9 +35,7 @@ async function doneDuring(tx: Tx, userId: string, segments: Segment[]) {
   const { rows } = await tx.execute<{ credit: number; reviews: number; exercises: number; stories: number; words: number }>(sql`
     SELECT
       (SELECT coalesce(sum(CASE a.source WHEN 'review' THEN ${REVIEW_MS}::int ELSE ${ANSWER_MS}::int END), 0)::int FROM attempt_log a
-        WHERE a.user_id = ${userId} AND ${during('a.received_at')}
-          -- an answer given long before and only sent now (offline) is no part of this time
-          AND a.occurred_at > ${new Date((segments[0]?.[0] ?? 0) - LATE_MS).toISOString()}::timestamptz)
+        WHERE a.user_id = ${userId} AND ${during('a.occurred_at')}) -- when it was given: one sent late is no part of this time
       + (SELECT coalesce(sum(t.minutes), 0)::int * 60000 FROM user_story_progress s JOIN stories t ON t.id = s.story_id
         WHERE s.user_id = ${userId} AND ${during('s.finished_at')}) AS credit,
       (SELECT count(*)::int FROM attempt_log a WHERE a.user_id = ${userId} AND a.source = 'review' AND ${during('a.received_at')}) AS reviews,

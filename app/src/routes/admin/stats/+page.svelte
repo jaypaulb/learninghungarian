@@ -9,11 +9,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/admin/feedback" class="text-sm text-action hover:underline">&larr; Feedback</a>
   <h1 class="mt-2 text-2xl font-bold text-action">Statistics</h1>
-  <p class="mt-1 text-sm text-text-muted">
-    Weeks start on Monday (UTC). “Back after 7 days” counts the new accounts of that week that did something on any of days
-    7 to 13 after signing up; “after 30 days”, on days 30 to 36. A dot means that not all of them have got that far, or
-    that there were none. Minutes are the median over each learner’s active days.
-  </p>
+  <p class="mt-1 text-sm text-text-muted">Weeks start on Monday (UTC).</p>
   <!-- Focusable, so that the keyboard can scroll it on a narrow screen. -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="mt-4 overflow-x-auto rounded-xl bg-card shadow-md" role="region" aria-label="Weekly statistics" tabindex="0">
@@ -22,8 +18,8 @@
         <tr>
           <th scope="col" class="p-3 text-left">Week of</th>
           <th scope="col" class="p-3">Sign-ups</th>
-          <th scope="col" class="p-3">Back after 7 days</th>
-          <th scope="col" class="p-3">Back after 30 days</th>
+          <th scope="col" class="p-3">Active again in days 7 to 13</th>
+          <th scope="col" class="p-3">Active again in days 30 to 36</th>
           <th scope="col" class="p-3">Median minutes</th>
           <th scope="col" class="p-3">Lessons completed</th>
           <th scope="col" class="p-3">Stories finished</th>
@@ -46,4 +42,9 @@
       </tbody>
     </table>
   </div>
+  <p class="mt-3 text-sm text-text-muted">
+    “Active again in days 7 to 13” counts the new accounts of that week that did something on any of days 7 to 13 after
+    the day they signed up; “in days 30 to 36”, on any of days 30 to 36. A dot means that not all of them have got that
+    far, or that there were none. Minutes are the median over each learner’s active days.
+  </p>
 </main>

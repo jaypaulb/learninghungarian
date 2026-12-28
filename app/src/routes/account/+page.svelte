@@ -240,7 +240,7 @@
     <form method="POST" action="?/goal" use:enhance={() => async ({ update }) => update({ reset: false })} class="mt-4 flex flex-wrap items-end gap-3">
       <label class="block text-sm font-semibold text-text">
         Minutes a day
-        <select name="minutes" value={data.goal} class="mt-1 block min-h-11 rounded-md border border-stone-300 bg-white px-3 text-base font-normal">
+        <select name="minutes" value={data.goal} class="mt-1 block min-h-11 rounded-md border border-line bg-card px-3 text-base font-normal">
           {#each data.goals as minutes (minutes)}<option value={minutes} selected={minutes === data.goal}>{minutes}</option>{/each}
         </select>
       </label>
@@ -251,7 +251,7 @@
     <form method="GET" action="/account/reminder" data-sveltekit-reload class="mt-4 flex flex-wrap items-end gap-3">
       <label class="block text-sm font-semibold text-text">
         Time of day
-        <input type="time" name="time" value="18:00" required class="mt-1 block min-h-11 rounded-md border border-stone-300 px-3 text-base font-normal" />
+        <input type="time" name="time" value="18:00" required class="mt-1 block min-h-11 rounded-md border border-line px-3 text-base font-normal" />
       </label>
       <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint"
         >Add a daily study reminder to my calendar</button

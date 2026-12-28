@@ -2,7 +2,7 @@ import { eq, inArray } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { getDb } from '$lib/server/db';
 import { drills, srsItems } from '$lib/server/db/schema';
-import { countDrillRound } from '$lib/server/habit/activity';
+import { addToDay } from '$lib/server/habit/activity';
 import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
 import { reviewItems } from '$lib/server/progress/record-attempt';
 import { updateSkills } from '$lib/server/progress/skills';
@@ -11,12 +11,13 @@ import { answeredType } from './items';
 /**
  * Record one drill answer: the event, the score of the drill's skill, and a review of its `srs`
  * cards. An event that is already stored changes nothing. Returns false if no drill has this ref.
+ * `endsRound`: the browser's word that this was a round's last question, which completes the round.
  */
 export async function recordDrillAnswer(
   userId: string,
   ref: string,
   result: AnswerClass,
-  { selfGraded: _, ...event }: EventOptions = {}
+  { selfGraded: _, endsRound, ...event }: EventOptions & { endsRound?: boolean } = {}
 ): Promise<boolean> {
   const type = await answeredType(ref);
   if (!type) return false;
@@ -25,7 +26,7 @@ export async function recordDrillAnswer(
     const [drill] = await tx.select().from(drills).where(eq(drills.id, drillId));
     const stored = await logEvent(tx, userId, { ...event, source: 'drill', ref, result });
     if (!stored) return;
-    await countDrillRound(tx, userId, drillId, stored.occurredAt);
+    if (endsRound) await addToDay(tx, userId, stored.occurredAt, { drills: 1 });
     await updateSkills(tx, userId, [drill.skill], result, stored.occurredAt);
     const cards = await tx.select({ srsItemId: srsItems.id, payload: srsItems.payload }).from(srsItems).where(inArray(srsItems.id, drill.srs));
     // `reading` is the skill that every lesson's cards have, so this is the same card as the lesson's.

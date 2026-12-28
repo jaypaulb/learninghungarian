@@ -117,6 +117,13 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
     expect(await rows()).toMatchObject([{ minutes: 5 }]);
   });
 
+  it('takes no time off a session that began at midnight for an answer of 23:59 delivered in it', async () => {
+    const midnight = Date.parse('2026-03-11T00:00:00Z');
+    await getDb().insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source: 'lesson', result: 'correct', occurredAt: new Date(midnight - MIN), receivedAt: new Date(midnight + MIN) });
+    await recordSession(me.id, [[midnight, midnight + 5 * MIN]], midnight + 5 * MIN);
+    expect(await rows()).toMatchObject([{ day: '2026-03-11', minutes: 5 }]);
+  });
+
   it('counts an exercise tried again once, also after a break', async () => {
     await answered(1, 'lesson', 'x');
     await recordSession(me.id, [[at(0), at(2)]], at(2));

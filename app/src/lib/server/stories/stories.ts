@@ -5,7 +5,7 @@ import { inOrder } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
-import { countStory, LATE_MS } from '$lib/server/habit/activity';
+import { countStory } from '$lib/server/habit/activity';
 import { clampOccurredAt } from '$lib/server/progress/attempt-log';
 
 /**
@@ -152,7 +152,7 @@ type Reading = {
     readingId: string;
     /** How often each `wordKey` was shown since the learner last asked for its meaning. */
     met: Record<string, number>;
-    /** When the learner finished, by their device: heeded when it was sent long after. */
+    /** When the learner finished, by their device. */
     at?: Date;
   };
 };
@@ -174,9 +174,8 @@ export async function saveReading(userId: string, storyId: string, { position, f
     return times > 0 ? [{ entryId, senseKey: key.slice(key.indexOf('|') + 1), times }] : [];
   });
   const last = sentences.length - 1;
-  const received = new Date();
-  const late = finish?.at && received.getTime() - finish.at.getTime() > LATE_MS;
-  const now = late ? clampOccurredAt(finish.at!, received) : received;
+  const now = new Date();
+  const at = finish?.at ? clampOccurredAt(finish.at, now) : now;
   const { lastPosition, finishedAt, lastReadingId } = userStoryProgress;
   await getDb().transaction(async (tx) => {
     const written = await tx
@@ -186,21 +185,26 @@ export async function saveReading(userId: string, storyId: string, { position, f
         storyId,
         status: finish ? 'finished' : 'started',
         lastPosition: Math.min(position, last),
-        finishedAt: finish && now,
         lastReadingId: finish?.readingId
       })
       .onConflictDoUpdate({
         target: [userStoryProgress.userId, userStoryProgress.storyId],
         set: {
           lastPosition: sql`least(greatest(${lastPosition}, excluded.last_position), ${last}::int)`, // the story may be shorter now
-          ...(finish && { status: 'finished' as const, finishedAt: sql`coalesce(${finishedAt}, excluded.finished_at)`, lastReadingId: finish.readingId })
+          ...(finish && { status: 'finished' as const, lastReadingId: finish.readingId })
         },
         setWhere: finish && sql`${lastReadingId} IS DISTINCT FROM excluded.last_reading_id`
       })
-      .returning({ finishedAt });
+      .returning({ storyId: userStoryProgress.storyId });
     if (written.length) await recordExposures(tx, userId, exposures);
-    // `finishedAt` is the first finish only, so a story read again is counted once.
-    if (finish && written[0]?.finishedAt?.getTime() === now.getTime()) await countStory(tx, userId, storyId, now);
+    if (!finish) return;
+    // `finishedAt` is the first finish only. The row comes back only from the change to finished, so it is counted once.
+    const first = await tx
+      .update(userStoryProgress)
+      .set({ finishedAt: at })
+      .where(and(eq(userStoryProgress.userId, userId), eq(userStoryProgress.storyId, storyId), isNull(finishedAt)))
+      .returning({ storyId: userStoryProgress.storyId });
+    if (first.length) await countStory(tx, userId, storyId, at);
   });
   return true;
 }

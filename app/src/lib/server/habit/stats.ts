@@ -4,7 +4,7 @@ import { dayOf, mondayOf, plusDays } from '$lib/habit/days';
 import { getDb } from '$lib/server/db';
 
 export const WEEKS = 12;
-/** "Active again after n days" means on any of the seven days from day n after the day of sign-up. */
+/** Active again "in days 7 to 13" and "in days 30 to 36" after the day of sign-up: a week from each of these. */
 export const RETURN_AFTER = [7, 30] as const;
 
 export type WeekStats = {
@@ -25,6 +25,8 @@ export async function ownerStats(now = Date.now()): Promise<WeekStats[]> {
   // Days and weeks are UTC, as `user_daily` keeps them.
   const back = (n: number) => sql`count(*) FILTER (WHERE EXISTS (SELECT 1 FROM user_daily d WHERE d.user_id = u.id
     AND d.active_ms > 0 AND d.day BETWEEN u.day + ${n}::int AND u.day + ${n + 6}::int))::int`;
+  // shortcut: reads every row of user_daily in the twelve weeks; fine up to some tens of thousands of rows,
+  // add an index on `day` when the page gets slow.
   const [accounts, activity] = await Promise.all([
     db.execute<{ week: string; signups: number; back7: number; back30: number }>(sql`
       SELECT to_char(date_trunc('week', u.day), 'YYYY-MM-DD') AS week, count(*)::int AS signups,

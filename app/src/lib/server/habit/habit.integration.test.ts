@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { asc, eq } from 'drizzle-orm';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { srsItems, stories, userDaily } from '$lib/server/db/schema';
@@ -19,6 +19,7 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
   beforeEach(async () => {
     me = await getOrCreateUserByEmail(`habit-${randomUUID()}@example.com`);
   });
+  afterEach(() => void vi.useRealTimers());
   const days = () => getDb().select().from(userDaily).where(eq(userDaily.userId, me.id)).orderBy(asc(userDaily.day));
   const event = (source: 'review' | 'lesson', eventId = randomUUID(), occurredAt = new Date()) =>
     getDb().transaction((tx) => logEvent(tx, me.id, { source, eventId, occurredAt, result: 'correct' }));
@@ -37,18 +38,71 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
     expect(await days()).toMatchObject([{ stories: 1, activeMs: story.minutes * 60_000 }]);
   });
 
-  it('counts a story finished without a connection on the day it was finished', async () => {
-    const finishedAt = new Date(Date.now() - 3 * 864e5);
-    await saveReading(me.id, 'story-smoke-test', { position: 99, finish: { readingId: randomUUID(), met: {}, at: finishedAt } });
-    expect(await days()).toMatchObject([{ day: finishedAt.toISOString().slice(0, 10), stories: 1 }]);
+  const finishStory = (at?: Date, readingId: string = randomUUID(), story = 'story-smoke-test') =>
+    saveReading(me.id, story, { position: 99, finish: { readingId, met: {}, at } });
+  const dayBefore = () => new Date(new Date().setUTCHours(0, 0, 0, 0) - 60_000); // 23:59 yesterday
+
+  it('counts a story on the day the learner finished it, however late it arrives', async () => {
+    // Given at 23:59, delivered at 00:02.
+    const at = dayBefore();
+    vi.setSystemTime(at.getTime() + 3 * 60_000);
+    await finishStory(at);
+    vi.useRealTimers();
+    expect(await days()).toMatchObject([{ day: at.toISOString().slice(0, 10), stories: 1 }]);
   });
 
-  it('counts a lesson completed once, and a drill round for every ten answers', async () => {
-    const lessonExercises = await getDb().execute<{ id: string }>(`SELECT id FROM exercises WHERE lesson_id = 'a1-smoke-test' AND retired_at IS NULL` as never);
-    for (const { id } of [...lessonExercises.rows, ...lessonExercises.rows]) await recordAttempt(me.id, id, 'correct');
-    const [item] = await drillItems('drill-accusative');
-    for (let i = 0; i < 10; i++) await recordDrillAnswer(me.id, item.ref, 'correct');
-    expect(await days()).toMatchObject([{ lessons: 1, drills: 1 }]);
+  it('counts the same finish once, and two readings of one story at one time once', async () => {
+    const [at, readingId] = [dayBefore(), randomUUID()];
+    for (const id of [readingId, readingId, randomUUID()]) await finishStory(at, id);
+    expect(await days()).toMatchObject([{ stories: 1 }]);
+  });
+
+  it('counts two stories finished at one time once each', async () => {
+    const at = dayBefore();
+    await finishStory(at);
+    await finishStory(at, randomUUID(), 'story-reader-test');
+    expect(await days()).toMatchObject([{ stories: 2 }]);
+  });
+
+  it('holds a finish time from the browser to the last 30 days', async () => {
+    await finishStory(new Date('2999-01-01T00:00:00Z'));
+    await finishStory(new Date('2000-01-01T00:00:00Z'), randomUUID(), 'story-reader-test');
+    const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+    expect((await days()).map((d) => d.day)).toEqual([day(Date.now() - 30 * 864e5), day(Date.now())]);
+  });
+
+  it('counts a lesson completed once', async () => {
+    const lesson = await getDb().execute<{ id: string }>(`SELECT id FROM exercises WHERE lesson_id = 'a1-smoke-test' AND retired_at IS NULL` as never);
+    for (const { id } of [...lesson.rows, ...lesson.rows]) await recordAttempt(me.id, id, 'correct');
+    expect(await days()).toMatchObject([{ lessons: 1 }]);
+  });
+
+  /** `length` answers of a drill; the last says that it ends the round, unless the round is left before it. */
+  const play = async (length: number, { left = false } = {}) => {
+    const items = await drillItems('drill-accusative');
+    const events = Array.from({ length }, (_, i) => ({ ref: items[i % items.length].ref, eventId: randomUUID(), endsRound: !left && i === length - 1 }));
+    for (const { ref, ...event } of events) await recordDrillAnswer(me.id, ref, 'correct', event);
+    return events.at(-1)!;
+  };
+  const drillRounds = async () => (await days())[0].drills;
+
+  it('counts a round of 20 questions once, and a round of 5 once', async () => {
+    await play(20);
+    expect(await drillRounds()).toBe(1);
+    await play(5);
+    expect(await drillRounds()).toBe(2);
+  });
+
+  it('counts no round for two that were left halfway', async () => {
+    await play(10, { left: true });
+    await play(10, { left: true });
+    expect(await drillRounds()).toBe(0);
+  });
+
+  it('counts the round once when its last answer is sent twice', async () => {
+    const { ref, ...last } = await play(5);
+    await recordDrillAnswer(me.id, ref, 'correct', last);
+    expect(await drillRounds()).toBe(1);
   });
 
   it('shows today against the goal, the days of the week and no card without a week before', async () => {

@@ -1,4 +1,6 @@
 // Days are `YYYY-MM-DD`, in UTC, as `user_daily` keeps them.
+// shortcut: a learner far from UTC sees the day change in their afternoon or morning;
+// use their time zone once an account has one.
 export const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 export const plusDays = (day: string, n: number) => dayOf(Date.parse(day) + n * 864e5);
 export const mondayOf = (day: string) => plusDays(day, -((new Date(day).getUTCDay() + 6) % 7));
