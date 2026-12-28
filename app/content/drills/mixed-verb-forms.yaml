@@ -1,0 +1,217 @@
+id: drill-mixed-verb-forms
+title: "Now, yesterday, if only: verb forms mixed"
+skill: definite-vs-indefinite
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:definite-trigger"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-every-morning
+    ask: form
+    hu: "Minden reggel ___ egy újságot."
+    en: "Every morning I ___ a newspaper."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { vesz: buy, kap: get, hoz: bring, visz: take, keres: look for, kér: ask for, lát: see }
+  - id: you-all-why-not
+    ask: form
+    hu: "Ti miért nem ___ semmit?"
+    en: "Why aren't you (plural) ___ anything?"
+    pos: verb
+    tags: [2pl, indefinite, present]
+    why: "Semmit (nothing, anything) as the object goes with the indefinite forms."
+    fillers: { eszik: eating, iszik: drinking, csinál: doing, vesz: buying, kér: asking for, olvas: reading, ír: writing }
+  - id: peter-never-me
+    ask: form
+    hu: "Péter engem soha nem ___."
+    en: "Péter never ___ me."
+    pos: verb
+    tags: [3sg, indefinite, present]
+    why: "With engem (me) as the object, he and she take the indefinite form."
+    fillers: { hív: calls, kérdez: asks, ért: understands, zavar: disturbs, vár: waits for, lát: sees, keres: looks for }
+  - id: we-this-table
+    ask: form
+    hu: "Mi ezt az asztalt ___."
+    en: "We are ___ this table."
+    pos: verb
+    tags: [1pl, definite, present]
+    fillers: { vesz: buying, választ: choosing, visz: taking, árul: selling, hoz: bringing, kér: asking for, mutat: showing }
+  - id: you-why-the-neighbours
+    ask: form
+    hu: "Te miért ___ a szomszédokat?"
+    en: "Why do you ___ the neighbours?"
+    pos: verb
+    tags: [2sg, definite, present]
+    fillers: { utál: hate, szeret: like, hív: call, kérdez: ask, figyel: watch, hallgat: listen to, követ: follow }
+  - id: i-always-you-all
+    ask: form
+    hu: "Én mindig ___ titeket."
+    en: "I always ___ you (plural)."
+    pos: verb
+    tags: [1sg, object-2nd, present]
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."
+    fillers: { lát: see, hall: hear, vár: wait for, ért: understand, hallgat: listen to, figyel: watch, keres: look for }
+  - id: grandmother-a-lot
+    ask: form
+    hu: "A nagymamám egész életében sokat ___."
+    en: "My grandmother ___ a lot all her life."
+    pos: verb
+    tags: [3sg, indefinite, past]
+    fillers: { dolgozik: worked, olvas: read, utazik: travelled, főz: cooked, sétál: walked, énekel: sang, beszél: talked, tanul: studied }
+  - id: friends-last-summer
+    ask: form
+    hu: "Tavaly nyáron a barátaim nálunk ___."
+    en: "Last summer my friends ___ at our place."
+    pos: verb
+    tags: [3pl, indefinite, past]
+    fillers: { alszik: slept, lakik: lived, eszik: ate, dolgozik: worked, pihen: rested, tanul: studied }
+  - id: peter-the-bill
+    ask: form
+    hu: "A számlát végül Péter ___."
+    en: "In the end it was Péter who ___ the bill."
+    pos: verb
+    tags: [3sg, definite, past]
+    fillers: { fizet: paid, kér: asked for, ír: wrote, hoz: brought, kap: got, keres: looked for, küld: sent }
+  - id: we-not-this-question
+    ask: form
+    hu: "Mi ezt a kérdést nem ___."
+    en: "We didn't ___ this question."
+    pos: verb
+    tags: [1pl, definite, past]
+    fillers: { ért: understand, hall: hear, olvas: read, lát: see, szeret: like, ismer: know }
+  - id: i-saw-you
+    ask: form
+    hu: "Tegnap este ___ téged."
+    en: "Yesterday evening I ___ you."
+    pos: verb
+    tags: [1sg, object-2nd, past]
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek, in the past too."
+    fillers: { lát: saw, hív: called, vár: waited for, keres: looked for, hall: heard, figyel: watched }
+  - id: i-if-i-were-rich
+    ask: form
+    hu: "Ha gazdag lennék, ___ egy hajót."
+    en: "If I were rich, I would ___ a boat."
+    pos: verb
+    tags: [1sg, indefinite, conditional, present]
+    fillers: { épít: build, keres: look for, tervez: design, rendel: order, választ: choose, kér: ask for }
+  - id: they-too-if-time
+    ask: form
+    hu: "Ha lenne idejük, ők is ___."
+    en: "If they had time, they would ___ too."
+    pos: verb
+    tags: [3pl, indefinite, conditional, present]
+    fillers: { tanul: study, olvas: read, főz: cook, énekel: sing, táncol: dance, sétál: walk, pihen: rest, utazik: travel }
+  - id: you-when-this-letter
+    ask: form
+    hu: "Te mikor ___ ezt a levelet?"
+    en: "When would you ___ this letter?"
+    pos: verb
+    tags: [2sg, definite, conditional, present]
+    fillers: { ír: write, küld: send, olvas: read, visz: take, hoz: bring, kér: ask for, fordít: translate }
+  - id: parents-this-flat
+    ask: form
+    hu: "A szüleim ezt a lakást ___."
+    en: "My parents would ___ this flat."
+    pos: verb
+    tags: [3pl, definite, conditional, present]
+    fillers: { vesz: buy, választ: choose, fest: paint, kér: ask for, szeret: like, ajánl: recommend }
+  - id: lets-something
+    ask: form
+    hu: "Ma este együtt ___ valamit!"
+    en: "Let's ___ something together tonight!"
+    pos: verb
+    tags: [1pl, indefinite, subjunctive, present]
+    why: "Valamit (something) as the object goes with the indefinite forms, in commands too."
+    fillers: { főz: cook, eszik: eat, iszik: drink, néz: watch, olvas: read, játszik: play, csinál: do, tanul: study }
+  - id: formal-dont-anna
+    ask: form
+    hu: "Kérem, ne ___ Annát!"
+    en: "Please don't ___ Anna! (formal, to one person)"
+    pos: verb
+    tags: [3sg, definite, subjunctive, present]
+    fillers: { zavar: disturb, hív: call, kérdez: ask, keres: look for, vár: wait for, bánt: hurt, figyel: watch, hibáztat: blame }
+  - id: children-nothing
+    ask: form
+    hu: "Gyerekek, ne ___ semmit!"
+    en: "Children, don't ___ anything! (informal, to several people)"
+    pos: verb
+    tags: [2pl, indefinite, subjunctive, present]
+    why: "Semmit (nothing, anything) as the object goes with the indefinite forms, in commands too."
+    fillers: { eszik: eat, iszik: drink, mond: say, csinál: do, olvas: read, kér: ask for, ír: write, hoz: bring }
+  - id: we-would-buy
+    ask: choice
+    hu: "Ha több pénzünk lenne, ___ egy házat."
+    en: "If we had more money, we would buy a house."
+    options: ["vennénk", "veszünk", "vettünk"]
+    answer: "vennénk"
+    why: "What we would do if things were different: the conditional."
+  - id: peter-asked-for-the-bill
+    ask: choice
+    hu: "Péter tegnap ___ a számlát."
+    en: "Péter asked for the bill yesterday."
+    options: ["kérte", "kért", "kéri"]
+    answer: "kérte"
+    why: "The past, and the object is a számlát (the bill): definite."
+  - id: have-you-seen
+    ask: choice
+    hu: "Te már ___ ezt a filmet?"
+    en: "Have you seen this film yet?"
+    options: ["láttad", "láttál", "látod"]
+    answer: "láttad"
+    why: "The past, and the object is ezt a filmet (this film): definite."
+  - id: wait-a-minute
+    ask: choice
+    hu: "Kérem, ___ egy percet!"
+    en: "Please wait a minute! (formal, to one person)"
+    options: ["várjon", "várja", "vár"]
+    answer: "várjon"
+    why: "A request to one person you call Ön. Egy percet (a minute) says how long, and there is no definite object: indefinite."
+  - id: children-studied
+    ask: choice
+    hu: "A gyerekek tavaly két nyelvet ___."
+    en: "The children studied two languages last year."
+    options: ["tanultak", "tanulták", "tanulnak"]
+    answer: "tanultak"
+    why: "The past, and the object is két nyelvet (two languages), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: dont-shout
+    ask: choice
+    hu: "Gyerekek, ne ___ a szobában!"
+    en: "Children, don't shout in the room! (informal, to several people)"
+    options: ["kiabáljatok", "kiabáltok", "kiabáltatok"]
+    answer: "kiabáljatok"
+    why: "Ne (don't) goes with the command form."
+  - id: i-wouldnt-take-it
+    ask: choice
+    hu: "Én a helyedben nem ___ ezt a munkát."
+    en: "In your place I wouldn't take on this job."
+    options: ["vállalnám", "vállalnék", "vállaltam"]
+    answer: "vállalnám"
+    why: "The conditional, and the object is ezt a munkát (this job): definite."
+  - id: we-never-drink
+    ask: choice
+    hu: "Mi soha nem ___ kávét."
+    en: "We never drink coffee."
+    options: ["iszunk", "isszuk", "ittunk"]
+    answer: "iszunk"
+    why: "The present, and the object is kávét (coffee), with no a or az (the) and no owner: indefinite."
+  - id: anna-wrote-this-song
+    ask: choice
+    hu: "Ezt a dalt Anna ___."
+    en: "It was Anna who wrote this song."
+    options: ["írta", "írt", "írná"]
+    answer: "írta"
+    why: "The past, and the object is ezt a dalt (this song): definite."
+  - id: i-wait-for-you-all
+    ask: choice
+    hu: "Holnap az állomáson ___ titeket."
+    en: "Tomorrow I'll wait for you (plural) at the station."
+    options: ["várlak", "várok", "várom"]
+    answer: "várlak"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."

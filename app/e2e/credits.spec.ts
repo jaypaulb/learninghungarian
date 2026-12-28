@@ -21,6 +21,7 @@ test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await shots(page, 'S01', 'credits');
   await shots(page, 'W03', 'credits');
   await expect(page.getByRole('row', { name: /FLUX/ })).toContainText('Apache 2.0');
+  await expect(page.getByRole('row', { name: /OpenAI/ })).toContainText('OpenAI terms of use');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); // the new row is the second to last
   await shots(page, 'R07', 'credits');

@@ -15,6 +15,7 @@
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
     { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
     { name: 'FLUX.2 [klein] 4B, by Black Forest Labs', use: 'Making the illustrations', licence: 'Apache 2.0', url: 'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B' },
+    { name: 'OpenAI image generation', use: 'Making some of the illustrations', licence: 'OpenAI terms of use', url: 'https://openai.com/policies/row-terms-of-use/' },
     { name: 'ElevenLabs', use: 'Spoken audio served on this site', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
   ];
 </script>

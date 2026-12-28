@@ -1,0 +1,123 @@
+id: drill-past-definite
+title: "Who wrote the letter? The past with a definite object"
+skill: past-tense
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:past-definite"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-the-film
+    ask: form
+    hu: "A filmet tegnap ___."
+    en: "It was yesterday that I ___ the film."
+    pos: verb
+    tags: [1sg, definite, past]
+    why: "In the past, the definite and the indefinite I forms are the same."
+    fillers: { néz: watched, lát: saw, kap: got, kér: asked for, hoz: brought, küld: sent, választ: chose, rendel: ordered }
+  - id: i-not-this-song
+    ask: form
+    hu: "Én ezt a dalt nem ___."
+    en: "I didn't ___ this song."
+    pos: verb
+    tags: [1sg, definite, past]
+    why: "In the past, the definite and the indefinite I forms are the same."
+    fillers: { ismer: know, ért: understand, szeret: like, hall: hear, hallgat: listen to, énekel: sing, tanul: learn, játszik: play }
+  - id: you-where-the-key
+    ask: form
+    hu: "Te hol ___ a kulcsot?"
+    en: "Where did you ___ the key?"
+    pos: verb
+    tags: [2sg, definite, past]
+    fillers: { talál: find, keres: look for, lát: see, kap: get, hagy: leave, tart: keep, kér: ask for }
+  - id: you-this-book
+    ask: form
+    hu: "Te ___ ezt a könyvet?"
+    en: "Did you ___ this book?"
+    pos: verb
+    tags: [2sg, definite, past]
+    fillers: { olvas: read, kér: ask for, keres: look for, szeret: like, ismer: know, lát: see, ír: write, hoz: bring }
+  - id: you-why-the-letter
+    ask: form
+    hu: "Te miért ___ a levelet?"
+    en: "Why did you ___ the letter?"
+    pos: verb
+    tags: [2sg, definite, past]
+    fillers: { ír: write, küld: send, olvas: read, hoz: bring, visz: take, kér: ask for, keres: look for }
+  - id: who-the-soup
+    ask: form
+    hu: "Ki ___ a levest?"
+    en: "Who ___ the soup?"
+    pos: verb
+    tags: [3sg, definite, past]
+    fillers: { főz: cooked, hoz: brought, kér: asked for, eszik: ate, készít: made, fizet: paid for, rendel: ordered, visz: took }
+  - id: peter-the-letter
+    ask: form
+    hu: "A levelet Péter ___."
+    en: "It was Péter who ___ the letter."
+    pos: verb
+    tags: [3sg, definite, past]
+    fillers: { ír: wrote, küld: sent, hoz: brought, olvas: read, talál: found, kap: got, kér: asked for, visz: took }
+  - id: anna-the-house
+    ask: form
+    hu: "A házat Anna ___."
+    en: "It was Anna who ___ the house."
+    pos: verb
+    tags: [3sg, definite, past]
+    fillers: { vesz: bought, talál: found, választ: chose, fest: painted, épít: built, fizet: paid for, tervez: designed, rajzol: drew }
+  - id: anna-not-that
+    ask: form
+    hu: "Anna nem ___, hogy itt vagyok."
+    en: "Anna didn't ___ that I was here."
+    pos: verb
+    tags: [3sg, definite, past]
+    why: "The object is a whole clause with hogy (that), and that goes with the definite forms."
+    fillers: { tud: know, lát: see, hall: hear, hisz: believe, érez: feel, ír: write }
+  - id: we-peter
+    ask: form
+    hu: "Mi is ___ Pétert."
+    en: "We ___ Péter too."
+    pos: verb
+    tags: [1pl, definite, past]
+    fillers: { lát: saw, hall: heard, ismer: knew, vár: waited for, keres: looked for, hív: called, szeret: loved, ért: understood }
+  - id: we-the-tickets
+    ask: form
+    hu: "Mi tegnap ___ a jegyeket."
+    en: "It was yesterday that we ___ the tickets."
+    pos: verb
+    tags: [1pl, definite, past]
+    fillers: { vesz: bought, kap: got, hoz: brought, keres: looked for, rendel: ordered, foglal: booked, fizet: paid for, küld: sent }
+  - id: you-all-where-the-dog
+    ask: form
+    hu: "Ti hol ___ a kutyát?"
+    en: "Where did you (plural) ___ the dog?"
+    pos: verb
+    tags: [2pl, definite, past]
+    fillers: { lát: see, talál: find, keres: look for, hagy: leave, vesz: buy, hall: hear, kap: get }
+  - id: you-all-this-music
+    ask: form
+    hu: "Ti is ___ ezt a zenét?"
+    en: "Did you (plural) ___ this music too?"
+    pos: verb
+    tags: [2pl, definite, past]
+    fillers: { hall: hear, hallgat: listen to, szeret: like, ismer: know, választ: choose, kér: ask for, utál: hate }
+  - id: neighbours-anna
+    ask: form
+    hu: "A szomszédok ___ Annát."
+    en: "The neighbours ___ Anna."
+    pos: verb
+    tags: [3pl, definite, past]
+    fillers: { lát: saw, hall: heard, ismer: knew, szeret: loved, hív: called, keres: looked for, vár: waited for, kérdez: asked }
+  - id: they-the-bread
+    ask: form
+    hu: "A kenyeret ők ___."
+    en: "It was they who ___ the bread."
+    pos: verb
+    tags: [3pl, definite, past]
+    fillers: { süt: baked, hoz: brought, vesz: bought, eszik: ate, kér: asked for, visz: took, kap: got, fizet: paid for }
