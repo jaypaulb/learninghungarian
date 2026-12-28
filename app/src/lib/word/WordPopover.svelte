@@ -3,6 +3,7 @@
   import type { WordState } from '$lib/server/words/state';
   // Not loaded on its own: a tap is one request.
   import WordActions, { remember } from './WordActions.svelte';
+  import { partOfSpeech } from './entry';
 
   type Reading = Omit<Candidate, 'entryId'> & { entryId: number | null; entryPath: string | null };
   type Answer =
@@ -17,11 +18,6 @@
   // The same word of the same sentence is not asked again; the oldest answer goes first.
   const cache = new Map<string, Answer>();
   const CACHE_MAX = 200;
-
-  const PARTS_OF_SPEECH: Record<string, string> = {
-    adj: 'adjective', adv: 'adverb', conj: 'conjunction', det: 'determiner', intj: 'interjection',
-    name: 'name', num: 'number', postp: 'postposition', prep: 'preposition', pron: 'pronoun'
-  };
 </script>
 
 <script lang="ts">
@@ -116,8 +112,6 @@
     if (answer.chosenByModel) return `${start}Probably the first reading below, judging by the sentence. It could be wrong.`;
     return `${start}${readings.length > 1 ? 'This spelling can be read in more than one way.' : 'This reading is not certain.'}`;
   });
-
-  const pos = (p: string) => PARTS_OF_SPEECH[p] ?? p;
 </script>
 
 {#snippet details(reading: Reading)}
@@ -164,7 +158,7 @@
 
 {#snippet name(reading: Reading)}
   <span lang="hu" class="text-base font-bold text-text-strong">{reading.lemma}</span>
-  <span class="text-text-muted">{pos(reading.pos)}</span>
+  <span class="text-text-muted">{partOfSpeech(reading.pos)}</span>
   {#each reading.usage ?? [] as usage}<span class="rounded bg-warning-tint px-1.5 text-xs font-semibold text-warning-strong">{usage}</span>{/each}
 {/snippet}
 

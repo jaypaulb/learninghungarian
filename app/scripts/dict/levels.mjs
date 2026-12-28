@@ -88,3 +88,23 @@ export async function applyLevels(client, rows) {
 
 export const LEVELS_FILE = new URL('../../content/wordlists/levels.tsv', import.meta.url);
 export const readLevelsFile = () => parseLevels(readFileSync(LEVELS_FILE, 'utf8'));
+
+/** @typedef {{ lemma: string, pos: string, gloss: string }} Entry */
+
+// Parts of speech that are not words of running text; used only where a spelling has nothing else.
+const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'prefix', 'infix', 'interfix', 'circumfix', 'abbrev']);
+const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'before', 'also', 'i', 'you', 'it']);
+
+/** Words only, unless there is nothing else under this spelling. */
+export const words = (/** @type {Entry[]} */ list) => {
+  const found = list.filter((e) => !NOT_WORDS.has(e.pos));
+  return found.length ? found : list;
+};
+
+/** Of homographs, those whose meaning shares a word with `english`; all of them if none does. */
+export function byMeaning(/** @type {Entry[]} */ entries, /** @type {string} */ english) {
+  const found = words(entries);
+  const want = (english.replace(/\(.*?\)/g, ' ').toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !STOP.has(w));
+  const matching = found.filter((e) => want.some((w) => new RegExp(`\\b${w}\\b`, 'i').test(e.gloss)));
+  return matching.length ? matching : found;
+}
