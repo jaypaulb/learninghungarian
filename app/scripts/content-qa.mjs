@@ -1,0 +1,122 @@
+// `npm run content:qa`: checks every piece of Hungarian content and writes content-qa-report.md.
+// Exit 1 on an error; --strict also on a warning. See docs/content-authoring.md, "Content checks".
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { analyze, spell } from '../src/lib/server/nlp/client.ts';
+import { contentTypes } from './content-types.mjs';
+import { checkAnswerKeys, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, parseAllowlist } from './qa-checks.mjs';
+
+const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
+const CACHE = '.content-qa-cache.json';
+const REPORT = 'content-qa-report.md';
+const strict = process.argv.includes('--strict');
+if (process.argv.slice(2).some((a) => a !== '--strict')) throw new Error('usage: npm run content:qa [-- --strict]');
+
+const strings = [];
+const items = [];
+const skipped = [];
+for (const type of contentTypes) {
+  const docs = type.discover(CONTENT_DIR, { includeDrafts: true });
+  if (!type.hungarianStrings || !type.items) {
+    skipped.push(`content type "${type.name}" does not say which strings are Hungarian: nothing of it was checked`);
+    continue;
+  }
+  strings.push(...type.hungarianStrings(docs));
+  items.push(...type.items(docs));
+}
+const allowFile = `${CONTENT_DIR}/qa-allowlist.txt`;
+const allow = parseAllowlist(existsSync(allowFile) ? readFileSync(allowFile, 'utf8') : '', allowFile);
+const findings = [...allow.errors, ...checkAnswerKeys(items), ...checkConsistency(items), ...checkTranslations(items)];
+
+// The mock of the language service knows every word, so without an address nothing may be asked of it.
+let model;
+if (process.env.NLP_BASE_URL) {
+  try {
+    const res = await fetch(`${process.env.NLP_BASE_URL}/health`, { signal: AbortSignal.timeout(5000) });
+    if (res.ok) model = (await res.json()).modelVersion;
+  } catch {
+    // reported below
+  }
+}
+
+/** Lemmas from the language service, kept between runs: analysis is the slow part. */
+async function lemmas(/** @type {string[]} */ words) {
+  let cache = { model, lemmas: /** @type {Record<string, string>} */ ({}) };
+  if (existsSync(CACHE)) {
+    const old = JSON.parse(readFileSync(CACHE, 'utf8'));
+    if (old.model === model) cache = old;
+  }
+  const todo = words.filter((w) => !(w in cache.lemmas));
+  for (let i = 0; i < todo.length; i += 500) {
+    const text = todo.slice(i, i + 500).join('\n');
+    for (const t of (await analyze(text)).sentences.flatMap((s) => s.tokens)) cache.lemmas[t.text] = t.lemma;
+  }
+  writeFileSync(CACHE, JSON.stringify(cache));
+  return new Map(words.filter((w) => w in cache.lemmas).map((w) => [w, cache.lemmas[w]]));
+}
+
+if (model) {
+  const spelled = await checkSpelling(strings, spell, allow.words);
+  findings.push(...spelled);
+} else skipped.push('the language service is not running (NLP_BASE_URL): spelling was NOT checked');
+
+// The dictionary, through the app's own readers, which hide retired words.
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' });
+try {
+  const { liveEntries, liveForms } = await vite.ssrLoadModule('/src/lib/server/dict/live.ts');
+  const { getDb } = await vite.ssrLoadModule('/src/lib/server/db/index.ts');
+  const { dictEntries, dictForms } = await vite.ssrLoadModule('/src/lib/server/db/schema.ts');
+  const { inArray } = await vite.ssrLoadModule('drizzle-orm');
+  const spellings = (/** @type {string[]} */ list) => [...new Set(list.flatMap((w) => [w, w.toLowerCase()]))];
+  try {
+    const known = async (/** @type {string[]} */ list) => {
+      if (!list.length) return new Set();
+      const all = spellings(list);
+      const [forms, entries] = await Promise.all([liveForms(inArray(dictForms.form, all)), liveEntries(inArray(dictEntries.lemma, all))]);
+      const have = new Set([...forms.map((f) => f.form), ...entries.map((e) => e.lemma)]);
+      return new Set(list.filter((w) => have.has(w) || have.has(w.toLowerCase())));
+    };
+    const forms = async (/** @type {string[]} */ list) => {
+      if (!list.length) return [];
+      const [rows, entries] = await Promise.all([liveForms(inArray(dictForms.form, list)), liveEntries(inArray(dictEntries.lemma, list))]);
+      return [...rows.filter((r) => !r.uncertain), ...entries.map((e) => ({ form: e.lemma, tags: [] }))];
+    };
+    // Both run before either is added: a database that fails half way leaves no half result.
+    const found = [
+      ...(await checkRecognition(strings, known, model ? lemmas : null, allow.words)),
+      ...(await checkNumerals(strings, forms))
+    ];
+    findings.push(...found);
+  } catch (e) {
+    const { message, cause } = /** @type {Error & { cause?: Error }} */ (e);
+    skipped.push(`the dictionary could not be read, so words and numerals were NOT checked: ${cause?.message ?? message.split('\n')[0]}`);
+  } finally {
+    if (process.env.DATABASE_URL) await getDb().$client.end();
+  }
+} finally {
+  await vite.close();
+}
+
+const errors = findings.filter((f) => f.severity === 'error').length;
+const warnings = findings.length - errors;
+const byFile = Map.groupBy(findings, (f) => f.file);
+writeFileSync(
+  REPORT,
+  [
+    '# Content checks',
+    '',
+    `${skipped.length ? '**PARTIAL RESULT.** ' : ''}${strings.length} Hungarian strings, ${errors} errors, ${warnings} warnings.`,
+    ...skipped.map((s) => `\n- Skipped: ${s}`),
+    ...[...byFile.keys()].sort().flatMap((file) => [
+      '',
+      `## ${file}`,
+      '',
+      ...byFile.get(file).map((f) => `- ${f.severity} (${f.check}) \`${f.at}\`: ${f.message}`)
+    ]),
+    ''
+  ].join('\n')
+);
+for (const f of findings.filter((f) => strict || f.severity === 'error')) console.error(`${f.file} ${f.at}: ${f.message}`);
+for (const s of skipped) console.log(`content:qa PARTIAL: ${s}`);
+console.log(`content:qa: ${errors} errors, ${warnings} warnings in ${strings.length} strings. Report: app/${REPORT}`);
+process.exitCode = errors || (strict && warnings) ? 1 : 0;

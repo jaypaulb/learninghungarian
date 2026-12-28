@@ -7,14 +7,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh
 source scripts/dev-env.sh
-# Tests use the mock, even when dev-env.sh found a running language service.
+# Tests use the mock, even when dev-env.sh found a running language service. The content checks
+# use the real one.
+nlp_url="${NLP_BASE_URL:-}"
 unset NLP_BASE_URL TTS_BASE_URL
 
-steps=(setup types unit stack browser a11y)
+steps=(setup types unit content stack browser a11y)
 fast=0
 case "${1:-}" in
   '') ;;
-  --fast) fast=1; steps=(setup types unit) ;;
+  --fast) fast=1; steps=(setup types unit content) ;;
   *) echo "verify.sh: unknown option '$1'. Usage: scripts/verify.sh [--fast]" >&2; exit 1 ;;
 esac
 
@@ -22,6 +24,7 @@ declare -A label=(
   [setup]='Setup is current'
   [types]='Type check'
   [unit]='Unit and database tests'
+  [content]='Content checks'
   [stack]='Test stack'
   [browser]='Browser tests'
   [a11y]='Accessibility tests'
@@ -93,6 +96,18 @@ unit() {
   return "$status"
 }
 
+content() {
+  if [ -z "$nlp_url" ] || ! curl -sf -m 5 -o /dev/null "$nlp_url/health"; then
+    echo "content checks skipped: language service not running (scripts/dev-setup.sh --with-nlp starts it)"
+    result[content]=skipped
+    detail[content]='language service not running'
+    return
+  fi
+  result[content]=FAILED
+  NLP_BASE_URL="$nlp_url" npm --prefix app run content:qa
+  result[content]=passed
+}
+
 playwright() { # playwright <step> <playwright options...>
   local s="$1" status=0
   shift
@@ -105,6 +120,8 @@ playwright() { # playwright <step> <playwright options...>
 run setup setup_current
 run types npm --prefix app run check
 run unit unit
+printf '\n==> %s\n' "${label[content]}"
+content
 if [ "$fast" = 0 ]; then
   run stack scripts/test-stack.sh up
   run browser playwright browser --grep-invert @a11y

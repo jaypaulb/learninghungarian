@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { blockStrings, collector, exerciseStrings, srsStrings } from './content-strings.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -19,6 +20,10 @@ import { loadManifest, requireAudio } from './audio-manifest.mjs';
  * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
  *   write inside the caller's transaction; returns a summary for the log.
  * @property {(docs: any) => AudioString[]} audioStrings
+ * @property {(docs: any) => import('./content-strings.mjs').HungarianString[]} [hungarianStrings]
+ *   every Hungarian string, for `content:qa`
+ * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} [items]
+ *   what `content:qa` checks for structure: exercises, example blocks, srs items
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -105,7 +110,7 @@ const course = {
         statSync(assessFile);
         const a = assessmentSchema.parse(loadYaml(assessFile));
         if (a.tier !== tierDir) throw new Error(`${assessFile}: tier ${a.tier} != directory ${tierDir}`);
-        assessments.push(a);
+        assessments.push({ ...a, file: assessFile });
       } catch (e) {
         if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'ENOENT') throw e; // missing assessment is fine; bad one is not
       }
@@ -301,6 +306,27 @@ const course = {
       }
     }
     return texts.map((text) => ({ text, voices: 'paired' }));
+  },
+
+  hungarianStrings({ lessons, assessments }) {
+    return [...assessments, ...lessons].flatMap((doc) => {
+      const c = collector(doc.file);
+      c.en(doc.title, 'title');
+      c.en(doc.description, 'description');
+      (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
+      (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      for (const s of doc.srsItems ?? []) srsStrings(c, s, `srsItems[${s.id}]`);
+      for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
+      return c.list;
+    });
+  },
+
+  items({ lessons, assessments }) {
+    return [...assessments, ...lessons].flatMap(({ file, blocks = [], srsItems = [], exercises }) => [
+      ...blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ file, at: `blocks[${i}]`, type: b.type, payload: b.payload })),
+      ...srsItems.map((/** @type {any} */ s) => ({ file, at: `srsItems[${s.id}]`, type: 'srs', id: s.id, payload: s.payload })),
+      ...exercises.map((/** @type {any} */ e) => ({ file, at: `exercises[${e.id}]`, type: e.type, payload: e.payload }))
+    ]);
   }
 };
 
@@ -373,8 +399,61 @@ const exams = {
         examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: 'paired' }] : []))
       )
     );
+  },
+
+  hungarianStrings(papers) {
+    return papers.flatMap((/** @type {any} */ p) => {
+      const c = collector(p.file);
+      c.en(p.title, 'title');
+      c.en(p.description, 'description');
+      for (const s of p.sections) {
+        examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
+          c.either(part.text, `${s.id}.parts[${n}].text`);
+          c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
+          for (const item of part.items) {
+            exerciseStrings(c, item, `${s.id}[${item.id}]`);
+            c.en(item.explanation, `${s.id}[${item.id}].explanation`);
+          }
+        });
+        for (const t of s.tasks ?? []) for (const text of [t.prompt, ...t.points]) c.either(text, `${s.id}.tasks`);
+        for (const stage of s.stages ?? []) for (const text of stage.prompts) c.either(text, `${s.id}.stages`);
+      }
+      return c.list;
+    });
+  },
+
+  items(papers) {
+    return papers.flatMap((/** @type {any} */ p) =>
+      p.sections.flatMap((/** @type {any} */ s) =>
+        examParts(s).flatMap((/** @type {any} */ part) =>
+          part.items.map((/** @type {any} */ i) => ({ file: p.file, at: `${s.id}[${i.id}]`, type: i.type, payload: i.payload }))
+        )
+      )
+    );
   }
 };
 
+// content/placement.yaml is not imported: the app reads it when it is built. Listed here so that
+// content:qa checks it.
+/** @type {ContentType} */
+const placement = {
+  name: 'placement',
+  folders: [],
+  discover(contentDir) {
+    const file = join(contentDir, 'placement.yaml');
+    return existsSync(file) ? { file, items: loadYaml(file).items } : { file, items: [] };
+  },
+  async importAll() {
+    return 'placement not imported';
+  },
+  audioStrings: () => [],
+  hungarianStrings({ file, items }) {
+    const c = collector(file);
+    for (const item of items) exerciseStrings(c, item, `items[${item.id}]`);
+    return c.list;
+  },
+  items: ({ file, items }) => items.map((/** @type {any} */ i) => ({ file, at: `items[${i.id}]`, type: i.type, payload: i.payload }))
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams];
+export const contentTypes = [course, exams, placement];

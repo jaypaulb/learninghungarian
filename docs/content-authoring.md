@@ -43,6 +43,8 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 | `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
 | `importAll(client, docs)` | Writes the documents. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
 | `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes the `f` and `m` voices, `single` only the `n` voice, which is never swapped. |
+| `hungarianStrings(docs)` | Every Hungarian string as `{ text, file, at, kind }` for `content:qa`; `scripts/content-strings.mjs` helps. A type without it is reported as not checked. |
+| `items(docs)` | Exercises, `example` blocks and `srs` items as `{ file, at, type, payload }` for the structural checks. |
 
 In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, context)` from `audio-manifest.mjs`. It fails the import when the manifest lacks the clip. A `single` use of a text that another type made `paired` gets the pair.
 
@@ -71,6 +73,26 @@ Never present our cultural exam's question types or points per question as the o
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
+
+## Content checks (`content:qa`)
+
+`npm run content:qa` (from `app/`, after `source ../scripts/dev-env.sh`) checks every piece of Hungarian content, drafts and the placement test included, and writes `content-qa-report.md`, grouped by file. It exits 1 on an error; `-- --strict` also on a warning. Spelling needs the language service (`scripts/dev-setup.sh --with-nlp`); word and numeral checks need the database. Without one of them the report says **PARTIAL RESULT** and what was not checked. `scripts/verify.sh` runs it when the service is reachable.
+
+| Check | Level | What |
+|---|---|---|
+| spelling | error | a word hunspell does not know |
+| answer-key | error | `sentence_build` tiles that cannot be joined to the answer, `correctIndex` outside the options, two options that read the same, `correct` not among the options, a `fill_blank` prompt without exactly one `___` |
+| answer-key | warning | a comma in a `fill_blank` or `transform` answer |
+| consistency | error | one `srsItems` id with different payloads |
+| recognition | warning | a word the dictionary lacks, also under the service's lemma. It is a note to look at, not proof of a mistake. `scripts/dev-setup.sh --with-dictionary` gives far fewer of them than the sample |
+| numeral | warning | a plural noun after a numeral |
+| translation | warning | an `example` block without English |
+
+**Which text is read.** Fields that are always Hungarian are checked whole, without their notes in brackets. In English text (explanations, most multiple-choice questions) only words with an accented letter are checked, so a Hungarian word there that lost all its accents goes unnoticed.
+
+**Allowlist.** `app/content/qa-allowlist.txt`, one `word # why` per line: names, deliberately wrong options, sound words. A line without a reason is an error. Never allowlist a real mistake; fix it (and bump `version`).
+
+**As a library.** `app/scripts/qa-checks.mjs` exports each check with typed findings; generators pass their own strings and items.
 
 ## Module file (`_module.yaml`)
 
