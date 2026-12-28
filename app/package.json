@@ -22,6 +22,7 @@
     "stories:tokens": "node scripts/story-tools.mjs tokens",
     "stories:review-prompt": "node scripts/story-tools.mjs review-prompt",
     "stories:check": "node scripts/stories-check.mjs",
+    "grammar:check": "node scripts/grammar-check.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "content:qa": "node scripts/content-qa.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",
