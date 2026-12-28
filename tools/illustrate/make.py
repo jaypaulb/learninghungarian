@@ -95,7 +95,7 @@ def real_model():
     free, total = torch.cuda.mem_get_info()
     if total - free > BUSY_GIB * 2**30:
         sys.exit(f"The graphics card is busy ({(total - free) / 2**30:.1f} GiB in use). Try again later.")
-    pipe = Flux2KleinPipeline.from_pretrained(MODEL, revision=REVISION, torch_dtype=torch.bfloat16)
+    pipe = Flux2KleinPipeline.from_pretrained(MODEL, revision=REVISION, dtype=torch.bfloat16)
     pipe.enable_model_cpu_offload()  # one part on the card at a time
 
     def draw(prompt: str, seed: int) -> Image.Image:
