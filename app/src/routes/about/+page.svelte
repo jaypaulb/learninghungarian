@@ -1,5 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
+  import { OFFLINE } from '$lib/features';
 </script>
 
 <Meta title="About, privacy and data · Magyarul" description="What Magyarul is, how its Hungarian lessons are checked, and what it stores about you." path="/about" />
@@ -95,18 +96,18 @@
 
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-heading">What your device keeps for use without a connection</h2>
-    <p>
+    {#if OFFLINE}<p>
       Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
       offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
       <a href="/offline" class="text-action underline">list of what you saved</a>. Pages saved in one account are never
       shown to another, and are removed when another account signs in. What you save without an account becomes the
       account’s that signs in next.
-    </p>
+    </p>{/if}
     <p>
-      Signed in, your browser also keeps each answer, review and finished story until our server has confirmed it: what it was about,
+      Signed in, your browser {#if OFFLINE}also {/if}keeps each answer, review and finished story until our server has confirmed it: what it was about,
       the result, the time, the number of your account and a random number that stops it being counted twice. If your session ends
       in the meantime, it is kept until you sign in again.
-      All of this is removed when you sign out, delete your account or press “Remove everything” on that list.
+      All of this is removed when you sign out{#if OFFLINE}, delete your account or press “Remove everything” on that list{:else} or delete your account{/if}.
       Signing out sets a cookie for it, which is removed as soon as that is done.
     </p>
   </section>

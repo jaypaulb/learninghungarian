@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU } from '$lib/features';
+  import { isSwitchedOff, MENU, OFFLINE } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -26,7 +26,7 @@
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
-    ['offline', 'Without a connection'],
+    ...(OFFLINE ? [['offline', 'Without a connection']] : []),
     ['today', 'Today'],
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
@@ -216,6 +216,7 @@
   {/snippet}
   {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
 
+  {#if OFFLINE}
   {#snippet offline()}
     <p>
       Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
@@ -233,6 +234,7 @@
     </p>
   {/snippet}
   {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
+  {/if}
 
   {#snippet today()}
     <p>

@@ -1,0 +1,76 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: focus
+title: "It was Anna who called: the place before the verb"
+summary: "To single out one person or thing, put it directly before the verb: Anna nyitotta ki az ablakot, It was Anna who opened the window."
+level: B2
+skill: verbal-prefix-position
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-verbal-prefixes]
+related: [word-order, topic-and-comment, prefix-position]
+drill: drill-focus-before-verb
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna nyitotta ki az ablakot"
+  - "Anna kinyitotta az ablakot"
+  - "Csak Anna jött el"
+  - "Nem Anna nyitotta ki, hanem Péter"
+  - "Mindenki eljött"
+  - "Anna is eljött"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Anna kinyitotta az ablakot (Anna opened the window) tells you what Anna did. Anna nyitotta
+        ki az ablakot says that it was Anna, and not somebody else. In a positive sentence the
+        part singled out stands directly before the verb, and a prefix goes behind the verb.
+  - type: prose
+    payload:
+      text: >-
+        In speech this word has the strongest stress, and the verb after it is weak. When there is
+        no prefix and no word such as csak (only), the stress and the order alone show what is
+        singled out.
+  - type: prose
+    payload:
+      text: >-
+        A part with csak (only) usually takes this place when it comes before the verb: Csak Anna
+        jött el (Only Anna came). To deny the singled-out part, put nem before it and not before
+        the verb: Nem Anna nyitotta ki, hanem Péter (It was not Anna who opened it, but Péter).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Plain", "Singled out", "Meaning of the second"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Anna kinyitotta az ablakot.", "Anna nyitotta ki az ablakot.", "It was Anna who opened the window."]
+        - ["Holnap elutazunk.", "Holnap utazunk el.", "It is tomorrow that we are leaving."]
+        - ["Eladtuk az autót.", "Az autót adtuk el.", "It was the car that we sold."]
+        - ["Péter eljött.", "Csak Péter jött el.", "Only Péter came."]
+        - ["Kifizettem a számlát.", "Kártyával fizettem ki a számlát.", "It was by card that I paid the bill."]
+  - type: example
+    payload:
+      hungarian: "Budapesten ismerkedtünk meg."
+      english: "It was in Budapest that we met."
+  - type: example
+    payload:
+      hungarian: "Nem tegnap érkeztem meg, hanem ma."
+      english: "It was not yesterday that I arrived, but today."
+  - type: example
+    payload:
+      hungarian: "Csak két múzeumot néztünk meg."
+      english: "We visited only two museums."
+  - type: callout
+    payload:
+      text: >-
+        In a positive statement mindenki (everybody) and words with is (also) usually leave the
+        prefix on the verb: Mindenki eljött (Everybody came), Anna is eljött (Anna came too).
