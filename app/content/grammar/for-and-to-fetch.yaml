@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: for-and-to-fetch
+title: "For and to fetch: -ért"
+summary: "With -ért you name what you go to get, what you pay for, or the price: kenyérért, for bread. It has only one shape."
+level: B1
+skill: place-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-other-cases]
+related: [to-and-for-someone, until-and-as-far-as]
+drill: drill-for-and-to-fetch
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Elmegyek a boltba kenyérért"
+  - "Mindent megtesz a gyerekekért"
+  - "Hálás vagyok a segítségért"
+  - "Annának vettem ezt a virágot"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -ért is one of the endings that English turns into for. It names what you go to get:
+        Elmegyek a boltba kenyérért (I am going to the shop for bread). It also names either
+        side of an exchange, the thing or the price: a jegyért (for the ticket), ezer
+        forintért (for a thousand forints).
+  - type: prose
+    payload:
+      text: >-
+        It can also give the person or thing you do something for, or the reason for a
+        feeling: Mindent megtesz a gyerekekért (He or she does everything for the children),
+        Hálás vagyok a segítségért (I am grateful for the help). The question miért? (why?)
+        has the same ending.
+  - type: prose
+    payload:
+      text: >-
+        The ending has only one shape, whatever the vowels of the word. A final -a or -e
+        becomes long first: táska, táskáért. In these senses for me, for you and so on are
+        értem, érted, érte, értünk, értetek, értük.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "For"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [causal-final, sg]
+      audioColumns: [2]
+      rows:
+        - ["kenyér", "bread", "kenyérért"]
+        - ["víz", "water", "vízért"]
+        - ["kávé", "coffee", "kávéért"]
+        - ["jegy", "ticket", "jegyért"]
+        - ["csomag", "parcel", "csomagért"]
+        - ["gyerek", "child", "gyerekért"]
+        - ["táska", "bag", "táskáért"]
+  - type: example
+    payload:
+      hungarian: "Mennyit fizettél a jegyért?"
+      english: "How much did you pay for the ticket?"
+  - type: example
+    payload:
+      hungarian: "Kétezer forintért vettem ezt a könyvet."
+      english: "I bought this book for two thousand forints."
+  - type: example
+    payload:
+      hungarian: "Hétkor megyek érted."
+      english: "I'll come for you at seven."
+  - type: callout
+    payload:
+      text: >-
+        The person you buy a present for takes -nak or -nek, not -ért: Annának vettem ezt a
+        virágot (I bought this flower for Anna). For a length of time is not -ért either:
+        két hétig (for two weeks).

@@ -26,7 +26,7 @@
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story']] : []),
+    ...(read ? [['read', 'Reading a story'], ['after-story', 'After a story']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -235,6 +235,19 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet afterStory()}
+      <p>
+        Most stories end with a few questions: “Check your understanding”. At A1 they are in English, later in Hungarian.
+        Without an account, your answers are kept in this browser, as in a lesson.
+      </p>
+      <p>
+        “Words from this story” lists its new words, and for a dialogue some useful phrases. Signed in, “Add to my review”
+        makes one a card in your <a href="/review" class={link}>Review</a>, and “Add all to my review” takes them all.
+        Nothing is added twice. A word our dictionary has no meaning for cannot be added.
+      </p>
+    {/snippet}
+    {@render section('after-story', 'after-story', 'The new words and useful phrases at the end of a story, one of them added to the review.', afterStory)}
   {/if}
 
   {#if paste}
