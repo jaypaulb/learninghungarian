@@ -8,19 +8,23 @@
 -->
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import { EVENTS, track } from '$lib/analytics';
   import { blocksOf, defaultMode, paragraphsOf, senseKey, wordKey, type Mode } from '$lib/engine/reader';
   import type { StoryWords } from '$lib/server/stories/stories';
   import type { StoryToken } from '$lib/engine/story';
   import HuText from '$lib/word/HuText.svelte';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
+  import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
+  import PlayIcon from './PlayIcon.svelte';
+  import StoryPlayer, { silent } from './StoryPlayer.svelte';
   import { changeVisitorCounts, HIDE_DEFAULT, hideAfter, setHideAfter, visitorCounts, type Counts } from './visitor';
 
   type Story = {
     id: string;
     title: string;
     level: string;
-    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[] }[];
+    sentences: { sid: string; hu: string; en: string; speaker: 'a' | 'b' | null; tokens: StoryToken[]; audioUrl: string | null }[];
     next: { id: string; title: string; titleEn: string } | null;
   };
   let {
@@ -55,6 +59,26 @@
   let busy = $state(false);
   let failure = $state('');
   let ending = $state<HTMLElement>();
+
+  // ---- listening ----
+
+  let player = $state<StoryPlayer>();
+  let audio = $state(silent());
+  let listenFirst = $state(false);
+  const hasAudio = sentences.some((s) => s.audioUrl);
+
+  /** Listen first: the text waits until its clip has been heard. */
+  const covered = (index: number) => listenFirst && !!sentences[index].audioUrl && !audio.heard[index];
+  // Sentences that were on the screen while covered: their words are met once the text shows.
+  const waiting = new SvelteSet<number>();
+  $effect(() => {
+    if (mode !== 'interlinear') return;
+    for (const index of waiting) {
+      if (covered(index)) continue;
+      waiting.delete(index);
+      meet(index);
+    }
+  });
 
   onMount(() => {
     before = signedIn ? Object.fromEntries(Object.entries(words).map(([key, w]) => [key, w.exposures])) : visitorCounts();
@@ -97,7 +121,10 @@
   }
 
   function arrive(index: number) {
-    if (mode === 'interlinear') meet(index);
+    if (mode === 'interlinear') {
+      if (covered(index)) waiting.add(index);
+      else meet(index);
+    }
     if (index <= reached) return;
     reached = index;
     if (!signedIn || finished) return;
@@ -134,8 +161,8 @@
     }));
 
   async function reveal(key: string, token: StoryToken, id: string, index: number) {
-    // Meetings up to here end with this look, also in a sentence that scrolled by too fast to be seen.
-    for (let i = 0; i <= index; i++) meet(i);
+    // Meetings up to here end with this look, also in a sentence that scrolled by too fast to be seen, but not in one still covered.
+    for (let i = 0; i <= index; i++) if (!covered(i)) meet(i);
     revealed[key] = true;
     if (!signedIn) changeVisitorCounts((stored) => delete stored[key]);
     else {
@@ -189,10 +216,45 @@
   >
 {/snippet}
 
+{#snippet listen(index: number, inText = false)}
+  {#if sentences[index].audioUrl}
+    {@const playing = audio.playing && audio.current === index}
+    <button
+      type="button"
+      class="{inText ? 'absolute -top-1 left-0' : 'relative mr-2'} grid h-8 w-8 place-items-center rounded-full bg-action-tint text-action after:absolute after:-inset-1.5 after:content-[''] hover:bg-action-line disabled:opacity-60"
+      disabled={!ready}
+      aria-label="{playing ? 'Pause' : 'Play'} sentence {index + 1}"
+      onclick={() => player?.toggle(index)}><PlayIcon name={playing ? 'pause' : 'play'} size={16} /></button
+    >
+    {#if audio.failed[index]}<AudioFailed />{/if}
+    <!-- Under the words the hint stands where “Show sentence” will be. -->
+    {#if covered(index)}<span class={inText ? 'sr-only' : 'absolute bottom-7 left-4 text-sm text-text-muted md:left-6'}>Listen to see the text.</span>{/if}
+  {/if}
+{/snippet}
+
 <div class="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="How to read">
   <button type="button" class={button} disabled={!ready} aria-pressed={mode === 'interlinear'} onclick={() => (mode = 'interlinear')}>English under words</button>
   <button type="button" class={button} disabled={!ready} aria-pressed={mode === 'tap'} onclick={() => (mode = 'tap')}>Tap for help</button>
+  {#if hasAudio}
+    <button
+      type="button"
+      class={button}
+      disabled={!ready}
+      aria-pressed={listenFirst}
+      onclick={() => {
+        audio.heard = {};
+        listenFirst = !listenFirst;
+      }}>Listen first</button
+    >
+  {/if}
 </div>
+
+{#if listenFirst}
+  <p class="mt-3 text-sm text-text-muted">Each sentence shows once you have listened to it.</p>
+{/if}
+{#if hasAudio}
+  <StoryPlayer bind:this={player} bind:audio {sentences} {ready} />
+{/if}
 
 {#if mode === 'interlinear'}
   <p class="mt-3 max-w-prose text-sm text-text-muted">
@@ -244,8 +306,14 @@
 {#if mode === 'interlinear'}
   <ol class="mt-4 divide-y divide-line rounded-xl bg-card px-4 shadow-md md:px-6" data-testid="interlinear">
     {#each sentences as sentence (sentence.sid)}
-      <li id={sentence.sid} use:watch={sentence.index} class="scroll-mt-4 py-4">
-        <div class="flex flex-wrap items-start gap-x-1 gap-y-3">
+      <li
+        id={sentence.sid}
+        use:watch={sentence.index}
+        aria-current={audio.current === sentence.index || undefined}
+        class="relative -mx-4 scroll-mb-8 scroll-mt-4 px-4 py-4 first:rounded-t-xl last:rounded-b-xl aria-[current]:bg-action-line/50 md:-mx-6 md:px-6"
+      >
+        <div class="flex flex-wrap items-start gap-x-1 gap-y-3 {covered(sentence.index) ? '[&>[data-word]]:invisible' : ''}">
+          {@render listen(sentence.index)}
           {#if sentence.speaker}<span class="pt-1">{@render speaker(sentence.speaker)}</span>{/if}
           {#each sentence.blocks as block, n}
             {@const id = `${sentence.sid}-w${n}`}
@@ -273,7 +341,7 @@
             {/if}
           {/each}
         </div>
-        <details class="mt-1 text-sm">
+        <details class="mt-1 text-sm {covered(sentence.index) ? 'invisible' : ''}">
           <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-action"
             >Show sentence<span class="sr-only"> {sentence.index + 1} in English</span></summary
           >
@@ -283,11 +351,17 @@
     {/each}
   </ol>
 {:else}
+  <!-- A sentence's button stands in its padding, which never parts from its first word at the end of a line. -->
   <div class="mt-4 space-y-4 rounded-xl bg-card p-4 text-xl leading-loose text-text-strong shadow-md md:p-6" data-testid="tap">
     {#each paragraphsOf(sentences) as paragraph (paragraph[0].sid)}
       <p>
-        {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span id={sentence.sid} lang="hu" use:watch={sentence.index} class="scroll-mt-4"
-            ><HuText text={sentence.hu} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at)?.token.g} /></span
+        {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
+            id={sentence.sid}
+            lang="hu"
+            use:watch={sentence.index}
+            aria-current={audio.current === sentence.index || undefined}
+            class="scroll-mb-8 scroll-mt-4 rounded aria-[current]:bg-action-line/50 {covered(sentence.index) ? 'bg-line [&>*]:invisible' : ''}"
+            ><HuText text={sentence.hu} gloss={(at) => sentence.blocks.findLast((b) => b.at <= at)?.token.g} /></span></span
           >{' '}{/each}
       </p>
     {/each}

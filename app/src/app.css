@@ -53,6 +53,19 @@
       scroll-padding-bottom: 4.5rem;
     }
   }
+  /* The same for the story player, which is fixed too (above that bar on a phone), and room to scroll the
+     end of the page clear of it. */
+  html:has([data-story-player]) {
+    scroll-padding-bottom: 5rem;
+  }
+  html:has([data-story-player]) body {
+    padding-bottom: 4.5rem;
+  }
+  @media (max-width: 767px) {
+    html:has([data-story-player]) {
+      scroll-padding-bottom: 8.5rem;
+    }
+  }
   /* Consistent, on-brand keyboard focus everywhere (WCAG 2.4.7). */
   :focus-visible {
     outline: 2px solid rgb(var(--color-focus));

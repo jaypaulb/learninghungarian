@@ -62,6 +62,10 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   `text-action` semibold, over the English at 13 px. A block whose English is hidden is a button with a dotted
   line and a `?`; the English keeps its room, so nothing moves when it returns. Tap mode is plain
   paragraphs at `text-xl leading-loose` with the word popover.
+- **Story player** (`$lib/read/StoryPlayer.svelte`): a bar fixed to the bottom, above the phone's menu bar, with
+  previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
+  and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence
+  keep their room but are invisible until heard. `app.css` keeps focused controls and the page's end clear of the bar.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
   and the rest go under "More".
