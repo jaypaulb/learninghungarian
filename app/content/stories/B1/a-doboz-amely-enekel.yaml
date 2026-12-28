@@ -1,0 +1,516 @@
+id: story-a-doboz-amely-enekel
+title: "A doboz, amely énekel"
+titleEn: "The box that sings"
+level: B1
+series: hungary
+position: 8
+examTopic: literature-music
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["doboz", "zeneszerző", "népdal", "idegen"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the scene in the village, Juli and her grandmother are invented, the last part is not"
+  - "Wikipedia, Bartók Béla (collecting with a phonograph from 1906; the twenty folk songs of 1906 with Kodály; professor at the Academy of Music; to the United States in 1940; death in New York in 1945): https://hu.wikipedia.org/wiki/Bart%C3%B3k_B%C3%A9la_(zeneszerz%C5%91)"
+  - "Wikipedia, Kodály Zoltán (August 1905, villages around Galánta, more than a hundred melodies; professor at the Academy of Music; friendship with Bartók): https://hu.wikipedia.org/wiki/Kod%C3%A1ly_Zolt%C3%A1n"
+  - "Wikipedia, Kodály-módszer (singing in every school): https://hu.wikipedia.org/wiki/Kod%C3%A1ly-m%C3%B3dszer"
+  - "Budapest Government Office, study guide of September 2026 (Bartók and Kodály, the two best known collectors of Hungarian folk music): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "1906 nyarán egy idegen férfi érkezett a faluba. Volt nála egy nagy doboz."
+    en: "In the summer of 1906 a stranger arrived in the village. He had a big box with him."
+    tokens:
+      - { t: "1906", g: "1906", lemma: "1906" }
+      - { t: "nyarán", g: "in the summer of", lemma: "nyár" }
+      - { t: "egy", g: "a(n)", lemma: "egy" }
+      - { t: "idegen", g: "unknown", lemma: "idegen" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "érkezett", g: "arrived", lemma: "érkezik", parts: ["érkez", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "faluba", g: "to the village", lemma: "falu", parts: ["falu", "ba"] }
+      - { t: "Volt", g: "was", lemma: "van" }
+      - { t: "nála", g: "with him", lemma: "nála" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "doboz", g: "box", lemma: "doboz" }
+  - id: s2
+    hu: "– Jó napot kívánok! Bartók Béla vagyok, Budapestről jöttem. Régi dalokat keresek."
+    en: "\"Good afternoon! I'm Béla Bartók. I've come from Budapest. I'm looking for old songs.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Bartók", g: "Bartók", name: true }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Budapestről", g: "from Budapest", name: true }
+      - { t: "jöttem", g: "I came", lemma: "jön" }
+      - { t: "Régi", g: "old", lemma: "régi" }
+      - { t: "dalokat", g: "songs (object)", lemma: "dal", parts: ["dal", "ok", "at"] }
+      - { t: "keresek", g: "I am looking for", lemma: "keres", parts: ["keres", "ek"] }
+  - id: s3
+    hu: "– Dalokat keres? Miért, elveszítette őket? – nevettek az emberek."
+    en: "\"You're looking for songs? Why, have you lost them?\" The people laughed."
+    tokens:
+      - { t: "Dalokat", g: "songs (object)", lemma: "dal", parts: ["Dal", "ok", "at"] }
+      - { t: "keres", g: "you look for (polite)", lemma: "keres" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "elveszítette", g: "you lost (polite)", lemma: "elveszít", parts: ["elveszít", "ett", "e"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "nevettek", g: "laughed", lemma: "nevet" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+  - id: s4
+    hu: "– Még nem. De félek, hogy egyszer mindannyian elveszítjük őket."
+    en: "\"Not yet. But I'm afraid that one day we'll all lose them.\""
+    tokens:
+      - { t: "Még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "félek", g: "I am afraid", lemma: "fél", parts: ["fél", "ek"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "egyszer", g: "one day", lemma: "egyszer" }
+      - { t: "mindannyian", g: "all of us", lemma: "mindannyian" }
+      - { t: "elveszítjük", g: "we lose", lemma: "elveszít", parts: ["elveszít", "jük"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+  - id: s5
+    hu: "– Az öregek még ismerik a régi népdalokat, de sok fiatal már mást énekel."
+    en: "\"The old people still know the old folk songs, but many young people sing other things now.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öregek", g: "old people", lemma: "öreg", parts: ["öreg", "ek"] }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "ismerik", g: "they know", lemma: "ismer", parts: ["ismer", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "népdalokat", g: "folk songs (object)", lemma: "népdal", parts: ["népdal", "ok", "at"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "fiatal", g: "young person", lemma: "fiatal" }
+      - { t: "már", g: "by now", lemma: "már" }
+      - { t: "mást", g: "something else (object)", lemma: "más", parts: ["más", "t"] }
+      - { t: "énekel", g: "sings", lemma: "énekel" }
+  - id: s6
+    hu: "Egy kislány, Juli azonnal tudta, kihez kell menni."
+    en: "A little girl, Juli, knew at once who to go to."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kislány", g: "little girl", lemma: "kislány" }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "tudta", g: "knew", lemma: "tud", parts: ["tud", "t", "a"] }
+      - { t: "kihez", g: "to whom", lemma: "ki", parts: ["ki", "hez"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "menni", g: "to go", lemma: "megy" }
+  - id: s7
+    hu: "– A nagymamámhoz! Ő mindig énekel, még álmában is."
+    en: "\"To my grandmother! She's always singing, even in her sleep.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymamámhoz", g: "to my grandmother", lemma: "nagymama", parts: ["nagymamá", "m", "hoz"] }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "énekel", g: "sings", lemma: "énekel" }
+      - { t: "még", g: "even", lemma: "még" }
+      - { t: "álmában", g: "in her sleep", lemma: "álom" }
+      - { t: "is", g: "also (even)", lemma: "is" }
+  - id: s8
+    hu: "Az idegen felvette a dobozát, és Juli után ment. Az egész falu utánuk nézett."
+    en: "The stranger picked up his box and followed Juli. The whole village watched them go."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "idegen", g: "stranger", lemma: "idegen" }
+      - { t: "felvette", g: "picked up", lemma: "felvesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozát", g: "his box (object)", lemma: "doboz", parts: ["doboz", "á", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "utánuk", g: "after them", lemma: "utána" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s9
+    hu: "A nagymama a konyhában állt, és levest főzött."
+    en: "Grandmother was standing in the kitchen, making soup."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "állt", g: "stood", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "főzött", g: "cooked", lemma: "főz", parts: ["főz", "ött"] }
+  - id: s10
+    hu: "– Idegeneknek nem énekelek – mondta. – És éppen főzök."
+    en: "\"I don't sing for strangers,\" she said. \"And I'm in the middle of cooking.\""
+    tokens:
+      - { t: "Idegeneknek", g: "for strangers", lemma: "idegen", pos: "noun", parts: ["Idegen", "ek", "nek"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "énekelek", g: "I sing", lemma: "énekel", parts: ["énekel", "ek"] }
+      - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "éppen", g: "just now", lemma: "éppen" }
+      - { t: "főzök", g: "I cook", lemma: "főz", parts: ["főz", "ök"] }
+  - id: s11
+    hu: "– Akkor énekelj a levesnek! – mondta Juli."
+    en: "\"Then sing to the soup!\" said Juli."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "énekelj", g: "sing!", lemma: "énekel", parts: ["énekel", "j"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesnek", g: "to the soup", lemma: "leves", parts: ["leves", "nek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Juli", g: "Juli", name: true }
+  - id: s12
+    hu: "A nagymama nevetett, és énekelni kezdett. Az idegen gyorsan írt a füzetébe."
+    en: "Grandmother laughed and began to sing. The stranger wrote quickly in his notebook."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "énekelni", g: "to sing", lemma: "énekel", parts: ["énekel", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "idegen", g: "stranger", lemma: "idegen" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetébe", g: "into his notebook", lemma: "füzet", parts: ["füzet", "é", "be"] }
+  - id: s13
+    hu: "Aztán kinyitotta a dobozt. Egy furcsa gép volt benne."
+    en: "Then he opened the box. There was a strange machine in it."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "kinyitotta", g: "he opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozt", g: "box (object)", lemma: "doboz", parts: ["doboz", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "gép", g: "machine", lemma: "gép" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s14
+    hu: "– Ez egy fonográf – mondta. – Kérem, énekeljen még egyszer, de most ennek a gépnek!"
+    en: "\"This is a phonograph,\" he said. \"Please sing once more, but this time to this machine!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fonográf", g: "phonograph", lemma: "fonográf", checked: "the usual Hungarian name of the machine" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kérem", g: "please", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "énekeljen", g: "sing! (polite)", lemma: "énekel", parts: ["énekel", "j", "en"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "ennek", g: "to this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gépnek", g: "to the machine", lemma: "gép", parts: ["gép", "nek"] }
+  - id: s15
+    hu: "A nagymama még egyszer elénekelte a dalt. Aztán a doboz is énekelni kezdett: pontosan úgy, mint ő!"
+    en: "Grandmother sang the song once more. Then the box began to sing too: exactly like her!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "elénekelte", g: "sang", lemma: "elénekel", checked: "el- (completing the action) with énekelte (sang it)" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "doboz", g: "box", lemma: "doboz" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "énekelni", g: "to sing", lemma: "énekel", parts: ["énekel", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "úgy", g: "in the way", lemma: "úgy" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "ő", g: "she", lemma: "ő" }
+  - id: s16
+    hu: "– Jaj! Ki van abban a dobozban? – kérdezte. – És miért ilyen öreg a hangja?"
+    en: "\"Oh! Who is in that box?\" she asked. \"And why does she sound so old?\""
+    tokens:
+      - { t: "Jaj", g: "oh", lemma: "jaj" }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "abban", g: "in that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dobozban", g: "in the box", lemma: "doboz", parts: ["doboz", "ban"] }
+      - { t: "kérdezte", g: "she asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
+  - id: s17
+    hu: "– Ön van benne – mosolygott az idegen. – A gép meghallgatja önt, és aztán ő is elénekli a dalt."
+    en: "\"You are,\" said the stranger with a smile. \"The machine listens to you, and then it sings the song too.\""
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "van", g: "is (are)", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegen", g: "stranger", lemma: "idegen" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gép", g: "machine", lemma: "gép" }
+      - { t: "meghallgatja", g: "listens to", lemma: "meghallgat", parts: ["meghallgat", "ja"] }
+      - { t: "önt", g: "you (polite, object)", lemma: "ön", parts: ["ön", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "ő", g: "it", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elénekli", g: "sings", lemma: "elénekel", checked: "el- (completing the action) with énekli (sings it)" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+  - id: s18
+    hu: "– És nem kér levest? – kérdezte a nagymama. – Szegény gép!"
+    en: "\"And doesn't it want any soup?\" asked Grandmother. \"Poor machine!\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kér", g: "would like", lemma: "kér" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
+      - { t: "Szegény", g: "poor", lemma: "szegény" }
+      - { t: "gép", g: "machine", lemma: "gép" }
+  - id: s19
+    hu: "Juli annyira nevetett, hogy leesett a székről."
+    en: "Juli laughed so much that she fell off the chair."
+    tokens:
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "annyira", g: "so much", lemma: "annyira" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "leesett", g: "fell off", lemma: "leesik", parts: ["lees", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "székről", g: "from the chair", lemma: "szék", parts: ["szék", "ről"] }
+  - id: s20
+    hu: "Este az idegen sok dallal a füzetében és egy tányér levessel a hasában ment tovább."
+    en: "In the evening the stranger went on his way with many songs in his notebook and a bowl of soup in his stomach."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegen", g: "stranger", lemma: "idegen" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "dallal", g: "with songs", lemma: "dal", parts: ["dal", "lal"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "füzetében", g: "in his notebook", lemma: "füzet", parts: ["füzet", "é", "ben"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "levessel", g: "with soup", lemma: "leves", parts: ["leves", "sel"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hasában", g: "in his stomach", lemma: "has", parts: ["has", "á", "ban"] }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "tovább", g: "further", lemma: "tovább", pos: "adv" }
+  - id: s21
+    hu: "Julit és a nagymamáját nem ismerjük: ezt a történetet mi találtuk ki."
+    en: "We do not know Juli and her grandmother: we made this story up."
+    tokens:
+      - { t: "Julit", g: "Juli (object)", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamáját", g: "her grandmother (object)", lemma: "nagymama", parts: ["nagymamá", "já", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ismerjük", g: "we know", lemma: "ismer" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "történetet", g: "story (object)", lemma: "történet", parts: ["történet", "et"] }
+      - { t: "mi", g: "we", lemma: "mi" }
+      - { t: "találtuk", g: "we made up", lemma: "talál", parts: ["talál", "t", "uk"] }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+  - id: s22
+    hu: "De Bartók Béla és a barátja, Kodály Zoltán tényleg sok faluban gyűjtöttek népdalokat."
+    en: "But Béla Bartók and his friend Zoltán Kodály really did collect folk songs in many villages."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "Bartók", g: "Bartók", name: true }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "barátja", g: "his friend", lemma: "barát", parts: ["barát", "ja"] }
+      - { t: "Kodály", g: "Kodály", name: true }
+      - { t: "Zoltán", g: "Zoltán", name: true }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "faluban", g: "in villages", lemma: "falu", parts: ["falu", "ban"] }
+      - { t: "gyűjtöttek", g: "they collected", lemma: "gyűjt", parts: ["gyűjt", "ött", "ek"] }
+      - { t: "népdalokat", g: "folk songs (object)", lemma: "népdal", parts: ["népdal", "ok", "at"] }
+  - id: s23
+    hu: "Mindketten zeneszerzők voltak, és a budapesti Zeneakadémián tanítottak."
+    en: "They were both composers, and they taught at the Academy of Music in Budapest."
+    tokens:
+      - { t: "Mindketten", g: "both of them", lemma: "mindketten" }
+      - { t: "zeneszerzők", g: "composers", lemma: "zeneszerző", parts: ["zeneszerző", "k"] }
+      - { t: "voltak", g: "they were", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "budapesti", g: "of Budapest", lemma: "budapesti" }
+      - { t: "Zeneakadémián", g: "at the Academy of Music", name: true }
+      - { t: "tanítottak", g: "they taught", lemma: "tanít", parts: ["tanít", "ott", "ak"] }
+  - id: s24
+    hu: "Kodály 1905-ben kezdte a munkát, és az első hónapban több mint száz dalt írt le."
+    en: "Kodály began the work in 1905, and in the first month he wrote down more than a hundred songs."
+    tokens:
+      - { t: "Kodály", g: "Kodály", name: true }
+      - { t: "1905-ben", g: "in 1905", lemma: "1905", checked: "a number in figures with its case ending" }
+      - { t: "kezdte", g: "began", lemma: "kezd", parts: ["kezd", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "munkát", g: "work (object)", lemma: "munka", parts: ["munká", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "hónapban", g: "in month", lemma: "hónap", parts: ["hónap", "ban"] }
+      - { t: "több", g: "more", lemma: "több" }
+      - { t: "mint", g: "than", lemma: "mint" }
+      - { t: "száz", g: "hundred", lemma: "száz" }
+      - { t: "dalt", g: "song (object)", lemma: "dal", parts: ["dal", "t"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "le", g: "down", lemma: "le" }
+  - id: s25
+    hu: "Egy évvel később a két barát kiadott egy könyvet húsz népdallal."
+    en: "A year later the two friends published a book with twenty folk songs."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "évvel", g: "year", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "barát", g: "friend", lemma: "barát" }
+      - { t: "kiadott", g: "published", lemma: "kiad", parts: ["kiad", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "népdallal", g: "with folk songs", lemma: "népdal", parts: ["népdal", "lal"] }
+  - id: s26
+    hu: "Bartók 1940-ben Amerikába utazott, és öt évvel később New Yorkban halt meg."
+    en: "In 1940 Bartók travelled to America, and five years later he died in New York."
+    tokens:
+      - { t: "Bartók", g: "Bartók", name: true }
+      - { t: "1940-ben", g: "in 1940", lemma: "1940", checked: "a number in figures with its case ending" }
+      - { t: "Amerikába", g: "to America", name: true }
+      - { t: "utazott", g: "travelled", lemma: "utazik", parts: ["utaz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "évvel", g: "years", lemma: "év", parts: ["év", "vel"] }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "New", g: "New", name: true }
+      - { t: "Yorkban", g: "in New York", name: true }
+      - { t: "halt", g: "died", lemma: "hal", parts: ["hal", "t"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s27
+    hu: "Kodály Magyarországon maradt. Azt akarta, hogy minden iskolában énekeljenek a gyerekek."
+    en: "Kodály stayed in Hungary. He wanted children to sing in every school."
+    tokens:
+      - { t: "Kodály", g: "Kodály", name: true }
+      - { t: "Magyarországon", g: "in Hungary", name: true }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "akarta", g: "he wanted", lemma: "akar", parts: ["akar", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "iskolában", g: "in school", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "énekeljenek", g: "they should sing", lemma: "énekel", parts: ["énekel", "j", "enek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+  - id: s28
+    hu: "A régi dalok a két zeneszerző saját zenéjében is tovább élnek."
+    en: "The old songs live on in the two composers' own music too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "dalok", g: "songs", lemma: "dal", parts: ["dal", "ok"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "zeneszerző", g: "composer", lemma: "zeneszerző" }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "zenéjében", g: "in the music of", lemma: "zene", parts: ["zené", "jé", "ben"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tovább", g: "further (on)", lemma: "tovább", pos: "adv" }
+      - { t: "élnek", g: "live", lemma: "él", parts: ["él", "nek"] }
+  - id: s29
+    hu: "A régi népdalokat ma is énekeljük az iskolában."
+    en: "We still sing the old folk songs at school today."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "népdalokat", g: "folk songs (object)", lemma: "népdal", parts: ["népdal", "ok", "at"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "énekeljük", g: "we sing", lemma: "énekel" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "at school", lemma: "iskola", parts: ["iskolá", "ban"] }
+  - id: s30
+    hu: "És talán az egyiket először egy konyhában énekelte valaki, egy fazék leves mellett."
+    en: "And perhaps one of them was first sung by somebody in a kitchen, beside a pot of soup."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyiket", g: "one of them (object)", lemma: "egyik", parts: ["egyik", "et"] }
+      - { t: "először", g: "first", lemma: "először" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "konyhában", g: "in a kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "énekelte", g: "sang it", lemma: "énekel", parts: ["énekel", "t", "e"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fazék", g: "pot", lemma: "fazék" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit keresett Bartók a faluban?"
+      options: ["Egy dobozt", "Régi dalokat", "Egy jó levest"]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért csodálkozott a nagymama?"
+      options: ["Mert a doboz az ő hangján énekelt.", "Mert Juli leesett.", "Mert elfelejtette a dalt."]
+      correctIndex: 0
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Bartók barátja ___ volt."
+      options: ["Liszt Ferenc", "Kodály Zoltán", "Erkel Ferenc"]
+      correct: "Kodály Zoltán"
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Hol halt meg Bartók Béla?"
+      options: ["Budapesten", "Egy kis faluban", "New Yorkban"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Jó napot kívánok!", en: "Good afternoon! (polite)" }
+  - { n: 2, hu: "Éppen főzök.", en: "I'm in the middle of cooking." }
+  - { n: 3, hu: "Kérem, énekeljen még egyszer!", en: "Please sing once more!" }
+  - { n: 4, hu: "Ki van abban a dobozban?", en: "Who is in that box?" }
