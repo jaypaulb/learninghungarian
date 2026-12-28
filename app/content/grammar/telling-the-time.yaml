@@ -16,6 +16,12 @@ provenance:
 lessons: [a2-time]
 related: [numbers-and-counting]
 drill: drill-times-by-ear
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hány óra van?"
+  - "Mennyi az idő?"
+  - "Két óra van"
+  - "Fél nyolc"
 blocks:
   - type: prose
     payload:

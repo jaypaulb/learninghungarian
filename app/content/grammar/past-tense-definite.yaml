@@ -16,6 +16,15 @@ provenance:
 lessons: [a2-past-definite]
 related: [past-tense, definite-or-indefinite, present-definite]
 drill: drill-past-definite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "olvasta a könyvet"
+  - "olvasott egy könyvet"
+  - "Anna olvasta a könyvet"
+  - "Anna olvasott egy könyvet"
+  - "Láttam egy filmet"
+  - "Láttam a filmet"
+  - "Láttak egy filmet"
 blocks:
   - type: prose
     payload:

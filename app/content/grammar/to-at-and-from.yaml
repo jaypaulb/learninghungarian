@@ -16,6 +16,11 @@ provenance:
 lessons: [b1-other-cases, a2-location-cases]
 related: [in-or-on, into-and-onto, out-of-and-off, vowel-harmony]
 drill: drill-allative-adessive-ablative
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "az ablakhoz megyek"
+  - "az ablaknál ülök"
+  - "elmegyek az ablaktól"
 blocks:
   - type: prose
     payload:
