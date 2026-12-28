@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createGunzip } from 'node:zlib';
 import pg from 'pg';
+import { takeImportTurn } from '../import-lock.mjs';
 import { applyLevels, readLevelsFile } from './levels.mjs';
 import { stripDiacritics } from './plain.mjs';
 import { entryForms, formPageOf, pageOf } from './tags.mjs';
@@ -271,6 +272,7 @@ async function main() {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   try {
+    await takeImportTurn(client);
     const { rows } = await client.query('SELECT revision, entries FROM dict_meta WHERE source=$1', [SOURCE]);
     if (!values.force && (rows[0]?.revision === revision || (values['unless-full'] && rows[0]?.entries > 20_000))) {
       // The level lists can change while the source does not.

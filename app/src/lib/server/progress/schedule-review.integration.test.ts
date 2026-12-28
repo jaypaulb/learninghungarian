@@ -1,5 +1,4 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
@@ -61,7 +60,6 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
     } as unknown as Parameters<typeof POST>[0]);
 
   beforeAll(async () => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
     const items = await getDb().select({ id: srsItems.id }).from(srsItems).orderBy(asc(srsItems.id)).limit(NAMES.length);
     NAMES.forEach((name, i) => (item[name] = items[i].id));
   });
