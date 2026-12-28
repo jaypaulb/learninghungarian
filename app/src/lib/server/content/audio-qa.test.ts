@@ -128,26 +128,38 @@ describe('audio:qa', () => {
     saveManifest(manifest, path);
     const posts = join(dir, 'posts');
     writeFileSync(posts, '');
+    const sent = join(dir, 'sent'); // one line for each request of the last run to the transcriber
 
-    /** `heard` lists the transcriber's answers in order; `speech` is what a purchase returns. */
-    const qa = (args: string[], heard: unknown[], speech = `readFileSync(${JSON.stringify(good)})`) => {
+    /**
+     * `heard` lists the transcriber's answers in order (a number is an error status, a string a body that is
+     * sent as it is); `speech` is what a purchase returns.
+     */
+    const qa = (args: string[], heard: unknown[], speech = `readFileSync(${JSON.stringify(good)})`, key = 'sk-test-secret') => {
       const mock = join(dir, 'mock.mjs');
       writeFileSync(
         mock,
         `import { appendFileSync, readFileSync } from 'node:fs';
         const heard = ${JSON.stringify(heard)};
-        globalThis.fetch = async (url) => {
-          if (url.includes('/asr')) return Response.json(heard.shift() ?? {});
+        globalThis.fetch = async (url, init) => {
+          if (url.includes('speech-to-text')) {
+            const { file, ...fields } = Object.fromEntries(init.body);
+            appendFileSync(${JSON.stringify(sent)}, JSON.stringify({ url, headers: init.headers, fields, bytes: file.size }) + '\\n');
+            const next = heard.shift() ?? {};
+            if (typeof next === 'number') return new Response('the body is not ours', { status: next });
+            return typeof next === 'string' ? new Response(next) : Response.json(next);
+          }
           if (url.includes('subscription')) return Response.json({ character_count: 0, character_limit: 100000 });
           appendFileSync(${JSON.stringify(posts)}, 'x');
           return new Response(${speech});
         };`
       );
+      writeFileSync(sent, '');
       const run = spawnSync(process.execPath, ['--import', mock, 'scripts/audio-qa.mjs', '--report', join(dir, 'report.md'), ...args], {
-        env: { PATH: process.env.PATH, AUDIO_DIR: join(dir, 'audio'), AUDIO_MANIFEST: path, AUDIO_RAW_DIR: join(dir, 'raw'), ELEVENLABS_API_KEY: 'dummy' } as unknown as NodeJS.ProcessEnv,
+        env: { PATH: process.env.PATH, AUDIO_DIR: join(dir, 'audio'), AUDIO_MANIFEST: path, AUDIO_RAW_DIR: join(dir, 'raw'), ELEVENLABS_API_KEY: key } as unknown as NodeJS.ProcessEnv,
         encoding: 'utf8'
       });
-      return { status: run.status, output: run.stdout + run.stderr, bought: readFileSync(posts, 'utf8').length };
+      const requests = readFileSync(sent, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+      return { status: run.status, output: run.stdout + run.stderr, bought: readFileSync(posts, 'utf8').length, requests };
     };
     const clips = () => loadManifest(path)[id].files;
     return { dir, path, id, qa, clips };
@@ -168,28 +180,67 @@ describe('audio:qa', () => {
     expect(readFileSync(join(dir, 'report.md'), 'utf8')).toContain('| pass | 2 |');
   }, 60_000);
 
-  it('buys nothing unless asked, and a dry run writes nothing', () => {
+  it('sends the three fields and the key, and says how much audio before it does', () => {
+    const { qa, clips } = fixture();
+    const run = qa([], [right, right]);
+    expect(run).toMatchObject({ status: 0, bought: 0 });
+    expect(run.requests).toHaveLength(2);
+    expect(run.requests[0]).toMatchObject({
+      url: 'https://api.elevenlabs.io/v1/speech-to-text',
+      headers: { 'xi-api-key': 'sk-test-secret' },
+      fields: { model_id: 'scribe_v1', language_code: 'hu', tag_audio_events: 'false' }
+    });
+    expect(run.requests[0].bytes).toBeGreaterThan(1000);
+    expect(run.output).toContain('To transcribe: 2 clips, 0.0 minutes of audio.');
+    expect(run.output).not.toContain('sk-test-secret');
+    expect(clips().map((c: { qa?: string }) => c.qa)).toEqual(['pass', 'pass']);
+  }, 60_000);
+
+  it('buys nothing unless asked, and a dry run sends and writes nothing', () => {
     const { dir, path, qa, clips } = fixture();
     const before = readFileSync(path, 'utf8');
-    const dry = qa(['--dry-run'], [bad(1)]);
-    expect(dry).toMatchObject({ status: 0, bought: 0 });
-    expect(dry.output).toContain(`${text.length} characters for one take of each`);
+    const dry = qa(['--dry-run'], [], undefined, '');
+    expect(dry).toMatchObject({ status: 0, bought: 0, requests: [] });
+    expect(dry.output).toContain('To transcribe: 2 clips');
     expect(readFileSync(path, 'utf8')).toBe(before);
     expect(() => readFileSync(join(dir, 'report.md'))).toThrow();
     expect(qa([], [bad(1), bad(2)])).toMatchObject({ status: 0, bought: 0 });
     expect(clips().map((c: { qa?: string }) => c.qa)).toEqual(['flagged', 'listen']);
+    const later = qa(['--dry-run', '--regen'], []);
+    expect(later).toMatchObject({ status: 0, bought: 0, requests: [] });
+    expect(later.output).toContain(`${text.length} characters for one take of each`);
   }, 60_000);
 
-  it('stops the run on an answer without a transcript, and buys nothing', () => {
-    for (const answer of [{}, { text: ' ' }]) {
+  it('stops at once on an error status or an answer without a transcript, and buys nothing', () => {
+    for (const [answer, message] of [
+      [401, 'HTTP 401'],
+      [429, 'HTTP 429'],
+      [500, 'HTTP 500'],
+      ['<html>', 'gave no transcript'],
+      [{}, 'gave no transcript'],
+      [{ text: ' ' }, 'gave no transcript']
+    ] as const) {
       const { path, qa } = fixture();
       const before = readFileSync(path, 'utf8');
-      const run = qa(['--regen'], [answer]);
+      const run = qa(['--regen'], [answer, right]);
       expect(run.status).not.toBe(0);
-      expect(run.output).toContain('gave no transcript');
+      expect(run.output).toContain(message);
+      expect(run.output).not.toContain('the body is not ours');
+      expect(run.output).not.toContain('sk-test-secret');
+      expect(run.requests).toHaveLength(1);
       expect(run.bought).toBe(0);
       expect(readFileSync(path, 'utf8')).toBe(before);
     }
+  }, 120_000);
+
+  it('stops before any request without a key', () => {
+    const { path, qa } = fixture();
+    const before = readFileSync(path, 'utf8');
+    const run = qa([], [right], undefined, '');
+    expect(run.status).not.toBe(0);
+    expect(run.output).toContain('ELEVENLABS_API_KEY is not set');
+    expect(run.requests).toEqual([]);
+    expect(readFileSync(path, 'utf8')).toBe(before);
   }, 60_000);
 
   it('uses a paid download before it buys another', () => {

@@ -727,7 +727,7 @@ Run from `app/`:
 |---|---|
 | `npm run audio:generate -- --dry-run` | Prints the clips and characters needed and the allowance. |
 | `npm run audio:generate -- --bundle <name>` | Generates what the manifest lacks into bundle `<name>`. `--limit <chars>` caps what is sent. |
-| `npm run audio:qa` | Checks each clip without a verdict by transcribing it (see below). Spends nothing unless given `--regen`; `--dry-run` shows what that would buy. |
+| `npm run audio:qa` | Checks each clip without a verdict by transcribing it (see below). Transcribing is billed; new takes are bought only with `--regen`. `--dry-run` sends no audio and shows how much would be sent and what `--regen` would buy. |
 | `npm run audio:generate -- --trim` | Cuts the noisy tail off single-word clips and updates their checksums. |
 | `npm run audio:push -- <name>` | Packs the bundle and uploads it to the private repository `jaypaulb/learninghungarian-assets`. `audio:pack` only makes the archive in `dist-audio/`. |
 | `npm run audio:pull` | Downloads every bundle in the manifest whose files are not on disk. |
@@ -737,16 +737,26 @@ Use a new bundle name for each batch: a push replaces that release's archive.
 Push before you merge, or nobody else can get the clips. Never make a bundle public.
 
 **Checking the clips.** Run `audio:qa` after every generation, before you push
-the bundle. It needs a Whisper service on this machine (`STT_BASE_URL`, default
-`http://localhost:9000`):
+the bundle. It sends each clip to ElevenLabs speech-to-text (model `scribe_v1`,
+language `hu`) and needs only `ELEVENLABS_API_KEY`, the key `audio:generate`
+uses, and ffmpeg. No service runs on your machine.
 
-```bash
-docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper \
-  onerahmet/openai-whisper-asr-webservice:v1.10.0
-```
+**What checking costs.** ElevenLabs meters speech-to-text by the length of the
+audio sent, per second with no minimum, and silence counts
+([billing](https://elevenlabs.io/docs/overview/capabilities/speech-to-text),
+[pricing](https://elevenlabs.io/pricing/api), read 2026-12-28). A subscription
+includes a number of hours, and the use is taken from the plan's credits at a
+rate of the plan, which those pages do not state. Before the first clip is sent,
+`audio:qa` prints how many clips and minutes it is about to send;
+`-- --dry-run` prints that and sends no audio. Each take that `--regen` buys is
+transcribed as well. ElevenLabs lists `scribe_v1` as deprecated, without a
+removal date.
 
-With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
-`ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
+An error from ElevenLabs (a refused key, too many requests) or an answer without
+a transcript stops the run: the clip is not judged and nothing is bought for it.
+Verdicts already given are kept, so run it again.
+
+Strings of three words or more pass at a word error rate of
 0.15 or less (0.01 in a text of more than 250 words, where 0.15 would hide dozens
 of slurred ones), and only if the last word is heard (a clipped ending is what a bad cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
 unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
@@ -763,8 +773,7 @@ texts, behind the same quota guard. See the cost first with `--dry-run`. It stop
 early when a new take is heard the same as the last, because then the transcriber
 is the likely fault. A paid download that could not be processed stays in
 `app/dist-audio/raw/` and is used before anything is bought. Committed clips
-(`in-git`) and recordings are never replaced. An empty answer from the transcriber
-stops the run.
+(`in-git`) and recordings are never replaced.
 
 To check a clip again, delete its `qa` field. `--sample N` copies N random passing
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
