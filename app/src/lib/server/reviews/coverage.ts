@@ -80,15 +80,15 @@ export async function flagged(): Promise<Flagged[]> {
   return [...found.values()];
 }
 
-export type Answered = { state: string; hash: string; hu: string; en: string | null; verdict: 'ok' | 'fix' };
+export type Answered = { state: string; hash: string; hu: string; en: string | null; audioUrl: string | null; verdict: 'ok' | 'fix' };
 
-/** Sentences with an answer that counts, the latest first; `search` is a part of the sentence. */
+/** Sentences and clips with an answer that counts, the latest first; `search` is a part of the sentence. */
 export async function answered(search = '', limit = 20): Promise<Answered[]> {
   const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
   const { rows } = await getDb().execute<Answered>(sql`
-    SELECT r.content_hash AS hash, ${stateOf(sql`r.content_hash`)} AS state, i.hu, i.en, r.verdict
+    SELECT r.content_hash AS hash, ${stateOf(sql`r.content_hash`)} AS state, i.hu, i.en, CASE i.kind WHEN 'audio' THEN i.audio_url END AS "audioUrl", r.verdict
     FROM (${latest}) r
-    JOIN LATERAL (SELECT hu, en FROM review_items x WHERE x.content_hash = r.content_hash AND x.current LIMIT 1) i ON true
+    JOIN LATERAL (SELECT kind, hu, en, audio_url FROM review_items x WHERE x.content_hash = r.content_hash AND x.current LIMIT 1) i ON true
     WHERE i.hu ILIKE ${like}
     ORDER BY r.id DESC LIMIT ${limit}`);
   return rows;

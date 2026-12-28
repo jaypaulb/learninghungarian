@@ -111,9 +111,9 @@ Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints
 
 ## Drills
 
-A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
+A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time (a drill of sound pairs twenty). Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
 
-A complete drill, with a frame of each of the kinds that have a slot (see also [Listening](#listening-asking-by-ear) and [Word order](#word-order-tiles-to-arrange)) (`drills/inessive.yaml` is a real one):
+A complete drill, with a frame of each of the kinds that have a slot (see also [Listening](#listening-asking-by-ear), [Sound pairs](#sound-pairs-which-of-two-words) and [Word order](#word-order-tiles-to-arrange)) (`drills/inessive.yaml` is a real one):
 
 ```yaml
 id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
@@ -190,6 +190,30 @@ frames:
 A date item has `options`; there is no typed date. If a clip will not play, the round offers to skip the item, and records nothing.
 
 The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
+
+### Sound pairs: which of two words
+
+An `ask: hear` frame plays one word of a pair and asks which it was. An `ask: same` frame plays two clips and asks whether they were the same word. `drills/sounds-gy-ty-ny.yaml` is a real one.
+
+```yaml
+frames:
+  - id: which
+    ask: hear
+    why: "gy, ty and ny are single sounds."
+    pairs: &pairs          # the two frames share one list
+      - [{ hu: agy, en: brain }, { hu: ágy, en: bed }]
+  - id: same
+    ask: same
+    why: "gy, ty and ny are single sounds."
+    pairs: *pairs
+```
+
+- The two words of a pair must differ in **exactly one sound**, which the schema checks (`oneSoundApart` in `drill-frames.mjs`: a doubled letter, or a letter such as `sz`, is one sound). Each must be a dictionary word or a certain form of one, and none may be in `wordlists/excluded.tsv`.
+- Every word gets a clip in seven voices: `f`, `m`, `f2`, `m2`, `piper-anna`, `piper-berta` and `piper-imre`. `n` is left out, because it is the speaker of `f`. `audio:generate` makes them all, and needs `TTS_BASE_URL` for the Piper voices (`scripts/dev-setup.sh --with-tts`).
+- `npm run audio:commons -- --bundle <name>` adds the Wikimedia Commons recording of a word where the dictionary links one, as the voice `commons`, with its author, licence and address. It needs `COMMONS_USER_AGENT`, a client name with a contact address: Wikimedia refuses a client without one.
+- **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
+- In a `same` item the two clips are always of two different voices, so that the voice does not give the answer away.
+- The refs are `drill:<drill>:<frame>:<word>-<word>-<played word>` and `…-same` or `…-different`.
 
 ### Word order: tiles to arrange
 
@@ -686,12 +710,13 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
   with both speakers in one clip. Extra voices
   (`piper-anna`, `piper-berta`, `piper-imre`, `commons`) have their own keys.
   The list is in `app/scripts/audio-lib.mjs`.
+- `f2` and `m2` are two more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
 - The clips of bundle `in-git` are the ones committed before this change. New
   MP3s are ignored by git.
 - A voice added later to a text that has other clips keeps its own `bundle` on
   the file.
-- A recording that is not generated also carries `source`, `author`, `licence`
-  and `sourceUrl` on its file entry (see [licences.md](licences.md)).
+- A recording that is not generated also carries `source`, `author`, `licence`,
+  `licenceUrl` and `sourceUrl` on its file entry (see [licences.md](licences.md)).
 
 Run from `app/`:
 
@@ -795,6 +820,8 @@ Drill frames that generate inflected forms are queued as their parts (the frame 
 **A confirmation belongs to the wording as displayed and the English that belongs to it.** That is all the English read with it: an exercise’s translation, hint, instruction, explanation and right English option, a matching answer’s own partner, a story sentence’s word glosses, the English cells of a table row, a block’s explanation around a quoted sentence, a drill frame’s `en` and `why` (`unit` in `content-strings.mjs`). The item is the sha256 of the two (Unicode NFC, spaces collapsed). Moving a sentence, or re-importing, keeps it. Changing any letter or punctuation mark, in either language, makes a new, unconfirmed item. The same pair in two places is confirmed once for both. A lesson or grammar page is labelled “verified by a native speaker” when every queued sentence shown on it is confirmed (review cards are not on the lesson page and do not count); its `status:` in the YAML does not change. Never set `community_verified` by hand.
 
 A reviewer can withdraw their own latest answer on the queue page: it stops counting, settles nothing and reaches no older answer. An administrator can press “Ask again” for any answered sentence on `/admin/reviews`, confirmed ones included; if the sentence was answered again since the page was loaded, nothing happens and the page says so.
+
+**Sound clips.** Each clip of a [sound pair](#sound-pairs-which-of-two-words) is an item of its own (kind `audio`), and the listener answers “Jól hallható a különbség?” (Can the difference be heard clearly?) with yes or no. `/review-queue?kind=audio` asks for clips only. The confirmation belongs to the sha256 of the **file**: a clip made again has to be confirmed again. A refused clip is never played. To replace it, take its voice out of the word's entry in `audio-manifest.json`, delete the MP3, and run `audio:generate` and `audio:push`. The speech service keeps its takes, so for a Piper voice also empty its cache (`TTS_CACHE_DIR`), or the same take comes back.
 
 **Exercises that leave a file.** The next import retires them: they are no longer shown or counted, take no new answers, and learners' earlier answers to them are kept. Lesson completion is worked out again at that import, and when one comes back. A grammar page marked `retired` leaves the queue.
 

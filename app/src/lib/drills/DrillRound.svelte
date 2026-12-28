@@ -77,6 +77,12 @@
           <p class="text-sm italic">{item.translation}</p>
           {#if item.also}<p class="mt-2 text-sm">Also right: <span lang="hu" class="font-semibold">{item.also.join(', ')}</span></p>{/if}
           {#if item.why}<p class="mt-2 text-sm">{item.why}</p>{/if}
+          {#each item.credits ?? [] as credit}
+            <p class="mt-2 text-xs text-text-muted">
+              <a href={credit.url} class="underline">Recording</a> by {credit.author},
+              {#if credit.licenceUrl}<a href={credit.licenceUrl} class="underline">{credit.licence}</a>{:else}{credit.licence}{/if}
+            </p>
+          {/each}
         </div>
       {/if}
     </div>

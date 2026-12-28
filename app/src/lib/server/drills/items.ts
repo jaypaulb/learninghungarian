@@ -8,6 +8,7 @@ import type { DrillItem } from '$lib/drills/types';
 import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
 import { liveForms } from '$lib/server/dict/live';
+import { confirmedClips } from '$lib/server/reviews/status';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
 import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
 
@@ -16,10 +17,26 @@ type FrameOf<A extends DrillFrame['ask']> = Extract<DrillFrame, { ask: A }>;
 type FormRow = { lemma: string; pos: string; form: string; tags: string[]; uncertain: boolean };
 /** `filler` is what the item's ref ends with. It must differ between the items of one frame. */
 type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; exercise: { type: string; payload: unknown } };
+type Clip = Awaited<ReturnType<typeof confirmedClips>>[number];
+type SoundPair = FrameOf<'hear'>['pairs'][number];
 
+/** A pair is asked only when each of its words has this many confirmed voices. */
+const MIN_VOICES = 3;
 
-/** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames. */
-const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) => NewItem[] } = {
+const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
+const creditsOf = (...heard: { clip: Clip; word: SoundPair[number] }[]) => {
+  const credits = heard.flatMap(({ clip, word }) => (clip.voice === 'commons' && word.credit ? word.credit : []));
+  return credits.length ? { credits } : {};
+};
+
+/** The pairs that may be asked, each word with its confirmed clips. A clip nobody confirmed is not in `clips`. */
+const askable = (pairs: SoundPair[], clips: Clip[]) =>
+  pairs
+    .map((pair) => pair.map((word) => ({ ...word, clips: clips.filter((c) => c.word === word.hu) })))
+    .filter((pair) => pair.every((word) => new Set(word.clips.map((c) => c.voice)).size >= MIN_VOICES));
+
+/** Every item a frame can give. `forms` has the dictionary forms of the words of `ask: form` frames, `clips` the confirmed clips of the drill. */
+const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], clips: Clip[]) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
       const { form, also } = certainForm(forms.filter((f) => f.lemma === word), frame);
@@ -72,8 +89,49 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
       sentence: frame.answer,
       translation: frame.en
     }
-  ]
+  ],
+  // Which voice is heard is drawn for every round, so it is not in the ref.
+  hear: (frame, _forms, clips) =>
+    askable(frame.pairs, clips).flatMap((pair) =>
+      pair.map((word, i) => {
+        const clip = pick(word.clips);
+        const other = pair[1 - i];
+        return {
+          filler: `${pair[0].hu}-${pair[1].hu}-${word.hu}`,
+          exercise: {
+            type: 'listening',
+            payload: { audioUrl: clip.url, oneVoice: true, mode: 'meaning', instruction: 'which word did you hear?', optionsLang: 'hu', options: pair.map((w) => w.hu), correctIndex: i }
+          },
+          sentence: word.hu,
+          translation: `${word.en} (not ${other.hu}: ${other.en})`,
+          ...creditsOf({ clip, word })
+        };
+      })
+    ),
+  // Always two voices, also for one word twice: otherwise the voice would tell.
+  same: (frame, _forms, clips) =>
+    askable(frame.pairs, clips).flatMap((pair) =>
+      (['same', 'different'] as const).map((answer) => {
+        const [a, b] = shuffle(pair);
+        const words = answer === 'same' ? [a, a] : [a, b];
+        const first = pick(words[0].clips);
+        const second = pick(words[1].clips.filter((c) => c.voice !== first.voice));
+        return {
+          filler: `${pair[0].hu}-${pair[1].hu}-${answer}`,
+          exercise: {
+            type: 'listening',
+            payload: { audioUrl: first.url, secondUrl: second.url, oneVoice: true, mode: 'meaning', instruction: 'the same word twice, or two different words?', options: ['Same', 'Different'], correctIndex: answer === 'same' ? 0 : 1 }
+          },
+          sentence: `${words[0].hu} – ${words[1].hu}`,
+          translation: `${words[0].en} – ${words[1].en}`,
+          ...creditsOf({ clip: first, word: words[0] }, { clip: second, word: words[1] })
+        };
+      })
+    )
 };
+
+/** The kinds of frame that wait for confirmed clips. */
+export const SOUND_ASKS: DrillFrame['ask'][] = ['hear', 'same'];
 
 export function shuffle<T>(list: T[]): T[] {
   const out = [...list];
@@ -104,9 +162,10 @@ export async function itemsOf(drillId: string, frames: DrillFrame[]): Promise<Dr
     f.ask === 'form' ? [and(inArray(dictEntries.lemma, Object.keys(f.fillers)), arrayContains(dictForms.tags, f.tags))] : []
   );
   const forms = wanted.length ? (await liveForms(or(...wanted)!)).map((r) => ({ ...r, lemma: r.entry.lemma, pos: r.entry.pos })) : [];
+  const clips = frames.some((f) => SOUND_ASKS.includes(f.ask)) ? await confirmedClips(drillId) : [];
   return frames.flatMap((frame) => {
-    const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[]) => NewItem[];
-    return make(frame, forms).map(({ filler, exercise, ...item }) => {
+    const make = ITEMS[frame.ask] as (frame: DrillFrame, forms: FormRow[], clips: Clip[]) => NewItem[];
+    return make(frame, forms, clips).map(({ filler, exercise, ...item }) => {
       const ref = `drill:${drillId}:${frame.id}:${filler}`;
       return { ...item, ref, exercise: { id: ref, ...exercise }, why: frame.why };
     });
