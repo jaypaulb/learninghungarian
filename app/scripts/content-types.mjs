@@ -8,6 +8,7 @@ import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -474,5 +475,24 @@ const drills = {
   audioStrings: () => []
 };
 
+/** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
+/** @type {ContentType} */
+const wordlists = {
+  name: 'wordlists',
+  folders: ['wordlists'],
+  discover(contentDir) {
+    const file = join(contentDir, 'wordlists', 'levels.tsv');
+    readLabelledLists(join(contentDir, 'wordlists'));
+    return {
+      themes: readThemes(join(contentDir, 'wordlists', 'themes')),
+      levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
+    };
+  },
+  async importAll(_client, { themes, levels }) {
+    return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
+  },
+  audioStrings: () => []
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, drills];
+export const contentTypes = [course, exams, wordlists, drills];
