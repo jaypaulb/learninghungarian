@@ -3,8 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { cleanEmail, findByEmail } from '$lib/server/auth/credentials';
 import { useRecoveryCode } from '$lib/server/auth/recovery-codes';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { createSession } from '$lib/server/auth/session';
-import { allowNewPassword } from '$lib/server/auth/new-password';
+import { createSession, grantProof } from '$lib/server/auth/session';
 
 export const load: PageServerLoad = ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');
@@ -25,7 +24,7 @@ export const actions: Actions = {
       return fail(400, { email, error: 'Email or recovery code is not right, or the code was used before.' });
     }
     await createSession(user.id, cookies);
-    await allowNewPassword(user.id, cookies);
+    await grantProof('new_password', cookies);
     throw redirect(303, '/account/password');
   }
 };

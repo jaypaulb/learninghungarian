@@ -6,20 +6,17 @@ import { signedAge, signedTime } from '$lib/server/auth/signed-time';
 import { createSession, decoySession } from '$lib/server/auth/session';
 import { tooMany, record } from '$lib/server/auth/rate-limit';
 import { isAdminEmail } from '$lib/server/feedback/admin';
-import { SIGNUP_MIN_MS } from '$lib/signup';
+import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '$lib/signup';
 
 export const load: PageServerLoad = async ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');
   return { shownAt: await signedTime('signup') };
 };
 
-/**
- * A script fills in the field that people cannot see, or answers faster than a person can type.
- * shortcut: a token can be reused and does not expire, add an expiry if scripts start to collect them.
- */
+/** A script fills in the field that people cannot see, answers faster than a person can type, or reuses an old form. */
 async function isScript(form: FormData): Promise<boolean> {
   const age = await signedAge('signup', String(form.get('shown_at') ?? ''));
-  return form.get('subject') !== '' || age === null || age < SIGNUP_MIN_MS;
+  return form.get('subject') !== '' || age === null || age < SIGNUP_MIN_MS || age > SIGNUP_MAX_MS;
 }
 
 export const actions: Actions = {

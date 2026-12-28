@@ -1,13 +1,24 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { eq } from 'drizzle-orm';
+import { verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { getDb } from '$lib/server/db';
-import { passkeys, recoveryCodes, users, webauthnChallenges, type User } from '$lib/server/db/schema';
-import { listPasskeys, registrationOptions, removePasskey, signInOptions, useChallenge } from './passkeys';
+import { passkeys, passwordResets, recoveryCodes, sessions, users, webauthnChallenges, type User } from '$lib/server/db/schema';
+import { assertionOptions, listPasskeys, registrationOptions, removePasskey, useChallenge, userIdForPasskey } from './passkeys';
 import { createRecoveryCodes, unusedRecoveryCodes, useRecoveryCode } from './recovery-codes';
 import { signedAge, signedTime } from './signed-time';
 import { deleteUserById, getOrCreateUserByEmail } from './user-repo';
+import { verifyPassword } from './password';
 import { actions } from '../../../routes/login/recovery/+page.server';
+import { actions as resetActions } from '../../../routes/admin/resets/+page.server';
+import { actions as signupActions } from '../../../routes/signup/+page.server';
+
+vi.hoisted(() => (process.env.ADMIN_EMAILS = 'admin@example.com')); // read when the module loads
+vi.mock('@simplewebauthn/server', async (original) => ({
+  ...(await original<typeof import('@simplewebauthn/server')>()),
+  verifyAuthenticationResponse: vi.fn()
+}));
 
 // The ceremonies themselves need an authenticator: see e2e/passkeys.spec.ts.
 describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => {
@@ -33,7 +44,7 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
     )[0];
 
   it('takes the relying party from ORIGIN', async () => {
-    expect((await signInOptions()).rpId).toBe('learn.example.com');
+    expect((await assertionOptions(null)).rpId).toBe('learn.example.com');
     expect((await registrationOptions(user)).rp.id).toBe('learn.example.com');
   });
 
@@ -44,13 +55,13 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
     expect(await useChallenge(challenge, user.id)).toBe(true);
     expect(await useChallenge(challenge, user.id)).toBe(false);
 
-    const signIn = await signInOptions();
+    const signIn = await assertionOptions(null);
     expect(await useChallenge(signIn.challenge, user.id)).toBe(false);
     expect(await useChallenge(signIn.challenge, null)).toBe(true);
   });
 
   it('refuses a challenge after five minutes, and clears it away', async () => {
-    const { challenge } = await signInOptions();
+    const { challenge } = await assertionOptions(null);
     const mine = eq(webauthnChallenges.challenge, challenge);
     const [row] = await getDb().select().from(webauthnChallenges).where(mine);
     const left = row.expiresAt.getTime() - Date.now();
@@ -58,7 +69,7 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
     expect(left).toBeLessThanOrEqual(5 * 60_000);
     await getDb().update(webauthnChallenges).set({ expiresAt: new Date(Date.now() - 1) }).where(mine);
     expect(await useChallenge(challenge, null)).toBe(false);
-    await signInOptions();
+    await assertionOptions(null);
     expect(await getDb().select().from(webauthnChallenges).where(mine)).toEqual([]);
   });
 
@@ -121,5 +132,112 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
     expect(await signedAge('other', token)).toBeNull();
     expect(await signedAge('signup', `1${token.slice(1).replace(/^\d/, '0')}`)).toBeNull();
     for (const bad of [undefined, '', '1', '1.', '.x', `${Date.now()}.x`]) expect(await signedAge('signup', bad)).toBeNull();
+  });
+
+  const verified = (newCounter: number) => ({ verified: true, authenticationInfo: { newCounter } }) as never;
+  const answer = (credentialId: string, userHandle?: string) => ({ id: credentialId, response: { userHandle } }) as never;
+  const handleOf = (u: User) => Buffer.from(u.id).toString('base64url');
+
+  it('lets only one of two sign-ins at once through on the same counter, and never lowers it', async () => {
+    const { id, credentialId } = await store(user.id);
+    // both have read the counter before either is verified
+    let ready = 0;
+    let go = () => {};
+    const both = new Promise<void>((resolve) => (go = resolve));
+    vi.mocked(verifyAuthenticationResponse).mockImplementation(async () => {
+      const mine = ++ready;
+      if (ready === 2) go();
+      await both;
+      return verified(mine);
+    });
+    const response = answer(credentialId, handleOf(user));
+    const results = await Promise.all([userIdForPasskey(response, null), userIdForPasskey(response, null)]);
+    expect(results.filter((r) => r === user.id)).toHaveLength(1);
+    expect(results.filter((r) => r === null)).toHaveLength(1);
+    const [{ counter }] = await getDb().select().from(passkeys).where(eq(passkeys.id, id));
+    expect(counter).toBeGreaterThan(0);
+  });
+
+  it('refuses a passkey that is removed while it is being verified', async () => {
+    const { id, credentialId } = await store(user.id);
+    vi.mocked(verifyAuthenticationResponse).mockImplementation(async () => {
+      await getDb().delete(passkeys).where(eq(passkeys.id, id));
+      return verified(1);
+    });
+    expect(await userIdForPasskey(answer(credentialId, handleOf(user)), null)).toBeNull();
+  });
+
+  it('checks the account the device names, and whose passkey confirms', async () => {
+    const { credentialId } = await store(user.id);
+    vi.mocked(verifyAuthenticationResponse).mockImplementation(async () => verified(0));
+    expect(await userIdForPasskey(answer(credentialId, handleOf(other)), null)).toBeNull();
+    expect(await userIdForPasskey(answer(credentialId), null)).toBeNull(); // nobody was named beforehand
+    expect(await userIdForPasskey(answer(credentialId, handleOf(user)), null)).toBe(user.id);
+
+    expect(await userIdForPasskey(answer(credentialId, handleOf(user)), other)).toBeNull();
+    expect(await userIdForPasskey(answer(credentialId, handleOf(other)), user)).toBeNull();
+    expect(await userIdForPasskey(answer(credentialId), user)).toBe(user.id);
+  });
+
+  describe('a password set by the admin removes every other way in', () => {
+    const fill = async (userId: string) => {
+      await store(userId);
+      await createRecoveryCodes(userId);
+      await getDb().insert(sessions).values({ id: randomUUID(), userId, expiresAt: new Date(Date.now() + 60_000) });
+    };
+    const left = async (userId: string) => {
+      const counts = [];
+      for (const table of [passkeys, recoveryCodes, sessions]) counts.push(await getDb().$count(table, eq(table.userId, userId)));
+      return counts;
+    };
+    const passwordHash = async () => (await getDb().select().from(users).where(eq(users.id, user.id)))[0].passwordHash;
+
+    it('on the resets page', async () => {
+      await fill(user.id);
+      await getDb().delete(passkeys).where(eq(passkeys.userId, other.id));
+      await fill(other.id);
+      const [row] = await getDb().insert(passwordResets).values({ email: user.email }).returning();
+      const form = new FormData();
+      form.set('id', row.id);
+      const request = new Request('https://learn.example.com/', { method: 'POST', body: form });
+      const result = await resetActions.reset({ locals: { user: { email: 'admin@example.com' } }, request } as never);
+      expect(await left(user.id)).toEqual([0, 0, 0]);
+      expect(await left(other.id)).toEqual([1, 8, 1]);
+      expect(await verifyPassword((result as { password: string }).password, await passwordHash())).toBe(true);
+      const [after] = await getDb().select().from(passwordResets).where(eq(passwordResets.id, row.id));
+      expect(after.handledAt).not.toBeNull();
+    });
+
+    it('from the command line', async () => {
+      await fill(user.id);
+      execFileSync(process.execPath, ['scripts/set-password.mjs', user.email], { input: 'set from the shell' });
+      expect(await left(user.id)).toEqual([0, 0, 0]);
+      expect(await left(other.id)).toEqual([1, 8, 1]);
+      expect(await verifyPassword('set from the shell', await passwordHash())).toBe(true);
+    });
+  });
+
+  it('takes a sign-up form between two seconds and an hour old, and refuses others alike', async () => {
+    const signUp = async (age: number) => {
+      const email = `signup-age-${randomUUID()}@example.com`;
+      const now = Date.now();
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(now - age);
+      const token = await signedTime('signup');
+      clock.mockRestore();
+      const form = new FormData();
+      for (const [k, v] of Object.entries({ email, password: 'correct horse', subject: '', shown_at: token })) form.set(k, v);
+      const request = new Request('https://learn.example.com/', { method: 'POST', body: form });
+      const set = vi.fn();
+      const attempt = async () => signupActions.default({ request, cookies: { set }, getClientAddress: () => randomUUID() } as never);
+      await expect(attempt()).rejects.toMatchObject({ status: 303, location: '/learn' });
+      expect(set).toHaveBeenCalledOnce();
+      expect(set).toHaveBeenCalledWith('session', expect.stringMatching(/^[\w-]{43}$/), expect.anything());
+      const made = await getDb().delete(users).where(eq(users.email, email)).returning();
+      return made.length === 1;
+    };
+    expect(await signUp(1000)).toBe(false);
+    expect(await signUp(3000)).toBe(true);
+    expect(await signUp(59 * 60_000)).toBe(true);
+    expect(await signUp(61 * 60_000)).toBe(false);
   });
 });

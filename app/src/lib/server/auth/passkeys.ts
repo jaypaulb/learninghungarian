@@ -80,21 +80,34 @@ export async function addPasskey(user: User, name: string, response: Registratio
   return added.length > 0;
 }
 
-export async function signInOptions() {
-  const options = await generateAuthenticationOptions({ rpID: relyingParty().rpID, userVerification: 'required' });
-  await storeChallenge(options.challenge, null);
+/** For signing in, or for `user` to confirm that it is them. */
+export async function assertionOptions(user: User | null) {
+  const mine = user ? await getDb().select().from(passkeys).where(eq(passkeys.userId, user.id)) : [];
+  const options = await generateAuthenticationOptions({
+    rpID: relyingParty().rpID,
+    userVerification: 'required',
+    allowCredentials: mine.map((p) => ({ id: p.credentialId, transports: p.transports }))
+  });
+  await storeChallenge(options.challenge, user?.id ?? null);
   return options;
 }
 
-/** The id of the user this passkey signs in, or null. */
-export async function userIdForPasskey(response: AuthenticationResponseJSON): Promise<string | null> {
+/**
+ * The id of the user whose passkey answered, or null. `user` must be the one the options were made
+ * for: then only a passkey of theirs will do.
+ */
+export async function userIdForPasskey(response: AuthenticationResponseJSON, user: User | null): Promise<string | null> {
+  if (!/^[\w-]+$/.test(response?.id)) return null;
   const db = getDb();
   const [passkey] = await db.select().from(passkeys).where(eq(passkeys.credentialId, response.id));
-  if (!passkey) return null;
+  if (!passkey || (user && passkey.userId !== user.id)) return null;
+  // The account the device says this is for (WebAuthn 7.2, step 6). Only optional when we named the user first.
+  const handle = response.response?.userHandle;
+  if (handle ? handle !== Buffer.from(passkey.userId).toString('base64url') : !user) return null;
   const { origin, rpID } = relyingParty();
   const result = await verifyAuthenticationResponse({
     response,
-    expectedChallenge: (challenge) => useChallenge(challenge, null),
+    expectedChallenge: (challenge) => useChallenge(challenge, user?.id ?? null),
     expectedOrigin: origin,
     expectedRPID: rpID,
     credential: {
@@ -105,11 +118,13 @@ export async function userIdForPasskey(response: AuthenticationResponseJSON): Pr
     }
   }).catch(refused);
   if (!result?.verified) return null;
-  await db
+  // No row if the passkey was removed, or used with a newer counter, since it was read above.
+  const accepted = await db
     .update(passkeys)
     .set({ counter: result.authenticationInfo.newCounter, lastUsedAt: new Date() })
-    .where(eq(passkeys.id, passkey.id));
-  return passkey.userId;
+    .where(and(eq(passkeys.id, passkey.id), eq(passkeys.counter, passkey.counter)))
+    .returning();
+  return accepted.length > 0 ? passkey.userId : null;
 }
 
 /** The library throws on anything it does not accept. Logged, so that a wrong ORIGIN can be found. */

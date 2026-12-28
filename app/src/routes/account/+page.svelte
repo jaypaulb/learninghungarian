@@ -1,10 +1,11 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { enhance } from '$app/forms';
+  import type { SubmitFunction } from '@sveltejs/kit';
   import { invalidateAll } from '$app/navigation';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
-  import { onMount } from 'svelte';
-  import { addPasskey, passkeyProblem } from '$lib/passkeys';
+  import { onMount, tick } from 'svelte';
+  import { addPasskey, passkeyProblem, usePasskey } from '$lib/passkeys';
   let { data, form } = $props();
   let confirming = $state(false);
 
@@ -24,9 +25,36 @@
       await invalidateAll();
     } catch (err) {
       problem = passkeyProblem(err);
+      await invalidateAll(); // shows the confirm step again if it has run out
     }
     busy = false;
   }
+
+  let confirmProblem = $state('');
+  let confirmedNote: HTMLElement | undefined = $state();
+  /** The step disappears when it succeeds, and the focus with it. */
+  const focusNote = async () => {
+    await tick();
+    confirmedNote?.focus();
+  };
+  async function confirmWithPasskey() {
+    busy = true;
+    confirmProblem = '';
+    try {
+      await usePasskey('confirm');
+      await invalidateAll();
+      await focusNote();
+    } catch (err) {
+      confirmProblem = passkeyProblem(err);
+    }
+    busy = false;
+  }
+  // Also after a refusal, which `enhance` alone does not do: the confirm step may have run out.
+  const reload: SubmitFunction = () => async ({ update }) => {
+    confirmProblem = '';
+    await update();
+    await invalidateAll();
+  };
 
   // Kept here because the next form on this page replaces `form`, and these cannot be shown again.
   let created: string[] | undefined = $state();
@@ -59,6 +87,58 @@
     </div>
   </dl>
 
+  {#if data.confirmed}
+    <p bind:this={confirmedNote} tabindex="-1" role="status" class="mt-8 rounded-md bg-success-tint px-4 py-3 text-sm text-success-strong">
+      Confirmed. You can change your passkeys and recovery codes for the next 10 minutes.
+    </p>
+  {:else}
+    <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="confirm">
+      <h2 class="text-lg font-semibold text-text">Confirm it is you</h2>
+      <p class="mt-1 text-sm text-text-muted">
+        {data.hasPassword || data.passkeys.length
+          ? 'Do this before you change your passkeys or recovery codes, so that nobody else can on a device you left signed in.'
+          : 'This account has no password yet, so its passkeys and recovery codes cannot be changed. Sign out and use “Forgot your password?” to ask for one.'}
+      </p>
+      {#if data.hasPassword}
+        <form
+          method="POST"
+          action="?/confirm"
+          use:enhance={() => async ({ update }) => {
+            confirmProblem = '';
+            await update();
+            await focusNote();
+          }}
+          class="mt-4 flex flex-wrap items-end gap-3"
+        >
+          <input type="hidden" name="username" autocomplete="username" value={data.user.email} />
+          <label class="block min-w-0 flex-auto text-sm font-semibold text-text">
+            Current password
+            <input
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="mt-1 block w-full rounded-md border border-stone-300 px-3 py-2 text-base font-normal"
+            />
+          </label>
+          <button class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover">Confirm</button>
+        </form>
+      {/if}
+      {#if data.passkeys.length && supported}
+        <button
+          type="button"
+          onclick={confirmWithPasskey}
+          disabled={busy}
+          class="mt-3 min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint disabled:opacity-60"
+          >Use a passkey</button
+        >
+      {/if}
+      {#if confirmProblem || form?.confirmError}
+        <p role="alert" class="mt-3 text-sm text-error">{confirmProblem || form?.confirmError}</p>
+      {/if}
+    </section>
+  {/if}
+
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="passkeys">
     <h2 class="text-lg font-semibold text-text">Passkeys</h2>
     <p class="mt-1 text-sm text-text-muted">
@@ -75,20 +155,22 @@
                 >Added {day(p.createdAt)} · {p.lastUsedAt ? `last used ${day(p.lastUsedAt)}` : 'not used yet'}</span
               >
             </span>
-            <form method="POST" action="?/removePasskey" use:enhance>
-              <input type="hidden" name="id" value={p.id} />
-              <button
-                aria-label="Remove {p.name}"
-                class="min-h-11 rounded-md border border-red-300 px-3 text-sm font-semibold text-error hover:bg-error-tint"
-                >Remove</button
-              >
-            </form>
+            {#if data.confirmed}
+              <form method="POST" action="?/removePasskey" use:enhance={reload}>
+                <input type="hidden" name="id" value={p.id} />
+                <button
+                  aria-label="Remove {p.name}"
+                  class="min-h-11 rounded-md border border-red-300 px-3 text-sm font-semibold text-error hover:bg-error-tint"
+                  >Remove</button
+                >
+              </form>
+            {/if}
           </li>
         {/each}
       </ul>
     {/if}
     {#if form?.passkeyError}<p role="alert" class="mt-3 text-sm text-error">{form.passkeyError}</p>{/if}
-    {#if supported}
+    {#if supported && data.confirmed}
       <form onsubmit={add} class="mt-4 flex flex-wrap items-end gap-3">
         <label class="block min-w-0 flex-auto text-sm font-semibold text-text">
           Name this device
@@ -108,7 +190,7 @@
         >
       </form>
       {#if problem}<p role="alert" class="mt-3 text-sm text-error">{problem}</p>{/if}
-    {:else}
+    {:else if !supported}
       <p class="mt-4 text-sm text-text-muted">This browser does not support passkeys.</p>
     {/if}
   </section>
@@ -135,11 +217,13 @@
       <p class="mt-3 text-sm text-text">
         {data.codesLeft ? `You have ${data.codesLeft} unused ${data.codesLeft === 1 ? 'code' : 'codes'}. Creating new ones stops the old ones.` : 'You have no codes yet.'}
       </p>
-      <form method="POST" action="?/recoveryCodes" use:enhance class="mt-4">
-        <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint"
-          >Create recovery codes</button
-        >
-      </form>
+      {#if data.confirmed}
+        <form method="POST" action="?/recoveryCodes" use:enhance={reload} class="mt-4">
+          <button class="min-h-11 rounded-md border border-action-line px-4 text-sm font-semibold text-action hover:bg-action-tint"
+            >Create recovery codes</button
+          >
+        </form>
+      {/if}
     {/if}
     {#if form?.codesError}<p role="alert" class="mt-3 text-sm text-error">{form.codesError}</p>{/if}
   </section>

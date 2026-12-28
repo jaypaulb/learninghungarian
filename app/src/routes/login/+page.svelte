@@ -2,7 +2,7 @@
   import Meta from '$lib/seo/Meta.svelte';
   import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
   import { onMount } from 'svelte';
-  import { passkeyProblem, signInWithPasskey } from '$lib/passkeys';
+  import { passkeyProblem, usePasskey } from '$lib/passkeys';
   let { form } = $props();
 
   let supported = $state(false);
@@ -10,11 +10,11 @@
   let passkeyError = $state('');
   onMount(() => void (supported = browserSupportsWebAuthn()));
 
-  async function usePasskey() {
+  async function signIn() {
     busy = true;
     passkeyError = '';
     try {
-      await signInWithPasskey();
+      await usePasskey('sign-in');
       location.assign('/learn'); // a full load, like the form's
     } catch (e) {
       passkeyError = passkeyProblem(e);
@@ -56,7 +56,7 @@
   {#if supported}
     <button
       type="button"
-      onclick={usePasskey}
+      onclick={signIn}
       disabled={busy}
       class="mt-3 w-full rounded-md border border-action-line px-4 py-2.5 font-semibold text-action hover:bg-action-tint disabled:opacity-60"
       >Use a passkey</button

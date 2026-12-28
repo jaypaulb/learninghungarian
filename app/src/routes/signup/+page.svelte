@@ -1,25 +1,32 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { noteSignup } from '$lib/analytics';
-  import { SIGNUP_MIN_MS } from '$lib/signup';
+  import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '$lib/signup';
+  import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
   let { data, form } = $props();
 
-  // A password manager can fill this in faster than the server accepts, so hold the form back until then.
-  let mountedAt = 0;
+  // The server refuses a form sent too soon after it was made, as a password manager can, or too long
+  // after. So hold back a fast one, and get a new form for one that was left open.
+  let shownAt = 0;
   let waiting = $state(false);
-  onMount(() => void (mountedAt = performance.now()));
-  function submit(e: SubmitEvent & { currentTarget: HTMLFormElement }) {
+  onMount(() => void (shownAt = Date.now()));
+  async function submit(e: SubmitEvent & { currentTarget: HTMLFormElement }) {
     const el = e.currentTarget;
-    const left = mountedAt + SIGNUP_MIN_MS - performance.now();
-    if (left <= 0) return noteSignup();
+    const old = Date.now() - shownAt > SIGNUP_MAX_MS / 2;
+    if (!old && Date.now() - shownAt >= SIGNUP_MIN_MS) return noteSignup();
     e.preventDefault();
     if (waiting) return;
     waiting = true;
+    if (old) {
+      await invalidateAll();
+      shownAt = Date.now();
+    }
     setTimeout(() => {
       waiting = false;
-      el.requestSubmit();
-    }, left + 50);
+      noteSignup();
+      el.submit(); // checked already, and does not come back here
+    }, shownAt + SIGNUP_MIN_MS + 50 - Date.now());
   }
 </script>
 
@@ -29,7 +36,7 @@
   <h1 class="text-2xl font-bold text-action">Create an account</h1>
   <p class="mt-2 text-sm text-text-muted">Free. Just an email and a password, so your progress and review words are saved. If you forget it, use "Forgot your password?" on the sign-in page and the site owner will email you a new one by hand. Once you are in, your account page can also give you a passkey and recovery codes, so you need not wait for that.</p>
   <form method="POST" onsubmit={submit} class="mt-6 space-y-4">
-    <input type="hidden" name="shown_at" value={data.shownAt} />
+    <input type="hidden" name="shown_at" value={data.shownAt} autocomplete="off" />
     <!-- People cannot see this one. Scripts fill it in. -->
     <input name="subject" autocomplete="off" tabindex="-1" class="hidden" />
     <label class="block text-sm font-semibold text-text">

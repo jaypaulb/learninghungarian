@@ -4,14 +4,13 @@ import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { sessions, users, type User } from '$lib/server/db/schema';
 import { passwordError } from '$lib/server/auth/credentials';
-import { endNewPassword, maySetNewPassword } from '$lib/server/auth/new-password';
 import { hashPassword } from '$lib/server/auth/password';
-import { createSession } from '$lib/server/auth/session';
+import { createSession, endProof, hasProof } from '$lib/server/auth/session';
 
-/** Only straight after a recovery code. */
+/** Only straight after a recovery code, in the session that it started. */
 async function recovered(user: User | null, cookies: Cookies): Promise<User> {
   if (!user) throw redirect(303, '/login');
-  if (!(await maySetNewPassword(user.id, cookies))) throw redirect(303, '/account');
+  if (!(await hasProof('new_password', cookies))) throw redirect(303, '/account');
   return user;
 }
 
@@ -32,7 +31,7 @@ export const actions: Actions = {
       await tx.update(users).set({ passwordHash }).where(eq(users.id, user.id));
       await tx.delete(sessions).where(eq(sessions.userId, user.id));
     });
-    endNewPassword(cookies);
+    endProof('new_password', cookies);
     await createSession(user.id, cookies);
     throw redirect(303, '/account');
   }

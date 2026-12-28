@@ -13,9 +13,11 @@ export async function addPasskey(name: string): Promise<void> {
   await call('PUT', '/api/passkeys', { name, response: await startRegistration({ optionsJSON }) });
 }
 
-export async function signInWithPasskey(): Promise<void> {
-  const optionsJSON = await call('POST', '/api/passkeys/sign-in');
-  await call('PUT', '/api/passkeys/sign-in', { response: await startAuthentication({ optionsJSON }) });
+/** `sign-in`, or `confirm` that the person signed in is the owner of the account. */
+export async function usePasskey(to: 'sign-in' | 'confirm'): Promise<void> {
+  const path = `/api/passkeys/${to}`;
+  const optionsJSON = await call('POST', path);
+  await call('PUT', path, { response: await startAuthentication({ optionsJSON }) });
 }
 
 export function passkeyProblem(e: unknown): string {

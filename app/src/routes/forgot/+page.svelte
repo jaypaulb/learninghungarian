@@ -19,7 +19,8 @@
       to sign in now and choose a new password yourself.
     </p>
     <p class="mt-4 text-sm text-text-muted">
-      No codes? Enter the email you signed up with. The site owner will set a new password and email it to that address.
+      No codes? Enter the email you signed up with. The site owner will set a new password and email it to that address. That also
+      removes any passkeys and recovery codes from the account.
     </p>
     <form method="POST" class="mt-6 space-y-4">
       <label class="block text-sm font-semibold text-text">

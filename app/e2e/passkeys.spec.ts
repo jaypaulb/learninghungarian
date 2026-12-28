@@ -1,5 +1,6 @@
 import type { APIRequestContext, CDPSession, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import pg from 'pg';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
@@ -41,15 +42,26 @@ async function signOut(page: Page) {
 
 const section = (page: Page) => page.getByTestId('passkeys');
 
-async function addPasskey(page: Page, name: string) {
+/** Opens the account page, ready for changes. */
+async function confirmed(page: Page) {
   await page.goto('/account');
+  const step = page.getByTestId('confirm');
+  if (await step.isVisible()) {
+    await step.getByLabel('Current password').fill(PW);
+    await step.getByRole('button', { name: 'Confirm' }).click();
+  }
+  await expect(page.getByText('Confirmed. You can change')).toBeVisible();
+}
+
+async function addPasskey(page: Page, name: string) {
+  await confirmed(page);
   await section(page).getByLabel('Name this device').fill(name);
   await section(page).getByRole('button', { name: 'Add a passkey' }).click();
   await expect(section(page).getByRole('listitem').filter({ hasText: name })).toBeVisible();
 }
 
 async function createCodes(page: Page) {
-  await page.goto('/account');
+  await confirmed(page);
   await page.getByRole('button', { name: 'Create recovery codes' }).click();
   const items = page.getByTestId('recovery-codes').getByRole('listitem');
   await expect(items).toHaveCount(8);
@@ -91,6 +103,13 @@ test('add a passkey, sign in with it, remove it', async ({ page, baseURL }) => {
   });
   expect(replay.status()).toBe(400);
 
+  // the new session has to confirm again, and the passkey can do that
+  await expect(section(page).getByRole('button')).toHaveCount(0);
+  await expectNoA11yViolations(page);
+  await shots(page, 'X04', 'confirm');
+  await page.getByTestId('confirm').getByRole('button', { name: 'Use a passkey' }).click();
+  await expect(page.getByText('Confirmed. You can change')).toBeFocused();
+
   // the same device again
   await section(page).getByLabel('Name this device').fill('Again');
   await section(page).getByRole('button', { name: 'Add a passkey' }).click();
@@ -122,16 +141,74 @@ test('a device that does not check who holds it is refused', async ({ page }) =>
   await expect(page.getByRole('alert')).toContainText('No passkey was used');
 });
 
-test.describe('an account without a password', () => {
-  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': email() } });
-  test('keeps its last passkey', async ({ page }) => {
-    await authenticator(page);
-    await addPasskey(page, 'Only one');
-    await section(page).getByRole('button', { name: 'Remove Only one' }).click();
-    await expect(section(page).getByRole('alert')).toContainText('no password');
-    await page.reload();
-    await expect(section(page).getByRole('listitem')).toHaveCount(1);
-  });
+test('an account without a password keeps its last passkey', async ({ page }) => {
+  await authenticator(page);
+  const address = await signUp(page);
+  await addPasskey(page, 'Only one');
+  const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await db.connect();
+  await db.query('UPDATE users SET password_hash = NULL WHERE email = $1', [address]);
+  await db.end();
+  await section(page).getByRole('button', { name: 'Remove Only one' }).click();
+  await expect(section(page).getByRole('alert')).toContainText('no password');
+  await page.reload();
+  await expect(section(page).getByRole('listitem')).toHaveCount(1);
+});
+
+test('a session alone cannot change how the account signs in', async ({ page, baseURL }) => {
+  await authenticator(page);
+  await signUp(page);
+  await addPasskey(page, 'Mine');
+  // what a thief of the session cookie has
+  const { cookies } = await page.context().storageState();
+  await page.context().clearCookies({ name: 'confirmed' });
+  const headers = { Origin: baseURL!, 'Content-Type': 'application/json' };
+  expect((await page.request.post('/api/passkeys', { headers, data: {} })).status()).toBe(403);
+  expect((await page.request.put('/api/passkeys', { headers, data: { name: 'x', response: {} } })).status()).toBe(403);
+
+  // the page was open since before: both forms are refused, and the step comes back
+  await section(page).getByRole('button', { name: 'Remove Mine' }).click();
+  const step = page.getByTestId('confirm');
+  await expect(step.getByRole('alert')).toContainText('again');
+  await expect(section(page).getByRole('listitem')).toHaveCount(1);
+  await step.getByLabel('Current password').fill('not the password');
+  await step.getByRole('button', { name: 'Confirm' }).click();
+  await expect(step.getByRole('alert')).toContainText('not right');
+
+  await confirmed(page);
+  await page.context().clearCookies({ name: 'confirmed' });
+  await page.getByRole('button', { name: 'Create recovery codes' }).click();
+  await expect(step).toBeVisible();
+  await expect(page.getByTestId('recovery-codes')).toContainText('no codes yet');
+
+  // the proof of one session is worth nothing in the next
+  await signOut(page);
+  await page.goto('/login');
+  await page.getByRole('button', { name: 'Use a passkey' }).click();
+  await page.waitForURL('**/learn');
+  await page.context().addCookies(cookies.filter((c) => c.name === 'confirmed'));
+  expect((await page.request.post('/api/passkeys', { headers, data: {} })).status()).toBe(403);
+});
+
+test('the permission to choose a new password ends with the session that used the code', async ({ page }) => {
+  const address = await signUp(page);
+  const [code] = await createCodes(page);
+  await signOut(page);
+  await recover(page, address, code);
+  await page.waitForURL('**/account/password');
+  const permission = (await page.context().cookies()).filter((c) => c.name === 'new_password');
+  expect(permission).toHaveLength(1);
+
+  await signOut(page);
+  expect((await page.context().cookies()).map((c) => c.name)).not.toContain('new_password');
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(address);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL('**/learn');
+  await page.context().addCookies(permission); // even if a copy was kept
+  await page.goto('/account/password');
+  await page.waitForURL('**/account');
 });
 
 test('a recovery code signs in once and leads to a new password', async ({ page, browser }) => {
@@ -236,6 +313,18 @@ test.describe('sign-up protection', () => {
       expect(res.headers()['set-cookie']).toMatch(/^session=[\w-]{43}; /);
     }
     expect(await canSignIn(request, baseURL!, address)).toBe(false);
+  });
+
+  test('a page left open for hours still signs up', async ({ page }) => {
+    await page.goto('/signup');
+    await page.clock.setFixedTime(Date.now() + 3 * 3_600_000);
+    await page.getByLabel('Email').fill(email());
+    await page.getByLabel('Password').fill(PW);
+    const renewed = page.waitForResponse((r) => r.url().includes('/signup/__data.json'));
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await renewed;
+    await page.waitForURL('**/learn');
+    await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
   });
 
   test('a form with the hidden field filled in looks accepted but makes no account', async ({ page, baseURL }) => {
