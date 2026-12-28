@@ -1,0 +1,203 @@
+id: story-ket-zokni
+title: "Két zokni"
+titleEn: "Two socks"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["divat", "iroda", "villany"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Hétfő reggel van. Tamás siet."
+    en: "It is Monday morning. Tamás is in a hurry."
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "siet", g: "is in a hurry", lemma: "siet" }
+  - id: s2
+    hu: "A szobában sötét van."
+    en: "It is dark in the room."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s3
+    hu: "– Itt egy zokni. Itt még egy zokni. Jó!"
+    en: "\"Here is a sock. Here is one more sock. Good!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+  - id: s4
+    hu: "Az irodában Klára nevet."
+    en: "In the office, Klára laughs."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "Klára", g: "Klára", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s5
+    hu: "– Tamás! Egy piros zokni és egy kék zokni?"
+    en: "\"Tamás! One red sock and one blue sock?\""
+    tokens:
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+  - id: s6
+    hu: "– Igen! Ez most divat!"
+    en: "\"Yes! It's the fashion now!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "divat", g: "fashion", lemma: "divat" }
+  - id: s7
+    hu: "– Divat?"
+    en: "\"Fashion?\""
+    tokens:
+      - { t: "Divat", g: "fashion", lemma: "divat" }
+  - id: s8
+    hu: "– Igen, nagyon új divat!"
+    en: "\"Yes, it's a brand-new fashion!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "divat", g: "fashion", lemma: "divat" }
+  - id: s9
+    hu: "Kedd reggel jön Klára. Egy zöld zokni, egy sárga zokni!"
+    en: "On Tuesday morning, Klára arrives. One green sock, one yellow sock!"
+    tokens:
+      - { t: "Kedd", g: "Tuesday", lemma: "kedd" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "Klára", g: "Klára", name: true }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+  - id: s10
+    hu: "Szerda reggel az irodában már mindenki ilyen zoknit visel."
+    en: "On Wednesday morning, everyone in the office is already wearing socks like these."
+    tokens:
+      - { t: "Szerda", g: "Wednesday", lemma: "szerda" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "ilyen", g: "like this", lemma: "ilyen" }
+      - { t: "zoknit", g: "sock (object)", lemma: "zokni", parts: ["zokni", "t"] }
+      - { t: "visel", g: "wears", lemma: "visel" }
+  - id: s11
+    hu: "Egy fehér zokni, egy fekete zokni. Egy lila zokni, egy barna zokni!"
+    en: "One white sock, one black sock. One purple sock, one brown sock!"
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "lila", g: "purple", lemma: "lila" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "barna", g: "brown", lemma: "barna" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+  - id: s12
+    hu: "Csütörtök reggel jön a főnök. Egy piros zokni, egy kék zokni!"
+    en: "On Thursday morning, the boss arrives. One red sock, one blue sock!"
+    tokens:
+      - { t: "Csütörtök", g: "Thursday", lemma: "csütörtök" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+  - id: s13
+    hu: "– Nagyon szép! Ez most divat!"
+    en: "\"Very nice! It's the fashion now!\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "divat", g: "fashion", lemma: "divat" }
+  - id: s14
+    hu: "– Divat? Milyen divat? Ma nincs villany, és otthon nagyon sötét van!"
+    en: "\"Fashion? What fashion? There is no electricity today, and it is very dark at home!\""
+    tokens:
+      - { t: "Divat", g: "fashion", lemma: "divat" }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "divat", g: "fashion", lemma: "divat" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "villany", g: "electricity", lemma: "villany" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "is", lemma: "van" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Tamás take two different socks?"
+      options: ["He has only two socks.", "It is dark and he is in a hurry.", "Klára likes them."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Tamás say in the office?"
+      options: ["He is sorry.", "He has no other socks.", "It is a new fashion."]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens on Wednesday?"
+      options: ["Everyone in the office wears two different socks.", "Nobody wears socks.", "The boss is angry."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does the boss have two different socks?"
+      options: ["The boss knows about the fashion.", "They are Tamás's socks.", "It is very dark at home."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ez most divat!", en: "It's the fashion now!" }
+  - { n: 2, hu: "Itt egy zokni.", en: "Here is a sock." }
+  - { n: 3, hu: "A szobában sötét van.", en: "It is dark in the room." }
+  - { n: 4, hu: "Tamás siet.", en: "Tamás is in a hurry." }

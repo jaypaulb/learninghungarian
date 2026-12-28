@@ -1,0 +1,218 @@
+id: story-sok-lencse-sok-penz
+title: "Sok lencse, sok pénz"
+titleEn: "Lots of lentils, lots of money"
+level: A1
+series: budapest
+position: 15
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["lencse", "forint"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Január van. Itt az új év! Jön Kati néni."
+    en: "It is January. The new year is here! Here comes Auntie Kati."
+    tokens:
+      - { t: "Január", g: "January", lemma: "január" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s2
+    hu: "– Boldog új évet! Itt a leves!"
+    en: "\"Happy New Year! Here is the soup!\""
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "évet", g: "year (object)", lemma: "év", parts: ["év", "et"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+  - id: s3
+    hu: "– Boldog új évet, Kati néni! Milyen leves ez?"
+    en: "\"Happy New Year, Auntie Kati! What kind of soup is this?\""
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "évet", g: "year (object)", lemma: "év", parts: ["év", "et"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "ez", g: "this", lemma: "ez" }
+  - id: s4
+    hu: "– Lencse! Sok lencse, sok pénz!"
+    en: "\"Lentils! Lots of lentils, lots of money!\""
+    tokens:
+      - { t: "Lencse", g: "lentils", lemma: "lencse" }
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "lencse", g: "lentils", lemma: "lencse" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+  - id: s5
+    hu: "– Pénz? Van pénz a levesben?"
+    en: "\"Money? Is there money in the soup?\""
+    tokens:
+      - { t: "Pénz", g: "money", lemma: "pénz" }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesben", g: "soup + in", lemma: "leves", parts: ["leves", "ben"] }
+  - id: s6
+    hu: "– Nem! Ma sok lencsét eszünk, és az új évben sok pénz lesz!"
+    en: "\"No! We're eating lots of lentils today, and in the new year there will be lots of money!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "lencsét", g: "lentils (object)", lemma: "lencse", parts: ["lencsé", "t"] }
+      - { t: "eszünk", g: "we eat", lemma: "eszik", parts: ["esz", "ünk"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "évben", g: "year + in", lemma: "év", parts: ["év", "ben"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+  - id: s7
+    hu: "Emma egy nagy tányér lencsét eszik."
+    en: "Emma eats a big plate of lentils."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "lencsét", g: "lentils (object)", lemma: "lencse", parts: ["lencsé", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s8
+    hu: "– Finom! Még egy tányért kérek!"
+    en: "\"Tasty! One more plate, please!\""
+    tokens:
+      - { t: "Finom", g: "tasty", lemma: "finom" }
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "tányért", g: "plate (object)", lemma: "tányér", parts: ["tányér", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s9
+    hu: "Emma ma három tányér lencsét eszik! David csak egy kicsit eszik."
+    en: "Today Emma eats three plates of lentils! David only eats a little."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "lencsét", g: "lentils (object)", lemma: "lencse", parts: ["lencsé", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsit" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s10
+    hu: "Emma, David és Kati néni a ház előtt állnak. Nagyon hideg van."
+    en: "Emma, David and Auntie Kati are standing in front of the building. It is very cold."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állnak", g: "stand", lemma: "áll", parts: ["áll", "nak"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hideg", g: "cold", lemma: "hideg", pos: "noun" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s11
+    hu: "– David, van valami a zsebben! Pénz!"
+    en: "\"David, there is something in the pocket! Money!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zsebben", g: "pocket + in", lemma: "zseb", parts: ["zseb", "ben"] }
+      - { t: "Pénz", g: "money", lemma: "pénz" }
+  - id: s12
+    hu: "– Sok pénz?"
+    en: "\"A lot of money?\""
+    tokens:
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "pénz", g: "money", lemma: "pénz" }
+  - id: s13
+    hu: "– Húsz forint!"
+    en: "\"Twenty forints!\""
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "forint", g: "forint", lemma: "forint" }
+  - id: s14
+    hu: "– Három tányér lencse, húsz forint! – David nevet."
+    en: "\"Three plates of lentils, twenty forints!\" David laughs."
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "lencse", g: "lentils", lemma: "lencse" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "forint", g: "forint", lemma: "forint" }
+      - { t: "David", g: "David", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s15
+    hu: "Emma gondolkodik."
+    en: "Emma thinks."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+  - id: s16
+    hu: "– Kati néni! Van még lencse?"
+    en: "\"Auntie Kati! Are there any more lentils?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Van", g: "are there", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "lencse", g: "lentils", lemma: "lencse" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "When does Auntie Kati bring lentil soup?"
+      options: ["At Christmas", "At New Year", "On her name day"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Auntie Kati say that lentils bring?"
+      options: ["Money", "Snow", "Good health"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many plates does Emma eat?"
+      options: ["One", "Two", "Three"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Emma most likely want more lentils at the end?"
+      options: ["She wants more money.", "David asks for some.", "The first plate was too small."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Boldog új évet!", en: "Happy New Year!" }
+  - { n: 2, hu: "Még egy tányért kérek!", en: "One more plate, please!" }
+  - { n: 3, hu: "Nagyon hideg van.", en: "It is very cold." }
+  - { n: 4, hu: "Milyen leves ez?", en: "What kind of soup is this?" }
