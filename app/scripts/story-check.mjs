@@ -1,8 +1,9 @@
 // The level gate for stories: what `npm run stories:check` proves about one story. The look-up, the
 // language service and the lists are passed in, so nothing here connects anywhere.
 // What it proves and what it cannot: docs/story-authoring.md, "What the level check proves".
-import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, STORY_LEVELS } from './content-schema.mjs';
+import { isDraftGloss, POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, STORY_LEVELS } from './content-schema.mjs';
 import { CASES } from './dict/tags.mjs';
+import { numberValue } from '../src/lib/engine/numbers-hu.ts';
 import { udTags } from '../src/lib/engine/morph/ud-tags.ts';
 
 /**
@@ -43,12 +44,13 @@ const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'is', 'in', 'on'
 
 const FILLERS = new Set(['to', 'of', 'or', 'and']);
 
-/** Numbers are built, not learned one by one: 0 to 99 in lesson a1-numbers, hundreds in a2-shopping-money. */
-const UNITS = '(?:egy|kettő|két|három|négy|öt|hat|hét|nyolc|kilenc)';
-const TO_99 = `(?:tizen|huszon|harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven)?${UNITS}?`;
-const numberLevel = (/** @type {string} */ word) =>
-  // Every part of TO_99 is optional: without `word &&`, no word at all was an A1 number, so every `num` passed.
-  !word ? null : new RegExp(`^${TO_99}$`).test(word) ? 'A1' : new RegExp(`^${UNITS}?száz${TO_99}$`).test(word) ? 'A2' : null;
+/** Numbers are built, not learned one by one, at the levels of the listening drills: to 100 A1, larger A2. */
+const numberLevel = (/** @type {string} */ word) => {
+  const n = numberValue(word);
+  return n === null ? null : n <= 100 ? 'A1' : 'A2';
+};
+/** `hat` (six; to have an effect) and `hét` (seven; week) are other words too, so there the gloss decides. */
+const ALSO_WORDS = new Set(['hat', 'hét']);
 
 /** English forms that no ending explains, so that the gloss "went" finds "to go". */
 const IRREGULAR = new Map(
@@ -115,8 +117,9 @@ export async function checkStory(story, lists, lookup, analyze) {
   /** Null: ranked above B2. Undefined: the list has no line for the word as this part of speech. */
   const levelOf = (/** @type {string} */ lemma, /** @type {string} */ pos) => {
     const lines = lists.words.get(lemma);
-    const listed = lines?.get(pos) ?? (pos === 'num' ? numberLevel(lemma) : null);
-    if (listed || lines?.has(pos)) return listed;
+    const number = pos === 'num' ? numberLevel(lemma) : null;
+    if (number) return number; // whatever the list says
+    if (lines?.has(pos)) return lines.get(pos);
     return LITTLE.has(pos) ? [...(lines ?? [])].find(([other]) => LITTLE.has(other))?.[1] : undefined;
   };
   const newWords = new Set(story.newWords);
@@ -165,7 +168,7 @@ export async function checkStory(story, lists, lookup, analyze) {
       const at = `${s.id} "${w.t}"`;
       const error = (/** @type {string} */ message) => report.errors.push({ at, message });
       // `npm run stories:tokens` marks what it drafted; only the author may take the mark off.
-      if (w.g.includes('??')) error(`the gloss "${w.g}" is a draft: confirm it (and the lemma) in this sentence, then remove the ??`);
+      if (isDraftGloss(w.g)) error(`the gloss "${w.g}" is a draft: confirm it (and the lemma) in this sentence, then remove the ??`);
       const start = textAt + starts[i];
       const model = service.find((x) => x.start <= start && start < x.end);
       const found = await lookup(w.t);
@@ -202,6 +205,15 @@ export async function checkStory(story, lists, lookup, analyze) {
           continue; // digits
         }
         report.total++;
+        // A numeral that stands alone is judged by its value: listed, `checked` or neither.
+        const value = numberValue(lower[i]);
+        const bare = !w.tags?.some((t) => t !== 'sg' && t !== 'nominative');
+        if (value !== null && value === numberValue(lemma) && bare && (!w.pos || w.pos === 'num') && !ALSO_WORDS.has(lower[i])) {
+          const level = /** @type {Level} */ (numberLevel(lower[i]));
+          if (within(level) || newWords.has(lemma)) report.known++;
+          else report.offList.push({ word: w.t, lemma, level, at: s.id });
+          continue;
+        }
         // `checked` answers for what the dictionary does not know, never against what it does.
         if (!reliable.some((c) => isLemma(c, lemma)) && (!w.checked || exact.some((c) => !c.uncertain))) {
           const resolve = exact.some((c) => !c.uncertain) ? 'Correct the lemma.' : 'Correct it, or say in "checked" how you know it is right.';
@@ -334,7 +346,8 @@ export async function checkStory(story, lists, lookup, analyze) {
     if (!readings.length) {
       if (newWords.has(lemma)) return 'known';
       // Only the author says so: it counts as known only if the language service finds the same word.
-      const listed = w.pos ? [levelOf(lemma, w.pos)] : [...(lists.words.get(lemma)?.values() ?? [])];
+      const number = !w.pos || w.pos === 'num' ? numberLevel(lemma) : null;
+      const listed = number ? [number] : w.pos ? [levelOf(lemma, w.pos)] : [...(lists.words.get(lemma)?.values() ?? [])];
       return sameLemma(lemma, model) && listed.length && listed.every(within) ? 'known' : 'off';
     }
     if (readings.every(fits) || (glossFits && readings.some(fits))) return 'known';

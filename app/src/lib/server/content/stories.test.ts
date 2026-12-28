@@ -212,6 +212,14 @@ describe('the recorded pass', () => {
     expect(() => requirePass(story)).toThrow(/has changed since it passed/);
   });
 
+  it('never takes a reviewed story with a drafted gloss, whatever its record says', () => {
+    const { story } = reviewed();
+    story.sentences[0].tokens[0].g += ' ??';
+    writeFileSync(passFile(story.file), passHash(story, lists));
+    expect(() => requirePass(story)).toThrow('still a draft');
+    expect(() => requirePass({ ...story, status: 'draft' })).not.toThrow();
+  });
+
   // Without the services, so scripts/verify.sh finds a story that was not checked again.
   it('is there and up to date for every story of the course', () => {
     for (const story of type.discover('content', { includeDrafts: true })) requirePass(story);
@@ -272,6 +280,19 @@ describe('the level check', () => {
     story.sentences[0].tokens[0].g += ' ??';
     const { errors } = await checkStory(story, lists, ...recorded(story.id));
     expect(errors.map((e) => e.message)).toEqual([expect.stringContaining('is a draft')]);
+  });
+
+  it.each<[string, string, 0 | 1, 0 | 1]>([
+    ['tíz', 'tíz', 1, 1], ['húsz', 'húsz', 1, 1], ['huszonkét', 'huszonkettő', 1, 1], ['száz', 'száz', 1, 1],
+    ['száztíz', 'száztíz', 0, 1], ['százhúsz', 'százhúsz', 0, 1], ['ezerötszáz', 'ezerötszáz', 0, 1], ['kétmillió', 'kétmillió', 0, 1]
+  ])('knows the numeral %s by its value: listed, checked or neither', async (t, lemma, a1, a2) => {
+    const listed = { [t]: [word(lemma, 'num', ['x'], ['nominative', 'sg'])] };
+    for (const [level, known] of [['A1', a1], ['A2', a2]] as const) {
+      for (const [token, dictionary] of [[{}, listed], [{}, {}], [{ checked: 'a numeral' }, {}]] as const) {
+        const r = await run([{ t, g: 'x', lemma, ...token }], dictionary, { level });
+        expect([r.known, r.total, r.text.includes('dictionary')]).toEqual([known, 1, false]);
+      }
+    }
   });
 
   it('does not let a numeral above the level pass as a number', async () => {

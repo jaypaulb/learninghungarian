@@ -114,7 +114,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
       validatedOn: "YYYY-MM-DD"
     ```
 
-    Then run step 6 once more (it writes `hol-a-hold.pass`; only the check may write that file, never you) and `npm run content:import`.
+    Then run step 6 once more (it writes `hol-a-hold.pass`; only the check may write that file, never you) and `npm run content:import`, which refuses a reviewed story that still has a `??`, whatever its pass file says.
 
 14. **Screenshots** of the story in the reader at 390 px and 1280 px wide, saved in `docs/screens/<package id>/`. The reader is package R02: if `/read` has no story pages yet, say so instead. The reading area is behind `read` in `PUBLIC_FEATURES` (on in `scripts/dev-env.sh` once R02 adds it); make nothing reachable with it off.
 
@@ -213,10 +213,16 @@ Then run the check again. The record does not know the dictionary, which is not 
 
 It looks at two things:
 
-- **Words.** At least 95% of the words must be on the list for the level or lower (`content/wordlists/levels.tsv`), in `newWords`, or in a phrase that a lesson at the level teaches. Digits and numbers up to 99 count as A1, hundreds as A2.
+- **Words.** At least 95% of the words must be on the list for the level or lower (`content/wordlists/levels.tsv`), in `newWords`, or in a phrase that a lesson at the level teaches. A number is known by its value: up to 100 is A1, anything larger A2, as in the listening drills ([Numbers](#numbers)). Digits count as A1.
 - **Grammar.** No form may be above the level in `content/wordlists/grammar-levels.yaml`, unless it is in `newGrammar` or in a phrase that a lesson at the level teaches.
 
 It also warns about long sentences (over 8, 12, 18 and 25 words at A1, A2, B1 and B2) and about a new word used fewer than three times.
+
+### Numbers
+
+A cardinal written as a word and standing alone, such as `tíz` (10), `huszonkét` (22, before a noun), `száztíz` (110) or `kétmillió` (two million), is judged by its value, whether the dictionary lists it, you mark it `checked`, or neither: **0 to 100 is A1, larger numbers are A2**, so `ezer` (1,000) is A2. It is whatever `numberToWords` in `app/src/lib/engine/numbers-hu.ts` writes, the same spelling the drills use, up to 999,999,999. Its `lemma` must be a number of the same value.
+
+Everything else is an ordinary word, judged by the word lists: ordinals such as `harmadik` (third), fractions such as `fél` (half), `millió` (million) by itself, `milliárd` (billion, B1), and a number with a case ending, whose ending is grammar. `hat` (six, or to have an effect) and `hét` (seven, or week) are two words each, so your gloss decides.
 
 ### Which word a form is
 

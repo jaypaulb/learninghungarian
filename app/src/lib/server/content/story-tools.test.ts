@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import type { Resolution } from '$lib/server/dict/lookup';
 import { storySchema } from '../../../../scripts/content-schema.mjs';
 import { readStory } from '../../../../scripts/content-types.mjs';
-import { addTokens, draftToken, newStory, reviewPrompt } from '../../../../scripts/story-tools.mjs';
+import { addTokens, draftToken, newStory, replaceFile, requireStoryFile, reviewPrompt } from '../../../../scripts/story-tools.mjs';
 
 const found = (lemma: string, pos: string, gloss: string, parts?: string[], candidates?: object[]) =>
   ({
@@ -42,6 +42,22 @@ describe('stories:new', () => {
 });
 
 describe('stories:tokens', () => {
+  it('takes only a story file', () => {
+    expect(() => requireStoryFile('content/stories/A1/smoke-test.yaml')).not.toThrow();
+    for (const file of ['content/stories/A1/smoke-test.pass', 'content/stories/_series/x.yaml', 'content/skills.yaml', 'content/stories/A1/../../skills.yaml', '/tmp/x.yaml']) {
+      expect(() => requireStoryFile(file)).toThrow('not a story file');
+    }
+  });
+
+  it('writes over nothing but the story itself', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'story-write-'));
+    writeFileSync(join(dir, 'a.yaml'), 'old');
+    writeFileSync(join(dir, 'a.yaml.tmp'), 'keep');
+    replaceFile(join(dir, 'a.yaml'), 'new');
+    expect(readdirSync(dir).sort()).toEqual(['a.yaml', 'a.yaml.tmp']);
+    expect([readFileSync(join(dir, 'a.yaml'), 'utf8'), readFileSync(join(dir, 'a.yaml.tmp'), 'utf8')]).toEqual(['new', 'keep']);
+  });
+
   it('marks the dictionary gloss as a draft and keeps only a division that every reading shares', () => {
     expect(draftToken('kávét', found('kávé', 'noun', 'coffee', ['kávé', 't']), undefined)).toEqual({ t: 'kávét', g: 'coffee ??', lemma: 'kávé', parts: ['kávé', 't'] });
     const two = [{ lemma: 'vár', pos: 'verb', parts: [{ text: 'vár' }, { text: 't' }] }, { lemma: 'várt', pos: 'adj', parts: [{ text: 'várt' }] }];

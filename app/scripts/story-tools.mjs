@@ -4,11 +4,13 @@
 //   npm run stories:tokens -- <file>            drafts the missing token lists (language service + dictionary)
 //   npm run -s stories:review-prompt -- <file>  prints the prompt for the two reviewing models
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { join, relative, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { parseDocument } from 'yaml';
 import { STORY_LEVELS, STORY_SERIES, storySchema } from './content-schema.mjs';
 import { readStory } from './content-types.mjs';
+import { refuseLinks } from './safe-write.mjs';
 import { withServices } from './stories-check.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
@@ -115,7 +117,24 @@ export async function addTokens(source, draft) {
   return { text: doc.toString({ lineWidth: 0, defaultStringType: 'QUOTE_DOUBLE', defaultKeyType: 'PLAIN' }), drafted, notes };
 }
 
+/** Throws unless `file` is a story file: `stories:tokens` rewrites what it is given. */
+export function requireStoryFile(/** @type {string} */ file, contentDir = CONTENT_DIR) {
+  const [level, name, ...deeper] = relative(join(contentDir, 'stories'), file).split(sep);
+  if (!STORY_LEVELS.some((l) => l === level) || !name?.endsWith('.yaml') || deeper.length) {
+    throw new Error(`${file}: not a story file (${join(contentDir, 'stories')}/<level>/<slug>.yaml)`);
+  }
+  refuseLinks(contentDir, relative(contentDir, file));
+}
+
+/** Replaces a file in one step, through a new file of its own: nothing else is written over. */
+export function replaceFile(/** @type {string} */ file, /** @type {string} */ text) {
+  const tmp = `${file}.${randomUUID()}.tmp`;
+  writeFileSync(tmp, text, { flag: 'wx' });
+  renameSync(tmp, file);
+}
+
 async function tokens(/** @type {string} */ file) {
+  requireStoryFile(file);
   const source = readFileSync(file, 'utf8');
   await withServices(async ({ resolve, analyze }) => {
     /** @type {Map<string, any[]>} */
@@ -129,8 +148,7 @@ async function tokens(/** @type {string} */ file) {
       return { ...draftToken(t, found, model), note };
     });
     if (drafted) {
-      writeFileSync(`${file}.tmp`, text);
-      renameSync(`${file}.tmp`, file);
+      replaceFile(file, text);
     }
     console.log(`${file}: tokens drafted for ${drafted} sentence(s).`);
     if (notes.length) console.log(`\nLook closely at the word, lemma and gloss of these:\n${notes.map((n) => `  - ${n}`).join('\n')}`);
