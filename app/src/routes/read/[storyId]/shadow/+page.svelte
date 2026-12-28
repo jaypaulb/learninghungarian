@@ -85,7 +85,7 @@
       <p class="mt-2 text-xl" lang="hu">{sentence.hu}</p>
       <p class="mb-3 text-sm italic text-text-muted">{sentence.en}</p>
       {#key sentence.sid}
-        <SentenceAudio bind:this={audio} src={sentence.audioUrl} own={mine} bind:speed />
+        <SentenceAudio bind:this={audio} src={sentence.audioUrl} oneVoice={story.series === 'real-life'} own={mine} bind:speed />
       {/key}
 
       <div class="mt-3 flex flex-wrap items-center gap-3">

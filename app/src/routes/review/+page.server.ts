@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
       skill: r.skill as string,
       modality: r.modality as string,
       direction: r.direction as string,
-      payload: r.payload as { front: string; back: string; audioUrl?: string }
+      payload: r.payload as { front: string; back: string; audioUrl?: string; oneVoice?: boolean }
     }))
   };
 };
