@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
-import { certainForm } from './drill-frames.mjs';
+import { certainForm, fillSlot } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
@@ -717,6 +717,8 @@ const drills = {
             c.hu(word, `${at}.fillers`);
             c.en(english, `${at}.fillers[${word}]`);
           }
+        } else if (f.ask === 'order') {
+          c.hu(f.answer, `${at}.answer`); // the import checks that the tiles make it
         } else {
           c.hu(filled(f.hu, f.answer), `${at}.hu`);
           // `ház___` with the options -ban and -ben: endings, not words.
@@ -730,8 +732,9 @@ const drills = {
   items: (docs) =>
     docs.flatMap((/** @type {any} */ d) =>
       d.frames.flatMap((/** @type {any} */ f) => {
+        if (f.ask === 'order') return [{ file: d.file, at: `frames[${f.id}]`, type: 'order', payload: { words: f.words } }];
         // What is picked from options: a choice frame, or a listening item with options.
-        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]` }] : (f.ask === 'listen' ? f.items : []);
+        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]`, options: f.options.map((/** @type {string} */ o) => fillSlot(f.hu, o)), answer: fillSlot(f.hu, f.answer) }] : (f.ask === 'listen' ? f.items : []);
         return picks
           .filter((/** @type {any} */ p) => p.options)
           .map((/** @type {any} */ p) => ({
