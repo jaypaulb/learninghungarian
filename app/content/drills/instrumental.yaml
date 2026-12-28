@@ -1,0 +1,209 @@
+id: drill-instrumental
+title: "With and by: -val, -vel"
+skill: instrumental
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:instrumental-assimilation"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: plays-with-toy
+    ask: form
+    hu: "A kisfiú egy ___ játszik."
+    en: "The little boy is playing with a toy ___."
+    pos: noun
+    tags: [instrumental, sg]
+    why: "After a consonant the v becomes that consonant: vonattal (with a train)."
+    fillers: { autó: car, vonat: train, busz: bus, hajó: boat, villamos: tram, repülő: plane, teherautó: lorry }
+  - id: chat-with
+    ask: form
+    hu: "Beszélgetek a(z) ___."
+    en: "I'm chatting with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    why: "beszélget (to chat) goes with -val or -vel."
+    fillers: { tanár: teacher, orvos: doctor, szomszéd: neighbour, igazgató: director, szakács: cook, rendőr: police officer, főnök: boss }
+  - id: i-meet
+    ask: form
+    hu: "Találkozom a(z) ___."
+    en: "I'm meeting the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    why: "találkozik (to meet) goes with -val or -vel, not with -t."
+    fillers: { ügyvéd: lawyer, ügyfél: client, csapat: team, edző: coach, kolléga: colleague, polgármester: mayor, újságíró: journalist }
+  - id: open-box-with
+    ask: form
+    hu: "Egy ___ nyitom ki a dobozt."
+    en: "I open the box with ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { kés: a knife, kulcs: a key, olló: a pair of scissors, toll: a pen, kanál: a spoon, kártya: a card }
+  - id: bread-with
+    ask: form
+    hu: "Kenyeret eszem ___."
+    en: "I'm eating bread with ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { vaj: butter, sajt: cheese, lekvár: jam, méz: honey, sonka: ham, kolbász: sausage, hagyma: onion, paradicsom: tomato }
+  - id: coffee-with
+    ask: form
+    hu: "A kávét ___ kérem."
+    en: "I'd like the coffee with ___, please."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { tej: milk, cukor: sugar, méz: honey, jég: ice, csokoládé: chocolate, fagylalt: ice cream }
+  - id: meat-with
+    ask: form
+    hu: "A húst ___ kérem."
+    en: "I'd like the meat with ___, please."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { krumpli: potatoes, rizs: rice, saláta: salad, kenyér: bread, káposzta: cabbage, tészta: pasta, hagyma: onion }
+  - id: anna-walks-with
+    ask: form
+    hu: "Anna a(z) ___ sétál."
+    en: "Anna is walking with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { kutya: dog, baba: baby, gyerek: child, kislány: little girl, kisfiú: little boy, vendég: guest }
+  - id: box-full-of
+    ask: form
+    hu: "A doboz tele van ___."
+    en: "The box is full of ___."
+    pos: noun
+    tags: [instrumental, sg]
+    why: "tele van (is full of) goes with -val or -vel."
+    fillers: { cukor: sugar, víz: water, papír: paper, pénz: money, arany: gold, hó: snow, liszt: flour, csokoládé: chocolate }
+  - id: peter-plays-with
+    ask: form
+    hu: "Péter a(z) ___ játszik."
+    en: "Péter is playing with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { labda: ball, macska: cat, kutya: dog, autó: car, baba: baby, gyerek: child, maci: teddy bear }
+  - id: satisfied-with
+    ask: form
+    hu: "Elégedett vagyok a(z) ___."
+    en: "I'm satisfied with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { munka: work, étterem: restaurant, lakás: flat, eredmény: result, válasz: answer, fizetés: salary, szálloda: hotel }
+  - id: what-happened-to
+    ask: form
+    hu: "Mi történt a(z) ___?"
+    en: "What happened to the ___?"
+    pos: noun
+    tags: [instrumental, sg]
+    why: "történik (to happen) goes with -val or -vel, where English says 'to'."
+    fillers: { autó: car, kutya: dog, telefon: phone, szék: chair, ablak: window, szomszéd: neighbour, számítógép: computer }
+  - id: anna-deals-with
+    ask: form
+    hu: "Anna a(z) ___ foglalkozik."
+    en: "Anna is dealing with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { probléma: problem, ügy: case, ügyfél: client, beteg: patient, gyerek: child, kérdés: question, számla: bill }
+  - id: agree-with
+    ask: form
+    hu: "Egyetértek a(z) ___."
+    en: "I agree with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { tanár: teacher, orvos: doctor, terv: plan, döntés: decision, ötlet: idea, cikk: article, főnök: boss }
+  - id: came-home-with
+    ask: form
+    hu: "Péter egy ___ jött haza."
+    en: "Péter came home with ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { kutya: a dog, macska: a cat, könyv: a book, barát: a friend, csomag: a parcel, torta: a cake, ajándék: a present }
+  - id: knight-fights
+    ask: form
+    hu: "A lovag egy ___ harcol."
+    en: "The knight is fighting against ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { sárkány: a dragon, medve: a bear, oroszlán: a lion, farkas: a wolf, katona: a soldier, óriás: a giant }
+  - id: trouble-with
+    ask: form
+    hu: "Sok baj van a(z) ___."
+    en: "There's a lot of trouble with the ___."
+    pos: noun
+    tags: [instrumental, sg]
+    fillers: { autó: car, szomszéd: neighbour, számítógép: computer, lift: lift, motor: engine, gép: machine, kutya: dog }
+  - id: anna-met
+    ask: choice
+    hu: "Találkoztam ___."
+    en: "I met Anna."
+    options: ["Annával", "Annát"]
+    answer: "Annával"
+    why: "találkozik (to meet) goes with -val or -vel, not with -t."
+  - id: anna-saw
+    ask: choice
+    hu: "Láttam ___."
+    en: "I saw Anna."
+    options: ["Annát", "Annával"]
+    answer: "Annát"
+    why: "The one you see is the object: -t."
+  - id: train-by
+    ask: choice
+    hu: "Holnap ___ megyek Szegedre."
+    en: "Tomorrow I'm going to Szeged by train."
+    options: ["vonattal", "vonatnak"]
+    answer: "vonattal"
+    why: "A means of transport: -val or -vel. After t the v becomes t."
+  - id: teacher-helped
+    ask: choice
+    hu: "Segítettem ___."
+    en: "I helped the teacher."
+    options: ["a tanárnak", "a tanárral"]
+    answer: "a tanárnak"
+    why: "segít (to help) goes with -nak or -nek."
+  - id: spoon-with
+    ask: choice
+    hu: "A levest ___ eszem."
+    en: "I eat the soup with a spoon."
+    options: ["kanállal", "kanálban"]
+    answer: "kanállal"
+    why: "The tool you use: -val or -vel. After l the v becomes l."
+  - id: bus-by
+    ask: choice
+    hu: "___ megyek haza."
+    en: "I'm going home by bus."
+    options: ["Busszal", "Buszra"]
+    answer: "Busszal"
+    why: "A means of transport: -val or -vel. After sz the v becomes sz, written ssz."
+  - id: bus-on
+    ask: choice
+    hu: "Most ___ ülök."
+    en: "I'm sitting on the bus now."
+    options: ["a buszon", "a busszal"]
+    answer: "a buszon"
+    why: "On board a bus: a buszon (on the bus)."
+  - id: peter-with
+    ask: choice
+    hu: "Moziba megyek ___."
+    en: "I'm going to the cinema with Péter."
+    options: ["Péterrel", "Péterhez"]
+    answer: "Péterrel"
+    why: "Together with somebody: -val or -vel."
+  - id: peter-to
+    ask: choice
+    hu: "Este ___ megyek."
+    en: "This evening I'm going to Péter's place."
+    options: ["Péterhez", "Péterrel"]
+    answer: "Péterhez"
+    why: "To somebody's place: -hoz, -hez or -höz."
+  - id: knife-with
+    ask: choice
+    hu: "Mivel vágod a kenyeret? — ___."
+    en: "What do you cut the bread with? — With a knife."
+    options: ["Késsel", "Késnek"]
+    answer: "Késsel"
+    why: "The tool you use: -val or -vel. After s the v becomes s."
