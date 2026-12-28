@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
+import plugin from 'tailwindcss/plugin';
 
 // The values are in src/app.css; DESIGN.md says what each one is for.
 const v = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
@@ -23,5 +24,6 @@ export default {
       fontFamily: { sans: ['Inter', ...defaultTheme.fontFamily.sans] }
     }
   },
-  plugins: []
+  // cards: a table too wide for its place, shown as cards (src/lib/content/table-width.ts)
+  plugins: [plugin(({ addVariant }) => addVariant('cards', ['.cards-always &', '@media (max-width: 767px) { .cards-phone & }']))]
 };

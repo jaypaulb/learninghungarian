@@ -1,0 +1,88 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: possessive-endings
+title: "My, your, his, her: endings on the thing owned"
+summary: "My, your, his and her are endings on the thing owned: ház is house, and házam is my house."
+level: A2
+skill: possessive-endings
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 8, Possession"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-possession]
+related: [vowel-harmony, accusative]
+drill: drill-guide-possessive-endings
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English puts my or your before the thing that is owned. Hungarian puts an ending on it, and
+        usually keeps the word for the: a házam (my house). A final -a or -e usually becomes long before
+        the ending: táska, táskám.
+  - type: prose
+    payload:
+      text: >-
+        The endings follow vowel harmony. Whether the vowel before them is -a- or -o- cannot be seen
+        from the word: házam, but ablakom. For his or her, a word that ends in a vowel usually takes -ja
+        or -je. A word that ends in a consonant takes -a or -e, or -ja or -je: háza, but kertje. So
+        learn the my form and the his or her form of each word. The same form means his and her. Some
+        family words change: anyám (my mother), but anyja (his or her mother).
+  - type: prose
+    payload:
+      text: >-
+        To say Anna's car, put the owner first, without an ending, and give the thing the his or her
+        ending: Anna autója. That is so for several owners too: a gyerekek szobája (the children's
+        room).
+  - type: prose
+    payload:
+      text: >-
+        For have, Hungarian normally uses van (there is), or vannak with a plural noun, and puts the
+        ending on the thing: Van egy testvérem (I have a brother or sister). A named owner then takes
+        -nak or -nek: Annának van egy autója (Anna has a car).
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "my", "your", "his, her", "our", "your (plural)", "their"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [poss-1sg, sg]
+          "3": [poss-2sg, sg]
+          "4": [poss-3sg, sg]
+          "5": [poss-1pl, sg]
+          "6": [poss-2pl, sg]
+          "7": [poss-3pl, sg]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["ház", "house", "házam", "házad", "háza", "házunk", "házatok", "házuk"]
+        - ["ablak", "window", "ablakom", "ablakod", "ablaka", "ablakunk", "ablakotok", "ablakuk"]
+        - ["kert", "garden", "kertem", "kerted", "kertje", "kertünk", "kertetek", "kertjük"]
+        - ["bőrönd", "suitcase", "bőröndöm", "bőröndöd", "bőröndje", "bőröndünk", "bőröndötök", "bőröndjük"]
+        - ["autó", "car", "autóm", "autód", "autója", "autónk", "autótok", "autójuk"]
+        - ["táska", "bag", "táskám", "táskád", "táskája", "táskánk", "táskátok", "táskájuk"]
+  - type: example
+    payload:
+      hungarian: "Ez a mi házunk, és ez a kertünk."
+      english: "This is our house, and this is our garden."
+  - type: example
+    payload:
+      hungarian: "A nővérem Budapesten lakik."
+      english: "My older sister lives in Budapest."
+  - type: example
+    payload:
+      hungarian: "Anna autója piros."
+      english: "Anna's car is red."
+  - type: example
+    payload:
+      hungarian: "Van egy testvérem."
+      english: "I have a brother or sister."
+  - type: callout
+    payload:
+      text: >-
+        To the people you call Ön (the polite you), use the his or her ending, not the your ending: az
+        Ön autója (your car).

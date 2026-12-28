@@ -67,6 +67,72 @@ test('a visitor reads and practises a page, within budget', async ({ page }) => 
   await expect(page.getByTestId('feedback')).toContainText('Correct!');
 });
 
+test('every form of every table is on screen at every width, with a button to touch', async ({ page }) => {
+  await page.goto('/grammar');
+  const paths = await page.locator('main a[href^="/grammar/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+  expect(paths.length).toBeGreaterThan(8);
+  for (const path of paths) {
+    await page.goto(path);
+    for (const width of [390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const seen = await page.locator('main table').evaluateAll((tables) =>
+        tables.map((table) => ({
+          hidden: table.parentElement!.scrollWidth - table.parentElement!.clientWidth,
+          smallest: Math.min(
+            ...[...table.querySelectorAll('button')].flatMap((b) => {
+              const area = getComputedStyle(b, '::after');
+              return [parseFloat(area.width), parseFloat(area.height)];
+            })
+          )
+        }))
+      );
+      for (const { hidden, smallest } of seen) {
+        expect(hidden, `${path} at ${width}: px to scroll`).toBeLessThanOrEqual(0);
+        expect(smallest, `${path} at ${width}: the smallest button`).toBeGreaterThanOrEqual(44);
+      }
+    }
+  }
+});
+
+test('a wide table becomes cards, and stays a table that names the person of each form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/grammar/past-tense');
+  const row = page.getByRole('table').getByRole('row').filter({ hasText: 'olvasott' });
+  await expect(row.getByRole('cell')).toHaveCount(8);
+  await expect(row.getByRole('cell', { name: 'he, she' })).toContainText('olvasott');
+  await expect(row.getByRole('button', { name: 'Hear olvasott' })).toBeVisible();
+  // One that fits is a table as before, with its header.
+  await page.goto(TOPIC);
+  await expect(page.getByRole('columnheader')).toHaveText(['Word', 'Meaning', 'With -ban or -ben']);
+});
+
+test('a line never breaks after the hyphen of an ending, and the text is unchanged', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, text] of [
+    ['/grammar/in-or-on', '-ban and -on go with back words, -ben with front words.'],
+    ['/learn/a1-vowel-harmony', 'in the house — in the garden (same suffix, harmonised: -ban/-ben)']
+  ]) {
+    await page.goto(path);
+    const paragraph = page.locator('main p').filter({ hasText: text });
+    await expect(paragraph).toHaveCount(1);
+    const lines = await paragraph.evaluate((p) => {
+      const found: number[] = [];
+      const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        for (const m of walk.currentNode.textContent!.matchAll(/(?<!\p{L})-\p{L}+/gu)) {
+          const range = document.createRange();
+          range.setStart(walk.currentNode, m.index);
+          range.setEnd(walk.currentNode, m.index + m[0].length);
+          found.push(range.getClientRects().length);
+        }
+      }
+      return found;
+    });
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.every((n) => n === 1), path).toBe(true);
+  }
+});
+
 test('the pages are in the sitemap, and an unknown one is not found', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml).toContain('/grammar</loc>');
@@ -93,6 +159,8 @@ test('the grammar pages are accessible on a phone and a desktop', { tag: '@a11y'
     await expectNoA11yViolations(page);
     await page.goto(TOPIC);
     await expectNoA11yViolations(page);
+    await page.goto('/grammar/past-tense');
+    await expectNoA11yViolations(page);
   }
 });
 
@@ -104,4 +172,12 @@ test('screenshots', async ({ page }) => {
   await shots(page, 'P10', 'practise', page.getByTestId('round-progress'));
   await page.goto('/learn/a2-location-cases');
   await shots(page, 'P10', 'lesson-link');
+  for (const topic of ['past-tense', 'possessive-endings']) {
+    await page.goto(`/grammar/${topic}`);
+    await shots(page, 'P11', `${topic}-table`, page.locator('main table'));
+  }
+  await page.goto('/grammar/in-or-on');
+  await shots(page, 'P11', 'endings-unbroken', page.locator('main p', { hasText: 'Vowel harmony usually picks' }));
+  await page.goto('/learn/a1-vowel-harmony');
+  await shots(page, 'P11', 'lesson-table', page.locator('main table').first());
 });

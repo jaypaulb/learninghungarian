@@ -1,0 +1,82 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: present-indefinite
+title: "The present tense: indefinite endings"
+summary: "The ending of the verb says who does it: tanulok is I learn. These endings go with no object, or with one like a book."
+level: A1
+skill: present-tense
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-present-tense]
+related: [present-definite, definite-or-indefinite]
+drill: drill-present-indefinite
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Hungarian has one present tense: tanulok means both I learn and I am learning. The ending
+        already says who, so words like én (I) and te (you) are usually left out. The dictionary lists
+        the he or she form, which for most verbs has no ending. To somebody you call Ön (the polite
+        you), use the he or she form.
+  - type: prose
+    payload:
+      text: >-
+        Use these endings when the verb has no object, or an indefinite one, such as egy könyvet (a
+        book). With the book the verb takes the definite endings, which have their own page.
+  - type: prose
+    payload:
+      text: >-
+        The endings follow vowel harmony. If the last vowel of the stem is ö, ő, ü or ű, I is usually
+        -ök and you (plural) -tök, but we and they are as for other front verbs. For informal you (one
+        person) most verbs take -sz, but stems ending in s, sz, z or dz take -ol, -el or -öl: olvasol,
+        főzöl. Verbs ending in -ít, and many ending in two consonants, put a vowel before -sz, -tok and
+        -nak: tanítasz, tanítotok, tanítanak (teach). Learn van (be), megy (go) and jön (come)
+        separately.
+  - type: table
+    lang: [en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 3
+        pos: verb
+        columns:
+          "1": [1sg, indefinite, present]
+          "2": [2sg, indefinite, present]
+          "4": [1pl, indefinite, present]
+          "5": [2pl, indefinite, present]
+          "6": [3pl, indefinite, present]
+      audioColumns: [1, 2, 3, 4, 5, 6]
+      rows:
+        - ["learn", "tanulok", "tanulsz", "tanul", "tanulunk", "tanultok", "tanulnak"]
+        - ["speak", "beszélek", "beszélsz", "beszél", "beszélünk", "beszéltek", "beszélnek"]
+        - ["sit", "ülök", "ülsz", "ül", "ülünk", "ültök", "ülnek"]
+        - ["read", "olvasok", "olvasol", "olvas", "olvasunk", "olvastok", "olvasnak"]
+        - ["cook", "főzök", "főzöl", "főz", "főzünk", "főztök", "főznek"]
+  - type: example
+    payload:
+      hungarian: "Magyarul tanulok, és egy kicsit beszélek."
+      english: "I'm learning Hungarian, and I speak a little."
+  - type: example
+    payload:
+      hungarian: "Mit olvasol?"
+      english: "What are you reading?"
+  - type: example
+    payload:
+      hungarian: "Egy könyvet olvasok."
+      english: "I am reading a book."
+  - type: example
+    payload:
+      hungarian: "Ők nem beszélnek angolul."
+      english: "They don't speak English."
+  - type: callout
+    payload:
+      text: >-
+        Many verbs are listed with -ik, such as dolgozik (work). Take off the -ik before you add an
+        ending. Many of them traditionally have -om, -em or -öm for I: dolgozom (I work). You will also
+        hear dolgozok.
