@@ -1,0 +1,98 @@
+id: drill-this-and-that
+title: "This bag, in that house"
+skill: articles
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: this-house
+    ask: choice
+    hu: "___ ház nagyon régi."
+    en: "This house is very old."
+    options: ["Ez a", "Ez"]
+    answer: "Ez a"
+    why: "Before a noun, this needs a or az as well."
+  - id: that-apple
+    ask: choice
+    hu: "___ alma piros."
+    en: "That apple is red."
+    options: ["Az az", "Az"]
+    answer: "Az az"
+    why: "That apple is az az alma. Az alma is only the apple."
+  - id: these-bags
+    ask: choice
+    hu: "Mennyibe kerülnek ___ a táskák?"
+    en: "How much are these bags?"
+    options: ["ezek", "ez"]
+    answer: "ezek"
+    why: "The noun is plural, a táskák, so this is plural too: ezek."
+  - id: this-book-object
+    ask: choice
+    hu: "___ a könyvet kérem."
+    en: "I'd like this book."
+    options: ["Ezt", "Ez"]
+    answer: "Ezt"
+    why: "The noun has -t, so this has it too: ezt."
+  - id: that-bag-object
+    ask: choice
+    hu: "Kérem ___ a táskát!"
+    en: "I'd like that bag, please."
+    options: ["azt", "az"]
+    answer: "azt"
+    why: "The noun has -t, so that has it too: azt."
+  - id: in-this-house
+    ask: choice
+    hu: "___ a házban lakunk."
+    en: "We live in this house."
+    options: ["Ebben", "Ez"]
+    answer: "Ebben"
+    why: "The noun has -ban, so this has the ending too: ebben."
+  - id: in-that-shop
+    ask: choice
+    hu: "___ a boltban dolgozom."
+    en: "I work in that shop."
+    options: ["Abban", "Ebben"]
+    answer: "Abban"
+    why: "That, with the ending for in: abban."
+  - id: on-this-table
+    ask: choice
+    hu: "A kulcs ___ az asztalon van."
+    en: "The key is on this table."
+    options: ["ezen", "ebben"]
+    answer: "ezen"
+    why: "The noun has the ending for on, so this has it too: ezen."
+  - id: with-this-bus
+    ask: choice
+    hu: "___ a busszal megyek."
+    en: "I am taking this bus."
+    options: ["Ezzel", "Ez"]
+    answer: "Ezzel"
+    why: "The noun has the ending for with, so this has it too: ezzel."
+  - id: from-that-room
+    ask: choice
+    hu: "Anna ___ a szobából jön."
+    en: "Anna is coming from that room."
+    options: ["abból", "abban"]
+    answer: "abból"
+    why: "The noun has -ból (out of), so that has it too: abból."
+  - id: those-children
+    ask: choice
+    hu: "___ a gyerekek ott játszanak."
+    en: "Those children are playing there."
+    options: ["Azok", "Az"]
+    answer: "Azok"
+    why: "The noun is plural, a gyerekek, so that is plural too: azok."
+  - id: these-are
+    ask: choice
+    hu: "___ az én könyveim."
+    en: "These are my books."
+    options: ["Ezek", "Ez"]
+    answer: "Ezek"
+    why: "Several books: ezek."
