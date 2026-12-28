@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import pg from 'pg';
 import { contentTypes } from '../content-types.mjs';
+import { formOf } from './form-of.mjs';
 import { HEADER, LEVELS, LEVELS_FILE, applyLevels, parseLevels, readThemes } from './levels.mjs';
 
 // Pinned, so that a rebuild gives the same list.
@@ -26,9 +27,9 @@ const UD_POS = /** @type {Record<string, string[]>} */ ({
 });
 const POS_ORDER = ['verb', 'noun', 'adj', 'adv', 'pron', 'conj', 'num', 'article', 'det', 'postp', 'particle', 'intj', 'name'];
 // Wiktionary also has a page for many inflected forms ("barátom", my friend). Those are not words
-// of the list: an entry counts only if one of its meanings is more than "such-and-such form of".
-const FORM_OF = '(-person\\y.*\\yof\\y|\\ypossessive of\\y|^potential form of\\y|^(singular|plural) .*\\yof\\y|-possession\\y)';
-const REAL_WORD = `(jsonb_array_length(e.glosses) = 0 OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(e.glosses) g WHERE g !~* '${FORM_OF}'))`;
+// of the list, so they take no count.
+const isWord = (/** @type {string[]} */ glosses) =>
+  !formOf(glosses) && !(glosses.length && glosses.every((g) => g.startsWith('potential form of ')));
 const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'before', 'also', 'i', 'you', 'it']);
 
 /** @typedef {{ lemma: string, pos: string, gloss: string }} Entry */
@@ -154,26 +155,29 @@ async function main() {
 
     // Every spelling we have to look up, with the entries it can be.
     const spellings = [...new Set([...frequency.map((f) => f.form), ...[...themes.map((t) => t.word), ...course.map((c) => c.front)].flatMap((w) => [w, w.toLowerCase()])])];
-    const lookup = async (/** @type {string} */ sql) => {
+    const lookup = async (/** @type {string} */ sql, pages = false) => {
       /** @type {Map<string, Entry[]>} */
       const map = new Map();
       const { rows } = await client.query(sql, [spellings]);
-      for (const { spelling, ...entry } of rows) map.set(spelling, [...(map.get(spelling) ?? []), entry]);
+      for (const { spelling, glosses, ...entry } of rows) {
+        if (pages || isWord(glosses)) map.set(spelling, [...(map.get(spelling) ?? []), { ...entry, gloss: glosses.join('; ') }]);
+      }
       return map;
     };
     const asLemma = await lookup(
-      `SELECT e.lemma AS spelling, e.lemma, e.pos, e.glosses_text AS gloss FROM dict_entries e
-       WHERE e.lemma = ANY($1) AND e.retired_at IS NULL AND ${REAL_WORD} ORDER BY e.pos`
+      `SELECT e.lemma AS spelling, e.lemma, e.pos, e.glosses FROM dict_entries e
+       WHERE e.lemma = ANY($1) AND e.retired_at IS NULL ORDER BY e.pos`
     );
     const asForm = await lookup(
-      `SELECT DISTINCT f.form AS spelling, e.lemma, e.pos, e.glosses_text AS gloss FROM dict_forms f
+      `SELECT DISTINCT f.form AS spelling, e.lemma, e.pos, e.glosses FROM dict_forms f
        JOIN dict_entries e ON e.id = f.entry_id
-       WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL AND ${REAL_WORD} ORDER BY 1, 2, 3`
+       WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL ORDER BY 1, 2, 3`
     );
     // A taught word's own page counts even where it is only a "form of" page (vagyok, I am).
     const asPage = await lookup(
-      `SELECT lemma AS spelling, lemma, pos, glosses_text AS gloss FROM dict_entries
-       WHERE lemma = ANY($1) AND retired_at IS NULL ORDER BY pos`
+      `SELECT lemma AS spelling, lemma, pos, glosses FROM dict_entries
+       WHERE lemma = ANY($1) AND retired_at IS NULL ORDER BY pos`,
+      true
     );
     const candidates = (/** @type {string} */ s) =>
       [...new Map([...(asLemma.get(s) ?? []), ...(asForm.get(s) ?? [])].map((e) => [`${e.lemma}\t${e.pos}`, e])).values()];
@@ -214,7 +218,7 @@ async function main() {
       for (const s of [word, word.toLowerCase()]) {
         const own = asLemma.get(s) ?? asForm.get(s);
         const found = own ? byMeaning(own, english) : [];
-        found.push(...(asPage.get(s) ?? []).filter((p) => !asLemma.get(s)?.some((e) => e.pos === p.pos)));
+        if (!asLemma.has(s)) found.push(...(asPage.get(s) ?? []));
         if (found.length) return found;
       }
       return [];

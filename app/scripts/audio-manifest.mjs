@@ -9,9 +9,11 @@ import { audioId, audioUrlFor, VOICE_KEYS } from './audio-lib.mjs';
 
 /**
  * @typedef {{ voice: string, sha256: string, bundle?: string, source?: string, author?: string,
- *             licence?: string, sourceUrl?: string }} Clip
+ *             licence?: string, sourceUrl?: string, qa?: 'pass' | 'flagged' | 'listen',
+ *             heard?: string, why?: string, tries?: number }} Clip
  *   `bundle` is only set when it differs from the entry's (a voice added later);
- *   the last four are for recordings that are not generated.
+ *   `source` to `sourceUrl` are for recordings that are not generated; the last four
+ *   are written by audio-qa.mjs (`heard` and `why` describe a clip that failed).
  * @typedef {{ text: string, chars: number, bundle: string, files: Clip[] }} Entry
  * @typedef {Record<string, Entry>} Manifest
  */

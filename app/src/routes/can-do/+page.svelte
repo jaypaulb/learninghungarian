@@ -1,11 +1,13 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
 
   let { data } = $props();
 
   let ticks = $state(new Set(untrack(() => data.ticks)));
   let failed = $state(false);
+  let ready = $state(false); // a tick made before the scripts run would not be saved
+  onMount(() => void (ready = true));
   let queue: Promise<unknown> = Promise.resolve();
 
   function setTick(id: string, done: boolean) {
@@ -72,6 +74,7 @@
                   type="checkbox"
                   class="h-5 w-5 shrink-0 accent-action"
                   checked={ticks.has(s.id)}
+                  disabled={!ready}
                   onchange={(e) => setTick(s.id, e.currentTarget.checked)}
                 />
                 <span class="text-text-strong">{s.text}</span>
