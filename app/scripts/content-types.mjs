@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
-import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { audioId } from './audio-lib.mjs';
+import { hasVoice, loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
@@ -906,6 +907,7 @@ const stories = {
         if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);
         tagsById.set(id, q.skills ?? []);
       }
+      await writePhraseCards(client, s);
       if (dictionary) await writeStoryLemmas(client, s);
     }
     await writeTags(client, tagsById);
@@ -989,6 +991,42 @@ async function writeStoryLemmas(/** @type {import('pg').PoolClient} */ client, /
     [story.id, JSON.stringify(used)]
   );
   if (rows.length) console.warn(`WARN ${story.id}: not in the dictionary, so not in story_lemmas: ${rows.map((r) => r.lemma).join(', ')}`);
+}
+
+/** The words of a text without its punctuation and capitals, to find a phrase in a sentence. */
+const bareWords = (/** @type {string} */ hu) => ` ${hu.toLowerCase().split(/[\s\p{P}]+/u).filter(Boolean).join(' ')} `;
+
+/**
+ * The review cards of a story's phrases, `phrase:<story id>:<n>`. Learners hold them, so a number stays
+ * with its phrase when the list changes: the same Hungarian is the same card, and so is the same
+ * English, whose Hungarian was corrected. A phrase that left keeps its card, and its number is not
+ * given again. A card plays the phrase's own clip, or else the sentence of the story that holds the phrase.
+ */
+async function writePhraseCards(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
+  const prefix = `phrase:${story.id}:`;
+  /** @type {{ hu: string, en: string }[]} */
+  const phrases = story.phrases ?? [];
+  const { rows } = await client.query(
+    "SELECT id, payload->>'front' AS hu, payload->>'back' AS en FROM srs_items WHERE starts_with(id, $1) ORDER BY id",
+    [prefix]
+  );
+  let last = Math.max(0, ...rows.map((r) => Number(r.id.slice(prefix.length))));
+  /** @type {Map<{ hu: string, en: string }, string>} */
+  const ids = new Map();
+  for (const field of /** @type {const} */ (['hu', 'en']))
+    for (const p of phrases) {
+      const at = ids.has(p) ? -1 : rows.findIndex((r) => r[field] === p[field]);
+      if (at >= 0) ids.set(p, rows.splice(at, 1)[0].id);
+    }
+  const hasClips = (/** @type {string} */ hu) => ['f', 'm'].every((voice) => hasVoice((manifest ??= loadManifest()), audioId(hu), voice));
+  for (const p of phrases) {
+    const spoken = hasClips(p.hu) ? p.hu : story.sentences.find((/** @type {{ hu: string }} */ x) => bareWords(x.hu).includes(bareWords(p.hu)))?.hu;
+    const payload = { front: p.hu, back: p.en, audioUrl: spoken && withAudio(spoken, story.file) };
+    await client.query("INSERT INTO srs_items (id, kind, payload) VALUES ($1,'phrase',$2) ON CONFLICT (id) DO UPDATE SET payload=$2", [
+      ids.get(p) ?? `${prefix}${++last}`,
+      JSON.stringify(payload)
+    ]);
+  }
 }
 
 /** One story file, valid on its own. */

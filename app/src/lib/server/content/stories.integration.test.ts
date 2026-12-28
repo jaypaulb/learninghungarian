@@ -11,6 +11,7 @@ import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-re
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
 import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
+import { audioUrlFor } from '../../../../scripts/audio-lib.mjs';
 import { recordPass } from '../../../../scripts/pass.mjs';
 import { passHash, storyLists } from '../../../../scripts/story-pass.mjs';
 
@@ -197,6 +198,38 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       { id: `${ID}:q3`, content_version: 1 },
       { id: `${ID}:q4`, content_version: 2 }
     ]);
+  });
+
+  it('makes a review card of each phrase, which keeps its number when the list changes', async () => {
+    const cards = async () =>
+      Object.fromEntries((await rows("SELECT id, payload FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':') AND kind = 'phrase'")).map((r) => [r.id.split(':')[2], r.payload]));
+    const clip = (hu: string) => audioUrlFor(hu, 'f');
+    await client.query("DELETE FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':')", [ID]);
+    await load((s) => (s.version = 200));
+    const [one, two, three] = [
+      // No clip of its own: it plays the sentence that holds it.
+      { front: 'Kérek egy kávét.', back: 'A coffee, please.', audioUrl: clip('Kérek egy kávét és két almát.') },
+      { front: 'Ez a kávé nagyon finom!', back: 'This coffee is very tasty!', audioUrl: clip('Ez a kávé nagyon finom!') },
+      { front: 'Köszönöm szépen!', back: 'Thank you very much!', audioUrl: clip('Köszönöm szépen!') }
+    ];
+    expect(await cards()).toEqual({ 1: one, 2: two, 3: three });
+
+    // The first is removed, the others change places, one's English and the other's Hungarian are corrected, and one is new.
+    await load((s) => {
+      s.version = 201;
+      const [, finom, thanks] = s.phrases;
+      s.phrases = [{ ...thanks, en: 'Thanks a lot!' }, { ...finom, hu: 'Ez a kávé finom!' }, { hu: 'Két almát.', en: 'Two apples.' }];
+    });
+    const now = {
+      1: one,
+      2: { front: 'Ez a kávé finom!', back: two.back }, // no clip and no sentence says this
+      3: { ...three, back: 'Thanks a lot!' },
+      4: { front: 'Két almát.', back: 'Two apples.', audioUrl: clip('Kérek egy kávét és két almát.') }
+    };
+    expect(await cards()).toEqual(now);
+
+    await type.importAll(client as unknown as pg.PoolClient, []); // the story is withdrawn
+    expect(await cards()).toEqual(now);
   });
 
   it('never gives a question to another story', async () => {

@@ -79,7 +79,7 @@ async function nextInSeries(story: typeof stories.$inferSelect) {
 }
 
 /** None if there is no such story, or it is retired. */
-const sentencesOf = (storyId: string) =>
+export const sentencesOf = (storyId: string) =>
   getDb()
     .select({ sid: storySentences.sid, hu: storySentences.hu, en: storySentences.en, speaker: storySentences.speaker, tokens: storySentences.tokens })
     .from(storySentences)
@@ -95,6 +95,10 @@ export async function getStory(id: string) {
   const [sentences, next] = await Promise.all([sentencesOf(id), nextInSeries(story)]);
   return { id, title, titleEn, level, status, minutes, sentences, next };
 }
+
+/** The row of the token's dictionary word; `rows` come most frequent first. */
+export const entryFor = <T extends { lemma: string; pos: string }>(rows: T[], token: StoryToken) =>
+  rows.find((r) => r.lemma === headword(token) && (!token.pos || r.pos === token.pos));
 
 export type StoryWords = Record<string, { entryId: number; exposures: number }>;
 
@@ -121,7 +125,7 @@ export async function learnerWords(userId: string, storyId: string, tokens: Stor
   for (const token of tokens) {
     const key = wordKey(token);
     if (!key || Object.hasOwn(words, key)) continue;
-    const entry = rows.find((r) => r.lemma === headword(token) && (!token.pos || r.pos === token.pos));
+    const entry = entryFor(rows, token);
     if (!entry) continue;
     const met = rows.find((r) => r.entryId === entry.entryId && r.sense === senseKey(token.g));
     words[key] = { entryId: entry.entryId, exposures: met?.exposures ?? 0 };

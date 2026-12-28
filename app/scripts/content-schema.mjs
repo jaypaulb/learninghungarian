@@ -767,6 +767,7 @@ export const storySchema = z
     if (!unique(s.sentences.map((x) => x.id))) fail('duplicate sentence id');
     if (!unique((s.questions ?? []).map((q) => q.id))) fail('duplicate question id');
     if (!unique(s.newWords)) fail('a new word is listed twice');
+    if (!unique((s.phrases ?? []).map((p) => p.hu))) fail('a phrase is listed twice');
     const lemmas = new Set(s.sentences.flatMap((x) => x.tokens.map((w) => w.lemma)));
     for (const word of s.newWords) if (!lemmas.has(word)) fail(`new word "${word}" is the lemma of no token`);
   });

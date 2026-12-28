@@ -192,7 +192,7 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 
 **Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices (phrases need none). The import fails without it.
+**Audio.** Each sentence's `hu` needs its clip in both voices. Phrases need none: a phrase's review card plays the clip of exactly that text if there is one, or else the sentence of the story that contains the phrase, so take phrases from the story. The import fails without it.
 
 ## The level check
 
@@ -274,7 +274,8 @@ For a story that passes:
 ## Reading stories from the database
 
 - `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>:<question id>`).
-- **A question that was removed stays in `exercises` with its old `content_version`**, because answers refer to it, and it never moves to another story. Always select `exercises.content_version = stories.content_version`.
+- **A question that was removed stays in `exercises`, retired** (`retired_at`), because answers refer to it, and it never moves to another story. Always select `retired_at IS NULL`.
+- Each phrase is a review card in `srs_items`, `phrase:<story id>:<n>`. The number stays with the phrase: reordering the list, or correcting either the Hungarian or the English of a phrase, keeps its card (changing both makes a new one). The card of a phrase that was removed, or of a withdrawn story, stays with the learners who have it.
 - `story_lemmas` says which dictionary words a story uses and how often. An entry is the most frequent word with that spelling (and `pos`, if the token has one), so it is right for finding stories by word, not as a statement about meaning. It is empty until the content is imported into a database that already has the dictionary: after the first `dict:import`, run the content import again.
 - Serve only stories that `live` (`app/src/lib/server/stories/stories.ts`) lets through, and lead a search engine or a published story only to those of `published`. Check the `/read` switch too (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
 
