@@ -748,7 +748,9 @@ audio sent, per second with no minimum, and silence counts
 includes a number of hours, and the use is taken from the plan's credits at a
 rate of the plan, which those pages do not state. Before the first clip is sent,
 `audio:qa` prints how many clips and minutes it is about to send;
-`-- --dry-run` prints that and sends no audio. Each take that `--regen` buys is
+`-- --dry-run` prints that and sends no audio; with a key set and a take to
+buy, it reads the allowance once, at no charge, to say whether the takes would
+fit. Each take that `--regen` buys is
 transcribed as well. ElevenLabs lists `scribe_v1` as deprecated, without a
 removal date.
 

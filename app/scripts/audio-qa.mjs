@@ -15,12 +15,13 @@ import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, 
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
 
-const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
+const HELP = `npm run audio:qa                 judge every clip without a verdict: transcribing is billed, no new take is bought
   -- --regen           buy failing clips of new bundles again: at most 3 takes per clip, so at most
                        3 x the characters of the failing texts, within AUDIO_QUOTA_SHARE of the allowance
-  -- --no-regen        never spend (the default); wins over --regen
+  -- --no-regen        buy no new takes (the default); wins over --regen
   -- --dry-run         show how much audio would be sent and what --regen would buy for flagged clips;
-                       sends no audio, writes no verdicts and no files
+                       sends no audio, buys nothing, writes no verdicts and no files. With a key it reads
+                       the allowance once, at no charge, to say whether the new takes would fit
   -- --sample <n>      also copy n passing and every listen clip to dist-audio/listen/
   -- --report <path>   default audio-qa-report.md
 Needs ffmpeg and ELEVENLABS_API_KEY: every clip judged is transcribed by ElevenLabs speech-to-text,

@@ -129,6 +129,7 @@ describe('audio:qa', () => {
     const posts = join(dir, 'posts');
     writeFileSync(posts, '');
     const sent = join(dir, 'sent'); // one line for each request of the last run to the transcriber
+    const reads = join(dir, 'reads'); // one character for each time the last run read the allowance
 
     /**
      * `heard` lists the transcriber's answers in order (a number is an error status, a string a body that is
@@ -148,18 +149,22 @@ describe('audio:qa', () => {
             if (typeof next === 'number') return new Response('the body is not ours', { status: next });
             return typeof next === 'string' ? new Response(next) : Response.json(next);
           }
-          if (url.includes('subscription')) return Response.json({ character_count: 0, character_limit: 100000 });
+          if (url.includes('subscription')) {
+            appendFileSync(${JSON.stringify(reads)}, 'x');
+            return Response.json({ character_count: 0, character_limit: 100000 });
+          }
           appendFileSync(${JSON.stringify(posts)}, 'x');
           return new Response(${speech});
         };`
       );
       writeFileSync(sent, '');
+      writeFileSync(reads, '');
       const run = spawnSync(process.execPath, ['--import', mock, 'scripts/audio-qa.mjs', '--report', join(dir, 'report.md'), ...args], {
         env: { PATH: process.env.PATH, AUDIO_DIR: join(dir, 'audio'), AUDIO_MANIFEST: path, AUDIO_RAW_DIR: join(dir, 'raw'), ELEVENLABS_API_KEY: key } as unknown as NodeJS.ProcessEnv,
         encoding: 'utf8'
       });
       const requests = readFileSync(sent, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
-      return { status: run.status, output: run.stdout + run.stderr, bought: readFileSync(posts, 'utf8').length, requests };
+      return { status: run.status, output: run.stdout + run.stderr, bought: readFileSync(posts, 'utf8').length, requests, reads: readFileSync(reads, 'utf8').length };
     };
     const clips = () => loadManifest(path)[id].files;
     return { dir, path, id, qa, clips };
@@ -200,14 +205,15 @@ describe('audio:qa', () => {
     const { dir, path, qa, clips } = fixture();
     const before = readFileSync(path, 'utf8');
     const dry = qa(['--dry-run'], [], undefined, '');
-    expect(dry).toMatchObject({ status: 0, bought: 0, requests: [] });
+    expect(dry).toMatchObject({ status: 0, bought: 0, requests: [], reads: 0 });
     expect(dry.output).toContain('To transcribe: 2 clips');
     expect(readFileSync(path, 'utf8')).toBe(before);
     expect(() => readFileSync(join(dir, 'report.md'))).toThrow();
     expect(qa([], [bad(1), bad(2)])).toMatchObject({ status: 0, bought: 0 });
     expect(clips().map((c: { qa?: string }) => c.qa)).toEqual(['flagged', 'listen']);
     const later = qa(['--dry-run', '--regen'], []);
-    expect(later).toMatchObject({ status: 0, bought: 0, requests: [] });
+    // with a key and a take to buy, the one request of a dry run is the allowance, which costs nothing
+    expect(later).toMatchObject({ status: 0, bought: 0, requests: [], reads: 1 });
     expect(later.output).toContain(`${text.length} characters for one take of each`);
   }, 60_000);
 
