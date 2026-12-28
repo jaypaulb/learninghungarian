@@ -342,6 +342,20 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return json('/play', { attemptId, sectionId: 'listening', part: 0, voice: 'f' });
     }
   ],
+  [
+    '/exams/[examId]/results/[attemptId]/mark',
+    async () => {
+      const { attemptId, finish, json } = await exam('listening');
+      await own({ ...finish, body: form({ attemptId, sectionId: 'listening', answers: '{}', revisions: '{}' }) });
+      // The sample has no written text, so there is nothing to mark and nothing changes.
+      return {
+        ...json('', {}),
+        path: `/exams/sample-how-it-works/results/${attemptId}/mark`,
+        state: nothing,
+        answers: async (res) => expect(await res.json()).toEqual({ busy: false })
+      };
+    }
+  ],
   ['/admin/resets?/reset', () => resetRequest('reset')],
   ['/admin/resets?/dismiss', () => resetRequest('dismiss')]
 ];

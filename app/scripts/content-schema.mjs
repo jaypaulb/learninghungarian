@@ -287,16 +287,24 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('writing'),
+    // The lengths keep the marking prompt small (app/src/lib/server/exams/writing.ts).
     tasks: z
       .array(
-        z.object({
-          lang: marks,
-          prompt: z.string().min(1),
-          points: z.array(z.string().min(1)).min(1), // what the text must cover
-          words: z.tuple([z.number().int().positive(), z.number().int().positive()])
-        })
+        z
+          .object({
+            id: examKey,
+            task: z.string().min(1).max(100), // the kind of text
+            prompt: z.object({ en: z.string().min(1).max(500), hu: z.string().min(1).max(500) }).strict(),
+            points: z.array(z.object({ en: z.string().min(1).max(200), hu: z.string().min(1).max(200) }).strict()).min(1).max(6), // what the text must cover
+            words: z
+              .tuple([z.number().int().positive(), z.number().int().positive().max(200)])
+              .refine(([min, max]) => min <= max, 'the word range is the wrong way round'),
+            model: z.string().min(1).max(2500) // shown with the result
+          })
+          .strict()
       )
       .min(1)
+      .max(2)
   }),
   z.object({
     ...sectionBase,
@@ -349,8 +357,16 @@ export const examSchema = z
     if (p.exam === 'ecl' && !p.level) fail('an ecl paper needs a level');
     const sectionIds = p.sections.map((s) => s.id);
     if (new Set(sectionIds).size !== sectionIds.length) fail('duplicate section id');
-    const itemIds = p.sections.flatMap((s) => ('parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : []));
+    // Writing tasks share the items' ids: an attempt's answers are stored by them.
+    const itemIds = p.sections.flatMap((s) =>
+      'parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : 'tasks' in s ? s.tasks.map((t) => t.id) : []
+    );
     if (new Set(itemIds).size !== itemIds.length) fail('duplicate item id');
+    // The notice about the AI is kept once for the attempt, so there is one place it can be given.
+    if (p.sections.filter((s) => s.kind === 'writing').length > 1) fail('a paper has at most one writing section');
+    if (p.sections.some((s) => s.kind === 'writing') && !(p.exam === 'ecl' && ['A2', 'B1', 'B2'].includes(p.level ?? ''))) {
+      fail('a writing section is marked on the ECL criteria: it needs an ecl paper at A2, B1 or B2');
+    }
     for (const s of p.sections) {
       if (!('parts' in s)) continue;
       const sum = s.parts.flatMap((part) => part.items).reduce((n, i) => n + i.points, 0);
