@@ -190,6 +190,14 @@ function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
   return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
 }
 
+/** Every reading of these spellings with accents and capitals ignored, by rank, each with the dictionary's spelling. */
+export async function plainReadings(...words: string[]): Promise<Candidate[]> {
+  const plain = words.map((w) => stripDiacritics(w.toLowerCase()));
+  const loose = dropPages(await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain)));
+  // Not the spelling of the dictionary, so it is not divided.
+  return loose.map((c) => ({ ...explained(c), spelling: c.spelling }));
+}
+
 async function spelled(word: string): Promise<Candidates> {
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
@@ -219,10 +227,8 @@ async function spelled(word: string): Promise<Candidates> {
     const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
     return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
   }
-  const plain = [stripDiacritics(word.toLowerCase())];
-  const loose = dropPages(await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain)));
-  // Not the spelling of the dictionary, so it is not divided.
-  return { candidates: loose.map((c) => ({ ...explained(c), spelling: c.spelling })), accentInsensitive: loose.length > 0 };
+  const loose = await plainReadings(word);
+  return { candidates: loose, accentInsensitive: loose.length > 0 };
 }
 
 export async function candidates(form: string): Promise<Candidates> {

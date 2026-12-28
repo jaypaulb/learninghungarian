@@ -1,3 +1,4 @@
+import { eq, sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
@@ -44,6 +45,12 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     await add('100%', 'noun', 'a sign', null, null);
     await add('vár', 'noun', 'castle', 3000, 'B2');
     await add('vár', 'verb', 'to wait', 150, 'A1');
+    await add('alma', 'noun', 'apple', 800, 'A1');
+    await form(await add('álom', 'noun', 'dream', 700, 'A2'), 'álma', ['poss-3sg', 'sg']);
+    await form(await add('kurva', 'noun', 'whore', 1, null), 'kurvák', ['nominative', 'pl']);
+    await add('kurta', 'adj', 'short', 6000, null);
+    await add('szar', 'noun', 'shit', 2, null);
+    await add('szár', 'noun', 'stem', 6100, null);
     for (let i = 0; i < 12; i++) await add(`dog${'abcdefghijkl'[i]}`, 'noun', 'something', 4000 + i, null);
     for (let i = 0; i < 12; i++) await add(`kutya${'abcdefghijkl'[i]}`, 'noun', 'a dog', 5000 + i, null);
   });
@@ -70,13 +77,51 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
   it('never finds a retired word or offers the page of a form as a word', async () => {
     const all = [...(await found('hazug')), ...(await found('ha')), ...(await found('house'))];
     expect(all.filter((r) => /hazug|házam/.test(r))).toEqual([]);
-    expect((await starterWords()).map((w) => w.lemma)).toEqual(['haza', 'vár', 'ház']);
+    expect((await starterWords()).map((w) => w.lemma)).toEqual(['haza', 'vár', 'ház', 'alma']);
   });
 
   it('keeps room for English meanings beside many Hungarian words, within the limit', async () => {
     const results = await search('dog', 10);
     expect(results.map((r) => r.match)).toEqual([...Array(5).fill('prefix'), ...Array(5).fill('meaning')]);
     expect(new Set((await search('dog', 1000)).map((r) => r.entryId)).size).toBe(24);
+  });
+
+  it('finds forms with their accents missing also where the query is a word as it stands', async () => {
+    const results = await search('alma');
+    expect(results.map((r) => `${r.match} ${r.lemma}`)).toEqual(['word alma', 'form álom']);
+    expect(results[1].form).toMatchObject({ spelling: 'álma', of: 'álom' });
+    expect(await found('álma')).toEqual(['form álom', 'word alma']);
+  });
+
+  it('fills the list to the limit when a word is in both groups', async () => {
+    for (let limit = 1; limit <= 24; limit++) expect(await search('dog', limit), `limit ${limit}`).toHaveLength(limit);
+    const db = getDb();
+    // Every word that starts with dog now means dog too.
+    const both = sql`lemma like 'dog%'`;
+    await db.update(dictEntries).set({ glossesText: 'a dog' }).where(both);
+    try {
+      for (let limit = 1; limit <= 24; limit++) {
+        const ids = (await search('dog', limit)).map((r) => r.entryId);
+        expect(new Set(ids).size, `limit ${limit}`).toBe(limit);
+      }
+    } finally {
+      await db.update(dictEntries).set({ glossesText: 'something' }).where(both);
+    }
+  });
+
+  it('finds a word of the exclusion list when it is typed, and never offers it', async () => {
+    expect((await found('kurva'))[0]).toBe('word kurva');
+    expect((await found('KURVA'))[0]).toBe('word kurva');
+    expect(await wordSections('kurva')).toHaveLength(1);
+    expect(await found('kur')).toEqual(['prefix kurta']);
+    expect(await found('whore')).toEqual([]);
+    expect(await found('szar')).toEqual(['word szar', 'word szár']);
+    expect(await found('szár')).toEqual(['word szár']);
+    // Even if it had a level by mistake.
+    const kurva = eq(dictEntries.lemma, 'kurva');
+    await getDb().update(dictEntries).set({ level: 'A1' }).where(kurva);
+    expect((await starterWords()).map((w) => w.lemma)).not.toContain('kurva');
+    await getDb().update(dictEntries).set({ level: null }).where(kurva);
   });
 
   it('finds nothing for an empty, blank, too long or broken query, and takes % and _ as they are', async () => {
@@ -136,9 +181,9 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     expect((await wordSections('házam'))[0]).toMatchObject({ indexable: false, formOf: ['ház'] });
     const xml = (await sitemap('https://example.com', 'dictionary'))!;
     const paths = [...xml.matchAll(/<loc>https:\/\/example.com(.*?)<\/loc>/g)].map((m) => decodeURIComponent(m[1]));
-    expect(paths.sort()).toEqual(['/dictionary', '/dictionary/haza', '/dictionary/hazudik', '/dictionary/ház', '/dictionary/háztartás', '/dictionary/vár', '/dictionary/épület']);
+    expect(paths.sort()).toEqual(['/dictionary', '/dictionary/alma', '/dictionary/haza', '/dictionary/hazudik', '/dictionary/ház', '/dictionary/háztartás', '/dictionary/vár', '/dictionary/álom', '/dictionary/épület']);
     // One address a page: no slice is empty before the count says so.
-    for (let page = 1; page <= 7; page++) expect((await sitemap('https://example.com', 'dictionary', page, 1))!.match(/<loc>/g), `page ${page}`).toHaveLength(1);
-    expect(await sitemap('https://example.com', 'dictionary', 8, 1)).toBeNull();
+    for (let page = 1; page <= 9; page++) expect((await sitemap('https://example.com', 'dictionary', page, 1))!.match(/<loc>/g), `page ${page}`).toHaveLength(1);
+    expect(await sitemap('https://example.com', 'dictionary', 10, 1)).toBeNull();
   });
 });

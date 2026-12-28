@@ -1,8 +1,9 @@
-import { and, asc, eq, isNull, like, sql, type SQL } from 'drizzle-orm';
+import { and, asc, eq, isNull, like, notInArray, sql, type SQL } from 'drizzle-orm';
+import excludedTsv from '../../../../content/wordlists/excluded.tsv?raw';
 import { stripDiacritics } from '$lib/engine/validate';
 import { dictEntries } from '$lib/server/db/schema';
 import { liveEntries } from './live';
-import { candidates, EDGES, type Usage } from './lookup';
+import { candidates, EDGES, plainReadings, type Candidate, type Usage } from './lookup';
 
 /** Longer than any word of the dictionary. A longer query finds nothing. */
 export const MAX_QUERY = 100;
@@ -26,13 +27,18 @@ const plainOf = (s: string) => stripDiacritics(s.toLowerCase());
 /** The commonest first; words without a rank come last. */
 const byRank = [asc(dictEntries.freqRank), asc(dictEntries.lemma), asc(dictEntries.id)];
 
-/** Words of their own, not the pages of inflected forms. */
-const headwords = (where: SQL) => liveEntries(and(isNull(dictEntries.formOf), where)!).orderBy(...byRank);
+/** Swear words, slurs and insults (the reviewed list): found by whoever types them, never offered. */
+const EXCLUDED = excludedTsv.split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split('\t')[0]);
+
+/** Words to offer: words of their own, not the pages of inflected forms, and none of EXCLUDED. */
+const headwords = (where: SQL) =>
+  liveEntries(and(isNull(dictEntries.formOf), notInArray(dictEntries.lemma, EXCLUDED), where)!).orderBy(...byRank);
 
 /**
- * Words for what somebody typed, Hungarian or English, best first: the word itself, words it is a form
- * of, words that start with it (accents ignored), and words with it in their meaning. An empty query
- * finds nothing, and so does one that is too long or holds a control character.
+ * Words for what somebody typed, Hungarian or English, best first: the word itself and words it is a
+ * form of (as typed, then with accents ignored), words that start with it (accents ignored), and words
+ * with it in their meaning. An empty query finds nothing, and so does one that is too long or holds a
+ * control character.
  */
 export async function search(query: string, limit = 20): Promise<Result[]> {
   if (query.length > MAX_QUERY || /\p{Cc}/u.test(query)) return [];
@@ -40,34 +46,49 @@ export async function search(query: string, limit = 20): Promise<Result[]> {
   if (!q) return [];
   const max = Math.min(Math.max(limit, 1), MAX_RESULTS);
 
+  const bare = q.replace(EDGES, '') || q;
   // Twice the limit: some of them are listed already.
-  const [read, starting, meaning] = await Promise.all([
+  const [read, loose, starting, meaning] = await Promise.all([
     candidates(q),
+    plainReadings(q, bare),
     headwords(like(dictEntries.lemmaPlain, `${plainOf(q).replace(/[\\%_]/g, '\\$&')}%`)).limit(2 * max),
     headwords(sql`to_tsvector('english', ${dictEntries.glossesText}) @@ plainto_tsquery('english', ${q})`).limit(2 * max)
   ]);
 
-  const key = (s: string) => {
-    const bare = s.toLowerCase().replace(EDGES, '');
-    return read.accentInsensitive ? stripDiacritics(bare) : bare;
-  };
-  const exact = read.candidates.map(({ entryId, lemma, pos, glosses, level, formOf, spelling, uncertain, composed, usage = [] }): Result => {
+  const result = (c: Candidate, fold: (s: string) => string): Result => {
+    const { entryId, lemma, pos, glosses, level, formOf, uncertain, composed, usage = [] } = c;
     const found = { entryId, lemma, pos, glosses, level };
+    const key = (s: string) => fold(s.replace(EDGES, ''));
     if (!formOf && key(lemma) === key(q)) return { ...found, match: 'word' };
-    return { ...found, match: 'form', form: { spelling: spelling ?? q.replace(EDGES, ''), of: formOf?.join(', ') ?? lemma, doubtful: uncertain || !!composed, usage } };
-  });
+    return { ...found, match: 'form', form: { spelling: c.spelling ?? bare, of: formOf?.join(', ') ?? lemma, doubtful: uncertain || !!composed, usage } };
+  };
+  // Words, then forms. Each in the look-up's order: by rank, but doubtful and archaic readings last on
+  // purpose, so that a doubtful form of a common word does not come before a sure one of a rarer word.
+  const wordsFirst = (results: Result[]) => [...results.filter((r) => r.match === 'word'), ...results.filter((r) => r.match === 'form')];
   const as = (match: Result['match']) => ({ id: entryId, lemma, pos, glosses, level }: typeof dictEntries.$inferSelect): Result =>
     ({ entryId, lemma, pos, glosses, level, match });
 
   const seen = new Set<number>();
-  const fresh = (r: Result) => !seen.has(r.entryId) && !!seen.add(r.entryId);
-  // The look-up's order: by rank, unusual and doubtful readings last.
-  const first = [...exact.filter((r) => r.match === 'word'), ...exact.filter((r) => r.match === 'form')].filter(fresh).slice(0, max);
+  const take = (results: Result[], n: number) => {
+    const taken: Result[] = [];
+    for (const r of results) {
+      if (taken.length >= n) break;
+      if (!seen.has(r.entryId)) taken.push(r);
+      seen.add(r.entryId);
+    }
+    return taken;
+  };
+  const exact = read.accentInsensitive ? [] : read.candidates.map((c) => result(c, (s) => s.toLowerCase()));
+  // An excluded word may be typed without its accents, but is not offered for another word (szár, stem).
+  const typed = loose.filter((c) => ![c.lemma, ...(c.formOf ?? [])].some((w) => EXCLUDED.includes(w)) || plainOf(q) === q.toLowerCase());
+  const first = take([...wordsFirst(exact), ...wordsFirst(typed.map((c) => result(c, plainOf)))], max);
   const room = max - first.length;
-  // An English word is often the start of some Hungarian ones (dog, dogma): half the room is kept for meanings.
-  const kept = Math.min(meaning.filter((e) => !seen.has(e.id)).length, Math.floor(room / 2));
-  const prefix = starting.map(as('prefix')).filter((r) => !seen.has(r.entryId)).slice(0, room - kept).filter(fresh);
-  return [...first, ...prefix, ...meaning.map(as('meaning')).filter(fresh).slice(0, room - prefix.length)];
+  // An English word is often the start of some Hungarian ones (dog, dogma): half the room is for meanings,
+  // and what one group leaves free the other fills.
+  const prefix = take(starting.map(as('prefix')), Math.ceil(room / 2));
+  const english = take(meaning.map(as('meaning')), room - prefix.length);
+  prefix.push(...take(starting.map(as('prefix')), room - prefix.length - english.length));
+  return [...first, ...prefix, ...english];
 }
 
 /** The commonest A1 words, one row per spelling. */

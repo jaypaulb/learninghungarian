@@ -272,13 +272,19 @@ parameter is 400.
 `GET /api/dictionary?q=` (public, 240 requests a minute per address), lists in this order:
 
 1. the word itself, then the words the query is a form of: both from `candidates()`, so whatever the
-   look-up learns to read is found here too;
+   look-up learns to read is found here too. After them the same with accents ignored
+   (`plainReadings`), so `alma` (apple) also finds `álma`, a form of `álom` (dream). In both, doubtful
+   and archaic readings come last, whatever their rank;
 2. words that start with it, accents ignored (`lemma_plain`);
 3. words with it in their English meaning.
 
-Groups 2 and 3 go by frequency rank and leave out the pages of inflected forms (`form_of`). Group 3 keeps up to half
-of the places, or `dog` would list only `dogma` and the like. An empty query finds nothing. One of more than
-100 characters is 400 from the endpoint and finds nothing on the page. Every step uses an index.
+Groups 2 and 3 go by frequency rank and leave out the pages of inflected forms (`form_of`) and the
+words of `excluded.tsv`, as "Words to start with" does: those are found only by typing them. Half of the
+free places are for group 3, or `dog` would list only `dogma` and the like; what one group leaves free
+the other fills.
+
+An empty query finds nothing. One of more than 100 characters is 400 from the endpoint and finds nothing
+on the page. Every step uses an index.
 
 `/dictionary/<lemma>` has one section for each part of speech (`wordSections` in `page.ts`; the components are
 in `app/src/lib/dictionary/`, and the table of forms goes in `Forms.svelte`). Only words with a level are
