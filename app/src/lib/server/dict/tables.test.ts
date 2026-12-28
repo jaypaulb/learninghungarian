@@ -22,6 +22,12 @@ describe('formTables', () => {
     expect(tables[1].rows.map((r) => r.cells)).toEqual(Array(6).fill([[], []]));
   });
 
+  it('has a temporal row only for a word that lists such a form', () => {
+    const terms = (...rows: ReturnType<typeof row>[]) => Object.keys(cells(formTables('noun', rows), 'Cases'));
+    expect(terms(row('ház', 'nominative sg'))).not.toContain('temporal');
+    expect(terms(row('órakor', 'temporal sg'))).toContain('temporal');
+  });
+
   it('gives every noun, adjective and verb with a form all its tables, and other words only filled ones', () => {
     const captions = (pos: string, tags: string) => formTables(pos, [row('x', tags)]).map((t) => t.caption);
     expect(captions('adj', 'nominative sg')).toEqual(['Cases', 'With an owner: my, your, …']);

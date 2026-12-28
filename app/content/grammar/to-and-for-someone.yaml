@@ -60,7 +60,6 @@ blocks:
         - ["gyerek", "child", "gyereknek", "gyerekeknek"]
         - ["nő", "woman", "nőnek", "nőknek"]
         - ["kutya", "dog", "kutyának", "kutyáknak"]
-        - ["férfi", "man", "férfinak", "férfiaknak"]
   - type: example
     payload:
       hungarian: "Holnap van Anna születésnapja, ezért vettem neki egy könyvet."

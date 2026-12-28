@@ -149,6 +149,20 @@ test('a form with an owner and a case ending is worked out, not certain', async 
   await shots(page, 'W06', 'composed', button);
 });
 
+test('a -kor form is worked out from the word, with no owner in the note', async ({ page }) => {
+  // No lesson text has one to tap, so the look-up is asked for it.
+  await page.route('**/api/word?*', (route) => {
+    const url = new URL(route.request().url());
+    url.searchParams.set('form', 'tízkor');
+    return route.continue({ url: url.href });
+  });
+  await page.goto('/learn/a1-pronouns-questions');
+  const button = word(page, 'tanár');
+  await button.click();
+  await expect(popover(page)).toContainText('Worked out from the word and the ending -kor.');
+  await shots(page, '270', 'kor', button);
+});
+
 test('a word the dictionary lacks is called unknown', async ({ page }) => {
   // The full dictionary has every word of a lesson, so the look-up asks for a word that no dictionary has.
   await page.route('**/api/word?*', (route) => {

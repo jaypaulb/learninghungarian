@@ -219,7 +219,7 @@ const examKey = z
   .string()
   .regex(/^[a-z0-9-]+$/, 'id must be kebab-case')
   .refine((s) => !(s in {}), 'this id is reserved');
-const unique = (/** @type {string[]} */ list) => new Set(list).size === list.length;
+const unique = (/** @type {unknown[]} */ list) => new Set(list).size === list.length;
 // A key that is only spaces or punctuation would give the point to a blank answer.
 const answerKey = z.string().max(200).regex(/[\p{L}\p{N}]/u, 'an answer needs a letter or a digit');
 const oneSlot = (/** @type {string} */ s) => s.split(SLOT).length === 2;
@@ -781,7 +781,8 @@ export const storySchema = z
     provenance: z.record(z.string()).default({}),
     sentences: z.array(storySentence).min(1),
     questions: z.array(storyQuestion).min(3).max(5).optional(),
-    phrases: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).min(3).max(5).optional()
+    // `n` is the number of the phrase's review card, which learners hold: it stays with the phrase.
+    phrases: z.array(z.object({ n: z.number().int().positive(), hu: hungarian, en: z.string().trim().min(1) }).strict()).min(3).max(5).optional()
   })
   .strict()
   .superRefine((s, ctx) => {
@@ -789,6 +790,11 @@ export const storySchema = z
     if (!unique(s.sentences.map((x) => x.id))) fail('duplicate sentence id');
     if (!unique((s.questions ?? []).map((q) => q.id))) fail('duplicate question id');
     if (!unique(s.newWords)) fail('a new word is listed twice');
+    if (!unique((s.phrases ?? []).map((p) => p.hu))) fail('a phrase is listed twice');
+    if (!unique((s.phrases ?? []).map((p) => p.n))) fail('two phrases have the same number (n)');
+    const asked = s.level === 'A1' ? 'en' : 'hu';
+    for (const q of s.questions ?? [])
+      if (q.lang.prompt !== asked) fail(`${q.id}: at ${s.level} a question is asked in ${asked === 'en' ? 'English' : 'Hungarian'} (lang.prompt: ${asked})`);
     const lemmas = new Set(s.sentences.flatMap((x) => x.tokens.map((w) => w.lemma)));
     for (const word of s.newWords) if (!lemmas.has(word)) fail(`new word "${word}" is the lemma of no token`);
   });

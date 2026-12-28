@@ -16,6 +16,7 @@
   });
 
   const path = $derived($page.url.pathname);
+  const inSession = $derived($page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
   const underMore = $derived(overflowing || ['/more', '/account', '/about'].includes(path));
@@ -104,6 +105,10 @@
   <AccountCheck marker={data.accountMarker} email={data.user?.email} />
   <GuestMerge userId={data.user?.id} />
   {@render children()}
+  {#if data.user && inSession}
+    <!-- Loaded only here: other pages do without it. -->
+    {#await import('$lib/session/SessionBar.svelte') then { default: SessionBar }}<SessionBar userId={data.user.id} />{/await}
+  {/if}
 </div>
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">

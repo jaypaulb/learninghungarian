@@ -1,5 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
+  import TodaySession from '$lib/session/TodaySession.svelte';
   let { data } = $props();
 </script>
 
@@ -11,21 +12,23 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
   {#if data.today}
-    {@const { cards, completed, total } = data.today}
+    {@const { cards, steps, minutes, completed, total } = data.today}
     <h1 class="text-3xl font-bold tracking-tight text-action">Szia! Welcome back.</h1>
-    <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label="Next up" data-testid="momentum">
+    {#if data.user && steps.length}<TodaySession userId={data.user.id} {steps} {minutes} />{/if}
+    <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label={steps.length ? 'Or do one thing' : 'Next up'} data-testid="momentum">
       {#if completed >= total}
         <p class="mb-4 text-base font-semibold text-success">
           Every published lesson completed. <span lang="hu">Szép munka!</span> (Nice work!) 🎉
         </p>
       {/if}
+      {#if steps.length}<h2 class="mb-4 text-lg font-semibold text-text-strong">Or do one thing</h2>{/if}
       <ol class="divide-y divide-line">
         {#each cards as card, i (card.id)}
           <li class="py-5 first:pt-0" data-testid="card-{card.id}">
-            <h2 class="text-sm font-semibold text-text-muted">{card.title}</h2>
+            <h3 class="text-sm font-semibold text-text-muted">{card.title}</h3>
             <a
               href={card.href}
-              class="mt-2 inline-block rounded-md border border-action font-semibold {i === 0
+              class="mt-2 inline-block rounded-md border border-action font-semibold {i === 0 && !steps.length
                 ? 'bg-action px-5 py-3 text-base text-on-action hover:bg-action-hover'
                 : 'px-4 py-2.5 text-sm text-action hover:bg-action-tint'}"
               data-testid={card.id === 'lesson' ? 'continue' : undefined}>{card.action} &rarr;</a

@@ -29,9 +29,9 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 46,902 words, 2,252,103 forms (30,278 pages for a single inflected form left out) |
-| Forms flagged `uncertain` | 1,773 |
-| Forms with an unmapped tag | 232 |
+| Rows after import | 46,912 words, 2,252,096 forms (30,268 pages for a single inflected form left out) |
+| Forms flagged `uncertain` | 1,767 |
+| Forms with an unmapped tag | 226 |
 
 ## What later packages can rely on
 
@@ -45,6 +45,16 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **A page for one inflected form is not an entry.** The source has pages such as "inessive plural of
   `ház`"; the importer (`formPageOf`) leaves them out and adds any spelling the word's own table lacks
   to the word. A page with its own inflection table (comparatives, verbal nouns) is a word and stays.
+- **A page whose meaning goes on after naming the form is a word** (`ideig`: "terminative singular of
+  idő, for a time"), where the wording names only a number or a case and the page is no pronoun's or
+  determiner's: `engem` ("accusative of én: me") is only translated. 13 pages of this source.
+- **Two possessives of one word that mean different things** are words too: `borja` (a cow's calf) and
+  `borjúja` (a calf a person owns), `fia` and `fiúja`, `neje` and `nője`, `sarkom` and `sarkam`, and the
+  forms of `kar` (faculty, arm). The word's entry lists both spellings without telling them apart. 18
+  pages, listed in `scripts/dict/tags.mjs` (`SPLIT_POSSESSIVES`).
+- **A table that is wrong in the source** is corrected in `scripts/dict/tags.mjs`: `végi` (final) is
+  tabulated with back vowels (`véginak` for `véginek`). It is the only adjective or noun in `-i` whose
+  stem ends in a front vowel and has the fault; `férfi` (man) takes back vowels rightly.
 - **`dict_entries.form_of`** is set on the pages that stay but are no headword (`könyvem`): the words
   they are forms of. Search, drills and word lists can filter on it. Empty (NULL) for a real word.
 - **Read through `app/src/lib/server/dict/live.ts`** (`liveEntries`, `liveForms`), which leaves out
@@ -173,7 +183,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-strict`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-r8`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
@@ -230,8 +240,13 @@ spelling, no `-é` reading is added: `estét` (good evening) is not made uncerta
 certain. `-ul`/`-ül` after `-é` is not composed. The gold group is
 `app/src/lib/server/dict/gold-e-forms.tsv`.
 
-A wrong table in the source gives a wrong reading: the adjective `végi` (at the end) has `véginak` for
-`véginek`, so `végiéban` follows it.
+**A `-kor` form** ("at": `tízkor`, `karácsonykor`, `halálakor`) is composed too, from a noun, name or
+numeral or from a possessive: the source tabulates no temporal forms (its six `-kor` pages are left
+out by the importer, so that all are read alike). Where the dictionary lists a word under the spelling,
+no `-kor` reading is added: `ilyenkor` (at such times), `gyerekkor` (childhood) and `bokor` (bush) are
+not split. A time in digits (`10-kor`, `10:00-kor`) is read as the numeral is (`tízkor`), for whole
+hours up to 24. `egykor` is both "formerly" and "at one o'clock", and the dictionary lists both itself. A
+compound of `kor` (age) that the dictionary lacks is still read as `-kor` (`sorkor`), never as certain.
 
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.

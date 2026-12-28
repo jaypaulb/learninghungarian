@@ -6,8 +6,8 @@ export interface Piece {
 }
 
 // Dashes are – and —. A hyphen belongs to its word (e-mail, the ending -ban).
-// a(z), "the" before any word, is one word.
-const BETWEEN = /((?<!\p{L})[Aa]\(z\)|[\s.,!?:;„“”"‘’'«»()[\]/…=+→–—]+)/u;
+// a(z), "the" before any word, is one word. A point or colon between digits belongs to them (10:00-kor).
+const BETWEEN = /((?<!\p{L})[Aa]\(z\)|(?:(?<!\d)[.:]|[.:](?!\d)|[\s,!?;„“”"‘’'«»()[\]/…=+→–—])+)/u;
 
 /** The text cut into pieces. All of them in order are the text again. */
 export function pieces(text: string): Piece[] {

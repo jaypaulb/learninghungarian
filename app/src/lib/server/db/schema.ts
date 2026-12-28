@@ -4,6 +4,7 @@ import {
   text,
   uuid,
   timestamp,
+  date,
   integer,
   smallint,
   real,
@@ -197,7 +198,8 @@ export const storySentences = pgTable(
     hu: text('hu').notNull(),
     en: text('en').notNull(),
     speaker: text('speaker', { enum: ['a', 'b'] }), // dialogues only
-    tokens: jsonb('tokens').$type<StoryToken[]>().notNull()
+    tokens: jsonb('tokens').$type<StoryToken[]>().notNull(),
+    audioUrl: text('audio_url') // null only until the next import: rows from before the column
   },
   (t) => [primaryKey({ columns: [t.storyId, t.position] })]
 );
@@ -221,7 +223,7 @@ export const userStoryProgress = pgTable(
 );
 
 // An exercise belongs to exactly one of a lesson, an assessment or a story. A story's current questions
-// are the rows whose content_version is the story's: older ones stay because answers refer to them.
+// are the rows that are not retired: older ones stay because answers refer to them.
 export const exercises = pgTable(
   'exercises',
   {
@@ -242,7 +244,7 @@ export const exercises = pgTable(
 
 export const srsItems = pgTable('srs_items', {
   id: text('id').primaryKey(),
-  kind: text('kind').notNull(), // vocab | grammar
+  kind: text('kind').notNull(), // vocab | grammar | phrase (of a story)
   payload: jsonb('payload').notNull(),
   // The dictionary word of a vocabulary card, where the look-up is certain of it (server/words/link.ts).
   entryId: integer('entry_id').references(() => dictEntries.id)
@@ -334,6 +336,29 @@ export const userSettings = pgTable('user_settings', {
     .references(() => users.id, { onDelete: 'cascade' }),
   data: jsonb('data').$type<Record<string, unknown>>().notNull().default({})
 });
+
+// What each learner did in Today sessions, per day (UTC). Written by $lib/server/today/daily.ts only.
+// `minutes` comes from the milliseconds, so that many short stretches are not each rounded down.
+// `countedUntil`: time up to here has been counted. Only later time is added, so the same moment
+// never counts twice, whatever is sent again or from another tab.
+export const userDaily = pgTable(
+  'user_daily',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: date('day').notNull(),
+    activeMs: integer('active_ms').notNull().default(0),
+    minutes: integer('minutes')
+      .notNull()
+      .generatedAlwaysAs(sql`active_ms / 60000`),
+    reviews: integer('reviews').notNull().default(0),
+    exercises: integer('exercises').notNull().default(0),
+    stories: integer('stories').notNull().default(0),
+    countedUntil: timestamp('counted_until', { withTimezone: true })
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
 
 // AI usage metering (SP2): per-user per-day ledger enforcing the free daily
 // quota (hybrid cost model). date is a YYYY-MM-DD string (UTC).

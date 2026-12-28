@@ -6,7 +6,9 @@ export const PERSONS = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl'];
 export const CASES = [
   'nominative', 'accusative', 'dative', 'instrumental', 'causal-final', 'translative', 'terminative',
   'essive-formal', 'essive-modal', 'inessive', 'superessive', 'adessive', 'illative', 'sublative',
-  'allative', 'elative', 'delative', 'ablative'
+  'allative', 'elative', 'delative', 'ablative',
+  // -kor. The source tabulates it for no word: the look-up composes it (server/dict/lookup.ts).
+  'temporal'
 ];
 
 export const CANONICAL_TAGS = [
@@ -87,7 +89,7 @@ export function mapTags(source) {
  * @typedef {{ form?: string, tags?: string[], source?: string }} SourceForm
  * @typedef {{ name: string, args?: Record<string, string> }} Template
  * @typedef {{ tags?: string[], form_of?: { word: string }[], glosses?: string[] }} Sense
- * @typedef {{ word?: string, senses?: Sense[], forms?: SourceForm[], inflection_templates?: Template[] }} Entry
+ * @typedef {{ word?: string, pos?: string, senses?: Sense[], forms?: SourceForm[], inflection_templates?: Template[] }} Entry
  * @typedef {{ form: string, tags: string[], rawTags: string[], uncertain: boolean }} Form
  */
 
@@ -97,6 +99,10 @@ const BROKEN = 'error-unrecognized-form';
 const SOURCE_ERRORS = new Set([
   'vár|várakozó' // the participle of várakozik, another verb
 ]);
+
+/** Front-vowel words whose table in the source has back-vowel endings: véginak for véginek. */
+const BACK_ENDINGS_IN_ERROR = new Set(['végi']);
+const FRONT = /** @type {Record<string, string>} */ ({ a: 'e', á: 'é', o: 'e', ó: 'ő' });
 
 /**
  * The cells of the `hu-conj` verb templates: argument number to tags. The template's arguments are
@@ -215,6 +221,7 @@ export function formPageOf(entry) {
   const senses = entry.senses ?? [];
   const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
   if (!entry.word || table || !senses.length || !senses.every((s) => s.form_of?.length)) return null;
+  if (isSplitPossessive(entry) || senses.some((s) => ownSense(s.glosses?.at(-1) ?? '', entry.pos))) return null;
   const word = entry.word;
   const others = [...new Set(entryForms(entry).map((f) => f.form))].filter((w) => w !== word);
   return senses.flatMap((s) => {
@@ -230,6 +237,21 @@ export const FORM_OF_REVISION = 5;
 
 /** Senses that say "form of" but make a word of their own: tehet, alvás, ingat, helyecske. */
 const DERIVES = ['causative', 'potential', 'passive', 'noun-from-verb', 'diminutive'];
+/**
+ * Possessive pages that alone say which of two spellings has which meaning: the word's own entry lists
+ * both without telling them apart (borja, a cow's calf; borjúja, a calf a person owns). Kept as words.
+ */
+const SPLIT_POSSESSIVES = new Set([
+  ...['borja', 'borjúja'], // borjú
+  ...['fia', 'fiúja'], // fiú: son, boyfriend
+  ...['neje', 'nője'], // nő: wife, female partner
+  ...['sarkom', 'sarkam'], // sarok: corner, heel
+  ...['kara', 'karja', 'karuk', 'karjuk', 'karai', 'karaim', 'karaid', 'karaink', 'karaitok', 'karaik'] // kar: faculty, arm
+]);
+
+/** Nouns only: nője is also a form of the verb nő (to grow). */
+const isSplitPossessive = (/** @type {Entry} */ e) => e.pos === 'noun' && SPLIT_POSSESSIVES.has(e.word ?? '');
+
 /** The words that may stand before "of" in a meaning that only says which form this is. */
 const GRAMMAR = new Set(
   `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
@@ -242,11 +264,29 @@ const GRAMMAR = new Set(
 const COMPARED = /^(?:comparative|superlative) degree of /;
 const INFLECTED = new RegExp(`\\b(?:comparative|superlative|singular|plural|participle|infinitive|possessive|${CASES.join('|')})\\b`);
 
+/**
+ * A meaning without what stands before its grammar. "alternative form of falvak, nominative plural of
+ * falu": the second half says it.
+ */
+const said = (/** @type {string} */ gloss) =>
+  gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
+
+const NUMBER_OR_CASE = new RegExp(`^(?:(?:${CASES.join('|')}|singular|plural) )+of [^\\s,:;]+(.*)$`, 's');
+
+/**
+ * Whether the meaning goes on after naming the form: "essive-formal singular of futótűz, like
+ * wildfire". Such a page is a word of its own. A pronoun's is only a translation: "accusative of én: me".
+ */
+function ownSense(/** @type {string} */ gloss, /** @type {string | undefined} */ pos) {
+  if (pos === 'pron' || pos === 'det') return false;
+  // Brackets right after the word only explain it: "plural of jó (“good”): goods".
+  const rest = NUMBER_OR_CASE.exec(said(gloss))?.[1].replace(/^ *\([^()]*\)/, '');
+  return /^\s*[:,;]\s*\S/.test(rest ?? '');
+}
+
 /** The word a meaning says this is a form of, if it says nothing else. */
 function glossTarget(/** @type {string} */ gloss) {
-  // "alternative form of falvak, nominative plural of falu": the second half says it.
-  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
-  const [head, rest] = said.split(/ of (.*)/s);
+  const [head, rest] = said(gloss).split(/ of (.*)/s);
   const words = head.toLowerCase().split(/[\s/]+/);
   if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
   return /^[\p{L}-]+/u.exec(rest)?.[0];
@@ -261,6 +301,7 @@ function glossTarget(/** @type {string} */ gloss) {
  */
 export function pageOf(entry) {
   const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
+  if (isSplitPossessive(entry)) return null;
   const words = new Set();
   for (const s of entry.senses ?? []) {
     const gloss = s.glosses?.at(-1);
@@ -269,6 +310,7 @@ export function pageOf(entry) {
     // "dialectal form of juhar" is another word for it, not an inflected form.
     const variant = s.form_of && s.tags?.includes('dialectal');
     if (variant || s.tags?.some((t) => DERIVES.includes(t)) || (table && COMPARED.test(gloss))) return null;
+    if (ownSense(gloss, entry.pos)) return null;
     // The source writes two words as one, "rég or régen", and cuts prose into further entries.
     const said = (s.form_of?.[0]?.word.split(' or ') ?? []).filter((w) => /^[\p{L}.-]+$/u.test(w));
     const fromGloss = said.length ? undefined : glossTarget(gloss);
@@ -313,6 +355,10 @@ export function entryForms(entry) {
   const unique = new Map();
   for (const f of out) {
     if (SOURCE_ERRORS.has(`${entry.word}|${f.form}`)) f.uncertain = true;
+    const word = entry.word ?? '';
+    if (BACK_ENDINGS_IN_ERROR.has(word) && f.form.startsWith(word)) {
+      f.form = word + f.form.slice(word.length).replace(/[aáoó]/g, (v) => FRONT[v]);
+    }
     f.tags = [...new Set(f.tags)].sort();
     const k = `${f.form}|${f.tags}`;
     if (!unique.has(k) || (unique.get(k)?.uncertain && !f.uncertain)) unique.set(k, f);
