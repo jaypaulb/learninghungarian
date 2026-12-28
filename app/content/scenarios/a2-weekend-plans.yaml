@@ -1,0 +1,37 @@
+id: a2-weekend-plans
+title: Making plans with a friend
+level: A2
+register: informal
+setting: It is Thursday evening. A friend calls you about the weekend.
+aiRole: a good friend
+learnerRole: the friend who is being called
+goals:
+  - say when you are free
+  - suggest something to do together
+  - suggest or accept a place to meet
+  - suggest or accept a time to meet
+opening:
+  hu: Szia! Ráérsz a hétvégén?
+  en: Hi! Are you free at the weekend?
+phrases:
+  - { hu: "Szia! Igen, szombaton ráérek.", en: "Hi! Yes, I'm free on Saturday." }
+  - { hu: Vasárnap sajnos nem érek rá., en: "On Sunday I'm not free, unfortunately." }
+  - { hu: Van kedved moziba menni?, en: Do you feel like going to the cinema? }
+  - { hu: Menjünk el úszni!, en: "Let's go swimming!" }
+  - { hu: Inkább sétálni szeretnék., en: "I'd rather go for a walk." }
+  - { hu: Hol találkozzunk?, en: Where shall we meet? }
+  - { hu: Találkozzunk a mozi előtt!, en: "Let's meet in front of the cinema!" }
+  - { hu: Hány órakor?, en: At what time? }
+  - { hu: Hatkor nekem jó., en: Six is fine for me. }
+  - { hu: "Szuper, akkor szombaton! Szia!", en: "Great, see you on Saturday, then! Bye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-time (Time: days, parts of day, and 'when?')"
+  - "This course, lesson b1-hobbies-leisure (Hobbies, free time and invitations)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

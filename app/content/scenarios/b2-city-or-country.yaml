@@ -1,0 +1,37 @@
+id: b2-city-or-country
+title: City or country life?
+level: B2
+register: informal
+setting: A café. A friend tells you they are selling their flat and moving to a village.
+aiRole: a friend who is about to move to a village
+learnerRole: a friend who has their own opinion about it
+goals:
+  - say whether you would rather live in a city or in the country
+  - give at least two reasons
+  - "respond to one of your friend's arguments with a reason or an example"
+  - admit one advantage of the other way of life
+opening:
+  hu: "Képzeld, eladjuk a lakást, és falura költözünk! Ott sokkal olcsóbb az élet. Te el tudnád hagyni a várost?"
+  en: "Guess what! We're selling the flat and moving to a village! Life is much cheaper there. Could you leave the city?"
+phrases:
+  - { hu: Én biztosan nem tudnám megszokni a falusi életet., en: "I certainly couldn't get used to village life." }
+  - { hu: Én is inkább vidéken élnék., en: "I'd rather live in the country too." }
+  - { hu: "Egyrészt több a munkalehetőség a városban, másrészt minden közel van.", en: "For one thing, there are more jobs in the city; for another, everything is close by." }
+  - { hu: "Vidéken tisztább a levegő, és nyugodtabb az élet.", en: In the country the air is cleaner and life is calmer. }
+  - { hu: "Ne felejtsd el, hogy falun autó nélkül nehéz boldogulni!", en: "Don't forget that it's hard to get by in a village without a car!" }
+  - { hu: "Ez igaz, de mi van, ha messze van az orvos vagy a bolt?", en: "That's true, but what if the doctor or the shop is a long way away?" }
+  - { hu: "Azt elismerem, hogy vidéken olcsóbbak a házak.", en: I admit that houses are cheaper in the country. }
+  - { hu: "Nem tartasz attól, hogy hiányozni fog a város?", en: "Aren't you afraid you'll miss the city?" }
+  - { hu: "Azt viszont elismerem, hogy a városban könnyebb munkát találni.", en: "I do admit, though, that it's easier to find work in the city." }
+  - { hu: Mindent összevetve én maradnék a városban., en: "All things considered, I would stay in the city." }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
+  - "This course, lesson b2-complex-sentences (Complex sentences: although, because, so, if)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

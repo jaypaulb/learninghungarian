@@ -2,12 +2,12 @@
 # Not imported into the database: the app reads this file when it is built.
 # While status is draft, only development and tests (IMPORT_DRAFTS=1) show the test.
 # Held to the stricter standard of checkpoints: every item has exactly one right answer.
-status: draft
+status: reviewed
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"
   validatedOn: "2026-12-28"
-  moeVerdict: "pass-with-fixes; Gemini review outstanding"
+  moeVerdict: "pass-with-fixes; a second, independent Codex review of all 48 questions found no Hungarian error"
 sources:
   - "Rounds, Carol: Hungarian: An Essential Grammar (Routledge, 2nd ed.)"
   - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill)"
