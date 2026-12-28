@@ -7,13 +7,16 @@
   import { onMount, tick } from 'svelte';
   import { addPasskey, passkeyProblem, usePasskey } from '$lib/passkeys';
   let { data, form } = $props();
-  let confirming = $state(false);
+  let ready = $state(false);
 
   let supported = $state(true);
   let name = $state('');
   let busy = $state(false);
   let problem = $state('');
-  onMount(() => void (supported = browserSupportsWebAuthn()));
+  onMount(() => {
+    supported = browserSupportsWebAuthn();
+    ready = true;
+  });
 
   async function add(e: SubmitEvent) {
     e.preventDefault();
@@ -184,7 +187,7 @@
           />
         </label>
         <button
-          disabled={busy}
+          disabled={busy || !ready}
           class="min-h-11 rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-60"
           >Add a passkey</button
         >
@@ -233,30 +236,26 @@
     <p class="mt-1 text-sm text-text-muted">
       Download everything we store about you, or delete your account entirely.
     </p>
-    <div class="mt-4 flex gap-3">
+    <div class="mt-4 flex flex-wrap items-start gap-3">
       <a
         href="/account/export"
-        class="rounded-md bg-action px-4 py-2 text-sm font-semibold text-on-action hover:bg-action-hover"
+        class="inline-flex min-h-11 items-center rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover"
         >Export my data</a
       >
-      {#if !confirming}
-        <button
-          onclick={() => (confirming = true)}
-          class="rounded-md border border-red-300 px-4 py-2 text-sm font-semibold text-error hover:bg-error-tint"
-          >Delete my account</button
+      <!-- A native disclosure, so that the second step also works without scripts. -->
+      <details class="group">
+        <summary
+          class="flex min-h-11 w-fit cursor-pointer list-none items-center rounded-md border border-red-300 px-4 text-sm font-semibold text-error hover:bg-error-tint [&::-webkit-details-marker]:hidden"
         >
-      {:else}
-        <form method="POST" action="?/delete">
-          <button
-            type="submit"
-            class="rounded-md bg-error px-4 py-2 text-sm font-semibold text-on-action hover:opacity-90"
+          <span class="group-open:hidden">Delete my account</span>
+          <span class="hidden group-open:inline">Cancel</span>
+        </summary>
+        <form method="POST" action="?/delete" class="mt-3">
+          <button class="min-h-11 rounded-md bg-error px-4 text-sm font-semibold text-on-action hover:opacity-90"
             >Really delete — this cannot be undone</button
           >
         </form>
-        <button onclick={() => (confirming = false)} class="px-2 text-sm text-text-muted hover:underline"
-          >Cancel</button
-        >
-      {/if}
+      </details>
     </div>
   </section>
 </main>
