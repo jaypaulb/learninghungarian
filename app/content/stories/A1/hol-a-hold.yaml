@@ -8,10 +8,15 @@ level: A1
 series: bedtime
 position: 1
 version: 1
-status: draft
+status: reviewed
 minutes: 2
 newWords: ["ásít", "éj", "kinéz", "felnéz", "beugrik", "lassan", "megnyugszik", "mosakodik"]
 newGrammar: [superessive, adessive, illative, definite, subjunctive, alternative]
+sources: ["Ported from the project owner's own prototype, sentences kept"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
 sentences:
   - id: s1
     hu: "Este van."
