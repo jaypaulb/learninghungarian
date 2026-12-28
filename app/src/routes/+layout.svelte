@@ -108,8 +108,8 @@
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">
   <p>
-    Lessons are drafted by AI and cross-checked by a second model. A native speaker has not yet
-    reviewed them, so expect the odd slip. Found one? Use “Suggest a correction” on the lesson.
+    Lessons are drafted by AI and cross-checked by a second model. Unless a page says that a native
+    speaker has verified it, expect the odd slip. Found one? Use “Suggest a correction” on the lesson.
   </p>
   <p class="mt-2 space-x-3">
     <a href="/help" class="text-action hover:underline">Help</a>

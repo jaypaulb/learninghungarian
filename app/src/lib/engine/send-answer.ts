@@ -19,8 +19,9 @@ const RETRIES = 3;
 /**
  * Post an answer in the background. If the request fails it is sent again with the same event, so
  * an answer that did arrive is not counted twice. A refusal is final (4xx, such as
- * 409 when another account is signed in now): the answer is dropped. After a 409 the page's data is
- * loaded again, so that later answers are made for the account that is signed in.
+ * 409 when another account is signed in now, or the exercise has left the lesson): the answer is
+ * dropped. After a 409 the page's data is loaded again, so that it shows the account and exercises
+ * there are now.
  */
 export async function sendAnswer(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
   for (let retry = 0; ; retry++) {

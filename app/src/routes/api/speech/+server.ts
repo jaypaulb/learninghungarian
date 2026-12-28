@@ -36,7 +36,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   );
 
   const ex = (await getDb().select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
-  if (!ex || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
+  if (!ex || ex.retiredAt || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
   const expected = (ex.payload as { expected: string }).expected;
 
   // Mock provider (tests) gets the expected text only when the client asks
@@ -48,6 +48,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   });
 
   const grade = classifyAnswer(spoken(result.transcript), spoken(expected));
-  await recordAttempt(locals.user.id, exerciseId, grade, event);
+  if ((await recordAttempt(locals.user.id, exerciseId, grade, event)) === 'retired')
+    throw error(409, { code: 'retired_exercise', message: 'This exercise has been removed since the page was loaded.' });
   return json({ transcript: result.transcript, result: grade, provider: result.provider });
 };
