@@ -102,9 +102,9 @@ test('/conjugate leads from the page of a verb form to the tables of its verb', 
   await page.locator('a[href="/dictionary/hisz#verb-forms"]').click();
   await expect(page.locator('#verb-forms')).toBeInViewport();
   await expect(page.getByRole('table', { name: 'Present' })).toBeVisible();
-  // The verb of mert, mer, is not in the sample.
-  await page.goto('/conjugate?q=mert');
-  await expect(page.getByRole('status')).toContainText('No verb found for “mert”');
+  // A noun: no verb in the sample or in the full dictionary.
+  await page.goto('/conjugate?q=asztal');
+  await expect(page.getByRole('status')).toContainText('No verb found for “asztal”');
 });
 
 test('an adjective has the possessive table too, though the dictionary gives it no such forms', async ({ page }) => {
