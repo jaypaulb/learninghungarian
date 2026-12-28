@@ -67,6 +67,22 @@ Episodes 21 to 45 are kept for level A2.
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
+## A2 episodes (21 to 33)
+
+These episodes come after a second summer: the family has now been in Budapest for more than a year.
+
+Facts:
+
+- Episode 21: Emma goes to work by bus, and her office is in Duna utca (Duna Street). Her boss is Mr Szabó (`Szabó úr`), who wears a big black hat. Both of them slept through to the last stop.
+- Episode 22: Emma's office draws plans of houses. Lili added a garden, trees and a green frog to one of them, and Mr Szabó liked it.
+- Episode 23: Lili ate five of Kati néni's pancakes and had a stomach ache. The doctor got five pancakes too, and David got one.
+
+Order:
+
+21. The last stop (`A2/a-vegallomas`).
+22. Two black bags (`A2/ket-fekete-taska`).
+23. Five pancakes (`A2/ot-palacsinta`).
+
 ## Tone
 
 Warm and funny. The humour comes from misunderstandings, never from mocking anyone. Each episode has dialogue and ends with the problem solved.
