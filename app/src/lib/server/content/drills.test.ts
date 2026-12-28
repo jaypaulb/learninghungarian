@@ -91,6 +91,12 @@ describe('fillSlot', () => {
     expect(fillSlot('___ vagyok.', 'boltban')).toBe('Boltban vagyok.');
   });
 
+  it('joins an ending to its word without the hyphen', () => {
+    expect(fillSlot('a ház___ vagyok', '-ban')).toBe('A házban vagyok');
+    expect(fillSlot('a ház___ vagyok', '—')).toBe('A ház vagyok');
+    expect(fillSlot('Ez ___ végződés.', '-ban')).toBe('Ez -ban végződés.');
+  });
+
   it('only calls an article wrong when it stands before the slot', () => {
     expect(wrongArticle('Az ___ van.', 'bolt')).toBe(true);
     expect(wrongArticle('Az asztal a(z) ___ van.', 'bolt')).toBe(false);

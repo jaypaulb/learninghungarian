@@ -10,8 +10,16 @@ export default defineConfig(({ isSsrBuild }) => ({
         : {
             // The framework in one file instead of a dozen tiny ones: every page needs it, and each
             // file counts against the request budget (e2e/helpers/perf.ts). App code stays split.
+            // What the layout also uses is named here, or the chunk below would take it and pages
+            // without Hungarian text would load the word code to get it.
+            // Tappable words travel with the audio button, which the same pages load, and add no
+            // file of their own. The popover is left out: it loads at the first tap.
             manualChunks: (id: string) =>
-              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\//.test(id) ? 'framework' : undefined
+              /node_modules\/(svelte|@sveltejs\/kit|esm-env)\/|vite\/preload-helper|env\/dynamic\/public|src\/lib\/voice\.ts/.test(id)
+                ? 'framework'
+                : /src\/lib\/(word\/(HuText|KeyboardSwitch|keyboard|split)|engine\/components\/AudioButton)/.test(id)
+                  ? 'hungarian'
+                  : undefined
           }
     }
   },
