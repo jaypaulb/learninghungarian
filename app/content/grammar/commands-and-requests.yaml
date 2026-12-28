@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: commands-and-requests
+title: "Commands and requests: várj, várjon, várjunk"
+summary: "A command usually has -j after the verb, then an ending for the person: várj to a friend, várjon to somebody you call Ön."
+level: B1
+skill: imperative
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-imperative]
+related: [polite-forms, definite-or-indefinite, present-definite]
+drill: drill-imperative
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kérd a számlát!"
+  - "Ne várj!"
+  - "Üljön le!"
+  - "Ne menj el!"
+  - "Üljön le, kérem!"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The mark of a command is usually -j, and an ending shows whom you are talking to. To
+        wait is vár: várj (to a friend), várjatok (to several friends), várjon (to a person
+        you call Ön). The we form means let us: várjunk (let us wait).
+  - type: prose
+    payload:
+      text: >-
+        A definite object in the third person, such as a számlát (the bill), needs the
+        definite endings, and the short form for a friend then ends in -d: Kérd a számlát!
+        (Ask for the bill!). You will also hear longer forms with the same meaning, such as
+        várjál beside várj.
+  - type: prose
+    payload:
+      text: >-
+        For do not, put ne before the verb: Ne várj! (Do not wait!). In an ordinary command,
+        a prefix goes behind the verb: Üljön le! (Sit down!), Ne menj el! (Do not go away!).
+        Some very common verbs have forms of their own: gyere (come!, to a friend), menj
+        (go!).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["To whom", "Wait here!", "Ask for the bill!"]
+      handTyped: { why: "whole commands: the dictionary has two right te forms, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["a friend (te)", "Várj itt!", "Kérd a számlát!"]
+        - ["several friends (ti)", "Várjatok itt!", "Kérjétek a számlát!"]
+        - ["one person, polite (Ön)", "Várjon itt!", "Kérje a számlát!"]
+        - ["several people, polite (Önök)", "Várjanak itt!", "Kérjék a számlát!"]
+        - ["let's (mi)", "Várjunk itt!", "Kérjük a számlát!"]
+  - type: example
+    payload:
+      hungarian: "Szia, Anna! Gyere be, és ülj le!"
+      english: "Hi Anna! Come in and sit down!"
+  - type: example
+    payload:
+      hungarian: "Legyen szíves, várjon egy percet."
+      english: "Please wait a minute."
+  - type: example
+    payload:
+      hungarian: "Ne felejtsd el a kulcsot!"
+      english: "Don't forget the key! (to a friend)"
+  - type: callout
+    payload:
+      text: >-
+        Kérem and legyen szíves (please, to somebody you call Ön), and kérlek and légy
+        szíves (please, to a friend) make a command softer, but the command keeps its own
+        form. To somebody you call Ön, say Üljön le, kérem! With ülj le you would sound
+        abrupt.
