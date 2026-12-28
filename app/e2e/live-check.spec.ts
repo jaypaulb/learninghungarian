@@ -25,7 +25,7 @@ async function liveCheck(fault: Fault) {
       const parts: Buffer[] = [];
       answer.on('data', (part) => parts.push(part)).on('end', () => {
         const body = Buffer.concat(parts);
-        const isPage = /^(text\/html|application\/json)/.test(answer.headers['content-type'] ?? ''); // a form's answer is JSON
+        const isPage = answer.headers['content-type']?.startsWith('text/html');
         const page = isPage ? fault(request, reply, body.toString()) : body;
         if (page === null) return;
         const { 'content-length': _, ...rest } = answer.headers;
@@ -109,7 +109,7 @@ test('a field that takes no password does not get it printed, and a failed clean
 
 test('being refused for another reason than the password does not prove that the account is gone', async () => {
   const { code, output, address } = await liveCheck((_request, _reply, page) =>
-    page.replace('Email or password is not right.', 'Too many attempts. Wait 15 minutes and try again.')
+    page.replaceAll('Email or password is not right.', 'Too many attempts. Wait 15 minutes and try again.')
   );
   expect(code).toBe(1);
   expect(output).toContain(`- clean-up: the account ${address} may still exist`);
