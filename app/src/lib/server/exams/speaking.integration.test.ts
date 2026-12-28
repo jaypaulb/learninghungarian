@@ -6,7 +6,8 @@ import { aiUsage, examAttempts } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { GRACE_MS } from '$lib/engine/exam-rules';
 import { changeAttempt, getAttempt, requirePaper, startAttempt } from '.';
-import { markSpeaking, nextStage, sayInExam } from './speaking';
+import { MAX_LINES, markSpeaking, nextStage, sayInExam } from './speaking';
+import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '$lib/conversation';
 
 /** A stand-in for the model behind an OpenAI-compatible address: it answers with these, in order. */
 function model(...replies: string[]) {
@@ -126,5 +127,42 @@ describe.skipIf(!process.env.DATABASE_URL)('speaking in an exam', () => {
     model();
     await next(0);
     await expect(sayInExam(userId, EXAM, id, { sectionId: 'speaking', stage: 0, n: 0, text: 'Szia!', spoken: false })).rejects.toMatchObject({ status: 409 });
+  });
+
+  it('keeps an unanswered line from a stage that has been left', async () => {
+    await next(0);
+    const down = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('down'));
+    await expect(say(0, 'Szeretek főzni.')).rejects.toThrow();
+    down.mockRestore();
+    model();
+    expect((await next(1)).lines.map((l) => l.text)).toEqual(['Szeretek főzni.']);
+    await say(1, 'A képen emberek vannak.');
+    expect((await talk())!.lines.map((l) => l.text)).toEqual(['Szeretek főzni.', 'A képen emberek vannak.', 'Rendben.']);
+  });
+
+  it('stops taking lines while the talk can still be marked', async () => {
+    const long = `EXAMINER: ${'€'.repeat(MAX_REPLY_CHARS)}`;
+    const asked = model(...Array<string>(MAX_LINES).fill(long));
+    await next(0);
+    await next(1);
+    let n = 0;
+    const learner = '\u0001'.repeat(MAX_LEARNER_CHARS); // the longest a character gets when it is sent
+    await expect(
+      (async () => {
+        for (; n < MAX_LINES; n++) await say(n, learner);
+      })()
+    ).rejects.toMatchObject({ status: 409 });
+    expect(n).toBeGreaterThan(5);
+    expect((await talk())!.lines).toHaveLength(2 * n);
+    asked.length = 0;
+    model(marking);
+    await finish();
+    await markSpeaking(userId, EXAM, id);
+    expect((await talk())!.marks).toBeDefined();
+  });
+
+  it('stores no control characters from the model', async () => {
+    model(`EXAMINER: Jó\u0001\u001b napot. \ud800`);
+    expect((await say(0, 'Szia!')).reply.text).toMatch(/^Jó +napot\.$/);
   });
 });

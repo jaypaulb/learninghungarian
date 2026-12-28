@@ -82,7 +82,7 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await expect(page.locator('[data-section="speaking"]')).toContainText('15 of 25 points (60%)');
   await expect(page.getByTestId('speaking-marks')).toContainText('not an official mark');
   await expect(page.getByTestId('not-assessed')).toContainText('not assessed');
-  await expect(page.locator('[data-verdict="international"]')).toContainText('Estimate: above this mark');
+  await expect(page.locator('[data-verdict="international"]')).toContainText('Estimate: at or above this mark');
   await expect(page.locator('[data-verdict="international"]')).toContainText('without pronunciation and fluency');
   await expectNoA11yViolations(page);
   await shots(page, 'E08', 'results-marked', page.getByTestId('speaking-marks'));
@@ -118,9 +118,58 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
     await expectNoA11yViolations(page);
     await shots(page, 'E08', 'results-unmarked', page.getByTestId('speaking-unmarked'));
     expect(sent).toEqual([]);
+    await page.goto(`${url}${EXAM}`);
+    const attempt = page.getByRole('listitem').filter({ has: page.getByRole('link', { name: /practice, not marked/ }) });
+    await expect(attempt).toBeVisible();
+    await expect(attempt).not.toContainText('pass rule');
   } finally {
     app.kill();
   }
+});
+
+test('silence after a misheard recording leaves the line marked as heard', async ({ page }) => {
+  await page.setExtraHTTPHeaders(learner('oral-silence'));
+  await start(page);
+  await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
+  const speak = async () => {
+    await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+    await page.getByRole('button', { name: '■ Stop recording' }).click();
+  };
+  await speak();
+  await expect(reply(page)).toHaveValue('MOCK_TRANSCRIPT');
+  await page.route('**/run/transcribe*', (route) => route.fulfill({ json: { transcript: ' ' } }));
+  await speak();
+  await expect(page.getByText('Nothing was heard.')).toBeVisible();
+  await expect(reply(page)).toHaveValue('MOCK_TRANSCRIPT');
+  await expect(page.getByTestId('heard')).toContainText('MOCK_TRANSCRIPT');
+  const sent = page.waitForRequest((r) => r.url().endsWith('/run/speak'));
+  await page.getByRole('button', { name: 'Send' }).click();
+  expect((await sent).postDataJSON()).toMatchObject({ text: 'MOCK_TRANSCRIPT', spoken: true });
+});
+
+test('a microphone allowed after the stage was left records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders(learner('oral-late'));
+  // The browser's permission question stays open until the test answers it.
+  await page.addInitScript(() => {
+    const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    const w = window as unknown as { allow: () => void; live: MediaStreamTrack[] };
+    w.live = [];
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      await new Promise<void>((done) => (w.allow = done));
+      const stream = await real(c);
+      w.live.push(...stream.getTracks());
+      return stream;
+    };
+  });
+  await start(page);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await expect(page.getByRole('button', { name: 'Waiting for the microphone…' })).toBeDisabled();
+  await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
+  await expect(page.getByRole('heading', { name: /^Stage 2 of 3/ })).toBeVisible();
+  await page.evaluate(() => (window as unknown as { allow: () => void }).allow());
+  await expect.poll(() => page.evaluate(() => (window as unknown as { live: MediaStreamTrack[] }).live.map((t) => t.readyState))).toEqual(['ended']);
+  await expect(page.getByRole('button', { name: '■ Stop recording' })).toHaveCount(0);
+  await expect(reply(page)).toHaveValue('');
 });
 
 test('a recording and a line are refused outside a speaking section', async ({ page, baseURL }) => {

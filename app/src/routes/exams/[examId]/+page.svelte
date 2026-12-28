@@ -43,14 +43,16 @@
           <a href="/exams/{data.paper.id}/results/{a.id}" class="font-semibold text-action hover:underline">
             {when(a.startedAt)}: {a.max ? `${points(a.got)} of ${points(a.max)} points` : 'practice, not marked'}
           </a>
-          <p class="text-sm text-text-muted">
-            {#if a.estimate}
-              Includes an AI's estimate of your speaking, not an official mark.
-            {:else}
-              Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
-              {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
-            {/if}
-          </p>
+          {#if a.verdicts.length}
+            <p class="text-sm text-text-muted">
+              {#if a.estimate}
+                Includes an AI's estimate of your speaking, not an official mark.
+              {:else}
+                Passed {a.verdicts.filter((v) => v.passed).length} of {a.verdicts.length}
+                {a.verdicts.length === 1 ? 'pass rule' : 'pass rules'}
+              {/if}
+            </p>
+          {/if}
         </li>
       {/each}
     </ul>

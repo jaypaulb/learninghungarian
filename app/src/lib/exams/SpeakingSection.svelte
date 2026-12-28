@@ -46,7 +46,7 @@
   let heard = $state(talk.draft?.spoken ? talk.draft.text : '');
   let checked = $state(false); // "this is what I said": the learner vouches for an unchanged line
   let busy = $state(false);
-  let phase = $state<'idle' | 'recording' | 'transcribing'>('idle');
+  let phase = $state<'idle' | 'starting' | 'recording' | 'transcribing'>('idle');
   let problem = $state('');
   let confirming = $state(false);
   let autoplay = $state(false);
@@ -107,6 +107,7 @@
   }
 
   onDestroy(() => {
+    take++;
     player?.pause();
     recorder?.cancel();
     spoken.forEach((url) => URL.revokeObjectURL(url));
@@ -156,10 +157,13 @@
   async function next() {
     busy = true;
     problem = '';
+    take++;
     recorder?.cancel();
     phase = 'idle';
     try {
-      const to: number = (await post({ action: 'next', from: index })).stage;
+      const moved: { stage: number; lines: TalkLine[] } = await post({ action: 'next', from: index });
+      const to = moved.stage;
+      lines = moved.lines;
       index = to;
       stageEnd = performance.now() + section.stages[to].minutes * 60_000;
       stageRemaining = Math.min(stageEnd, end) - performance.now();
@@ -173,15 +177,23 @@
 
   // -- the microphone --------------------------------------------------------
   let recorder: Recording | null = null;
+  // Raised whenever a start still waiting for the microphone is no longer wanted.
+  let take = 0;
 
   async function record() {
     problem = '';
+    phase = 'starting';
     const at = index;
+    const mine = ++take;
     try {
       // What is sent is cut at 20 seconds; what stays here may run as long as the stage.
-      recorder = await startRecording(talk.ai ? 20 : stageRemaining / 1000, (audio) => (talk.ai ? transcribe(audio) : keep(at, audio)));
+      const started = await startRecording(talk.ai ? 20 : stageRemaining / 1000, (audio) => (talk.ai ? transcribe(audio) : keep(at, audio)));
+      if (mine !== take) return started.cancel();
+      recorder = started;
       phase = 'recording';
     } catch (err) {
+      if (mine !== take) return;
+      phase = 'idle';
       problem = `${(err as Error).message}${talk.ai ? ' Type your reply instead.' : ' Say it aloud without recording.'}`;
     }
   }
@@ -200,9 +212,10 @@
     const read = await res?.json().catch(() => null);
     phase = 'idle';
     if (!res?.ok) return void (problem = read?.message ?? 'The recording could not be read. Type your reply instead.');
-    heard = read.transcript.replace(/\s+/g, ' ').trim();
-    if (!heard) return void (problem = 'Nothing was heard. Try again, or type your reply.');
-    input = heard;
+    const text = read.transcript.replace(/\s+/g, ' ').trim();
+    // Checked first: an empty take must not strip an earlier one of its "heard" mark.
+    if (!text) return void (problem = 'Nothing was heard. Try again, or type your reply.');
+    input = heard = text;
     checked = false;
     await tick();
     box?.focus();
@@ -319,7 +332,7 @@
           <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
         {:else}
           <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
-            {phase === 'transcribing' ? 'Listening to you…' : '🎤 Speak your reply'}
+            {phase === 'transcribing' ? 'Listening to you…' : phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Speak your reply'}
           </button>
         {/if}
       </div>
@@ -329,7 +342,9 @@
       {#if phase === 'recording'}
         <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
       {:else}
-        <button type="button" class={secondary} disabled={!ready || busy || stageOver} onclick={record}>🎤 Record yourself</button>
+        <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
+          {phase === 'starting' ? 'Waiting for the microphone…' : '🎤 Record yourself'}
+        </button>
       {/if}
     </div>
     {#if takes[index]}

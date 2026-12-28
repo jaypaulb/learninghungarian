@@ -182,9 +182,10 @@
     const body = await res?.json().catch(() => null);
     phase = 'idle';
     if (!res?.ok) return void (problem = body?.message ?? 'The recording could not be read. Type your reply instead.');
-    heard = body.transcript.replace(/\s+/g, ' ').trim();
-    if (!heard) return void (problem = 'Nothing was heard. Try again, or type your reply.');
-    input = heard;
+    const text = body.transcript.replace(/\s+/g, ' ').trim();
+    // Checked first: an empty take must not strip an earlier one of its "heard" mark.
+    if (!text) return void (problem = 'Nothing was heard. Try again, or type your reply.');
+    input = heard = text;
     await tick();
     box?.focus();
   }

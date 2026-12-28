@@ -32,7 +32,7 @@
     {#each data.scores.verdicts as v}
       <li class="rounded-lg p-4 {v.passed ? 'bg-success-tint text-success-strong' : 'bg-warning-tint text-warning-strong'}" data-verdict={v.id}>
         <!-- An AI's estimate never says "passed". -->
-        <p class="font-bold">{estimated ? (v.passed ? 'Estimate: above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
+        <p class="font-bold">{estimated ? (v.passed ? 'Estimate: at or above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
         <p class="text-sm">{v.label}</p>
         {#if v.leftOut.length}<p class="text-sm">Counted without: {v.leftOut.join(', ')}.</p>{/if}
         {#if estimated}

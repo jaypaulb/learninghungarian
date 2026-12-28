@@ -32,7 +32,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const talk = end !== undefined && next.kind === 'speaking' ? state.speaking?.[next.id] : undefined;
   const ai = next.kind === 'speaking' && (await speakingAvailable());
   // A last line that never got its answer goes back into the box, not into the talk.
-  const unanswered = talk?.lines.at(-1)?.role === 'learner' ? talk.lines.at(-1) : undefined;
+  // One left unanswered in an earlier stage stays in the talk.
+  const open = talk?.lines.at(-1);
+  const unanswered = open?.role === 'learner' && open.stage === talk?.stage ? open : undefined;
   return {
     paper: head,
     sections: outline(state.paper).map((s) => ({ ...s, done: !!state.sections[s.id]?.finishedAt })),
@@ -57,7 +59,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
                       stage: talk?.stage ?? 0,
                       stageRemainingMs: Math.max(0, stageDeadline(state, next) - Date.now()),
                       lines: (unanswered ? talk!.lines.slice(0, -1) : talk?.lines) ?? [],
-                      draft: unanswered && unanswered.stage === talk?.stage ? { text: unanswered.text, spoken: unanswered.spoken } : undefined,
+                      draft: unanswered ? { text: unanswered.text, spoken: unanswered.spoken } : undefined,
                       // Without an AI there is nobody to talk to: the learner compares with these.
                       samples: ai ? undefined : next.payload.stages!.map((s) => s.samples)
                     }

@@ -9,7 +9,7 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb } from '$lib/server/db';
 import { examAttempts } from '$lib/server/db/schema';
-import { alone, ask } from '$lib/server/ai/conversation';
+import { alone, ask, LONGEST_REPLY, MAX_PROMPT_BYTES, promptBytes, tidy } from '$lib/server/ai/conversation';
 import { aiAvailable, AiUnavailableError, type ChatMessage } from '$lib/server/ai/provider';
 import {
   GRACE_MS,
@@ -39,6 +39,8 @@ export const stageDeadline = (state: AttemptState, section: Section) => {
   const started = Date.parse(talk?.stageStartedAt ?? state.sections[section.id].startedAt);
   return started + section.payload.stages![talk?.stage ?? 0].minutes * 60_000;
 };
+
+const FULL = 'That is as much as this section takes. Go on, or finish it.';
 
 const said = (lines: TalkLine[]) => lines.filter((l) => l.role === 'learner').length;
 
@@ -77,7 +79,7 @@ Rules:
 export function readTurn(raw: string, stage: Stage['kind']): { role: 'examiner' | 'partner'; text: string } {
   const [, who, rest] = /^\W*(EXAMINER|PARTNER)\W*:\s*([\s\S]*)$/i.exec(raw.trim()) ?? [];
   // A second line would be the model speaking for someone else.
-  const text = (rest ?? raw).trim().split('\n')[0].slice(0, MAX_REPLY_CHARS);
+  const text = tidy((rest ?? raw).trim().split('\n')[0].slice(0, MAX_REPLY_CHARS));
   return { role: stage !== 'picture' && who?.toUpperCase() === 'PARTNER' ? 'partner' : 'examiner', text: text || 'Köszönöm.' };
 }
 
@@ -95,19 +97,25 @@ export function sayInExam(userId: string, examId: string, attemptId: string, { s
       const talk = attempt.state.speaking?.[sectionId];
       const mine = talk?.lines.flatMap((l, i) => (l.role === 'learner' ? [i] : [])) ?? [];
       const at = mine[n];
-      if (at !== undefined && talk!.lines[at].text === text && talk!.lines[at + 1]) return { stored: talk!.lines[at + 1] };
+      const answer = talk?.lines[(at ?? 0) + 1];
+      if (at !== undefined && talk!.lines[at].text === text && answer && answer.role !== 'learner') return { stored: answer };
       requireRunning(attempt.state, section, sectionId);
       if (section.kind !== 'speaking') error(409, 'This section is closed');
       if (!available) throw new AiUnavailableError();
       if (Date.now() > stageDeadline(attempt.state, section) + GRACE_MS) error(409, 'The time for this stage is up. Go on to the next one.');
       const now = talkOf(attempt.state, sectionId);
       if (now.stage !== seen) error(409, 'This exam has moved on elsewhere. Reload the page.');
-      // A line that never got its answer is replaced.
-      if (now.lines.at(-1)?.role === 'learner') now.lines.pop();
+      // A line that never got its answer is replaced. One from a stage already left stays.
+      const open = now.lines.at(-1);
+      if (open?.role === 'learner' && open.stage === now.stage) now.lines.pop();
       if (said(now.lines) !== n) error(409, 'This exam has moved on elsewhere. Reload the page.');
-      if (n >= MAX_LINES) error(409, 'That is as much as this section takes. Go on, or finish it.');
+      if (n >= MAX_LINES) error(409, FULL);
       now.lines.push({ stage: now.stage, role: 'learner', text, ...(spoken && { spoken: true }) });
-      const stage = section.payload.stages![now.stage];
+      const stages = section.payload.stages!;
+      const stage = stages[now.stage];
+      // A turn is only taken if the section with it can still be marked: nobody may be left without a result.
+      const answered: TalkLine[] = [...now.lines, { stage: now.stage, role: 'partner', text: LONGEST_REPLY }];
+      if (promptBytes(markingMessages(attempt.state.paper.level, stages, answered)) > MAX_PROMPT_BYTES) error(409, FULL);
       // The paper's first question opened the stage: the model reads it as said.
       const opening: TalkLine = { stage: now.stage, role: 'examiner', text: stage.prompts[0] };
       return { ask: { level: attempt.state.paper.level, stage, lines: [opening, ...now.lines.filter((l) => l.stage === now.stage)] } };
@@ -132,9 +140,10 @@ export async function nextStage(userId: string, examId: string, attemptId: strin
       talk.stage = from + 1;
       talk.stageStartedAt = new Date().toISOString();
     }
-    return talk.stage;
+    // The lines as stored: the page's own list lacks one that got no answer.
+    return { stage: talk.stage, lines: talk.lines };
   });
-  return { stage: value };
+  return value;
 }
 
 const criterion = z.object({ score: z.number().int().min(0).max(5), why: z.string().max(600) });
