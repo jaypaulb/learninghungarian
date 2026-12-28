@@ -17,6 +17,10 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   test: {
     include: ['src/**/*.{test,spec}.{js,ts}'],
-    globalSetup: 'scripts/test-content.mjs'
+    globalSetup: 'scripts/test-content.mjs',
+    // By default there is one per core. Several worktrees test at once, and the workers then starve each
+    // other: with 23 a run was slower than with 6 (105 s, 67 s), and password hashing passed the time limit.
+    maxWorkers: 6,
+    minWorkers: 1
   }
 }));

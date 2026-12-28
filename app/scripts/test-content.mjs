@@ -4,5 +4,5 @@
 import { execFileSync } from 'node:child_process';
 
 export default () => {
-  if (process.env.DATABASE_URL) execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
+  if (process.env.DATABASE_URL) execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content', IMPORT_DRAFTS: '1' } });
 };

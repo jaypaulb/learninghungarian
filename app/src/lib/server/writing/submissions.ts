@@ -41,7 +41,7 @@ export async function getSubmission(userId: string, id: string) {
   return row ?? null;
 }
 
-async function misspelled(text: string): Promise<string[] | null> {
+export async function misspelled(text: string): Promise<string[] | null> {
   const words = [...new Set(text.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])];
   try {
     return words.length ? (await spell(words)).unknown : [];

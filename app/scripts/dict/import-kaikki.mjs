@@ -13,11 +13,11 @@ import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { applyLevels, readLevelsFile } from './levels.mjs';
 import { stripDiacritics } from './plain.mjs';
-import { entryForms, formPageOf } from './tags.mjs';
+import { entryForms, formPageOf, pageOf } from './tags.mjs';
 
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again. */
-const IMPORTER = 4;
+const IMPORTER = 5;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
@@ -30,6 +30,7 @@ function entryOf(/** @type {any} */ d) {
     lemma: d.word,
     pos: d.pos,
     glosses: [...new Set(glosses)],
+    formOf: pageOf(d),
     ipa: sounds.find((/** @type {any} */ s) => s.ipa)?.ipa ?? null,
     audio: sounds.flatMap((/** @type {any} */ s) => s.mp3_url ?? s.ogg_url ?? [])
   };
@@ -39,6 +40,7 @@ function entryOf(/** @type {any} */ d) {
  * Brings the dictionary up to date with these JSON lines, inside the caller's transaction. Words
  * keep their id, frequency rank and level; a word that left the source is marked retired. A page for
  * a single inflected form (formPageOf) is no word: its spelling goes to the word it is a form of.
+ * A page that stays an entry says in `form_of` which words it is a form of (pageOf).
  * @param {import('pg').ClientBase} client
  * @param {AsyncIterable<string> | Iterable<string>} lines
  */
@@ -65,9 +67,10 @@ export async function importDictionary(client, lines) {
     glosses_text: e.glosses.join('; '),
     ipa: e.ipa,
     audio: e.audio.length ? e.audio : null,
-    source_url: `https://en.wiktionary.org/wiki/${encodeURIComponent(e.lemma.replaceAll(' ', '_'))}#Hungarian`
+    source_url: `https://en.wiktionary.org/wiki/${encodeURIComponent(e.lemma.replaceAll(' ', '_'))}#Hungarian`,
+    form_of: e.formOf?.length ? e.formOf : null
   });
-  const columns = 'lemma, lemma_plain, pos, glosses, glosses_text, ipa, audio, source_url';
+  const columns = 'lemma, lemma_plain, pos, glosses, glosses_text, ipa, audio, source_url, form_of';
   const flush = async () => {
     // Entries first: the forms need their ids.
     if (newEntries.length) {
@@ -75,7 +78,8 @@ export async function importDictionary(client, lines) {
         `INSERT INTO dict_entries (${columns})
          SELECT ${columns} FROM jsonb_populate_recordset(NULL::dict_entries, $1)
          ON CONFLICT (lemma, pos) DO UPDATE SET glosses = excluded.glosses, glosses_text = excluded.glosses_text,
-           ipa = excluded.ipa, audio = excluded.audio, source_url = excluded.source_url, retired_at = NULL
+           ipa = excluded.ipa, audio = excluded.audio, source_url = excluded.source_url, form_of = excluded.form_of,
+           retired_at = NULL
          RETURNING id, lemma, pos`,
         [JSON.stringify(newEntries.map(row))]
       );
@@ -112,6 +116,8 @@ export async function importDictionary(client, lines) {
       entry.glosses = [...new Set([...entry.glosses, ...found.glosses])];
       entry.audio = [...new Set([...entry.audio, ...found.audio])];
       entry.ipa ??= found.ipa;
+      // One line with a meaning of its own makes the whole entry a word.
+      entry.formOf = entry.formOf && found.formOf && [...new Set([...entry.formOf, ...found.formOf])];
       merged.add(entry);
     } else {
       entry = found;
@@ -179,12 +185,13 @@ export async function importDictionary(client, lines) {
 
   for (const e of merged) {
     const r = row(e);
-    await client.query('UPDATE dict_entries SET glosses=$2, glosses_text=$3, ipa=$4, audio=$5 WHERE id=$1', [
+    await client.query('UPDATE dict_entries SET glosses=$2, glosses_text=$3, ipa=$4, audio=$5, form_of=$6 WHERE id=$1', [
       e.id,
       JSON.stringify(r.glosses),
       r.glosses_text,
       r.ipa,
-      r.audio && JSON.stringify(r.audio)
+      r.audio && JSON.stringify(r.audio),
+      r.form_of
     ]);
   }
   const ids = [...entries.values()].map((e) => e.id);

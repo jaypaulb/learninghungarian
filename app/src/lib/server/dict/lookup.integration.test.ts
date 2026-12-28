@@ -1,7 +1,7 @@
 import { eq, inArray } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
 import { analyze, type Analysis } from '$lib/server/nlp/client';
 import { GET } from '../../../routes/api/word/+server';
 import { candidates, resolve } from './lookup';
@@ -18,8 +18,7 @@ function replies(context: string, word: string, lemma: string, pos: string, feat
 }
 
 // Words of the committed 2,000-word sample; holds with the full dictionary too.
-// The import test's open transaction locks every word that is not in the sample, so a write here can wait for it.
-describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 }, () => {
+describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
   beforeEach(() => service.mockReset());
   // Words that a killed run left behind: every word made here has this address, and no imported one has.
   beforeAll(async () => void (await getDb().delete(dictEntries).where(eq(dictEntries.sourceUrl, 'x'))));
@@ -139,11 +138,11 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
   });
 
   /** Adds words the sample lacks; the full dictionary has them already. `forms`: "form tag,tag". */
-  async function ensure(words: { lemma: string; pos: string; gloss: string; forms: string[] }[]) {
+  async function ensure(words: { lemma: string; pos: string; gloss: string; forms: string[]; formOf?: string[] }[]) {
     const db = getDb();
     const ids: number[] = [];
-    for (const { lemma, pos, gloss, forms } of words) {
-      const word = { lemma, lemmaPlain: lemma, pos, glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+    for (const { lemma, pos, gloss, forms, formOf } of words) {
+      const word = { lemma, lemmaPlain: lemma, pos, glosses: [gloss], glossesText: gloss, sourceUrl: 'x', formOf };
       const [added] = await db.insert(dictEntries).values(word).onConflictDoNothing().returning();
       if (!added) continue;
       ids.push(added.id);
@@ -210,7 +209,7 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
   it('drops the page of a comparative that has no table, and keeps one that has', async () => {
     const remove = await ensure([
       { lemma: 'zzég', pos: 'adv', gloss: 'long ago', forms: ['zzégebben comparative'] },
-      { lemma: 'zzégebben', pos: 'adv', gloss: 'comparative degree of zzég or zzégen: earlier, formerly', forms: [] },
+      { lemma: 'zzégebben', pos: 'adv', gloss: 'comparative degree of zzég: earlier, formerly', formOf: ['zzég'], forms: [] },
       { lemma: 'zzobb', pos: 'adj', gloss: 'comparative degree of zzo', forms: ['zzobb nominative,sg', 'zzobbat accusative,sg'] }
     ]);
     try {
@@ -233,15 +232,15 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
 
   it("prefers the explanation to the pages of the form and of its possessive", async () => {
     const db = getDb();
-    const add = async (lemma: string, gloss: string) => {
-      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+    const add = async (lemma: string, gloss: string, formOf?: string[]) => {
+      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x', formOf };
       return (await db.insert(dictEntries).values(word).returning())[0].id;
     };
     const ids: number[] = [];
     try {
       ids.push(await add('zzom', 'a word'));
-      ids.push(await add('zzomam', 'first-person singular single-possession possessive of zzom'));
-      ids.push(await add('zzomamban', 'inessive of zzomam'));
+      ids.push(await add('zzomam', 'first-person singular single-possession possessive of zzom', ['zzom']));
+      ids.push(await add('zzomamban', 'inessive of zzomam', ['zzomam']));
       await db
         .insert(dictForms)
         .values({ form: 'zzomam', formPlain: 'zzomam', entryId: ids[0], tags: ['poss-1sg', 'sg'], rawTags: [] });
@@ -293,28 +292,69 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
 
   it('never offers the page of an inflected form as a certain word', async () => {
     const db = getDb();
-    const add = async (lemma: string, gloss: string) => {
-      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+    const add = async (lemma: string, gloss: string, formOf?: string[]) => {
+      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x', formOf };
       return (await db.insert(dictEntries).values(word).returning())[0].id;
     };
     const ids: number[] = [];
     try {
-      ids.push(await add('zzfát', 'accusative singular of zzfa'), await add('zzrag', 'Forms the plural of nouns'));
+      ids.push(await add('zzfát', 'accusative singular of zzfa', ['zzfa']), await add('zzrag', 'Forms the plural of nouns'));
       const form = { form: 'zzfát', formPlain: 'zzfat', entryId: ids[0], tags: ['nominative', 'sg'], rawTags: [] };
       await db.insert(dictForms).values(form);
       const r = await resolve('zzfát');
       expect(r).toMatchObject({ found: true, certain: false, tags: [], formOf: ['zzfa'] });
-      const other = 'alternative form of zzfát, accusative singular of zzfa';
-      await db.update(dictEntries).set({ glosses: [other] }).where(eq(dictEntries.id, ids[0]));
       expect((await candidates('zzfát')).candidates).toMatchObject([{ formOf: ['zzfa'] }]);
       // Another word spelled like the target, of another kind, does not explain the page.
       ids.push((await db.insert(dictEntries).values({ lemma: 'zzfa', lemmaPlain: 'zzfa', pos: 'verb', glosses: ['x'], glossesText: 'x', sourceUrl: 'x' }).returning())[0].id);
       await db.insert(dictForms).values({ form: 'zzfát', formPlain: 'zzfat', entryId: ids[2], tags: ['past'], rawTags: [] });
       expect((await candidates('zzfát')).candidates.map((c) => `${c.lemma} ${c.pos}`)).toEqual(['zzfa verb', 'zzfát noun']);
-      // A suffix that describes forms is a word of its own.
+      // A word without the marker is a word, whatever its meaning says.
       expect(await resolve('zzrag')).toMatchObject({ certain: true });
     } finally {
       await db.delete(dictEntries).where(inArray(dictEntries.id, ids));
+    }
+  });
+
+  it('resolves a kept page to its headword through the stored marker, not its meaning', async () => {
+    const remove = await ensure([
+      { lemma: 'zzkar', pos: 'noun', gloss: 'faculty', forms: ['zzkara poss-3sg,sg'] },
+      { lemma: 'zzkara', pos: 'noun', gloss: 'x', formOf: ['zzkar'], forms: ['zzkara nominative,sg', 'zzkarát accusative,sg'] }
+    ]);
+    try {
+      expect(await resolve('zzkara')).toMatchObject({ certain: true, lemma: 'zzkar', tags: ['poss-3sg', 'sg'] });
+      // Only the page has this spelling: shown as a form, never as a word.
+      expect(await resolve('zzkarát')).toMatchObject({ certain: false, composed: true, lemma: 'zzkar' });
+    } finally {
+      await remove();
+    }
+  });
+
+  it('lists the possessive reading before the -é one, and takes the -é vowel from the word only', async () => {
+    const r = await resolve('könyvét');
+    if (!r.found) throw new Error('not found');
+    expect(r.certain).toBe(false);
+    const readings = r.candidates.map((c) => c.parts?.map((p) => p.text).join('|') + ' ' + c.tags.includes('poss-3sg'));
+    expect(readings).toEqual(['könyv|é|t true', 'könyv|é|t false']);
+    const remove = await ensure([{ lemma: 'zzház', pos: 'noun', gloss: 'x', forms: ['zzházé nonattributive-possessive,possessed-sg,sg'] }]);
+    try {
+      // The table has no -nak/-nek form, so nothing proves -ban.
+      expect(await resolve('zzházéban')).toEqual({ found: false });
+    } finally {
+      await remove();
+    }
+  });
+
+  it('calls nothing certain while the dictionary is from an older import', async () => {
+    const remove = await ensure([{ lemma: 'zzrégi', pos: 'noun', gloss: 'x', forms: ['zzréginek dative,sg'] }]);
+    const meta = eq(dictMeta.source, 'wiktionary-hu');
+    const [{ revision }] = await getDb().select().from(dictMeta).where(meta);
+    try {
+      // As between the deploy and the re-import: no form_of markers, so a form's page passes for a word.
+      await getDb().update(dictMeta).set({ revision: 'v4 sha256:x' }).where(meta);
+      expect(await resolve('zzrégi')).toMatchObject({ found: true, certain: false });
+    } finally {
+      await getDb().update(dictMeta).set({ revision }).where(meta);
+      await remove();
     }
   });
 
@@ -332,13 +372,13 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 },
 
   it('flags uncertain forms, skips inflected-form pages and never returns retired words', async () => {
     const db = getDb();
-    const add = async (lemma: string, gloss: string) => {
-      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+    const add = async (lemma: string, formOf?: string[]) => {
+      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: ['x'], glossesText: 'x', sourceUrl: 'x', formOf };
       return (await db.insert(dictEntries).values(word).returning())[0].id;
     };
     const ids: number[] = [];
     try {
-      ids.push(await add('zzteszt', 'a'), await add('zztesztek', 'nominative plural of zzteszt'));
+      ids.push(await add('zzteszt'), await add('zztesztek', ['zzteszt']));
       const form = { form: 'zztesztek', formPlain: 'zztesztek', entryId: ids[0], tags: ['pl'] };
       await db.insert(dictForms).values({ ...form, rawTags: ['odd'], uncertain: true });
       const doubtful = await resolve('zztesztek');
