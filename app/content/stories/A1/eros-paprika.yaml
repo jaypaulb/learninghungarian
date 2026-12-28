@@ -1,0 +1,231 @@
+id: story-eros-paprika
+title: "Erős paprika"
+titleEn: "Hot peppers"
+level: A1
+series: budapest
+position: 9
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Itt a piac. Emma paprikát keres."
+    en: "Here is the market. Emma is looking for peppers."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piac", g: "market", lemma: "piac" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "keres", g: "looks for", lemma: "keres" }
+  - id: s2
+    hu: "– Jó napot! Milyen paprikát kér? Édes paprikát vagy erős paprikát?"
+    en: "\"Hello! What kind of peppers would you like? Sweet peppers or hot peppers?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "Édes", g: "sweet", lemma: "édes" }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "erős", g: "hot, strong", lemma: "erős" }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+  - id: s3
+    hu: "Emma gondolkodik."
+    en: "Emma thinks."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+  - id: s4
+    hu: "– Az erős kávé jó. Az erős paprika is jó?"
+    en: "\"Strong coffee is good. Are hot peppers good too?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "erős", g: "strong", lemma: "erős" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "erős", g: "hot, strong", lemma: "erős" }
+      - { t: "paprika", g: "pepper", lemma: "paprika" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s5
+    hu: "– Igen, nagyon jó!"
+    en: "\"Yes, very good!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s6
+    hu: "– Akkor öt erős paprikát kérek!"
+    en: "\"Then five hot peppers, please!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "erős", g: "hot, strong", lemma: "erős" }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s7
+    hu: "Este Emma, David és Lili a konyhában ülnek. A vacsora kenyér, sajt és paprika."
+    en: "In the evening, Emma, David and Lili are sitting in the kitchen. Dinner is bread, cheese and peppers."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "ülnek", g: "sit", lemma: "ül", parts: ["ül", "nek"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vacsora", g: "dinner", lemma: "vacsora" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "sajt", g: "cheese", lemma: "sajt" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "paprika", g: "pepper", lemma: "paprika" }
+  - id: s8
+    hu: "– Milyen szép piros paprika!"
+    en: "\"What a beautiful red pepper!\""
+    tokens:
+      - { t: "Milyen", g: "what", lemma: "milyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "paprika", g: "pepper", lemma: "paprika" }
+  - id: s9
+    hu: "David egy paprikát eszik. Most David is piros!"
+    en: "David eats a pepper. Now David is red too!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "paprikát", g: "pepper (object)", lemma: "paprika", parts: ["papriká", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "piros", g: "red", lemma: "piros" }
+  - id: s10
+    hu: "– Vizet! Vizet!"
+    en: "\"Water! Water!\""
+    tokens:
+      - { t: "Vizet", g: "water (object)", lemma: "víz", parts: ["Viz", "et"] }
+      - { t: "Vizet", g: "water (object)", lemma: "víz", parts: ["Viz", "et"] }
+  - id: s11
+    hu: "David sok vizet iszik. De a víz nem segít!"
+    en: "David drinks a lot of water. But the water doesn't help!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "vizet", g: "water (object)", lemma: "víz", parts: ["viz", "et"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s12
+    hu: "Jön Kati néni."
+    en: "Here comes Auntie Kati."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s13
+    hu: "– Nem víz kell, hanem kenyér!"
+    en: "\"You don't need water. You need bread!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "hanem", g: "but instead", lemma: "hanem" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+  - id: s14
+    hu: "David sok kenyeret eszik. A kenyér segít."
+    en: "David eats a lot of bread. The bread helps."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s15
+    hu: "– Az erős paprika olyan, mint a tűz!"
+    en: "\"Hot peppers are like fire!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "erős", g: "hot, strong", lemma: "erős" }
+      - { t: "paprika", g: "pepper", lemma: "paprika" }
+      - { t: "olyan", g: "such", lemma: "olyan" }
+      - { t: "mint", g: "like", lemma: "mint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tűz", g: "fire", lemma: "tűz" }
+  - id: s16
+    hu: "– De hol van a másik négy paprika?"
+    en: "\"But where are the other four peppers?\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "paprika", g: "pepper", lemma: "paprika" }
+  - id: s17
+    hu: "– Itt! Nagyon finom! – Lili nevet."
+    en: "\"Here! Very tasty!\" Lili laughs."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What kind of peppers does Emma buy?"
+      options: ["Sweet peppers", "Hot peppers", "Green peppers"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What else does Emma say is \"erős\"?"
+      options: ["Bread", "Coffee", "Cheese"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does David turn red?"
+      options: ["He is angry.", "He drinks hot coffee.", "The pepper is very hot."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What helps David?"
+      options: ["Water", "Bread", "Cheese"]
+      correctIndex: 1
+  - id: q5
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who likes the hot peppers?"
+      options: ["Lili", "David", "Nobody"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Milyen paprikát kér?", en: "What kind of peppers would you like? (polite)" }
+  - { n: 2, hu: "Nem víz kell, hanem kenyér!", en: "You don't need water. You need bread!" }
+  - { n: 3, hu: "Nagyon finom!", en: "Very tasty!" }
