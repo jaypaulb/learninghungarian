@@ -6,10 +6,39 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
 
-// Imports the committed sample inside a transaction that is rolled back, so whatever
-// dictionary this database holds stays as it was.
+/**
+ * A migrated database of its own: an import retires every word that is not in its input, which in the
+ * shared database deadlocks with the tests that add and remove words meanwhile.
+ */
+function scratch(suffix: string) {
+  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
+  const name = `${url.pathname.slice(1)}_${suffix}`;
+  const admin = new pg.Client({ connectionString: url.href });
+  url.pathname = name;
+  const env = { ...process.env, DATABASE_URL: url.href };
+  const client = new pg.Client({ connectionString: url.href });
+  return {
+    env,
+    client,
+    async create() {
+      await admin.connect();
+      await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+      await admin.query(`CREATE DATABASE ${name}`);
+      execFileSync('node', ['scripts/migrate.js'], { env });
+      await client.connect();
+    },
+    async drop() {
+      await client.end();
+      await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
+      await admin.end();
+    }
+  };
+}
+
+// Imports the committed sample inside one transaction, as the command does.
 describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
-  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  const db = scratch('import');
+  const { client } = db;
   const forms = async (form: string, lemma: string) => {
     const r = await client.query(
       'SELECT f.tags FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id WHERE f.form = $1 AND e.lemma = $2',
@@ -19,14 +48,14 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
   };
 
   beforeAll(async () => {
-    await client.connect();
+    await db.create();
     await client.query('BEGIN');
     await importDictionary(client, readLines(createReadStream('scripts/dict/sample-hu.jsonl')));
   }, 120_000);
 
   afterAll(async () => {
     await client.query('ROLLBACK');
-    await client.end();
+    await db.drop();
   });
 
   it('gives ház its meanings and at least 30 forms', async () => {
@@ -133,14 +162,10 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
   }, 120_000);
 });
 
-// The command a person runs, in a database of its own, because it commits.
+// The command a person runs.
 describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level lists', () => {
-  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
-  const name = `${url.pathname.slice(1)}_levels`;
-  const admin = new pg.Client({ connectionString: url.href });
-  url.pathname = name;
-  const env = { ...process.env, DATABASE_URL: url.href };
-  const client = new pg.Client({ connectionString: url.href });
+  const db = scratch('levels');
+  const { env, client } = db;
   const folder = mkdtempSync(join(tmpdir(), 'dict-levels-'));
   const run = (...args: string[]) => execFileSync('node', args, { env, encoding: 'utf8' });
   const dictImport = (file: string) => run('scripts/dict/import-kaikki.mjs', '--file', file);
@@ -148,18 +173,10 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
     (await client.query("SELECT freq_rank, level, retired_at FROM dict_entries WHERE lemma = $1 AND pos = 'noun'", [lemma]))
       .rows[0];
 
-  beforeAll(async () => {
-    await admin.connect();
-    await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
-    await admin.query(`CREATE DATABASE ${name}`);
-    run('scripts/migrate.js');
-    await client.connect();
-  }, 120_000);
+  beforeAll(() => db.create(), 120_000);
 
   afterAll(async () => {
-    await client.end();
-    await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
-    await admin.end();
+    await db.drop();
     rmSync(folder, { recursive: true });
   });
 
