@@ -142,4 +142,14 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
       }
     expect((await recordingCredits()).find((r) => r.author === credit.author)).toMatchObject({ licence: 'CC BY-SA 3.0', words: [{ hu: 'kor', url: credit.url }] });
   });
+
+  it('links the licence of a recording that was listed without its link', async () => {
+    const id = await drill(ok('commons', 'f', 'm'), ok('f', 'm', 'f2'));
+    const { licenceUrl: _, ...unlinked } = credit;
+    const bare = framesOf([[{ ...pairs[0][0], credit: unlinked }, pairs[0][1]]] as typeof pairs);
+    const shown = [];
+    for (let i = 0; i < 30; i++) for (const item of await itemsOf(id, bare)) shown.push(...(item.credits ?? []));
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown[0].licenceUrl).toBe('https://creativecommons.org/licenses/by-sa/3.0/');
+  });
 });

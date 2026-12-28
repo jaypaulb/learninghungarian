@@ -82,7 +82,7 @@ Never present our cultural exam's question types or points per question as the o
 
 ## Conversation scenarios
 
-`content/scenarios/<id>.yaml`, one role-play per file, shown at `/speak`. The schema is `scenarioSchema` in `scripts/content-schema.mjs`. The model plays `aiRole` and never gets more than what is in this file and the conversation itself. The content process is the same as for lessons: `draft` until a second model has checked every Hungarian string, translation and goal. Bump `version` on any change. No audio is generated: lines are spoken by the Piper service when asked for.
+`content/scenarios/<id>.yaml`, one role-play per file, shown at `/speak`. The schema is `scenarioSchema` in `scripts/content-schema.mjs`. The model plays `aiRole` and never gets more than what is in this file and the conversation itself. The content process is the same as for lessons: `draft` until a second model has checked every Hungarian string, translation and goal. Bump `version` on any change. No audio is generated: lines are spoken by ElevenLabs when a learner asks to hear one ([Spoken replies](ai-routing.md#spoken-replies)).
 
 ```yaml
 id: a1-coffee               # the file's name; stored with learners' conversations, never rename
@@ -712,7 +712,7 @@ clips exist: per text its id, characters, bundle and, per voice, a checksum.
   between. `n` is **single-voice** audio that is never swapped, and `d` a dialogue
   with both speakers in one clip. Recordings
   from Wikimedia Commons have the key `commons`.
-  The list is in `app/scripts/audio-lib.mjs`.
+  The list is in `app/scripts/voices.mjs`.
 - `f2`, `m2`, `f3` and `m3` are four more ElevenLabs speakers, used only for [sound pairs](#sound-pairs-which-of-two-words).
 - The clips of bundle `in-git` are the ones committed before this change. New
   MP3s are ignored by git.
@@ -794,7 +794,7 @@ characters was charged **48 credits** (ElevenLabs request history; the month's
 did not cost one credit on this plan. It is one measurement, so the guard still
 counts one per character, which overestimates and therefore stops early.
 
-**TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/audio-lib.mjs` (`eleven_v3`; `n` uses the same speaker as `f`). Single words have their tail trimmed; anything with a space is left as generated.
+**TTS prerequisites**: `ffmpeg` and an ElevenLabs API key in `ELEVENLABS_API_KEY`. Voices and model are set in `app/scripts/voices.mjs` (`eleven_v3`; `n` uses the same speaker as `f`). Single words have their tail trimmed; anything with a space is left as generated.
 
 Pictures follow the same pattern (`app/image-manifest.json`, `npm run assets:pull -- img`): see [story-authoring.md](story-authoring.md#illustrations).
 
