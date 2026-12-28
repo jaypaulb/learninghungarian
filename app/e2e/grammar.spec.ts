@@ -133,6 +133,17 @@ test('a line never breaks after the hyphen of an ending, and the text is unchang
   }
 });
 
+test('a link whose title has endings shows its spaces', async ({ page }) => {
+  for (const path of ['/grammar', '/grammar/in-or-on', '/learn/a2-location-cases']) {
+    await page.goto(path);
+    const links = await page
+      .locator('main a[href^="/grammar/"]')
+      .evaluateAll((all) => all.map((a) => ({ seen: (a as HTMLElement).innerText, written: a.textContent!.trim() })));
+    expect(links.some(({ written }) => / -\p{L}/u.test(written)), path).toBe(true);
+    for (const { seen, written } of links) expect(seen, path).toBe(written);
+  }
+});
+
 test('the pages are in the sitemap, and an unknown one is not found', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml).toContain('/grammar</loc>');

@@ -4,5 +4,6 @@
   let { text }: { text: string } = $props();
 </script>
 
-<!-- No white space between the tags: the text shown must be exactly the text given. -->
-{#each text.split(/((?<![\p{L}\p{N}])-\p{L}+-?)/u) as part, i}{#if i % 2}<span class="whitespace-nowrap">{part}</span>{:else}{part}{/if}{/each}
+<!-- No white space between the tags: the text shown must be exactly the text given. One element around it all: in a
+     flex container, such as a link, each part would be an item of its own and lose the spaces at its ends. -->
+<span>{#each text.split(/((?<![\p{L}\p{N}])-\p{L}+-?)/u) as part, i}{#if i % 2}<span class="whitespace-nowrap">{part}</span>{:else}{part}{/if}{/each}</span>
