@@ -17,8 +17,9 @@ export interface Result {
   level: string | null;
   /** How it was found, in the order of the list. */
   match: 'word' | 'form' | 'prefix' | 'meaning';
-  /** For `form`: the spelling that was found, and the word or words it is a form of. `doubtful`: say "may be". */
-  form?: { spelling: string; of: string; doubtful: boolean; usage: Usage[] };
+  /** For `form`: the spelling that was found, and the word or words it is a form of. `doubtful`: say "may be".
+   * `otherWord`: of the less common word of that spelling; its `usage` is then that of the form in the more common one. */
+  form?: { spelling: string; of: string; doubtful: boolean; usage: Usage[]; otherWord: boolean };
 }
 
 /** `lemma_plain` holds lower case without accents. */
@@ -58,6 +59,14 @@ async function ofPos(readings: Candidate[], pos: string): Promise<Candidate[]> {
   return (await Promise.all(read)).flat();
 }
 
+/** A word gets one line in the list, its first reading: where that is another word's form, whether this word has it too. */
+const oneEach = (readings: Candidate[]): Candidate[] =>
+  readings.map((c) => {
+    const own = readings.filter((r) => r.entryId === c.entryId && !r.otherWord && !r.uncertain);
+    if (!c.otherWord || !own.length) return c;
+    return own.find((r) => !r.usage) ?? { ...c, usage: own[0].usage };
+  });
+
 /**
  * Words for what somebody typed, Hungarian or English, best first: the word itself and words it is a
  * form of (as typed, then with accents ignored), words that start with it (accents ignored), and words
@@ -71,7 +80,7 @@ export async function search(query: string, limit = 20, pos?: string): Promise<R
   const max = Math.min(Math.max(limit, 1), MAX_RESULTS);
 
   const words = (where: SQL) => headwords(and(where, pos ? eq(dictEntries.pos, pos) : undefined)!).limit(2 * max);
-  const wanted = (readings: Candidate[]) => (pos ? ofPos(readings, pos) : readings);
+  const wanted = async (readings: Candidate[]) => oneEach(pos ? await ofPos(readings, pos) : readings);
   const bare = q.replace(EDGES, '') || q;
   // Twice the limit: some of them are listed already.
   const [read, loose, starting, meaning] = await Promise.all([
@@ -82,11 +91,11 @@ export async function search(query: string, limit = 20, pos?: string): Promise<R
   ]);
 
   const result = (c: Candidate, fold: (s: string) => string): Result => {
-    const { entryId, lemma, pos, glosses, level, formOf, uncertain, composed, usage = [] } = c;
+    const { entryId, lemma, pos, glosses, level, formOf, uncertain, composed, usage = [], otherWord = false } = c;
     const found = { entryId, lemma, pos, glosses, level };
     const key = (s: string) => fold(s.replace(EDGES, ''));
     if (!formOf && key(lemma) === key(q)) return { ...found, match: 'word' };
-    return { ...found, match: 'form', form: { spelling: c.spelling ?? bare, of: formOf?.join(', ') ?? lemma, doubtful: uncertain || !!composed, usage } };
+    return { ...found, match: 'form', form: { spelling: c.spelling ?? bare, of: formOf?.join(', ') ?? lemma, doubtful: uncertain || !!composed, usage, otherWord } };
   };
   // Words, then forms. Each in the look-up's order: by rank, but doubtful and archaic readings last on
   // purpose, so that a doubtful form of a common word does not come before a sure one of a rarer word.

@@ -15,7 +15,14 @@ export const liveEntries = (where: SQL) =>
 /** Forms of live words that match `where`, each with its word. Check `uncertain` before showing `tags`. */
 export const liveForms = (where: SQL) =>
   getDb()
-    .select({ form: dictForms.form, tags: dictForms.tags, uncertain: dictForms.uncertain, entry: dictEntries })
+    .select({
+      form: dictForms.form,
+      tags: dictForms.tags,
+      uncertain: dictForms.uncertain,
+      position: dictForms.position,
+      otherWord: dictForms.otherWord,
+      entry: dictEntries
+    })
     .from(dictForms)
     .innerJoin(dictEntries, eq(dictForms.entryId, dictEntries.id))
     .where(and(isNull(dictEntries.retiredAt), where));
