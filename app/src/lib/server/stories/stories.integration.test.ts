@@ -28,6 +28,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
   ];
   const ids: Record<string, number> = {};
   const learner = async () => getOrCreateUserByEmail(`stories-${randomUUID()}@example.com`);
+  const done = (met: Record<string, number> = {}, readingId: string = randomUUID()) => ({ readingId, met });
   const rows = (userId: string) => getDb().select().from(userLemmaState).where(eq(userLemmaState.userId, userId));
 
   async function story(id: string, more: Partial<typeof stories.$inferInsert> = {}) {
@@ -71,7 +72,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     await recordExposure(me.id, ids.wait, 'waits');
     await recordReveal(me.id, ids.castle, 'castle');
     // More than the story has, a word it does not have, and none: capped, left out, not written.
-    await saveReading(me.id, 'story-a', { position: 99, met: { 'vár|waits': 1000, 'vár|castle': 1, 'kutya|dog': 3, 'meg-|(done)': 0 } });
+    await saveReading(me.id, 'story-a', { position: 99, finish: done({ 'vár|waits': 1000, 'vár|castle': 1, 'kutya|dog': 3, 'meg-|(done)': 0 }) });
     const by = Object.fromEntries((await rows(me.id)).map((r) => [r.senseKey, r]));
     expect(Object.keys(by).sort()).toEqual(['castle', 'waits']);
     expect(by.waits).toMatchObject({ entryId: ids.wait, exposures: 5, reveals: 0 });
@@ -82,9 +83,24 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     expect(first[0].at).toBeInstanceOf(Date);
     await saveReading(me.id, 'story-a', { position: 0 });
     expect(await storyProgress(me.id, 'story-a')).toEqual({ status: 'finished', lastPosition: 0 });
-    await saveReading(me.id, 'story-a', { position: 1, met: {} });
+    await saveReading(me.id, 'story-a', { position: 1, finish: done() });
     expect(await finishedAt()).toEqual(first);
-    expect((await exportUserData(me)).stories).toEqual([{ storyId: 'story-a', status: 'finished', lastPosition: 1, finishedAt: first[0].at }]);
+    expect((await exportUserData(me)).stories).toEqual([{ storyId: 'story-a', status: 'finished', lastPosition: 1, finishedAt: first[0].at, lastReadingId: expect.any(String) }]);
+  });
+
+  it('counts a reading once, however often and at once its finish arrives, and the next reading again', async () => {
+    const me = await learner();
+    const waits = async () => (await rows(me.id)).map((r) => r.exposures);
+    const [first, second] = [done({ 'vár|waits': 2 }), done({ 'vár|waits': 2 })];
+    await saveReading(me.id, 'story-a', { position: 0 });
+    expect(await Promise.all([1, 2, 3].map(() => saveReading(me.id, 'story-a', { position: 1, finish: first })))).toEqual([true, true, true]);
+    expect(await waits()).toEqual([2]);
+    const before = await getDb().select().from(userStoryProgress).where(eq(userStoryProgress.userId, me.id));
+    expect(await saveReading(me.id, 'story-a', { position: 1, finish: first })).toBe(true);
+    expect(await getDb().select().from(userStoryProgress).where(eq(userStoryProgress.userId, me.id))).toEqual(before);
+    expect(await waits()).toEqual([2]);
+    await saveReading(me.id, 'story-a', { position: 1, finish: second });
+    expect(await waits()).toEqual([4]);
   });
 
   it('at the limit of words, still finishes a story and counts the words it has: only new ones too many are left out', async () => {
@@ -93,7 +109,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     for (let i = 0; i < some.length; i += 10_000) await getDb().insert(userLemmaState).values(some.slice(i, i + 10_000));
     await recordExposure(me.id, ids.castle, 'castle');
     // Room for one more, and the finish brings two new words, before and after one the learner has.
-    await saveReading(me.id, 'story-a', { position: 1, met: { 'vár|waits': 2, 'vár|castle': 2, 'meg-|(done)': 1 } });
+    await saveReading(me.id, 'story-a', { position: 1, finish: done({ 'vár|waits': 2, 'vár|castle': 2, 'meg-|(done)': 1 }) });
     expect(await storyProgress(me.id, 'story-a')).toMatchObject({ status: 'finished' });
     const now = await rows(me.id);
     expect(now).toHaveLength(MAX_WORD_ROWS);
@@ -115,11 +131,12 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
         request: { json: async () => (body instanceof Error ? Promise.reject(body) : body) }
       });
     await expect(send(null, { position: 0 })).rejects.toMatchObject({ status: 401 });
-    for (const body of [null, 'x', {}, { position: -1 }, { position: 1.5 }, { position: '1' }, { position: 0, met: null }, { position: 0, met: [1] }, { position: 0, met: { a: -1 } }, { position: 0, met: { a: '1' } }])
+    for (const body of [null, 'x', {}, { position: -1 }, { position: 1.5 }, { position: '1' }, { position: 0, met: null }, { position: 0, met: [1] }, { position: 0, met: { a: -1 } }, { position: 0, met: { a: '1' }, readingId: randomUUID() }, { position: 0, met: {} }, { position: 0, met: {}, readingId: 'x' }])
       await expect(send(me.id, body), JSON.stringify(body)).rejects.toMatchObject({ status: 400 });
     await expect(send(me.id, { position: 0 }, 'story-none')).rejects.toMatchObject({ status: 404 });
     await expect(send(me.id, Object.assign(new Error(), { status: 413 }))).rejects.toMatchObject({ status: 413 });
     expect((await send(me.id, { position: 0 })).status).toBe(200);
+    expect((await send(me.id, { position: 0, met: {}, readingId: randomUUID() })).status).toBe(200);
   });
 
   it('names the next story of the series, never a draft after a published one, and none for a single story', async () => {
@@ -142,7 +159,7 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     expect((await getStory('story-a'))!.next).toBeNull();
     for (const id of ['story-b', 'story-c']) {
       expect(await getStory(id)).toBeUndefined();
-      expect(await saveReading(me.id, id, { position: 1, met: {} })).toBe(false);
+      expect(await saveReading(me.id, id, { position: 1, finish: done() })).toBe(false);
     }
     expect((await exportUserData(me)).stories).toEqual([]);
     expect((await sources.get('stories')!.page(0, 9)).map((p) => p.path)).toEqual(['/read', '/read/story-a']);

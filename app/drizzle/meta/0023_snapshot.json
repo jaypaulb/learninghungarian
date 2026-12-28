@@ -1,5 +1,5 @@
 {
-  "id": "4e2b82cb-84d7-47d3-9e7a-63c0e9aaf12d",
+  "id": "814f751a-572f-4c65-9c90-585467ebfc55",
   "prevId": "efb4741c-1b1c-48fd-bdef-2bc71c05fb7c",
   "version": "7",
   "dialect": "postgresql",
@@ -3312,6 +3312,12 @@
         "finished_at": {
           "name": "finished_at",
           "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_reading_id": {
+          "name": "last_reading_id",
+          "type": "uuid",
           "primaryKey": false,
           "notNull": false
         }

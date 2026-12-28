@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS "user_story_progress" (
 	"status" text NOT NULL,
 	"last_position" integer DEFAULT 0 NOT NULL,
 	"finished_at" timestamp with time zone,
+	"last_reading_id" uuid,
 	CONSTRAINT "user_story_progress_user_id_story_id_pk" PRIMARY KEY("user_id","story_id")
 );
 --> statement-breakpoint

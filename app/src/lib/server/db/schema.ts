@@ -212,7 +212,8 @@ export const userStoryProgress = pgTable(
       .references(() => stories.id, { onDelete: 'cascade' }),
     status: text('status', { enum: ['started', 'finished'] }).notNull(),
     lastPosition: integer('last_position').notNull().default(0), // a position of story_sentences
-    finishedAt: timestamp('finished_at', { withTimezone: true }) // the first time
+    finishedAt: timestamp('finished_at', { withTimezone: true }), // the first time
+    lastReadingId: uuid('last_reading_id') // of the last finish: the same one sent again counts nothing
   },
   (t) => [primaryKey({ columns: [t.userId, t.storyId] })]
 );

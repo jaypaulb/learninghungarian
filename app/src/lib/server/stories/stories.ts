@@ -105,37 +105,55 @@ export async function storyProgress(userId: string, storyId: string) {
 type Reading = {
   /** The furthest sentence reached. */
   position: number;
-  /** Only at the end: how often each `wordKey` was shown since the learner last asked for its meaning. */
-  met?: Record<string, number>;
+  /** Only at the end. */
+  finish?: {
+    /** Made when the story was opened, so that a finish sent again counts once. */
+    readingId: string;
+    /** How often each `wordKey` was shown since the learner last asked for its meaning. */
+    met: Record<string, number>;
+  };
 };
 
 /**
- * Keep how far the learner has read; with `met`, that they finished. False if there is no such story.
- * The page may be older than the story: what the story no longer has is left out, never refused.
- * shortcut: a finish sent again after its answer was lost counts the words twice, which at worst hides
- * their English one reading early; give it an event id if the counts ever decide more than that.
+ * Keep how far the learner has read; with `finish`, that
+ * they finished and the words they met. The same reading finished again changes nothing. False if there
+ * is no such story. The page may be older than the story: what the story no longer has is left out,
+ * never refused.
  */
-export async function saveReading(userId: string, storyId: string, { position, met }: Reading): Promise<boolean> {
+export async function saveReading(userId: string, storyId: string, { position, finish }: Reading): Promise<boolean> {
   const sentences = await sentencesOf(storyId);
   if (!sentences.length) return false;
   const tokens = sentences.flatMap((s) => s.tokens);
-  const words = met ? await learnerWords(userId, storyId, tokens) : {};
+  const words = finish ? await learnerWords(userId, storyId, tokens) : {};
   const occurrences = Map.groupBy(tokens, wordKey);
   const exposures: Met[] = Object.entries(words).flatMap(([key, { entryId }]) => {
-    const times = met && Object.hasOwn(met, key) ? Math.min(met[key], occurrences.get(key)!.length) : 0;
+    const times = finish && Object.hasOwn(finish.met, key) ? Math.min(finish.met[key], occurrences.get(key)!.length) : 0;
     return times > 0 ? [{ entryId, senseKey: key.slice(key.indexOf('|') + 1), times }] : [];
   });
-  const lastPosition = Math.min(position, sentences.length - 1);
+  const last = sentences.length - 1;
   const now = new Date();
+  const { finishedAt, lastReadingId } = userStoryProgress;
   await getDb().transaction(async (tx) => {
-    await tx
+    const written = await tx
       .insert(userStoryProgress)
-      .values({ userId, storyId, status: met ? 'finished' : 'started', lastPosition, finishedAt: met && now })
+      .values({
+        userId,
+        storyId,
+        status: finish ? 'finished' : 'started',
+        lastPosition: Math.min(position, last),
+        finishedAt: finish && now,
+        lastReadingId: finish?.readingId
+      })
       .onConflictDoUpdate({
         target: [userStoryProgress.userId, userStoryProgress.storyId],
-        set: { lastPosition, ...(met && { status: 'finished' as const, finishedAt: sql`coalesce(${userStoryProgress.finishedAt}, ${now.toISOString()}::timestamptz)` }) }
-      });
-    await recordExposures(tx, userId, exposures);
+        set: {
+          lastPosition: sql`excluded.last_position`,
+          ...(finish && { status: 'finished' as const, finishedAt: sql`coalesce(${finishedAt}, excluded.finished_at)`, lastReadingId: finish.readingId })
+        },
+        setWhere: finish && sql`${lastReadingId} IS DISTINCT FROM excluded.last_reading_id`
+      })
+      .returning({ storyId: userStoryProgress.storyId });
+    if (written.length) await recordExposures(tx, userId, exposures);
   });
   return true;
 }
