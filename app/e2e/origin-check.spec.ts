@@ -128,6 +128,54 @@ async function resetRequest(action: string): Promise<Case> {
   };
 }
 
+async function sql(query: string, values: unknown[] = []) {
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    return (await client.query(query, values)).rows;
+  } finally {
+    await client.end();
+  }
+}
+
+/** This worker's queue rows, so that it removes only its own. */
+const OWNER = crypto.randomUUID();
+test.afterAll(async () => void (await sql('DELETE FROM review_items WHERE owner_id = $1', [OWNER])));
+
+/** A queue row of this run's own, of a kind the importer leaves alone. */
+async function reviewRow(): Promise<[id: number, hash: string]> {
+  const hash = crypto.randomUUID();
+  const [{ id }] = await sql(
+    "INSERT INTO review_items (kind, owner_id, ref, hu, content_hash, current) VALUES ('e2e',$2,'x','x',$1,true) RETURNING id",
+    [hash, OWNER]
+  );
+  return [id, hash];
+}
+
+/** A correction on a row of this worker's own, by this account if one is given. */
+async function flaggedRow(email: string | null = null): Promise<[id: number, hash: string]> {
+  const [item, hash] = await reviewRow();
+  const [{ id }] = await sql(
+    `INSERT INTO content_reviews (item_id, content_hash, hu, verdict, note, reviewer_id)
+     VALUES ($1,$2,'x','fix','x',(SELECT id FROM users WHERE email = $3)) RETURNING id`,
+    [item, hash, email]
+  );
+  return [id, hash];
+}
+
+async function roleCase(action: 'grant' | 'remove', from: 'learner' | 'reviewer'): Promise<Case> {
+  const email = newEmail();
+  await exported(as(email)); // creates the account
+  await sql('UPDATE users SET role = $2 WHERE email = $1', [email, from]);
+  return {
+    path: `/admin/reviewers?/${action}`,
+    headers: as(ADMIN_EMAIL),
+    body: form({ email }),
+    ok: 200,
+    state: () => sql('SELECT role FROM users WHERE email = $1', [email])
+  };
+}
+
 /** A learner's POST about a dictionary word of the sample. */
 async function word(path: string, more: Record<string, unknown> = {}) {
   const { entryId } = await (await fetch(`${base}/api/word?form=h%C3%A1z`)).json();
@@ -413,7 +461,65 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
     }
   ],
   ['/admin/resets?/reset', () => resetRequest('reset')],
-  ['/admin/resets?/dismiss', () => resetRequest('dismiss')]
+  ['/admin/resets?/dismiss', () => resetRequest('dismiss')],
+  [
+    '/review-queue?/review',
+    async () => {
+      const headers = as(ADMIN_EMAIL);
+      const [id, hash] = await reviewRow();
+      return {
+        path: '/review-queue?/review',
+        headers,
+        body: form({ item: String(id), state: '0.0', verdict: 'ok' }),
+        ok: 303,
+        state: () => sql('SELECT count(*)::int AS n FROM content_reviews WHERE content_hash = $1', [hash])
+      };
+    }
+  ],
+  ['/admin/reviewers?/grant', () => roleCase('grant', 'learner')],
+  ['/admin/reviewers?/remove', () => roleCase('remove', 'reviewer')],
+  [
+    '/admin/reviews?/again',
+    async () => {
+      const [id, hash] = await flaggedRow();
+      return {
+        path: '/admin/reviews?/again',
+        headers: as(ADMIN_EMAIL),
+        body: form({ hash, state: `${id}.0` }),
+        ok: 303,
+        state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
+      };
+    }
+  ],
+  [
+    '/admin/reviews?/settle',
+    async () => {
+      const [id] = await flaggedRow();
+      return {
+        path: '/admin/reviews?/settle',
+        headers: as(ADMIN_EMAIL),
+        body: form({ id: String(id) }),
+        ok: 303,
+        state: () => sql('SELECT settled_at FROM content_reviews WHERE id = $1', [id])
+      };
+    }
+  ],
+  [
+    '/review-queue?/undo',
+    async () => {
+      const email = newEmail();
+      await exported(as(email)); // creates the account
+      await sql("UPDATE users SET role = 'reviewer' WHERE email = $1", [email]);
+      const [id] = await flaggedRow(email);
+      return {
+        path: '/review-queue?/undo',
+        headers: as(email),
+        body: form({ id: String(id) }),
+        ok: 303,
+        state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
+      };
+    }
+  ]
 ];
 
 for (const [name, make] of CASES) {

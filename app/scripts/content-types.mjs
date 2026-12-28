@@ -28,6 +28,8 @@ import { passFile, passProblem } from './pass.mjs';
  *   every Hungarian string, for `content:qa`; `() => []` if there is none
  * @property {(docs: any) => import('./content-strings.mjs').ContentItem[]} items
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
+ * @property {false} [review] leaves the type out of the native review queue (review-items.mjs)
+ * @property {string} [reviewKind] the kind its sentences have in the queue; the name if not set
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -121,6 +123,44 @@ async function writeTags(
 }
 
 /**
+ * Exercises that have left an owner that was imported: no longer shown, and kept for the answers.
+ * @param {import('pg').PoolClient} client
+ * @param {'lesson_id' | 'assessment_id' | 'story_id'} column
+ * @param {string[]} owners
+ * @param {string[]} kept
+ */
+async function retireExercises(client, column, owners, kept) {
+  const { rows } = await client.query(
+    `UPDATE exercises SET retired_at = now() WHERE retired_at IS NULL AND ${column} = ANY($1) AND id <> ALL($2) RETURNING ${column} AS owner`,
+    [owners, kept]
+  );
+  return rows.map((r) => /** @type {string} */ (r.owner));
+}
+
+/**
+ * Works out again who has completed these lessons: their set of exercises changed. The same rule as
+ * record-attempt.ts, which otherwise does it only at the learner's next answer.
+ * @param {import('pg').PoolClient} client
+ * @param {string[]} lessonIds
+ */
+async function recomputeProgress(client, lessonIds) {
+  if (!lessonIds.length) return;
+  await client.query(
+    `UPDATE lesson_progress lp
+     SET status = (CASE WHEN s.done >= s.total THEN 'completed' ELSE 'in_progress' END)::lesson_progress_status, first_accuracy = s.accuracy
+     FROM (SELECT p.user_id, e.lesson_id,
+                  count(*) FILTER (WHERE e.retired_at IS NULL) AS done,
+                  (SELECT count(*) FROM exercises x WHERE x.lesson_id = e.lesson_id AND x.retired_at IS NULL) AS total,
+                  avg((p.first_result = 'correct')::int) FILTER (WHERE e.retired_at IS NULL) AS accuracy
+           FROM exercise_progress p JOIN exercises e ON e.id = p.exercise_id
+           WHERE e.lesson_id = ANY($1)
+           GROUP BY p.user_id, e.lesson_id) s
+     WHERE lp.user_id = s.user_id AND lp.lesson_id = s.lesson_id`,
+    [lessonIds]
+  );
+}
+
+/**
  * Runs `check` on each of `docs`. Where the site is starting (docker-entrypoint.sh), a refused one is
  * left as it was last imported, or out if it never was, and the site starts. Everywhere else the
  * import fails.
@@ -139,6 +179,7 @@ async function refusals(docs, at, check) {
       if (!process.env.KEEP_REFUSED_CONTENT) throw e;
       console.warn(`WARN ${at}/${d.id} was NOT imported; what was published before stays. ${/** @type {Error} */ (e).message}`);
       refused.add(d);
+      Object.assign(d, { refused: true }); // its review items stay with what is published
     }
   }
   return refused;
@@ -151,6 +192,7 @@ const counted = (/** @type {number} */ n, /** @type {string} */ what, /** @type 
 /** @type {ContentType} */
 const course = {
   name: 'course',
+  reviewKind: 'lesson',
   folders: TIERS,
 
   discover(contentDir, { includeDrafts }) {
@@ -214,6 +256,11 @@ const course = {
   async importAll(client, { modules, lessons, assessments, exerciseCount }) {
     /** @type {Map<string, string[]>} */
     const tagsById = new Map();
+    // Read before the upserts: what was retired and may be about to come back.
+    const { rows: wasRetired } = await client.query(
+      'SELECT id, lesson_id FROM exercises WHERE retired_at IS NOT NULL AND lesson_id = ANY($1)',
+      [lessons.map((/** @type {{ id: string }} */ l) => l.id)]
+    );
     for (const m of modules) {
       await client.query(
         `INSERT INTO modules (id, tier, title, description, position)
@@ -285,7 +332,7 @@ const course = {
                                   payload_schema_version, payload, content_version)
            VALUES ($1,$2,NULL,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET lesson_id=$2, position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
           [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
         );
         tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
@@ -314,7 +361,7 @@ const course = {
                                   payload_schema_version, payload, content_version)
            VALUES ($1,NULL,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET assessment_id=$2, position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
           [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
         );
         tagsById.set(globalId, ex.skills ?? []);
@@ -322,6 +369,10 @@ const course = {
     }
 
     await writeTags(client, tagsById);
+    const left = await retireExercises(client, 'lesson_id', lessons.map((/** @type {{ id: string }} */ l) => l.id), [...tagsById.keys()]);
+    const back = wasRetired.filter((r) => tagsById.has(r.id)).map((r) => r.lesson_id);
+    await recomputeProgress(client, [...new Set([...left, ...back])]);
+    await retireExercises(client, 'assessment_id', assessments.map((/** @type {{ id: string }} */ a) => a.id), [...tagsById.keys()]);
 
     // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
     const repoLessonIds = lessons.map((/** @type {{ id: string }} */ l) => l.id);
@@ -360,9 +411,11 @@ const course = {
       c.en(doc.description, 'description');
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
-      for (const s of doc.srsItems ?? []) srsStrings(c, s, `srsItems[${s.id}]`);
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
-      return c.list;
+      // The review cards are not on the lesson page: queued, but not part of its label.
+      const cards = collector(doc.file);
+      for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
+      return [...c.list, ...cards.list.map((s) => ({ ...s, offPage: /** @type {true} */ (true) }))];
     });
   },
 
@@ -458,14 +511,14 @@ const exams = {
       c.en(p.description, 'description');
       for (const s of p.sections) {
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
-          c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
-          c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
-          for (const item of part.items) {
-            exerciseStrings(c, item, `${s.id}[${item.id}]`);
-            c.en(item.explanation, `${s.id}[${item.id}].explanation`);
-          }
+          // The questions are about the text: their English belongs to it.
+          c.unit(() => {
+            c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
+            c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
+            for (const item of part.items) exerciseStrings(c, item, `${s.id}[${item.id}]`);
+          }, { deep: true });
         });
-        for (const t of s.tasks ?? []) {
+        for (const t of s.tasks ?? []) c.unit(() => {
           const at = `${s.id}[${t.id}]`;
           c.en(t.task, `${at}.task`);
           c.hu(t.prompt.hu, `${at}.prompt.hu`, 'teaching');
@@ -475,12 +528,12 @@ const exams = {
             c.en(point.en, `${at}.points[${i}].en`);
           }
           c.hu(t.model, `${at}.model`, 'teaching');
-        }
-        for (const stage of s.stages ?? []) {
+        });
+        for (const stage of s.stages ?? []) c.unit(() => {
           for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
           for (const text of stage.samples) c.hu(text, `${s.id}.stages.samples`, 'teaching');
           for (const picture of stage.images ?? []) c.en(picture.alt, `${s.id}.stages.images`);
-        }
+        });
       }
       return c.list;
     });
@@ -505,7 +558,8 @@ const placement = {
   folders: [],
   discover(contentDir) {
     const file = join(contentDir, 'placement.yaml');
-    return existsSync(file) ? { file, items: loadYaml(file).items } : { file, items: [] };
+    const items = existsSync(file) ? loadYaml(file).items : [];
+    return { file, items: items.map((/** @type {object} */ i) => ({ ...i, file })) };
   },
   async importAll() {
     return 'placement not imported';
@@ -575,8 +629,10 @@ const scenarios = {
       for (const key of ['title', 'setting', 'aiRole', 'learnerRole']) c.en(s[key], key);
       s.goals.forEach((/** @type {string} */ g, /** @type {number} */ i) => c.en(g, `goals[${i}]`));
       for (const [at, line] of [['opening', s.opening], ...s.phrases.map((/** @type {any} */ p, /** @type {number} */ i) => [`phrases[${i}]`, p])]) {
-        c.hu(line.hu, `${at}.hu`, 'teaching');
-        c.en(line.en, `${at}.en`);
+        c.unit(() => {
+          c.hu(line.hu, `${at}.hu`, 'teaching');
+          c.en(line.en, `${at}.en`);
+        });
       }
       return c.list;
     }),
@@ -706,26 +762,35 @@ const drills = {
       c.en(d.title, 'title');
       for (const f of d.frames) {
         const at = `frames[${f.id}]`;
-        c.en(f.en, `${at}.en`);
-        c.en(f.why, `${at}.why`);
         if (f.ask === 'listen') {
-          for (const [i, item] of f.items.entries()) {
-            c.hu(item.hu, `${at}.items[${i}].hu`);
-            c.en(item.en, `${at}.items[${i}].en`);
-          }
-        } else if (f.ask === 'form') {
-          c.hu(f.hu, `${at}.hu`, 'teaching');
-          for (const [word, english] of Object.entries(f.fillers)) {
-            c.hu(word, `${at}.fillers`);
-            c.en(english, `${at}.fillers[${word}]`);
-          }
-        } else if (f.ask === 'order') {
-          c.hu(f.answer, `${at}.answer`); // the import checks that the tiles make it
-        } else {
-          c.hu(filled(f.hu, f.answer), `${at}.hu`);
-          // `ház___` with the options -ban and -ben: endings, not words.
-          if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
-        }
+          c.en(f.why, `${at}.why`);
+          for (const [i, item] of f.items.entries())
+            c.unit(() => {
+              c.hu(item.hu, `${at}.items[${i}].hu`, 'answer');
+              c.en(item.en, `${at}.items[${i}].en`);
+              c.en(f.why, `${at}.why`);
+              // Options in English: the right one says what was heard.
+              if (item.options) c.en(item.answer, `${at}.items[${i}].answer`);
+            });
+        } else
+          c.unit(() => {
+            c.en(f.en, `${at}.en`);
+            c.en(f.why, `${at}.why`);
+            if (f.ask === 'form') {
+              c.hu(f.hu, `${at}.hu`, 'teaching');
+              for (const [word, english] of Object.entries(f.fillers))
+                c.unit(() => {
+                  c.hu(word, `${at}.fillers`);
+                  c.en(english, `${at}.fillers[${word}]`);
+                });
+            } else if (f.ask === 'order') {
+              c.hu(f.answer, `${at}.answer`); // the import checks that the tiles make it
+            } else {
+              c.hu(filled(f.hu, f.answer), `${at}.hu`, 'answer');
+              // `ház___` with the options -ban and -ben: endings, not words.
+              if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
+            }
+          });
       }
       return c.list;
     });
@@ -752,6 +817,7 @@ const drills = {
 /** @type {ContentType} */
 const stories = {
   name: 'stories',
+  reviewKind: 'story',
   folders: ['stories'],
 
   discover(contentDir, { includeDrafts }) {
@@ -831,7 +897,7 @@ const stories = {
           `INSERT INTO exercises (id, story_id, position, type, payload_schema_version, payload, content_version)
            VALUES ($1,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7 WHERE exercises.story_id=$2`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL WHERE exercises.story_id=$2`,
           [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
         );
         // Learners' answers hang on the exercise, so it never changes hands.
@@ -841,6 +907,7 @@ const stories = {
       if (dictionary) await writeStoryLemmas(client, s);
     }
     await writeTags(client, tagsById);
+    await retireExercises(client, 'story_id', docs.filter((/** @type {any} */ s) => !refused.has(s)).map((/** @type {{ id: string }} */ s) => s.id), [...tagsById.keys()]);
 
     // Removed, or a draft again. The rows stay: learners' progress and answers point at them. A refused
     // story is still in the content, so what was published of it stays.
@@ -860,17 +927,28 @@ const stories = {
   hungarianStrings(docs) {
     return docs.flatMap((/** @type {any} */ s) => {
       const c = collector(s.file);
-      c.hu(s.title, 'title', 'teaching');
-      c.en(s.titleEn, 'titleEn');
+      c.unit(() => {
+        c.hu(s.title, 'title', 'teaching');
+        c.en(s.titleEn, 'titleEn');
+      });
       c.en(s.illustration?.alt, 'illustration.alt');
       s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
       for (const x of s.sentences) {
-        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
-        c.en(x.en, `sentences[${x.id}].en`);
+        c.unit(() => {
+          c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
+          c.en(x.en, `sentences[${x.id}].en`);
+          // What a tap on a word shows.
+          for (const t of x.tokens) {
+            for (const shown of [t.t, t.lemma, ...(t.parts ?? [])]) c.beside(shown);
+            c.en(t.g, `sentences[${x.id}].tokens`);
+          }
+        });
       }
       (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
-        c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
-        c.en(p.en, `phrases[${i}].en`);
+        c.unit(() => {
+          c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
+          c.en(p.en, `phrases[${i}].en`);
+        });
       });
       for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
       return c.list;
@@ -1130,6 +1208,8 @@ const grammar = {
 /** @type {ContentType} */
 const wordlists = {
   name: 'wordlists',
+  // Lists of single dictionary words, some of them kept off the site on purpose: not sentences.
+  review: false,
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
@@ -1191,20 +1271,22 @@ const writing = {
   // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
   // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
   hungarianStrings(/** @type {any[]} */ prompts) {
-    return prompts.flatMap(({ file, id, prompt, points, model }) => {
-      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching') =>
-        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind }] : [];
-      const en = (/** @type {string} */ text, /** @type {string} */ at) =>
-        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at);
-      return [
-        ...hu(prompt.hu, 'prompt.hu'),
-        ...en(prompt.en, 'prompt.en'),
-        ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
-          ...hu(p.hu, `points[${i}].hu`),
-          ...en(p.en, `points[${i}].en`)
-        ]),
-        ...hu(model, 'model', 'answer')
-      ];
+    return prompts.flatMap(({ file, id, task, prompt, points, model }) => {
+      const c = collector(file);
+      const at = `prompts[${id}]`;
+      const pair = (/** @type {{ hu: string, en: string }} */ p, /** @type {string} */ place) =>
+        c.unit(() => {
+          c.hu(p.hu, `${place}.hu`, 'teaching');
+          c.en(p.en, `${place}.en`);
+        });
+      c.unit(() => {
+        c.en(task, `${at}.task`); // the kind of text asked for
+        pair(prompt, `${at}.prompt`);
+      }, { deep: true });
+      points.forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => pair(p, `${at}.points[${i}]`));
+      // The model answer has no English of its own: it answers the prompt.
+      c.hu(model, `${at}.model`, 'answer', { en: prompt.en });
+      return c.list;
     });
   },
 

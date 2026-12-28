@@ -49,5 +49,11 @@ export const STATE_CHANGING = [
   '/exams/[examId]/results/[attemptId]/mark',
   '/read/[storyId]/progress',
   '/admin/resets?/reset',
-  '/admin/resets?/dismiss'
+  '/admin/resets?/dismiss',
+  '/review-queue?/review',
+  '/admin/reviewers?/grant',
+  '/admin/reviewers?/remove',
+  '/admin/reviews?/again',
+  '/admin/reviews?/settle',
+  '/review-queue?/undo'
 ];

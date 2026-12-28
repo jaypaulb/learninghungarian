@@ -3,7 +3,8 @@
   const STATUS = {
     draft: { text: 'draft', cls: 'bg-warning-tint text-warning-strong' },
     reviewed: { text: 'AI-drafted, provisional', cls: 'bg-info-tint text-info-strong' },
-    community_verified: { text: 'community-verified', cls: 'bg-success-tint text-success-strong' }
+    community_verified: { text: 'community-verified', cls: 'bg-success-tint text-success-strong' },
+    native_verified: { text: 'verified by a native speaker', cls: 'bg-success-tint text-success-strong' }
   };
 </script>
 

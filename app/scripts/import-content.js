@@ -6,6 +6,8 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { contentTypes } from './content-types.mjs';
+import { loadManifest } from './audio-manifest.mjs';
+import { syncReviewItems } from './review-items.mjs';
 import { takeImportTurn } from './import-lock.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
@@ -30,6 +32,7 @@ try {
   await client.query('BEGIN');
   const summaries = [];
   for (const { type, docs } of found) summaries.push(await type.importAll(client, docs));
+  summaries.unshift(await syncReviewItems(client, found, { contentDir: CONTENT_DIR, manifest: loadManifest() }));
   await client.query('COMMIT');
   console.log(`Content import OK: ${summaries.join('; ')}.`);
 } catch (e) {

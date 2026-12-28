@@ -94,7 +94,7 @@ export async function findMistake(
     .leftJoin(lessons, eq(lessons.id, exercises.lessonId))
     .leftJoin(assessments, eq(assessments.id, exercises.assessmentId))
     .leftJoin(stories, eq(stories.id, exercises.storyId))
-    .where(and(eq(exercises.id, exerciseId), isNull(stories.retiredAt))); // null too where it is no story's
+    .where(and(eq(exercises.id, exerciseId), isNull(exercises.retiredAt)));
   const task = row && taskOf(row.type, row.payload as Payload);
   if (!task || (row.story && isSwitchedOff('/read'))) return null;
   const tags = await db.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));

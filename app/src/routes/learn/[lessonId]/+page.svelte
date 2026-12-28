@@ -80,6 +80,13 @@
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
 
+  {#if data.lesson.status === 'native_verified'}
+    <p class="mt-2 text-sm text-slate-600" data-testid="covers">
+      Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.
+      <a href="/about#verified" class="text-teal-700 underline">What this means</a>
+    </p>
+  {/if}
+
   {#if !data.user}
     <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
       You are not signed in, so your answers are kept on this device only.

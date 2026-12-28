@@ -6,15 +6,14 @@ import {
   lessonProgress,
   exerciseSrsItems,
   lessons,
-  srsItems,
-  stories
+  srsItems
 } from '$lib/server/db/schema';
-import { eq, and, sql } from 'drizzle-orm';
+import { eq, and, sql, isNull } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { isSwitchedOff } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
-import { logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
+import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
@@ -23,15 +22,22 @@ const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and review the cards of linked SRS items.
  * Returns false, and changes nothing, if this user's `eventId` is already stored, or if the exercise
- * is a story's and the story is retired or the reading area is switched off.
+ * is a story's and the reading area is switched off; 'retired', and changes nothing, if the exercise
+ * has left the content (a stored `eventId` sent again is still false).
  */
 export async function recordAttempt(
   userId: string,
   exerciseId: string,
   result: AnswerClass,
   options: AttemptOptions = {}
-): Promise<boolean> {
-  return getDb().transaction((tx) => recordAttemptIn(tx, userId, exerciseId, result, options));
+): Promise<boolean | 'retired'> {
+  return getDb().transaction(async (tx) => {
+    // Checked here, not below: answers given earlier without an account (merge.ts) are still kept.
+    // The row is locked so that an import cannot retire it between this check and the write.
+    const [ex] = await tx.select({ retiredAt: exercises.retiredAt }).from(exercises).where(eq(exercises.id, exerciseId)).for('share');
+    if (ex?.retiredAt) return options.eventId && (await isLogged(tx, userId, options.eventId)) ? false : 'retired';
+    return recordAttemptIn(tx, userId, exerciseId, result, options);
+  });
 }
 
 type AttemptOptions = EventOptions & { source?: EventSource };
@@ -44,16 +50,9 @@ export async function recordAttemptIn(
   result: AnswerClass,
   { source, selfGraded, ...event }: AttemptOptions = {}
 ): Promise<boolean> {
-  const found = (
-    await tx
-      .select({ ex: exercises, storyRetired: stories.retiredAt })
-      .from(exercises)
-      .leftJoin(stories, eq(stories.id, exercises.storyId))
-      .where(eq(exercises.id, exerciseId))
-  )[0];
-  if (!found) throw new Error(`unknown exercise ${exerciseId}`);
-  const { ex, storyRetired } = found;
-  if (ex.storyId && (storyRetired || isSwitchedOff('/read'))) return false;
+  const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
+  if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
+  if (ex.storyId && isSwitchedOff('/read')) return false;
 
   const stored = await logEvent(tx, userId, {
     ...event,
@@ -92,12 +91,12 @@ export async function recordAttemptIn(
   const lessonExercises = await tx
     .select({ id: exercises.id })
     .from(exercises)
-    .where(eq(exercises.lessonId, ex.lessonId!));
+    .where(and(eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const attempted = await tx
     .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
     .from(exerciseProgress)
     .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
-    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
+    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const complete = attempted.length >= lessonExercises.length;
   const firstAccuracy =
     attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
