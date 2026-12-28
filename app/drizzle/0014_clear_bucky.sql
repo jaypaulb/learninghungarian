@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS "ai_reservations" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"month" text NOT NULL,
 	"usd" numeric(10, 4) NOT NULL,
+	"expired" boolean DEFAULT false NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint

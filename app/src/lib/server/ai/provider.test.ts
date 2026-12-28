@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { costUsd, priceFor } from './budget';
 import { aiAvailable, chat } from './provider';
-import { routeFor, type Route } from './routes';
+import { JOBS, routeFor, type Route } from './routes';
 
 // Start every test unconfigured, whatever the shell (scripts/dev-env.sh) exports.
 beforeEach(() => {
-  for (const name of ['AI_PROVIDER', 'ANTHROPIC_API_KEY', 'AI_BASE_URL', 'AI_MODEL', 'AI_ROUTES', 'AI_PRICES'])
+  for (const name of ['AI_PROVIDER', 'ANTHROPIC_API_KEY', 'AI_BASE_URL', 'AI_MODEL', 'AI_ROUTES', 'AI_PRICES', 'AI_MONTHLY_BUDGET_USD'])
     vi.stubEnv(name, undefined);
 });
 afterEach(() => {
@@ -39,14 +39,45 @@ describe('routeFor', () => {
     expect(routeFor('tutor_chat')).toBeNull();
     expect(routeFor('explain_mistake')).not.toBeNull();
   });
-  it.each(['{', '{"tutor-chat":"none"}', '{"tutor_chat":{"provider":"anthropic"}}', '{"tutor_chat":{"provider":"mock","maxTokens":-1}}'])(
-    'is off for the bad table %s',
-    (table) => {
-      vi.spyOn(console, 'error').mockImplementation(() => {});
-      vi.stubEnv('AI_ROUTES', table);
-      expect(routeFor('tutor_chat')).toBeNull();
-    }
-  );
+  it.each([
+    ['AI_ROUTES', '{'],
+    ['AI_ROUTES', '[]'],
+    ['AI_ROUTES', 'null'],
+    ['AI_ROUTES', '{"tutor-chat":"none"}'],
+    ['AI_ROUTES', '{"tutor_chat":{"provider":"anthropic"}}'],
+    ['AI_ROUTES', '{"tutor_chat":{"provider":"mock","maxTokens":-1}}'],
+    ['AI_ROUTES', '{"tutor_chat":{"provider":"mock","maxtokens":1}}'],
+    ['AI_ROUTES', '{"exam_scoring":{"provider":"nobody","model":"m"}}'],
+    ['AI_PROVIDER', 'antrhopic'],
+    ['AI_PRICES', '{'],
+    ['AI_PRICES', '[]'],
+    ['AI_PRICES', '{"m":{"inPerMTok":-1,"outPerMTok":1}}'],
+    ['AI_MONTHLY_BUDGET_USD', '5 dollars'],
+    ['AI_MONTHLY_BUDGET_USD', '-1']
+  ])('switches every job off for %s=%s, though a key is set', (name, value) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-x');
+    vi.stubEnv(name, value);
+    for (const job of JOBS) expect(routeFor(job)).toBeNull();
+  });
+  it.each([
+    ['AI_PROVIDER', 'mock'],
+    ['AI_ROUTES', '{"tutor_chat":{"provider":"mock"}}']
+  ])('refuses the mock in production (%s)', (name, value) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-x');
+    vi.stubEnv(name, value);
+    for (const job of JOBS) expect(routeFor(job)).toBeNull();
+  });
+  it('logs a bad setting once, without its value', () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubEnv('AI_PRICES', '{sk-secret');
+    routeFor('tutor_chat');
+    routeFor('tutor_chat');
+    expect(log.mock.calls.length).toBeLessThanOrEqual(1);
+    expect(JSON.stringify(log.mock.calls)).not.toContain('sk-secret');
+  });
 });
 
 describe('cost', () => {

@@ -45,15 +45,30 @@ const TIMEOUT_MS = 120_000;
 
 const CUT_OFF = ['max_tokens', 'length', 'refusal', 'content_filter', 'model_context_window_exceeded'];
 
+/** Fixed wording only: a provider's error body or a failed request's message can repeat the key. */
+export class AiProviderError extends Error {
+  constructor(what: string) {
+    super(`the AI provider ${what}`);
+    this.name = 'AiProviderError';
+  }
+}
+
 async function post(url: string, headers: Record<string, string>, body: unknown) {
-  const res = await fetch(url, {
-    method: 'POST',
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: { 'content-type': 'application/json', ...headers },
-    body: JSON.stringify(body)
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(body)
+    });
+  } catch (e) {
+    throw new AiProviderError((e as Error)?.name === 'TimeoutError' ? 'timed out' : 'could not be reached');
+  }
+  if (!res.ok) throw new AiProviderError(`answered HTTP ${res.status}`);
+  return res.json().catch(() => {
+    throw new AiProviderError('sent a reply that could not be read');
   });
-  if (!res.ok) throw new Error(`AI provider HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return res.json();
 }
 
 /** Claude 5 models think unless told otherwise, and only Haiku lets thinking be switched off. */
@@ -118,7 +133,7 @@ export async function chat(messages: ChatMessage[], opts: { job: Job }): Promise
     settled = true;
     // Also for an unusable reply: the provider bills what it generated.
     await settle(reservation, reply.inputTokens, reply.outputTokens);
-    if (!reply.text.trim() || CUT_OFF.includes(reply.stop ?? '')) throw new AiReplyError(reply.stop ?? 'empty');
+    if (!reply.text.trim() || CUT_OFF.includes(reply.stop ?? '')) throw new AiReplyError(CUT_OFF.includes(reply.stop ?? '') ? reply.stop! : 'empty');
     return {
       text: reply.text,
       inputTokens: reply.inputTokens ?? 0,

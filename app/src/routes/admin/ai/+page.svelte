@@ -19,10 +19,11 @@
       </div>
     {/each}
   </dl>
-  {#if !data.budget.cap}
-    <p class="mt-3 rounded-xl bg-slate-100 p-4 text-sm text-slate-700">The cap is zero, so no paid model is called.</p>
-  {/if}
-
+  <p class="mt-3 rounded-xl bg-slate-100 p-4 text-sm text-slate-700">
+    {#if !data.budget.cap}The cap is zero, so no paid model is called.{/if}
+    A cap of zero does not switch off a local model that has no price. The benchmark found no local model good enough to
+    correct learners unsupervised.
+  </p>
   <table class="mt-6 w-full rounded-xl bg-white text-left text-sm shadow-md">
     <thead class="text-xs text-text-muted">
       <tr><th class="p-3">Job</th><th class="p-3">Model</th><th class="p-3 text-right">Answered this month</th></tr>

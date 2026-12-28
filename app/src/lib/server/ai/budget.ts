@@ -4,12 +4,7 @@
  */
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { AiUnavailableError, routeFor, type Job, type Route } from './routes';
-
-export interface Price {
-  inPerMTok: number;
-  outPerMTok: number;
-}
+import { AiUnavailableError, routeFor, settings, type Job, type Price, type Route } from './routes';
 
 // Anthropic's list prices on 2026-12-27 (docs/ai-bench). AI_PRICES overrides them.
 const DEFAULT_PRICES: Record<string, Price> = {
@@ -17,26 +12,19 @@ const DEFAULT_PRICES: Record<string, Price> = {
   'claude-sonnet-5-6': { inPerMTok: 2, outPerMTok: 10 }
 };
 
-// The largest tutor request (12 messages of 4,000 characters), for "could one more call fit?".
-const MAX_INPUT_TOKENS = 50_000;
+// The largest tutor request, for "could one more call fit?": 12 messages of 4,000 characters at up
+// to 3 bytes each, plus the system prompt. A real call reserves by its own size.
+const MAX_INPUT_TOKENS = 150_000;
 
-export function monthlyCap(): number {
-  const cap = Number(process.env.AI_MONTHLY_BUDGET_USD || 0);
-  return Number.isFinite(cap) && cap > 0 ? cap : 0;
-}
+export const monthlyCap = (): number => settings()?.cap ?? 0;
 
 /** The route's price, or null for a hosted model that has none. */
 export function priceFor(route: Route): Price | null {
-  let price: Price | undefined;
-  try {
-    price = { ...DEFAULT_PRICES, ...JSON.parse(process.env.AI_PRICES || '{}') }[route.model];
-  } catch (e) {
-    console.error('AI_PRICES is not valid JSON:', e);
-    return null;
-  }
-  if (!price) return route.provider === 'anthropic' ? null : { inPerMTok: 0, outPerMTok: 0 };
-  const ok = [price.inPerMTok, price.outPerMTok].every((n) => Number.isFinite(n) && n >= 0);
-  return ok ? price : null;
+  const config = settings();
+  if (!config) return null;
+  const prices = { ...DEFAULT_PRICES, ...config.prices };
+  if (Object.hasOwn(prices, route.model)) return prices[route.model];
+  return route.provider === 'anthropic' ? null : { inPerMTok: 0, outPerMTok: 0 };
 }
 
 /** Rounded up to the four decimals the columns hold, so rounding never favours the cap. */
@@ -51,7 +39,7 @@ function payable(job: Job): { route: Route; price: Price } {
   if (!route) throw new AiUnavailableError('not_configured');
   const price = priceFor(route);
   if (!price) {
-    console.error(`AI: no price for ${route.model}; add it to AI_PRICES`);
+    console.error(`AI: the model for ${job} has no price; add it to AI_PRICES`);
     throw new AiUnavailableError('no_price');
   }
   if (route.provider === 'anthropic' && !monthlyCap()) throw new AiUnavailableError('budget');
@@ -59,15 +47,16 @@ function payable(job: Job): { route: Route; price: Price } {
 }
 
 const thisMonth = () => new Date().toISOString().slice(0, 7);
-const STALE = sql`created_at < now() - interval '5 minutes'`;
+const STALE = sql`NOT expired AND created_at < now() - interval '5 minutes'`;
 
-/** This month's figures. Reservations older than five minutes no longer count. */
+/** This month's figures. A reservation older than five minutes counts as spent, not as reserved. */
 export async function monthBudget(month = thisMonth()) {
   const row = (
     await getDb().execute(sql`
-      SELECT spent_usd AS spent,
-        reserved_usd - (SELECT coalesce(sum(usd), 0) FROM ai_reservations WHERE month = ${month} AND ${STALE}) AS reserved
-      FROM ai_budget WHERE month = ${month}`)
+      SELECT spent_usd + stale.usd AS spent, reserved_usd - stale.usd AS reserved
+      FROM ai_budget,
+        (SELECT coalesce(sum(usd), 0) AS usd FROM ai_reservations WHERE month = ${month} AND ${STALE}) stale
+      WHERE ai_budget.month = ${month}`)
   ).rows[0];
   return { month, cap: monthlyCap(), spent: Number(row?.spent ?? 0), reserved: Number(row?.reserved ?? 0) };
 }
@@ -93,12 +82,16 @@ export interface Reservation {
   price: Price;
 }
 
-/** Releases what a process that died mid-call left behind. */
-async function releaseStale() {
+/**
+ * Closes what a dead or hung request left open. The provider may have billed it, so its worst case
+ * counts as spent. The row stays, so that a late settlement can still correct the figure.
+ */
+async function expireStale() {
   await getDb().execute(sql`
-    WITH gone AS (DELETE FROM ai_reservations WHERE ${STALE} RETURNING month, usd),
+    WITH gone AS (UPDATE ai_reservations SET expired = true WHERE ${STALE} RETURNING month, usd),
     totals AS (SELECT month, sum(usd) AS usd FROM gone GROUP BY month)
-    UPDATE ai_budget b SET reserved_usd = b.reserved_usd - totals.usd FROM totals WHERE b.month = totals.month`);
+    UPDATE ai_budget b SET reserved_usd = b.reserved_usd - totals.usd, spent_usd = b.spent_usd + totals.usd
+    FROM totals WHERE b.month = totals.month`);
 }
 
 export async function reserve(job: Job, estInputTokens: number, maxOutputTokens: number): Promise<Reservation> {
@@ -106,7 +99,7 @@ export async function reserve(job: Job, estInputTokens: number, maxOutputTokens:
   const month = thisMonth();
   const usd = costUsd(price, estInputTokens, maxOutputTokens);
   if (!usd) return { id: null, month, usd, price };
-  await releaseStale();
+  await expireStale();
   const id = await getDb().transaction(async (tx) => {
     await tx.execute(sql`INSERT INTO ai_budget (month) VALUES (${month}) ON CONFLICT DO NOTHING`);
     // The row lock makes parallel callers queue and test the cap against each other's reservations.
@@ -123,13 +116,15 @@ export async function reserve(job: Job, estInputTokens: number, maxOutputTokens:
   return { id, month, usd, price };
 }
 
-/** Moves the real cost to spent and frees the rest. A row already released as stale is not freed twice. */
+/** Books the real cost, once: the row is gone afterwards. An expired one was already counted in full. */
 async function close({ id, month }: Reservation, spent: number) {
   if (!id) return;
   await getDb().execute(sql`
-    WITH gone AS (DELETE FROM ai_reservations WHERE id = ${id} RETURNING usd)
-    UPDATE ai_budget SET reserved_usd = reserved_usd - coalesce((SELECT usd FROM gone), 0),
-      spent_usd = spent_usd + ${spent}::numeric
+    WITH gone AS (DELETE FROM ai_reservations WHERE id = ${id} RETURNING usd, expired)
+    UPDATE ai_budget SET
+      reserved_usd = reserved_usd - coalesce((SELECT usd FROM gone WHERE NOT expired), 0),
+      spent_usd = spent_usd
+        + coalesce((SELECT ${spent}::numeric - CASE WHEN expired THEN usd ELSE 0 END FROM gone), 0)
     WHERE month = ${month}`);
 }
 

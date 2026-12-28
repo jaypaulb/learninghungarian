@@ -499,5 +499,7 @@ export const aiReservations = pgTable('ai_reservations', {
   id: uuid('id').primaryKey().defaultRandom(),
   month: text('month').notNull(),
   usd: numeric('usd', { precision: 10, scale: 4 }).notNull(),
+  /** Older than five minutes and counted as spent; a late settlement still corrects it. */
+  expired: boolean('expired').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });

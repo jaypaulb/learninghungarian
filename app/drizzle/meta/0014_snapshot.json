@@ -1,5 +1,5 @@
 {
-  "id": "6f1b242f-41e6-4c44-95c6-5d4665fd4ca5",
+  "id": "a278d13a-514b-41bb-b8ec-40ab07a68bad",
   "prevId": "d0ff1141-522b-48cf-ae1b-69d76159ef01",
   "version": "7",
   "dialect": "postgresql",
@@ -59,6 +59,13 @@
           "type": "numeric(10, 4)",
           "primaryKey": false,
           "notNull": true
+        },
+        "expired": {
+          "name": "expired",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "created_at": {
           "name": "created_at",
