@@ -4,6 +4,7 @@
  */
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
+import { numberToWords } from '$lib/engine/numbers-hu';
 import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
 import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
@@ -207,7 +208,25 @@ function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
   return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
 }
 
+/**
+ * A time in digits (10-kor, 10:00-kor) is said as the numeral with the ending (tízkor), and read as that.
+ * shortcut: whole hours only; 10:30-kor is said another way and is not found.
+ */
+async function inDigits(word: string): Promise<Candidates | null> {
+  const [, hour, ending] = /^([1-9]\d?)((?:[.:]00)?-)kor$/.exec(word) ?? [];
+  if (!hour || Number(hour) > 24) return null;
+  const base = numberToWords(Number(hour));
+  const found = await atTime([{ base, case: 'temporal', plain: true }]);
+  const candidates = found.map((row) => {
+    const read = explained(row, `${base}kor`);
+    return { ...read, ...(read.parts && { parts: [{ ...read.parts[0], text: hour + ending }, ...read.parts.slice(1)] }) };
+  });
+  return { candidates, accentInsensitive: false };
+}
+
 async function spelled(word: string): Promise<Candidates> {
+  const time = await inDigits(word);
+  if (time) return time;
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
   // A verbal prefix is filed as `meg-`, but stands alone in a sentence (`értem meg`).

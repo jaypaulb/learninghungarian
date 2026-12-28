@@ -221,7 +221,7 @@ export function formPageOf(entry) {
   const senses = entry.senses ?? [];
   const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
   if (!entry.word || table || !senses.length || !senses.every((s) => s.form_of?.length)) return null;
-  if (senses.some((s) => ownSense(s.glosses?.at(-1) ?? '', entry.pos))) return null;
+  if (SPLIT_POSSESSIVES.has(entry.word) || senses.some((s) => ownSense(s.glosses?.at(-1) ?? '', entry.pos))) return null;
   const word = entry.word;
   const others = [...new Set(entryForms(entry).map((f) => f.form))].filter((w) => w !== word);
   return senses.flatMap((s) => {
@@ -237,6 +237,18 @@ export const FORM_OF_REVISION = 5;
 
 /** Senses that say "form of" but make a word of their own: tehet, alvás, ingat, helyecske. */
 const DERIVES = ['causative', 'potential', 'passive', 'noun-from-verb', 'diminutive'];
+/**
+ * Possessive pages that alone say which of two spellings has which meaning: the word's own entry lists
+ * both without telling them apart (borja, a cow's calf; borjúja, a calf a person owns). Kept as words.
+ */
+const SPLIT_POSSESSIVES = new Set([
+  ...['borja', 'borjúja'], // borjú
+  ...['fia', 'fiúja'], // fiú: son, boyfriend
+  ...['neje', 'nője'], // nő: wife, female partner
+  ...['sarkom', 'sarkam'], // sarok: corner, heel
+  ...['kara', 'karja', 'karuk', 'karjuk', 'karai', 'karaim', 'karaid', 'karaink', 'karaitok', 'karaik'] // kar: faculty, arm
+]);
+
 /** The words that may stand before "of" in a meaning that only says which form this is. */
 const GRAMMAR = new Set(
   `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
@@ -286,6 +298,7 @@ function glossTarget(/** @type {string} */ gloss) {
  */
 export function pageOf(entry) {
   const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
+  if (SPLIT_POSSESSIVES.has(entry.word ?? '')) return null;
   const words = new Set();
   for (const s of entry.senses ?? []) {
     const gloss = s.glosses?.at(-1);

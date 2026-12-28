@@ -48,6 +48,10 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **A page whose meaning goes on after naming the form is a word** (`ideig`: "terminative singular of
   idő, for a time"), where the wording names only a number or a case and the page is no pronoun's or
   determiner's: `engem` ("accusative of én: me") is only translated. 13 pages of this source.
+- **Two possessives of one word that mean different things** are words too: `borja` (a cow's calf) and
+  `borjúja` (a calf a person owns), `fia` and `fiúja`, `neje` and `nője`, `sarkom` and `sarkam`, and the
+  forms of `kar` (faculty, arm). The word's entry lists both spellings without telling them apart. 18
+  pages, listed in `scripts/dict/tags.mjs` (`SPLIT_POSSESSIVES`).
 - **A table that is wrong in the source** is corrected in `scripts/dict/tags.mjs`: `végi` (final) is
   tabulated with back vowels (`véginak` for `véginek`). It is the only adjective or noun in `-i` whose
   stem ends in a front vowel and has the fault; `férfi` (man) takes back vowels rightly.
@@ -240,7 +244,8 @@ certain. `-ul`/`-ül` after `-é` is not composed. The gold group is
 numeral or from a possessive: the source tabulates no temporal forms (its six `-kor` pages are left
 out by the importer, so that all are read alike). Where the dictionary lists a word under the spelling,
 no `-kor` reading is added: `ilyenkor` (at such times), `gyerekkor` (childhood) and `bokor` (bush) are
-not split. `egykor` is both "formerly" and "at one o'clock", and the dictionary lists both itself. A
+not split. A time in digits (`10-kor`, `10:00-kor`) is read as the numeral is (`tízkor`), for whole
+hours up to 24. `egykor` is both "formerly" and "at one o'clock", and the dictionary lists both itself. A
 compound of `kor` (age) that the dictionary lacks is still read as `-kor` (`sorkor`), never as certain.
 
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is

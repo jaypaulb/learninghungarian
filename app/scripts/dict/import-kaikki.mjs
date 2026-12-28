@@ -18,7 +18,7 @@ import { entryForms, formPageOf, pageOf } from './tags.mjs';
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again.
  * Then run `npm run grammar:check` against the full dictionary and commit the new .pass files. */
-export const IMPORTER = 6;
+export const IMPORTER = 7;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());

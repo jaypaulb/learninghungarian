@@ -366,13 +366,30 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
         if (r.found) expect(r.candidates).toHaveLength(1);
         if (r.found) expect(r.parts?.map((p) => p.text.toLowerCase())).toEqual([lemma, 'kor']);
       }
+      // A time in digits reads as the numeral does.
+      for (const [form, stem] of [['10-kor', '10-'], ['10:00-kor', '10:00-']]) {
+        expect(await resolve(form), form).toMatchObject({
+          certain: false,
+          composed: true,
+          lemma: 'tíz',
+          tags: ['sg', 'temporal'],
+          parts: [{ text: stem }, { text: 'kor', label: 'at (a time)' }]
+        });
+      }
+      expect(await resolve('10:30-kor')).toEqual({ found: false });
+
       for (const word of ['bokor', 'ilyenkor', 'egykor']) {
         const r = await candidates(word);
         expect(r.candidates.some((c) => c.composed || c.tags.includes('temporal')), word).toBe(false);
         expect(r.candidates.map((c) => c.lemma)).toContain(word);
       }
 
-      const words: [string, string, string][] = [['Fél', 'half', 'fél'], ['hatkor', 'at six', 'hat'], ['tízkor', 'at ten', 'tíz'], ['karácsonykor', 'at Christmas', 'karácsony']];
+      const words: [string, string, string][] = [
+        ['Fél', 'half', 'fél'],
+        ['hatkor', 'at six', 'hat'],
+        ['10-kor', 'at ten', 'tíz'],
+        ['karácsonykor', 'at Christmas', 'karácsony']
+      ];
       const hu = `${words.map(([t]) => t).join(' ')}.`;
       const story = {
         ...readStory('content/stories/A1/smoke-test.yaml'),
