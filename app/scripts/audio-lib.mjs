@@ -50,20 +50,21 @@ export function quotaCheck(subscription, needed, share) {
 
 /**
  * Every Hungarian string that needs audio, once each, as each content type reports it.
- * A string wanted `paired` anywhere is paired. Drafts are included.
+ * A string wanted `paired` anywhere is paired, and so is one wanted both `single` and `male`. Drafts are included.
  * @param {string} contentDir
  * @returns {import('./content-types.mjs').AudioString[]}
  */
 export function collectAudio(contentDir, types = contentTypes) {
-  /** @type {Map<string, 'paired' | 'single'>} */
+  /** @type {Map<string, 'paired' | 'single' | 'male'>} */
   const found = new Map();
   for (const type of types) {
     for (const { text, voices } of type.audioStrings(type.discover(contentDir, { includeDrafts: true }))) {
       const key = text.trim();
-      if (found.get(key) !== 'paired') found.set(key, voices);
+      const before = found.get(key);
+      found.set(key, before && before !== voices ? 'paired' : voices);
     }
   }
-  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {'paired' | 'single'} */ (found.get(text)) }));
+  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {'paired' | 'single' | 'male'} */ (found.get(text)) }));
 }
 
 /** @param {string} contentDir */

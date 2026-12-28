@@ -12,7 +12,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Practice <span lang="hu" class="font-normal text-text-muted">Gyakorlás</span></h1>
   <p class="mt-2 leading-relaxed">
-    Short rounds of ten sentences, each on one point. {#if data.user}What you get wrong comes back first in the next round.{:else}You can practise without an account, but your answers are not kept.
+    Short rounds of ten questions, each on one point. {#if data.user}What you get wrong comes back first in the next round.{:else}You can practise without an account, but your answers are not kept.
       <a href="/login" class="font-semibold text-action underline">Sign in</a> to see your score and get suggestions.{/if}
   </p>
 
