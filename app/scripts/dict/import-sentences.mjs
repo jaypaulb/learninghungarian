@@ -117,6 +117,7 @@ async function main() {
     try {
       const stats = await importSentences(client, rows);
       await client.query('COMMIT');
+      await client.query('ANALYZE sentences, sentence_lemmas');
       console.log(`Sentence import OK: ${stats.sentences} sentences, ${stats.links} of ${stats.words} word links found in the dictionary.`);
       if (stats.downgraded) console.log(`${stats.downgraded} certain links are suggestions only: the corpus was built with another dictionary revision.`);
     } catch (e) {
