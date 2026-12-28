@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
   import { enhance } from '$app/forms';
   import type { SubmitFunction } from '@sveltejs/kit';
@@ -251,6 +252,8 @@
           <span class="hidden group-open:inline">Cancel</span>
         </summary>
         <form method="POST" action="?/delete" class="mt-3">
+          <!-- Without scripts AccountCheck cannot say whose page this is, and this one cannot be undone. -->
+          <input type="hidden" name={ACCOUNT_COOKIE} value={data.accountMarker} />
           <button class="min-h-11 rounded-md bg-error px-4 text-sm font-semibold text-on-action hover:opacity-90"
             >Really delete — this cannot be undone</button
           >

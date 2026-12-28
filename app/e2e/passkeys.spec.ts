@@ -298,7 +298,9 @@ test.describe('sign-up protection', () => {
     return res.status() === 303;
   };
 
-  test('a form sent at once looks accepted but makes no account', async ({ request, baseURL }) => {
+  const REFUSED = 'That did not go through. Please try again.';
+
+  test('a form sent at once, or with a bad stamp, is refused alike and makes no account', async ({ request, baseURL }) => {
     const address = email();
     const html = await (await request.get('/signup')).text();
     const shownAt = /name="shown_at" value="([^"]+)"/.exec(html)![1];
@@ -308,9 +310,12 @@ test.describe('sign-up protection', () => {
         form: { email: address, password: PW, subject: '', shown_at: token },
         maxRedirects: 0
       });
-      expect(res.status()).toBe(303);
-      expect(res.headers()['location']).toBe('/learn');
-      expect(res.headers()['set-cookie']).toMatch(/^session=[\w-]{43}; /);
+      expect(res.status()).toBe(400);
+      expect(res.headers()['set-cookie'] ?? '').not.toContain('session=');
+      const page = await res.text();
+      expect(page).toContain(REFUSED);
+      expect(page).toContain(`value="${address}"`);
+      expect(/name="shown_at" value="([^"]+)"/.exec(page)![1]).not.toBe(token); // a new one, to try again with
     }
     expect(await canSignIn(request, baseURL!, address)).toBe(false);
   });
@@ -327,7 +332,7 @@ test.describe('sign-up protection', () => {
     await expect(page.getByRole('link', { name: 'Account' })).toBeVisible();
   });
 
-  test('a form with the hidden field filled in looks accepted but makes no account', async ({ page, baseURL }) => {
+  test('a form with the hidden field filled in is refused and makes no account', async ({ page, baseURL }) => {
     const address = email();
     await page.goto('/signup');
     await expect(page.locator('[name="subject"]')).toBeHidden();
@@ -335,8 +340,8 @@ test.describe('sign-up protection', () => {
     await page.getByLabel('Email').fill(address);
     await page.getByLabel('Password').fill(PW);
     await page.getByRole('button', { name: 'Create an account' }).click();
-    await page.waitForURL('**/learn');
-    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveText(REFUSED);
+    await expect(page.getByLabel('Email')).toHaveValue(address);
     expect(await canSignIn(page.request, baseURL!, address)).toBe(false);
   });
 });
