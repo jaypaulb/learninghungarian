@@ -7,7 +7,9 @@ import { parse, stringify } from 'yaml';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
-import { contentTypes } from '../../../../scripts/content-types.mjs';
+import { contentTypes, readStory } from '../../../../scripts/content-types.mjs';
+import { recordPass } from '../../../../scripts/pass.mjs';
+import { passHash, storyLists } from '../../../../scripts/story-pass.mjs';
 
 const features = vi.hoisted(() => ({ readIsOff: false }));
 vi.mock('$lib/features', async (original) => ({
@@ -24,7 +26,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
   const rows = async (query: string, values: unknown[] = [ID]) => (await client.query(query, values)).rows;
 
   /** Imports the fixture story under a test id, after a change. */
-  async function load(change: (story: any) => void = () => {}, withLists = false) {
+  async function load(change: (story: any) => void = () => {}, withLists = false, pass?: 'current' | 'stale') {
     const dir = mkdtempSync(join(tmpdir(), 'story-import-'));
     cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
     mkdirSync(join(dir, 'stories/A1'), { recursive: true });
@@ -33,7 +35,9 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     story.id = ID;
     story.newWords = ['kávé'];
     change(story);
-    writeFileSync(join(dir, 'stories/A1/x.yaml'), stringify(story));
+    const file = join(dir, 'stories/A1/x.yaml');
+    writeFileSync(file, stringify(story));
+    if (pass) recordPass(file, pass === 'stale' ? 'stale' : passHash(readStory(file), storyLists(dir)));
     return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
   }
   const clean = async () => {
@@ -75,6 +79,42 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
         { lemma: 'kávé', occurrences: 2 }
       ]);
     }
+  });
+
+  describe.each<[string, RegExp, 'current' | 'stale', (s: any) => void]>([
+    ['a stale pass', /changed since it passed/, 'stale', () => {}],
+    // Its record matches: the gloss alone refuses it.
+    ['a drafted gloss', /still a draft/, 'current', (s) => (s.sentences[0].tokens[0].g += ' ??')]
+  ])('a reviewed story with %s', (_, message, pass, spoil) => {
+    const changed = (s: any) => {
+      Object.assign(s, { status: 'reviewed', version: 2, title: 'New' });
+      spoil(s);
+    };
+    const published = async () => {
+      await clean();
+      await load((s) => (s.status = 'reviewed'), true, 'current');
+      return rows('SELECT title, content_version, status FROM stories WHERE id=$1');
+    };
+
+    it('stops the import', async () => {
+      await published();
+      await expect(load(changed, true, pass)).rejects.toThrow(message);
+    });
+
+    it('stays as it was, or out, where the site is starting', async () => {
+      const before = await published();
+      vi.stubEnv('KEEP_REFUSED_CONTENT', '1');
+      try {
+        expect(await load(changed, true, pass)).toBe('0 stories, 1 REFUSED (see WARN)');
+        expect(await rows('SELECT title, content_version, status FROM stories WHERE id=$1')).toEqual(before);
+        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining(`WARN /read/${ID} was NOT imported`));
+        await clean();
+        await load(changed, true, pass);
+        expect(await rows('SELECT 1 FROM stories WHERE id=$1')).toEqual([]);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
   });
 
   it('refuses a changed story with the same version', async () => {
