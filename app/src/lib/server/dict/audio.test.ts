@@ -97,7 +97,7 @@ describe('a resumed build', () => {
 describe('a downloaded recording', () => {
   afterEach(() => vi.unstubAllGlobals());
   const good = 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Hu-x.ogg';
-  const answer = (body: Uint8Array, { status = 200, url = good, headers = {} } = {}) => {
+  const answer = (body: Uint8Array<ArrayBuffer>, { status = 200, url = good, headers = {} } = {}) => {
     const res = new Response(body, { status, headers: { 'content-type': 'audio/mpeg', ...headers } });
     Object.defineProperty(res, 'url', { value: url });
     vi.stubGlobal('fetch', async () => res);

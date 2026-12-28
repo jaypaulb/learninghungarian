@@ -104,7 +104,7 @@ export async function download(/** @type {string} */ url, pause = FILE_PAUSE) {
   if (Number(length) > MAX_BYTES) throw refuse(`${length} bytes`);
   const parts = [];
   let received = 0;
-  for await (const part of res.body ?? []) {
+  for await (const part of /** @type {AsyncIterable<Uint8Array>} */ (/** @type {unknown} */ (res.body ?? []))) {
     received += part.length;
     if (received > MAX_BYTES) throw new Error(`download refused: more than ${MAX_BYTES} bytes`);
     parts.push(part);
