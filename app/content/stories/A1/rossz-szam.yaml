@@ -1,0 +1,231 @@
+id: story-rossz-szam
+title: "Rossz szám"
+titleEn: "Wrong number"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["halló"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Béla otthon ül. Cseng a telefon."
+    en: "Béla is sitting at home. The phone rings."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s2
+    hu: "– Halló, Anna?"
+    en: "\"Hello, Anna?\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s3
+    hu: "– Nem, itt Béla."
+    en: "\"No, this is Béla.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Béla", g: "Béla", name: true }
+  - id: s4
+    hu: "– Béla? Elnézést, rossz szám!"
+    en: "\"Béla? I'm sorry, wrong number!\""
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "Elnézést", g: "excuse me, sorry", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "rossz", g: "wrong", lemma: "rossz" }
+      - { t: "szám", g: "number", lemma: "szám" }
+  - id: s5
+    hu: "Megint cseng a telefon."
+    en: "The phone rings again."
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s6
+    hu: "– Halló, Anna?"
+    en: "\"Hello, Anna?\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s7
+    hu: "– Nem, még mindig Béla."
+    en: "\"No, still Béla.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "always (here: still)", lemma: "mindig" }
+      - { t: "Béla", g: "Béla", name: true }
+  - id: s8
+    hu: "– Jaj, elnézést! Ez nem a három, öt, nyolc?"
+    en: "\"Oh, I'm sorry! Isn't this three, five, eight?\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "elnézést", g: "excuse me, sorry", lemma: "elnézés", parts: ["elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+  - id: s9
+    hu: "– Nem! Ez a három, öt, kilenc."
+    en: "\"No! This is three, five, nine.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+  - id: s10
+    hu: "– Köszönöm! Ön nagyon kedves."
+    en: "\"Thank you! You are very kind.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+  - id: s11
+    hu: "Béla teát iszik. Egyedül van otthon."
+    en: "Béla drinks tea. He is at home alone."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+  - id: s12
+    hu: "Megint cseng a telefon!"
+    en: "The phone rings again!"
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s13
+    hu: "– Halló! Itt Béla, nem Anna!"
+    en: "\"Hello! This is Béla, not Anna!\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s14
+    hu: "– Jó napot, Béla! Itt Márta. Hogy van?"
+    en: "\"Hello, Béla! This is Márta. How are you?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "Márta", g: "Márta", name: true }
+      - { t: "Hogy", g: "how", lemma: "hogy", pos: "adv" }
+      - { t: "van", g: "are you (polite)", lemma: "van" }
+  - id: s15
+    hu: "– Én? Jól vagyok, köszönöm! És ön?"
+    en: "\"Me? I'm fine, thank you! And you?\""
+    tokens:
+      - { t: "Én", g: "I (here: me)", lemma: "én", pos: "pron" }
+      - { t: "Jól", g: "well", lemma: "jól" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+  - id: s16
+    hu: "Béla és Márta beszélgetnek. Egy óra, két óra..."
+    en: "Béla and Márta chat. One hour, two hours..."
+    tokens:
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Márta", g: "Márta", name: true }
+      - { t: "beszélgetnek", g: "chat", lemma: "beszélget", parts: ["beszélget", "nek"] }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+  - id: s17
+    hu: "Reggel van. Béla a telefon mellett ül és vár."
+    en: "It is morning. Béla is sitting beside the phone and waiting."
+    tokens:
+      - { t: "Reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Béla", g: "Béla", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vár", g: "waits", lemma: "vár", pos: "verb" }
+  - id: s18
+    hu: "Cseng a telefon!"
+    en: "The phone rings!"
+    tokens:
+      - { t: "Cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s19
+    hu: "– Halló, Márta?"
+    en: "\"Hello, Márta?\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Márta", g: "Márta", name: true }
+  - id: s20
+    hu: "– Nem, itt Anna. Elnézést, rossz szám!"
+    en: "\"No, this is Anna. I'm sorry, wrong number!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "Elnézést", g: "excuse me, sorry", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "rossz", g: "wrong", lemma: "rossz" }
+      - { t: "szám", g: "number", lemma: "szám" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who does the first caller want to speak to?"
+      options: ["Béla", "Anna", "Márta"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is Béla's number?"
+      options: ["Three, five, eight", "Three, five, nine", "Three, eight, nine"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What do Béla and Márta do after the third call begins?"
+      options: ["They chat for a long time.", "They drink tea together.", "They look for Anna."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who phones in the morning?"
+      options: ["Márta", "A friend of Béla's", "Anna"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Elnézést, rossz szám!", en: "I'm sorry, wrong number!" }
+  - { n: 2, hu: "Hogy van?", en: "How are you? (polite)" }
+  - { n: 3, hu: "Jól vagyok, köszönöm!", en: "I'm fine, thank you!" }
+  - { n: 4, hu: "Ön nagyon kedves.", en: "You are very kind." }
+  - { n: 5, hu: "Itt Béla.", en: "This is Béla. (on the phone)" }

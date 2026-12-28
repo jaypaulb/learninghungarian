@@ -1,0 +1,208 @@
+id: story-cipo-az-ablakban
+title: "Cipő az ablakban"
+titleEn: "Shoes in the window"
+level: A1
+series: budapest
+position: 14
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["Mikulás", "krumpli"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "December van. Esik a hó."
+    en: "It is December. It is snowing."
+    tokens:
+      - { t: "December", g: "December", lemma: "december" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Esik", g: "falls", lemma: "esik", parts: ["Es", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó", pos: "noun" }
+  - id: s2
+    hu: "– Lili, miért van cipő az ablakban?"
+    en: "\"Lili, why are there shoes in the window?\""
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "are there", lemma: "van" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+  - id: s3
+    hu: "– Ma este jön a Mikulás!"
+    en: "\"Santa Claus is coming this evening!\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Mikulás", g: "Santa Claus", lemma: "Mikulás" }
+  - id: s4
+    hu: "– És miért kell cipő?"
+    en: "\"And why do you need shoes?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+  - id: s5
+    hu: "– A Mikulás csokoládét hoz. Reggel csokoládé van a cipőben!"
+    en: "\"Santa Claus brings chocolate. In the morning there is chocolate in the shoes!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Mikulás", g: "Santa Claus", lemma: "Mikulás" }
+      - { t: "csokoládét", g: "chocolate (object)", lemma: "csokoládé", parts: ["csokoládé", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "csokoládé", g: "chocolate", lemma: "csokoládé" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőben", g: "shoes + in", lemma: "cipő", parts: ["cipő", "ben"] }
+  - id: s6
+    hu: "– Csak a gyerekek kapnak csokoládét?"
+    en: "\"Do only children get chocolate?\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "kapnak", g: "get", lemma: "kap", parts: ["kap", "nak"] }
+      - { t: "csokoládét", g: "chocolate (object)", lemma: "csokoládé", parts: ["csokoládé", "t"] }
+  - id: s7
+    hu: "– Talán..."
+    en: "\"Maybe...\""
+    tokens:
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+  - id: s8
+    hu: "David is hoz egy pár nagy, régi cipőt."
+    en: "David brings a pair of big, old shoes too."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "pár", g: "pair of", lemma: "pár", pos: "noun" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "cipőt", g: "shoes (object)", lemma: "cipő", parts: ["cipő", "t"] }
+  - id: s9
+    hu: "– Apa, ez a cipő nem tiszta!"
+    en: "\"Dad, these shoes aren't clean!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tiszta", g: "clean", lemma: "tiszta" }
+  - id: s10
+    hu: "– Nem baj!"
+    en: "\"It doesn't matter!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+  - id: s11
+    hu: "Reggel Lili az ablak előtt áll."
+    en: "In the morning, Lili is standing in front of the window."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablak", g: "window", lemma: "ablak" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s12
+    hu: "– Csokoládé! Sok csokoládé!"
+    en: "\"Chocolate! A lot of chocolate!\""
+    tokens:
+      - { t: "Csokoládé", g: "chocolate", lemma: "csokoládé" }
+      - { t: "Sok", g: "a lot of", lemma: "sok" }
+      - { t: "csokoládé", g: "chocolate", lemma: "csokoládé" }
+  - id: s13
+    hu: "– És mi van a nagy cipőben?"
+    en: "\"And what is in the big shoes?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "cipőben", g: "shoes + in", lemma: "cipő", parts: ["cipő", "ben"] }
+  - id: s14
+    hu: "– Krumpli, apa!"
+    en: "\"Potatoes, Dad!\""
+    tokens:
+      - { t: "Krumpli", g: "potato", lemma: "krumpli" }
+      - { t: "apa", g: "dad", lemma: "apa" }
+  - id: s15
+    hu: "– Krumpli?! Miért?"
+    en: "\"Potatoes?! Why?\""
+    tokens:
+      - { t: "Krumpli", g: "potato", lemma: "krumpli" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+  - id: s16
+    hu: "– Mert a cipő nem tiszta!"
+    en: "\"Because the shoes aren't clean!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tiszta", g: "clean", lemma: "tiszta" }
+  - id: s17
+    hu: "Este David krumplit süt."
+    en: "In the evening, David bakes potatoes."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "krumplit", g: "potatoes (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
+      - { t: "süt", g: "bakes", lemma: "süt" }
+  - id: s18
+    hu: "– Nagyon finom a krumpli! Köszönöm, Mikulás!"
+    en: "\"The potatoes are very tasty! Thank you, Santa Claus!\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "krumpli", g: "potato", lemma: "krumpli" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Mikulás", g: "Santa Claus", lemma: "Mikulás" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why are Lili's shoes in the window?"
+      options: ["They are wet.", "Santa Claus is coming.", "They are too small."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in Lili's shoes in the morning?"
+      options: ["Chocolate", "Potatoes", "Snow"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does David get potatoes?"
+      options: ["He asked for them.", "He is very hungry.", "His shoes are dirty."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does David do with the potatoes?"
+      options: ["He gives them to Lili.", "He bakes them.", "He puts them in the window."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Esik a hó.", en: "It is snowing." }
+  - { n: 2, hu: "Ma este jön a Mikulás!", en: "Santa Claus is coming this evening!" }
+  - { n: 3, hu: "Nem baj!", en: "It doesn't matter!" }
+  - { n: 4, hu: "Ez a cipő nem tiszta!", en: "These shoes aren't clean!" }
