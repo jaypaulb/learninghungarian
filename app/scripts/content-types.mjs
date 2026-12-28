@@ -5,15 +5,16 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
+import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
- * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
- *   paired: the f and m voices; single: the n voice only.
+ * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
+ *   paired: the f and m voices; single: the n voice only; male: the m voice only, never swapped.
  * @typedef {object} ContentType
  * @property {string} name
  * @property {string[]} folders top-level folders of content/ this type claims
@@ -70,6 +71,27 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
   if (type === 'listening') return { ...payload, audioUrl: withAudio(payload.audioText, context) };
   if (type === 'speaking') return { ...payload, audioUrl: withAudio(payload.promptText, context) };
   return payload;
+}
+
+/** A teaching block as it is stored: an example and the audio columns of a table get their clips' addresses. */
+function enrichBlock(/** @type {{ type: string, payload: any }} */ { type, payload }, /** @type {string} */ context) {
+  if (type === 'example' && payload.hungarian) return { ...payload, audioUrl: withAudio(payload.hungarian, context) };
+  if (type === 'table' && payload.audioColumns) {
+    const audio = payload.rows.map((/** @type {string[]} */ row) =>
+      row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, context) : null))
+    );
+    return { ...payload, audio };
+  }
+  return payload;
+}
+
+/** The Hungarian of these blocks that needs audio: what `enrichBlock` asks the manifest for. */
+function blockAudio(/** @type {{ type: string, payload: any }[]} */ blocks) {
+  return blocks.flatMap(({ type, payload }) => {
+    if (type === 'example' && payload.hungarian) return [payload.hungarian];
+    if (type !== 'table') return [];
+    return payload.rows.flatMap((/** @type {string[]} */ row) => (payload.audioColumns ?? []).map((/** @type {number} */ c) => row[c]));
+  });
 }
 
 const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -204,16 +226,7 @@ const course = {
       // Blocks are positional: replace wholesale for this lesson.
       await client.query('DELETE FROM content_blocks WHERE lesson_id=$1', [l.id]);
       for (let i = 0; i < l.blocks.length; i++) {
-        let payload = l.blocks[i].payload;
-        if (l.blocks[i].type === 'example' && payload.hungarian) {
-          payload = { ...payload, audioUrl: withAudio(payload.hungarian, `${l.file} block ${i}`) };
-        }
-        if (l.blocks[i].type === 'table' && payload.audioColumns) {
-          const audio = payload.rows.map((/** @type {string[]} */ row) =>
-            row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, `${l.file} block ${i}`) : null))
-          );
-          payload = { ...payload, audio };
-        }
+        const payload = enrichBlock(l.blocks[i], `${l.file} block ${i}`);
         await client.query(
           'INSERT INTO content_blocks (lesson_id, position, type, payload) VALUES ($1,$2,$3,$4)',
           [l.id, i, l.blocks[i].type, JSON.stringify(payload)]
@@ -295,10 +308,7 @@ const course = {
     /** @type {string[]} */
     const texts = [];
     for (const doc of [...assessments, ...lessons]) {
-      for (const b of doc.blocks ?? []) {
-        if (b.type === 'example' && b.payload?.hungarian) texts.push(b.payload.hungarian);
-        if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.push(row[c]);
-      }
+      texts.push(...blockAudio(doc.blocks ?? []));
       for (const s of doc.srsItems ?? []) {
         // Only vocab fronts are Hungarian; grammar fronts are English prompts.
         if (s.id?.startsWith('vocab:') && s.payload?.front) texts.push(s.payload.front);
@@ -611,8 +621,19 @@ const drills = {
       );
       await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
       for (const [i, frame] of d.frames.entries()) {
+        // The clip addresses are stored with the frame; the hash above leaves them out.
+        const stored =
+          frame.ask === 'listen'
+            ? {
+                ...frame,
+                items: frame.items.map((/** @type {{ hu: string, voice: 'n' | 'm' }} */ item) => ({
+                  ...item,
+                  audio: requireAudio((manifest ??= loadManifest()), item.hu, item.voice === 'm' ? 'male' : 'single', `${d.file} frame ${frame.id}`)
+                }))
+              }
+            : frame;
         await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
-          d.id, frame.id, i, JSON.stringify(frame)
+          d.id, frame.id, i, JSON.stringify(stored)
         ]);
       }
     }
@@ -624,7 +645,12 @@ const drills = {
     return `${docs.length} drills`;
   },
 
-  audioStrings: () => [],
+  audioStrings: (docs) =>
+    docs.flatMap((/** @type {any} */ d) =>
+      d.frames.flatMap((/** @type {any} */ f) =>
+        f.ask === 'listen' ? f.items.map((/** @type {{ hu: string, voice: string }} */ i) => ({ text: i.hu, voices: i.voice === 'm' ? 'male' : 'single' })) : []
+      )
+    ),
   // Parts, not every generated sentence: an inflected form needs the dictionary (the import checks each
   // one, see checkForms) and these hooks have no database. A choice frame's sentence is in the file.
   hungarianStrings(docs) {
@@ -635,7 +661,12 @@ const drills = {
         const at = `frames[${f.id}]`;
         c.en(f.en, `${at}.en`);
         c.en(f.why, `${at}.why`);
-        if (f.ask === 'form') {
+        if (f.ask === 'listen') {
+          for (const [i, item] of f.items.entries()) {
+            c.hu(item.hu, `${at}.items[${i}].hu`);
+            c.en(item.en, `${at}.items[${i}].en`);
+          }
+        } else if (f.ask === 'form') {
           c.hu(f.hu, `${at}.hu`, 'teaching');
           for (const [word, english] of Object.entries(f.fillers)) {
             c.hu(word, `${at}.fillers`);
@@ -653,14 +684,361 @@ const drills = {
   // Form frames have no stored answer to check; the schema and the import check them.
   items: (docs) =>
     docs.flatMap((/** @type {any} */ d) =>
-      d.frames
-        .filter((/** @type {any} */ f) => f.ask === 'choice')
-        .map((/** @type {any} */ f) => ({
-          file: d.file,
-          at: `frames[${f.id}]`,
-          type: 'mcq',
-          payload: { prompt: f.hu, options: f.options, correctIndex: f.options.indexOf(f.answer) }
-        }))
+      d.frames.flatMap((/** @type {any} */ f) => {
+        // What is picked from options: a choice frame, or a listening item with options.
+        const picks = f.ask === 'choice' ? [{ ...f, at: `frames[${f.id}]` }] : (f.ask === 'listen' ? f.items : []);
+        return picks
+          .filter((/** @type {any} */ p) => p.options)
+          .map((/** @type {any} */ p) => ({
+            file: d.file,
+            at: p.at ?? `frames[${f.id}] "${p.hu}"`,
+            type: 'mcq',
+            payload: { prompt: p.hu, options: p.options, correctIndex: p.options.indexOf(p.answer) }
+          }));
+      })
+    )
+};
+
+/** @type {ContentType} */
+const stories = {
+  name: 'stories',
+  folders: ['stories'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'stories');
+    const found = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return found;
+    const known = new Set(loadSkills(contentDir).map((s) => s.id));
+    const ids = new Set();
+    for (const dir of readdirSync(root).sort()) {
+      const dirPath = join(root, dir);
+      if (!statSync(dirPath).isDirectory()) continue;
+      if (!STORY_LEVELS.some((l) => l === dir)) throw new Error(`${dirPath}: not a story level (${STORY_LEVELS.join(', ')})`);
+      for (const f of readdirSync(dirPath).sort()) {
+        if (!f.endsWith('.yaml')) continue;
+        const file = join(dirPath, f);
+        const story = readStory(file);
+        if (story.level !== dir) throw new Error(`${file}: level ${story.level} != directory ${dir}`);
+        if (ids.has(story.id)) throw new Error(`${file}: duplicate story id ${story.id}`);
+        ids.add(story.id);
+        const bad = (story.questions ?? []).flatMap((q) => q.skills ?? []).find((tag) => !known.has(tag));
+        if (bad !== undefined) throw new Error(`${file}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+        if (story.status === 'draft' && !includeDrafts) continue;
+        found.push({ ...story, file });
+      }
+    }
+    return found;
+  },
+
+  async importAll(client, docs) {
+    const dictionary = (await client.query('SELECT 1 FROM dict_entries LIMIT 1')).rows.length > 0;
+    if (docs.length && !dictionary) {
+      console.warn('WARN the dictionary is empty: story_lemmas was not filled. Run dict:import, then import the content again.');
+    }
+    /** @type {Map<string, string[]>} */
+    const tagsById = new Map();
+    const { requirePass } = await import('./story-pass.mjs'); // it needs this module
+    for (const s of docs) {
+      requirePass(s);
+      const questions = s.questions ?? [];
+      // Everything a learner sees. Skill tags and language marks stay out.
+      const hash = contentHash({
+        title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
+        newGrammar: s.newGrammar, sentences: s.sentences, phrases: s.phrases,
+        questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
+      });
+      const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
+      guardVersion('story', s.id, s.version, hash, row && { version: row.content_version, hash: row.provenance?.contentHash });
+      if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
+      for (const x of s.sentences) withAudio(x.hu, `${s.file} ${x.id}`);
+
+      await client.query(
+        `INSERT INTO stories (id, title, title_en, level, series, position, status, content_version, minutes,
+                              illustration, new_words, phrases, provenance)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+         ON CONFLICT (id) DO UPDATE SET title=$2, title_en=$3, level=$4, series=$5, position=$6, status=$7,
+           content_version=$8, minutes=$9, illustration=$10, new_words=$11, phrases=$12, provenance=$13`,
+        [
+          s.id, s.title, s.titleEn, s.level, s.series, s.position, s.status, s.version, s.minutes,
+          s.illustration ? JSON.stringify(s.illustration) : null, JSON.stringify(s.newWords), JSON.stringify(s.phrases ?? []),
+          JSON.stringify({ ...s.provenance, contentHash: hash })
+        ]
+      );
+      await client.query('DELETE FROM story_sentences WHERE story_id=$1', [s.id]);
+      await client.query(
+        `INSERT INTO story_sentences (story_id, position, sid, hu, en, speaker, tokens)
+         SELECT $1, ordinality - 1, x->>'id', x->>'hu', x->>'en', x->>'speaker', x->'tokens'
+         FROM jsonb_array_elements($2::jsonb) WITH ORDINALITY AS t(x, ordinality)`,
+        [s.id, JSON.stringify(s.sentences)]
+      );
+
+      // A question that left the file keeps its row, with the old content_version: answers refer to it.
+      for (const [i, q] of questions.entries()) {
+        const id = `${s.id}:${q.id}`; // no id has a colon in it, so two stories cannot make the same one
+        const { rowCount } = await client.query(
+          `INSERT INTO exercises (id, story_id, position, type, payload_schema_version, payload, content_version)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)
+           ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
+             payload_schema_version=$5, payload=$6, content_version=$7 WHERE exercises.story_id=$2`,
+          [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
+        );
+        // Learners' answers hang on the exercise, so it never changes hands.
+        if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);
+        tagsById.set(id, q.skills ?? []);
+      }
+      if (dictionary) await writeStoryLemmas(client, s);
+    }
+    await writeTags(client, tagsById);
+
+    const orphans = await client.query('SELECT id FROM stories WHERE NOT (id = ANY($1))', [docs.map((/** @type {{ id: string }} */ s) => s.id)]);
+    for (const row of orphans.rows) console.warn(`WARN orphan story in DB not in repo: ${row.id}`);
+    return `${docs.length} stories`;
+  },
+
+  audioStrings(docs) {
+    return docs.flatMap((/** @type {any} */ s) =>
+      s.sentences.map((/** @type {{ hu: string }} */ x) => ({ text: x.hu, voices: 'paired' }))
+    );
+  },
+
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ s) => {
+      const c = collector(s.file);
+      c.hu(s.title, 'title', 'teaching');
+      c.en(s.titleEn, 'titleEn');
+      c.en(s.illustration?.alt, 'illustration.alt');
+      s.newWords.forEach((/** @type {string} */ w, /** @type {number} */ i) => c.hu(w, `newWords[${i}]`, 'teaching'));
+      for (const x of s.sentences) {
+        c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
+        c.en(x.en, `sentences[${x.id}].en`);
+      }
+      (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
+        c.hu(p.hu, `phrases[${i}].hu`, 'teaching');
+        c.en(p.en, `phrases[${i}].en`);
+      });
+      for (const q of s.questions ?? []) exerciseStrings(c, q, `questions[${q.id}]`);
+      return c.list;
+    });
+  },
+
+  items(docs) {
+    return docs.flatMap((/** @type {any} */ s) =>
+      (s.questions ?? []).map((/** @type {any} */ q) => ({ file: s.file, at: `questions[${q.id}]`, type: q.type, payload: q.payload }))
+    );
+  }
+};
+
+/**
+ * How often each dictionary word occurs in the story: the highest-ranked word with the lemma's
+ * spelling, of the token's part of speech if it names one.
+ */
+async function writeStoryLemmas(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
+  const used = story.sentences
+    .flatMap((/** @type {any} */ x) => x.tokens)
+    .filter((/** @type {any} */ w) => w.lemma && !w.name && !w.sound)
+    .map((/** @type {any} */ w) => ({ lemma: w.pos === 'prefix' ? `${w.lemma.replace(/-$/, '')}-` : w.lemma, pos: w.pos ?? null }));
+  await client.query('DELETE FROM story_lemmas WHERE story_id=$1', [story.id]);
+  const { rows } = await client.query(
+    `WITH used AS (SELECT lemma, pos, count(*)::int AS n FROM jsonb_to_recordset($2) AS u(lemma text, pos text) GROUP BY 1, 2),
+     matched AS (
+       SELECT u.lemma, u.n, (SELECT e.id FROM dict_entries e
+         WHERE e.lemma = u.lemma AND (u.pos IS NULL OR e.pos = u.pos) AND e.retired_at IS NULL
+         ORDER BY e.freq_rank NULLS LAST, e.id LIMIT 1) AS entry_id
+       FROM used u),
+     written AS (
+       INSERT INTO story_lemmas (story_id, entry_id, occurrences)
+       SELECT $1, entry_id, sum(n) FROM matched WHERE entry_id IS NOT NULL GROUP BY entry_id)
+     SELECT DISTINCT lemma FROM matched WHERE entry_id IS NULL ORDER BY lemma`,
+    [story.id, JSON.stringify(used)]
+  );
+  if (rows.length) console.warn(`WARN ${story.id}: not in the dictionary, so not in story_lemmas: ${rows.map((r) => r.lemma).join(', ')}`);
+}
+
+/** One story file, valid on its own. */
+export function readStory(/** @type {string} */ file) {
+  const parsed = storySchema.safeParse(loadYaml(file));
+  if (!parsed.success) {
+    throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+  }
+  return parsed.data;
+}
+
+/** The forms each level may use (content/wordlists/grammar-levels.yaml). */
+export function readGrammarLevels(/** @type {string} */ contentDir) {
+  const file = join(contentDir, 'wordlists', 'grammar-levels.yaml');
+  const parsed = grammarLevelsSchema.safeParse(loadYaml(file));
+  if (!parsed.success) {
+    throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+  }
+  return parsed.data;
+}
+
+/**
+ * Every cell of a table's `forms` columns must be the one certain form the dictionary has for that
+ * word and those tags, as for the drills. A wrong or doubtful form stops the import.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkTables(client, docs) {
+  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
+  if (n === 0) {
+    if (docs.length) console.warn('WARN the dictionary is empty: the forms in the grammar tables were not checked.');
+    return;
+  }
+  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.forms) continue;
+      const { lemma, pos, columns } = payload.forms;
+      const { rows } = await client.query(
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+         LEFT JOIN dict_forms f ON f.entry_id = e.id
+         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
+        [payload.rows.map((/** @type {string[]} */ row) => row[lemma])]
+      );
+      for (const row of payload.rows) {
+        const mine = rows.filter((r) => r.lemma === row[lemma]);
+        const at = `${d.file} block ${i}: "${row[lemma]}"`;
+        if (mine.length === 0) {
+          if (full) errors.push(`${at} is not in the dictionary`);
+          else console.warn(`WARN ${at} is not in the dictionary sample, so its forms were not checked.`);
+          continue;
+        }
+        for (const [c, tags] of Object.entries(columns)) {
+          const { form, problem } = certainForm(mine, { pos, tags });
+          const asked = `(${pos} [${tags.join(', ')}])`;
+          if (problem) errors.push(`${at} ${problem} ${asked}`);
+          else if (form !== row[Number(c)]) errors.push(`${at}: the table says "${row[Number(c)]}", the dictionary "${form}" ${asked}`);
+        }
+      }
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/**
+ * `handTyped` is for what the dictionary cannot check. A bare word that it has as a certain form, or
+ * as a word with forms, belongs in a table with `forms`. Phrases and endings (`-ban`) are not looked up.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkHandTyped(client, docs) {
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, lang, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.handTyped) continue;
+      const cells = payload.rows.flatMap((/** @type {string[]} */ row) => row.filter((cell, c) => lang[c] === 'hu' && /^\p{L}+$/u.test(cell)));
+      const { rows } = await client.query(
+        `SELECT f.form AS word FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
+           WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL
+         UNION
+         SELECT e.lemma FROM dict_entries e
+           WHERE e.lemma = ANY($1) AND e.retired_at IS NULL AND EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id)`,
+        [cells]
+      );
+      if (rows.length)
+        errors.push(`${d.file} block ${i}: handTyped is refused, as the dictionary can check ${rows.map((r) => `"${r.word}"`).join(', ')}: use forms`);
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** @type {ContentType} */
+const grammar = {
+  name: 'grammar',
+  folders: ['grammar'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'grammar');
+    const docs = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return docs;
+    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
+    const all = /** @type {any[]} */ ([]);
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = grammarSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      const topic = parsed.data;
+      if (`${topic.id}.yaml` !== f) throw new Error(`${file}: the id "${topic.id}" is the page's address and must be the file name`);
+      if (!skills.has(topic.skill)) throw new Error(`${file}: unknown skill tag "${topic.skill}" (see content/skills.yaml)`);
+      all.push({ ...topic, file });
+    }
+    // Checked with the drafts in hand: what passes here must also start where drafts are not imported.
+    const byId = new Map(all.map((t) => [t.id, t]));
+    const live = (/** @type {any} */ t) => t.status !== 'draft' && !t.retired;
+    for (const topic of all) {
+      for (const [field, id] of [...topic.related.map((/** @type {string} */ id) => ['related', id]), ...(topic.redirect ? [['redirect', topic.redirect]] : [])]) {
+        const target = byId.get(id);
+        if (!target) throw new Error(`${topic.file}: ${field}: there is no grammar topic "${id}"`);
+        const needsPublished = field === 'redirect' || live(topic);
+        if (needsPublished && !live(target)) throw new Error(`${topic.file}: ${field}: "${id}" is not a published page (draft or retired)`);
+      }
+      if (topic.status !== 'draft' || includeDrafts) docs.push(topic);
+    }
+    return docs;
+  },
+
+  async importAll(client, docs) {
+    // An address that was published stays: its page is kept, or retired in its file.
+    const kept = docs.filter((/** @type {any} */ d) => d.status !== 'draft').map((/** @type {{ id: string }} */ d) => d.id);
+    const vanishing = await client.query("SELECT id FROM grammar_topics WHERE status <> 'draft' AND id <> ALL($1) ORDER BY id", [kept]);
+    if (vanishing.rows.length)
+      throw new Error(
+        `published grammar pages would disappear: ${vanishing.rows.map((r) => `/grammar/${r.id}`).join(', ')}. ` +
+          'Keep each file under its id and its published status; to take a page down add `retired: true`, and `redirect: <id>` if another page replaces it.'
+      );
+    await checkTables(client, docs);
+    await checkHandTyped(client, docs);
+    for (const d of docs) {
+      const published = d.status !== 'draft';
+      const drill = await client.query("SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL AND (status <> 'draft' OR NOT $2)", [d.drill, published]);
+      // A retired page asks nothing, so it may outlive its drill and lessons.
+      if (!d.retired) {
+        if (!drill.rowCount) throw new Error(`${d.file}: there is no published drill "${d.drill}"`);
+        const found = (await client.query("SELECT id FROM lessons WHERE id = ANY($1) AND (status <> 'draft' OR NOT $2)", [d.lessons, published])).rows.map((r) => r.id);
+        const missing = d.lessons.find((/** @type {string} */ id) => !found.includes(id));
+        if (missing) throw new Error(`${d.file}: there is no published lesson "${missing}"`);
+      }
+      const hash = contentHash({ title: d.title, summary: d.summary, level: d.level, blocks: d.blocks });
+      const row = (await client.query('SELECT content_version, content_hash FROM grammar_topics WHERE id=$1', [d.id])).rows[0];
+      guardVersion('grammar topic', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      const blocks = d.blocks.map((/** @type {any} */ b, /** @type {number} */ i) => {
+        const payload = enrichBlock(b, `${d.file} block ${i}`);
+        return { type: b.type, payload: b.lang ? { ...payload, lang: b.lang } : payload };
+      });
+      await client.query(
+        `INSERT INTO grammar_topics (id, title, summary, level, skill, status, drill_id, lessons, related, blocks, sources, content_version, content_hash, retired, redirect_to)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+         ON CONFLICT (id) DO UPDATE SET title=$2, summary=$3, level=$4, skill=$5, status=$6, drill_id=$7, lessons=$8,
+           related=$9, blocks=$10, sources=$11, content_version=$12, content_hash=$13, retired=$14, redirect_to=$15`,
+        [d.id, d.title, d.summary, d.level, d.skill, d.status, drill.rowCount ? d.drill : null, d.lessons, d.related, JSON.stringify(blocks), JSON.stringify(d.sources),
+          d.version, hash, d.retired, d.redirect ?? null]
+      );
+    }
+    // Only drafts can be left over: they were never published.
+    await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1)', [docs.map((/** @type {{ id: string }} */ d) => d.id)]);
+    return `${docs.length} grammar topics`;
+  },
+
+  audioStrings: (docs) => docs.flatMap((/** @type {any} */ d) => blockAudio(d.blocks).map((/** @type {string} */ text) => ({ text, voices: 'paired' }))),
+
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ d) => {
+      const c = collector(d.file);
+      c.en(d.title, 'title');
+      c.en(d.summary, 'summary');
+      d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      return c.list;
+    });
+  },
+
+  items: (docs) =>
+    docs.flatMap((/** @type {any} */ { file, blocks }) =>
+      blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ file, at: `blocks[${i}]`, type: b.type, payload: b.payload }))
     )
 };
 
@@ -671,6 +1049,7 @@ const wordlists = {
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
+    if (existsSync(join(contentDir, 'wordlists'))) readGrammarLevels(contentDir);
     return {
       labelled: readLabelledLists(join(contentDir, 'wordlists')),
       dir: join(contentDir, 'wordlists'),
@@ -752,7 +1131,7 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, wordlists, drills, scenarios, writing];
+export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { stringify } from 'yaml';
+import { parse, stringify } from 'yaml';
 import { certainForm, fillSlot, wrongArticle } from '../../../../scripts/drill-frames.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import { collectAudio } from '../../../../scripts/audio-lib.mjs';
 
 const type = contentTypes.find((t) => t.name === 'drills')!;
 const form = { id: 'f1', ask: 'form', hu: 'A(z) ___ vagyok.', en: 'I am in the ___.', pos: 'noun', tags: ['inessive', 'sg'], fillers: { bolt: 'shop' } };
@@ -44,6 +47,40 @@ describe('drill files', () => {
   ])('are refused with %s', (_, drill, message) => {
     expect(() => discover(drill)).toThrow(message);
   });
+});
+
+describe('listening frames', () => {
+  const item = { hu: 'fél nyolc', en: '7:30', value: '7:30' };
+  const listen = { id: 'l', ask: 'listen', of: 'time', write: true, items: [item, { hu: 'nyolc óra', en: '8:00', value: '8:00', voice: 'm' }] };
+
+  it('are read, and ask for one voice per item', () => {
+    const docs = discover({ frames: [listen] });
+    expect(type.audioStrings(docs)).toEqual([
+      { text: 'fél nyolc', voices: 'single' },
+      { text: 'nyolc óra', voices: 'male' }
+    ]);
+    // Wanted both ways, a text gets the pair.
+    const both = [{ ...type, audioStrings: () => [{ text: 'a', voices: 'single' }, { text: 'a', voices: 'male' }], discover: () => docs }];
+    expect(collectAudio('unused', both as never)).toEqual([{ text: 'a', voices: 'paired' }]);
+  });
+
+  it.each([
+    ['the same thing said twice', { ...listen, items: [item, item] }, /the same thing said twice/],
+    ['write without a kind of quantity', { ...listen, of: undefined }, /write needs of/],
+    ['no value to judge', { ...listen, write: false, items: [{ hu: 'fél nyolc', en: '7:30' }] }, /of time needs a value like 7:30/],
+    ['an answer that is not an option', { ...listen, items: [{ ...item, options: ['7:30', '8:30'], answer: '9:30' }] }, /answer must be one of options/],
+    ['a price as a time', { ...listen, items: [{ ...item, value: '1500' }] }, /of time needs a value like 7:30/],
+    ['a time on the 24-hour clock', { ...listen, items: [{ ...item, value: '19:30' }] }, /of time needs a value like 7:30/],
+    ['two ways of saying one time', { ...listen, items: [item, { ...item, hu: 'hét óra harminc perc' }] }, /two items with the same value/],
+    ['a date to be typed', { ...listen, of: 'date', items: [{ hu: 'március tizenötödike', en: '15 March', value: '03-15' }] }, /a date is picked from options/],
+    ['an answer without options', { ...listen, items: [{ ...item, answer: '7:30' }] }, /answer must be one of options/]
+  ])('are refused with %s', (_, frame, message) => expect(() => discover({ frames: [frame] })).toThrow(message));
+});
+
+it('the documented listening example is a drill as it stands', () => {
+  const doc = readFileSync('../docs/content-authoring.md', 'utf8').split('### Listening: asking by ear')[1];
+  const { frames } = parse(doc.split('```yaml\n')[1].split('```')[0]);
+  expect(discover({ frames })[0].frames).toHaveLength(3);
 });
 
 describe('fillSlot', () => {

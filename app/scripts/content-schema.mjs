@@ -6,6 +6,8 @@
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
 import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+// @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
+import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
 export const PAYLOAD_SCHEMA_VERSION = 1;
 
@@ -427,8 +429,42 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
       options: z.array(z.string().min(1)).min(2),
       answer: z.string().min(1)
     })
+    .strict(),
+  z
+    .object({
+      id: kebab,
+      why: frameBase.why,
+      ask: z.literal('listen'),
+      // What was heard is a number, price, time or date: `value` is judged, not the spelling
+      of: z.enum(/** @type {['number', 'price', 'time', 'date']} */ ([...QUANTITY_KINDS])).optional(),
+      write: z.boolean().default(false), // also ask it the other way round: show `en`, type `hu`
+      items: z
+        .array(
+          z
+            .object({
+              hu: z.string().min(1), // what is said
+              en: z.string().min(1), // shown after the answer, and the question of `write`
+              value: z.string().min(1).optional(),
+              options: z.array(z.string().min(1)).min(2).optional(),
+              answer: z.string().min(1).optional(),
+              voice: z.enum(['n', 'm']).default('n'),
+              audio: z.string().optional() // added by the import
+            })
+            .strict()
+        )
+        .min(1)
+    })
     .strict()
 ]);
+
+// How `value` is written for each `of`
+const QUANTITY_VALUE = {
+  number: /^(0|[1-9]\d{0,5})$/,
+  price: /^(0|[1-9]\d{0,5})$/,
+  time: /^([1-9]|1[0-2]):[0-5]\d$/,
+  date: /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+};
+const QUANTITY_EXAMPLE = { number: '1500', price: '1500', time: '7:30', date: '03-15' };
 
 export const drillSchema = z
   .object({
@@ -452,8 +488,242 @@ export const drillSchema = z
         if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
       }
+      if (f.ask === 'listen') {
+        if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);
+        if (!unique(f.items.map((i) => i.value ?? i.hu))) fail(`frame ${f.id}: two items with the same value, which names the item`);
+        if (f.of === 'date' && f.items.some((i) => !i.options)) fail(`frame ${f.id}: a date is picked from options, so every item needs them`);
+        if (f.write && (!f.of || f.items.some((i) => !i.value))) fail(`frame ${f.id}: write needs of, and a value on every item`);
+        for (const i of f.items) {
+          if (i.options ? !i.options.includes(i.answer ?? '') || !unique(i.options) : i.answer !== undefined) {
+            fail(`frame ${f.id}, "${i.hu}": answer must be one of options, which must differ`);
+          }
+          if (f.of && !QUANTITY_VALUE[f.of].test(i.value ?? '')) fail(`frame ${f.id}, "${i.hu}": of ${f.of} needs a value like ${QUANTITY_EXAMPLE[f.of]}`);
+        }
+        continue;
+      }
       for (const word of f.ask === 'form' ? Object.keys(f.fillers) : [f.answer]) {
         if (wrongArticle(f.hu, word)) fail(`frame ${f.id}: "${fillSlot(f.hu, word)}" has the wrong article; write a(z) before the slot`);
       }
     }
+  });
+
+// ---- Grammar guide pages (content/grammar/<id>.yaml) ----
+
+const words = z.string().trim().min(1);
+const column = z.number().int().nonnegative();
+const tags = z
+  .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
+  .min(1)
+  .refine(unique, 'the same tag twice');
+
+const tablePayload = z
+  .object({
+    headers: z.array(words).min(2),
+    rows: z.array(z.array(words)).min(1),
+    audioColumns: z.array(column).optional(),
+    forms: z // the import compares these cells with the dictionary
+      .object({
+        lemma: column, // the column with the dictionary word
+        pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
+        columns: z.record(z.string().regex(/^\d+$/, 'a column number'), tags)
+      })
+      .strict()
+      .optional(),
+    handTyped: z // the exception, for Hungarian the dictionary cannot check
+      .object({ why: words.min(20, 'say why the dictionary cannot check this table'), reviewedBy: words })
+      .strict()
+      .optional()
+  })
+  .strict();
+
+/** Stricter than a lesson's blocks: a misspelt field must not be dropped silently. */
+const grammarBlockSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('prose'), payload: z.object({ text: words }).strict() }).strict(),
+  z.object({ type: z.literal('callout'), payload: z.object({ text: words }).strict() }).strict(),
+  z.object({ type: z.literal('example'), payload: z.object({ hungarian: words, english: words }).strict() }).strict(),
+  z.object({ type: z.literal('table'), lang: z.array(z.enum(['hu', 'en'])), payload: tablePayload }).strict()
+]);
+
+export const grammarSchema = z
+  .object({
+    id: kebab,
+    title: words,
+    summary: words.max(160, 'the summary is the page description: 160 characters at most'),
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    skill: words, // an id from content/skills.yaml
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    lessons: z.array(kebab).default([]).refine(unique, 'the same lesson twice'),
+    related: z.array(kebab).default([]).refine(unique, 'the same topic twice'),
+    drill: kebab,
+    retired: z.boolean().default(false), // the address answers "gone", or leads to `redirect`
+    redirect: kebab.optional(),
+    blocks: z.array(grammarBlockSchema).min(1)
+  })
+  .strict()
+  .superRefine((topic, ctx) => {
+    if (topic.related.includes(topic.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['related'], message: 'a topic is not related to itself' });
+    if (topic.redirect && !topic.retired) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['redirect'], message: 'only a retired page redirects' });
+    topic.blocks.forEach((block, i) => {
+      if (block.type !== 'table') return;
+      const { headers, rows, audioColumns = [], forms, handTyped } = block.payload;
+      const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['blocks', i], message });
+      if (block.lang.length !== headers.length) fail('lang needs one entry per column');
+      if (rows.some((row) => row.length !== headers.length)) fail('every row needs one cell per column');
+      const hungarian = block.lang.flatMap((l, c) => (l === 'hu' ? [c] : []));
+      if (audioColumns.some((c) => !hungarian.includes(c))) fail('only a hu column can have audio');
+      if (forms && handTyped) fail('forms and handTyped exclude each other');
+      if (!forms) {
+        if (hungarian.length && !handTyped) fail('a table with a hu column needs forms, or handTyped with why and reviewedBy');
+        return;
+      }
+      const checked = Object.keys(forms.columns).map(Number);
+      if (!hungarian.includes(forms.lemma)) fail('forms.lemma must be a hu column');
+      if (!checked.length || checked.some((c) => c === forms.lemma || !hungarian.includes(c))) fail('forms.columns must name other hu columns');
+      if (hungarian.some((c) => c !== forms.lemma && !checked.includes(c))) fail('every hu column must be forms.lemma or in forms.columns');
+    });
+  });
+
+// ---- stories (docs/story-authoring.md, "The story file") ----
+
+export const STORY_LEVELS = /** @type {const} */ (['A1', 'A2', 'B1', 'B2']);
+export const STORY_SERIES = /** @type {const} */ (['bedtime', 'budapest', 'real-life', 'hungary', 'classics', 'single']);
+/** Not a dictionary tag: a possessive ending with a case ending after it, `könyvemet` (my book, as an object). */
+export const POSSESSIVE_WITH_CASE = 'possessive-with-case';
+/** Nor is this: `látható` (can be seen), which the dictionary tags potential and present-participle. */
+export const POTENTIAL_PARTICIPLE = 'potential-participle';
+const COMBINATIONS = /** @type {const} */ ([POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE]);
+const grammarTag = z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS));
+
+// One accented letter can be written as two characters; clips and look-ups go by the exact text.
+const hungarian = z
+  .string()
+  .min(1)
+  .refine((s) => s === s.normalize('NFC'), 'accented letters must be single characters (Unicode NFC)')
+  .refine((s) => s === s.trim(), 'no spaces at the start or end');
+
+export const storyTokenSchema = z
+  .object({
+    t: hungarian.pipe(z.string().regex(/^[\p{L}\p{N}]+(?:[-–'’.:][\p{L}\p{N}]+)*$/u, 'a token is one word, without the punctuation around it')),
+    g: z.string().trim().min(1), // the English under the word
+    lemma: hungarian.optional(), // the dictionary form
+    parts: z.array(z.string().min(1)).min(1).optional(),
+    name: z.literal(true).optional(),
+    sound: z.literal(true).optional(),
+    // The author's answers to `stories:check`, needed only where it asks.
+    pos: z.string().min(1).optional(),
+    tags: z.array(grammarTag).optional(),
+    checked: z.string().trim().min(1).optional()
+  })
+  .strict()
+  .superRefine((w, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (w.parts && w.parts.join('') !== w.t) fail(`"${w.t}": parts join to "${w.parts.join('')}"`);
+    if (w.name && w.sound) fail(`"${w.t}": a name or a sound word, not both`);
+    if (!w.lemma && !w.name && !w.sound) fail(`"${w.t}" needs a lemma`);
+    if (w.name && !/^\p{Lu}/u.test(w.t)) fail(`"${w.t}": a name starts with a capital letter`);
+  });
+
+/** Why the tokens are not exactly the words of the sentence, in order; undefined when they are. */
+function tokenProblem(/** @type {string} */ hu, /** @type {{ t: string }[]} */ tokens) {
+  let at = 0;
+  for (const [i, { t }] of tokens.entries()) {
+    const gap = /^[\s\p{P}]*/u.exec(hu.slice(at))?.[0].length ?? 0;
+    // Without a gap the "token" is the rest of the word before it.
+    if (!hu.startsWith(t, at + gap) || (i > 0 && gap === 0)) return `expected the token "${t}" at "${hu.slice(at)}"`;
+    at += gap + t.length;
+  }
+  return /^[\s\p{P}]*$/u.test(hu.slice(at)) ? undefined : `no token for "${hu.slice(at).trim()}"`;
+}
+
+const storySentence = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'sentence id must be kebab-case'),
+    hu: hungarian,
+    en: z.string().trim().min(1),
+    speaker: z.enum(['a', 'b']).nullable().default(null),
+    tokens: z.array(storyTokenSchema).min(1)
+  })
+  .strict()
+  .superRefine((s, ctx) => {
+    const problem = tokenProblem(s.hu, s.tokens);
+    if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${s.id}: ${problem}` });
+  });
+
+// `srs` is left out of the exercise format on purpose: an answer in a story moves no review card.
+const storyQuestion = z
+  .object({
+    id: examKey,
+    type: z.enum(['mcq', 'dropdown', 'fill_blank']),
+    // The language of the prompt and of the choices: nothing may guess it. The answer of a fill_blank is
+    // Hungarian; translation and hint are English.
+    lang: z.object({ prompt: z.enum(['en', 'hu']), options: z.enum(['en', 'hu']).optional() }).strict(),
+    skills: skillTags,
+    payload: z.unknown()
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.type !== 'fill_blank' && !q.lang.options)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['lang', 'options'], message: `${q.type}: say which language the options are in` });
+    const result = examItemPayloads[q.type].safeParse(q.payload);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['payload', ...issue.path], message: `${q.type}: ${issue.message}` });
+  });
+
+export const storySchema = z
+  .object({
+    id: z.string().regex(/^story-[a-z0-9]+(-[a-z0-9]+)*$/, 'a story id is story-<slug>'),
+    title: hungarian,
+    titleEn: z.string().trim().min(1),
+    level: z.enum(STORY_LEVELS),
+    series: z.enum(STORY_SERIES),
+    position: z.number().int().nonnegative().default(0), // order within the series
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    minutes: z.number().int().positive(),
+    illustration: illustrationSchema.optional(),
+    newWords: z.array(hungarian).max(8, 'at most 8 new words').default([]),
+    newGrammar: z.array(z.union([grammarTag, z.enum(COMBINATIONS)])).default([]),
+    sources: z.array(z.string()).default([]),
+    provenance: z.record(z.string()).default({}),
+    sentences: z.array(storySentence).min(1),
+    questions: z.array(storyQuestion).min(3).max(5).optional(),
+    phrases: z.array(z.object({ hu: hungarian, en: z.string().trim().min(1) }).strict()).min(3).max(5).optional()
+  })
+  .strict()
+  .superRefine((s, ctx) => {
+    const fail = (/** @type {string} */ message) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
+    if (!unique(s.sentences.map((x) => x.id))) fail('duplicate sentence id');
+    if (!unique((s.questions ?? []).map((q) => q.id))) fail('duplicate question id');
+    if (!unique(s.newWords)) fail('a new word is listed twice');
+    const lemmas = new Set(s.sentences.flatMap((x) => x.tokens.map((w) => w.lemma)));
+    for (const word of s.newWords) if (!lemmas.has(word)) fail(`new word "${word}" is the lemma of no token`);
+  });
+
+/** content/wordlists/grammar-levels.yaml: the lowest level at which a story may use each form. */
+export const grammarLevelsSchema = z
+  .object({
+    tags: z.record(
+      z
+        .object({
+          level: z.enum(STORY_LEVELS).nullable(), // null: the course does not teach it
+          lesson: z.string().min(1).nullable(),
+          example: z.string().min(1),
+          note: z.string().min(1).optional()
+        })
+        .strict()
+        .refine((r) => (r.level === null) === (r.lesson === null), 'a level needs a lesson, and a form without one has neither')
+    ),
+    setForms: z.array(z.object({ form: hungarian, level: z.enum(STORY_LEVELS), lesson: z.string().min(1), en: z.string().min(1) }).strict())
+  })
+  .strict()
+  .superRefine((g, ctx) => {
+    const known = [...CANONICAL_TAGS, ...COMBINATIONS];
+    const missing = known.filter((t) => !(t in g.tags));
+    const extra = Object.keys(g.tags).filter((t) => !known.includes(t));
+    if (missing.length || extra.length)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `missing: ${missing.join(', ') || 'none'}; not a tag: ${extra.join(', ') || 'none'}` });
   });

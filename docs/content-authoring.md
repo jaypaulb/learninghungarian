@@ -33,7 +33,7 @@ app/content/
 
 ## Adding a content type
 
-The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)) and `drills` claims `drills`.
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `drills` claims `drills` and `grammar` claims `grammar`.
 
 To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
 
@@ -110,7 +110,7 @@ Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints
 
 A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
 
-A complete drill, with one frame of each kind (`drills/inessive.yaml` is a real one):
+A complete drill, with a frame of each of the sentence kinds (for listening, see [Listening](#listening-asking-by-ear)) (`drills/inessive.yaml` is a real one):
 
 ```yaml
 id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
@@ -141,6 +141,50 @@ frames:
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
 **One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
+
+### Listening: asking by ear
+
+An `ask: listen` frame speaks a text. The learner types it, or picks what it means. Each entry of `items` is one item, with a clip of its own. A worked example:
+
+```yaml
+frames:
+  - id: prices
+    ask: listen
+    of: price          # optional: number | price | time | date. What was heard is then judged as a quantity, see below
+    write: true        # optional, needs `of`: also ask it the other way round, showing `en` and asking for `hu`
+    items:
+      - { hu: "ezerötszáz forint", en: "1500 Ft", value: "1500" }
+  - id: times
+    ask: listen
+    of: time
+    items:
+      - { hu: "fél nyolc", en: "7:30", value: "7:30", voice: m }   # voice: n (default) or m
+  - id: dates
+    ask: listen
+    of: date           # a date is always picked, never typed
+    items:
+      - { hu: "március tizenötödike", en: "15 March", value: "03-15",
+          options: ["15 March", "13 March", "15 May", "30 March"], answer: "15 March" }
+```
+
+- `hu` is what is said, and the sentence shown after the answer. `en` is shown with it, and is the question of `write`.
+- Without `of` and `options`, the learner types the Hungarian they heard, checked like any other typed answer (accent-aware).
+- `value` is digits: a number or price as `1500`, a time as `7:30` on the 12-hour clock, a date as `03-15`; the import checks it against `of`, and refuses two items with one value. It ends the item's ref (`drill:<drill>:<frame>:<value>`, and `…:write-<value>`), so never change one that has been released.
+- Clips: every `hu` gets one, from the voice of its item, so that a drill mixes two speakers. `audio:generate` makes them, `audio:qa` checks them, and the import fails on a missing one. An item stored without a clip is never asked.
+- One or two words are judged by `audio:qa` on length and pauses only. For numbers, also read what the transcriber hears: it catches a garbled take that those checks pass.
+
+**What counts as the same answer** for `of` (`classifyQuantity` in `src/lib/engine/numbers-hu.ts`, with its tests). A correct answer is never marked wrong for the way it is written:
+
+- **numbers and prices:** `1500`, `1 500`, `1.500`, `1,500`, `12 ezer`; for a price also with `Ft`, `HUF`, `forint`, `,-` or `,00`;
+- **times:** `7:30`, `19:30`, `7.30`, `7h30`, `730`, `7 30`, `7 óra 30 perc`, `fél 8`; for a full hour `8` or `8 óra`; for twelve also `dél` and `éjfél`. A clip says neither morning nor evening, so both are right;
+- **words, always accepted:** what was said, with or without spaces and hyphens, `egyezer` for `ezer`, a price with or without `forint`, a time also in its `óra … perc` wording;
+- **`két` and `kettő`:** in a listening question either will do, anywhere. In a `write` question `két` is right only before a noun (`két forint`, where `kettő` may stand too); alone it is `kettő`;
+- words without their accents, or with a wrong one, are "check your accents", as everywhere;
+- in a `write` item the digits are the question, so only words count.
+
+A date item has `options`; there is no typed date. If a clip will not play, the round offers to skip the item, and records nothing.
+
+The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
 
 ### The form comes from the dictionary
 
@@ -197,7 +241,6 @@ A package that needs one of these adds it as a [kind of frame](#adding-a-kind-of
 
 - **Two slots in one sentence** (`Budapest___ Szeged___`, from Budapest to Szeged). `fillSlot` and the schema want exactly one `___`. Until then, ask for the two together with `ask: choice`, or write two frames. To add it: a variant with a list of slots, each with its own `pos` and `tags`, and an item of type `dialogue` (one gap per slot, each on a line of its own unless the package changes that). An item's ref has room for one filler, so a frame needs a fixed pair of words, or pairs with a name.
 - **Several correct answers** (`írj` and `írjál`, both "write!"). An item has one `answer`, and the import refuses a filler with two spellings. That rules out nearly every verb in the second person singular of the imperative. Until then, choose another word. To add it: `fill_blank` gets an optional list of further answers in `exercisePayloads`, `classifyAnswer` accepts any of them, and only then may the rule above let such a filler through, for a frame that asks for it.
-- **A listening prompt** (hear a price, type it). To add it: a variant with the text to be spoken, an item of type `listening`, and step 3 below for the clips. An item whose clip is missing must be left out in `ITEMS`.
 - **An ordering task** (put the words in order). To add it: a variant with the words and the sentence, and an item of type `sentence_build`. That type accepts one order only, so the sentence must have no other natural order.
 
 ### Adding a kind of frame
@@ -210,6 +253,141 @@ A new `ask` needs no table, page or endpoint, only:
 4. a test of each, and a line here.
 
 To put a round on another page, load `buildRound(drillId, userId, size)` on the server and pass the items to `DrillRound` (`$lib/drills/DrillRound.svelte`), as `routes/practice/[drillId]` does.
+
+## Grammar guide pages
+
+`content/grammar/<id>.yaml` makes the page `/grammar/<id>`: one grammar point, explained, with a table, examples with audio and a round of five sentences from a drill. The schema is `grammarSchema` in `scripts/content-schema.mjs`; unknown fields are refused. The area is behind the `grammar` switch in `PUBLIC_FEATURES`. A published page is public, in the sitemap and indexed; a `draft` is never imported in production.
+
+### Fields
+
+| Field | What it is |
+|---|---|
+| `id` | kebab-case, and the file name without `.yaml`. It is the page's address: **never change it once published**, or the address dies. |
+| `title` | The `h1`, the list entry and the search text. English, with the endings named: `In something: -ban and -ben`. |
+| `summary` | One sentence, at most 160 characters. It is shown under the title and is the page's description for search engines. |
+| `level` | `A1` to `C2`. The index is grouped by it. |
+| `skill` | A tag from `content/skills.yaml`. |
+| `version` | Raise it whenever `title`, `summary`, `level` or `blocks` change. |
+| `status` | `draft`, `reviewed` or `community_verified`, as for lessons ([review gate](#the-moe-validation-gate-mandatory-before-status-reviewed)). |
+| `sources`, `provenance` | As for lessons. |
+| `retired`, `redirect` | See [Taking a page down](#taking-a-page-down). |
+| `drill` | **Required.** The `id` of a [drill](#drills) that practises the point. It must be published, so a reviewed page needs a reviewed drill: write the drill first. |
+| `lessons` | Ids of the lessons that teach the point. The page lists them under "Taught in", and each of those lessons links back under "Grammar". The link is set here only; do not edit the lesson. |
+| `related` | Ids of other grammar pages, listed under "Related". The link is one way: name it on both pages if it should go both ways. |
+| `blocks` | What the page says, in order: the four block types of lessons. |
+
+A missing drill, lesson or related page stops the import, which in production stops the container: check with `npm run content:import` before you push. A page that is not a `draft` may name only published drills, lessons and pages, also on your machine where drafts are imported.
+
+### Taking a page down
+
+A published address never just disappears: the import refuses to run if a published page's file is deleted, renamed or set back to `draft`. Keep the file and add `retired: true`. The address then answers 410 (gone), or with `redirect: <id>` sends visitors to that published page. A retired page is in no list and not in the sitemap. To rename a page, copy it to the new file and id, and retire the old one with `redirect`. The import can only see this against a database that already has the page, so your own fresh database will not warn you.
+
+### Blocks
+
+`prose` (`text`) and `callout` (`text`) are **English**, plain text without markup. A Hungarian word in them is only checked if it has an accented letter, so keep Hungarian sentences in examples and tables. `example` (`hungarian`, `english`) always has audio.
+
+`table` has `lang` (`hu` or `en`, one per column) beside its `payload`, and in the payload `headers`, `rows` and optionally `audioColumns` (numbers of `hu` columns, from 0). Every `hu` cell is marked as Hungarian on the page, so that screen readers pronounce it; never put Hungarian in an `en` column. Every table with a `hu` column says how its Hungarian is checked, with one of:
+
+- **`forms` (use this for every paradigm).** `lemma` is the column with the dictionary word, `pos` its part of speech, and `columns` gives each other `hu` column its grammar tags (the tags of [drills](#the-form-comes-from-the-dictionary)). The import compares every cell with the dictionary and refuses the file when a cell differs, the dictionary has two such forms, or only a doubtful one. Type the form; the import proves it. Every `hu` column must be the lemma or be listed. A cell is the bare form, without article or punctuation.
+- **`handTyped`, the exception**, only for what the dictionary cannot check: endings on their own (`-ban`) and phrases. It needs `why` (a sentence) and `reviewedBy` (who checked these cells):
+
+  ```yaml
+  handTyped: { why: "phrases with an article, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+  ```
+
+  The import refuses it when a one-word `hu` cell is a word or certain form the dictionary has: use `forms` then. What remains goes through the content checks' spelling like any Hungarian.
+
+With an empty or sample dictionary these checks are skipped or partial, and production imports what it is given: run the import once with `scripts/dev-setup.sh --reset-db --with-dictionary` before you finish a page, and read its output.
+
+Examples are typed by hand too, and are checked the same way: spelling, words and the model review. Reuse reviewed sentences from lessons where you can: they need no new review and their audio exists. New audio is made as in [Audio](#audio) (`npm run audio:generate -- --bundle <name>`, then `audio:qa` and `audio:push`); the import fails without it.
+
+### Links to words
+
+A page has no field for words. The words of a `forms` table are its `lemma` column, stored with the page, which is where word pages can link from and to once the dictionary area exists. Do not write addresses in the text.
+
+### What a page cannot express yet
+
+- A highlighted ending, or any other markup, inside an example, a paragraph or a cell.
+- Headings, lists, or a language mark on a Hungarian word inside `prose` or `callout`.
+
+### House style
+
+- At most 250 words of explanation (`prose` and `callout` together).
+- Lead with what it means in English, then the shape.
+- One table. Two are accepted by the import but are against the style: usually it is two pages.
+- Three to six examples.
+- One callout, for the single trap.
+- Cite a section number only if you have checked it in the book.
+
+### A complete example
+
+This is `content/grammar/inessive.yaml`, as published:
+
+```yaml
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: inessive
+title: "In something: -ban and -ben"
+summary: "To say that something is inside something else, Hungarian usually adds -ban or -ben to the noun instead of using a word for in."
+level: A2
+skill: inessive-superessive
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-location-cases]
+related: []
+drill: drill-inessive
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Where English puts "in" before a noun, Hungarian usually puts an ending on it. The ending
+        answers the question "where?": inside what place or thing somebody or something is. Some place
+        names take another ending instead, as in Budapesten (in Budapest).
+  - type: prose
+    payload:
+      text: >-
+        There are two shapes, and vowel harmony picks one. A noun with only back vowels takes -ban,
+        and a noun with only front vowels usually takes -ben. A noun with back vowels and only i or é besides them
+        also usually takes -ban. A final -a or -e becomes long before the ending.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "With -ban or -ben"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns: { "2": [inessive, sg] }
+      audioColumns: [2]
+      rows:
+        - ["ház", "house", "házban"]
+        - ["bolt", "shop", "boltban"]
+        - ["szoba", "room", "szobában"]
+        - ["kert", "garden", "kertben"]
+        - ["étterem", "restaurant", "étteremben"]
+  - type: example
+    payload:
+      hungarian: "A kulcs a táskámban van."
+      english: "The key is in my bag."
+  - type: example
+    payload:
+      hungarian: "Könyvelő vagyok, egy irodában dolgozom."
+      english: "I am an accountant; I work in an office."
+  - type: example
+    payload:
+      hungarian: "Szerintem a városban jobb élni, mert minden közel van."
+      english: "I think it is better to live in the city, because everything is close."
+  - type: callout
+    payload:
+      text: >-
+        Do not mix up where something is with where it is going. -ban and -ben mean in. Into is another
+        pair of endings, -ba and -be, without the n.
+```
 
 ## Skill tags
 

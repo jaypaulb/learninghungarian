@@ -1,0 +1,17 @@
+# Fails the grammar check at A1: a conditional and an infinitive. The sentence is from lesson b1-conditional.
+id: story-too-hard-grammar
+title: "Elnézést"
+titleEn: "Excuse me"
+level: A1
+series: single
+version: 1
+minutes: 1
+newWords: [segít]
+sentences:
+  - id: s1
+    hu: "Elnézést, tudna segíteni?"
+    en: "Excuse me, could you help me?"
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézést" }
+      - { t: "tudna", g: "could", lemma: "tud" }
+      - { t: "segíteni", g: "to help", lemma: "segít" }

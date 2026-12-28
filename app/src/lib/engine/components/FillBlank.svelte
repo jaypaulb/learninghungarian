@@ -1,14 +1,16 @@
 <script lang="ts">
+  import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
   import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; answer: string; translation?: string; hint?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, onResult }: { payload: { prompt: string; answer: string; translation?: string; hint?: string; quantity?: { of: QuantityKind; value: string; said: string; wordsOnly: boolean }; wide?: boolean }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let value = $state('');
   let result = $state<AnswerClass | null>(null);
   let revealed = $state(false);
 
   function check() {
-    result = classifyAnswer(value, payload.answer);
+    const q = payload.quantity;
+    result = q ? classifyQuantity(value, q.of, q.value, q.said, q.wordsOnly) : classifyAnswer(value, payload.answer);
     onResult?.(result, undefined, value);
   }
 </script>
@@ -19,7 +21,7 @@
       {part}{#if i < payload.prompt.split('___').length - 1}<input
           bind:value
           onkeydown={(e) => e.key === 'Enter' && check()}
-          class="mx-1 w-32 rounded-md border border-slate-300 px-3 py-1 text-center"
+          class="mx-1 {payload.wide ? 'w-full max-w-sm' : 'w-32'} rounded-md border border-slate-300 px-3 py-1 text-center"
           aria-label="answer"
         />{/if}
     {/each}

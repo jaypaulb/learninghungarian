@@ -16,13 +16,14 @@ import {
   index,
   serial,
   boolean,
-  check,
-  numeric
+  numeric,
+  check
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
+import type { Illustration, StoryPhrase, StorySeries, StoryToken } from '../../engine/story';
 import type { WritingFeedback, WritingScores } from '../../writing';
 
 // Minimal table proving migrations run end-to-end.
@@ -164,17 +165,56 @@ export const assessments = pgTable('assessments', {
   position: integer('position').notNull().default(0)
 });
 
-// An exercise belongs to a lesson OR an assessment (exactly one set).
-export const exercises = pgTable('exercises', {
+// Graded stories (content/stories/, docs/story-authoring.md). Sentences are replaced on every import.
+export const stories = pgTable('stories', {
   id: text('id').primaryKey(),
-  lessonId: text('lesson_id').references(() => lessons.id),
-  assessmentId: text('assessment_id').references(() => assessments.id),
-  position: integer('position').notNull(),
-  type: text('type').notNull(),
-  payloadSchemaVersion: integer('payload_schema_version').notNull().default(1),
-  payload: jsonb('payload').notNull(),
-  contentVersion: integer('content_version').notNull().default(1)
+  title: text('title').notNull(),
+  titleEn: text('title_en').notNull(),
+  level: cefrTier('level').notNull(),
+  series: text('series').$type<StorySeries>().notNull(),
+  position: integer('position').notNull(), // within the series
+  status: lessonStatus('status').notNull(),
+  contentVersion: integer('content_version').notNull(),
+  minutes: integer('minutes').notNull(),
+  illustration: jsonb('illustration').$type<Illustration>(),
+  newWords: jsonb('new_words').$type<string[]>().notNull(), // dictionary forms
+  phrases: jsonb('phrases').$type<StoryPhrase[]>().notNull(),
+  provenance: jsonb('provenance').$type<Record<string, string>>().notNull()
 });
+
+export const storySentences = pgTable(
+  'story_sentences',
+  {
+    storyId: text('story_id')
+      .notNull()
+      .references(() => stories.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+    sid: text('sid').notNull(), // the sentence's id in the file, unique within the story
+    hu: text('hu').notNull(),
+    en: text('en').notNull(),
+    speaker: text('speaker', { enum: ['a', 'b'] }), // dialogues only
+    tokens: jsonb('tokens').$type<StoryToken[]>().notNull()
+  },
+  (t) => [primaryKey({ columns: [t.storyId, t.position] })]
+);
+
+// An exercise belongs to exactly one of a lesson, an assessment or a story. A story's current questions
+// are the rows whose content_version is the story's: older ones stay because answers refer to them.
+export const exercises = pgTable(
+  'exercises',
+  {
+    id: text('id').primaryKey(),
+    lessonId: text('lesson_id').references(() => lessons.id),
+    assessmentId: text('assessment_id').references(() => assessments.id),
+    storyId: text('story_id').references(() => stories.id),
+    position: integer('position').notNull(),
+    type: text('type').notNull(),
+    payloadSchemaVersion: integer('payload_schema_version').notNull().default(1),
+    payload: jsonb('payload').notNull(),
+    contentVersion: integer('content_version').notNull().default(1)
+  },
+  (t) => [check('exercises_one_owner', sql`num_nonnulls(${t.lessonId}, ${t.assessmentId}, ${t.storyId}) = 1`)]
+);
 
 export const srsItems = pgTable('srs_items', {
   id: text('id').primaryKey(),
@@ -464,6 +504,26 @@ export const drillFrames = pgTable(
   (t) => [primaryKey({ columns: [t.drillId, t.id] })]
 );
 
+// Grammar guide pages (content/grammar/). Nothing refers to a row, so a page that leaves the content
+// is deleted on the next import. The id is the page's address.
+export const grammarTopics = pgTable('grammar_topics', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  summary: text('summary').notNull(),
+  level: cefrTier('level').notNull(),
+  skill: text('skill').notNull(), // an id from content/skills.yaml
+  status: lessonStatus('status').notNull(),
+  drillId: text('drill_id').references(() => drills.id), // null only for a retired page
+  retired: boolean('retired').notNull().default(false),
+  redirectTo: text('redirect_to'), // where a retired page's address leads; null: gone
+  lessons: text('lessons').array().notNull(),
+  related: text('related').array().notNull(),
+  blocks: jsonb('blocks').$type<{ type: string; payload: Record<string, unknown> }[]>().notNull(),
+  sources: jsonb('sources').$type<string[]>().notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull()
+});
+
 // ---------------------------------------------------------------------------
 // Dictionary (W02), derived from Wiktionary (CC BY-SA). Seeded by
 // `npm run dict:import`, never at container start. No extensions: the
@@ -508,6 +568,22 @@ export const dictForms = pgTable(
   },
   // The key starts with `form`, so it also serves exact (accented) look-ups.
   (t) => [unique().on(t.form, t.entryId, t.tags), index().on(t.formPlain), index().on(t.entryId)]
+);
+
+// How often each dictionary word occurs in a story, filled at import from the tokens' lemmas. Empty
+// until the content is imported on a database that has the dictionary.
+export const storyLemmas = pgTable(
+  'story_lemmas',
+  {
+    storyId: text('story_id')
+      .notNull()
+      .references(() => stories.id, { onDelete: 'cascade' }),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    occurrences: integer('occurrences').notNull()
+  },
+  (t) => [primaryKey({ columns: [t.storyId, t.entryId] })]
 );
 
 export const dictMeta = pgTable('dict_meta', {
