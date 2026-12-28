@@ -24,6 +24,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { env } from '$env/dynamic/public';
+  import { savedHere } from '$lib/offline/status';
   import PlayIcon from './PlayIcon.svelte';
 
   let { sentences, audio = $bindable(), ready }: { sentences: { sid: string; audioUrl: string | null }[]; audio: StoryAudio; ready: boolean } = $props();
@@ -61,7 +62,11 @@
     audio.playing = true;
     inBothVoices = true;
     load();
-    if (through && next >= 0) upcoming = new Audio(address(next));
+    if (through && next >= 0) {
+      upcoming = new Audio();
+      upcoming.crossOrigin = player.crossOrigin;
+      upcoming.src = address(next);
+    }
   }
 
   function load() {
@@ -143,6 +148,7 @@
 <!-- Headphones and media keys also play and pause. -->
 <audio
   bind:this={player}
+  crossorigin={$savedHere ? 'anonymous' : undefined}
   onplay={() => (loaded === audio.current ? (audio.playing = true) : resume())}
   onpause={() => player.paused && !player.ended && loaded === audio.current && (audio.playing = false)}
   onended={done}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
   import { handOver } from '$lib/follow-up';
 
   // `saved` settles when the answer has reached the server, which explains only answered exercises.
@@ -32,7 +33,7 @@
       if (res.ok) ({ explanation: text, followUp } = body);
       else problem = body?.message ?? UNAVAILABLE;
     } catch {
-      problem = UNAVAILABLE;
+      problem = $offline ? NEEDS_CONNECTION : UNAVAILABLE;
     } finally {
       busy = false;
     }
