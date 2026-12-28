@@ -1,0 +1,231 @@
+id: story-az-uj-szomszedok
+title: "Az új szomszédok"
+titleEn: "The new neighbours"
+level: A1
+series: budapest
+position: 20
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["szomszéd", "emelet", "lift", "fáradt"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Nyár van. Jönnek az új szomszédok: egy férfi, egy nő és két gyerek."
+    en: "It is summer. The new neighbours are coming: a man, a woman and two children."
+    tokens:
+      - { t: "Nyár", g: "summer", lemma: "nyár" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Jönnek", g: "come", lemma: "jön", parts: ["Jön", "nek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "gyerek", g: "children", lemma: "gyerek" }
+  - id: s2
+    hu: "– Első emelet..."
+    en: "\"First floor...\""
+    tokens:
+      - { t: "Első", g: "first", lemma: "első" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s3
+    hu: "– Második emelet..."
+    en: "\"Second floor...\""
+    tokens:
+      - { t: "Második", g: "second", lemma: "második" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s4
+    hu: "– Harmadik emelet! Hol van a lift?"
+    en: "\"Third floor! Where is the lift?\""
+    tokens:
+      - { t: "Harmadik", g: "third", lemma: "harmadik" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+  - id: s5
+    hu: "– Nincs lift! – Lili nevet."
+    en: "\"There's no lift!\" Lili laughs."
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s6
+    hu: "David az ajtóban áll."
+    en: "David is standing in the doorway."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s7
+    hu: "– Jó napot! David vagyok."
+    en: "\"Hello! I'm David.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s8
+    hu: "– Jó napot! Fáradt vagyok."
+    en: "\"Hello! I'm tired.\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s9
+    hu: "– Fáradt? Szép név!"
+    en: "\"Tired? A nice name!\""
+    tokens:
+      - { t: "Fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "Szép", g: "nice", lemma: "szép" }
+      - { t: "név", g: "name", lemma: "név" }
+  - id: s10
+    hu: "– Nem, nem! Péter vagyok. És ő a feleségem, Zsófi."
+    en: "\"No, no! I'm Péter. And this is my wife, Zsófi.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nem", g: "no", lemma: "nem" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+  - id: s11
+    hu: "David teát és tortát hoz."
+    en: "David brings tea and cake."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s12
+    hu: "– Köszönöm! Nagyon finom a torta! És ön nagyon jól beszél magyarul!"
+    en: "\"Thank you! The cake is very tasty! And you speak Hungarian very well!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "beszél", g: "you speak (polite)", lemma: "beszél" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+  - id: s13
+    hu: "– Köszönöm! Hányadik emelet?"
+    en: "\"Thank you! Which floor?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Hányadik", g: "which (in order)", lemma: "hányadik" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s14
+    hu: "– A negyedik!"
+    en: "\"The fourth!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "negyedik", g: "fourth", lemma: "negyedik" }
+  - id: s15
+    hu: "– Jaj, még egy emelet!"
+    en: "\"Oh no, one more floor!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "emelet", g: "floor", lemma: "emelet" }
+  - id: s16
+    hu: "– Semmi baj! – David nevet. – Itt mindenki segít!"
+    en: "\"No problem!\" David laughs. \"Everyone helps here!\""
+    tokens:
+      - { t: "Semmi", g: "no", lemma: "semmi" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "David", g: "David", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s17
+    hu: "Jön Kati néni."
+    en: "Here comes Auntie Kati."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s18
+    hu: "– Tea és torta? Én is mindig teát és tortát hozok!"
+    en: "\"Tea and cake? I always bring tea and cake too!\""
+    tokens:
+      - { t: "Tea", g: "tea", lemma: "tea" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hozok", g: "I bring", lemma: "hoz", parts: ["hoz", "ok"] }
+  - id: s19
+    hu: "– David, most te vagy az új „Kati néni”!"
+    en: "\"David, now you are the new Auntie Kati!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is coming up the stairs?"
+      options: ["New neighbours", "Friends of Lili's", "Two doctors"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which word does David call \"a nice name\"?"
+      options: ["Péter", "Tired", "Zsófi"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does David bring?"
+      options: ["Bread and water", "A chair", "Tea and cake"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is David called the new \"Auntie Kati\"?"
+      options: ["David is a woman.", "David is tired.", "David welcomes new people with tea and cake, like her."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Fáradt vagyok.", en: "I'm tired." }
+  - { n: 2, hu: "Ő a feleségem.", en: "This is my wife." }
+  - { n: 3, hu: "Harmadik emelet!", en: "Third floor!" }
+  - { n: 4, hu: "Itt mindenki segít!", en: "Everyone helps here!" }
