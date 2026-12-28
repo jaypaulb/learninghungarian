@@ -164,6 +164,9 @@
       <p>
         Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
         with an asterisk belongs to a less common word that is spelled the same.
+        Some pairs are ordered by how often each form appears in film subtitles. Native speakers can check
+        these under “Usual forms only” in the review queue. They can confirm the order, reverse it or say
+        both forms are equally usual. Corrections appear after a maintainer updates the dictionary.
       </p>
       <p>
         Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
