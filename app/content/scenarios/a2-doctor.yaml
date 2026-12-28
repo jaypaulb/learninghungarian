@@ -6,9 +6,9 @@ setting: A doctor's surgery. The doctor has just called you in.
 aiRole: the doctor
 learnerRole: a patient who feels unwell
 goals:
-  - say what is wrong
-  - say since when
-  - find out what you should do
+  - name at least one symptom
+  - say when it started or how long you have had it
+  - ask what you should do
 opening:
   hu: Jó napot kívánok! Mi a panasza?
   en: Good day! What seems to be the problem?
@@ -22,7 +22,7 @@ phrases:
   - { hu: Mit tegyek?, en: What should I do? }
   - { hu: Kaphatok receptet?, en: Could I have a prescription? }
 maxTurns: 12
-version: 1
+version: 2
 status: reviewed
 sources:
   - "MagyarOK A2 — units on health and the doctor"

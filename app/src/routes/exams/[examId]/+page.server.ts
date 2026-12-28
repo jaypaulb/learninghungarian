@@ -22,8 +22,10 @@ export const load: PageServerLoad = async ({ locals, params }) => {
       notScored: a.scores?.sections.filter((s) => s.notScored).map((s) => s.title) ?? [],
       estimated:
         a.scores?.sections
-          .filter((s) => s.available && a.state.paper.sections.some((p) => p.id === s.id && p.kind === 'writing'))
+          .filter((s) => s.available && a.state.paper.sections.some((p) => p.id === s.id && (p.kind === 'writing' || p.kind === 'speaking')))
           .map((s) => s.title) ?? [],
+      // An AI's estimate of speaking is never counted up as rules "passed".
+      speakingEstimate: Object.values(a.state.speaking ?? {}).some((t) => t.marks),
       got: a.scores?.sections.reduce((n, s) => n + (s.available ? s.got : 0), 0) ?? 0,
       max: a.scores?.sections.reduce((n, s) => n + (s.available ? s.max : 0), 0) ?? 0
     }))

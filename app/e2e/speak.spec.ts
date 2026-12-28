@@ -5,18 +5,18 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { allowMicrophone, holdMicrophone } from './helpers/microphone';
 
 const email = () => `e2e-talk-${crypto.randomUUID()}@example.com`;
 // The microphone is Chromium's silent stand-in. launchOptions replace the config's, so muted again.
 test.use({ launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } });
 
 const feedback = {
-  goalsMet: [true, true, true],
   corrections: [{ line: 0, said: 'Kérek egy kávé.', better: 'Kérek egy kávét.', why: 'What you ask for takes -t.', skill: 'accusative' }],
   words: [{ hu: 'kávé', en: 'coffee' }]
 };
@@ -32,7 +32,8 @@ test.beforeAll(async () => {
     req.on('end', () => {
       const { messages } = JSON.parse(body);
       const content = messages[0].content.startsWith('You check')
-        ? JSON.stringify(feedback)
+        ? // One answer per goal of the scenario, which the prompt numbers.
+          JSON.stringify({ goalsMet: messages[0].content.match(/^\d+\. /gm).map(() => true), ...feedback })
         : // Which reply follows from how far the conversation is, so tests can run side by side.
           replies[(messages.length - 2) / 2];
       res.setHeader('content-type', 'application/json');
@@ -63,8 +64,8 @@ async function say(page: Page, text: string, lines: number) {
 }
 
 /** Saves the pictures for the pull request, and, for `help`, the copy the manual shows. */
-async function picture(page: Page, name: string, centre?: Locator) {
-  await shots(page, 'S03', name, centre);
+async function picture(page: Page, name: string, centre?: Locator, packageId = 'S03') {
+  await shots(page, packageId, name, centre);
   if (name !== 'conversation') return;
   const help = fileURLToPath(new URL('../src/routes/help/screens/', import.meta.url));
   mkdirSync(help, { recursive: true });
@@ -122,6 +123,34 @@ test('a typed conversation reaches its goals, gives feedback and adds a word to 
   await page.goto(`${on.url}/speak`);
   await expect(page.getByTestId('done-a1-coffee')).toBeVisible();
 });
+
+for (const [level, id] of [['A1', 'a1-food-shop'], ['A2', 'a2-plumber'], ['B1', 'b1-film-opinion'], ['B2', 'b2-phones-at-school']]) {
+  test(`a scenario of level ${level} runs from its opening to feedback on every goal`, async ({ page }) => {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+    await page.goto(`${on.url}/speak`);
+    const card = page.locator(`section[aria-labelledby="level-${level}"] li:has(a[href="/speak/${id}"])`);
+    const goals = await card.locator('ul li').allTextContents();
+    expect(goals.length).toBeGreaterThanOrEqual(2);
+    await card.getByRole('link').click();
+    await expect(bubbles(page)).toHaveCount(1);
+
+    // The learner has nothing but the scenario's own phrases.
+    await page.getByRole('button', { name: 'Hints' }).click();
+    const phrases = await page.getByTestId('hints').locator('span[lang="hu"]').allTextContents();
+    expect(phrases.length).toBeGreaterThanOrEqual(replies.length);
+    if (level === 'B2') await picture(page, 'scenario', page.getByTestId('hints'), 'S04');
+    await say(page, phrases[0], 3);
+    await say(page, phrases[1], 5);
+    await reply(page).fill(phrases[2]);
+    await page.getByRole('button', { name: 'Send' }).click();
+
+    const result = page.getByTestId('talk-feedback');
+    for (const goal of goals) await expect(result).toContainText(`✓ Met: ${goal}`);
+    await page.goto(`${on.url}/speak`);
+    await expect(page.getByTestId(`done-${id}`)).toBeVisible();
+    if (level === 'A1') await picture(page, 'list', undefined, 'S04');
+  });
+}
 
 test('a spoken reply is shown for correction before it is sent', async ({ page }) => {
   await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
@@ -185,4 +214,48 @@ test('a visitor is asked to sign up, and the pages are public, light and accessi
   expect(sitemap).not.toContain('/speak/a1-coffee');
   await page.goto('/help');
   await expect(page.getByRole('region', { name: 'Speak', exact: true }).getByRole('img')).toBeVisible();
+});
+
+test('silence after a misheard recording leaves the line marked as heard', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  let heard = 'Kérek egy kávé.';
+  await page.route('**/api/conversation/transcribe', (route) => route.fulfill({ json: { transcript: heard } }));
+  const speak = async () => {
+    await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+    await page.getByRole('button', { name: '■ Stop recording' }).click();
+  };
+  await speak();
+  await expect(reply(page)).toHaveValue(heard);
+  heard = ' ';
+  await speak();
+  await expect(page.getByText('Nothing was heard.')).toBeVisible();
+  await expect(reply(page)).toHaveValue('Kérek egy kávé.');
+  const sent = page.waitForRequest((r) => r.url().endsWith('/api/conversation') && r.postData()!.includes('"say"'));
+  await page.getByRole('button', { name: 'Send' }).click();
+  expect((await sent).postDataJSON()).toMatchObject({ text: 'Kérek egy kávé.', spoken: true });
+});
+
+test('a microphone allowed after the page was left records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await holdMicrophone(page);
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.getByRole('link', { name: /All situations/ }).click();
+  await expect(page.getByRole('link', { name: 'Ordering a coffee' })).toBeVisible();
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
+});
+
+test('a microphone allowed after the conversation was finished records nothing', async ({ page }) => {
+  await page.setExtraHTTPHeaders({ 'X-Forwarded-User': email() });
+  await holdMicrophone(page);
+  await page.goto(`${on.url}/speak/a1-coffee`);
+  await waitForHydration(page);
+  await say(page, 'Jó napot! Kérek egy kávé.', 3);
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
+  await page.getByRole('button', { name: 'Finish and get feedback' }).click();
+  await expect(page.getByRole('button', { name: 'Finish and get feedback' })).toHaveCount(0);
+  expect(await allowMicrophone(page)).toEqual({ tracks: ['ended'], started: 0 });
 });

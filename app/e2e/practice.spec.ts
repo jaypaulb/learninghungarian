@@ -59,7 +59,8 @@ test.describe('signed in', () => {
     expect(attemptLog[0]).toMatchObject({ source: 'drill', ref: expect.stringMatching(/^drill:drill-inessive:/) });
     await page.goto('/practice');
     await expect(page.getByTestId('suggested').getByRole('link')).toHaveCount(1);
-    await expect(page.getByText(/your score is \d+%/)).toBeVisible();
+    // Two drills may train one skill, and each then shows the score.
+    await expect(page.getByText(/your score is \d+%/).first()).toBeVisible();
     await page.goto('/');
     await expect(page.getByTestId('card-practice')).toContainText('Practise: In the shop, in the garden');
   });

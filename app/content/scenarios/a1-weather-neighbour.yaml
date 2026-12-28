@@ -1,0 +1,36 @@
+id: a1-weather-neighbour
+title: Talking about the weather with a neighbour
+level: A1
+register: informal
+setting: In front of your building in the morning. You meet a neighbour of your own age.
+aiRole: a friendly neighbour of about the same age
+learnerRole: a neighbour from the same building
+goals:
+  - "say what the weather is like today (sunny, warm or cold, for example)"
+  - "say what kind of weather or which season you like or don't like"
+  - ask what the neighbour is doing today
+  - say what you are doing today
+opening:
+  hu: Szia! De szép idő van ma!
+  en: Hi! What lovely weather today!
+phrases:
+  - { hu: "Szia! Igen, nagyon szép idő van.", en: "Hi! Yes, the weather is lovely." }
+  - { hu: "Süt a nap, és meleg van.", en: "The sun is shining and it's warm." }
+  - { hu: Nekem egy kicsit hideg van., en: "It's a little cold for me." }
+  - { hu: Ma nem esik az eső., en: "It isn't raining today." }
+  - { hu: Szeretem a nyarat., en: I like summer. }
+  - { hu: Nem szeretem a telet., en: "I don't like winter." }
+  - { hu: Mit csinálsz ma?, en: What are you doing today? }
+  - { hu: Ma dolgozom., en: "I'm working today." }
+  - { hu: Ma sétálok egy kicsit a parkban., en: "Today I'm going for a little walk in the park." }
+  - { hu: Szép napot! Szia!, en: Have a nice day! Bye! }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-weather-seasons (Weather & seasons: Milyen idő van?)"
+  - "This course, lesson a1-present-tense (Present tense: the indefinite conjugation)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
