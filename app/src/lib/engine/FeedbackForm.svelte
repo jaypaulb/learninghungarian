@@ -1,6 +1,18 @@
 <script lang="ts">
-  // `context` names what the suggestion is about when it is not a lesson.
-  let { lessonId, context = '' }: { lessonId?: string; context?: string } = $props();
+  let {
+    lessonId,
+    context = '',
+    label = '🖋 Suggest a correction or improvement',
+    small = false
+  }: {
+    lessonId?: string;
+    /** What the suggestion is about when it is not a lesson. */
+    context?: string;
+    label?: string;
+    /** For a form inside something else, such as one of a list: no frame. */
+    small?: boolean;
+  } = $props();
+  const id = $props.id(); // a page can have several
 
   let open = $state(false);
   let message = $state('');
@@ -29,21 +41,21 @@
   }
 </script>
 
-<section class="mt-8 rounded-xl border border-slate-200 p-4">
+<section class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
   {#if !open}
-    <button onclick={() => (open = true)} class="text-sm text-teal-700 hover:underline">
-      🖋 Suggest a correction or improvement
+    <button onclick={() => (open = true)} class="{small ? 'min-h-11' : ''} text-sm text-teal-700 hover:underline">
+      {label}
     </button>
   {:else if status === 'sent'}
     <p class="text-sm text-emerald-700" data-testid="feedback-sent">
       Köszönjük! Your suggestion is queued for review. Every correction makes the course better.
     </p>
   {:else}
-    <label class="block text-sm font-semibold text-slate-600" for="feedback-message">
+    <label class="block text-sm font-semibold text-slate-600" for="{id}-message">
       What's wrong, or what could be better?
     </label>
     <textarea
-      id="feedback-message"
+      id="{id}-message"
       bind:value={message}
       maxlength={2000 - context.length}
       rows="3"
