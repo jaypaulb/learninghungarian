@@ -112,6 +112,7 @@
     reviewed them, so expect the odd slip. Found one? Use “Suggest a correction” on the lesson.
   </p>
   <p class="mt-2 space-x-3">
+    <a href="/help" class="text-action hover:underline">Help</a>
     <a href="/about" class="text-action hover:underline">About, privacy and data</a>
     <a href="/credits" class="text-action hover:underline">Credits</a>
     <a href="https://github.com/jaypaulb/learninghungarian" class="text-action hover:underline">Source code</a>
