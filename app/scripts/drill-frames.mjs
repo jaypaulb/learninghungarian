@@ -58,7 +58,7 @@ export function wrongArticle(/** @type {string} */ sentence, /** @type {string} 
  * exactly these grammar tags, not counting uncertain forms. Or why there is none.
  * A frame with `several` takes a word with more than one: `form` is the shortest, and `also` the others.
  * `rare`: rare forms, right as an answer but never shown. The form of a less common word spelled the same is
- * never given; without `several` it refuses the word, whose English may mean either (szél: szelek, winds, or szélek, edges).
+ * not given beside one of the word's own; without `several` it refuses the word, whose English may mean either (szél: szelek, winds, or szélek, edges).
  * @param {{ pos: string, form: string | null, tags: string[] | null, uncertain: boolean | null, otherWord?: boolean | null }[]} rows the word's
  *   rows of dict_forms, with the part of speech of their entry; `form` is null for an entry without forms
  * @param {{ pos: string, tags: string[], several?: boolean }} frame
@@ -70,7 +70,8 @@ export function certainForm(rows, { pos, tags, several }) {
   const having = (/** @type {string[]} */ wanted) => entries.filter((r) => r.tags?.length === wanted.length && wanted.every((t) => r.tags?.includes(t)));
   const sure = (/** @type {typeof rows} */ some) => [...new Set(some.flatMap((r) => (r.uncertain || r.form === null ? [] : r.form)))];
   const found = having(tags);
-  const forms = sure(several ? found.filter((r) => !r.otherWord) : found);
+  const own = sure(found.filter((r) => !r.otherWord));
+  const forms = several && own.length ? own : sure(found);
   const more = sure(having([...tags, 'rare']).filter((r) => !r.otherWord)).filter((f) => !forms.includes(f));
   const rare = more.length ? { rare: more } : {};
   if (forms.length === 1) return { form: forms[0], ...rare };

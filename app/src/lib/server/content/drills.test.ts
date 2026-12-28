@@ -205,6 +205,8 @@ describe('certainForm', () => {
     // words; szó-k only of the note sol
     const words = [row('szavak', ['nominative', 'pl']), row('szó-k', ['nominative', 'pl'], { otherWord: true }), row('szók', ['nominative', 'pl', 'rare'])];
     expect(certainForm(words, { pos: 'noun', tags: ['nominative', 'pl'], several: true })).toEqual({ form: 'szavak', rare: ['szók'] });
+    // Nothing to choose between where only the other word has a form.
+    expect(certainForm([row('vedd', ['2sg'], { otherWord: true })], { pos: 'noun', tags: ['2sg'], several: true })).toEqual({ form: 'vedd' });
   });
   it.each([
     ['no form', [row('boltok', ['nominative', 'pl'])], 'has no such form'],
