@@ -1,0 +1,1 @@
+ALTER TABLE "dict_entries" ADD COLUMN "form_of" text[];

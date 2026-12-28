@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyQuantity, dateWords, numberToWords, ordinal, priceWords, timeWords } from './numbers-hu';
+import { classifyQuantity, dateWords, numberToWords, numberValue, ordinal, priceWords, timeWords } from './numbers-hu';
 
 describe('numberToWords', () => {
   it.each([
@@ -34,8 +34,21 @@ describe('numberToWords', () => {
   ])('%i is %s', (n, word) => expect(numberToWords(n)).toBe(word));
 
   it('refuses what it cannot say', () => {
-    for (const n of [-1, 1_000_000, 1.5]) expect(() => numberToWords(n)).toThrow();
+    for (const n of [-1, 1_000_000_000, 1.5]) expect(() => numberToWords(n)).toThrow();
   });
+});
+
+describe('numberValue', () => {
+  it('reads back what numberToWords and priceWords write', () => {
+    for (const n of [0, 2, 10, 22, 100, 110, 1000, 1500, 2001, 22_500, 999_999, 2_000_000, 1_000_002]) {
+      expect(numberValue(numberToWords(n))).toBe(n);
+      expect(numberValue(priceWords(n).replace(/ forint$/, ''))).toBe(n);
+    }
+  });
+
+  it.each(['', 'milliárd', 'millió', 'egyezer', 'kétezeregy', 'harmadik', 'fél', 'alma', 'száz-egy'])('%s is not a numeral', (word) =>
+    expect(numberValue(word)).toBeNull()
+  );
 });
 
 describe('prices, times and dates', () => {

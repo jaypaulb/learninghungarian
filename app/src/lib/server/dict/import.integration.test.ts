@@ -6,10 +6,39 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
 
-// Imports the committed sample inside a transaction that is rolled back, so whatever
-// dictionary this database holds stays as it was.
+/**
+ * A migrated database of its own: an import retires every word that is not in its input, which in the
+ * shared database deadlocks with the tests that add and remove words meanwhile.
+ */
+function scratch(suffix: string) {
+  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
+  const name = `${url.pathname.slice(1)}_${suffix}`;
+  const admin = new pg.Client({ connectionString: url.href });
+  url.pathname = name;
+  const env = { ...process.env, DATABASE_URL: url.href };
+  const client = new pg.Client({ connectionString: url.href });
+  return {
+    env,
+    client,
+    async create() {
+      await admin.connect();
+      await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+      await admin.query(`CREATE DATABASE ${name}`);
+      execFileSync('node', ['scripts/migrate.js'], { env });
+      await client.connect();
+    },
+    async drop() {
+      await client.end();
+      await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
+      await admin.end();
+    }
+  };
+}
+
+// Imports the committed sample inside one transaction, as the command does.
 describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
-  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  const db = scratch('import');
+  const { client } = db;
   const forms = async (form: string, lemma: string) => {
     const r = await client.query(
       'SELECT f.tags FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id WHERE f.form = $1 AND e.lemma = $2',
@@ -19,15 +48,15 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
   };
 
   beforeAll(async () => {
-    await client.connect();
+    await db.create();
     await client.query('BEGIN');
     await importDictionary(client, readLines(createReadStream('scripts/dict/sample-hu.jsonl')));
   }, 120_000);
 
   afterAll(async () => {
     await client.query('ROLLBACK');
-    await client.end();
-  });
+    await db.drop();
+  }, 120_000);
 
   it('gives ház its meanings and at least 30 forms', async () => {
     const r = await client.query(
@@ -102,16 +131,41 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(await forms('qqban', 'qq')).toEqual([['inessive', 'sg']]);
     expect(await forms('qqnak', 'qq')).toEqual([['dative', 'sg']]);
   }, 120_000);
+
+  it('marks the kept pages with the words they are forms of, and keeps that across imports', async () => {
+    const line = (word: string, gloss: string, extra: object = {}) =>
+      JSON.stringify({ word, pos: 'noun', lang_code: 'hu', senses: [{ glosses: [gloss] }], ...extra });
+    const table = { forms: [{ form: 'qqkarát', source: 'declension', tags: ['accusative', 'singular'] }] };
+    const source = [
+      line('qqkar', 'faculty'),
+      // Kept for its table, and for want of its word.
+      line('qqkara', 'third-person singular single-possession possessive of qqkar', table),
+      line('qqzt', 'accusative singular of qqz'),
+      // One meaning of its own makes a word.
+      line('qqvár', 'accusative singular of qqv', table),
+      line('qqvár', 'castle')
+    ];
+    const marked = async () =>
+      (await client.query("SELECT lemma, id, form_of FROM dict_entries WHERE lemma LIKE 'qq%' AND retired_at IS NULL ORDER BY lemma")).rows;
+    await importDictionary(client, source);
+    const first = await marked();
+    expect(first.map((r) => [r.lemma, r.form_of])).toEqual([
+      ['qqkar', null],
+      ['qqkara', ['qqkar']],
+      ['qqvár', null],
+      ['qqzt', ['qqz']]
+    ]);
+    // As after the migration: the column is empty until the file is imported again.
+    await client.query('UPDATE dict_entries SET form_of = NULL');
+    await importDictionary(client, source);
+    expect(await marked()).toEqual(first);
+  }, 120_000);
 });
 
-// The command a person runs, in a database of its own, because it commits.
+// The command a person runs.
 describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level lists', () => {
-  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
-  const name = `${url.pathname.slice(1)}_levels`;
-  const admin = new pg.Client({ connectionString: url.href });
-  url.pathname = name;
-  const env = { ...process.env, DATABASE_URL: url.href };
-  const client = new pg.Client({ connectionString: url.href });
+  const db = scratch('levels');
+  const { env, client } = db;
   const folder = mkdtempSync(join(tmpdir(), 'dict-levels-'));
   const run = (...args: string[]) => execFileSync('node', args, { env, encoding: 'utf8' });
   const dictImport = (file: string) => run('scripts/dict/import-kaikki.mjs', '--file', file);
@@ -119,24 +173,19 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
     (await client.query("SELECT freq_rank, level, retired_at FROM dict_entries WHERE lemma = $1 AND pos = 'noun'", [lemma]))
       .rows[0];
 
-  beforeAll(async () => {
-    await admin.connect();
-    await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
-    await admin.query(`CREATE DATABASE ${name}`);
-    run('scripts/migrate.js');
-    await client.connect();
-  }, 120_000);
+  beforeAll(() => db.create(), 120_000);
 
   afterAll(async () => {
-    await client.end();
-    await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
-    await admin.end();
+    await db.drop();
     rmSync(folder, { recursive: true });
-  });
+  }, 120_000);
 
   it('ranks and levels live words only, and another import gives the same', async () => {
     const sample = 'scripts/dict/sample-hu.jsonl';
     dictImport(sample);
+    // An earlier importer's import of the same file is redone.
+    await client.query("UPDATE dict_meta SET revision = replace(revision, 'v5 ', 'v4 ')");
+    expect(dictImport(sample)).toContain('Dictionary import OK');
     const hold = await word('hold');
     expect(hold).toMatchObject({ level: 'A1', freq_rank: expect.any(Number) });
     expect(await word('cica')).toMatchObject({ level: 'A1' });
