@@ -1,14 +1,6 @@
-# nyolc-tts — Piper speech for nyolc AI replies (services/tts).
-#
-# Copy target on hal: ~/docker/compose/hal2020/nyolc-tts.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker.
-#
-# The image is built locally and loaded on the host (docs/runbooks/hal-deploy.md).
-# CPU only. No host port, no Traefik rule (container-to-container only).
-# Create the cache folder first, owned by the user the container runs as:
-#   mkdir -p $DOCKERDIR/appdata/nyolc-tts
-# Then set NYOLC_TTS_BASE_URL=http://nyolc-tts:8000 in ~/docker/.env.
+# nyolc-tts — Piper speech for the site's AI replies (services/tts). Template: docs/runbooks/hal-deploy.md,
+# "Speech service". The image is built locally and copied over. CPU only. Internal network only: no host
+# port, no route. The cache folder must exist first, owned by the user the container runs as.
 
 services:
   nyolc-tts:
@@ -26,7 +18,6 @@ services:
     environment:
       TZ: $TZ
     labels:
-      - "diun.enable=true"
       - "dashboard.enabled=true"
       - "dashboard.port=8000"
       - "dashboard.icon=sh-piper"

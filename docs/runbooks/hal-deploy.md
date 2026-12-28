@@ -1,119 +1,232 @@
-# HAL deploy runbook — nyolc (Learning Hungarian)
+# Production deploy runbook
 
-Deploys `ghcr.io/jaypaulb/learninghungarian` into HAL's deployrr stack
-(`hal:~/docker/`, docs in `~/docker/docs/`). The app is Traefik-only (no host
-port) and uses HAL's shared `postgresql` service.
+How the site gets to production, how to check it and how to go back. The repository is public, so host
+names, paths and addresses are not in here: they are in a private settings file (section 1).
 
-## 0. Port discipline
+Rehearsed from start to finish on 2026-12-28, on a stand-in for the production stack (its own Docker, Traefik
+in the live version, a shared Postgres): sections 2 to 7, 6.5 and 9, both ways back, and the restore drill. Not
+rehearsed: real certificates, the stack's sign-in, and sections 10, "Language service" and "Speech service".
 
-HAL's host-port registry is the `*_PORT` vars in `hal:~/docker/.env`
-(template: `env.template`). `nyolc` deliberately exposes **no host port** —
-Traefik reaches it by container name on `t3_proxy`. If a host port is ever
-needed, check the registry for a free port and register `NYOLC_PORT` there
-first.
+## 0. How production is arranged
 
-## 1. DNS — already in place
+- One Docker Compose stack for many services. A main compose file includes one file per service.
+- **Traefik gets its routes from labels** in each service's compose file. Rule files hold only what
+  services share, such as middlewares.
+- **Passwords are in `secrets/<service>.env`**, which only that service loads (`env_file`). The stack's
+  `.env` holds plain settings. A name under `environment:` wins over `env_file`, even when it is empty, so a
+  secret must never be named in both.
+- The site has no host port and no volume. Its database is in the stack's shared `postgresql` container,
+  whose superuser is not called `postgres`: only the container knows the name (`$POSTGRES_USER`).
+- The stack sets `DOCKER_HOST` for its containers, so every `docker` command needs it unset. The `on`
+  command below does that.
+- The files in `deploy/hal/` are templates that can be copied as they are. What differs per host comes from
+  the stack's `.env`.
+- Other services run from files outside the include list. Always name the service, and never use a bare
+  `up` or `--remove-orphans`.
 
-`nyolc.cc` is HAL's primary stack domain (`DOMAINNAME_1` in `hal:~/docker/.env`).
-The apex A record and `*.nyolc.cc` wildcard already point at HAL (verified
-2026-07-05: apex → 81.183.239.115), and Traefik's `dns-cloudflare` resolver
-issues certificates automatically. **No Cloudflare work needed.** The site is
-routed at the apex via `Host(`{{env "DOMAINNAME_1"}}`)`; no prior router
-claimed the apex.
-
-## 1.5 GHCR auth (already in place)
-
-The package `ghcr.io/jaypaulb/learninghungarian` is **private** (GHCR default
-on first CI push — kept deliberately). Pulls on HAL use the existing `ghcr.io`
-login in the user's `~/.docker/config.json` (a PAT with `read:packages`; the
-same one that pulls the private `baby-tracker`). Owner account = automatic
-access to the new package; nothing to grant.
-
-Caveats:
-- The `dc*` aliases run `sudo docker compose` → root context, which has **no**
-  ghcr login. If a pull 401s via an alias, run once:
-  `sudo docker login ghcr.io -u jaypaulb` (same PAT).
-- If pulls ever start failing with 401/denied, the PAT has expired —
-  regenerate with `read:packages` and `docker login ghcr.io` again.
-
-## 2. Database bootstrap (once)
+## 1. Settings (once per workstation)
 
 ```bash
-openssl rand -hex 24        # -> NYOLC_PG_PASSWORD
+install -m 600 deploy/hal/deploy.env.example ~/.config/magyarul-deploy.env
 ```
 
-Add to `hal:~/docker/.env`:
-
-```
-NYOLC_TAG=latest
-NYOLC_PG_PASSWORD=<generated>
-NYOLC_BASE_URL=https://magyarul.nyolc.cc
-```
-
-Then run `deploy/hal/bootstrap-db.sql` (substitute the real password first):
+Fill it in. Every block below starts from the root of a checkout, in a bash shell that has run:
 
 ```bash
-scp deploy/hal/bootstrap-db.sql hal:/tmp/
-ssh hal 'DOCKER_HOST= docker exec -i postgresql psql -U "$POSTGRES_USER" -d postgres < /tmp/bootstrap-db.sql && rm /tmp/bootstrap-db.sql'
+source ~/.config/magyarul-deploy.env
 ```
 
-## 3. Stack files
+It defines `on` (run on the host), `compose` (the stack's Docker Compose), `put` (copy a file into the
+stack), `admin_sql`, `backup` and `running` (which image the site runs). Stop at the first command that
+fails.
+
+## 2. Database bootstrap (first installation only)
+
+Creates the role, the database and `secrets/nyolc.env`. It refuses to run if that file exists.
 
 ```bash
-scp deploy/hal/nyolc.yml hal:~/docker/compose/hal2020/nyolc.yml
-scp deploy/hal/app-nyolc.yml hal:~/docker/appdata/traefik3/rules/hal2020/app-nyolc.yml
+on 'bash -s -- nyolc' < deploy/hal/create-db.sh
 ```
 
-Add the include line to `hal:~/docker/docker-compose-hal2020.yml` ABOVE the
-`# SERVICE-PLACEHOLDER-DO-NOT-DELETE` marker:
-
-```yaml
-  - compose/$HOSTNAME/nyolc.yml
-```
-
-Traefik watches the rules directory and reloads automatically.
-
-## 4. Start
+If it was interrupted, `secrets/nyolc.env.unfinished` is left, with the generated password, and every new run
+is refused because of it. See how far it came (for `umami` in section 9, use that name in these commands):
 
 ```bash
-ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc'
+admin_sql <<<"SELECT 'role' FROM pg_roles WHERE rolname = 'nyolc' UNION ALL SELECT 'database' FROM pg_database WHERE datname = 'nyolc';"
 ```
 
-Migrations run automatically on container start (entrypoint runs
-`node scripts/migrate.js` before serving).
+- **Neither is listed:** `on 'rm secrets/nyolc.env.unfinished'`, and run the script again.
+- **Only the role:** create the database with `admin_sql <<<'CREATE DATABASE nyolc OWNER nyolc;'`, then do as below.
+- **Both:** the file is complete. This tries its password, and gives the file its proper name if it works:
+
+  ```bash
+  on 'docker exec --env-file secrets/nyolc.env.unfinished postgresql sh -c '\''psql -qAtc "SELECT 1" "$DATABASE_URL"'\'' && mv secrets/nyolc.env.unfinished secrets/nyolc.env'
+  ```
+
+  If the password is refused, the role was there before the script ran. Leave the role and the database alone,
+  and find out what uses them.
+
+Add the optional secrets named at the top of `deploy/hal/nyolc.yml` to `secrets/nyolc.env` by hand, and
+`NYOLC_BASE_URL` (the public address) to the stack's `.env`. The address needs a DNS record that points to
+the host; Traefik gets the certificate by itself.
+
+## 3. Stack files (first installation only)
+
+The middleware in `deploy/hal/middlewares-nyolc.yml` must be in one of the stack's Traefik rule files. Then:
+
+```bash
+on "test ! -e '$SERVICES/nyolc.yml' || { echo 'The site is there already: go to section 6' >&2; exit 1; }" &&
+  put deploy/hal/nyolc.yml "$SERVICES/nyolc.yml" &&
+  on "bash -s -- '$COMPOSE_FILE' nyolc" < deploy/hal/add-include.sh
+```
+
+## 4. Start (first installation only)
+
+Do section 6 without step 2. Migrations and the lesson import run every time the container starts.
 
 ## 5. Verify
 
+After every deploy and every rollback:
+
 ```bash
-curl -f https://magyarul.nyolc.cc/health
-# -> 200 {"status":"ok","db":"ok"}
+curl -fsS "$SITE/health"; echo                                   # {"status":"ok","db":"ok"}
+on 'docker logs --tail 20 nyolc'                                 # "Migrations applied.", "Content import OK", "Listening on"
 ```
+
+Then prove which image is running. This compares the container's image with the tag, not only names, and
+fails if they differ. After a deploy:
+
+```bash
+running next                 # prints the revision, which must be that of your checkout, and "it is next"
+```
+
+After a rollback:
+
+```bash
+running "before-$STAMP"      # prints the older revision, and "it is before-…"
+```
+
+After a deploy, also in a browser. This signs up a throwaway account, answers an exercise, grades a review,
+signs out and in again, and deletes the account. If it says that the account may still exist, delete it by hand:
+
+```bash
+(cd app && node ../scripts/live-check.mjs "$SITE" /tmp/live-check)
+(cd app && PUBLIC_IP="$PUBLIC_IP" node ../scripts/live-check.mjs "$SITE" /tmp/live-check-public)   # the way in from outside
+```
+
+Each ends with "All live checks passed". Not after a rollback: an older version may lack some of these pages.
 
 ## 6. Upgrade
 
-GitHub Actions is disabled (cost not approved), so the image is built locally
-and copied to HAL. From a clean checkout of `main`:
+GitHub Actions is disabled (cost not approved), so the image is built here and copied over.
+
+1. From a clean checkout of `main`, with everything passing:
+
+   ```bash
+   test -z "$(git status --porcelain)" && scripts/verify.sh
+   (cd app && npm run audio:pull && npm run assets:pull -- img)
+   (cd app && npm run audio:verify && npm run assets:verify -- img)
+   ```
+
+2. Keep what is running now: the image, the compose files and a database dump, all under one `STAMP`.
+
+   ```bash
+   STAMP=$(backup) && echo "STAMP=$STAMP"
+   ```
+
+   Write the stamp down with the revision it prints: going back needs it. Every call makes a new backup in a
+   folder of its own and never touches an older one, so it is safe to repeat. **A backup made after the switch
+   holds the new version.** To go back, use the one from before it. This lists them all:
+
+   ```bash
+   on "cd '$BACKUPS' && grep -H revision nyolc-*/image.txt"
+   ```
+
+3. Build the image and copy it over. Nothing changes for visitors yet.
+
+   ```bash
+   docker build --label org.opencontainers.image.revision="$(git rev-parse HEAD)" -t "$IMG:next" app
+   docker save "$IMG:next" | on 'docker load'
+   ```
+
+4. Compare the compose file with the template. If the host has something the template lacks, find out why
+   before you replace it.
+
+   ```bash
+   on "cat '$SERVICES/nyolc.yml'" | diff - deploy/hal/nyolc.yml || true
+   put deploy/hal/nyolc.yml "$SERVICES/nyolc.yml"
+   ```
+
+5. Check the resolved configuration before the switch. It prints names, never values. If a line says
+   `FAILED`, put the old compose file back and stop: the running site has not changed. That is
+   `on "cp '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'"`.
+
+   ```bash
+   compose config --format json nyolc | node deploy/hal/check-config.mjs "$SITE"
+   ```
+
+6. Switch. The site is away for the few seconds the container takes to start.
+
+   ```bash
+   on "docker tag $IMG:next $IMG:latest"
+   compose up -d --pull never nyolc
+   ```
+
+7. Verify (section 5). If anything fails, go back.
+
+### Going back
+
+Migrations only add, so an older image runs on the newer database and nobody loses an answer. Set `STAMP` to
+the one from step 2, from before the switch, and look at what it holds:
 
 ```bash
-IMG=ghcr.io/jaypaulb/learninghungarian
-docker build --label org.opencontainers.image.revision=$(git rev-parse HEAD) -t $IMG:latest app
-ssh hal "DOCKER_HOST= docker tag $IMG:latest $IMG:previous"   # rollback point
-docker save $IMG:latest | ssh hal 'DOCKER_HOST= docker load'
-ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d --pull never nyolc'
+on "cat '$BACKUPS/nyolc-$STAMP/image.txt' && docker image inspect '$IMG:before-$STAMP' --format 'tag:   {{.Id}}'"
 ```
 
-Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
+The revision must be the version you want back, and the two ids the same. Then stop the site. (Back to an image
+from before FSRS, use the next section for this step.)
+
+```bash
+on 'docker stop nyolc'
+```
+
+Put the old image and compose file back, and start:
+
+```bash
+on "docker tag '$IMG:before-$STAMP' '$IMG:latest' && cp '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'" &&
+  compose up -d --pull never nyolc
+```
+
+Then verify (section 5): the health check, the log, and `running "before-$STAMP"`. Compose starts the image the
+compose file names. The template always names `:latest`, which is what this moves. An older compose file may
+take the tag from `NYOLC_TAG` in the stack's `.env`: that must be `latest` or absent, and `running` fails if
+another image came up.
+
+Features of the newer version stop, and their data stays for the next release: passkeys, for example, cannot be
+used until then, while passwords still can. Remove old `before-` images and backup folders once nobody needs them.
+
+Only if the database itself is damaged, put the dump back as well, after stopping the site and before starting
+it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
+under a new name each time, so this can be repeated:
+
+```bash
+admin_sql <<SQL &&
+ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
+CREATE DATABASE nyolc OWNER nyolc;
+SQL
+  on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
+```
 
 ### Rolling back the FSRS release
 
 Going back to an image from before FSRS (pull request 212) needs one more step. The
 old review page shows every card but always grades the `text` one, so an `audio`
-card would stay due for ever. With the app stopped, run this before starting the old image:
+card would stay due for ever. Run this in place of stopping the site under
+"Going back" above, then go on there. It first makes one more backup, in a folder of its own. If that fails,
+nothing has changed and the site is still running: find out why, and run it again. It does not change `STAMP`:
 
 ```bash
-ssh hal 'DOCKER_HOST= docker stop nyolc'
-ssh hal 'DOCKER_HOST= docker exec postgresql pg_dump -U nyolc nyolc' > nyolc-before-fsrs-rollback.sql
-ssh hal 'DOCKER_HOST= docker exec -i postgresql psql -U nyolc -d nyolc -v ON_ERROR_STOP=1' <<'SQL'
+backup && on 'docker stop nyolc' && on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
 BEGIN;
 -- An audio card beside a text card of the same item: the text card carries on.
 DELETE FROM user_srs_state a USING user_srs_state t
@@ -129,6 +242,9 @@ COMMIT;
 SQL
 ```
 
+If the SQL itself fails, it has changed nothing, but the site is stopped: run the block again, or start the
+newer version again with `on 'docker start nyolc'`.
+
 Leave the added columns, `review_log` and Drizzle's migration journal alone: the old
 version ignores them, and the next release needs them. Running the SQL again does no harm.
 
@@ -140,129 +256,145 @@ so does an audio card without a text sibling. Reviews done before the rollback s
 
 ## 6.5 Audio and image files
 
-`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a volume;
-the app image still contains `static/`, so the site works without it. **Once it
-is in place, copy the files before every release**, or new clips answer 404.
-
-On the workstation, from `app/` (`audio:pull` needs `gh` with access to the
-private assets repository):
+`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a folder; the app image still contains
+`static/`, so the site works without it. **Once it is in place, copy the files before every release**, or new
+clips answer 404. `audio:pull` needs `gh` with access to the private assets repository.
 
 ```bash
-npm run audio:pull
-npm run assets:pull -- img
-npm run audio:verify          # must pass: every clip present, with its checksum
-npm run assets:verify -- img  # the same for the pictures
-ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
-rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
-[ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/
+(cd app && npm run audio:pull && npm run assets:pull -- img)
+(cd app && npm run audio:verify && npm run assets:verify -- img)     # must pass: every file present, with its checksum
+on 'mkdir -p appdata/nyolc-static/files/audio appdata/nyolc-static/files/img'
+rsync -a --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
+[ ! -d app/static/img ] || rsync -a --info=progress2 app/static/img/ "$HOST:$STACK/appdata/nyolc-static/files/img/"
 ```
 
-First time only, after the copy above:
+First time only, after the copy above. The configuration must be there before the start, or Docker makes a
+folder of that name:
 
 ```bash
-scp deploy/hal/nyolc-static.nginx.conf hal:docker/appdata/nyolc-static/nginx.conf
-scp deploy/hal/nyolc-static.yml hal:docker/compose/hal2020/nyolc-static.yml
-# add "- compose/$HOSTNAME/nyolc-static.yml" to the include list, as in section 3
-ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc-static'
-scp deploy/hal/app-nyolc-static.yml hal:docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
+put deploy/hal/nyolc-static.nginx.conf appdata/nyolc-static/nginx.conf
+put deploy/hal/nyolc-static.yml "$SERVICES/nyolc-static.yml"
+on "bash -s -- '$COMPOSE_FILE' nyolc-static" < deploy/hal/add-include.sh
+compose up -d nyolc-static
 ```
 
-Before copying it, make the middlewares in `app-nyolc-static.yml` the same as
-the live app router's, whatever they are at that time. Then verify (a byte range must answer 206):
+If the app's router ever gets other middlewares (a sign-in, for example), give this one the same. Check, after
+a few seconds: this must print a `cache-control` line, which only the file server sends:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio/f/<a clip id>.mp3
+CLIP=$(find app/static/audio/f -name '*.mp3' -printf '%f\n' | sort | head -n 1)
+curl -fsS -o /dev/null -D - -r 0-99 "$SITE/audio/f/$CLIP" | grep -i cache-control
 ```
 
-To go back, delete `app-nyolc-static.yml` from the rules directory: the app
-serves the files again.
+To go back, remove the container. Its route goes with it, and the app serves the files again:
+
+```bash
+compose rm -sf nyolc-static
+on "sed -i '/\\/nyolc-static\\.yml\$/d' '$COMPOSE_FILE'"
+```
 
 ## Language service (when a feature needs it)
 
 `deploy/hal/nyolc-nlp.yml` runs HuSpaCy and hunspell on the internal network only.
-Build it here and copy it over, as for the app:
 
 ```bash
 docker build -t nyolc-nlp:latest services/nlp
-docker save nyolc-nlp:latest | ssh hal 'DOCKER_HOST= docker load'
-scp deploy/hal/nyolc-nlp.yml hal:~/docker/compose/hal2020/nyolc-nlp.yml
+docker save nyolc-nlp:latest | on 'docker load'
+put deploy/hal/nyolc-nlp.yml "$SERVICES/nyolc-nlp.yml"
+on "bash -s -- '$COMPOSE_FILE' nyolc-nlp" < deploy/hal/add-include.sh
+compose up -d nyolc-nlp
 ```
 
-Include `compose/$HOSTNAME/nyolc-nlp.yml` as in section 3, set
-`NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in `~/docker/.env`, copy the current
-`nyolc.yml` across, and start both services.
+Set `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in the stack's `.env` and recreate the site
+(`compose up -d --pull never nyolc`).
 
 ## Speech service (`nyolc-tts`)
 
-Needed only once a feature speaks AI replies. Built and shipped like the app:
+Needed only once a feature speaks AI replies. `deploy/hal/nyolc-tts.yml` runs Piper on the internal network only.
 
 ```bash
 docker build -t nyolc-tts:latest services/tts
-docker save nyolc-tts:latest | ssh hal 'DOCKER_HOST= docker load'
-scp deploy/hal/nyolc-tts.yml hal:~/docker/compose/hal2020/nyolc-tts.yml
+docker save nyolc-tts:latest | on 'docker load'
+on 'mkdir -p appdata/nyolc-tts'
+put deploy/hal/nyolc-tts.yml "$SERVICES/nyolc-tts.yml"
+on "bash -s -- '$COMPOSE_FILE' nyolc-tts" < deploy/hal/add-include.sh
+compose up -d nyolc-tts
 ```
 
-Then follow the header of `deploy/hal/nyolc-tts.yml`, add
-`- compose/$HOSTNAME/nyolc-tts.yml` to the include list, start `nyolc-tts`, and
-recreate `nyolc` so it picks up `NYOLC_TTS_BASE_URL`. Roll back by unsetting that
-variable: speaking then answers 503 and nothing else changes.
+Set `NYOLC_TTS_BASE_URL=http://nyolc-tts:8000` in the stack's `.env` and recreate the site, as above. Roll
+back by removing that line and recreating the site: speaking then answers 503 and nothing else changes.
 
 ## 7. Backup
 
 ```bash
-ssh hal 'DOCKER_HOST= docker exec postgresql pg_dump -U nyolc nyolc' > nyolc-$(date +%F).sql
+backup
 ```
 
-HAL's existing postgres backup regime also covers the shared volume.
+This is the backup of section 6, step 2. It never overwrites an older one.
+
+The stack also dumps every database each night.
 
 ## 8. Restore drill
 
-Run once and record the result here.
+Loads a dump into a database of its own and removes it again. The live database is not touched.
 
 ```bash
-ssh hal 'DOCKER_HOST= docker exec postgresql psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE nyolc_restore OWNER nyolc"'
-ssh hal 'DOCKER_HOST= docker exec -i postgresql psql -U nyolc -d nyolc_restore' < nyolc-<date>.sql
-ssh hal 'DOCKER_HOST= docker exec postgresql psql -U nyolc -d nyolc_restore -c "\dt"'   # expect app_meta
-ssh hal 'DOCKER_HOST= docker exec postgresql psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE nyolc_restore"'
+admin_sql <<<'CREATE DATABASE nyolc_restore OWNER nyolc;'
+DUMP=$(on "ls -t '$BACKUPS'/nyolc-*/nyolc.sql | head -n 1")
+on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc_restore < '$DUMP' > /dev/null"
+on "docker exec postgresql psql -U nyolc -d nyolc_restore -Atc 'SELECT count(*) FROM lessons'"      # the number of lessons
+admin_sql <<<'DROP DATABASE nyolc_restore;'
 ```
 
-- [ ] Restore drill performed on: ____ (result: ____)
+- [x] Restore drill performed in production on: 2026-12-28 (result: the dump taken before the phase 0 release loaded cleanly, 58 lessons and every account)
 
 ## 9. Visit counting (Umami)
 
-Done by a release, once. The app counts nothing until both variables in step 5
-are set.
+Done by a release, once. The app counts nothing until both settings in step 4 are there. The address in
+`STATS` needs a DNS record that points to the host.
 
-1. Secrets. `openssl rand -hex 24` twice; add to `hal:~/docker/.env` as
-   `UMAMI_PG_PASSWORD` and `UMAMI_APP_SECRET`.
-2. Database: put the real password into a copy of
-   `deploy/hal/bootstrap-umami-db.sql`, run it as in section 2, delete the copy.
-3. Stack files, then add `- compose/$HOSTNAME/umami.yml` above the placeholder
-   marker in `docker-compose-hal2020.yml`:
+1. Role, database and `secrets/umami.env`. Keep a copy of that file in the password store.
 
    ```bash
-   scp deploy/hal/umami.yml hal:~/docker/compose/hal2020/umami.yml
-   scp deploy/hal/app-umami.yml hal:~/docker/appdata/traefik3/rules/hal2020/app-umami.yml
-   ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d umami'
+   on 'bash -s -- umami' < deploy/hal/create-db.sh
    ```
 
-4. Open `https://stats.<domain>` (behind the Google sign-in). Sign in as `admin`
-   with Umami's documented first password and **change it at once**. Add the
-   website `magyarul.<domain>` and copy its website ID.
-5. In `hal:~/docker/.env` set, then install the new `nyolc.yml` (section 3) and
-   recreate `nyolc` (section 4):
+2. Start it, and wait until it answers:
 
-   ```
-   NYOLC_UMAMI_URL=https://stats.<domain>
-   NYOLC_UMAMI_SITE_ID=<website ID>
+   ```bash
+   put deploy/hal/umami.yml "$SERVICES/umami.yml"
+   on "bash -s -- '$COMPOSE_FILE' umami" < deploy/hal/add-include.sh
+   compose up -d umami
+   on 'for i in $(seq 60); do docker exec umami curl -fsS http://localhost:3000/api/heartbeat && exit; sleep 2; done; exit 1'
    ```
 
-6. Verify, signed out of Google (a private window):
-   `curl -f https://stats.<domain>/script.js` answers, `https://stats.<domain>/`
-   asks for sign-in, and a visit to the site shows up in the dashboard.
+3. At once: replace Umami's documented first password and create the website. `UMAMI_PASSWORD` is a new
+   random password of at least 16 characters, read from the password store. This prints the website ID.
 
-To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
-Back up with `pg_dump -U umami umami`, as in section 7.
+   ```bash
+   SITE_ID=$({ echo "$UMAMI_PASSWORD"; cat deploy/hal/umami-first-setup.mjs; } |
+     on "read -r NEW_PASSWORD; export NEW_PASSWORD; docker exec -i -e NEW_PASSWORD -e SITE_HOST=${SITE#https://} umami node --input-type=module -")
+   echo "$SITE_ID"
+   ```
+
+4. Switch it on in the site:
+
+   ```bash
+   [ -n "$SITE_ID" ] && on "[ -z \"\$(tail -c 1 .env)\" ] || echo >> .env; ! grep -q '^NYOLC_UMAMI_' .env && printf 'NYOLC_UMAMI_URL=%s\nNYOLC_UMAMI_SITE_ID=%s\n' '$STATS' '$SITE_ID' >> .env"
+   compose up -d --pull never nyolc
+   ```
+
+5. Verify: the script is public, everything else asks for the stack's sign-in (307), and a visit is counted.
+   Umami ignores headless browsers, so the live check does not count: open the site in an ordinary one.
+
+   ```bash
+   curl -s -o /dev/null -w '%{http_code}\n' "$STATS/script.js"     # 200
+   curl -s -o /dev/null -w '%{http_code}\n' "$STATS/"              # 307
+   on "docker exec postgresql psql -U umami -d umami -Atc 'SELECT count(*) FROM website_event'"      # grows after a visit
+   ```
+
+To switch counting off, remove the two `NYOLC_UMAMI_*` lines from the stack's `.env` and recreate the site
+(`compose up -d --pull never nyolc`). Back up with `pg_dump -U umami umami`, as in section 7.
 
 ## 10. Dictionary data
 
@@ -271,7 +403,7 @@ that first ships it, or any release that changes the data or the importer, runs 
 the deploy:
 
 ```bash
-ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
+on 'docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
 ```
 
 It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
@@ -286,8 +418,8 @@ revision makes it import even from the same file. Word ids, rank and level are k
 again only when it starts:
 
 ```bash
-ssh hal 'DOCKER_HOST= docker restart nyolc'
-curl -f https://magyarul.nyolc.cc/health
+on 'docker restart nyolc'
+curl -fsS --retry 10 --retry-all-errors "$SITE/health"
 ```
 
 To load the exact copy this release was built with instead (see
@@ -295,6 +427,6 @@ To load the exact copy this release was built with instead (see
 
 ```bash
 gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-assets -D /tmp/dict
-scp /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz hal:/tmp/
-ssh hal 'DOCKER_HOST= docker cp /tmp/wiktionary-hu-2026-10-30.jsonl.gz nyolc:/tmp/ && DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/wiktionary-hu-2026-10-30.jsonl.gz'
+on "docker exec -i nyolc sh -c 'cat > /tmp/dict.jsonl.gz'" < /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz
+on 'docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/dict.jsonl.gz'
 ```

@@ -108,7 +108,10 @@
       Signed in, <a href="/" class={link}>Today</a> shows what to do next: the lesson you left off, and your
       reviews when some are due. It also counts the lessons you have finished.
     </p>
-    <p>Starting from zero? Open the first A1 lesson under <a href="/learn" class={link}>Learn</a>.</p>
+    <p>
+      In a new account, it starts with the first A1 lesson. Not a beginner? Choose any lesson under
+      <a href="/learn" class={link}>Learn</a>, and Today carries on from there.
+    </p>
   {/snippet}
   {@render section('today', 'today', 'Today with two next steps: a lesson to continue and reviews that are due.', today)}
 
