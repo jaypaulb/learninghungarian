@@ -15,6 +15,7 @@
     "test:unit:watch": "vitest",
     "test:e2e": "node scripts/private-network.mjs playwright test",
     "dict:import": "node scripts/dict/import-kaikki.mjs",
+    "dict:review-export": "node scripts/dict/review-usual.mjs",
     "dict:levels": "node scripts/dict/build-levels.mjs",
     "dict:sentences": "node scripts/dict/build-sentences.mjs",
     "dict:sentences:import": "node scripts/dict/import-sentences.mjs",

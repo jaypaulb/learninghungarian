@@ -164,7 +164,7 @@ export function judge(text, heard, audio, padding) {
 async function transcribe(/** @type {string} */ file) {
   const form = new FormData();
   form.append('file', new Blob([readFileSync(file)]), 'speech.mp3');
-  form.append('model_id', 'scribe_v1');
+  form.append('model_id', 'scribe_v3');
   form.append('language_code', 'hu');
   form.append('tag_audio_events', 'false');
   // no redirects: fetch would take the key along to another host

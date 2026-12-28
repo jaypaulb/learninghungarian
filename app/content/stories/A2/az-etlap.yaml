@@ -4,7 +4,7 @@ titleEn: "The menu"
 level: A2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 4
 newWords: [ "étvágy", "pincér" ]
@@ -189,7 +189,7 @@ sentences:
       - { t: "húst", g: "meat (object)", lemma: "hús", parts: ["hús", "t"] }
       - { t: "krumplit", g: "potato (object)", lemma: "krumpli", parts: ["krumpli", "t"] }
       - { t: "káposztát", g: "cabbage (object)", lemma: "káposzta", parts: ["káposztá", "t"] }
-      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egy", g: "an", lemma: "egy" }
       - { t: "tojást", g: "egg (object)", lemma: "tojás", parts: ["tojás", "t"] }
       - { t: "és", g: "and", lemma: "és" }
       - { t: "sok", g: "a lot of", lemma: "sok" }

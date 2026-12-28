@@ -1,6 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { LEVELS, type Level } from '$lib/placement';
+import { restartPlan } from '$lib/server/exams/plan';
 import { placementServed, savePlacement } from '$lib/server/placement';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
@@ -9,5 +10,6 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   const body = await request.json().catch(() => null);
   if (!LEVELS.includes(body?.level)) error(400, 'Unknown level');
   await savePlacement(locals.user.id, body.level as Level);
+  await restartPlan(locals.user.id);
   return json({ ok: true });
 };
