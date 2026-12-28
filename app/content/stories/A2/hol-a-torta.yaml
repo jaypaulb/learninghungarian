@@ -4,7 +4,7 @@ titleEn: "Where is the cake?"
 level: A2
 series: budapest
 position: 28
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "születésnapos" ]
@@ -176,7 +176,7 @@ sentences:
     en: "\"You're the birthday girl!\" said Mr Szabó. \"Here, if it's your birthday, you bring the cake!\""
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "születésnapos", g: "birthday person", lemma: "születésnapos" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

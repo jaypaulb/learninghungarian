@@ -4,7 +4,7 @@ titleEn: "The poem"
 level: A2
 series: budapest
 position: 27
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "vers" ]
@@ -168,12 +168,12 @@ sentences:
     en: "\"You are the sun in the morning, you are the moon in the evening...\""
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "nap", g: "sun", lemma: "nap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
       - { t: "te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "hold", g: "moon", lemma: "hold" }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -230,12 +230,12 @@ sentences:
     en: "\"You are the sun in the morning, you are the moon in the evening, and I am always here beside you.\""
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "nap", g: "sun", lemma: "nap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
       - { t: "te", g: "you", lemma: "te" }
-      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "hold", g: "moon", lemma: "hold" }
       - { t: "este", g: "in the evening", lemma: "este" }
