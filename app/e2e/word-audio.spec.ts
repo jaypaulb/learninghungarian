@@ -3,6 +3,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { expectWithinBudget } from './helpers/perf';
+import { testAudio } from './helpers/by-ear';
 
 test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-word-audio-${crypto.randomUUID()}@example.com` } });
 
@@ -103,6 +104,18 @@ test('a word’s page plays the headword and the first example', { tag: '@a11y' 
   await expectNoA11yViolations(page);
   await shots(page, 'W12', 'word-page');
   await expectWithinBudget(page);
+});
+
+test('starting one clip stops the one that is playing', async ({ page }) => {
+  await testAudio(page);
+  await page.goto(`/dictionary/${encodeURIComponent(WITH)}`);
+  const section = page.getByTestId('word-section').first();
+  const headword = section.locator(`audio[src="/audio/${HEADWORD}.mp3"]`);
+  await headword.evaluate((a: HTMLAudioElement) => (a.loop = true)); // so that it cannot just end
+  await section.getByRole('button', { name: `play: Hear ${WITH}` }).click();
+  await expect(headword).toHaveJSProperty('paused', false);
+  await section.getByRole('button', { name: 'play: Hear the example' }).click();
+  await expect(headword).toHaveJSProperty('paused', true);
 });
 
 test('a word without audio shows no button on its page', async ({ page }) => {
