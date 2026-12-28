@@ -4,6 +4,8 @@
   import { BLOCK, LEVELS, placement, type Level } from '$lib/placement';
   import type { AnswerClass } from '$lib/engine/validate';
 
+  import Meta from '$lib/seo/Meta.svelte';
+
   let { data } = $props();
 
   type Item = (typeof data.items)[number];
@@ -86,7 +88,11 @@
   const secondary = 'inline-block rounded-md border border-action px-4 py-2.5 text-sm font-semibold text-action hover:bg-action-tint';
 </script>
 
-<svelte:head><title>Placement test · Magyarul</title></svelte:head>
+<Meta
+  title="Placement test · Magyarul"
+  description="Know some Hungarian already? A short, free test suggests the level to start the course at."
+  path="/placement"
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-action hover:underline">&larr; Curriculum</a>

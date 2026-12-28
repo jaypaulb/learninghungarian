@@ -158,6 +158,8 @@ A table that holds an email address instead of a `user_id` (because the address 
 
 An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
+Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. An endpoint that takes JSON on the strength of the session cookie calls `requireSameOriginJson` (`app/src/lib/server/same-origin-json.ts`). What the browser keeps is described on the About page.
+
 A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
 
 Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
@@ -291,7 +293,41 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
 
 ## Public pages
 
-*Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.
+A public page is one a visitor can open without signing in and that search engines should find. Do all four.
+
+1. **Sitemap.** Add one file, `app/src/lib/server/seo/sources/<name>.ts`. `/sitemap.xml` finds it by itself:
+
+   ```ts
+   import { registerSitemapSource } from '../sitemap';
+
+   registerSitemapSource('stories', {
+     under: '/read',
+     count: () => countPublishedStories(),
+     page: async (offset, limit) => (await publishedStories(offset, limit)).map((s) => ({ path: `/read/${s.id}` }))
+   });
+   ```
+
+   A source gives three things. A child file of a large sitemap loads only its own source, so none of them may load everything:
+
+   - `under`: the address its pages are under. While that area is switched off, neither function is called.
+   - `count()`: how many addresses, counted in the database (`select count(*)`), not by loading the rows.
+   - `page(offset, limit)`: that slice, with `.offset()` and `.limit()` in the query and an `orderBy` on a unique column.
+
+   Both functions must use the same filter, and list published things only. `lastmod` (`2026-12-31`) is optional.
+
+2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
+
+   ```svelte
+   <Meta title="{data.story.title} · Magyarul" description={data.story.summary} path="/read/{data.story.id}" />
+   ```
+
+   Also takes `image` (default `/og-default.png`), `jsonLd` (structured data, without `@context`) and `noindex`. A private or placeholder page uses `Meta` with `noindex`.
+
+3. **Budget.** In the page's browser test, as a visitor: `await page.goto(path); await expectWithinBudget(page);` (`./helpers/perf`). Under 200 kB of compressed JavaScript and fewer than 25 requests. If it fails, make the page lighter; never raise the budget. Load nothing before it is needed (audio is `preload="none"`).
+
+4. **Accessibility.** An `expectNoA11yViolations` test tagged `@a11y` (see "Adding a test").
+
+`scripts/lighthouse.sh <path>` prints Lighthouse's four scores from the running test stack. Release packages use it.
 
 ## The pull request
 

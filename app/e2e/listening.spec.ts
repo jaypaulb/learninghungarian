@@ -36,6 +36,33 @@ test('audio file is actually served', async ({ page, request }) => {
   expect(res.headers()['content-type']).toContain('audio');
 });
 
+test('switching voice while a clip is still loading is not a failure', async ({ page }) => {
+  await page.route('**/audio/**', async (route) => {
+    await new Promise((done) => setTimeout(done, 900)); // a slow network
+    await route.continue();
+  });
+  await page.goto('/learn/a1-alphabet');
+  const ex = page.locator('[data-exercise-id="a1-alphabet-ex9"]');
+  const play = ex.getByRole('button', { name: 'play: Play the Hungarian' });
+  await play.click();
+  await page.getByRole('button', { name: 'Male voice', exact: true }).click();
+  await expect(ex.locator('audio')).toHaveAttribute('src', /\/audio\/m\//);
+  await expect(play).toBeVisible(); // neither stuck on "playing" nor replaced by the warning
+  await play.click();
+  await expect.poll(() => ex.locator('audio').evaluate((a: HTMLAudioElement) => a.played.length)).toBeGreaterThan(0);
+  await expect(ex.getByTitle('Audio failed to play')).toHaveCount(0);
+});
+
+for (const [what, fail] of [['a missing file', { status: 404 }], ['a network error', null]] as const) {
+  test(`${what} is still reported`, async ({ page }) => {
+    await page.route('**/audio/**', (route) => (fail ? route.fulfill(fail) : route.abort()));
+    await page.goto('/learn/a1-alphabet');
+    const ex = page.locator('[data-exercise-id="a1-alphabet-ex9"]');
+    await ex.getByRole('button', { name: 'play: Play the Hungarian' }).click();
+    await expect(ex.getByTitle('Audio failed to play')).toBeVisible();
+  });
+}
+
 test('voice toggle switches audio between female and male files and is remembered', async ({ page }) => {
   await page.goto('/learn/a1-alphabet');
   const audio = page.locator('[data-exercise-id="a1-alphabet-ex8"] audio');

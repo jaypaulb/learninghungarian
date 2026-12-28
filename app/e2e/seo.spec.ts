@@ -1,0 +1,47 @@
+import { test, expect } from './helpers/test';
+
+const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more'];
+
+for (const path of PAGES) {
+  test(`${path} has exactly one title and one description`, async ({ request }) => {
+    const html = await (await request.get(path)).text();
+    const head = html.slice(0, html.indexOf('</head>'));
+    expect(head.match(/<title>/g)).toHaveLength(1);
+    expect(head.match(/<meta name="description"/g)).toHaveLength(1);
+  });
+}
+
+test('a lesson is described to search engines and share cards', async ({ page, baseURL }) => {
+  await page.goto('/learn/a1-smoke-test');
+  const content = (selector: string) => page.locator(selector).getAttribute('content');
+  const description = await content('meta[name="description"]');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${baseURL}/learn/a1-smoke-test`);
+  expect(await content('meta[property="og:image"]')).toBe(`${baseURL}/og-default.png`);
+  expect(await content('meta[property="og:description"]')).toBe(description);
+  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(data).toMatchObject({ '@type': 'LearningResource', educationalLevel: 'A1', isAccessibleForFree: true, description });
+  expect((await page.request.get('/og-default.png')).headers()['content-type']).toBe('image/png');
+});
+
+test('the curriculum carries a Course block', async ({ request }) => {
+  const html = await (await request.get('/learn')).text();
+  expect(html).toContain('<script type="application/ld+json">');
+  expect(html).toContain('"@type":"Course"');
+});
+
+test('the sitemap lists the public pages and every published lesson', async ({ page, request, baseURL }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].slice(baseURL!.length));
+  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/about', '/credits']));
+  await page.goto('/learn');
+  const lessons = (await page.locator('main li a[href^="/learn/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href'))))
+    .filter((href) => href !== '/learn/a1-smoke-test'); // the draft fixture
+  expect(paths.filter((p) => p.startsWith('/learn/')).sort()).toEqual(lessons.sort());
+  expect(paths.filter((p) => /^\/(admin|api|account|more)/.test(p))).toEqual([]);
+});
+
+test('robots.txt keeps crawlers out of private addresses and names the sitemap', async ({ request, baseURL }) => {
+  const text = await (await request.get('/robots.txt')).text();
+  for (const path of ['/admin', '/account', '/api', '/more']) expect(text).toContain(`Disallow: ${path}\n`);
+  expect(text).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
+});

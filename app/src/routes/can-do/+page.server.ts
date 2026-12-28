@@ -4,7 +4,6 @@ import { CAN_DO, getTicks, publishedLessons } from '$lib/server/placement';
 export const load: PageServerLoad = async ({ locals }) => {
   const titles = new Map((await publishedLessons()).map((l) => [l.id, l.title]));
   return {
-    description: 'What you can do in Hungarian at A1, A2, B1 and B2, with the lessons that practise each skill.',
     levels: CAN_DO.map(({ level, statements }) => ({
       level,
       statements: statements.map((s) => ({

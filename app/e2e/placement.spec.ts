@@ -3,6 +3,7 @@ import { parse } from 'yaml';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+import { expectWithinBudget } from './helpers/perf';
 import type { Page } from '@playwright/test';
 
 type Item = { id: string; type: string; payload: { options?: string[]; correct?: string; correctIndex?: number; answer?: string } };
@@ -98,4 +99,13 @@ test('a visitor sees the can-do list without checkboxes', async ({ page, request
   await expect(page.getByRole('checkbox')).toHaveCount(0);
   const res = await request.post('/api/can-do', { headers: { Origin: baseURL! }, data: { id: 'a1-greet', done: true } });
   expect(res.status()).toBe(401);
+});
+
+test('the two pages are in the sitemap and within the budget', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const path of ['/placement', '/can-do']) {
+    expect(sitemap).toContain(`${path}</loc>`);
+    await page.goto(path);
+    await expectWithinBudget(page);
+  }
 });

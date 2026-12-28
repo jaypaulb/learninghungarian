@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import GradeButtons from '$lib/engine/components/GradeButtons.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
@@ -38,7 +39,7 @@
   }
 </script>
 
-<svelte:head><title>Review · Magyarul</title></svelte:head>
+<Meta title="Review · Magyarul" description="Your Hungarian words that are due for review." path="/review" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>

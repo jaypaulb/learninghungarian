@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { form } = $props();
 </script>
 
-<svelte:head><title>Forgot your password? · Magyarul</title></svelte:head>
+<Meta title="Forgot your password? · Magyarul" description="Ask for a new Magyarul password." path="/forgot" noindex />
 
 <main class="mx-auto max-w-sm px-4 py-12 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Forgot your password?</h1>

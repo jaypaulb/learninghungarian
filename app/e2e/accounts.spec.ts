@@ -81,7 +81,7 @@ test('admin email cannot be claimed through sign-up', async ({ page }) => {
 
 test('anonymous lesson shows the save-progress prompt', async ({ page }) => {
   await page.goto('/learn/a1-alphabet');
-  await expect(page.getByText('your answers are not saved')).toBeVisible();
+  await expect(page.getByText('your answers are kept on this device only')).toBeVisible();
 });
 
 for (const path of ['/signup', '/login', '/forgot']) {

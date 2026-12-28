@@ -1,5 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import Meta from '$lib/seo/Meta.svelte';
+
   let { data } = $props();
 
   let ticks = $state(new Set(untrack(() => data.ticks)));
@@ -27,7 +29,11 @@
   }
 </script>
 
-<svelte:head><title>What you can do, level by level · Magyarul</title></svelte:head>
+<Meta
+  title="What you can do, level by level · Magyarul"
+  description="What you can do in Hungarian at A1, A2, B1 and B2, with the lessons that practise each skill."
+  path="/can-do"
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-action hover:underline">&larr; Curriculum</a>
