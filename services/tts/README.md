@@ -7,7 +7,9 @@ Speaks Hungarian text with [Piper](https://github.com/OHF-Voice/piper1-gpl) on t
 - `GET /health`
 - `POST /speak` with `{ "text": "...", "voice": "anna" | "berta" | "imre" }` returns mono MP3, encoded as `app/scripts/generate-audio.mjs` does (300 ms lead-in, 200 ms tail). Text over 400 characters: 413. Unknown voice or nothing to say: 422.
 
-Results are cached on disk (`TTS_CACHE_DIR`) by voice and text. The `X-Cache` header says `hit` or `miss`.
+Control characters (line breaks included) get 422. Square brackets are replaced by spaces, so Piper's `[[ phoneme ]]` markup is read as plain text.
+
+Results are cached on disk (`TTS_CACHE_DIR`) by voice and text, up to `TTS_CACHE_MAX_BYTES` (default 500 MB); the least recently used clips are deleted first. The `X-Cache` header says `hit` or `miss`.
 
 ## Run
 

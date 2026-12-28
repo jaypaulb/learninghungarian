@@ -44,7 +44,16 @@ describe('POST /api/speak', () => {
   it('rejects bad and over-long input', async () => {
     await expect(call({ text: 'Szia', voice: 'zoe' })).rejects.toMatchObject({ status: 400 });
     await expect(call({ text: ' ?! ', voice: 'anna' })).rejects.toMatchObject({ status: 400 });
+    await expect(call({ text: 'Szia\u0001', voice: 'anna' })).rejects.toMatchObject({ status: 400 });
     await expect(call({ text: 'a'.repeat(401), voice: 'anna' })).rejects.toMatchObject({ status: 413 });
+  });
+
+  it('turns line breaks into spaces before sending', async () => {
+    vi.stubEnv('TTS_BASE_URL', 'http://tts.test');
+    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1])));
+    vi.stubGlobal('fetch', fetchMock);
+    await call({ text: 'Szia!\n\nSzia!', voice: 'anna' }, 'lines');
+    expect(fetchMock).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ body: JSON.stringify({ text: 'Szia! Szia!', voice: 'anna' }) }));
   });
 
   it('returns audio, and stops one learner at 60 a minute', async () => {

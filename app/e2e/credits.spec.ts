@@ -15,6 +15,8 @@ test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/credits');
   await expectNoA11yViolations(page);
   await expect(page.getByRole('row', { name: /Speech engine/ })).toContainText('GPL');
+  await expect(page.getByRole('row', { name: /Common Voice/ })).toContainText('CC0');
+  await expect(page.getByRole('row', { name: /Piper voices/ })).toContainText('fine-tuned');
   await shots(page, 'G12', 'credits');
   await shots(page, 'S01', 'credits');
 });
