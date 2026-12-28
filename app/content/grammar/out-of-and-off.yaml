@@ -1,0 +1,72 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: out-of-and-off
+title: "Out of and off: -ból, -ből and -ról, -ről"
+summary: "Coming out of something is -ból or -ből. Coming off something, or from most Hungarian towns, is -ról or -ről."
+level: A2
+skill: place-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-other-cases]
+related: [into-and-onto, in-or-on, to-at-and-from]
+drill: drill-elative-delative
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        These endings answer the question honnan? (where from?). Out of something is -ból or -ből:
+        a boltból (out of the shop). Off something is -ról or -ről: az asztalról (off the table).
+        Vowel harmony picks the shape, and a final -a or -e becomes long first: táska, táskából.
+  - type: prose
+    payload:
+      text: >-
+        They complete two sets of three. For the inside of something: a boltban (in the shop), a
+        boltba (into the shop), a boltból (out of the shop). For a surface: az asztalon (on the
+        table), az asztalra (onto the table), az asztalról (off the table). A place usually keeps
+        the same set, so it is Londonból (from London), but Budapestről (from Budapest).
+  - type: prose
+    payload:
+      text: >-
+        -ról and -ről also mean about, with verbs such as talk, read and write: a filmről
+        beszélünk (we are talking about the film).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "Out of", "Off"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [elative, sg]
+          "3": [delative, sg]
+      audioColumns: [2, 3]
+      rows:
+        - ["doboz", "box", "dobozból", "dobozról"]
+        - ["szekrény", "cupboard", "szekrényből", "szekrényről"]
+        - ["bőrönd", "suitcase", "bőröndből", "bőröndről"]
+        - ["autó", "car", "autóból", "autóról"]
+        - ["táska", "bag", "táskából", "táskáról"]
+        - ["hűtő", "fridge", "hűtőből", "hűtőről"]
+  - type: example
+    payload:
+      hungarian: "Kiveszem a kulcsot a táskából."
+      english: "I am taking the key out of the bag."
+  - type: example
+    payload:
+      hungarian: "A könyv leesett az asztalról."
+      english: "The book fell off the table."
+  - type: example
+    payload:
+      hungarian: "Londonból jövök."
+      english: "I come from London."
+  - type: callout
+    payload:
+      text: >-
+        From a person is neither of these. From Anna is Annától, and I am coming from the doctor
+        is Az orvostól jövök.

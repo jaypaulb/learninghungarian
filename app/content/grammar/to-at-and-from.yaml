@@ -1,0 +1,73 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: to-at-and-from
+title: "To, at and from: -hoz, -nál, -tól"
+summary: "For people, and for going up to a thing or being beside it: -hoz, -hez, -höz (to), -nál, -nél (at) and -tól, -től (from)."
+level: A2
+skill: place-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-other-cases, a2-location-cases]
+related: [in-or-on, into-and-onto, out-of-and-off, vowel-harmony]
+drill: drill-allative-adessive-ablative
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Three endings say that somebody goes to a person, is at a person’s place, or comes from
+        there: az orvoshoz (to the doctor), az orvosnál (at the doctor’s), az orvostól (from the
+        doctor). For somebody’s home, no word for house is needed: Péternél (at Péter’s).
+  - type: prose
+    payload:
+      text: >-
+        With a thing, they usually mean up to it or beside it, not inside it: az ablakhoz megyek
+        (I am going to the window), az ablaknál ülök (I am sitting by the window), elmegyek az
+        ablaktól (I am going away from the window).
+  - type: prose
+    payload:
+      text: >-
+        To has three shapes: -hoz on words that take back endings, -höz if the last vowel is ö, ő,
+        ü or ű, and -hez on the others. At is -nál or -nél, and from is -tól or -től. A final -a
+        or -e becomes long first: Anna, Annához, Annánál, Annától.
+  - type: table
+    lang: [hu, en, hu, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "To", "At", "From"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [allative, sg]
+          "3": [adessive, sg]
+          "4": [ablative, sg]
+      audioColumns: [2, 3, 4]
+      rows:
+        - ["orvos", "doctor", "orvoshoz", "orvosnál", "orvostól"]
+        - ["barát", "friend", "baráthoz", "barátnál", "baráttól"]
+        - ["testvér", "brother or sister", "testvérhez", "testvérnél", "testvértől"]
+        - ["ablak", "window", "ablakhoz", "ablaknál", "ablaktól"]
+        - ["szekrény", "cupboard", "szekrényhez", "szekrénynél", "szekrénytől"]
+        - ["bőrönd", "suitcase", "bőröndhöz", "bőröndnél", "bőröndtől"]
+  - type: example
+    payload:
+      hungarian: "Holnap az orvoshoz megyek."
+      english: "I am going to the doctor tomorrow."
+  - type: example
+    payload:
+      hungarian: "Az ablaknál ülök."
+      english: "I am sitting by the window."
+  - type: example
+    payload:
+      hungarian: "Ezt a könyvet Annától kaptam."
+      english: "I got this book from Anna."
+  - type: callout
+    payload:
+      text: >-
+        English at the shop can be a boltban (inside, as a customer) or a boltnál (beside it, as a
+        place to meet). With a building, -nál and -nél do not say that you are inside.

@@ -1,0 +1,68 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: postpositions
+title: "Under, next to, behind: words after the noun"
+summary: "Hungarian puts words like under and next to after the noun: az asztal alatt is under the table. Many have a second form for where to."
+level: A2
+skill: postpositions
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Postpositions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-housing-home]
+related: [in-or-on, into-and-onto]
+drill: drill-postpositions
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Where English puts under or behind before a noun, Hungarian puts it after: az asztal alatt
+        (under the table). The noun usually has no ending, and the word after it does not change
+        for vowel harmony.
+  - type: prose
+    payload:
+      text: >-
+        Most words for a place come in sets, as the case endings do. One form says where something
+        is, and another where it is going: A macska az ágy alatt van (The cat is under the bed), A
+        macska az ágy alá megy (The cat is going under the bed). A third says where from: az ágy
+        alól (from under the bed).
+  - type: prose
+    payload:
+      text: >-
+        Some are about time: ebéd után (after lunch), ebéd előtt (before lunch), két nap múlva (in
+        two days). With me, you and so on, most of them take an ending instead of a noun:
+        mellettem (next to me), mögötted (behind you).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Meaning", "Where it is", "Where to"]
+      handTyped: { why: "a noun with its postposition, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["under", "az asztal alatt", "az asztal alá"]
+        - ["above", "az asztal fölött", "az asztal fölé"]
+        - ["next to", "az ágy mellett", "az ágy mellé"]
+        - ["behind", "az ajtó mögött", "az ajtó mögé"]
+        - ["in front of", "a ház előtt", "a ház elé"]
+        - ["between", "a két ablak között", "a két ablak közé"]
+  - type: example
+    payload:
+      hungarian: "A macska az ágy alatt alszik."
+      english: "The cat is sleeping under the bed."
+  - type: example
+    payload:
+      hungarian: "A kanapé az ablak mellett van."
+      english: "The sofa is next to the window."
+  - type: example
+    payload:
+      hungarian: "Ebéd után sétálunk."
+      english: "After lunch we go for a walk."
+  - type: callout
+    payload:
+      text: >-
+        A few of these words need an ending on the noun. Opposite is szemben with -val or -vel: a
+        házzal szemben (opposite the house). Learn them together with the ending.
