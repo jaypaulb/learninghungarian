@@ -11,7 +11,7 @@ import { shots } from './helpers/screens';
 
 const PW = 'correct horse battery';
 const LESSON = '/learn/a1-alphabet';
-const email = (name: string) => `${name}-${Date.now()}@example.com`;
+const email = (name: string) => `${name}-${crypto.randomUUID()}@example.com`;
 
 let site: Awaited<ReturnType<typeof startApp>>;
 test.beforeAll(async () => {

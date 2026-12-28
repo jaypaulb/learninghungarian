@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-listen-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-listen-${crypto.randomUUID()}@example.com` } });
 
 test('listening transcribe: audio present, accent-aware validation', async ({ page }) => {
   await page.goto('/learn/a1-alphabet');

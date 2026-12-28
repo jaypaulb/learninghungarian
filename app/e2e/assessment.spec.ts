@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-assess-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-assess-${crypto.randomUUID()}@example.com` } });
 
 test('A1 checkpoint runs end-to-end and passes at 8/8', async ({ page }) => {
   await page.goto('/assess/a1-assessment');

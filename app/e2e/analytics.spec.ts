@@ -84,7 +84,7 @@ test('with an address the script is added and a lesson start is sent', async ({ 
 
 test('sign-up and review are counted, a rejected sign-up is not', async ({ page }) => {
   const umami = await fakeUmami(page);
-  const email = `e2e-analytics-${Date.now()}@example.com`;
+  const email = `e2e-analytics-${crypto.randomUUID()}@example.com`;
   const signUp = async () => {
     await page.goto(`${origin}/signup`);
     await page.getByLabel('Email').fill(email);

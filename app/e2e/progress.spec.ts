@@ -4,7 +4,7 @@ import { test, expect } from './helpers/test';
 // the dev stack's pgdata volume persists, so a fixed email would arrive with
 // history from previous runs.
 test.describe.configure({ mode: 'serial' });
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-progress-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-progress-${crypto.randomUUID()}@example.com` } });
 
 test('attempt in the browser records progress on /learn', async ({ page }) => {
   await page.goto('/learn/a1-smoke-test');
