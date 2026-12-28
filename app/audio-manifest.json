@@ -22213,6 +22213,23 @@
    }
   ]
  },
+ "ae83cb5763ce1bdd1718": {
+  "text": "tegyen",
+  "chars": 6,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5434a57b270edceea5347c16e23189a3ba8629eb213cfbc06b51c467ac117183",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "29e248816895f0e9e27b9988c2551cf4c970345b6ebbea984604d33c2cbbb23c",
+    "qa": "pass"
+   }
+  ]
+ },
  "ae8f7abefa509af55dd9": {
   "text": "Meg fogod csinálni.",
   "chars": 19,
@@ -24516,6 +24533,23 @@
    {
     "voice": "m",
     "sha256": "52c87320f5ef8a0e64e315e06c38de0737d29a4b2193cecce70c4370c0fd2985",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c3b54e77eede39be40ab": {
+  "text": "tegyünk",
+  "chars": 7,
+  "bundle": "grammar-batch-2b",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2ebbae1027c2c35f5f271a5a4b41059f87c244875d340ccdd35c5808894aa7ae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "493e11c0d38257d02d38315a1408d9eda9fb4d065a2e5c060ba9ccbc0fa8b68d",
     "qa": "pass"
    }
   ]
@@ -27920,23 +27954,6 @@
    }
   ]
  },
- "dd4134c6bc9b2c76a3c9": {
-  "text": "egyen",
-  "chars": 5,
-  "bundle": "grammar-batch-2b",
-  "files": [
-   {
-    "voice": "f",
-    "sha256": "b4bc94febcf02d1c963f8a94bd6eab83e780c0a0444970f55f9c5e46ea1e08b0",
-    "qa": "pass"
-   },
-   {
-    "voice": "m",
-    "sha256": "650a0a3d633b1a6727d0b1205e75eef48c5444ae7e5ff6268ffbf3337d2fb84e",
-    "qa": "pass"
-   }
-  ]
- },
  "dd854232f0992baea6ae": {
   "text": "bőröndnél",
   "chars": 9,
@@ -29366,23 +29383,6 @@
    {
     "voice": "m",
     "sha256": "34e0378386e65d20b13bec40fdd03f5ae9343cf15e8944e404058cbe35898851",
-    "qa": "pass"
-   }
-  ]
- },
- "eb5d05e0c50f7313a73f": {
-  "text": "együnk",
-  "chars": 6,
-  "bundle": "grammar-batch-2b",
-  "files": [
-   {
-    "voice": "f",
-    "sha256": "0725ab538b3777e3be415e00b60ea708afcf6353449ce4bded345e72a8a48081",
-    "qa": "pass"
-   },
-   {
-    "voice": "m",
-    "sha256": "bbb8c70d54be68884a95164d833a69036c7530ad555d058e35e781b051bffd66",
     "qa": "pass"
    }
   ]
