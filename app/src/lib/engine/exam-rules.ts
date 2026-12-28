@@ -3,7 +3,7 @@
  * Pure. The official rules are in docs/exams/; a paper declares its own as data (`passRule`).
  */
 import { CRITERIA, UNWRITABLE, type Correction, type WritingScores } from '../writing';
-import { classifyAnswer, type AnswerClass } from './validate';
+import { classifyAny, type AnswerClass } from './validate';
 
 export type ItemType = 'mcq' | 'dropdown' | 'fill_blank' | 'match';
 export type Item = {
@@ -171,9 +171,8 @@ export function scoreItem(item: Item, value: Answer | undefined): ItemScore {
   }
   if (item.type === 'fill_blank') {
     const given = (value as string) ?? '';
-    const classes = [p.answer!, ...(p.accept ?? [])].map((a) => classifyAnswer(given, a));
-    const result = classes.includes('correct') ? 'correct' : classes.includes('accent') ? 'accent' : 'wrong';
-    return single(result, given, [p.answer!, ...(p.accept ?? [])].join(' / '));
+    const right = [p.answer!, ...(p.accept ?? [])];
+    return single(classifyAny(given, right), given, right.join(' / '));
   }
   const chosen = (value as (number | null)[] | undefined) ?? [];
   const rightOf = new Map(p.pairs);

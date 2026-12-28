@@ -9,7 +9,7 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
 import { liveForms } from '$lib/server/dict/live';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
-import { certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
+import { bare, certainForm, fillSlot, SLOT } from '../../../../scripts/drill-frames.mjs';
 
 export type DrillFrame = z.infer<typeof drillFrameSchema>;
 type FrameOf<A extends DrillFrame['ask']> = Extract<DrillFrame, { ask: A }>;
@@ -22,12 +22,12 @@ type NewItem = Omit<DrillItem, 'ref' | 'exercise' | 'why'> & { filler: string; e
 const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) => NewItem[] } = {
   form: (frame, forms) =>
     Object.entries(frame.fillers).flatMap(([word, english]) => {
-      const { form } = certainForm(forms.filter((f) => f.lemma === word), frame);
+      const { form, also } = certainForm(forms.filter((f) => f.lemma === word), frame);
       // Not in this dictionary, or no longer certain: never ask it.
       if (!form) return [];
       const translation = frame.en.replace(SLOT, () => english);
       const prompt = fillSlot(frame.hu, form, `${SLOT} (${word})`);
-      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, translation } }, sentence: fillSlot(frame.hu, form), translation }];
+      return [{ filler: word, exercise: { type: 'fill_blank', payload: { prompt, answer: form, accept: also, translation } }, sentence: fillSlot(frame.hu, form), translation, also }];
     }),
   listen: (frame) =>
     frame.items.flatMap(({ hu, en, value, options, answer, audio }) => {
@@ -50,7 +50,8 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
     const options = shuffle(frame.options);
     return [
       {
-        filler: frame.answer,
+        // Without the hyphen, so that writing `ban` as `-ban` keeps the ref. A hyphen alone stays as it is.
+        filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
           payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en }

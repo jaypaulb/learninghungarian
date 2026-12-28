@@ -22,6 +22,15 @@ import { actions as resetActions } from '../../../routes/admin/resets/+page.serv
 import { actions as signupActions } from '../../../routes/signup/+page.server';
 
 vi.hoisted(() => (process.env.ADMIN_EMAILS = 'admin@example.com')); // read when the module loads
+// Real hashing at a small cost: these tests make and check some 300 hashes, and are about who may come in
+// when, not about how strong a hash is (password.test.ts).
+const hashing = vi.hoisted(() => ({ cheap: true }));
+vi.mock('node:crypto', async (original) => {
+  const real = await original<typeof import('node:crypto')>();
+  const scrypt = (password: string, salt: Buffer, length: number, done: (e: Error | null, key: Buffer) => void) =>
+    real.scrypt(password, salt, length, hashing.cheap ? { N: 16 } : {}, done);
+  return { ...real, scrypt };
+});
 vi.mock('@simplewebauthn/server', async (original) => ({
   ...(await original<typeof import('@simplewebauthn/server')>()),
   verifyAuthenticationResponse: vi.fn(),
@@ -239,7 +248,8 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
       execFileSync(process.execPath, ['scripts/set-password.mjs', user.email], { input: 'set from the shell' });
       expect(await left(user.id)).toEqual([0, 0, 0, 0]);
       expect(await left(other.id)).toEqual([1, 8, 1, 1]);
-      expect(await verifyPassword('set from the shell', await passwordHash())).toBe(true);
+      hashing.cheap = false; // the script made this hash
+      expect(await verifyPassword('set from the shell', await passwordHash()).finally(() => (hashing.cheap = true))).toBe(true);
     });
   });
 

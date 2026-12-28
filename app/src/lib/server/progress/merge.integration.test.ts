@@ -1,5 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { describe, it, expect, afterAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { hasProgress, mergeEvents, type MergeEvent } from './merge';
 import { GUEST_BATCH, GUEST_CAP } from '$lib/guest-progress';
@@ -32,9 +31,6 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
                (SELECT count(*)::int FROM attempt_log WHERE user_id = ${userId}) AS events`)
     ).rows[0];
 
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
   afterAll(async () => {
     for (const id of users) await deleteUserById(id);
   });

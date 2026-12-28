@@ -19,6 +19,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
 | FLUX.2 [klein] 4B (image model) | Apache 2.0 | Illustrations, made on the workstation by `tools/illustrate`. The model card says "Open weights available for commercial use under the Apache 2.0 license" (read 2026-12-28). Do not use its 9B variant: non-commercial. The card also forbids harmful, deceptive and unlawful uses. |
+| OpenAI image output, made through Codex | OpenAI terms | Illustrations, when the local model cannot run. The terms of use (effective 2026-01-01, read 2026-12-28) assign the output to us: "you ... own the Output". Do not present it as made by a person, and do not train a competing model with it. In `image-manifest.json` its `model` says so and its `seed` is 0: a seed cannot remake it. |
 | ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used

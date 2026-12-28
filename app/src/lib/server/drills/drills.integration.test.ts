@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { eq, sql } from 'drizzle-orm';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -19,8 +18,6 @@ const DRILL = 'drill-inessive';
 const newUser = async () => (await getOrCreateUserByEmail(`drills-${randomUUID()}@example.com`)).id;
 
 describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => {
-  beforeAll(() => void execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } }));
-
   describe('import', () => {
     const type = contentTypes.find((t) => t.name === 'drills')!;
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
@@ -126,6 +123,13 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       translation: 'I am in the restaurant.',
       why: undefined
     });
+  });
+
+  it('accepts every form of a word in a frame that takes several', async () => {
+    const frame = { id: 'f1', ask: 'form', hu: '___!', en: '___!', pos: 'verb', tags: ['2sg', 'indefinite', 'present', 'subjunctive'], fillers: { vár: 'Wait' } };
+    const [item] = await itemsOf('t', [{ ...frame, several: true } as never]);
+    expect(item).toMatchObject({ sentence: 'Várj!', also: ['várjál'], exercise: { payload: { answer: 'várj', accept: ['várjál'] } } });
+    expect(await itemsOf('t', [frame as never])).toEqual([]);
   });
 
   it('makes one item of a choice frame', async () => {

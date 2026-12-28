@@ -282,7 +282,20 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('listening'),
-    parts: z.array(z.object({ audioText: z.string().min(1), plays: z.number().int().positive().default(2), items }).strict()).min(1)
+    parts: z
+      .array(
+        z
+          .object({
+            text: z.string().min(1).optional(), // the instructions, shown above the recording
+            audioText: z.string().min(1),
+            dialogue: z.literal(true).optional(), // two voices: see dialogueLines in audio-lib.mjs
+            plays: z.number().int().positive().default(2),
+            items
+          })
+          .strict()
+          .refine((p) => !p.dialogue || /^– \S.*(\n– \S.*)+$/.test(p.audioText.trim()), 'every line of a dialogue starts with "– ", and there are at least two')
+      )
+      .min(1)
   }),
   z.object({
     ...sectionBase,
@@ -442,6 +455,7 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
         .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
         .min(1)
         .refine(unique, 'the same tag twice'),
+      several: z.literal(true).optional(), // take fillers with more than one right form: each is accepted
       fillers: z // dictionary word: its English in this sentence
         .record(z.string().min(1), z.string().min(1))
         .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')

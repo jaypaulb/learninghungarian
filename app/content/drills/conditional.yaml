@@ -1,0 +1,125 @@
+id: drill-conditional
+title: "What would you do? The conditional"
+skill: conditional
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:conditional-indefinite", "grammar:conditional-definite"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 4, Verbs"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-would-gladly
+    ask: form
+    hu: "Szívesen ___ egy kávét."
+    en: "I would gladly ___ a coffee."
+    pos: verb
+    tags: [1sg, indefinite, conditional, present]
+    why: "In the everyday indefinite I form the ending is -nék, also after back vowels."
+    fillers: { hoz: bring, fizet: pay for, rendel: order, főz: make, kér: ask for, csinál: make }
+  - id: i-if-i-had-time
+    ask: form
+    hu: "Ha lenne időm, többet ___."
+    en: "If I had time, I would ___ more."
+    pos: verb
+    tags: [1sg, indefinite, conditional, present]
+    why: "In the everyday indefinite I form the ending is -nék, also after back vowels."
+    fillers: { olvas: read, tanul: study, pihen: rest, sétál: walk, főz: cook, fut: run, táncol: dance, beszélget: chat }
+  - id: i-in-your-place
+    ask: form
+    hu: "A helyedben ezt ___."
+    en: "In your place I would ___ this."
+    pos: verb
+    tags: [1sg, definite, conditional, present]
+    fillers: { vesz: buy, választ: choose, kér: ask for, rendel: order, olvas: read, mond: say, csinál: do, tanul: study }
+  - id: you-in-my-place
+    ask: form
+    hu: "Te mit ___ a helyemben?"
+    en: "What would you ___ in my place?"
+    pos: verb
+    tags: [2sg, indefinite, conditional, present]
+    fillers: { csinál: do, mond: say, választ: choose, kér: ask for, ír: write, főz: cook, eszik: eat }
+  - id: you-a-cake-for-me
+    ask: form
+    hu: "Ha lenne időd, ___ nekem egy tortát?"
+    en: "If you had time, would you ___ me a cake?"
+    pos: verb
+    tags: [2sg, indefinite, conditional, present]
+    fillers: { süt: bake, hoz: bring, rendel: order, készít: make, csinál: make, választ: choose }
+  - id: you-this-job
+    ask: form
+    hu: "Te ___ ezt a munkát?"
+    en: "Would you ___ this job?"
+    pos: verb
+    tags: [2sg, definite, conditional, present]
+    fillers: { akar: want, vállal: take on, választ: choose, csinál: do, ajánl: recommend, élvez: enjoy, kér: ask for }
+  - id: anna-a-new-house
+    ask: form
+    hu: "Anna szívesen ___ egy új házat."
+    en: "Anna would gladly ___ a new house."
+    pos: verb
+    tags: [3sg, indefinite, conditional, present]
+    fillers: { választ: choose, keres: look for, kap: get, kér: ask for, tervez: design, épít: build }
+  - id: peter-not-this
+    ask: form
+    hu: "Péter ezt nem ___."
+    en: "Péter wouldn't ___ this."
+    pos: verb
+    tags: [3sg, definite, conditional, present]
+    fillers: { mond: say, ért: understand, kér: ask for, csinál: do, választ: choose, ajánl: recommend, használ: use }
+  - id: formal-you-what
+    ask: form
+    hu: "Ön mit ___ a helyemben?"
+    en: "What would you (formal) ___ in my place?"
+    pos: verb
+    tags: [3sg, indefinite, conditional, present]
+    why: "Ön (formal you) takes the he/she form."
+    fillers: { ajánl: recommend, választ: choose, csinál: do, mond: say, kér: ask for, rendel: order, főz: cook }
+  - id: we-in-the-garden
+    ask: form
+    hu: "Ha jó idő lenne, a kertben ___."
+    en: "If the weather were good, we would ___ in the garden."
+    pos: verb
+    tags: [1pl, indefinite, conditional, present]
+    fillers: { eszik: eat, ül: sit, pihen: rest, játszik: play, olvas: read, dolgozik: work, beszélget: chat, táncol: dance }
+  - id: we-the-big-room
+    ask: form
+    hu: "Mi a nagy szobát ___."
+    en: "We would ___ the big room."
+    pos: verb
+    tags: [1pl, definite, conditional, present]
+    why: "In everyday Hungarian, the definite and the indefinite we forms are the same in the present conditional."
+    fillers: { kér: ask for, választ: choose, fest: paint, használ: use, foglal: book, takarít: clean }
+  - id: you-all-where
+    ask: form
+    hu: "Ti hol ___ szívesen?"
+    en: "Where would you (plural) gladly ___?"
+    pos: verb
+    tags: [2pl, indefinite, conditional, present]
+    fillers: { lakik: live, dolgozik: work, tanul: study, sétál: walk, eszik: eat, pihen: rest, táncol: dance }
+  - id: you-all-this-film
+    ask: form
+    hu: "Ti ___ ezt a filmet?"
+    en: "Would you (plural) ___ this film?"
+    pos: verb
+    tags: [2pl, definite, conditional, present]
+    why: "In the present conditional, the definite and the indefinite ti forms are the same."
+    fillers: { néz: watch, ajánl: recommend, választ: choose, kér: ask for, szeret: like, ért: understand, élvez: enjoy }
+  - id: children-all-day
+    ask: form
+    hu: "Ha tehetnék, a gyerekek egész nap ___."
+    en: "If they could, the children would ___ all day."
+    pos: verb
+    tags: [3pl, indefinite, conditional, present]
+    fillers: { játszik: play, eszik: eat, olvas: read, rajzol: draw, énekel: sing, fut: run, táncol: dance, úszik: swim }
+  - id: they-anna
+    ask: form
+    hu: "Ők Annát ___."
+    en: "It is Anna they would ___."
+    pos: verb
+    tags: [3pl, definite, conditional, present]
+    fillers: { választ: choose, kérdez: ask, hív: call, keres: look for, vár: wait for, küld: send, visz: take }

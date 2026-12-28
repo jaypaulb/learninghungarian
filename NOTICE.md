@@ -17,4 +17,5 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Plots of works by Benedek Elek and Móra Ferenc | Stories retold in new words; no file is copied | Public domain | https://mek.oszk.hu |
 | Inter typeface | The site's lettering | SIL Open Font Licence 1.1 | https://rsms.me/inter/ |
 | FLUX.2 [klein] 4B, by Black Forest Labs | Making the illustrations | Apache 2.0 | https://huggingface.co/black-forest-labs/FLUX.2-klein-4B |
+| OpenAI image generation | Making some of the illustrations | OpenAI terms of use | https://openai.com/policies/row-terms-of-use/ |
 | ElevenLabs | Spoken audio served on the site | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |
