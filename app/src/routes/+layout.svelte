@@ -29,7 +29,7 @@
 </script>
 
 <svelte:head>
-  <meta name="description" content="Free Hungarian course from zero to B2: structured lessons, spaced repetition, audio on every example, speaking practice and an AI tutor." />
+  <meta name="description" content={$page.data.description ?? 'Free Hungarian course from zero to B2: structured lessons, spaced repetition, audio on every example, speaking practice and an AI tutor.'} />
   <meta property="og:site_name" content="Magyarul" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Magyarul: learn Hungarian, free, zero to B2" />

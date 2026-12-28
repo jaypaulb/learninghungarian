@@ -131,8 +131,8 @@ test.describe('an area whose routes exist', () => {
       cpSync(join(APP, name), join(copy, name), { recursive: true });
     }
     symlinkSync(join(APP, 'node_modules'), join(copy, 'node_modules'));
-    // The app imports a few modules from scripts/.
-    cpSync(join(APP, 'scripts'), join(copy, 'scripts'), { recursive: true });
+    // The app imports a few modules from scripts/, and some pages read content/ when built.
+    for (const name of ['scripts', 'content']) cpSync(join(APP, name), join(copy, name), { recursive: true });
     const read = join(copy, 'src/routes/read');
     rmSync(read, { recursive: true, force: true });
     mkdirSync(join(read, '[story]/data'), { recursive: true });

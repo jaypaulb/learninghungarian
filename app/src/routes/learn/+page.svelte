@@ -17,6 +17,11 @@
     lessons that differ from that are flagged below.
   </p>
 
+  <p class="mt-3 text-sm text-text">
+    Not starting from zero? <a href="/placement" class="font-semibold text-action underline">Take the placement test</a>,
+    or see <a href="/can-do" class="font-semibold text-action underline">what you can do at each level</a>.
+  </p>
+
   {#each data.tiers as tier}
     {@const all = tier.modules.flatMap((m) => m.lessons)}
     {@const done = all.filter((l) => l.progress === 'completed').length}
