@@ -16,7 +16,8 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | Piper engine (`piper-tts`) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
-| ElevenLabs output | Plan terms | Serve it on the site. Do not put it in open-licence bundles until the terms have been checked. |
+| Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
+| ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used
 
@@ -36,3 +37,27 @@ Any data taken item by item from Tatoeba or Wikimedia Commons must:
 1. store, for each item, the source id or address, the author and the licence;
 2. show them where the item is shown;
 3. carry them into every export.
+
+## ElevenLabs terms
+
+Read on **2026-12-28**. The account is on a paid plan. Both pages say "Last Updated: 09 October 2026".
+
+- Terms of Service (EEA), which apply to an owner resident in the EEA: https://elevenlabs.io/terms-of-use-eu
+- Prohibited Use Policy: https://elevenlabs.io/use-policy
+
+What they say about generated audio ("Output"):
+
+- **Ownership.** "Except as expressly set forth herein, as between you and ElevenLabs, you retain all rights in and to your Output."
+- **Use outside ElevenLabs.** Where downloading is enabled, "you are permitted to use such Output outside of the Services but always subject to these Terms and our Prohibited Use Policy."
+- **Commercial use.** A paid user "may use the Services for commercial purposes"; a free user only for non-commercial ones.
+- **Passing it on.** The policy forbids "Making our Services or Output available to your own end users or other third parties on terms more permissive than those that apply to you".
+- **Training.** It forbids using Output "to develop, train, fine-tune, or improve any AI model or service, or including Output in a dataset used for any of those purposes, except as expressly permitted under the applicable terms".
+- **Public repositories** and downloadable copies are not mentioned: neither expressly allowed nor forbidden. Nor is what happens to past Output after the plan is cancelled.
+
+Reading (ours, not legal advice): serving the clips on the site is covered. Publishing them under an open licence is not safe, because the licence would give others more than we have (they could, for example, train a model on them). That touches this repository: it is public, its [LICENSE](../LICENSE) is MIT, and the 998 clips of bundle `in-git` are committed in it.
+
+Nothing about those clips has been changed. New audio stays out of git, in the private repository `jaypaulb/learninghungarian-assets`. **The owner's options** for the committed clips:
+
+1. Say in `LICENSE` or `NOTICE.md` that the audio is not covered by MIT: ElevenLabs output, all rights reserved, no model training. The smallest step.
+2. Also ask ElevenLabs in writing whether publishing the files in a public repository is allowed.
+3. Also move the clips out of the repository. Removing them from history means rewriting it, which the project's rules forbid, so only new commits would be without them.

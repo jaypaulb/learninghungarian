@@ -1,13 +1,14 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data, form } = $props();
 </script>
 
-<svelte:head><title>Password resets · Magyarul</title></svelte:head>
+<Meta title="Password resets · Magyarul" description="Administration." path="/admin/resets" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/admin/feedback" class="text-sm text-teal-700 hover:underline">&larr; Feedback</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">Password resets</h1>
-  <p class="text-sm text-slate-500">
+  <p class="text-sm text-text-muted">
     "New password" sets a random one, signs that account out everywhere and shows it here once. Email it to the
     address below; do not send it anywhere else.
   </p>
@@ -28,7 +29,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-4 shadow-md" data-testid="reset-row">
         <span class="text-sm text-slate-700">
           {row.email}
-          <span class="block text-xs text-slate-500">{new Date(row.createdAt).toLocaleString()}</span>
+          <span class="block text-xs text-text-muted">{new Date(row.createdAt).toLocaleString()}</span>
         </span>
         {#if row.handled}
           <span class="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-600">handled</span>
@@ -41,7 +42,7 @@
         {/if}
       </div>
     {:else}
-      <p class="text-slate-500">No requests.</p>
+      <p class="text-text-muted">No requests.</p>
     {/each}
   </div>
 </main>

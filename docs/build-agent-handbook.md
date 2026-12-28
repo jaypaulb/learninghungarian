@@ -14,7 +14,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 
 | Need | Tool | Install |
 |---|---|---|
-| App | Node 22 and npm (Node 24 works, with a warning) | `nvm install 22` |
+| App | Node 24 and npm | `nvm install 24` |
 | Database | Docker, for one Postgres 16 container that all worktrees share | `sudo apt-get install -y docker.io`. `dev-setup.sh` creates the container. |
 | App dependencies | npm packages | `dev-setup.sh` runs `npm ci` |
 | Database tests | `DATABASE_URL`, migrations, content with drafts | `dev-setup.sh` does all three |
@@ -68,10 +68,11 @@ systemd-run --user --pipe --wait --quiet --collect sudo -n apt-get install -y sh
 
 4. Read every file under "Read first" in the issue.
 
-When the package is merged, remove what you made. The first two lines apply to every worktree, the last only to one you made yourself:
+When the package is merged, remove what you made. The first three lines apply to every worktree, the last only to one you made yourself:
 
 ```bash
 scripts/test-stack.sh down
+source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
 source scripts/dev-env.sh && docker exec pg-dev dropdb -U hungarian --if-exists --force "$LH_DB"
 cd .. && git worktree remove lh-<package id>
 ```
@@ -84,6 +85,8 @@ Run these from the root of your worktree.
 |---|---|
 | `scripts/dev-setup.sh` | Brings everything up to date. Run it again after merging `main`. |
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
+| `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
+| `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
@@ -108,6 +111,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Test mode.** The stack is the built app with `NODE_ENV=test`. In that mode a request with the header `X-Forwarded-User: someone@example.com` is signed in as that person, and the account is created if needed. Production ignores the header, and must keep ignoring it. The stack listens only on this machine.
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
+- **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
@@ -125,11 +129,17 @@ No test may call a real service or need a key.
 | AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
-| Spoken replies (`services/tts`) | `TTS_BASE_URL` unset | Half a second of silence, MP3 |
+| Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Spoken replies (`services/tts`) | `TTS_BASE_URL` unset (never in production) | Half a second of silence, MP3 |
 
-Later packages add the language service. Each must come with a mock that is used when the service's address is not set, and a row in this table.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `TTS_BASE_URL`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL TTS_BASE_URL` after sourcing `dev-env.sh`.
 
-Audio and images are not mocked. The app serves them from `app/static/`.
+
+Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
+
+## Adding a content type
+
+New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
 
 ## Adding a migration
 
@@ -142,8 +152,18 @@ Only packages labelled `schema` do this, and they are merged one at a time.
 A table that stores anything about a user:
 
 - has a `user_id` column with `onDelete: 'cascade'`;
-- is registered in `app/src/lib/server/db/user-data.ts`, either exported or excluded with a reason (package G06 creates that file);
+- is registered in `app/src/lib/server/db/user-data.ts`, as exported (with its columns), excluded with a reason, or kept with a reason. `user-data.integration.test.ts` fails if a table is missing or its delete rule does not match. A column you add to an exported table is only exported once you list it there;
 - is described in the privacy section of the About page.
+
+A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
+
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+
+A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
+
+Rows with `scheduler` = `sm2` date from before FSRS. Each is converted the first time it is reviewed, and keeps its old due date until then. Old rows all say `text`, although listening and speaking exercises wrote some of them. The two cannot be separated after the fact, so they stay as they are, and new audio answers get a row of their own. That happens only for items with audio to play: a grammar item in a listening exercise stays a `text` card.
+
+A small preference of one learner needs no table: use `getSetting` and `setSetting` in `app/src/lib/server/settings.ts`.
 
 **Before the merge, merge `main` into your branch. Never rebase.** Migrations are numbered, so two branches that each add one will conflict:
 
@@ -232,9 +252,81 @@ await shots(page, 'R03', 'story'); // docs/screens/R03/story-390.png and story-1
 - Do not invent Hungarian in code or tests. Reuse text that has been reviewed.
 - The project owner does not read Hungarian. In issues, pull requests and reports write it as `magyar szó` (english meaning).
 
+## Switching on an area of the menu
+
+The main areas (Read, Practice, Dictionary and so on) and their labels are in `app/src/lib/features.ts`. An area that is not always on stays out of the menu, and its address and everything under it (`/read`, `/read/<story>`) answer 404 even when the routes exist, until its name is in the environment variable `PUBLIC_FEATURES`, for example `PUBLIC_FEATURES=read,practice`.
+
+The package that builds an area:
+
+1. creates its real route, for example `app/src/routes/read/+page.svelte`, which replaces the "not built yet" page by itself;
+2. adds its name to `PUBLIC_FEATURES` in `scripts/dev-env.sh`, so that every worktree and test sees it;
+3. says in the release notes that `NYOLC_PUBLIC_FEATURES` in the production `.env` needs the name too.
+
+The value is read when the app starts, so changing it needs a restart, not a build. To try one without editing anything: `PUBLIC_FEATURES=read scripts/test-stack.sh up`. A browser test that depends on a particular setting starts its own copy of the app, as `app-shell.spec.ts` does.
+
+The guard is `app/src/hooks.ts`, and works by address. It does not cover routes outside the area's own address, such as `/api/...`: an endpoint that must stay dark calls `isSwitchedOff('/read')` from `$lib/features` and answers 404.
+
+## Adding a Today card
+
+The cards on the signed-in home page are files that the page finds by itself. Add one file and change nothing shared:
+
+1. Create `app/src/lib/server/today/cards/<id>.ts`. The file's name is the card's id. Its default export says which area it belongs to, where it goes and how to load it:
+
+   ```ts
+   import type { TodayCardSource } from '..';
+
+   export default {
+     area: 'read',
+     order: 30,
+     async load(db, userId) {
+       const story = await nextStory(db, userId);
+       return story && { title: 'A story at your level', action: story.title, href: `/read/${story.id}` };
+     }
+   } satisfies TodayCardSource;
+   ```
+
+2. `area` is an id from `app/src/lib/features.ts`, and the card must link into that area. While the area is switched off, the card is neither loaded nor shown.
+3. `order` sorts the cards, lowest first, and the first one shown gets the large button. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
+4. `load` returns `null` when there is nothing for this learner to do.
+5. Test it in your own browser spec: the card is `page.getByTestId('card-<id>')`.
+
 ## Public pages
 
-*Package G15 fills this in: how a new kind of public page registers itself in the sitemap and sets its title and description.* Until then, give every new page a `<title>` and a meta description in `<svelte:head>`.
+A public page is one a visitor can open without signing in and that search engines should find. Do all four.
+
+1. **Sitemap.** Add one file, `app/src/lib/server/seo/sources/<name>.ts`. `/sitemap.xml` finds it by itself:
+
+   ```ts
+   import { registerSitemapSource } from '../sitemap';
+
+   registerSitemapSource('stories', {
+     under: '/read',
+     count: () => countPublishedStories(),
+     page: async (offset, limit) => (await publishedStories(offset, limit)).map((s) => ({ path: `/read/${s.id}` }))
+   });
+   ```
+
+   A source gives three things. A child file of a large sitemap loads only its own source, so none of them may load everything:
+
+   - `under`: the address its pages are under. While that area is switched off, neither function is called.
+   - `count()`: how many addresses, counted in the database (`select count(*)`), not by loading the rows.
+   - `page(offset, limit)`: that slice, with `.offset()` and `.limit()` in the query and an `orderBy` on a unique column.
+
+   Both functions must use the same filter, and list published things only. `lastmod` (`2026-12-31`) is optional.
+
+2. **Title and description.** Put `Meta` (`$lib/seo/Meta.svelte`) in the page, once. Never write `<title>`, a description or `og:` tags yourself, and never in a layout:
+
+   ```svelte
+   <Meta title="{data.story.title} · Magyarul" description={data.story.summary} path="/read/{data.story.id}" />
+   ```
+
+   Also takes `image` (default `/og-default.png`), `jsonLd` (structured data, without `@context`) and `noindex`. A private or placeholder page uses `Meta` with `noindex`.
+
+3. **Budget.** In the page's browser test, as a visitor: `await page.goto(path); await expectWithinBudget(page);` (`./helpers/perf`). Under 200 kB of compressed JavaScript and fewer than 25 requests. If it fails, make the page lighter; never raise the budget. Load nothing before it is needed (audio is `preload="none"`).
+
+4. **Accessibility.** An `expectNoA11yViolations` test tagged `@a11y` (see "Adding a test").
+
+`scripts/lighthouse.sh <path>` prints Lighthouse's four scores from the running test stack. Release packages use it.
 
 ## The pull request
 

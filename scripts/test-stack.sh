@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh
 source scripts/dev-env.sh
+# Tests use the mock, even when dev-env.sh found a running language service.
+unset NLP_BASE_URL TTS_BASE_URL
 
 PID_FILE="$LH_ROOT/.lh-test-stack.pid"
 LOG_FILE="$LH_ROOT/.lh-test-stack.log"
@@ -64,10 +66,12 @@ Choose a free port and use it for every command, for example:
 
   cd app
   npm run build
-  # Not passed on: DEV_USER_EMAIL would sign every visitor in, ADMIN_EMAILS would change
-  # who is an admin, and SMTP_PASS would send real email.
+  # Not passed on: DEV_USER_EMAIL would sign every visitor in, SMTP_PASS would send
+  # real email, and PUBLIC_UMAMI_* would count test visits.
+  # ADMIN_EMAILS: the same address as app/e2e/helpers/admin.ts.
   # HOST: this mode trusts a header for sign-in, so it must not be reachable from the network.
-  env -u DEV_USER_EMAIL -u ADMIN_EMAILS -u SMTP_PASS NODE_ENV=test HOST=127.0.0.1 \
+  env -u DEV_USER_EMAIL -u SMTP_PASS -u PUBLIC_UMAMI_URL -u PUBLIC_UMAMI_SITE_ID \
+    ADMIN_EMAILS=admin@example.com NODE_ENV=test HOST=127.0.0.1 \
     nohup node build >"$LOG_FILE" 2>&1 </dev/null &
   pid=$!
   echo "$pid" >"$PID_FILE"

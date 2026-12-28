@@ -2,37 +2,37 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getDb } from '$lib/server/db';
 import { userSrsState } from '$lib/server/db/schema';
-import { and, eq } from 'drizzle-orm';
-import { sm2, qualityFor, nextDue, type SrsState } from '$lib/engine/sm2';
+import { ratingFor } from '$lib/engine/scheduler';
+import { logEvent, readEventOptions } from '$lib/server/progress/attempt-log';
+import { cardWhere, scheduleReview } from '$lib/server/progress/schedule-review';
 
 /** Grade a due SRS item from the review session (self-graded card). */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
   if (!body?.srsItemId || !['correct', 'wrong'].includes(body.result)) {
-    throw error(400, 'expected { srsItemId, skill, direction, result }');
+    throw error(400, 'expected { srsItemId, skill, modality, direction, result: correct|wrong }');
   }
-  const db = getDb();
-  const key = and(
-    eq(userSrsState.userId, locals.user.id),
-    eq(userSrsState.srsItemId, body.srsItemId),
-    eq(userSrsState.skill, body.skill ?? 'reading'),
-    eq(userSrsState.modality, 'text'),
-    eq(userSrsState.direction, body.direction ?? 'recognition')
-  );
-  const row = (await db.select().from(userSrsState).where(key))[0];
-  if (!row) throw error(404, 'no such SRS state');
-  const prev: SrsState = { ease: row.ease, intervalDays: row.intervalDays, reps: row.reps, lapses: row.lapses };
-  const next = sm2(prev, qualityFor(body.result, true));
-  await db
-    .update(userSrsState)
-    .set({
-      ease: next.ease,
-      intervalDays: next.intervalDays,
-      reps: next.reps,
-      lapses: next.lapses,
-      dueAt: nextDue(new Date(), next.intervalDays)
-    })
-    .where(key);
+  const { selfGraded, ...event } = readEventOptions(body, locals.user.id);
+  const userId = locals.user.id;
+  const key = {
+    skill: body.skill ?? 'reading',
+    modality: body.modality ?? 'text',
+    direction: body.direction ?? 'recognition'
+  };
+  await getDb().transaction(async (tx) => {
+    const stored = await logEvent(tx, userId, {
+      ...event,
+      source: 'review',
+      ref: `srs:${key.skill}:${key.direction}:${body.srsItemId}`,
+      result: body.result
+    });
+    if (!stored) return;
+    const where = cardWhere(userId, body.srsItemId, key);
+    const card = await tx.select({ dueAt: userSrsState.dueAt }).from(userSrsState).where(where);
+    if (card.length === 0) throw error(404, 'no such SRS state'); // rolls the event back
+    const rating = ratingFor(body.result, selfGraded);
+    await scheduleReview(tx, userId, body.srsItemId, key, rating, stored.eventId, stored.occurredAt);
+  });
   return json({ ok: true });
 };

@@ -1,5 +1,5 @@
 # ---- build ----
-FROM node:22-slim AS build
+FROM node:24-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build
 
 # ---- runtime ----
-FROM node:22-slim AS runtime
+FROM node:24-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
@@ -16,7 +16,8 @@ COPY --from=build /app/build ./build
 COPY --from=build /app/drizzle ./drizzle
 COPY scripts ./scripts
 COPY content ./content
-# raw static assets: the content importer verifies audio files exist here
+# the content importer checks audio against the manifest, not the files
+COPY audio-manifest.json ./
 COPY static ./static
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh

@@ -4,6 +4,7 @@
 # Include in ~/docker/docker-compose-hal2020.yml ABOVE the
 # SERVICE-PLACEHOLDER-DO-NOT-DELETE marker.
 #
+# The image is built locally and loaded on the host (docs/runbooks/hal-deploy.md).
 # CPU only. No host port, no Traefik rule (container-to-container only).
 # Create the cache folder first, owned by the user the container runs as:
 #   mkdir -p $DOCKERDIR/appdata/nyolc-tts
@@ -11,7 +12,8 @@
 
 services:
   nyolc-tts:
-    image: ghcr.io/jaypaulb/learninghungarian-tts:${NYOLC_TTS_TAG:-latest}
+    image: nyolc-tts:${NYOLC_TTS_TAG:-latest}
+    pull_policy: never
     container_name: nyolc-tts
     user: "${PUID:-1000}:${PGID:-1000}"
     security_opt: ["no-new-privileges:true"]

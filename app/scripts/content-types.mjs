@@ -1,0 +1,308 @@
+// The registry of content types. Each type owns some top-level folders of content/:
+// the importer and audio discovery only look there, through this list.
+// How to add one: docs/content-authoring.md, "Adding a content type".
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { parse } from 'yaml';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { loadManifest, requireAudio } from './audio-manifest.mjs';
+
+/**
+ * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
+ *   paired: the f and m voices; single: the n voice only.
+ * @typedef {object} ContentType
+ * @property {string} name
+ * @property {string[]} folders top-level folders of content/ this type claims
+ * @property {(contentDir: string, options: { includeDrafts: boolean }) => any} discover
+ *   read and validate; throw on anything invalid. No database access.
+ * @property {(client: import('pg').PoolClient, docs: any) => Promise<string>} importAll
+ *   write inside the caller's transaction; returns a summary for the log.
+ * @property {(docs: any) => AudioString[]} audioStrings
+ */
+
+export function contentHash(/** @type {unknown} */ obj) {
+  return createHash('sha256').update(JSON.stringify(obj)).digest('hex').slice(0, 16);
+}
+
+export function loadYaml(/** @type {string} */ path) {
+  try {
+    return parse(readFileSync(path, 'utf8'));
+  } catch (e) {
+    throw new Error(`${path}: ${/** @type {Error} */ (e).message}`);
+  }
+}
+
+/**
+ * Drift guard: changed content must come with a new version.
+ * @param {string} kind
+ * @param {string} id what the message names (lessons pass their file path)
+ * @param {number} version
+ * @param {string} hash
+ * @param {{ version: number, hash?: string } | undefined} previous what the database holds
+ */
+export function guardVersion(kind, id, version, hash, previous) {
+  if (previous && previous.version === version && previous.hash && previous.hash !== hash) {
+    const name = kind === 'lesson' ? id : `${kind} ${id}`;
+    throw new Error(`${name}: content changed but version still ${version} — bump 'version:' (drift guard)`);
+  }
+}
+
+// Audio enrichment: deterministic URL from the Hungarian text; the clip must be in
+// the audio manifest (run `npm run audio:generate`) or the import fails — no silent
+// 404s in lessons. The file itself need not be on this machine.
+/** @type {import('./audio-manifest.mjs').Manifest | undefined} */
+let manifest;
+function withAudio(/** @type {string} */ text, /** @type {string} */ context) {
+  return requireAudio((manifest ??= loadManifest()), text, 'paired', context);
+}
+function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
+  if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };
+  if (type === 'listening') return { ...payload, audioUrl: withAudio(payload.audioText, context) };
+  if (type === 'speaking') return { ...payload, audioUrl: withAudio(payload.promptText, context) };
+  return payload;
+}
+
+const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+/** The skill tags of content/skills.yaml. */
+export function loadSkills(/** @type {string} */ contentDir) {
+  const file = join(contentDir, 'skills.yaml');
+  if (!existsSync(file)) return [];
+  const skills = skillsSchema.parse(loadYaml(file));
+  const ids = new Set(skills.map((s) => s.id));
+  if (ids.size !== skills.length) throw new Error(`${file}: duplicate skill id`);
+  return skills;
+}
+
+/** Replaces the tags of these exercises, in two statements: one per exercise slows the import too much. */
+async function writeTags(
+  /** @type {import('pg').PoolClient} */ client,
+  /** @type {Map<string, string[]>} */ tagsById
+) {
+  const rows = [...tagsById].flatMap(([id, tags]) => [...new Set(tags)].map((tag) => ({ id, tag })));
+  await client.query('DELETE FROM exercise_tags WHERE exercise_id = ANY($1)', [[...tagsById.keys()]]);
+  await client.query('INSERT INTO exercise_tags (exercise_id, tag) SELECT * FROM unnest($1::text[], $2::text[])', [
+    rows.map((r) => r.id),
+    rows.map((r) => r.tag)
+  ]);
+}
+
+/** @type {ContentType} */
+const course = {
+  name: 'course',
+  folders: TIERS,
+
+  discover(contentDir, { includeDrafts }) {
+    const modules = [];
+    const lessons = [];
+    const assessments = [];
+    for (const tierDir of readdirSync(contentDir).sort()) {
+      const tierPath = join(contentDir, tierDir);
+      if (!TIERS.includes(tierDir) || !statSync(tierPath).isDirectory()) continue;
+      const assessFile = join(tierPath, '_assessment.yaml');
+      try {
+        statSync(assessFile);
+        const a = assessmentSchema.parse(loadYaml(assessFile));
+        if (a.tier !== tierDir) throw new Error(`${assessFile}: tier ${a.tier} != directory ${tierDir}`);
+        assessments.push(a);
+      } catch (e) {
+        if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'ENOENT') throw e; // missing assessment is fine; bad one is not
+      }
+      for (const modDir of readdirSync(tierPath).sort()) {
+        const modPath = join(tierPath, modDir);
+        if (!statSync(modPath).isDirectory()) continue;
+        const modFile = join(modPath, '_module.yaml');
+        const mod = moduleSchema.parse(loadYaml(modFile));
+        if (mod.tier !== tierDir) throw new Error(`${modFile}: tier ${mod.tier} != directory ${tierDir}`);
+        modules.push(mod);
+        for (const f of readdirSync(modPath).sort()) {
+          if (!f.endsWith('.yaml') || f === '_module.yaml') continue;
+          const lessonFile = join(modPath, f);
+          const parsed = lessonSchema.safeParse(loadYaml(lessonFile));
+          if (!parsed.success) {
+            throw new Error(`${lessonFile}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+          }
+          // Draft lessons (the pipeline smoke-test fixture) are never published; dev and tests opt in.
+          if (parsed.data.status === 'draft' && !includeDrafts) continue;
+          lessons.push({ ...parsed.data, moduleId: mod.id, file: lessonFile });
+        }
+      }
+    }
+
+    const exerciseIds = new Set();
+    for (const l of lessons)
+      for (const ex of l.exercises) {
+        const globalId = `${l.id}-${ex.id}`;
+        if (exerciseIds.has(globalId)) throw new Error(`duplicate exercise id ${globalId}`);
+        exerciseIds.add(globalId);
+      }
+
+    const known = new Set(loadSkills(contentDir).map((s) => s.id));
+    const tagged = [
+      ...lessons.map((l) => ({ at: l.file, tags: [...(l.defaultSkills ?? []), ...l.exercises.flatMap((ex) => ex.skills ?? [])] })),
+      ...assessments.map((a) => ({ at: a.id, tags: a.exercises.flatMap((ex) => ex.skills ?? []) }))
+    ];
+    for (const { at, tags } of tagged) {
+      const bad = tags.find((tag) => !known.has(tag));
+      if (bad !== undefined) throw new Error(`${at}: unknown skill tag "${bad}" (see content/skills.yaml)`);
+    }
+
+    return { modules, lessons, assessments, exerciseCount: exerciseIds.size };
+  },
+
+  async importAll(client, { modules, lessons, assessments, exerciseCount }) {
+    /** @type {Map<string, string[]>} */
+    const tagsById = new Map();
+    for (const m of modules) {
+      await client.query(
+        `INSERT INTO modules (id, tier, title, description, position)
+         VALUES ($1,$2,$3,$4,$5)
+         ON CONFLICT (id) DO UPDATE SET tier=$2, title=$3, description=$4, position=$5`,
+        [m.id, m.tier, m.title, m.description ?? null, m.position]
+      );
+    }
+
+    for (const l of lessons) {
+      // Skill tags change nothing the learner sees, so they stay out of the hash: tagging needs no version bump.
+      const hashed = l.exercises.map((/** @type {{ skills?: string[] }} */ { skills, ...ex }) => ex);
+      const hash = contentHash({ blocks: l.blocks, exercises: hashed, srsItems: l.srsItems });
+      const existing = await client.query(
+        'SELECT content_version, provenance FROM lessons WHERE id=$1',
+        [l.id]
+      );
+      const row = existing.rows[0];
+      guardVersion(
+        'lesson', l.file, l.version, hash,
+        row && { version: row.content_version, hash: row.provenance?.contentHash }
+      );
+      const provenance = { ...l.provenance, contentHash: hash };
+      await client.query(
+        `INSERT INTO lessons (id, module_id, position, title, objectives, prerequisites, skill_tags,
+                              status, content_version, sources, provenance, estimated_minutes)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+         ON CONFLICT (id) DO UPDATE SET module_id=$2, position=$3, title=$4, objectives=$5,
+           prerequisites=$6, skill_tags=$7, status=$8, content_version=$9, sources=$10,
+           provenance=$11, estimated_minutes=$12`,
+        [
+          l.id, l.moduleId, l.position, l.title,
+          JSON.stringify(l.objectives), JSON.stringify(l.prerequisites), JSON.stringify(l.skills),
+          l.status, l.version, JSON.stringify(l.sources), JSON.stringify(provenance),
+          l.minutes ?? null
+        ]
+      );
+
+      // Blocks are positional: replace wholesale for this lesson.
+      await client.query('DELETE FROM content_blocks WHERE lesson_id=$1', [l.id]);
+      for (let i = 0; i < l.blocks.length; i++) {
+        let payload = l.blocks[i].payload;
+        if (l.blocks[i].type === 'example' && payload.hungarian) {
+          payload = { ...payload, audioUrl: withAudio(payload.hungarian, `${l.file} block ${i}`) };
+        }
+        if (l.blocks[i].type === 'table' && payload.audioColumns) {
+          const audio = payload.rows.map((/** @type {string[]} */ row) =>
+            row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, `${l.file} block ${i}`) : null))
+          );
+          payload = { ...payload, audio };
+        }
+        await client.query(
+          'INSERT INTO content_blocks (lesson_id, position, type, payload) VALUES ($1,$2,$3,$4)',
+          [l.id, i, l.blocks[i].type, JSON.stringify(payload)]
+        );
+      }
+
+      for (const s of l.srsItems) {
+        // vocab fronts are Hungarian (get audio); grammar fronts are English.
+        const payload =
+          s.id.startsWith('vocab:') && s.payload.front
+            ? { ...s.payload, audioUrl: withAudio(s.payload.front, `${l.file} srs ${s.id}`) }
+            : s.payload;
+        await client.query(
+          `INSERT INTO srs_items (id, kind, payload) VALUES ($1,$2,$3)
+           ON CONFLICT (id) DO UPDATE SET kind=$2, payload=$3`,
+          [s.id, s.id.split(':')[0], JSON.stringify(payload)]
+        );
+      }
+
+      for (let i = 0; i < l.exercises.length; i++) {
+        const ex = l.exercises[i];
+        const globalId = `${l.id}-${ex.id}`;
+        await client.query(
+          `INSERT INTO exercises (id, lesson_id, assessment_id, position, type,
+                                  payload_schema_version, payload, content_version)
+           VALUES ($1,$2,NULL,$3,$4,$5,$6,$7)
+           ON CONFLICT (id) DO UPDATE SET lesson_id=$2, position=$3, type=$4,
+             payload_schema_version=$5, payload=$6, content_version=$7`,
+          [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
+        );
+        tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
+        await client.query('DELETE FROM exercise_srs_items WHERE exercise_id=$1', [globalId]);
+        for (const srsId of ex.srs) {
+          await client.query(
+            'INSERT INTO exercise_srs_items (exercise_id, srs_item_id) VALUES ($1,$2)',
+            [globalId, srsId]
+          );
+        }
+      }
+    }
+
+    for (const a of assessments) {
+      await client.query(
+        `INSERT INTO assessments (id, tier, title, description, position)
+         VALUES ($1,$2,$3,$4,0)
+         ON CONFLICT (id) DO UPDATE SET tier=$2, title=$3, description=$4`,
+        [a.id, a.tier, a.title, a.description ?? null]
+      );
+      for (let i = 0; i < a.exercises.length; i++) {
+        const ex = a.exercises[i];
+        const globalId = `${a.id}-${ex.id}`;
+        await client.query(
+          `INSERT INTO exercises (id, lesson_id, assessment_id, position, type,
+                                  payload_schema_version, payload, content_version)
+           VALUES ($1,NULL,$2,$3,$4,$5,$6,$7)
+           ON CONFLICT (id) DO UPDATE SET assessment_id=$2, position=$3, type=$4,
+             payload_schema_version=$5, payload=$6, content_version=$7`,
+          [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
+        );
+        tagsById.set(globalId, ex.skills ?? []);
+      }
+    }
+
+    await writeTags(client, tagsById);
+
+    // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
+    const repoLessonIds = lessons.map((/** @type {{ id: string }} */ l) => l.id);
+    const orphans = await client.query(
+      repoLessonIds.length > 0
+        ? { text: 'SELECT id FROM lessons WHERE NOT (id = ANY($1))', values: [repoLessonIds] }
+        : { text: 'SELECT id FROM lessons', values: [] }
+    );
+    for (const row of orphans.rows) console.warn(`WARN orphan lesson in DB not in repo: ${row.id}`);
+
+    return `${modules.length} modules, ${lessons.length} lessons, ${exerciseCount} exercises, ${assessments.length} assessments`;
+  },
+
+  audioStrings({ lessons, assessments }) {
+    /** @type {string[]} */
+    const texts = [];
+    for (const doc of [...assessments, ...lessons]) {
+      for (const b of doc.blocks ?? []) {
+        if (b.type === 'example' && b.payload?.hungarian) texts.push(b.payload.hungarian);
+        if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.push(row[c]);
+      }
+      for (const s of doc.srsItems ?? []) {
+        // Only vocab fronts are Hungarian; grammar fronts are English prompts.
+        if (s.id?.startsWith('vocab:') && s.payload?.front) texts.push(s.payload.front);
+      }
+      for (const ex of doc.exercises ?? []) {
+        if (ex.type === 'card_flip' && ex.payload?.front) texts.push(ex.payload.front);
+        if (ex.type === 'listening' && ex.payload?.audioText) texts.push(ex.payload.audioText);
+        if (ex.type === 'speaking' && ex.payload?.promptText) texts.push(ex.payload.promptText);
+      }
+    }
+    return texts.map((text) => ({ text, voices: 'paired' }));
+  }
+};
+
+/** @type {ContentType[]} */
+export const contentTypes = [course];

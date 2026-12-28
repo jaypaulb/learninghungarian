@@ -3,6 +3,7 @@
 # safe when several worktrees run it at the same moment.
 #   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
+#   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
 #   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
@@ -14,12 +15,14 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
+with_nlp=0
 with_tts=0
-for arg in "$@"; do
-  case "$arg" in
+for option in "$@"; do
+  case "$option" in
     --reset-db) reset=1 ;;
+    --with-nlp) with_nlp=1 ;;
     --with-tts) with_tts=1 ;;
-    *) die "unknown option '$arg'. Usage: scripts/dev-setup.sh [--reset-db] [--with-tts]" ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-nlp] [--with-tts]" ;;
   esac
 done
 
@@ -34,8 +37,8 @@ need() { # need <command> <install command>
 need git        "sudo apt-get install -y git"
 need gh         "sudo apt-get install -y gh"
 need docker     "sudo apt-get install -y docker.io && sudo usermod -aG docker \$USER   (then sign in again)"
-need node       "nvm install 22"
-need npm        "nvm install 22"
+need node       "nvm install 24"
+need npm        "nvm install 24"
 need python3    "sudo apt-get install -y python3"
 need ffmpeg     "sudo apt-get install -y ffmpeg"
 need shellcheck "sudo apt-get install -y shellcheck"
@@ -49,9 +52,8 @@ If sudo answers \"no new privileges\", put this in front of the command instead 
 fi
 
 case "$(node -p 'process.versions.node.split(".")[0]')" in
-  22) ;;
-  24) echo "WARNING  Node 24 works, but the project still targets Node 22. npm will print an EBADENGINE warning." ;;
-  *) die "Node $(node -v) is not supported. Install Node 22: nvm install 22 && nvm use 22" ;;
+  24) ;;
+  *) die "Node $(node -v) is not supported. Install Node 24: nvm install 24 && nvm use 24" ;;
 esac
 gh auth token >/dev/null 2>&1 || die "gh is not signed in. Run: gh auth login"
 docker info >/dev/null 2>&1 || die "Docker is not running, or you may not use it. Run: docker info
@@ -111,6 +113,17 @@ fi
 flock -u 9
 exec 9>&-
 
+# ---- language service ----
+if [ "$with_nlp" = 1 ]; then
+  step "Language service (the first build downloads about 700 MB)"
+  LH_NLP_PORT="${LH_NLP_PORT:-$((LH_PORT + 5000))}" docker compose -p "lh-nlp-$LH_SLUG" \
+    -f docker-compose.yml -f docker-compose.nlp-local.yml up -d --build --wait nlp ||
+    die "the language service did not start. Look at: docker logs lh-nlp-$LH_SLUG-nlp-1
+If the port is taken, choose another: LH_NLP_PORT=8950 scripts/dev-setup.sh --with-nlp"
+  # shellcheck source=scripts/dev-env.sh
+  source scripts/dev-env.sh
+fi
+
 # ---- app ----
 cd app
 step "npm ci"
@@ -139,7 +152,7 @@ if [ "$with_tts" = 1 ]; then
     die "$tts_name did not answer. Look at: docker logs $tts_name"
   cat <<MSG
 Speech service: http://127.0.0.1:$tts_port (container $tts_name)
-  Use it from npm run dev:  export TTS_BASE_URL=http://127.0.0.1:$tts_port
+  dev-env.sh now sets TTS_BASE_URL (the tests still use the mock).
   Stop it:                  docker rm -f $tts_name
 MSG
 fi
@@ -149,5 +162,6 @@ cat <<MSG
 Setup finished.
   Database: $LH_DB (container pg-dev, port 5433)
   Port:     $LH_PORT ($ORIGIN)
+  Language: ${NLP_BASE_URL:-mock (start the service with --with-nlp)}
 Next: scripts/verify.sh
 MSG

@@ -9,6 +9,7 @@ export const load: PageServerLoad = async ({ locals }) => {
     due: due.rows.map((r) => ({
       srsItemId: r.srs_item_id as string,
       skill: r.skill as string,
+      modality: r.modality as string,
       direction: r.direction as string,
       payload: r.payload as { front: string; back: string; audioUrl?: string }
     }))

@@ -18,6 +18,7 @@ prerequisites: [a1-vowel-harmony]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.1 (articles), §2.2 (plural)"
   - "MagyarOK A1 (Szita/Pelcz), unit 3"
+defaultSkills: [articles]
 blocks:
   - type: prose
     payload:
@@ -71,6 +72,7 @@ exercises:
       options: ["a", "az"]
       correct: "a"
   - id: ex3
+    skills: [plural]
     type: transform
     payload:
       instruction: "Make it plural"
@@ -78,6 +80,7 @@ exercises:
       answer: "házak"
       translation: "house -> houses (linking vowel by harmony)"
   - id: ex4
+    skills: [plural]
     type: transform
     payload:
       instruction: "Make it plural"
@@ -85,6 +88,7 @@ exercises:
       answer: "almák"
       translation: "apple -> apples (final -a lengthens)"
   - id: ex5
+    skills: [plural-after-numbers]
     type: mcq
     srs: ["grammar:plural-after-numbers"]
     payload:
@@ -98,10 +102,12 @@ exercises:
       answer: "egy"
       translation: "I'd like a coffee."
   - id: ex7
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:alma"]
     payload: { front: "alma", back: "apple" }
   - id: ex8
+    skills: [vocabulary]
     type: listening
     srs: ["vocab:etterem"]
     payload:

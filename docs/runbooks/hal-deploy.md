@@ -104,14 +104,100 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
-## 6.5 Speech service (`nyolc-tts`)
+### Rolling back the FSRS release
+
+Going back to an image from before FSRS (pull request 212) needs one more step. The
+old review page shows every card but always grades the `text` one, so an `audio`
+card would stay due for ever. With the app stopped, run this before starting the old image:
+
+```bash
+ssh hal 'DOCKER_HOST= docker stop nyolc'
+ssh hal 'DOCKER_HOST= docker exec postgresql pg_dump -U nyolc nyolc' > nyolc-before-fsrs-rollback.sql
+ssh hal 'DOCKER_HOST= docker exec -i postgresql psql -U nyolc -d nyolc -v ON_ERROR_STOP=1' <<'SQL'
+BEGIN;
+-- An audio card beside a text card of the same item: the text card carries on.
+DELETE FROM user_srs_state a USING user_srs_state t
+WHERE a.modality = 'audio' AND t.modality = 'text'
+  AND (t.user_id, t.srs_item_id, t.skill, t.direction) = (a.user_id, a.srs_item_id, a.skill, a.direction);
+-- An audio card on its own becomes the text card the old version would have made.
+UPDATE user_srs_state SET modality = 'text' WHERE modality = 'audio';
+-- The old version ignores these. Cleared, so that a later FSRS release converts every card afresh.
+UPDATE user_srs_state
+SET scheduler = 'sm2', stability = NULL, difficulty = NULL, fsrs_state = NULL, last_review_at = NULL
+WHERE scheduler = 'fsrs';
+COMMIT;
+SQL
+```
+
+Leave the added columns, `review_log` and Drizzle's migration journal alone: the old
+version ignores them, and the next release needs them. Running the SQL again does no harm.
+
+What a learner loses: the separate schedule of a word they also practise as text, and
+FSRS's estimate of how well they know each word. Every word keeps a card. Text cards,
+recognition cards included, keep their due date, interval, repetitions and lapses, and
+so does an audio card without a text sibling. Reviews done before the rollback stay in
+`review_log`; the old version adds none.
+
+## 6.5 Audio and image files
+
+`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a volume;
+the app image still contains `static/`, so the site works without it. **Once it
+is in place, copy the files before every release**, or new clips answer 404.
+
+On the workstation, from `app/` (`audio:pull` needs `gh` with access to the
+private assets repository):
+
+```bash
+npm run audio:pull
+npm run audio:verify          # must pass: every clip present, with its checksum
+ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
+rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
+[ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/
+```
+
+First time only, after the copy above:
+
+```bash
+scp deploy/hal/nyolc-static.nginx.conf hal:docker/appdata/nyolc-static/nginx.conf
+scp deploy/hal/nyolc-static.yml hal:docker/compose/hal2020/nyolc-static.yml
+# add "- compose/$HOSTNAME/nyolc-static.yml" to the include list, as in section 3
+ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc-static'
+scp deploy/hal/app-nyolc-static.yml hal:docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
+```
+
+Before copying it, make the middlewares in `app-nyolc-static.yml` the same as
+the live app router's, whatever they are at that time. Then verify (a byte range must answer 206):
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio/f/<a clip id>.mp3
+```
+
+To go back, delete `app-nyolc-static.yml` from the rules directory: the app
+serves the files again.
+
+## Language service (when a feature needs it)
+
+`deploy/hal/nyolc-nlp.yml` runs HuSpaCy and hunspell on the internal network only.
+Build it here and copy it over, as for the app:
+
+```bash
+docker build -t nyolc-nlp:latest services/nlp
+docker save nyolc-nlp:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-nlp.yml hal:~/docker/compose/hal2020/nyolc-nlp.yml
+```
+
+Include `compose/$HOSTNAME/nyolc-nlp.yml` as in section 3, set
+`NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in `~/docker/.env`, copy the current
+`nyolc.yml` across, and start both services.
+
+## Speech service (`nyolc-tts`)
 
 Needed only once a feature speaks AI replies. Built and shipped like the app:
 
 ```bash
-IMG=ghcr.io/jaypaulb/learninghungarian-tts
-docker build -t $IMG:latest services/tts
-docker save $IMG:latest | ssh hal 'DOCKER_HOST= docker load'
+docker build -t nyolc-tts:latest services/tts
+docker save nyolc-tts:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-tts.yml hal:~/docker/compose/hal2020/nyolc-tts.yml
 ```
 
 Then follow the header of `deploy/hal/nyolc-tts.yml`, add
@@ -139,3 +225,39 @@ ssh hal 'DOCKER_HOST= docker exec postgresql psql -U "$POSTGRES_USER" -d postgre
 ```
 
 - [ ] Restore drill performed on: ____ (result: ____)
+
+## 9. Visit counting (Umami)
+
+Done by a release, once. The app counts nothing until both variables in step 5
+are set.
+
+1. Secrets. `openssl rand -hex 24` twice; add to `hal:~/docker/.env` as
+   `UMAMI_PG_PASSWORD` and `UMAMI_APP_SECRET`.
+2. Database: put the real password into a copy of
+   `deploy/hal/bootstrap-umami-db.sql`, run it as in section 2, delete the copy.
+3. Stack files, then add `- compose/$HOSTNAME/umami.yml` above the placeholder
+   marker in `docker-compose-hal2020.yml`:
+
+   ```bash
+   scp deploy/hal/umami.yml hal:~/docker/compose/hal2020/umami.yml
+   scp deploy/hal/app-umami.yml hal:~/docker/appdata/traefik3/rules/hal2020/app-umami.yml
+   ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d umami'
+   ```
+
+4. Open `https://stats.<domain>` (behind the Google sign-in). Sign in as `admin`
+   with Umami's documented first password and **change it at once**. Add the
+   website `magyarul.<domain>` and copy its website ID.
+5. In `hal:~/docker/.env` set, then install the new `nyolc.yml` (section 3) and
+   recreate `nyolc` (section 4):
+
+   ```
+   NYOLC_UMAMI_URL=https://stats.<domain>
+   NYOLC_UMAMI_SITE_ID=<website ID>
+   ```
+
+6. Verify, signed out of Google (a private window):
+   `curl -f https://stats.<domain>/script.js` answers, `https://stats.<domain>/`
+   asks for sign-in, and a visit to the site shows up in the dashboard.
+
+To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
+Back up with `pg_dump -U umami umami`, as in section 7.

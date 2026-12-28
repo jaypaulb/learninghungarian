@@ -1,16 +1,19 @@
 // Shared audio-pipeline helpers: string discovery + deterministic URLs.
 // Used by generate-audio.mjs (synthesis) and import-content.js (enrichment).
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
-import { parse } from 'yaml';
+import { contentTypes } from './content-types.mjs';
 
-// Two ElevenLabs voices (eleven_v3), one file per voice under static/audio/<f|m>/.
-// The id is voice-independent so the client can swap f<->m in a URL.
+// One file per voice and text: static/audio/<voice>/<id>.mp3. The id is the hash of
+// the text, so it is the same in every voice and the client can swap f<->m in a URL.
+/** The ElevenLabs voices (eleven_v3). `f` and `m` are the paired default voices;
+ *  `n` is single-voice audio, which is never swapped. */
 export const VOICES = {
   f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
-  m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' }
+  m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' },
+  n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' }
 };
+/** Every registered voice key: the above, then voices this script does not generate. */
+export const VOICE_KEYS = [...Object.keys(VOICES), 'piper-anna', 'piper-berta', 'piper-imre', 'commons'];
 export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
@@ -19,46 +22,51 @@ export function audioId(text) {
 }
 
 /** @param {string} text */
-export function audioUrlFor(text) {
-  return `/audio/f/${audioId(text)}.mp3`; // default (female) voice; the client swaps to /m/
+export function audioUrlFor(text, voice = 'f') {
+  if (!VOICE_KEYS.includes(voice)) throw new Error(`unknown voice "${voice}"`);
+  return `/audio/${voice}/${audioId(text)}.mp3`; // for `f` the client may swap to /m/
 }
 
-/** Every Hungarian string in the content tree that needs audio. */
-/** @param {string} contentDir */
-export function collectAudioStrings(contentDir) {
-  const texts = new Set();
-  /** @param {any} doc */
-  const addFromLesson = (doc) => {
-    for (const b of doc.blocks ?? []) {
-      if (b.type === 'example' && b.payload?.hungarian) texts.add(b.payload.hungarian.trim());
-      if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.add(row[c].trim());
-    }
-    for (const s of doc.srsItems ?? []) {
-      // Only vocab fronts are Hungarian; grammar fronts are English prompts.
-      if (s.id?.startsWith('vocab:') && s.payload?.front) texts.add(s.payload.front.trim());
-    }
-    for (const ex of doc.exercises ?? []) {
-      if (ex.type === 'card_flip' && ex.payload?.front) texts.add(ex.payload.front.trim());
-      if (ex.type === 'listening' && ex.payload?.audioText) texts.add(ex.payload.audioText.trim());
-      if (ex.type === 'speaking' && ex.payload?.promptText) texts.add(ex.payload.promptText.trim());
-    }
+/**
+ * Whether `needed` more characters keep the month's use within `share` of the allowance.
+ * @param {{ character_count?: number, character_limit?: number, next_character_count_reset_unix?: number }} subscription
+ *   the answer of GET /v1/user/subscription
+ * @param {number} needed
+ * @param {number} share
+ */
+export function quotaCheck(subscription, needed, share) {
+  const { character_count: used, character_limit: limit, next_character_count_reset_unix: reset } = subscription;
+  if (!Number.isFinite(used) || !Number.isFinite(limit)) throw new Error('ElevenLabs did not report the allowance');
+  if (!(share > 0 && share <= 1)) throw new Error(`AUDIO_QUOTA_SHARE must be above 0 and at most 1, not ${share}`);
+  const u = /** @type {number} */ (used);
+  const l = /** @type {number} */ (limit);
+  const ceiling = Math.floor(share * l);
+  const resets = reset ? `, resets ${new Date(reset * 1000).toISOString().slice(0, 10)}` : '';
+  return {
+    ok: u + needed <= ceiling,
+    summary: `Allowance: ${u} of ${l} characters used, ${l - u} left${resets}. This run: ${needed}, making ${u + needed}. Ceiling (${share}): ${ceiling}.`
   };
-  for (const tierDir of readdirSync(contentDir).sort()) {
-    const tierPath = join(contentDir, tierDir);
-    if (!statSync(tierPath).isDirectory()) continue;
-    try {
-      addFromLesson(parse(readFileSync(join(tierPath, '_assessment.yaml'), 'utf8')));
-    } catch (e) {
-      if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'ENOENT') throw e;
-    }
-    for (const modDir of readdirSync(tierPath).sort()) {
-      const modPath = join(tierPath, modDir);
-      if (!statSync(modPath).isDirectory()) continue;
-      for (const f of readdirSync(modPath).sort()) {
-        if (!f.endsWith('.yaml') || f === '_module.yaml') continue;
-        addFromLesson(parse(readFileSync(join(modPath, f), 'utf8')));
-      }
+}
+
+/**
+ * Every Hungarian string that needs audio, once each, as each content type reports it.
+ * A string wanted `paired` anywhere is paired. Drafts are included.
+ * @param {string} contentDir
+ * @returns {import('./content-types.mjs').AudioString[]}
+ */
+export function collectAudio(contentDir, types = contentTypes) {
+  /** @type {Map<string, 'paired' | 'single'>} */
+  const found = new Map();
+  for (const type of types) {
+    for (const { text, voices } of type.audioStrings(type.discover(contentDir, { includeDrafts: true }))) {
+      const key = text.trim();
+      if (found.get(key) !== 'paired') found.set(key, voices);
     }
   }
-  return [...texts].sort();
+  return [...found.keys()].sort().map((text) => ({ text, voices: /** @type {'paired' | 'single'} */ (found.get(text)) }));
+}
+
+/** @param {string} contentDir */
+export function collectAudioStrings(contentDir) {
+  return collectAudio(contentDir).map((a) => a.text);
 }

@@ -5,9 +5,13 @@ import {
   uuid,
   timestamp,
   integer,
+  smallint,
   real,
   jsonb,
-  primaryKey
+  primaryKey,
+  bigserial,
+  unique,
+  index
 } from 'drizzle-orm/pg-core';
 
 // Minimal table proving migrations run end-to-end.
@@ -178,6 +182,36 @@ export const lessonProgress = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.lessonId] })]
 );
 
+// Every answer as one event. The id is made where the answer was given, so the same event can
+// arrive twice (retry, visitor progress, offline use) and is stored once per user.
+export const attemptLog = pgTable(
+  'attempt_log',
+  {
+    id: bigserial('id', { mode: 'number' }).primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    eventId: uuid('event_id').notNull(),
+    exerciseId: text('exercise_id'),
+    source: text('source', { enum: ['lesson', 'assessment', 'review', 'drill', 'story', 'exam'] }).notNull(),
+    result: answerClass('result').notNull(),
+    ref: text('ref'), // what was answered when it is not an exercise, e.g. story:<id>:<sentence>
+    answerText: text('answer_text'),
+    durationMs: integer('duration_ms'),
+    occurredAt: timestamp('occurred_at', { withTimezone: true }).notNull(),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [unique().on(t.userId, t.eventId), index().on(t.userId, t.occurredAt)]
+);
+
+// Small per-learner preferences, read and written through $lib/server/settings.ts.
+export const userSettings = pgTable('user_settings', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  data: jsonb('data').$type<Record<string, unknown>>().notNull().default({})
+});
+
 // AI usage metering (SP2): per-user per-day ledger enforcing the free daily
 // quota (hybrid cost model). date is a YYYY-MM-DD string (UTC).
 export const aiUsage = pgTable(
@@ -223,13 +257,73 @@ export const userSrsState = pgTable(
       .notNull()
       .references(() => srsItems.id),
     skill: text('skill').notNull(), // reading | writing | listening | speaking
-    modality: text('modality').notNull(), // text | audio (SP3)
+    // text | audio. Rows with scheduler `sm2` always say text, also when the practice was audio.
+    modality: text('modality').notNull(),
     direction: text('direction').notNull(), // recognition | production
-    ease: real('ease').notNull().default(2.5),
+    ease: real('ease').notNull().default(2.5), // SM-2 only; kept so that a release can be rolled back
     intervalDays: real('interval_days').notNull().default(0),
     dueAt: timestamp('due_at', { withTimezone: true }).notNull().defaultNow(),
     reps: integer('reps').notNull().default(0),
-    lapses: integer('lapses').notNull().default(0)
+    lapses: integer('lapses').notNull().default(0),
+    // FSRS state, null until the row's first review after the change from SM-2. That review converts
+    // the row (see engine/scheduler.ts); until then `scheduler` says sm2 and the old due date stands.
+    stability: real('stability'),
+    difficulty: real('difficulty'),
+    fsrsState: smallint('fsrs_state'), // 0 new, 2 reviewed
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2')
   },
   (t) => [primaryKey({ columns: [t.userId, t.srsItemId, t.skill, t.modality, t.direction] })]
+);
+
+// Every review of a card. One answer can review several cards, because an exercise can practise
+// several items, so an event is unique per item.
+export const reviewLog = pgTable(
+  'review_log',
+  {
+    id: bigserial('id', { mode: 'number' }).primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    srsItemId: text('srs_item_id')
+      .notNull()
+      .references(() => srsItems.id),
+    skill: text('skill').notNull(),
+    modality: text('modality').notNull(),
+    direction: text('direction').notNull(),
+    rating: smallint('rating').notNull(), // 1 again, 2 hard, 3 good, 4 easy
+    eventId: uuid('event_id').notNull(), // the answer in attempt_log
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    elapsedDays: real('elapsed_days'), // since the card's last review; null for the first
+    scheduledDays: real('scheduled_days').notNull() // the interval this review set
+  },
+  (t) => [unique().on(t.userId, t.eventId, t.srsItemId)]
+);
+
+// The skill tags of an exercise (content/skills.yaml), replaced on every import.
+export const exerciseTags = pgTable(
+  'exercise_tags',
+  {
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercises.id, { onDelete: 'cascade' }),
+    tag: text('tag').notNull()
+  },
+  (t) => [primaryKey({ columns: [t.exerciseId, t.tag] })]
+);
+
+// How well a learner does on each skill tag; every recorded exercise answer updates it.
+export const userSkillState = pgTable(
+  'user_skill_state',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    tag: text('tag').notNull(),
+    attempts: integer('attempts').notNull(),
+    correct: integer('correct').notNull(),
+    score: real('score').notNull(), // weighted average of recent answers, 0 to 1
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.tag] })]
 );

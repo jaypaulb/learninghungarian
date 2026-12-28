@@ -83,15 +83,19 @@ export const exercisePayloads = {
 
 export const exerciseTypes = Object.keys(exercisePayloads);
 
+// Ids from content/skills.yaml; the content type checks that they exist.
+const skillTags = z.array(z.string().min(1)).min(1).optional();
+
 export const exerciseSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/, 'exercise id must be kebab-case'),
-    type: z.enum(exerciseTypes),
+    type: z.enum(/** @type {[string, ...string[]]} */ (exerciseTypes)),
     srs: z.array(z.string()).default([]),
+    skills: skillTags, // replaces the lesson's defaultSkills
     payload: z.unknown()
   })
   .superRefine((ex, ctx) => {
-    const result = exercisePayloads[ex.type].safeParse(ex.payload);
+    const result = exercisePayloads[/** @type {keyof typeof exercisePayloads} */ (ex.type)].safeParse(ex.payload);
     if (!result.success) {
       for (const issue of result.error.issues) {
         ctx.addIssue({
@@ -123,6 +127,7 @@ export const lessonSchema = z.object({
   prerequisites: z.array(z.string()).default([]),
   skills: z.array(z.enum(['reading', 'writing', 'listening', 'speaking'])).default([]),
   minutes: z.number().int().positive().optional(),
+  defaultSkills: skillTags,
   sources: z.array(z.string()).default([]),
   provenance: z.record(z.string()).default({}),
   blocks: z.array(contentBlockSchema).default([]),
@@ -138,6 +143,15 @@ export const assessmentSchema = z.object({
   version: z.number().int().positive(),
   exercises: z.array(exerciseSchema).min(1)
 });
+
+export const skillsSchema = z.array(
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/, 'skill id must be kebab-case'),
+    name: z.string().min(1),
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    lesson: z.string().min(1)
+  })
+);
 
 export const moduleSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).
   const sources = [
     { name: 'Wiktionary, via kaikki.org', use: 'Dictionary', licence: 'CC BY-SA and GFDL', url: 'https://kaikki.org/dictionary/Hungarian/' },
@@ -11,14 +12,12 @@
     { name: 'Piper', use: 'Speech engine inside the speech service', licence: 'GPL-3.0-or-later', url: 'https://github.com/OHF-Voice/piper1-gpl' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
+    { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
     { name: 'ElevenLabs', use: 'Spoken audio served on this site', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
   ];
 </script>
 
-<svelte:head>
-  <title>Credits · Magyarul</title>
-  <meta name="description" content="The outside sources Magyarul uses, what each is used for, and its licence." />
-</svelte:head>
+<Meta title="Credits · Magyarul" description="The outside sources Magyarul uses, what each is used for, and its licence." path="/credits" />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Credits</h1>

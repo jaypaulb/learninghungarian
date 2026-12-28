@@ -9,36 +9,42 @@ description: >-
 version: 2
 exercises:
   - id: q1
+    skills: [pronunciation]
     type: mcq
     payload:
       prompt: "Hungarian 'sz' sounds like…"
       options: ["English 's' in 'sun'", "English 'sh' in 'ship'", "English 'z' in 'zoo'"]
       correctIndex: 0
   - id: q2
+    skills: [vowel-harmony]
     type: dropdown
     payload:
       prompt: "a ház___ (in the house)"
       options: ["-ban", "-ben"]
       correct: "-ban"
   - id: q3
+    skills: [vowel-harmony]
     type: dropdown
     payload:
       prompt: "a kert___ (in the garden)"
       options: ["-ban", "-ben"]
       correct: "-ben"
   - id: q4
+    skills: [to-be]
     type: fill_blank
     payload:
       prompt: "Én tanár ___. (I am a teacher.)"
       answer: "vagyok"
       translation: "I am a teacher."
   - id: q5
+    skills: [to-be]
     type: mcq
     payload:
       prompt: "How do you say 'She is a teacher'?"
       options: ["Ő tanár.", "Ő van tanár.", "Ő tanár van."]
       correctIndex: 0
   - id: q6
+    skills: [numbers]
     type: transform
     payload:
       instruction: "Write the number as a word"
@@ -46,12 +52,14 @@ exercises:
       answer: "negyvenöt"
       translation: "45, written as one word"
   - id: q7
+    skills: [numbers]
     type: dropdown
     payload:
       prompt: "___ kávét kérek. (I'd like two coffees — usual neutral form.)"
       options: ["Két", "Kettő"]
       correct: "Két"
   - id: q8
+    skills: [numbers]
     type: sentence_build
     payload:
       words: ["Huszonnyolc", "éves", "vagyok"]

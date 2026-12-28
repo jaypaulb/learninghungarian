@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { voice, forVoice } from '$lib/voice';
-  // compact: icon only and no preloading, for tables with dozens of buttons
+  import { env } from '$env/dynamic/public';
+  import { voice, forVoice, withBase } from '$lib/voice';
+  // compact: icon only, for tables with dozens of buttons
   let { src, label = 'Play audio', compact = false }: { src: string; label?: string; compact?: boolean } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
@@ -13,19 +14,21 @@
     try {
       audio.currentTime = 0;
       await audio.play();
-    } catch {
-      failed = true; // loud, not silent: show the user playback failed
+    } catch (e) {
+      // AbortError: a voice change swapped the file before it started. Nothing failed.
+      if ((e as Error).name !== 'AbortError') failed = true; // loud, not silent
     }
   }
 </script>
 
 <audio
   bind:this={audio}
-  src={forVoice(src, $voice)}
-  preload={compact ? 'none' : 'metadata'}
+  src={withBase(forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
+  preload="none"
   onplay={() => (playing = true)}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}
+  onemptied={() => (playing = false)}
   onerror={() => (failed = true)}
 ></audio>
 {#if failed}

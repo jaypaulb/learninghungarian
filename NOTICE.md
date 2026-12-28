@@ -14,4 +14,5 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Piper | Speech engine inside the speech service | GPL-3.0-or-later | https://github.com/OHF-Voice/piper1-gpl |
 | ts-fsrs | Review scheduler | MIT | https://github.com/open-spaced-repetition/ts-fsrs |
 | Plots of works by Benedek Elek and Móra Ferenc | Stories retold in new words; no file is copied | Public domain | https://mek.oszk.hu |
+| Inter typeface | The site's lettering | SIL Open Font Licence 1.1 | https://rsms.me/inter/ |
 | ElevenLabs | Spoken audio served on the site | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |

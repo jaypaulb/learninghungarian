@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   const statusCls: Record<string, string> = {
     new: 'bg-amber-100 text-amber-800',
@@ -8,11 +9,13 @@
   };
 </script>
 
+<Meta title="Feedback triage · Magyarul" description="Administration." path="/admin/feedback" noindex />
+
 <main class="mx-auto max-w-4xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>
   <h1 class="mt-2 text-2xl font-bold text-teal-700">Feedback triage</h1>
   <p class="text-sm"><a href="/admin/resets" class="text-teal-700 hover:underline">Password reset requests &rarr;</a></p>
-  <p class="text-sm text-slate-500">
+  <p class="text-sm text-text-muted">
     {data.rows.length} most recent. Resolving notifies consenting submitters by email.
   </p>
 
@@ -20,7 +23,7 @@
     {#each data.rows as row}
       <div class="rounded-xl bg-white p-4 shadow-md" data-testid="feedback-row">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs text-slate-500"
+          <span class="text-xs text-text-muted"
             >{new Date(row.createdAt).toLocaleString()} · {row.lessonId ?? row.exerciseId ?? 'general'}
             v{row.contentVersion ?? '?'} · {row.email ?? 'deleted user'}
             {#if row.consent === 1}· 📧 wants outcome{/if}
@@ -33,13 +36,13 @@
           <form method="POST" action="?/resolve" class="mt-3 flex flex-wrap items-center gap-2">
             <input type="hidden" name="id" value={row.id} />
             <input name="note" placeholder="note to submitter (optional)" class="w-64 rounded-md border border-slate-300 px-2 py-1 text-sm" />
-            <button name="decision" value="accepted" class="rounded-md bg-emerald-600 px-3 py-1 text-sm font-semibold text-white hover:bg-emerald-700">Accept</button>
+            <button name="decision" value="accepted" class="rounded-md bg-success px-3 py-1 text-sm font-semibold text-on-action hover:bg-success-strong">Accept</button>
             <button name="decision" value="rejected" class="rounded-md border border-slate-300 px-3 py-1 text-sm text-slate-600 hover:bg-slate-50">Reject</button>
           </form>
         {/if}
       </div>
     {:else}
-      <p class="text-slate-500">No feedback yet.</p>
+      <p class="text-text-muted">No feedback yet.</p>
     {/each}
   </div>
 </main>

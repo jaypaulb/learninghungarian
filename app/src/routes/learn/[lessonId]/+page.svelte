@@ -1,18 +1,24 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import { lessonCounter } from '$lib/analytics';
+  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
 
   let { data } = $props();
+  const description = $derived(
+    data.lesson.objectives[0] ?? `${data.lesson.title}: a free ${data.module.tier} Hungarian lesson.`
+  );
+
+  // Derived, so moving to another lesson starts a new count.
+  const count = $derived(lessonCounter(data.lesson.id, data.exercises.length));
 
   // Fire-and-forget attempt recording; the UI never blocks on it.
-  function record(exerciseId: string, result: AnswerClass) {
-    fetch('/api/attempts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ exerciseId, result })
-    }).catch(() => {});
+  function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
+    count(exerciseId);
+    sendAnswer('/api/attempts', { exerciseId, result, ...event });
   }
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
@@ -21,7 +27,20 @@
   };
 </script>
 
-<svelte:head><title>{data.lesson.title} · Magyarul</title></svelte:head>
+<Meta
+  title="{data.lesson.title} · Magyarul"
+  {description}
+  path="/learn/{data.lesson.id}"
+  jsonLd={{
+    '@type': 'LearningResource',
+    name: data.lesson.title,
+    description,
+    educationalLevel: data.module.tier,
+    timeRequired: data.lesson.minutes ? `PT${data.lesson.minutes}M` : undefined,
+    inLanguage: 'en',
+    isAccessibleForFree: true
+  }}
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <nav aria-label="Breadcrumb" class="text-sm text-slate-600">

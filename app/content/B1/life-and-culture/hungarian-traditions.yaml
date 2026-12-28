@@ -19,6 +19,7 @@ sources:
   - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), holidays and customs"
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the accusative and time expressions"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), festivals and greetings"
+defaultSkills: [holidays-culture]
 blocks:
   - type: prose
     payload:
@@ -119,6 +120,7 @@ exercises:
       answer: "névnapot"
       translation: "Happy name day!"
   - id: ex6
+    skills: [holidays-culture, time-expressions]
     type: transform
     srs: ["grammar:kor-festivals", "vocab:husvet"]
     payload:

@@ -5,14 +5,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { words } from './compare.mjs';
 
-const manifest = JSON.parse(readFileSync(new URL('../../app/static/audio/manifest.json', import.meta.url)));
+const manifest = JSON.parse(readFileSync(new URL('../../app/audio-manifest.json', import.meta.url)));
 const hash = (s) => createHash('sha1').update(s).digest('hex');
 
+// Only clips committed to git, so a fresh checkout has them.
 const lesson = Object.entries(manifest)
-  .filter(([text]) => words(text).length >= 3)
-  .sort(([a], [b]) => hash(a).localeCompare(hash(b)))
+  .filter(([, e]) => e.bundle === 'in-git' && words(e.text).length >= 3)
+  .sort(([, a], [, b]) => hash(a.text).localeCompare(hash(b.text)))
   .slice(0, 40)
-  .map(([text, file], i) => ({ set: 'lesson', id: `${i % 2 ? 'm' : 'f'}/${file}`, text }));
+  .map(([id, e], i) => ({ set: 'lesson', id: `${i % 2 ? 'm' : 'f'}/${id}.mp3`, text: e.text }));
 
 // Real speakers: Common Voice 17.0 Hungarian, test split, read row by row so
 // that only these 40 clips are downloaded. One clip per speaker.

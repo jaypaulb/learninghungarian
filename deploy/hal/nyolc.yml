@@ -14,6 +14,7 @@
 #   NYOLC_TAG=latest            (or a v* tag from CI)
 #   NYOLC_PG_PASSWORD=<random>
 #   NYOLC_BASE_URL=https://magyarul.nyolc.cc
+#   NYOLC_PUBLIC_FEATURES=      (menu areas switched on, for example read,practice)
 #
 # Deliberately no `ports:` block — Traefik-only access via t3_proxy.
 # (Host-port registry lives in ~/docker/.env *_PORT vars; nothing to
@@ -35,14 +36,23 @@ services:
       XFF_DEPTH: 1
       DATABASE_URL: "postgres://nyolc:${NYOLC_PG_PASSWORD}@postgresql:5432/nyolc?sslmode=disable"
       ORIGIN: ${NYOLC_BASE_URL}
+      # serve audio from another address; empty = this site
+      PUBLIC_AUDIO_BASE_URL: ${NYOLC_AUDIO_BASE_URL:-}
       # AI tutor backend: Ollama by default; setting NYOLC_ANTHROPIC_API_KEY
       # in ~/docker/.env upgrades to Claude automatically (adapter logic).
       AI_BASE_URL: ${NYOLC_AI_BASE_URL:-}
       AI_MODEL: ${NYOLC_AI_MODEL:-}
       ANTHROPIC_API_KEY: ${NYOLC_ANTHROPIC_API_KEY:-}
       AI_DAILY_LIMIT: ${NYOLC_AI_DAILY_LIMIT:-100}
+      # visit counting (deploy/hal/umami.yml); off unless both are set
+      PUBLIC_UMAMI_URL: ${NYOLC_UMAMI_URL:-}
+      PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}
       # speech-to-text (speaking exercises)
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
+      # language service (nyolc-nlp.yml), e.g. http://nyolc-nlp:8001
+      NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
+      # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
+      PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
       # spoken AI replies (nyolc-tts.yml): http://nyolc-tts:8000
       TTS_BASE_URL: ${NYOLC_TTS_BASE_URL:-}
       # feedback -> PII-free GitHub issues (empty = skipped-with-log)
