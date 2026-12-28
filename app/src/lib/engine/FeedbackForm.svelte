@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
+
   let {
     lessonId,
     context = '',
@@ -35,7 +37,7 @@
       }
       status = 'sent';
     } catch {
-      errorText = 'network error';
+      errorText = $offline ? NEEDS_CONNECTION : 'network error';
       status = 'error';
     }
   }

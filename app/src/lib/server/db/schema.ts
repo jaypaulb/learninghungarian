@@ -339,7 +339,9 @@ export const userSettings = pgTable('user_settings', {
   data: jsonb('data').$type<Record<string, unknown>>().notNull().default({})
 });
 
-// What each learner did in Today sessions, per day (UTC). Written by $lib/server/today/daily.ts only.
+// What each learner did, per day (UTC). $lib/server/habit/activity.ts adds what every answer, finished
+// story, lesson and drill is worth; $lib/server/today/daily.ts adds the rest of the time of a Today
+// session. `reviews` and `exercises` are those done in sessions only.
 // `minutes` comes from the milliseconds, so that many short stretches are not each rounded down.
 // `countedUntil`: time up to here has been counted. Only later time is added, so the same moment
 // never counts twice, whatever is sent again or from another tab.
@@ -357,6 +359,8 @@ export const userDaily = pgTable(
     reviews: integer('reviews').notNull().default(0),
     exercises: integer('exercises').notNull().default(0),
     stories: integer('stories').notNull().default(0),
+    lessons: integer('lessons').notNull().default(0), // completed for the first time
+    drills: integer('drills').notNull().default(0), // rounds completed
     countedUntil: timestamp('counted_until', { withTimezone: true })
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })]
@@ -743,6 +747,7 @@ export const userLemmaState = pgTable(
     senseKey: text('sense_key').notNull().default(''),
     exposures: integer('exposures').notNull().default(0),
     reveals: integer('reveals').notNull().default(0),
+    lastRevealId: uuid('last_reveal_id'), // of the last one: the same one sent again counts nothing
     markedKnownAt: timestamp('marked_known_at', { withTimezone: true }),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
   },

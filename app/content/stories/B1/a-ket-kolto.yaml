@@ -1,0 +1,490 @@
+id: story-a-ket-kolto
+title: "Két költő levelei"
+titleEn: "The letters of two poets"
+level: B1
+series: hungary
+position: 7
+examTopic: literature-music
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["költő", "vers", "szobor", "barátság"]
+newGrammar: []
+sources:
+  - "Original text written for Magyarul"
+  - "Wikipedia, Arany János (Nagyszalonta, the town office, the competition of 1846 and the prize raised to 20 gold coins, Petőfi's letter, the visit of June 1847, Petőfi's family in his house in 1849, 1882, the statue at the National Museum): https://hu.wikipedia.org/wiki/Arany_J%C3%A1nos_(k%C3%B6lt%C5%91)"
+  - "Wikipedia, Petőfi Sándor (the first letter with a poem, February 1847; ten days in Szalonta; the drawing; the letter of 21 March 1848; the battle of 31 July 1849): https://hu.wikipedia.org/wiki/Pet%C5%91fi_S%C3%A1ndor"
+  - "Index, Tények és tévhitek: 1848. március 15. (Petőfi's son Zoltán, born on 15 December 1848): https://index.hu/techtud/2021/03/15/tenyek-tevhitek-1848-marcius-15/"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "1847 februárjában Arany János levelet kapott."
+    en: "In February 1847 János Arany got a letter."
+    tokens:
+      - { t: "1847", g: "1847", lemma: "1847" }
+      - { t: "februárjában", g: "in February", lemma: "február", parts: ["február", "já", "ban"] }
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "János", g: "János", name: true }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s2
+    hu: "Arany egy kisvárosban, Nagyszalontán élt a feleségével és a két gyermekével."
+    en: "Arany lived in a small town, Nagyszalonta, with his wife and two children."
+    tokens:
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisvárosban", g: "in a small town", lemma: "kisváros", parts: ["kisváros", "ban"] }
+      - { t: "Nagyszalontán", g: "in Nagyszalonta", name: true }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségével", g: "with his wife", lemma: "feleség", parts: ["feleség", "é", "vel"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "gyermekével", g: "with his child", lemma: "gyermek", parts: ["gyermek", "é", "vel"] }
+  - id: s3
+    hu: "Nappal a város hivatalában dolgozott, este pedig olvasott és verseket írt."
+    en: "By day he worked in the town office, and in the evening he read and wrote poems."
+    tokens:
+      - { t: "Nappal", g: "by day", lemma: "nappal" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "város", g: "town", lemma: "város" }
+      - { t: "hivatalában", g: "in its office", lemma: "hivatal", parts: ["hivatal", "á", "ban"] }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "olvasott", g: "read", lemma: "olvas", parts: ["olvas", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "verseket", g: "poems (object)", lemma: "vers", parts: ["vers", "ek", "et"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+  - id: s4
+    hu: "Egy évvel korábban írt egy hosszú verset egy nagyon erős fiatalemberről. A vers címe Toldi."
+    en: "A year earlier he had written a long poem about a very strong young man. The title of the poem is Toldi."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "évvel", g: "year", lemma: "év", parts: ["év", "vel"] }
+      - { t: "korábban", g: "earlier", lemma: "korán" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "erős", g: "strong", lemma: "erős" }
+      - { t: "fiatalemberről", g: "about a young man", lemma: "fiatalember", parts: ["fiatalember", "ről"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "címe", g: "its title", lemma: "cím", parts: ["cím", "e"] }
+      - { t: "Toldi", g: "Toldi", name: true }
+  - id: s5
+    hu: "Elküldte egy irodalmi versenyre, és győzött."
+    en: "He sent it to a literary competition, and he won."
+    tokens:
+      - { t: "Elküldte", g: "he sent it", lemma: "elküld", parts: ["Elküld", "t", "e"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "irodalmi", g: "literary", lemma: "irodalmi" }
+      - { t: "versenyre", g: "to a competition", lemma: "verseny", parts: ["verseny", "re"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "győzött", g: "won", lemma: "győz", parts: ["győz", "ött"] }
+  - id: s6
+    hu: "A díj tizenöt arany volt, de a vers annyira tetszett, hogy Arany húsz aranyat kapott!"
+    en: "The prize was fifteen gold coins, but they liked the poem so much that Arany was given twenty!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "díj", g: "prize", lemma: "díj" }
+      - { t: "tizenöt", g: "fifteen", lemma: "tizenöt" }
+      - { t: "arany", g: "gold coin", lemma: "arany" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "annyira", g: "so much", lemma: "annyira" }
+      - { t: "tetszett", g: "pleased (people)", lemma: "tetszik", parts: ["tetsz", "ett"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "aranyat", g: "gold coins (object)", lemma: "arany", parts: ["arany", "at"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s7
+    hu: "De ki írt neki most? A levélben egy vers volt, és alatta egy név: Petőfi Sándor."
+    en: "But who had written to him now? In the letter there was a poem, and under it a name: Sándor Petőfi."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "levélben", g: "in the letter", lemma: "levél", parts: ["levél", "ben"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "alatta", g: "under it", lemma: "alatta" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "Sándor", g: "Sándor", name: true }
+  - id: s8
+    hu: "Petőfi csak huszonnégy éves volt, de már az egész ország ismerte."
+    en: "Petőfi was only twenty-four, but the whole country already knew him."
+    tokens:
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "huszonnégy", g: "twenty-four", lemma: "huszonnégy" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ország", g: "country", lemma: "ország" }
+      - { t: "ismerte", g: "knew him", lemma: "ismer", parts: ["ismer", "t", "e"] }
+  - id: s9
+    hu: "Elolvasta a Toldit, és nem akart várni: azonnal írt egy ismeretlen embernek."
+    en: "He had read Toldi, and he didn't want to wait: he wrote at once to a man he didn't know."
+    tokens:
+      - { t: "Elolvasta", g: "he read it", lemma: "elolvas", parts: ["Elolvas", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Toldit", g: "Toldi (object)", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "várni", g: "to wait", lemma: "vár", parts: ["vár", "ni"] }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "ismeretlen", g: "unknown", lemma: "ismeretlen" }
+      - { t: "embernek", g: "to a person", lemma: "ember", parts: ["ember", "nek"] }
+  - id: s10
+    hu: "Arany boldogan válaszolt, és Petőfi újra írt."
+    en: "Arany answered happily, and Petőfi wrote again."
+    tokens:
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "válaszolt", g: "answered", lemma: "válaszol", parts: ["válaszol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "újra", g: "again", lemma: "újra" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+  - id: s11
+    hu: "Így kezdődött egy híres barátság."
+    en: "That is how a famous friendship began."
+    tokens:
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "kezdődött", g: "began", lemma: "kezdődik", parts: ["kezdőd", "ött"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "barátság", g: "friendship", lemma: "barátság" }
+  - id: s12
+    hu: "Néhány hónap múlva már jó barátok voltak, pedig még soha nem találkoztak!"
+    en: "A few months later they were already good friends, though they had never met!"
+    tokens:
+      - { t: "Néhány", g: "a few", lemma: "néhány" }
+      - { t: "hónap", g: "month", lemma: "hónap" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "barátok", g: "friends", lemma: "barát", parts: ["barát", "ok"] }
+      - { t: "voltak", g: "they were", lemma: "van" }
+      - { t: "pedig", g: "although", lemma: "pedig" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "találkoztak", g: "they met", lemma: "találkozik", parts: ["találkoz", "t", "ak"] }
+  - id: s13
+    hu: "Júniusban Petőfi végre elutazott Nagyszalontára, és tíz napig maradt Aranyéknál."
+    en: "In June Petőfi at last travelled to Nagyszalonta, and he stayed with the Aranys for ten days."
+    tokens:
+      - { t: "Júniusban", g: "in June", lemma: "június", parts: ["Június", "ban"] }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "elutazott", g: "travelled", lemma: "elutazik", checked: "el- (away) with utazott (travelled), third person singular past" }
+      - { t: "Nagyszalontára", g: "to Nagyszalonta", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
+      - { t: "maradt", g: "stayed", lemma: "marad", parts: ["marad", "t"] }
+      - { t: "Aranyéknál", g: "at the Aranys'", name: true }
+  - id: s14
+    hu: "Petőfi rajzolni is tudott. Az egyik rajzán ma is láthatjuk a barátját."
+    en: "Petőfi could draw too. In one of his drawings we can still see his friend today."
+    tokens:
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "rajzolni", g: "to draw", lemma: "rajzol", parts: ["rajzol", "ni"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tudott", g: "could", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "rajzán", g: "in his drawing", lemma: "rajz", parts: ["rajz", "á", "n"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "láthatjuk", g: "we can see", lemma: "láthat" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "barátját", g: "his friend (object)", lemma: "barát", parts: ["barát", "já", "t"] }
+  - id: s15
+    hu: "A két költő nagyon különböző volt. Petőfi már fiatalon híres lett, Arany csak később."
+    en: "The two poets were very different. Petőfi became famous as a young man; Arany only later."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "különböző", g: "different", lemma: "különböző" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "fiatalon", g: "young", lemma: "fiatal", parts: ["fiatal", "on"] }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "később", g: "later", lemma: "későn" }
+  - id: s16
+    hu: "De a leveleikben mindenről beszéltek: versekről, családról, politikáról."
+    en: "But in their letters they talked about everything: poems, family, politics."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leveleikben", g: "in their letters", lemma: "levél" }
+      - { t: "mindenről", g: "about everything", lemma: "minden", parts: ["minden", "ről"] }
+      - { t: "beszéltek", g: "they talked", lemma: "beszél" }
+      - { t: "versekről", g: "about poems", lemma: "vers", parts: ["vers", "ek", "ről"] }
+      - { t: "családról", g: "about family", lemma: "család", parts: ["család", "ról"] }
+      - { t: "politikáról", g: "about politics", lemma: "politika", parts: ["politiká", "ról"] }
+  - id: s17
+    hu: "Arany közben még egy hosszú verset írt Toldiról, és később azt is elküldte a barátjának."
+    en: "Meanwhile Arany wrote another long poem about Toldi, and later he sent that to his friend too."
+    tokens:
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "Toldiról", g: "about Toldi", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elküldte", g: "he sent it", lemma: "elküld", parts: ["elküld", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "barátjának", g: "to his friend", lemma: "barát", parts: ["barát", "já", "nak"] }
+  - id: s18
+    hu: "1848 márciusában Petőfi ezt írta Pestről: „Forradalom van, barátom…”"
+    en: "In March 1848 Petőfi wrote this from Pest: \"There is a revolution, my friend…\""
+    tokens:
+      - { t: "1848", g: "1848", lemma: "1848" }
+      - { t: "márciusában", g: "in March", lemma: "március", parts: ["március", "á", "ban"] }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "írta", g: "wrote", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "Pestről", g: "from Pest", name: true }
+      - { t: "Forradalom", g: "revolution", lemma: "forradalom" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "barátom", g: "my friend", lemma: "barát", parts: ["barát", "om"] }
+  - id: s19
+    hu: "Aztán háború volt, és Petőfi katona lett. Hova menjen a felesége és a kisfia?"
+    en: "Then there was a war, and Petőfi became a soldier. Where should his wife and little son go?"
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "háború", g: "war", lemma: "háború" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "katona", g: "soldier", lemma: "katona" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Hova", g: "where (to)", lemma: "hova" }
+      - { t: "menjen", g: "should go", lemma: "megy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kisfia", g: "his little son", lemma: "kisfiú" }
+  - id: s20
+    hu: "Természetesen Aranyékhoz! 1849 márciusában is náluk laktak. A kis Zoltán még egyéves sem volt."
+    en: "To the Aranys, of course! In March 1849 too they were living with them. Little Zoltán was not even one year old."
+    tokens:
+      - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
+      - { t: "Aranyékhoz", g: "to the Aranys", name: true }
+      - { t: "1849", g: "1849", lemma: "1849" }
+      - { t: "márciusában", g: "in March", lemma: "március", parts: ["március", "á", "ban"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "náluk", g: "at their house", lemma: "nála" }
+      - { t: "laktak", g: "they lived", lemma: "lakik", parts: ["lak", "t", "ak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "Zoltán", g: "Zoltán", name: true }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "egyéves", g: "one year old", lemma: "egyéves" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s21
+    hu: "Azon a nyáron, július 31-én Petőfi eltűnt egy csatában. Valószínűleg ott halt meg."
+    en: "That summer, on 31 July, Petőfi disappeared in a battle. He probably died there."
+    tokens:
+      - { t: "Azon", g: "on that", lemma: "az", parts: ["Az", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyáron", g: "in summer", lemma: "nyár", parts: ["nyár", "on"] }
+      - { t: "július", g: "July", lemma: "július" }
+      - { t: "31-én", g: "on the 31st", lemma: "31.", checked: "a number in figures with its case ending" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "eltűnt", g: "disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "csatában", g: "in a battle", lemma: "csata", parts: ["csatá", "ban"] }
+      - { t: "Valószínűleg", g: "probably", lemma: "valószínűleg" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "halt", g: "died", lemma: "hal", parts: ["hal", "t"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+  - id: s22
+    hu: "Több levél nem jött. A barátságnak azonban nem lett vége."
+    en: "No more letters came. But the friendship did not end."
+    tokens:
+      - { t: "Több", g: "more", lemma: "több" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "barátságnak", g: "to the friendship", lemma: "barátság", parts: ["barátság", "nak"] }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "vége", g: "its end", lemma: "vég", parts: ["vég", "e"] }
+  - id: s23
+    hu: "Arany még harminchárom évig élt. Tanár volt, aztán Pesten dolgozott, és nagyon híres költő lett."
+    en: "Arany lived for another thirty-three years. He was a teacher, then he worked in Pest, and he became a very famous poet."
+    tokens:
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "harminchárom", g: "thirty-three", lemma: "harminchárom" }
+      - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "Tanár", g: "teacher", lemma: "tanár" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "Pesten", g: "in Pest", name: true }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "költő", g: "poet", lemma: "költő" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+  - id: s24
+    hu: "A leveleket ma is olvassuk. Két ember beszélget bennük, akik szerették egymást és a verseket."
+    en: "We still read the letters today. In them we hear two people talking who loved each other, and loved poetry."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "leveleket", g: "letters (object)", lemma: "levél" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "still (also)", lemma: "is" }
+      - { t: "olvassuk", g: "we read", lemma: "olvas" }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "beszélget", g: "talks", lemma: "beszélget" }
+      - { t: "bennük", g: "in them", lemma: "benne" }
+      - { t: "akik", g: "who", lemma: "aki", parts: ["aki", "k"] }
+      - { t: "szerették", g: "they loved", lemma: "szeret", parts: ["szeret", "t", "ék"] }
+      - { t: "egymást", g: "each other (object)", lemma: "egymás", parts: ["egymás", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verseket", g: "poems (object)", lemma: "vers", parts: ["vers", "ek", "et"] }
+  - id: s25
+    hu: "Ha ma Budapesten sétálsz, mindkét költővel találkozhatsz."
+    en: "If you walk in Budapest today, you can meet both poets."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "sétálsz", g: "you walk", lemma: "sétál", parts: ["sétál", "sz"] }
+      - { t: "mindkét", g: "both", lemma: "mindkét" }
+      - { t: "költővel", g: "with poet", lemma: "költő", parts: ["költő", "vel"] }
+      - { t: "találkozhatsz", g: "you can meet", lemma: "találkozhat" }
+  - id: s26
+    hu: "Petőfi szobra a Petőfi téren áll, Arany szobra pedig a Nemzeti Múzeum előtt."
+    en: "Petőfi's statue stands in Petőfi Square, and Arany's statue in front of the National Museum."
+    tokens:
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "szobra", g: "his statue", lemma: "szobor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Petőfi", g: "Petőfi", name: true }
+      - { t: "téren", g: "in the square", lemma: "tér", parts: ["tér", "en"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Arany", g: "Arany", name: true, checked: "the poet's family name; the ordinary word means gold" }
+      - { t: "szobra", g: "his statue", lemma: "szobor" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Múzeum", g: "Museum", lemma: "múzeum" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s27
+    hu: "A két szobor nincs messze egymástól."
+    en: "The two statues are not far from each other."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "szobor", g: "statue", lemma: "szobor" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "messze", g: "far", lemma: "messze" }
+      - { t: "egymástól", g: "from each other", lemma: "egymás", parts: ["egymás", "tól"] }
+  - id: s28
+    hu: "Lehet, hogy éjszaka még mindig leveleket írnak egymásnak. Csak a posta nem tud róla."
+    en: "Perhaps at night they still write letters to each other. Only the post office doesn't know about it."
+    tokens:
+      - { t: "Lehet", g: "it is possible", lemma: "lehet" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
+      - { t: "még", g: "(even)", lemma: "még" }
+      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "leveleket", g: "letters (object)", lemma: "levél" }
+      - { t: "írnak", g: "they write", lemma: "ír", parts: ["ír", "nak"] }
+      - { t: "egymásnak", g: "to each other", lemma: "egymás", parts: ["egymás", "nak"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "knows", lemma: "tud" }
+      - { t: "róla", g: "about it", lemma: "róla" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért írt Petőfi Aranynak?"
+      options: ["Mert pénzt kért tőle.", "Mert olvasta a Toldit.", "Mert ismerte a feleségét."]
+      correctIndex: 1
+  - id: "q2"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mikor találkoztak először?"
+      options: ["Az első levél előtt", "Néhány hónappal az első levél után", "Soha nem találkoztak."]
+      correctIndex: 1
+  - id: "q3"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "1849 márciusában Petőfi felesége és kisfia ___ lakott."
+      options: ["Pesten", "Bécsben", "Aranyéknál"]
+      correct: "Aranyéknál"
+  - id: "q4"
+    type: "fill_blank"
+    lang: 
+      prompt: "hu"
+    payload: 
+      prompt: "Petőfi 1849 nyarán ___ egy csatában."
+      answer: "eltűnt"
+      hint: "disappeared"
+phrases:
+  - { n: 1, hu: "De ki írt neki most?", en: "But who had written to him now?" }
+  - { n: 2, hu: "Több levél nem jött.", en: "No more letters came." }
+  - { n: 3, hu: "Forradalom van, barátom", en: "There is a revolution, my friend" }

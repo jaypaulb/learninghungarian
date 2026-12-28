@@ -20,7 +20,7 @@ export async function listeningStory(id: string) {
  * Stores one dictated sentence (`ref` is `story:<story id>:<sentence id>`) as an event, and nothing
  * else: no lesson progress, score or review card changes. Returns false if there is no such sentence.
  */
-export async function recordDictation(userId: string, ref: string, result: AnswerClass, { selfGraded: _, ...event }: EventOptions = {}): Promise<boolean> {
+export async function recordDictation(userId: string, ref: string, result: AnswerClass, { selfGraded: _, endsRound: __, ...event }: EventOptions & { endsRound?: boolean } = {}): Promise<boolean> {
   const [, storyId, sid] = /^story:([a-z0-9-]+):([a-z0-9-]+)$/.exec(ref) ?? [];
   if (!sid) return false;
   const [sentence] = await getDb()

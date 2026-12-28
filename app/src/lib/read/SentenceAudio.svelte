@@ -6,6 +6,7 @@
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
+  import { savedHere } from '$lib/offline/status';
   import { forVoice, voice, withBase } from '$lib/voice';
   import PlayIcon from './PlayIcon.svelte';
 
@@ -68,7 +69,7 @@
   const secondary = 'min-h-11 rounded-md border border-action-line bg-card px-4 text-sm font-semibold text-action hover:bg-action-tint';
 </script>
 
-<audio bind:this={player} onended={ended} onerror={error}></audio>
+<audio bind:this={player} crossorigin={$savedHere ? 'anonymous' : undefined} onended={ended} onerror={error}></audio>
 <div class="flex flex-wrap items-center gap-2">
   <button type="button" class={primary} onclick={() => (playing ? stop() : playModel(null))}>
     <PlayIcon name={playing ? 'pause' : 'play'} />

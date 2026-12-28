@@ -10,6 +10,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import { lessonCounter } from '$lib/analytics';
+  import SaveOffline from '$lib/offline/SaveOffline.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import { addGuestEvent, guestEvents } from '$lib/guest-progress';
 
@@ -118,6 +119,10 @@
       {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
+
+  {#key data.lesson.id}
+    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} {...data.offline} />
+  {/key}
 
   {#if data.grammar.length > 0}
     <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">

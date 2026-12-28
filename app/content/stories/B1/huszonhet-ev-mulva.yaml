@@ -1,0 +1,514 @@
+id: story-huszonhet-ev-mulva
+title: "Huszonhét év múlva"
+titleEn: "In twenty-seven years"
+level: B1
+series: hungary
+position: 11
+examTopic: institutions
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["elnök", "köztársasági", "aláír", "egység"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), The President of the Republic, articles 9 to 12 (head of state, expresses the unity of the nation, commander-in-chief, represents Hungary; elected by Parliament for five years; from the age of 35; re-elected once at most; no other job), article 45 (the government directs the army), and article 6 (signs the laws; may send a law back to Parliament once): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Wikipedia, Magyarország köztársasági elnöke (the Sándor Palace has been the president's office since 2003): https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6ke"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Panni nyolcéves, és elnök szeretne lenni. Nem holnap, hanem még ma!"
+    en: "Panni is eight, and she would like to be president. Not tomorrow, but today!"
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "nyolcéves", g: "eight years old", lemma: "nyolcéves", checked: "nyolc (eight) with éves (years old), written as one word" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "szeretne", g: "would like", lemma: "szeret", parts: ["szeret", "ne"] }
+      - { t: "lenni", g: "to be", lemma: "lesz" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "hanem", g: "but (instead)", lemma: "hanem" }
+      - { t: "még", g: "(yet)", lemma: "még" }
+      - { t: "ma", g: "today", lemma: "ma" }
+  - id: s2
+    hu: "Az apjával a budai várban sétálnak. Egy nagy, fehér ház előtt két katona áll."
+    en: "She is walking with her father in Buda Castle. Two soldiers are standing in front of a big white house."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "apjával", g: "with her father", lemma: "apa" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "budai", g: "of Buda", lemma: "budai" }
+      - { t: "várban", g: "in the castle", lemma: "vár", parts: ["vár", "ban"] }
+      - { t: "sétálnak", g: "they walk", lemma: "sétál", parts: ["sétál", "nak"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "ház", g: "house", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "katona", g: "soldier", lemma: "katona" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s3
+    hu: "– Ki lakik itt? – kérdezi Panni."
+    en: "\"Who lives here?\" asks Panni."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Panni", g: "Panni", name: true }
+  - id: s4
+    hu: "– Ez a Sándor-palota. 2003 óta itt van a köztársasági elnök hivatala."
+    en: "\"This is the Sándor Palace. The office of the president of the republic has been here since 2003.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Sándor-palota", g: "Sándor Palace", name: true }
+      - { t: "2003", g: "2003", lemma: "2003" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "köztársasági", g: "of the republic", lemma: "köztársasági" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "hivatala", g: "his or her office", lemma: "hivatal", parts: ["hivatal", "a"] }
+  - id: s5
+    hu: "Panni azonnal elindul az ajtó felé. Az egyik katona nézi őt, de nem mozdul."
+    en: "Panni sets off for the door at once. One of the soldiers watches her but does not move."
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "azonnal", g: "at once", lemma: "azonnal" }
+      - { t: "elindul", g: "sets off", lemma: "elindul" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "felé", g: "towards", lemma: "felé" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of the", lemma: "egyik" }
+      - { t: "katona", g: "soldier", lemma: "katona" }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "őt", g: "her", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mozdul", g: "moves", lemma: "mozdul" }
+  - id: s6
+    hu: "– Várj! Hova mész? – kérdezi az apja."
+    en: "\"Wait! Where are you going?\" asks her father."
+    tokens:
+      - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
+      - { t: "Hova", g: "where (to)", lemma: "hova" }
+      - { t: "mész", g: "you go", lemma: "megy" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+  - id: s7
+    hu: "– Dolgozni. Én leszek az új elnök."
+    en: "\"To work. I'm going to be the new president.\""
+    tokens:
+      - { t: "Dolgozni", g: "to work", lemma: "dolgozik", parts: ["Dolgoz", "ni"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "leszek", g: "I will be", lemma: "lesz", parts: ["lesz", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+  - id: s8
+    hu: "– Az nem ilyen egyszerű. Az elnököt az Országgyűlés öt évre választja."
+    en: "\"It isn't that simple. Parliament elects the president, for five years.\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "egyszerű", g: "simple", lemma: "egyszerű" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "elnököt", g: "president (object)", lemma: "elnök", parts: ["elnök", "öt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlés", g: "Parliament", lemma: "országgyűlés" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "évre", g: "for years", lemma: "év", parts: ["év", "re"] }
+      - { t: "választja", g: "chooses (elects)", lemma: "választ", parts: ["választ", "ja"] }
+  - id: s9
+    hu: "– És utána?"
+    en: "\"And after that?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "utána", g: "after it", lemma: "utána" }
+  - id: s10
+    hu: "– Még egyszer lehet választani ugyanazt az embert, de harmadszor már nem."
+    en: "\"The same person can be elected once more, but not a third time.\""
+    tokens:
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "lehet", g: "it is possible", lemma: "lesz" }
+      - { t: "választani", g: "to choose (elect)", lemma: "választ", parts: ["választ", "ani"] }
+      - { t: "ugyanazt", g: "the same (object)", lemma: "ugyanaz", parts: ["ugyanaz", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "embert", g: "person (object)", lemma: "ember", parts: ["ember", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "harmadszor", g: "for a third time", lemma: "harmadszor" }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s11
+    hu: "– Jó. Tíz év elég lesz – mondja Panni. – És mit csinál egy elnök?"
+    en: "\"All right. Ten years will be enough,\" says Panni. \"And what does a president do?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csinál", g: "does", lemma: "csinál" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+  - id: s12
+    hu: "– Magyarországot képviseli, például ha külföldre utazik."
+    en: "\"The president represents Hungary, for example on trips abroad.\""
+    tokens:
+      - { t: "Magyarországot", g: "Hungary (object)", name: true }
+      - { t: "képviseli", g: "represents", lemma: "képvisel", parts: ["képvisel", "i"] }
+      - { t: "például", g: "for example", lemma: "például" }
+      - { t: "ha", g: "when (if)", lemma: "ha" }
+      - { t: "külföldre", g: "abroad", lemma: "külföld", parts: ["külföld", "re"] }
+      - { t: "utazik", g: "travels", lemma: "utazik", parts: ["utaz", "ik"] }
+  - id: s13
+    hu: "– Szeretek utazni."
+    en: "\"I like travelling.\""
+    tokens:
+      - { t: "Szeretek", g: "I like", lemma: "szeret" }
+      - { t: "utazni", g: "to travel", lemma: "utazik", parts: ["utaz", "ni"] }
+  - id: s14
+    hu: "– Aláírja a törvényeket is. Ha egy törvény nem tetszik neki, egyszer visszaküldheti az Országgyűlésnek."
+    en: "\"The president signs the laws too. If the president doesn't like a law, it can be sent back to Parliament once.\""
+    tokens:
+      - { t: "Aláírja", g: "signs", lemma: "aláír" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvényeket", g: "laws (object)", lemma: "törvény", parts: ["törvény", "ek", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "törvény", g: "law", lemma: "törvény" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tetszik", g: "pleases", lemma: "tetszik", parts: ["tetsz", "ik"] }
+      - { t: "neki", g: "(to) him or her", lemma: "ő" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "visszaküldheti", g: "can send it back", lemma: "visszaküld", parts: ["visszaküld", "het", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlésnek", g: "to Parliament", lemma: "országgyűlés", parts: ["Országgyűlés", "nek"] }
+  - id: s15
+    hu: "– Én is nemet szoktam mondani – mondja Panni. – Ez könnyű munka!"
+    en: "\"I often say no too,\" says Panni. \"This is an easy job!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nemet", g: "no (object)", lemma: "nem", parts: ["nem", "et"] }
+      - { t: "szoktam", g: "I usually", lemma: "szokik", parts: ["szok", "t", "am"] }
+      - { t: "mondani", g: "say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "könnyű", g: "easy", lemma: "könnyű" }
+      - { t: "munka", g: "work", lemma: "munka" }
+  - id: s16
+    hu: "– És az elnök a hadsereg legfőbb vezetője is, de a hadsereg munkáját a kormány irányítja."
+    en: "\"And the president is also the commander-in-chief of the army, but it is the government that directs the army's work.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hadsereg", g: "army", lemma: "hadsereg" }
+      - { t: "legfőbb", g: "highest", lemma: "fő", parts: ["leg", "fő", "bb"] }
+      - { t: "vezetője", g: "its leader", lemma: "vezető", parts: ["vezető", "je"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hadsereg", g: "army", lemma: "hadsereg" }
+      - { t: "munkáját", g: "its work (object)", lemma: "munka", parts: ["munká", "já", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormány", g: "government", lemma: "kormány" }
+      - { t: "irányítja", g: "directs", lemma: "irányít", parts: ["irányít", "ja"] }
+  - id: s17
+    hu: "Panni a két katonára néz. – Ők is nekem fognak dolgozni?"
+    en: "Panni looks at the two soldiers. \"Will they work for me too?\""
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "katonára", g: "at the soldiers", lemma: "katona", parts: ["katoná", "ra"] }
+      - { t: "néz", g: "looks", lemma: "néz" }
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nekem", g: "for me", lemma: "én" }
+      - { t: "fognak", g: "they will", lemma: "fog", parts: ["fog", "nak"] }
+      - { t: "dolgozni", g: "work", lemma: "dolgozik", parts: ["dolgoz", "ni"] }
+  - id: s18
+    hu: "– Nem neked. Az országnak. Az elnök a nemzet egységét fejezi ki."
+    en: "\"Not for you. For the country. The president expresses the unity of the nation.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "neked", g: "for you", lemma: "neki" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "országnak", g: "for the country", lemma: "ország", parts: ["ország", "nak"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nemzet", g: "nation", lemma: "nemzet" }
+      - { t: "egységét", g: "its unity (object)", lemma: "egység", parts: ["egység", "é", "t"] }
+      - { t: "fejezi", g: "expresses", lemma: "fejez", parts: ["fejez", "i"] }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+  - id: s19
+    hu: "– Mi az, hogy egység?"
+    en: "\"What does 'unity' mean?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "egység", g: "unity", lemma: "egység" }
+  - id: s20
+    hu: "– Azt jelenti, hogy összetartozunk. Az elnök mindenkinek az elnöke: annak is, aki mást akart."
+    en: "\"It means that we belong together. The president is everybody's president, including the people who wanted somebody else.\""
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "összetartozunk", g: "we belong together", lemma: "összetartozik", parts: ["összetartoz", "unk"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "mindenkinek", g: "to everybody (everybody's)", lemma: "mindenki", parts: ["mindenki", "nek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "elnöke", g: "president (of)", lemma: "elnök", parts: ["elnök", "e"] }
+      - { t: "annak", g: "to that person (of)", lemma: "az" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "mást", g: "somebody else (object)", lemma: "más", parts: ["más", "t"] }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+  - id: s21
+    hu: "Panni gondolkodik egy kicsit. – Az öcsémnek is?"
+    en: "Panni thinks for a while. \"My little brother's too?\""
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öcsémnek", g: "to my little brother (my little brother's)", lemma: "öcs" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s22
+    hu: "– Igen, az öcsédnek is."
+    en: "\"Yes, your little brother's too.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "öcsédnek", g: "to your little brother (your little brother's)", lemma: "öcs" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s23
+    hu: "– Akkor ez mégis nehéz munka – mondja Panni. – És mennyi pénzt kapok érte?"
+    en: "\"Then this is a difficult job after all,\" says Panni. \"And how much money do I get for it?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "mégis", g: "after all", lemma: "mégis" }
+      - { t: "nehéz", g: "difficult", lemma: "nehéz" }
+      - { t: "munka", g: "work", lemma: "munka" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mennyi", g: "how much", lemma: "mennyi" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "kapok", g: "I get", lemma: "kap", parts: ["kap", "ok"] }
+      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+  - id: s24
+    hu: "– Biztosan eleget. De közben nem dolgozhatsz máshol."
+    en: "\"Enough, I'm sure. But you can't have another job at the same time.\""
+    tokens:
+      - { t: "Biztosan", g: "surely", lemma: "biztosan" }
+      - { t: "eleget", g: "enough (object)", lemma: "elég" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "dolgozhatsz", g: "you can work", lemma: "dolgozhat" }
+      - { t: "máshol", g: "elsewhere", lemma: "máshol" }
+  - id: s25
+    hu: "– Házi feladatot sem?"
+    en: "\"Not even homework?\""
+    tokens:
+      - { t: "Házi", g: "home", lemma: "házi" }
+      - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+  - id: s26
+    hu: "– Van még egy kis probléma – mondja az apja. – Hány éves vagy?"
+    en: "\"There is one more small problem,\" says her father. \"How old are you?\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "one more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "probléma", g: "problem", lemma: "probléma" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "vagy", g: "you are", lemma: "vagy" }
+  - id: s27
+    hu: "– Nyolc. De már majdnem kilenc!"
+    en: "\"Eight. But I'm already almost nine!\""
+    tokens:
+      - { t: "Nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+  - id: s28
+    hu: "– Csak az lehet elnök, aki legalább harmincöt éves. És magyar állampolgár."
+    en: "\"Only somebody who is at least thirty-five can be president. And a Hungarian citizen.\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "that person", lemma: "az" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "legalább", g: "at least", lemma: "legalább" }
+      - { t: "harmincöt", g: "thirty-five", lemma: "harmincöt" }
+      - { t: "éves", g: "years old", lemma: "éves" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "állampolgár", g: "citizen", lemma: "állampolgár" }
+  - id: s29
+    hu: "Panni az ujjain számol. Egy, kettő, három... Sokáig tart, mert csak tíz ujja van."
+    en: "Panni counts on her fingers. One, two, three... It takes a long time, because she has only ten fingers."
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ujjain", g: "on her fingers", lemma: "ujj", parts: ["ujj", "ai", "n"] }
+      - { t: "számol", g: "counts", lemma: "számol" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "tart", g: "it takes", lemma: "tart" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "ujja", g: "her finger", lemma: "ujj", parts: ["ujj", "a"] }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s30
+    hu: "– Huszonhét év múlva! – mondja végül."
+    en: "\"In twenty-seven years!\" she says in the end."
+    tokens:
+      - { t: "Huszonhét", g: "twenty-seven", lemma: "huszonhét" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "múlva", g: "in (after)", lemma: "múlva" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+  - id: s31
+    hu: "Visszamegy a két katonához, és nagyon komolyan rájuk néz."
+    en: "She goes back to the two soldiers and looks at them very seriously."
+    tokens:
+      - { t: "Visszamegy", g: "goes back", lemma: "visszamegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "katonához", g: "to the soldiers", lemma: "katona", parts: ["katoná", "hoz"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "komolyan", g: "seriously", lemma: "komolyan" }
+      - { t: "rájuk", g: "at them", lemma: "rá" }
+      - { t: "néz", g: "looks", lemma: "néz" }
+  - id: s32
+    hu: "– Huszonhét év múlva jövök – mondja nekik. – Addig vigyázzanak a házra!"
+    en: "\"I'll come in twenty-seven years,\" she tells them. \"Look after the house until then!\""
+    tokens:
+      - { t: "Huszonhét", g: "twenty-seven", lemma: "huszonhét" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "múlva", g: "in (after)", lemma: "múlva" }
+      - { t: "jövök", g: "I come", lemma: "jön" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "nekik", g: "to them", lemma: "ők" }
+      - { t: "Addig", g: "until then", lemma: "addig" }
+      - { t: "vigyázzanak", g: "look after! (polite, to several people)", lemma: "vigyáz", parts: ["vigyáz", "z", "anak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házra", g: "the house", lemma: "ház", parts: ["ház", "ra"] }
+  - id: s33
+    hu: "A katonák most sem mozdulnak. De az egyik talán mosolyog egy kicsit."
+    en: "The soldiers still do not move. But perhaps one of them smiles a little."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "katonák", g: "soldiers", lemma: "katona", parts: ["katoná", "k"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "mozdulnak", g: "they move", lemma: "mozdul", parts: ["mozdul", "nak"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of them", lemma: "egyik" }
+      - { t: "talán", g: "perhaps", lemma: "talán" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s34
+    hu: "– És ma mit csinálunk? – kérdezi az apja."
+    en: "\"And what shall we do today?\" asks her father."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "csinálunk", g: "we do", lemma: "csinál", parts: ["csinál", "unk"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "her father", lemma: "apa" }
+  - id: s35
+    hu: "– Ma fagyit eszünk – mondja az elnök."
+    en: "\"Today we're having ice cream,\" says the president."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "fagyit", g: "ice cream (object)", lemma: "fagyi", parts: ["fagyi", "t"] }
+      - { t: "eszünk", g: "we eat", lemma: "eszik", parts: ["esz", "ünk"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "elnök", g: "president", lemma: "elnök" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Ki választja a köztársasági elnököt?"
+      options: ["A kormány", "Az Országgyűlés", "A katonák"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A köztársasági elnököt ___ évre választják."
+      options: ["három", "öt", "tíz"]
+      correct: "öt"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért nem lehet Panni most elnök?"
+      options: ["Mert túl fiatal.", "Mert nem magyar állampolgár.", "Mert sok a házi feladata."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit tehet az elnök, ha egy törvény nem tetszik neki?"
+      options: ["Bezárja az Országgyűlést.", "Egyszer visszaküldheti.", "Eldobja."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ki lakik itt?", en: "Who lives here?" }
+  - { n: 2, hu: "Hány éves vagy?", en: "How old are you?" }
+  - { n: 3, hu: "Ez könnyű munka!", en: "This is an easy job!" }

@@ -1,0 +1,509 @@
+id: story-hol-van-a-nagy-terem
+title: "Hol van a nagy terem?"
+titleEn: "Where is the great hall?"
+level: B1
+series: hungary
+position: 10
+examTopic: institutions
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["takarító", "képviselő", "országgyűlés", "folyosó", "lépcsőház"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), The State, articles 1 and 2 (Parliament makes the laws; its members are elected): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Budapest Government Office, study guide of September 2026 (199 members, elected for four years; Parliament and the government): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+  - "Wikipedia, Országház (Imre Steindl; built from 1885 to 1904 by about a thousand people; the architect did not live to see it finished; 29 staircases, 13 lifts, 40 kg of gold; the two chambers): https://hu.wikipedia.org/wiki/Orsz%C3%A1gh%C3%A1z"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Réka ma először dolgozik az Országházban. Ő az új takarító."
+    en: "Today is Réka's first day at work in the Parliament building. She is the new cleaner."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "először", g: "for the first time", lemma: "először" }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országházban", g: "in the Parliament building", name: true }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "takarító", g: "cleaner", lemma: "takarító" }
+  - id: s2
+    hu: "– Ne félj! – mondja Éva néni, aki már húsz éve takarít itt. – Csak egy a fontos: ne menj el egyedül!"
+    en: "\"Don't be afraid!\" says Aunt Éva, who has been cleaning here for twenty years. \"Only one thing matters: don't go off alone!\""
+    tokens:
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "félj", g: "be afraid!", lemma: "fél", parts: ["fél", "j"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "éve", g: "for years", lemma: "év", parts: ["év", "e"] }
+      - { t: "takarít", g: "cleans", lemma: "takarít" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "ne", g: "don't", lemma: "ne" }
+      - { t: "menj", g: "go!", lemma: "megy" }
+      - { t: "el", g: "away", lemma: "el" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+  - id: s3
+    hu: "– Miért? – kérdezi Réka."
+    en: "\"Why?\" asks Réka."
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Réka", g: "Réka", name: true }
+  - id: s4
+    hu: "– Mert huszonkilenc lépcsőház és tizenhárom lift van az épületben."
+    en: "\"Because there are twenty-nine stairwells and thirteen lifts in the building.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "huszonkilenc", g: "twenty-nine", lemma: "huszonkilenc" }
+      - { t: "lépcsőház", g: "stairwell", lemma: "lépcsőház" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tizenhárom", g: "thirteen", lemma: "tizenhárom" }
+      - { t: "lift", g: "lift", lemma: "lift" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "épületben", g: "in the building", lemma: "épület", parts: ["épület", "ben"] }
+  - id: s5
+    hu: "Az Országház tényleg hatalmas. Réka a falakat nézi. – Ez arany?"
+    en: "The Parliament building really is huge. Réka looks at the walls. \"Is this gold?\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Országház", g: "Parliament building", name: true }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "hatalmas", g: "huge", lemma: "hatalmas" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falakat", g: "walls (object)", lemma: "fal", parts: ["fal", "ak", "at"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "arany", g: "gold", lemma: "arany" }
+  - id: s6
+    hu: "– Igen. Körülbelül negyven kiló arany van itt. És az is lehet poros!"
+    en: "\"Yes. There are about forty kilos of gold here. And even that can be dusty!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
+      - { t: "negyven", g: "forty", lemma: "negyven" }
+      - { t: "kiló", g: "kilo", lemma: "kiló" }
+      - { t: "arany", g: "gold", lemma: "arany" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "lehet", g: "can be", lemma: "lesz" }
+      - { t: "poros", g: "dusty", lemma: "poros" }
+  - id: s7
+    hu: "Réka feláll egy székre, és közelről megnézi a fal egyik arany részét. Tényleg poros."
+    en: "Réka gets up on a chair and looks closely at one of the gold parts of the wall. It really is dusty."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "feláll", g: "stands up", lemma: "feláll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "székre", g: "on a chair", lemma: "szék", parts: ["szék", "re"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "közelről", g: "from close up", lemma: "közelről" }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fal", g: "wall", lemma: "fal" }
+      - { t: "egyik", g: "one of", lemma: "egyik" }
+      - { t: "arany", g: "gold", lemma: "arany" }
+      - { t: "részét", g: "its part (object)", lemma: "rész", parts: ["rész", "é", "t"] }
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "poros", g: "dusty", lemma: "poros" }
+  - id: s8
+    hu: "– Ki tervezte ezt a házat?"
+    en: "\"Who designed this building?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "tervezte", g: "designed", lemma: "tervez", parts: ["tervez", "t", "e"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házat", g: "house (object)", lemma: "ház", parts: ["ház", "at"] }
+  - id: s9
+    hu: "– Steindl Imre. 1885-től 1904-ig építették, általában ezer ember dolgozott rajta."
+    en: "\"Imre Steindl. It was built from 1885 to 1904, and there were usually a thousand people working on it.\""
+    tokens:
+      - { t: "Steindl", g: "Steindl", name: true }
+      - { t: "Imre", g: "Imre", name: true }
+      - { t: "1885-től", g: "from 1885", lemma: "1885", checked: "a number in figures with its case ending" }
+      - { t: "1904-ig", g: "until 1904", lemma: "1904", checked: "a number in figures with its case ending" }
+      - { t: "építették", g: "they built it", lemma: "épít", parts: ["épít", "ett", "ék"] }
+      - { t: "általában", g: "usually", lemma: "általában" }
+      - { t: "ezer", g: "thousand", lemma: "ezer" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+  - id: s10
+    hu: "– Sajnos Steindl meghalt, mielőtt elkészült az épület."
+    en: "\"Unfortunately Steindl died before the building was finished.\""
+    tokens:
+      - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
+      - { t: "Steindl", g: "Steindl", name: true }
+      - { t: "meghalt", g: "died", lemma: "meghal", parts: ["meghal", "t"] }
+      - { t: "mielőtt", g: "before", lemma: "mielőtt" }
+      - { t: "elkészült", g: "was finished", lemma: "elkészül", parts: ["elkészül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "épület", g: "building", lemma: "épület" }
+  - id: s11
+    hu: "Bemennek egy nagy, szép terembe. Nagyon sok szék van benne."
+    en: "They go into a big, beautiful hall. There are a great many seats in it."
+    tokens:
+      - { t: "Bemennek", g: "they go in", lemma: "bemegy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "terembe", g: "into a hall", lemma: "terem", parts: ["terem", "be"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s12
+    hu: "– Itt dolgozik az Országgyűlés – mondja Éva néni. – Százkilencvenkilenc képviselő."
+    en: "\"This is where Parliament works,\" says Aunt Éva. \"A hundred and ninety-nine members.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlés", g: "Parliament", lemma: "országgyűlés" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "Százkilencvenkilenc", g: "one hundred and ninety-nine", lemma: "százkilencvenkilenc", pos: "num" }
+      - { t: "képviselő", g: "member of parliament", lemma: "képviselő" }
+  - id: s13
+    hu: "– És mindig itt vannak? – Nem mindig. De a székek akkor is porosak lesznek, ha senki sem ül rajtuk."
+    en: "\"And are they always here?\" \"Not always. But the seats get dusty even when nobody sits on them.\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "székek", g: "chairs", lemma: "szék", parts: ["szék", "ek"] }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "is", g: "even", lemma: "is" }
+      - { t: "porosak", g: "dusty", lemma: "poros", parts: ["poros", "ak"] }
+      - { t: "lesznek", g: "become", lemma: "lesz", parts: ["lesz", "nek"] }
+      - { t: "ha", g: "when", lemma: "ha" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "rajtuk", g: "on them", lemma: "rajta" }
+  - id: s14
+    hu: "– Ők vezetik az országot?"
+    en: "\"Are they the ones who run the country?\""
+    tokens:
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "vezetik", g: "they lead", lemma: "vezet", parts: ["vezet", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+  - id: s15
+    hu: "– Nem, az a kormány dolga. A képviselők hozzák a törvényeket."
+    en: "\"No, that's the government's job. The members make the laws.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormány", g: "government", lemma: "kormány" }
+      - { t: "dolga", g: "its job", lemma: "dolog" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "képviselők", g: "members of parliament", lemma: "képviselő", parts: ["képviselő", "k"] }
+      - { t: "hozzák", g: "they bring (make)", lemma: "hoz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "törvényeket", g: "laws (object)", lemma: "törvény", parts: ["törvény", "ek", "et"] }
+  - id: s16
+    hu: "– És ki választja őket?"
+    en: "\"And who elects them?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "választja", g: "chooses (elects)", lemma: "választ", parts: ["választ", "ja"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+  - id: s17
+    hu: "– Mi, négy évre. Én választom őket, és én takarítok utánuk is."
+    en: "\"We do, for four years. I elect them, and I clean up after them too.\""
+    tokens:
+      - { t: "Mi", g: "we", lemma: "mi" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "évre", g: "for years", lemma: "év", parts: ["év", "re"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "választom", g: "I choose (elect)", lemma: "választ", parts: ["választ", "om"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "takarítok", g: "I clean", lemma: "takarít", parts: ["takarít", "ok"] }
+      - { t: "utánuk", g: "after them", lemma: "utána" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s18
+    hu: "Réka nevet. – És miért van még egy ilyen terem a másik oldalon?"
+    en: "Réka laughs. \"And why is there another hall like this on the other side?\""
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "még", g: "one more", lemma: "még" }
+      - { t: "egy", g: "(a)", lemma: "egy" }
+      - { t: "ilyen", g: "such", lemma: "ilyen" }
+      - { t: "terem", g: "hall", lemma: "terem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "oldalon", g: "on the side", lemma: "oldal", parts: ["oldal", "on"] }
+  - id: s19
+    hu: "– Mert régen két része volt az Országgyűlésnek. Ma már csak egy van."
+    en: "\"Because Parliament used to have two parts. Today there is only one.\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "régen", g: "long ago", lemma: "régen" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "része", g: "its part", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országgyűlésnek", g: "Parliament (had: to the Parliament)", lemma: "országgyűlés", parts: ["Országgyűlés", "nek"] }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s20
+    hu: "– És a miniszterelnök is itt dolgozik? – kérdezi Réka."
+    en: "\"And does the prime minister work here too?\" asks Réka."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "miniszterelnök", g: "prime minister", lemma: "miniszterelnök" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Réka", g: "Réka", name: true }
+  - id: s21
+    hu: "– Az Országgyűlés választja a miniszterelnököt, és ő vezeti a kormányt. Néha ő is itt ül, és a képviselők kérdezhetnek tőle."
+    en: "\"Parliament elects the prime minister, who leads the government. Sometimes the prime minister sits here too, and the members can ask the prime minister questions.\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "Országgyűlés", g: "Parliament", lemma: "országgyűlés" }
+      - { t: "választja", g: "chooses (elects)", lemma: "választ", parts: ["választ", "ja"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "miniszterelnököt", g: "prime minister (object)", lemma: "miniszterelnök", parts: ["miniszterelnök", "öt"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he or she", lemma: "ő" }
+      - { t: "vezeti", g: "leads", lemma: "vezet", parts: ["vezet", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kormányt", g: "government (object)", lemma: "kormány", parts: ["kormány", "t"] }
+      - { t: "Néha", g: "sometimes", lemma: "néha" }
+      - { t: "ő", g: "he or she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képviselők", g: "members of parliament", lemma: "képviselő", parts: ["képviselő", "k"] }
+      - { t: "kérdezhetnek", g: "they can ask", lemma: "kérdezhet" }
+      - { t: "tőle", g: "from him or her", lemma: "ő" }
+  - id: s22
+    hu: "Délután Réka mégis egyedül indul el kávéért."
+    en: "In the afternoon Réka goes off on her own to get coffee all the same."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "mégis", g: "all the same", lemma: "mégis" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "indul", g: "sets off", lemma: "indul" }
+      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "kávéért", g: "for coffee", lemma: "kávé", parts: ["kávé", "ért"] }
+  - id: s23
+    hu: "Lépcső fel, lépcső le, egy hosszú folyosó, még egy folyosó... Hol van most?"
+    en: "Stairs up, stairs down, a long corridor, another corridor... Where is she now?"
+    tokens:
+      - { t: "Lépcső", g: "stairs", lemma: "lépcső" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "lépcső", g: "stairs", lemma: "lépcső" }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "folyosó", g: "corridor", lemma: "folyosó" }
+      - { t: "még", g: "one more", lemma: "még" }
+      - { t: "egy", g: "(a)", lemma: "egy" }
+      - { t: "folyosó", g: "corridor", lemma: "folyosó" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "most", g: "now", lemma: "most" }
+  - id: s24
+    hu: "Megnéz egy ajtót: zárva. Megnéz még egyet: mögötte csak egy lépcsőház van."
+    en: "She checks a door: closed. She checks another: behind it there is only a stairwell."
+    tokens:
+      - { t: "Megnéz", g: "checks", lemma: "megnéz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "Megnéz", g: "checks", lemma: "megnéz" }
+      - { t: "még", g: "another", lemma: "még" }
+      - { t: "egyet", g: "one (object)", lemma: "egy", pos: "num", parts: ["egy", "et"] }
+      - { t: "mögötte", g: "behind it", lemma: "mögötte" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lépcsőház", g: "stairwell", lemma: "lépcsőház" }
+      - { t: "van", g: "there is", lemma: "van" }
+  - id: s25
+    hu: "Végre! A folyosón egy férfi áll. Fekete öltöny van rajta, és nagyon ideges."
+    en: "At last! A man is standing in the corridor. He is wearing a black suit, and he is very nervous."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "folyosón", g: "in the corridor", lemma: "folyosó", parts: ["folyosó", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Fekete", g: "black", lemma: "fekete" }
+      - { t: "öltöny", g: "suit", lemma: "öltöny" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "rajta", g: "on him", lemma: "rajta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "ideges", g: "nervous", lemma: "ideges" }
+  - id: s26
+    hu: "– Elnézést, merre van a nagy terem? – kérdezik egyszerre."
+    en: "\"Excuse me, which way is the great hall?\" they ask at the same time."
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "merre", g: "which way", lemma: "merre" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "terem", g: "hall", lemma: "terem" }
+      - { t: "kérdezik", g: "they ask", lemma: "kérdez", parts: ["kérdez", "ik"] }
+      - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
+  - id: s27
+    hu: "– Én vagyok az új takarító – mondja Réka."
+    en: "\"I'm the new cleaner,\" says Réka."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "takarító", g: "cleaner", lemma: "takarító" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Réka", g: "Réka", name: true }
+  - id: s28
+    hu: "– Én pedig új képviselő vagyok – mondja a férfi halkan."
+    en: "\"And I'm a new member of parliament,\" says the man quietly."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "képviselő", g: "member of parliament", lemma: "képviselő" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s29
+    hu: "Együtt keresik az utat. Végül Éva néni találja meg őket az egyik lépcsőházban."
+    en: "Together they try to find the way. In the end it is Aunt Éva who finds them, in one of the stairwells."
+    tokens:
+      - { t: "Együtt", g: "together", lemma: "együtt" }
+      - { t: "keresik", g: "they look for", lemma: "keres", parts: ["keres", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utat", g: "way (object)", lemma: "út" }
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
+      - { t: "találja", g: "finds", lemma: "talál" }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of the", lemma: "egyik" }
+      - { t: "lépcsőházban", g: "in the stairwell", lemma: "lépcsőház", parts: ["lépcsőház", "ban"] }
+  - id: s30
+    hu: "– Képviselő úr, önnek négy éve van rá, hogy megtanulja az utat! – mondja."
+    en: "\"Member of Parliament, you have four years to learn the way!\" she says."
+    tokens:
+      - { t: "Képviselő", g: "member of parliament", lemma: "képviselő" }
+      - { t: "úr", g: "sir", lemma: "úr" }
+      - { t: "önnek", g: "you (have, polite)", lemma: "ön", parts: ["ön", "nek"] }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "éve", g: "years (that you have)", lemma: "év", parts: ["év", "e"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "rá", g: "for it", lemma: "ő" }
+      - { t: "hogy", g: "to", lemma: "hogy" }
+      - { t: "megtanulja", g: "learn it", lemma: "megtanul" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "utat", g: "way (object)", lemma: "út" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s31
+    hu: "– És nekem? – kérdezi Réka."
+    en: "\"And me?\" asks Réka."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nekem", g: "I (have)", lemma: "én" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Réka", g: "Réka", name: true }
+  - id: s32
+    hu: "– Neked csak holnapig!"
+    en: "\"You only have until tomorrow!\""
+    tokens:
+      - { t: "Neked", g: "you (have)", lemma: "te" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "holnapig", g: "until tomorrow", lemma: "holnap", parts: ["holnap", "ig"] }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Mit csinál az Országgyűlés?"
+      options: ["Törvényeket hoz.", "Takarítja az épületet.", "Vezeti az iskolákat."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A képviselőket ___ évre választják."
+      options: ["két", "négy", "tíz"]
+      correct: "négy"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért van két nagy terem az Országházban?"
+      options: ["Mert az egyik túl kicsi volt.", "Mert az egyik a turistáké.", "Mert régen két része volt az Országgyűlésnek."]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Kivel találkozik Réka a folyosón?"
+      options: ["Egy új képviselővel", "Egy turistával", "Steindl Imrével"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Ne félj!", en: "Don't be afraid!" }
+  - { n: 2, hu: "Ki választja őket?", en: "Who elects them?" }
+  - { n: 3, hu: "Hol van most?", en: "Where is she now?" }
