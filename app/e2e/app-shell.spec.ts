@@ -57,7 +57,7 @@ test.describe('read and practice switched on', () => {
 
   test('desktop: the More menu opens, closes with Escape and closes after a choice', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-more-${Date.now()}@example.com` }); // visitors are sent from /review to /login
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-more-${crypto.randomUUID()}@example.com` }); // visitors are sent from /review to /login
     await page.goto(site.url);
     const more = menu(page).getByText('More', { exact: false }).first();
     const review = menu(page).getByRole('link', { name: 'Review' });
@@ -161,7 +161,7 @@ test('the bottom bar shows at 390 px and the top bar at 1280 px', async ({ page 
 
 for (const [who, headers] of [
   ['signed-out', {}],
-  ['signed-in', { 'X-Forwarded-User': `e2e-shell-${Date.now()}@example.com` }]
+  ['signed-in', { 'X-Forwarded-User': `e2e-shell-${crypto.randomUUID()}@example.com` }]
 ] as const) {
   test.describe(who, () => {
     test.use({ extraHTTPHeaders: headers });

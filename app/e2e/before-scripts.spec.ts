@@ -3,8 +3,7 @@ import { test, expect, waitForHydration } from './helpers/test';
 import { shots } from './helpers/screens';
 import type { BrowserContext, Page } from '@playwright/test';
 
-let n = 0;
-const address = () => `e2e-early-${Date.now()}-${n++}@example.com`;
+const address = () => `e2e-early-${crypto.randomUUID()}@example.com`;
 test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': address() }));
 
 /** Holds the page's scripts back until the returned function is called. */

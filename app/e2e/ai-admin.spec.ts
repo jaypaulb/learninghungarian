@@ -5,7 +5,7 @@ import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
 
 const as = (email: string) => ({ 'X-Forwarded-User': email });
-const learner = () => `ai-${Date.now()}@example.com`;
+const learner = () => `ai-${crypto.randomUUID()}@example.com`;
 
 test('with a cap of zero and a hosted route, the tutor shows the notice and answers 503', async ({ browser }) => {
   const site = await startApp({
