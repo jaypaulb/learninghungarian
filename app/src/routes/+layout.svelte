@@ -52,7 +52,7 @@
   <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 text-sm lg:max-w-4xl font-semibold md:px-8">
     <div class="flex items-center gap-2">
       <a href="/" class="text-lg font-bold tracking-tight text-action">magyarul</a>
-      <span role="status">{#if $offline}<span class="rounded-full bg-warning-tint px-2 py-0.5 text-xs text-warning-strong" data-testid="offline-mark">Offline</span>{/if}</span>
+      <span aria-live="polite">{#if $offline}<span class="rounded-full bg-warning-tint px-2 py-0.5 text-xs text-warning-strong" data-testid="offline-mark">Offline</span>{/if}</span>
     </div>
     <nav aria-label="Main" class="order-last hidden w-full items-center gap-0.5 md:-mx-2.5 md:flex lg:order-none lg:mx-0 lg:w-auto">
       {#each MENU.primary as d}
