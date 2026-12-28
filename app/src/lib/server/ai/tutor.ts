@@ -32,5 +32,5 @@ export async function tutorReply(
     { role: 'system', content: `${SYSTEM_PROMPT}\n\nLearner level: ${level}.` },
     ...history.slice(-12) // bound context
   ];
-  return chat(messages);
+  return chat(messages, { job: 'tutor_chat' });
 }

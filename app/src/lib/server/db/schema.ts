@@ -15,7 +15,8 @@ import {
   unique,
   index,
   serial,
-  boolean
+  boolean,
+  numeric
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -275,7 +276,9 @@ export const aiUsage = pgTable(
     day: text('day').notNull(),
     requests: integer('requests').notNull().default(0),
     inputTokens: integer('input_tokens').notNull().default(0),
-    outputTokens: integer('output_tokens').notNull().default(0)
+    outputTokens: integer('output_tokens').notNull().default(0),
+    /** Answered requests per AI job, such as {"tutor_chat": 3}. */
+    jobs: jsonb('jobs').$type<Record<string, number>>().notNull().default({})
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })]
 );
@@ -482,4 +485,19 @@ export const dictMeta = pgTable('dict_meta', {
   importedAt: timestamp('imported_at', { withTimezone: true }).notNull().defaultNow(),
   entries: integer('entries').notNull(),
   forms: integer('forms').notNull()
+});
+
+/** Money spent on AI, and held for calls in flight, per month (server/ai/budget.ts). */
+export const aiBudget = pgTable('ai_budget', {
+  month: text('month').primaryKey(), // YYYY-MM
+  reservedUsd: numeric('reserved_usd', { precision: 10, scale: 4 }).notNull().default('0'),
+  spentUsd: numeric('spent_usd', { precision: 10, scale: 4 }).notNull().default('0')
+});
+
+/** One open call each, so what a dead process held can be released. */
+export const aiReservations = pgTable('ai_reservations', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  month: text('month').notNull(),
+  usd: numeric('usd', { precision: 10, scale: 4 }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });
