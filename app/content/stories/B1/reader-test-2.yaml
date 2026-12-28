@@ -15,7 +15,7 @@ sentences:
     en: "I'm just coming home from the shop."
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
-      - { t: "jövök", g: "I am coming", lemma: "jön", pos: verb, parts: ["jöv", "ök"] }
+      - { t: "jövök", g: "I come", lemma: "jön", pos: verb, parts: ["jöv", "ök"] }
       - { t: "haza", g: "homewards", lemma: "haza" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "boltból", g: "out of the shop", lemma: "bolt", parts: ["bolt", "ból"] }
@@ -34,7 +34,7 @@ sentences:
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "barátomtól", g: "from my friend", lemma: "barát", parts: ["barát", "om", "tól"] }
-      - { t: "jövök", g: "I am coming", lemma: "jön", pos: verb, parts: ["jöv", "ök"] }
+      - { t: "jövök", g: "I come", lemma: "jön", pos: verb, parts: ["jöv", "ök"] }
   - id: s4
     hu: "Szia, Anna! Gyere be, és ülj le!"
     en: "Hi Anna! Come in and sit down!"
