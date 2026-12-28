@@ -22,7 +22,9 @@ describe('audio pipeline', () => {
     expect(textParts(`${a}\n\n${b}\n \n${c}`, 26)).toEqual([`${a}\n\n${b}`, c]);
     expect(textParts(`${a}\n\n${b}`, 25)).toEqual([a, b]);
     expect(textParts(`${a}\n\n${b}`, 5)).toEqual([a, b]); // a paragraph over the limit stays whole
+    expect(textParts('egy,\n\nkettő.”\n\nhárom', 5)).toEqual(['egy,\n\nkettő.”', 'három']); // not inside a sentence
     expect(textParts(' szia ')).toEqual(['szia']);
+    expect(() => textParts('a'.repeat(5001))).toThrow('at most 5,000');
   });
 
   it('collects Hungarian strings only: examples, vocab fronts, card fronts, listening audioText', () => {

@@ -181,11 +181,15 @@ describe('audio:generate', () => {
       `{ id: y, exam: ecl, level: A2, title: Y, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
         { audioText: ${JSON.stringify(talk)}, items: [{ id: i, type: fill_blank, points: 1, explanation: e, payload: { prompt: ___, answer: szia } }] }] }] }`
     );
-    const tone = join(root, 'tone.mp3'); // 1 s of sound between two silences of 1 s
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=d=1:r=44100', '-af', 'adelay=1000,apad=pad_dur=1', tone]);
+    // 1 s of sound for the first part and 2 s for the last, between two silences of 1 s
+    const tones = [1, 2].map((d) => {
+      const file = join(root, `tone-${d}.mp3`);
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', `sine=d=${d}:r=44100`, '-af', 'adelay=1000,apad=pad_dur=1', '-b:a', '128k', file]);
+      return file;
+    });
     const sent = join(root, 'sent.log');
     writeFileSync(sent, '');
-    const answer = `appendFileSync(${JSON.stringify(sent)}, JSON.parse(init.body).text + '\\0'); return new Response(readFileSync(${JSON.stringify(tone)}));`;
+    const answer = `appendFileSync(${JSON.stringify(sent)}, JSON.parse(init.body).text + '\\0'); return new Response(readFileSync(${JSON.stringify(tones)}[JSON.parse(init.body).text.startsWith('há') ? 1 : 0]));`;
 
     // the last part fails in both voices
     const failed = generate(`if (JSON.parse(init.body).text.startsWith('há')) return new Response('', { status: 502 }); ${answer}`);
@@ -193,7 +197,9 @@ describe('audio:generate', () => {
     expect(failed.posts).toBe(4); // two voices, two parts each: the first is kept
     expect(readdirSync(env.AUDIO_RAW_DIR)).toHaveLength(2);
 
-    expect(generate(answer)).toMatchObject({ status: 0, posts: 2 });
+    const rest = generate(answer);
+    expect(rest).toMatchObject({ status: 0, posts: 2 });
+    expect(rest.output).toContain('2 clips to add, 1450 characters'); // the kept parts are not counted again
     const [first, last] = [talk.slice(0, talk.indexOf('há') - 2), talk.slice(talk.indexOf('há'))];
     expect(readFileSync(sent, 'utf8').split('\0').filter(Boolean).sort()).toEqual([first, first, last, last].sort());
     expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
@@ -201,8 +207,10 @@ describe('audio:generate', () => {
     const [id, entry] = Object.entries(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find(([, e]) => e.text === talk)!;
     expect(entry.files.map((f) => f.voice)).toEqual(['f', 'm']);
     const log = spawnSync('ffmpeg', ['-i', join(env.AUDIO_DIR, 'f', `${id}.mp3`), '-af', 'silencedetect=n=-35dB:d=0.4', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
-    const pauses = [...log.matchAll(/silence_duration: ([\d.]+)/g)].map((m) => Number(m[1]));
+    const pauses = [...log.matchAll(/silence_start: ([\d.]+)[^]*?silence_duration: ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
     expect(pauses).toHaveLength(1); // only the pause between the parts: their own silences are gone
-    expect(pauses[0]).toBeCloseTo(0.7, 1);
+    expect(Math.abs(pauses[0][0] - 1.35)).toBeLessThan(0.1); // after the padding and the short tone: the order is right
+    expect(Math.abs(pauses[0][1] - 0.7)).toBeLessThan(0.1);
+    expect(log).toContain('44100 Hz, mono');
   }, 60_000);
 });

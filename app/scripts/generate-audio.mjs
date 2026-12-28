@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { collectAudio, audioId, quotaCheck, PAIR_VOICES, PIPER_VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, buyTake, trimTail, postProcess } from './audio-synth.mjs';
+import { KEY, api, buyTake, dropTake, unpaid, trimTail, postProcess } from './audio-synth.mjs';
 import { installFile, refuseLinks } from './safe-write.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
@@ -56,7 +56,7 @@ for (const { text, voices } of collectAudio(CONTENT_DIR)) {
     const file = join(AUDIO_DIR, clipName(voice, id));
     const raw = join(RAW_DIR, `${voice}-${id}.mp3`);
     const have = existsSync(file) || existsSync(raw);
-    const cost = have || PIPER_VOICES.includes(voice) ? 0 : text.length;
+    const cost = have || PIPER_VOICES.includes(voice) ? 0 : unpaid(voice, text, raw);
     if (chars + cost > limit) held++;
     else {
       chars += cost;
@@ -90,14 +90,14 @@ async function run({ voice, text, file, raw, have }) {
       if (PIPER_VOICES.includes(voice)) renameSync(raw, done); // the speech service has padded it already
       else postProcess(raw, done, text);
     } catch (e) {
-      throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete it to buy the clip again.`);
+      throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete ${raw}* to buy the clip again.`);
     }
     installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));
     rmSync(done);
   }
   addClip(manifest, { text, voice, bundle, sha256: sha256File(file) });
   saveManifest(manifest); // after every clip: a failed run keeps what it paid for
-  rmSync(raw, { force: true });
+  dropTake(raw);
   console.log(`  + ${file}  "${text}"`);
 }
 

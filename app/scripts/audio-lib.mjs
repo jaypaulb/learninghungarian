@@ -38,18 +38,20 @@ export const dialogueLines = (/** @type {string} */ text) =>
   text.trim().split('\n').map((line, i) => ({ text: line.replace(/^– /, ''), voice: /** @type {'f' | 'm'} */ (i % 2 ? 'm' : 'f') }));
 
 /**
- * A one-voice text as the parts it is bought in, cut at blank lines. ElevenLabs states 5,000 characters for
- * eleven_v3, but takes of 3,500 turned to nonsense after the middle. A paragraph over the limit stays whole.
+ * A one-voice text as the parts it is bought in, cut at blank lines after the end of a sentence. ElevenLabs
+ * takes 5,000 characters for eleven_v3, but takes of 3,500 turned to nonsense after the middle.
  * @param {string} text
  */
 export function textParts(text, limit = 2000) {
   /** @type {string[]} */
   const parts = [];
-  for (const paragraph of text.trim().split(/\n\s*\n/)) {
+  for (const paragraph of text.trim().split(/(?<=[.!?…][”"’»)]*)\s*\n\s*\n\s*/)) {
     const longer = `${parts.at(-1)}\n\n${paragraph}`;
     if (parts.length && longer.length <= limit) parts[parts.length - 1] = longer;
     else parts.push(paragraph);
   }
+  const long = parts.find((p) => p.length > 5000);
+  if (long) throw new Error(`ElevenLabs takes at most 5,000 characters at once: put a blank line between sentences in "${long.slice(0, 60)}…"`);
   return parts;
 }
 

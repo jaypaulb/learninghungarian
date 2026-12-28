@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -91,13 +91,13 @@ describe('audio:qa', () => {
   });
 
   /** A manifest with one new clip (f) and one committed clip (m), both holding `tone`. */
-  function fixture() {
+  function fixture(spoken = text) {
     const dir = mkdtempSync(join(root, 'case-'));
     const path = join(dir, 'manifest.json');
     const manifest = {};
     for (const [voice, bundle] of [['f', 'new'], ['m', 'in-git']]) {
       mkdirSync(join(dir, 'audio', voice), { recursive: true });
-      addClip(manifest, { text, voice, bundle, sha256: sha256File(tone) });
+      addClip(manifest, { text: spoken, voice, bundle, sha256: sha256File(tone) });
     }
     const [id] = Object.keys(manifest);
     for (const voice of ['f', 'm']) copyFileSync(tone, join(dir, 'audio', voice, `${id}.mp3`));
@@ -177,6 +177,21 @@ describe('audio:qa', () => {
     copyFileSync(good, raw); // repaired
     expect(qa(['--regen'], [bad(1), right, right])).toMatchObject({ status: 0, bought: 1 });
     expect(clips()[0]).toMatchObject({ qa: 'pass', tries: 1 });
+  }, 60_000);
+
+  it('joins the paid parts of a last take that failed to join, and buys nothing', () => {
+    const { dir, path, id, qa, clips } = fixture(`${'egy '.repeat(300)}vége.\n\n${'két '.repeat(300)}vége.`);
+    const manifest = loadManifest(path);
+    manifest[id].files[0].tries = 2;
+    saveManifest(manifest, path);
+    const broken = qa(['--regen'], [bad(1)], `'not audio'`);
+    expect(broken).toMatchObject({ bought: 2 });
+    expect(broken.output).toContain('paid parts are kept');
+    const parts = join(dir, 'raw', `qa-f-${id}.mp3.parts`);
+    for (const f of readdirSync(parts)) copyFileSync(good, join(parts, f)); // repaired
+    expect(qa(['--regen'], [bad(1), bad(2), bad(3)])).toMatchObject({ status: 0, bought: 2 });
+    expect(clips()[0]).toMatchObject({ qa: 'listen', tries: 3 });
+    expect(readdirSync(join(dir, 'raw'))).toEqual([]); // a used take leaves no parts for the next
   }, 60_000);
 
   it('stops buying when a new take is heard the same', () => {

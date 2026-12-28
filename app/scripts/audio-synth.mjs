@@ -2,7 +2,7 @@
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { audioId, dialogueLines, MODEL, PIPER_VOICES, textParts, VOICES } from './audio-lib.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
@@ -70,7 +70,7 @@ async function piper(/** @type {string} */ voice, /** @type {string} */ text) {
 const synth = (/** @type {string} */ voice, /** @type {string} */ text) =>
   voice === 'd' ? dialogue(text) : PIPER_VOICES.includes(voice) ? piper(voice, text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
 
-/** One download from the parts, in ElevenLabs' own format, with 0.7 s between them whatever silence they came with. */
+/** One download from the parts, in ElevenLabs' own format, about 0.7 s apart whatever silence they came with. */
 function joinParts(/** @type {string[]} */ files, /** @type {string} */ out) {
   const edge = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB';
   const chains = files.map((_, i) => `[${i}]aresample=44100,aformat=channel_layouts=mono,${edge},areverse,${edge},areverse${i < files.length - 1 ? ',apad=pad_dur=0.6' : ''}[p${i}];`);
@@ -78,27 +78,39 @@ function joinParts(/** @type {string[]} */ files, /** @type {string} */ out) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', graph, '-codec:a', 'libmp3lame', '-b:a', '128k', '-f', 'mp3', out]);
 }
 
-/**
- * Buy a new take of `text` into the file `raw`. A long one-voice text is bought in parts, one after the other;
- * a part already paid for waits beside `raw`, so after a failure the next run buys only the missing ones.
- */
-export async function buyTake(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
-  mkdirSync(dirname(raw), { recursive: true });
-  const save = (/** @type {string} */ path, /** @type {Buffer} */ audio) => {
-    writeFileSync(`${path}.part`, audio);
-    renameSync(`${path}.part`, path);
-  };
+/** The files a take is bought in: `raw` itself, or for a long one-voice text its parts, in a folder beside it. */
+function takeFiles(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
   const parts = voice in VOICES ? textParts(text) : [text];
-  if (parts.length === 1) return save(raw, await synth(voice, text));
-  const files = parts.map((part) => `${raw}.${audioId(part)}.mp3`);
-  for (const [i, part] of parts.entries()) if (!existsSync(files[i])) save(files[i], await synth(voice, part));
+  return parts.length === 1 ? [{ part: text, file: raw }] : parts.map((part) => ({ part, file: join(`${raw}.parts`, `${audioId(part)}.mp3`) }));
+}
+
+/** The characters still to pay for to have the take `raw`: a kept download, or a kept part of one, costs nothing. */
+export const unpaid = (/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) =>
+  existsSync(raw) ? 0 : takeFiles(voice, text, raw).reduce((n, { part, file }) => n + (existsSync(file) ? 0 : part.length), 0);
+
+/** Buy what is still missing of a take of `text`, one part after the other, and leave the whole take in `raw`. */
+export async function buyTake(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
+  const files = takeFiles(voice, text, raw);
+  for (const { part, file } of files) {
+    if (existsSync(file)) continue;
+    const audio = await synth(voice, part);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(`${file}.part`, audio);
+    renameSync(`${file}.part`, file);
+  }
+  if (files.length === 1) return;
   try {
-    joinParts(files, `${raw}.part`);
+    joinParts(files.map((f) => f.file), `${raw}.part`);
   } catch (e) {
-    throw new Error(`${/** @type {Error} */ (e).message}\nThe paid parts are kept in ${files.join(', ')}: the next run uses them. Delete one to buy it again.`);
+    throw new Error(`${/** @type {Error} */ (e).message}\nThe paid parts are kept in ${raw}.parts: the next run uses them. Delete one to buy it again.`);
   }
   renameSync(`${raw}.part`, raw);
-  for (const file of files) rmSync(file, { force: true }); // two parts with the same words share a file
+}
+
+/** Forget a take that has been used. The parts go first: without `raw` they would pass for a take half bought. */
+export function dropTake(/** @type {string} */ raw) {
+  rmSync(`${raw}.parts`, { recursive: true, force: true });
+  rmSync(raw, { force: true });
 }
 
 // eleven_v3 sometimes appends a long silence then a stray breath/sound after short words.

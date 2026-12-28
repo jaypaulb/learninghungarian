@@ -11,7 +11,7 @@ import { normalize } from '../src/lib/engine/validate.ts';
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
 import { quotaCheck, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, buyTake, postProcess } from './audio-synth.mjs';
+import { KEY, api, buyTake, dropTake, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
 
 const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
@@ -230,7 +230,7 @@ async function main() {
 
     if (dry) {
       if (!mayBuy || (clip.qa !== 'flagged' && (await check(file, entry.text, padding)).ok)) continue;
-      if (existsSync(raw)) console.log(`  would use the paid download ${raw}`);
+      if (unpaid(clip.voice, entry.text, raw) === 0) console.log(`  would use the paid download ${raw}`);
       else if ((clip.tries ?? 0) < 3) {
         wanted += entry.text.length;
         console.log(`  would buy ${clip.voice} "${entry.text}": ${entry.text.length} characters, up to ${3 - (clip.tries ?? 0)} takes`);
@@ -244,18 +244,21 @@ async function main() {
     while (!best.ok && !stuck && mayBuy && regen) {
       // a download already paid for is judged before any limit is looked at
       if (!existsSync(raw)) {
-        if (!KEY || (clip.tries ?? 0) >= 3) break;
-        subscription ??= JSON.parse(String(await api('user/subscription')));
-        const quota = quotaCheck(subscription, spent + entry.text.length, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
-        if (!quota.ok) {
-          console.log(`Not regenerating "${entry.text}": ${quota.summary}`);
-          break;
+        const cost = unpaid(clip.voice, entry.text, raw);
+        if (cost > 0) {
+          if (!KEY || (clip.tries ?? 0) >= 3) break;
+          subscription ??= JSON.parse(String(await api('user/subscription')));
+          const quota = quotaCheck(subscription, spent + cost, Number(process.env.AUDIO_QUOTA_SHARE || 0.8));
+          if (!quota.ok) {
+            console.log(`Not regenerating "${entry.text}": ${quota.summary}`);
+            break;
+          }
+          // counted before the request: a take that may have been charged is never free
+          spent += cost;
+          clip.tries = (clip.tries ?? 0) + 1;
+          clip.qa = 'flagged';
+          saveManifest(manifest);
         }
-        // counted before the request: a take that may have been charged is never free
-        spent += entry.text.length;
-        clip.tries = (clip.tries ?? 0) + 1;
-        clip.qa = 'flagged';
-        saveManifest(manifest);
         await buyTake(clip.voice, entry.text, raw);
       }
       const done = `${raw}.done.mp3`;
@@ -264,7 +267,7 @@ async function main() {
         postProcess(raw, done, entry.text);
         take = await check(done, entry.text, padding);
       } catch (e) {
-        throw new Error(`${/** @type {Error} */ (e).message}\nThe paid download is kept in ${raw}: the next --regen run uses it. Delete it to buy the clip again.`);
+        throw new Error(`${/** @type {Error} */ (e).message}\nThe paid download is kept in ${raw}: the next --regen run uses it. Delete ${raw}* to buy the clip again.`);
       }
       // the same words from a new take: the transcriber is the problem, so stop paying
       stuck = !take.ok && byTranscript(entry.text) && words(take.heard).join(' ') === words(last).join(' ');
@@ -277,10 +280,10 @@ async function main() {
         replaced++;
       }
       rmSync(done);
-      rmSync(raw);
+      dropTake(raw);
     }
     // failing, buyable and not yet tried out: waits for --regen, a key or the allowance
-    const waiting = !best.ok && !stuck && mayBuy && ((clip.tries ?? 0) < 3 || existsSync(raw));
+    const waiting = !best.ok && !stuck && mayBuy && ((clip.tries ?? 0) < 3 || unpaid(clip.voice, entry.text, raw) === 0);
     clip.qa = best.ok ? 'pass' : waiting ? 'flagged' : 'listen';
     if (best.ok) {
       delete clip.heard;
