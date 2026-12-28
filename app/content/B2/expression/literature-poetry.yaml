@@ -41,6 +41,7 @@ blocks:
       hungarian: "Szabadság, szerelem! E kettő kell nekem. Szerelmemért föláldozom az életet, szabadságért föláldozom szerelmemet."
       english: "Liberty, love! These two are what I need. For my love I sacrifice my life; for liberty I sacrifice my love. (Petőfi Sándor, 1847)"
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Line", "Literal meaning", "Note"]
       rows:
@@ -81,6 +82,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:szabadsag", "vocab:szerelem"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Szabadság, szerelem! E kettő kell nekem.' means:"
       options:
@@ -91,6 +93,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:rhyme-line-end"]
+    lang: { prompt: quoted, options: hu }
     payload:
       prompt: "Which word rhymes with 'szél' (wind)?"
       options: ["mesél", "szép", "szó"]

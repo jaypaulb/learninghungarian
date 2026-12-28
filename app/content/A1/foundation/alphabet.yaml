@@ -31,6 +31,7 @@ blocks:
         letter with its own place in the alphabet. The four extra letters
         (q, w, x, y) appear mainly in foreign words and names.
   - type: table
+    lang: [en, en, en]
     payload:
       headers: ["Vowel pair", "Short — like in", "Long — like in"]
       rows:
@@ -48,6 +49,7 @@ blocks:
         (and for a/á, e/é also a quality change). Stress in Hungarian is
         always on the first syllable of the word.
   - type: table
+    lang: [en, en, hu]
     payload:
       headers: ["Letter", "Sounds like", "Example"]
       rows:
@@ -75,18 +77,21 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: en, options: en }
     payload:
       prompt: "How is the 's' in 'Budapest' actually pronounced?"
       options: ["like English 'sh'", "like English 's'", "like English 'z'"]
       correctIndex: 0
   - id: ex2
     type: mcq
+    lang: { prompt: en, options: en }
     payload:
       prompt: "Which letter makes the sound of English 's' in 'sun'?"
       options: ["sz", "s", "zs"]
       correctIndex: 0
   - id: ex3
     type: dropdown
+    lang: { prompt: en }
     payload:
       prompt: "The word 'magyar' contains the soft consonant ___."
       options: ["gy", "ny", "ty"]
@@ -98,6 +103,7 @@ exercises:
     payload: { front: "nyolc", back: "eight (8) — pronounced 'nyolts'" }
   - id: ex5
     type: mcq
+    lang: { prompt: en, options: en }
     payload:
       prompt: "What do the accent marks on Hungarian vowels indicate?"
       options: ["vowel length", "word stress", "a question"]
@@ -112,6 +118,7 @@ exercises:
       translation: "coffee and tea"
   - id: ex7
     type: mcq
+    lang: { prompt: en, options: en }
     payload:
       prompt: "Where does word stress always fall in Hungarian?"
       options: ["first syllable", "last syllable", "it varies"]

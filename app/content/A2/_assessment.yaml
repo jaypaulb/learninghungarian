@@ -24,6 +24,7 @@ exercises:
   - id: q3
     skills: [negation]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'There is no coffee':"
       options: ["Nincs kávé.", "Nem kávé.", "Nem van kávé."]
@@ -46,6 +47,7 @@ exercises:
   - id: q6
     skills: [time-expressions]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'On Sunday':"
       options: ["vasárnap", "vasárnapon", "vasárnapban"]
@@ -81,6 +83,7 @@ exercises:
   - id: q11
     skills: [past-tense, to-be]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'I was at home yesterday':"
       options: ["Tegnap otthon voltam.", "Tegnap otthon vagyok.", "Tegnap otthon voltál."]
@@ -88,6 +91,7 @@ exercises:
   - id: q12
     skills: [possessive-endings]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'My car':"
       options: ["az autóm", "az autód", "az autója"]
@@ -102,6 +106,7 @@ exercises:
   - id: q14
     skills: [health-body, possessive-endings]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'My head hurts':"
       options: ["Fáj a fejem.", "Fáj a fejed.", "Fáj a fejet."]
@@ -109,6 +114,7 @@ exercises:
   - id: q15
     skills: [shopping]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'How much does it cost?':"
       options: ["Mennyibe kerül?", "Mikor indul?", "Hova mész?"]

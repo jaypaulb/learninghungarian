@@ -29,6 +29,7 @@ sections:
     points: 25
     stages:
       - kind: introduction
+        lang: { prompt: hu }
         minutes: 3
         prompts:
           - "Jó napot kívánok! Hogy van ma?"
@@ -37,6 +38,7 @@ sections:
         samples:
           - "Jó napot kívánok! Köszönöm, jól vagyok. Egy éve tanulok magyarul, mert szeretem Budapestet."
       - kind: conversation
+        lang: { prompt: hu }
         minutes: 6
         prompts:
           - "Beszélgessenek a hétvégéről! Mit szeretnek csinálni szombaton?"
@@ -45,6 +47,7 @@ sections:
         samples:
           - "Szombaton szeretek kirándulni. Te is szeretsz sétálni? Menjünk együtt a Margit-szigetre! Találkozzunk tíz órakor a hídnál."
       - kind: picture
+        lang: { prompt: hu }
         minutes: 6
         prompts:
           - "Nézze meg a négy képet, és beszéljen a szabadidőről! Mit csinálnak az emberek?"

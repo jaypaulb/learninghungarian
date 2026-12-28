@@ -85,6 +85,15 @@ export const exercisePayloads = {
 
 export const exerciseTypes = Object.keys(exercisePayloads);
 
+// Which language a field is in, for `content:qa` (scripts/content-strings.mjs). Learners never see it,
+// so it is left out of the content hash and changing it needs no version bump.
+const language = z.enum(['hu', 'en', 'quoted']);
+const marks = z
+  .object({ prompt: language, options: language, left: language, right: language, points: language, back: language })
+  .partial()
+  .strict()
+  .optional();
+
 // Ids from content/skills.yaml; the content type checks that they exist.
 const skillTags = z.array(z.string().min(1)).min(1).optional();
 
@@ -94,6 +103,7 @@ export const exerciseSchema = z
     type: z.enum(/** @type {[string, ...string[]]} */ (exerciseTypes)),
     srs: z.array(z.string()).default([]),
     skills: skillTags, // replaces the lesson's defaultSkills
+    lang: marks,
     payload: z.unknown()
   })
   .superRefine((ex, ctx) => {
@@ -121,12 +131,14 @@ export const illustrationSchema = z
 
 export const contentBlockSchema = z.object({
   type: z.enum(['prose', 'table', 'example', 'callout']),
-  payload: z.record(z.unknown())
+  payload: z.record(z.unknown()),
+  lang: z.array(language).optional() // one per table column
 });
 
 export const srsItemSchema = z.object({
   id: z.string().regex(/^(vocab|grammar):[a-z0-9-]+$/),
-  payload: z.record(z.unknown())
+  payload: z.record(z.unknown()),
+  lang: marks
 });
 
 export const lessonSchema = z.object({
@@ -212,7 +224,8 @@ const oneGap = (/** @type {{ prompt: string }} */ p) => oneSlot(p.prompt);
 const itemBase = {
   id: examKey,
   points: z.number().positive(),
-  explanation: z.string().min(1) // shown only in the results
+  explanation: z.string().min(1), // shown only in the results
+  lang: marks
 };
 
 const matchPayload = z
@@ -275,6 +288,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
     tasks: z
       .array(
         z.object({
+          lang: marks,
           prompt: z.string().min(1),
           points: z.array(z.string().min(1)).min(1), // what the text must cover
           words: z.tuple([z.number().int().positive(), z.number().int().positive()])
@@ -290,6 +304,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
       .array(
         z
           .object({
+            lang: marks,
             kind: z.enum(['introduction', 'conversation', 'picture']), // picture: the individual talk
             minutes: z.number().positive(),
             prompts: z.array(z.string().min(1).max(200)).min(1).max(6), // the examiner's; the first opens the stage

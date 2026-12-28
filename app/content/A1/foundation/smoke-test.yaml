@@ -36,6 +36,7 @@ exercises:
       translation: "Hi! How are you?"
   - id: ex2
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "What does 'szia' mean?"
       options: ["hello (informal)", "goodbye (formal)", "thank you"]
