@@ -106,7 +106,7 @@
     audio.heard[audio.current] = true;
     if (through && next >= 0) {
       goTo(next);
-      timer = setTimeout(() => start(audio.current), PAUSE);
+      if (audio.playing) timer = setTimeout(() => start(audio.current), PAUSE);
       return;
     }
     audio.playing = false;
@@ -114,7 +114,8 @@
   }
 
   function fail() {
-    if (loaded !== audio.current) return;
+    // Paused while it was loading: Play asks for it again, and only then is it another voice's turn, or the next sentence's.
+    if (!audio.playing || loaded !== audio.current) return;
     // The stored address always exists; the other voice may not.
     if (inBothVoices && forVoice(sentences[loaded].audioUrl!, chosen) !== sentences[loaded].audioUrl) {
       inBothVoices = false;
