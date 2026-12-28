@@ -1,8 +1,9 @@
+import { MAX_DECK_WORDS } from '$lib/server/words/state';
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, like } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { aiUsage, userSkillState, userSrsState } from '$lib/server/db/schema';
+import { aiUsage, userSkillState, userSrsState, srsItems } from '$lib/server/db/schema';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Line } from '$lib/conversation';
 import { POST } from '../../../routes/api/conversation/+server';
@@ -119,6 +120,34 @@ describe.skipIf(!process.env.DATABASE_URL)('conversation', () => {
     expect(await getDb().select().from(userSrsState).where(eq(userSrsState.userId, userId))).toHaveLength(1);
     await expect(addWord(userId, session, 'vocab:other')).rejects.toThrow('not in this conversation');
   });
+
+  it('holds a dictionary card added from a conversation to the deck’s limit', async () => {
+    const id = randomUUID();
+    model('Rendben.', feedbackJson());
+    await line(id, 0);
+    const feedback = await finish(userId, coffee, (await findSession(userId, id))!);
+    const session = (await findSession(userId, id))!;
+    // A dictionary card as conversations made them before, so that no course card stands in for it.
+    const item = `vocab:dict:zz${randomUUID()}:noun`;
+    await getDb().insert(srsItems).values({ id: item, kind: 'vocab', payload: { front: 'x', back: 'x' } });
+    const offered = { ...session, feedback: { ...feedback, words: [{ hu: 'x', en: 'x', itemId: item }] } };
+
+    const prefix = `dict:zz${randomUUID()}-`;
+    const full = Array.from({ length: MAX_DECK_WORDS }, (_, i) => `${prefix}${i}`);
+    await getDb().insert(srsItems).values(full.map((id) => ({ id, kind: 'vocab', payload: {} })));
+    const state = { userId, skill: 'reading', modality: 'text', direction: 'recognition' };
+    await getDb().insert(userSrsState).values(full.map((srsItemId) => ({ ...state, srsItemId })));
+    try {
+      await expect(addWord(userId, offered, item)).rejects.toMatchObject({ status: 422 });
+      await getDb().delete(userSrsState).where(eq(userSrsState.srsItemId, full[0]));
+      await addWord(userId, offered, item);
+      await addWord(userId, offered, item); // at the limit again, and already there
+    } finally {
+      await getDb().delete(userSrsState).where(eq(userSrsState.userId, userId));
+      await getDb().delete(srsItems).where(like(srsItems.id, `${prefix}%`));
+      await getDb().delete(srsItems).where(eq(srsItems.id, item));
+    }
+  }, 30_000);
 
   it('pays for one feedback when it is asked for twice at once', async () => {
     const id = randomUUID();

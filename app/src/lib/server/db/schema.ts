@@ -219,7 +219,9 @@ export const exercises = pgTable(
 export const srsItems = pgTable('srs_items', {
   id: text('id').primaryKey(),
   kind: text('kind').notNull(), // vocab | grammar
-  payload: jsonb('payload').notNull()
+  payload: jsonb('payload').notNull(),
+  // The dictionary word of a vocabulary card, where the look-up is certain of it (server/words/link.ts).
+  entryId: integer('entry_id').references(() => dictEntries.id)
 });
 
 export const exerciseSrsItems = pgTable(
@@ -641,6 +643,26 @@ export const sentenceLemmas = pgTable(
     certain: boolean('certain').notNull()
   },
   (t) => [primaryKey({ columns: [t.sentenceId, t.entryId] }), index().on(t.entryId)]
+);
+
+// What a learner has met and said they know (server/words/state.ts). Meeting a word is not knowing it.
+export const userLemmaState = pgTable(
+  'user_lemma_state',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id),
+    // The normalised English gloss a story gives the word, so that a second meaning counts apart.
+    senseKey: text('sense_key').notNull().default(''),
+    exposures: integer('exposures').notNull().default(0),
+    reveals: integer('reveals').notNull().default(0),
+    markedKnownAt: timestamp('marked_known_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.entryId, t.senseKey] })]
 );
 
 /** Money spent on AI, and held for calls in flight, per month (server/ai/budget.ts). */

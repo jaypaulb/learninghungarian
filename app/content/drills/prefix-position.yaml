@@ -1,0 +1,27 @@
+id: drill-prefix-position
+title: "Where does the prefix go?"
+skill: verbal-prefix-position
+level: B2
+version: 3
+status: draft
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes"
+frames:
+  - id: neg-megir
+    ask: order
+    en: "I haven't written it."
+    words: [nem, írtam, meg]
+    answer: "Nem írtam meg."
+    why: "Negation: after nem the prefix follows the verb."
+  - id: aux-fog-elolvas
+    ask: order
+    en: "I'm going to read it."
+    words: [el, fogom, olvasni]
+    answer: "El fogom olvasni."
+    why: "Helper verb: in a neutral sentence the prefix goes before fog."
+  - id: q-mikor-befejez
+    ask: order
+    en: "When did you finish it?"
+    words: [mikor, fejezted, be]
+    answer: "Mikor fejezted be?"
+    why: "Question word: after mikor the prefix follows the verb."

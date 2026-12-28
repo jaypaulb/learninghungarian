@@ -5,7 +5,7 @@
 // additive — no schema migration.
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
-import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+import { SLOT, dangling, fillSlot, tilesMake, wrongArticle } from './drill-frames.mjs';
 // @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
 import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
@@ -472,6 +472,18 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
   z
     .object({
       id: kebab,
+      why: z.string().min(1), // required here: the order alone does not say which rule made it
+      ask: z.literal('order'),
+      en: frameBase.en,
+      words: z // the tiles, in the right order
+        .array(z.string().regex(/^\S+( \S+)*$/, 'a tile has no space at its ends').regex(/[^.?!…]$/, 'a tile has no closing . ? or !: it would show the last place'))
+        .min(3),
+      answer: z.string().min(1) // the sentence as it is written; the only order that counts as right
+    })
+    .strict(),
+  z
+    .object({
+      id: kebab,
       why: frameBase.why,
       ask: z.literal('listen'),
       // What was heard is a number, price, time or date: `value` is judged, not the spelling
@@ -524,8 +536,17 @@ export const drillSchema = z
     if (!unique(drill.frames.map((f) => f.id))) fail('duplicate frame id');
     for (const f of drill.frames) {
       if (f.ask === 'choice') {
-        if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
+        if (!unique(f.options.map((o) => fillSlot(f.hu, o)))) fail(`frame ${f.id}: two options give the same sentence`);
+        for (const o of f.options) {
+          if (dangling(f.hu, o)) fail(`frame ${f.id}: "${o}" would leave its hyphen in the sentence, as the slot does not touch a word there; write it without`);
+        }
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      if (f.ask === 'order') {
+        if (!tilesMake(f.words, f.answer)) {
+          fail(`frame ${f.id}: the words, joined in the order they are listed, are not the answer; only the answer has the first capital and the closing . ? or !, after a letter`);
+        }
+        continue;
       }
       if (f.ask === 'listen') {
         if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);

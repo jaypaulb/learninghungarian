@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import pg from 'pg';
+import { takeImportTurn } from '../import-lock.mjs';
 import { LEVELS } from './levels.mjs';
 import { SCREENING_FILE, parseScreening, screenedOut } from './screen-sentences.mjs';
 import { LICENCE_URLS } from './sentence-licences.mjs';
@@ -110,6 +111,7 @@ async function main() {
     const have = (await client.query('SELECT count(*)::int AS n FROM sentences')).rows[0].n;
     if (values['unless-full'] && have > FULL) return console.log(`Sentences kept: ${have}.`);
     if (!(await client.query('SELECT 1 FROM dict_entries LIMIT 1')).rowCount) throw new Error('Import the dictionary first.');
+    await takeImportTurn(client);
     await client.query('BEGIN');
     try {
       const stats = await importSentences(client, rows);

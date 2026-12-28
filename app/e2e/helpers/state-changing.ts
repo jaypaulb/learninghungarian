@@ -6,6 +6,10 @@
 export const STATE_CHANGING = [
   '/api/attempts',
   '/api/review',
+  '/api/words/exposure',
+  '/api/words/reveal',
+  '/api/words/known',
+  '/api/words/deck',
   '/api/speech',
   '/api/speak',
   '/api/conversation',

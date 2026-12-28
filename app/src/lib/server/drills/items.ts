@@ -50,7 +50,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
     const options = shuffle(frame.options);
     return [
       {
-        // Without the hyphen, so that writing `ban` as `-ban` keeps the ref. A hyphen alone stays as it is.
+        // Without the hyphen, so that writing `ban` as `-ban`, or `be` as `be-`, keeps the ref. A hyphen alone stays as it is.
         filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
@@ -60,7 +60,19 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
         translation: frame.en
       }
     ];
-  }
+  },
+  order: (frame) => [
+    {
+      // Not the sentence, so that correcting a letter in it keeps the ref: the frame's id already names the item.
+      filler: 'order',
+      exercise: {
+        type: 'sentence_build',
+        payload: { words: frame.words, answer: frame.answer, translation: frame.en }
+      },
+      sentence: frame.answer,
+      translation: frame.en
+    }
+  ]
 };
 
 export function shuffle<T>(list: T[]): T[] {
