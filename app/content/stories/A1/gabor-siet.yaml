@@ -1,0 +1,216 @@
+id: story-gabor-siet
+title: "Gábor siet"
+titleEn: "Gábor is in a hurry"
+level: A1
+series: single
+position: 4
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["iroda"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel hét óra van."
+    en: "It is seven o'clock in the morning."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s2
+    hu: "Gábor siet."
+    en: "Gábor is in a hurry."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+  - id: s3
+    hu: "Hol van az ing? Hol van a cipő?"
+    en: "Where is the shirt? Where are the shoes?"
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ing", g: "shirt", lemma: "ing" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+  - id: s4
+    hu: "Gábor nem eszik. Nincs idő!"
+    en: "Gábor doesn't eat. There is no time!"
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "idő", g: "time", lemma: "idő" }
+  - id: s5
+    hu: "Gábor fut. Itt az iroda!"
+    en: "Gábor runs. Here is the office!"
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iroda", g: "office", lemma: "iroda" }
+  - id: s6
+    hu: "De az irodában nincs senki."
+    en: "But there is nobody in the office."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+  - id: s7
+    hu: "Az iroda sötét."
+    en: "The office is dark."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "iroda", g: "office", lemma: "iroda" }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+  - id: s8
+    hu: "– Halló, Éva? Hol van mindenki?"
+    en: "\"Hello, Éva? Where is everyone?\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+  - id: s9
+    hu: "– Gábor? Én az ágyban vagyok."
+    en: "\"Gábor? I'm in bed.\""
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s10
+    hu: "– Miért? Beteg vagy?"
+    en: "\"Why? Are you ill?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Beteg", g: "ill", lemma: "beteg" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+  - id: s11
+    hu: "– Nem! Ma vasárnap van!"
+    en: "\"No! Today is Sunday!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s12
+    hu: "Megint reggel van. Hét óra."
+    en: "It is morning again. Seven o'clock."
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Hét", g: "seven", lemma: "hét" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+  - id: s13
+    hu: "Gábor nem siet. Gábor alszik."
+    en: "Gábor is not in a hurry. Gábor is asleep."
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s14
+    hu: "Cseng a telefon."
+    en: "The phone rings."
+    tokens:
+      - { t: "Cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s15
+    hu: "– Gábor? Hol vagy?"
+    en: "\"Gábor? Where are you?\""
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+  - id: s16
+    hu: "– Én az ágyban vagyok."
+    en: "\"I'm in bed.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s17
+    hu: "– Miért? Beteg vagy?"
+    en: "\"Why? Are you ill?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "Beteg", g: "ill", lemma: "beteg" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+  - id: s18
+    hu: "– Nem! Ma vasárnap van!"
+    en: "\"No! Today is Sunday!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s19
+    hu: "– Nem, Gábor! Ma hétfő van!"
+    en: "\"No, Gábor! Today is Monday!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s20
+    hu: "Gábor siet. Nagyon siet!"
+    en: "Gábor is in a hurry. He is in a great hurry!"
+    tokens:
+      - { t: "Gábor", g: "Gábor", name: true }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+      - { t: "Nagyon", g: "very much", lemma: "nagyon" }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is the office empty the first time?"
+      options: ["Everyone is ill.", "It is Sunday.", "It is Saturday."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is Éva when Gábor phones?"
+      options: ["In bed", "In the office", "In the kitchen"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Gábor think on the second morning?"
+      options: ["That he is ill", "That it is Monday", "That it is Sunday"]
+      correctIndex: 2
+  - id: q4
+    type: dropdown
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "The second morning is a ___."
+      options: ["Saturday", "Sunday", "Monday"]
+      correct: "Monday"
+phrases:
+  - { n: 1, hu: "Nincs idő!", en: "There is no time!" }
+  - { n: 2, hu: "Hol van mindenki?", en: "Where is everyone?" }
+  - { n: 3, hu: "Beteg vagy?", en: "Are you ill?" }
+  - { n: 4, hu: "Ma hétfő van!", en: "Today is Monday!" }
