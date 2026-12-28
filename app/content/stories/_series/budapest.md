@@ -46,6 +46,8 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 68: Forty years ago Kati néni packed a suitcase to follow her sister abroad and stayed, because her cat had just had kittens; Paprika descends from them. She gave the suitcase to Emma, and Paprika sleeps in it.
 - Episode 69: A power cut on a Tuesday evening in May. Miklós, a tall man who has lived in the building for thirty years, used to sing in a theatre. Lili has fed the birds in the courtyard for two years. The kind gentleman in the second-floor window was a coat.
 - Episode 70: On the last Saturday in May Ádám married Juli, whom he had met at a chess tournament. David was to give the speech and read out the family's list of reasons instead: everybody took it for a speech about marriage.
+- Episode 71: On 31 May the three of them wrote their answers in secret, each for the sake of the others. Kati néni made them write again, for themselves: the family stays. Emma keeps her job in Budapest.
+- Episode 72: The first Saturday in September: three years after they arrived, the family put a proper nameplate on the door, with Paprika on it. Olga, Martin and their little boy Tom moved in at the end of the corridor on the third floor. Martin's first words were `Fáradt vagyok` (I'm tired), as David's were in episode 1. This is the last episode: a new story in the series must come before it, or start again with a new question.
 
 ## Order of episodes
 
@@ -81,6 +83,8 @@ Episodes 21 to 45 are kept for level A2.
 68. The suitcase in the attic (`B2/a-borond`).
 69. The evening without electricity (`B2/aramszunet`).
 70. Ádám's wedding (`B2/az-eskuvo`).
+71. The day of the answer (`B2/harom-boritek`).
+72. New neighbours, and new names on the door (`B2/uj-nevek-az-ajton`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 

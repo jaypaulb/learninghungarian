@@ -22,3 +22,5 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 16. Meeting a young man: a writer meets himself at eighteen (`B2/talalkozas-egy-fiatalemberrel`, Frigyes Karinthy).
 17. The foal's egg of Rátót: a village hatches a pumpkin (`B2/a-ratoti-csikotojas`, folk tale).
 18. The thieving translator, who steals from the novel he translates (`B2/a-tolvaj-fordito`, Dezső Kosztolányi).
+19. John the Valiant, from shepherd boy to king of the fairies (`B2/janos-vitez`, Sándor Petőfi).
+20. The bad pupil is called on (`B2/a-rossz-tanulo-felel`, Frigyes Karinthy).
