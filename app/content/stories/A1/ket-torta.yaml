@@ -1,0 +1,230 @@
+id: story-ket-torta
+title: "Két torta"
+titleEn: "Two cakes"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["titok", "szakács"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Ma nagy nap van: Nagymama hetvenéves!"
+    en: "Today is a big day: Grandma is seventy years old!"
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven (seventy) + éves (years old); a simple number in letters is written together with éves" }
+  - id: s2
+    hu: "Apa és Juli a konyhában vannak. Tortát sütnek."
+    en: "Dad and Juli are in the kitchen. They are baking a cake."
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "Tortát", g: "cake (object)", lemma: "torta", parts: ["Tortá", "t"] }
+      - { t: "sütnek", g: "bake", lemma: "süt", parts: ["süt", "nek"] }
+  - id: s3
+    hu: "– Csend, Juli! Ez titok!"
+    en: "\"Quiet, Juli! This is a secret!\""
+    tokens:
+      - { t: "Csend", g: "quiet", lemma: "csend" }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+  - id: s4
+    hu: "Jön Nagymama."
+    en: "Here comes Grandma."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+  - id: s5
+    hu: "– Mi van a konyhában?"
+    en: "\"What is in the kitchen?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s6
+    hu: "– Semmi, Nagymama! Semmi!"
+    en: "\"Nothing, Grandma! Nothing!\""
+    tokens:
+      - { t: "Semmi", g: "nothing", lemma: "semmi" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "Semmi", g: "nothing", lemma: "semmi" }
+  - id: s7
+    hu: "Délután Nagymama a konyhában van. Jön Apa."
+    en: "In the afternoon, Grandma is in the kitchen. Here comes Dad."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+  - id: s8
+    hu: "– Mi van a sütőben?"
+    en: "\"What is in the oven?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sütőben", g: "oven + in", lemma: "sütő", parts: ["sütő", "ben"] }
+  - id: s9
+    hu: "– Semmi! Ez titok!"
+    en: "\"Nothing! This is a secret!\""
+    tokens:
+      - { t: "Semmi", g: "nothing", lemma: "semmi" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+  - id: s10
+    hu: "Este a szobában sötét van. Nagymama az ajtóban áll."
+    en: "In the evening it is dark in the room. Grandma is standing in the doorway."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobában", g: "room + in", lemma: "szoba", parts: ["szobá", "ban"] }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s11
+    hu: "– Boldog születésnapot!"
+    en: "\"Happy birthday!\""
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "születésnapot", g: "birthday (object)", lemma: "születésnap", parts: ["születésnap", "ot"] }
+  - id: s12
+    hu: "Apa egy nagy piros tortát hoz."
+    en: "Dad brings a big red cake."
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s13
+    hu: "– Köszönöm! De itt van még egy torta!"
+    en: "\"Thank you! But here is one more cake!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+  - id: s14
+    hu: "Nagymama egy kis fehér tortát hoz."
+    en: "Grandma brings a small white cake."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s15
+    hu: "– Nagymama, miért van két torta?"
+    en: "\"Grandma, why are there two cakes?\""
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "are there", lemma: "van" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "torta", g: "cake(s)", lemma: "torta" }
+  - id: s16
+    hu: "– Mert Apa nagyon kedves, de nem jó szakács!"
+    en: "\"Because Dad is very kind, but he is not a good cook!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "szakács", g: "cook", lemma: "szakács" }
+  - id: s17
+    hu: "Mindenki nevet, és mindenki fehér tortát kér."
+    en: "Everyone laughs, and everyone asks for white cake."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "kér", g: "asks for", lemma: "kér" }
+  - id: s18
+    hu: "– És a piros torta? – Apa szomorú."
+    en: "\"And the red cake?\" Dad is sad."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+  - id: s19
+    hu: "– A piros torta nagyon, nagyon szép!"
+    en: "\"The red cake is very, very beautiful!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Whose birthday is it?"
+      options: ["Juli's", "Dad's", "Grandma's"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What do Dad and Juli do in the kitchen?"
+      options: ["They bake a cake.", "They cook soup.", "They look for Grandma."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Grandma bake a cake too?"
+      options: ["She has no birthday cake.", "She thinks that Dad is not a good cook.", "Juli wants two cakes."]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which cake does everyone ask for?"
+      options: ["The white cake", "The red cake", "Both cakes"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Boldog születésnapot!", en: "Happy birthday!" }
+  - { n: 2, hu: "Ez titok!", en: "This is a secret!" }
+  - { n: 3, hu: "Mi van a konyhában?", en: "What is in the kitchen?" }
+  - { n: 4, hu: "Mindenki nevet.", en: "Everyone laughs." }
