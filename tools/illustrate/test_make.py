@@ -61,6 +61,14 @@ class MakeTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_tool("--mock")
 
+    def test_manifest_matches_bundle_prompt_files(self):
+        manifest = json.loads((make.APP / "image-manifest.json").read_text())
+        for name, entry in manifest.items():
+            with self.subTest(picture=name):
+                job = Path(__file__).with_name(f"{entry['bundle']}.yaml")
+                prompts = {item["id"]: item["prompt"].strip() for item in make.read_prompts(job)}
+                self.assertEqual(prompts[Path(name).stem], entry["prompt"])
+
     def test_manifest_is_sorted_and_keeps_what_it_had(self):
         path = self.dir / "image-manifest.json"
         make.record(path, {"stories/b.webp": {}})
