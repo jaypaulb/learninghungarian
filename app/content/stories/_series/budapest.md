@@ -79,6 +79,9 @@ Facts:
 - Episode 24: Ádám plays the guitar. He practised at night for Kati néni's birthday.
 - Episode 25: Kati néni has a smartphone now and sends pictures of her cat at five in the morning.
 - Episode 26: David still trusts a paper map, and the map was right. The "red mark" they followed was a man in a red coat.
+- Episode 27: Lili is nine. She learned a poem for Mother's Day, and Grandma, who doesn't speak Hungarian, understood it.
+- Episode 28: At Emma's office the person with the birthday brings the cake. Her colleague there is Judit.
+- Episode 29: It is June, Grandma is visiting, and Lili has fives in every subject. In Hungary five is the best mark; where the family comes from it is one.
 
 Order:
 
@@ -88,6 +91,9 @@ Order:
 24. Music at night (`A2/zene-ejjel`).
 25. Auntie Kati's phone (`A2/kati-neni-telefonja`).
 26. The red mark (`A2/a-piros-jel`).
+27. The poem (`A2/a-vers`).
+28. Where is the cake? (`A2/hol-a-torta`).
+29. All fives (`A2/csupa-otos`).
 
 ## Tone
 

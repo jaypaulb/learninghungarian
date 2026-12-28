@@ -1,0 +1,355 @@
+id: story-a-vers
+title: "A vers"
+titleEn: "The poem"
+level: A2
+series: budapest
+position: 27
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "vers" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Áprilisban Lili nagyon furcsa volt."
+    en: "In April Lili was very strange."
+    tokens:
+      - { t: "Áprilisban", g: "April + in", lemma: "április", parts: ["Április", "ban"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "Minden este bement a fürdőszobába, és becsukta az ajtót."
+    en: "Every evening she went into the bathroom and closed the door."
+    tokens:
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobába", g: "bathroom + into", lemma: "fürdőszoba", parts: ["fürdőszobá", "ba"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "becsukta", g: "closed", lemma: "becsuk", parts: ["becsuk", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s3
+    hu: "Emma az ajtó előtt állt. Lili sokáig beszélt."
+    en: "Emma stood in front of the door. Lili talked for a long time."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "beszélt", g: "spoke", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s4
+    hu: "– Ki van ott, Lili? – kérdezte Emma."
+    en: "\"Who is in there, Lili?\" asked Emma."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s5
+    hu: "– Csak a macska! – mondta Lili."
+    en: "\"Only the cat!\" said Lili."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s6
+    hu: "A macska tényleg ott ült a tükör előtt."
+    en: "The cat really was sitting there in front of the mirror."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tükör", g: "mirror", lemma: "tükör" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s7
+    hu: "Lili pedig gyorsan eltett egy papírt."
+    en: "And Lili quickly put away a piece of paper."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "pedig", g: "and, as for", lemma: "pedig" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "eltett", g: "put away", lemma: "eltesz", parts: ["elte", "tt"], checked: "past tense of eltesz: el + tett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+  - id: s8
+    hu: "– Levelet ír – mondta Emma este. – Talán szerelmes!"
+    en: "\"She's writing a letter,\" said Emma that evening. \"Maybe she's in love!\""
+    tokens:
+      - { t: "Levelet", g: "letter (object)", lemma: "levél", parts: ["Level", "et"] }
+      - { t: "ír", g: "is writing", lemma: "ír" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "szerelmes", g: "in love", lemma: "szerelmes" }
+  - id: s9
+    hu: "– Kilencéves! – mondta David."
+    en: "\"She's nine!\" said David."
+    tokens:
+      - { t: "Kilencéves", g: "nine years old", lemma: "kilencéves", checked: "kilenc + éves, nine years old" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s10
+    hu: "Május első vasárnapja volt. Emma reggel bement a konyhába."
+    en: "It was the first Sunday in May. In the morning Emma went into the kitchen."
+    tokens:
+      - { t: "Május", g: "May", lemma: "május" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "vasárnapja", g: "Sunday (of May)", lemma: "vasárnap", parts: ["vasárnap", "ja"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
+  - id: s11
+    hu: "Az asztalon virágok voltak, Lili pedig egy széken állt."
+    en: "There were flowers on the table, and Lili was standing on a chair."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+      - { t: "virágok", g: "flowers", lemma: "virág", parts: ["virág", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van", parts: ["vol", "t", "ak"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "széken", g: "chair + on", lemma: "szék", parts: ["szék", "en"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s12
+    hu: "– Ma van anyák napja – mondta. – Az iskolában minden gyerek tanult egy verset."
+    en: "\"Today is Mother's Day,\" she said. \"At school every child learned a poem.\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "anyák", g: "mothers", lemma: "anya", parts: ["anyá", "k"] }
+      - { t: "napja", g: "day (of)", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "tanult", g: "learned", lemma: "tanul", parts: ["tanul", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+  - id: s13
+    hu: "Emma az asztalnál ült, és Lili elkezdte a verset:"
+    en: "Emma was sitting at the table, and Lili began the poem:"
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "elkezdte", g: "began", lemma: "elkezd", parts: ["elkezd", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+  - id: s14
+    hu: "– Te vagy a nap reggel, te vagy a hold este..."
+    en: "\"You are the sun in the morning, you are the moon in the evening...\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+  - id: s15
+    hu: "Aztán csend volt."
+    en: "Then there was silence."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s16
+    hu: "– Elfelejtettem! – mondta Lili, és majdnem sírt."
+    en: "\"I've forgotten it!\" said Lili, and nearly cried."
+    tokens:
+      - { t: "Elfelejtettem", g: "I forgot", lemma: "elfelejt", parts: ["Elfelejt", "ett", "em"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+  - id: s17
+    hu: "Akkor bejött a macska, és leült a szék elé."
+    en: "Then the cat came in and sat down in front of the chair."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "bejött", g: "came in", lemma: "bejön", parts: ["bejö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "leült", g: "sat down", lemma: "leül", parts: ["leül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "elé", g: "to the front of", lemma: "elé" }
+  - id: s18
+    hu: "– Miau! – mondta."
+    en: "\"Miaow!\" it said."
+    tokens:
+      - { t: "Miau", g: "miaow", lemma: "miau" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s19
+    hu: "– Persze! – mondta Lili, és elmondta az egész verset:"
+    en: "\"Of course!\" said Lili, and recited the whole poem:"
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elmondta", g: "said, recited", lemma: "elmond", parts: ["elmond", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+  - id: s20
+    hu: "– Te vagy a nap reggel, te vagy a hold este, és én mindig itt vagyok melletted."
+    en: "\"You are the sun in the morning, you are the moon in the evening, and I am always here beside you.\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hold", g: "moon", lemma: "hold" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "melletted", g: "beside you", lemma: "mellette", pos: pron, parts: ["mellett", "ed"] }
+  - id: s21
+    hu: "Emma sírt egy kicsit."
+    en: "Emma cried a little."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s22
+    hu: "– Ez a vers gyönyörű – mondta."
+    en: "\"This poem is beautiful,\" she said."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vers", g: "poem", lemma: "vers" }
+      - { t: "gyönyörű", g: "beautiful", lemma: "gyönyörű" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s23
+    hu: "– A macska már jól tudja – mondta Lili. – Minden este hallotta."
+    en: "\"The cat knows it by heart by now,\" said Lili. \"It heard it every evening.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "tudja", g: "knows it (by heart)", lemma: "tud", parts: ["tud", "ja"], tags: ["3sg", "definite", "present"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+  - id: s24
+    hu: "Este David ment be a fürdőszobába. Ő is becsukta az ajtót."
+    en: "In the evening it was David who went into the bathroom. He closed the door too."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "be", g: "(part of the verb: go in)", lemma: "be" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fürdőszobába", g: "bathroom + into", lemma: "fürdőszoba", parts: ["fürdőszobá", "ba"] }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "becsukta", g: "closed", lemma: "becsuk", parts: ["becsuk", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+  - id: s25
+    hu: "Hétfőn felhívta a nagymamát, és elmondta a verset magyarul."
+    en: "On Monday he phoned Grandma and recited the poem in Hungarian."
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "felhívta", g: "phoned", lemma: "felhív", parts: ["felhív", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamát", g: "grandma (object)", lemma: "nagymama", parts: ["nagymamá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elmondta", g: "said, recited", lemma: "elmond", parts: ["elmond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+  - id: s26
+    hu: "A nagymama nem tud magyarul, de ő is sírt egy kicsit."
+    en: "Grandma doesn't speak Hungarian, but she cried a little too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "speaks (with magyarul)", lemma: "tud" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált Lili a fürdőszobában?"
+      options: [ "A verset tanulta.", "Levelet írt.", "Aludt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt még a fürdőszobában?"
+      options: [ "Kati néni", "A macska", "Emma" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor van anyák napja?"
+      options: [ "Áprilisban", "Májusban", "Júniusban" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem értette a nagymama a verset?"
+      options: [ "Mert David nagyon gyorsan beszélt.", "Mert sírt.", "Mert nem tud magyarul." ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ma van anyák napja.", en: "Today is Mother's Day." }
+  - { n: 2, hu: "Elfelejtettem!", en: "I've forgotten it!" }
+  - { n: 3, hu: "Ez a vers gyönyörű.", en: "This poem is beautiful." }
+  - { n: 4, hu: "Mindig itt vagyok melletted.", en: "I am always here beside you." }
