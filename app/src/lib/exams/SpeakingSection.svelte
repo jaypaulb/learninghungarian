@@ -1,0 +1,366 @@
+<script lang="ts">
+  // The speaking section being sat: three stages, each with its own clock, inside the section's.
+  // With the AI on, the learner talks with an examiner and another candidate. With it off, the same
+  // stages are self-practice: a recording that stays on this device, and a list to check it against.
+  import { onDestroy, onMount, tick } from 'svelte';
+  import { invalidateAll } from '$app/navigation';
+  import { startRecording, type Recording } from '$lib/speech/record';
+  import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '$lib/conversation';
+  import {
+    GRACE_MS,
+    ORAL_ACCURACY,
+    SPEAKING_CRITERIA,
+    type publicSection,
+    type TalkLine
+  } from '$lib/engine/exam-rules';
+  import { STAGES, SPEAKERS } from './labels';
+
+  let {
+    examId,
+    attemptId,
+    accountId,
+    section,
+    remainingMs,
+    talk
+  }: {
+    examId: string;
+    attemptId: string;
+    accountId: string;
+    section: ReturnType<typeof publicSection>;
+    remainingMs: number;
+    talk: { ai: boolean; stage: number; stageRemainingMs: number; lines: TalkLine[]; samples?: string[][] };
+  } = $props();
+
+  // svelte-ignore state_referenced_locally
+  let index = $state(talk.stage);
+  // svelte-ignore state_referenced_locally
+  let lines = $state<TalkLine[]>(talk.lines);
+  // svelte-ignore state_referenced_locally
+  let remaining = $state(remainingMs);
+  // svelte-ignore state_referenced_locally
+  let stageRemaining = $state(talk.stageRemainingMs);
+  let ready = $state(false);
+  let input = $state('');
+  let heard = $state('');
+  let busy = $state(false);
+  let phase = $state<'idle' | 'recording' | 'transcribing'>('idle');
+  let problem = $state('');
+  let confirming = $state(false);
+  let autoplay = $state(false);
+  let takes = $state<Record<number, string>>({}); // by stage: the address of the recording, on this device only
+  let box: HTMLTextAreaElement | undefined = $state();
+  let form: HTMLFormElement;
+
+  const stage = $derived(section.stages[index]);
+  const last = $derived(index === section.stages.length - 1);
+  const locked = $derived(remaining <= 0);
+  const stageOver = $derived(stageRemaining <= 0);
+  const mine = $derived(lines.filter((l) => l.role === 'learner').length);
+  // The paper's first question opens each stage.
+  const shown = $derived([{ stage: index, role: 'examiner' as const, text: stage.prompts[0] }, ...lines.filter((l) => l.stage === index)]);
+  const mmss = (ms: number) => `${Math.floor(Math.ceil(ms / 1000) / 60)}:${String(Math.ceil(ms / 1000) % 60).padStart(2, '0')}`;
+  const warning = $derived(remaining <= 60_000 ? 'One minute left.' : remaining <= 300_000 ? 'Five minutes left.' : '');
+
+  // Both counted on a clock the learner cannot set, from what the server said was left.
+  let end = 0;
+  let stageEnd = 0;
+  onMount(() => {
+    autoplay = localStorage.getItem('speak-autoplay') === '1';
+    const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const from = nav?.name === location.href ? nav.responseStart : performance.now();
+    end = from + remainingMs;
+    stageEnd = from + talk.stageRemainingMs;
+    ready = true;
+    let sent = false;
+    const count = () => {
+      remaining = Math.max(0, end - performance.now());
+      stageRemaining = Math.max(0, Math.min(stageEnd, end) - performance.now());
+      if (stageRemaining <= 0) recorder?.stop();
+      if (!sent && performance.now() >= end + GRACE_MS + 250 && !busy) {
+        sent = true;
+        form.requestSubmit();
+      }
+    };
+    const timer = setInterval(count, 250);
+    count();
+    return () => clearInterval(timer);
+  });
+
+  // -- the other two voices --------------------------------------------------
+  const player = typeof Audio === 'undefined' ? null : new Audio();
+  const spoken = new Map<string, string>();
+  const VOICES = { examiner: 'imre', partner: 'anna' } as const;
+  async function play({ role, text }: Pick<TalkLine, 'role' | 'text'>) {
+    const voice = VOICES[role as keyof typeof VOICES];
+    let url = spoken.get(`${voice}:${text}`);
+    if (!url) {
+      const res = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice }) }).catch(() => null);
+      if (!res?.ok) return void (problem = 'The voice is not available right now.');
+      url = URL.createObjectURL(await res.blob());
+      spoken.set(`${voice}:${text}`, url);
+    }
+    player!.src = url;
+    await player!.play().catch(() => {});
+  }
+
+  onDestroy(() => {
+    player?.pause();
+    recorder?.cancel();
+    spoken.forEach((url) => URL.revokeObjectURL(url));
+    Object.values(takes).forEach((url) => URL.revokeObjectURL(url));
+  });
+
+  async function post(body: Record<string, unknown>) {
+    const res = await fetch(`/exams/${examId}/run/speak`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attemptId, accountId, sectionId: section.id, ...body })
+    }).catch(() => null);
+    if (res?.ok) return res.json();
+    const failed = await res?.json().catch(() => null);
+    if (failed?.error === 'ai_unavailable') await invalidateAll();
+    throw new Error(failed?.message ?? 'Network error. Try again.');
+  }
+
+  async function send(e: Event) {
+    e.preventDefault();
+    const text = input.replace(/\s+/g, ' ').trim();
+    if (!text || busy || stageOver) return;
+    busy = true;
+    problem = '';
+    const n = mine;
+    const unedited = !!heard && text === heard;
+    lines = [...lines, { stage: index, role: 'learner', text, ...(unedited && { spoken: true as const }) }];
+    input = '';
+    try {
+      const { reply } = await post({ action: 'say', n, text, spoken: unedited });
+      lines = [...lines, reply];
+      heard = '';
+      if (autoplay) void play(reply);
+    } catch (err) {
+      lines = lines.slice(0, -1);
+      input = text;
+      problem = (err as Error).message;
+    } finally {
+      busy = false;
+      await tick();
+      box?.focus();
+    }
+  }
+
+  async function next() {
+    busy = true;
+    problem = '';
+    recorder?.cancel();
+    phase = 'idle';
+    try {
+      const to: number = (await post({ action: 'next', from: index })).stage;
+      index = to;
+      stageEnd = performance.now() + section.stages[to].minutes * 60_000;
+      stageRemaining = Math.min(stageEnd, end) - performance.now();
+      input = heard = '';
+    } catch (err) {
+      problem = (err as Error).message;
+    } finally {
+      busy = false;
+    }
+  }
+
+  // -- the microphone --------------------------------------------------------
+  let recorder: Recording | null = null;
+
+  async function record() {
+    problem = '';
+    const at = index;
+    try {
+      // What is sent is cut at 20 seconds; what stays here may run as long as the stage.
+      recorder = await startRecording(talk.ai ? 20 : stageRemaining / 1000, (audio) => (talk.ai ? transcribe(audio) : keep(at, audio)));
+      phase = 'recording';
+    } catch (err) {
+      problem = `${(err as Error).message}${talk.ai ? ' Type your reply instead.' : ' Say it aloud without recording.'}`;
+    }
+  }
+
+  function keep(at: number, audio: Blob) {
+    if (takes[at]) URL.revokeObjectURL(takes[at]);
+    takes[at] = URL.createObjectURL(audio);
+    phase = 'idle';
+  }
+
+  async function transcribe(audio: Blob) {
+    phase = 'transcribing';
+    const body = new FormData();
+    body.append('audio', audio, 'speech.webm');
+    const res = await fetch(`/exams/${examId}/run/transcribe?${new URLSearchParams({ attemptId, sectionId: section.id })}`, { method: 'POST', body }).catch(() => null);
+    const read = await res?.json().catch(() => null);
+    phase = 'idle';
+    if (!res?.ok) return void (problem = read?.message ?? 'The recording could not be read. Type your reply instead.');
+    heard = read.transcript.replace(/\s+/g, ' ').trim();
+    if (!heard) return void (problem = 'Nothing was heard. Try again, or type your reply.');
+    input = heard;
+    await tick();
+    box?.focus();
+  }
+
+  async function letter(c: string) {
+    if (!box) return;
+    const { selectionStart: from, selectionEnd: to } = box;
+    input = input.slice(0, from) + c + input.slice(to);
+    await tick();
+    box.focus();
+    box.setSelectionRange(from + c.length, from + c.length);
+  }
+
+  const button = 'min-h-11 rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-40';
+  const primary = `${button} bg-action text-on-action hover:bg-action-hover`;
+  const secondary = `${button} border border-action-line text-action hover:bg-action-tint`;
+</script>
+
+<div class="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2">
+  <h2 class="text-lg font-semibold text-text-strong">{section.title}</h2>
+  <p class="text-lg font-bold tabular-nums {remaining <= 60_000 ? 'text-error' : 'text-text-strong'}" role="timer" aria-label="Time left" data-testid="clock">
+    {mmss(remaining)}
+  </p>
+</div>
+<p class="sr-only" role="status">{warning}</p>
+
+{#if !talk.ai}
+  <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" data-testid="speaking-practice">
+    <strong>This part is not marked.</strong> The AI examiner is switched off, so practise aloud on your own and check
+    yourself. It is left out of your score. A recording you make here stays on this device and is gone when you leave the page.
+  </p>
+{/if}
+
+<section class="mt-4" aria-labelledby="stage" data-unsaved={input.trim() ? '' : undefined}>
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h3 id="stage" class="text-lg font-semibold text-text-strong">Stage {index + 1} of {section.stages.length}: {STAGES[stage.kind].name}</h3>
+    <p class="font-bold tabular-nums" role="timer" aria-label="Time left in this stage" data-testid="stage-clock">{mmss(stageRemaining)}</p>
+  </div>
+  <p class="mt-1 text-sm">{STAGES[stage.kind].task}</p>
+
+  {#if stage.images}
+    <ul class="mt-3 grid grid-cols-2 gap-2" data-testid="montage">
+      {#each stage.images as picture}
+        <li><img src="/img/{picture.file}" alt={picture.alt} width="800" height="600" class="h-auto w-full rounded-lg border border-line" /></li>
+      {/each}
+    </ul>
+  {/if}
+
+  {#if talk.ai}
+    <ul class="mt-4 space-y-3" data-testid="talk" aria-live="polite">
+      {#each shown as line}
+        <li class="flex {line.role === 'learner' ? 'justify-end' : 'justify-start'}" data-role={line.role}>
+          <div class="max-w-[85%] rounded-xl px-3 py-2 {line.role === 'learner' ? 'bg-action text-on-action' : 'border border-line bg-card'}">
+            <span class="block text-xs font-semibold {line.role === 'learner' ? '' : 'text-text-muted'}">{SPEAKERS[line.role]}</span>
+            <span lang="hu">{line.text}</span>
+            {#if line.role !== 'learner'}
+              <button type="button" class="ml-1 inline-flex min-h-9 min-w-9 items-center justify-center rounded-full border border-action-line align-middle hover:bg-action-tint" aria-label="Play: {line.text}" onclick={() => play(line)}>🔉</button>
+            {/if}
+          </div>
+        </li>
+      {/each}
+    </ul>
+    <label class="mt-2 flex min-h-11 items-center gap-2 text-sm">
+      <input type="checkbox" bind:checked={autoplay} onchange={() => localStorage.setItem('speak-autoplay', autoplay ? '1' : '0')} />
+      Play replies aloud
+    </label>
+  {:else}
+    <p class="mt-4 font-semibold">The examiner would ask:</p>
+    <ul class="mt-1 list-disc space-y-1 pl-5">
+      {#each stage.prompts as prompt}<li lang="hu">{prompt}</li>{/each}
+    </ul>
+  {/if}
+
+  {#if problem}<p class="mt-3 text-sm text-error" role="alert" data-testid="speak-error">{problem}</p>{/if}
+  {#if stageOver && !locked}
+    <p class="mt-3 rounded-md bg-warning-tint px-3 py-2 text-sm text-warning-strong" role="status">
+      The time for this stage is up. {last ? 'Finish the section.' : 'Go on to the next stage.'}
+    </p>
+  {/if}
+
+  {#if talk.ai}
+    <form class="mt-3" onsubmit={send}>
+      {#if heard}
+        <p class="rounded-md bg-action-tint px-3 py-2 text-sm" role="status" data-testid="heard">
+          Heard: <span lang="hu" class="font-semibold">{heard}</span>. Speech recognition makes mistakes: check the text and
+          correct it before you send it. A line sent just as it was heard is never counted against you.
+        </p>
+      {/if}
+      <textarea
+        bind:this={box}
+        bind:value={input}
+        onkeydown={(e) => e.key === 'Enter' && !e.shiftKey && !e.isComposing && send(e)}
+        disabled={!ready || locked || stageOver}
+        maxlength={MAX_LEARNER_CHARS}
+        rows="2"
+        lang="hu"
+        aria-label="Your reply in Hungarian"
+        class="mt-1 w-full rounded-md border border-line bg-card px-3 py-2 disabled:opacity-60"
+      ></textarea>
+      <div class="mt-1 flex flex-wrap gap-1" role="group" aria-label="Hungarian letters">
+        {#each HUNGARIAN_LETTERS as c}
+          <button type="button" class="min-h-11 min-w-9 rounded-md border border-line bg-card hover:bg-action-tint" onclick={() => letter(c)}>{c}</button>
+        {/each}
+      </div>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <button type="submit" class={primary} disabled={!ready || busy || stageOver || !input.trim()}>Send</button>
+        {#if phase === 'recording'}
+          <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+        {:else}
+          <button type="button" class={secondary} disabled={!ready || busy || stageOver || phase !== 'idle'} onclick={record}>
+            {phase === 'transcribing' ? 'Listening to you…' : '🎤 Speak your reply'}
+          </button>
+        {/if}
+      </div>
+    </form>
+  {:else}
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      {#if phase === 'recording'}
+        <button type="button" class="{button} animate-pulse bg-red-700 text-white" onclick={() => recorder?.stop()}>■ Stop recording</button>
+      {:else}
+        <button type="button" class={secondary} disabled={!ready || busy || stageOver} onclick={record}>🎤 Record yourself</button>
+      {/if}
+    </div>
+    {#if takes[index]}
+      <audio class="mt-3 w-full" controls src={takes[index]} aria-label="Your recording" data-testid="take"></audio>
+    {/if}
+    {#if stage.kind !== 'introduction'}
+      <details class="mt-3 rounded-lg border border-line bg-card p-4">
+        <summary class="min-h-11 cursor-pointer font-semibold">Check yourself</summary>
+        <ul class="list-disc space-y-1 pl-5">
+          {#each [...SPEAKING_CRITERIA, ORAL_ACCURACY] as c}<li><strong>{c.name}</strong> (<span lang="hu">{c.hu}</span>): {c.ask}</li>{/each}
+        </ul>
+      </details>
+    {/if}
+    <details class="mt-3 rounded-lg border border-line bg-card p-4" data-testid="samples">
+      <summary class="min-h-11 cursor-pointer font-semibold">A sample answer (after you have tried)</summary>
+      {#each talk.samples?.[index] ?? [] as sample}<p class="mt-2" lang="hu">{sample}</p>{/each}
+    </details>
+  {/if}
+
+  {#if !last}
+    <button type="button" class="{primary} mt-4" disabled={!ready || busy || locked} onclick={next}>
+      Go on to stage {index + 2}: {STAGES[section.stages[index + 1].kind].name}
+    </button>
+  {/if}
+  {#if busy}<p class="mt-2 text-sm text-text-muted" role="status">One moment…</p>{/if}
+</section>
+
+<form method="POST" action="?/finish" class="mt-6" bind:this={form}>
+  <input type="hidden" name="attemptId" value={attemptId} />
+  <input type="hidden" name="accountId" value={accountId} />
+  <input type="hidden" name="sectionId" value={section.id} />
+  <input type="hidden" name="answers" value={'{}'} />
+  <input type="hidden" name="revisions" value={'{}'} />
+  {#if locked}
+    <p role="status">Time is up. Handing in…</p>
+  {:else if confirming}
+    <p class="mb-2 text-sm">A finished section cannot be opened again.</p>
+    <div class="flex flex-wrap gap-3">
+      <button class={primary}>Yes, finish this section</button>
+      <button type="button" onclick={() => (confirming = false)} class={secondary}>Keep working</button>
+    </div>
+  {:else}
+    <button type="button" onclick={() => (confirming = true)} disabled={!ready} class={secondary}>Finish section</button>
+  {/if}
+</form>

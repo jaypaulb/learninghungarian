@@ -132,7 +132,7 @@ export async function changeAttempt<T>(
     const value = work(attempt, section, () => closeSection(state, section!, Math.min(Date.now(), deadline(state, section!)!)));
     if (!attempt.finishedAt && !currentSection(state)) {
       attempt.finishedAt = new Date();
-      attempt.scores = scorePaper(state.paper, attempt.answers);
+      attempt.scores = scorePaper(state.paper, attempt.answers, state.speaking);
       await logAnswers(tx, attempt);
     }
     const { answers, scores, finishedAt } = attempt;

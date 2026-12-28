@@ -18,6 +18,7 @@
     ['review', 'Review'],
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round']] : []),
     ['checkpoints', 'Checkpoints'],
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
     ['tutor', 'Tutor'],
@@ -198,6 +199,26 @@
   {/snippet}
   {#if !isSwitchedOff('/write')}
     {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
+
+  {#snippet exams()}
+    <p>
+      Under <a href="/exams" class={link}>Exams</a> are timed mock exams, sat with an account. Each section has its
+      own countdown, which keeps running if you close the page, and you see your answers marked at the end. A mock
+      is not the official exam, and its result proves nothing to anybody.
+    </p>
+    <p>
+      A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
+      and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
+      type; what was heard is put in the box for you to correct first, and a line sent just as it was heard is never
+      counted against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
+      your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
+      When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
+      against a list and a sample answer. It is then not marked and not counted.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exams', 'exams', 'The speaking section of a mock exam as self-practice: a notice that it is not marked, the stage and its clock.', exams)}
   {/if}
 
   {#snippet tutor()}

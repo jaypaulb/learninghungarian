@@ -69,7 +69,7 @@ export async function conversationAvailable(): Promise<boolean> {
 }
 
 /** One paid call, within the size bound and the learner's daily allowance. */
-async function ask(userId: string, job: Job, messages: ChatMessage[]): Promise<string> {
+export async function ask(userId: string, job: Job, messages: ChatMessage[]): Promise<string> {
   const bytes = messages.reduce((n, m) => n + Buffer.byteLength(m.content), 0);
   if (bytes > MAX_PROMPT_BYTES) throw new ConversationError(413, 'This conversation has grown too long. Finish it and start a new one.');
   return (await metered(userId, job, () => chat(messages, { job }))).text;
@@ -157,7 +157,7 @@ Skill ids: ${SKILLS.join(', ')}`;
 // shortcut: in memory, for the one app process. It stops two requests for one session paying twice.
 const busy = new Set<string>();
 
-async function alone<T>(id: string, work: () => Promise<T>): Promise<T> {
+export async function alone<T>(id: string, work: () => Promise<T>): Promise<T> {
   const sessionId = id.toLowerCase(); // Postgres takes either case for the same session
   if (busy.has(sessionId)) throw new ConversationError(409, 'The last request for this conversation is still being answered.');
   busy.add(sessionId);

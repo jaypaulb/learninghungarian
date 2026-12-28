@@ -12,6 +12,7 @@ import {
   startAttempt,
   startSection
 } from '$lib/server/exams';
+import { speakingAvailable, stageDeadline } from '$lib/server/exams/speaking';
 
 const results = (examId: string, attemptId: string) => `/exams/${examId}/results/${attemptId}`;
 
@@ -28,6 +29,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const { state, answers } = attempt;
   const next = section!;
   const end = deadline(state, next);
+  const talk = end !== undefined && next.kind === 'speaking' ? state.speaking?.[next.id] : undefined;
+  const ai = next.kind === 'speaking' && (await speakingAvailable());
   return {
     paper: head,
     sections: outline(state.paper).map((s) => ({ ...s, done: !!state.sections[s.id]?.finishedAt })),
@@ -44,7 +47,18 @@ export const load: PageServerLoad = async ({ locals, params }) => {
               // This section's answers only: the page sends them back when it finishes.
               answers: Object.fromEntries(itemsOf(next).flatMap((i) => (i.id in answers ? [[i.id, answers[i.id]]] : []))),
               revisions: Object.fromEntries(itemsOf(next).map((i) => [i.id, state.revisions?.[i.id] ?? 0])),
-              plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0)
+              plays: (next.payload.parts ?? []).map((_, i) => state.plays[`${next.id}:${i}`] ?? 0),
+              talk:
+                next.kind === 'speaking'
+                  ? {
+                      ai,
+                      stage: talk?.stage ?? 0,
+                      stageRemainingMs: Math.max(0, stageDeadline(state, next) - Date.now()),
+                      lines: talk?.lines ?? [],
+                      // Without an AI there is nobody to talk to: the learner compares with these.
+                      samples: ai ? undefined : next.payload.stages!.map((s) => s.samples)
+                    }
+                  : undefined
             }
     }
   };

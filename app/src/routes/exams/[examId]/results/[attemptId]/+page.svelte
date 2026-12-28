@@ -1,10 +1,11 @@
 <script lang="ts">
   import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
+  import SpeakingResult from '$lib/exams/SpeakingResult.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { itemsOf, points } from '$lib/engine/exam-rules';
 
-  let { data } = $props();
+  let { data, form } = $props();
   const share = (got: number, max: number) => Math.round((got / max) * 100);
   const numbered = $derived(
     data.paper.sections
@@ -32,6 +33,9 @@
         <p class="font-bold">{v.passed ? 'Passed' : 'Not passed yet'}</p>
         <p class="text-sm">{v.label}</p>
         {#if v.leftOut.length}<p class="text-sm">Counted without: {v.leftOut.join(', ')}.</p>{/if}
+        {#if Object.values(data.speaking).some((t) => t.marks)}
+          <p class="text-sm">Includes an AI's estimate of your speaking, without pronunciation and fluency. Not an official mark.</p>
+        {/if}
       </li>
     {/each}
   </ul>
@@ -41,7 +45,7 @@
     {#each data.scores.sections as s}
       <li class="flex flex-wrap justify-between gap-2 px-4 py-3" data-section={s.id}>
         <span class="font-semibold">{s.title}</span>
-        <span>{s.available ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)` : 'This part is not available yet'}</span>
+        <span>{s.available ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)` : s.unmarked ? 'Not marked' : 'This part is not available yet'}</span>
       </li>
     {/each}
   </ul>
@@ -69,6 +73,10 @@
         </article>
       {/each}
     {/each}
+  {/each}
+
+  {#each data.paper.sections.filter((s) => s.kind === 'speaking') as section}
+    <SpeakingResult {section} talk={data.speaking[section.id]} canMark={data.canMark} problem={form?.message} />
   {/each}
 
   <ExamNotice kinds={[data.paper.exam]} />

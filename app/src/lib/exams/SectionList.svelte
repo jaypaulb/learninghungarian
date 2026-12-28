@@ -21,6 +21,12 @@
 <ul class="mt-2 list-disc space-y-1 pl-5">
   {#each rules as rule}<li>{rule.label}</li>{/each}
 </ul>
+{#if sections.some((s) => s.kind === 'speaking')}
+  <p class="mt-2 text-sm text-text-muted">
+    Speaking is commented on by an AI, from a written transcript, only while the AI is switched on. Otherwise it is
+    practice and is left out of the score.
+  </p>
+{/if}
 {#if sections.some((s) => !s.available)}
   <p class="mt-2 text-sm text-text-muted">The parts that are not available yet are left out of the score.</p>
 {/if}

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
+import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
@@ -335,6 +336,11 @@ const exams = {
         if (ids.has(paper.id)) throw new Error(`${file}: duplicate exam id ${paper.id}`);
         ids.add(paper.id);
         if (paper.status === 'draft' && !includeDrafts) continue;
+        for (const section of paper.sections) {
+          for (const stage of section.kind === 'speaking' ? section.stages : []) {
+            for (const picture of stage.images ?? []) requireIllustration(loadImageManifest(), picture, `${file} ${section.id}`);
+          }
+        }
         papers.push({ ...paper, file });
       }
     }

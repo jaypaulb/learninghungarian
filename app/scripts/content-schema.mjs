@@ -285,17 +285,22 @@ const sectionSchema = z.discriminatedUnion('kind', [
   z.object({
     ...sectionBase,
     kind: z.literal('speaking'),
+    // The three stages of the ECL speaking exam (docs/exams/ecl.md), each with its own clock.
     stages: z
       .array(
         z
           .object({
-            kind: z.enum(['introduction', 'conversation', 'picture']),
-            prompts: z.array(z.string().min(1)).min(1),
-            images: z.array(z.string().startsWith('/')).min(1).optional() // files under app/static
+            kind: z.enum(['introduction', 'conversation', 'picture']), // picture: the individual talk
+            minutes: z.number().positive(),
+            prompts: z.array(z.string().min(1).max(200)).min(1).max(6), // the examiner's; the first opens the stage
+            images: z.array(illustrationSchema).min(1).max(4).optional(),
+            samples: z.array(z.string().min(1)).min(1) // our own answers, to compare with
           })
+          .strict()
           .refine((s) => s.kind !== 'picture' || s.images, 'a picture stage needs images')
       )
       .min(1)
+      .max(3)
   })
 ]);
 
@@ -335,6 +340,10 @@ export const examSchema = z
     const itemIds = p.sections.flatMap((s) => ('parts' in s ? s.parts.flatMap((part) => part.items.map((i) => i.id)) : []));
     if (new Set(itemIds).size !== itemIds.length) fail('duplicate item id');
     for (const s of p.sections) {
+      if (s.kind === 'speaking') {
+        const sum = s.stages.reduce((n, stage) => n + stage.minutes, 0);
+        if (Math.abs(sum - s.minutes) > 1e-6) fail(`section ${s.id}: says ${s.minutes} minutes, its stages add up to ${sum}`);
+      }
       if (!('parts' in s)) continue;
       const sum = s.parts.flatMap((part) => part.items).reduce((n, i) => n + i.points, 0);
       if (Math.abs(sum - s.points) > 1e-6) fail(`section ${s.id}: says ${s.points} points, its items add up to ${sum}`);

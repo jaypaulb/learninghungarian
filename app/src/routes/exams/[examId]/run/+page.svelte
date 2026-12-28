@@ -6,6 +6,7 @@
   import { EXAM_NOTES } from '$lib/exams/labels';
   import ExamSection from '$lib/exams/ExamSection.svelte';
   import SectionList from '$lib/exams/SectionList.svelte';
+  import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
 
   let { data } = $props();
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
@@ -22,12 +23,22 @@
   {#if data.attempt?.running}
     <div class="mt-4">
       {#key data.attempt.sectionId}
-        <ExamSection
-          examId={data.paper.id}
-          attemptId={data.attempt.id}
-          accountId={$page.data.user!.id}
-          {...data.attempt.running}
-        />
+        {@const running = data.attempt.running}
+        {#if running.talk}
+          <!-- Keyed: if the AI goes off in mid-stage, the page starts over as self-practice. -->
+          {#key running.talk.ai}
+            <SpeakingSection
+              examId={data.paper.id}
+              attemptId={data.attempt.id}
+              accountId={$page.data.user!.id}
+              section={running.section}
+              remainingMs={running.remainingMs}
+              talk={running.talk}
+            />
+          {/key}
+        {:else}
+          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} />
+        {/if}
       {/key}
     </div>
   {:else}

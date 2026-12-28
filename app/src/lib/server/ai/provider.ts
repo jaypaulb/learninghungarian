@@ -88,6 +88,16 @@ function mockMarking(request: string): string {
   });
 }
 
+/** The mock's speaking exam: the examiner and the other candidate take turns. */
+function mockExamTurn(messages: ChatMessage[]): string {
+  return !messages[0].content.includes('only the EXAMINER') && messages.filter((m) => m.role === 'user').length % 2 ? 'PARTNER: MOCK_PARTNER_LINE' : 'EXAMINER: MOCK_EXAMINER_LINE';
+}
+
+function mockSpeakingMarks(): string {
+  const score = { score: 3, why: 'MOCK_REASON' };
+  return JSON.stringify({ formalAccuracy: score, vocabulary: score, style: score, communicativeEffectiveness: score });
+}
+
 /** Claude 5 models think unless told otherwise, and only Haiku lets thinking be switched off. */
 function claudeThinking({ model, thinking }: Route) {
   if (!/^claude-[a-z]+-5/.test(model)) return {};
@@ -107,6 +117,10 @@ async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Re
         ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`
         : job === 'writing_feedback'
           ? mockMarking(last)
+          : job === 'exam_scoring' && messages[0].content.includes('speaking exam')
+            ? mockSpeakingMarks()
+            : job === 'conversation_turn' && messages[0].content.includes('the PARTNER')
+              ? mockExamTurn(messages)
           : `MOCK_REPLY job=${job}\n${last}`;
     return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }

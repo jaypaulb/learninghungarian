@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // plain-JS module shared with the scripts
 // @ts-ignore
 import { examSchema, examItemPayloads } from '../../../scripts/content-schema.mjs';
-import { cleanAnswer, judge, publicSection, scoreItem, type Item, type PassRule, type SectionScore } from './exam-rules';
+import { cleanAnswer, judge, publicSection, scoreItem, scorePaper, type Item, type PassRule, type SectionScore } from './exam-rules';
 
 // The rules as a paper declares them (docs/exams/, docs/content-authoring.md).
 const cultural: PassRule[] = [{ id: 'pass', label: '', minPoints: 16 }];
@@ -113,5 +113,32 @@ describe('content validation', () => {
     expect(examSchema.safeParse(paper).success).toBe(true);
     expect(examSchema.safeParse({ ...paper, sections: [{ ...paper.sections[0], points: 4 }] }).success).toBe(false);
     expect(examSchema.safeParse({ ...paper, passRule: [{ id: 'r', label: 'R', sections: ['nope'], minEach: 0.6 }] }).success).toBe(false);
+  });
+});
+
+describe('speaking', () => {
+  const speaking = { id: 'talk', kind: 'speaking' as const, title: 'Speaking', minutes: 15, points: 25, payload: { stages: [] } };
+  const paper = { id: 'p', exam: 'ecl' as const, level: 'A2', title: 'P', status: 'reviewed', passRules: ecl, sections: [speaking] };
+  const score = (n: number) => ({ score: n, why: '' });
+  const marks = { formalAccuracy: score(4), vocabulary: score(3), style: score(3), communicativeEffectiveness: score(5) };
+
+  it('scales the four criteria judged from text to the section points', () => {
+    const scores = scorePaper(paper, {}, { talk: { stage: 2, lines: [], marks } });
+    expect(scores.sections).toEqual([{ id: 'talk', title: 'Speaking', got: 18.75, max: 25, available: true }]);
+    expect(scores.verdicts.map((v) => v.passed)).toEqual([true, true]);
+  });
+
+  it('leaves a section without marks out of the verdict', () => {
+    const scores = scorePaper(paper, {});
+    expect(scores.sections).toEqual([{ id: 'talk', title: 'Speaking', got: 0, max: 25, available: false, unmarked: true }]);
+    expect(scores.verdicts).toEqual([]);
+  });
+
+  it('gives the page no sample answers or picture prompts while it is sat', () => {
+    const picture = { file: 'exams/a.webp', alt: 'A.', prompt: 'secret', seed: 1 };
+    const stage = { kind: 'picture' as const, minutes: 1, prompts: ['Mit lát?'], images: [picture], samples: ['SAMPLE'] };
+    const shown = JSON.stringify(publicSection({ ...speaking, payload: { stages: [stage] } }));
+    expect(shown).toContain('exams/a.webp');
+    expect(shown).not.toMatch(/SAMPLE|secret/);
   });
 });
