@@ -15,3 +15,4 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 1 to 10 are for B1, 11 to 20 for B2.
 
 11. Which of the nine? A poor shoemaker, nine children and a rich neighbour (`B2/melyiket-a-kilenc-kozul`, Mór Jókai).
+12. The Bulgarian conductor: a night-long talk in a language the traveller does not speak (`B2/a-bolgar-kalauz`, Dezső Kosztolányi).
