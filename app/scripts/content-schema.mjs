@@ -731,7 +731,8 @@ function tokenProblem(/** @type {string} */ hu, /** @type {{ t: string }[]} */ t
 const storySentence = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/, 'sentence id must be kebab-case'),
-    hu: hungarian,
+    // One sentence, said in one clip; a dictation answer may be twice as long (src/lib/read/dictation.ts).
+    hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
     tokens: z.array(storyTokenSchema).min(1)

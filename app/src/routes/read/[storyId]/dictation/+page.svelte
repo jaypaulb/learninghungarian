@@ -2,7 +2,7 @@
   import { onMount, tick } from 'svelte';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
   import type { AnswerClass } from '$lib/engine/validate';
-  import { markDictation, type Marked } from '$lib/read/dictation';
+  import { markDictation, MAX_ANSWER_CHARS, storableAnswer, type Marked } from '$lib/read/dictation';
   import SentenceAudio from '$lib/read/SentenceAudio.svelte';
   import Meta from '$lib/seo/Meta.svelte';
 
@@ -32,7 +32,7 @@
     sentences[marked.result]++;
     for (const w of marked.words) words[w.result]++;
     // A visitor's dictation is not kept, as with the practice drills.
-    if (data.user) void sendAnswer('/api/attempts', { ...newAnswerEvent(data.user.id), ref: `story:${story.id}:${sentence.sid}`, result: marked.result, answer: typed });
+    if (data.user) void sendAnswer('/api/attempts', { ...newAnswerEvent(data.user.id), ref: `story:${story.id}:${sentence.sid}`, result: marked.result, ...(storableAnswer(typed) && { answer: typed }) });
     await tick();
     next?.focus();
   }
@@ -75,11 +75,13 @@
   <a href="/read/{story.id}" class="inline-flex min-h-11 items-center text-sm text-action hover:underline">&larr; <span lang="hu" class="ml-1">{story.title}</span></a>
   <h1 class="mt-1 text-2xl font-bold text-action">Dictation</h1>
   <p class="mt-1 text-sm text-text-muted">
-    Listen as often as you like, type what you hear, then check. Capitals and punctuation do not matter.
+    Listen as often as you like, type what you hear, then check. Capitals and punctuation do not matter, and a number on its own may be typed in digits.
     {data.user ? 'What you type and how it was marked are saved to your account.' : 'You are not signed in: your results are not kept.'}
   </p>
 
-  {#if done}
+  {#if !total}
+    <p class="mt-6 rounded-lg border border-line bg-card p-4">This story has no audio yet, so there is nothing to dictate.</p>
+  {:else if done}
     <section class="mt-6 rounded-lg border border-line bg-card p-4" data-testid="totals">
       <h2 class="text-lg font-semibold text-text-strong">Your totals</h2>
       <dl class="mt-2 space-y-2">
@@ -122,7 +124,7 @@
           autocomplete="off"
           autocapitalize="off"
           {...{ autocorrect: 'off' }}
-          maxlength="500"
+          maxlength={MAX_ANSWER_CHARS}
           class="mt-1 w-full resize-none rounded-md border border-line bg-card p-3 text-lg"
         ></textarea>
         {#if !marked}
@@ -139,20 +141,25 @@
         {/if}
       </form>
 
+      <!-- On the page before there is a result, or a screen reader may not announce it. -->
+      <div role="status" data-testid="marked">
+        {#if marked}
+          <div class="mt-4">
+            <ul class="flex flex-wrap gap-2" aria-label="The sentence, word by word">
+              {#each marked.words as { word, result }}
+                <li class="rounded-md px-2 py-1 text-center {MARKS[result].colour}" data-result={result}>
+                  <span lang="hu" class="block text-lg font-semibold">{word}</span>
+                  <span class="block text-xs">{MARKS[result].note}</span>
+                </li>
+              {/each}
+            </ul>
+            {#if marked.extra.length}<p class="mt-2 text-sm text-error">Not in the sentence: <span lang="hu">{marked.extra.join(' ')}</span></p>{/if}
+            <p class="mt-3 text-lg" lang="hu">{sentence.hu}</p>
+            <p class="text-sm italic text-text-muted">{sentence.en}</p>
+          </div>
+        {/if}
+      </div>
       {#if marked}
-        <div class="mt-4" role="status" data-testid="marked">
-          <ul class="flex flex-wrap gap-2" aria-label="The sentence, word by word">
-            {#each marked.words as { word, result }}
-              <li class="rounded-md px-2 py-1 text-center {MARKS[result].colour}" data-result={result}>
-                <span lang="hu" class="block text-lg font-semibold">{word}</span>
-                <span class="block text-xs">{MARKS[result].note}</span>
-              </li>
-            {/each}
-          </ul>
-          {#if marked.extra.length}<p class="mt-2 text-sm text-error">Not in the sentence: <span lang="hu">{marked.extra.join(' ')}</span></p>{/if}
-          <p class="mt-3 text-lg" lang="hu">{sentence.hu}</p>
-          <p class="text-sm italic text-text-muted">{sentence.en}</p>
-        </div>
         <button type="button" bind:this={next} class="{primary} mt-4" onclick={advance}>{index + 1 < total ? 'Next sentence' : 'See totals'}</button>
       {/if}
     </section>

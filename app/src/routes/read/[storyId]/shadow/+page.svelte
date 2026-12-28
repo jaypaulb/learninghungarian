@@ -77,29 +77,33 @@
     uploaded, and it is gone when you move to another sentence or leave the page.
   </p>
 
-  <section class="mt-4 rounded-lg border border-line bg-card p-4">
-    <h2 class="text-lg font-semibold text-text-strong">Sentence {index + 1} of {total}</h2>
-    <p class="mt-2 text-xl" lang="hu">{sentence.hu}</p>
-    <p class="mb-3 text-sm italic text-text-muted">{sentence.en}</p>
-    {#key sentence.sid}
-      <SentenceAudio bind:this={audio} src={sentence.audioUrl} own={mine} bind:speed />
-    {/key}
+  {#if !total}
+    <p class="mt-4 rounded-lg border border-line bg-card p-4">This story has no audio yet, so there is nothing to shadow.</p>
+  {:else}
+    <section class="mt-4 rounded-lg border border-line bg-card p-4">
+      <h2 class="text-lg font-semibold text-text-strong">Sentence {index + 1} of {total}</h2>
+      <p class="mt-2 text-xl" lang="hu">{sentence.hu}</p>
+      <p class="mb-3 text-sm italic text-text-muted">{sentence.en}</p>
+      {#key sentence.sid}
+        <SentenceAudio bind:this={audio} src={sentence.audioUrl} own={mine} bind:speed />
+      {/key}
 
-    <div class="mt-3 flex flex-wrap items-center gap-3">
-      {#if phase === 'recording'}
-        <button type="button" class="min-h-11 rounded-md bg-error px-4 text-sm font-semibold text-on-action motion-safe:animate-pulse" onclick={() => recording?.stop()}>■ Stop recording</button>
-      {:else}
-        <button type="button" class="min-h-11 rounded-md border border-action-line bg-card px-4 text-sm font-semibold text-action hover:bg-action-tint disabled:opacity-40" disabled={!ready || phase === 'starting'} onclick={record}>
-          {phase === 'starting' ? 'Waiting for the microphone…' : mine ? '● Record again' : '● Record'}
-        </button>
-      {/if}
-      <span role="status" class="text-sm text-text-muted">{phase === 'recording' ? 'Recording (30 seconds at most)' : mine ? 'Recorded' : ''}</span>
-    </div>
-    {#if failure}<p class="mt-2 text-sm text-warning-strong" role="alert">{failure}</p>{/if}
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        {#if phase === 'recording'}
+          <button type="button" class="min-h-11 rounded-md bg-error px-4 text-sm font-semibold text-on-action motion-safe:animate-pulse" onclick={() => recording?.stop()}>■ Stop recording</button>
+        {:else}
+          <button type="button" class="min-h-11 rounded-md border border-action-line bg-card px-4 text-sm font-semibold text-action hover:bg-action-tint disabled:opacity-40" disabled={!ready || phase === 'starting'} onclick={record}>
+            {phase === 'starting' ? 'Waiting for the microphone…' : mine ? '● Record again' : '● Record'}
+          </button>
+        {/if}
+        <span role="status" class="text-sm text-text-muted">{phase === 'recording' ? 'Recording (30 seconds at most)' : mine ? 'Recorded' : ''}</span>
+      </div>
+      {#if failure}<p class="mt-2 text-sm text-warning-strong" role="alert">{failure}</p>{/if}
 
-    <div class="mt-4 flex justify-between gap-2 border-t border-line pt-2">
-      <button type="button" class={nav} disabled={!ready || index === 0} onclick={() => go(index - 1)}>&larr; Previous sentence</button>
-      <button type="button" class={nav} disabled={!ready || index + 1 === total} onclick={() => go(index + 1)}>Next sentence &rarr;</button>
-    </div>
-  </section>
+      <div class="mt-4 flex justify-between gap-2 border-t border-line pt-2">
+        <button type="button" class={nav} disabled={!ready || index === 0} onclick={() => go(index - 1)}>&larr; Previous sentence</button>
+        <button type="button" class={nav} disabled={!ready || index + 1 === total} onclick={() => go(index + 1)}>Next sentence &rarr;</button>
+      </div>
+    </section>
+  {/if}
 </main>

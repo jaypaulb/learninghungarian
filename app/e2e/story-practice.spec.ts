@@ -59,9 +59,18 @@ test('dictation marks each word, adds up the totals and keeps the events', async
   await expect(box(page)).toBeFocused();
 
   stored = saved();
+  const result = page.locator('main').getByRole('status');
+  await expect(result).toHaveText(''); // there before the result, so that it is announced
   await check(page, 'Kérek egy almát és két almát.');
   expect(await results(page)).toEqual(['correct', 'correct', 'wrong', 'correct', 'correct', 'correct']);
   await stored;
+  await expect(result).toMatchAriaSnapshot(`
+    - status:
+      - list "The sentence, word by word":
+        - listitem: Kérek ✓ correct
+        - listitem: egy ✓ correct
+        - listitem: kávét ✗ wrong
+  `);
   await button(page, 'Next sentence').click();
   stored = saved();
   await box(page).fill('Ez a kávé nagyon finom!');

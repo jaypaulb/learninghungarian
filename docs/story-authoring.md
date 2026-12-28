@@ -31,7 +31,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
    An unfinished file does not load, so while it is unfinished `content:import`, `content:qa` and the tests fail on it. Finish it, or keep it out of the folder.
 
-2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out.
+2. **Write the sentences**, each with `id` (`s1`, `s2`, ...), `hu`, `en` and, in dialogue, `speaker: a` or `b`. Leave `tokens` out. A sentence is at most 250 characters.
 
 3. **Write 3 to 5 questions** (`questions`), in English at A1 and in Hungarian from A2, and for a dialogue 3 to 5 useful `phrases`. The [smoke-test story](../app/content/stories/A1/smoke-test.yaml) shows every question type.
 

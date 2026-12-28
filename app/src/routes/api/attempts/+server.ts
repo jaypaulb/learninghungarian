@@ -1,6 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { isSwitchedOff } from '$lib/features';
+import { storableAnswer } from '$lib/read/dictation';
 import { recordDrillAnswer } from '$lib/server/drills/record';
 import { recordDictation } from '$lib/server/stories/listening';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
@@ -19,7 +20,9 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (body.exerciseId === undefined || body.exerciseId === null) {
     // Without them a replay counts twice, or for whoever is signed in now.
     if (!body.eventId || !body.accountId) throw error(400, 'an answer with a ref needs eventId and accountId');
-    const [area, record] = body.ref.startsWith('story:') ? ['/read', recordDictation] : ['/practice', recordDrillAnswer];
+    const story = body.ref.startsWith('story:');
+    if (story && !storableAnswer(event.answerText ?? '')) throw error(400, 'answer is too long or not well-formed text');
+    const [area, record] = story ? ['/read', recordDictation] : ['/practice', recordDrillAnswer];
     if (isSwitchedOff(area) || !(await record(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such item');
     return json({ ok: true });
   }
