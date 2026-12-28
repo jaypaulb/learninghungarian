@@ -4965,6 +4965,18 @@
    }
   ]
  },
+ "5dfdf3a58008ddae5d10": {
+  "text": "– Jó estét kívánok! Miben segíthetek?\n– Jó estét! Molnár Gábor vagyok. Három éjszakára foglaltam szobát.\n– Egy pillanat. Igen, itt van. Egy szoba két embernek, ugye?\n– Igen. A feleségem holnap reggel érkezik vonattal.\n– Rendben. A szoba a negyedik emeleten van. Az ablakból látni fogják a folyót.\n– Nagyon jó. Mikor és hol lehet reggelizni?\n– Fél héttől tízig, a földszinten. A reggeli is benne van az árban.\n– Köszönöm. Autóval jöttem. Hol hagyhatom az autót?\n– A szálloda előtt sajnos nem lehet. De a ház mögött van egy parkoló, ott ingyen lehet parkolni.\n– Az jó. És uszoda is van a szállodában, igaz?\n– Van, de ezen a héten zárva van. A szauna viszont nyitva van.\n– Kár. A feleségem nagyon szeret úszni. Mondja, hol lehet itt vacsorázni?\n– A híd mellett van egy jó étterem, ahol halat lehet enni, de hétfőn zárva van. Ma pedig hétfő van. A sarkon van egy olasz étterem is.\n– Akkor ma az olasz étterembe megyek. Még egy kérdés: hol lehet szép ajándékot venni? A lányomnak szerdán lesz a születésnapja.\n– A piacon sok szép dolog van. De csak délig van nyitva.\n– Értem. Holnap este pedig színházba megyünk. Messze van?\n– Nem. Megáll ott a hármas busz, de gyalog is csak tíz perc.\n– Akkor gyalog megyünk, mert holnap egész nap a munkahelyemen fogok ülni.\n– Jó ötlet. Tessék, itt a kulcs! Szüksége van még valamire?\n– Nem, köszönöm. Jó éjszakát!\n– Jó éjszakát kívánok!",
+  "chars": 1367,
+  "bundle": "ecl-a2-paper-2",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "992d77c3f2f90024073bb199c5003ef5faec1c18424391d5dfa1a8d775c7b709",
+    "qa": "pass"
+   }
+  ]
+ },
  "5e077b0701f53d9d53fc": {
   "text": "emelet",
   "chars": 6,
@@ -7948,6 +7960,23 @@
    {
     "voice": "m",
     "sha256": "06381136a85342dd832e1b4b359f6d3e619f2b2e35f0d9b97ef24281eb44d85c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a00013ea37fbf972dd64": {
+  "text": "Jó reggelt kívánok! Kedd van, reggel hét óra. Önök a Duna rádiót hallgatják. Jönnek a hírek.\n\nTegnap este nagyon rossz idő volt a városban. Az állomás előtt egy nagy fa kidőlt, és az útra esett. A hatos villamos ezért ma délig nem jár. Addig busszal lehet a központba menni.\n\nCsütörtökön új uszoda nyílik a Kossuth utcában. Az első napon nem kell fizetni. Utána egy jegy kétezer forintba kerül.\n\nA kórház új ápolókat keres. Fontos, hogy jól beszéljenek magyarul és angolul. A munka januárban kezdődik. Aki szeretne ott dolgozni, pénteken délelőtt menjen be a kórházba!\n\nA nagy parkban tegnap eltűnt egy kis barna kutya. A neve Morzsa. Egy kilencéves kislány várja haza. Ha látták a kutyát, kérjük, telefonáljanak a rádióba!\n\nSzombaton nagy ünnep lesz a Duna mellett. Húsz szakács halászlét főz, és délután mindenki ehet belőle. Este egy szegedi zenekar játszik. Kérjük, ne autóval jöjjenek, mert kevés lesz a hely!\n\nÉs végül az időjárás. Ma még hideg van, és fúj a szél. Vigyenek magukkal sapkát! Holnap már sütni fog a nap, és húsz fok lesz. A hétvégén is szép idő lesz, jó lesz a parkban sétálni.\n\nA következő híreket délben hallhatják. Most pedig jöjjön egy kis zene! Szép napot kívánok mindenkinek!",
+  "chars": 1202,
+  "bundle": "ecl-a2-paper-2",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "46b4df0fca7c1b0f348c99550c4b56745498c7bb0131fbc37e8de0d9ab09377e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0b89f87d20cfa3687315939f5f97995e2f86e1639e83fe5814b7165069828d4e",
     "qa": "pass"
    }
   ]
