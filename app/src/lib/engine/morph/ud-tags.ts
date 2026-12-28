@@ -14,8 +14,8 @@ export const UD_TAGS: Record<string, string[]> = {
   'Case=Cau': ['causal-final'],
   'Case=Tra': ['translative'],
   'Case=Ter': ['terminative'],
-  // UD has one essive for -ként and -ul/-en.
-  'Case=Ess': ['essive-formal', 'essive-modal'],
+  // UD has one essive for -ként and -ul/-an; `udTags` tells them apart by the ending.
+  'Case=Ess': ['essive-modal'],
   'Case=Ine': ['inessive'],
   'Case=Sup': ['superessive'],
   'Case=Ade': ['adessive'],
@@ -56,12 +56,17 @@ export const UD_TAGS: Record<string, string[]> = {
 
 const NUMBER: Record<string, 'sg' | 'pl'> = { Sing: 'sg', Plur: 'pl' };
 
-/** @param pos the UD part of speech */
-export function udTags(feats: Record<string, string>, pos: string): string[] {
+/**
+ * @param pos the UD part of speech
+ * @param word the word as it stands in the text
+ */
+export function udTags(feats: Record<string, string>, pos: string, word = ''): string[] {
   // A value can be a list: Mood=Cnd,Pot.
   const tags = Object.entries(feats).flatMap(([name, values]) =>
     values.split(',').flatMap((value) => UD_TAGS[`${name}=${value}`] ?? [])
   );
+  const essive = tags.indexOf('essive-modal');
+  if (essive >= 0 && /ként$/i.test(word)) tags[essive] = 'essive-formal';
   const owner = NUMBER[feats['Number[psor]']];
   if (owner && feats['Person[psor]']) tags.push(`poss-${feats['Person[psor]']}${owner}`);
   const number = NUMBER[feats.Number];

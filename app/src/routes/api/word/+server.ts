@@ -17,9 +17,11 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   const form = url.searchParams.get('form')?.trim();
   const context = url.searchParams.get('context') || undefined;
   const offset = url.searchParams.get('offset') ?? undefined;
-  // Control characters: Postgres refuses the zero byte.
-  if (!form || form.length > 100 || /\p{Cc}/u.test(form)) error(400, 'Give one word as `form`');
-  if (context && context.length > _MAX_CONTEXT) error(400, `The context is longer than ${_MAX_CONTEXT} characters`);
+  // As the language service: no control characters or line separators (Postgres refuses the zero byte).
+  const control = /[\p{Cc}\p{Zl}\p{Zp}]/u;
+  if (!form || form.length > 100 || control.test(form)) error(400, 'Give one word as `form`');
+  if (context && (context.length > _MAX_CONTEXT || control.test(context)))
+    error(400, `The context is one line of at most ${_MAX_CONTEXT} characters`);
   if (offset !== undefined && !/^\d{1,4}$/.test(offset)) error(400, '`offset` is a position in the context');
 
   const word = await resolve(form, context, offset === undefined ? undefined : Number(offset));
@@ -28,7 +30,8 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
     ...word,
     form,
     glosses: word.glosses.slice(0, 3),
-    entryPath: word.source === 'auto' ? null : entryPath(word.lemma),
-    candidates: word.candidates.map((c) => ({ ...c, glosses: c.glosses.slice(0, 3), entryPath: entryPath(c.lemma) }))
+    // An unresolved form's page is not a headword to send a learner to.
+    entryPath: word.source === 'auto' || word.formOf ? null : entryPath(word.lemma),
+    candidates: word.candidates.map((c) => ({ ...c, glosses: c.glosses.slice(0, 3), entryPath: c.formOf ? null : entryPath(c.lemma) }))
   });
 };

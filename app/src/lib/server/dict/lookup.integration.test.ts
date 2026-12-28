@@ -40,14 +40,18 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
   it('chooses by the sentence, both ways, and asks the service once per sentence', async () => {
     const waits = 'Várnak rám.';
     replies(waits, 'Várnak', 'vár', 'VERB', { Definite: 'Ind', Mood: 'Ind', Number: 'Plur', Person: '3', Tense: 'Pres' });
-    const verb = { certain: true, source: 'dictionary', pos: 'verb', tags: ['3pl', 'indefinite', 'present'] };
+    const tags = ['3pl', 'indefinite', 'present'];
+    const verb = { certain: false, chosenByModel: true, source: 'dictionary', pos: 'verb', tags };
     expect(await resolve('Várnak', waits, 0)).toMatchObject(verb);
     expect(await resolve('Várnak', waits, 0)).toMatchObject(verb);
     expect(service).toHaveBeenCalledTimes(1);
 
     const castle = 'A várnak magas a fala.';
     replies(castle, 'várnak', 'vár', 'NOUN', { Case: 'Gen', Number: 'Sing' });
-    expect(await resolve('várnak', castle)).toMatchObject({ certain: true, pos: 'noun', tags: ['dative', 'sg'] });
+    const r = await resolve('várnak', castle);
+    expect(r).toMatchObject({ certain: false, chosenByModel: true, pos: 'noun', tags: ['dative', 'sg'] });
+    if (!r.found) return;
+    expect(r.candidates.map((c) => c.pos)).toEqual(['noun', 'verb']);
   });
 
   it("gives the service's guess when no candidate matches", async () => {
@@ -77,8 +81,58 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     const context = 'Ők várnak.';
     expect(await resolve('várnak', context)).toMatchObject({ found: true, certain: false });
     replies(context, 'várnak', 'vár', 'VERB', { Person: '3', Number: 'Plur' });
-    expect(await resolve('várnak', context)).toMatchObject({ certain: true, pos: 'verb' });
+    expect(await resolve('várnak', context)).toMatchObject({ certain: false, chosenByModel: true, pos: 'verb' });
     log.mockRestore();
+  });
+
+  it('only suggests "and" for meg, and keeps the verbal prefix as another reading', async () => {
+    const db = getDb();
+    // The sample has `meg` (and) but no prefix entry; the full dictionary has both.
+    const gloss = 'back, backwards';
+    const word = { lemma: 'meg-', lemmaPlain: 'meg-', pos: 'prefix', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+    const added = await db.insert(dictEntries).values(word).onConflictDoNothing().returning();
+    try {
+      const context = 'Nem értem meg.';
+      replies(context, 'meg', 'meg', 'CCONJ', {});
+      const r = await resolve('meg', context);
+      expect(r).toMatchObject({ certain: false, chosenByModel: true, pos: 'conj' });
+      if (!r.found) return;
+      expect(r.candidates.map((c) => c.lemma)).toEqual(['meg', 'meg-']);
+
+      // Tagged as a particle, as the model does in this very sentence, the prefix is the suggestion.
+      const other = 'Ezt nem értem meg.';
+      replies(other, 'meg', 'meg', 'PART', {});
+      expect(await resolve('meg', other)).toMatchObject({ certain: false, chosenByModel: true, lemma: 'meg-' });
+    } finally {
+      for (const e of added) await db.delete(dictEntries).where(eq(dictEntries.id, e.id));
+    }
+  });
+
+  it('strips the punctuation around a word', async () => {
+    expect(await resolve('„házakban”,')).toMatchObject({ certain: true, lemma: 'ház' });
+    const context = 'Ők (várnak).';
+    replies(context, 'várnak', 'vár', 'VERB', { Person: '3', Number: 'Plur' });
+    expect(await resolve('(várnak).', context, 3)).toMatchObject({ chosenByModel: true, pos: 'verb' });
+  });
+
+  it('never offers the page of an inflected form as a certain word', async () => {
+    const db = getDb();
+    const add = async (lemma: string, gloss: string) => {
+      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+      return (await db.insert(dictEntries).values(word).returning())[0].id;
+    };
+    const ids: number[] = [];
+    try {
+      ids.push(await add('zzfát', 'accusative singular of zzfa'), await add('zzrag', 'Forms the plural of nouns'));
+      const form = { form: 'zzfát', formPlain: 'zzfat', entryId: ids[0], tags: ['nominative', 'sg'], rawTags: [] };
+      await db.insert(dictForms).values(form);
+      const r = await resolve('zzfát');
+      expect(r).toMatchObject({ found: true, certain: false, tags: [], formOf: ['zzfa'] });
+      // A suffix that describes forms is a word of its own.
+      expect(await resolve('zzrag')).toMatchObject({ certain: true });
+    } finally {
+      await db.delete(dictEntries).where(inArray(dictEntries.id, ids));
+    }
   });
 
   it('ignores accents only as a last resort, and says so', async () => {
@@ -132,7 +186,7 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     expect(body).toMatchObject({ found: true, certain: true, lemma: 'ház', entryPath: '/dictionary/h%C3%A1z' });
     expect(body.glosses.length).toBeLessThanOrEqual(3);
     expect((await get('form=qqqqq')).body).toEqual({ found: false, form: 'qqqqq' });
-    for (const bad of ['', 'form=%00', `form=a&context=${'a'.repeat(501)}`, 'form=a&offset=-1'])
+    for (const bad of ['', 'form=%00', 'form=a&context=%00', 'form=a&context=x%0Ay', `form=a&context=${'a'.repeat(501)}`, 'form=a&offset=-1'])
       expect((await get(bad, '10.9.0.2')).status).toBe(400);
 
     for (let i = 0; i < 118; i++) await get('form=qqqqq');

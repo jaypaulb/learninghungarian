@@ -2,7 +2,7 @@
  * Word look-up (docs/word-engine/README.md, "Looking a word up"). The dictionary answers first; the
  * language service is asked only to choose between readings, one call per sentence.
  */
-import { and, eq, inArray, isNull, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
 import { getDb } from '$lib/server/db';
@@ -20,6 +20,11 @@ export interface Candidate {
   level: string | null;
   /** The importer is not sure of this analysis: never show it as fact. */
   uncertain: boolean;
+  /**
+   * The row is Wiktionary's page for an inflected form of these words, not a word of its own. It is
+   * only listed when none of them is a candidate: which word this is stays unresolved.
+   */
+  formOf?: string[];
 }
 
 export interface Candidates {
@@ -33,7 +38,10 @@ export type Resolution =
   | { found: false }
   | (Candidates & {
       found: true;
+      /** The dictionary has exactly one reading of this exact spelling, and it is reliable. */
       certain: boolean;
+      /** The language model picked this reading among several: a suggestion, never certain. */
+      chosenByModel: boolean;
       /** `auto`: the language service's guess, a word none of the candidates match. */
       source: 'dictionary' | 'auto';
       lemma: string;
@@ -44,6 +52,7 @@ export type Resolution =
       glosses: string[];
       level: string | null;
       entryId: number | null;
+      formOf?: string[];
     });
 
 const MARKED = ['archaic', 'dialectal', 'rare'];
@@ -51,12 +60,30 @@ const marked = (c: Candidate) => Number(c.tags.some((t) => MARKED.includes(t)));
 
 /**
  * The dictionary also holds Wiktionary's pages for inflected forms ("inessive plural of ház") as
- * words. The words such a row points to, or none if it has a meaning of its own.
+ * words. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
+ * the ... of verbs") and meanings that merely mention a form are words of their own.
  */
-const FORM_OF = /\b(?:singular|plural|first-person|second-person|third-person|participle|possessive)\b.*? of ([\p{L}-]+)/u;
-function formOf({ glosses }: Candidate): string[] {
-  const targets = glosses.flatMap((g) => FORM_OF.exec(g)?.[1] ?? []);
-  return targets.length === glosses.length ? targets : [];
+const GRAMMAR = new Set(
+  `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
+  past future tense definite indefinite participle adverbial infinitive possessive single-possession
+  multiple-possession non-attributive potential causative second-person-object form informal formal archaic
+  nominative accusative dative instrumental causal-final translative terminative essive-formal essive-modal
+  inessive superessive adessive illative sublative allative elative delative ablative temporal locative`.split(/\s+/)
+);
+const INFLECTED = /\b(?:singular|plural|participle|infinitive|possessive)\b/;
+
+/** The word a gloss says this is a form of, if the gloss says nothing else. */
+function target(gloss: string): string | undefined {
+  const [head, rest] = gloss.replace(/^\([^)]*\) /, '').split(/ of (.*)/s);
+  const words = head.toLowerCase().split(/[\s/]+/);
+  if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
+  return /^[\p{L}-]+/u.exec(rest)?.[0];
+}
+
+/** The words an entry is only a form of, or nothing if it has a meaning of its own. */
+function formOf(glosses: string[]): string[] | undefined {
+  const targets = glosses.map(target);
+  return targets.every(Boolean) && targets.length ? [...new Set(targets as string[])] : undefined;
 }
 
 /** The only reader of the dictionary tables here: retired words never get out. */
@@ -83,10 +110,14 @@ async function rows(form: SQL, lemma: SQL): Promise<Candidate[]> {
   const all = [...forms, ...lemmas.filter((l) => !listed.has(l.entryId)).map((l) => ({ ...l, tags: [], uncertain: false }))];
   // Two spellings (Vár, vár) can give one reading twice.
   const unique = new Map(all.map((c) => [`${c.entryId} ${c.tags} ${c.uncertain}`, c]));
+  const read = [...unique.values()].map((c): typeof c & Pick<Candidate, 'formOf'> => {
+    const pointsTo = formOf(c.glosses);
+    return pointsTo ? { ...c, formOf: pointsTo } : c;
+  });
   // A form's own page says nothing more when the word it points to is a candidate already.
-  const words = new Set([...unique.values()].filter((c) => !formOf(c).length).map((c) => c.lemma));
-  return [...unique.values()]
-    .filter((c) => !formOf(c).length || !formOf(c).every((t) => words.has(t)))
+  const words = new Set(read.filter((c) => !c.formOf).map((c) => c.lemma));
+  return read
+    .filter((c) => !c.formOf?.every((t) => words.has(t)))
     .sort(
       (a, b) =>
         Number(a.uncertain) - Number(b.uncertain) ||
@@ -99,15 +130,38 @@ async function rows(form: SQL, lemma: SQL): Promise<Candidate[]> {
     .map(({ rank: _, ...c }) => c);
 }
 
-export async function candidates(form: string): Promise<Candidates> {
-  const word = form.normalize('NFC').trim();
+/** A form's page calls its own spelling a dictionary form, which it is not. */
+const unmarkOwnSpelling = (spellings: string[]) => (c: Candidate) =>
+  c.formOf && spellings.includes(c.lemma) ? { ...c, tags: [] } : c;
+
+/** Sentence punctuation around a word, as a tap on running text gives it. */
+const EDGES = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+
+const VERBAL_PREFIXES = new Set(
+  `abba agyon alá át be bele benn egybe el elé ellen elő előre fel föl félre felül fölül fenn fönn haza hátra helyre
+  hozzá ide keresztül ketté ki körbe körül közbe közre külön le meg mellé neki oda össze rá rajta széjjel szembe szét
+  tele teli tovább tönkre tova túl újjá újra utána végbe végig vissza`.split(/\s+/)
+);
+
+async function spelled(word: string): Promise<Candidates> {
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
-  const exact = await rows(inArray(dictForms.form, spellings), inArray(dictEntries.lemma, spellings));
-  if (exact.length) return { candidates: exact, accentInsensitive: false };
+  // A verbal prefix is filed as `meg-`, but stands alone in a sentence (`értem meg`).
+  const prefixes = spellings.filter((s) => VERBAL_PREFIXES.has(s)).map((s) => `${s}-`);
+  const prefix = and(inArray(dictEntries.lemma, prefixes), eq(dictEntries.pos, 'prefix'))!;
+  const exact = await rows(inArray(dictForms.form, spellings), or(inArray(dictEntries.lemma, spellings), prefix)!);
+  if (exact.length) return { candidates: exact.map(unmarkOwnSpelling(spellings)), accentInsensitive: false };
   const plain = [stripDiacritics(word.toLowerCase())];
   const loose = await rows(inArray(dictForms.formPlain, plain), inArray(dictEntries.lemmaPlain, plain));
   return { candidates: loose, accentInsensitive: loose.length > 0 };
+}
+
+export async function candidates(form: string): Promise<Candidates> {
+  const word = form.normalize('NFC').trim();
+  // As given first: `stb.` and the suffix `-ban` are entries.
+  const found = await spelled(word);
+  const bare = word.replace(EDGES, '');
+  return found.candidates.length && !found.accentInsensitive ? found : bare && bare !== word ? spelled(bare) : found;
 }
 
 /** Dictionary parts of speech a UD one can stand for; the first names an `auto` answer. */
@@ -117,7 +171,7 @@ const POS: Record<string, string[]> = {
   VERB: ['verb'],
   AUX: ['verb'],
   ADJ: ['adj'],
-  ADV: ['adv', 'particle'],
+  ADV: ['adv', 'particle', 'prefix'],
   PRON: ['pron', 'det'],
   DET: ['det', 'article', 'pron'],
   NUM: ['num'],
@@ -125,14 +179,16 @@ const POS: Record<string, string[]> = {
   CCONJ: ['conj'],
   SCONJ: ['conj'],
   INTJ: ['intj'],
-  PART: ['particle', 'adv']
+  PART: ['particle', 'adv', 'prefix']
 };
 
 function sameWord(c: Candidate, token: Token): boolean {
   const lemmas = [token.lemma.toLowerCase()];
   // The service gives a -hat/-het verb its own lemma; the dictionary files it under the plain verb.
   if (token.feats.Mood?.includes('Pot')) lemmas.push(lemmas[0].replace(/h[ae]t$/, ''));
-  return lemmas.includes(c.lemma.toLowerCase()) && !!POS[token.pos]?.includes(c.pos);
+  // A detached verbal prefix is `meg` to the service and `meg-` here.
+  const lemma = c.pos === 'prefix' ? c.lemma.replace(/-$/, '') : c.lemma;
+  return lemmas.includes(lemma.toLowerCase()) && !!POS[token.pos]?.includes(c.pos);
 }
 
 /** Where the word stands in the sentence: at `offset` if it is there, else its first whole-word use. */
@@ -177,18 +233,22 @@ async function analysisOf(context: string): Promise<Analysis | null> {
 function answer(
   found: Candidates,
   chosen: Candidate,
-  certain: boolean,
+  chosenByModel = false,
   source: 'dictionary' | 'auto' = 'dictionary'
 ): Resolution {
-  const { lemma, pos, tags, uncertain, glosses, level } = chosen;
+  const { lemma, pos, tags, uncertain, glosses, level, formOf } = chosen;
   const entryId = source === 'auto' ? null : chosen.entryId;
-  certain &&= !uncertain && !found.accentInsensitive;
-  return { found: true, certain, source, lemma, pos, tags, uncertain, glosses, level, entryId, ...found };
+  // The model is often wrong, so its choice never makes an answer certain.
+  const certain =
+    source === 'dictionary' && found.candidates.length === 1 && !uncertain && !formOf && !found.accentInsensitive;
+  const all = chosenByModel ? [chosen, ...found.candidates.filter((c) => c !== chosen)] : found.candidates;
+  const reading = { lemma, pos, tags, uncertain, glosses, level, entryId, ...(formOf && { formOf }) };
+  return { found: true, certain, chosenByModel, source, ...reading, ...found, candidates: all };
 }
 
 /**
- * The reading of `form`, in `context` if one is given. Every candidate is returned too; without a
- * context the first one is only the first, unless `certain`.
+ * The reading of `form`, in `context` if one is given. Every candidate is returned too, and unless
+ * `certain` the first one is only the first, or the model's suggestion (`chosenByModel`).
  * @param offset where the form starts in the context, for a word that occurs twice
  */
 export async function resolve(form: string, context?: string, offset?: number): Promise<Resolution> {
@@ -201,29 +261,33 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const [first] = found.candidates;
   if (!first) return keep({ found: false });
   const only = found.candidates.length === 1;
-  const word = form.normalize('NFC').trim();
+  const given = form.normalize('NFC').trim();
+  const word = given.replace(EDGES, '');
   const sentence = context?.normalize('NFC');
-  const at = sentence === undefined ? undefined : position(word, sentence, offset);
+  // The offset points at the form as given, punctuation included.
+  const lead = given.length - given.replace(/^[^\p{L}\p{N}]+/u, '').length;
+  const at = sentence === undefined ? undefined : position(word, sentence, offset === undefined ? undefined : offset + lead);
   // The service cannot improve on a single reading, and nothing can be chosen without the sentence.
-  if (at === undefined || only) return keep(answer(found, first, only));
+  if (at === undefined || only) return keep(answer(found, first));
 
   const analysis = await analysisOf(sentence!);
   // Not cached: the next request may get the service.
-  if (!analysis) return answer(found, first, only);
+  if (!analysis) return answer(found, first);
   const token = analysis.sentences.flatMap((s) => s.tokens).find((t) => t.start <= at && at < t.end);
   // X: the service knows nothing about the word.
-  if (!token || token.pos === 'X') return keep(answer(found, first, only));
+  if (!token || token.pos === 'X') return keep(answer(found, first));
 
-  const tags = udTags(token.feats, token.pos);
+  const tags = udTags(token.feats, token.pos, token.text);
   const score = (c: Candidate) => c.tags.reduce((sum, t) => sum + (tags.includes(t) ? 1 : -1), 0);
   const matches = found.candidates.filter((c) => sameWord(c, token));
   if (matches.length) {
     // Stable sort: ties keep the dictionary's order.
     const [best, next] = [...matches].sort((a, b) => Number(a.uncertain) - Number(b.uncertain) || score(b) - score(a));
-    return keep(answer(found, best, !next || next.uncertain || score(best) > score(next)));
+    // A tie between every reading of the form means the model chose nothing.
+    return keep(answer(found, best, matches.length < found.candidates.length || score(best) > score(next)));
   }
   // Only one word has this form, so a different lemma is the service's mistake, not another word.
-  if (found.candidates.every((c) => c.entryId === first.entryId)) return keep(answer(found, first, false));
+  if (found.candidates.every((c) => c.entryId === first.entryId)) return keep(answer(found, first));
   const guess: Candidate = {
     entryId: first.entryId,
     lemma: token.lemma,

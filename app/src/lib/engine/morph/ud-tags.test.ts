@@ -8,6 +8,7 @@ const person = (p: string) => ({ Person: p[0], Number: p.endsWith('sg') ? 'Sing'
 
 const produced = new Set([
   ...Object.keys(UD_TAGS).flatMap((key) => udTags(Object.fromEntries([key.split('=')]), 'X')),
+  ...udTags({ Case: 'Ess' }, 'NOUN', 'tanárként'),
   ...udTags({ Number: 'Sing' }, 'NOUN'),
   ...udTags({ Number: 'Plur' }, 'NOUN'),
   ...PERSONS.flatMap((p) => udTags(person(p), 'VERB')),
@@ -21,6 +22,30 @@ describe('udTags', () => {
 
   it('produces only canonical tags', () => {
     expect([...produced].filter((t) => !CANONICAL_TAGS.includes(t))).toEqual([]);
+  });
+
+  // What a wrong mapping would mislead a learner about: written out, not derived from the map.
+  it.each([
+    ...Object.entries({
+      Nom: 'nominative', Acc: 'accusative', Dat: 'dative', Gen: 'dative', Ins: 'instrumental', Cau: 'causal-final',
+      Tra: 'translative', Ter: 'terminative', Ine: 'inessive', Sup: 'superessive', Ade: 'adessive', Ill: 'illative',
+      Sbl: 'sublative', All: 'allative', Ela: 'elative', Del: 'delative', Abl: 'ablative'
+    }).map(([value, tag]) => [{ Case: value }, 'NOUN', [tag]]),
+    ...PERSONS.map((p) => [person(p), 'VERB', [p]]),
+    ...PERSONS.map((p) => [{ 'Person[psor]': p[0], 'Number[psor]': person(p).Number }, 'NOUN', [`poss-${p}`]]),
+    [{ Definite: 'Def' }, 'VERB', ['definite']],
+    [{ Definite: 'Ind' }, 'VERB', ['indefinite']],
+    [{ Definite: '2' }, 'VERB', ['object-2nd']],
+    [{ Mood: 'Ind', Tense: 'Past' }, 'VERB', ['past']],
+    [{ Mood: 'Cnd', Tense: 'Pres' }, 'VERB', ['conditional', 'present']],
+    [{ Mood: 'Imp', Tense: 'Pres' }, 'VERB', ['present', 'subjunctive']]
+  ] as [Record<string, string>, string, string[]][])('reads %o on a %s as %s', (feats, pos, tags) => {
+    expect(udTags(feats, pos)).toEqual(tags);
+  });
+
+  it('tells the two essives apart by the ending', () => {
+    expect(udTags({ Case: 'Ess' }, 'NOUN', 'Tanárként')).toEqual(['essive-formal']);
+    expect(udTags({ Case: 'Ess' }, 'ADJ', 'rosszul')).toEqual(['essive-modal']);
   });
 
   it('reads a possessed noun and a verb with a list value', () => {
