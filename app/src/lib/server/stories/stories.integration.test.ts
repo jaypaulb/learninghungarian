@@ -7,9 +7,12 @@ import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
-import { MAX_WORD_ROWS, recordExposure, recordReveal, TooManyWords } from '$lib/server/words/state';
+import { markKnown, MAX_WORD_ROWS, recordExposure, recordReveal, TooManyWords } from '$lib/server/words/state';
 import { POST } from '../../../routes/read/[storyId]/progress/+server';
-import { getStory, learnerWords, listStories, saveReading, storyProgress } from './stories';
+import { getStory, knownShares, learnerWords, listStories, saveReading, storyProgress } from './stories';
+import { load } from '../../../routes/read/+page.server';
+import type { PageServerData } from '../../../routes/read/$types';
+import card from '../today/cards/story';
 import '../seo/sources/stories';
 
 const sources = vi.hoisted(() => new Map<string, { count(): Promise<number>; page(offset: number, limit: number): Promise<{ path: string }[]> }>());
@@ -174,6 +177,51 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     }
     expect((await exportUserData(me)).stories).toEqual([]);
     expect((await sources.get('stories')!.page(0, 9)).map((p) => p.path)).toEqual(['/read', '/read/story-a']);
+  });
+
+  const library = async (user: { id: string } | null, query = '') =>
+    (await load({ locals: { user }, url: new URL(`http://x/read${query}`) } as never)) as PageServerData;
+
+  it('says how much of each story a learner knows, by occurrences, and nothing for a story without words', async () => {
+    const me = await learner();
+    await story('story-none', { position: 5 });
+    await getDb().delete(storyLemmas);
+    await getDb()
+      .insert(storyLemmas)
+      .values([
+        { storyId: 'story-a', entryId: ids.wait, occurrences: 3 },
+        { storyId: 'story-a', entryId: ids.castle, occurrences: 2 },
+        { storyId: 'story-a', entryId: ids.meg, occurrences: 1 }
+      ]);
+    expect(await knownShares(me.id)).toEqual(new Map([['story-a', 0]]));
+    await markKnown(me.id, ids.wait, true);
+    await markKnown((await learner()).id, ids.castle, true);
+    expect(await knownShares(me.id)).toEqual(new Map([['story-a', 50]]));
+    await markKnown(me.id, ids.meg, true);
+    expect((await knownShares(me.id)).get('story-a')).toBe(66); // rounded down
+
+    const seen = await library(me);
+    expect(seen.stories.map((s) => [s.id, s.known, s.state])).toEqual([['story-a', 66, 'new'], ['story-none', null, 'new']]);
+    expect((await library(null)).stories.map((s) => [s.known, s.state])).toEqual([[null, null], [null, null]]);
+  });
+
+  it('shows a withdrawn story nowhere and tells no search engine of a draft', async () => {
+    const me = await learner();
+    // Both would come first.
+    await story('story-gone', { position: -2, retiredAt: new Date() });
+    await story('story-draft', { position: -1, status: 'draft' });
+    await getDb().insert(storyLemmas).values({ storyId: 'story-gone', entryId: ids.wait, occurrences: 1 });
+    await saveReading(me.id, 'story-draft', { position: 1 });
+
+    for (const seen of [await library(me), await library(null)]) {
+      expect(seen.stories.map((s) => s.id)).toEqual(['story-draft', 'story-a']); // drafts exist only where they are imported
+      expect(seen.listed.map((s) => s.id)).toEqual(['story-a']);
+      expect(seen.next?.id).toBe('story-draft');
+    }
+    expect([...(await knownShares(me.id)).keys()]).toEqual(['story-a']);
+    expect((await card.load(getDb(), me.id))?.href).toBe('/read/story-draft');
+    expect((await listStories(me.id)).map((s) => s.progress)).toEqual(['started', null]);
+    expect((await listStories((await learner()).id)).map((s) => s.progress)).toEqual([null, null]);
   });
 
   it('lists the published stories in the sitemap, page by page', async () => {

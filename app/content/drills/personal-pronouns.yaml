@@ -1,0 +1,91 @@
+id: drill-personal-pronouns
+title: "Me, you, us, them"
+skill: pronouns
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: knows-me
+    ask: choice
+    hu: "Anna jól ismer ___."
+    en: "Anna knows me well."
+    options: ["engem", "nekem", "én"]
+    answer: "engem"
+    why: "Me, as the object: engem."
+  - id: knows-us
+    ask: choice
+    hu: "Péter nem ismer ___."
+    en: "Péter does not know us."
+    options: ["minket", "nekünk", "mi"]
+    answer: "minket"
+    why: "Us, as the object: minket."
+  - id: does-not-know
+    ask: form
+    hu: "Péter nem ismeri ___."
+    en: "Péter does not know ___."
+    pos: pron
+    tags: [accusative]
+    fillers: { ő: "her", ők: "them" }
+  - id: writes-to
+    ask: form
+    hu: "Péter ír ___ egy üzenetet."
+    en: "Péter is writing a message to ___."
+    pos: pron
+    tags: [dative]
+    fillers: { én: "me", te: "you", ő: "her", mi: "us", ti: "you (plural)", ők: "them" }
+  - id: give-book
+    ask: form
+    hu: "Adok ___ egy könyvet."
+    en: "I am giving a book to ___."
+    pos: pron
+    tags: [dative]
+    fillers: { te: "you", ő: "him", ti: "you (plural)", ők: "them" }
+  - id: i-stay
+    ask: choice
+    hu: "___ maradok, te mész."
+    en: "I am staying, you are going."
+    options: ["Én", "Ő", "Mi"]
+    answer: "Én"
+    why: "Maradok is the I form."
+  - id: you-all-live
+    ask: choice
+    hu: "És ___ hol laktok?"
+    en: "And where do you (plural) live?"
+    options: ["ti", "te", "ők"]
+    answer: "ti"
+    why: "Laktok is the form for you, several people."
+  - id: they-live
+    ask: choice
+    hu: "Mi itt lakunk, ___ ott laknak."
+    en: "We live here, they live there."
+    options: ["ők", "ő", "ti"]
+    answer: "ők"
+    why: "Laknak is the they form."
+  - id: you-do
+    ask: choice
+    hu: "És ___ mit csinálsz?"
+    en: "And what are you doing?"
+    options: ["te", "ti", "ő"]
+    answer: "te"
+    why: "Csinálsz is the te form: you, to one person."
+  - id: she-is-a-teacher
+    ask: choice
+    hu: "Én orvos vagyok, ___ tanár."
+    en: "I am a doctor, she is a teacher."
+    options: ["ő", "ők", "én"]
+    answer: "ő"
+    why: "He and she are both ő."
+  - id: we-learn
+    ask: choice
+    hu: "___ magyarul tanulunk."
+    en: "We are learning Hungarian."
+    options: ["Mi", "Ti", "Ők"]
+    answer: "Mi"
+    why: "Tanulunk is the we form."
