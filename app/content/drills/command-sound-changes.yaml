@@ -1,0 +1,87 @@
+id: drill-command-sound-changes
+title: "Read! Pay! Choose!"
+skill: imperative
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: polite-please
+    ask: form
+    hu: "Legyen szíves, ___!"
+    en: "Please ___! (formal, to one person)"
+    pos: verb
+    tags: [3sg, indefinite, subjunctive, present]
+    why: "After a short vowel, -t usually gives -ss-. After a long vowel it usually gives -ts-. With olvas the j becomes s."
+    fillers: { segít: "help", fizet: "pay", siet: "hurry", olvas: "read" }
+  - id: lets-tomorrow
+    ask: form
+    hu: "Holnap ___!"
+    en: "Let's ___ tomorrow!"
+    pos: verb
+    tags: [1pl, indefinite, subjunctive, present]
+    why: "In these verbs, the j after s, sz and z becomes that consonant. Kirándul keeps the j: kiránduljunk."
+    fillers: { találkozik: "meet", úszik: "swim", játszik: "play", főz: "cook", kirándul: "go on a trip" }
+  - id: children-dont
+    ask: form
+    hu: "Gyerekek, ne ___!"
+    en: "Children, don't ___! (informal, to several people)"
+    pos: verb
+    tags: [2pl, indefinite, subjunctive, present]
+    why: "After a short vowel, -t usually gives -ss-. Kiabál keeps the j: kiabáljatok."
+    fillers: { siet: "rush", nevet: "laugh", kiabál: "shout", fut: "run" }
+  - id: pay-at-till
+    ask: choice
+    hu: "Kérem, a pénztárnál ___!"
+    en: "Please pay at the till! (formal)"
+    options: ["fizet", "fizetett", "fizessen"]
+    answer: "fizessen"
+    why: "fizet: t and j give ss."
+  - id: help-me
+    ask: choice
+    hu: "Péter, ___ nekem!"
+    en: "Péter, help me! (to a friend)"
+    options: ["segítesz", "segít", "segíts"]
+    answer: "segíts"
+    why: "segít: t and j give ts."
+  - id: look-at-this
+    ask: choice
+    hu: "___ meg ezt a képet!"
+    en: "Look at this picture! (to a friend)"
+    options: ["Nézed", "Nézd", "Nézel"]
+    answer: "Nézd"
+    why: "A command to a friend with a definite object: -d."
+  - id: come-in
+    ask: choice
+    hu: "___ be, kérem!"
+    en: "Come in, please! (formal)"
+    options: ["Jön", "Gyere", "Jöjjön"]
+    answer: "Jöjjön"
+    why: "To Ön: jöjjön. Gyere is for a friend."
+  - id: lets-pay-bill
+    ask: choice
+    hu: "___ ki a számlát!"
+    en: "Let's pay the bill!"
+    options: ["Fizetjük", "Fizettük", "Fizessük"]
+    answer: "Fizessük"
+    why: "A command: ss, not tj."
+  - id: choose-a-book
+    ask: choice
+    hu: "Kérem, ___ egy könyvet!"
+    en: "Please choose a book! (formal)"
+    options: ["választ", "választott", "válasszon"]
+    answer: "válasszon"
+    why: "választ: before the command ending, szt becomes ssz."
+  - id: eat-more
+    ask: choice
+    hu: "Kérem, ___ még egy kicsit!"
+    en: "Please eat a little more! (formal)"
+    options: ["eszik", "egyen", "evett"]
+    answer: "egyen"
+    why: "eszik has a stem of its own: egyen."
