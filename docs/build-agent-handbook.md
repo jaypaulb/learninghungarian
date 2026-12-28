@@ -150,6 +150,7 @@ rows are retired, not deleted. Homographs with one part of speech share an entry
 needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
 To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
 Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
+Each reading says what its endings mean (`labels`) and, where that is certain for the reading, how the word divides (`parts`): [Explaining the endings](word-engine/README.md#explaining-the-endings).
 
 ## Adding a migration
 

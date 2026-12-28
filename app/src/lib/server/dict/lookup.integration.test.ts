@@ -64,9 +64,16 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
       lemma: 'várna',
       pos: 'name',
       tags: ['accusative', 'sg'],
+      labels: [{ label: 'object marker' }],
       glosses: [],
       entryId: null
     });
+    // A guess that would divide (vár|nak): its word is still only a guess.
+    const other = 'Ez várnak látszik.';
+    replies(other, 'várnak', 'vár', 'ADJ', { Case: 'Dat', Number: 'Sing' });
+    const guess = await resolve('várnak', other);
+    expect(guess).toMatchObject({ source: 'auto', pos: 'adj', labels: [{ label: 'to, for' }] });
+    expect(guess).not.toHaveProperty('parts');
   });
 
   it('keeps the only word of a form when the service gets its lemma wrong', async () => {
@@ -108,6 +115,87 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     }
   });
 
+  it('finds a possessive with a case ending through its possessive form, but never as certain', async () => {
+    const r = await resolve('Könyvemet', 'Könyvemet olvasom.', 0);
+    expect(r).toMatchObject({ found: true, certain: false, composed: true, source: 'dictionary', lemma: 'könyv' });
+    if (!r.found) return;
+    expect(r.tags).toEqual(['accusative', 'poss-1sg', 'sg']);
+    expect(r.labels.map((l) => l.label)).toEqual(['my', 'object marker']);
+    expect(r.parts?.map((p) => p.text)).toEqual(['Könyv', 'em', 'et']);
+    expect(service).not.toHaveBeenCalled();
+    // The stem changes: the meaning, and no division.
+    const hand = await resolve('kezemben');
+    expect(hand).toMatchObject({ composed: true, lemma: 'kéz', labels: [{ label: 'my' }, { label: 'in' }] });
+    expect(hand).not.toHaveProperty('parts');
+    expect(await resolve('könyvemat')).toEqual({ found: false });
+  });
+
+  it("takes the vowel of the ending from the word where the possessive form does not show it", async () => {
+    expect(await resolve('kávémban')).toMatchObject({ composed: true, lemma: 'kávé' });
+    expect(await resolve('kávémben')).toEqual({ found: false });
+  });
+
+  it('asks the service nothing because of readings the dictionary does not list', async () => {
+    // állatok + at (animals), or áll + atok + at (your chins, as an object).
+    const r = await resolve('állatokat', 'Szereti az állatokat.');
+    expect(r).toMatchObject({ found: true, certain: false, chosenByModel: false, lemma: 'állat' });
+    if (r.found) expect(r.candidates.map((c) => c.composed)).toEqual([undefined, true]);
+    expect(service).not.toHaveBeenCalled();
+  });
+
+  it("prefers the explanation to the pages of the form and of its possessive", async () => {
+    const db = getDb();
+    const add = async (lemma: string, gloss: string) => {
+      const word = { lemma, lemmaPlain: lemma, pos: 'noun', glosses: [gloss], glossesText: gloss, sourceUrl: 'x' };
+      return (await db.insert(dictEntries).values(word).returning())[0].id;
+    };
+    const ids: number[] = [];
+    try {
+      ids.push(await add('zzom', 'a word'));
+      ids.push(await add('zzomam', 'first-person singular single-possession possessive of zzom'));
+      ids.push(await add('zzomamban', 'inessive of zzomam'));
+      await db
+        .insert(dictForms)
+        .values({ form: 'zzomam', formPlain: 'zzomam', entryId: ids[0], tags: ['poss-1sg', 'sg'], rawTags: [] });
+      const r = await resolve('zzomamban');
+      if (!r.found) throw new Error('not found');
+      expect(r.candidates.map((c) => `${c.lemma} ${c.parts?.map((p) => p.text).join('|')}`)).toEqual(['zzom zzom|am|ban']);
+    } finally {
+      await db.delete(dictEntries).where(inArray(dictEntries.id, ids));
+    }
+  });
+
+  it('is not certain of a word that is also a possessive with a case ending', async () => {
+    // As szemét: "garbage", and "his or her eye" as an object (szem is not in the sample).
+    const db = getDb();
+    const word = (lemma: string) => ({ lemma, lemmaPlain: lemma, pos: 'noun', glosses: ['x'], glossesText: 'x', sourceUrl: 'x' });
+    const added = await db.insert(dictEntries).values([word('zzemét'), word('zzem')]).returning();
+    try {
+      const entryId = added.find((e) => e.lemma === 'zzem')!.id;
+      await db.insert(dictForms).values({ form: 'zzeme', formPlain: 'zzeme', entryId, tags: ['poss-3sg', 'sg'], rawTags: [] });
+      const r = await resolve('zzemét');
+      expect(r).toMatchObject({ found: true, certain: false, lemma: 'zzemét' });
+      if (!r.found) return;
+      expect(r.candidates.map((c) => `${c.lemma} ${c.composed} ${c.parts?.map((p) => p.text).join('|')}`)).toEqual([
+        'zzemét undefined undefined',
+        'zzem true zzem|é|t'
+      ]);
+    } finally {
+      await db.delete(dictEntries).where(inArray(dictEntries.id, added.map((e) => e.id)));
+    }
+  });
+
+  it('explains every reading, and divides only a reliable one', async () => {
+    const r = await resolve('várnak');
+    if (!r.found) throw new Error('not found');
+    expect(r.candidates.map((c) => c.labels.map((l) => l.label).join(' + ')).sort()).toEqual(['now + they', 'to, for']);
+    expect(r.candidates.every((c) => c.parts?.map((p) => p.text).join('|') === 'vár|nak')).toBe(true);
+    // Not the dictionary's spelling: explained, not divided.
+    const loose = await resolve('hazakban');
+    expect(loose).toMatchObject({ accentInsensitive: true, labels: [{ label: 'plural' }, { label: 'in' }] });
+    expect(loose).not.toHaveProperty('parts');
+  });
+
   it('strips the punctuation around a word', async () => {
     expect(await resolve('„házakban”,')).toMatchObject({ certain: true, lemma: 'ház' });
     const context = 'Ők (várnak).';
@@ -128,6 +216,9 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
       await db.insert(dictForms).values(form);
       const r = await resolve('zzfát');
       expect(r).toMatchObject({ found: true, certain: false, tags: [], formOf: ['zzfa'] });
+      const other = 'alternative form of zzfát, accusative singular of zzfa';
+      await db.update(dictEntries).set({ glosses: [other] }).where(eq(dictEntries.id, ids[0]));
+      expect((await candidates('zzfát')).candidates).toMatchObject([{ formOf: ['zzfa'] }]);
       // A suffix that describes forms is a word of its own.
       expect(await resolve('zzrag')).toMatchObject({ certain: true });
     } finally {
@@ -158,7 +249,9 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
       ids.push(await add('zzteszt', 'a'), await add('zztesztek', 'nominative plural of zzteszt'));
       const form = { form: 'zztesztek', formPlain: 'zztesztek', entryId: ids[0], tags: ['pl'] };
       await db.insert(dictForms).values({ ...form, rawTags: ['odd'], uncertain: true });
-      expect(await resolve('zztesztek')).toMatchObject({ certain: false, uncertain: true, lemma: 'zzteszt' });
+      const doubtful = await resolve('zztesztek');
+      expect(doubtful).toMatchObject({ certain: false, uncertain: true, lemma: 'zzteszt', labels: [{ label: 'plural' }] });
+      expect(doubtful).not.toHaveProperty('parts');
       // Its own dictionary form is a candidate although dict_forms does not list it.
       expect(await resolve('zzteszt')).toMatchObject({ certain: true, tags: [] });
       await db.update(dictEntries).set({ retiredAt: new Date() }).where(eq(dictEntries.id, ids[0]));
@@ -184,6 +277,8 @@ describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
     const { status, body } = await get(`form=${encodeURIComponent('házakban')}`);
     expect(status).toBe(200);
     expect(body).toMatchObject({ found: true, certain: true, lemma: 'ház', entryPath: '/dictionary/h%C3%A1z' });
+    expect(body.labels.map((l: { label: string }) => l.label)).toEqual(['plural', 'in']);
+    expect(body.parts.map((p: { text: string }) => p.text)).toEqual(['ház', 'ak', 'ban']);
     expect(body.glosses.length).toBeLessThanOrEqual(3);
     expect((await get('form=qqqqq')).body).toEqual({ found: false, form: 'qqqqq' });
     for (const bad of ['', 'form=%00', 'form=a&context=%00', 'form=a&context=x%0Ay', `form=a&context=${'a'.repeat(501)}`, 'form=a&offset=-1'])
