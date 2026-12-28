@@ -1,0 +1,89 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: can-want-must
+title: "Can, want, must: tud, akar, kell"
+summary: "Tud and akar take the endings of the person. Kell stays the same, and the person goes on the -ni form: dolgoznom kell."
+level: A2
+skill: modal-verbs
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-modal-verbs]
+related: [infinitives, present-indefinite]
+drill: drill-can-want-must
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tudok úszni"
+  - "Enni akarok"
+  - "Tudsz magyarul?"
+  - "dolgoznom kell"
+  - "dolgoznod kell"
+  - "Annának dolgoznia kell"
+  - "Itt várni kell"
+  - "Itt lehet parkolni"
+  - "Nem kell dolgoznom"
+  - "Itt nem szabad parkolni"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Tud (can, know how to) and akar (want) are ordinary verbs. They take the endings of the
+        person, and the other verb has -ni: Tudok úszni (I can swim), Enni akarok (I want to eat).
+        Tud also stands with a language: Tudsz magyarul? (Do you know Hungarian?)
+  - type: prose
+    payload:
+      text: >-
+        Kell (must, have to) works differently. In the present it is always kell, and the person
+        is usually shown on the other verb: dolgoznom kell (I have to work), dolgoznod kell (you
+        have to work). To name the person, use -nak or -nek: Annának dolgoznia kell (Anna has to
+        work). With nobody in particular, the plain -ni form is enough: Itt várni kell (You have
+        to wait here).
+  - type: prose
+    payload:
+      text: >-
+        For what is allowed, use szabad or lehet rather than tud: Szabad? (May I?), Itt lehet
+        parkolni (You can park here). For a polite wish, szeretnék (I would like) is softer than
+        akarok.
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, infinitive]
+          "3": [2sg, infinitive]
+          "4": [3sg, infinitive]
+          "5": [1pl, infinitive]
+          "6": [2pl, infinitive]
+          "7": [3pl, infinitive]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["dolgozik", "work", "dolgoznom", "dolgoznod", "dolgoznia", "dolgoznunk", "dolgoznotok", "dolgozniuk"]
+        - ["tanul", "study", "tanulnom", "tanulnod", "tanulnia", "tanulnunk", "tanulnotok", "tanulniuk"]
+        - ["pihen", "rest", "pihennem", "pihenned", "pihennie", "pihennünk", "pihennetek", "pihenniük"]
+        - ["megy", "go", "mennem", "menned", "mennie", "mennünk", "mennetek", "menniük"]
+  - type: example
+    payload:
+      hungarian: "Nem tudok jönni, dolgoznom kell."
+      english: "I can't come, I have to work."
+  - type: example
+    payload:
+      hungarian: "Mit akarsz enni?"
+      english: "What do you want to eat?"
+  - type: example
+    payload:
+      hungarian: "Annának ma dolgoznia kell."
+      english: "Anna has to work today."
+  - type: callout
+    payload:
+      text: >-
+        Kell with nem means need not: Nem kell dolgoznom is I do not have to work. For must not,
+        say nem szabad: Itt nem szabad parkolni (You must not park here).
