@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import AudioButton from '$lib/engine/components/AudioButton.svelte';
   import GradeButtons from '$lib/engine/components/GradeButtons.svelte';
@@ -15,14 +16,8 @@
   const current = $derived(data.due[index] ?? null);
   // An audio card asks by ear: the word itself shows only after the flip.
   const byEar = $derived(current?.modality === 'audio' && !!current.payload.audioUrl);
-  const shown = $derived.by(() => {
-    if (!current) return '';
-    const { front, back } = current.payload;
-    if (byEar) return flipped ? `${front} = ${back}` : 'Listen: what does it mean?';
-    return flipped ? back : front;
-  });
-
-  function grade(result: AnswerClass, selfGraded?: SelfGrade) {
+  let next = $state<HTMLElement>();
+  async function grade(result: AnswerClass, selfGraded?: SelfGrade) {
     const item = current!;
     if (index === 0) track(EVENTS.reviewSession);
     // Not awaited: retries must not hold up the next card.
@@ -37,6 +32,8 @@
     });
     flipped = false;
     index += 1;
+    await tick();
+    next?.focus();
   }
 </script>
 
@@ -47,7 +44,7 @@
   <h1 class="mt-2 text-2xl font-bold text-teal-700">Review</h1>
 
   {#if !current}
-    <p class="mt-6 text-slate-600" data-testid="review-done">
+    <p class="mt-6 text-slate-600" bind:this={next} tabindex="-1" data-testid="review-done">
       {data.due.length ? 'That’s all for now.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
@@ -55,11 +52,18 @@
       {data.due.length - index} due. Recall each word, then tap the card to check yourself.
     </p>
     <button
+      bind:this={next}
+      aria-live="polite"
       onclick={() => (flipped = !flipped)}
       class="mt-6 w-full rounded-xl border border-slate-200 bg-white p-10 text-center text-xl font-semibold text-slate-700 shadow-md hover:bg-slate-50"
     >
       <span class="sr-only">flip review card:</span>
-      {shown}
+      {#if byEar && !flipped}
+        Listen: what does it mean?
+      {:else}
+        {#if !flipped || byEar}<span lang="hu">{current.payload.front}</span>{/if}
+        {#if flipped}{byEar ? ' = ' : ''}{current.payload.back}{/if}
+      {/if}
       {#if !flipped}
         <span class="mt-1 block text-xs font-normal text-text-muted">tap to reveal</span>
       {/if}

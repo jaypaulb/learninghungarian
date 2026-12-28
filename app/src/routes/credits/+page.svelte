@@ -23,7 +23,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Credits</h1>
   <p class="mt-4 leading-relaxed">
-    Magyarul is built on other people’s work. Köszönjük! (thank you). Some of these sources are in use
+    Magyarul is built on other people’s work. <span lang="hu">Köszönjük!</span> (thank you). Some of these sources are in use
     today; others are for features still being built.
   </p>
 

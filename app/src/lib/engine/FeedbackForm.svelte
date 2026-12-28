@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
 
   let {
@@ -15,6 +16,13 @@
     small?: boolean;
   } = $props();
   const id = $props.id(); // a page can have several
+
+  let section: HTMLElement;
+  async function show(value: boolean) {
+    open = value;
+    await tick();
+    document.getElementById(value ? `${id}-message` : id)?.focus();
+  }
 
   let open = $state(false);
   let message = $state('');
@@ -36,6 +44,8 @@
         return;
       }
       status = 'sent';
+      await tick();
+      document.getElementById(id)?.focus();
     } catch {
       errorText = $offline ? NEEDS_CONNECTION : 'network error';
       status = 'error';
@@ -43,14 +53,18 @@
   }
 </script>
 
-<section class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
+<svelte:window onkeydown={(e) => {
+  if (e.key === 'Escape' && open && status !== 'sent' && status !== 'sending' && section.contains(document.activeElement)) show(false);
+}} />
+
+<section bind:this={section} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
   {#if !open}
-    <button onclick={() => (open = true)} class="{small ? 'min-h-11' : ''} text-sm text-teal-700 hover:underline">
+    <button id={id} onclick={() => show(true)} class="{small ? 'min-h-11' : ''} text-sm text-action hover:underline">
       {label}
     </button>
   {:else if status === 'sent'}
-    <p class="text-sm text-emerald-700" data-testid="feedback-sent">
-      Köszönjük! Your suggestion is queued for review. Every correction makes the course better.
+    <p class="text-sm text-success" id={id} tabindex="-1" data-testid="feedback-sent">
+      <span lang="hu">Köszönjük!</span> Your suggestion is queued for review. Every correction makes the course better.
     </p>
   {:else}
     <label class="block text-sm font-semibold text-slate-600" for="{id}-message">
@@ -64,7 +78,7 @@
       class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
       placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"
     ></textarea>
-    <label class="mt-2 flex items-center gap-2 text-xs text-slate-600">
+    <label class="mt-2 flex min-h-11 items-center gap-2 text-xs text-slate-600">
       <input type="checkbox" bind:checked={consent} />
       You may email me the outcome of this suggestion (uses your sign-in address).
     </label>
@@ -72,10 +86,11 @@
       <button
         onclick={submit}
         disabled={status === 'sending' || !message.trim()}
-        class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
+        class="rounded-md bg-action px-3 py-1 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-40"
         >Send</button
       >
-      {#if status === 'error'}<span class="text-sm text-red-600">{errorText}</span>{/if}
+      <button onclick={() => show(false)} disabled={status === 'sending'} class="min-h-11 text-sm text-action underline">Cancel</button>
+      {#if status === 'error'}<span role="alert" class="text-sm text-error">{errorText}</span>{/if}
     </div>
   {/if}
 </section>

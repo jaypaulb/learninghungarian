@@ -24,7 +24,8 @@
   {#if form?.error}<p role="alert" class="mt-3 rounded-md border border-line bg-card p-3 font-semibold">{form.error}</p>{/if}
   <p class="mt-3 text-text-muted" data-testid="estimate">{time}</p>
 
-  <div class="mt-4 rounded-xl bg-card shadow-md">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex: Arrow keys scroll the table on narrow screens. -->
+  <div class="mt-4 overflow-x-auto rounded-xl bg-card shadow-md" role="region" aria-label="Review coverage" tabindex="0">
     <table class="w-full text-xs sm:text-sm">
       <thead>
         <tr class="border-b border-line text-left">

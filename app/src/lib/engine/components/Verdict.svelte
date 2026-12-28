@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+
+  let { result, id = 'feedback', class: spacing = '' }: { result: AnswerClass | null; id?: string; class?: string } = $props();
+</script>
+
+<!-- Mount before the answer so assistive technology observes the change. -->
+<span aria-live="polite" aria-atomic="true" class={spacing}>
+  {#if result}
+    {@const message = FEEDBACK[result]}
+    <span class="text-sm" data-testid={id}>{#if message.hu}<span lang="hu">{message.hu}</span> {/if}{message.en}</span>
+  {/if}
+</span>
