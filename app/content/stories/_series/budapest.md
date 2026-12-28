@@ -71,12 +71,18 @@ Facts:
 - Episode 21: Emma goes to work by bus, and her office is in Duna utca (Duna Street). Her boss is Mr Szabó (`Szabó úr`), who wears a big black hat. Both of them slept through to the last stop.
 - Episode 22: Emma's office draws plans of houses. Lili added a garden, trees and a green frog to one of them, and Mr Szabó liked it.
 - Episode 23: Lili ate five of Kati néni's pancakes and had a stomach ache. The doctor got five pancakes too, and David got one.
+- Episode 24: Ádám plays the guitar. He practised at night for Kati néni's birthday.
+- Episode 25: Kati néni has a smartphone now and sends pictures of her cat at five in the morning.
+- Episode 26: David still trusts a paper map, and the map was right. The "red mark" they followed was a man in a red coat.
 
 Order:
 
 21. The last stop (`A2/a-vegallomas`).
 22. Two black bags (`A2/ket-fekete-taska`).
 23. Five pancakes (`A2/ot-palacsinta`).
+24. Music at night (`A2/zene-ejjel`).
+25. Auntie Kati's phone (`A2/kati-neni-telefonja`).
+26. The red mark (`A2/a-piros-jel`).
 
 ## Tone
 
