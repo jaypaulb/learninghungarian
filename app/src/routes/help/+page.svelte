@@ -124,7 +124,7 @@
       <p>
         The <a href="/dictionary" class={link}>dictionary</a> finds a Hungarian word by any of its forms, with or
         without accents, and by an English word in its meaning. Results appear as you type. The buttons below the
-        box write the nine accented letters.
+        box write the nine accented letters. Swear words and slurs are listed only when you type the word itself.
       </p>
       <p>
         A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and

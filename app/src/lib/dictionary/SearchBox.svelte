@@ -27,13 +27,24 @@
   let failure = $state('');
   const asked = $derived(value.trim());
 
-  async function look(q: string, signal: AbortSignal) {
+  // The one request at a time, whether the pause or Enter sent it.
+  let request: AbortController | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function stop() {
+    clearTimeout(timer);
+    request?.abort();
+  }
+
+  async function look(q: string) {
+    stop();
+    const { signal } = (request = new AbortController());
     failure = '';
     try {
       const res = await fetch(`/api/dictionary?${new URLSearchParams({ q })}`, { signal });
       if (res.status === 429) return void (failure = 'Too many searches. Try again in a minute.');
       if (!res.ok) throw new Error(String(res.status));
       const answer: { results: Result[] } = await res.json();
+      if (signal.aborted) return; // for a query that is no longer in the box
       results = answer.results;
       searched = q;
     } catch {
@@ -41,23 +52,16 @@
     }
   }
 
-  let request: AbortController | undefined;
   $effect(() => {
     if (!asked || asked === searched) return void (failure = '');
     const q = asked;
-    const mine = (request = new AbortController());
-    const timer = setTimeout(() => look(q, mine.signal), PAUSE);
-    return () => {
-      clearTimeout(timer);
-      mine.abort();
-    };
+    timer = setTimeout(() => look(q), PAUSE);
+    return stop;
   });
 
   function submit(e: SubmitEvent) {
     e.preventDefault();
-    if (!asked || asked === searched) return;
-    request?.abort();
-    look(asked, (request = new AbortController()).signal);
+    if (asked && asked !== searched) look(asked);
   }
 
   async function insert(letter: string) {

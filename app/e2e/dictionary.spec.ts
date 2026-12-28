@@ -76,6 +76,35 @@ test('a search that fails says so, and Enter tries it again', async ({ page }) =
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('a late answer to an earlier search does not replace the newer results', async ({ page }) => {
+  await page.goto('/dictionary');
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  let asked = false;
+  await page.route(/\/api\/dictionary\?q=house$/, async (route) => {
+    asked = true;
+    await held;
+    await route.continue().catch(() => {}); // the page has given up on it
+  });
+  // Only the first search for the newer word is answered: a second one would hide the wrong results again.
+  let newer = 0;
+  await page.route(/\/api\/dictionary\?q=haz$/, (route) => (newer++ ? undefined : route.continue()));
+  const isLate = (r: { url(): string }) => r.url().endsWith('?q=house');
+  const over = Promise.race([page.waitForEvent('requestfinished', isLate), page.waitForEvent('requestfailed', isLate)]);
+
+  await box(page).fill('house');
+  await box(page).press('Enter');
+  await expect.poll(() => asked).toBe(true);
+  await box(page).fill('haz');
+  await expect(page.getByRole('status')).toContainText('found for “haz”');
+  release();
+  await over;
+  // A round trip more, so that the page has had time to show the late answer.
+  await page.evaluate(() => fetch('/api/dictionary?q=kutya').then((r) => r.text()));
+  expect(await page.getByRole('status').textContent()).toContain('found for “haz”');
+  expect(newer).toBe(1);
+});
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
   test('the search is a plain form', async ({ page }) => {
