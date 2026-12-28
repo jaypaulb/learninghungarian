@@ -57,7 +57,7 @@ the host; Traefik gets the certificate by itself.
 The middleware in `deploy/hal/middlewares-nyolc.yml` must be in one of the stack's Traefik rule files. Then:
 
 ```bash
-on "test ! -e '$SERVICES/nyolc.yml'" &&          # never over a site that is there: that is section 6
+on "test ! -e '$SERVICES/nyolc.yml' || { echo 'The site is there already: go to section 6' >&2; exit 1; }" &&
   put deploy/hal/nyolc.yml "$SERVICES/nyolc.yml" &&
   on "bash -s -- '$COMPOSE_FILE' nyolc" < deploy/hal/add-include.sh
 ```
