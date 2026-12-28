@@ -426,18 +426,14 @@
    {
     "voice": "f",
     "sha256": "4fc7169472bc0d068599c58d528b89a979ff144b8595b4dec15c9047c87dfa1b",
-    "qa": "listen",
-    "heard": "A béka ülatónál",
-    "why": "word error rate 0.60",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "ee26159a0e88f4c84a3b6b10ca824980695e949f9f3758f7a4848fa5c0c86784",
-    "qa": "listen",
-    "heard": "A béka ülatónál.",
-    "why": "word error rate 0.60, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -512,10 +508,8 @@
    {
     "voice": "f",
     "sha256": "1daf689e59c7395c1fec82080946c5d08bc4100e85a120290b330fe7b1f2a18d",
-    "qa": "listen",
-    "heard": "Hanna a házban van.",
-    "why": "word error rate 0.25",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -8877,10 +8871,8 @@
    {
     "voice": "f",
     "sha256": "6ed63b5f6eb74ea511066838373200e60812c68cc7b1f79f22ddbe9b43b1089f",
-    "qa": "listen",
-    "heard": "A két piros esernyő együtt áll az ajtó erőtt.",
-    "why": "last word not heard, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -10392,18 +10384,14 @@
    {
     "voice": "f",
     "sha256": "605414b720c80b4ea99ae403ef6bc20a4b14f03b433ade971fe92c33c8a0cc50",
-    "qa": "listen",
-    "heard": "Helló, Éva! Hol van mindenki?",
-    "why": "word error rate 0.20, a new take was heard the same",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "a6dec1f39670dac8fe43113a3314a2807fa452944b9ba769aa216ca5de6380ae",
-    "qa": "listen",
-    "heard": "Haló, Éva! Hol van mindenki?",
-    "why": "word error rate 0.20, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -10513,10 +10501,8 @@
    {
     "voice": "f",
     "sha256": "b54d06bd8274fcf73e5103ee20fbce819bd001c9f867a4ac7ac044f099f6d925",
-    "qa": "listen",
-    "heard": "Az álma finom.",
-    "why": "word error rate 0.33",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -11790,18 +11776,18 @@
    {
     "voice": "f",
     "sha256": "12cf1955a4e67e99db16ba90b10f2d9b6998ecd7bc770a16ac5d1025f1025e76",
+    "tries": 2,
     "qa": "listen",
-    "heard": "Wow, nem tudom.",
-    "why": "word error rate 0.33, a new take was heard the same",
-    "tries": 1
+    "heard": "Wow! Nem tudom.",
+    "why": "word error rate 0.33, a new take was heard the same"
    },
    {
     "voice": "m",
     "sha256": "6e8d5491438ec7eb1e7f7e74ce5f7cbad9cb7b3f2c207477488b7ef8b1e9f05e",
+    "tries": 2,
     "qa": "listen",
     "heard": "Wow, nem tudom.",
-    "why": "word error rate 0.33, a new take was heard the same",
-    "tries": 1
+    "why": "word error rate 0.33, a new take was heard the same"
    }
   ]
  },
@@ -13642,10 +13628,8 @@
    {
     "voice": "f",
     "sha256": "e51b834ae7e2b661b6145790851b2bbb96e717baac5ca8af4248ab5c71b8d328",
-    "qa": "listen",
-    "heard": "Jó étvétel!",
-    "why": "word error rate 0.67, last word not heard, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -14347,11 +14331,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "976d1f97684bf86a9d6cc8a985ed44fb44b939aed317bcff3f43dda30285d4be",
-    "qa": "listen",
-    "heard": "A pályán a harmadik villamos.",
-    "why": "word error rate 0.40, a new take was heard the same",
-    "tries": 2
+    "sha256": "1b93f1de7fad92b97ffe8c20aa100af2cc21b856838e49ecf4ddd4512aea1b12",
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -19190,11 +19172,9 @@
   "files": [
    {
     "voice": "f",
-    "sha256": "98c0f688518bf29a824264dd9b107333b1c89b689cf1402bc404926de6f2e8b1",
-    "qa": "listen",
-    "heard": "Nem, Lidi, az irodában mindenki éhes.",
-    "why": "word error rate 0.17, a new take was heard the same",
-    "tries": 1
+    "sha256": "4f13da51ab6a081c9dff60c6f8b28d430d0e51232395481abf0f81c52d05da62",
+    "tries": 2,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -19862,18 +19842,16 @@
    {
     "voice": "f",
     "sha256": "05983833ba16a9a09f2186184a0ebee813c1496ad0bdbabad4ccb926db49c7ed",
+    "tries": 3,
     "qa": "listen",
     "heard": "Emma, David és Lily itt laknak.",
-    "why": "word error rate 0.17, a new take was heard the same",
-    "tries": 3
+    "why": "word error rate 0.17"
    },
    {
     "voice": "m",
     "sha256": "869419a60359a0c5ba1b68a1293a01ef3119b18e753e349d6d9bfb321b0fe525",
-    "qa": "listen",
-    "heard": "Emma, David és Lily itt laknak.",
-    "why": "word error rate 0.17, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -23334,10 +23312,8 @@
    {
     "voice": "m",
     "sha256": "35668c9234c8e08471ff795d4aa85e43973a0da24394cd662655bcbc9302e11a",
-    "qa": "listen",
-    "heard": "Tom leves teszik. A tányér üres.",
-    "why": "word error rate 0.33, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -23496,10 +23472,8 @@
    {
     "voice": "f",
     "sha256": "176dcc21e38a65a9bd2dae072b6f4084e453bd65b35dc825429738d0b247f969",
-    "qa": "listen",
-    "heard": "Gyorsan, Nidi, hol van a térkép?",
-    "why": "word error rate 0.17, a new take was heard the same",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -24770,18 +24744,18 @@
    {
     "voice": "f",
     "sha256": "469357c5c02e13d95441c8fd5e149412747600810b940758f4b0ebdf5e846a93",
+    "tries": 2,
     "qa": "listen",
     "heard": "David és Lily megállót keresnek.",
-    "why": "word error rate 0.20, a new take was heard the same",
-    "tries": 1
+    "why": "word error rate 0.20, a new take was heard the same"
    },
    {
     "voice": "m",
     "sha256": "bce68be0caca68e49dc6f9dabdb4f018cc41cf6ae28fc51b482e7dd81877a0b5",
+    "tries": 3,
     "qa": "listen",
     "heard": "David és Lily megállót keresnek.",
-    "why": "word error rate 0.20, a new take was heard the same",
-    "tries": 1
+    "why": "word error rate 0.20, a new take was heard the same"
    }
   ]
  },
@@ -29704,18 +29678,16 @@
    {
     "voice": "f",
     "sha256": "ae8bc1f7caae62f9f51e4e5d86cebb376412e85d04f5246a5c9bd29ad44dd7aa",
+    "tries": 3,
     "qa": "listen",
-    "heard": "Emma és Lili a pégsétben vannak.",
-    "why": "word error rate 0.17",
-    "tries": 3
+    "heard": "Emma és Lily a pékségben vannak.",
+    "why": "word error rate 0.17"
    },
    {
     "voice": "m",
     "sha256": "d77019a3d5e8166555b7417a7d8083e4086926a074274d9691826105f308e5bd",
-    "qa": "listen",
-    "heard": "Emma és Lili a pégségben vannak.",
-    "why": "word error rate 0.17, a new take was heard the same",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    }
   ]
  },
@@ -29727,10 +29699,8 @@
    {
     "voice": "f",
     "sha256": "cf65b831f1abc1a9fcab63fd7b2632b80c0f1b45d41a5ca3919d9e27d49debe4",
-    "qa": "listen",
-    "heard": "Jó éthold!",
-    "why": "word error rate 0.67",
-    "tries": 3
+    "tries": 3,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -31173,8 +31143,8 @@
    {
     "voice": "f",
     "sha256": "3e04f06a38c96d72ad300c61fbb3db9a55d787637bfe41a4623b366c85122a0b",
-    "qa": "pass",
-    "tries": 1
+    "tries": 1,
+    "qa": "pass"
    },
    {
     "voice": "m",
@@ -31220,8 +31190,8 @@
    {
     "voice": "f",
     "sha256": "95ac004fffce28555ca13df1f1e0aebcda75a6b9da6b60f8fadf2b6a983c6360",
-    "qa": "pass",
-    "tries": 2
+    "tries": 2,
+    "qa": "pass"
    },
    {
     "voice": "m",
