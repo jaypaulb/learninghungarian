@@ -1,0 +1,118 @@
+{
+  "qwen2.5-7b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "qwen2.5:7b-instruct",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true
+  },
+  "gemma4-12b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "gemma4:12b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  },
+  "gemma4-26b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "gemma4:26b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  },
+  "gemma4-31b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "gemma4:31b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  },
+  "qwen3.8-27b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "qwen3.8:27b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  },
+  "eurollm-22b": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q4_K_M",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true
+  },
+  "claude-haiku-5.5": {
+    "baseUrl": "https://api.anthropic.com/v1",
+    "model": "claude-haiku-5-5",
+    "apiKeyEnv": "AI_BENCH_ANTHROPIC_KEY",
+    "maxTokens": 4000,
+    "priceInPerMillion": 0.1,
+    "priceOutPerMillion": 0.5,
+    "pricingPage": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "priceReadOn": "2026-12-27"
+  },
+  "claude-sonnet-5.6": {
+    "baseUrl": "https://api.anthropic.com/v1",
+    "model": "claude-sonnet-5-6",
+    "apiKeyEnv": "AI_BENCH_ANTHROPIC_KEY",
+    "maxTokens": 4000,
+    "priceInPerMillion": 2,
+    "priceOutPerMillion": 10,
+    "pricingPage": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "priceReadOn": "2026-12-27"
+  },
+  "gemma4-26b-thinking": {
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "gemma4:26b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "maxTokens": 6000
+  },
+  "gemma4-26b-cpu": {
+    "baseUrl": "http://127.0.0.1:11435/v1",
+    "model": "gemma4:26b",
+    "priceInPerMillion": 0,
+    "priceOutPerMillion": 0,
+    "pricingPage": "none: runs on our own hardware",
+    "priceReadOn": "2026-12-27",
+    "sendSeed": true,
+    "warmUp": true,
+    "extraBody": {
+      "reasoning_effort": "none"
+    }
+  }
+}
