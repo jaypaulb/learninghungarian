@@ -223,9 +223,9 @@ async function main() {
       absent++;
       continue;
     }
-    const generated = (clip.voice === 'd' || clip.voice in VOICES) && !clip.source && !clip.sourceUrl;
+    const generated = !clip.source && !clip.sourceUrl;
     const padding = generated ? PADDING : 0;
-    const mayBuy = generated && bundleOf(entry, clip) !== GIT_BUNDLE;
+    const mayBuy = generated && (clip.voice === 'd' || clip.voice in VOICES) && bundleOf(entry, clip) !== GIT_BUNDLE;
     const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
 
     if (dry) {

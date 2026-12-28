@@ -2,7 +2,7 @@
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { renameSync, rmSync } from 'node:fs';
-import { dialogueLines, MODEL, VOICES } from './audio-lib.mjs';
+import { dialogueLines, MODEL, PIPER_VOICES, VOICES } from './audio-lib.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
 // Checked before it goes near a header: Node's error for a bad header value prints the value.
@@ -53,9 +53,21 @@ function dialogue(/** @type {string} */ text) {
   });
 }
 
-/** A new take of `text` for a voice key: `d` is a dialogue, the others one of VOICES. */
+/** From services/tts (`scripts/dev-setup.sh --with-tts`), on this machine and without charge. */
+async function piper(/** @type {string} */ voice, /** @type {string} */ text) {
+  if (!process.env.TTS_BASE_URL) throw new Error('TTS_BASE_URL is not set: the Piper voices need scripts/dev-setup.sh --with-tts');
+  const res = await fetch(`${process.env.TTS_BASE_URL}/speak`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, voice: voice.replace('piper-', '') })
+  });
+  if (!res.ok) throw new Error(`The speech service answered ${res.status} for "${text}" (${voice})`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/** A new take of `text` for a voice key: `d` is a dialogue, `piper-…` the speech service, the others one of VOICES. */
 export const synth = (/** @type {string} */ voice, /** @type {string} */ text) =>
-  voice === 'd' ? dialogue(text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
+  voice === 'd' ? dialogue(text) : PIPER_VOICES.includes(voice) ? piper(voice, text) : speech(/** @type {Record<string, { id: string }>} */ (VOICES)[voice].id, text);
 
 // eleven_v3 sometimes appends a long silence then a stray breath/sound after short words.
 // Cut at the first silence >= 1s, keep 0.35s of tail. Single words only: a sentence

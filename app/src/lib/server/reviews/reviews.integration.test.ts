@@ -71,6 +71,26 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     await getDb().delete(reviewQueueItems).where(eq(reviewQueueItems.kind, kind));
   });
 
+  it('takes a plain “no” for a clip, and gives a listener only clips', async () => {
+    const { id } = await reviewer();
+    const ownerId = `clips-${randomUUID()}`;
+    const [clip] = await getDb()
+      .insert(reviewQueueItems)
+      .values({ kind: 'audio', ownerId, ref: 'f/kor', hu: 'kor', audioUrl: '/audio/f/x.mp3', contentHash: randomUUID() })
+      .returning();
+    await getDb().insert(reviewQueueItems).values({ kind, ownerId, ref: 'x', hu: 'kor', contentHash: randomUUID() });
+    try {
+      expect(await nextItem([], [ownerId], true)).toMatchObject({ id: clip.id, kind: 'audio' });
+      expect(await recordReview(id, { itemId: clip.id, state: '0.0', verdict: 'fix' })).toBe('saved');
+      expect(await nextItem([], [ownerId], true)).toBeNull();
+      expect((await nextItem([], [ownerId]))?.kind).toBe(kind);
+      expect((await flagged()).find((f) => f.hash === clip.contentHash)).toMatchObject({ correction: null, note: null, places: [{ kind: 'audio', ref: 'f/kor' }] });
+      expect((await answered('kor', 1000)).find((a) => a.hash === clip.contentHash)).toMatchObject({ audioUrl: '/audio/f/x.mp3', verdict: 'fix' });
+    } finally {
+      await getDb().delete(reviewQueueItems).where(eq(reviewQueueItems.ownerId, ownerId));
+    }
+  });
+
   it('queues sentences only, and keeps a confirmation with its wording', async () => {
     const { id } = await reviewer();
     await importLines([first, second]);

@@ -11,12 +11,16 @@ const skipped = (url: URL) =>
     .filter((n) => Number.isInteger(n) && n > 0 && n < 2 ** 31)
     .slice(-200);
 
+/** `?kind=audio`: a listener confirms sound clips and nothing else. */
+const onlyClips = (url: URL) => url.searchParams.get('kind') === 'audio';
+
 export const load: PageServerLoad = async ({ locals, url }) => {
   const user = requireReviewer(locals.user);
   const skip = skipped(url);
   const last = await lastAnswer(user.id);
   return {
-    item: await nextItem(skip),
+    item: await nextItem(skip, undefined, onlyClips(url)),
+    onlyClips: onlyClips(url),
     skip,
     confirmedToday: await confirmedToday(user.id),
     last: last && { id: last.id, hu: last.hu, verdict: last.verdict }
@@ -35,7 +39,8 @@ function answer(result: keyof typeof MESSAGES | 'saved' | 'forbidden', url: URL)
   const moved = result === 'no-item' || result === 'stale';
   if (result !== 'saved') return fail(moved ? 409 : 400, { error: MESSAGES[result], moved });
   const skip = skipped(url);
-  redirect(303, skip.length ? `/review-queue?skip=${skip.join('.')}` : '/review-queue');
+  const query = [...(onlyClips(url) ? ['kind=audio'] : []), ...(skip.length ? [`skip=${skip.join('.')}`] : [])].join('&');
+  redirect(303, `/review-queue${query && `?${query}`}`);
 }
 
 async function read({ locals, request }: RequestEvent) {

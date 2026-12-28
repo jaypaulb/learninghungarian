@@ -6,10 +6,10 @@
   const columns = ['items', 'confirmed', 'flagged', 'remaining'] as const;
   const time = $derived(
     data.minutesLeft === null
-      ? 'No estimate yet: it needs a few answers in a row.'
+      ? 'No estimate yet: it needs a few answers to sentences in a row.'
       : data.minutesLeft < 90
-        ? `About ${data.minutesLeft} minutes of reviewing left, at the pace so far.`
-        : `About ${Math.round(data.minutesLeft / 60)} hours of reviewing left, at the pace so far.`
+        ? `About ${data.minutesLeft} minutes of sentences left to review, at the pace so far.`
+        : `About ${Math.round(data.minutesLeft / 60)} hours of sentences left to review, at the pace so far.`
   );
 </script>
 
@@ -47,18 +47,22 @@
           <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left">All, each sentence once</th>
           {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.total[c]}</td>{/each}
         </tr>
+        <tr class="border-t border-line" data-testid="coverage-audio">
+          <th scope="row" colspan="2" class="px-1 sm:px-2 py-2 text-left font-normal">Sound clips, each once (not in the numbers above)</th>
+          {#each columns as c}<td class="px-1 sm:px-2 py-2 text-right tabular-nums">{data.audio[c]}</td>{/each}
+        </tr>
       </tfoot>
     </table>
   </div>
 
   <h2 class="mt-8 text-lg font-semibold">Corrections proposed ({data.flagged.length})</h2>
   <p class="text-sm text-text-muted">
-    Nothing here has changed the site. To apply one, edit the YAML file (docs/content-authoring.md, “Native review”).
+    Nothing here has changed the site. To apply one, edit the YAML file; for a clip, make a new one (docs/content-authoring.md, “Native review”).
   </p>
   <ul class="mt-3 space-y-3">
     {#each data.flagged as f (f.id)}
       <li class="rounded-xl bg-card p-4 shadow-md" data-testid="flagged">
-        <p><span class="text-xs font-semibold uppercase text-text-muted">Now</span> <span lang="hu" class="break-words">{f.hu}</span></p>
+        <p><span class="text-xs font-semibold uppercase text-text-muted">{f.places.some((p) => p.kind === 'audio') ? 'Clip refused' : 'Now'}</span> <span lang="hu" class="break-words">{f.hu}</span></p>
         {#if f.correction}<p><span class="text-xs font-semibold uppercase text-text-muted">Proposed</span> <span lang="hu" class="whitespace-pre-line break-words font-semibold">{f.correction}</span></p>{/if}
         {#if f.note}<p><span class="text-xs font-semibold uppercase text-text-muted">Note</span> <span class="whitespace-pre-line break-words">{f.note}</span></p>{/if}
         <ul class="mt-2 text-sm">
@@ -104,6 +108,7 @@
         <span class="min-w-0 break-words">
           <span lang="hu">{a.hu}</span>
           {#if a.en}<span class="block whitespace-pre-line text-sm text-text-muted">{a.en}</span>{/if}
+          {#if a.audioUrl}<span class="block break-all text-sm text-text-muted">clip {a.audioUrl}</span>{/if}
           <span class="text-xs font-semibold uppercase text-text-muted">{a.verdict === 'ok' ? 'confirmed' : 'flagged'}</span>
         </span>
         <form method="POST" action="?/again" use:enhance>

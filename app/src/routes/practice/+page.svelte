@@ -12,7 +12,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Practice <span lang="hu" class="font-normal text-text-muted">Gyakorlás</span></h1>
   <p class="mt-2 leading-relaxed">
-    Short rounds of ten questions, each on one point. {#if data.user}What you get wrong comes back first in the next round.{:else}You can practise without an account, but your answers are not kept.
+    Short rounds of ten or twenty questions, each on one point. {#if data.user}What you get wrong comes back first in the next round.{:else}You can practise without an account, but your answers are not kept.
       <a href="/login" class="font-semibold text-action underline">Sign in</a> to see your score and get suggestions.{/if}
   </p>
 
@@ -36,7 +36,8 @@
           <li class="flex flex-wrap items-center justify-between gap-x-4 px-5 py-3">
             <a href="/practice/{drill.id}" class="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{drill.title}</a>
             {#if drill.status === 'draft'}<span class="rounded-full bg-warning-tint px-2 py-0.5 text-xs text-warning-strong">draft</span>{/if}
-            {#if data.user}
+            {#if drill.checking}<span class="rounded-full bg-info-tint px-2 py-0.5 text-xs text-info-strong">Being checked by native speakers</span>{/if}
+            {#if data.user && !drill.checking}
               <p class="w-full text-sm text-text-muted">
                 {drill.skillName}: {drill.score === null ? 'not tried yet' : `your score is ${Math.round(drill.score * 100)}%`}
               </p>

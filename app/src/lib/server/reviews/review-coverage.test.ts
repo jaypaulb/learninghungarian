@@ -113,7 +113,8 @@ function swaps(value: any, path: Path = []): { path: Path; other: Path }[] {
     const [[, a], [, b]] = value.pairs;
     out.push({ path: [...path, 'right', a], other: [...path, 'right', b] });
   }
-  if (value.pairs) {
+  // The two words of a sound pair each stand with their own meaning, whose swap is found below.
+  if (value.pairs && typeof value.pairs[0][1] === 'number') {
     // Which answer belongs to which item is a list of numbers.
     out.push({ path: [...path, 'pairs', 0, 1], other: [...path, 'pairs', 1, 1] });
   }
