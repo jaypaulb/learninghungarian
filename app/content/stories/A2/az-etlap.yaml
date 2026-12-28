@@ -125,7 +125,7 @@ sentences:
       - { t: "étvágyat", g: "appetite (object)", lemma: "étvágy", parts: ["étvágy", "at"] }
   - id: s10
     hu: "– Egy „Jó étvágyat”? – kérdezte."
-    en: "\"One 'Enjoy your meal'?\" he asked."
+    en: "\"One enjoy-your-meal?\" he asked."
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "Jó", g: "good", lemma: "jó" }
@@ -153,7 +153,7 @@ sentences:
       - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
   - id: s13
     hu: "– Egy „Jó étvágyat” az ablaknál! – mondta."
-    en: "\"One 'Enjoy your meal' by the window!\" he said."
+    en: "\"One enjoy-your-meal by the window!\" he said."
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "Jó", g: "good", lemma: "jó" }
@@ -226,7 +226,7 @@ sentences:
       - { t: "étlapot", g: "menu (object)", lemma: "étlap", parts: ["étlap", "ot"] }
   - id: s19
     hu: "– Négy „Jó étvágyat” kérünk! – mondták."
-    en: "\"Four orders of 'Enjoy your meal', please!\" they said."
+    en: "\"Four enjoy-your-meals, please!\" they said."
     tokens:
       - { t: "Négy", g: "four", lemma: "négy" }
       - { t: "Jó", g: "good", lemma: "jó" }
