@@ -17,8 +17,10 @@ export default defineConfig({
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',
     // Tests must never play sound on the machine that runs them. Each browser ignores the other's setting.
+    // --mute-audio alone still opens a sound device and keeps its time: a null device ends a clip at once.
+    // Firefox needs helpers/test.ts as well.
     launchOptions: {
-      args: ['--mute-audio'],
+      args: ['--mute-audio', '--disable-audio-output'],
       firefoxUserPrefs: { 'media.volume_scale': '0.0' }
     }
   }

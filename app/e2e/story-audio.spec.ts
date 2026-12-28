@@ -101,6 +101,7 @@ test('the speed holds from clip to clip, keeps the pitch, and changes in the mid
   const speed = (name: string) => bar(page).getByRole('button', { name, exact: true });
   await expect(speed('1×')).toHaveAttribute('aria-pressed', 'true');
   await speed('0.75×').click();
+  await element(page, (a) => void (a.loop = true)); // no clip ends, however slow the machine
   await play(page).click();
   const now = () => element(page, (a) => [a.playbackRate, a.preservesPitch, a.paused]);
   expect(await now()).toEqual([0.75, true, false]);

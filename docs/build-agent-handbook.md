@@ -134,7 +134,7 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Firefox** runs only `story-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
 - **Six unit test workers** (`app/vite.config.ts`), for the same reason as the four browser workers below. If a unit test times out, look for a wait or for too much work; do not raise its limit.
 - **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
-- **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
+- **No sound, and no sound device.** Browsers in tests are muted: `--mute-audio` and `--disable-audio-output` for Chromium, and `media.volume_scale` set to `0.0` for Firefox, all in `app/playwright.config.ts`. In Firefox `e2e/helpers/test.ts` also mutes each audio element, because volume 0 still opens a device. The tests pass on a machine that has none. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
 
 `docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
 
