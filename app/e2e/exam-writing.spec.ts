@@ -8,7 +8,7 @@ import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
-import { MAX_TEXT } from '../src/lib/engine/exam-rules';
+import { GRACE_MS, MAX_TEXT } from '../src/lib/engine/exam-rules';
 
 const EXAM = '/exams/fixture-writing';
 const TEXT = 'Kedves Balázs! Örülök, hogy jössz. Májusban gyere, mert akkor szép az idő.\nHozz kabátot! Üdv: Sam';
@@ -120,6 +120,53 @@ test('what is typed while a save hangs is sent at zero, inside the grace time', 
   release();
 });
 
+const toZero = async (page: Page) => {
+  const [m, s] = (await page.getByTestId('clock').innerText()).split(':').map(Number);
+  await page.clock.fastForward(m * 60_000 + s * 1000);
+};
+
+test('the last save at zero says that another tab holds a newer text, and does not hand in over it', async ({ page }) => {
+  await page.clock.install();
+  await toWriting(page);
+  const id = await attemptId(page);
+  let first = true;
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/run/answer', async (route) => {
+    if (first) {
+      first = false;
+      await held;
+    }
+    await route.continue().catch(() => {});
+  });
+  await box(page, 1).fill(TEXT);
+  const newer = await page.request.post(`${EXAM}/run/answer`, {
+    data: { attemptId: id, sectionId: 'writing', answers: { advice: SECOND }, revisions: { advice: Date.now() + 3_600_000 } }
+  });
+  expect(newer.status()).toBe(200);
+  await toZero(page);
+  await expect(page.getByRole('alert')).toContainText('A newer answer from another tab');
+  await page.clock.fastForward(GRACE_MS + 2000);
+  await expect(box(page, 1)).toHaveValue(TEXT); // still in front of the learner
+  expect(page.url()).toContain('/run');
+  release();
+});
+
+test('a refusal that the last save resolves lets the section be handed in', async ({ page, context }) => {
+  await page.clock.install();
+  await toWriting(page);
+  const [mine] = (await context.cookies()).filter((c) => c.name === 'lh_account');
+  await context.addCookies([{ ...mine, value: 'somebody-else' }]);
+  await box(page, 1).fill(TEXT);
+  await expect(page.getByText('was not counted')).toBeVisible();
+  await context.addCookies([mine]); // signed in again, in another tab
+  await toZero(page);
+  await expect(page.getByText('was not counted')).toHaveCount(0);
+  await page.clock.fastForward(GRACE_MS + 2000);
+  await page.waitForURL(/\/results\//);
+  await expect(page.locator('[data-task="advice"]').getByTestId('marked-text')).toHaveText(TEXT);
+});
+
 test('a text longer than the limit is stored cut, never refused', async ({ page }) => {
   await toWriting(page);
   const id = await attemptId(page);
@@ -133,6 +180,9 @@ test('a text longer than the limit is stored cut, never refused', async ({ page 
 test('a finished exam is scored on the five criteria and judged', async ({ page }) => {
   await page.goto(EXAM);
   await expect(page.getByTestId('writing-before')).toContainText('sent to an AI provider');
+  await page.goto(`${EXAM}/run`);
+  await expect(page.getByTestId('exam-notice')).toContainText('study aid');
+  await expect(page.getByRole('link', { name: 'ECL exam regulations' })).toBeVisible();
   await toWriting(page);
   await expect(page.getByTestId('writing-marking')).toContainText('leave out anything private');
   await expect(box(page, 1)).toHaveAttribute('spellcheck', 'false');
@@ -169,6 +219,8 @@ test('a finished exam is scored on the five criteria and judged', async ({ page 
   await waitForHydration(page);
   await expect(page.locator('[data-section="writing"]')).toContainText('15 of 25 points');
   expect(asked).toBe(0);
+  await page.goto(EXAM);
+  await expect(page.getByTestId('past-attempts')).toContainText('Writing was scored by an AI model');
 });
 
 test('a text started without the notice about the AI is never sent to one', async ({ page }) => {
@@ -213,6 +265,9 @@ test.describe('with the AI off', () => {
     await expect(page.locator('[data-task="forum"]')).toContainText('0 words');
     await expectNoA11yViolations(page);
     await shots(page, 'E07', 'result-ai-off', first.getByTestId('self-check'));
+    await page.goto(site.url + EXAM);
+    await expect(page.getByTestId('past-attempts')).toContainText('Writing was not scored');
+    await shots(page, 'E07', 'history-ai-off', page.getByTestId('past-attempts'));
     // The manual's picture is this state: it is what the live site shows.
     for (const width of [390, 1280]) {
       copyFileSync(

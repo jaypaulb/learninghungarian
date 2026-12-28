@@ -73,8 +73,9 @@ export function readReply(raw: string, prompt: WritingPrompt, text: string) {
   if (!parsed.success || (prompt.kind === 'exam' && !parsed.data.scores)) return null;
 
   const quoted: Correction[] = parsed.data.corrections
-    // A quotation that is not in the text was made up.
-    .filter((c) => c.original.trim() && text.includes(c.original) && c.corrected !== c.original)
+    // A quotation that is not in the text was made up. Half a letter of it is "in" the text, and
+    // PostgreSQL refuses to store it.
+    .filter((c) => c.original.trim() && !UNWRITABLE.test(c.original) && text.includes(c.original) && c.corrected !== c.original)
     .map((c) => ({ ...c, skill: c.skill && SKILL_IDS.has(c.skill) ? c.skill : null }));
   // One that overlaps an earlier one cannot be marked in the text, so it is neither shown nor counted.
   const marked = new Set(segments(text, quoted).map((s) => s.correction));

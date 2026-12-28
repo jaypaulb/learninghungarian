@@ -2,6 +2,7 @@
  * Marks the texts of a finished mock exam with the `exam_scoring` job, and says where each writing
  * section stands. The marker itself is the writing lab's (`server/ai/writing.ts`).
  */
+import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
@@ -74,17 +75,19 @@ export async function markWriting(userId: string, examId: string, attemptId: str
   // What the learner was not told would go to an AI never does.
   if (!attempt.state.aiNotice || !(await aiAvailable('exam_scoring'))) return { busy: false };
 
+  const me = randomUUID(); // only the claim's owner refreshes or removes it
   const claim = await change(attemptId, (scores) => {
-    if (scores.marking && Date.now() - scores.marking < STALE_MS) return 'busy' as const;
+    if (scores.marking && Date.now() - scores.marking.at < STALE_MS) return 'busy' as const;
     if (scores.markingFailed && !retry) return [];
     const tasks = allTasks(attempt.state.paper).filter((t) => !scores.writing?.[t.id]);
-    if (tasks.length) scores.marking = Date.now();
+    if (tasks.length) scores.marking = { by: me, at: Date.now() };
     delete scores.markingFailed;
     return tasks;
   });
   if (claim === 'busy') return { busy: true };
+  if (!claim?.length) return { busy: false };
 
-  for (const task of claim ?? []) {
+  for (const task of claim) {
     const text = (attempt.answers[task.id] as string | undefined) ?? '';
     let mark: TaskMark;
     try {
@@ -96,20 +99,27 @@ export async function markWriting(userId: string, examId: string, attemptId: str
         });
         mark = { corrections, praise, scores: scores! }; // an exam prompt's reply always has scores
       }
+      // Inside the try: a mark that cannot be stored must not leave the text "being marked".
+      const mine = await change(attemptId, (scores) => {
+        (scores.writing ??= {})[task.id] = mark;
+        applyMarks(attempt.state.paper, scores);
+        if (scores.marking?.by !== me) return false;
+        scores.marking.at = Date.now();
+        return true;
+      });
+      if (!mine) return { busy: false }; // taken over as stale: the other request goes on
     } catch (e) {
       if (!(e instanceof QuotaError) && !(e instanceof AiUnavailableError)) console.error('exam scoring:', e);
       await change(attemptId, (scores) => {
+        if (scores.marking?.by !== me) return;
         scores.markingFailed = e instanceof QuotaError ? 'limit' : 'failed';
         delete scores.marking;
       });
       return { busy: false };
     }
-    await change(attemptId, (scores) => {
-      (scores.writing ??= {})[task.id] = mark;
-      scores.marking = Date.now();
-      applyMarks(attempt.state.paper, scores);
-    });
   }
-  await change(attemptId, (scores) => void delete scores.marking);
+  await change(attemptId, (scores) => {
+    if (scores.marking?.by === me) delete scores.marking;
+  });
   return { busy: false };
 }

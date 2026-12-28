@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import ExamSection from '$lib/exams/ExamSection.svelte';
   import SectionList from '$lib/exams/SectionList.svelte';
 
@@ -48,7 +49,7 @@
       <li>Answers are saved as you give them. You see which were right only at the end.</li>
       <li>A recording can be played only the number of times shown next to it.</li>
       <li>In this mock a short answer scores only with its accents right.</li>
-      {#if hasWriting}<li>Writing is typed here, without a dictionary. The real ECL writing module allows a printed general one.</li>{/if}
+      {#if hasWriting}<li>Writing is typed here, without a dictionary. The real ECL writing module allows a printed general one (<a href="https://eclexam.eu/exam-regulation/" rel="external" class="text-action underline">ECL exam regulations</a>).</li>{/if}
     </ul>
     {#if data.sections.some((s) => s.available)}
       <form method="POST" action={data.attempt ? '?/begin' : '?/start'} class="mt-6">
@@ -63,4 +64,6 @@
       <p class="mt-6">No part of this exam is available yet.</p>
     {/if}
   {/if}
+
+  <ExamNotice kinds={[data.paper.exam]} />
 </main>

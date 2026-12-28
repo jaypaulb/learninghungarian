@@ -121,38 +121,46 @@
 
   const NOT_COUNTED = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
 
+  // The one reading of the server's reply to a save, for the queue and for the last save at zero.
+  async function send(ids: string[]): Promise<'taken' | 'refused' | 'failed'> {
+    const sent = ids.map((id) => [id, revisions[id]] as const);
+    const res = await post(ids);
+    // Read before any revision is compared: the learner can change an answer during any `await`,
+    // and nothing may come between comparing and taking the answer off the list.
+    const reply = await res?.json().catch(() => null);
+    const waiting = sent.filter(([id]) => unconfirmed.has(id));
+    if (res?.status === 409 || res?.status === 412) {
+      if (!waiting.length) return 'taken'; // a later request got these in
+      // Closed, or another account (412: AccountCheck.svelte did not even send it). What was in hand was not taken, and the learner must hear it.
+      refused = NOT_COUNTED;
+      if (res.status === 409 && reply?.code !== 'wrong_account') {
+        unconfirmed.clear(); // closed for good: nothing to bring back after a reload
+        keep();
+      }
+      return 'refused';
+    }
+    const taken = res?.ok && reply;
+    unsaved = !taken;
+    if (!taken) return 'failed';
+    if (refused === NOT_COUNTED) refused = ''; // signed in again: it counts after all
+    for (const [id, revision] of waiting) {
+      if (revisions[id] !== revision) continue; // changed since: it goes again
+      if (reply.stale.includes(id)) refused = 'A newer answer from another tab is the one saved.';
+      unconfirmed.delete(id);
+    }
+    keep();
+    return 'taken';
+  }
+
   async function save() {
     if (sending) return;
     sending = true;
     try {
       while (unconfirmed.size) {
-        const id = unconfirmed.values().next().value!;
-        const revision = revisions[id];
-        const res = await post([id]);
-        // Read before the revision is compared: the learner can change the answer during any `await`,
-        // and nothing may come between comparing and taking the answer off the list.
-        const reply = await res?.json().catch(() => null);
-        if (res?.status === 409 || res?.status === 412) {
-          // Closed, or another account (412: AccountCheck.svelte did not even send it). The answer in hand was not taken, and the learner must hear it.
-          refused = NOT_COUNTED;
-          if (res.status === 409 && reply?.code !== 'wrong_account') {
-            unconfirmed.clear(); // closed for good: nothing to bring back after a reload
-            keep();
-          }
-          return; // what is still on the list goes with the next answer
-        }
-        const taken = res?.ok && reply;
-        unsaved = !taken;
+        const outcome = await send([unconfirmed.values().next().value!]);
+        if (outcome === 'refused') return; // what is still on the list goes with the next answer
         // Whatever else was not accepted is tried again, never dropped.
-        if (!taken) await new Promise((resolve) => setTimeout(resolve, 1000));
-        else {
-          if (refused === NOT_COUNTED) refused = ''; // signed in again: it counts after all
-          if (revisions[id] === revision) {
-            if (reply.stale.length) refused = 'A newer answer from another tab is the one saved.';
-            unconfirmed.delete(id);
-            keep();
-          }
-        }
+        if (outcome === 'failed') await new Promise((resolve) => setTimeout(resolve, 1000));
       }
     } finally {
       sending = false;
@@ -162,11 +170,7 @@
   // At zero the queue may still be waiting for an older save, and what was typed since would reach the
   // server after its grace time. So it goes at once; revisions keep the two in order.
   async function lastSave() {
-    const ids = [...unconfirmed];
-    if (!ids.length || !(await post(ids))?.ok) return;
-    for (const id of ids) unconfirmed.delete(id); // nothing is typed after zero
-    unsaved = false;
-    keep();
+    if (unconfirmed.size && (await send([...unconfirmed])) === 'failed') save();
   }
 
   function answer(id: string, value: Answer) {

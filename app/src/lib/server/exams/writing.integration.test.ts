@@ -23,13 +23,13 @@ const scores = { formalAccuracy: score, writtenAccuracy: score, vocabulary: scor
 const reply = (text: string) => ({ text, inputTokens: 1, outputTokens: 1, provider: 'mock' });
 const good = reply(JSON.stringify({ corrections: [], praise: 'p', scores }));
 
-async function finished(aiShown = true) {
+async function finished(aiShown = true, forum = 'Sziasztok!') {
   const user = await getOrCreateUserByEmail(`exam-w-${randomUUID()}@example.com`);
   const id = await startAttempt(user.id, await requirePaper(EXAM), aiShown);
   await changeAttempt(user.id, EXAM, id, (_a, s, close) => void (s && close()));
   await changeAttempt(user.id, EXAM, id, (a, s, close) => {
     startSection(a.state, s!, aiShown);
-    saveAnswers(a, s!, { advice: 'Szia!', forum: 'Sziasztok!' }, { advice: 1, forum: 1 });
+    saveAnswers(a, s!, { advice: 'Szia!', forum }, { advice: 1, forum: 1 });
     close();
   });
   return { user: user.id, id, scores: async () => (await getAttempt(user.id, EXAM, id)).scores! };
@@ -63,6 +63,41 @@ describe.skipIf(!process.env.DATABASE_URL)('marking an exam', () => {
     vi.mocked(chat).mockResolvedValue(good);
     await markWriting(a.user, EXAM, a.id, true);
     expect((await a.scores()).sections[1].available).toBe(true);
+    await getDb().delete(users).where(eq(users.id, a.user));
+  });
+
+  it('pays once when a waiting tab and two retries arrive together', async () => {
+    const a = await finished();
+    vi.mocked(chat).mockResolvedValue(reply('not json'));
+    await markWriting(a.user, EXAM, a.id);
+    vi.mocked(chat)
+      .mockClear()
+      .mockImplementation(() => new Promise((resolve) => setTimeout(() => resolve(good), 400)));
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 150));
+    // The test holds the row, so that the two queue for it in this order: the tab that was waiting first.
+    let waiting!: Promise<unknown>, retry!: Promise<unknown>;
+    await getDb().transaction(async (tx) => {
+      await tx.select().from(examAttempts).where(eq(examAttempts.id, a.id)).for('update');
+      waiting = markWriting(a.user, EXAM, a.id);
+      await pause();
+      retry = markWriting(a.user, EXAM, a.id, true);
+      await pause();
+    });
+    await pause();
+    const again = markWriting(a.user, EXAM, a.id, true);
+    await Promise.all([waiting, retry, again]);
+    expect(chat).toHaveBeenCalledTimes(2); // one a task
+    await getDb().delete(users).where(eq(users.id, a.user));
+  });
+
+  it('drops a quotation of half a letter, and is not left marking', async () => {
+    const a = await finished(true, 'Szia 😀');
+    const corrections = [{ original: '\ud83d', corrected: 'x', reason: 'r', skill: null }];
+    vi.mocked(chat).mockResolvedValue(reply(JSON.stringify({ corrections, praise: 'p', scores })));
+    await markWriting(a.user, EXAM, a.id);
+    const stored = await a.scores();
+    expect(stored.writing!.forum.corrections).toEqual([]);
+    expect(stored.marking).toBeUndefined();
     await getDb().delete(users).where(eq(users.id, a.user));
   });
 

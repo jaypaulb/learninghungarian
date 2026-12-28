@@ -78,7 +78,7 @@ export type Scores = {
   verdicts: Verdict[];
   items: Record<string, ItemScore>;
   writing?: Record<string, TaskMark>; // by task id
-  marking?: number; // when a marking that is still running began
+  marking?: { by: string; at: number }; // the request that is marking, and when it last got somewhere
   markingFailed?: 'limit' | 'failed';
 };
 

@@ -18,6 +18,12 @@ export const load: PageServerLoad = async ({ locals, params }) => {
       startedAt: a.startedAt,
       finished: !!a.finishedAt,
       verdicts: a.scores?.verdicts ?? [],
+      // As the result page says it: what was left out unscored, and what rests on an AI's estimate.
+      notScored: a.scores?.sections.filter((s) => s.notScored).map((s) => s.title) ?? [],
+      estimated:
+        a.scores?.sections
+          .filter((s) => s.available && a.state.paper.sections.some((p) => p.id === s.id && p.kind === 'writing'))
+          .map((s) => s.title) ?? [],
       got: a.scores?.sections.reduce((n, s) => n + (s.available ? s.got : 0), 0) ?? 0,
       max: a.scores?.sections.reduce((n, s) => n + (s.available ? s.max : 0), 0) ?? 0
     }))
