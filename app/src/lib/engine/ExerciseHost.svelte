@@ -12,7 +12,7 @@
   import Listening from './components/Listening.svelte';
   import Speaking from './components/Speaking.svelte';
 
-  let { exercise, onResult }: { exercise: { id: string; type: string; payload: unknown }; onResult?: (exerciseId: string, r: AnswerClass, event: AnswerEvent) => void } = $props();
+  let { exercise, done = false, onResult }: { exercise: { id: string; type: string; payload: unknown }; done?: boolean; onResult?: (exerciseId: string, r: AnswerClass, event: AnswerEvent) => void } = $props();
 
   const components: Record<string, unknown> = {
     fill_blank: FillBlank,
@@ -36,6 +36,7 @@
 </script>
 
 <div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
+  {#if done}<p class="mb-2 text-xs font-semibold text-success-strong" data-testid="done">✓ Done on this device</p>{/if}
   {#if exercise.type === 'speaking'}
     <Speaking payload={exercise.payload as never} exerciseId={exercise.id} onResult={report} />
   {:else if Component}
