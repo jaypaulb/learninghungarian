@@ -15,15 +15,17 @@ import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, 
 import { KEY, buyTake, dropTake, lockDownloads, subscription, unpaid, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
 
-const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
+const HELP = `npm run audio:qa                 judge every clip without a verdict: transcribing is billed, no new take is bought
   -- --regen           buy failing clips of new bundles again: at most 3 takes per clip, so at most
                        3 x the characters of the failing texts, within AUDIO_QUOTA_SHARE of the allowance
-  -- --no-regen        never spend (the default); wins over --regen
-  -- --dry-run         show what --regen would buy; writes no verdicts and no files
+  -- --no-regen        buy no new takes (the default); wins over --regen
+  -- --dry-run         show how much audio would be sent and what --regen would buy for flagged clips;
+                       sends no audio, buys nothing, writes no verdicts and no files. With a key it reads
+                       the allowance once, at no charge, to say whether the new takes would fit
   -- --sample <n>      also copy n passing and every listen clip to dist-audio/listen/
   -- --report <path>   default audio-qa-report.md
-Needs ffmpeg and a whisper-asr-webservice (STT_BASE_URL, default http://localhost:9000); --regen needs
-ELEVENLABS_API_KEY. Committed clips (bundle in-git) and recordings are never replaced.`;
+Needs ffmpeg and ELEVENLABS_API_KEY: every clip judged is transcribed by ElevenLabs speech-to-text,
+which is billed by the length of the audio. Committed clips (bundle in-git) and recordings are never replaced.`;
 
 /** "20-án" is "huszadikán", "1-jén" is "elsején". Endings like "-en" or "-kor" stay cardinals. */
 const DATE = /(?<!\d)(\d{1,2})\.?-(j?(?:án|én|áig|éig|ától|étől|ára|ére|áról|éről|ai|ei|a|e))(?!\p{L})/gu;
@@ -55,7 +57,7 @@ function wordEdits(/** @type {string[]} */ ref, /** @type {string[]} */ hyp) {
     d[i] = [i];
     for (let j = 1; j <= hyp.length; j++) {
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (ref[i - 1] === hyp[j - 1] ? 0 : 1));
-      // Whisper splits and joins compounds its own way ("kisfiunk", "kis fiunk"): no error
+      // a transcriber splits and joins compounds its own way ("kisfiunk", "kis fiunk"): no error
       if (j > 1 && ref[i - 1] === hyp[j - 2] + hyp[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 1][j - 2]);
       if (i > 1 && hyp[j - 1] === ref[i - 2] + ref[i - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 1]);
     }
@@ -161,23 +163,33 @@ export function judge(text, heard, audio, padding) {
 /** An answer without words is a fault of the check, never a verdict on the clip: it stops the run. */
 async function transcribe(/** @type {string} */ file) {
   const form = new FormData();
-  form.append('audio_file', new Blob([readFileSync(file)]), 'speech.mp3');
-  const base = process.env.STT_BASE_URL ?? 'http://localhost:9000';
-  const res = await fetch(`${base}/asr?output=json&language=hu&task=transcribe`, { method: 'POST', signal: AbortSignal.timeout(60_000), body: form });
-  if (!res.ok) throw new Error(`whisper HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  form.append('file', new Blob([readFileSync(file)]), 'speech.mp3');
+  form.append('model_id', 'scribe_v1');
+  form.append('language_code', 'hu');
+  form.append('tag_audio_events', 'false');
+  // no redirects: fetch would take the key along to another host
+  const res = await fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': KEY ?? '' }, redirect: 'error', signal: AbortSignal.timeout(60_000), body: form });
+  // never the response body: it is not ours and may repeat what we sent
+  if (!res.ok) throw new Error(`ElevenLabs speech-to-text answered HTTP ${res.status} for ${file}. Nothing was judged or bought for it.`);
   const text = (await res.json().catch(() => null))?.text;
   if (typeof text !== 'string' || !text.trim()) {
-    throw new Error(`The transcriber at ${base} gave no transcript for ${file}. Nothing was judged or bought for it: check the service, then run again.`);
+    throw new Error(`ElevenLabs speech-to-text gave no transcript for ${file}. Nothing was judged or bought for it: run again.`);
   }
   return text.trim();
 }
 
-async function check(/** @type {string} */ file, /** @type {string} */ text, /** @type {number} */ padding) {
+/** Duration and silences of a clip file. */
+function analyse(/** @type {string} */ file) {
   const run = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'silencedetect=n=-35dB:d=0.05', '-f', 'null', '-'], { encoding: 'utf8' });
   if (run.status !== 0) throw new Error(`ffmpeg could not read ${file}: ${run.stderr?.trim().split('\n').at(-1)}`);
-  const audio = parseSilence(run.stderr);
-  // a silent file has no transcript to give: that is the clip's fault, so it is not sent
-  if (soundSpan(audio) < 0.1) return { heard: '', ok: false, score: 9, why: 'no sound' };
+  return parseSilence(run.stderr);
+}
+
+/** A silent file has no transcript to give: that is the clip's fault, so it is not sent. */
+const silent = (/** @type {ReturnType<typeof analyse>} */ audio) => soundSpan(audio) < 0.1;
+
+async function check(/** @type {string} */ file, /** @type {string} */ text, /** @type {number} */ padding, audio = analyse(file)) {
+  if (silent(audio)) return { heard: '', ok: false, score: 9, why: 'no sound' };
   const heard = await transcribe(file);
   return { heard, ...judge(text, heard, audio, padding) };
 }
@@ -235,12 +247,24 @@ async function main() {
   if (sample !== undefined && !(Number.isInteger(sample) && sample >= 0)) throw new Error(`--sample must be a whole number, not "${args.sample}"`);
   const regen = Boolean(args.regen) && !args['no-regen'];
   const dry = Boolean(args['dry-run']);
+  if (!dry && !KEY) throw new Error('ELEVENLABS_API_KEY is not set: it is needed to transcribe the clips. Nothing was judged.');
   const rawDir = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
   if (!dry) lockDownloads(rawDir);
   const manifest = loadManifest();
   const todo = Object.entries(manifest).flatMap(([id, entry]) =>
     entry.files.filter((c) => !c.qa || (c.qa === 'flagged' && (regen || dry))).map((clip) => ({ id, entry, clip }))
   );
+
+  // said before the first clip is sent, because each one is billed
+  const audios = new Map();
+  for (const { id, clip } of todo) {
+    const file = join(AUDIO_DIR, clipName(clip.voice, id));
+    // a dry run lists flagged clips also without --regen, but such a run would not send them
+    if ((regen || !clip.qa) && existsSync(file)) audios.set(file, analyse(file));
+  }
+  const sending = [...audios.values()].filter((a) => !silent(a));
+  const minutes = sending.reduce((n, a) => n + a.duration, 0) / 60;
+  console.log(`To transcribe: ${sending.length} clips, ${minutes.toFixed(1)} minutes of audio${regen ? ', plus each take that is bought' : ''}.`);
 
   /** @type {any} */
   let allowance;
@@ -263,7 +287,8 @@ async function main() {
     const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
 
     if (dry) {
-      if (!mayBuy || (clip.qa !== 'flagged' && (await check(file, entry.text, padding)).ok)) continue;
+      // whether an unjudged clip fails is only known once it has been sent
+      if (!mayBuy || clip.qa !== 'flagged') continue;
       const cost = unpaid(clip.voice, entry.text, raw);
       if (cost > 0 && cost < entry.text.length) about = 'about ';
       if (cost === 0) console.log(`  would use the paid download ${raw}`);
@@ -274,7 +299,7 @@ async function main() {
       continue;
     }
 
-    let best = await check(file, entry.text, padding);
+    let best = await check(file, entry.text, padding, audios.get(file));
     let last = best.heard;
     let stuck = false;
     while (!best.ok && !stuck && mayBuy && regen) {
@@ -339,7 +364,7 @@ async function main() {
   const path = args.report ?? 'audio-qa-report.md';
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, report(manifest));
-  console.log(`Report: ${path}. ${spent} characters sent to ElevenLabs.`);
+  console.log(`Report: ${path}. ${spent} characters sent to ElevenLabs for new takes.`);
   if (absent) console.log(`${absent} clips are not on this machine and were not checked: npm run audio:pull`);
   if (replaced) console.log(`${replaced} takes replaced a clip: push its bundle again (npm run audio:push -- <name>).`);
 

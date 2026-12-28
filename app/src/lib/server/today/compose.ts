@@ -2,14 +2,14 @@ import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
 import { getDb } from '$lib/server/db';
-import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons, modules } from '$lib/server/db/schema';
+import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
 import { dueSrsItems } from '$lib/server/progress/record-attempt';
 import { reviewsLeft } from '$lib/server/progress/review-cap';
 import { levelEstimate } from '$lib/server/progress/skills';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
 import type { Step } from '$lib/session/session';
-import { currentLesson } from './current-lesson';
+import { currentLesson, firstFromStart } from './current-lesson';
 
 // Estimates, in seconds.
 const REVIEW = 15;
@@ -31,25 +31,18 @@ async function unanswered(userId: string, lessonId: string, speech: boolean) {
   };
 }
 
-/** The current lesson, or the first one in course order that has something left to answer. */
+/** The current lesson, or the first one from the starting point that has something left to answer. */
 async function lessonToDo(userId: string, speech: boolean) {
   const current = await currentLesson(getDb(), userId);
   if (!current) return null;
   const work = await unanswered(userId, current.id, speech);
   if (work.open.length) return { ...current, ...work };
-  const [next] = await getDb()
-    .select({ id: lessons.id, title: lessons.title })
-    .from(lessons)
-    .innerJoin(modules, eq(modules.id, lessons.moduleId))
-    .where(
-      and(
-        ne(lessons.status, 'draft'),
-        sql`EXISTS (SELECT 1 FROM exercises e WHERE e.lesson_id = ${lessons.id} AND e.retired_at IS NULL AND (${speech} OR e.type <> 'speaking')
-          AND NOT EXISTS (SELECT 1 FROM exercise_progress p WHERE p.exercise_id = e.id AND p.user_id = ${userId}))`
-      )
-    )
-    .orderBy(asc(modules.tier), asc(modules.position), asc(lessons.position))
-    .limit(1);
+  const next = await firstFromStart(
+    getDb(),
+    userId,
+    sql`EXISTS (SELECT 1 FROM exercises e WHERE e.lesson_id = ${lessons.id} AND e.retired_at IS NULL AND (${speech} OR e.type <> 'speaking')
+      AND NOT EXISTS (SELECT 1 FROM exercise_progress p WHERE p.exercise_id = e.id AND p.user_id = ${userId}))`
+  );
   return next ? { ...next, ...(await unanswered(userId, next.id, speech)) } : null;
 }
 

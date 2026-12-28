@@ -21,7 +21,7 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Browser tests | Playwright's Chromium and Firefox | `dev-setup.sh` installs them. If a browser reports missing system libraries: `cd app && sudo npx playwright install-deps` |
 | Scripts | git, python3, shellcheck, curl, `ss`, `flock` | `sudo apt-get install -y git python3 shellcheck curl iproute2 util-linux` |
 | Audio | ffmpeg | `sudo apt-get install -y ffmpeg` |
-| Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
+| Audio generation and the audio check (`audio:qa`) only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
 | Local speech packages only | The same Whisper image as production | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0` |
