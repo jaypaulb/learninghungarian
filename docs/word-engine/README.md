@@ -283,6 +283,8 @@ words of `excluded.tsv`, as "Words to start with" does: those are found only by 
 free places are for group 3, or `dog` would list only `dogma` and the like; what one group leaves free
 the other fills.
 
+With `pos`, a form's own page is replaced by the live word of that part of speech it leads to, or left out if there is none.
+
 An empty query finds nothing. One of more than 100 characters is 400 from the endpoint and finds nothing
 on the page. Every step uses an index.
 
@@ -358,5 +360,5 @@ A signed-in learner's `GET /api/word` also answers `learner`, their state of eac
 
 `formTables` in `app/src/lib/server/dict/tables.ts` fills each cell with the forms listed under exactly that
 cell's tags, `uncertain` ones left out, and never makes one. So archaic, regional and other marked forms are not
-shown. A cell with several spellings shows them all; as homographs with one part of speech share an entry, they
+shown. A noun, adjective or verb with any form has all the tables of its kind, with dashes in empty cells. A cell with several spellings shows them all; as homographs with one part of speech share an entry, they
 can belong to different words (`szó` has both `szavak` and `szók`), and the page says so.

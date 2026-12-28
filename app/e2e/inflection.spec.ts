@@ -92,6 +92,27 @@ test('/conjugate finds verbs only, and leads to the tables', { tag: '@a11y' }, a
   await expect(box).toHaveValue('olvasom');
 });
 
+test('/conjugate leads from the page of a verb form to the tables of its verb', async ({ page }) => {
+  // hívén has a page of its own, without tables, and is not in the tables of hisz.
+  await page.goto('/conjugate');
+  const box = page.getByRole('searchbox');
+  await box.fill('hívén');
+  await expect(page.getByRole('status')).toContainText('1 verb found for “hívén”');
+  await expect(page.getByTestId('form-of')).toHaveText(/hívén\s+is a form of\s+hisz/);
+  await page.locator('a[href="/dictionary/hisz#verb-forms"]').click();
+  await expect(page.locator('#verb-forms')).toBeInViewport();
+  await expect(page.getByRole('table', { name: 'Present' })).toBeVisible();
+  // The verb of mert, mer, is not in the sample.
+  await page.goto('/conjugate?q=mert');
+  await expect(page.getByRole('status')).toContainText('No verb found for “mert”');
+});
+
+test('an adjective has the possessive table too, though the dictionary gives it no such forms', async ({ page }) => {
+  await page.goto('/dictionary/szép');
+  await page.getByText('With an owner: my, your, …').first().click();
+  await expect(table(page, 'With an owner: my, your, …').getByRole('cell').filter({ hasText: 'no form' })).toHaveCount(12);
+});
+
 test('/conjugate is in the sitemap and keeps no copy of a signed-in learner’s page', async ({ request, baseURL }) => {
   expect(await (await request.get('/sitemap.xml')).text()).toContain(`<loc>${baseURL}/conjugate</loc>`);
   const headers = { 'X-Forwarded-User': `e2e-conjugate-${crypto.randomUUID()}@example.com` };
