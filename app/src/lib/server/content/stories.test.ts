@@ -10,6 +10,7 @@ import type { Analysis } from '$lib/server/nlp/client';
 import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, storySchema } from '../../../../scripts/content-schema.mjs';
 import { contentTypes, readGrammarLevels, readStory } from '../../../../scripts/content-types.mjs';
 import { passFile, passHash, requirePass, storyLists } from '../../../../scripts/story-pass.mjs';
+import { numberValue } from '$lib/engine/numbers-hu';
 import { checkStory, storyText } from '../../../../scripts/story-check.mjs';
 import services from './fixtures/story-services.json';
 
@@ -81,6 +82,15 @@ describe('the stories folder', () => {
     change(story);
     writeFileSync(join(dir, `stories/A1/${to}.yaml`), stringify(story));
   };
+
+  it('leaves folders that begin with _ to the authors', () => {
+    const dir = folder((d) => {
+      mkdirSync(join(d, 'stories/_series'));
+      writeFileSync(join(d, 'stories/_series/bedtime.md'), '# Bedtime');
+      writeFileSync(join(d, 'stories/_series/not-a-story.yaml'), 'x: 1');
+    });
+    expect(discover(dir).map((s: Story) => s.id)).toEqual(['story-smoke-test']);
+  });
 
   it('finds a draft only when drafts are asked for', () => {
     const dir = folder(() => {});
@@ -203,6 +213,14 @@ describe('the recorded pass', () => {
     expect(() => requirePass(story)).toThrow(/has changed since it passed/);
   });
 
+  it('never takes a reviewed story with a drafted gloss, whatever its record says', () => {
+    const { story } = reviewed();
+    story.sentences[0].tokens[0].g += ' ??';
+    writeFileSync(passFile(story.file), passHash(story, lists));
+    expect(() => requirePass(story)).toThrow('still a draft');
+    expect(() => requirePass({ ...story, status: 'draft' })).not.toThrow();
+  });
+
   // Without the services, so scripts/verify.sh finds a story that was not checked again.
   it('is there and up to date for every story of the course', () => {
     for (const story of type.discover('content', { includeDrafts: true })) requirePass(story);
@@ -256,6 +274,56 @@ describe('the level check', () => {
     const report = await checkStory(story, lists, lookup, analyze);
     expect(report).toMatchObject({ errors: [], total: 11, known: 11, byAuthor: [] });
     expect(analyze.mock.calls).toEqual([[storyText(story)]]);
+  });
+
+  it('refuses a drafted gloss until the author takes the ?? off', async () => {
+    const story = readStory(SMOKE);
+    story.sentences[0].tokens[0].g += ' ??';
+    const { errors } = await checkStory(story, lists, ...recorded(story.id));
+    expect(errors.map((e) => e.message)).toEqual([expect.stringContaining('is a draft')]);
+  });
+
+  // 1 is known, 0 above the level; at A1, A2 and B1.
+  it.each<[string, string]>([
+    ['tíz', '111'], ['húsz', '111'], ['huszonkét', '111'], ['száz', '111'], ['ezer', '111'], ['millió', '111'],
+    ['száztíz', '011'], ['százhúsz', '011'], ['kétszáz', '011'], ['ezerötszáz', '011'], ['tízezer', '011'], ['kétmillió', '011'],
+    ['milliárd', '001']
+  ])('levels the numeral %s by the list or its value, whichever is easier: listed, checked or neither', async (t, expected) => {
+    const lemma = t === 'huszonkét' ? 'huszonkettő' : t;
+    const listed = { [t]: [word(lemma, 'num', ['x'], ['nominative', 'sg'])] };
+    // A word without a value (millió, milliárd) is an ordinary one: the dictionary or the author must vouch for it.
+    const vouched = numberValue(t) === null ? [[{}, listed] as const] : ([[{}, listed], [{}, {}], [{ checked: 'a numeral' }, {}]] as const);
+    for (const [i, level] of (['A1', 'A2', 'B1'] as const).entries()) {
+      for (const [token, dictionary] of vouched) {
+        const r = await run([{ t, g: 'x', lemma, ...token }], dictionary, { level });
+        expect([level, r.known, r.total]).toEqual([level, Number(expected[i]), 1]);
+      }
+    }
+  });
+
+  // -kor is no tag of the dictionary, which lists no such form: the author vouches, and nothing grades the ending.
+  it('levels tízkor by its numeral', async () => {
+    for (const level of ['A1', 'A2', 'B1'] as const) {
+      const heard = { tízkor: { lemma: 'tíz', pos: 'NUM', feats: {} } };
+      const r = await run([{ t: 'tízkor', g: 'at ten', lemma: 'tíz', checked: 'tíz with -kor' }], {}, { level, heard });
+      expect([level, r.known, r.text]).toEqual([level, 1, '']);
+    }
+  });
+
+  it.each<[string, string, string, string]>([
+    ['ezerért', 'ezer', 'causal-final', '001'],
+    ['háromszázat', 'háromszáz', 'accusative', '011']
+  ])('levels %s by its numeral and its ending', async (t, lemma, tag, expected) => {
+    const listed = { [t]: [word(lemma, 'num', ['x'], [tag, 'sg'])] };
+    for (const [i, level] of (['A1', 'A2', 'B1'] as const).entries()) {
+      const r = await run([{ t, g: 'x', lemma }], listed, { level });
+      expect([level, r.errors.length === 0]).toEqual([level, expected[i] === '1']);
+    }
+  });
+
+  it('does not let a numeral above the level pass as a number', async () => {
+    const { known, total } = await run([{ t: 'milliárd', g: 'billion', lemma: 'milliárd' }], { milliárd: [word('milliárd', 'num', ['billion'], ['nominative', 'sg'])] });
+    expect([known, total]).toEqual([0, 1]);
   });
 
   it('refuses a conditional at A1', async () => {
