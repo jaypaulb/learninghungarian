@@ -196,8 +196,9 @@
     </p>
     <p>
       The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
-      with the first A1 lesson. Not a beginner? Choose any lesson under <a href="/learn" class={link}>Learn</a>, and
-      Today carries on from there.
+      with the first A1 lesson. Not a beginner? {#if data.placement}Take the <a href="/placement" class={link}>placement test</a>
+      while signed in, and Today starts at your level. It offers an earlier lesson only while you are in one you
+      opened yourself.{:else}Choose any lesson under <a href="/learn" class={link}>Learn</a>.{/if}
     </p>
   {/snippet}
   {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
