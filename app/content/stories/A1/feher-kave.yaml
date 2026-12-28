@@ -1,0 +1,217 @@
+id: story-feher-kave
+title: "Fehér kávé"
+titleEn: "White coffee"
+level: A1
+series: budapest
+position: 11
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["savanyú"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel van. David kávét főz."
+    en: "It is morning. David is making coffee."
+    tokens:
+      - { t: "Reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "David", g: "David", name: true }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "főz", g: "makes", lemma: "főz" }
+  - id: s2
+    hu: "– Hol van a tej?"
+    en: "\"Where is the milk?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tej", g: "milk", lemma: "tej" }
+  - id: s3
+    hu: "A hűtőben három fehér doboz van."
+    en: "There are three white cartons in the fridge."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "fridge + in", lemma: "hűtő", parts: ["hűtő", "ben"] }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "doboz", g: "carton", lemma: "doboz" }
+      - { t: "van", g: "there are", lemma: "van" }
+  - id: s4
+    hu: "– Az első doboz a jó!"
+    en: "\"The first carton is the right one!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "doboz", g: "carton", lemma: "doboz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jó", g: "right", lemma: "jó" }
+  - id: s5
+    hu: "David kávét iszik."
+    en: "David drinks coffee."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s6
+    hu: "– Jaj! Miért savanyú ez a kávé?"
+    en: "\"Oh no! Why is this coffee sour?\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "savanyú", g: "sour", lemma: "savanyú" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+  - id: s7
+    hu: "– Apa! Tejföl van a kávéban!"
+    en: "\"Dad! There is sour cream in the coffee!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "Tejföl", g: "sour cream", lemma: "tejföl" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéban", g: "coffee + in", lemma: "kávé", parts: ["kávé", "ban"] }
+  - id: s8
+    hu: "– Mi az a tejföl?"
+    en: "\"What is sour cream?\""
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tejföl", g: "sour cream", lemma: "tejföl" }
+  - id: s9
+    hu: "– A tejföl fehér és savanyú. Levesben jó, kávéban nem!"
+    en: "\"Sour cream is white and sour. It is good in soup, but not in coffee!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tejföl", g: "sour cream", lemma: "tejföl" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "savanyú", g: "sour", lemma: "savanyú" }
+      - { t: "Levesben", g: "soup + in", lemma: "leves", parts: ["Leves", "ben"] }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "kávéban", g: "coffee + in", lemma: "kávé", parts: ["kávé", "ban"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s10
+    hu: "– Akkor a második doboz a jó!"
+    en: "\"Then the second carton is the right one!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "doboz", g: "carton", lemma: "doboz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jó", g: "right", lemma: "jó" }
+  - id: s11
+    hu: "David új kávét főz, és megint iszik."
+    en: "David makes another coffee and drinks again."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "főz", g: "makes", lemma: "főz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s12
+    hu: "– Jaj! Ez is savanyú!"
+    en: "\"Oh no! This is sour too!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "savanyú", g: "sour", lemma: "savanyú" }
+  - id: s13
+    hu: "– Az joghurt, apa!"
+    en: "\"That's yoghurt, Dad!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "joghurt", g: "yoghurt", lemma: "joghurt" }
+      - { t: "apa", g: "dad", lemma: "apa" }
+  - id: s14
+    hu: "– És a harmadik doboz?"
+    en: "\"And the third carton?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "doboz", g: "carton", lemma: "doboz" }
+  - id: s15
+    hu: "– Az tej!"
+    en: "\"That's milk!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "tej", g: "milk", lemma: "tej" }
+  - id: s16
+    hu: "Végre jó a kávé! Jön Kati néni."
+    en: "At last the coffee is good! Here comes Auntie Kati."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s17
+    hu: "– Jó reggelt, Kati néni! Kér egy szép fehér kávét?"
+    en: "\"Good morning, Auntie Kati! Would you like a nice white coffee?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Kér", g: "would you like (polite)", lemma: "kér" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+  - id: s18
+    hu: "– Nem, köszönöm. Én feketekávét kérek!"
+    en: "\"No, thank you. I'd like a black coffee!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "köszönöm", g: "I thank you", lemma: "köszön", parts: ["köszön", "öm"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "feketekávét", g: "black coffee (object)", lemma: "feketekávé", parts: ["feketekávé", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does David look for in the fridge?"
+      options: ["Coffee", "Milk", "Soup"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in his first coffee?"
+      options: ["Sour cream", "Yoghurt", "Milk"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is sour cream good in?"
+      options: ["Coffee", "Tea", "Soup"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Auntie Kati want?"
+      options: ["A white coffee", "A black coffee", "A yoghurt"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hol van a tej?", en: "Where is the milk?" }
+  - { n: 2, hu: "Jó reggelt!", en: "Good morning!" }
+  - { n: 3, hu: "Én feketekávét kérek!", en: "I'd like a black coffee!" }
+  - { n: 4, hu: "Mi az a tejföl?", en: "What is sour cream?" }
