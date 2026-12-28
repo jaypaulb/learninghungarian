@@ -92,8 +92,8 @@
       const id = unconfirmed.values().next().value!;
       const revision = revisions[id];
       const res = await post([id]);
-      if (res?.status === 409) {
-        // Closed, or another account. The answer in hand was not taken, and the learner must hear it.
+      if (res?.status === 409 || res?.status === 412) {
+        // Closed, or another account (412: AccountCheck.svelte did not even send it). The answer in hand was not taken, and the learner must hear it.
         refused = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
         return;
       }
@@ -136,7 +136,7 @@
   </p>
 {/if}
 
-<fieldset class="mt-4 space-y-6 disabled:opacity-60" disabled={!ready || locked}>
+<fieldset class="mt-4 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
   {#each section.parts as part, p}
     <div class="space-y-3">
       {#if part.text}<p class="whitespace-pre-line rounded-lg bg-card p-4 leading-relaxed" lang="hu">{part.text}</p>{/if}
