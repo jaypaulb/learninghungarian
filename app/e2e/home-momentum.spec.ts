@@ -12,13 +12,19 @@ test('fresh learner gets the Kezdjük start hero', async ({ page }) => {
   await expect(page.getByTestId('continue')).toHaveAttribute('href', '/learn/a1-alphabet');
 });
 
-test('after an attempt the hero flips to Continue', async ({ page, request, baseURL }) => {
-  await request.post('/api/attempts', {
-    headers: { Origin: baseURL! },
-    data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
-  });
+test('progress in a draft lesson is not resumed', async ({ page, request }) => {
+  await request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
   await page.goto('/');
-  await expect(page.getByTestId('momentum')).toContainText('Continue where you left off');
+  await expect(page.getByTestId('continue')).toHaveAttribute('href', '/learn/a1-alphabet');
+  await expect(page.getByTestId('momentum')).toContainText('Kezdjük');
   // wrong answer scheduled an SRS item due now
   await expect(page.getByTestId('momentum')).toContainText('due for review');
+});
+
+test('after an attempt the hero flips to Continue, also when a draft was opened later', async ({ page, request }) => {
+  await request.post('/api/attempts', { data: { exerciseId: 'a1-greetings-ex1', result: 'wrong' } });
+  await request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex2', result: 'wrong' } });
+  await page.goto('/');
+  await expect(page.getByTestId('momentum')).toContainText('Continue where you left off');
+  await expect(page.getByTestId('continue')).toHaveAttribute('href', '/learn/a1-greetings');
 });

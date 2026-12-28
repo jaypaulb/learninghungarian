@@ -10,7 +10,7 @@ export default {
       .select({ lessonId: lessonProgress.lessonId, status: lessonProgress.status, title: lessons.title })
       .from(lessonProgress)
       .innerJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
-      .where(eq(lessonProgress.userId, userId))
+      .where(and(eq(lessonProgress.userId, userId), ne(lessons.status, 'draft')))
       .orderBy(desc(lessonProgress.lastVisitedAt))
       .limit(1);
 
