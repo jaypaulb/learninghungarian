@@ -3,7 +3,7 @@
 #
 # tags: every tag of the dictionary (scripts/dict/tags.mjs), and possessive-with-case. The level is that of the
 #   first lesson that explains the form, or uses it as its own material when none explains it (then a note says
-#   so). A form that appears earlier only as a fixed phrase is not taught by it.
+#   so). A form that appears earlier only in a fixed phrase, or as one row of a table, does not count.
 #   level: null means that no lesson brings it in, so it is above every story.
 # setForms: words that a lesson teaches as they are, before their ending is explained. Any `vocab:` review word
 #   of the course counts the same way without being listed here.
@@ -12,23 +12,23 @@ tags:
   pl: { level: A1, lesson: a1-nouns-articles, example: "házak (houses)" }
   nominative: { level: A1, lesson: a1-nouns-articles, example: "ház (house), as the subject" }
   accusative: { level: A1, lesson: a1-accusative, example: "kávét (coffee, as the object)" }
-  dative: { level: B1, lesson: b1-dative, example: "Annának (to or for Anna), nekem (to me)" }
-  instrumental: { level: B1, lesson: b1-instrumental, example: "kézzel (by hand), Péterrel (with Péter), velem (with me)" }
+  dative: { level: B1, lesson: b1-dative, example: "Annának (to or for Anna), nekem (to me)", note: "a1-vowel-harmony lists the ending in a table, without practice" }
+  instrumental: { level: B1, lesson: b1-instrumental, example: "kézzel (by hand), Péterrel (with Péter), velem (with me)", note: "a1-vowel-harmony lists the ending in a table, without practice" }
   causal-final: { level: B1, lesson: b1-other-cases, example: "kenyérért (for bread, to fetch it)" }
   translative: { level: null, lesson: null, example: "orvossá (into a doctor)" }
   terminative: { level: B1, lesson: b1-other-cases, example: "péntekig (until Friday)" }
   essive-formal: { level: B1, lesson: b1-work-professions, example: "programozóként (as a programmer)" }
-  essive-modal: { level: A1, lesson: a1-present-tense, example: "magyarul (in Hungarian)" }
+  essive-modal: { level: A1, lesson: a1-present-tense, example: "magyarul (in Hungarian)", note: "taught for languages only; other words with this ending are rare" }
   inessive: { level: A1, lesson: a1-vowel-harmony, example: "a házban (in the house)" }
   superessive: { level: A2, lesson: a2-location-cases, example: "az asztalon (on the table)" }
   adessive: { level: A2, lesson: a2-location-cases, example: "az orvosnál (at the doctor's)" }
   illative: { level: A2, lesson: a2-transport-travel, example: "a városba (into town)" }
   sublative: { level: A2, lesson: a2-transport-travel, example: "az állomásra (to the station)" }
   allative: { level: B1, lesson: b1-other-cases, example: "az orvoshoz (to the doctor's)" }
-  elative: { level: B1, lesson: b1-other-cases, example: "a boltból (from the shop)" }
+  elative: { level: B1, lesson: b1-other-cases, example: "a boltból (from the shop)", note: "a1-vowel-harmony lists the ending in a table, without practice" }
   delative: { level: B1, lesson: b1-other-cases, example: "Szegedről (from Szeged)" }
   ablative: { level: B1, lesson: b1-other-cases, example: "az orvostól (from the doctor's)" }
-  poss-1sg: { level: A1, lesson: a1-family, example: "testvérem (my sibling)" }
+  poss-1sg: { level: A2, lesson: a2-possession, example: "házam (my house)", note: "a1-family gives its forms as vocabulary: see setForms" }
   poss-2sg: { level: A2, lesson: a2-possession, example: "házad (your house)" }
   poss-3sg: { level: A2, lesson: a2-possession, example: "háza (his or her house)" }
   poss-1pl: { level: A2, lesson: a2-possession, example: "házunk (our house)" }
@@ -48,19 +48,19 @@ tags:
   object-2nd: { level: B2, lesson: b2-complex-sentences, example: "szeretlek (I love you)", note: "used in the lesson (akarlak, felhívlak), not explained" }
   present: { level: A1, lesson: a1-verb-to-be, example: "vagyok (I am)" }
   past: { level: A2, lesson: a2-past-indefinite, example: "tanultam (I learned)" }
-  future: { level: B1, lesson: b1-future-intentions, example: "lesz (will be)", note: "the tag is on lesz (will be) only; the lesson explains the future with fog, and no lesson explains lesz, which appears from A2" }
+  future: { level: B1, lesson: b1-imperative, example: "lesz (will be)", note: "used in the lesson, not explained; the tag is for the forms of lesz, while fog with an infinitive (b1-future-intentions) has no tag" }
   conditional: { level: B1, lesson: b1-conditional, example: "olvasna (he or she would read)" }
   subjunctive: { level: B1, lesson: b1-imperative, example: "várj (wait!)" }
-  potential: { level: B2, lesson: b2-passive-impersonal, example: "látható (visible, can be seen)", note: "the lesson explains -ható/-hető (látható, visible) and lehet (it is possible); -hat/-het on other verbs, mehet (may go), is not explained" }
+  potential: { level: B1, lesson: b1-instrumental, example: "beszélhetnék (could I talk)", note: "used in several B1 lessons, not explained; b2-passive-impersonal explains only -ható/-hető (can be done)" }
   causative: { level: null, lesson: null, example: "olvastat (makes someone read)" }
   negative: { level: null, lesson: null, example: "olvashatatlan (unreadable)" }
   infinitive: { level: A2, lesson: a2-modal-verbs, example: "tanulni (to learn)" }
   participle: { level: null, lesson: null, example: "a participle whose kind the source does not give" }
-  present-participle: { level: B1, lesson: b1-more-professions, example: "fordító (translator, one who translates)" }
+  present-participle: { level: null, lesson: null, example: "az olvasó lány (the girl who is reading)", note: "b1-more-professions teaches the same ending for jobs, fordító (translator); those are nouns, so the word list judges them" }
   past-participle: { level: null, lesson: null, example: "írott (written)" }
   future-participle: { level: null, lesson: null, example: "olvasandó (to be read)" }
   adverbial-participle: { level: B2, lesson: b2-passive-impersonal, example: "zárva (closed)" }
-  verbal-noun: { level: B2, lesson: b2-debate-argumentation, example: "olvasás (reading)", note: "used in the lesson (biciklizés, cycling), not explained" }
+  verbal-noun: { level: B2, lesson: b2-debate-argumentation, example: "biciklizés (cycling)", note: "used in the lesson, not explained; a common one such as fizetés (salary) is a word on the list" }
   comparative: { level: B1, lesson: b1-comparatives-superlatives, example: "nagyobb (bigger)" }
   superlative: { level: B1, lesson: b1-comparatives-superlatives, example: "legnagyobb (biggest)" }
   formal: { level: A1, lesson: a1-greetings, example: "a form that the dictionary calls formal", note: "a label on a word, not an ending" }
@@ -78,3 +78,13 @@ setForms:
   - { form: metróval, level: A2, lesson: a2-transport-travel, en: by metro }
   - { form: vonattal, level: A2, lesson: a2-transport-travel, en: by train }
   - { form: autóval, level: A2, lesson: a2-transport-travel, en: by car }
+  - { form: anyám, level: A1, lesson: a1-family, en: my mother }
+  - { form: apám, level: A1, lesson: a1-family, en: my father }
+  - { form: testvérem, level: A1, lesson: a1-family, en: my sibling }
+  - { form: bátyám, level: A1, lesson: a1-family, en: my older brother }
+  - { form: öcsém, level: A1, lesson: a1-family, en: my younger brother }
+  - { form: nővérem, level: A1, lesson: a1-family, en: my older sister }
+  - { form: húgom, level: A1, lesson: a1-family, en: my younger sister }
+  - { form: feleségem, level: A1, lesson: a1-family, en: my wife }
+  - { form: férjem, level: A1, lesson: a1-family, en: my husband }
+  - { form: gyerekem, level: A1, lesson: a1-family, en: my child }

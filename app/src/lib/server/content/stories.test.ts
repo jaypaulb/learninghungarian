@@ -340,6 +340,12 @@ describe('the level check', () => {
       expect((await run([{ t: 'mehet', g: 'may go', lemma: 'mehet' }], mehet)).text).toMatch(/uses potential/);
     });
 
+    it('takes "my" at A1 only in the family words the course gives as vocabulary', async () => {
+      const mine = (form: string, lemma: string) => run([{ t: form, g: 'my', lemma }], { [form]: [word(lemma, 'noun', ['x'], ['sg', 'poss-1sg'])] });
+      expect((await mine('testvérem', 'testvér')).text).toBe('');
+      expect((await mine('házam', 'ház')).text).toMatch(/uses poss-1sg \(A2, a2-possession\)/);
+    });
+
     it('lets a lesson phrase through as fixed wording, but not its form elsewhere', async () => {
       const dict = { busszal: [word('busz', 'noun', ['bus'], ['sg', 'instrumental'])], kézzel: [word('kéz', 'noun', ['hand'], ['sg', 'instrumental'])] };
       expect((await run([{ t: 'busszal', g: 'by bus', lemma: 'busz' }], dict, { level: 'A2' })).text).toBe('');

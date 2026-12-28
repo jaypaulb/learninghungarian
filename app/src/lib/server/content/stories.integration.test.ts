@@ -30,6 +30,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     mkdirSync(join(dir, 'stories/A1'), { recursive: true });
     const story = parse(readFileSync('content/stories/A1/smoke-test.yaml', 'utf8'));
     story.id = ID;
+    story.newWords = ['kávé'];
     change(story);
     writeFileSync(join(dir, 'stories/A1/x.yaml'), stringify(story));
     return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
