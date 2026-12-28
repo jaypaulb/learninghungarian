@@ -29,7 +29,7 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 46,912 words, 2,252,096 forms (30,268 pages for a single inflected form left out) |
+| Rows after import | 46,913 words, 2,252,096 forms (30,267 pages for a single inflected form left out) |
 | Forms flagged `uncertain` | 1,767 |
 | Forms with an unmapped tag | 226 |
 
@@ -183,7 +183,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-r6`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-r7`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
