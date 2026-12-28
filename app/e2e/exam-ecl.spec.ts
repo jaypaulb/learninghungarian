@@ -17,7 +17,8 @@ const section = (paper: Paper, id: string) => paper.sections.find((s) => s.id ==
 // `transcript` is said in the listening and stands in no question. `pictures` is the package that took the pictures.
 const PAPERS = [
   { level: 'A2', name: 'a2-paper-1', transcript: 'Kiss Anna', pictures: 'E04' },
-  { level: 'B1', name: 'b1-paper-1', transcript: 'Kempingben még nem', pictures: 'E05' }
+  { level: 'B1', name: 'b1-paper-1', transcript: 'Kempingben még nem', pictures: 'E05' },
+  { level: 'B2', name: 'b2-paper-2', transcript: 'Cserébe én javítom ki', pictures: 'E06' }
 ];
 
 const start = async (page: Page, name: string | RegExp) => {
@@ -53,6 +54,10 @@ for (const { level, name, transcript, pictures } of PAPERS) {
     await expect(page.locator('[data-item]')).toHaveCount(20);
     await answer(page, section(paper, 'reading'), ['r1-1', 'r2-10']);
     await expectNoA11yViolations(page);
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: 390, height: 844 }); // the longest options may not make a phone scroll sideways
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.setViewportSize(size);
     await shots(page, pictures, 'reading', page.locator('[data-item="r2-1"]'));
     await finish(page);
 

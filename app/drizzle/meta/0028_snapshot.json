@@ -1,5 +1,5 @@
 {
-  "id": "4b4348f8-98f0-454d-a3c8-8712c27a23bf",
+  "id": "93c2b032-c2c2-47b9-87f3-b794cca53831",
   "prevId": "3dd0beeb-71ac-4cdb-a36d-1a9f3749f92a",
   "version": "7",
   "dialect": "postgresql",
@@ -3210,6 +3210,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "image": {
+          "name": "image",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -3369,12 +3375,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": 0
-        },
-        "last_reveal_id": {
-          "name": "last_reveal_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         },
         "marked_known_at": {
           "name": "marked_known_at",

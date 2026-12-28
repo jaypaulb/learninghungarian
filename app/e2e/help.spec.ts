@@ -267,6 +267,22 @@ test('manual: reading a story', async ({ page }) => {
   }
 });
 
+test('manual: reading aloud to a child', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
+  try {
+    await page.goto(`${url}/read/story-picture-test`);
+    await page.getByRole('button', { name: 'Reading aloud' }).click();
+    const picture1 = page.getByRole('dialog').getByRole('img');
+    // Not in git: pull the pictures (npm run assets:pull -- img) before retaking this one.
+    await expect.poll(() => picture1.evaluate((e: HTMLImageElement) => e.complete)).toBe(true);
+    await picture(page, 'reading-aloud', undefined, 'R10');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Reading aloud to a child' })).toBeVisible();
+  } finally {
+    app.kill();
+  }
+});
+
 test('manual: after a story', async ({ page }) => {
   const { url, app } = await startApp({ NODE_ENV: 'production', PUBLIC_FEATURES: 'read' });
   try {

@@ -1,1 +1,0 @@
-ALTER TABLE "user_lemma_state" ADD COLUMN "last_reveal_id" uuid;

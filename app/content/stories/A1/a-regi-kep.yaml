@@ -1,0 +1,216 @@
+id: story-a-regi-kep
+title: "A régi kép"
+titleEn: "The old picture"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["bajusz"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Dóra egy régi képet hoz. Máté kíváncsi."
+    en: "Dóra brings an old picture. Máté is curious."
+    tokens:
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "kíváncsi", g: "curious", lemma: "kíváncsi" }
+  - id: s2
+    hu: "– Ez anyám, és ez apám."
+    en: "\"This is my mother, and this is my father.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "anyám", g: "my mother", lemma: "anya", parts: ["anyá", "m"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "apám", g: "my father", lemma: "apa", parts: ["apá", "m"] }
+  - id: s3
+    hu: "– És ki ez a kisbaba?"
+    en: "\"And who is this baby?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kisbaba", g: "baby", lemma: "kisbaba" }
+  - id: s4
+    hu: "– Az én vagyok!"
+    en: "\"That's me!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s5
+    hu: "– És ez a fiú?"
+    en: "\"And this boy?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiú", g: "boy", lemma: "fiú" }
+  - id: s6
+    hu: "– Ő a bátyám."
+    en: "\"He is my older brother.\""
+    tokens:
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bátyám", g: "my older brother", lemma: "báty", parts: ["báty", "ám"] }
+  - id: s7
+    hu: "– És hol van a nagymama?"
+    en: "\"And where is Grandma?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+  - id: s8
+    hu: "– Itt!"
+    en: "\"Here!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+  - id: s9
+    hu: "– De ez egy férfi! Nagy kalap, nagy bajusz..."
+    en: "\"But this is a man! A big hat, a big moustache...\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "bajusz", g: "moustache", lemma: "bajusz" }
+  - id: s10
+    hu: "– Nem férfi. Ő a nagymama!"
+    en: "\"Not a man. That's Grandma!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+  - id: s11
+    hu: "– A nagymama egy férfi?!"
+    en: "\"Grandma is a man?!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s12
+    hu: "Dóra nevet."
+    en: "Dóra laughs."
+    tokens:
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s13
+    hu: "– Nem! A nagymama a színházban dolgozik."
+    en: "\"No! Grandma works in the theatre.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színházban", g: "theatre + in", lemma: "színház", parts: ["színház", "ban"] }
+      - { t: "dolgozik", g: "works", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+  - id: s14
+    hu: "Jön a nagymama. Nincs bajusz!"
+    en: "Here comes Grandma. There is no moustache!"
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "bajusz", g: "moustache", lemma: "bajusz" }
+  - id: s15
+    hu: "– Szia, Máté! Kérsz teát?"
+    en: "\"Hi, Máté! Would you like some tea?\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+  - id: s16
+    hu: "– Igen, kérek. De hol van a bajusz?"
+    en: "\"Yes, please. But where is the moustache?\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bajusz", g: "moustache", lemma: "bajusz" }
+  - id: s17
+    hu: "– A táskában! Kérsz egy bajuszt?"
+    en: "\"In the bag! Would you like a moustache?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "Kérsz", g: "would you like", lemma: "kér", parts: ["Kér", "sz"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "bajuszt", g: "moustache (object)", lemma: "bajusz", parts: ["bajusz", "t"] }
+  - id: s18
+    hu: "Most van egy új kép is: Dóra, Máté, a nagymama és három nagy bajusz!"
+    en: "Now there is a new picture too: Dóra, Máté, Grandma and three big moustaches!"
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kép", g: "picture", lemma: "kép" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Dóra", g: "Dóra", name: true }
+      - { t: "Máté", g: "Máté", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "grandma", lemma: "nagymama" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "bajusz", g: "moustache", lemma: "bajusz" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is the baby in the old picture?"
+      options: ["Máté", "Dóra", "Dóra's brother"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who has a big moustache in the old picture?"
+      options: ["Dóra's father", "Dóra's brother", "Dóra's grandmother"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does she have a moustache?"
+      options: ["She works in the theatre.", "She is a man.", "It is cold."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many moustaches are there in the new picture?"
+      options: ["One", "Two", "Three"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ez anyám, és ez apám.", en: "This is my mother, and this is my father." }
+  - { n: 2, hu: "Ő a bátyám.", en: "He is my older brother." }
+  - { n: 3, hu: "Kérsz teát?", en: "Would you like some tea?" }
+  - { n: 4, hu: "És ki ez a kisbaba?", en: "And who is this baby?" }
