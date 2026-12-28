@@ -2,6 +2,8 @@ import { Duplex } from 'node:stream';
 import { constants, createGzip } from 'node:zlib';
 import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
+import { refuseOtherAccount } from '$lib/server/auth/account-marker';
+import { syncAccountMarker } from '$lib/server/auth/session';
 
 const MULTIPART = 'multipart/form-data';
 const FORM = ['application/x-www-form-urlencoded', MULTIPART];
@@ -66,8 +68,11 @@ export const handle: Handle = async ({ event, resolve }) => {
   // /health must stay dependency-free (no user lookup, no DB write).
   if (event.url.pathname !== '/health') {
     event.locals.user = await resolveUser(event);
+    event.locals.accountMarker = await syncAccountMarker(event.cookies, event.locals.user?.id);
+    await refuseOtherAccount(event.request, event.route.id, event.locals.accountMarker);
   } else {
     event.locals.user = null;
+    event.locals.accountMarker = null;
   }
   return compress(event.request, await resolve(event));
 };

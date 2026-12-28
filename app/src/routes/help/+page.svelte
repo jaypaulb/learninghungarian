@@ -172,6 +172,11 @@
       No codes? <a href="/forgot" class={link}>Ask for a new password</a>. It is sent by hand, usually within a
       day or two, and it removes your passkeys and recovery codes.
     </p>
+    <p>
+      If someone signs out, or in to another account, in another tab, the tabs still open change to that
+      account and say so. A page where you have typed something waits for you to copy it, and saves nothing
+      until you press “Load the page again”.
+    </p>
   {/snippet}
   {@render section('sign-in', 'sign-in', 'The account page with one passkey, named My phone, and the form to add another.', signIn)}
 

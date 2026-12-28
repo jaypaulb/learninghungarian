@@ -15,7 +15,7 @@ const resolve = vi.fn(async () => new Response('reached'));
 /** The status the hook answers with; 200 means the endpoint was reached. */
 async function send(method: string, routeId: string | null, headers: Record<string, string>, pathname = routeId ?? '/x') {
   const url = new URL(pathname, SITE);
-  const event = { request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {} };
+  const event = { request: new Request(url, { method, headers }), url, route: { id: routeId }, locals: {}, cookies: { get: () => undefined } };
   try {
     return (await handle({ event, resolve } as unknown as Parameters<typeof handle>[0])).status;
   } catch (e) {
