@@ -23,6 +23,12 @@ test('a lesson is described to search engines and share cards', async ({ page, b
   expect((await page.request.get('/og-default.png')).headers()['content-type']).toBe('image/png');
 });
 
+test('the icon every page asks for is there', async ({ request }) => {
+  const res = await request.get('/favicon.svg');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('image/svg+xml');
+});
+
 test('the curriculum carries a Course block', async ({ request }) => {
   const html = await (await request.get('/learn')).text();
   expect(html).toContain('<script type="application/ld+json">');
