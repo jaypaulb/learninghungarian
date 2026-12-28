@@ -7,12 +7,15 @@ import {
   exerciseProgress,
   feedback,
   lessonProgress,
+  passkeys,
   passwordResets,
+  recoveryCodes,
   reviewLog,
   sessions,
   userSettings,
   userSkillState,
   userSrsState,
+  webauthnChallenges,
   type User
 } from './schema';
 
@@ -116,7 +119,10 @@ export const USER_DATA: UserDataEntry[] = [
   exported('aiUsage', aiUsage, ['day', 'requests', 'inputTokens', 'outputTokens']),
   // No foreign key: a reset can be requested for an address that has no account.
   exportedByEmail('resetRequests', passwordResets, ['createdAt', 'handledAt']),
-  { table: sessions, exclude: 'holds sign-in secrets' }
+  { table: sessions, exclude: 'holds sign-in secrets' },
+  { table: passkeys, exclude: 'sign-in secret' },
+  { table: recoveryCodes, exclude: 'sign-in secret' },
+  { table: webauthnChallenges, exclude: 'sign-in secret' }
 ];
 
 /** The rows of every exported table that belong to this user, by section. */

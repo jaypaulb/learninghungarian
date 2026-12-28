@@ -13,6 +13,15 @@ export async function createSession(userId: string, cookies: Cookies): Promise<v
   const token = randomBytes(32).toString('base64url');
   const expiresAt = new Date(Date.now() + DAYS * 864e5);
   await getDb().insert(sessions).values({ id: hashToken(token), userId, expiresAt });
+  setSessionCookie(cookies, token, expiresAt);
+}
+
+/** A cookie like the one above that signs nobody in, for a refused sign-up. */
+export function decoySession(cookies: Cookies): void {
+  setSessionCookie(cookies, randomBytes(32).toString('base64url'), new Date(Date.now() + DAYS * 864e5));
+}
+
+function setSessionCookie(cookies: Cookies, token: string, expiresAt: Date): void {
   cookies.set(COOKIE, token, {
     path: '/',
     httpOnly: true,

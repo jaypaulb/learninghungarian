@@ -30,6 +30,8 @@
     <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
       <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
+      <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
+      <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word, and every review of it: when, and how well you knew it.</li>
       <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
@@ -38,7 +40,7 @@
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
     </p>
   </section>
 
