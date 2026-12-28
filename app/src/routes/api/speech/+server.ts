@@ -36,7 +36,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   );
 
   const ex = (await getDb().select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
-  if (!ex || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
+  if (!ex || ex.retiredAt || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
   const expected = (ex.payload as { expected: string }).expected;
 
   // Mock provider (tests) gets the expected text only when the client asks

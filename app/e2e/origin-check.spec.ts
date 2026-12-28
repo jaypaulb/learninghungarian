@@ -474,7 +474,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return {
         path: '/admin/reviews?/again',
         headers: as(ADMIN_EMAIL),
-        body: form({ hash }),
+        body: form({ hash, state: `${id}.0` }),
         ok: 303,
         state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
       };

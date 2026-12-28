@@ -3,15 +3,18 @@ import { randomUUID } from 'node:crypto';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { eq, sql } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import pg from 'pg';
 import { getDb } from '$lib/server/db';
-import { contentBlocks, exerciseProgress, exercises, lessons, modules, reviewQueueItems } from '$lib/server/db/schema';
+import { useOwnDatabase } from '$lib/server/db/own-database';
+import { findMistake } from '$lib/server/ai/explain';
+import { exerciseProgress, exercises, lessonProgress } from '$lib/server/db/schema';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { syncReviewItems } from '../../../../scripts/review-items.mjs';
 import { load } from '../../../routes/learn/[lessonId]/+page.server';
+import { POST as speech } from '../../../routes/api/speech/+server';
 import { recordReview, nextItem } from './queue';
 import { setRole } from './reviewers';
 
@@ -56,27 +59,13 @@ async function importLesson(version: number, list: string[]) {
 }
 
 describe.skipIf(!process.env.DATABASE_URL)('a lesson and its label', () => {
-  // Nothing of the lesson stays behind: the other tests and the pages read the same database.
-  let userId = '';
-  afterAll(async () => {
-    rmSync(root, { recursive: true, force: true });
-    if (userId) await deleteUserById(userId);
-    const db = getDb();
-    const mine = sql`(SELECT id FROM exercises WHERE lesson_id = ${lessonId})`;
-    await db.execute(sql`DELETE FROM exercise_tags WHERE exercise_id IN ${mine}`);
-    await db.execute(sql`DELETE FROM exercise_srs_items WHERE exercise_id IN ${mine}`);
-    await db.delete(exercises).where(eq(exercises.lessonId, lessonId));
-    await db.delete(contentBlocks).where(eq(contentBlocks.lessonId, lessonId));
-    await db.delete(lessons).where(eq(lessons.id, lessonId));
-    await db.delete(modules).where(eq(modules.id, moduleId));
-    await db.execute(sql`DELETE FROM srs_items WHERE id = ${`vocab:t-${run}`}`);
-    await db.delete(reviewQueueItems).where(eq(reviewQueueItems.ownerId, lessonId));
-  });
+  // Its imports retire what they do not hold, so it cannot share the other files' database.
+  useOwnDatabase('lesson_page');
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
 
   it('shows only the exercises it was last imported with, and claims no more than it shows', async () => {
     const page = async () => (await load({ params: { lessonId }, locals: { user: null } } as never)) as { lesson: { status: string }; exercises: { id: string }[] };
     const user = await getOrCreateUserByEmail(`lesson-${randomUUID()}@example.com`);
-    userId = user.id;
     await setRole(user.email, 'reviewer');
     const confirmAll = async () => {
       for (;;) {
@@ -103,5 +92,38 @@ describe.skipIf(!process.env.DATABASE_URL)('a lesson and its label', () => {
     // The answer to the exercise that left is still there.
     const kept = await getDb().select().from(exerciseProgress).where(eq(exerciseProgress.userId, user.id));
     expect(kept.map((p) => p.exerciseId)).toEqual([`${lessonId}-ex2`]);
+  });
+
+  it('works out completion again when an exercise leaves or returns, and takes no answer while it is gone', async () => {
+    const user = await getOrCreateUserByEmail(`progress-${randomUUID()}@example.com`);
+    const [one, two] = [`Négy ${run}.`, `Öt ${run}.`];
+    const status = async () => (await getDb().select().from(lessonProgress).where(eq(lessonProgress.userId, user.id)))[0].status;
+    const retired = `${lessonId}-ex2`;
+    await importLesson(4, [one, two]);
+    await recordAttempt(user.id, `${lessonId}-ex1`, 'correct');
+    expect(await status()).toBe('in_progress');
+
+    await importLesson(5, [one]);
+    expect(await status()).toBe('completed');
+    expect(await recordAttempt(user.id, retired, 'correct')).toBe(false);
+    expect(await getDb().select().from(exerciseProgress).where(eq(exerciseProgress.userId, user.id))).toHaveLength(1);
+
+    await importLesson(6, [one, two]);
+    expect(await status()).toBe('in_progress');
+    expect(await recordAttempt(user.id, retired, 'wrong')).toBe(true);
+    expect(await findMistake(user.id, retired, 'x', 'wrong')).not.toBeNull();
+
+    await importLesson(7, [one]);
+    expect(await findMistake(user.id, retired, 'x', 'wrong')).toBeNull();
+    // The answer given while it was there is kept.
+    expect(await getDb().select().from(exerciseProgress).where(eq(exerciseProgress.userId, user.id))).toHaveLength(2);
+
+    // The speech route refuses it too. The type is set by hand: a speaking exercise needs audio to import.
+    await getDb().update(exercises).set({ type: 'speaking', payload: { promptText: 'a', expected: 'a' } }).where(eq(exercises.id, retired));
+    const body = new FormData();
+    body.set('audio', new Blob(['x']));
+    body.set('exerciseId', retired);
+    const request = new Request('http://localhost/api/speech', { method: 'POST', body });
+    await expect(speech({ locals: { user }, request } as never)).rejects.toMatchObject({ status: 404 });
   });
 });

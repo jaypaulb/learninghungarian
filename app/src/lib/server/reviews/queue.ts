@@ -14,7 +14,7 @@ const unreviewed = sql`NOT EXISTS (SELECT 1 FROM content_reviews c WHERE c.conte
 /** Stories first, then lessons, then the rest; in each by level from A1, then in file order. */
 const order = sql`CASE kind WHEN 'story' THEN 0 WHEN 'lesson' THEN 1 ELSE 2 END, kind, level NULLS LAST, id`;
 /** Changes with every answer given to a wording, and with every one that stops counting. */
-const stateOf = (hash: unknown) =>
+export const stateOf = (hash: unknown) =>
   sql<string>`(SELECT coalesce(max(s.id), 0) || '.' || count(s.dismissed_at) FROM content_reviews s WHERE s.content_hash = ${hash})`;
 
 /** Everything that changes what is said about one wording waits here for the others. */
@@ -48,15 +48,15 @@ export async function confirmedToday(reviewerId: string): Promise<number> {
   return rows[0].n;
 }
 
-/** This reviewer's latest answer that counts, which they may undo. */
+/** This reviewer's latest answer, if it still counts: the only one they may undo. */
 export async function lastAnswer(reviewerId: string, db: Pick<Tx, 'select'> = getDb()) {
   const [last] = await db
-    .select({ id: contentReviews.id, hu: contentReviews.hu, verdict: contentReviews.verdict, contentHash: contentReviews.contentHash })
+    .select({ id: contentReviews.id, hu: contentReviews.hu, verdict: contentReviews.verdict, contentHash: contentReviews.contentHash, dismissedAt: contentReviews.dismissedAt })
     .from(contentReviews)
-    .where(and(eq(contentReviews.reviewerId, reviewerId), isNull(contentReviews.dismissedAt)))
+    .where(eq(contentReviews.reviewerId, reviewerId))
     .orderBy(desc(contentReviews.id))
     .limit(1);
-  return last ?? null;
+  return last && !last.dismissedAt ? last : null;
 }
 
 /**
@@ -118,7 +118,10 @@ export async function recordReview(
   });
 }
 
-/** Takes back the reviewer's own latest answer; `id` is the one the page showed. */
+/**
+ * Withdraws the reviewer's own latest answer, so that it no longer counts; `id` is the one the page
+ * showed. It settles nothing: that is an administrator's to do.
+ */
 export async function undoReview(reviewerId: string, id: number): Promise<'saved' | 'stale' | 'forbidden'> {
   return getDb().transaction(async (tx) => {
     const last = await lastAnswer(reviewerId, tx);
@@ -127,7 +130,7 @@ export async function undoReview(reviewerId: string, id: number): Promise<'saved
     if (!(await stillReviewer(tx, reviewerId))) return 'forbidden';
     await tx
       .update(contentReviews)
-      .set({ dismissedAt: sql`now()`, settledAt: sql`now()` })
+      .set({ dismissedAt: sql`now()` })
       .where(and(eq(contentReviews.id, id), isNull(contentReviews.dismissedAt)));
     return 'saved';
   });

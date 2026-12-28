@@ -21,8 +21,8 @@ const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 /**
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and review the cards of linked SRS items.
- * Returns false, and changes nothing, if this user's `eventId` is already stored, or if the exercise
- * is a story's and the reading area is switched off.
+ * Returns false, and changes nothing, if this user's `eventId` is already stored, if the exercise
+ * is a story's and the reading area is switched off, or if it has left the content.
  */
 export async function recordAttempt(
   userId: string,
@@ -30,7 +30,12 @@ export async function recordAttempt(
   result: AnswerClass,
   options: AttemptOptions = {}
 ): Promise<boolean> {
-  return getDb().transaction((tx) => recordAttemptIn(tx, userId, exerciseId, result, options));
+  return getDb().transaction(async (tx) => {
+    // Checked here, not below: answers given earlier without an account (merge.ts) are still kept.
+    const [ex] = await tx.select({ retiredAt: exercises.retiredAt }).from(exercises).where(eq(exercises.id, exerciseId));
+    if (ex?.retiredAt) return false;
+    return recordAttemptIn(tx, userId, exerciseId, result, options);
+  });
 }
 
 type AttemptOptions = EventOptions & { source?: EventSource };

@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { lockWording } from './queue';
+import { lockWording, stateOf } from './queue';
 
 export type Counts = { items: number; confirmed: number; flagged: number; remaining: number };
 
@@ -54,6 +54,7 @@ export type Place = { kind: string; ownerId: string; file: string | null; ref: s
 export type Flagged = {
   id: number;
   hash: string;
+  state: string;
   hu: string;
   correction: string | null;
   note: string | null;
@@ -65,10 +66,10 @@ export type Flagged = {
 /** Every correction no administrator has settled, whatever was answered later. */
 export async function flagged(): Promise<Flagged[]> {
   const { rows } = await getDb().execute<Omit<Flagged, 'places'> & Place>(sql`
-    SELECT r.id, r.content_hash AS hash, r.hu, r.correction, r.note, r.created_at AS "createdAt",
+    SELECT r.id, r.content_hash AS hash, ${stateOf(sql`r.content_hash`)} AS state, r.hu, r.correction, r.note, r.created_at AS "createdAt",
            i.kind, i.owner_id AS "ownerId", i.file, i.ref
     FROM content_reviews r LEFT JOIN review_items i ON i.content_hash = r.content_hash AND i.current
-    WHERE r.verdict = 'fix' AND r.settled_at IS NULL
+    WHERE r.verdict = 'fix' AND r.settled_at IS NULL AND r.dismissed_at IS NULL
     ORDER BY r.id DESC, i.kind, i.owner_id, i.id`);
   const found = new Map<number, Flagged>();
   for (const { kind, ownerId, file, ref, ...review } of rows) {
@@ -79,13 +80,13 @@ export async function flagged(): Promise<Flagged[]> {
   return [...found.values()];
 }
 
-export type Answered = { hash: string; hu: string; en: string | null; verdict: 'ok' | 'fix' };
+export type Answered = { state: string; hash: string; hu: string; en: string | null; verdict: 'ok' | 'fix' };
 
 /** Sentences with an answer that counts, the latest first; `search` is a part of the sentence. */
 export async function answered(search = '', limit = 20): Promise<Answered[]> {
   const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
   const { rows } = await getDb().execute<Answered>(sql`
-    SELECT r.content_hash AS hash, i.hu, i.en, r.verdict
+    SELECT r.content_hash AS hash, ${stateOf(sql`r.content_hash`)} AS state, i.hu, i.en, r.verdict
     FROM (${latest}) r
     JOIN LATERAL (SELECT hu, en FROM review_items x WHERE x.content_hash = r.content_hash AND x.current LIMIT 1) i ON true
     WHERE i.hu ILIKE ${like}
@@ -93,13 +94,19 @@ export async function answered(search = '', limit = 20): Promise<Answered[]> {
   return rows;
 }
 
-/** Sets aside everything said about a wording, open corrections too, so that it comes up in the queue again. */
-export async function askAgain(hash: string) {
-  await getDb().transaction(async (tx) => {
+/**
+ * Sets aside everything said about a wording, open corrections too, so that it comes up in the queue
+ * again. `state` is what the administrator was shown: false, and nothing changes, if it moved on.
+ */
+export async function askAgain(hash: string, state: string): Promise<boolean> {
+  return getDb().transaction(async (tx) => {
     await lockWording(tx, hash);
+    const { rows } = await tx.execute<{ state: string }>(sql`SELECT ${stateOf(sql`${hash}`)} AS state`);
+    if (rows[0].state !== state) return false;
     await tx.execute(sql`
       UPDATE content_reviews SET dismissed_at = coalesce(dismissed_at, now()), settled_at = coalesce(settled_at, now())
       WHERE content_hash = ${hash} AND (dismissed_at IS NULL OR settled_at IS NULL)`);
+    return true;
   });
 }
 

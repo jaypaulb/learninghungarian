@@ -1,5 +1,6 @@
 # Quotations in English text that the native review queue must not show as Hungarian sentences,
 # one per line, exactly as quoted: English, or Hungarian that is wrong on purpose.
+# A line is matched against the whole quotation, trimmed, brackets included, and counts in every file.
 # docs/content-authoring.md, "Native review".
 X vagyok, Y vagyok
 The big houses

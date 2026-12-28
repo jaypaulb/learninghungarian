@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import Meta from '$lib/seo/Meta.svelte';
-  let { data } = $props();
+  let { data, form } = $props();
 
   const columns = ['items', 'confirmed', 'flagged', 'remaining'] as const;
   const time = $derived(
@@ -21,6 +21,7 @@
     <a href="/admin/reviewers" class="text-action underline">Reviewers &rarr;</a>
     <a href="/review-queue" class="text-action underline">Review queue &rarr;</a>
   </p>
+  {#if form?.error}<p role="alert" class="mt-3 rounded-md border border-line bg-card p-3 font-semibold">{form.error}</p>{/if}
   <p class="mt-3 text-text-muted" data-testid="estimate">{time}</p>
 
   <div class="mt-4 rounded-xl bg-card shadow-md">
@@ -77,6 +78,7 @@
           {#if f.places.length}
             <form method="POST" action="?/again" use:enhance>
               <input type="hidden" name="hash" value={f.hash} />
+              <input type="hidden" name="state" value={f.state} />
               <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again (set the answers aside)</button>
             </form>
           {/if}
@@ -101,11 +103,12 @@
       <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-card px-4 py-2 shadow-md" data-testid="answered">
         <span class="min-w-0 break-words">
           <span lang="hu">{a.hu}</span>
-          {#if a.en}<span class="block text-sm text-text-muted">{a.en}</span>{/if}
+          {#if a.en}<span class="block whitespace-pre-line text-sm text-text-muted">{a.en}</span>{/if}
           <span class="text-xs font-semibold uppercase text-text-muted">{a.verdict === 'ok' ? 'confirmed' : 'flagged'}</span>
         </span>
         <form method="POST" action="?/again" use:enhance>
           <input type="hidden" name="hash" value={a.hash} />
+          <input type="hidden" name="state" value={a.state} />
           <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again</button>
         </form>
       </li>
