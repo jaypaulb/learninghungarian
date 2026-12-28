@@ -1,0 +1,435 @@
+id: drill-definite-or-indefinite
+title: "A book, the book, my book: which verb form?"
+skill: definite-vs-indefinite
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:definite-trigger"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: none-in-bed
+    ask: choice
+    hu: "Péter az ágyban ___."
+    en: "Péter is reading in bed."
+    options: ["olvas", "olvassa"]
+    answer: "olvas"
+    why: "There is no object, said or meant: indefinite."
+  - id: none-see-well
+    ask: choice
+    hu: "Te jól ___ a szemüveg nélkül?"
+    en: "Can you see well without the glasses?"
+    options: ["látsz", "látod"]
+    answer: "látsz"
+    why: "There is no object, said or meant: indefinite."
+  - id: none-outside
+    ask: choice
+    hu: "Mi kint ___."
+    en: "We are waiting outside."
+    options: ["várunk", "várjuk"]
+    answer: "várunk"
+    why: "There is no object, said or meant: indefinite."
+  - id: none-study
+    ask: choice
+    hu: "Ti most ___?"
+    en: "Are you (plural) studying now?"
+    options: ["tanultok", "tanuljátok"]
+    answer: "tanultok"
+    why: "There is no object, said or meant: indefinite."
+  - id: none-kitchen
+    ask: choice
+    hu: "A gyerekek a konyhában ___."
+    en: "The children are eating in the kitchen."
+    options: ["esznek", "eszik"]
+    answer: "esznek"
+    why: "There is no object, said or meant: indefinite."
+  - id: none-write
+    ask: choice
+    hu: "Én a füzetbe ___."
+    en: "I am writing in the notebook."
+    options: ["írok", "írom"]
+    answer: "írok"
+    why: "There is no object, said or meant: indefinite."
+  - id: a-book
+    ask: choice
+    hu: "___ egy könyvet."
+    en: "I am reading a book."
+    options: ["Olvasok", "Olvasom"]
+    answer: "Olvasok"
+    why: "The object is egy könyvet (a book), with egy (a): indefinite."
+  - id: a-film
+    ask: choice
+    hu: "Te ___ egy filmet?"
+    en: "Are you watching a film?"
+    options: ["nézel", "nézed"]
+    answer: "nézel"
+    why: "The object is egy filmet (a film), with egy (a): indefinite."
+  - id: a-new-flat
+    ask: choice
+    hu: "Péter egy új lakást ___."
+    en: "Péter is looking for a new flat."
+    options: ["keres", "keresi"]
+    answer: "keres"
+    why: "The object is egy új lakást (a new flat), with egy (a): indefinite."
+  - id: a-dog
+    ask: choice
+    hu: "Mi ___ egy kutyát."
+    en: "We see a dog."
+    options: ["látunk", "látjuk"]
+    answer: "látunk"
+    why: "The object is egy kutyát (a dog), with egy (a): indefinite."
+  - id: a-coffee
+    ask: choice
+    hu: "Ti ___ egy kávét?"
+    en: "Would you (plural) like a coffee?"
+    options: ["kértek", "kéritek"]
+    answer: "kértek"
+    why: "The object is egy kávét (a coffee), with egy (a): indefinite."
+  - id: a-bus
+    ask: choice
+    hu: "Ők egy buszt ___."
+    en: "They are waiting for a bus."
+    options: ["várnak", "várják"]
+    answer: "várnak"
+    why: "The object is egy buszt (a bus), with egy (a): indefinite."
+  - id: books
+    ask: choice
+    hu: "Könyveket ___."
+    en: "I am looking for books."
+    options: ["keresek", "keresem"]
+    answer: "keresek"
+    why: "The object is könyveket (books), a plural with no a or az (the) and no owner: indefinite."
+  - id: old-films
+    ask: choice
+    hu: "Te régi filmeket ___?"
+    en: "Do you watch old films?"
+    options: ["nézel", "nézed"]
+    answer: "nézel"
+    why: "The object is régi filmeket (old films), a plural with no a or az (the) and no owner: indefinite."
+  - id: letters
+    ask: choice
+    hu: "Anna leveleket ___."
+    en: "Anna is writing letters."
+    options: ["ír", "írja"]
+    answer: "ír"
+    why: "The object is leveleket (letters), a plural with no a or az (the) and no owner: indefinite."
+  - id: presents
+    ask: choice
+    hu: "Mi ajándékokat ___."
+    en: "We are buying presents."
+    options: ["veszünk", "vesszük"]
+    answer: "veszünk"
+    why: "The object is ajándékokat (presents), a plural with no a or az (the) and no owner: indefinite."
+  - id: hungarian-songs
+    ask: choice
+    hu: "Ők magyar dalokat ___."
+    en: "They are singing Hungarian songs."
+    options: ["énekelnek", "éneklik"]
+    answer: "énekelnek"
+    why: "The object is magyar dalokat (Hungarian songs), a plural with no a or az (the) and no owner: indefinite."
+  - id: two-coffees
+    ask: choice
+    hu: "Két kávét ___."
+    en: "I'd like two coffees."
+    options: ["kérek", "kérem"]
+    answer: "kérek"
+    why: "The object is két kávét (two coffees), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: three-books
+    ask: choice
+    hu: "Te három könyvet ___?"
+    en: "Are you reading three books?"
+    options: ["olvasol", "olvasod"]
+    answer: "olvasol"
+    why: "The object is három könyvet (three books), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: five-tickets
+    ask: choice
+    hu: "Péter öt jegyet ___."
+    en: "Péter is buying five tickets."
+    options: ["vesz", "veszi"]
+    answer: "vesz"
+    why: "The object is öt jegyet (five tickets), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: two-films
+    ask: choice
+    hu: "Mi ma két filmet ___."
+    en: "We are watching two films today."
+    options: ["nézünk", "nézzük"]
+    answer: "nézünk"
+    why: "The object is két filmet (two films), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: ten-guests
+    ask: choice
+    hu: "Ők tíz vendéget ___."
+    en: "They are expecting ten guests."
+    options: ["várnak", "várják"]
+    answer: "várnak"
+    why: "The object is tíz vendéget (ten guests), a number and a noun with no a or az (the) and no owner: indefinite."
+  - id: what
+    ask: choice
+    hu: "Te mit ___?"
+    en: "What are you reading?"
+    options: ["olvasol", "olvasod"]
+    answer: "olvasol"
+    why: "The object is mit (what): indefinite."
+  - id: something
+    ask: choice
+    hu: "Péter ___ valamit."
+    en: "Péter is looking for something."
+    options: ["keres", "keresi"]
+    answer: "keres"
+    why: "The object is valamit (something): indefinite."
+  - id: me
+    ask: choice
+    hu: "Anna jól ___ engem."
+    en: "Anna knows me well."
+    options: ["ismer", "ismeri"]
+    answer: "ismer"
+    why: "The object is engem (me). With engem, he and she take the indefinite form."
+  - id: the-book
+    ask: choice
+    hu: "___ a könyvet."
+    en: "I am reading the book."
+    options: ["Olvasom", "Olvasok"]
+    answer: "Olvasom"
+    why: "The object is a könyvet (the book), with a (the): definite."
+  - id: the-film
+    ask: choice
+    hu: "Te ___ a filmet?"
+    en: "Are you watching the film?"
+    options: ["nézed", "nézel"]
+    answer: "nézed"
+    why: "The object is a filmet (the film), with a (the): definite."
+  - id: the-new-flat
+    ask: choice
+    hu: "Péter az új lakást ___."
+    en: "Péter is looking for the new flat."
+    options: ["keresi", "keres"]
+    answer: "keresi"
+    why: "The object is az új lakást (the new flat), with az (the): definite."
+  - id: the-dog
+    ask: choice
+    hu: "Mi ___ a kutyát."
+    en: "We see the dog."
+    options: ["látjuk", "látunk"]
+    answer: "látjuk"
+    why: "The object is a kutyát (the dog), with a (the): definite."
+  - id: the-coffee
+    ask: choice
+    hu: "Ti ___ a kávét?"
+    en: "Would you (plural) like the coffee?"
+    options: ["kéritek", "kértek"]
+    answer: "kéritek"
+    why: "The object is a kávét (the coffee), with a (the): definite."
+  - id: the-bus
+    ask: choice
+    hu: "Ők a buszt ___."
+    en: "They are waiting for the bus."
+    options: ["várják", "várnak"]
+    answer: "várják"
+    why: "The object is a buszt (the bus), with a (the): definite."
+  - id: this-one
+    ask: choice
+    hu: "Ezt ___."
+    en: "I'd like this one."
+    options: ["kérem", "kérek"]
+    answer: "kérem"
+    why: "The object is ezt (this one): definite."
+  - id: this-book
+    ask: choice
+    hu: "Te ezt a könyvet ___?"
+    en: "Are you reading this book?"
+    options: ["olvasod", "olvasol"]
+    answer: "olvasod"
+    why: "The object is ezt a könyvet (this book): definite."
+  - id: that-film
+    ask: choice
+    hu: "Péter azt a filmet ___."
+    en: "Péter is watching that film."
+    options: ["nézi", "néz"]
+    answer: "nézi"
+    why: "The object is azt a filmet (that film): definite."
+  - id: that-one
+    ask: choice
+    hu: "Mi azt ___."
+    en: "We are looking for that one."
+    options: ["keressük", "keresünk"]
+    answer: "keressük"
+    why: "The object is azt (that one): definite."
+  - id: anna
+    ask: choice
+    hu: "___ Annát."
+    en: "I am waiting for Anna."
+    options: ["Várom", "Várok"]
+    answer: "Várom"
+    why: "The object is a person's name, Annát: definite."
+  - id: peter
+    ask: choice
+    hu: "Te ___ Pétert?"
+    en: "Do you know Péter?"
+    options: ["ismered", "ismersz"]
+    answer: "ismered"
+    why: "The object is a person's name, Pétert: definite."
+  - id: budapest
+    ask: choice
+    hu: "Anna ___ Budapestet."
+    en: "Anna loves Budapest."
+    options: ["szereti", "szeret"]
+    answer: "szereti"
+    why: "The object is the name of a city, Budapestet: definite."
+  - id: we-see-peter
+    ask: choice
+    hu: "Mi ___ Pétert."
+    en: "We see Péter."
+    options: ["látjuk", "látunk"]
+    answer: "látjuk"
+    why: "The object is a person's name, Pétert: definite."
+  - id: they-look-for-anna
+    ask: choice
+    hu: "Ők Annát ___."
+    en: "They are looking for Anna."
+    options: ["keresik", "keresnek"]
+    answer: "keresik"
+    why: "The object is a person's name, Annát: definite."
+  - id: my-book
+    ask: choice
+    hu: "A könyvemet ___."
+    en: "I am looking for my book."
+    options: ["keresem", "keresek"]
+    answer: "keresem"
+    why: "The object is a könyvemet (my book), with a (the): definite."
+  - id: my-letters
+    ask: choice
+    hu: "Te a leveleimet ___?"
+    en: "Are you reading my letters?"
+    options: ["olvasod", "olvasol"]
+    answer: "olvasod"
+    why: "The object is a leveleimet (my letters), with a (the): definite."
+  - id: his-dog
+    ask: choice
+    hu: "Péter a kutyáját ___."
+    en: "Péter is looking for his dog."
+    options: ["keresi", "keres"]
+    answer: "keresi"
+    why: "The object is a kutyáját (his dog), with a (the): definite."
+  - id: annas-pictures
+    ask: choice
+    hu: "Mi Anna képeit ___."
+    en: "We are looking at Anna's pictures."
+    options: ["nézzük", "nézünk"]
+    answer: "nézzük"
+    why: "The object is Anna képeit (Anna's pictures). The name says whose: definite."
+  - id: your-teacher
+    ask: choice
+    hu: "Ti ___ a tanárotokat?"
+    en: "Do you (plural) like your teacher?"
+    options: ["szeretitek", "szerettek"]
+    answer: "szeretitek"
+    why: "The object is a tanárotokat (your teacher), with a (the): definite."
+  - id: that-you-are-here
+    ask: choice
+    hu: "___, hogy itt vagy."
+    en: "I know that you are here."
+    options: ["Tudom", "Tudok"]
+    answer: "Tudom"
+    why: "The object is the clause hogy itt vagy (that you are here): definite."
+  - id: that-it-rains
+    ask: choice
+    hu: "___, hogy esik az eső?"
+    en: "Can you see that it is raining?"
+    options: ["Látod", "Látsz"]
+    answer: "Látod"
+    why: "The object is the clause hogy esik az eső (that it is raining): definite."
+  - id: that-you-sing
+    ask: choice
+    hu: "A szomszédok ___, hogy énekelsz."
+    en: "The neighbours hear that you are singing."
+    options: ["hallják", "hallanak"]
+    answer: "hallják"
+    why: "The object is the clause hogy énekelsz (that you are singing): definite."
+  - id: that-you-are-coming
+    ask: choice
+    hu: "Anna ___, hogy jössz."
+    en: "Anna knows that you are coming."
+    options: ["tudja", "tud"]
+    answer: "tudja"
+    why: "The object is the clause hogy jössz (that you are coming): definite."
+  - id: them
+    ask: choice
+    hu: "Anna ___ őket."
+    en: "Anna knows them."
+    options: ["ismeri", "ismer"]
+    answer: "ismeri"
+    why: "The object is őket (them): definite."
+  - id: i-love-you
+    ask: choice
+    hu: "Nagyon ___ téged."
+    en: "I love you very much."
+    options: ["szeretlek", "szeretek", "szeretem"]
+    answer: "szeretlek"
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek."
+  - id: i-see-you
+    ask: choice
+    hu: "Jól ___ téged."
+    en: "I can see you well."
+    options: ["látlak", "látok", "látom"]
+    answer: "látlak"
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek."
+  - id: i-call-you
+    ask: choice
+    hu: "Holnap ___ téged."
+    en: "I'll call you tomorrow."
+    options: ["hívlak", "hívok", "hívom"]
+    answer: "hívlak"
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek."
+  - id: i-dont-know-you
+    ask: choice
+    hu: "Nem ___ téged."
+    en: "I don't know you."
+    options: ["ismerlek", "ismerek", "ismerem"]
+    answer: "ismerlek"
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek."
+  - id: i-wait-for-you
+    ask: choice
+    hu: "A kávézóban ___ téged."
+    en: "I'll wait for you in the café."
+    options: ["várlak", "várok", "várom"]
+    answer: "várlak"
+    why: "The subject is I and the object is téged (you, to a friend): -lak or -lek."
+  - id: i-understand-you-all
+    ask: choice
+    hu: "Én ___ titeket."
+    en: "I understand you (plural)."
+    options: ["értelek", "értek", "értem"]
+    answer: "értelek"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."
+  - id: i-hear-you-all
+    ask: choice
+    hu: "Jól ___ titeket."
+    en: "I can hear you (plural) well."
+    options: ["hallak", "hallok", "hallom"]
+    answer: "hallak"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."
+  - id: i-look-for-you-all
+    ask: choice
+    hu: "Mindenhol ___ titeket."
+    en: "I am looking for you (plural) everywhere."
+    options: ["kereslek", "keresek", "keresem"]
+    answer: "kereslek"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."
+  - id: i-teach-you-all
+    ask: choice
+    hu: "Magyarra ___ titeket."
+    en: "I teach you (plural) Hungarian."
+    options: ["tanítalak", "tanítok", "tanítom"]
+    answer: "tanítalak"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."
+  - id: i-take-you-all
+    ask: choice
+    hu: "Autóval ___ titeket az állomásra."
+    en: "I'm taking you (plural) to the station by car."
+    options: ["viszlek", "viszek", "viszem"]
+    answer: "viszlek"
+    why: "The subject is I and the object is titeket (you, to friends): -lak or -lek."

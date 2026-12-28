@@ -5,19 +5,11 @@
  * 'accent'  — right word, wrong/missing Hungarian diacritics
  * 'wrong'   — anything else
  */
+import { stripDiacritics } from '../../../scripts/dict/plain.mjs';
+
 export type AnswerClass = 'correct' | 'accent' | 'wrong';
 
-const DIACRITIC_MAP: Record<string, string> = {
-  á: 'a',
-  é: 'e',
-  í: 'i',
-  ó: 'o',
-  ö: 'o',
-  ő: 'o',
-  ú: 'u',
-  ü: 'u',
-  ű: 'u'
-};
+export { stripDiacritics };
 
 export function normalize(s: string): string {
   // Trailing sentence punctuation must never fail a learner ("Ők tanárok."
@@ -30,16 +22,22 @@ export function normalize(s: string): string {
     .replace(/[.!?]+$/, '');
 }
 
-export function stripDiacritics(s: string): string {
-  return s.replace(/[áéíóöőúüű]/g, (c) => DIACRITIC_MAP[c]);
-}
+/** Without punctuation, but `3,5` keeps its comma. */
+const unpunctuated = (s: string) => normalize(s.replace(/(?<!\d)[,;:.!?…]|[,;:.!?…](?!\d)|["„”“]/g, ' '));
 
 export function classifyAnswer(input: string, expected: string): AnswerClass {
-  const a = normalize(input);
-  const b = normalize(expected);
+  // A missed comma is not a wrong answer: the components show the model answer instead.
+  const a = unpunctuated(input);
+  const b = unpunctuated(expected);
   if (a === b) return 'correct';
   if (stripDiacritics(a) === stripDiacritics(b)) return 'accent';
   return 'wrong';
+}
+
+/** The best class that any of several right answers gives. */
+export function classifyAny(input: string, expected: string[]): AnswerClass {
+  const classes = expected.map((e) => classifyAnswer(input, e));
+  return classes.includes('correct') ? 'correct' : classes.includes('accent') ? 'accent' : 'wrong';
 }
 
 /** Word-order check for sentence building: exact sequence after normalize. */
@@ -50,7 +48,7 @@ export function classifySequence(words: string[], expected: string): AnswerClass
 /** Tile order for display: alphabetical (same on server and client), reversed if that would give the answer away. */
 export function scrambledOrder(words: string[], answer: string): number[] {
   const order = words.map((_, i) => i).sort((a, b) => (words[a] < words[b] ? -1 : words[a] > words[b] ? 1 : a - b));
-  return order.map((i) => words[i]).join(' ') === answer ? order.reverse() : order;
+  return classifySequence(order.map((i) => words[i]), answer) === 'correct' ? order.reverse() : order;
 }
 
 // Encouraging, bilingual-garnish tone (PRODUCT.md): errors redirect, never blame.

@@ -1,0 +1,84 @@
+id: drill-plural-nouns
+title: "Cars, keys, children: the plural"
+skill: plural
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Nouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: are-expensive
+    ask: form
+    hu: "A(z) ___ drágák."
+    en: "The ___ are expensive."
+    pos: noun
+    tags: [nominative, pl]
+    fillers: { autó: "cars", táska: "bags", kabát: "coats", telefon: "phones", ház: "houses" }
+  - id: where-are
+    ask: form
+    hu: "Hol vannak a(z) ___?"
+    en: "Where are the ___?"
+    pos: noun
+    tags: [nominative, pl]
+    fillers: { kulcs: "keys", könyv: "books", gyerek: "children", jegy: "tickets", virág: "flowers" }
+  - id: in-the-garden
+    ask: form
+    hu: "A(z) ___ a kertben vannak."
+    en: "The ___ are in the garden."
+    pos: noun
+    tags: [nominative, pl]
+    fillers: { kutya: "dogs", macska: "cats", gyerek: "children", szék: "chairs", virág: "flowers" }
+  - id: these-are
+    ask: form
+    hu: "Ezek ___."
+    en: "These are ___."
+    pos: noun
+    tags: [nominative, pl]
+    fillers: { alma: "apples", körte: "pears", rózsa: "roses", könyv: "books" }
+  - id: none-here
+    ask: form
+    hu: "Itt nincsenek ___."
+    en: "There are no ___ here."
+    pos: noun
+    tags: [nominative, pl]
+    fillers: { bolt: "shops", étterem: "restaurants", autó: "cars", kert: "gardens" }
+  - id: do-you-see
+    ask: form
+    hu: "Látod a(z) ___?"
+    en: "Do you see the ___?"
+    pos: noun
+    tags: [accusative, pl]
+    fillers: { ház: "houses", virág: "flowers", kutya: "dogs", autó: "cars" }
+  - id: three-apples
+    ask: choice
+    hu: "Három ___ kérek."
+    en: "Three apples, please."
+    options: ["almát", "almákat"]
+    answer: "almát"
+    why: "After a number the noun stays singular."
+  - id: many-people
+    ask: choice
+    hu: "Sok ___ van az utcán."
+    en: "There are many people in the street."
+    options: ["ember", "emberek"]
+    answer: "ember"
+    why: "After sok (many) the noun stays singular."
+  - id: how-many-chairs
+    ask: choice
+    hu: "Hány ___ van a szobában?"
+    en: "How many chairs are there in the room?"
+    options: ["szék", "székek"]
+    answer: "szék"
+    why: "After hány (how many) the noun stays singular."
+  - id: children-play
+    ask: choice
+    hu: "A ___ a parkban játszanak."
+    en: "The children are playing in the park."
+    options: ["gyerekek", "gyerek"]
+    answer: "gyerekek"
+    why: "Several children, and no number: the plural."

@@ -1,0 +1,83 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: question-words
+title: "Who, what, where: question words"
+summary: "Ki, mi, hol, hova, mikor, miért. The question word usually stands right before the verb, and it can take endings too."
+level: A1
+skill: question-words
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-pronouns-questions]
+related: [personal-pronouns, word-order, who-which-where]
+drill: drill-question-words
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hol laksz?"
+  - "Péter hol lakik?"
+  - "Kit vársz?"
+  - "Mit kérsz?"
+  - "Kivel jössz?"
+  - "Hány almát kérsz?"
+  - "Beszélsz magyarul?"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        A question word usually stands directly before the verb: Hol laksz? (Where do you live?).
+        Other words may come before the two of them: Péter hol lakik? (Where does Péter live?).
+        There is no extra word like do or does.
+  - type: prose
+    payload:
+      text: >-
+        Ki (who) and mi (what) take the same endings as nouns: Kit vársz? (Who are you waiting
+        for?), Mit kérsz? (What would you like?), Kivel jössz? (Who are you coming with?). Ask in
+        the same case as the answer: Kivel? — Annával (With whom? — With Anna).
+  - type: prose
+    payload:
+      text: >-
+        English has one where. Hungarian has three main words for it: hol (where something is),
+        hova (where to) and honnan (where from). How many is hány, and the noun after it stays
+        singular: Hány almát kérsz? (How many apples would you like?). Milyen asks what something
+        is like, and melyik asks which one.
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["It asks for", "Example", "Meaning"]
+      handTyped: { why: "whole questions, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["a person", "Ki ez?", "Who is this?"]
+        - ["a thing", "Mi ez?", "What is this?"]
+        - ["a place", "Hol vagy?", "Where are you?"]
+        - ["where to", "Hova mész?", "Where are you going?"]
+        - ["where from", "Honnan jössz?", "Where are you coming from?"]
+        - ["a time", "Mikor jössz?", "When are you coming?"]
+        - ["a reason", "Miért tanulsz magyarul?", "Why are you learning Hungarian?"]
+        - ["how somebody is", "Hogy vagy?", "How are you?"]
+        - ["a number", "Hány éves vagy?", "How old are you?"]
+        - ["a kind", "Milyen idő van?", "What is the weather like?"]
+  - type: example
+    payload:
+      hungarian: "Mennyibe kerül a kenyér?"
+      english: "How much is the bread?"
+  - type: example
+    payload:
+      hungarian: "Kit vársz? — Annát várom."
+      english: "Who are you waiting for? — I am waiting for Anna."
+  - type: example
+    payload:
+      hungarian: "Beszélsz magyarul?"
+      english: "Do you speak Hungarian?"
+  - type: callout
+    payload:
+      text: >-
+        A question with the answer yes or no needs no question word, and the words can stay as
+        they are: Beszélsz magyarul? Then in speech only the melody shows that it is a question,
+        and in writing only the question mark.

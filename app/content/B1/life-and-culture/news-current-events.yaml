@@ -1,6 +1,6 @@
 id: b1-news-current-events
 title: "Local news and giving your opinion"
-version: 1
+version: 4
 position: 4
 status: reviewed
 provenance:
@@ -16,10 +16,22 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-hungarian-traditions]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes (preverbs) and word order with nem; subordinate clauses with hogy"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), position of verbal particles in negation"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
 defaultSkills: [opinions]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Úgy gondolom"
+  - "Úgy gondolom, (hogy) ez jó hír."
+  - "Szerintem ez jó hír."
+  - "Úgy gondolom, hogy ez jó hír."
+  - "Egyetértek, a jegy drága."
+  - "Nem értek egyet, a busz is jó."
+  - "Igazad van, ez rossz hír."
+  - "Nem vagyok benne biztos, hogy jó ötlet."
+  - "Nem értek egyet"
+  - "Egyetértek veled."
 blocks:
   - type: prose
     payload:
@@ -34,6 +46,7 @@ blocks:
         'hogy' (that), which can be dropped: Úgy gondolom, (hogy) ez jó hír.
         To react to someone else, agree or disagree.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Phrase", "English", "Example"]
       rows:
@@ -72,13 +85,14 @@ srsItems:
   - id: "vocab:egyetert"
     payload: { front: "egyetért", back: "to agree (nem értek egyet = I don't agree)" }
   - id: "grammar:nem-ertek-egyet"
-    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem the prefix egyet- moves behind the verb" }
+    payload: { front: "I agree with you. / I don't agree with you.", back: "Egyetértek veled. / Nem értek egyet veled. — after nem, egyet- (prefix-like) moves behind the verb" }
   - id: "grammar:ugy-gondolom-hogy"
     payload: { front: "I think (that) this is good news. (two ways)", back: "Szerintem ez jó hír. / Úgy gondolom, (hogy) ez jó hír. — úgy gondolom takes a comma, usually with hogy" }
 exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:potlobusz", "vocab:hir"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "Read the news: 'Hétfőtől két hétig nem jár a villamos a belvárosban. Helyette pótlóbuszok járnak.' What does it say?"
       options:
@@ -89,6 +103,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["vocab:idojaras"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Hétvégén meleg lesz, szombaton akár harminc fok is lehet.' This news item is about:"
       options: ["the weather", "a sports result", "a festival"]

@@ -1,6 +1,6 @@
 id: b1-future-intentions
 title: "Future plans and intentions"
-version: 1
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -17,10 +17,15 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a2-review]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: expressing the future"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), plans and the future"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), making plans"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [future]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Meg fogom csinálni"
+  - "Mit fogsz csinálni?"
+  - "Milyen filmet fogsz nézni?"
 blocks:
   - type: prose
     payload:
@@ -42,6 +47,7 @@ blocks:
         To say what you want or plan, use szeretnék + infinitive (I
         would like to) or 'Azt tervezem, hogy…' (I'm planning to…).
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Person", "fog (indefinite)", "Example", "English"]
       rows:
@@ -89,6 +95,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:present-for-future", "vocab:holnap"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Holnap Szegedre megyek' means:"
       options: ["Tomorrow I'm going to Szeged.", "Yesterday I went to Szeged.", "I'm in Szeged today."]

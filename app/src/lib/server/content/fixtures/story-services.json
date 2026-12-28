@@ -1,0 +1,1065 @@
+{
+ "forms": {
+  "Kérek": {
+   "candidates": [
+    {
+     "entryId": 330,
+     "lemma": "kér",
+     "pos": "verb",
+     "glosses": [
+      "to ask (for), to make a request (the person having -tól/-től and the favor, -t/-ot/-at/-et/-öt, or the person having -t/-ot/-at/-et/-öt and the favor, -ra/-re)",
+      "would like to have (some)"
+     ],
+     "level": "A1",
+     "tags": [
+      "1sg",
+      "indefinite",
+      "present"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 331,
+     "lemma": "kér",
+     "pos": "noun",
+     "glosses": [
+      "Kér (one of the seven Hungarian tribes before and during the conquest of the Carpathian Basin)"
+     ],
+     "level": null,
+     "tags": [
+      "nominative",
+      "pl"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "egy": {
+   "candidates": [
+    {
+     "entryId": 89,
+     "lemma": "egy",
+     "pos": "article",
+     "glosses": [
+      "a, an (indefinite article)"
+     ],
+     "level": "A1",
+     "tags": [],
+     "uncertain": false
+    },
+    {
+     "entryId": 88,
+     "lemma": "egy",
+     "pos": "num",
+     "glosses": [
+      "one"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 90,
+     "lemma": "egy",
+     "pos": "adj",
+     "glosses": [
+      "same (identical)"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    },
+    {
+     "entryId": 91,
+     "lemma": "egy",
+     "pos": "adv",
+     "glosses": [
+      "some, or so, roughly, around, approximately"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "kávét": {
+   "candidates": [
+    {
+     "entryId": 500,
+     "lemma": "kávé",
+     "pos": "noun",
+     "glosses": [
+      "coffee"
+     ],
+     "level": "A1",
+     "tags": [
+      "accusative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "és": {
+   "candidates": [
+    {
+     "entryId": 338,
+     "lemma": "és",
+     "pos": "conj",
+     "glosses": [
+      "and"
+     ],
+     "level": "A1",
+     "tags": [],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "két": {
+   "candidates": [
+    {
+     "entryId": 274,
+     "lemma": "két",
+     "pos": "num",
+     "glosses": [
+      "two (only as counter before nouns)"
+     ],
+     "level": "A1",
+     "tags": [],
+     "uncertain": false
+    },
+    {
+     "entryId": 275,
+     "lemma": "két",
+     "pos": "noun",
+     "glosses": [
+      "doubt (only with possessive suffixes)"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "almát": {
+   "candidates": [
+    {
+     "entryId": 81,
+     "lemma": "alma",
+     "pos": "noun",
+     "glosses": [
+      "apple",
+      "third-person singular single-possession possessive of alom"
+     ],
+     "level": "A1",
+     "tags": [
+      "accusative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "Ez": {
+   "candidates": [
+    {
+     "entryId": 162,
+     "lemma": "ez",
+     "pos": "pron",
+     "glosses": [
+      "this, it (used as a pronoun, that is, instead of a noun phrase)"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 163,
+     "lemma": "ez",
+     "pos": "det",
+     "glosses": [
+      "this"
+     ],
+     "level": null,
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "a": {
+   "candidates": [
+    {
+     "entryId": 1615,
+     "lemma": "a",
+     "pos": "pron",
+     "glosses": [
+      "that"
+     ],
+     "level": "A1",
+     "tags": [],
+     "uncertain": true
+    },
+    {
+     "entryId": 1614,
+     "lemma": "a",
+     "pos": "article",
+     "glosses": [
+      "the",
+      "this"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": true
+    },
+    {
+     "entryId": 1617,
+     "lemma": "a",
+     "pos": "character",
+     "glosses": [
+      "The first letter of the Hungarian alphabet, written in the Latin script.",
+      "designation of the sixth note from C and the corresponding tone"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": true
+    },
+    {
+     "entryId": 1616,
+     "lemma": "a",
+     "pos": "det",
+     "glosses": [
+      "alternative form of az (“that”)"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": true
+    },
+    {
+     "entryId": 5524,
+     "lemma": "A",
+     "pos": "character",
+     "glosses": [
+      "The first letter of the Hungarian alphabet, called a and written in the Latin script."
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": true
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "kávé": {
+   "candidates": [
+    {
+     "entryId": 500,
+     "lemma": "kávé",
+     "pos": "noun",
+     "glosses": [
+      "coffee"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "nagyon": {
+   "candidates": [
+    {
+     "entryId": 579,
+     "lemma": "nagyon",
+     "pos": "adv",
+     "glosses": [
+      "very (to a high degree)"
+     ],
+     "level": "A1",
+     "tags": [],
+     "uncertain": false
+    },
+    {
+     "entryId": 240,
+     "lemma": "nagy",
+     "pos": "adj",
+     "glosses": [
+      "big, great",
+      "capital, uppercase"
+     ],
+     "level": "A1",
+     "tags": [
+      "sg",
+      "superessive"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 241,
+     "lemma": "nagy",
+     "pos": "noun",
+     "glosses": [
+      "an important person",
+      "an older child"
+     ],
+     "level": "B1",
+     "tags": [
+      "sg",
+      "superessive"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "finom": {
+   "candidates": [
+    {
+     "entryId": 584,
+     "lemma": "finom",
+     "pos": "adj",
+     "glosses": [
+      "fine, delicate (made up of particularly small pieces)",
+      "delicious, tasty (having a pleasant or satisfying flavor)"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "Elnézést": {
+   "candidates": [
+    {
+     "entryId": 35545,
+     "lemma": "elnézés",
+     "pos": "noun",
+     "glosses": [
+      "verbal noun of elnéz, the act of looking away",
+      "leniency, forgiveness, allowance"
+     ],
+     "level": "A1",
+     "tags": [
+      "accusative",
+      "sg"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 1528,
+     "lemma": "elnézést",
+     "pos": "intj",
+     "glosses": [
+      "sorry!, pardon! (for something: -ért)"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "tudna": {
+   "candidates": [
+    {
+     "entryId": 179,
+     "lemma": "tud",
+     "pos": "verb",
+     "glosses": [
+      "to know (to be aware of some information)",
+      "can, to be able, know how to"
+     ],
+     "level": "A1",
+     "tags": [
+      "3sg",
+      "conditional",
+      "indefinite",
+      "present"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "segíteni": {
+   "candidates": [
+    {
+     "entryId": 705,
+     "lemma": "segít",
+     "pos": "verb",
+     "glosses": [
+      "to help",
+      "to support, help (especially the indigent or afflicted)"
+     ],
+     "level": "A1",
+     "tags": [
+      "infinitive"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "Hull": {
+   "candidates": [
+    {
+     "entryId": 6484,
+     "lemma": "hull",
+     "pos": "verb",
+     "glosses": [
+      "to fall",
+      "to flow"
+     ],
+     "level": null,
+     "tags": [
+      "3sg",
+      "indefinite",
+      "present"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "levél": {
+   "candidates": [
+    {
+     "entryId": 181,
+     "lemma": "lesz",
+     "pos": "verb",
+     "glosses": [
+      "future of van (“to be”): will be",
+      "to become, get, turn into (out of someone or something: -ból/-ből; into something, achieving a state: nominative or [less commonly] -vá/-vé)"
+     ],
+     "level": "A1",
+     "tags": [
+      "2sg",
+      "archaic",
+      "indefinite",
+      "past"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 8288,
+     "lemma": "levél",
+     "pos": "noun",
+     "glosses": [
+      "leaf (thin, flattened organ of most vegetative plants)",
+      "letter (form of written communication sent by mail or delivered in person)"
+     ],
+     "level": "A2",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "fúj": {
+   "candidates": [
+    {
+     "entryId": 428,
+     "lemma": "fúj",
+     "pos": "verb",
+     "glosses": [
+      "to blow"
+     ],
+     "level": "A1",
+     "tags": [
+      "3sg",
+      "indefinite",
+      "present"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 8052,
+     "lemma": "fú",
+     "pos": "verb",
+     "glosses": [
+      "alternative form of fúj (“to blow”, of the wind)"
+     ],
+     "level": null,
+     "tags": [
+      "2sg",
+      "indefinite",
+      "present",
+      "subjunctive"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "szél": {
+   "candidates": [
+    {
+     "entryId": 367,
+     "lemma": "szél",
+     "pos": "noun",
+     "glosses": [
+      "wind",
+      "edge, rim, fringe"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "az": {
+   "candidates": [
+    {
+     "entryId": 134,
+     "lemma": "az",
+     "pos": "pron",
+     "glosses": [
+      "that"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 133,
+     "lemma": "az",
+     "pos": "article",
+     "glosses": [
+      "the (for words beginning with a vowel)"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    },
+    {
+     "entryId": 135,
+     "lemma": "az",
+     "pos": "det",
+     "glosses": [
+      "that"
+     ],
+     "level": null,
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "ősz": {
+   "candidates": [
+    {
+     "entryId": 7288,
+     "lemma": "ősz",
+     "pos": "adj",
+     "glosses": [
+      "grey"
+     ],
+     "level": null,
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    },
+    {
+     "entryId": 7287,
+     "lemma": "ősz",
+     "pos": "noun",
+     "glosses": [
+      "autumn, fall (season)"
+     ],
+     "level": "A1",
+     "tags": [
+      "nominative",
+      "sg"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "halkan": {
+   "candidates": [
+    {
+     "entryId": 22986,
+     "lemma": "halkan",
+     "pos": "adv",
+     "glosses": [
+      "in a low voice, softly"
+     ],
+     "level": null,
+     "tags": [],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  },
+  "mesél": {
+   "candidates": [
+    {
+     "entryId": 27484,
+     "lemma": "mesél",
+     "pos": "verb",
+     "glosses": [
+      "to tell someone (-nak/-nek) a story (-t/-ot/-at/-et/-öt; about someone or something: -ról/-ről)",
+      "to tell, narrate, recount"
+     ],
+     "level": "A1",
+     "tags": [
+      "3sg",
+      "indefinite",
+      "present"
+     ],
+     "uncertain": false
+    }
+   ],
+   "accentInsensitive": false
+  }
+ },
+ "analyses": {
+  "story-smoke-test": {
+   "sentences": [
+    {
+     "text": "Kérek egy kávét és két almát.",
+     "start": 0,
+     "end": 29,
+     "tokens": [
+      {
+       "text": "Kérek",
+       "lemma": "kér",
+       "pos": "VERB",
+       "feats": {
+        "Definite": "Ind",
+        "Mood": "Ind",
+        "Number": "Sing",
+        "Person": "1",
+        "Tense": "Pres",
+        "VerbForm": "Fin",
+        "Voice": "Act"
+       },
+       "start": 0,
+       "end": 5,
+       "alpha": true
+      },
+      {
+       "text": "egy",
+       "lemma": "egy",
+       "pos": "DET",
+       "feats": {
+        "Definite": "Ind",
+        "PronType": "Art"
+       },
+       "start": 6,
+       "end": 9,
+       "alpha": true
+      },
+      {
+       "text": "kávét",
+       "lemma": "kávé",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Acc",
+        "Number": "Sing"
+       },
+       "start": 10,
+       "end": 15,
+       "alpha": true
+      },
+      {
+       "text": "és",
+       "lemma": "és",
+       "pos": "CCONJ",
+       "feats": {},
+       "start": 16,
+       "end": 18,
+       "alpha": true
+      },
+      {
+       "text": "két",
+       "lemma": "két",
+       "pos": "NUM",
+       "feats": {
+        "Case": "Nom",
+        "NumType": "Card",
+        "Number": "Sing"
+       },
+       "start": 19,
+       "end": 22,
+       "alpha": true
+      },
+      {
+       "text": "almát",
+       "lemma": "alma",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Acc",
+        "Number": "Sing"
+       },
+       "start": 23,
+       "end": 28,
+       "alpha": true
+      },
+      {
+       "text": ".",
+       "lemma": ".",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 28,
+       "end": 29,
+       "alpha": false
+      }
+     ]
+    },
+    {
+     "text": "Ez a kávé nagyon finom!",
+     "start": 31,
+     "end": 54,
+     "tokens": [
+      {
+       "text": "Ez",
+       "lemma": "ez",
+       "pos": "DET",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing",
+        "Person": "3",
+        "PronType": "Dem"
+       },
+       "start": 31,
+       "end": 33,
+       "alpha": true
+      },
+      {
+       "text": "a",
+       "lemma": "a",
+       "pos": "DET",
+       "feats": {
+        "Definite": "Def",
+        "PronType": "Art"
+       },
+       "start": 34,
+       "end": 35,
+       "alpha": true
+      },
+      {
+       "text": "kávé",
+       "lemma": "kávé",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing"
+       },
+       "start": 36,
+       "end": 40,
+       "alpha": true
+      },
+      {
+       "text": "nagyon",
+       "lemma": "nagyon",
+       "pos": "ADV",
+       "feats": {},
+       "start": 41,
+       "end": 47,
+       "alpha": true
+      },
+      {
+       "text": "finom",
+       "lemma": "finom",
+       "pos": "ADJ",
+       "feats": {
+        "Case": "Nom",
+        "Degree": "Pos",
+        "Number": "Sing"
+       },
+       "start": 48,
+       "end": 53,
+       "alpha": true
+      },
+      {
+       "text": "!",
+       "lemma": "!",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 53,
+       "end": 54,
+       "alpha": false
+      }
+     ]
+    }
+   ]
+  },
+  "story-too-hard-grammar": {
+   "sentences": [
+    {
+     "text": "Elnézést, tudna segíteni?",
+     "start": 0,
+     "end": 25,
+     "tokens": [
+      {
+       "text": "Elnézést",
+       "lemma": "elnézés",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Acc",
+        "Number": "Sing"
+       },
+       "start": 0,
+       "end": 8,
+       "alpha": true
+      },
+      {
+       "text": ",",
+       "lemma": ",",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 8,
+       "end": 9,
+       "alpha": false
+      },
+      {
+       "text": "tudna",
+       "lemma": "tud",
+       "pos": "VERB",
+       "feats": {
+        "Definite": "Ind",
+        "Mood": "Cnd",
+        "Number": "Sing",
+        "Person": "3",
+        "Tense": "Pres",
+        "VerbForm": "Fin",
+        "Voice": "Act"
+       },
+       "start": 10,
+       "end": 15,
+       "alpha": true
+      },
+      {
+       "text": "segíteni",
+       "lemma": "segít",
+       "pos": "VERB",
+       "feats": {
+        "VerbForm": "Inf",
+        "Voice": "Act"
+       },
+       "start": 16,
+       "end": 24,
+       "alpha": true
+      },
+      {
+       "text": "?",
+       "lemma": "?",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 24,
+       "end": 25,
+       "alpha": false
+      }
+     ]
+    }
+   ]
+  },
+  "story-off-list-words": {
+   "sentences": [
+    {
+     "text": "Hull a levél, fúj a szél, az ősz halkan mesél.",
+     "start": 0,
+     "end": 46,
+     "tokens": [
+      {
+       "text": "Hull",
+       "lemma": "Hull",
+       "pos": "PROPN",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing"
+       },
+       "start": 0,
+       "end": 4,
+       "alpha": true
+      },
+      {
+       "text": "a",
+       "lemma": "a",
+       "pos": "DET",
+       "feats": {
+        "Definite": "Def",
+        "PronType": "Art"
+       },
+       "start": 5,
+       "end": 6,
+       "alpha": true
+      },
+      {
+       "text": "levél",
+       "lemma": "levél",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing"
+       },
+       "start": 7,
+       "end": 12,
+       "alpha": true
+      },
+      {
+       "text": ",",
+       "lemma": ",",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 12,
+       "end": 13,
+       "alpha": false
+      },
+      {
+       "text": "fúj",
+       "lemma": "fúj",
+       "pos": "VERB",
+       "feats": {
+        "Definite": "Ind",
+        "Mood": "Ind",
+        "Number": "Sing",
+        "Person": "3",
+        "Tense": "Pres",
+        "VerbForm": "Fin",
+        "Voice": "Act"
+       },
+       "start": 14,
+       "end": 17,
+       "alpha": true
+      },
+      {
+       "text": "a",
+       "lemma": "a",
+       "pos": "DET",
+       "feats": {
+        "Definite": "Def",
+        "PronType": "Art"
+       },
+       "start": 18,
+       "end": 19,
+       "alpha": true
+      },
+      {
+       "text": "szél",
+       "lemma": "szél",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing"
+       },
+       "start": 20,
+       "end": 24,
+       "alpha": true
+      },
+      {
+       "text": ",",
+       "lemma": ",",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 24,
+       "end": 25,
+       "alpha": false
+      },
+      {
+       "text": "az",
+       "lemma": "az",
+       "pos": "DET",
+       "feats": {
+        "Definite": "Def",
+        "PronType": "Art"
+       },
+       "start": 26,
+       "end": 28,
+       "alpha": true
+      },
+      {
+       "text": "ősz",
+       "lemma": "ősz",
+       "pos": "NOUN",
+       "feats": {
+        "Case": "Nom",
+        "Number": "Sing"
+       },
+       "start": 29,
+       "end": 32,
+       "alpha": true
+      },
+      {
+       "text": "halkan",
+       "lemma": "halk",
+       "pos": "ADJ",
+       "feats": {
+        "Case": "Ess",
+        "Degree": "Pos",
+        "Number": "Sing"
+       },
+       "start": 33,
+       "end": 39,
+       "alpha": true
+      },
+      {
+       "text": "mesél",
+       "lemma": "mesél",
+       "pos": "VERB",
+       "feats": {
+        "Definite": "Ind",
+        "Mood": "Ind",
+        "Number": "Sing",
+        "Person": "3",
+        "Tense": "Pres",
+        "VerbForm": "Fin",
+        "Voice": "Act"
+       },
+       "start": 40,
+       "end": 45,
+       "alpha": true
+      },
+      {
+       "text": ".",
+       "lemma": ".",
+       "pos": "PUNCT",
+       "feats": {},
+       "start": 45,
+       "end": 46,
+       "alpha": false
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

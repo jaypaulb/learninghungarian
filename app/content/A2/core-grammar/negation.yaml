@@ -1,6 +1,6 @@
 id: a2-negation
 title: "Negation: nem, nincs, sincs"
-version: 2
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing]
 minutes: 25
 prerequisites: [a1-present-tense]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §10 (negation)"
-  - "MagyarOK A2 (Szita/Pelcz), unit 2"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.)"
+  - "MagyarOK A2+ (Szita/Pelcz)"
 defaultSkills: [negation]
 blocks:
   - type: prose
@@ -28,6 +28,7 @@ blocks:
         English). For existence, 'van' has special negatives: nincs (there
         isn't) and nincsenek (there aren't).
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Positive", "Negative", "English"]
       rows:
@@ -68,6 +69,7 @@ exercises:
       translation: "I study. -> I don't study."
   - id: ex3
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'There are no apples':"
       options: ["Nincsenek almák.", "Nem almák.", "Nincs almák."]

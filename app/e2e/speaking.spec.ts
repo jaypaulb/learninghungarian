@@ -5,9 +5,9 @@ import { test, expect } from './helpers/test';
 // component doesn't send one, so this exercises the WRONG path end-to-end;
 // the API contract test covers the correct path.
 test.use({
-  extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${Date.now()}@example.com` },
-  // launchOptions here replace the ones in playwright.config.ts, so --mute-audio is repeated.
-  launchOptions: { args: ['--mute-audio', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
+  extraHTTPHeaders: { 'X-Forwarded-User': `e2e-speak-${crypto.randomUUID()}@example.com` },
+  // launchOptions here replace the ones in playwright.config.ts, so the two for sound are repeated.
+  launchOptions: { args: ['--mute-audio', '--disable-audio-output', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }
 });
 
 test('speaking exercise records, uploads, and grades', async ({ page }) => {
@@ -48,4 +48,18 @@ test('speech api accent-classifies near misses', async ({ request, baseURL }) =>
   });
   const body = await res.json();
   expect(body.result).toBe('accent'); // harom vs három
+});
+
+test('speech api ignores punctuation the transcript adds inside a sentence', async ({ request, baseURL }) => {
+  const res = await request.post('/api/speech', {
+    headers: { Origin: baseURL! },
+    multipart: {
+      audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.from([1, 2, 3]) },
+      exerciseId: 'a1-numbers-ex10',
+      mockTranscript: 'Három, kávét kérek!'
+    }
+  });
+  const body = await res.json();
+  expect(body.result).toBe('correct');
+  expect(body.transcript).toBe('Három, kávét kérek!'); // shown to the learner as heard
 });

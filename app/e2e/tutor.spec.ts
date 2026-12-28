@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/test';
 
 // Local stack runs AI_PROVIDER=mock — deterministic replies.
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-tutor-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-tutor-${crypto.randomUUID()}@example.com` } });
 
 test('tutor chat round-trip with mock provider', async ({ page }) => {
   await page.goto('/tutor');

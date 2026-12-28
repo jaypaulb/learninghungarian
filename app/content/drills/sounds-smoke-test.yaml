@@ -1,0 +1,18 @@
+# A draft, for the tests only: its clips are confirmed there, so its words are in no other sound drill.
+id: drill-sounds-smoke-test
+title: "Fixture: sound pairs with confirmed clips"
+skill: vowel-length
+level: A1
+version: 2
+status: draft
+frames:
+  - id: which
+    ask: hear
+    why: "The strokes on á, é, í, ó, ú, ő and ű mark a long vowel."
+    pairs: &pairs
+      - [{ hu: mar, en: "to bite" }, { hu: már, en: "already" }]
+      - [{ hu: lep, en: "to cover" }, { hu: lép, en: "to step" }]
+      - [{ hu: lövés, en: "shot" }, { hu: lövész, en: "rifleman" }]
+  - id: same
+    ask: same
+    pairs: *pairs

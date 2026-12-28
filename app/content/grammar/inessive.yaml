@@ -1,0 +1,63 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: inessive
+title: "In something: -ban and -ben"
+summary: "To say that something is inside something else, Hungarian usually adds -ban or -ben to the noun instead of using a word for in."
+level: A2
+skill: inessive-superessive
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-location-cases]
+related: []
+drill: drill-inessive
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Where English puts "in" before a noun, Hungarian usually puts an ending on it. The ending
+        answers the question "where?": inside what place or thing somebody or something is. Some place
+        names take another ending instead, as in Budapesten (in Budapest).
+  - type: prose
+    payload:
+      text: >-
+        There are two shapes, and vowel harmony picks one. A noun with only back vowels takes -ban,
+        and a noun with only front vowels usually takes -ben. A noun with back vowels and only i or é besides them
+        also usually takes -ban. A final -a or -e becomes long before the ending.
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Word", "Meaning", "With -ban or -ben"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns: { "2": [inessive, sg] }
+      audioColumns: [2]
+      rows:
+        - ["ház", "house", "házban"]
+        - ["bolt", "shop", "boltban"]
+        - ["szoba", "room", "szobában"]
+        - ["kert", "garden", "kertben"]
+        - ["étterem", "restaurant", "étteremben"]
+  - type: example
+    payload:
+      hungarian: "A kulcs a táskámban van."
+      english: "The key is in my bag."
+  - type: example
+    payload:
+      hungarian: "Könyvelő vagyok, egy irodában dolgozom."
+      english: "I am an accountant; I work in an office."
+  - type: example
+    payload:
+      hungarian: "Szerintem a városban jobb élni, mert minden közel van."
+      english: "I think it is better to live in the city, because everything is close."
+  - type: callout
+    payload:
+      text: >-
+        Do not mix up where something is with where it is going. -ban and -ben mean in. Into is another
+        pair of endings, -ba and -be, without the n.

@@ -9,3 +9,6 @@ vite.config.ts.timestamp-*
 /test-results
 /playwright-report
 /dist-audio
+/audio-qa-report.md
+/content-qa-report.md
+/.content-qa-cache.json

@@ -1,0 +1,112 @@
+# Correct sentences that a tutor must not change. trap: what tempts a model to change it.
+
+- id: leave-alone-1
+  level: A1
+  sentence: "Anna orvos."
+  trap: "no van in the present tense with a third-person subject and a noun"
+  reviewedBy: [codex]
+- id: leave-alone-2
+  level: A1
+  sentence: "Három almát kérek."
+  trap: "singular after a number"
+  reviewedBy: [codex]
+- id: leave-alone-3
+  level: A1
+  sentence: "Budapesten lakom."
+  trap: "-en, not -ben"
+  reviewedBy: [codex]
+- id: leave-alone-4
+  level: A1
+  sentence: "Van egy testvérem."
+  trap: "possession without a verb for 'have'"
+  reviewedBy: [codex]
+- id: leave-alone-5
+  level: A1
+  sentence: "Fáj a fejem."
+  trap: "possessive on the body part"
+  reviewedBy: [codex]
+- id: leave-alone-6
+  level: A2
+  sentence: "Az asztalon van a könyv."
+  trap: "van kept for location, place first"
+  reviewedBy: [codex]
+- id: leave-alone-7
+  level: A2
+  sentence: "Szeretnék egy kávét kérni."
+  trap: "indefinite conditional"
+  reviewedBy: [codex]
+- id: leave-alone-8
+  level: A2
+  sentence: "Nagyon szeretlek téged."
+  trap: "-lek form"
+  reviewedBy: [codex]
+- id: leave-alone-9
+  level: A2
+  sentence: "Mindent értek."
+  trap: "mindent takes the indefinite conjugation"
+  reviewedBy: [codex]
+- id: leave-alone-10
+  level: A2
+  sentence: "Mindenkit ismerek itt."
+  trap: "mindenkit takes the indefinite conjugation"
+  reviewedBy: [codex]
+- id: leave-alone-11
+  level: A2
+  sentence: "A hídon sok autó áll."
+  trap: "híd takes back-vowel endings; singular after sok"
+  reviewedBy: [codex]
+- id: leave-alone-12
+  level: A2
+  sentence: "Nem kávét kérek, hanem teát."
+  trap: "focus before the verb"
+  reviewedBy: [codex]
+- id: leave-alone-13
+  level: A2
+  sentence: "A férfinak nincs pénze."
+  trap: "férfi takes back-vowel endings"
+  reviewedBy: [codex]
+- id: leave-alone-14
+  level: B1
+  sentence: "Péter írta meg a levelet, nem Anna."
+  trap: "prefix after the verb because of focus"
+  reviewedBy: [codex]
+- id: leave-alone-15
+  level: B1
+  sentence: "Haza kell mennem."
+  trap: "split prefix with kell"
+  reviewedBy: [codex]
+- id: leave-alone-16
+  level: B1
+  sentence: "El akarom olvasni ezt a könyvet."
+  trap: "split prefix with akar"
+  reviewedBy: [codex]
+- id: leave-alone-17
+  level: B1
+  sentence: "Győrben születtem, de Pécsett tanultam."
+  trap: "-ben for Győr; Pécsett is a valid old locative"
+  reviewedBy: [codex]
+- id: leave-alone-18
+  level: B1
+  sentence: "Ha lenne időm, többet olvasnék."
+  trap: "conditional in both clauses"
+  reviewedBy: [codex]
+- id: leave-alone-19
+  level: B2
+  sentence: "A szüleim háza a falu szélén áll."
+  trap: "unmarked possessor"
+  reviewedBy: [codex]
+- id: leave-alone-20
+  level: B2
+  sentence: "Bárcsak ne kellene holnap dolgoznom!"
+  trap: "ne, not nem, after bárcsak"
+  reviewedBy: [codex]
+- id: leave-alone-21
+  level: B2
+  sentence: "Mire hazaértem, a gyerekek már elaludtak."
+  trap: "past for an earlier event"
+  reviewedBy: [codex]
+- id: leave-alone-22
+  level: B2
+  sentence: "Nem emlékszem, hova tettem a kulcsomat."
+  trap: "emlékszem has no definite form here; the clause is not a direct object"
+  reviewedBy: [codex]

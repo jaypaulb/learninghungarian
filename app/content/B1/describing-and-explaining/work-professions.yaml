@@ -1,6 +1,6 @@
 id: b1-work-professions
 title: "Work and professions"
-version: 3
+version: 4
 position: 2
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-relative-clauses]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), work and the workplace"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the essive-formal case -ként and the conditional"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Kell egy csapat!”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking and writing tasks"
 defaultSkills: [work-and-jobs]
 blocks:
@@ -39,6 +39,7 @@ blocks:
         use te, and a request in the conditional sounds polite: 'Elküldenéd a
         jelentést?' (Could you send the report?).
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Job", "English", "Where they work"]
       rows:
@@ -90,6 +91,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:profession-no-article"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "What is the neutral way to state your job: 'I'm a teacher'?"
       options: ["Tanár vagyok.", "Egy tanár vagyok.", "Tanárt vagyok."]

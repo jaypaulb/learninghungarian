@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: personal-pronouns
+title: "I, you, he, she: personal pronouns"
+summary: "Én, te, ő, mi, ti, ők. Hungarian usually leaves them out, because the verb already says who, and ő means both he and she."
+level: A1
+skill: pronouns
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-pronouns-questions]
+related: [to-be, present-indefinite, question-words, myself-and-each-other]
+drill: drill-personal-pronouns
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tanár vagyok"
+  - "Én maradok, te mész"
+  - "Ön hol lakik?"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The words for I, you and so on are én (I), te (you, one person), ő (he or she), mi (we),
+        ti (you, several people) and ők (they). There is no difference between he and she. For a
+        thing, it is usually az, not ő.
+  - type: prose
+    payload:
+      text: >-
+        Hungarian usually leaves these words out, because the ending of the verb says who: Tanár
+        vagyok (I am a teacher). Use them to contrast people or to stress one: Én maradok, te mész
+        (I am staying, you are going).
+  - type: prose
+    payload:
+      text: >-
+        Me, him and them are words of their own: engem, őt, őket. So are to me and to him: nekem,
+        neki. The other endings make such words too: velem (with me), nálam (at my place). With a
+        definite verb, it, him and her can usually be left out: Ismerem (I know him, or her).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "As the object (me)", "To, for (to me)"]
+      forms:
+        lemma: 0
+        pos: pron
+        columns:
+          "2": [accusative]
+          "3": [dative]
+      audioColumns: [0, 2, 3]
+      rows:
+        - ["én", "I", "engem", "nekem"]
+        - ["te", "you", "téged", "neked"]
+        - ["ő", "he, she", "őt", "neki"]
+        - ["mi", "we", "minket", "nekünk"]
+        - ["ti", "you (plural)", "titeket", "nektek"]
+        - ["ők", "they", "őket", "nekik"]
+  - type: example
+    payload:
+      hungarian: "Ki ez? — Ő Anna. Ő tanár."
+      english: "Who is this? — She is Anna. She is a teacher."
+  - type: example
+    payload:
+      hungarian: "Én kávét kérek, Anna teát kér."
+      english: "I'd like coffee, Anna would like tea."
+  - type: example
+    payload:
+      hungarian: "Péter ismer minket."
+      english: "Péter knows us."
+  - type: callout
+    payload:
+      text: >-
+        Te and ti are for friends, family and children. To other adults, when you are not sure,
+        use Ön, or Önök to several people, with the he or she form and the they form of the verb:
+        Ön hol lakik? (Where do you live?)

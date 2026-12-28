@@ -1,6 +1,6 @@
 id: a1-review
 title: "A1 review: introduce yourself"
-version: 2
+version: 3
 position: 7
 status: reviewed
 provenance:
@@ -15,7 +15,7 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-greetings, a1-pronouns-questions, a1-present-tense, a1-family, a1-numbers]
 sources:
-  - "MagyarOK A1 (Szita/Pelcz), units 1-5 (review)"
+  - "MagyarOK A1+ (Szita/Pelcz)"
 defaultSkills: [greetings]
 blocks:
   - type: prose
@@ -68,6 +68,7 @@ exercises:
       translation: "My wife is Hungarian and I'm learning Hungarian."
   - id: ex4
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Leaving the shop, you say:"
       options: ["Viszontlátásra!", "Szia!", "Jó reggelt!"]

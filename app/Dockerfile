@@ -10,6 +10,8 @@ RUN npm run build
 FROM node:24-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
+# Checks and shortens learners' recordings before speech recognition (src/lib/server/speech/audio.ts).
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/build ./build
@@ -17,7 +19,7 @@ COPY --from=build /app/drizzle ./drizzle
 COPY scripts ./scripts
 COPY content ./content
 # the content importer checks audio against the manifest, not the files
-COPY audio-manifest.json ./
+COPY audio-manifest.json image-manifest.json ./
 COPY static ./static
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh

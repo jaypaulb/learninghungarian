@@ -1,6 +1,6 @@
 id: b1-conditional
 title: "The conditional: would, could and polite requests"
-version: 1
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -17,10 +17,14 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-future-intentions]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the conditional"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), mood: the conditional"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), polite requests and the conditional"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Miben segíthetek?”"
 defaultSkills: [conditional]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ha lenne időm, elmennék moziba."
+  - "Kérném a számlát"
 blocks:
   - type: prose
     payload:
@@ -40,6 +44,7 @@ blocks:
         For a real possibility, the present is the usual choice: Ha holnap esik, otthon
         maradok (If it rains tomorrow, I'll stay at home).
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Person", "olvas — indefinite", "olvas — definite", "néz — indefinite", "néz — definite"]
       rows:
@@ -85,6 +90,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:szeretnek"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Szeretnék egy kávét' means:"
       options: ["I'd like a coffee.", "I like coffee.", "I wanted a coffee."]

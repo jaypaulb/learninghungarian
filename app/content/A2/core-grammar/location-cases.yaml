@@ -1,6 +1,6 @@
 id: a2-location-cases
 title: "Where? The place cases (-ban/-ben, -on/-en/-ön, -nál/-nél)"
-version: 2
+version: 5
 position: 2
 status: reviewed
 provenance:
@@ -16,11 +16,15 @@ skills: [reading, writing, listening]
 minutes: 30
 prerequisites: [a1-vowel-harmony]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5 (local cases)"
-  - "MagyarOK A2 (Szita/Pelcz), unit 3"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A2+ (Szita/Pelcz), chapter “Közel és távol”"
 defaultSkills: [inessive-superessive]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hol a könyv?"
 blocks:
   - type: table
+    lang: [en, hu, hu]
     payload:
       headers: ["Meaning", "Endings", "Examples"]
       rows:
@@ -40,6 +44,7 @@ blocks:
       english: "I live in Budapest, but I work in London."
 srsItems:
   - id: "grammar:city-endings"
+    lang: { back: en }
     payload: { front: "in Budapest / in London", back: "BudapestEN but LondonBAN — Hungarian cities mostly -on/-en, foreign cities -ban/-ben" }
   - id: "vocab:asztal"
     payload: { front: "asztal", back: "table (az asztalon = on the table)" }
@@ -69,6 +74,7 @@ exercises:
       translation: "The coffee is on the table."
   - id: ex4
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'At Péter's place':"
       options: ["Péternél", "Péterben", "Péteren"]
@@ -91,4 +97,5 @@ exercises:
   - id: ex7
     type: card_flip
     srs: ["grammar:city-endings"]
+    lang: { prompt: en }
     payload: { front: "Debrecenben — why -ben?", back: "a handful of Hungarian towns take -ban/-ben; learn city + ending together" }

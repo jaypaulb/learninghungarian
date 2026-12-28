@@ -1,0 +1,125 @@
+id: drill-present-indefinite
+title: "I read, you read: verbs in the present"
+skill: present-tense
+level: A1
+version: 1
+status: reviewed
+srs: ["vocab:tanul"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-a-book
+    ask: form
+    hu: "Én ___ egy könyvet."
+    en: "I am ___ a book."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { olvas: reading, ír: writing, keres: looking for, kér: asking for, vesz: buying, hoz: bringing, kap: getting, visz: taking }
+  - id: i-at-home
+    ask: form
+    hu: "Én ma otthon ___."
+    en: "I am ___ at home today."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    fillers: { tanul: studying, olvas: reading, segít: helping, rajzol: drawing, tanít: teaching, ír: writing, süt: baking }
+  - id: i-nothing
+    ask: form
+    hu: "Én nem ___ semmit."
+    en: "I don't ___ anything."
+    pos: verb
+    tags: [1sg, indefinite, present]
+    why: "Semmit (nothing, anything) as the object goes with the indefinite forms."
+    fillers: { lát: see, hall: hear, kér: want, ért: understand, tud: know, csinál: do, mond: say, vesz: buy }
+  - id: you-a-message
+    ask: form
+    hu: "Te ___ egy üzenetet?"
+    en: "Are you ___ a message?"
+    pos: verb
+    tags: [2sg, indefinite, present]
+    fillers: { ír: writing, olvas: reading, keres: looking for, küld: sending, vár: waiting for, hoz: bringing, kap: getting }
+  - id: you-when
+    ask: form
+    hu: "Te mikor ___?"
+    en: "When do you ___?"
+    pos: verb
+    tags: [2sg, indefinite, present]
+    fillers: { tanul: study, dolgozik: work, olvas: read, indul: leave, fut: run, énekel: sing, eszik: eat }
+  - id: you-what
+    ask: form
+    hu: "Te mit ___?"
+    en: "What are you ___?"
+    pos: verb
+    tags: [2sg, indefinite, present]
+    why: "Mit (what) as the object goes with the indefinite forms."
+    fillers: { néz: watching, olvas: reading, ír: writing, keres: looking for, csinál: doing, eszik: eating, iszik: drinking, tanul: studying }
+  - id: peter-a-picture
+    ask: form
+    hu: "Péter ___ egy képet."
+    en: "Péter is ___ a picture."
+    pos: verb
+    tags: [3sg, indefinite, present]
+    why: "In the present, with an object like egy képet (a picture), the he/she form is the dictionary form."
+    fillers: { néz: looking at, rajzol: drawing, keres: looking for, mutat: showing, küld: sending, vesz: buying, készít: making, választ: choosing }
+  - id: anna-a-lot
+    ask: form
+    hu: "Anna sokat ___."
+    en: "Anna ___ a lot."
+    pos: verb
+    tags: [3sg, indefinite, present]
+    why: "In the present, with no definite object, the he/she form is the dictionary form, also in verbs with -ik."
+    fillers: { dolgozik: works, énekel: sings, olvas: reads, tanul: studies, beszél: talks, eszik: eats, játszik: plays, fut: runs }
+  - id: we-a-house
+    ask: form
+    hu: "Mi ___ egy házat."
+    en: "We ___ a house."
+    pos: verb
+    tags: [1pl, indefinite, present]
+    fillers: { keres: are looking for, vesz: are buying, néz: are looking at, lát: see, rajzol: are drawing, választ: are choosing, mutat: are showing }
+  - id: we-together
+    ask: form
+    hu: "Mi együtt ___."
+    en: "We ___ together."
+    pos: verb
+    tags: [1pl, indefinite, present]
+    fillers: { tanul: study, dolgozik: work, indul: leave, játszik: play, fut: run, eszik: eat, él: live, olvas: read }
+  - id: we-bread
+    ask: form
+    hu: "Mi ma kenyeret ___."
+    en: "We are ___ bread today."
+    pos: verb
+    tags: [1pl, indefinite, present]
+    why: "Kenyeret (bread) on its own, not the bread or my bread, goes with the indefinite forms."
+    fillers: { süt: baking, vesz: buying, eszik: eating, hoz: bringing, kap: getting, visz: taking, kér: asking for }
+  - id: you-all-a-coffee
+    ask: form
+    hu: "Ti ___ egy kávét?"
+    en: "Are you (plural) ___ a coffee?"
+    pos: verb
+    tags: [2pl, indefinite, present]
+    fillers: { kér: ordering, iszik: drinking, vesz: buying, hoz: bringing, visz: taking, kap: getting, vár: waiting for }
+  - id: you-all-where
+    ask: form
+    hu: "Ti hol ___?"
+    en: "Where do you (plural) ___?"
+    pos: verb
+    tags: [2pl, indefinite, present]
+    fillers: { dolgozik: work, lakik: live, tanul: study, énekel: sing, eszik: eat, ül: sit, vár: wait }
+  - id: children-a-story
+    ask: form
+    hu: "A gyerekek ___ egy mesét."
+    en: "The children are ___ a story."
+    pos: verb
+    tags: [3pl, indefinite, present]
+    fillers: { hallgat: listening to, olvas: reading, ír: writing, kér: asking for, választ: choosing, keres: looking for, tanul: learning }
+  - id: children-now
+    ask: form
+    hu: "A gyerekek most ___."
+    en: "The children are ___ now."
+    pos: verb
+    tags: [3pl, indefinite, present]
+    fillers: { tanul: studying, dolgozik: working, olvas: reading, eszik: eating, énekel: singing, beszélget: chatting, játszik: playing, indul: leaving }

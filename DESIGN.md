@@ -57,6 +57,19 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
 - **Buttons**: solid teal primary, outlined teal secondary, outlined red
   destructive; `rounded-md px-3/4 py-1/2 text-sm font-semibold`.
 - **Badges**: `rounded-full px-2 py-0.5 text-xs` tinted per status.
+- **Status badge**: `$lib/content/StatusBadge.svelte`, the honest-labelling ladder. New pages use it.
+- **Story reader** (`$lib/read/Reader.svelte`): a word block is the Hungarian at `text-xl` with its endings in
+  `text-action` semibold, over the English at 13 px. A block whose English is hidden is a button with a dotted
+  line and a `?`; the English keeps its room, so nothing moves when it returns. Tap mode is plain
+  paragraphs at `text-xl leading-loose` with the word popover.
+- **Pictures in a story**: above the sentence they belong to, 4:3, `rounded-lg`, at most `max-w-md`; in tap mode the picture starts a paragraph.
+- **Reading aloud** (`$lib/read/ReadingAloud.svelte`, bedtime stories): a full-screen `<dialog>` with one sentence at
+  `text-3xl` (`md:text-5xl`), the English at 16 px under every word, never hidden, and Back, play, Close and Next at the
+  bottom, 48 px tall. The picture has the top half: it fills it on an upright screen, so its sides are cut, and is shown whole on a wide one.
+- **Story player** (`$lib/read/StoryPlayer.svelte`): a bar fixed to the bottom, above the phone's menu bar, with
+  previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
+  and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence
+  keep their room but are invisible until heard. `app.css` keeps focused controls and the page's end clear of the bar.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown
   and the rest go under "More".
@@ -71,7 +84,12 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   yet shows a plain "not built yet" page.
 - **Today cards** (`/`, signed in): one panel holding an ordered list of next steps. Each
   card is a file in `app/src/lib/server/today/cards/`; a card whose area is switched off is left out.
-  The first gets the solid button, the rest outlined ones. Not a grid of tiles.
+  The session plan above them has the page's one solid button, "Start"; without a plan, the first card gets it. Not a grid of tiles.
+- **Session bar** (`$lib/session/SessionBar.svelte`): on each step of a Today session, a strip in `action-tint` that sticks
+  to the bottom of the screen (above the phone's menu) with "Step 2 of 4", the step's name and "Next".
+  On a story with audio it stands at the end of the page instead, because the story player has that place.
+- **Without a connection** (`$lib/offline/`): "Offline" as a small `warning-tint` badge beside the name in the header; one line at the top
+  of the page for "This needs a connection" and "A new version is ready". Neither is fixed, so they cover nothing.
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion

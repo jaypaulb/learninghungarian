@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getDb } from '$lib/server/db';
+import { useOwnDatabase } from '$lib/server/db/own-database';
 import { sql } from 'drizzle-orm';
 import type { PoolClient } from 'pg';
 // plain-JS module shared with the scripts
@@ -31,6 +32,8 @@ async function snapshot() {
 
 // Requires DATABASE_URL pointing at a running, migrated Postgres.
 describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }, () => {
+  useOwnDatabase('content'); // these tests commit changed content and count every row
+
   it('imports the repo content and is idempotent', async () => {
     const out1 = runImport('content');
     expect(out1).toContain('Content import OK');
@@ -93,7 +96,7 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
       lessons: (await db.execute(sql`SELECT to_jsonb(l) - 'created_at' - 'updated_at' AS r FROM lessons l WHERE id = ${lesson}`)).rows,
       exercises: (await db.execute(sql`SELECT to_jsonb(e) - 'created_at' - 'updated_at' AS r FROM exercises e WHERE lesson_id = ${lesson} ORDER BY position`)).rows,
       content_blocks: (await db.execute(sql`SELECT to_jsonb(b) - 'id' AS r FROM content_blocks b WHERE lesson_id = ${lesson} ORDER BY position`)).rows,
-      srs_items: (await db.execute(sql`SELECT to_jsonb(s) - 'created_at' AS r FROM srs_items s WHERE id IN
+      srs_items: (await db.execute(sql`SELECT to_jsonb(s) - 'created_at' - 'entry_id' AS r FROM srs_items s WHERE id IN
         (SELECT x.srs_item_id FROM exercise_srs_items x JOIN exercises e ON e.id = x.exercise_id WHERE e.lesson_id = ${lesson}) ORDER BY id`)).rows
     };
     await expect(JSON.stringify(dump, null, 2) + '\n').toMatchFileSnapshot('./fixture-rows.snapshot.json');
@@ -118,7 +121,9 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
         await client.query("INSERT INTO app_meta (key, value) VALUES ('fake-type', $1)", [docs[0]]);
         return `${docs.length} fakes`;
       },
-      audioStrings: () => []
+      audioStrings: () => [],
+      hungarianStrings: () => [],
+      items: () => []
     };
     // the driver is a script, so register in this process and import it here
     contentTypes.push(fake);

@@ -21,12 +21,12 @@ What is being built and why is in the [master plan](superpowers/specs/2026-12-27
 | Browser tests | Playwright's Chromium and Firefox | `dev-setup.sh` installs them. If a browser reports missing system libraries: `cd app && sudo npx playwright install-deps` |
 | Scripts | git, python3, shellcheck, curl, `ss`, `flock` | `sudo apt-get install -y git python3 shellcheck curl iproute2 util-linux` |
 | Audio | ffmpeg | `sudo apt-get install -y ffmpeg` |
-| Audio generation only | An ElevenLabs key from the password store | See "Secrets" below |
+| Audio generation and the audio check (`audio:qa`) only | An ElevenLabs key from the password store | See "Secrets" below |
 | GitHub | `gh`, signed in, with rights to read the repository's Actions setting | `sudo apt-get install -y gh && gh auth login` |
 | Language service packages only | Python 3.12 through `uv`, spaCy 3.8, the HuSpaCy model, hunspell | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; `sudo apt-get install -y hunspell hunspell-hu`; spaCy and the model come from the service's lock file |
-| Local speech packages only | The same Whisper image as production; Piper with its three Hungarian voices | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0`; Piper per its release notes |
+| Local speech packages only | The same Whisper image as production | `docker run -d -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR_ENGINE=faster_whisper onerahmet/openai-whisper-asr-webservice:v1.10.0` |
 | Reviews of Hungarian | Codex CLI and Gemini CLI | Already on the workstation |
-| Images (R07 only) | Python, `uv`, a 24 GB graphics card | R07 sets it up |
+| Images | Python, `uv`, Codex CLI (Antigravity fallback) | [Making pictures](story-authoring.md#making-pictures). Never use the workstation graphics card. |
 | Load test (X05 only) | k6 | Grafana's apt repository, per its install page |
 
 **If `sudo` says "no new privileges"**, your shell is not allowed to use it directly. Put this in front of the command instead of `sudo`:
@@ -73,7 +73,7 @@ When the package is merged, remove what you made. The first three lines apply to
 ```bash
 scripts/test-stack.sh down
 source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compose.yml --profile nlp down --rmi local
-source scripts/dev-env.sh && docker exec pg-dev dropdb -U hungarian --if-exists --force "$LH_DB"
+source scripts/dev-env.sh && for db in "$LH_DB" "$LH_DB"_{content,lock,import,levels}; do docker exec pg-dev dropdb -U hungarian --if-exists --force "$db"; done
 cd .. && git worktree remove lh-<package id>
 ```
 
@@ -87,8 +87,10 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-dictionary` | Imports the full dictionary (the 44 MB Hungarian extract, fetched once into `~/.cache/magyarul/`) instead of the sample. `--raw-dictionary` uses the raw 3 GB extract: only to move to a newer source. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
+| `npm run content:qa` (in `app/`) | [Content checks](content-authoring.md#content-checks-contentqa). `verify.sh` runs them, and says `PARTIAL` unless the language service and the full dictionary are there. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
 | `source scripts/dev-env.sh` | Puts this worktree's settings in your shell. Needed before any `npm` command that uses the database or the browser. |
 
@@ -100,6 +102,9 @@ With `source scripts/dev-env.sh` done, and from `app/`:
 | `npm run test:unit -- src/lib/engine` | Some of the unit tests. |
 | `npm run test:e2e -- lesson.spec.ts` | One browser test file, against a running test stack. |
 | `npm run content:import` | Checks and imports the lessons, including drafts. |
+| `npm run stories:new`, `stories:tokens`, `stories:review-prompt` | Start a story file, draft its word tokens (needs `--with-nlp --with-dictionary`), print the prompt for the two reviewing models. [Writing a story](story-authoring.md#writing-a-story). |
+| `npm run stories:check [-- <file>]` | Checks the words and the grammar of the stories against their level, and records the pass (`x.pass`), which the import needs for a `reviewed` story. Needs `--with-nlp --with-dictionary`. [What it proves, and what not](story-authoring.md#what-the-level-check-proves). |
+| `npm run grammar:check [-- <file>]` | Checks the tables of the grammar pages against the full dictionary and records the pass (`x.pass`), which a `reviewed` page needs. Needs `--with-dictionary`. [The recorded check](content-authoring.md#the-recorded-dictionary-check). |
 
 The browser tests use the built app, so run `scripts/test-stack.sh up` again after you change the app.
 
@@ -111,11 +116,24 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Visitors.** A request without the header is a visitor. `dev-env.sh` sets `DEV_USER_EMAIL`, which signs you in under `npm run dev`; the test stack removes it, because it would sign every visitor in.
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
-- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`).
+- **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`). In production, more than 8 sign-ins from one address that are being checked at the same instant are refused, even with the right password (a whole class signing in at once).
+- **The whole site's daily AI limit is off** (`AI_GLOBAL_DAILY_LIMIT`). The limits per account still apply.
+- **Sign-up needs two seconds.** The server treats a faster form as a script: it makes no account and asks the person to try again. The page waits by itself, so sign up through the page in tests, not with `request.post`.
+- **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
+- **`verify.sh` names every failed test**, with the first line of its error, under its summary table. Keep those lines when you report a failure.
+- **Imports take turns.** `import-content.js`, `dict:import` and `dict:levels` wait for each other in one database (`app/scripts/import-lock.mjs`), on the production site too. A new script that writes the same tables calls `takeImportTurn` before its `BEGIN`.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
-- **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
+- **The browser tests have a network of their own.** Chromium drops every open request (`net::ERR_NETWORK_CHANGED`) when a network interface of the machine comes or goes, which happens whenever anyone starts or stops a container. It has no setting against that. So `npm run test:e2e` runs Playwright through `app/scripts/private-network.mjs`, in a Linux network namespace where it cannot see the machine's interfaces. It needs no `sudo`. Two things follow:
+  - Only the test stack and the database can be reached from a browser test, both at their usual `localhost` addresses. A server that a spec starts itself also works. The internet does not.
+  - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
+
+  If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
+- **Firefox** runs only `story-audio.spec.ts` and `offline-audio.spec.ts`; everything else runs in Chromium (`projects` in `app/playwright.config.ts`). For one browser: `npm run test:e2e -- --project=firefox`.
+- **Six unit test workers** (`app/vite.config.ts`), for the same reason as the four browser workers below. If a unit test times out, look for a wait or for too much work; do not raise its limit.
+- **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
+- **No sound, and no sound device.** Browsers in tests are muted: `--mute-audio` and `--disable-audio-output` for Chromium, and `media.volume_scale` set to `0.0` for Firefox, all in `app/playwright.config.ts`. In Firefox `e2e/helpers/test.ts` also mutes each audio element, because volume 0 still opens a device. The tests pass on a machine that has none. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
 
 `docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
 
@@ -125,20 +143,30 @@ No test may call a real service or need a key.
 
 | Service | How it is mocked | What the mock answers |
 |---|---|---|
-| AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY` |
+| AI tutor | `AI_PROVIDER=mock` | A fixed reply starting with `MOCK_TUTOR_REPLY`. For `writing_feedback`, a fixed marking as JSON |
 | Speech recognition | `STT_PROVIDER=mock` | `MOCK_TRANSCRIPT`, or the text sent in the form field `mockTranscript` |
 | Email | The stack removes `SMTP_PASS` | Nothing is sent |
 | Language service | `NLP_BASE_URL` unset (never in production) | Words split on spaces, lemma = the lowercased word, no spelling mistakes |
+| Spoken replies (ElevenLabs) | `ELEVENLABS_API_KEY` unset (never in production) | Half a second of silence, MP3 |
 
-`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL`, so tests always use the mock. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL` after sourcing `dev-env.sh`.
+`npm run dev` uses the real language service when `dev-setup.sh --with-nlp` has one running. `verify.sh` and `test-stack.sh` unset `NLP_BASE_URL` and `ELEVENLABS_API_KEY`, so tests always use the mocks. If you run `npm run test:unit` or `npm run test:e2e` by hand, `unset NLP_BASE_URL ELEVENLABS_API_KEY` after sourcing `dev-env.sh`.
 
-Later packages add spoken replies. They must come with a mock that is used when the service's address is not set, and a row in this table.
 
 Audio and images are not mocked. The app serves them from `app/static/`. Audio outside git (see `content-authoring.md`, "Audio") is fetched with `npm run audio:pull`. **Only one `audio:generate` run at a time, across all worktrees:** runs spend from the same ElevenLabs allowance and the quota guard cannot see the other one. The importer only needs `app/audio-manifest.json`.
 
 ## Adding a content type
 
 New kinds of content (stories, drills and so on) are registered in `app/scripts/content-types.mjs`. Follow [Adding a content type](content-authoring.md#adding-a-content-type).
+
+## Using the dictionary
+
+Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
+rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
+needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
+To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
+Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
+Each reading says what its endings mean (`labels`) and, where that is certain for the reading, how the word divides (`parts`): [Explaining the endings](word-engine/README.md#explaining-the-endings).
 
 ## Adding a migration
 
@@ -156,9 +184,11 @@ A table that stores anything about a user:
 
 A table that holds an email address instead of a `user_id` (because the address may have no account) is registered with `byEmail`. It is then exported and deleted by address. Name the column `email`, or something containing it: that is how the test finds such tables.
 
-An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. An event made in another account is refused with 409 and the code `wrong_account`, and the client drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
+An answer is sent as an event: make it with `newAnswerEvent(accountId)` from `app/src/lib/engine/send-answer.ts` when the learner answers, keep it unchanged however late it is sent, and read it on the server with `readEventOptions` from `app/src/lib/server/progress/attempt-log.ts`. `accountId` is the signed-in user's id. `sendAnswer` keeps it on the device until the server has answered, and `sendWaiting` sends what is left on the next page and when the connection returns, so send anything a learner answers through it. An event made in another account is refused with 409 and the code `wrong_account`, and the page that sent it drops it. Events are self-reported: a learner can invent ids, results and times for their own account, so statistics, streaks and exams must not treat them as proof.
 
-Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. An endpoint that takes JSON on the strength of the session cookie calls `requireSameOriginJson` (`app/src/lib/server/same-origin-json.ts`). What the browser keeps is described on the About page.
+`/api/attempts` takes an answer to an exercise (`exerciseId`) or to a drill item (`ref`). See [How an answer is recorded](content-authoring.md#how-an-answer-is-recorded). Whatever stores another kind of answer calls `logEvent`, then `updateSkills` with its skill tags and `reviewItems` with its cards, in one transaction, as `drills/record.ts` does.
+
+Answers given without an account stay in the browser (`app/src/lib/guest-progress.ts`): a page that records answers calls `addGuestEvent` instead of `sendAnswer` when nobody is signed in. `GuestMerge.svelte`, in the root layout, hands them to `/api/progress/merge` after sign-up or sign-in, and asks first when the account already has answers. The first account to see the list owns it. Anything that ends a session calls `endSessionCookie`, whose marker cookie makes the store clear itself on its next read. What the browser keeps is described on the About page.
 
 A review card is one row of `user_srs_state`: a learner, an item, a skill, a modality (`text` or `audio`) and a direction. Only `scheduleReview` in `app/src/lib/server/progress/schedule-review.ts` may move a due date. Call it after `logEvent`, in the same transaction; it also writes `review_log`. The dates come from FSRS-6 in `app/src/lib/engine/scheduler.ts`, where `PRACTISES` says which modality and direction each exercise type trains.
 
@@ -191,7 +221,46 @@ If `app/drizzle/` conflicts:
 
 5. Stage the files by name and finish the merge with `git commit`.
 
-`verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4.
+`verify.sh` compares the database with `app/drizzle/` first, and tells you if you forgot step 4. It also stops if the dictionary in the database is older than the checkout: another sample file or, for the full dictionary, another importer revision.
+
+## Pages and caching
+
+A page of a signed-in learner has their address in it (the root layout). `app/src/hooks.server.ts` therefore sends every HTML answer to a signed-in request with `Cache-Control: private, no-store`, unless the route sets that header itself. Do not set it page by page. An endpoint that answers with something about the learner sets it itself, as `/api/word` does.
+
+## Without a connection
+
+`app/src/lib/offline/` and `app/src/service-worker.ts`. The worker keeps the site's scripts, styles, fonts and icons, and otherwise only what the learner saved with `SaveOffline.svelte`. **Never let it store a page or an answer of the API because someone opened it.**
+
+- **Saved pages** are in IndexedDB (`lh-offline`) with their owner, the account's marker or `none`, and the worker shows them only to that owner. It asks who is signed in last, just before it answers; where it cannot read cookies it sends `askPage` (`fallback.ts`), which holds nothing private and asks itself. Keep that order in anything you add. The page saves them, not the worker, because browsers stop a worker that takes long. Recordings and pictures are in the cache `lh-files`. To make another kind of page savable, put `SaveOffline` on it and add its content version to `/api/offline` (a page that goes with another, as a story's dictation does, only goes in that one's `also`): a saved page is saved again when that version or the build changes.
+- **Leaving nothing behind**: whatever ends a session calls `endSessionCookie`. The next page sees its cookie and removes saved pages, unsent answers and visitor progress (`swept` in `db.ts`). Anything new you keep on the device goes into `wipe` there, and on the About page. Work that takes long reads `generation` first and stores with `putPage`, so that nothing comes back after a wipe.
+- **Answers that wait** (`queue.ts`): only the addresses in `CAN_WAIT`, whose server side must count the same event once. One that can be neither sent nor kept stays in the open page, which says so (`$unsaved`). One tab sends at a time.
+- **`$offline`** (`status.ts`) is true when the browser says so and the site cannot be reached. Where a request can fail because of that, say `NEEDS_CONNECTION`. A page that is useless without the server goes in the list in `Offline.svelte`; do not promise there something that is switched off.
+- The worker may not import `$app/...` or `$env/dynamic/...`, also not through another module.
+- **Tests run without the worker** (`serviceWorkers: 'block'` in `app/playwright.config.ts`), so no test can pass because of a stored page. `offline.spec.ts`, `offline-audio.spec.ts` and one test of `help.spec.ts` allow it. `npm run dev` has none either. In Firefox `context.setOffline` does not reach the worker: stop the server instead.
+- A recording from another host (`PUBLIC_AUDIO_BASE_URL`) can be saved only if that host sends `Access-Control-Allow-Origin`. Firefox passes one to the worker only if the `<audio>` has `crossorigin`, so a new player sets it from `$savedHere`, as `AudioButton.svelte` does.
+
+## Adding an endpoint
+
+`app/src/hooks.server.ts` already protects every POST, PUT, PATCH and DELETE against other sites, before the user is looked up. Never repeat the check in an endpoint or a form action. It refuses:
+
+- with 403, a request whose `Origin` is missing or is not the site's own (`url.origin`, which is the `ORIGIN` setting in the built app, never the `Host` or a forwarded header). In production without `ORIGIN` it refuses every such request, and the log says so;
+- with 415, a request with the wrong content type. For a `+server` file that is anything but `application/json`; for a page's form actions, anything but a form;
+- with 403 and a line in the log, a request to a page that has no `+page.server` file.
+
+So:
+
+1. Send `Content-Type: application/json` from the page, even for a request without a body.
+2. An endpoint that takes something else, as `/api/speech` takes a multipart upload, goes in `NOT_JSON` in the hook.
+3. A GET must not change anything: the hook lets it through.
+4. Add the action or method to `app/e2e/helpers/state-changing.ts`, and a case for it to `CASES` in `app/e2e/origin-check.spec.ts`. A unit test and a browser test fail until you have.
+
+**Neither a page nor an endpoint needs a check of its own that the page's account is still the signed-in one.** Someone may have signed out, or in to another account, in another tab. A loaded page belongs to one account until it is unloaded:
+
+- **The server is the boundary.** `AccountCheck.svelte`, in the root layout, puts the marker of the page's account on every POST, PUT, PATCH and DELETE made with `fetch` (header `x-account`) and in every form (field `lh_account`). `hooks.server.ts` refuses one that differs from the account signed in now, with 409 and the code `wrong_account`, before any handler runs. A request that carries no marker goes through, so that pages work without scripts. Do not use `sendBeacon`, which carries none. Requests that change who is signed in are exempt: a new one goes in `CHANGES_ACCOUNT` (`app/src/lib/account-marker.ts`).
+- **The browser's check is a convenience.** It compares the page's account with the cookie `lh_account`, which goes with the session cookie, when the tab is looked at and before anything is sent. If they differ, `fetch` answers 412 with a `message` and a form is not sent. Handle both like any other refusal: say it was not saved, and keep what was typed.
+- **Then the whole page is loaded again**, which also ends anything the old page had queued, unless a text field has been changed. In that case the learner gets a notice first, and loads the page themselves. If a page holds something else that is lost on a reload, such as a conversation, put `data-unsaved` on its element while it does.
+
+The endpoint still checks `locals.user`. Answer events keep their `accountId`, because they can be stored and sent from a later page.
 
 ## Adding a test
 
@@ -210,7 +279,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 
 // A new address on every run: the database keeps what earlier runs did.
-test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-stories-${Date.now()}@example.com` } });
+test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-stories-${crypto.randomUUID()}@example.com` } });
 
 test('a story opens', async ({ page }) => {
   await page.goto('/stories');
@@ -226,9 +295,13 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - Import `test` from `./helpers/test`, not from Playwright. Its `page.goto` waits until the page's scripts are attached. Without that, a click can be lost, and the test fails now and then on a busy machine.
 - For a page you open with `browser.newContext()`, call `waitForHydration(page)` after `goto`.
 - Leave the header out to test as a visitor.
-- When a test posts to the app with `request.post`, add the header `Origin: baseURL`, using Playwright's `baseURL`. Never write a port in a test.
+- The app refuses a post without the site's own `Origin`. `request` and `page.request` from `./helpers/test` send it for you; for a context you open yourself, call `sendOrigin(context.request, baseURL)` first. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
+- **All unit and database test files of a run use one database at the same time.** Write only rows of your own there (`crypto.randomUUID()` in the id), and never count or change rows that other files add or read, not even in a transaction that is rolled back: until then it locks them. A test that must do so calls `useOwnDatabase('<name>')` (`app/src/lib/server/db/own-database.ts`) in its `describe`. Give a word you add to the dictionary `sourceUrl: 'x'`: what a killed run leaves is removed by that. The content is imported once, before the first test file (`app/scripts/test-content.mjs`): do not import it in a test file.
+- A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`. Make it with `crypto.randomUUID()`, not from the time: with `--repeat-each`, several workers start in the same millisecond.
+- A test must pass on a slow machine. Never require it to finish something before a real deadline. Move the clock instead: `page.clock` for the page, and the stored start time for the server, as `exams.spec.ts` does.
+- After a form that loads a new page, call `waitForHydration(page)` before the next click. Only `goto` does it for you.
 - Never use `test.skip`. `verify.sh` fails on it.
 
 ## Screenshots
@@ -287,9 +360,15 @@ The cards on the signed-in home page are files that the page finds by itself. Ad
    ```
 
 2. `area` is an id from `app/src/lib/features.ts`, and the card must link into that area. While the area is switched off, the card is neither loaded nor shown.
-3. `order` sorts the cards, lowest first, and the first one shown gets the large button. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
+3. `order` sorts the cards, lowest first, and the first one shown gets the large button when there is no session to start. The lesson is 10 and reviews are 20. Two cards with the same order are sorted by id.
 4. `load` returns `null` when there is nothing for this learner to do.
 5. Test it in your own browser spec: the card is `page.getByTestId('card-<id>')`.
+
+## The Today session
+
+`composeSession` (`app/src/lib/server/today/compose.ts`) makes the plan on the home page: reviews, the next part of the current lesson, a story, a phrase to say. The session itself is in the browser tab (`app/src/lib/session/session.ts`), and its steps are ordinary pages with `?session=<id>` in their address. The root layout then shows `SessionBar.svelte` with "Next", so a page needs no code for it. A new kind of step needs only an address of its own: the bar finds the step by the page's path.
+
+`user_daily` holds one row per learner and day (UTC). `recordSession` (`app/src/lib/server/today/daily.ts`) is the only thing that writes it. The browser sends when the learner was at work, all stretches since the start. The server cuts them to the time since it started the session itself, which it knows from the signed `start` it gave out, adds only time after `counted_until`, and counts reviews, exercises and stories in its own tables, so a request sent twice or from two tabs adds nothing twice. `minutes` is computed by the database from `active_ms`: add to that one. A row with no minutes is a session that was started and left.
 
 ## Public pages
 

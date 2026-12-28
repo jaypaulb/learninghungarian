@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: into-and-onto
+title: "Into and onto: -ba, -be and -ra, -re"
+summary: "Going into something is -ba or -be. Going onto something, and to most Hungarian towns, is -ra or -re."
+level: A2
+skill: direction-endings
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-transport-travel]
+related: [in-or-on, out-of-and-off, to-at-and-from]
+drill: drill-illative-sublative
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A könyvet az asztalra teszem."
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        These endings answer the question hova? (where to?). Into something is -ba or -be: a
+        boltba (into the shop). Onto something is -ra or -re: az asztalra (onto the table). Vowel
+        harmony picks the shape, and a final -a or -e becomes long first: táska, táskába.
+  - type: prose
+    payload:
+      text: >-
+        They go with two endings you may know. Where in is -ban or -ben, into is -ba or -be. Where
+        on is -on, -en, -ön or -n, onto is -ra or -re. So a place that takes on for where somebody
+        is takes onto for where somebody goes: a postán (at the post office), a postára (to the
+        post office).
+  - type: prose
+    payload:
+      text: >-
+        Towns follow the same pattern: Budapesten, Budapestre, but Londonban, Londonba. For going
+        to see a person, use -hoz, -hez or -höz: az orvoshoz (to the doctor).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "Into", "Onto"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [illative, sg]
+          "3": [sublative, sg]
+      audioColumns: [2, 3]
+      rows:
+        - ["doboz", "box", "dobozba", "dobozra"]
+        - ["szekrény", "cupboard", "szekrénybe", "szekrényre"]
+        - ["bőrönd", "suitcase", "bőröndbe", "bőröndre"]
+        - ["autó", "car", "autóba", "autóra"]
+        - ["táska", "bag", "táskába", "táskára"]
+        - ["hűtő", "fridge", "hűtőbe", "hűtőre"]
+  - type: example
+    payload:
+      hungarian: "Tegnap moziba mentem."
+      english: "Yesterday I went to the cinema."
+  - type: example
+    payload:
+      hungarian: "Holnap reggel vonattal megyek Szegedre."
+      english: "Tomorrow morning I'm going to Szeged by train."
+  - type: example
+    payload:
+      hungarian: "A kulcsot a táskába teszem."
+      english: "I am putting the key into the bag."
+  - type: callout
+    payload:
+      text: >-
+        With put, English often says in or on: I am putting the book on the table. Hungarian asks
+        where to, so it is az asztalra, not az asztalon: A könyvet az asztalra teszem.

@@ -1,0 +1,70 @@
+id: drill-infinitives
+title: "I want to eat, I like to read"
+skill: modal-verbs
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: want-to
+    ask: form
+    hu: "Most ___ akarok."
+    en: "I want to ___ now."
+    pos: verb
+    tags: [infinitive]
+    fillers: { eszik: "eat", iszik: "drink", alszik: "sleep", olvas: "read", tanul: "study" }
+  - id: like-to
+    ask: form
+    hu: "Nagyon szeretek ___."
+    en: "I really like to ___."
+    pos: verb
+    tags: [infinitive]
+    fillers: { főz: "cook", olvas: "read", úszik: "swim", táncol: "dance", énekel: "sing" }
+  - id: can-you
+    ask: form
+    hu: "Te tudsz ___?"
+    en: "Can you ___?"
+    pos: verb
+    tags: [infinitive]
+    fillers: { úszik: "swim", főz: "cook", táncol: "dance", énekel: "sing" }
+  - id: cannot-today
+    ask: form
+    hu: "Ma nem tudok ___."
+    en: "I cannot ___ today."
+    pos: verb
+    tags: [infinitive]
+    fillers: { dolgozik: "work", jön: "come", megy: "go", tanul: "study" }
+  - id: anna-would-like
+    ask: form
+    hu: "Anna ___ szeretne."
+    en: "Anna would like to ___."
+    pos: verb
+    tags: [infinitive]
+    fillers: { pihen: "rest", eszik: "eat", segít: "help", fizet: "pay" }
+  - id: hard-to
+    ask: form
+    hu: "Itt nehéz ___."
+    en: "It is hard to ___ here."
+    pos: verb
+    tags: [infinitive]
+    fillers: { dolgozik: "work", tanul: "study", alszik: "sleep", él: "live" }
+  - id: go-to
+    ask: form
+    hu: "A gyerekek ___ mennek."
+    en: "The children are going to ___."
+    pos: verb
+    tags: [infinitive]
+    fillers: { úszik: "swim", játszik: "play", alszik: "sleep" }
+  - id: dont-want-to
+    ask: form
+    hu: "Péter nem akar ___."
+    en: "Péter does not want to ___."
+    pos: verb
+    tags: [infinitive]
+    fillers: { beszél: "speak", fizet: "pay", vár: "wait", dolgozik: "work" }

@@ -1,5 +1,6 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from itertools import product
 
 import pytest
@@ -122,3 +123,14 @@ def test_overlapping_requests(client):
     for sentences, (_, lemmas) in zip(got, cases):
         found = {t["text"]: t["lemma"] for s in sentences for t in s["tokens"]}
         assert {word: found.get(word) for word in lemmas} == lemmas
+
+
+def test_a_failed_analysis_logs_nothing_of_the_text(monkeypatch, caplog):
+    def broken(text):
+        raise ValueError(f"cannot read {text}")
+
+    monkeypatch.setattr(service, "nlp", type("Broken", (), {"memory_zone": lambda self: nullcontext(), "__call__": lambda self, t: broken(t)})())
+    response = TestClient(app, raise_server_exceptions=False).post("/analyze", json={"text": "titkos szavak"})
+    assert response.status_code == 500
+    assert "ValueError" in caplog.text
+    assert "titkos" not in caplog.text + response.text

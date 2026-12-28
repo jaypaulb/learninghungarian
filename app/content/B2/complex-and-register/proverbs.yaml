@@ -1,6 +1,6 @@
 id: b2-proverbs
 title: "More proverbs: whole sentences to recognise"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
@@ -16,7 +16,7 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b2-idioms]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
   - "O. Nagy Gábor: Magyar szólások és közmondások (Gondolat)"
 defaultSkills: [proverbs]
 blocks:
@@ -30,6 +30,7 @@ blocks:
         Ottoman army, and is used to say that today's loss is small by
         comparison.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Proverb", "Word for word", "What it means"]
       audioColumns: [0]
@@ -76,6 +77,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:tobb-is-veszett-mohacsnal"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "When do you say 'Több is veszett Mohácsnál'?"
       options: ["to celebrate a big win", "to comfort someone after a small loss", "to warn someone about a liar"]
@@ -110,6 +112,7 @@ exercises:
   - id: ex6
     type: mcq
     srs: ["vocab:korpa-koze-keveredik"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Péter's new friends got him into trouble. Which proverb fits?"
       options: ["Minden jó, ha a vége jó.", "Aki korán kel, aranyat lel.", "Aki korpa közé keveredik, megeszik a disznók."]

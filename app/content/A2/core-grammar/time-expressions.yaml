@@ -1,6 +1,6 @@
 id: a2-time
 title: "Time: days, parts of day, and 'when?'"
-version: 2
+version: 3
 position: 3
 status: reviewed
 provenance:
@@ -16,11 +16,12 @@ skills: [reading, listening]
 minutes: 25
 prerequisites: [a1-numbers]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §8 (time expressions)"
-  - "MagyarOK A2 (Szita/Pelcz), unit 4"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.)"
+  - "MagyarOK A2+ (Szita/Pelcz)"
 defaultSkills: [time-expressions]
 blocks:
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Day", "'on that day'"]
       rows:
@@ -32,6 +33,7 @@ blocks:
         - ["szombat (Saturday)", "szombaton"]
         - ["vasárnap (Sunday)", "vasárnap — no ending!"]
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -63,6 +65,7 @@ exercises:
       correct: "Hétfőn"
   - id: ex2
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which day takes NO ending for 'on…'?"
       options: ["vasárnap", "szombat", "kedd"]

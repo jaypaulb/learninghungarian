@@ -1,0 +1,89 @@
+id: drill-can-want-must
+title: "I can, I want, I have to"
+skill: modal-verbs
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-have-to
+    ask: form
+    hu: "Ma ___ kell."
+    en: "I have to ___ today."
+    pos: verb
+    tags: [1sg, infinitive]
+    fillers: { dolgozik: "work", tanul: "study", főz: "cook", pihen: "rest" }
+    why: "Kell is the same for every person. The I ending goes on the other verb."
+  - id: you-have-to
+    ask: form
+    hu: "Most ___ kell."
+    en: "You (te) have to ___ now."
+    pos: verb
+    tags: [2sg, infinitive]
+    fillers: { tanul: "study", pihen: "rest", fizet: "pay", vár: "wait" }
+    why: "Kell is the same for every person. The you ending goes on the other verb."
+  - id: she-has-to
+    ask: form
+    hu: "Ma ___ kell."
+    en: "She has to ___ today."
+    pos: verb
+    tags: [3sg, infinitive]
+    fillers: { dolgozik: "work", tanul: "study", főz: "cook", fizet: "pay" }
+    why: "Kell is the same for every person. The she ending goes on the other verb."
+  - id: we-have-to
+    ask: form
+    hu: "Itt ___ kell."
+    en: "We have to ___ here."
+    pos: verb
+    tags: [1pl, infinitive]
+    fillers: { vár: "wait", fizet: "pay", dolgozik: "work" }
+    why: "Kell is the same for every person. The we ending goes on the other verb."
+  - id: i-can-swim
+    ask: choice
+    hu: "Én jól ___ úszni."
+    en: "I can swim well."
+    options: ["tudok", "tud", "kell"]
+    answer: "tudok"
+    why: "Tud takes the ending of the person: tudok."
+  - id: what-want-eat
+    ask: choice
+    hu: "Te mit ___ enni?"
+    en: "What do you want to eat?"
+    options: ["akarsz", "akar", "kell"]
+    answer: "akarsz"
+    why: "Akar takes the ending of the person: akarsz."
+  - id: children-want
+    ask: choice
+    hu: "A gyerekek játszani ___."
+    en: "The children want to play."
+    options: ["akarnak", "akar"]
+    answer: "akarnak"
+    why: "Akar takes the ending of the person: akarnak."
+  - id: i-have-to-go
+    ask: choice
+    hu: "Most ___ kell."
+    en: "I have to go now."
+    options: ["mennem", "megyek", "menned"]
+    answer: "mennem"
+    why: "With kell the I ending goes on the -ni form: mennem."
+  - id: must-not-park
+    ask: choice
+    hu: "Itt nem ___ parkolni."
+    en: "You must not park here."
+    options: ["szabad", "kell"]
+    answer: "szabad"
+    why: "Nem kell is need not. Must not is nem szabad."
+  - id: need-not
+    ask: choice
+    hu: "Ma nem ___ dolgoznom."
+    en: "I do not have to work today."
+    options: ["kell", "tudok"]
+    answer: "kell"
+    why: "Do not have to: nem kell."

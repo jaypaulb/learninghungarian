@@ -1,6 +1,6 @@
 id: b2-capstone
 title: "Capstone: renting a flat in Pécs"
-version: 1
+version: 3
 position: 5
 status: reviewed
 provenance:
@@ -18,10 +18,15 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-advanced-review]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), housing and everyday transactions"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 speaking task types (the role play here is course practice, not an ECL task format)"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), formal conversation"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [home, formality]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Meg tudná mutatni?"
+  - "Ön mit gondol?"
+  - "Jöjjön be!"
 blocks:
   - type: prose
     payload:
@@ -34,6 +39,7 @@ blocks:
         take it), the subjunctive (azt kérem, hogy…) and prefixes that move.
         Do the dialogues aloud if you can.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Phrase", "English"]
       rows:
@@ -85,6 +91,7 @@ exercises:
     skills: [formality]
     type: mcq
     srs: ["grammar:formal-could-you"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Éva is older and you have never met. How do you ask her to show you the bathroom?"
       options:

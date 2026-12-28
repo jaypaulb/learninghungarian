@@ -3,6 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = { promptText: string; expected: string; audioUrl?: string; translation?: string };
@@ -10,7 +11,7 @@
     payload,
     exerciseId,
     onResult
-  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
+  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
 
   let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
   let transcript = $state('');
@@ -31,18 +32,20 @@
     if (session?.status === 401) return void (phase = 'signin');
     if (!session?.ok) return void (phase = 'error');
     const { accountId } = await session.json();
+    let stream: MediaStream | undefined;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       chunks = [];
       recorder = new MediaRecorder(stream);
       recorder.ondataavailable = (e) => chunks.push(e.data);
       recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
+        stream!.getTracks().forEach((t) => t.stop());
         await upload(new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' }), accountId);
       };
       recorder.start();
       phase = 'recording';
     } catch {
+      stream?.getTracks().forEach((t) => t.stop()); // the recorder can fail after access was given
       phase = 'denied';
     }
   }
@@ -70,7 +73,7 @@
       transcript = data.transcript;
       result = data.result;
       phase = 'done';
-      onResult?.(data.result, event);
+      onResult?.(data.result, event, data.transcript);
     } catch {
       phase = 'error';
     }
@@ -109,6 +112,6 @@
   {:else if phase === 'signin'}
     <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
   {:else if phase === 'error'}
-    <p class="mt-2 text-sm text-red-600">Couldn't check that. Try again!</p>
+    <p class="mt-2 text-sm text-red-600">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
   {/if}
 </div>

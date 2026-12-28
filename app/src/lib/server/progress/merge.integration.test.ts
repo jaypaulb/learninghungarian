@@ -1,11 +1,11 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { describe, it, expect, afterAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { hasProgress, mergeEvents, type MergeEvent } from './merge';
 import { GUEST_BATCH, GUEST_CAP } from '$lib/guest-progress';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
-import { sql } from 'drizzle-orm';
+import { assessments, exercises, stories } from '$lib/server/db/schema';
+import { eq, sql } from 'drizzle-orm';
 
 const event = (exercise: string, result: MergeEvent['result'], minutesAgo: number): MergeEvent => ({
   exerciseId: `a1-smoke-test-${exercise}`,
@@ -32,9 +32,6 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
                (SELECT count(*)::int FROM attempt_log WHERE user_id = ${userId}) AS events`)
     ).rows[0];
 
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
   afterAll(async () => {
     for (const id of users) await deleteUserById(id);
   });
@@ -62,6 +59,29 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
     expect(await state(userId)).toEqual(first);
   });
 
+  it.each(['lesson', 'assessment', 'story'] as const)('keeps an answer given before the exercise of a %s was retired, and drops a later one', async (owner) => {
+    const userId = await newUser(`retired-${owner}`);
+    const id = `merge-retired-${randomUUID()}`;
+    const db = getDb();
+    const value = { id, position: 99, type: 'mcq', payload: {}, retiredAt: new Date(Date.now() - 5 * 60_000) };
+    if (owner === 'story')
+      await db.insert(stories).values({ id, title: 'T', titleEn: 'T', level: 'A1', series: 'single', position: 0, status: 'draft', contentVersion: 1, minutes: 1, newWords: [], phrases: [], provenance: {} });
+    const [assessment] = await db.select({ id: assessments.id }).from(assessments).limit(1);
+    const owners = { lesson: { lessonId: 'a1-smoke-test' }, assessment: { assessmentId: assessment.id }, story: { storyId: id } };
+    await db.insert(exercises).values({ ...value, ...owners[owner] });
+    try {
+      const [before, after] = [9, 1].map((minutesAgo) => ({ ...event('', 'correct', minutesAgo), exerciseId: id }));
+      expect(await mergeEvents(userId, [after])).toBe(0);
+      expect(await state(userId)).toMatchObject({ exercises: null, events: 0 });
+      expect(await mergeEvents(userId, [after, before])).toBe(1);
+      expect(await state(userId)).toMatchObject({ exercises: [{ exercise_id: id, attempts: 1 }], events: 1 });
+    } finally {
+      await deleteUserById(userId);
+      await db.delete(exercises).where(eq(exercises.id, id));
+      await db.delete(stories).where(eq(stories.id, id));
+    }
+  });
+
   it('refuses a second merge into an account while one is running', async () => {
     const userId = await newUser('busy');
     const events = [event('ex1', 'correct', 1)];
@@ -85,5 +105,5 @@ describe.skipIf(!process.env.DATABASE_URL)('mergeEvents', () => {
     console.log(`merged ${GUEST_CAP} answers in ${times.reduce((a, b) => a + b)} ms, longest batch ${Math.max(...times)} ms`);
     expect((await state(userId)).events).toBe(GUEST_CAP);
     expect(await mergeEvents(userId, events.slice(0, GUEST_BATCH))).toBe(0);
-  }, 60_000);
+  }, 180_000); // 30 to over 60 s when several worktrees test at once
 });

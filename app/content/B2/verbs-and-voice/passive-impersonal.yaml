@@ -1,6 +1,6 @@
 id: b2-passive-impersonal
 title: "Saying it without a 'who': passive and impersonal"
-version: 1
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -17,10 +17,13 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-subjunctive]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on derivational suffixes, the adverbial participle (-va/-ve) and the -ható/-hető adjective"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), passive, medio-passive verbs and impersonal constructions"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
   - "ECL Language Examination System: Handbook for Candidates and Language Teachers (eclexam.eu), reading and listening comprehension (announcements and short public texts)"
 defaultSkills: [passive-impersonal]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kinyitották az ablakot"
 blocks:
   - type: prose
     payload:
@@ -44,6 +47,7 @@ blocks:
         and announcements are full of these. Old legal texts have a true
         passive in -(t)atik/-(t)etik; you only need to recognise it.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["English", "Hungarian", "Tool"]
       rows:
@@ -91,6 +95,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:passive-they-form"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Itt angolul is beszélnek' means:"
       options:

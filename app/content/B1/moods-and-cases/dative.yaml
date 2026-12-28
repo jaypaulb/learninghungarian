@@ -1,6 +1,6 @@
 id: b1-dative
 title: "To and for someone: the dative -nak/-nek"
-version: 3
+version: 5
 position: 3
 status: reviewed
 provenance:
@@ -17,10 +17,10 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-imperative]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the dative case and personal pronouns with case endings"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), verbs and their cases"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), giving and buying presents"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Pronouns”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [dative]
 blocks:
   - type: prose
@@ -38,6 +38,7 @@ blocks:
         most are ad (give), mond (say, tell), megmutat (show), vesz (buy),
         ír (write) and küld (send).
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Person", "Dative", "Example", "English"]
       rows:
@@ -64,7 +65,7 @@ blocks:
       english: "Tell Péter I'm coming later."
 srsItems:
   - id: "grammar:dative-nak-nek"
-    payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — usually -nak after back vowels, -nek after front vowels; a final -a/-e lengthens" }
+    payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — -nak for back-vowel words, -nek for front-vowel words (mixed words like papír usually take -nak: papírnak; a few front-vowel words do too: hídnak); a final -a/-e lengthens" }
   - id: "grammar:dative-pronouns"
     payload: { front: "to/for me, you, him/her, us, you (pl.), them", back: "nekem, neked, neki, nekünk, nektek, nekik" }
   - id: "grammar:dative-not-object"
@@ -97,6 +98,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["grammar:dative-pronouns", "vocab:mond"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "In 'Mondd meg neki, hogy később jövök' (Tell ... I'm coming later), 'neki' means:"
       options: ["to him/her", "to me", "to them"]

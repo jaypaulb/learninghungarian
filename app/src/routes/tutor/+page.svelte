@@ -1,6 +1,8 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
+  import { takeOver } from '$lib/follow-up';
+  import { onMount } from 'svelte';
 
   let { data } = $props();
 
@@ -9,6 +11,12 @@
   let input = $state('');
   let busy = $state(false);
   let errorText = $state('');
+
+  // "Ask a follow-up" under an exercise hands its explanation over, as the tutor's first message.
+  onMount(() => {
+    const explanation = takeOver(data.user?.id);
+    if (explanation) history = [{ role: 'assistant', content: explanation.slice(0, 4000) }];
+  });
 
   const chips = [
     'Correct my sentence: Én vagyok tanár.',
@@ -61,7 +69,7 @@
   {#if data.aiAvailable}
     <p class="text-sm text-text-muted">Ask anything about Hungarian: corrections, explanations, or just chat.</p>
 
-    <div class="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-white p-4 shadow-md" data-testid="chat-log">
+    <div class="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-white p-4 shadow-md" data-testid="chat-log" data-unsaved={history.length ? '' : undefined}>
       {#if history.length === 0}
         <p class="text-sm text-text-muted">Try one of these to start:</p>
         <div class="flex flex-wrap gap-2">
@@ -80,7 +88,7 @@
       {#if busy}<p class="text-sm text-text-muted" data-testid="thinking">gondolkodom…</p>{/if}
     </div>
 
-    {#if errorText}<p class="mt-2 text-sm text-red-600" data-testid="tutor-error">{errorText}</p>{/if}
+    {#if errorText}<p class="mt-2 text-sm text-error" data-testid="tutor-error">{errorText}</p>{/if}
     <form
       class="mt-3 flex gap-2"
       onsubmit={(e) => {

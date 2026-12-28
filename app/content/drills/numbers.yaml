@@ -1,0 +1,341 @@
+# Written by scripts/gen-quantity-drills.mjs. Change the script, not this file.
+id: drill-numbers-by-ear
+title: Numbers by ear
+skill: numbers
+level: A1
+version: 1
+status: reviewed
+sources:
+  - A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: claude-sonnet-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: 2026-12-28
+  moeVerdict: "pass: the Hungarian; the answer-judging findings were fixed"
+frames:
+  - id: bank
+    ask: listen
+    of: number
+    write: true
+    items:
+      - hu: nulla
+        en: "0"
+        value: "0"
+        voice: n
+      - hu: egy
+        en: "1"
+        value: "1"
+        voice: m
+      - hu: kettő
+        en: "2"
+        value: "2"
+        voice: n
+      - hu: három
+        en: "3"
+        value: "3"
+        voice: m
+      - hu: négy
+        en: "4"
+        value: "4"
+        voice: n
+      - hu: öt
+        en: "5"
+        value: "5"
+        voice: m
+      - hu: hat
+        en: "6"
+        value: "6"
+        voice: n
+      - hu: hét
+        en: "7"
+        value: "7"
+        voice: m
+      - hu: nyolc
+        en: "8"
+        value: "8"
+        voice: n
+      - hu: kilenc
+        en: "9"
+        value: "9"
+        voice: m
+      - hu: tíz
+        en: "10"
+        value: "10"
+        voice: n
+      - hu: tizenegy
+        en: "11"
+        value: "11"
+        voice: m
+      - hu: tizenkettő
+        en: "12"
+        value: "12"
+        voice: n
+      - hu: tizenhárom
+        en: "13"
+        value: "13"
+        voice: m
+      - hu: tizennégy
+        en: "14"
+        value: "14"
+        voice: n
+      - hu: tizenöt
+        en: "15"
+        value: "15"
+        voice: m
+      - hu: tizenhat
+        en: "16"
+        value: "16"
+        voice: n
+      - hu: tizenhét
+        en: "17"
+        value: "17"
+        voice: m
+      - hu: tizennyolc
+        en: "18"
+        value: "18"
+        voice: n
+      - hu: tizenkilenc
+        en: "19"
+        value: "19"
+        voice: m
+      - hu: húsz
+        en: "20"
+        value: "20"
+        voice: n
+      - hu: huszonegy
+        en: "21"
+        value: "21"
+        voice: m
+      - hu: huszonkettő
+        en: "22"
+        value: "22"
+        voice: n
+      - hu: huszonhárom
+        en: "23"
+        value: "23"
+        voice: m
+      - hu: huszonöt
+        en: "25"
+        value: "25"
+        voice: n
+      - hu: huszonhat
+        en: "26"
+        value: "26"
+        voice: m
+      - hu: huszonhét
+        en: "27"
+        value: "27"
+        voice: n
+      - hu: huszonkilenc
+        en: "29"
+        value: "29"
+        voice: m
+      - hu: harminc
+        en: "30"
+        value: "30"
+        voice: n
+      - hu: harmincegy
+        en: "31"
+        value: "31"
+        voice: m
+      - hu: harminckettő
+        en: "32"
+        value: "32"
+        voice: n
+      - hu: harmincöt
+        en: "35"
+        value: "35"
+        voice: m
+      - hu: harminchat
+        en: "36"
+        value: "36"
+        voice: n
+      - hu: harminchét
+        en: "37"
+        value: "37"
+        voice: m
+      - hu: harmincnyolc
+        en: "38"
+        value: "38"
+        voice: n
+      - hu: harminckilenc
+        en: "39"
+        value: "39"
+        voice: m
+      - hu: negyven
+        en: "40"
+        value: "40"
+        voice: n
+      - hu: negyvenegy
+        en: "41"
+        value: "41"
+        voice: m
+      - hu: negyvenkettő
+        en: "42"
+        value: "42"
+        voice: n
+      - hu: negyvenhárom
+        en: "43"
+        value: "43"
+        voice: m
+      - hu: negyvenhét
+        en: "47"
+        value: "47"
+        voice: n
+      - hu: negyvennyolc
+        en: "48"
+        value: "48"
+        voice: m
+      - hu: ötven
+        en: "50"
+        value: "50"
+        voice: n
+      - hu: ötvenegy
+        en: "51"
+        value: "51"
+        voice: m
+      - hu: ötvenkettő
+        en: "52"
+        value: "52"
+        voice: n
+      - hu: ötvenöt
+        en: "55"
+        value: "55"
+        voice: m
+      - hu: ötvenhat
+        en: "56"
+        value: "56"
+        voice: n
+      - hu: ötvenhét
+        en: "57"
+        value: "57"
+        voice: m
+      - hu: ötvennyolc
+        en: "58"
+        value: "58"
+        voice: n
+      - hu: ötvenkilenc
+        en: "59"
+        value: "59"
+        voice: m
+      - hu: hatvan
+        en: "60"
+        value: "60"
+        voice: n
+      - hu: hatvanegy
+        en: "61"
+        value: "61"
+        voice: m
+      - hu: hatvanhárom
+        en: "63"
+        value: "63"
+        voice: n
+      - hu: hatvannégy
+        en: "64"
+        value: "64"
+        voice: m
+      - hu: hatvanhat
+        en: "66"
+        value: "66"
+        voice: n
+      - hu: hatvanhét
+        en: "67"
+        value: "67"
+        voice: m
+      - hu: hatvannyolc
+        en: "68"
+        value: "68"
+        voice: n
+      - hu: hetven
+        en: "70"
+        value: "70"
+        voice: m
+      - hu: hetvenegy
+        en: "71"
+        value: "71"
+        voice: n
+      - hu: hetvenkettő
+        en: "72"
+        value: "72"
+        voice: m
+      - hu: hetvenhat
+        en: "76"
+        value: "76"
+        voice: n
+      - hu: hetvenhét
+        en: "77"
+        value: "77"
+        voice: m
+      - hu: hetvenkilenc
+        en: "79"
+        value: "79"
+        voice: n
+      - hu: nyolcvan
+        en: "80"
+        value: "80"
+        voice: m
+      - hu: nyolcvanegy
+        en: "81"
+        value: "81"
+        voice: n
+      - hu: nyolcvankettő
+        en: "82"
+        value: "82"
+        voice: m
+      - hu: nyolcvanhárom
+        en: "83"
+        value: "83"
+        voice: n
+      - hu: nyolcvannégy
+        en: "84"
+        value: "84"
+        voice: m
+      - hu: nyolcvanöt
+        en: "85"
+        value: "85"
+        voice: n
+      - hu: nyolcvanhat
+        en: "86"
+        value: "86"
+        voice: m
+      - hu: nyolcvanhét
+        en: "87"
+        value: "87"
+        voice: n
+      - hu: nyolcvannyolc
+        en: "88"
+        value: "88"
+        voice: m
+      - hu: nyolcvankilenc
+        en: "89"
+        value: "89"
+        voice: n
+      - hu: kilencven
+        en: "90"
+        value: "90"
+        voice: m
+      - hu: kilencvenegy
+        en: "91"
+        value: "91"
+        voice: n
+      - hu: kilencvenkettő
+        en: "92"
+        value: "92"
+        voice: m
+      - hu: kilencvennégy
+        en: "94"
+        value: "94"
+        voice: n
+      - hu: kilencvenhat
+        en: "96"
+        value: "96"
+        voice: m
+      - hu: kilencvenkilenc
+        en: "99"
+        value: "99"
+        voice: n
+      - hu: száz
+        en: "100"
+        value: "100"
+        voice: m

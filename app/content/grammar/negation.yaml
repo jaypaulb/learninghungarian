@@ -1,0 +1,81 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: negation
+title: "Not and no: nem, nincs, sincs"
+summary: "Nem goes right before the word it denies. There is no and is not here are nincs, or nincsenek with a plural noun."
+level: A2
+skill: negation
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-negation]
+related: [to-be, also, conjunctions, word-order, somebody-nobody-everybody]
+drill: drill-negation
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nem értem"
+  - "Nem Anna főz"
+  - "Nem veszem meg"
+  - "Nincs kávé"
+  - "A kulcsok nincsenek itt"
+  - "Anna nem tanár"
+  - "Nem látok semmit"
+  - "Én sem értem"
+  - "Pénzem sincs"
+  - "Ne várj!"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Not is nem. It stands directly before the word it denies, which is usually the verb: Nem
+        értem (I do not understand). There is no extra word like do. If you deny another part, nem
+        goes before that: Nem Anna főz (It is not Anna who is cooking). A prefix such as meg- then
+        moves behind the verb: Nem veszem meg (I am not buying it).
+  - type: prose
+    payload:
+      text: >-
+        Van (there is, is somewhere) and nem become one word, nincs, and vannak becomes nincsenek:
+        Nincs kávé (There is no coffee), A kulcsok nincsenek itt (The keys are not here). The
+        other persons keep the verb: nem vagyok. Where van is left out, use nem alone: Anna nem
+        tanár (Anna is not a teacher).
+  - type: prose
+    payload:
+      text: >-
+        With senki (nobody), semmi (nothing) and soha (never), the verb is denied as well: Nem
+        látok semmit (I do not see anything). To say not either, use sem, and sincs in place of
+        nincs: Én sem értem (I do not understand either), Pénzem sincs (I have no money either).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["Yes", "No", "Meaning of no"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Értem a kérdést.", "Nem értem a kérdést.", "I do not understand the question."]
+        - ["Anna tanár.", "Anna nem tanár.", "Anna is not a teacher."]
+        - ["Fáradt vagyok.", "Nem vagyok fáradt.", "I am not tired."]
+        - ["Van kávé.", "Nincs kávé.", "There is no coffee."]
+        - ["A gyerekek itt vannak.", "A gyerekek nincsenek itt.", "The children are not here."]
+        - ["Péter itt van.", "Péter nincs itt.", "Péter is not here."]
+  - type: example
+    payload:
+      hungarian: "Nincs időm, és pénzem sincs."
+      english: "I have no time, and no money either."
+  - type: example
+    payload:
+      hungarian: "Nem tudok jönni, dolgoznom kell."
+      english: "I can't come, I have to work."
+  - type: example
+    payload:
+      hungarian: "Nem kávét kérek, hanem teát."
+      english: "I'd like tea, not coffee."
+  - type: callout
+    payload:
+      text: >-
+        To tell somebody not to do something, use ne, not nem: Ne várj! (Do not wait!)

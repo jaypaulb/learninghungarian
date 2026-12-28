@@ -1,6 +1,6 @@
 id: a2-modal-verbs
 title: "Can, want, must: tud, akar, kell"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
@@ -17,8 +17,8 @@ skills: [reading, writing, listening, speaking]
 minutes: 35
 prerequisites: [a1-present-tense, a2-negation]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the infinitive and on auxiliary verbs (tud, akar, kell)"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the infinitive and the personal infinitive"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [modal-verbs]
 blocks:
   - type: prose
@@ -35,6 +35,7 @@ blocks:
         Tud also works with a language adverb: 'Tudsz magyarul?' (Can you
         speak Hungarian?)
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tud (can)", "akar (want)", "kell (must) + dolgozni"]
       rows:
@@ -71,6 +72,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:tud"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Tudok úszni.' means:"
       options: ["I can swim.", "I want to swim.", "I have to swim."]

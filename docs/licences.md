@@ -6,17 +6,18 @@ Check this before you add data, text, audio, images or a model from outside. A s
 
 | Source | Licence | Conditions |
 |---|---|---|
-| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it is shared under the same licence. |
+| Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it stays CC BY-SA: the dictionary tables, `app/scripts/dict/sample-hu.jsonl` and every export or bundle of them. See [word-engine](word-engine/README.md). |
 | HuSpaCy model | CC BY-SA 4.0 | Credit it. Anything adapted from the model is shared under the same licence. Language service only. |
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
-| FrequencyWords (OpenSubtitles) | CC BY-SA 4.0 | Frequency ranks. Credit it. Derived data is shared under the same licence. |
-| Tatoeba | Text CC BY 2.0 FR; audio per contributor | Credit each author. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
-| Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
-| Piper voices (anna, berta, imre) | CC0 | None. |
+| FrequencyWords (OpenSubtitles) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Frequency ranks. Credit it. Derived data is shared under the same licence: `app/content/wordlists/levels.tsv`, `usual-forms.tsv` beside it, and the ranks and levels in the dictionary tables. |
+| Tatoeba | Text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), some sentences [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); audio per contributor | Credit each author and link the sentence's page and the licence text. A translation is a sentence of its own, with its own author. Say if the text was changed. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
+| Wikimedia Commons recordings | Per file | Use only files whose licence allows it: `audio:commons` takes CC0, public domain, CC BY and CC BY-SA. We convert them to MP3 and add a short silence, and say so on `/credits`. Per-item rule below. |
+| Mozilla Common Voice 17.0, Hungarian | CC0 | Speech recognition test. Only transcripts and clip ids are committed (`tools/stt-bench/clips.json`), no audio. Do not try to identify speakers. |
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
-| ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
+| OpenAI image output, made through Codex | OpenAI terms | Default for illustrations. The terms of use (effective 2026-01-01, read 2026-12-28) assign the output to us: "you ... own the Output". Do not present it as made by a person, and do not train a competing model with it. In `image-manifest.json` the generator and CLI version are recorded and its `seed` is 0: a seed cannot remake it. |
+| ElevenLabs output, spoken replies included | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used
 
@@ -28,6 +29,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | emMorph database | Non-commercial. |
 | ARASAAC symbols | Non-commercial. |
 | XTTS, F5 and MMS speech models | Non-commercial. |
+| FLUX and other local image models | Must not be used: the owner's decision, and the workstation's graphics card is not for this project. |
 
 ## Per-item credit
 
@@ -52,6 +54,8 @@ What they say about generated audio ("Output"):
 - **Passing it on.** The policy forbids "Making our Services or Output available to your own end users or other third parties on terms more permissive than those that apply to you".
 - **Training.** It forbids using Output "to develop, train, fine-tune, or improve any AI model or service, or including Output in a dataset used for any of those purposes, except as expressly permitted under the applicable terms".
 - **Public repositories** and downloadable copies are not mentioned: neither expressly allowed nor forbidden. Nor is what happens to past Output after the plan is cancelled.
+
+Voices in use, all from the ElevenLabs voice library, with the ids in `app/scripts/voices.mjs`. The terms above cover them all: Vica (`f`, `n`) and Miklós (`m`), and for the sound pairs also Noémi (`f2`, `3w3wekuD5gl2p2VY6XPZ`), Csaba (`m2`, `TCjj4QxGBFJeq0ODYm1f`), Zsófia (`f3`, `LHd1o0sXDSOHnsdcjLbM`) and Attila (`m3`, `3DRcczmb3qwp5aVD9M9E`).
 
 Reading (ours, not legal advice): serving the clips on the site is covered. Publishing them under an open licence is not safe, because the licence would give others more than we have (they could, for example, train a model on them). That touches this repository: it is public, its [LICENSE](../LICENSE) is MIT, and the 998 clips of bundle `in-git` are committed in it.
 

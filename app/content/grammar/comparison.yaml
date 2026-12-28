@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: comparison
+title: "Bigger, better, the biggest: -bb and leg-"
+summary: "For more, add -bb: nagyobb is bigger. For most, put leg- in front as well: legnagyobb, biggest. Than is mint."
+level: A2
+skill: comparison
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-comparatives-superlatives]
+related: [adjectives, much-better-and-faster]
+drill: drill-comparison
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Budapest nagyobb, mint Szeged"
+  - "Budapest nagyobb Szegednél"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To say bigger or cheaper, add -bb. After a vowel usually only -bb is added, and a final -a
+        or -e becomes long first: olcsó, olcsóbb and drága, drágább. After a consonant a vowel
+        comes before it, usually -a- or -e-: újabb, kedvesebb. Nagy has -o-: nagyobb.
+  - type: prose
+    payload:
+      text: >-
+        For the biggest, put leg- in front of the same form: legnagyobb. The usually comes before
+        it: a legnagyobb ház (the biggest house). More expensive is one word too: drágább.
+  - type: prose
+    payload:
+      text: >-
+        Than is mint. When you compare two things, put a comma before it: Budapest nagyobb, mint
+        Szeged (Budapest is bigger than Szeged). Very common words change more, as good and better
+        do in English: jó, jobb and szép, szebb. For better in the sense of how something is done,
+        the word is jobban.
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "More", "Most"]
+      forms:
+        lemma: 0
+        pos: adj
+        columns:
+          "2": [comparative]
+          "3": [superlative]
+      audioColumns: [2, 3]
+      rows:
+        - ["nagy", "big", "nagyobb", "legnagyobb"]
+        - ["kicsi", "small", "kisebb", "legkisebb"]
+        - ["olcsó", "cheap", "olcsóbb", "legolcsóbb"]
+        - ["drága", "expensive", "drágább", "legdrágább"]
+        - ["új", "new", "újabb", "legújabb"]
+        - ["szép", "beautiful", "szebb", "legszebb"]
+        - ["jó", "good", "jobb", "legjobb"]
+  - type: example
+    payload:
+      hungarian: "Budapest nagyobb, mint Szeged."
+      english: "Budapest is bigger than Szeged."
+  - type: example
+    payload:
+      hungarian: "Szerintem Pécs a legszebb város Magyarországon."
+      english: "I think Pécs is the most beautiful town in Hungary."
+  - type: example
+    payload:
+      hungarian: "Van olcsóbb jegy is?"
+      english: "Is there a cheaper ticket too?"
+  - type: callout
+    payload:
+      text: >-
+        People also say than with -nál or -nél and without mint: Budapest nagyobb Szegednél. It
+        means the same. In a sentence like this, use one or the other, not both.

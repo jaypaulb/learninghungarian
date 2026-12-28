@@ -1,8 +1,13 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
-import { lessons, contentBlocks, exercises, modules } from '$lib/server/db/schema';
-import { eq, asc } from 'drizzle-orm';
+import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$lib/server/db/schema';
+import { and, eq, asc, isNull } from 'drizzle-orm';
+import { isSwitchedOff } from '$lib/features';
+import { topicsForLesson } from '$lib/server/grammar/topics';
+import { isVerified } from '$lib/server/reviews/status';
+import { recordingSize } from '$lib/server/recording-size';
 import { touchLesson } from '$lib/server/progress/record-attempt';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
@@ -35,21 +40,33 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const exs = await db
     .select({ id: exercises.id, type: exercises.type, payload: exercises.payload })
     .from(exercises)
-    .where(eq(exercises.lessonId, lesson.id))
+    .where(and(eq(exercises.lessonId, lesson.id), isNull(exercises.retiredAt)))
     .orderBy(asc(exercises.position));
 
+  const answered = locals.user
+    ? await db
+        .select({ id: exercises.id })
+        .from(exerciseProgress)
+        .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
+        .where(and(eq(exerciseProgress.userId, locals.user.id), eq(exercises.lessonId, lesson.id)))
+    : [];
+
   return {
+    answered: answered.map((a) => a.id),
     lesson: {
       id: lesson.id,
       title: lesson.title,
       objectives: lesson.objectives,
-      status: lesson.status,
+      status: (await isVerified('lesson', lesson.id)) ? ('native_verified' as const) : lesson.status,
       minutes: lesson.estimatedMinutes,
       sources: lesson.sources
     },
     module,
     blocks,
     exercises: exs,
+    offline: { version: lesson.contentVersion, bytes: await recordingSize([blocks, exs]) },
+    grammar: isSwitchedOff('/grammar') ? [] : await topicsForLesson(lesson.id),
+    explain: !!locals.user && (await aiAvailable('explain_mistake')),
     prev,
     next
   };

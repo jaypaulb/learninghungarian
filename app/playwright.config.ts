@@ -2,11 +2,28 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  // Playwright's default, half the cores, makes tests time out when several worktrees run at once.
+  // More than 4 saves no time even on an idle 24-core machine.
+  workers: Number(process.env.LH_E2E_WORKERS || 4),
+  // Twice and three times Playwright's defaults: at a load of 98 on 24 cores, correct tests needed
+  // over 30 s in all and over 5 s for one answer. Only a failing test ever waits this long.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+  // Every spec runs in Chromium. Firefox runs only what depends on how a browser plays sound.
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' }, testMatch: ['story-audio.spec.ts', 'offline-audio.spec.ts'] }
+  ],
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',
+    // No service worker, so that no page of a test ever comes from a cache. The two offline specs
+    // and one test of help.spec.ts allow it.
+    serviceWorkers: 'block',
     // Tests must never play sound on the machine that runs them. Each browser ignores the other's setting.
+    // --mute-audio alone still opens a sound device and keeps its time: a null device ends a clip at once.
+    // Firefox needs helpers/test.ts as well.
     launchOptions: {
-      args: ['--mute-audio'],
+      args: ['--mute-audio', '--disable-audio-output'],
       firefoxUserPrefs: { 'media.volume_scale': '0.0' }
     }
   }

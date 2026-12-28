@@ -14,5 +14,18 @@ test('the footer and About page link to the credits', async ({ page }) => {
 test('/credits is accessible', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/credits');
   await expectNoA11yViolations(page);
+  await expect(page.getByRole('row', { name: /Common Voice/ })).toContainText('CC0');
+  const speech = page.getByRole('row', { name: /ElevenLabs/ });
+  await expect(speech).toContainText('spoken replies');
+  await shots(page, '336', 'credits', speech);
   await shots(page, 'G12', 'credits');
+  await shots(page, 'S01', 'credits');
+  await shots(page, 'W03', 'credits');
+  const tatoeba = page.getByRole('row', { name: /Tatoeba/ });
+  await expect(tatoeba.getByRole('link', { name: /CC BY 2.0 FR/ })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/fr/');
+  await shots(page, 'W07', 'credits');
+  await expect(page.getByRole('row', { name: /OpenAI.*Codex/ })).toContainText('OpenAI terms of use');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await shots(page, 'R07', 'credits');
 });

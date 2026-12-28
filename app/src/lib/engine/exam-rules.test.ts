@@ -2,7 +2,23 @@ import { describe, expect, it } from 'vitest';
 // plain-JS module shared with the scripts
 // @ts-ignore
 import { examSchema, examItemPayloads } from '../../../scripts/content-schema.mjs';
-import { cleanAnswer, judge, publicSection, scoreItem, type Item, type PassRule, type SectionScore } from './exam-rules';
+import {
+  applyMarks,
+  cleanAnswer,
+  cleanText,
+  judge,
+  MAX_TEXT,
+  publicSection,
+  scoreItem,
+  scorePaper,
+  type Item,
+  type Paper,
+  type PassRule,
+  type Scores,
+  type SectionScore,
+  type TaskMark,
+  type WritingTask
+} from './exam-rules';
 
 // The rules as a paper declares them (docs/exams/, docs/content-authoring.md).
 const cultural: PassRule[] = [{ id: 'pass', label: '', minPoints: 16 }];
@@ -100,6 +116,15 @@ describe('content validation', () => {
     const blank: Item = { id: 'i', type: 'fill_blank', points: 1, explanation: 'e', payload: { prompt: '___', answer: 'sört' } };
     expect(scoreItem(blank, 'sört'.normalize('NFD')).result).toBe('correct');
   });
+  it('takes a dialogue only when every line starts with a dash', () => {
+    const sections = (audioText: string) => [
+      { id: 's', kind: 'listening', title: 'S', minutes: 1, points: 3, parts: [{ text: 'T', dialogue: true, audioText, items: [{ id: 'i', type: 'match', points: 3, explanation: 'e', payload: ok }] }] }
+    ];
+    const paper = { id: 'x', exam: 'cultural', title: 'X', version: 1, passRule: [{ id: 'r', label: 'R', minEach: 0.6 }] };
+    for (const [text, right] of [['– Szia!\n– Szia!\n', true], ['– Szia!\nSzia!', false], ['– Szia!', false], ['– Szia!\n\n– Szia!', false]] as const) {
+      expect(examSchema.safeParse({ ...paper, sections: sections(text) }).success).toBe(right);
+    }
+  });
   it('checks that section points add up and that rules name real sections', () => {
     const paper = {
       id: 'x',
@@ -113,5 +138,77 @@ describe('content validation', () => {
     expect(examSchema.safeParse(paper).success).toBe(true);
     expect(examSchema.safeParse({ ...paper, sections: [{ ...paper.sections[0], points: 4 }] }).success).toBe(false);
     expect(examSchema.safeParse({ ...paper, passRule: [{ id: 'r', label: 'R', sections: ['nope'], minEach: 0.6 }] }).success).toBe(false);
+  });
+});
+
+describe('speaking', () => {
+  const speaking = { id: 'talk', kind: 'speaking' as const, title: 'Speaking', minutes: 15, points: 25, payload: { stages: [] } };
+  const paper = { id: 'p', exam: 'ecl' as const, level: 'A2', title: 'P', status: 'reviewed', passRules: ecl, sections: [speaking] };
+  const score = (n: number) => ({ score: n, why: '' });
+  const marks = { formalAccuracy: score(4), vocabulary: score(3), style: score(3), communicativeEffectiveness: score(5) };
+
+  it('scales the four criteria judged from text to the section points', () => {
+    const scores = scorePaper(paper, {}, { talk: { stage: 2, lines: [], marks } });
+    expect(scores.sections).toEqual([{ id: 'talk', title: 'Speaking', got: 18.75, max: 25, available: true }]);
+    expect(scores.verdicts.map((v) => v.passed)).toEqual([true, true]);
+  });
+
+  it('leaves a section without marks out of the verdict', () => {
+    const scores = scorePaper(paper, {});
+    expect(scores.sections).toEqual([{ id: 'talk', title: 'Speaking', got: 0, max: 25, available: false, notScored: true }]);
+    expect(scores.verdicts).toEqual([]);
+  });
+
+  it('gives the page no sample answers or picture prompts while it is sat', () => {
+    const picture = { file: 'exams/a.webp', alt: 'A.', prompt: 'secret', seed: 1 };
+    const stage = { kind: 'picture' as const, minutes: 1, prompts: ['Mit lát?'], images: [picture], samples: ['SAMPLE'] };
+    const shown = JSON.stringify(publicSection({ ...speaking, payload: { stages: [stage] } }));
+    expect(shown).toContain('exams/a.webp');
+    expect(shown).not.toMatch(/SAMPLE|secret/);
+  });
+});
+
+describe('writing', () => {
+  const task = (id: string): WritingTask => ({
+    id, task: 'e-mail', prompt: { en: 'en', hu: 'hu' }, points: [{ en: 'p', hu: 'p' }], words: [40, 60], model: 'THE MODEL'
+  });
+  const paper: Paper = {
+    id: 'x', exam: 'ecl', level: 'A2', title: 'X', status: 'draft', passRules: ecl,
+    sections: [
+      { id: 'q', kind: 'quiz', title: 'Q', minutes: 1, points: 25, payload: { parts: [{ items: [item('mcq', { prompt: 'p', options: ['a', 'b'], correctIndex: 0 }, 25)] }] } },
+      { id: 'w', kind: 'writing', title: 'Writing', minutes: 35, points: 25, payload: { tasks: [task('one'), task('two')] } }
+    ]
+  };
+  const mark = (score: number) =>
+    ({ corrections: [], praise: '', scores: Object.fromEntries(['formalAccuracy', 'writtenAccuracy', 'vocabulary', 'style', 'communicativeEffectiveness'].map((c) => [c, { score, why: '' }])) }) as unknown as TaskMark;
+
+  it('keeps a text whole up to the limit, without what a database refuses', () => {
+    expect(cleanText('Szia!\r\nÜdv\0\ud800')).toBe('Szia!\nÜdv');
+    expect(cleanText('a'.repeat(MAX_TEXT + 1))).toHaveLength(MAX_TEXT);
+    expect(cleanText('a'.repeat(MAX_TEXT - 1) + '😀')).toHaveLength(MAX_TEXT - 1); // no half letter
+    expect(cleanText('')).toBeUndefined();
+    expect(cleanText(null)).toBeUndefined();
+    expect(cleanText(7)).toBeNull();
+  });
+  it('is sat but not scored until it is marked, and left out of the verdict', () => {
+    const scores = scorePaper(paper, { i: 0 });
+    expect(scores.sections[1]).toMatchObject({ available: false, notScored: true, got: 0 });
+    expect(scores.verdicts[1]).toMatchObject({ passed: true, leftOut: ['Writing'] });
+  });
+  it('counts once every task is marked: the five criteria of each, as a share of the section', () => {
+    const scores: Scores = scorePaper(paper, { i: 0 });
+    scores.writing = { one: mark(5) };
+    applyMarks(paper, scores);
+    expect(scores.sections[1].available).toBe(false);
+    scores.writing.two = mark(1);
+    applyMarks(paper, scores);
+    // (25 + 5) of 50 raw points, of 25
+    expect(scores.sections[1]).toMatchObject({ available: true, got: 15, max: 25 });
+    expect(scores.sections[1].notScored).toBeUndefined();
+    expect(scores.verdicts.map((v) => [v.passed, v.leftOut])).toEqual([[true, []], [true, []]]);
+  });
+  it('shows no model answer while the section is sat', () => {
+    expect(JSON.stringify(publicSection(paper.sections[1]))).not.toContain('THE MODEL');
+    expect(publicSection(paper.sections[1]).tasks).toHaveLength(2);
   });
 });

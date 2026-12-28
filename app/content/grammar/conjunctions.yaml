@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: conjunctions
+title: "And, but, because: joining sentences"
+summary: "És, de, vagy, mert, ezért, hogy and ha join two sentences. In writing, a comma usually stands between the two."
+level: A2
+skill: complex-sentences
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-complex-sentences, a2-negation]
+related: [also, negation, definite-or-indefinite, that-clauses, why-and-what-for]
+drill: drill-conjunctions
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Tudom, hogy itt vagy"
+  - "Anna énekel és táncol"
+  - "Nem kávét kérek, hanem teát"
+  - "Otthon maradok, mert beteg vagyok"
+  - "Beteg vagyok, ezért otthon maradok."
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The common joining words are és (and), de (but), vagy (or), mert (because), ezért (so),
+        hogy (that) and ha (if). They usually stand at the start of the second half, as in
+        English.
+  - type: prose
+    payload:
+      text: >-
+        Hungarian puts a comma between two sentences that are joined, also where English has none:
+        Tudom, hogy itt vagy (I know that you are here). When one és or vagy only joins words of
+        the same kind, there is no comma: kávé vagy tea (coffee or tea), Anna énekel és táncol
+        (Anna sings and dances).
+  - type: prose
+    payload:
+      text: >-
+        English often drops that: I know you are here. Hungarian usually keeps hogy. When the half
+        with ha comes first, the other half can begin with akkor (then), or without it. When you
+        correct something after nem, but is hanem, not de: Nem kávét kérek, hanem teát (I would
+        like tea, not coffee).
+  - type: table
+    lang: [en, hu, en]
+    payload:
+      headers: ["Joins with", "Example", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1]
+      rows:
+        - ["and", "Anna főz, és Péter olvas.", "Anna is cooking and Péter is reading."]
+        - ["but", "A lakás kicsi, de szép.", "The flat is small but nice."]
+        - ["or", "Kávét kérsz vagy teát?", "Would you like coffee or tea?"]
+        - ["because", "Otthon maradok, mert beteg vagyok.", "I'm staying at home because I'm ill."]
+        - ["so", "Beteg vagyok, ezért otthon maradok.", "I'm ill, so I'm staying at home."]
+        - ["that", "Tudom, hogy sokat dolgozol.", "I know that you work a lot."]
+        - ["if", "Ha süt a nap, sétálunk.", "If the sun is shining, we go for a walk."]
+  - type: example
+    payload:
+      hungarian: "Magyarul tanulok, és egy kicsit beszélek."
+      english: "I'm learning Hungarian, and I speak a little."
+  - type: example
+    payload:
+      hungarian: "Budapesten élek, de Londonban dolgozom."
+      english: "I live in Budapest, but I work in London."
+  - type: example
+    payload:
+      hungarian: "Nem kávét kérek, hanem teát."
+      english: "I'd like tea, not coffee."
+  - type: callout
+    payload:
+      text: >-
+        Mert gives the reason, and ezért gives the result. Otthon maradok, mert beteg vagyok, but
+        Beteg vagyok, ezért otthon maradok.

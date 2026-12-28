@@ -1,0 +1,36 @@
+id: a1-restaurant
+title: Ordering food in a restaurant
+level: A1
+register: formal
+setting: A restaurant in Budapest. You are at a table and have read the menu.
+aiRole: the waiter or waitress
+learnerRole: a guest
+goals:
+  - order something to eat
+  - order something to drink
+  - ask one question about a dish
+  - ask for the bill
+opening:
+  hu: Jó napot kívánok! Mit hozhatok?
+  en: Good day! What can I bring you?
+phrases:
+  - { hu: Jó napot kívánok! Egy gulyáslevest kérek., en: "Good day! A goulash soup, please." }
+  - { hu: Csirkét kérek rizzsel., en: "Chicken with rice, please." }
+  - { hu: Egy pohár vizet kérek., en: "A glass of water, please." }
+  - { hu: Egy kávét is kérek., en: "A coffee too, please." }
+  - { hu: A levesben van hús?, en: Is there meat in the soup? }
+  - { hu: Mi van a salátában?, en: What is in the salad? }
+  - { hu: Nagyon finom!, en: "It's delicious!" }
+  - { hu: "Mást nem kérek, köszönöm.", en: "Nothing else, thank you." }
+  - { hu: Kérem a számlát!, en: "The bill, please!" }
+  - { hu: "Köszönöm, viszontlátásra!", en: "Thank you, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-food-restaurant (Food & ordering in a restaurant)"
+  - "This course, lesson a1-accusative (The accusative (-t): marking the object)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

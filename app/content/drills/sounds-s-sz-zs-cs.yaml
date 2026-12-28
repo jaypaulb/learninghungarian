@@ -1,0 +1,34 @@
+id: drill-sounds-s-sz-zs-cs
+title: "Hearing s, sz, zs and cs"
+skill: s-sz-zs-cs
+level: A1
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+frames:
+  - id: which
+    ask: hear
+    why: "s sounds like English sh, sz like s in sun, zs like s in pleasure and cs like ch in church. c sounds like ts in cats, and z like z in zoo."
+    pairs: &pairs
+      - [{ hu: só, en: "salt" }, { hu: szó, en: "word" }]
+      - [{ hu: kés, en: "knife" }, { hu: kész, en: "ready, finished" }]
+      - [{ hu: hús, en: "meat" }, { hu: húsz, en: "twenty" }]
+      - [{ hu: rés, en: "gap, slit" }, { hu: rész, en: "part" }]
+      - [{ hu: kos, en: "ram" }, { hu: kosz, en: "dirt" }]
+      - [{ hu: sír, en: "to cry" }, { hu: zsír, en: "fat, grease" }]
+      - [{ hu: seb, en: "wound" }, { hu: zseb, en: "pocket" }]
+      - [{ hu: sík, en: "flat" }, { hu: csík, en: "stripe" }]
+      - [{ hu: síp, en: "whistle" }, { hu: csíp, en: "to pinch, to sting" }]
+      - [{ hu: ás, en: "to dig" }, { hu: ács, en: "carpenter" }]
+      - [{ hu: cél, en: "goal, target" }, { hu: szél, en: "wind" }]
+      - [{ hu: kész, en: "ready, finished" }, { hu: kéz, en: "hand" }]
+  - id: same
+    ask: same
+    why: "s sounds like English sh, sz like s in sun, zs like s in pleasure and cs like ch in church. c sounds like ts in cats, and z like z in zoo."
+    pairs: *pairs

@@ -1,6 +1,6 @@
 id: b2-subjunctive
 title: "The subjunctive after hogy, and wishes"
-version: 1
+version: 4
 position: 1
 status: reviewed
 provenance:
@@ -17,10 +17,15 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-verbal-prefixes]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on the imperative/subjunctive and its use in subordinate clauses"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), imperative/subjunctive mood and complement clauses"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), the imperative"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [subjunctive]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Mondta, hogy jön"
+  - "Mondta, hogy jöjjek"
+  - "Bárcsak itt lennél!"
 blocks:
   - type: prose
     payload:
@@ -46,6 +51,7 @@ blocks:
         bárcsak with the conditional: 'Bárcsak itt lennél!' (I wish you were
         here!).
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Person (indefinite forms)", "megy", "jön", "vár", "olvas"]
       rows:
@@ -81,7 +87,7 @@ srsItems:
   - id: "grammar:barcsak-conditional"
     payload: { front: "I wish you were here!", back: "Bárcsak itt lennél! — bárcsak takes the conditional" }
   - id: "vocab:gyere"
-    payload: { front: "gyere", back: "come! (te form of jön; gyertek = come, you all)" }
+    payload: { front: "gyere", back: "come! (to a friend; formal: jöjjön)" }
   - id: "vocab:fontos"
     payload: { front: "fontos", back: "important (fontos, hogy… = it's important that…)" }
   - id: "vocab:barcsak"
@@ -92,6 +98,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:hogy-indicative-vs-subjunctive"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which sentence means 'He told me to come'?"
       options:

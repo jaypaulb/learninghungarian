@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/test';
 
-const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more'];
+const PAGES = ['/', '/learn', '/learn/a1-smoke-test', '/placement', '/can-do', '/help', '/about', '/credits', '/login', '/signup', '/tutor', '/forgot', '/more', '/practice', '/practice/drill-inessive', '/read', '/read/story-reader-test', '/dictionary', '/dictionary/ház', '/dictionary/qqqq', '/conjugate'];
 
 for (const path of PAGES) {
   test(`${path} has exactly one title and one description`, async ({ request }) => {
@@ -23,6 +23,13 @@ test('a lesson is described to search engines and share cards', async ({ page, b
   expect((await page.request.get('/og-default.png')).headers()['content-type']).toBe('image/png');
 });
 
+test('the icon every page asks for is there', async ({ request }) => {
+  const res = await request.get('/favicon.svg');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toBe('image/svg+xml');
+  expect(res.headers()['cache-control']).toBe('public, max-age=2592000');
+});
+
 test('the curriculum carries a Course block', async ({ request }) => {
   const html = await (await request.get('/learn')).text();
   expect(html).toContain('<script type="application/ld+json">');
@@ -32,7 +39,7 @@ test('the curriculum carries a Course block', async ({ request }) => {
 test('the sitemap lists the public pages and every published lesson', async ({ page, request, baseURL }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].slice(baseURL!.length));
-  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/about', '/credits']));
+  expect(paths).toEqual(expect.arrayContaining(['/', '/learn', '/placement', '/can-do', '/help', '/about', '/credits']));
   await page.goto('/learn');
   const lessons = (await page.locator('main li a[href^="/learn/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href'))))
     .filter((href) => href !== '/learn/a1-smoke-test'); // the draft fixture
@@ -44,4 +51,17 @@ test('robots.txt keeps crawlers out of private addresses and names the sitemap',
   const text = await (await request.get('/robots.txt')).text();
   for (const path of ['/admin', '/account', '/api', '/more']) expect(text).toContain(`Disallow: ${path}\n`);
   expect(text).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
+});
+
+test('a page is sent compressed, and a repeated visit answers 304 in either form', async ({ request }) => {
+  const get = (headers: Record<string, string>) => request.get('/learn', { headers });
+  const forms = [];
+  for (const encoding of ['gzip', 'gzip;q=0']) {
+    const { etag, vary, ...headers } = (await get({ 'Accept-Encoding': encoding })).headers();
+    expect(headers['content-encoding'], encoding).toBe(encoding === 'gzip' ? 'gzip' : undefined);
+    expect(vary).toContain('Accept-Encoding');
+    expect((await get({ 'Accept-Encoding': encoding, 'If-None-Match': etag })).status(), encoding).toBe(304);
+    forms.push(etag);
+  }
+  expect(forms[0]).not.toBe(forms[1]);
 });

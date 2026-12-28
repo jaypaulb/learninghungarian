@@ -1,0 +1,181 @@
+# Written by scripts/gen-quantity-drills.mjs. Change the script, not this file.
+id: drill-big-numbers-by-ear
+title: Big numbers by ear
+skill: numbers
+level: A2
+version: 1
+status: reviewed
+sources:
+  - A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: claude-sonnet-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: 2026-12-28
+  moeVerdict: "pass: the Hungarian; the answer-judging findings were fixed"
+frames:
+  - id: bank
+    ask: listen
+    of: number
+    write: true
+    items:
+      - hu: százegy
+        en: "101"
+        value: "101"
+        voice: n
+      - hu: kétszáz
+        en: "200"
+        value: "200"
+        voice: m
+      - hu: kétszázhuszonkettő
+        en: "222"
+        value: "222"
+        voice: n
+      - hu: háromszáz
+        en: "300"
+        value: "300"
+        voice: m
+      - hu: négyszáz
+        en: "400"
+        value: "400"
+        voice: n
+      - hu: hatszáz
+        en: "600"
+        value: "600"
+        voice: m
+      - hu: hétszáz
+        en: "700"
+        value: "700"
+        voice: n
+      - hu: nyolcszáz
+        en: "800"
+        value: "800"
+        voice: m
+      - hu: kilencszáz
+        en: "900"
+        value: "900"
+        voice: n
+      - hu: ezer
+        en: "1000"
+        value: "1000"
+        voice: m
+      - hu: ezerkilencszázkilencven
+        en: "1990"
+        value: "1990"
+        voice: n
+      - hu: kétezer
+        en: "2000"
+        value: "2000"
+        voice: m
+      - hu: kétezer-egy
+        en: "2001"
+        value: "2001"
+        voice: n
+      - hu: kétezer-huszonhat
+        en: "2026"
+        value: "2026"
+        voice: m
+      - hu: kétezer-kilencszáztizenhét
+        en: "2917"
+        value: "2917"
+        voice: n
+      - hu: kétezer-kilencszázötven
+        en: "2950"
+        value: "2950"
+        voice: m
+      - hu: háromezer
+        en: "3000"
+        value: "3000"
+        voice: n
+      - hu: háromezer-kilencszázharminc
+        en: "3930"
+        value: "3930"
+        voice: m
+      - hu: ötezer-háromszáztizennyolc
+        en: "5318"
+        value: "5318"
+        voice: n
+      - hu: ötezer-hétszázhatvankettő
+        en: "5762"
+        value: "5762"
+        voice: m
+      - hu: hatezer-hatszázhuszonnyolc
+        en: "6628"
+        value: "6628"
+        voice: n
+      - hu: kilencezer-hétszáznyolc
+        en: "9708"
+        value: "9708"
+        voice: m
+      - hu: tízezer
+        en: "10000"
+        value: "10000"
+        voice: n
+      - hu: tizenkétezer-ötszáz
+        en: "12500"
+        value: "12500"
+        voice: m
+      - hu: százezer
+        en: "100000"
+        value: "100000"
+        voice: n
+      - hu: kétszázhétezer
+        en: "207000"
+        value: "207000"
+        voice: m
+      - hu: kétszázötvenkétezer
+        en: "252000"
+        value: "252000"
+        voice: n
+      - hu: kétszázötvenötezer
+        en: "255000"
+        value: "255000"
+        voice: m
+      - hu: háromszáznegyvenhatezer
+        en: "346000"
+        value: "346000"
+        voice: n
+      - hu: háromszázötvenkétezer
+        en: "352000"
+        value: "352000"
+        voice: m
+      - hu: háromszázhatvankétezer
+        en: "362000"
+        value: "362000"
+        voice: n
+      - hu: háromszázhatvanháromezer
+        en: "363000"
+        value: "363000"
+        voice: m
+      - hu: háromszázhatvanháromezer-ötszázkilencvenkilenc
+        en: "363599"
+        value: "363599"
+        voice: n
+      - hu: négyszáztizenháromezer
+        en: "413000"
+        value: "413000"
+        voice: m
+      - hu: négyszázhuszonkilencezer
+        en: "429000"
+        value: "429000"
+        voice: n
+      - hu: négyszázharmincegyezer-háromszáztizennyolc
+        en: "431318"
+        value: "431318"
+        voice: m
+      - hu: négyszáznegyvenezer
+        en: "440000"
+        value: "440000"
+        voice: n
+      - hu: négyszáznegyvennyolcezer
+        en: "448000"
+        value: "448000"
+        voice: m
+      - hu: hatszázhatvannyolcezer-háromszázhuszonkilenc
+        en: "668329"
+        value: "668329"
+        voice: n
+      - hu: hétszáznégyezer-kilencszázötvenhárom
+        en: "704953"
+        value: "704953"
+        voice: m

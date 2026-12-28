@@ -4,6 +4,7 @@
   import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
+  import WritingTask from './WritingTask.svelte';
 
   let {
     examId,
@@ -30,6 +31,7 @@
   // svelte-ignore state_referenced_locally
   let remaining = $state(remainingMs);
   let confirming = $state(false);
+  let ready = $state(false); // nothing can be saved until the scripts run, so nothing is taken before
   let unsaved = $state(false);
   let locked = $state(false); // time is up: what was typed is still being sent, nothing new is taken
   let refused = $state(''); // why an answer on this screen is not the one that counts
@@ -47,6 +49,8 @@
 
   // The time left comes from the server and is counted down on a clock the learner cannot set.
   onMount(() => {
+    restore(); // before anything can be typed or handed in
+    ready = true;
     // From when the server's answer arrived, not from now: loading the scripts takes time off the clock too.
     const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
     const end = (nav?.name === location.href ? nav.responseStart : performance.now()) + remainingMs;
@@ -54,6 +58,7 @@
     const tick = () => {
       remaining = Math.max(0, end - performance.now());
       if (remaining > 0) return;
+      if (!locked) lastSave();
       locked = true;
       // Hand in only when saves are no longer taken, so that another open tab's last answer is not cut off.
       if (!sent && performance.now() >= end + GRACE_MS + 250 && !unconfirmed.size && !refused) {
@@ -72,6 +77,37 @@
   const unconfirmed = new Set<string>();
   let sending = false;
 
+  // Also kept in the tab until the server has them: a reload can be served before the last save
+  // arrives, and the new page must still show it, send it again and hand it in.
+  // shortcut: seen again only by this section while it is open; reporting one that a section closed
+  // on during the reload would need the server to say whether it was counted.
+  // svelte-ignore state_referenced_locally
+  const KEPT = `lh.exam.${attemptId}.${section.id}`;
+  function keep() {
+    try {
+      const kept = [...unconfirmed].map((id) => [id, [answers[id] ?? null, revisions[id]]]);
+      if (kept.length) sessionStorage.setItem(KEPT, JSON.stringify(Object.fromEntries(kept)));
+      else sessionStorage.removeItem(KEPT);
+    } catch {
+      // storage is blocked: only the request sent on leaving is left
+    }
+  }
+  function restore() {
+    try {
+      const kept: Record<string, [Answer, number]> = JSON.parse(sessionStorage.getItem(KEPT) ?? '{}');
+      for (const [id, [value, revision]] of Object.entries(kept)) {
+        if (revision <= (revisions[id] ?? 0)) continue; // saved after all, or a newer one is
+        answers[id] = value;
+        revisions[id] = revision;
+        unconfirmed.add(id);
+      }
+    } catch {
+      return; // storage is blocked
+    }
+    keep();
+    save();
+  }
+
   const post = (ids: string[]) =>
     fetch(`/exams/${examId}/run/answer`, {
       method: 'POST',
@@ -83,26 +119,58 @@
 
   const pickRevisions = (ids: Iterable<string>) => Object.fromEntries([...ids].map((id) => [id, revisions[id]]));
 
+  const NOT_COUNTED = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
+
+  // The one reading of the server's reply to a save, for the queue and for the last save at zero.
+  async function send(ids: string[]): Promise<'taken' | 'refused' | 'failed'> {
+    const sent = ids.map((id) => [id, revisions[id]] as const);
+    const res = await post(ids);
+    // Read before any revision is compared: the learner can change an answer during any `await`,
+    // and nothing may come between comparing and taking the answer off the list.
+    const reply = await res?.json().catch(() => null);
+    const waiting = sent.filter(([id]) => unconfirmed.has(id));
+    if (res?.status === 409 || res?.status === 412) {
+      if (!waiting.length) return 'taken'; // a later request got these in
+      // Closed, or another account (412: AccountCheck.svelte did not even send it). What was in hand was not taken, and the learner must hear it.
+      refused = NOT_COUNTED;
+      if (res.status === 409 && reply?.code !== 'wrong_account') {
+        unconfirmed.clear(); // closed for good: nothing to bring back after a reload
+        keep();
+      }
+      return 'refused';
+    }
+    const taken = res?.ok && reply;
+    unsaved = !taken;
+    if (!taken) return 'failed';
+    if (refused === NOT_COUNTED) refused = ''; // signed in again: it counts after all
+    for (const [id, revision] of waiting) {
+      if (revisions[id] !== revision) continue; // changed since: it goes again
+      if (reply.stale.includes(id)) refused = 'A newer answer from another tab is the one saved.';
+      unconfirmed.delete(id);
+    }
+    keep();
+    return 'taken';
+  }
+
   async function save() {
     if (sending) return;
     sending = true;
-    while (unconfirmed.size) {
-      const id = unconfirmed.values().next().value!;
-      const revision = revisions[id];
-      const res = await post([id]);
-      if (res?.status === 409) {
-        // Closed, or another account. The answer in hand was not taken, and the learner must hear it.
-        refused = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
-        return;
+    try {
+      while (unconfirmed.size) {
+        const outcome = await send([unconfirmed.values().next().value!]);
+        if (outcome === 'refused') return; // what is still on the list goes with the next answer
+        // Whatever else was not accepted is tried again, never dropped.
+        if (outcome === 'failed') await new Promise((resolve) => setTimeout(resolve, 1000));
       }
-      unsaved = !res?.ok;
-      if (!res || res.status >= 500) await new Promise((resolve) => setTimeout(resolve, 1000));
-      else if (revisions[id] === revision) {
-        if (res.ok && (await res.json()).stale.length) refused = 'A newer answer from another tab is the one saved.';
-        unconfirmed.delete(id);
-      }
+    } finally {
+      sending = false;
     }
-    sending = false;
+  }
+
+  // At zero the queue may still be waiting for an older save, and what was typed since would reach the
+  // server after its grace time. So it goes at once; revisions keep the two in order.
+  async function lastSave() {
+    if (unconfirmed.size && (await send([...unconfirmed])) === 'failed') save();
   }
 
   function answer(id: string, value: Answer) {
@@ -110,6 +178,7 @@
     // The time of the edit, so that edits made in two tabs keep their order.
     revisions[id] = Math.max(Date.now(), (revisions[id] ?? 0) + 1);
     unconfirmed.add(id);
+    keep();
     save();
   }
 
@@ -127,7 +196,17 @@
 </div>
 <p class="sr-only" role="status">{warning}</p>
 
-<fieldset class="mt-4 space-y-6" disabled={locked}>
+{#if !ready}
+  <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" role="status" data-testid="exam-loading">
+    Loading. You can answer in a moment; the clock is already running.
+    <noscript>Answering needs JavaScript: turn it on and reload the page.</noscript>
+  </p>
+{/if}
+
+<fieldset class="mt-4 min-w-0 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
+  {#each section.tasks as task, t (task.id)}
+    <WritingTask {task} number={t + 1} value={(answers[task.id] as string | undefined) ?? ''} onanswer={(v) => answer(task.id, v)} />
+  {/each}
   {#each section.parts as part, p}
     <div class="space-y-3">
       {#if part.text}<p class="whitespace-pre-line rounded-lg bg-card p-4 leading-relaxed" lang="hu">{part.text}</p>{/if}
@@ -170,7 +249,7 @@
       </button>
     </div>
   {:else}
-    <button type="button" onclick={() => (confirming = true)} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
+    <button type="button" onclick={() => (confirming = true)} disabled={!ready} class="disabled:opacity-60 min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
       Finish section
     </button>
   {/if}

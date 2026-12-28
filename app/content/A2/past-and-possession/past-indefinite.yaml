@@ -1,6 +1,6 @@
 id: a2-past-indefinite
 title: "The past tense (indefinite)"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-present-tense, a2-time]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the past tense"
-  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), past tense"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), past tense"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.)"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
 defaultSkills: [past-tense]
 blocks:
   - type: prose
@@ -33,6 +33,7 @@ blocks:
         take the past endings: dolgozik → dolgoztam (I worked). A few common
         -ik verbs are irregular and are learned separately.
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tanul (study)", "beszél (speak)", "olvas (read)"]
       rows:
@@ -81,6 +82,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:past-indefinite"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Péter olvasott.' Who read, and when?"
       options: ["Péter read (in the past)", "Péter is reading (now)", "I read (in the past)"]

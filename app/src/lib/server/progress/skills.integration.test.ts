@@ -1,5 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { describe, it, expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
@@ -15,16 +14,15 @@ const state = async (userId: string) =>
     )
   ).rows;
 
-describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
+import { setSetting } from '$lib/server/settings';
 
+describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
   it('leaves no published exercise without a tag', async () => {
     const { rows } = await getDb().execute(sql`
       SELECT e.id FROM exercises e
       LEFT JOIN lessons l ON l.id = e.lesson_id
       WHERE coalesce(l.status <> 'draft', true)
+        AND e.story_id IS NULL -- questions about a story's meaning train no listed skill
         AND NOT EXISTS (SELECT 1 FROM exercise_tags t WHERE t.exercise_id = e.id)`);
     expect(rows).toEqual([]);
   });
@@ -71,7 +69,7 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
     expect(await weakest(userId, 1)).toEqual(['vowel-harmony']);
   });
 
-  it('estimates the highest level with half its lessons completed', async () => {
+  it('estimates the level from the placement result and the tiers finished in order', async () => {
     const userId = await newUser();
     expect(await levelEstimate(userId)).toBeNull();
     const complete = (tier: string, share: number) =>
@@ -87,6 +85,14 @@ describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
     expect(await levelEstimate(userId)).toBe('A1');
     await getDb().execute(sql`DELETE FROM lesson_progress WHERE user_id = ${userId}`);
     await complete('A2', 1);
+    expect(await levelEstimate(userId)).toBeNull(); // A1 is unfinished
+    await complete('A1', 0.5);
     expect(await levelEstimate(userId)).toBe('A2');
+
+    await getDb().execute(sql`DELETE FROM lesson_progress WHERE user_id = ${userId}`);
+    await setSetting(userId, 'placement', { level: 'B1', date: new Date().toISOString() });
+    expect(await levelEstimate(userId)).toBe('B1');
+    await complete('B2', 0.5);
+    expect(await levelEstimate(userId)).toBe('B2');
   });
 });

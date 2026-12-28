@@ -1,0 +1,557 @@
+<script lang="ts">
+  // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
+  import type { Snippet } from 'svelte';
+  import Meta from '$lib/seo/Meta.svelte';
+  import { page } from '$app/stores';
+  import { isSwitchedOff, MENU } from '$lib/features';
+
+  const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
+
+  // Areas behind a switch are described only while they are on.
+  const practice = !isSwitchedOff('/practice');
+  const grammar = !isSwitchedOff('/grammar');
+  const dictionary = !isSwitchedOff('/dictionary');
+  const read = !isSwitchedOff('/read');
+
+  let { data } = $props();
+  // Also needs the language service, which a site may run without.
+  const paste = $derived(read && data.paste);
+
+  const contents = $derived([
+    ['menu', 'Finding your way'],
+    ['lessons', 'Lessons'],
+    ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
+    ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
+    ['voice', 'Female or male voice'],
+    ['visitor', 'Learning without an account'],
+    ['offline', 'Without a connection'],
+    ['today', 'Today'],
+    ['session', 'The steps of a session'],
+    ['session-end', 'The end of a session'],
+    ['review', 'Review'],
+    ...(read ? [['read', 'Reading a story'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(paste ? [['paste', 'Reading your own text']] : []),
+    ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
+    ...(grammar ? [['grammar', 'Grammar']] : []),
+    ['checkpoints', 'Checkpoints'],
+    ['can-do', 'What you can do'],
+    ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ['tutor', 'Tutor'],
+    ['explain', 'Explain this'],
+    ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
+    ['sign-in', 'Passkeys and recovery codes'],
+    ['account', 'Your account'],
+    ['credits', 'Credits']
+  ]);
+  const link = 'text-action underline';
+</script>
+
+<Meta title="Help · Magyarul" description="How to use Magyarul: lessons, audio, reviews, checkpoints and your account, with pictures." path="/help" />
+
+{#snippet section(id: string, picture: string, alt: string, text: Snippet)}
+  <section aria-labelledby={id} class="mt-10 border-t border-line pt-6">
+    <h2 {id} class="scroll-mt-4 text-lg font-semibold text-text-strong">{contents.find(([key]) => key === id)![1]}</h2>
+    <div class="mt-3 space-y-3 leading-relaxed">{@render text()}</div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={screens[`./screens/${picture}-1280.png`]} width="1280" height="800" />
+      <img
+        src={screens[`./screens/${picture}-390.png`]}
+        {alt}
+        width="390"
+        height="844"
+        loading="lazy"
+        class="mx-auto mt-4 h-auto w-full max-w-xs rounded-lg border border-line shadow-md md:max-w-full"
+      />
+    </picture>
+  </section>
+{/snippet}
+
+<main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
+  <h1 class="text-2xl font-bold text-action">Help</h1>
+  <p class="mt-4 leading-relaxed">
+    What each part of Magyarul does and how to use it. The pictures show a phone on a small screen, and a
+    computer on a large one.
+  </p>
+
+  <nav aria-label="On this page" class="mt-4">
+    <ul class="grid gap-x-6 sm:grid-cols-2">
+      {#each contents as [id, title]}
+        <li><a href="#{id}" class="{link} inline-flex min-h-11 items-center">{title}</a></li>
+      {/each}
+    </ul>
+  </nav>
+
+  {#snippet menu()}
+    <p>
+      The menu has four places: {#each MENU.primary as place, i}{i === 0 ? '' : i < MENU.primary.length - 1 ? ', ' : ' and '}<a
+          href={place.href}
+          class={link}>{place.label}</a
+        >{/each}, each with its Hungarian name below it. {#if MENU.overflow.length > 0}The other parts of the course are under More.{/if}
+      On a phone the menu is at the bottom of the screen, and More also holds your account and the page about
+      privacy. On a computer everything is at the top.
+    </p>
+    <p>Lessons, checkpoints and the can-do list are open to everyone. Review and the tutor need a free account.</p>
+  {/snippet}
+  {@render section('menu', 'menu', 'The home page with the menu: Today, Learn, Review and Tutor.', menu)}
+
+  {#snippet lessons()}
+    <p>
+      <a href="/learn" class={link}>Learn</a> lists every lesson, from A1 to B2. A lesson explains one topic,
+      then gives you exercises on it. Your answer is checked at once. If the word is right but an accent is
+      missing, the exercise says so.
+    </p>
+    <p>
+      Speaking exercises ask you to say a phrase into your microphone. They need an account. If something in a
+      lesson looks wrong, sign in and use “Suggest a correction or improvement” at the end of it.
+    </p>
+  {/snippet}
+  {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if $page.data.dictionary}
+    {#snippet words()}
+      <p>
+        In a lesson, tap a Hungarian word with a dotted line under it: in the examples, in the word tables, and in
+        the sentences of an exercise you have answered. It shows the dictionary form, what the word means, what its
+        ending says and our own estimate of its level. Where we have a clip, a play button says the word, and
+        another its first example. A recording made by a person names them and its licence. Escape or a tap
+        elsewhere closes it.
+      </p>
+      <p>
+        With a keyboard, switch on “Look up words with the keyboard” near the top of the page. Each word then
+        takes a Tab stop, and Enter or Space opens it. It is off until you switch it on, so that the page reads
+        and tabs as plain text, and this browser remembers your choice.
+      </p>
+      <p>
+        “Worked out automatically” means it is not certain: the spelling can be read in more than one way, or a
+        computer chose or guessed the reading. The other readings are listed below the first. “Unknown word” means
+        only that our dictionary does not have it.
+      </p>
+    {/snippet}
+    {@render section('words', 'words', 'A word of a lesson example tapped: a small box with its meaning, grammar and level.', words)}
+  {/if}
+
+  {#if dictionary}
+    {#snippet dictionaryText()}
+      <p>
+        The <a href="/dictionary" class={link}>dictionary</a> finds a Hungarian word by any of its forms, with or
+        without accents, and by an English word in its meaning. Results appear as you type. The buttons below the
+        box write the nine accented letters. Swear words and slurs are listed only when you type the word itself.
+      </p>
+      <p>
+        A word’s page has its meanings, our own estimate of its level, example sentences, and the lessons and
+        grammar pages that use it. A word that is, for instance, both a noun and a verb has a section for each.
+        Where we have a clip, a play button beside the word and its first example says them; not every word has one.
+        Signed in, you can add it to your review or mark it as known there.
+      </p>
+      <p>
+        Volunteers wrote the example sentences, and each names its author. If one is wrong or unsuitable, sign in
+        and choose “Report this sentence” below it.
+      </p>
+    {/snippet}
+    {@render section('dictionary', 'dictionary', 'The dictionary after typing a word without its accent: the word itself first, then words that start the same.', dictionaryText)}
+
+    {#snippet forms()}
+      <p>
+        The page of a noun or an adjective has a table of its cases, each with its plain meaning first. Open “With
+        an owner” for “my”, “your” and so on. The page of a verb shows its indefinite and definite endings side by
+        side, with the rule for choosing between them. To look up verbs only, use the
+        <a href="/conjugate" class={link}>verb conjugator</a>.
+      </p>
+      <p>
+        Where a cell has more than one form, a line below the table says that the more usual one comes first. A form
+        with an asterisk belongs to a less common word that is spelled the same.
+      </p>
+      <p>
+        Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
+        wide table scrolls sideways in its own box.
+      </p>
+    {/snippet}
+    {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
+  {/if}
+
+  {#snippet voice()}
+    <p>
+      Press “play” to hear the Hungarian. Female and Male at the top of every page choose who
+      speaks. You can change it at any time, also in the middle of a lesson, and this browser remembers your
+      choice. The voices are synthetic.
+    </p>
+  {/snippet}
+  {@render section('voice', 'voice', 'The voice switch at the top of a lesson, set to Male.', voice)}
+
+  {#snippet visitor()}
+    <p>
+      You can do lessons without signing in. Your answers are kept in this browser only, and the exercises you
+      have done are marked. At most 2,000 answers are kept.
+    </p>
+    <p>
+      When you <a href="/signup" class={link}>create an account</a>, they are added to it. If you sign in to an
+      account that already has answers, you are asked first: Add puts them in your account, Discard deletes
+      them. Signing out also clears them from the browser.
+    </p>
+  {/snippet}
+  {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
+
+  {#snippet offline()}
+    <p>
+      Press “Save for offline” on a lesson{#if read} or a story{/if} to keep it on this device, with its recordings in the voice you
+      have chosen. It then opens without a connection. Everything you have saved is under
+      <a href="/offline" class={link}>Saved for offline</a>, where you can also remove it.{#if read}{' '}A story brings its dictation and shadowing with it.{/if}
+    </p>
+    <p>
+      Answers you give without a connection are kept on the device and sent when you are connected again. Review,
+      looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
+      any answers that have not been sent.
+    </p>
+    <p>
+      You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
+      browser’s menu.
+    </p>
+  {/snippet}
+  {@render section('offline', 'offline', 'The page Saved for offline with one lesson, its size and a Remove button.', offline)}
+
+  {#snippet today()}
+    <p>
+      Signed in, <a href="/" class={link}>Today</a> plans a session for you: the reviews that are due, the next part
+      of your lesson{#if read}, a story at your level{/if} and, once you have finished a lesson, a phrase from it to say
+      aloud. What has nothing for you today is left out. Choose 10, 20 or 30 minutes, and press Start.
+    </p>
+    <p>
+      The times are estimates. To do only one thing, use the buttons below the plan. In a new account, it starts
+      with the first A1 lesson. Not a beginner? Choose any lesson under <a href="/learn" class={link}>Learn</a>, and
+      Today carries on from there.
+    </p>
+  {/snippet}
+  {@render section('today', 'today', 'Today with a session of two steps, reviews and a lesson, a Start button and three lengths to choose from.', today)}
+
+  {#snippet session()}
+    <p>
+      During a session, a bar at the bottom of each page says which step you are at. Press Next when you are ready:
+      you can also skip a step. A lesson you have begun opens at the first exercise you have not answered. Outside a
+      session, “Continue from exercise …” near the top of the lesson takes you there.
+    </p>
+    <p>
+      You can stop at any point, because every answer is saved as you give it. In the same browser tab, Today then
+      offers “Carry on”. In another tab or later, it plans a new session from where you are.
+    </p>
+  {/snippet}
+  {@render section('session', 'session', 'A lesson in a session, open at exercise 5, with a bar at the bottom: step 2 of 2, and the button to go on.', session)}
+
+  {#snippet sessionEnd()}
+    <p>
+      After the last step you see what you did: reviews, exercises, words you met and minutes. Only the time you
+      were at work counts. It stops while the tab is hidden, and when you do nothing for more than five minutes.
+    </p>
+  {/snippet}
+  {@render section('session-end', 'session-end', 'The summary of a session: 1 review, 4 exercises, 1 word met and 14 minutes of study.', sessionEnd)}
+
+  {#snippet review()}
+    <p>
+      Words from the exercises you answer come back in <a href="/review" class={link}>Review</a>, just before
+      you are likely to forget them. Think of the answer, tap the card to check, then say how it went:
+    </p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li><strong>Didn’t know</strong>: the word is due again straight away.</li>
+      <li><strong>Hard</strong>: you knew it, but only just. It comes back sooner.</li>
+      <li><strong>Knew it</strong>: the usual choice.</li>
+      <li><strong>Easy</strong>: you knew it at once. It stays away longer.</li>
+    </ul>
+    <p>Some cards ask by ear: listen first, and the word appears when you tap the card.</p>
+  {/snippet}
+  {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
+
+  {#if read}
+    {#snippet reading()}
+      <p>
+        Pick a story under <a href="/read" class={link}>Read</a>. With “English under words”, each word has its
+        meaning below it, and endings are coloured. “Show sentence” gives the whole sentence in English.
+      </p>
+      <p>
+        When you have met a word three times, its English hides and a <strong>?</strong> takes its place. Guess, then
+        tap the word to check. A tap means you did not know it, so the count for that word starts again. You can
+        change three times to eight, or to never, and show or hide all the English at once. Names always keep theirs.
+      </p>
+      <p>
+        “Tap for help” shows the plain Hungarian: tap a word to see what it means there. Stories at B1 and B2 open
+        this way. To do it without a mouse, switch on “Look up words with the keyboard”.
+      </p>
+      <p>
+        The bar at the bottom reads the story to you: play or pause, go back or on by a sentence, slow it down to
+        0.75×, or change the voice. The sentence you hear is highlighted. The small button beside a sentence plays only
+        that one. With “Listen first”, each sentence stays hidden until you have heard it.
+      </p>
+      <p>
+        Press “I have finished the story” at the end. Signed in, that saves the words you met, and your place is kept if you stop
+        halfway. Without an account, this browser remembers the words.
+      </p>
+    {/snippet}
+    {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet readingAloud()}
+      <p>
+        The bedtime stories are for reading to a small child, and some have pictures between the sentences. Press “Reading
+        aloud” at the top of one: it fills the screen with one sentence in large type, the English under every word, and the
+        picture above. A picture stays until the next one.
+      </p>
+      <p>
+        “Next” and “Back” turn the page. The round button says the sentence for you, and “Show sentence in English” tells
+        you what it means as a whole. “Close” takes you back to the story, at that sentence; press “Reading aloud” again to
+        go on from it. “The end”, on the last one, marks the story as finished.
+      </p>
+    {/snippet}
+    {@render section('reading-aloud', 'reading-aloud', 'One sentence of a story in large type with English under each word, below a picture, with the buttons Back, Close and Next.', readingAloud)}
+
+    {#snippet afterStory()}
+      <p>
+        Most stories end with a few questions: “Check your understanding”. At A1 they are in English, later in Hungarian.
+        Without an account, your answers are kept in this browser, as in a lesson.
+      </p>
+      <p>
+        “Words from this story” lists its new words, and for a dialogue some useful phrases. Signed in, “Add to my review”
+        makes one a card in your <a href="/review" class={link}>Review</a>, and “Add all to my review” takes them all.
+        Nothing is added twice. A word our dictionary has no meaning for cannot be added.
+      </p>
+    {/snippet}
+    {@render section('after-story', 'after-story', 'The new words and useful phrases at the end of a story, one of them added to the review.', afterStory)}
+
+    {#snippet dictationText()}
+      <p>
+        Press “Dictation” at the top of a story to type what you hear, one sentence at a time. Play it as often as you
+        like, at 0.75× if you wish. The buttons under the field type the accented letters. Press Check, and every word is
+        marked: correct, accents only, or wrong. At the end you see your totals. Capitals and punctuation do not matter.
+      </p>
+      <p>
+        Signed in, each checked sentence is saved to your account, with what you typed. It changes no lesson progress.
+        Without an account nothing is kept.
+      </p>
+    {/snippet}
+    {@render section('dictation', 'dictation', 'A checked dictation sentence: each word is marked as correct, accents only or wrong, with the right sentence below.', dictationText)}
+
+    {#snippet shadowingText()}
+      <p>
+        Press “Shadowing” at the top of a story. For each sentence, play the model, press Record and say it the same way,
+        then press “Play both” to hear the model and yourself one after the other. Nothing is scored.
+      </p>
+      <p>
+        Your browser may ask to use the microphone the first time. The recording stays in your browser and is never
+        uploaded. It is gone when you move to another sentence or leave the page, and you need no account.
+      </p>
+    {/snippet}
+    {@render section('shadowing', 'shadowing', 'A sentence in shadowing, with buttons to play it, to record, and to play the model and your recording.', shadowingText)}
+  {/if}
+
+  {#if paste}
+    {#snippet pasteText()}
+      <p>
+        Under <a href="/read" class={link}>Read</a>, “<a href="/read/paste" class={link}>Read your own text</a>” takes any
+        Hungarian text of up to 5,000 characters: a letter, a news article, a note from school. Paste it, press Read and
+        tap a word. Above the text you see how many words it has, their levels and how many of them you know. It needs a
+        free account, and you can have 30 texts read in an hour.
+      </p>
+      <p>
+        A computer works the meanings out, so a meaning can be wrong. Your text is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged. So
+        copy it from where you got it if you want to read it again. “Dictionary page” opens in a new tab, so that your text
+        stays where it is.
+      </p>
+    {/snippet}
+    {@render section('paste', 'paste', 'A pasted text with one word tapped: a box with its meaning, marked as worked out automatically.', pasteText)}
+  {/if}
+
+  {#if practice}
+    {#snippet hub()}
+      <p>
+        <a href="/practice" class={link}>Practice</a> has short drills on one point at a time, by level. Signed
+        in, each shows your score for its point. After five answers on a point, “Suggested for you” lists
+        drills for the points you find hardest, and Today may offer one too.
+      </p>
+      <p>You can use the drills without an account, but then your answers are not kept.</p>
+    {/snippet}
+    {@render section('practice', 'practice', 'The Practice page, with a suggested drill and your score for its point.', hub)}
+
+    {#snippet drill()}
+      <p>
+        Open a drill to start a round of ten sentences. Type the word in brackets with the right ending,
+        choose between the answers, or put the words in order. Your first answer counts. You then see the whole sentence, and can try
+        again before you press “Next”.
+      </p>
+      <p>
+        At the end you see your score and the sentences to look at again. “Another round” starts with the ones
+        you got wrong, and adds new ones.
+      </p>
+    {/snippet}
+    {@render section('drill', 'drill', 'A drill sentence answered correctly, with the whole sentence below it.', drill)}
+
+    {#snippet byEar()}
+      <p>
+        <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        the four. Other questions go the other way: you see the digits and write the Hungarian words.
+      </p>
+    {/snippet}
+    {@render section('by-ear', 'by-ear', 'A price heard and typed in digits, with the Hungarian words shown below it.', byEar)}
+  {/if}
+
+  {#if grammar}
+    {#snippet guide()}
+      <p>
+        <a href="/grammar" class={link}>Grammar</a> explains one point to a page: what it means, a table, and
+        examples you can hear. Search by title, or pick a page by level.
+      </p>
+      <p>
+        {#if practice}Under “Practise this” is a round of five sentences on the same point.{/if} A page links to
+        the lessons that teach it, and each of those lessons links back under “Grammar”.
+      </p>
+    {/snippet}
+    {@render section('grammar', 'grammar', 'A grammar page with its explanation and its table.', guide)}
+  {/if}
+
+  {#snippet checkpoints()}
+    <p>
+      Each level has a checkpoint: a short set of questions, opened from the level’s heading under
+      <a href="/learn" class={link}>Learn</a>. Your first answer to each question counts, and 80% is a pass. You
+      can take it as often as you like.
+    </p>
+  {/snippet}
+  {@render section('checkpoints', 'checkpoint', 'The start of the A1 checkpoint.', checkpoints)}
+
+  {#snippet canDo()}
+    <p>
+      <a href="/can-do" class={link}>What you can do</a> is a checklist for each level, with the lessons that
+      practise each point. Signed in, tick what you can already do. It is your own judgement and changes nothing
+      else.
+    </p>
+  {/snippet}
+  {@render section('can-do', 'can-do', 'The A1 checklist with two points ticked.', canDo)}
+
+  {#snippet write()}
+    <p>
+      Under <a href="/write" class={link}>Writing</a> there are short tasks for each level. Write your text in
+      Hungarian, using the letter buttons for accents, and watch the word count. Then press Submit. You can send
+      five texts a day, of up to 1,500 characters each, and they are kept so that you can read them again.
+    </p>
+    <p>
+      A text also gets a spelling check when the spelling service is running. When AI feedback is on, mistakes are marked in your text: tap one to see
+      the correction and the reason. Exam-style tasks also get an estimate on the five criteria the ECL exam
+      marks. It is not an official mark, and the AI can be wrong. When AI feedback is off, you get a checklist and
+      a model answer instead, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/write')}
+    {@render section('write', 'write', 'A written text with a checklist below it to check it by.', write)}
+  {/if}
+
+  {#snippet exams()}
+    <p>
+      <a href="/exams" class={link}>Mock exams</a> are timed practice papers, sat signed in. Each section has its
+      own countdown, which keeps running if you close the page. Answers are saved as you give them, and at zero
+      the section is handed in as it stands.
+    </p>
+    <p>
+      In a writing section, type each text under the list of points to cover; the letter buttons give the accents,
+      and the word count shows how far you are. When AI marking is on, your texts are sent to an AI provider after
+      the exam and scored from 0 to 5 on the five criteria ECL marks writing on. That is an AI’s estimate, not an
+      official mark. When it is off, the section is marked “Not scored” and the pass rules are applied to the other
+      sections only: you get a self-check list and a model answer for each task, as in the picture.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+  {/if}
+
+  {#snippet speakingExam()}
+    <p>
+      A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
+      and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
+      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
+      your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
+      When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
+      against a list and a sample answer. It is then not scored and not counted.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-speaking', 'exam-speaking', 'The speaking section of a mock exam as self-practice: a notice that it is not scored, the stage and its clock.', speakingExam)}
+  {/if}
+
+  {#snippet tutor()}
+    <p>
+      The <a href="/tutor" class={link}>tutor</a> is an AI that answers questions about Hungarian. When it is
+      switched off, its page says so, as in the picture. Everything else works without it. It is told your
+      level, from your placement result and the lessons you have finished, and the skills you find hardest.
+    </p>
+  {/snippet}
+  {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
+
+  {#snippet explain()}
+    <p>
+      Signed in, an answer that is wrong or has its accents wrong gets an “Explain this” button under the
+      exercise, in lessons and checkpoints. It says what was wrong, shows the correct form, gives the rule and
+      one more example. “Ask a follow-up” takes the explanation to the tutor, where you can ask more.
+    </p>
+    <p>
+      The button is there only while the AI tutor is switched on. An explanation counts towards your daily
+      limit of tutor messages, and is not saved.
+    </p>
+  {/snippet}
+  {@render section('explain', 'explain', 'A fill-in exercise answered without its accent, with the Explain this button and the explanation under it.', explain)}
+
+  {#snippet speak()}
+    <p>
+      <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
+      with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
+      “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
+      useful phrases. The speaker button reads a line aloud in the voice you chose; when that is not available,
+      the page says so and the text is still there.
+    </p>
+    <p>
+      The other person is played by an AI. When you finish, you get your goals, up to three corrections and some
+      words you can add to your review. When the AI is switched off, the page says so: you can still study each
+      situation’s phrases and do the written dialogues in the lessons.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/speak')}
+    {@render section('speak', 'speak', 'A conversation at a café: the other person greets you and asks what you would like, and you order a coffee.', speak)}
+  {/if}
+
+  {#snippet signIn()}
+    <p>
+      A passkey signs you in with your fingerprint, face or screen lock. To add one, open
+      <a href="/account" class={link}>your account</a>, type your password under “Confirm it is you”, name the
+      device and press “Add a passkey”. From then on, press “Use a passkey” when you sign in. Your password
+      keeps working.
+    </p>
+    <p>
+      Recovery codes are for the day you lose your password. Create them in the same place and save them: they
+      are shown once. Each one signs you in once, under
+      <a href="/login/recovery" class={link}>Use a recovery code</a>, and lets you choose a new password.
+    </p>
+    <p>
+      No codes? <a href="/forgot" class={link}>Ask for a new password</a>. It is sent by hand, usually within a
+      day or two, and it removes your passkeys and recovery codes.
+    </p>
+    <p>
+      If someone signs out, or in to another account, in another tab, the tabs still open change to that
+      account and say so. A page where you have typed something waits for you to copy it, and saves nothing
+      until you press “Load the page again”.
+    </p>
+  {/snippet}
+  {@render section('sign-in', 'sign-in', 'The account page with one passkey, named My phone, and the form to add another.', signIn)}
+
+  {#snippet account()}
+    <p>
+      At the end of <a href="/account" class={link}>your account</a> page, “Export my data” downloads what is
+      stored about you as one file, without the secrets you sign in with. “Delete my account” asks once more,
+      then removes the account and all its data for good.
+    </p>
+  {/snippet}
+  {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
+
+  {#snippet credits()}
+    <p>
+      <a href="/credits" class={link}>Credits</a> lists the outside sources the course uses, with their
+      licences. What the site stores about you is on <a href="/about" class={link}>About, privacy and data</a>.
+      Both are linked at the bottom of every page.
+    </p>
+  {/snippet}
+  {@render section('credits', 'credits', 'The credits page, a table of sources and licences.', credits)}
+</main>

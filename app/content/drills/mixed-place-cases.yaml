@@ -1,0 +1,217 @@
+id: drill-mixed-place-cases
+title: "Where, where to, where from: all mixed"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:honnan-endings"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: all-day-in
+    ask: form
+    hu: "Egész nap a(z) ___ voltunk."
+    en: "We were in the ___ all day."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { város: city, könyvtár: library, kert: garden, múzeum: museum, iroda: office, szálloda: hotel, kórház: hospital }
+  - id: tidy-in
+    ask: form
+    hu: "Nagy rend van a(z) ___."
+    en: "Everything is very tidy in the ___."
+    pos: noun
+    tags: [inessive, sg]
+    fillers: { szoba: room, konyha: kitchen, iroda: office, garázs: garage, szekrény: cupboard, raktár: storeroom, pince: cellar }
+  - id: letter-lies-on
+    ask: form
+    hu: "Egy levél fekszik a(z) ___."
+    en: "A letter is lying on the ___."
+    pos: noun
+    tags: [superessive, sg]
+    fillers: { asztal: table, szék: chair, szőnyeg: rug, polc: shelf, lépcső: stairs, ágy: bed, pad: bench }
+  - id: children-play-on
+    ask: form
+    hu: "A gyerekek a(z) ___ játszanak."
+    en: "The children are playing ___."
+    pos: noun
+    tags: [superessive, sg]
+    why: "On a surface, and in some outdoor places: -n, -on, -en or -ön."
+    fillers: { utca: out on the street, mező: on the field, szőnyeg: on the rug, játszótér: at the playground, sziget: on the island, part: on the shore }
+  - id: guests-go-into
+    ask: form
+    hu: "A vendégek bemennek a(z) ___."
+    en: "The guests go into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { ház: house, terem: hall, étterem: restaurant, szálloda: hotel, szoba: room, lift: lift, palota: palace, kastély: castle }
+  - id: parcel-into
+    ask: form
+    hu: "A csomagot a(z) ___ viszem."
+    en: "I'm taking the parcel into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { iroda: office, raktár: storeroom, ház: house, garázs: garage, konyha: kitchen, pince: cellar, bolt: shop }
+  - id: box-up-onto
+    ask: form
+    hu: "Felteszem a dobozt a(z) ___."
+    en: "I'm putting the box up on the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { polc: shelf, szekrény: cupboard, asztal: table, hűtő: fridge, szék: chair, teherautó: lorry }
+  - id: sunday-event-to
+    ask: form
+    hu: "Vasárnap egy ___ megyünk."
+    en: "On Sunday we're going to ___."
+    pos: noun
+    tags: [sublative, sg]
+    why: "Many events take -ra or -re."
+    fillers: { koncert: a concert, verseny: a competition, esküvő: a wedding, meccs: a match, találkozó: a meeting, előadás: a lecture }
+  - id: children-go-out-of
+    ask: form
+    hu: "A gyerekek kimennek a(z) ___."
+    en: "The children go out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { ház: house, iskola: school, terem: hall, szoba: room, víz: water, erdő: forest, barlang: cave }
+  - id: money-out-of
+    ask: form
+    hu: "Kiveszem a pénzt a(z) ___."
+    en: "I take the money out of the ___."
+    pos: noun
+    tags: [elative, sg]
+    fillers: { zseb: pocket, doboz: box, táska: bag, széf: safe, bank: bank, könyv: book, szekrény: cupboard }
+  - id: we-go-down-from
+    ask: form
+    hu: "Lemegyünk a(z) ___."
+    en: "We're going down from the ___."
+    pos: noun
+    tags: [delative, sg]
+    fillers: { hegy: hill, tető: roof, emelet: upper floor, színpad: stage, szikla: rock, fal: wall }
+  - id: came-home-from
+    ask: form
+    hu: "Későn jöttünk haza a(z) ___."
+    en: "We came home late from the ___."
+    pos: noun
+    tags: [delative, sg]
+    why: "Many events take -ról or -ről, and so do places that take -n, -on, -en or -ön for where."
+    fillers: { koncert: concert, esküvő: wedding, verseny: competition, reptér: airport, állomás: station, meccs: match }
+  - id: man-steps-to
+    ask: form
+    hu: "A férfi lassan a(z) ___ lép."
+    en: "The man slowly steps up to the ___."
+    pos: noun
+    tags: [allative, sg]
+    fillers: { ajtó: door, ablak: window, asztal: table, tükör: mirror, kapu: gate, nő: woman, ágy: bed }
+  - id: take-child-to
+    ask: form
+    hu: "A gyereket holnap a(z) ___ viszem."
+    en: "I'm taking the child to ___ tomorrow."
+    pos: noun
+    tags: [allative, sg]
+    why: "To a person: -hoz, -hez or -höz."
+    fillers: { orvos: the doctor, fogorvos: the dentist, nagymama: Grandma's, nagypapa: Grandpa's, edző: the coach, fodrász: the hairdresser }
+  - id: taxi-waits-by
+    ask: form
+    hu: "A taxi a(z) ___ vár."
+    en: "The taxi is waiting by the ___."
+    pos: noun
+    tags: [adessive, sg]
+    fillers: { bejárat: entrance, kapu: gate, szálloda: hotel, ház: house, híd: bridge, templom: church, kijárat: exit }
+  - id: book-left-at
+    ask: form
+    hu: "A könyv a(z) ___ maradt."
+    en: "The book was left behind at ___."
+    pos: noun
+    tags: [adessive, sg]
+    why: "At somebody's place: -nál or -nél."
+    fillers: { nagymama: Grandma's, nagypapa: Grandpa's, orvos: the doctor's, fogorvos: the dentist's, fodrász: the hairdresser's, ügyvéd: the lawyer's }
+  - id: dog-not-leaving
+    ask: form
+    hu: "A kutya nem megy el a(z) ___."
+    en: "The dog won't go away from the ___."
+    pos: noun
+    tags: [ablative, sg]
+    fillers: { ajtó: door, ház: house, kapu: gate, tűz: fire, ágy: bed, gyerek: child, asztal: table }
+  - id: twenty-minutes-from
+    ask: form
+    hu: "Húsz percre lakom a(z) ___."
+    en: "I live twenty minutes from the ___."
+    pos: noun
+    tags: [ablative, sg]
+    why: "Distance from a place: -tól or -től."
+    fillers: { központ: centre, iskola: school, tenger: sea, állomás: station, reptér: airport, határ: border, egyetem: university }
+  - id: office-to
+    ask: choice
+    hu: "Reggel nyolckor ___ megyek."
+    en: "At eight in the morning I go to the office."
+    options: ["az irodába", "az irodában", "az irodából"]
+    answer: "az irodába"
+    why: "Where to, into a place: -ba or -be."
+  - id: office-in
+    ask: choice
+    hu: "Ötig ___ vagyok."
+    en: "I'm in the office until five."
+    options: ["az irodában", "az irodába", "az irodából"]
+    answer: "az irodában"
+    why: "Where, inside a place: -ban or -ben."
+  - id: office-from
+    ask: choice
+    hu: "Ötkor jövök haza ___."
+    en: "I come home from the office at five."
+    options: ["az irodából", "az irodában", "az irodába"]
+    answer: "az irodából"
+    why: "Where from, out of a place: -ból or -ből."
+  - id: station-at
+    ask: choice
+    hu: "A jegyet ___ veszem meg."
+    en: "I'm buying the ticket at the station."
+    options: ["az állomáson", "az állomásra", "az állomásról"]
+    answer: "az állomáson"
+    why: "Where? állomás (station) takes -n, -on, -en or -ön."
+  - id: airport-to
+    ask: choice
+    hu: "Taxival megyünk ___."
+    en: "We're going to the airport by taxi."
+    options: ["a reptérre", "a reptéren", "a reptérről"]
+    answer: "a reptérre"
+    why: "Where to? reptér (airport) takes -ra or -re."
+  - id: doctor-to
+    ask: choice
+    hu: "Beteg vagyok, ezért ___ megyek."
+    en: "I'm ill, so I'm going to the doctor."
+    options: ["az orvoshoz", "az orvosba", "az orvosra"]
+    answer: "az orvoshoz"
+    why: "To a person: -hoz, -hez or -höz."
+  - id: doctor-at
+    ask: choice
+    hu: "Egy órát ültem ___."
+    en: "I sat at the doctor's for an hour."
+    options: ["az orvosnál", "az orvosban", "az orvoshoz"]
+    answer: "az orvosnál"
+    why: "At somebody's place: -nál or -nél."
+  - id: debrecen-from
+    ask: choice
+    hu: "Péter most érkezett ___."
+    en: "Péter has just arrived from Debrecen."
+    options: ["Debrecenből", "Debrecenben", "Debrecenbe"]
+    answer: "Debrecenből"
+    why: "Where from? Debrecenben (in Debrecen), so Debrecenből (from Debrecen)."
+  - id: glass-onto
+    ask: choice
+    hu: "A poharat ___ tettem."
+    en: "I put the glass on the table."
+    options: ["az asztalra", "az asztalon", "az asztalról"]
+    answer: "az asztalra"
+    why: "Onto a surface: -ra or -re."
+  - id: shelf-off
+    ask: choice
+    hu: "Leesett egy könyv ___."
+    en: "A book fell off the shelf."
+    options: ["a polcról", "a polcra", "a polcon"]
+    answer: "a polcról"
+    why: "Off a surface: -ról or -ről."

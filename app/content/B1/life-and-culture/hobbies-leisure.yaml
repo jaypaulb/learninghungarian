@@ -1,6 +1,6 @@
 id: b1-hobbies-leisure
 title: "Hobbies, free time and invitations"
-version: 1
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -16,10 +16,13 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b1-housing-home]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the infinitive and possessive suffixes"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), free time and invitations"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Verbs” and “Possession”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 speaking task types"
 defaultSkills: [invitations]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ráérsz szombaton?"
 blocks:
   - type: prose
     payload:
@@ -34,6 +37,7 @@ blocks:
         (Good idea!). To decline politely, say sorry, give thanks and offer
         another time.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["You want to…", "Hungarian", "English"]
       rows:
@@ -79,6 +83,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:van-kedved"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Van kedved moziba menni?' means:"
       options:
@@ -96,6 +101,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["vocab:meghivas", "vocab:raer"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which reply politely declines an invitation?"
       options:

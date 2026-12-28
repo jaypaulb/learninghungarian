@@ -1,6 +1,6 @@
 id: b1-other-cases
 title: "Where, where to, where from: the place grid, plus -ért and -ig"
-version: 3
+version: 4
 position: 5
 status: reviewed
 provenance:
@@ -17,10 +17,10 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-instrumental]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases and the cases -ért and -ig"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), the case system"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), place and direction"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), getting around town"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Mindenütt jó, de legjobb útközben”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [place-cases]
 blocks:
   - type: prose
@@ -46,6 +46,7 @@ blocks:
         far as' (péntekig, Szegedig). -tól/-től and -ig often pair up:
         hétfőtől péntekig (from Monday to Friday).
   - type: table
+    lang: [en, hu, hu, hu]
     payload:
       headers: ["Family", "Hol? (where?)", "Hova? (where to?)", "Honnan? (where from?)"]
       rows:
@@ -96,6 +97,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:person-nal-hoz-tol"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Péternél vagyok' means:"
       options: ["I'm at Péter's.", "I'm going to Péter's.", "I'm coming from Péter's."]

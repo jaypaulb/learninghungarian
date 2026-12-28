@@ -1,6 +1,6 @@
 id: b2-verbal-prefixes
 title: "Verbal prefixes: direction, completion and word order"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-review]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbal prefixes (preverbs) and their position"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), verbal particles and word order"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), verbal prefixes"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [verbal-prefix-position]
 blocks:
   - type: prose
@@ -41,6 +41,7 @@ blocks:
         the prefix normally jumps in front of the helper, unless nem or a
         question word already stands there. The table shows the pattern.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["Situation", "Hungarian", "English"]
       rows:
@@ -89,6 +90,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:prefix-perfective", "vocab:elolvas"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Elolvastam a könyvet' means:"
       options:

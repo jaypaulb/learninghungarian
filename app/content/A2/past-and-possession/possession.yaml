@@ -1,6 +1,6 @@
 id: a2-possession
 title: "Possession: my, your, his, our…"
-version: 1
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -16,10 +16,15 @@ skills: [reading, writing, listening, speaking]
 minutes: 35
 prerequisites: [a1-family]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on nouns: possessive suffixes"
-  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.), possessive suffixes"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), possessive suffixes"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill, 2nd ed.)"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
 defaultSkills: [possessive-endings]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna autója"
+  - "Van egy kutyám"
+  - "Anna autója."
 blocks:
   - type: prose
     payload:
@@ -31,6 +36,7 @@ blocks:
         give the thing the his/her ending: Anna autója. To say 'I have…', use
         van + the possessed noun: Van egy kutyám (I have a dog).
   - type: table
+    lang: [en, hu, hu, hu]
     payload:
       headers: ["Owner", "ház (house)", "kert (garden)", "autó (car)"]
       rows:
@@ -67,6 +73,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:possessive-suffixes", "vocab:haz"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'a házunk' means…"
       options: ["our house", "my house", "their house"]

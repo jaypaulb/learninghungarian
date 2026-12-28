@@ -1,0 +1,37 @@
+id: a2-flat-viewing
+title: Looking at a flat to rent
+level: A2
+register: formal
+setting: A two-room flat to rent. The owner opens the door to show it to you.
+aiRole: the owner of the flat
+learnerRole: a person looking for a flat to rent
+goals:
+  - ask how much the rent is
+  - ask whether the bills are included
+  - ask one more question about the flat or the area
+  - say whether you want the flat or need to think about it
+opening:
+  hu: "Jó napot kívánok! Jöjjön be, megmutatom a lakást."
+  en: "Good day! Come in. I'll show you the flat."
+phrases:
+  - { hu: Mennyi a lakbér?, en: How much is the rent? }
+  - { hu: Benne van a rezsi is?, en: Are the bills included too? }
+  - { hu: Kell kauciót fizetni?, en: Is there a deposit to pay? }
+  - { hu: Van a közelben buszmegálló?, en: Is there a bus stop nearby? }
+  - { hu: Csendes ez az utca?, en: Is this street quiet? }
+  - { hu: Van mosógép a lakásban?, en: Is there a washing machine in the flat? }
+  - { hu: Mikor lehet beköltözni?, en: When is it possible to move in? }
+  - { hu: Nagyon tetszik a lakás. Szeretném kivenni., en: "I really like the flat. I'd like to rent it." }
+  - { hu: Még gondolkodom rajta. Holnap felhívom., en: "I'll think about it. I'll call you tomorrow." }
+  - { hu: "Köszönöm, hogy megmutatta. Viszontlátásra!", en: Thank you for showing it to me. Goodbye! }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-housing-home (Housing and the home)"
+  - "This course, lesson a2-location-cases (Where? The place cases (-ban/-ben, -on/-en/-ön, -nál/-nél))"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

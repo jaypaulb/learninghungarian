@@ -2,16 +2,18 @@ import { getDb } from '$lib/server/db';
 import {
   exercises,
   exerciseProgress,
+  exerciseTags,
   lessonProgress,
   exerciseSrsItems,
   lessons,
   srsItems
 } from '$lib/server/db/schema';
-import { eq, and, sql } from 'drizzle-orm';
+import { eq, and, sql, isNull } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
-import { PRACTISES, ratingFor } from '$lib/engine/scheduler';
+import { isSwitchedOff } from '$lib/features';
+import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
-import { logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
+import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
 import { scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
@@ -19,15 +21,23 @@ const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 /**
  * Record one attempt: aggregate exercise progress (first_result immutable),
  * recompute lesson completion, and review the cards of linked SRS items.
- * Returns false, and changes nothing, if this user's `eventId` is already stored.
+ * Returns false, and changes nothing, if this user's `eventId` is already stored, or if the exercise
+ * is a story's and the reading area is switched off; 'retired', and changes nothing, if the exercise
+ * has left the content (a stored `eventId` sent again is still false).
  */
 export async function recordAttempt(
   userId: string,
   exerciseId: string,
   result: AnswerClass,
   options: AttemptOptions = {}
-): Promise<boolean> {
-  return getDb().transaction((tx) => recordAttemptIn(tx, userId, exerciseId, result, options));
+): Promise<boolean | 'retired'> {
+  return getDb().transaction(async (tx) => {
+    // Checked here, not below: answers given earlier without an account (merge.ts) are still kept.
+    // The row is locked so that an import cannot retire it between this check and the write.
+    const [ex] = await tx.select({ retiredAt: exercises.retiredAt }).from(exercises).where(eq(exercises.id, exerciseId)).for('share');
+    if (ex?.retiredAt) return options.eventId && (await isLogged(tx, userId, options.eventId)) ? false : 'retired';
+    return recordAttemptIn(tx, userId, exerciseId, result, options);
+  });
 }
 
 type AttemptOptions = EventOptions & { source?: EventSource };
@@ -42,15 +52,17 @@ export async function recordAttemptIn(
 ): Promise<boolean> {
   const ex = (await tx.select().from(exercises).where(eq(exercises.id, exerciseId)))[0];
   if (!ex) throw new Error(`unknown exercise ${exerciseId}`);
+  if (ex.storyId && isSwitchedOff('/read')) return false;
 
   const stored = await logEvent(tx, userId, {
     ...event,
     exerciseId,
     result,
-    source: source ?? (ex.lessonId ? 'lesson' : 'assessment')
+    source: source ?? (ex.lessonId ? 'lesson' : ex.storyId ? 'story' : 'assessment')
   });
   if (!stored) return false;
-  await updateSkills(tx, userId, exerciseId, result, stored.occurredAt);
+  const tags = await tx.select({ tag: exerciseTags.tag }).from(exerciseTags).where(eq(exerciseTags.exerciseId, exerciseId));
+  await updateSkills(tx, userId, tags.map((t) => t.tag), result, stored.occurredAt);
 
   // -- exercise aggregate --------------------------------------------------
   const existing = (
@@ -74,17 +86,17 @@ export async function recordAttemptIn(
     });
   }
 
-  // -- lesson recompute (lesson exercises only; assessment attempts skip) ---
+  // -- lesson recompute (lesson exercises only; assessments and stories skip) ---
   if (!ex.lessonId) return true;
   const lessonExercises = await tx
     .select({ id: exercises.id })
     .from(exercises)
-    .where(eq(exercises.lessonId, ex.lessonId!));
+    .where(and(eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const attempted = await tx
     .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
     .from(exerciseProgress)
     .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
-    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
+    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const complete = attempted.length >= lessonExercises.length;
   const firstAccuracy =
     attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;
@@ -110,22 +122,35 @@ export async function recordAttemptIn(
   // -- SRS advance -----------------------------------------------------------
   const lesson = (await tx.select().from(lessons).where(eq(lessons.id, ex.lessonId!)))[0];
   const skill = lesson.skillTags[0] ?? 'reading';
-  const { modality, direction } = PRACTISES[ex.type] ?? { modality: 'text', direction: 'production' };
-  const rating = ratingFor(result, ex.type === 'card_flip' ? selfGraded : undefined);
-
   const linked = await tx
     .select({ srsItemId: exerciseSrsItems.srsItemId, payload: srsItems.payload })
     .from(exerciseSrsItems)
     .innerJoin(srsItems, eq(srsItems.id, exerciseSrsItems.srsItemId))
     .where(eq(exerciseSrsItems.exerciseId, exerciseId));
 
-  for (const { srsItemId, payload } of linked) {
+  await reviewItems(tx, userId, linked, skill, ex.type, result, stored, ex.type === 'card_flip' ? selfGraded : undefined);
+  return true;
+}
+
+/** Review the cards that one stored answer practised. `type` is the exercise type it was asked with. */
+export async function reviewItems(
+  tx: Tx,
+  userId: string,
+  items: { srsItemId: string; payload: unknown }[],
+  skill: string,
+  type: string,
+  result: AnswerClass,
+  stored: { eventId: string; occurredAt: Date },
+  selfGraded?: SelfGrade
+): Promise<void> {
+  const { modality, direction } = PRACTISES[type] ?? { modality: 'text', direction: 'production' };
+  const rating = ratingFor(result, selfGraded);
+  for (const { srsItemId, payload } of items) {
     // Grammar items have nothing to play in review, so they stay text cards.
     const audible = !!(payload as { audioUrl?: string }).audioUrl;
     const key = { skill, modality: audible ? modality : 'text', direction };
     await scheduleReview(tx, userId, srsItemId, key, rating, stored.eventId, stored.occurredAt);
   }
-  return true;
 }
 
 /** Touch last-visited (lesson page load). */
@@ -140,11 +165,14 @@ export async function touchLesson(userId: string, lessonId: string) {
     });
 }
 
-export async function dueSrsItems(userId: string) {
+/** The most cards one visit to the review page shows. */
+const MAX_DUE = 20;
+
+export async function dueSrsItems(userId: string, limit = MAX_DUE) {
   const db = getDb();
   return db.execute(sql`
     SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload
     FROM user_srs_state s JOIN srs_items i ON i.id = s.srs_item_id
     WHERE s.user_id = ${userId} AND s.due_at <= now()
-    ORDER BY s.due_at ASC LIMIT 20`);
+    ORDER BY s.due_at ASC LIMIT ${Math.min(limit, MAX_DUE)}`);
 }

@@ -1,6 +1,6 @@
 id: b2-advanced-review
 title: "B2 review: a broken radiator"
-version: 3
+version: 6
 position: 4
 status: reviewed
 provenance:
@@ -19,10 +19,13 @@ skills: [reading, writing, listening, speaking]
 minutes: 35
 prerequisites: [b2-debate-argumentation]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), general background for the B2 grammar reviewed here"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes, the subjunctive (imperative) and relative clauses"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 task types"
 defaultSkills: [formality]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kovács úr"
 blocks:
   - type: prose
     payload:
@@ -54,6 +57,7 @@ blocks:
         the helper: 'Meg tudná nézni?' (prefix + tud + infinitive). After nem
         it stays on the infinitive: 'Nem tudná megnézni?'
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["Can-do: I can…", "Example", "English"]
       rows:
@@ -75,6 +79,7 @@ blocks:
         and read or listen to something real every week, such as short news
         items, a podcast or a novella.
   - type: table
+    lang: [en, en]
     payload:
       headers: ["If this was hard…", "…go back to this lesson"]
       rows:
@@ -93,9 +98,9 @@ blocks:
         - ["the pun", "Humour and wordplay"]
 srsItems:
   - id: "grammar:prefix-after-nem"
-    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — after nem the prefix goes behind the verb" }
+    payload: { front: "I didn't finish the book. (word order)", back: "Nem olvastam el a könyvet. — in ordinary negation the prefix goes behind the verb" }
   - id: "grammar:subjunctive-after-hogy"
-    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — a hogy-clause after want / ask for (kér) / need → subjunctive" }
+    payload: { front: "I want you to come with me.", back: "Azt akarom, hogy gyere velem. — want/ask/need + hogy → subjunctive" }
   - id: "grammar:imperative-on"
     payload: { front: "Come in, please. (formal, Ön)", back: "Jöjjön be, kérem — the Ön command uses the 3rd-person imperative" }
   - id: "grammar:passive-they-form"
@@ -111,6 +116,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "You are writing to a landlord you have never met. Which opening fits?"
       options: ["Tisztelt Kovács Úr!", "Szia, Kovács!", "Helló, Kovács úr!"]

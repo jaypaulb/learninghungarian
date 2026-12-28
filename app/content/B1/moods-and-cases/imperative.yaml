@@ -1,6 +1,6 @@
 id: b1-imperative
 title: "The imperative: commands and requests"
-version: 1
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -17,10 +17,18 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-conditional]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter on verbs: the imperative"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), mood: the imperative"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), instructions and requests"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “A koncentráció és a teljesítmény segítői”"
 defaultSkills: [imperative]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nézd meg a képet!"
+  - "Üljön le!"
+  - "Ne várj!"
+  - "Legyen szíves"
+  - "Jöjjön be!"
+  - "Ülj le!"
 blocks:
   - type: prose
     payload:
@@ -40,6 +48,7 @@ blocks:
         start with Legyen szíves… (Would you be so kind…). You will also hear
         longer te forms such as várjál and nézzed; they mean the same.
   - type: table
+    lang: [hu, hu, hu, hu, hu]
     payload:
       headers: ["Verb", "te — indefinite", "te — definite", "Ön — indefinite", "Ön — definite"]
       rows:
@@ -86,6 +95,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:imperative-on"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Üljön le, kérem.' Who would you say this to?"
       options: ["A customer or a stranger (formal)", "A close friend", "Your little brother"]

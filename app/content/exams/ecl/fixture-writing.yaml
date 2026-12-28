@@ -1,0 +1,83 @@
+# Fixture for the browser tests of the writing section. A draft: it is never published.
+id: fixture-writing
+exam: ecl
+level: B1
+title: 'Test fixture: a writing exam'
+version: 1
+status: draft
+sources:
+- The two tasks and model answers are b1-friend-advice and b1-neighbourhood-forum of content/writing/prompts.yaml,
+  unchanged
+passRule:
+- id: each
+  label: At least 60% in each module
+  minEach: 0.6
+sections:
+- id: quick
+  kind: quiz
+  title: One question
+  minutes: 5
+  points: 1
+  parts:
+  - items:
+    - id: beer
+      type: fill_blank
+      points: 1
+      explanation: 'The thing you ask for takes -t: sör becomes sört, and kávé becomes kávét.'
+      payload:
+        prompt: Kérek egy ___. (A beer or a coffee, please.)
+        answer: sört
+        accept:
+        - kávét
+- id: writing
+  kind: writing
+  title: Writing
+  minutes: 40
+  points: 25
+  tasks:
+  - id: advice
+    task: email
+    prompt:
+      en: A Hungarian friend wants to visit your country and has asked for advice. Write them an e-mail.
+      hu: Magyar barátja az Ön hazájába készül, és tanácsot kért. Írjon neki e-mailt!
+    points:
+    - en: the best time to come
+      hu: mikor érdemes jönni
+    - en: what to see
+      hu: mit nézzen meg
+    - en: what to bring
+      hu: mit hozzon magával
+    - en: how you can help
+      hu: miben tud Ön segíteni
+    words:
+    - 90
+    - 130
+    model: 'Kedves Balázs! Nagyon örülök, hogy végre eljössz Írországba. Szerintem májusban vagy szeptemberben a
+      legjobb jönni, mert ilyenkor kevesebb a turista, és viszonylag szép az idő. Dublinban nézd meg az egyetem
+      régi könyvtárát, de mindenképpen utazz el a nyugati partra is, ott gyönyörű a táj. Hozz magaddal vízálló kabátot
+      és kényelmes cipőt, mert egy nap alatt többször is eshet. Nálunk nyugodtan megszállhatsz, van egy üres szobánk.
+      Ha szeretnéd, egy hétvégén elviszlek autóval Galwaybe. Írd meg, mikor érkezel, és kimegyek eléd a repülőtérre!
+      Ne felejtsd el, hogy nálunk másfajta konnektor van, ezért hozz átalakítót is! Üdvözlettel: Sean'
+  - id: forum
+    task: post
+    prompt:
+      en: A local website asks readers what should change in their neighbourhood. Write a post.
+      hu: Egy helyi honlap azt kérdezi az olvasóktól, min változtatnának a környékükön. Írjon bejegyzést!
+    points:
+    - en: where you live
+      hu: hol lakik
+    - en: what you like there
+      hu: mit szeret ott
+    - en: a problem
+      hu: mi okoz gondot
+    - en: your suggestion
+      hu: mit javasol
+    words:
+    - 90
+    - 130
+    model: 'Kedves Olvasók! Öt éve lakom a vasútállomás melletti lakótelepen. Azt szeretem benne, hogy sok a fa,
+      és minden fontos üzlet gyalog is elérhető. A gyerekek biztonságosan játszhatnak a házak között. Van azonban
+      egy komoly gondunk: este alig van világítás a parkban és a buszmegálló környékén. Sokan félnek arra járni,
+      főleg télen, amikor már ötkor sötét van. Azt javaslom, hogy az önkormányzat szereltessen fel néhány új lámpát,
+      és tegyen ki padokat is. Ha világos lenne, többen ülnének ki beszélgetni, és a park is élettel telne meg.
+      Ti mit gondoltok erről? Írjátok meg!'

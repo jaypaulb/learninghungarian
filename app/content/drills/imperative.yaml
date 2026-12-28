@@ -1,0 +1,140 @@
+id: drill-imperative
+title: "Wait! Look! Commands and requests"
+skill: imperative
+level: B1
+version: 1
+status: reviewed
+srs: ["grammar:imperative-te", "grammar:imperative-on", "grammar:imperative-definite"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: friend-a-bit
+    ask: form
+    several: true
+    hu: "Anna, kérlek, ___ egy kicsit!"
+    en: "Anna, please ___ a little! (to a friend)"
+    pos: verb
+    tags: [2sg, indefinite, subjunctive, present]
+    why: "To a friend. The short form is usual; the longer one with -ál or -él is right too."
+    fillers: { vár: wait, pihen: rest, olvas: read, énekel: sing, táncol: dance, tanul: study, segít: help }
+  - id: friend-a-coffee
+    ask: form
+    several: true
+    hu: "Péter, ___ nekem egy kávét!"
+    en: "Péter, ___ me a coffee! (to a friend)"
+    pos: verb
+    tags: [2sg, indefinite, subjunctive, present]
+    why: "To a friend. The short form is usual; the longer one with -ál or -él is right too."
+    fillers: { hoz: bring, főz: make, rendel: order, ad: give, készít: make, csinál: make }
+  - id: friend-dont
+    ask: form
+    several: true
+    hu: "Ne ___ itt!"
+    en: "Don't ___ here! (to a friend)"
+    pos: verb
+    tags: [2sg, indefinite, subjunctive, present]
+    why: "To a friend. The short form is usual; the longer one with -ál or -él is right too."
+    fillers: { vár: wait, fut: run, énekel: sing, áll: stand, ül: sit, táncol: dance, kiabál: shout, telefonál: talk on the phone }
+  - id: friend-only-this
+    ask: form
+    several: true
+    hu: "Kérlek, csak ezt ___!"
+    en: "Please ___ only this! (to a friend)"
+    pos: verb
+    tags: [2sg, definite, subjunctive, present]
+    why: "To a friend, with a definite object: -d. The longer form, as in várjad beside várd (wait for it!), is right too."
+    fillers: { vesz: buy, kér: ask for, eszik: eat, iszik: drink, olvas: read, használ: use, hoz: bring, visz: take }
+  - id: friend-dont-this
+    ask: form
+    several: true
+    hu: "Ezt ne ___!"
+    en: "Don't ___ this! (to a friend)"
+    pos: verb
+    tags: [2sg, definite, subjunctive, present]
+    why: "To a friend, with a definite object: -d. The longer form, as in várjad beside várd (wait for it!), is right too."
+    fillers: { mond: say, csinál: do, olvas: read, eszik: eat, iszik: drink, használ: use, vesz: buy, kér: ask for }
+  - id: formal-please
+    ask: form
+    hu: "Legyen szíves, ___ egy kicsit!"
+    en: "Would you please ___ a little! (formal, to one person)"
+    pos: verb
+    tags: [3sg, indefinite, subjunctive, present]
+    why: "To one person you call Ön, with no definite object: the he/she form, usually -jon, -jen or -jön. With some verbs the j or the stem changes."
+    fillers: { vár: wait, pihen: rest, segít: help, sétál: walk, olvas: read, tanul: study, énekel: sing }
+  - id: formal-dont
+    ask: form
+    hu: "Kérem, ne ___ itt!"
+    en: "Please don't ___ here! (formal, to one person)"
+    pos: verb
+    tags: [3sg, indefinite, subjunctive, present]
+    why: "To one person you call Ön, with no definite object: the he/she form, usually -jon, -jen or -jön. With some verbs the j or the stem changes."
+    fillers: { vár: wait, áll: stand, ül: sit, énekel: sing, telefonál: talk on the phone, kiabál: shout, fut: run }
+  - id: formal-this
+    ask: form
+    hu: "Kérem, ezt ne ___!"
+    en: "Please don't ___ this! (formal, to one person)"
+    pos: verb
+    tags: [3sg, definite, subjunctive, present]
+    why: "To one person you call Ön, with a definite object: usually -ja or -je. With some verbs the j or the stem changes."
+    fillers: { mond: say, csinál: do, eszik: eat, iszik: drink, használ: use, olvas: read, kér: ask for }
+  - id: formal-only-this
+    ask: form
+    hu: "Kérem, csak ezt ___!"
+    en: "Please ___ only this! (formal, to one person)"
+    pos: verb
+    tags: [3sg, definite, subjunctive, present]
+    why: "To one person you call Ön, with a definite object: usually -ja or -je. With some verbs the j or the stem changes."
+    fillers: { visz: take, hoz: bring, vesz: buy, olvas: read, használ: use, mond: say, kér: ask for }
+  - id: lets-together
+    ask: form
+    hu: "Ma este együtt ___!"
+    en: "Let's ___ together tonight!"
+    pos: verb
+    tags: [1pl, indefinite, subjunctive, present]
+    why: "Let's ..., with no definite object: usually -junk or -jünk. With some verbs the j or the stem changes."
+    fillers: { főz: cook, tanul: study, énekel: sing, táncol: dance, eszik: eat, játszik: play, sétál: walk, olvas: read }
+  - id: lets-this-one
+    ask: form
+    hu: "Inkább ezt ___!"
+    en: "Let's ___ this one instead!"
+    pos: verb
+    tags: [1pl, definite, subjunctive, present]
+    why: "Let's ..., with a definite object: usually -juk or -jük. With some verbs the j or the stem changes."
+    fillers: { választ: choose, olvas: read, néz: watch, kér: ask for, vesz: buy, rendel: order, eszik: eat, hallgat: listen to }
+  - id: friends-a-bit
+    ask: form
+    hu: "Gyerekek, ___ egy kicsit!"
+    en: "Children, ___ a little! (informal, to several people)"
+    pos: verb
+    tags: [2pl, indefinite, subjunctive, present]
+    why: "To several people you call ti, with no definite object: usually -jatok or -jetek. With some verbs the j or the stem changes."
+    fillers: { vár: wait, pihen: rest, olvas: read, játszik: play, segít: help, tanul: study, énekel: sing }
+  - id: friends-dont-this
+    ask: form
+    hu: "Gyerekek, ezt ne ___!"
+    en: "Children, don't ___ this! (informal, to several people)"
+    pos: verb
+    tags: [2pl, definite, subjunctive, present]
+    why: "To several people you call ti, with a definite object: usually -játok or -jétek. With some verbs the j or the stem changes."
+    fillers: { mond: say, csinál: do, eszik: eat, iszik: drink, használ: use, néz: watch, olvas: read }
+  - id: ladies-and-gentlemen
+    ask: form
+    hu: "Hölgyeim és uraim, kérem, ___ egy kicsit!"
+    en: "Ladies and gentlemen, please ___ a little! (formal)"
+    pos: verb
+    tags: [3pl, indefinite, subjunctive, present]
+    why: "To several people you call Önök, with no definite object: the they form, usually -janak or -jenek. With some verbs the j or the stem changes."
+    fillers: { vár: wait, pihen: rest, segít: help, táncol: dance, sétál: walk, beszélget: chat }
+  - id: guests-dont-this
+    ask: form
+    hu: "Kérem, Önök ezt ne ___!"
+    en: "Please don't ___ this! (formal, to several people)"
+    pos: verb
+    tags: [3pl, definite, subjunctive, present]
+    why: "To several people you call Önök, with a definite object: usually -ják or -jék. With some verbs the j or the stem changes."
+    fillers: { mond: say, csinál: do, használ: use, eszik: eat, iszik: drink, olvas: read, kér: ask for }

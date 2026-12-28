@@ -2,12 +2,12 @@
 # Not imported into the database: the app reads this file when it is built.
 # While status is draft, only development and tests (IMPORT_DRAFTS=1) show the test.
 # Held to the stricter standard of checkpoints: every item has exactly one right answer.
-status: draft
+status: reviewed
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"
   validatedOn: "2026-12-28"
-  moeVerdict: "pass-with-fixes; Gemini review outstanding"
+  moeVerdict: "pass-with-fixes; a second, independent Codex review of all 48 questions found no Hungarian error"
 sources:
   - "Rounds, Carol: Hungarian: An Essential Grammar (Routledge, 2nd ed.)"
   - "Törkenczy, Miklós: Hungarian Verbs and Essentials of Grammar (McGraw-Hill)"
@@ -17,6 +17,7 @@ items:
     level: A1
     skills: [greetings]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Köszönöm szépen' means:"
       options: ["You're welcome.", "Thank you very much.", "Excuse me."]
@@ -106,6 +107,7 @@ items:
     level: A1
     skills: [family]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which word means 'older sister'?"
       options: ["báty", "öcs", "nővér"]
@@ -114,6 +116,7 @@ items:
     level: A1
     skills: [numbers]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'tizenhét' is:"
       options: ["17", "70", "27"]
@@ -151,6 +154,7 @@ items:
     level: A2
     skills: [negation]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'I have no money':"
       options: ["Nem van pénzem.", "Nincs pénzed.", "Nincs pénzem."]
@@ -186,6 +190,7 @@ items:
     level: A2
     skills: [possessive-endings]
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'Our house':"
       options: ["a házuk", "a házunk", "a házatok"]
@@ -194,6 +199,7 @@ items:
     level: A2
     skills: [food-ordering]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "A waiter asks you 'Mit kér?' What do they want to know?"
       options: ["what you would like", "who you are with", "how you want to pay"]
@@ -202,6 +208,7 @@ items:
     level: A2
     skills: [weather]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Esik a hó' means:"
       options: ["It's raining.", "It's windy.", "It's snowing."]
@@ -329,6 +336,7 @@ items:
     level: B1
     skills: [opinions]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Szerintem igazad van' means:"
       options: ["I thought you were right.", "I think you're right.", "I think you're wrong."]
@@ -420,6 +428,7 @@ items:
     level: B2
     skills: [idioms]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Két legyet üt egy csapásra' means:"
       options: ["to make a problem twice as bad", "to get two things done with one action", "to miss both chances"]
@@ -428,6 +437,7 @@ items:
     level: B2
     skills: [meetings]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "In a meeting, 'Térjünk rá a következő napirendi pontra' means:"
       options: ["Let's go back to the last point.", "Let's finish the meeting here.", "Let's move on to the next item on the agenda."]

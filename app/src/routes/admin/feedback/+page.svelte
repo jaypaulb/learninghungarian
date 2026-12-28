@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  let { data } = $props();
+  let { data, form } = $props();
   const statusCls: Record<string, string> = {
     new: 'bg-amber-100 text-amber-800',
     triaged: 'bg-sky-100 text-sky-800',
@@ -18,6 +18,12 @@
   <p class="text-sm text-text-muted">
     {data.rows.length} most recent. Resolving notifies consenting submitters by email.
   </p>
+
+  {#if form?.unsentTo}
+    <p class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-slate-700" role="alert">
+      Saved as {form.decision}, but the email could not be sent. Please write to <strong class="break-all">{form.unsentTo}</strong> by hand.
+    </p>
+  {/if}
 
   <div class="mt-6 space-y-4">
     {#each data.rows as row}

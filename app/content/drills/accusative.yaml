@@ -1,0 +1,212 @@
+id: drill-accusative
+title: "I'd like a coffee: the ending -t"
+skill: accusative
+level: A1
+version: 1
+status: reviewed
+srs: ["grammar:accusative-t"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-would-like
+    ask: form
+    hu: "Kérek egy ___."
+    en: "I'd like ___, please."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { kávé: a coffee, tea: a tea, alma: an apple, banán: a banana, szendvics: a sandwich, zsemle: a bread roll, palacsinta: a pancake, narancs: an orange }
+  - id: i-see
+    ask: form
+    hu: "Látok egy ___."
+    en: "I can see ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { ház: a house, autó: a car, busz: a bus, kutya: a dog, macska: a cat, madár: a bird, hajó: a ship, templom: a church }
+  - id: i-buy
+    ask: form
+    hu: "Ma veszek egy ___."
+    en: "I'm buying ___ today."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { kabát: a coat, táska: a bag, ruha: a dress, könyv: a book, szék: a chair, lámpa: a lamp, asztal: a table, telefon: a phone }
+  - id: i-write
+    ask: form
+    hu: "Írok egy ___."
+    en: "I'm writing ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { üzenet: a message, mese: a tale, történet: a story, könyv: a book, mondat: a sentence, válasz: a reply }
+  - id: i-look-for
+    ask: form
+    hu: "Keresek egy ___."
+    en: "I'm looking for ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { bolt: a shop, bank: a bank, gyógyszertár: a pharmacy, kávézó: a café, étterem: a restaurant, orvos: a doctor, szoba: a room }
+  - id: at-the-zoo
+    ask: form
+    hu: "Az állatkertben látunk egy ___."
+    en: "At the zoo we see ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { elefánt: an elephant, majom: a monkey, oroszlán: a lion, tigris: a tiger, zsiráf: a giraffe, medve: a bear, kígyó: a snake }
+  - id: child-draws
+    ask: form
+    hu: "A gyerek egy ___ rajzol."
+    en: "The child is drawing ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { ház: a house, macska: a cat, hal: a fish, hajó: a ship, szív: a heart, csillag: a star, gyümölcs: a piece of fruit, madár: a bird }
+  - id: peter-eats
+    ask: form
+    hu: "Péter egy ___ eszik."
+    en: "Péter is eating ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { alma: an apple, körte: a pear, banán: a banana, szendvics: a sandwich, narancs: an orange, palacsinta: a pancake, zsemle: a bread roll }
+  - id: anna-drinks
+    ask: form
+    hu: "Anna ___ iszik."
+    en: "Anna is drinking ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { víz: water, tej: milk, tea: tea, kávé: coffee, kakaó: cocoa, szörp: fruit cordial }
+  - id: we-eat-in-the-morning
+    ask: form
+    hu: "Reggel ___ eszünk."
+    en: "In the morning we eat ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { kenyér: bread, sajt: cheese, sonka: ham, joghurt: yoghurt, kolbász: sausage, lekvár: jam, saláta: salad }
+  - id: i-bring
+    ask: form
+    hu: "Hozok egy ___."
+    en: "I'll bring ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { szék: a chair, pohár: a glass, tányér: a plate, kanál: a spoon, kés: a knife, takaró: a blanket, párna: a pillow, esernyő: an umbrella }
+  - id: child-gets
+    ask: form
+    hu: "A gyerek egy ___ kap."
+    en: "The child is getting ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { bicikli: a bicycle, könyv: a book, játék: a toy, labda: a ball, telefon: a phone, baba: a doll, sapka: a cap }
+  - id: no-thank-you
+    ask: form
+    hu: "Nem kérek ___, köszönöm."
+    en: "No ___ for me, thank you."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { tea: tea, cukor: sugar, süti: cake, leves: soup, hús: meat, sajt: cheese, saláta: salad, hagyma: onion }
+  - id: i-hear
+    ask: form
+    hu: "Hallok egy ___."
+    en: "I can hear ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { kutya: a dog, autó: a car, madár: a bird, vonat: a train, villamos: a tram, macska: a cat, gép: a machine }
+  - id: a-new-one
+    ask: form
+    hu: "Új ___ keresek."
+    en: "I'm looking for a new ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { lakás: flat, munka: job, kabát: coat, telefon: phone, szoknya: skirt, táska: bag, autó: car, orvos: doctor }
+  - id: two-of-them
+    ask: form
+    hu: "Két ___ kérek."
+    en: "I'd like two ___, please."
+    pos: noun
+    tags: [accusative, sg]
+    why: "After a number the noun stays singular. It takes -t here because it is the object."
+    fillers: { alma: apples, kávé: coffees, jegy: tickets, tea: teas, zsemle: bread rolls, narancs: oranges, szendvics: sandwiches }
+  - id: i-say
+    ask: form
+    hu: "Mondok egy ___."
+    en: "I'll say ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { mondat: a sentence, név: a name, szín: a colour, betű: a letter, hónap: a month, város: a city }
+  - id: i-know
+    ask: form
+    hu: "Ismerek egy ___."
+    en: "I know ___."
+    pos: noun
+    tags: [accusative, sg]
+    fillers: { orvos: a doctor, tanár: a teacher, rendőr: a police officer, lány: a girl, fiú: a boy, férfi: a man, nő: a woman }
+  - id: coffee-object
+    ask: choice
+    hu: "___ kérek."
+    en: "I'd like a coffee, please."
+    options: ["Egy kávét", "Egy kávé"]
+    answer: "Egy kávét"
+    why: "What you ask for is the object: -t."
+  - id: coffee-subject
+    ask: choice
+    hu: "Finom ez ___."
+    en: "This coffee is delicious."
+    options: ["a kávé", "a kávét"]
+    answer: "a kávé"
+    why: "The coffee is the subject of the sentence: no ending."
+  - id: child-subject
+    ask: choice
+    hu: "A kertben ___ játszik."
+    en: "A child is playing in the garden."
+    options: ["egy gyerek", "egy gyereket"]
+    answer: "egy gyerek"
+    why: "The child is the subject of the sentence: no ending."
+  - id: child-object
+    ask: choice
+    hu: "A kertben ___ látok."
+    en: "I can see a child in the garden."
+    options: ["egy gyereket", "egy gyerek"]
+    answer: "egy gyereket"
+    why: "The one who is seen is the object: -t."
+  - id: house-subject
+    ask: choice
+    hu: "___ nagyon szép."
+    en: "The house is very beautiful."
+    options: ["A ház", "A házat"]
+    answer: "A ház"
+    why: "The house is the subject of the sentence: no ending."
+  - id: house-object
+    ask: choice
+    hu: "Péter ___ vesz."
+    en: "Péter is buying a house."
+    options: ["egy házat", "egy ház"]
+    answer: "egy házat"
+    why: "What somebody buys is the object: -t."
+  - id: key-subject
+    ask: choice
+    hu: "Hol van ___?"
+    en: "Where is the key?"
+    options: ["a kulcs", "a kulcsot"]
+    answer: "a kulcs"
+    why: "With van (is) there is no object: no ending."
+  - id: key-object
+    ask: choice
+    hu: "Anna ___ keres."
+    en: "Anna is looking for a key."
+    options: ["egy kulcsot", "egy kulcs"]
+    answer: "egy kulcsot"
+    why: "What somebody looks for is the object: -t. English says 'for', Hungarian does not."
+  - id: apple-subject
+    ask: choice
+    hu: "Van ___ az asztalon."
+    en: "There is an apple on the table."
+    options: ["egy alma", "egy almát"]
+    answer: "egy alma"
+    why: "With van (there is) there is no object: no ending."
+  - id: meat-object
+    ask: choice
+    hu: "A kutya ___ eszik."
+    en: "The dog is eating meat."
+    options: ["húst", "hús"]
+    answer: "húst"
+    why: "What somebody eats is the object: -t."

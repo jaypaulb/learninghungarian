@@ -31,8 +31,10 @@ if [ -n "$LH_NLP_ADDR" ]; then export NLP_BASE_URL="http://$LH_NLP_ADDR"; else u
 # Signs `npm run dev` in. test-stack.sh removes it, because the tests need visitors.
 export DEV_USER_EMAIL=dev@example.com
 export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
+# The whole site's AI requests in a day. Test runs share a database and add up, so there is no limit here.
+export AI_GLOBAL_DAILY_LIMIT=1000000000
 # The areas that are switched on in the menu, comma-separated (app/src/lib/features.ts). A package
 # that builds one adds its name after the dash: "${PUBLIC_FEATURES-read,practice}".
-export PUBLIC_FEATURES="${PUBLIC_FEATURES-exams}"
+export PUBLIC_FEATURES="${PUBLIC_FEATURES-read,exams,practice,speak,write,grammar,dictionary}"
 # An inherited NODE_ENV=production would make `npm ci` skip the dev dependencies.
 unset NODE_ENV

@@ -1,0 +1,34 @@
+id: drill-sounds-consonant-length
+title: "Short or long consonant?"
+skill: consonant-length
+level: A1
+version: 2
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+frames:
+  - id: which
+    ask: hear
+    why: "A doubled consonant is held longer. A doubled gy or sz is written ggy or ssz."
+    pairs: &pairs
+      - [{ hu: hal, en: "fish" }, { hu: hall, en: "to hear" }]
+      - [{ hu: kel, en: "to rise, to get up" }, { hu: kell, en: "must, to be needed" }]
+      - [{ hu: tol, en: "to push" }, { hu: toll, en: "feather, pen" }]
+      - [{ hu: szál, en: "thread" }, { hu: száll, en: "to fly" }]
+      - [{ hu: megy, en: "to go" }, { hu: meggy, en: "sour cherry" }]
+      - [{ hu: kasza, en: "scythe" }, { hu: kassza, en: "cash desk" }]
+      - [{ hu: halott, en: "dead" }, { hu: hallott, en: "he or she heard" }]
+      - [{ hu: halom, en: "heap, mound" }, { hu: hallom, en: "I hear it" }]
+      - [{ hu: épen, en: "intact, unharmed" }, { hu: éppen, en: "just, exactly" }]
+      - [{ hu: sok, en: "many, much" }, { hu: sokk, en: "shock" }]
+      - [{ hu: eset, en: "case, incident" }, { hu: esett, en: "he, she or it fell" }]
+      - [{ hu: akkora, en: "that big" }, { hu: akkorra, en: "by that time" }]
+  - id: same
+    ask: same
+    why: "A doubled consonant is held longer. A doubled gy or sz is written ggy or ssz."
+    pairs: *pairs

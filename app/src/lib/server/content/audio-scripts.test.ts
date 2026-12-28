@@ -7,10 +7,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // plain-JS modules shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { unpack } from '../../../../scripts/audio-bundles.mjs';
+import { unpack } from '../../../../scripts/asset-bundles.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { loadManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
+import { VOICES } from '../../../../scripts/voices.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'audio-scripts-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -100,8 +103,9 @@ describe('audio:generate', () => {
       mock,
       `import { appendFileSync, readFileSync } from 'node:fs';
       globalThis.fetch = async (url, init) => {
-        if (init.method !== 'POST') return new Response('{"character_count":0,"character_limit":100000}');
+        if (init.method !== 'POST') return new Response(process.env.ALLOWANCE ?? '{"character_count":0,"character_limit":100000}');
         appendFileSync(${JSON.stringify(posts)}, 'x');
+        if (url.includes('text-to-dialogue')) appendFileSync(${JSON.stringify(posts)} + '.dialogue', init.body);
         ${speech}
       };`
     );
@@ -144,10 +148,100 @@ describe('audio:generate', () => {
     // repair the kept downloads; the next run must not buy those again
     const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
     for (const f of kept) cpSync(clip, join(env.AUDIO_RAW_DIR, f));
+    const refused = generate(`return new Response('')`);
+    expect(refused).toMatchObject({ status: 1, posts: 0 });
+    expect(refused.output).toContain('not the download that was paid for');
+    for (const f of kept) rmSync(join(env.AUDIO_RAW_DIR, `${f}.sha256`));
     const again = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
     expect(again.output).toContain('Audio OK');
     const clips = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { files: unknown[] }>).flatMap((e) => e.files);
     expect(again.posts).toBe(clips.length - kept.length);
     expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
+  }, 60_000);
+
+  it('refuses a second run in the same folder of downloads, and leaves its lock', () => {
+    writeFileSync(join(env.AUDIO_RAW_DIR, 'lock'), '123');
+    const run = generate(`return new Response('')`);
+    expect(run).toMatchObject({ status: 1, posts: 0 });
+    expect(run.output).toContain('Another audio run (process 123)');
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual(['lock']);
+    rmSync(join(env.AUDIO_RAW_DIR, 'lock'));
+  });
+
+  it('buys a dialogue of an exam as one clip, its lines in turn in the two voices', () => {
+    mkdirSync(join(content, 'exams', 'ecl'), { recursive: true });
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'x.yaml'),
+      `{ id: x, exam: ecl, level: A2, title: X, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
+        { dialogue: true, audioText: "– Szia!\\n– Jó napot!\\n– Hogy van?", items: [{ id: i, type: fill_blank, points: 1, explanation: e, payload: { prompt: ___, answer: szia } }] }] }] }`
+    );
+    const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
+    const run = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
+    expect(run).toMatchObject({ status: 0, posts: 1 });
+    expect(JSON.parse(readFileSync(`${posts}.dialogue`, 'utf8')).inputs).toEqual([
+      { text: 'Szia!', voice_id: VOICES.f.id },
+      { text: 'Jó napot!', voice_id: VOICES.m.id },
+      { text: 'Hogy van?', voice_id: VOICES.f.id }
+    ]);
+    const entry = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find((e) => e.text.startsWith('–'));
+    expect(entry?.files.map((f) => f.voice)).toEqual(['d']);
+  }, 60_000);
+
+  it('buys a long talk in parts, joins them with a pause, and after a failure buys only what is missing', () => {
+    const talk = ['egy', 'két', 'há'].map((w) => `${`${w} `.repeat(115)}vége.`).join('\n\n'); // 465 + 465 + 350 characters
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'y.yaml'),
+      `{ id: y, exam: ecl, level: A2, title: Y, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
+        { audioText: ${JSON.stringify(talk)}, items: [{ id: i, type: fill_blank, points: 1, explanation: e, payload: { prompt: ___, answer: szia } }] }] }] }`
+    );
+    // 1 s of sound for the first part and 2 s for the last, between two silences of 1 s
+    const tones = [1, 2].map((d) => {
+      const file = join(root, `tone-${d}.mp3`);
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', `sine=d=${d}:r=44100`, '-af', 'adelay=1000,apad=pad_dur=1', '-b:a', '128k', file]);
+      return file;
+    });
+    const sent = join(root, 'sent.log');
+    writeFileSync(sent, '');
+    const answer = `appendFileSync(${JSON.stringify(sent)}, JSON.parse(init.body).text + '\\0'); return new Response(readFileSync(${JSON.stringify(tones)}[JSON.parse(init.body).text.startsWith('há') ? 1 : 0]));`;
+
+    const secret = generate(answer, { ALLOWANCE: 'body-that-must-not-show' });
+    expect(secret).toMatchObject({ status: 1, posts: 0 });
+    expect(secret.output).toContain('is not JSON');
+    expect(secret.output).not.toContain('body-that');
+
+    // the last part fails in both voices
+    const failed = generate(`if (JSON.parse(init.body).text.startsWith('há')) return new Response('', { status: 502 }); ${answer}`);
+    expect(failed.status).not.toBe(0);
+    expect(failed.posts).toBe(4); // two voices, two parts each: the first is kept
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toHaveLength(2);
+
+    const rest = generate(answer);
+    expect(rest).toMatchObject({ status: 0, posts: 2 });
+    expect(rest.output).toContain('2 clips to add, 700 characters'); // the kept parts are not counted again
+    const [first, last] = [talk.slice(0, talk.indexOf('há') - 2), talk.slice(talk.indexOf('há'))];
+    expect(readFileSync(sent, 'utf8').split('\0').filter(Boolean).sort()).toEqual([first, first, last, last].sort());
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
+
+    const [id, entry] = Object.entries(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find(([, e]) => e.text === talk)!;
+    expect(entry.files.map((f) => f.voice)).toEqual(['f', 'm']);
+    const log = spawnSync('ffmpeg', ['-i', join(env.AUDIO_DIR, 'f', `${id}.mp3`), '-af', 'silencedetect=n=-35dB:d=0.4', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const pauses = [...log.matchAll(/silence_start: ([\d.]+)[^]*?silence_duration: ([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(pauses).toHaveLength(1); // only the pause between the parts: their own silences are gone
+    expect(Math.abs(pauses[0][0] - 1.35)).toBeLessThan(0.1); // after the padding and the short tone: the order is right
+    expect(Math.abs(pauses[0][1] - 0.7)).toBeLessThan(0.1);
+    expect(Math.abs(Number(log.match(/Duration: 00:00:([\d.]+)/)![1]) - 4.3)).toBeLessThan(0.2); // and the long tone follows
+    expect(log).toContain('44100 Hz, mono');
+  }, 60_000);
+
+  it('counts and buys two parts with the same words once', () => {
+    const passage = `${'szó '.repeat(300)}vége.`; // 1,205 characters
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'y.yaml'),
+      readFileSync(join(content, 'exams', 'ecl', 'y.yaml'), 'utf8').replace(/audioText: ".*?"/, `audioText: ${JSON.stringify(`${passage}\n\n${passage}`)}`)
+    );
+    const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
+    const run = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
+    expect(run).toMatchObject({ status: 0, posts: 2 }); // one for each voice
+    expect(run.output).toContain('2 clips to add, 2410 characters');
   }, 60_000);
 });

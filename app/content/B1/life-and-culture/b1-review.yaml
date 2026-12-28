@@ -1,6 +1,6 @@
 id: b1-review
 title: "B1 review: a weekend in Pécs"
-version: 2
+version: 5
 position: 5
 status: reviewed
 provenance:
@@ -17,11 +17,14 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-news-current-events]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), review units"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the conditional, the imperative, the future with fog, the dative and instrumental cases, comparison of adjectives, relative clauses"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “Verbs”, “The case system” and “Adjectives”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 writing and speaking task types"
 defaultSkills: [conditional]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Gábor, aki ott lakik"
 blocks:
   - type: prose
     payload:
@@ -33,6 +36,7 @@ blocks:
         comparatives with mint, relative clauses with aki and ahol, the dative
         -nak/-nek, the imperative, the conditional and the future with fog.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["You want to…", "Hungarian", "English"]
       rows:
@@ -71,6 +75,7 @@ blocks:
         anything up. If one is shaky, repeat its lesson, then take the B1
         checkpoint: 80% on the first attempt passes.
   - type: table
+    lang: [en, en]
     payload:
       headers: ["Before B2, I can…", "If not, repeat"]
       rows:
@@ -96,7 +101,7 @@ srsItems:
   - id: "grammar:conditional-if"
     payload: { front: "If I had time, I would go to the cinema.", back: "Ha lenne időm, elmennék moziba — both halves in the conditional" }
   - id: "grammar:fog-future"
-    payload: { front: "I'm going to work. (fog + infinitive)", back: "Dolgozni fogok — fogok, fogsz, fog, fogunk, fogtok, fognak + -ni" }
+    payload: { front: "I'm going to work. (fog + infinitive)", back: "Dolgozni fogok — fogok, fogsz, fog, fogunk, fogtok, fognak + -ni (definite object: fogom, fogod, fogja…)" }
   - id: "grammar:dative-nak-nek"
     payload: { front: "to/for Anna, to/for Péter (dative)", back: "Annának / Péternek — -nak for back-vowel words, -nek for front-vowel words (mixed words like papír usually take -nak: papírnak; a few front-vowel words do too: hídnak); a final -a/-e lengthens" }
   - id: "grammar:instrumental-assimilation"
@@ -105,6 +110,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:conditional-if"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Ha nem kellene dolgoznom, szívesen maradnék.' means:"
       options:

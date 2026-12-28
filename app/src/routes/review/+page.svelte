@@ -5,6 +5,7 @@
   import type { AnswerClass } from '$lib/engine/validate';
   import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
+  import { offline } from '$lib/offline/status';
   import { track, EVENTS } from '$lib/analytics';
 
   let { data } = $props();
@@ -47,7 +48,7 @@
 
   {#if !current}
     <p class="mt-6 text-slate-600" data-testid="review-done">
-      Nothing due. Szép munka, come back later! 🎉
+      {data.due.length ? 'That’s all for now.' : 'Nothing due.'} <span lang="hu">Szép munka</span> (nice work), come back later! 🎉
     </p>
   {:else}
     <p class="mt-1 text-sm text-text-muted">
@@ -65,11 +66,19 @@
     </button>
     {#if current.payload.audioUrl}
       <div class="mt-3 flex justify-center">
-        <AudioButton src={current.payload.audioUrl} label="Hear the word" />
+        <AudioButton src={current.payload.audioUrl} label={current.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word'} />
       </div>
     {/if}
     {#if flipped}
-      <div class="mt-4"><GradeButtons onGrade={grade} /></div>
+      <div class="mt-4">
+        {#if $offline}
+          <p role="status" class="text-center text-sm text-warning-strong" data-testid="no-grading">
+            You are offline. You can grade this card when you are connected again, because your grade decides when it comes back.
+          </p>
+        {:else}
+          <GradeButtons onGrade={grade} />
+        {/if}
+      </div>
     {/if}
   {/if}
 </main>

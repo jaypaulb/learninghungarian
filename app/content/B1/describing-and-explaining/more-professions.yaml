@@ -1,6 +1,6 @@
 id: b1-more-professions
 title: "More professions: who does what?"
-version: 1
+version: 2
 position: 3
 status: reviewed
 provenance:
@@ -16,9 +16,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b1-work-professions]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), work and the workplace"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), talking about work"
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), word formation and the case -ként"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Kell egy csapat!”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Word formation”"
 defaultSkills: [work-and-jobs]
 blocks:
   - type: prose
@@ -32,6 +32,7 @@ blocks:
         learn all three tables at once: pick the jobs you, your family and your
         friends do. First, health, teaching and the office:
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Job", "English"]
       audioColumns: [0]
@@ -59,6 +60,7 @@ blocks:
       text: >-
         Trades, food and everyday services:
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Job", "English"]
       audioColumns: [0]
@@ -86,6 +88,7 @@ blocks:
       text: >-
         Transport, safety, the arts, technology and the land:
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Job", "English"]
       audioColumns: [0]
@@ -140,6 +143,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:vizvezetek-szerelo", "vocab:villanyszerelo"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Water is dripping from the kitchen tap. Who do you call?"
       options: ["villanyszerelő", "vízvezeték-szerelő", "autószerelő"]
@@ -154,6 +158,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["vocab:fordito"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'Fordít' means 'to translate'. What is a translator?"
       options: ["fordító", "fordítás", "fordítani"]

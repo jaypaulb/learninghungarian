@@ -16,6 +16,15 @@ export function resolveSttProvider(): 'whisper' | 'mock' {
   return 'mock';
 }
 
+/** Whether a recording can be checked: not on a production server without a speech backend. */
+export function speechAvailable(): boolean {
+  try {
+    return !!resolveSttProvider();
+  } catch {
+    return false;
+  }
+}
+
 export async function transcribe(audio: Blob, mockTranscript?: string): Promise<SttResult> {
   const provider = resolveSttProvider();
   if (provider === 'mock') {
@@ -23,7 +32,7 @@ export async function transcribe(audio: Blob, mockTranscript?: string): Promise<
   }
   const base = process.env.STT_BASE_URL!; // e.g. http://whisper:9000
   const form = new FormData();
-  form.append('audio_file', audio, 'speech.webm');
+  form.append('audio_file', audio, audio.type === 'audio/wav' ? 'speech.wav' : 'speech.webm');
   const res = await fetch(`${base}/asr?output=json&language=hu&task=transcribe`, {
     method: 'POST',
     signal: AbortSignal.timeout(60_000),

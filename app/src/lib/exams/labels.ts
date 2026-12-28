@@ -12,3 +12,11 @@ export const STATUS_LABELS: Record<string, string> = {
   reviewed: 'AI-drafted, provisional',
   community_verified: 'Community-verified'
 };
+
+export const STAGES = {
+  introduction: { name: 'Warm-up', task: 'A short chat to settle in. It is not marked.' },
+  conversation: { name: 'Guided conversation', task: 'Talk with the other candidate about the topic. The examiner starts and helps.' },
+  picture: { name: 'Individual talk', task: 'Speak alone about the topic the four pictures show. The examiner may ask a question.' }
+} as const;
+
+export const SPEAKERS = { examiner: 'Examiner', partner: 'Other candidate', learner: 'You' } as const;

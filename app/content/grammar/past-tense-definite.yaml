@@ -1,0 +1,87 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: past-tense-definite
+title: "The past with a definite object: olvasta"
+summary: "When the object is the book, Anna or this one, the past has its own endings: olvasta a könyvet, but olvasott egy könyvet."
+level: A2
+skill: past-tense
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-past-definite]
+related: [past-tense, definite-or-indefinite, present-definite]
+drill: drill-past-definite
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "olvasta a könyvet"
+  - "olvasott egy könyvet"
+  - "Anna olvasta a könyvet"
+  - "Anna olvasott egy könyvet"
+  - "Láttam egy filmet"
+  - "Láttam a filmet"
+  - "Láttak egy filmet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The past has two sets of endings, just like the present. If the object is definite, such
+        as a könyvet (the book), Annát (Anna) or ezt (this), use the set in the table: Anna
+        olvasta a könyvet (Anna read the book). If it is not, or if it is engem (me), téged (you)
+        or another word for me, us or the informal you, use the other: Anna olvasott egy könyvet
+        (Anna read a book). When I do something to you, the ending is -lak or -lek: láttalak (I
+        saw you).
+  - type: prose
+    payload:
+      text: >-
+        First comes the mark of the past, -t or -tt, then the ending: -am, -ad, -a, -uk, -átok,
+        -ák, or with front vowels -em, -ed, -e, -ük, -étek, -ék. In this set the he or she form
+        never needs an extra vowel just for itself: olvasta, beside olvasott.
+  - type: prose
+    payload:
+      text: >-
+        The I form is the same in both sets: Láttam egy filmet (I saw a film), Láttam a filmet (I
+        saw the film). As in the present, you can often leave out it, him or her: Láttad? (Did you
+        see it?)
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, definite, past]
+          "3": [2sg, definite, past]
+          "4": [3sg, definite, past]
+          "5": [1pl, definite, past]
+          "6": [2pl, definite, past]
+          "7": [3pl, definite, past]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["olvas", "read", "olvastam", "olvastad", "olvasta", "olvastuk", "olvastátok", "olvasták"]
+        - ["lát", "see", "láttam", "láttad", "látta", "láttuk", "láttátok", "látták"]
+        - ["kér", "ask for", "kértem", "kérted", "kérte", "kértük", "kértétek", "kérték"]
+        - ["főz", "cook", "főztem", "főzted", "főzte", "főztük", "főztétek", "főzték"]
+        - ["tanít", "teach", "tanítottam", "tanítottad", "tanította", "tanítottuk", "tanítottátok", "tanították"]
+  - type: example
+    payload:
+      hungarian: "Láttad a filmet? — Igen, tegnap láttam."
+      english: "Did you see the film? — Yes, I saw it yesterday."
+  - type: example
+    payload:
+      hungarian: "Anna olvasta a könyvet."
+      english: "Anna read the book."
+  - type: example
+    payload:
+      hungarian: "Tegnap megnéztük a filmet."
+      english: "We watched the film yesterday."
+  - type: callout
+    payload:
+      text: >-
+        They saw it is látták, with a long á. Láttak, with a short a, belongs to the other set:
+        Láttak egy filmet (They saw a film).

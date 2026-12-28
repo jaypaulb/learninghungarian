@@ -4,7 +4,7 @@ import { cleanEmail } from '$lib/server/auth/credentials';
 import { findByEmail } from '$lib/server/auth/credentials';
 import { verifyPassword } from '$lib/server/auth/password';
 import { createSession } from '$lib/server/auth/session';
-import { tooMany, record } from '$lib/server/auth/rate-limit';
+import { tooMany, record, unrecord } from '$lib/server/auth/rate-limit';
 
 export const load: PageServerLoad = ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');
@@ -19,12 +19,16 @@ export const actions: Actions = {
     if (keys.some((k) => tooMany(k))) {
       return fail(429, { email, error: 'Too many attempts. Wait 15 minutes and try again.' });
     }
+    keys.forEach(record); // before the check, or a burst of guesses would all get past the limit
     const user = await findByEmail(email);
-    if (!(await verifyPassword(password, user?.passwordHash ?? null)) || !user) {
-      keys.forEach(record);
+    const ok =
+      (await verifyPassword(password, user?.passwordHash ?? null)) &&
+      user &&
+      (await createSession(user.id, cookies, (now) => now.passwordHash === user.passwordHash));
+    if (!ok) {
       return fail(400, { email, error: 'Email or password is not right.' });
     }
-    await createSession(user.id, cookies);
+    keys.forEach(unrecord);
     throw redirect(303, '/learn');
   }
 };

@@ -41,7 +41,7 @@ test('a visitor takes a short run and the result stays in the browser', async ({
 });
 
 test.describe('signed in', () => {
-  const email = `e2e-placement-${Date.now()}@example.com`;
+  const email = `e2e-placement-${crypto.randomUUID()}@example.com`;
   test.use({ extraHTTPHeaders: { 'X-Forwarded-User': email } });
 
   test('the result is saved and no lesson is ticked off', async ({ page }) => {

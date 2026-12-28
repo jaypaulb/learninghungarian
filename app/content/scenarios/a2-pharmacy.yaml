@@ -1,0 +1,37 @@
+id: a2-pharmacy
+title: At the pharmacy
+level: A2
+register: formal
+setting: A pharmacy. It is your turn at the counter.
+aiRole: the pharmacist
+learnerRole: a customer with a cold
+goals:
+  - say what is wrong with you
+  - ask for something for it
+  - ask how many times a day or when to take it
+  - say whether you take any other medicine or have an allergy
+opening:
+  hu: Jó napot kívánok! Miben segíthetek?
+  en: Good day! How can I help you?
+phrases:
+  - { hu: "Fáj a torkom, és köhögök.", en: I have a sore throat and a cough. }
+  - { hu: Meg vagyok fázva., en: I have a cold. }
+  - { hu: Kérek valamit megfázásra., en: "I'd like something for a cold, please." }
+  - { hu: Naponta hányszor kell bevenni?, en: How many times a day do I have to take it? }
+  - { hu: Evés előtt vagy evés után?, en: Before or after eating? }
+  - { hu: Kell hozzá recept?, en: Do I need a prescription for it? }
+  - { hu: Más gyógyszert nem szedek., en: "I'm not taking any other medicine." }
+  - { hu: Allergiás vagyok a penicillinre., en: "I'm allergic to penicillin." }
+  - { hu: Mennyibe kerül?, en: How much is it? }
+  - { hu: "Köszönöm a segítséget, viszontlátásra!", en: "Thank you for your help, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-health-body (Health & the body: Fáj a fejem)"
+  - "This course, lesson a2-modal-verbs (Can, want, must: tud, akar, kell)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

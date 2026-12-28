@@ -1,0 +1,90 @@
+# Series bible: budapest (`series: budapest`)
+
+A family has just moved to Budapest. One everyday situation per episode, in the order a newcomer meets them. Levels A1, then A2, B1 and at the end B2; a later episode is never easier than an earlier one.
+
+## Characters
+
+- **Emma**: the mother. Practical, speaks first, makes mistakes and laughs at them.
+- **David**: the father. Careful, looks words up, asks people to repeat.
+- **Lili**: their daughter, eight. Learns fastest and corrects her parents.
+- **Kati néni** (Auntie Kati): the older neighbour. Warm, talkative, explains how things are done, always has something to eat.
+
+## Facts that stay the same
+
+- They arrive knowing almost no Hungarian.
+- They rent a flat on the third floor of an old building with a courtyard, in Pest. There is no lift.
+- Kati néni lives next door and has a cat.
+- David works from home. Emma goes out to work. Lili goes to the school down the street.
+- Time only moves forward. What an episode establishes (a lost key, a new friend) stays true; add it to this list in the same pull request.
+- Episode 1: David said `Fáradt vagyok` (I'm tired) when he met Kati néni, and she took "Tired" for his name.
+- Episode 2: David asked for two loaves and got seven, because `két` (two) and `hét` (seven) sound alike. Kati néni taught him `kettő` (two). Every flat in the building got a loaf.
+- Episode 3: Emma knows that a `kakaós csiga` (cocoa roll, literally "cocoa snail") is not an animal. She has a job in an office and takes six rolls there.
+- Episode 4: David looks for things on paper maps. He stood in the tram stop while he looked for it, and Lili saw the trams first.
+- Episode 5: it is September. Lili is in class three (`harmadik osztály`). Nóra, who is also new, sits beside her and becomes her friend.
+- Episode 6: David had a sore throat and a cough. The doctor taught him that `hát` is both "well" and "back".
+- Episode 7: Ádám, a young neighbour, lives in the same building. Emma knows that `szia` and `helló` both serve for coming and for going.
+- Episode 8: the family was locked out until the key turned up under Kati néni's cat. The cat has no name and likes to sleep in their bed.
+- Episode 9: Lili likes hot peppers and David does not. Bread helps against a hot pepper, water does not.
+- Episode 10: David got a new desk. Ádám's family name is Kovács, and his flat is on the first floor.
+- Episode 11: David knows `tejföl` (sour cream) now: he had it in his coffee. Kati néni drinks her coffee black.
+- Episode 12: Kati néni taught David `tessék` (here you are, come in, pardon, hello on the phone).
+- Episode 13: it is November. Kati néni's name day is Katalin, in November; Dávid is in December.
+- Episode 14: it is December. The `Mikulás` (Santa Claus) brought Lili chocolate and David potatoes, because David's shoes were dirty.
+- Episode 15: it is January. Kati néni brought New Year lentils, which are said to bring money. Emma found twenty forints.
+- Episode 16: it is winter. Lili built a snowman that looks like David, with David's hat and red scarf.
+- Episode 17: David knows that `fél nyolc` is half past seven, not half past eight: he missed the start of a film.
+- Episode 18: Kati néni's cat had three kittens in the family's wardrobe. The family keeps one, ginger, called Paprika.
+- Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
+- Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
+- Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
+
+## Order of episodes
+
+1. Arriving at the flat and meeting Kati néni (`A1/harmadik-emelet`).
+2. Shopping for the first evening (`A1/ket-kenyer`).
+3. The bakery in the morning (`A1/reggeli-csiga`).
+4. Finding the way and taking the tram (`A1/hol-van-a-megallo`).
+5. Lili's first day at school (`A1/az-uj-osztaly`).
+6. A visit to the doctor (`A1/hol-faj`).
+7. Saying hello and goodbye to a neighbour (`A1/szia-hello`).
+8. The lost key (`A1/a-kulcs`).
+9. Hot peppers from the market (`A1/eros-paprika`).
+10. A big box for the wrong floor (`A1/a-nagy-doboz`).
+11. Sour cream in the coffee (`A1/feher-kave`).
+12. One word for everything (`A1/tessek`).
+13. Kati néni's name day (`A1/nevnap`).
+14. Santa Claus and the shoes (`A1/cipo-az-ablakban`).
+15. Lentils for the New Year (`A1/sok-lencse-sok-penz`).
+16. The snowman (`A1/a-hoember`).
+17. Half past seven at the cinema (`A1/fel-nyolc`).
+18. Kati néni's cat is missing (`A1/negy-macska`).
+19. A dinner with too few chairs (`A1/tiz-szek`).
+20. New neighbours on the fourth floor (`A1/az-uj-szomszedok`).
+
+Episodes 21 to 45 are kept for level A2.
+
+46. The heating and the repairman (`B1/mindjart-jovok`).
+
+Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
+
+## A2 episodes (21 to 33)
+
+These episodes come after a second summer: the family has now been in Budapest for more than a year.
+
+Facts:
+
+- Episode 21: Emma goes to work by bus, and her office is in Duna utca (Duna Street). Her boss is Mr Szabó (`Szabó úr`), who wears a big black hat. Both of them slept through to the last stop.
+- Episode 22: Emma's office draws plans of houses. Lili added a garden, trees and a green frog to one of them, and Mr Szabó liked it.
+- Episode 23: Lili ate five of Kati néni's pancakes and had a stomach ache. The doctor got five pancakes too, and David got one.
+
+Order:
+
+21. The last stop (`A2/a-vegallomas`).
+22. Two black bags (`A2/ket-fekete-taska`).
+23. Five pancakes (`A2/ot-palacsinta`).
+
+## Tone
+
+Warm and funny. The humour comes from misunderstandings, never from mocking anyone. Each episode has dialogue and ends with the problem solved.
+
+Do not state prices, laws or official procedures: they change, and a learner may rely on them.

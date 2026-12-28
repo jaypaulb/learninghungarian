@@ -1,6 +1,6 @@
 id: b2-idioms
 title: "Idioms and sayings"
-version: 3
+version: 5
 position: 1
 status: reviewed
 provenance:
@@ -16,10 +16,17 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b2-complex-sentences]
 sources:
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), idioms and set expressions"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), everyday expressions"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem)"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
   - "ECL Hungarian exam specification (ecl-exams.org), B2 reading and speaking tasks"
 defaultSkills: [idioms]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kéz kezet mos"
+  - "Kutyából nem lesz szalonna"
+  - "Az alma nem esik messze a fájától"
+  - "Nem esik messze az alma a fájától"
+  - "Ott sincs kolbászból a kerítés"
 blocks:
   - type: prose
     payload:
@@ -32,6 +39,7 @@ blocks:
         others don't, and a literal translation would only confuse your
         listener.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Hungarian", "Word for word", "What it means"]
       rows:
@@ -88,6 +96,7 @@ exercises:
     skills: [proverbs]
     type: mcq
     srs: ["vocab:alma-fajatol"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "You say 'Nem esik messze az alma a fájától' when…"
       options:

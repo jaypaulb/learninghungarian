@@ -1,6 +1,6 @@
 id: a2-transport-travel
 title: "Transport & travel: where to, how, and a ticket"
-version: 1
+version: 2
 position: 0
 status: reviewed
 provenance:
@@ -17,12 +17,13 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a2-location-cases, a2-possession]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the local cases (-ba/-be, -ra/-re) and the irregular verb megy"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), travel and transport"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), travel dialogues"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Verbs”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Közel és távol”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [travel]
 blocks:
   - type: table
+    lang: [hu, hu]
     payload:
       headers: ["Person", "megy (to go) — irregular"]
       rows:
@@ -33,6 +34,7 @@ blocks:
         - ["ti", "mentek"]
         - ["ők", "mennek"]
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Hol? (where?)", "Hova? (where to?)", "English"]
       rows:
@@ -42,6 +44,7 @@ blocks:
         - ["a városban", "a városba", "in / to the town"]
         - ["az állomáson", "az állomásra", "at / to the station"]
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -76,6 +79,7 @@ srsItems:
   - id: "vocab:hova"
     payload: { front: "hova?", back: "where to? (hol? = where?)" }
   - id: "grammar:hova-endings"
+    lang: { back: en }
     payload: { front: "to Budapest / to London", back: "BudapestRE but LondonBA — 'to' mirrors 'in': -on/-en → -ra/-re, -ban/-ben → -ba/-be" }
   - id: "vocab:vonat"
     payload: { front: "vonat", back: "train (vonattal = by train)" }
@@ -85,6 +89,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:hova"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Hova mész?' means:"
       options: ["Where are you going?", "Where are you?", "When are you going?"]

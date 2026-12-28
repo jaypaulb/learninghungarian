@@ -1,15 +1,18 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { prompt: string; options: string[]; correct: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let result = $state<AnswerClass | null>(null);
+  let ready = $state(false); // a choice made before the scripts run would be neither marked nor saved
+  onMount(() => void (ready = true));
 
   function onChange(e: Event) {
     const v = (e.target as HTMLSelectElement).value;
     if (!v) return;
     result = v === payload.correct ? 'correct' : 'wrong';
-    onResult?.(result);
+    onResult?.(result, undefined, v);
   }
 </script>
 
@@ -18,7 +21,8 @@
     {#each payload.prompt.split('___') as part, i}
       {part}{#if i < payload.prompt.split('___').length - 1}<select
           onchange={onChange}
-          class="mx-1 rounded-md border border-slate-300 px-2 py-1"
+          disabled={!ready}
+          class="mx-1 rounded-md border border-slate-300 px-2 py-1 disabled:opacity-60"
           aria-label="choose"
         >
           <option value="">…</option>

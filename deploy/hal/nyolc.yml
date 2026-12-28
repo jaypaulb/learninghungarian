@@ -1,69 +1,80 @@
-# nyolc — Learning Hungarian (magyarul.nyolc.cc)
+# nyolc — the Magyarul site. Template for the production stack: docs/runbooks/hal-deploy.md.
 #
-# Copy target on hal: ~/docker/compose/hal2020/nyolc.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker:
+# No host port: Traefik reaches the container on t3_proxy, by the labels below. Its middlewares come from
+# the stack's rule files (middlewares-nyolc.yml).
 #
-#   include:
-#     - compose/$HOSTNAME/nyolc.yml
+# In the stack's .env (nothing secret):
+#   NYOLC_BASE_URL          required. The public address, https://magyarul.<domain>
+#   NYOLC_PUBLIC_FEATURES   menu areas switched on, for example read,practice
+#   the other NYOLC_* below, when a service they name is in use
 #
-# Database: hal's existing shared `postgresql` service (a `nyolc`
-# database + role provisioned inside it; see bootstrap-db.sql).
-#
-# Required env in ~/docker/.env:
-#   NYOLC_TAG=latest            (or a v* tag from CI)
-#   NYOLC_PG_PASSWORD=<random>
-#   NYOLC_BASE_URL=https://magyarul.nyolc.cc
-#   NYOLC_PUBLIC_FEATURES=      (menu areas switched on, for example read,practice)
-#
-# Deliberately no `ports:` block — Traefik-only access via t3_proxy.
-# (Host-port registry lives in ~/docker/.env *_PORT vars; nothing to
-# register while no port is exposed.)
+# In the stack's secrets/nyolc.env (only this container gets them):
+#   DATABASE_URL            required
+#   GITHUB_FEEDBACK_TOKEN   feedback becomes GitHub issues; without it, it is only logged
+#   SMTP_PASS               outcome emails; without it, they are only logged
+#   ANTHROPIC_API_KEY       AI tutor; also needs NYOLC_AI_MONTHLY_BUDGET_USD above 0
+#   ELEVENLABS_API_KEY      spoken AI replies; also needs NYOLC_SPEECH_MONTHLY_CHARACTERS above 0
+#   ADMIN_EMAILS            administrators, comma-separated; without it nobody is one
+# Never name one of these under `environment:` as well: an empty value there wins over the file.
 
 services:
   nyolc:
-    image: ghcr.io/jaypaulb/learninghungarian:${NYOLC_TAG:-latest}
+    # Always :latest, on this host only: the runbook's upgrade and rollback decide which image that is.
+    image: ghcr.io/jaypaulb/learninghungarian:latest
+    pull_policy: never # built locally and copied over; the registry's :latest is old
     container_name: nyolc
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
     profiles: ["apps", "all"]
     networks: [default, t3_proxy]
+    env_file:
+      - "$DOCKERDIR/secrets/nyolc.env"
     environment:
       TZ: $TZ
       PORT: 3000
       # real client IP for sign-in rate limits (Traefik appends the peer to X-Forwarded-For)
       ADDRESS_HEADER: X-Forwarded-For
       XFF_DEPTH: 1
-      DATABASE_URL: "postgres://nyolc:${NYOLC_PG_PASSWORD}@postgresql:5432/nyolc?sslmode=disable"
+      # Without it the app refuses every sign-in and answer. Passkeys belong to its host name: another
+      # one makes every registered passkey useless.
       ORIGIN: ${NYOLC_BASE_URL}
       # serve audio from another address; empty = this site
       PUBLIC_AUDIO_BASE_URL: ${NYOLC_AUDIO_BASE_URL:-}
-      # AI tutor backend: Ollama by default; setting NYOLC_ANTHROPIC_API_KEY
-      # in ~/docker/.env upgrades to Claude automatically (adapter logic).
+      # AI tutor backend: none until one is named. A Claude key (secrets/nyolc.env) also needs a monthly
+      # cap above 0; a local server also needs NYOLC_AI_MODEL.
       AI_BASE_URL: ${NYOLC_AI_BASE_URL:-}
       AI_MODEL: ${NYOLC_AI_MODEL:-}
-      ANTHROPIC_API_KEY: ${NYOLC_ANTHROPIC_API_KEY:-}
       AI_DAILY_LIMIT: ${NYOLC_AI_DAILY_LIMIT:-100}
-      # visit counting (deploy/hal/umami.yml); off unless both are set
+      # per-job routing, prices and the monthly money cap (docs/ai-routing.md); cap 0 = no paid calls
+      AI_ROUTES: ${NYOLC_AI_ROUTES:-}
+      AI_PRICES: ${NYOLC_AI_PRICES:-}
+      AI_MONTHLY_BUDGET_USD: ${NYOLC_AI_MONTHLY_BUDGET_USD:-0}
+      # visit counting (umami.yml); off unless both are set
       PUBLIC_UMAMI_URL: ${NYOLC_UMAMI_URL:-}
       PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}
-      # speech-to-text (speaking exercises)
+      # speech to text (whisper.yml): http://whisper:9000
       STT_BASE_URL: ${NYOLC_STT_BASE_URL:-}
-      # language service (nyolc-nlp.yml), e.g. http://nyolc-nlp:8001
+      # language service (nyolc-nlp.yml): http://nyolc-nlp:8001
       NLP_BASE_URL: ${NYOLC_NLP_BASE_URL:-}
       # areas switched on in the menu, comma-separated (app/src/lib/features.ts)
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
-      # feedback -> PII-free GitHub issues (empty = skipped-with-log)
-      GITHUB_FEEDBACK_TOKEN: ${NYOLC_GITHUB_FEEDBACK_TOKEN:-}
-      ADMIN_EMAILS: ${NYOLC_ADMIN_EMAILS:-jaypaulb@gmail.com}
-      # outcome emails via A2 Hosting SMTP (noreply@nyolc.cc); empty = log-only
-      SMTP_PASS: ${NYOLC_SMTP_PASS:-}
+      # spoken AI replies: characters a month that ElevenLabs may be sent; 0 = off (docs/ai-routing.md)
+      SPEECH_MONTHLY_CHARACTERS: ${NYOLC_SPEECH_MONTHLY_CHARACTERS:-0}
+      # of those, for one person in a day
+      SPEECH_DAILY_CHARACTERS: ${NYOLC_SPEECH_DAILY_CHARACTERS:-2000}
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"
       - "dashboard.port=3000"
       - "dashboard.icon=sh-duolingo"
       - "dashboard.category=Apps"
-      - "dashboard.description=Learning Hungarian — magyarul.nyolc.cc"
+      - "dashboard.description=Learning Hungarian"
       - "dashboard.url_external=${NYOLC_BASE_URL}"
+      - "traefik.enable=true"
+      - "traefik.http.routers.nyolc-rtr.rule=Host(`magyarul.$DOMAINNAME_1`)"
+      - "traefik.http.routers.nyolc-rtr.entrypoints=websecure-external,websecure-internal"
+      - "traefik.http.routers.nyolc-rtr.middlewares=middlewares-rate-limit@file,middlewares-nyolc-headers@file"
+      - "traefik.http.routers.nyolc-rtr.service=nyolc-svc"
+      - "traefik.http.routers.nyolc-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.nyolc-svc.loadbalancer.server.port=3000"
     # DOCKER-LABELS-PLACEHOLDER

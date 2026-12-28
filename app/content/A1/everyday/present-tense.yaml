@@ -1,6 +1,6 @@
 id: a1-present-tense
 title: "Present tense: the indefinite conjugation"
-version: 2
+version: 3
 position: 5
 status: reviewed
 provenance:
@@ -16,8 +16,8 @@ skills: [reading, writing, speaking]
 minutes: 30
 prerequisites: [a1-vowel-harmony, a1-verb-to-be]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §4.1 (present indefinite)"
-  - "MagyarOK A1 (Szita/Pelcz), unit 4"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 defaultSkills: [present-tense]
 blocks:
   - type: prose
@@ -27,6 +27,7 @@ blocks:
         shortest form, with no ending: tanul (he/she learns), beszél (he/she
         speaks). Endings attach to this stem and harmonise with its vowels.
   - type: table
+    lang: [hu, hu, hu, hu]
     payload:
       headers: ["Person", "tanul (back)", "beszél (front)", "ül (front rounded)"]
       rows:
@@ -78,6 +79,7 @@ exercises:
   - id: ex4
     skills: [present-tense, vowel-harmony]
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "Why 'ülök' but 'tanulok'?"
       options:

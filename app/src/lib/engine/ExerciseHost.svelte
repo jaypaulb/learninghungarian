@@ -11,8 +11,26 @@
   import Dialogue from './components/Dialogue.svelte';
   import Listening from './components/Listening.svelte';
   import Speaking from './components/Speaking.svelte';
+  import ExplainThis from './ExplainThis.svelte';
 
-  let { exercise, done = false, onResult }: { exercise: { id: string; type: string; payload: unknown }; done?: boolean; onResult?: (exerciseId: string, r: AnswerClass, event: AnswerEvent) => void } = $props();
+  let {
+    exercise,
+    done = false,
+    explain = false,
+    onResult,
+    onAudioFail
+  }: {
+    exercise: { id: string; type: string; payload: unknown };
+    done?: boolean;
+    /** Offer "Explain this" after a mistake: signed in, and the model for it is available. */
+    explain?: boolean;
+    /** What it returns settles when the answer is stored. */
+    onResult?: (exerciseId: string, r: AnswerClass, event: AnswerEvent) => unknown;
+    /** The clip of a listening exercise would not play. */
+    onAudioFail?: () => void;
+  } = $props();
+
+  let mistake = $state<{ answer: string; result: 'wrong' | 'accent'; saved: Promise<unknown> } | null>(null);
 
   const components: Record<string, unknown> = {
     fill_blank: FillBlank,
@@ -31,8 +49,12 @@
   // $derived: must track the prop, not capture its initial value —
   // positional reuse across navigations otherwise pairs an old component
   // type with a new payload.
-  const Component = $derived(components[exercise.type] as typeof FillBlank | undefined);
-  const report = (r: AnswerClass, event = newAnswerEvent($page.data.user?.id)) => onResult?.(exercise.id, r, event);
+  const Component = $derived(components[exercise.type] as typeof Listening | undefined);
+  // `answer` is what the learner gave. A flashcard has none, so it is never explained.
+  function report(r: AnswerClass, event = newAnswerEvent($page.data.user?.id), answer?: string) {
+    const saved = Promise.resolve(onResult?.(exercise.id, r, event));
+    mistake = r === 'correct' || answer === undefined ? null : { answer, result: r, saved };
+  }
 </script>
 
 <div class="rounded-lg border border-slate-100 p-4" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
@@ -40,9 +62,12 @@
   {#if exercise.type === 'speaking'}
     <Speaking payload={exercise.payload as never} exerciseId={exercise.id} onResult={report} />
   {:else if Component}
-    <Component payload={exercise.payload as never} onResult={report} />
+    <Component payload={exercise.payload as never} onResult={report} {onAudioFail} />
   {:else}
     <!-- Future types (listening/speaking, SP3) render a placeholder, never crash. -->
     <p class="text-sm text-slate-600">This exercise type ({exercise.type}) isn't available yet.</p>
+  {/if}
+  {#if explain && mistake}
+    {#key mistake}<ExplainThis exerciseId={exercise.id} {...mistake} />{/key}
   {/if}
 </div>

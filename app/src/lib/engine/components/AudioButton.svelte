@@ -1,13 +1,26 @@
+<script module lang="ts">
+  // Starting one clip stops the one that is playing.
+  let sounding: HTMLAudioElement | undefined;
+</script>
+
 <script lang="ts">
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
-  // compact: icon only, for tables with dozens of buttons
-  let { src, label = 'Play audio', compact = false }: { src: string; label?: string; compact?: boolean } = $props();
+  import { savedHere } from '$lib/offline/status';
+  import AudioFailed from './AudioFailed.svelte';
+  // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
+  // oneVoice: play this very file, whichever voice the visitor chose
+  let { src, label = 'Play audio', compact = false, oneVoice = false, onFail }: { src: string; label?: string; compact?: boolean; oneVoice?: boolean; onFail?: () => void } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
   let failed = $state(false);
   // The spoken name starts with the visible text, so voice control finds the button (WCAG 2.5.3).
   const text = $derived(playing ? 'playing' : 'play');
+
+  function fail() {
+    failed = true; // loud, not silent
+    onFail?.();
+  }
 
   async function play() {
     if (!audio) return;
@@ -16,29 +29,34 @@
       await audio.play();
     } catch (e) {
       // AbortError: a voice change swapped the file before it started. Nothing failed.
-      if ((e as Error).name !== 'AbortError') failed = true; // loud, not silent
+      if ((e as Error).name !== 'AbortError') fail();
     }
   }
 </script>
 
 <audio
   bind:this={audio}
-  src={withBase(forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
+  src={withBase(oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
+  crossorigin={$savedHere ? 'anonymous' : undefined}
   preload="none"
-  onplay={() => (playing = true)}
+  onplay={() => {
+    if (sounding !== audio) sounding?.pause();
+    sounding = audio;
+    playing = true;
+  }}
   onended={() => (playing = false)}
   onpause={() => (playing = false)}
   onemptied={() => (playing = false)}
-  onerror={() => (failed = true)}
+  onerror={fail}
 ></audio>
 {#if failed}
-  <span class="inline-flex h-8 items-center rounded-full border border-red-200 bg-red-50 px-2 text-xs text-red-700" title="Audio failed to play">⚠ audio</span>
+  <AudioFailed />
 {:else}
   <button
     onclick={play}
     class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-teal-200 px-2 text-teal-700 transition-colors {playing
       ? 'animate-pulse bg-teal-200'
-      : 'bg-teal-50 hover:bg-teal-100'}"
+      : 'bg-teal-50 hover:bg-teal-100'} {compact ? "relative shrink-0 after:absolute after:-inset-[7px] after:content-['']" : ''}"
     aria-label={compact ? label : `${text}: ${label}`}
     title={label}
     type="button"

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
@@ -12,8 +13,8 @@
 
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     if (!(exerciseId in results)) results[exerciseId] = result;
-    if (data.user) sendAnswer('/api/attempts', { exerciseId, result, ...event });
-    else addGuestEvent({ exerciseId, result, ...event });
+    if (data.user) return sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    addGuestEvent({ exerciseId, result, ...event });
   }
 
   const answered = $derived(Object.keys(results).length);
@@ -33,10 +34,11 @@
   <h1 class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
   {#if data.assessment.description}<p class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}
   <p class="mt-2 text-sm text-text-muted">{answered}/{data.exercises.length} answered. First attempt counts.</p>
+  <KeyboardSwitch />
 
   <div class="mt-6 space-y-4">
     {#each data.exercises as exercise (exercise.id)}
-      <ExerciseHost {exercise} onResult={record} />
+      <ExerciseHost {exercise} explain={data.explain} onResult={record} />
     {/each}
   </div>
 

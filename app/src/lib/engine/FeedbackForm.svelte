@@ -1,5 +1,20 @@
 <script lang="ts">
-  let { lessonId }: { lessonId: string } = $props();
+  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
+
+  let {
+    lessonId,
+    context = '',
+    label = '🖋 Suggest a correction or improvement',
+    small = false
+  }: {
+    lessonId?: string;
+    /** What the suggestion is about when it is not a lesson. */
+    context?: string;
+    label?: string;
+    /** For a form inside something else, such as one of a list: no frame. */
+    small?: boolean;
+  } = $props();
+  const id = $props.id(); // a page can have several
 
   let open = $state(false);
   let message = $state('');
@@ -13,7 +28,7 @@
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lessonId, message, consentContact: consent })
+        body: JSON.stringify({ lessonId, message: context + message, consentContact: consent })
       });
       if (!res.ok) {
         errorText = (await res.json().catch(() => null))?.message ?? `HTTP ${res.status}`;
@@ -22,29 +37,29 @@
       }
       status = 'sent';
     } catch {
-      errorText = 'network error';
+      errorText = $offline ? NEEDS_CONNECTION : 'network error';
       status = 'error';
     }
   }
 </script>
 
-<section class="mt-8 rounded-xl border border-slate-200 p-4">
+<section class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
   {#if !open}
-    <button onclick={() => (open = true)} class="text-sm text-teal-700 hover:underline">
-      🖋 Suggest a correction or improvement
+    <button onclick={() => (open = true)} class="{small ? 'min-h-11' : ''} text-sm text-teal-700 hover:underline">
+      {label}
     </button>
   {:else if status === 'sent'}
     <p class="text-sm text-emerald-700" data-testid="feedback-sent">
       Köszönjük! Your suggestion is queued for review. Every correction makes the course better.
     </p>
   {:else}
-    <label class="block text-sm font-semibold text-slate-600" for="feedback-message">
+    <label class="block text-sm font-semibold text-slate-600" for="{id}-message">
       What's wrong, or what could be better?
     </label>
     <textarea
-      id="feedback-message"
+      id="{id}-message"
       bind:value={message}
-      maxlength="2000"
+      maxlength={2000 - context.length}
       rows="3"
       class="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
       placeholder="e.g. 'kertben' is right, but the example sentence sounds unnatural. A Hungarian would say…"

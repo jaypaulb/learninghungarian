@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: vowel-harmony
+title: "Vowel harmony: endings that match the word"
+summary: "Most Hungarian endings come in two or three shapes, such as -ban and -ben. The vowels of the word usually tell you which one to use."
+level: A1
+skill: vowel-harmony
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 3, Vowel harmony"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-vowel-harmony]
+related: [in-or-on, accusative]
+drill: drill-vowel-harmony
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English has the word in. Hungarian usually has an ending, and it is -ban on one word and -ben on
+        another. Both mean the same. The vowels of the word usually tell you which one fits. This is
+        vowel harmony, and most Hungarian endings follow it.
+  - type: prose
+    payload:
+      text: >-
+        The back vowels are a, á, o, ó, u and ú. The front vowels are e, é, i, í, ö, ő, ü and ű. A word
+        with only back vowels takes the back shape, such as -ban. A word with only front vowels usually
+        takes the front shape, such as -ben. If a word has back vowels and only i, í or é besides them,
+        it usually takes the back shape: taxi, taxiban. With other mixtures, learn the word together
+        with an ending. In a compound word the last part decides.
+  - type: prose
+    payload:
+      text: >-
+        Some endings have three shapes. To, as in to the doctor, is -hoz on words that take back
+        endings. On the others it is -höz if the last vowel is ö, ő, ü or ű, and -hez if it is not. A
+        final -a or -e becomes long before these endings: iskola (school), iskolában, iskolához.
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "In (-ban, -ben)", "To, up to (-hoz, -hez, -höz)"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [inessive, sg]
+          "3": [allative, sg]
+      audioColumns: [2, 3]
+      rows:
+        - ["ház", "house", "házban", "házhoz"]
+        - ["taxi", "taxi", "taxiban", "taxihoz"]
+        - ["kert", "garden", "kertben", "kerthez"]
+        - ["szekrény", "cupboard", "szekrényben", "szekrényhez"]
+        - ["erdő", "forest", "erdőben", "erdőhöz"]
+        - ["bőrönd", "suitcase", "bőröndben", "bőröndhöz"]
+  - type: example
+    payload:
+      hungarian: "Londonban élek."
+      english: "I live in London."
+  - type: example
+    payload:
+      hungarian: "Holnap az orvoshoz megyek."
+      english: "I am going to the doctor tomorrow."
+  - type: example
+    payload:
+      hungarian: "Este Péterhez megyünk."
+      english: "We are going to Péter's in the evening."
+  - type: example
+    payload:
+      hungarian: "Szombaton Enikőhöz megyek."
+      english: "I am going to Enikő's on Saturday."
+  - type: callout
+    payload:
+      text: >-
+        A few short words have only i, í or é but take back endings: híd (bridge) gives hídhoz (to the
+        bridge). Most words like them are regular: víz (water) gives vízhez. Learn the exceptions one by
+        one.

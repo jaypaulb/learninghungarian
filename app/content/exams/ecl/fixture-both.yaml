@@ -1,0 +1,48 @@
+# Fixture for the browser tests: writing and speaking in one paper, with rules of different scope. A draft.
+id: fixture-both
+exam: ecl
+level: A2
+title: "Test fixture: writing and speaking"
+version: 1
+status: draft
+passRule:
+  - id: written
+    label: "60% in writing"
+    sections: [writing]
+    minEach: 0.6
+  - id: oral
+    label: "60% in speaking"
+    sections: [talk]
+    minEach: 0.6
+  - id: all
+    label: "60% in each module"
+    minEach: 0.6
+sections:
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 40
+    points: 25
+    tasks:
+      - id: note
+        task: email
+        prompt: { en: "Write to a friend.", hu: "Írjon egy barátjának!" }
+        points: [{ en: "say hello", hu: "köszönjön" }]
+        words: [20, 40]
+        model: "Kedves Anna! Hogy vagy? Én jól vagyok. Szombaton szeretnék veled találkozni a parkban. Eljössz? Írd meg, mikor jó neked! Üdvözlettel: Sam"
+  - id: talk
+    kind: speaking
+    title: Speaking
+    minutes: 8
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 3
+        prompts: ["Hogy van ma?"]
+        samples: ["Köszönöm, jól vagyok."]
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 5
+        prompts: ["Mit szeret csinálni szombaton?"]
+        samples: ["Szombaton szeretek olvasni."]

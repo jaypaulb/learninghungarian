@@ -1,0 +1,73 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: telling-the-time
+title: "Telling the time: fél nyolc is half past seven"
+summary: "Hungarian counts towards the next hour: fél nyolc, half of eight, is 7:30. To say at a time, add -kor."
+level: A2
+skill: time-expressions
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-time]
+related: [numbers-and-counting, days-months-and-holidays]
+drill: drill-times-by-ear
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Hány óra van?"
+  - "Mennyi az idő?"
+  - "Két óra van"
+  - "Fél nyolc"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        To ask the time, say Hány óra van? or Mennyi az idő? A full hour is the number and óra:
+        Két óra van (It is two o’clock).
+  - type: prose
+    payload:
+      text: >-
+        The quarters and the half count towards the hour that is coming. Between seven and eight
+        you are on the way to eight: negyed nyolc (a quarter of the way to eight, 7:15), fél nyolc
+        (halfway to eight, 7:30), háromnegyed nyolc (three quarters of the way, 7:45).
+  - type: prose
+    payload:
+      text: >-
+        Other times can be read as hours and minutes: hét óra tíz perc (7:10). For at a time, add
+        -kor, which has only one shape: hét órakor (at seven o’clock), fél nyolckor (at half past
+        seven). To make clear which half of the day you mean, put reggel (in the morning), délután
+        (in the afternoon) or este (in the evening) first: este hétkor (at seven in the evening).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Time", "It is …", "At …"]
+      handTyped: { why: "times of several words, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["7:00", "hét óra", "hét órakor"]
+        - ["7:10", "hét óra tíz perc", "hét óra tíz perckor"]
+        - ["7:15", "negyed nyolc", "negyed nyolckor"]
+        - ["7:30", "fél nyolc", "fél nyolckor"]
+        - ["7:45", "háromnegyed nyolc", "háromnegyed nyolckor"]
+        - ["8:00", "nyolc óra", "nyolc órakor"]
+  - type: example
+    payload:
+      hungarian: "Hány óra van? — Fél nyolc van."
+      english: "What time is it? — It is half past seven."
+  - type: example
+    payload:
+      hungarian: "Mikor indul a vonat? — Tíz órakor."
+      english: "When does the train leave? — At ten o’clock."
+  - type: example
+    payload:
+      hungarian: "Este hétkor találkozunk."
+      english: "We are meeting at seven in the evening."
+  - type: callout
+    payload:
+      text: >-
+        Fél nyolc is half past seven, not half past eight. If you think of the English half eight,
+        you will be an hour late.

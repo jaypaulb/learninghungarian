@@ -1,6 +1,6 @@
 id: a2-definite-conjugation
 title: "The definite conjugation"
-version: 2
+version: 4
 position: 0
 status: reviewed
 provenance:
@@ -16,9 +16,12 @@ skills: [reading, writing]
 minutes: 35
 prerequisites: [a1-present-tense, a1-accusative]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §4.2 (definite conjugation)"
-  - "MagyarOK A2 (Szita/Pelcz), unit 1"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "MagyarOK A2+ (Szita/Pelcz), chapter “Magunkról és másokról”"
 defaultSkills: [definite-vs-indefinite]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Szeretem a kávét"
 blocks:
   - type: prose
     payload:
@@ -28,6 +31,7 @@ blocks:
         reading a book — indefinite) but 'Olvasom a könyvet' (I'm reading
         THE book — definite). Same verb, different ending.
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["Person", "olvas — indefinite", "olvas — definite"]
       rows:
@@ -71,6 +75,7 @@ exercises:
       correct: "Olvasom"
   - id: ex3
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which object forces the DEFINITE conjugation?"
       options: ["Pétert (a name)", "egy almát", "két kávét"]
@@ -99,4 +104,5 @@ exercises:
   - id: ex7
     type: card_flip
     srs: ["grammar:definite-trigger"]
+    lang: { prompt: en }
     payload: { front: "Szeretem a kávét — why -em?", back: "definite conjugation: 'a kávét' is a definite object" }

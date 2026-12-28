@@ -1,0 +1,31 @@
+id: a1-coffee
+title: Ordering a coffee
+level: A1
+register: formal
+setting: A small café in Budapest, at the counter.
+aiRole: the person serving at the café
+learnerRole: a customer
+goals:
+  - order a drink
+  - ask how much it costs
+  - thank them and say goodbye
+opening:
+  hu: Jó napot kívánok! Mit kér?
+  en: Good day! What would you like?
+phrases:
+  - { hu: Kérek egy kávét., en: "I'd like a coffee, please." }
+  - { hu: Kérek egy teát., en: "I'd like a tea, please." }
+  - { hu: "Tejjel kérem.", en: "With milk, please." }
+  - { hu: "Cukor nélkül kérem.", en: "Without sugar, please." }
+  - { hu: Mennyibe kerül?, en: How much is it? }
+  - { hu: Köszönöm szépen!, en: Thank you very much! }
+  - { hu: Viszontlátásra!, en: Goodbye! }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Vásárlás, étterem”"
+provenance:
+  authoredBy: "claude-sonnet-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

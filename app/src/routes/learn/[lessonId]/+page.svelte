@@ -1,10 +1,16 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import Meta from '$lib/seo/Meta.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
+  import StatusBadge from '$lib/content/StatusBadge.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
+  import Blocks from '$lib/content/Blocks.svelte';
+  import Endings from '$lib/content/Endings.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import { lessonCounter } from '$lib/analytics';
+  import SaveOffline from '$lib/offline/SaveOffline.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import { addGuestEvent, guestEvents } from '$lib/guest-progress';
 
@@ -22,14 +28,30 @@
   const INVITED = 'lh.guest.invited';
   $effect(() => {
     data.lesson.id; // another lesson starts without the invitation
-    done = new Set(data.user ? [] : guestEvents().map((e) => e.exerciseId));
+    before = done = new Set(data.user ? [] : guestEvents().map((e) => e.exerciseId));
     invite = false;
+  });
+
+  // Where to go on: the first exercise not answered when the page was opened, in a lesson begun but not
+  // finished. It stays where it is while the learner answers.
+  let before = $state.raw(new Set<string>());
+  const resume = $derived.by(() => {
+    const answered = data.user ? new Set(data.answered) : before;
+    const next = data.exercises.findIndex((e) => !answered.has(e.id));
+    return next >= 0 && data.exercises.some((e) => answered.has(e.id)) ? next : -1;
+  });
+  // `?from=next` goes straight there. Not on the way back, nor for a link to a part of the page.
+  afterNavigate(async ({ type, to }) => {
+    if (type === 'popstate' || to?.url.hash || to?.url.searchParams.get('from') !== 'next') return;
+    await tick(); // a visitor's answers are read after the page is there
+    document.getElementById('continue')?.focus();
+    document.getElementById('continue')?.scrollIntoView();
   });
 
   // Fire-and-forget attempt recording; the UI never blocks on it.
   function record(exerciseId: string, result: AnswerClass, event: AnswerEvent) {
     count(exerciseId);
-    if (data.user) return void sendAnswer('/api/attempts', { exerciseId, result, ...event });
+    if (data.user) return sendAnswer('/api/attempts', { exerciseId, result, ...event });
     addGuestEvent({ exerciseId, result, ...event });
     done = new Set([...done, exerciseId]);
     // speaking needs an account, so it cannot be what keeps a visitor from finishing
@@ -46,11 +68,6 @@
       // storage is blocked: no progress is kept either, so there is nothing to invite for
     }
   }
-  const statusLabel: Record<string, { text: string; cls: string }> = {
-    draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
-    reviewed: { text: 'AI-drafted, provisional', cls: 'bg-sky-100 text-sky-800' },
-    community_verified: { text: 'community-verified', cls: 'bg-emerald-100 text-emerald-800' }
-  };
 </script>
 
 <Meta
@@ -77,12 +94,17 @@
     </ol>
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <h1 class="text-2xl font-bold text-teal-700">{data.lesson.title}</h1>
-    <span class="rounded-full px-2 py-0.5 text-xs {statusLabel[data.lesson.status].cls}"
-      >{statusLabel[data.lesson.status].text}</span
-    >
+    <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
+    <StatusBadge status={data.lesson.status} />
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">about {data.lesson.minutes} min</span>{/if}
   </div>
+
+  {#if data.lesson.status === 'native_verified'}
+    <p class="mt-2 text-sm text-slate-600" data-testid="covers">
+      Covers every Hungarian sentence and exercise on this page; single words quoted in the explanations are not included.
+      <a href="/about#verified" class="text-teal-700 underline">What this means</a>
+    </p>
+  {/if}
 
   {#if !data.user}
     <p class="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
@@ -94,39 +116,35 @@
 
   {#if data.lesson.objectives.length > 0}
     <ul class="mt-2 list-inside list-disc text-sm text-slate-600">
-      {#each data.lesson.objectives as objective}<li>{objective}</li>{/each}
+      {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
 
-  <div class="mt-6 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
-    {#each data.blocks as block}
-      {#if block.type === 'prose'}
-        <p class="text-base leading-relaxed text-slate-700">{(block.payload as { text: string }).text}</p>
-      {:else if block.type === 'example'}
-        {@const ex = block.payload as { hungarian: string; english: string; audioUrl?: string }}
-        <div class="flex items-start gap-3 rounded-md bg-slate-50 p-3">
-          {#if ex.audioUrl}<AudioButton src={ex.audioUrl} label="Hear it spoken" />{/if}
-          <div>
-            <p class="font-semibold text-slate-700" lang="hu">{ex.hungarian}</p>
-            <p class="text-sm italic text-slate-600">{ex.english}</p>
-          </div>
-        </div>
-      {:else if block.type === 'callout'}
-        <div class="rounded-lg bg-teal-50 p-4 text-sm leading-relaxed text-slate-800 ring-1 ring-teal-200">
-          {(block.payload as { text: string }).text}
-        </div>
-      {:else if block.type === 'table'}
-        {@const t = block.payload as { headers: string[]; rows: string[][]; audio?: (string | null)[][] }}
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead><tr>{#each t.headers as h}<th class="border-b border-slate-200 p-2 text-left font-semibold text-slate-600">{h}</th>{/each}</tr></thead>
-            <tbody>
-              {#each t.rows as row, r}<tr>{#each row as cell, c}{@const src = t.audio?.[r][c]}<td class="border-b border-slate-100 p-2 text-slate-700">{#if src}<span class="flex items-center gap-2"><AudioButton {src} label="Hear {cell}" compact /><span lang="hu">{cell}</span></span>{:else}{cell}{/if}</td>{/each}</tr>{/each}
-            </tbody>
-          </table>
-        </div>
-      {/if}
-    {/each}
+  {#key data.lesson.id}
+    <SaveOffline path="/learn/{data.lesson.id}" title={data.lesson.title} {...data.offline} />
+  {/key}
+
+  {#if data.grammar.length > 0}
+    <p class="mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
+      <span class="text-text-muted">Grammar:</span>
+      {#each data.grammar as topic (topic.id)}
+        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
+      {/each}
+    </p>
+  {/if}
+
+  {#if resume >= 0}
+    <p class="mt-3">
+      <a href="#continue" class="inline-flex min-h-11 items-center text-sm font-semibold text-action underline" data-testid="resume"
+        >Continue from exercise {resume + 1} of {data.exercises.length}</a
+      >
+    </p>
+  {/if}
+
+  <div class="mt-4"><KeyboardSwitch /></div>
+
+  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+    <Blocks blocks={data.blocks} />
   </div>
 
   {#if data.exercises.length > 0}
@@ -135,8 +153,16 @@
       <!-- keyed by id: exercises must be destroyed/recreated across client-side
            navigations, or stale component instances crash on the next lesson's
            payloads (found via prev/next navigation, 2026-07-05) -->
-      {#each data.exercises as exercise (exercise.id)}
-        <ExerciseHost {exercise} done={done.has(exercise.id)} onResult={record} />
+      {#each data.exercises as exercise, i (exercise.id)}
+        {#if i === resume}
+          <p id="continue" tabindex="-1" class="flex scroll-mt-4 flex-wrap items-center gap-x-4 text-sm font-semibold text-text-strong">
+            Continue from exercise {i + 1} of {data.exercises.length}
+            <a href="#main" class="inline-flex min-h-11 items-center text-action underline">To the top of the lesson</a>
+          </p>
+        {/if}
+        <div id={exercise.id} class="scroll-mt-4">
+          <ExerciseHost {exercise} done={done.has(exercise.id)} explain={data.explain} onResult={record} />
+        </div>
       {/each}
     </div>
   {/if}

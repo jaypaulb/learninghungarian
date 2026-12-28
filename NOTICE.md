@@ -7,11 +7,12 @@ Outside sources used by Magyarul. The same list is shown on the site at [/credit
 | Wiktionary, via kaikki.org | Dictionary | CC BY-SA and GFDL | https://kaikki.org/dictionary/Hungarian/ |
 | HuSpaCy model | Language service | CC BY-SA 4.0 | https://github.com/huspacy/huspacy |
 | hunspell-hu | Spelling checks | GPL, LGPL or MPL | https://github.com/LibreOffice/dictionaries/tree/master/hu_HU |
-| FrequencyWords (OpenSubtitles) | Word frequency ranks | CC BY-SA 4.0 | https://github.com/hermitdave/FrequencyWords |
-| Tatoeba | Example sentences, and their audio where allowed | Text CC BY 2.0 FR, credited to each author; audio set by each contributor | https://tatoeba.org |
-| Wikimedia Commons recordings | Audio for single words and sound pairs, where allowed | Set per file | https://commons.wikimedia.org |
-| Piper voices (anna, berta, imre) | Speech made while the site is used, and extra voices for sound pairs | CC0 | https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU |
+| FrequencyWords (OpenSubtitles) | Word frequency ranks and level word lists ([levels.tsv](app/content/wordlists/levels.tsv), our own estimate, shared under CC BY-SA 4.0), and which form of a word is the usual one ([usual-forms.tsv](app/content/wordlists/usual-forms.tsv), same licence) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://github.com/hermitdave/FrequencyWords |
+| Tatoeba | Example sentences with English translations (text unchanged; [sample](app/scripts/dict/sample-sentences.jsonl)), and their audio where allowed | Text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) (a few [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)), sentence and translation each credited to their author; audio set by each contributor. The sample file is not under this repository's MIT licence | https://tatoeba.org |
+| Wikimedia Commons recordings | Audio for single words and sound pairs, where allowed; converted to MP3, with a short silence added, each credited where it plays. Sound-pair authors, licences and files are also listed on `/credits` | CC0, CC BY or CC BY-SA, set per file | https://commons.wikimedia.org |
+| Mozilla Common Voice 17.0 (Hungarian) | Transcripts for testing speech recognition | CC0 | https://commonvoice.mozilla.org |
 | ts-fsrs | Review scheduler | MIT | https://github.com/open-spaced-repetition/ts-fsrs |
 | Plots of works by Benedek Elek and Móra Ferenc | Stories retold in new words; no file is copied | Public domain | https://mek.oszk.hu |
 | Inter typeface | The site's lettering | SIL Open Font Licence 1.1 | https://rsms.me/inter/ |
-| ElevenLabs | Spoken audio served on the site | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |
+| OpenAI image generation through Codex | Making the illustrations | OpenAI terms of use | https://openai.com/policies/row-terms-of-use/ |
+| ElevenLabs | Spoken audio served on the site, and spoken replies in conversations, made when a learner asks to hear one (voices Vica, Miklós, Noémi, Csaba, Zsófia and Attila) | ElevenLabs plan terms | https://elevenlabs.io/terms-of-use |

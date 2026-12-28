@@ -1,6 +1,6 @@
 id: a2-weather-seasons
 title: "Weather & seasons: Milyen idő van?"
-version: 1
+version: 3
 position: 1
 status: reviewed
 provenance:
@@ -17,10 +17,17 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a2-transport-travel]
 sources:
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó), time adverbs (tavasszal, nyáron, ősszel, télen)"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), weather and seasons"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), weather expressions"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Közel és távol”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [weather]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Milyen idő van?"
+  - "Húsz fok van"
+  - "Süt a nap"
+  - "Esik az eső"
+  - "Hideg van, mínusz öt fok"
 blocks:
   - type: prose
     payload:
@@ -34,6 +41,7 @@ blocks:
         left out (Hideg van, mínusz öt fok). Note that
         idő means both 'weather' and 'time'.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -47,6 +55,7 @@ blocks:
         - ["Húsz fok van.", "It's twenty degrees."]
         - ["Mínusz öt fok van.", "It's minus five degrees."]
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["Season", "'in' that season (learn these four)", "Example"]
       rows:
@@ -79,6 +88,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:eso"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Esik az eső' means:"
       options: ["It's raining.", "It's snowing.", "The sun is shining."]

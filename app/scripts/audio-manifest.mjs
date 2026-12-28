@@ -5,13 +5,15 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { audioId, audioUrlFor, VOICE_KEYS } from './audio-lib.mjs';
+import { audioId, audioUrlFor, PAIR_VOICES, VOICE_KEYS } from './audio-lib.mjs';
 
 /**
  * @typedef {{ voice: string, sha256: string, bundle?: string, source?: string, author?: string,
- *             licence?: string, sourceUrl?: string }} Clip
+ *             licence?: string, licenceUrl?: string, sourceUrl?: string, qa?: 'pass' | 'flagged' | 'listen',
+ *             heard?: string, why?: string, tries?: number }} Clip
  *   `bundle` is only set when it differs from the entry's (a voice added later);
- *   the last four are for recordings that are not generated.
+ *   `source` to `sourceUrl` are for recordings that are not generated; the last four
+ *   are written by audio-qa.mjs (`heard` and `why` describe a clip that failed).
  * @typedef {{ text: string, chars: number, bundle: string, files: Clip[] }} Entry
  * @typedef {Record<string, Entry>} Manifest
  */
@@ -81,15 +83,19 @@ export function addClip(manifest, { text, bundle, ...clip }) {
  * read: the file need not be on this machine.
  * @param {Manifest} manifest
  * @param {string} text
- * @param {'paired' | 'single'} kind single takes the `n` clip, or the pair if another type made one
+ * @param {import('./audio-lib.mjs').VoiceKind} kind single takes the `n` clip, male the `m` clip (whose address is
+ *   never swapped); both take the pair if another type made one. dialogue takes the `d` clip and nothing else;
+ *   every needs all of PAIR_VOICES, and gives the `f` clip
  * @param {string} context
  */
 export function requireAudio(manifest, text, kind, context) {
   const id = audioId(text);
   if (kind === 'single' && hasVoice(manifest, id, 'n')) return audioUrlFor(text, 'n');
-  const missing = ['f', 'm'].filter((voice) => !hasVoice(manifest, id, voice));
-  if (!missing.length) return audioUrlFor(text, 'f');
-  const voices = kind === 'single' ? 'n' : missing.join(' and ');
+  if (kind === 'male' && hasVoice(manifest, id, 'm')) return audioUrlFor(text, 'm');
+  if (kind === 'dialogue' && hasVoice(manifest, id, 'd')) return audioUrlFor(text, 'd');
+  const missing = (kind === 'every' ? PAIR_VOICES : ['f', 'm']).filter((voice) => !hasVoice(manifest, id, voice));
+  if (!missing.length && kind !== 'dialogue') return audioUrlFor(text, 'f');
+  const voices = kind === 'dialogue' ? 'd' : kind === 'single' ? 'n' : kind === 'male' ? 'm' : missing.join(' and ');
   throw new Error(`${context}: missing ${voices} audio for "${text}" (id ${id}) in ${MANIFEST_PATH} — run npm run audio:generate`);
 }
 

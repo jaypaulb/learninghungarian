@@ -1,0 +1,261 @@
+# Written by scripts/gen-quantity-drills.mjs. Change the script, not this file.
+id: drill-times-by-ear
+title: Clock times by ear
+skill: numbers
+level: A2
+version: 1
+status: reviewed
+sources:
+  - A magyar helyesírás szabályai, 12th edition (AkH 12), §291 (writing numbers in words) and §295 (dates)
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
+provenance:
+  authoredBy: claude-sonnet-5-6
+  validatedBy: codex (OpenAI)
+  validatedOn: 2026-12-28
+  moeVerdict: "pass: the Hungarian; the answer-judging findings were fixed"
+frames:
+  - id: bank
+    ask: listen
+    of: time
+    write: true
+    items:
+      - hu: egy óra
+        en: 1:00
+        value: 1:00
+        voice: n
+      - hu: negyed kettő
+        en: 1:15
+        value: 1:15
+        voice: m
+      - hu: fél kettő
+        en: 1:30
+        value: 1:30
+        voice: n
+      - hu: háromnegyed kettő
+        en: 1:45
+        value: 1:45
+        voice: m
+      - hu: egy óra öt perc
+        en: 1:05
+        value: 1:05
+        voice: n
+      - hu: két óra
+        en: 2:00
+        value: 2:00
+        voice: m
+      - hu: negyed három
+        en: 2:15
+        value: 2:15
+        voice: n
+      - hu: fél három
+        en: 2:30
+        value: 2:30
+        voice: m
+      - hu: háromnegyed három
+        en: 2:45
+        value: 2:45
+        voice: n
+      - hu: két óra tíz perc
+        en: 2:10
+        value: 2:10
+        voice: m
+      - hu: három óra
+        en: 3:00
+        value: 3:00
+        voice: n
+      - hu: negyed négy
+        en: 3:15
+        value: 3:15
+        voice: m
+      - hu: fél négy
+        en: 3:30
+        value: 3:30
+        voice: n
+      - hu: háromnegyed négy
+        en: 3:45
+        value: 3:45
+        voice: m
+      - hu: három óra húsz perc
+        en: 3:20
+        value: 3:20
+        voice: n
+      - hu: négy óra
+        en: 4:00
+        value: 4:00
+        voice: m
+      - hu: negyed öt
+        en: 4:15
+        value: 4:15
+        voice: n
+      - hu: fél öt
+        en: 4:30
+        value: 4:30
+        voice: m
+      - hu: háromnegyed öt
+        en: 4:45
+        value: 4:45
+        voice: n
+      - hu: négy óra huszonöt perc
+        en: 4:25
+        value: 4:25
+        voice: m
+      - hu: öt óra
+        en: 5:00
+        value: 5:00
+        voice: n
+      - hu: negyed hat
+        en: 5:15
+        value: 5:15
+        voice: m
+      - hu: fél hat
+        en: 5:30
+        value: 5:30
+        voice: n
+      - hu: háromnegyed hat
+        en: 5:45
+        value: 5:45
+        voice: m
+      - hu: öt óra harmincöt perc
+        en: 5:35
+        value: 5:35
+        voice: n
+      - hu: hat óra
+        en: 6:00
+        value: 6:00
+        voice: m
+      - hu: negyed hét
+        en: 6:15
+        value: 6:15
+        voice: n
+      - hu: fél hét
+        en: 6:30
+        value: 6:30
+        voice: m
+      - hu: háromnegyed hét
+        en: 6:45
+        value: 6:45
+        voice: n
+      - hu: hat óra negyven perc
+        en: 6:40
+        value: 6:40
+        voice: m
+      - hu: hét óra
+        en: 7:00
+        value: 7:00
+        voice: n
+      - hu: negyed nyolc
+        en: 7:15
+        value: 7:15
+        voice: m
+      - hu: fél nyolc
+        en: 7:30
+        value: 7:30
+        voice: n
+      - hu: háromnegyed nyolc
+        en: 7:45
+        value: 7:45
+        voice: m
+      - hu: hét óra ötven perc
+        en: 7:50
+        value: 7:50
+        voice: n
+      - hu: nyolc óra
+        en: 8:00
+        value: 8:00
+        voice: m
+      - hu: negyed kilenc
+        en: 8:15
+        value: 8:15
+        voice: n
+      - hu: fél kilenc
+        en: 8:30
+        value: 8:30
+        voice: m
+      - hu: háromnegyed kilenc
+        en: 8:45
+        value: 8:45
+        voice: n
+      - hu: nyolc óra ötvenöt perc
+        en: 8:55
+        value: 8:55
+        voice: m
+      - hu: kilenc óra
+        en: 9:00
+        value: 9:00
+        voice: n
+      - hu: negyed tíz
+        en: 9:15
+        value: 9:15
+        voice: m
+      - hu: fél tíz
+        en: 9:30
+        value: 9:30
+        voice: n
+      - hu: háromnegyed tíz
+        en: 9:45
+        value: 9:45
+        voice: m
+      - hu: kilenc óra két perc
+        en: 9:02
+        value: 9:02
+        voice: n
+      - hu: tíz óra
+        en: 10:00
+        value: 10:00
+        voice: m
+      - hu: negyed tizenegy
+        en: 10:15
+        value: 10:15
+        voice: n
+      - hu: fél tizenegy
+        en: 10:30
+        value: 10:30
+        voice: m
+      - hu: háromnegyed tizenegy
+        en: 10:45
+        value: 10:45
+        voice: n
+      - hu: tíz óra tizenkét perc
+        en: 10:12
+        value: 10:12
+        voice: m
+      - hu: tizenegy óra
+        en: 11:00
+        value: 11:00
+        voice: n
+      - hu: negyed tizenkettő
+        en: 11:15
+        value: 11:15
+        voice: m
+      - hu: fél tizenkettő
+        en: 11:30
+        value: 11:30
+        voice: n
+      - hu: háromnegyed tizenkettő
+        en: 11:45
+        value: 11:45
+        voice: m
+      - hu: tizenegy óra huszonkét perc
+        en: 11:22
+        value: 11:22
+        voice: n
+      - hu: tizenkét óra
+        en: 12:00
+        value: 12:00
+        voice: m
+      - hu: negyed egy
+        en: 12:15
+        value: 12:15
+        voice: n
+      - hu: fél egy
+        en: 12:30
+        value: 12:30
+        voice: m
+      - hu: háromnegyed egy
+        en: 12:45
+        value: 12:45
+        voice: n
+      - hu: tizenkét óra harminckét perc
+        en: 12:32
+        value: 12:32
+        voice: m

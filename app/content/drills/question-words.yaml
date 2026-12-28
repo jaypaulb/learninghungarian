@@ -1,0 +1,98 @@
+id: drill-question-words
+title: "Ask for it: who, what, where, when"
+skill: question-words
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: where-live
+    ask: choice
+    hu: "___ laksz? — Budapesten."
+    en: "Where do you live? — In Budapest."
+    options: ["Hol", "Hova", "Honnan"]
+    answer: "Hol"
+    why: "Where something is: hol."
+  - id: where-to
+    ask: choice
+    hu: "___ mész? — Az iskolába."
+    en: "Where are you going? — To school."
+    options: ["Hova", "Hol", "Honnan"]
+    answer: "Hova"
+    why: "Where to: hova."
+  - id: where-from
+    ask: choice
+    hu: "___ jössz? — Londonból."
+    en: "Where are you coming from? — From London."
+    options: ["Honnan", "Hova", "Hol"]
+    answer: "Honnan"
+    why: "Where from: honnan."
+  - id: when
+    ask: choice
+    hu: "___ indul a vonat? — Tíz órakor."
+    en: "When does the train leave? — At ten o’clock."
+    options: ["Mikor", "Hol", "Miért"]
+    answer: "Mikor"
+    why: "A time: mikor."
+  - id: why
+    ask: choice
+    hu: "___ tanulsz magyarul? — Mert Magyarországon élek."
+    en: "Why are you learning Hungarian? — Because I live in Hungary."
+    options: ["Miért", "Mikor", "Hol"]
+    answer: "Miért"
+    why: "A reason: miért."
+  - id: who
+    ask: choice
+    hu: "___ ez? — Ő Anna."
+    en: "Who is this? — She is Anna."
+    options: ["Ki", "Mi", "Kit"]
+    answer: "Ki"
+    why: "A person: ki."
+  - id: whom
+    ask: choice
+    hu: "___ vársz? — Annát."
+    en: "Who are you waiting for? — For Anna."
+    options: ["Kit", "Ki", "Mit"]
+    answer: "Kit"
+    why: "The answer has -t, so the question has it too: kit."
+  - id: what-object
+    ask: choice
+    hu: "___ kérsz? — Egy kávét."
+    en: "What would you like? — A coffee."
+    options: ["Mit", "Mi", "Kit"]
+    answer: "Mit"
+    why: "The answer has -t, so the question has it too: mit."
+  - id: how-many
+    ask: choice
+    hu: "___ almát kérsz? — Kettőt."
+    en: "How many apples would you like? — Two."
+    options: ["Hány", "Mikor", "Melyik"]
+    answer: "Hány"
+    why: "A number of things: hány."
+  - id: what-like
+    ask: choice
+    hu: "___ idő van? — Hideg van."
+    en: "What is the weather like? — It is cold."
+    options: ["Milyen", "Hány", "Melyik"]
+    answer: "Milyen"
+    why: "What something is like: milyen."
+  - id: which-one
+    ask: choice
+    hu: "___ táskát kéred? — A pirosat."
+    en: "Which bag would you like? — The red one."
+    options: ["Melyik", "Hány", "Mennyi"]
+    answer: "Melyik"
+    why: "One out of several: melyik."
+  - id: to-whom
+    ask: choice
+    hu: "___ írsz? — Péternek."
+    en: "Who are you writing to? — To Péter."
+    options: ["Kinek", "Kit", "Ki"]
+    answer: "Kinek"
+    why: "To Péter is Péternek, so ask in the same case: kinek."

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Prepares this worktree for development and tests. Safe to run repeatedly, and
 # safe when several worktrees run it at the same moment.
-#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
+#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
 #   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
+#   scripts/dev-setup.sh --with-dictionary  imports the full dictionary (44 MB, from the private assets repository)
+#   scripts/dev-setup.sh --raw-dictionary   the same from the raw 3 GB extract, for a newer source
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -14,12 +16,15 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
+dictionary=sample
 with_nlp=0
 for option in "$@"; do
   case "$option" in
     --reset-db) reset=1 ;;
+    --with-dictionary) dictionary=full ;;
+    --raw-dictionary) dictionary=raw ;;
     --with-nlp) with_nlp=1 ;;
-    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-nlp]" ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp]" ;;
   esac
 done
 
@@ -128,12 +133,44 @@ npm ci
 step "Database migrations"
 npm run db:migrate || die "the migrations failed.
 If you regenerated a migration, the old one may already be applied here. Run: scripts/dev-setup.sh --reset-db"
+step "Dictionary ($dictionary)"
+cache="$HOME/.cache/magyarul"
+if [ "$dictionary" = full ]; then
+  release=data-wiktionary-hu-2026-10-30
+  full="$cache/wiktionary-hu-2026-10-30.jsonl.gz"
+  if [ ! -f "$full" ]; then
+    mkdir -p "$cache"
+    # Into its own folder first, so that no run ever reads a half-written file.
+    part="$(mktemp -d "$cache/download.XXXXXX")"
+    echo "Fetching the Hungarian extract (44 MB)"
+    gh release download "$release" -R jaypaulb/learninghungarian-assets -p '*.jsonl.gz' -D "$part" ||
+      die "the download failed. It needs gh with access to the private assets repository."
+    mv "$part"/*.jsonl.gz "$full"
+    rmdir "$part"
+  fi
+  npm run dict:import -- --file "$full"
+elif [ "$dictionary" = raw ]; then
+  full="$cache/raw-wiktextract-data.jsonl.gz"
+  mkdir -p "$cache"
+  if [ ! -f "$full" ]; then
+    curl -fL --retry 3 -C - --progress-bar -o "$full.part" https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz ||
+      die "the download failed. Run this again to resume it."
+    mv "$full.part" "$full"
+  fi
+  npm run dict:import -- --file "$full"
+else
+  npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
+fi
+step "Example sentences (sample)"
+npm run dict:sentences:import -- --file scripts/dict/sample-sentences.jsonl --unless-full
+# After the dictionary, which the importer checks the drills against.
 step "Content"
 npm run content:import || die "the content import failed.
 If it says the content changed but the version did not, bump 'version:' in that file.
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
 step "Playwright browsers"
 npx playwright install chromium firefox
+cd ..
 
 cat <<MSG
 

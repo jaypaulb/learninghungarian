@@ -1,0 +1,78 @@
+# Names and loanwords `content:qa` accepts anywhere: `word # why`, one per line.
+# See docs/content-authoring.md, "Content checks".
+Paul # the English name of the learner's character in dialogues and emails
+Smith # that character's surname
+café # English loanword used in English text
+David # a name in a model answer of the writing tasks
+Kate # a name in a model answer of the writing tasks
+Sam # a name in a model answer of the writing tasks
+Nina # a name in a model answer of the writing tasks
+Julie # a name in a model answer of the writing tasks
+Peter # a name in a model answer of the writing tasks
+Dan # a name in a model answer of the writing tasks
+Brown # a name in a model answer of the writing tasks
+Galway # a name in a model answer of the writing tasks
+Sean # a name in a model answer of the writing tasks
+Sarah # a name in a model answer of the writing tasks
+Emily # a name in a model answer of the writing tasks
+Carter # a name in a model answer of the writing tasks
+Edinburgh # a name in a model answer of the writing tasks
+Helen # a name in a model answer of the writing tasks
+Evans # a name in a model answer of the writing tasks
+Rachel # a name in a model answer of the writing tasks
+Green # a name in a model answer of the writing tasks
+Olivia # a name in a model answer of the writing tasks
+Harris # a name in a model answer of the writing tasks
+Rossi # a name in a model answer of an ECL B2 paper
+Larsen # a name in a model answer of an ECL B2 paper
+# Real words hunspell lacks, allowed only in the list that teaches or excludes them.
+bee @ content/wordlists/themes/sound-words.txt # sound word
+vau @ content/wordlists/themes/sound-words.txt # sound word
+brekeke @ content/wordlists/themes/sound-words.txt # sound word
+csing @ content/wordlists/themes/sound-words.txt # sound word
+háp @ content/wordlists/themes/sound-words.txt # sound word
+mú @ content/wordlists/themes/sound-words.txt # sound word
+röf @ content/wordlists/themes/sound-words.txt # sound word
+zümm @ content/wordlists/themes/sound-words.txt # sound word
+basz @ content/wordlists/excluded.tsv # swear word, kept off the level lists
+bazmeg @ content/wordlists/excluded.tsv # swear word, kept off the level lists
+kb @ content/exams/ecl/b1-paper-3.yaml # "about", an abbreviation a learner may write in a short answer
+teásdoboz @ content/exams/ecl/b2-paper-2.yaml # tea tin
+teásdobozban @ content/exams/ecl/b2-paper-2.yaml # tea tin
+kistestvére @ content/exams/ecl/b2-paper-3.yaml # younger brother or sister
+kistestvérére @ content/exams/ecl/b2-paper-3.yaml # younger brother or sister
+egyhónapos @ content/exams/ecl/b2-paper-3.yaml # one month long, one word by AkH 12
+egyhónaposat @ content/exams/ecl/b2-paper-3.yaml # one month long, one word by AkH 12
+Vau @ content/stories/A1/hol-a-hold.yaml # the dog's sound
+Brekeke @ content/stories/A1/hol-a-hold.yaml # the frog's sound
+Csobb @ content/stories/A1/hol-a-hold.yaml # the sound of a splash
+Vau @ content/stories/A1/meg-egy-kicsit.yaml # the dog's sound
+Görgei @ content/stories/B1/egy-esos-nap-marciusban.yaml # Artúr Görgei, general in 1849
+Sofia @ content/stories/B1/harom-piros-nap.yaml # first name of the Spanish character
+Sofiának @ content/stories/B1/harom-piros-nap.yaml # the same name with -nak
+Vau @ content/stories/A1/van-meg-hely.yaml # the dog's sound
+Brekeke @ content/stories/A1/van-meg-hely.yaml # the frog's sound
+Háp @ content/stories/A1/van-meg-hely.yaml # the duck's sound
+háp @ content/stories/A1/van-meg-hely.yaml # the duck's sound
+Vau @ content/stories/A1/dorog-az-eg.yaml # the dog's sound
+Brekeke @ content/stories/A1/dorog-az-eg.yaml # the frog's sound
+Hrrr @ content/stories/A1/meg-egy-mese.yaml # a snore
+Vau @ content/stories/A1/huhu.yaml # the dog's sound
+Brekeke @ content/stories/A1/huhu.yaml # the frog's sound
+Huhú @ content/stories/A1/huhu.yaml # the owl's sound
+Vau @ content/stories/A1/az-elso-ho.yaml # the dog's sound
+Brekeke @ content/stories/A1/az-elso-ho.yaml # the frog's sound
+Aranyéknál @ content/stories/B1/a-ket-kolto.yaml # the Arany family, at their place
+Aranyékhoz @ content/stories/B1/a-ket-kolto.yaml # the Arany family, to their place
+Vau @ content/stories/A1/pszt.yaml # the dog's sound
+Brekeke @ content/stories/A1/pszt.yaml # the frog's sound
+Vau @ content/stories/A1/csillag-a-kertben.yaml # the dog's sound
+Brekeke @ content/stories/A1/csillag-a-kertben.yaml # the frog's sound
+Csosz @ content/stories/A1/csillag-a-kertben.yaml # the sound of slippers
+csosz @ content/stories/A1/csillag-a-kertben.yaml # the sound of slippers
+Húúú @ content/stories/A1/fuj-a-szel.yaml # the sound of the wind
+Csobb @ content/stories/A1/fuj-a-szel.yaml # the sound of a splash
+Brekeke @ content/stories/A1/fuj-a-szel.yaml # the frog's sound
+Bee @ content/stories/A1/harom-barany.yaml # a sheep's sound
+Vau @ content/stories/A1/jo-ejszakat-sun.yaml # the dog's sound
+Brekeke @ content/stories/A1/jo-ejszakat-sun.yaml # the frog's sound

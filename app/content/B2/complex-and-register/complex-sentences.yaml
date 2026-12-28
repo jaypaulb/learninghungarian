@@ -1,6 +1,6 @@
 id: b2-complex-sentences
 title: "Complex sentences: although, because, so, if"
-version: 1
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -17,10 +17,16 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [b2-passive-impersonal]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on conjunctions and subordinate clauses"
-  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), subordination and complement clauses"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), linking sentences"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B1+ (Pécsi Tudományegyetem), chapter “Miben segíthetek?”"
 defaultSkills: [complex-sentences]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Anna dolgozik, Péter viszont pihen"
+  - "Bár esett az eső, elmentünk sétálni"
+  - "Örülök, hogy jössz"
+  - "Annyit tudok, hogy holnap jön"
 blocks:
   - type: prose
     payload:
@@ -39,6 +45,7 @@ blocks:
         normally follows the main clause; mivel (since, as) can open the
         sentence.
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Word", "Meaning", "Example"]
       rows:
@@ -97,6 +104,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:bar"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Bár esett az eső, elmentünk sétálni.' What does bár mean here?"
       options: ["although", "because", "so", "after"]

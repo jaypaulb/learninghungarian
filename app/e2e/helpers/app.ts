@@ -30,7 +30,9 @@ export async function buildApp(cwd: string) {
  */
 export async function startApp(
   overrides: Record<string, string | undefined>,
-  cwd = APP
+  cwd = APP,
+  stderr: 'inherit' | 'pipe' = 'inherit', // 'pipe' to read what the app logs
+  stdout: 'ignore' | 'pipe' = 'ignore' // 'pipe' only if it is read: a full pipe stops the app
 ): Promise<{ url: string; app: ChildProcess }> {
   const port = await new Promise<number>((resolve) => {
     const probe = createServer().listen(0, '127.0.0.1', () => {
@@ -45,7 +47,7 @@ export async function startApp(
     if (value === undefined) delete env[name];
     else env[name] = value;
   }
-  const app = spawn(process.execPath, ['build'], { cwd, env, stdio: ['ignore', 'ignore', 'inherit'] });
+  const app = spawn(process.execPath, ['build'], { cwd, env, stdio: ['ignore', stdout, stderr] });
   await expect.poll(() => fetch(`${url}/health`).then((r) => r.status, () => 0), { timeout: 20_000 }).toBe(200);
   return { url, app };
 }

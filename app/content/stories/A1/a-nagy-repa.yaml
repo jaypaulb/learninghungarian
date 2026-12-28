@@ -1,0 +1,240 @@
+id: story-a-nagy-repa
+title: "A nagy répa"
+titleEn: "The giant carrot"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Retelling in new sentences of the folk tale of the giant turnip"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "A kertben van egy répa. Nagy, nagyon nagy répa!"
+    en: "There is a carrot in the garden. A big, very big carrot!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+  - id: s2
+    hu: "Nagypapa húz. Húz, húz, de a répa nem jön ki!"
+    en: "Grandpa pulls. He pulls and pulls, but the carrot won't come out!"
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "Húz", g: "pulls", lemma: "húz" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki", pos: "prefix" }
+  - id: s3
+    hu: "– Nagymama, segítesz?"
+    en: "\"Grandma, will you help?\""
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "segítesz", g: "you help", lemma: "segít", parts: ["segít", "esz"] }
+  - id: s4
+    hu: "Nagypapa húz, Nagymama is húz. De a répa nem jön ki!"
+    en: "Grandpa pulls, and Grandma pulls too. But the carrot won't come out!"
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki", pos: "prefix" }
+  - id: s5
+    hu: "– Juli, segítesz?"
+    en: "\"Juli, will you help?\""
+    tokens:
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "segítesz", g: "you help", lemma: "segít", parts: ["segít", "esz"] }
+  - id: s6
+    hu: "Juli is húz. De a répa nem jön ki!"
+    en: "Juli pulls too. But the carrot won't come out!"
+    tokens:
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki", pos: "prefix" }
+  - id: s7
+    hu: "Jön a kutya. Jön a macska. Már ők is húznak."
+    en: "The dog comes. The cat comes. Now they are pulling too."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "Már", g: "now, already", lemma: "már" }
+      - { t: "ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "húznak", g: "pull", lemma: "húz", parts: ["húz", "nak"] }
+  - id: s8
+    hu: "De a répa nem jön ki!"
+    en: "But the carrot won't come out!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "ki", g: "out", lemma: "ki", pos: "prefix" }
+  - id: s9
+    hu: "– Én is segítek!"
+    en: "\"I'll help too!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "segítek", g: "I'll help", lemma: "segít", parts: ["segít", "ek"] }
+  - id: s10
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s11
+    hu: "– Egy kis egér!"
+    en: "\"A little mouse!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "egér", g: "mouse", lemma: "egér" }
+  - id: s12
+    hu: "– Te? De te nagyon kicsi vagy! – A macska nevet."
+    en: "\"You? But you are very small!\" The cat laughs."
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s13
+    hu: "– Kicsi vagyok, de erős!"
+    en: "\"I'm small, but strong!\""
+    tokens:
+      - { t: "Kicsi", g: "small", lemma: "kicsi" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "erős", g: "strong", lemma: "erős" }
+  - id: s14
+    hu: "Most mindenki húz. Egy, kettő, három!"
+    en: "Now everyone pulls. One, two, three!"
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "húz", g: "pulls", lemma: "húz" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "három", g: "three", lemma: "három" }
+  - id: s15
+    hu: "– Jön! Jön a répa!"
+    en: "\"It's coming! The carrot is coming out!\""
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+  - id: s16
+    hu: "Hétfő: répa. Kedd: répa. Szerda: répa. Csütörtök: répa!"
+    en: "Monday: carrot. Tuesday: carrot. Wednesday: carrot. Thursday: carrot!"
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "Kedd", g: "Tuesday", lemma: "kedd" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "Szerda", g: "Wednesday", lemma: "szerda" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "Csütörtök", g: "Thursday", lemma: "csütörtök" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+  - id: s17
+    hu: "– Ma is répa van? – Juli szomorú."
+    en: "\"Are we having carrot again today?\" Juli is sad."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "van", g: "is there", lemma: "van" }
+      - { t: "Juli", g: "Juli", name: true }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+  - id: s18
+    hu: "Csak az egér boldog."
+    en: "Only the mouse is happy."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egér", g: "mouse", lemma: "egér" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+  - id: s19
+    hu: "– Még egy kis répát kérek!"
+    en: "\"A little more carrot, please!\""
+    tokens:
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "répát", g: "carrot (object)", lemma: "répa", parts: ["répá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the garden?"
+      options: ["A big mouse", "A very big carrot", "A strong man"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who offers to help after the dog and the cat?"
+      options: ["The cat", "Juli", "The mouse"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the mouse say?"
+      options: ["It is small but strong.", "It is tired.", "It doesn't like carrots."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is Juli sad?"
+      options: ["There is no carrot.", "There is carrot every day.", "The cat laughs at her."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Segítesz?", en: "Will you help?" }
+  - { n: 2, hu: "Én is segítek!", en: "I'll help too!" }
+  - { n: 3, hu: "Kicsi vagyok, de erős!", en: "I'm small, but strong!" }
+  - { n: 4, hu: "Még egy kis répát kérek!", en: "A little more carrot, please!" }

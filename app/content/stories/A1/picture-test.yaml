@@ -1,0 +1,56 @@
+# A fixture of the browser tests of pictures and of reading aloud (e2e/reading-aloud.spec.ts).
+# A draft, so it never ships. Its sentences are published ones that already have audio, and its pictures are the mock exams'.
+id: story-picture-test
+title: "Péter nem alszik."
+titleEn: "Péter is not sleeping."
+level: A1
+series: bedtime
+position: 900
+version: 2
+status: draft
+minutes: 1
+newGrammar: [superessive]
+sentences:
+  - id: s1
+    hu: "Télen hideg van, és esik a hó."
+    en: "In winter it is cold, and it snows."
+    image:
+      file: exams/seasons-winter.webp
+      alt: Children building a snowman in front of a house in winter.
+      prompt: "The mock exam's picture: see image-manifest.json."
+      seed: 0
+    tokens:
+      - { t: "Télen", g: "in winter", lemma: "tél", parts: ["Tél", "en"] }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "esik", g: "falls", lemma: "esik" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+  - id: s2
+    hu: "A gyerekek itt vannak."
+    en: "The children are here."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vannak", g: "are", lemma: "van" }
+  - id: s3
+    hu: "Olvasok egy könyvet."
+    en: "I am reading a book."
+    image:
+      file: exams/free-time-reading.webp
+      alt: A woman reading a book in an armchair by a window with a cat beside her.
+      prompt: "The mock exam's picture: see image-manifest.json."
+      seed: 0
+    tokens:
+      - { t: "Olvasok", g: "I read", lemma: "olvas", parts: ["Olvas", "ok"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+  - id: s4
+    hu: "Péter nem alszik."
+    en: "Péter is not sleeping."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }

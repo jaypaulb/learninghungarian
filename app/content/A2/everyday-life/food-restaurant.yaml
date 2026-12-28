@@ -1,6 +1,6 @@
 id: a2-food-restaurant
 title: "Food & ordering in a restaurant"
-version: 1
+version: 3
 position: 0
 status: reviewed
 provenance:
@@ -16,9 +16,12 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a1-accusative, a2-definite-conjugation]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters on the accusative case and on definite vs indefinite conjugation"
-  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009), units on the accusative and the definite conjugation"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapters “The case system” and “Verbs”"
+  - "Szita, Szilvia & Görbe, Tamás: Gyakorló magyar nyelvtan / A Practical Hungarian Grammar (Akadémiai Kiadó, 2009)"
 defaultSkills: [food-ordering]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Kérem az étlapot!"
 blocks:
   - type: prose
     payload:
@@ -28,6 +31,7 @@ blocks:
         thing you want in the accusative: 'Kérek egy sört.' (A beer, please.)
         Everything from the menu takes the -t ending you already know.
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Hungarian", "English", "As object (-t)"]
       rows:
@@ -70,6 +74,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "The waiter asks 'Mit kér?'. What does it mean?"
       options: ["What would you like?", "How much is it?", "Where are you going?"]

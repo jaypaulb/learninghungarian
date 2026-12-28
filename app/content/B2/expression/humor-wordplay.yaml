@@ -1,6 +1,6 @@
 id: b2-humor-wordplay
 title: "Humour and wordplay"
-version: 1
+version: 2
 position: 2
 status: reviewed
 provenance:
@@ -17,9 +17,9 @@ skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [b2-literature-poetry]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), pronunciation: vowel and consonant length"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), everyday spoken Hungarian"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK B2+ (Pécsi Tudományegyetem), chapter “Egyedül nem megy”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [wordplay]
 blocks:
   - type: prose
@@ -34,6 +34,7 @@ blocks:
         delivery it can mean anything from 'OK' to 'really good'. About
         something clearly good, it is understated praise.
   - type: table
+    lang: [hu, en, en, hu, en]
     payload:
       headers: ["Word", "Meaning 1", "Meaning 2", "Pun", "English"]
       rows:
@@ -78,6 +79,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:var"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'A vár vár.' means:"
       options: ["The castle is waiting.", "The castle, the castle.", "Wait, wait!"]
@@ -85,6 +87,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:understatement-nem-rossz"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "After a great concert, Anna smiles and says 'Nem volt rossz.' She means:"
       options:

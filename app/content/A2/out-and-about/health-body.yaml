@@ -1,6 +1,6 @@
 id: a2-health-body
 title: "Health & the body: Fáj a fejem"
-version: 1
+version: 3
 position: 2
 status: reviewed
 provenance:
@@ -17,10 +17,15 @@ skills: [reading, writing, listening, speaking]
 minutes: 30
 prerequisites: [a2-weather-seasons, a2-possession]
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), possessive suffixes"
-  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), the body and health"
-  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), at the doctor's"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Szita, Szilvia & Pelcz, Katalin: MagyarOK A2+ (Pécsi Tudományegyetem), chapter “Fő az egészség!”"
+  - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge)"
 defaultSkills: [health-body]
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Fáj a fejem"
+  - "Fáj a szemem"
+  - "Kék a szeme"
 blocks:
   - type: prose
     payload:
@@ -30,6 +35,7 @@ blocks:
         the head-my'. The ending is the 'my' ending from the possession
         lesson. Watch two stems that change: torok → a torkom, kéz → a kezem.
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Body part", "'my …'", "English"]
       rows:
@@ -43,6 +49,7 @@ blocks:
         - ["kéz", "a kezem", "hand(s)"]
         - ["láb", "a lábam", "leg(s), foot/feet"]
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -78,6 +85,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["vocab:faj"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Fáj a fejem' means:"
       options: ["My head hurts.", "My stomach hurts.", "I have a fever."]

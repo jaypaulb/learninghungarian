@@ -1,0 +1,187 @@
+id: story-harom-barany
+title: "Három bárány"
+titleEn: "Three sheep"
+level: A1
+series: bedtime
+position: 11
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["ugrik", "fáradt"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Éjszaka van. Péter nem alszik."
+    en: "It is night. Péter is not asleep."
+    tokens:
+      - { t: "Éjszaka", g: "night", lemma: "éjszaka" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s2
+    hu: "– Egy bárány, két bárány, három bárány…"
+    en: "\"One sheep, two sheep, three sheep…\""
+    image:
+      file: stories/sheep-1-counting.webp
+      alt: "The boy awake in bed, and three sheep standing in his bedroom."
+      prompt: "Night in a cosy bedroom, moonlight. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, lies wide awake in a wooden bed under an amber blanket. On the rug beside the bed stand exactly three fluffy white sheep with brown faces, in a row, looking at him. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+  - id: s3
+    hu: "Az első bárány ugrik. Hopp!"
+    en: "The first sheep jumps. Hup!"
+    image:
+      file: stories/sheep-2-jump.webp
+      alt: "One sheep jumping over the bed while the boy watches."
+      prompt: "Night in a cosy bedroom, moonlight. Exactly one fluffy white sheep with a brown face jumps in a high arc over the foot of a wooden bed. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits in the bed under an amber blanket and points at it with one finger, smiling. One sheep and one boy, nobody else. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "ugrik", g: "jumps", lemma: "ugrik", parts: ["ugr", "ik"] }
+      - { t: "Hopp", g: "hup", sound: true }
+  - id: s4
+    hu: "– Egy!"
+    en: "\"One!\""
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+  - id: s5
+    hu: "A második bárány is ugrik. Hopp!"
+    en: "The second sheep jumps too. Hup!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ugrik", g: "jumps", lemma: "ugrik", parts: ["ugr", "ik"] }
+      - { t: "Hopp", g: "hup", sound: true }
+  - id: s6
+    hu: "– Kettő!"
+    en: "\"Two!\""
+    tokens:
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+  - id: s7
+    hu: "A harmadik bárány nem ugrik."
+    en: "The third sheep doesn't jump."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugrik", g: "jumps", lemma: "ugrik", parts: ["ugr", "ik"] }
+  - id: s8
+    hu: "– Bee! Én nem ugrom. Fáradt vagyok!"
+    en: "\"Baa! I'm not jumping. I'm tired!\""
+    image:
+      file: stories/sheep-3-tired.webp
+      alt: "One sheep lying on the rug beside the bed and yawning."
+      prompt: "Night in a cosy bedroom, moonlight. Exactly one fluffy white sheep with a brown face lies on a round rug beside a wooden bed and yawns with its mouth wide open. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, looks down at it from the bed in surprise. One sheep and one boy, nobody else. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Bee", g: "baa", sound: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ugrom", g: "I jump", lemma: "ugrik", parts: ["ugr", "om"] }
+      - { t: "Fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s9
+    hu: "Az első bárány is fáradt. A második bárány is fáradt."
+    en: "The first sheep is tired too. The second sheep is tired too."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+  - id: s10
+    hu: "– De én nem vagyok fáradt!"
+    en: "\"But I'm not tired!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+  - id: s11
+    hu: "Most a harmadik bárány számol."
+    en: "Now the third sheep counts."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "bárány", g: "sheep, lamb", lemma: "bárány" }
+      - { t: "számol", g: "counts", lemma: "számol" }
+  - id: s12
+    hu: "– Bee! Egy gyerek, két gyerek, három gyerek…"
+    en: "\"Baa! One child, two children, three children…\""
+    tokens:
+      - { t: "Bee", g: "baa", sound: true }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "gyerek", g: "child", lemma: "gyerek" }
+  - id: s13
+    hu: "Csend van. Péter alszik."
+    en: "It is quiet. Péter is asleep."
+    tokens:
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s14
+    hu: "– Bee! Jó éjszakát, Péter!"
+    en: "\"Baa! Good night, Péter!\""
+    image:
+      file: stories/sheep-4-asleep.webp
+      alt: "The boy and two sheep asleep, and the third sheep awake beside them."
+      prompt: "Night in a cosy bedroom, soft moonlight. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sleeps in a wooden bed under an amber blanket. On the rug right beside the bed are exactly three fluffy white sheep with brown faces: two sleep close together with closed eyes, and the third stands beside them awake, with open eyes, smiling at the boy. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Bee", g: "baa", sound: true }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "Péter", g: "Péter", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many sheep are there?"
+      options: ["One", "Two", "Three"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which sheep doesn't jump?"
+      options: ["The first", "The third", "The second"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the third sheep count?"
+      options: ["Children", "Sheep", "Stars"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Péter nem alszik.", en: "Péter is not asleep." }
+  - { n: 2, hu: "Fáradt vagyok!", en: "I'm tired!" }
+  - { n: 3, hu: "Csend van.", en: "It is quiet." }

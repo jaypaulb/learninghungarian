@@ -3,18 +3,22 @@
 #   scripts/verify.sh         everything
 #   scripts/verify.sh --fast  no browser steps
 set -euo pipefail
+# Playwright sets FORCE_COLOR. With NO_COLOR too, Node appends a warning to live-check output.
+unset NO_COLOR
 
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh
 source scripts/dev-env.sh
-# Tests use the mock, even when dev-env.sh found a running language service.
-unset NLP_BASE_URL
+# Tests use the mock, even when dev-env.sh found a running language service. The content checks
+# use the real one.
+nlp_url="${NLP_BASE_URL:-}"
+unset NLP_BASE_URL ELEVENLABS_API_KEY
 
-steps=(setup types unit stack browser a11y)
+steps=(setup types unit content stack browser a11y)
 fast=0
 case "${1:-}" in
   '') ;;
-  --fast) fast=1; steps=(setup types unit) ;;
+  --fast) fast=1; steps=(setup types unit content) ;;
   *) echo "verify.sh: unknown option '$1'. Usage: scripts/verify.sh [--fast]" >&2; exit 1 ;;
 esac
 
@@ -22,6 +26,7 @@ declare -A label=(
   [setup]='Setup is current'
   [types]='Type check'
   [unit]='Unit and database tests'
+  [content]='Content checks'
   [stack]='Test stack'
   [browser]='Browser tests'
   [a11y]='Accessibility tests'
@@ -33,6 +38,8 @@ finish() {
   local code=$? s
   trap - EXIT INT TERM
   if [ "$fast" = 0 ]; then scripts/test-stack.sh down || true; fi
+  local failures=''
+  [ ! -s "$tmp/failures" ] || failures="$(cat "$tmp/failures")"
   rm -rf "$tmp"
   printf '\nverify.sh summary (database %s, port %s, commit %s)\n\n' \
     "$LH_DB" "$LH_PORT" "$(git describe --always --dirty --exclude '*')"
@@ -43,9 +50,11 @@ finish() {
   done
   if [ "$code" = 0 ]; then
     [ "$fast" = 0 ] && printf '\nPASSED\n' || printf '\nPASSED (fast: the browser steps were not run)\n'
+    [ "${result[content]:-}" != PARTIAL ] || echo 'The content checks are PARTIAL: that step proves only what it says it checked.'
   elif [ "$code" = 130 ] || [ "$code" = 143 ]; then
     printf '\nINTERRUPTED: this run proves nothing. Run it again.\n'
   else
+    [ -z "$failures" ] || printf '\nFailed tests:\n%s\n' "$failures"
     printf '\nFAILED: the first error is above the summary.\n'
   fi
   exit "$code"
@@ -62,6 +71,11 @@ run() { # run <step> <command...>
   "$@"
   result[$s]=passed
   detail[$s]="${detail[$s]:+${detail[$s]}, }$((SECONDS - start)) s"
+}
+
+# failed_tests <step>: keeps the names and first errors of the step's failed tests for the end.
+failed_tests() {
+  (cd app && node scripts/failed-tests.mjs "$tmp/$1.json" "$tmp/$1.log") | sed "s/^/  ${label[$1]}: /" >> "$tmp/failures" || true
 }
 
 # counts <step> <report> <expression giving [passed, failed, skipped]>
@@ -87,16 +101,38 @@ setup_current() {
 
 unit() {
   local status=0
-  npm --prefix app run test:unit -- --reporter=default --reporter=json --outputFile.json="$tmp/unit.json" || status=$?
+  npm --prefix app run test:unit -- --reporter=default --reporter=json --outputFile.json="$tmp/unit.json" 2>&1 | tee "$tmp/unit.log" || status=$?
+  [ "$status" = 0 ] || failed_tests unit
   [ -s "$tmp/unit.json" ] || return 1
   counts unit "$tmp/unit.json" '[r.numPassedTests, r.numFailedTests, r.numPendingTests + r.numTodoTests]'
   return "$status"
 }
 
+content() {
+  local status=0 url=''
+  if [ -n "$nlp_url" ] && curl -sf -m 5 -o /dev/null "$nlp_url/health"; then
+    url="$nlp_url"
+  else
+    echo "content checks: language service not running, spelling is skipped (scripts/dev-setup.sh --with-nlp starts it)"
+  fi
+  result[content]=FAILED
+  NLP_BASE_URL="$url" npm --prefix app run content:qa || status=$?
+  # 2: no error in what was checked, but not everything was. It does not fail the run, nor pass.
+  case "$status" in
+    0) result[content]=passed ;;
+    2)
+      result[content]=PARTIAL
+      detail[content]='not everything was checked, see the PARTIAL lines above'
+      ;;
+    *) return "$status" ;;
+  esac
+}
+
 playwright() { # playwright <step> <playwright options...>
   local s="$1" status=0
   shift
-  PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$s.json" npm --prefix app run test:e2e -- --reporter=list,json "$@" || status=$?
+  PLAYWRIGHT_JSON_OUTPUT_NAME="$tmp/$s.json" npm --prefix app run test:e2e -- --reporter=list,json "$@" 2>&1 | tee "$tmp/$s.log" || status=$?
+  [ "$status" = 0 ] || failed_tests "$s"
   [ -s "$tmp/$s.json" ] || return 1
   counts "$s" "$tmp/$s.json" '[r.stats.expected, r.stats.unexpected + r.stats.flaky, r.stats.skipped]'
   return "$status"
@@ -105,6 +141,8 @@ playwright() { # playwright <step> <playwright options...>
 run setup setup_current
 run types npm --prefix app run check
 run unit unit
+printf '\n==> %s\n' "${label[content]}"
+content
 if [ "$fast" = 0 ]; then
   run stack scripts/test-stack.sh up
   run browser playwright browser --grep-invert @a11y
