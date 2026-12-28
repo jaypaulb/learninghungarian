@@ -117,32 +117,44 @@
 
   const pickRevisions = (ids: Iterable<string>) => Object.fromEntries([...ids].map((id) => [id, revisions[id]]));
 
+  const NOT_COUNTED = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
+
   async function save() {
     if (sending) return;
     sending = true;
-    while (unconfirmed.size) {
-      const id = unconfirmed.values().next().value!;
-      const revision = revisions[id];
-      const res = await post([id]);
-      if (res?.status === 409 || res?.status === 412) {
-        // Closed, or another account (412: AccountCheck.svelte did not even send it). The answer in hand was not taken, and the learner must hear it.
-        refused = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
-        if (res.status === 409) {
-          unconfirmed.clear(); // closed for good: nothing to bring back after a reload
-          keep();
+    try {
+      while (unconfirmed.size) {
+        const id = unconfirmed.values().next().value!;
+        const revision = revisions[id];
+        const res = await post([id]);
+        // Read before the revision is compared: the learner can change the answer during any `await`,
+        // and nothing may come between comparing and taking the answer off the list.
+        const reply = await res?.json().catch(() => null);
+        if (res?.status === 409 || res?.status === 412) {
+          // Closed, or another account (412: AccountCheck.svelte did not even send it). The answer in hand was not taken, and the learner must hear it.
+          refused = NOT_COUNTED;
+          if (res.status === 409 && reply?.code !== 'wrong_account') {
+            unconfirmed.clear(); // closed for good: nothing to bring back after a reload
+            keep();
+          }
+          return; // what is still on the list goes with the next answer
         }
-        return;
+        const taken = res?.ok && reply;
+        unsaved = !taken;
+        // Whatever else was not accepted is tried again, never dropped.
+        if (!taken) await new Promise((resolve) => setTimeout(resolve, 1000));
+        else {
+          if (refused === NOT_COUNTED) refused = ''; // signed in again: it counts after all
+          if (revisions[id] === revision) {
+            if (reply.stale.length) refused = 'A newer answer from another tab is the one saved.';
+            unconfirmed.delete(id);
+            keep();
+          }
+        }
       }
-      unsaved = !res?.ok;
-      // Whatever else was not accepted is tried again, never dropped.
-      if (!res?.ok) await new Promise((resolve) => setTimeout(resolve, 1000));
-      else if (revisions[id] === revision) {
-        if ((await res.json()).stale.length) refused = 'A newer answer from another tab is the one saved.';
-        unconfirmed.delete(id);
-        keep();
-      }
+    } finally {
+      sending = false;
     }
-    sending = false;
   }
 
   function answer(id: string, value: Answer) {

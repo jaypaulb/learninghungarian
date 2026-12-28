@@ -14,7 +14,7 @@ for (const path of ['/', '/learn', '/learn/a1-smoke-test', '/login']) {
 }
 
 test.describe('signed-in pages', () => {
-  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-a11y-${Date.now()}@example.com` } });
+  test.use({ extraHTTPHeaders: { 'X-Forwarded-User': `e2e-a11y-${crypto.randomUUID()}@example.com` } });
 
   for (const path of ['/tutor', '/account', '/assess/a1-assessment']) {
     test(`${path} has no serious accessibility violations`, { tag: '@a11y' }, async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe('admin pages', () => {
   test('/admin/feedback has no serious accessibility violations', { tag: '@a11y' }, async ({ page, request }) => {
     const res = await request.post('/api/feedback', {
       // a new learner on every run: one account may send five an hour
-      headers: { 'X-Forwarded-User': `e2e-a11y-feedback-${Date.now()}@example.com` },
+      headers: { 'X-Forwarded-User': `e2e-a11y-feedback-${crypto.randomUUID()}@example.com` },
       data: { lessonId: 'a1-smoke-test', message: 'Accessibility test suggestion.' }
     });
     expect(res.ok()).toBeTruthy();
@@ -56,7 +56,7 @@ test.describe('admin pages', () => {
 
   test('/admin/resets has no serious accessibility violations', { tag: '@a11y' }, async ({ page }) => {
     await page.goto('/forgot');
-    await page.getByLabel('Email').fill(`e2e-a11y-reset-${Date.now()}@example.com`);
+    await page.getByLabel('Email').fill(`e2e-a11y-reset-${crypto.randomUUID()}@example.com`);
     await page.getByRole('button', { name: 'Ask for a new password' }).click();
     await expect(page.getByTestId('forgot-sent')).toBeVisible();
     await page.goto('/admin/resets');
