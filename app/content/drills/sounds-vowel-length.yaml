@@ -1,0 +1,64 @@
+id: drill-sounds-vowel-length
+title: "Short or long vowel?"
+skill: vowel-length
+level: A1
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronunciation”"
+frames:
+  - id: which
+    ask: hear
+    why: "The strokes on á, é, í, ó, ú, ő and ű mark a long vowel. For a/á and e/é the sound itself changes too."
+    pairs: &pairs
+      - [{ hu: hat, en: "six" }, { hu: hát, en: "back (part of the body)" }]
+      - [{ hu: kar, en: "arm" }, { hu: kár, en: "damage" }]
+      - [{ hu: agy, en: "brain" }, { hu: ágy, en: "bed" }]
+      - [{ hu: part, en: "shore" }, { hu: párt, en: "party (in politics)" }]
+      - [{ hu: papa, en: "dad, grandpa" }, { hu: pápa, en: "pope" }]
+      - [{ hu: vagy, en: "or" }, { hu: vágy, en: "desire" }]
+      - [{ hu: arany, en: "gold" }, { hu: arány, en: "proportion" }]
+      - [{ hu: bal, en: "left" }, { hu: bál, en: "ball (a dance)" }]
+      - [{ hu: utal, en: "to refer to something" }, { hu: utál, en: "to hate" }]
+      - [{ hu: meg, en: "and (in sums and lists)" }, { hu: még, en: "still, yet" }]
+      - [{ hu: fel, en: "up" }, { hu: fél, en: "half" }]
+      - [{ hu: ver, en: "to beat" }, { hu: vér, en: "blood" }]
+      - [{ hu: mer, en: "to dare" }, { hu: mér, en: "to measure" }]
+      - [{ hu: kerek, en: "round" }, { hu: kerék, en: "wheel" }]
+      - [{ hu: vesz, en: "to buy, to take" }, { hu: vész, en: "danger, disaster" }]
+      - [{ hu: el, en: "away" }, { hu: él, en: "to live" }]
+      - [{ hu: nyel, en: "to swallow" }, { hu: nyél, en: "handle" }]
+      - [{ hu: irt, en: "to exterminate" }, { hu: írt, en: "he or she wrote" }]
+      - [{ hu: kin, en: "on whom" }, { hu: kín, en: "torment" }]
+      - [{ hu: kint, en: "outside" }, { hu: kínt, en: "torment (as an object)" }]
+      - [{ hu: szint, en: "level" }, { hu: színt, en: "colour (as an object)" }]
+      - [{ hu: irat, en: "document" }, { hu: írat, en: "to have something written" }]
+      - [{ hu: kor, en: "age" }, { hu: kór, en: "disease" }]
+      - [{ hu: bor, en: "wine" }, { hu: bór, en: "boron" }]
+      - [{ hu: oda, en: "there, to that place" }, { hu: óda, en: "ode" }]
+      - [{ hu: joga, en: "his or her right" }, { hu: jóga, en: "yoga" }]
+      - [{ hu: zug, en: "nook" }, { hu: zúg, en: "to hum, to buzz" }]
+      - [{ hu: hurok, en: "loop" }, { hu: húrok, en: "strings (of an instrument)" }]
+      - [{ hu: szurok, en: "pitch (a thick black substance)" }, { hu: szúrok, en: "I stab, I prick" }]
+      - [{ hu: rugó, en: "spring (metal coil)" }, { hu: rúgó, en: "kicking" }]
+      - [{ hu: huzat, en: "draught (moving air)" }, { hu: húzat, en: "to have something pulled" }]
+      - [{ hu: ágyuk, en: "their bed" }, { hu: ágyúk, en: "cannons" }]
+      - [{ hu: füzet, en: "notebook" }, { hu: fűzet, en: "to have something laced" }]
+      - [{ hu: tükre, en: "his or her mirror" }, { hu: tűkre, en: "onto needles" }]
+      - [{ hu: tüzünk, en: "our fire" }, { hu: tűzünk, en: "we pin" }]
+      - [{ hu: tör, en: "to break" }, { hu: tőr, en: "dagger" }]
+      - [{ hu: öt, en: "five" }, { hu: őt, en: "him, her" }]
+      - [{ hu: örült, en: "he or she was glad" }, { hu: őrült, en: "crazy" }]
+      - [{ hu: örök, en: "eternal" }, { hu: őrök, en: "guards" }]
+      - [{ hu: török, en: "Turkish" }, { hu: tőrök, en: "daggers" }]
+      - [{ hu: kör, en: "circle" }, { hu: kőr, en: "hearts (in cards)" }]
+      - [{ hu: elöl, en: "in front" }, { hu: elől, en: "from in front of" }]
+  - id: same
+    ask: same
+    why: "The strokes on á, é, í, ó, ú, ő and ű mark a long vowel. For a/á and e/é the sound itself changes too."
+    pairs: *pairs

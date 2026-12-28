@@ -25,6 +25,16 @@ export function dangling(/** @type {string} */ sentence, /** @type {string} */ p
 
 const capital = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** The sounds of a word, from its spelling: `ssz` is one long sound, and `ly` is `j`. For single words without assimilation. */
+const sounds = (/** @type {string} */ word) =>
+  word.replace(/lly/g, 'jj').replace(/ly/g, 'j').match(/dzs|(?:c|zz?)s|cs|ccs|(?:gg?|nn?|tt?)y|ss?z|dz|(.)\1|./gu) ?? [];
+
+/** True if two words have the same number of sounds and differ in exactly one of them. */
+export function oneSoundApart(/** @type {string} */ a, /** @type {string} */ b) {
+  const [x, y] = [sounds(a), sounds(b)];
+  return x.length === y.length && x.filter((s, i) => s !== y[i]).length === 1;
+}
+
 /** True if the tiles, in this order, are the whole sentence: `answer` adds only the capital and the closing `.`, `?` or `!`. */
 export const tilesMake = (/** @type {string[]} */ words, /** @type {string} */ answer) =>
   /[\p{L}\p{N}][.?!]$/u.test(answer) && capital(words.join(' ')) === answer.slice(0, -1);

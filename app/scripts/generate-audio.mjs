@@ -1,13 +1,14 @@
 // Pre-generate Hungarian TTS for all content strings (authoring-time tool).
 //   ELEVENLABS_API_KEY=... npm run audio:generate -- --bundle <name>
 //   npm run audio:generate -- --dry-run      what it would cost, and the allowance
+//   TTS_BASE_URL=...                         the speech service, for the Piper voices (they cost nothing)
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
 import { existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { collectAudio, audioId, quotaCheck } from './audio-lib.mjs';
+import { collectAudio, audioId, quotaCheck, PAIR_VOICES, PIPER_VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, api, synth, trimTail, postProcess } from './audio-synth.mjs';
 import { installFile, refuseLinks } from './safe-write.mjs';
@@ -49,16 +50,17 @@ const jobs = [];
 let chars = 0;
 let held = 0;
 for (const { text, voices } of collectAudio(CONTENT_DIR)) {
-  for (const voice of { paired: ['f', 'm'], single: ['n'], male: ['m'], dialogue: ['d'] }[voices]) {
+  for (const voice of { paired: ['f', 'm'], single: ['n'], male: ['m'], dialogue: ['d'], every: PAIR_VOICES }[voices]) {
     const id = audioId(text);
     if (hasVoice(manifest, id, voice)) continue;
     const file = join(AUDIO_DIR, clipName(voice, id));
     const raw = join(RAW_DIR, `${voice}-${id}.mp3`);
-    const cost = existsSync(file) || existsSync(raw) ? 0 : text.length;
+    const have = existsSync(file) || existsSync(raw);
+    const cost = have || PIPER_VOICES.includes(voice) ? 0 : text.length;
     if (chars + cost > limit) held++;
     else {
       chars += cost;
-      jobs.push({ voice, text, file, raw, cost });
+      jobs.push({ voice, text, file, raw, have });
     }
   }
 }
@@ -80,8 +82,8 @@ if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) {
   throw new Error(`name the bundle for the new clips: -- --bundle <name> (a-z, 0-9, -; not "${GIT_BUNDLE}")`);
 }
 
-async function run({ voice, text, file, raw, cost }) {
-  if (cost) {
+async function run({ voice, text, file, raw, have }) {
+  if (!have) {
     const audio = await synth(voice, text);
     mkdirSync(RAW_DIR, { recursive: true });
     writeFileSync(`${raw}.part`, audio);
@@ -90,7 +92,8 @@ async function run({ voice, text, file, raw, cost }) {
   if (existsSync(raw)) {
     const done = `${raw}.done.mp3`;
     try {
-      postProcess(raw, done, text);
+      if (PIPER_VOICES.includes(voice)) renameSync(raw, done); // the speech service has padded it already
+      else postProcess(raw, done, text);
     } catch (e) {
       throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete it to buy the clip again.`);
     }
