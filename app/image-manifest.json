@@ -111,6 +111,34 @@
   "seed": 0,
   "sha256": "cfd477c9f89536210d31b19da30194e78b159ebcf72e04b8ffc52939c56a01ca"
  },
+ "exams/technology-homework.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A woman sitting at a desk in a living room and typing on a plain open laptop, seen from the front so that only the plain back of the screen shows, a small boy playing with wooden blocks on the carpet beside her, a plant and a lamp.",
+  "seed": 3,
+  "sha256": "80caeca0ca390403726d91396fa9c267fdb376c2555a611073be8828c72b9ce9"
+ },
+ "exams/technology-phones.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "Four young friends sitting around a café table, all of them looking down at their own phones and not at each other, full cups in front of them.",
+  "seed": 0,
+  "sha256": "a6eae12a38d8b5eee4fb1a78042e052854c28d38bc765dedc945304b7df03457"
+ },
+ "exams/technology-robot.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A round robot vacuum cleaner on a living room floor, one single surprised cat sitting on the floor and staring at it, a grown man with a beard reading a book on a sofa behind.",
+  "seed": 1,
+  "sha256": "7e56b56cec77802cacaba511a7e87a4818da15ad0844bc5bbfa470ca63202bcb"
+ },
+ "exams/technology-videocall.webp": {
+  "bundle": "exam-ecl-b1-paper-3",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A grandmother with grey hair in a bun and a grandfather with a white beard sitting at a kitchen table, waving at a tablet that shows the face of a laughing little girl, two cups of tea on the table.",
+  "seed": 3,
+  "sha256": "dfff8d22bef0899ba8bebb400298a83c4b727351fc0cc7b3c50caaa2868d98a2"
+ },
  "exams/transport-bicycle.webp": {
   "bundle": "exam-ecl-b1-paper-1",
   "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",

@@ -1561,6 +1561,23 @@
    }
   ]
  },
+ "136777ebe9ad09fa546d": {
+  "text": "Sziasztok, gyerekek! Laci bácsi vagyok, és húsz éve foglalkozom méhekkel. Ne féljetek, ma csak mézet hoztam magammal! Mielőtt megkóstoljátok, mesélek egy kicsit arról, hogyan élnek ezek az apró állatok.\n\nEgy méhcsaládban nyáron körülbelül ötvenezer méh él, de királynő csak egy van. A királynő több évig is élhet, a dolgozó méhek viszont nyáron csak körülbelül hat hétig.\n\nEgy fiatal dolgozó először otthon marad: takarít, és eteti a kicsiket. Csak körülbelül három hét múlva repül ki a virágokhoz. Ha jó helyet talál, hazarepül, és tánccal mutatja meg a többieknek, merre kell repülniük. Beszélni ugyanis nem tudnak, de így is nagyon jól megértik egymást.\n\nTudjátok, milyen színt nem látnak a méhek? A pirosat. A kéket és a sárgát viszont jól látják. Én is sárgára festettem a méheim házát.\n\nSokan azt hiszik, hogy a méhek egész télen alszanak. Ez nem igaz. Szorosan egymás mellett ülnek, hogy ne fázzanak, és a mézet eszik. Ezért én sem veszem el tőlük az egészet.\n\nPersze engem is sokszor megcsíptek már. Egyszer egy esküvőn akkora lett a fülem, mint egy alma! Ha titeket csíp meg egy méh, ne kiabáljatok, hanem tegyetek rá valami hideget, és szóljatok egy felnőttnek!\n\nA méhek nemcsak a méz miatt fontosak. Nélkülük alig lenne alma vagy cseresznye. Ti is segíthettek nekik. Ültessetek virágot az erkélyre! Nyáron pedig tegyetek ki egy tál vizet, mert a méhek is szomjasak! Rakjatok a vízbe néhány követ is, hogy legyen hová leszállniuk!\n\nMost kóstoljátok meg a mézet! A világos méz a rét mellett készült, a sötét pedig az erdőben. Nekem a sötét a kedvencem, mert erősebb az íze. Utána kimegyünk az udvarra, és játszunk egyet. Júniusban pedig várlak benneteket nálam, és akkor közelről is megnézhetitek a méheket!",
+  "chars": 1716,
+  "bundle": "exam-ecl-b1-paper-3",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9a0b1f2c66ae4ff11fbd4d83976aecc3d5e9016b81754c90cb3dc3a4fa2489f0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c4c3c2d01bb069813109700fc68046d5acafa411faa709aea979348f320669f1",
+    "qa": "pass"
+   }
+  ]
+ },
  "1373c024667cadd295aa": {
   "text": "főzöl",
   "chars": 5,
@@ -10582,6 +10599,18 @@
    {
     "voice": "m",
     "sha256": "446a10a0540695f00b0410fb0daa47eb054b33f8b9855b2b197ba2aee736c7c8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "768ea82ae57c4a677751": {
+  "text": "– Talált tárgyak irodája, jó napot kívánok! Miben segíthetek?\n– Jó napot kívánok! Bíró Gergő vagyok. Ma reggel a vonaton felejtettem a táskámat.\n– Melyik vonattal utazott?\n– Azzal, amelyik hét óra tízkor indult Szolnokról Budapestre.\n– Emlékszik rá, hol ült?\n– Igen, az utolsó kocsiban, az ablak mellett. A táskát az ülés alá tettem, mert fent már nem volt hely.\n– Hogyan néz ki a táska?\n– Ez egy sötétkék hátizsák. Van rajta egy fehér csillag, azt a kislányom rajzolta rá.\n– Mi volt benne?\n– A számítógépem, egy esernyő és az ebédem. A pénztárcám és a telefonom szerencsére a kabátomban volt.\n– Mikor vette észre, hogy nincs Önnél a táska?\n– Csak a metrón. Azonnal visszamentem, de addigra a vonat már elment.\n– Nézzük csak! Ma három táskát hoztak be hozzánk, de egyik sem kék. Az a vonat közben elment Szegedre, és este hatkor ér vissza. Megkérem a kollégámat, hogy nézze meg.\n– Nagyon köszönöm! A számítógép miatt aggódom a legjobban, mert minden munkám rajta van.\n– Megértem. Ha megvan a táska, este felhívom Önt.\n– Este sajnos színházban leszek. Tudna inkább üzenetet írni?\n– Persze. Ha megtaláljuk, holnap reggel nyolctól átveheti az állomás első emeletén.\n– Holnap egész nap dolgozom. Eljöhet érte az apám?\n– Igen, de írja le egy papírra, hogy elviheti a táskát! És igazolvány is kell neki.\n– Rendben. Kell fizetni valamit?\n– Az első három napban nem, utána naponta ötszáz forintot.\n– Értem. Ha megvan a táska, az apám holnap tíz óra körül bemegy érte. Nagyon köszönöm a segítségét!\n– Nincs mit. Remélem, este jó hírem lesz!\n– Én is remélem. Viszonthallásra!",
+  "chars": 1565,
+  "bundle": "exam-ecl-b1-paper-3",
+  "files": [
+   {
+    "voice": "d",
+    "sha256": "5bed0b2f3e214c996d1ae35adfa9f5f8cfbb342274427b561c0572bee9410a71",
     "qa": "pass"
    }
   ]
