@@ -1,0 +1,105 @@
+// Seeds sentences and sentence_lemmas from the corpus of build-sentences.mjs (Tatoeba, CC BY 2.0 FR
+// and CC0). Run by command, never at container start; import the dictionary first.
+//   npm run dict:sentences:import -- --file <path.jsonl[.gz]> | --url <address> [--unless-full]
+// Sentences keep their id across imports; one that left the corpus is deleted.
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { gunzipSync } from 'node:zlib';
+import pg from 'pg';
+import { LEVELS } from './levels.mjs';
+
+const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level'];
+const FULL = 5000;
+
+/** The rows of a corpus file. Throws unless every one carries its credit. */
+export function parseSentences(/** @type {string} */ text) {
+  const rows = text
+    .split('\n')
+    .filter(Boolean)
+    .map((line, i) => {
+      const row = JSON.parse(line);
+      const missing = FIELDS.filter((f) => typeof row[f] !== 'string' || !row[f].trim() || row[f] === '\\N');
+      if (missing.length) throw new Error(`sentence ${i + 1}: missing ${missing.join(', ')}`);
+      const licences = [row.licence, row.enLicence].every((l) => l === 'CC BY 2.0 FR' || l === 'CC0 1.0');
+      const words = Array.isArray(row.words) && row.words.length && row.words.every((w) => w.lemma && w.pos && typeof w.certain === 'boolean');
+      if (!licences || !words || !LEVELS.includes(row.level)) throw new Error(`sentence ${i + 1}: bad licence, level or words`);
+      return row;
+    });
+  if (!rows.length) throw new Error('No sentences in the input: nothing was changed.');
+  return rows;
+}
+
+/** Inside the caller's transaction. Words the dictionary lacks are not linked. */
+export async function importSentences(/** @type {import('pg').ClientBase} */ client, /** @type {any[]} */ rows) {
+  const data = JSON.stringify(rows);
+  const table = `jsonb_to_recordset($1) AS s(hu text, en text, source text, "sourceId" text, author text, licence text,
+    "enSourceId" text, "enAuthor" text, "enLicence" text, level text, words jsonb)`;
+  await client.query(
+    `INSERT INTO sentences (hu, en, source, source_id, author, licence, en_source_id, en_author, en_licence, level)
+     SELECT hu, en, source, "sourceId", author, licence, "enSourceId", "enAuthor", "enLicence", level FROM ${table}
+     ON CONFLICT (source, source_id) DO UPDATE SET hu = excluded.hu, en = excluded.en, author = excluded.author,
+       licence = excluded.licence, en_source_id = excluded.en_source_id, en_author = excluded.en_author,
+       en_licence = excluded.en_licence, level = excluded.level`,
+    [data]
+  );
+  // Only sources that are in the file: another source's sentences are left alone.
+  await client.query(
+    `DELETE FROM sentences x WHERE x.source IN (SELECT source FROM ${table})
+       AND NOT EXISTS (SELECT 1 FROM ${table} WHERE s.source = x.source AND s."sourceId" = x.source_id)`,
+    [data]
+  );
+  await client.query(
+    `DELETE FROM sentence_lemmas l USING sentences x WHERE x.id = l.sentence_id AND x.source IN (SELECT source FROM ${table})`,
+    [data]
+  );
+  const links = await client.query(
+    `INSERT INTO sentence_lemmas (sentence_id, entry_id, certain)
+     SELECT x.id, e.id, bool_or(w.certain) FROM ${table}
+       JOIN sentences x ON x.source = s.source AND x.source_id = s."sourceId"
+       CROSS JOIN jsonb_to_recordset(s.words) AS w(lemma text, pos text, certain boolean)
+       JOIN dict_entries e ON e.lemma = w.lemma AND e.pos = w.pos AND e.retired_at IS NULL
+     GROUP BY x.id, e.id`,
+    [data]
+  );
+  return { sentences: rows.length, links: links.rowCount, words: rows.reduce((n, r) => n + r.words.length, 0) };
+}
+
+async function main() {
+  const { values } = parseArgs({
+    options: { file: { type: 'string' }, url: { type: 'string' }, 'unless-full': { type: 'boolean' } }
+  });
+  const { file, url } = values;
+  if (Boolean(file) === Boolean(url)) throw new Error('Give one of --file <path> or --url <address>.');
+  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
+  let data;
+  if (file) data = readFileSync(file);
+  else {
+    const response = await fetch(/** @type {string} */ (url));
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    data = Buffer.from(await response.arrayBuffer());
+  }
+  // By content, not name: fetch may already have unpacked it.
+  const rows = parseSentences((data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data) : data).toString('utf8'));
+
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    const have = (await client.query('SELECT count(*)::int AS n FROM sentences')).rows[0].n;
+    if (values['unless-full'] && have > FULL) return console.log(`Sentences kept: ${have}.`);
+    if (!(await client.query('SELECT 1 FROM dict_entries LIMIT 1')).rowCount) throw new Error('Import the dictionary first.');
+    await client.query('BEGIN');
+    try {
+      const stats = await importSentences(client, rows);
+      await client.query('COMMIT');
+      console.log(`Sentence import OK: ${stats.sentences} sentences, ${stats.links} of ${stats.words} word links found in the dictionary.`);
+    } catch (e) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw e;
+    }
+  } finally {
+    await client.end();
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

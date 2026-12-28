@@ -168,6 +168,8 @@ elif [ "$dictionary" = raw ]; then
 else
   npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
 fi
+step "Example sentences (sample)"
+npm run dict:sentences:import -- --file scripts/dict/sample-sentences.jsonl --unless-full
 step "Playwright browsers"
 npx playwright install chromium firefox
 cd ..

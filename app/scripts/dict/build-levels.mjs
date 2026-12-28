@@ -22,7 +22,7 @@ const BATCH = 500;
 // Parts of speech that are not words of running text; used only where a spelling has nothing else.
 const LABELS = ['vulgar', 'offensive', 'derogatory', 'slur'];
 const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'prefix', 'infix', 'interfix', 'circumfix', 'abbrev']);
-const UD_POS = /** @type {Record<string, string[]>} */ ({
+export const UD_POS = /** @type {Record<string, string[]>} */ ({
   NOUN: ['noun'], PROPN: ['name'], VERB: ['verb'], AUX: ['verb'], ADJ: ['adj'], ADV: ['adv'],
   PRON: ['pron'], DET: ['article', 'det', 'pron'], ADP: ['postp'], CCONJ: ['conj'], SCONJ: ['conj'],
   NUM: ['num'], INTJ: ['intj'], PART: ['particle']

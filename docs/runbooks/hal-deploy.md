@@ -430,3 +430,20 @@ gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-
 on "docker exec -i nyolc sh -c 'cat > /tmp/dict.jsonl.gz'" < /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz
 on 'docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/dict.jsonl.gz'
 ```
+
+## 11. Example sentences
+
+Not loaded at container start either. The release that first ships them, or ships a newer corpus, runs
+this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
+are not linked):
+
+```bash
+gh release download data-tatoeba-hu-en-2026-12-28 -R jaypaulb/learninghungarian-assets -D /tmp/sentences
+on "docker exec -i nyolc sh -c 'cat > /tmp/sentences.jsonl.gz'" < /tmp/sentences/tatoeba-hu-en-2026-12-28.jsonl.gz
+on 'docker exec nyolc node scripts/dict/import-sentences.mjs --file /tmp/sentences.jsonl.gz'
+```
+
+The importer also takes `--url <address>` for a copy it can fetch without signing in (the assets
+repository is private, hence the copy above). About 11,400 sentences (0.7 MB compressed), a few
+seconds, one transaction. It prints how many sentences and word links it loaded. No restart needed.
+

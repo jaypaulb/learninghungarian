@@ -10,7 +10,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | HuSpaCy model | CC BY-SA 4.0 | Credit it. Anything adapted from the model is shared under the same licence. Language service only. |
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
 | FrequencyWords (OpenSubtitles) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Frequency ranks. Credit it. Derived data is shared under the same licence: `app/content/wordlists/levels.tsv` and the ranks and levels in the dictionary tables. |
-| Tatoeba | Text CC BY 2.0 FR; audio per contributor | Credit each author. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
+| Tatoeba | Text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), some sentences [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); audio per contributor | Credit each author and link the sentence's page and the licence text. A translation is a sentence of its own, with its own author. Say if the text was changed. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
 | Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
 | Piper voices (anna, berta, imre) | CC0 (model cards) | None. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
 | Piper engine (`piper-tts`) | GPL-3.0-or-later | Used unchanged, inside its own service (`services/tts`). Do not copy its code into the app. If we ever hand out the service image, offer its source with it. |

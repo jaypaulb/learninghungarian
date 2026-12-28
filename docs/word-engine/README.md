@@ -109,6 +109,49 @@ The command reads the sense labels from the file the dictionary was imported fro
 The frequency file is downloaded to `~/.cache/magyarul/`. Commit the new `levels.tsv`; on the
 production host `npm run dict:import` then applies it.
 
+## Example sentences
+
+From [Tatoeba](https://tatoeba.org)'s weekly exports: text [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/),
+a few sentences [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Tables `sentences` and
+`sentence_lemmas`. Read them with `examplesFor(entryId, limit)` in `app/src/lib/server/dict/examples.ts`.
+
+**Show the credit with every sentence**: `author`, `sourceUrl`, `licence` and `licenceUrl`, and the
+same four `en…` fields for the translation, which has its own author.
+
+**What is kept.** A sentence and its oldest acceptable translation, when all of this holds:
+
+- both have a named author who calls themselves a native speaker, or a member marked the sentence OK;
+- nobody rated either "not OK", and neither is tagged as rude, sexual, wrong, dated or a word game;
+- 3 to 12 words, a whole sentence, no digits or links; hunspell knows every word;
+- every word resolves to a dictionary word, and every word has a level (by spelling, as `allowedLemmas`);
+  a detached verbal prefix (`meg`) counts as part of its verb;
+- no word of `content/wordlists/blocklist.txt` or `excluded.tsv`, in either language.
+
+For each of the 5,000 highest-ranked words up to five sentences are chosen, easiest and shortest
+first, one round per word at a time, 15,000 at most. A word's sentence may be chosen for another word,
+so `examplesFor` can have more than five.
+
+**Certain and suggested links.** A link is certain only when the spelling has exactly one reliable
+entry in the dictionary. Otherwise the language service's reading is stored as a suggestion, which
+`examplesFor` leaves out unless asked (`{ suggestions: true }`). Common homographs (`a`, `egy`, `az`)
+therefore have only suggestions.
+
+**Where it can be wrong.** The filter does not read meaning: violent or gloomy sentences pass, and so
+can a clumsy translation. Names are mostly not in the dictionary, so most sentences with names are out.
+
+**Rebuilding** (after the dictionary, the levels or a list changes; delete
+`~/.cache/magyarul/tatoeba/*.bz2 *.csv` first for a newer export):
+
+```bash
+scripts/dev-setup.sh --with-nlp --with-dictionary
+source scripts/dev-env.sh && cd app && npm run dict:sentences -- --sample
+```
+
+The full corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
+assets repository (`data-tatoeba-hu-en-2026-12-28`); `--sample` rewrites the committed
+`scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
+The first analysis takes about eight minutes; it is cached, and a rebuild takes half a minute.
+
 ## Looking a word up
 
 `app/src/lib/server/dict/lookup.ts` has the server's two calls. Use them; do not query the tables

@@ -487,6 +487,42 @@ export const dictMeta = pgTable('dict_meta', {
   forms: integer('forms').notNull()
 });
 
+// Example sentences (W07), from Tatoeba. Seeded by `npm run dict:sentences:import`, never at
+// container start. Every row carries the credit its licence asks for, for both languages.
+export const sentences = pgTable(
+  'sentences',
+  {
+    id: serial('id').primaryKey(),
+    hu: text('hu').notNull(),
+    en: text('en').notNull(),
+    source: text('source').notNull(), // 'tatoeba'
+    sourceId: text('source_id').notNull(),
+    author: text('author').notNull(),
+    licence: text('licence').notNull(),
+    // The translation is a sentence of its own, with its own author and licence.
+    enSourceId: text('en_source_id').notNull(),
+    enAuthor: text('en_author').notNull(),
+    enLicence: text('en_licence').notNull(),
+    level: text('level')
+  },
+  (t) => [unique().on(t.source, t.sourceId)]
+);
+
+export const sentenceLemmas = pgTable(
+  'sentence_lemmas',
+  {
+    sentenceId: integer('sentence_id')
+      .notNull()
+      .references(() => sentences.id, { onDelete: 'cascade' }),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    // False: the spelling has several readings and the language model chose this one (a suggestion).
+    certain: boolean('certain').notNull()
+  },
+  (t) => [primaryKey({ columns: [t.sentenceId, t.entryId] }), index().on(t.entryId)]
+);
+
 /** Money spent on AI, and held for calls in flight, per month (server/ai/budget.ts). */
 export const aiBudget = pgTable('ai_budget', {
   month: text('month').primaryKey(), // YYYY-MM

@@ -6,7 +6,7 @@
     { name: 'HuSpaCy model', use: 'Language service', licence: 'CC BY-SA 4.0', url: 'https://github.com/huspacy/huspacy' },
     { name: 'hunspell-hu', use: 'Spelling checks', licence: 'GPL, LGPL or MPL', url: 'https://github.com/LibreOffice/dictionaries/tree/master/hu_HU' },
     { name: 'FrequencyWords (OpenSubtitles)', use: 'Word frequency ranks and level word lists (our own estimate, shared under CC BY-SA 4.0)', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://github.com/hermitdave/FrequencyWords' },
-    { name: 'Tatoeba', use: 'Example sentences, and their audio where allowed', licence: 'Text CC BY 2.0 FR, credited to each author; audio set by each contributor', url: 'https://tatoeba.org' },
+    { name: 'Tatoeba', use: 'Example sentences with English translations (text unchanged), and their audio where allowed', licence: 'Text CC BY 2.0 FR (a few CC0), sentence and translation each credited to their author; audio set by each contributor', licenceUrl: 'https://creativecommons.org/licenses/by/2.0/fr/', url: 'https://tatoeba.org' },
     { name: 'Wikimedia Commons recordings', use: 'Audio for single words and sound pairs, where allowed', licence: 'Set per file', url: 'https://commons.wikimedia.org' },
     { name: 'Piper voices (anna, berta, imre)', use: 'Speech made while you use the site, and extra voices for sound pairs', licence: 'CC0 (anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one)', url: 'https://huggingface.co/rhasspy/piper-voices/tree/main/hu/hu_HU' },
     { name: 'Piper', use: 'Speech engine inside the speech service', licence: 'GPL-3.0-or-later', url: 'https://github.com/OHF-Voice/piper1-gpl' },
