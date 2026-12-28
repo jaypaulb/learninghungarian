@@ -41,6 +41,12 @@ describe('isSwitchedOff', () => {
     }
   });
 
+  it('covers the other addresses of an area', () => {
+    expect(off('/conjugate')).toBe(true);
+    expect(off('/conjugate', 'read')).toBe(true);
+    expect(off('/conjugate', 'dictionary')).toBe(false);
+  });
+
   it('leaves everything else alone', () => {
     for (const path of ['/', '/learn/a1-alphabet', '/reading-list', '/more', '/%']) expect(off(path), path).toBe(false);
   });

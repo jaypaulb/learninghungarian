@@ -1,4 +1,4 @@
-<!-- The dictionary's search box with its results. Without scripts it is a plain form that loads /dictionary?q=… -->
+<!-- The dictionary's search box with its results. Without scripts it is a plain form that loads its page with ?q=… -->
 <script lang="ts">
   import { tick, untrack, type Snippet } from 'svelte';
   import type { Result } from '$lib/server/dict/search';
@@ -7,11 +7,14 @@
   let {
     value = $bindable(''),
     found = null,
+    verbs = false,
     children
   }: {
     value?: string;
     /** Results the server has already found for `value`. */
     found?: Result[] | null;
+    /** For /conjugate: finds verbs only, and leads to the tables on their pages. */
+    verbs?: boolean;
     /** Shown while the box is empty. */
     children?: Snippet;
   } = $props();
@@ -40,7 +43,7 @@
     const { signal } = (request = new AbortController());
     failure = '';
     try {
-      const res = await fetch(`/api/dictionary?${new URLSearchParams({ q })}`, { signal });
+      const res = await fetch(`/api/dictionary?${new URLSearchParams({ q, ...(verbs && { pos: 'verb' }) })}`, { signal });
       if (res.status === 429) return void (failure = 'Too many searches. Try again in a minute.');
       if (!res.ok) throw new Error(String(res.status));
       const answer: { results: Result[] } = await res.json();
@@ -76,23 +79,24 @@
   }
 
   const GROUPS = $derived([
-    { id: 'words', title: 'Words', matches: ['word', 'form'] },
+    { id: 'words', title: verbs ? 'Verbs' : 'Words', matches: ['word', 'form'] },
     { id: 'starting', title: `Starting with “${searched}”`, matches: ['prefix'] },
     { id: 'meaning', title: `With “${searched}” in the meaning`, matches: ['meaning'] }
   ]);
   const groups = $derived(
     GROUPS.map((g) => ({ ...g, results: results.filter((r) => g.matches.includes(r.match)) })).filter((g) => g.results.length)
   );
+  const noun = $derived(verbs ? 'verb' : 'word');
   const status = $derived(
     !asked || searched === null || failure
       ? ''
       : results.length
-        ? `${results.length} ${results.length === 1 ? 'word' : 'words'} found for “${searched}”`
-        : `Nothing found for “${searched}”. Our dictionary does not have every word: try its basic form, or an English word.`
+        ? `${results.length} ${noun}${results.length === 1 ? '' : 's'} found for “${searched}”`
+        : `${verbs ? 'No verb' : 'Nothing'} found for “${searched}”. Our dictionary does not have every ${noun}: try its basic form, or an English word.`
   );
 </script>
 
-<form action="/dictionary" role="search" onsubmit={submit}>
+<form action={verbs ? '/conjugate' : '/dictionary'} role="search" onsubmit={submit}>
   <label for="dictionary-search" class="block text-sm font-semibold">Search in Hungarian or English</label>
   <input
     id="dictionary-search"
@@ -126,7 +130,7 @@
       <ul class="mt-2 divide-y divide-line overflow-hidden rounded-xl bg-card shadow-md">
         {#each group.results as r (r.entryId)}
           <li>
-            <a href={entryPath(r.lemma)} class="block min-h-11 px-5 py-3 hover:bg-action-tint">
+            <a href="{entryPath(r.lemma)}{verbs ? '#verb-forms' : ''}" class="block min-h-11 px-5 py-3 hover:bg-action-tint">
               <span lang="hu" class="text-base font-bold text-action">{r.lemma}</span>
               <span class="text-sm text-text-muted">{partOfSpeech(r.pos)}{r.level ? ` · ${r.level}` : ''}</span>
               {#if r.form}

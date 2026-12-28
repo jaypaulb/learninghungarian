@@ -81,8 +81,8 @@ for (const line of readFileSync(frequency, 'utf8').split('\n')) {
   if (lemmas.has(token)) wanted.add(token);
 }
 
-// Looked for by the level tests; added on top, so that the 2,000 stay as they were.
-for (const w of ['hold', 'cica']) want(w);
+// Looked for by the level tests and, hívén, the conjugator's; added on top, so that the 2,000 stay as they were.
+for (const w of ['hold', 'cica', 'hívén']) want(w);
 
 const sample = entries.filter((e) => wanted.has(e.word));
 writeFileSync('scripts/dict/sample-hu.jsonl', sample.map((e) => JSON.stringify(e)).join('\n') + '\n');

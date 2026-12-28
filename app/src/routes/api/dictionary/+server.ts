@@ -7,7 +7,7 @@ import { MAX_QUERY, search } from '$lib/server/dict/search';
 /** Room for fast typing, as the page asks at most once per pause of 200 ms. */
 export const _PER_MINUTE = 240;
 
-/** Public and read-only: `?q=<Hungarian or English>`. A query that is too long is 400, an empty one finds nothing. */
+/** Public and read-only: `?q=<Hungarian or English>`, and `&pos=verb` for verbs only. A query that is too long is 400, an empty one finds nothing. */
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   if (isSwitchedOff('/dictionary')) error(404, 'Not found');
   const key = `dictionary:${getClientAddress()}`;
@@ -15,5 +15,7 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   record(key);
   const q = url.searchParams.get('q') ?? '';
   if (q.length > MAX_QUERY) error(400, `Search for at most ${MAX_QUERY} characters`);
-  return json({ results: await search(q) });
+  const pos = url.searchParams.get('pos') ?? undefined;
+  if (pos !== undefined && pos !== 'verb') error(400, 'pos can only be verb');
+  return json({ results: await search(q, undefined, pos) });
 };

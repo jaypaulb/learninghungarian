@@ -17,7 +17,7 @@
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
     ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
-    ...(dictionary ? [['dictionary', 'Dictionary']] : []),
+    ...(dictionary ? [['dictionary', 'Dictionary'], ['forms', 'Tables of forms']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
@@ -139,6 +139,20 @@
       </p>
     {/snippet}
     {@render section('dictionary', 'dictionary', 'The dictionary after typing a word without its accent: the word itself first, then words that start the same.', dictionaryText)}
+
+    {#snippet forms()}
+      <p>
+        The page of a noun or an adjective has a table of its cases, each with its plain meaning first. Open “With
+        an owner” for “my”, “your” and so on. The page of a verb shows its indefinite and definite endings side by
+        side, with the rule for choosing between them. To look up verbs only, use the
+        <a href="/conjugate" class={link}>verb conjugator</a>.
+      </p>
+      <p>
+        Every form comes from the dictionary. A dash means that it has none, not that the word cannot have one. A
+        wide table scrolls sideways in its own box.
+      </p>
+    {/snippet}
+    {@render section('forms', 'forms', 'The page of a verb: the rule, then the present tense with the indefinite and definite forms side by side.', forms)}
   {/if}
 
   {#snippet voice()}
