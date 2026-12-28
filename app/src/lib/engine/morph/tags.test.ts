@@ -198,6 +198,11 @@ describe('two possessives of one word that mean different things', () => {
     expect(kept(word, gloss, of)).toEqual([null, null]);
   });
 
+  it('leaves the verb spelled like one of them alone', () => {
+    const verb = { word: 'nője', pos: 'verb', senses: [{ glosses: ['third-person singular subjunctive present definite of nő'], tags: ['form-of'], form_of: [{ word: 'nő' }] }] };
+    expect(formPageOf(verb)).not.toBeNull();
+  });
+
   it('leaves a possessive that is only translated as a form of its word', () => {
     expect(kept('lánya', 'third-person singular single-possession possessive of lány: one’s daughter', 'lány')[1]).toEqual(['lány']);
   });
