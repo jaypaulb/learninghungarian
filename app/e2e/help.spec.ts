@@ -27,8 +27,8 @@ test.beforeAll(async () => {
 test.afterAll(() => void site?.app.kill());
 
 /** Saves the pictures for the pull request, and the copies that the page shows. */
-async function picture(page: Page, name: string) {
-  await shots(page, 'L0', name);
+async function picture(page: Page, name: string, centre?: Locator) {
+  await shots(page, 'L0', name, centre);
   for (const width of [390, 1280]) {
     const file = `${name}-${width}.png`;
     copyFileSync(
@@ -49,10 +49,6 @@ async function submit(page: Page, path: '/signup' | '/login', address: string) {
   await page.waitForURL('**/learn');
 }
 
-/** The picture is taken at two widths: keeps the element in view at both. */
-const keepInView = (element: Locator) =>
-  element.evaluate((e) => window.addEventListener('resize', () => e.scrollIntoView({ block: 'center' })));
-
 /** A wrong answer makes the exercise's words due for review at once. */
 const fail = async (page: Page, exerciseId: string) =>
   expect(
@@ -68,8 +64,7 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await page.goto(site.url + LESSON);
   await answer(page);
   await expect(exercise(page, 1)).toContainText('Correct!');
-  await keepInView(exercise(page, 1));
-  await picture(page, 'lessons');
+  await picture(page, 'lessons', exercise(page, 1));
 
   await page.goto(`${site.url}/learn/a1-greetings`);
   await page.getByRole('button', { name: 'Male voice', exact: true }).click();
@@ -95,8 +90,7 @@ test('manual: a visitor’s answers and the account', async ({ page }) => {
   await page.goto(`${site.url}/account`);
   await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
   expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(1);
-  await keepInView(page.getByRole('button', { name: 'Delete my account' }));
-  await picture(page, 'account');
+  await picture(page, 'account', page.getByRole('button', { name: 'Delete my account' }));
 
   await page.getByRole('button', { name: 'Sign out' }).click();
   await page.waitForURL(`${site.url}/`);
@@ -165,8 +159,7 @@ test('manual: a passkey and a recovery code sign in', async ({ page }) => {
   await page.getByRole('button', { name: 'Add a passkey' }).click();
   const passkeys = page.getByTestId('passkeys');
   await expect(passkeys.getByRole('listitem')).toContainText('My phone');
-  await keepInView(passkeys);
-  await picture(page, 'sign-in');
+  await picture(page, 'sign-in', passkeys);
   await page.getByRole('button', { name: 'Create recovery codes' }).click();
   const code = await page.getByTestId('recovery-codes').getByRole('listitem').first().innerText();
 
