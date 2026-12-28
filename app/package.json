@@ -14,6 +14,7 @@
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
+    "dict:import": "node scripts/dict/import-kaikki.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:verify": "node scripts/audio-manifest.mjs verify",

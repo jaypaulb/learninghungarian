@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { CANONICAL_TAGS, CASES, PERSONS, entryForms, mapTags } from './tags';
+
+// One source tag set for every canonical tag.
+const person = { '1': 'first-person', '2': 'second-person', '3': 'third-person' } as Record<string, string>;
+const source: Record<string, string[]> = {
+  sg: ['singular'],
+  pl: ['plural'],
+  ...Object.fromEntries(CASES.map((c) => [c, [c]])),
+  ...Object.fromEntries(
+    PERSONS.map((p) => [p, [person[p[0]], p.endsWith('sg') ? 'singular' : 'plural']])
+  ),
+  ...Object.fromEntries(
+    PERSONS.map((p) => [`poss-${p}`, ['possessive', person[p[0]], p.endsWith('sg') ? 'singular' : 'plural']])
+  ),
+  'object-2nd': ['object-second-person'],
+  'adverbial-participle': ['adverbial', 'participle'],
+  'verbal-noun': ['noun-from-verb']
+};
+
+describe('mapTags', () => {
+  it.each(CANONICAL_TAGS)('produces %s', (tag) => {
+    expect(mapTags(source[tag] ?? [tag])).toEqual({ tags: [tag], rawTags: [] });
+  });
+
+  it('keeps the possessor number and the owned number apart', () => {
+    const { tags } = mapTags(['first-person', 'plural', 'possessed-single', 'possessive']);
+    expect(tags.sort()).toEqual(['poss-1pl', 'sg']);
+  });
+
+  it('keeps what it does not know', () => {
+    expect(mapTags(['past', 'gibberish'])).toEqual({ tags: ['past'], rawTags: ['gibberish'] });
+  });
+});
+
+describe('entryForms', () => {
+  const template = (args: Record<string, string>) => ({ inflection_templates: [{ name: 'hu-conj', args }] });
+  const read = (entry: Parameters<typeof entryForms>[0]) =>
+    entryForms(entry).map((f) => `${f.form} ${f.tags}${f.uncertain ? ' ?' : ''}`);
+
+  it('reads a verb from the template cells, not from the printed table', () => {
+    const entry = {
+      ...template({ '13': 'olvasom', '54': 'olvasd or', '55': 'olvassad', '7': 'olvaslak' }),
+      forms: [{ form: 'olvasom', source: 'conjugation', tags: ['second-person', 'singular'] }]
+    };
+    expect(read(entry)).toEqual([
+      'olvaslak 1sg,object-2nd,present',
+      'olvasom 1sg,definite,present',
+      'olvasd 2sg,definite,present,subjunctive',
+      'olvassad 2sg,definite,present,subjunctive'
+    ]);
+  });
+
+  it('keeps two analyses of one spelling', () => {
+    expect(read(template({ '16': 'kérjük', '57': 'kérjük' }))).toEqual([
+      'kérjük 1pl,definite,present',
+      'kérjük 1pl,definite,present,subjunctive'
+    ]);
+  });
+
+  it('gives an intransitive verb no definite or -lak cells', () => {
+    expect(read(template({ intrans: 'y', '6': 'megyek', '7': 'x', '13': 'y' }))).toEqual(['megyek 1sg,indefinite,present']);
+  });
+
+  it('gives an impersonal verb the third person only', () => {
+    expect(read(template({ intrans: 'y', impers: 'y', '4': 'x', '6': 'y', '9': 'történik' }))).toEqual([
+      'történik 3sg,indefinite,present'
+    ]);
+  });
+
+  it('tells the number of the owner from the number of the thing owned', () => {
+    const cell = (form: string) => ({ form, source: 'declension', tags: ['error-unrecognized-form', 'singular'] });
+    expect(read({ forms: [cell('házé'), cell('házéi')] })).toEqual([
+      'házé nonattributive-possessive,possessed-sg,sg',
+      'házéi nonattributive-possessive,possessed-pl,sg'
+    ]);
+  });
+
+  it('flags what it cannot analyse', () => {
+    expect(read({ forms: [{ form: 'x', source: 'declension', tags: ['gibberish'] }] })).toEqual(['x  ?']);
+  });
+});
