@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createGunzip } from 'node:zlib';
 import pg from 'pg';
+import { takeImportTurn } from '../import-lock.mjs';
 import { contentTypes } from '../content-types.mjs';
 import { readLines } from './import-kaikki.mjs';
 import { HEADER, LEVELS, LEVELS_FILE, applyLevels, parseLevels, readLabelledLists, readThemes } from './levels.mjs';
@@ -287,6 +288,7 @@ async function main() {
     ].join('\n');
     writeFileSync(LEVELS_FILE, `${tsv}\n`);
 
+    await takeImportTurn(client);
     await client.query('BEGIN');
     await applyLevels(client, parseLevels(tsv));
     await client.query('COMMIT');
