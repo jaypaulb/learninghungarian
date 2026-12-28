@@ -1,0 +1,16 @@
+# A draft, for the browser tests only: production never imports drafts.
+id: drill-smoke-test
+title: "Fixture: a word with two right forms"
+skill: imperative
+level: B1
+version: 1
+status: draft
+frames:
+  - id: wait
+    ask: form
+    several: true
+    hu: "___ egy kicsit!"
+    en: "___ a little! (to a friend)"
+    pos: verb
+    tags: [2sg, indefinite, present, subjunctive]
+    fillers: { vár: Wait }

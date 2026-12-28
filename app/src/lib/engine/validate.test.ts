@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyAnswer, classifySequence, normalize, scrambledOrder, stripDiacritics } from './validate';
+import { classifyAnswer, classifyAny, classifySequence, normalize, scrambledOrder, stripDiacritics } from './validate';
 
 describe('normalize', () => {
   it('trims, lowercases, collapses whitespace', () => {
@@ -79,6 +79,14 @@ describe('classifySequence', () => {
   });
   it('missing accents in tiles degrade to accent-class', () => {
     expect(classifySequence(['en', 'tanar', 'vagyok'], 'én tanár vagyok')).toBe('accent');
+  });
+});
+
+describe('classifyAny', () => {
+  it('takes the best class of several right answers', () => {
+    expect(classifyAny('várjál!', ['várj', 'várjál'])).toBe('correct');
+    expect(classifyAny('varjal', ['várj', 'várjál'])).toBe('accent');
+    expect(classifyAny('várjon', ['várj', 'várjál'])).toBe('wrong');
   });
 });
 

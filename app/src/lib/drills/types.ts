@@ -7,5 +7,7 @@ export type DrillItem = {
   /** The whole Hungarian sentence, with the right answer in it. */
   sentence: string;
   translation: string;
+  /** Other right forms of the answer. */
+  also?: string[];
   why?: string;
 };
