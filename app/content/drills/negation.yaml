@@ -1,0 +1,98 @@
+id: drill-negation
+title: "Not, there is no, not either"
+skill: negation
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: no-coffee
+    ask: choice
+    hu: "___ kávé."
+    en: "There is no coffee."
+    options: ["Nincs", "Nem van", "Nem"]
+    answer: "Nincs"
+    why: "Nem and van become nincs."
+  - id: keys-not-here
+    ask: choice
+    hu: "A kulcsok ___ itt."
+    en: "The keys are not here."
+    options: ["nincsenek", "nincs"]
+    answer: "nincsenek"
+    why: "A plural noun, a kulcsok: nincsenek."
+  - id: peter-not-here
+    ask: choice
+    hu: "Péter ___ itt."
+    en: "Péter is not here."
+    options: ["nincs", "nem"]
+    answer: "nincs"
+    why: "Is not, with a place: nincs."
+  - id: children-not-home
+    ask: choice
+    hu: "A gyerekek ___ otthon."
+    en: "The children are not at home."
+    options: ["nincsenek", "nem"]
+    answer: "nincsenek"
+    why: "Are not, with a place: nincsenek."
+  - id: anna-not-teacher
+    ask: choice
+    hu: "Anna ___ tanár."
+    en: "Anna is not a teacher."
+    options: ["nem", "nincs"]
+    answer: "nem"
+    why: "What somebody is has no van, so nem is enough."
+  - id: i-am-not
+    ask: choice
+    hu: "___ fáradt."
+    en: "I am not tired."
+    options: ["Nem vagyok", "Nincs vagyok", "Nincs"]
+    answer: "Nem vagyok"
+    why: "I am not: nem vagyok."
+  - id: not-study
+    ask: choice
+    hu: "Ma ___ tanulok."
+    en: "I am not studying today."
+    options: ["nem", "nincs"]
+    answer: "nem"
+    why: "An ordinary verb in a statement: nem."
+  - id: no-time
+    ask: choice
+    hu: "___ időm."
+    en: "I have no time."
+    options: ["Nincs", "Nem"]
+    answer: "Nincs"
+    why: "For one thing, I have no is nincs, with the my ending on the thing."
+  - id: see-nothing
+    ask: choice
+    hu: "___ semmit."
+    en: "I do not see anything."
+    options: ["Nem látok", "Látok"]
+    answer: "Nem látok"
+    why: "Semmi (nothing) does not deny the verb by itself: here the verb needs nem too."
+  - id: never-late
+    ask: choice
+    hu: "Anna soha ___ késik."
+    en: "Anna is never late."
+    options: ["nem", "nincs"]
+    answer: "nem"
+    why: "Soha (never) does not deny the verb by itself: here the verb needs nem too."
+  - id: not-coffee-but-tea
+    ask: choice
+    hu: "Nem kávét kérek, ___ teát."
+    en: "I'd like tea, not coffee."
+    options: ["hanem", "de"]
+    answer: "hanem"
+    why: "Not this but that: nem …, hanem …."
+  - id: no-money-either
+    ask: choice
+    hu: "Nincs időm, és pénzem ___."
+    en: "I have no time, and no money either."
+    options: ["sincs", "is van"]
+    answer: "sincs"
+    why: "No … either: sincs."
