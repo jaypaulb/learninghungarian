@@ -20,6 +20,7 @@ export const load: PageServerLoad = async ({ locals }) => {
       id: feedback.id,
       lessonId: feedback.lessonId,
       exerciseId: feedback.exerciseId,
+      grammarId: feedback.grammarId,
       contentVersion: feedback.contentVersion,
       message: feedback.message,
       consent: feedback.consentContact,

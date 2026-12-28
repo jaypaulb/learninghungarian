@@ -1,5 +1,5 @@
 import { getDb } from '$lib/server/db';
-import { feedback, lessons } from '$lib/server/db/schema';
+import { feedback, grammarTopics, lessons } from '$lib/server/db/schema';
 import { eq, and, gte, sql } from 'drizzle-orm';
 
 const MAX_LENGTH = 2000;
@@ -23,6 +23,7 @@ export async function submitFeedback(opts: {
   userId: string;
   lessonId?: string;
   exerciseId?: string;
+  grammarId?: string;
   message: string;
   consentContact: boolean;
 }) {
@@ -46,6 +47,14 @@ export async function submitFeedback(opts: {
     const lesson = (await db.select().from(lessons).where(eq(lessons.id, opts.lessonId)))[0];
     contentVersion = lesson?.contentVersion ?? null;
   }
+  // The column has no reference, so only an existing page's id is kept (and reaches the issue).
+  let grammarId: string | null = null;
+  if (opts.grammarId) {
+    const [topic] = await db.select().from(grammarTopics).where(eq(grammarTopics.id, opts.grammarId));
+    if (!topic) throw new FeedbackError('invalid', 'no such grammar page');
+    grammarId = topic.id;
+    contentVersion = topic.contentVersion;
+  }
 
   const row = (
     await db
@@ -54,6 +63,7 @@ export async function submitFeedback(opts: {
         userId: opts.userId,
         lessonId: opts.lessonId ?? null,
         exerciseId: opts.exerciseId ?? null,
+      grammarId,
         contentVersion,
         message,
         consentContact: opts.consentContact ? 1 : 0
@@ -61,7 +71,7 @@ export async function submitFeedback(opts: {
       .returning()
   )[0];
 
-  const issueNumber = await createGithubIssue(row.id, opts.lessonId, opts.exerciseId);
+  const issueNumber = await createGithubIssue(row.id, opts.lessonId, opts.exerciseId, grammarId);
   if (issueNumber) {
     await db.update(feedback).set({ githubIssue: issueNumber }).where(eq(feedback.id, row.id));
   }
@@ -72,7 +82,8 @@ export async function submitFeedback(opts: {
 async function createGithubIssue(
   feedbackId: string,
   lessonId?: string,
-  exerciseId?: string
+  exerciseId?: string,
+  grammarId?: string | null
 ): Promise<number | null> {
   const token = process.env.GITHUB_FEEDBACK_TOKEN;
   const repo = process.env.GITHUB_FEEDBACK_REPO ?? 'jaypaulb/learninghungarian';
@@ -89,11 +100,12 @@ async function createGithubIssue(
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        title: `feedback: ${lessonId ?? exerciseId ?? 'general'} (${feedbackId.slice(0, 8)})`,
+        title: `feedback: ${lessonId ?? exerciseId ?? grammarId ?? 'general'} (${feedbackId.slice(0, 8)})`,
         body: [
           `Feedback record: \`${feedbackId}\``,
           lessonId ? `Lesson: \`${lessonId}\`` : null,
           exerciseId ? `Exercise: \`${exerciseId}\`` : null,
+          grammarId ? `Grammar page: \`${grammarId}\`` : null,
           '',
           '_Message text is stored privately; the triage agent reads it from the database._'
         ]

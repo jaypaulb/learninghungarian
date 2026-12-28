@@ -98,6 +98,7 @@ export const USER_DATA: UserDataEntry[] = [
     'userId',
     'lessonId',
     'exerciseId',
+    'grammarId',
     'contentVersion',
     'message',
     'consentContact',

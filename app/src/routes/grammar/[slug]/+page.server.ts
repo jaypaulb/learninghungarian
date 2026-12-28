@@ -1,0 +1,17 @@
+import { error } from '@sveltejs/kit';
+import type { PageServerLoad } from './$types';
+import { isSwitchedOff } from '$lib/features';
+import { buildRound } from '$lib/server/drills/round';
+import { getTopic } from '$lib/server/grammar/topics';
+
+export const load: PageServerLoad = async ({ params, locals, depends }) => {
+  depends('drill:round');
+  const topic = await getTopic(params.slug);
+  if (!topic) error(404, 'Grammar page not found');
+  const { id, title, summary, level, status, blocks, sources, drillId, taughtIn, relatedTopics } = topic;
+  return {
+    topic: { id, title, summary, level, status, blocks, sources, drillId, taughtIn, relatedTopics },
+    // With Practice switched off, /api/attempts refuses drill answers: no round then.
+    items: isSwitchedOff('/practice') ? [] : await buildRound(drillId, locals.user?.id ?? null, 5)
+  };
+};

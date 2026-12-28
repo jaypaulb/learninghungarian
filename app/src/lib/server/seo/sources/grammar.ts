@@ -1,0 +1,23 @@
+import { asc, count, ne } from 'drizzle-orm';
+import { getDb } from '$lib/server/db';
+import { grammarTopics } from '$lib/server/db/schema';
+import { registerSitemapSource } from '../sitemap';
+
+// The index, then every published page.
+const published = ne(grammarTopics.status, 'draft');
+
+registerSitemapSource('grammar', {
+  under: '/grammar',
+  count: async () => (await getDb().select({ n: count() }).from(grammarTopics).where(published))[0].n + 1,
+  page: async (offset, limit) => {
+    const hub = offset === 0 ? [{ path: '/grammar' }] : [];
+    const rows = await getDb()
+      .select({ id: grammarTopics.id })
+      .from(grammarTopics)
+      .where(published)
+      .orderBy(asc(grammarTopics.id))
+      .offset(Math.max(0, offset - 1))
+      .limit(limit - hub.length);
+    return [...hub, ...rows.map(({ id }) => ({ path: `/grammar/${id}` }))];
+  }
+});

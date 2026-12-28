@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, grammarSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
@@ -63,6 +63,27 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
   if (type === 'listening') return { ...payload, audioUrl: withAudio(payload.audioText, context) };
   if (type === 'speaking') return { ...payload, audioUrl: withAudio(payload.promptText, context) };
   return payload;
+}
+
+/** A teaching block as it is stored: an example and the audio columns of a table get their clips' addresses. */
+function enrichBlock(/** @type {{ type: string, payload: any }} */ { type, payload }, /** @type {string} */ context) {
+  if (type === 'example' && payload.hungarian) return { ...payload, audioUrl: withAudio(payload.hungarian, context) };
+  if (type === 'table' && payload.audioColumns) {
+    const audio = payload.rows.map((/** @type {string[]} */ row) =>
+      row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, context) : null))
+    );
+    return { ...payload, audio };
+  }
+  return payload;
+}
+
+/** The Hungarian of these blocks that needs audio: what `enrichBlock` asks the manifest for. */
+function blockAudio(/** @type {{ type: string, payload: any }[]} */ blocks) {
+  return blocks.flatMap(({ type, payload }) => {
+    if (type === 'example' && payload.hungarian) return [payload.hungarian];
+    if (type !== 'table') return [];
+    return payload.rows.flatMap((/** @type {string[]} */ row) => (payload.audioColumns ?? []).map((/** @type {number} */ c) => row[c]));
+  });
 }
 
 const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -197,16 +218,7 @@ const course = {
       // Blocks are positional: replace wholesale for this lesson.
       await client.query('DELETE FROM content_blocks WHERE lesson_id=$1', [l.id]);
       for (let i = 0; i < l.blocks.length; i++) {
-        let payload = l.blocks[i].payload;
-        if (l.blocks[i].type === 'example' && payload.hungarian) {
-          payload = { ...payload, audioUrl: withAudio(payload.hungarian, `${l.file} block ${i}`) };
-        }
-        if (l.blocks[i].type === 'table' && payload.audioColumns) {
-          const audio = payload.rows.map((/** @type {string[]} */ row) =>
-            row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, `${l.file} block ${i}`) : null))
-          );
-          payload = { ...payload, audio };
-        }
+        const payload = enrichBlock(l.blocks[i], `${l.file} block ${i}`);
         await client.query(
           'INSERT INTO content_blocks (lesson_id, position, type, payload) VALUES ($1,$2,$3,$4)',
           [l.id, i, l.blocks[i].type, JSON.stringify(payload)]
@@ -288,10 +300,7 @@ const course = {
     /** @type {string[]} */
     const texts = [];
     for (const doc of [...assessments, ...lessons]) {
-      for (const b of doc.blocks ?? []) {
-        if (b.type === 'example' && b.payload?.hungarian) texts.push(b.payload.hungarian);
-        if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.push(row[c]);
-      }
+      texts.push(...blockAudio(doc.blocks ?? []));
       for (const s of doc.srsItems ?? []) {
         // Only vocab fronts are Hungarian; grammar fronts are English prompts.
         if (s.id?.startsWith('vocab:') && s.payload?.front) texts.push(s.payload.front);
@@ -478,6 +487,147 @@ const drills = {
   audioStrings: () => []
 };
 
+/**
+ * Every cell of a table's `forms` columns must be the one certain form the dictionary has for that
+ * word and those tags, as for the drills. A wrong or doubtful form stops the import.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkTables(client, docs) {
+  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
+  if (n === 0) {
+    if (docs.length) console.warn('WARN the dictionary is empty: the forms in the grammar tables were not checked.');
+    return;
+  }
+  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.forms) continue;
+      const { lemma, pos, columns } = payload.forms;
+      const { rows } = await client.query(
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+         LEFT JOIN dict_forms f ON f.entry_id = e.id
+         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
+        [payload.rows.map((/** @type {string[]} */ row) => row[lemma])]
+      );
+      for (const row of payload.rows) {
+        const mine = rows.filter((r) => r.lemma === row[lemma]);
+        const at = `${d.file} block ${i}: "${row[lemma]}"`;
+        if (mine.length === 0) {
+          if (full) errors.push(`${at} is not in the dictionary`);
+          else console.warn(`WARN ${at} is not in the dictionary sample, so its forms were not checked.`);
+          continue;
+        }
+        for (const [c, tags] of Object.entries(columns)) {
+          const { form, problem } = certainForm(mine, { pos, tags });
+          const asked = `(${pos} [${tags.join(', ')}])`;
+          if (problem) errors.push(`${at} ${problem} ${asked}`);
+          else if (form !== row[Number(c)]) errors.push(`${at}: the table says "${row[Number(c)]}", the dictionary "${form}" ${asked}`);
+        }
+      }
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** The words of English text that can only be Hungarian, for `content:qa`. */
+const accented = (/** @type {string} */ s) => (s.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' ');
+
+/** @type {ContentType} */
+const grammar = {
+  name: 'grammar',
+  folders: ['grammar'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'grammar');
+    const docs = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return docs;
+    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
+    const files = readdirSync(root).sort().filter((f) => f.endsWith('.yaml'));
+    for (const f of files) {
+      const file = join(root, f);
+      const parsed = grammarSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      const topic = parsed.data;
+      if (`${topic.id}.yaml` !== f) throw new Error(`${file}: the id "${topic.id}" is the page's address and must be the file name`);
+      if (!skills.has(topic.skill)) throw new Error(`${file}: unknown skill tag "${topic.skill}" (see content/skills.yaml)`);
+      const unknown = topic.related.find((id) => !files.includes(`${id}.yaml`));
+      if (unknown) throw new Error(`${file}: related: there is no grammar topic "${unknown}"`);
+      if (topic.status === 'draft' && !includeDrafts) continue;
+      docs.push({ ...topic, file });
+    }
+    return docs;
+  },
+
+  async importAll(client, docs) {
+    await checkTables(client, docs);
+    for (const d of docs) {
+      const drill = await client.query('SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL', [d.drill]);
+      if (!drill.rowCount) throw new Error(`${d.file}: there is no published drill "${d.drill}"`);
+      const found = (await client.query('SELECT id FROM lessons WHERE id = ANY($1)', [d.lessons])).rows.map((r) => r.id);
+      const missing = d.lessons.find((/** @type {string} */ id) => !found.includes(id));
+      if (missing) throw new Error(`${d.file}: there is no lesson "${missing}"`);
+      // `lang` is for content:qa only, so changing it needs no new version.
+      const hash = contentHash({ title: d.title, summary: d.summary, level: d.level, blocks: d.blocks.map((/** @type {any} */ { lang, ...b }) => b) });
+      const row = (await client.query('SELECT content_version, content_hash FROM grammar_topics WHERE id=$1', [d.id])).rows[0];
+      guardVersion('grammar topic', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      const blocks = d.blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ type: b.type, payload: enrichBlock(b, `${d.file} block ${i}`) }));
+      await client.query(
+        `INSERT INTO grammar_topics (id, title, summary, level, skill, status, drill_id, lessons, related, blocks, sources, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+         ON CONFLICT (id) DO UPDATE SET title=$2, summary=$3, level=$4, skill=$5, status=$6, drill_id=$7, lessons=$8,
+           related=$9, blocks=$10, sources=$11, content_version=$12, content_hash=$13`,
+        [d.id, d.title, d.summary, d.level, d.skill, d.status, d.drill, d.lessons, d.related, JSON.stringify(blocks), JSON.stringify(d.sources), d.version, hash]
+      );
+    }
+    const removed = await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1) RETURNING id', [
+      docs.map((/** @type {{ id: string }} */ d) => d.id)
+    ]);
+    for (const row of removed.rows) console.warn(`WARN grammar topic removed, as it is no longer published in the content: ${row.id}`);
+    return `${docs.length} grammar topics`;
+  },
+
+  audioStrings: (docs) => docs.flatMap((/** @type {any} */ d) => blockAudio(d.blocks).map((/** @type {string} */ text) => ({ text, voices: 'paired' }))),
+
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ { file, title, summary, blocks }) => {
+      const list = /** @type {{ text: string, file: string, at: string, kind: 'teaching' }[]} */ ([]);
+      const add = (/** @type {string} */ text, /** @type {string} */ at) => text && list.push({ text, file, at, kind: 'teaching' });
+      add(accented(title), 'title');
+      add(accented(summary), 'summary');
+      blocks.forEach((/** @type {any} */ { type, lang, payload: p }, /** @type {number} */ i) => {
+        const at = `blocks[${i}]`;
+        if (type === 'example') {
+          add(p.hungarian, `${at}.hungarian`);
+          add(accented(p.english), `${at}.english`);
+        } else if (type === 'table') {
+          for (const h of p.headers) add(accented(h), `${at}.headers`);
+          p.rows.forEach((/** @type {string[]} */ row, /** @type {number} */ r) =>
+            row.forEach((cell, c) => {
+              const where = `${at}.rows[${r}][${c}]`;
+              if (lang[c] === 'hu') add(cell, where);
+              else if (lang[c] === 'en') add(accented(cell), where);
+              else {
+                for (const [, quote] of cell.matchAll(/(?<!\p{L})'(.+?)'(?!\p{L})/gu)) add(quote, where);
+                add(accented(cell.replace(/(?<!\p{L})'(.+?)'(?!\p{L})/gu, ' ')), where);
+              }
+            })
+          );
+        } else add(accented(p.text), `${at}.text`);
+      });
+      return list;
+    });
+  },
+
+  items: (docs) =>
+    docs.flatMap((/** @type {any} */ { file, blocks }) =>
+      blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ file, at: `blocks[${i}]`, type: b.type, payload: b.payload }))
+    )
+};
+
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
 /** @type {ContentType} */
 const wordlists = {
@@ -498,4 +648,4 @@ const wordlists = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, wordlists, drills];
+export const contentTypes = [course, exams, wordlists, drills, grammar];

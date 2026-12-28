@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { lessonId }: { lessonId: string } = $props();
+  let { lessonId, grammarId }: { lessonId?: string; grammarId?: string } = $props();
 
   let open = $state(false);
   let message = $state('');
@@ -13,7 +13,7 @@
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lessonId, message, consentContact: consent })
+        body: JSON.stringify({ lessonId, grammarId, message, consentContact: consent })
       });
       if (!res.ok) {
         errorText = (await res.json().catch(() => null))?.message ?? `HTTP ${res.status}`;
