@@ -1,0 +1,79 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: command-sound-changes
+title: "Read! Pay! Help! When the -j changes"
+summary: "After s, sz and z, the -j of a command usually turns into that consonant: olvas, olvasson. Verbs in -t change in more than one way."
+level: B1
+skill: imperative
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-imperative, b1-hobbies-leisure]
+related: [commands-and-requests]
+drill: drill-command-sound-changes
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Nézzük a filmet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Most commands have -j: vár, várjon (wait!). When the stem of a regular verb ends in
+        s, sz or z, the j turns into that consonant, which is then written double: olvas,
+        olvasson and néz, nézzen. A long sz is written ssz: játszik, játsszon.
+  - type: prose
+    payload:
+      text: >-
+        Verbs that end in -t follow three main patterns. After a short vowel, t and j
+        together usually give ss: fizet, fizessen. After a long vowel or most consonants
+        they give ts: segít, segítsen. After s or sz, the t is lost and that consonant
+        becomes long: választ, válasszon. A few verbs go their own way, such as lát (see),
+        lásson.
+  - type: prose
+    payload:
+      text: >-
+        Some very common verbs change their stem: eszik, egyen (eat!), iszik, igyon
+        (drink!), vesz, vegyen (buy!), jön, jöjjön (come!). To a friend, come! is gyere.
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "To Ön", "Let's"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [3sg, indefinite, subjunctive, present]
+          "3": [1pl, indefinite, subjunctive, present]
+      audioColumns: [2, 3]
+      rows:
+        - ["vár", "wait", "várjon", "várjunk"]
+        - ["olvas", "read", "olvasson", "olvassunk"]
+        - ["néz", "look", "nézzen", "nézzünk"]
+        - ["játszik", "play", "játsszon", "játsszunk"]
+        - ["fizet", "pay", "fizessen", "fizessünk"]
+        - ["segít", "help", "segítsen", "segítsünk"]
+        - ["választ", "choose", "válasszon", "válasszunk"]
+        - ["eszik", "eat", "egyen", "együnk"]
+  - type: example
+    payload:
+      hungarian: "Találkozzunk hétkor a mozi előtt!"
+      english: "Let's meet at seven in front of the cinema!"
+  - type: example
+    payload:
+      hungarian: "Legyen szíves, segítsen!"
+      english: "Please help me!"
+  - type: example
+    payload:
+      hungarian: "Fizessünk, és menjünk haza!"
+      english: "Let's pay and go home!"
+  - type: callout
+    payload:
+      text: >-
+        With a definite object, we do it and let us do it often look the same: Nézzük a
+        filmet can mean either. Verbs in -t show the difference: fizetjük (we pay it), but
+        fizessük (let us pay it).

@@ -1,0 +1,75 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: would-have
+title: "Would have: the past with volna"
+summary: "Take the past tense and put volna after it: vártam is I waited, vártam volna is I would have waited. Volna never changes here."
+level: B1
+skill: conditional
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-conditional]
+related: [would-present, past-tense, past-tense-definite]
+drill: drill-would-have
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Ha tudtam volna, szóltam volna"
+  - "Ha most lenne időm, elmennék"
+  - "Nem mentem volna el"
+  - "Szólnod kellett volna"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        For something that would have happened but did not, take the ordinary past and put
+        volna after it: vártam (I waited), vártam volna (I would have waited). Only the past
+        form shows the person. Volna is the same for everybody.
+  - type: prose
+    payload:
+      text: >-
+        When neither the condition nor its result was real, and both are in the past, both
+        halves normally have volna: Ha tudtam volna, szóltam volna (If I had known, I would
+        have said something). For something that is not real now, use the present
+        conditional instead: Ha most lenne időm, elmennék (If I had time now, I would go).
+  - type: prose
+    payload:
+      text: >-
+        Volna normally comes right after the past form, and before a prefix that stands
+        behind the verb: Nem mentem volna el (I would not have gone away). With kellett (had
+        to) it often means should have: Szólnod kellett volna (You should have said
+        something).
+  - type: table
+    lang: [en, hu, hu]
+    payload:
+      headers: ["Who", "Would have waited", "Would have seen it"]
+      handTyped: { why: "forms of two words, which the dictionary does not list", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2]
+      rows:
+        - ["I", "vártam volna", "láttam volna"]
+        - ["you", "vártál volna", "láttad volna"]
+        - ["he, she", "várt volna", "látta volna"]
+        - ["we", "vártunk volna", "láttuk volna"]
+        - ["you (plural)", "vártatok volna", "láttátok volna"]
+        - ["they", "vártak volna", "látták volna"]
+  - type: example
+    payload:
+      hungarian: "Szívesen maradtam volna még."
+      english: "I would have been glad to stay longer."
+  - type: example
+    payload:
+      hungarian: "Ha nem esett volna az eső, kirándultunk volna."
+      english: "If it hadn't rained, we would have gone on a trip."
+  - type: example
+    payload:
+      hungarian: "Nem vettem volna meg ezt az autót."
+      english: "I wouldn't have bought this car."
+  - type: callout
+    payload:
+      text: >-
+        Lenne and volna can both mean would be, but after a past form only volna is right:
+        vártam volna, never with lenne.

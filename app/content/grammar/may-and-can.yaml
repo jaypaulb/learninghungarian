@@ -1,0 +1,86 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: may-and-can
+title: "May and can: -hat and -het"
+summary: "With -hat or -het a verb says that something is allowed or possible: várhatok is I may wait or I can wait."
+level: B1
+skill: modal-verbs
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [can-want-must, would-present, definite-or-indefinite]
+drill: drill-may-and-can
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Bejöhetek?"
+  - "Holnap eshet az eső"
+  - "Kérhetek egy kávét?"
+  - "Kérhetem a számlát?"
+  - "Beszélhetnék veled?"
+  - "Tudok úszni"
+  - "Itt úszhatok"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        -hat or -het goes straight onto the verb, and the ending of the person follows it:
+        vár, várhat, várhatok. It says that something is allowed or possible: Bejöhetek?
+        (May I come in?), Holnap eshet az eső (It may rain tomorrow).
+  - type: prose
+    payload:
+      text: >-
+        Verbs with back vowels usually take -hat, and verbs with only front vowels usually
+        take -het. A prefix does not count: hazajön, hazajöhet. Verbs in -ik lose the -ik
+        first: dolgozik, dolgozhat. Some very common verbs change more: megy, mehet and jön,
+        jöhet and eszik, ehet and alszik, alhat. The form for van is lehet (may be).
+  - type: prose
+    payload:
+      text: >-
+        As with any verb, a definite object in the third person, such as a számlát (the
+        bill) needs the definite endings: Kérhetek egy kávét? (Can I have a coffee?), but
+        Kérhetem a számlát? (Can I have the bill?). With the conditional you ask more
+        politely: Beszélhetnék veled? (Could I talk to you?).
+  - type: table
+    lang: [hu, en, hu, hu, hu, hu, hu, hu]
+    payload:
+      headers: ["Verb", "Meaning", "I", "you", "he, she", "we", "you (plural)", "they"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [1sg, indefinite, potential, present]
+          "3": [2sg, indefinite, potential, present]
+          "4": [3sg, indefinite, potential, present]
+          "5": [1pl, indefinite, potential, present]
+          "6": [2pl, indefinite, potential, present]
+          "7": [3pl, indefinite, potential, present]
+      audioColumns: [2, 3, 4, 5, 6, 7]
+      rows:
+        - ["vár", "wait", "várhatok", "várhatsz", "várhat", "várhatunk", "várhattok", "várhatnak"]
+        - ["kér", "ask for", "kérhetek", "kérhetsz", "kérhet", "kérhetünk", "kérhettek", "kérhetnek"]
+        - ["marad", "stay", "maradhatok", "maradhatsz", "maradhat", "maradhatunk", "maradhattok", "maradhatnak"]
+        - ["megy", "go", "mehetek", "mehetsz", "mehet", "mehetünk", "mehettek", "mehetnek"]
+        - ["jön", "come", "jöhetek", "jöhetsz", "jöhet", "jöhetünk", "jöhettek", "jöhetnek"]
+  - type: example
+    payload:
+      hungarian: "Kérhetem a számlát?"
+      english: "Can I have the bill?"
+  - type: example
+    payload:
+      hungarian: "Hozhatom a kutyámat is?"
+      english: "Can I bring my dog too?"
+  - type: example
+    payload:
+      hungarian: "Itt nem parkolhat."
+      english: "You can't park here. (to somebody you call Ön)"
+  - type: callout
+    payload:
+      text: >-
+        Can in the sense of know how to is tud: Tudok úszni (I can swim, I have learnt it).
+        Itt úszhatok says that swimming is allowed or possible here.

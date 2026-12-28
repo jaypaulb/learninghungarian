@@ -1,0 +1,81 @@
+id: drill-may-and-can
+title: "May I? You can"
+skill: modal-verbs
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: may-i-here
+    ask: form
+    hu: "Itt ___?"
+    en: "May I ___ here?"
+    pos: verb
+    tags: [1sg, indefinite, potential, present]
+    why: "May I: -hat or -het, then the I ending."
+    fillers: { vár: "wait", ül: "sit", parkol: "park", olvas: "read", telefonál: "talk on the phone", marad: "stay" }
+  - id: at-our-place
+    ask: form
+    hu: "Ma este nálunk ___."
+    en: "You can ___ at our place tonight. (to a friend)"
+    pos: verb
+    tags: [2sg, indefinite, potential, present]
+    why: "-hat or -het, then the te ending. Alszik changes: alhatsz."
+    fillers: { alszik: "sleep", marad: "stay", dolgozik: "work", főz: "cook", tanul: "study" }
+  - id: children-garden
+    ask: form
+    hu: "A gyerekek a kertben ___."
+    en: "The children may ___ in the garden."
+    pos: verb
+    tags: [3pl, indefinite, potential, present]
+    why: "-hat or -het, then the they ending."
+    fillers: { játszik: "play", fut: "run", ül: "sit", olvas: "read", énekel: "sing" }
+  - id: may-i-this
+    ask: form
+    hu: "Ezt ___?"
+    en: "May I ___ this?"
+    pos: verb
+    tags: [1sg, definite, potential, present]
+    why: "Ezt is a definite object: -hatom or -hetem. Two verbs change: visz, vihetem and eszik, ehetem."
+    fillers: { használ: "use", olvas: "read", visz: "take", eszik: "eat", kér: "ask for" }
+  - id: can-swim
+    ask: choice
+    hu: "Már ötéves koromban ___ úszni."
+    en: "I could already swim when I was five."
+    options: ["lehettem", "tudtam", "szabad"]
+    answer: "tudtam"
+    why: "Know how to: tud."
+  - id: the-bill
+    ask: choice
+    hu: "___ a számlát?"
+    en: "Can I have the bill?"
+    options: ["Kérhetek", "Kérhetem", "Kérhetnek"]
+    answer: "Kérhetem"
+    why: "A számlát is a definite object."
+  - id: may-rain
+    ask: choice
+    hu: "Holnap ___ az eső."
+    en: "It may rain tomorrow."
+    options: ["esik", "eshet", "esett"]
+    answer: "eshet"
+    why: "Possible, not certain: -hat or -het."
+  - id: no-parking
+    ask: choice
+    hu: "Itt nem ___."
+    en: "You can't park here. (formal, to one person)"
+    options: ["parkolhatok", "parkolhat", "parkolhatnak"]
+    answer: "parkolhat"
+    why: "Ön takes the he/she form."
+  - id: a-minute
+    ask: choice
+    hu: "___ veled egy percre?"
+    en: "Could I talk to you for a minute?"
+    options: ["Beszélhetsz", "Beszélhetnék", "Beszéltem"]
+    answer: "Beszélhetnék"
+    why: "With the conditional it is more polite."
