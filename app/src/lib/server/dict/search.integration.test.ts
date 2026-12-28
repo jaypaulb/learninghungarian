@@ -45,6 +45,11 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     await add('100%', 'noun', 'a sign', null, null);
     await add('vár', 'noun', 'castle', 3000, 'B2');
     await add('vár', 'verb', 'to wait', 150, 'A1');
+    await add('megy', 'verb', 'to go', 50, null);
+    await add('menni', 'verb', 'infinitive of megy', null, null, { formOf: ['megy'] });
+    await add('mennem', 'verb', 'first-person singular of menni', null, null, { formOf: ['menni'] });
+    await add('menő', 'verb', 'present participle of megy or menik', null, null, { formOf: ['megy', 'menik'] });
+    await add('mert', 'verb', 'past participle of mer', null, null, { formOf: ['mer'] });
     await add('alma', 'noun', 'apple', 800, 'A1');
     await form(await add('álom', 'noun', 'dream', 700, 'A2'), 'álma', ['poss-3sg', 'sg']);
     await form(await add('kurva', 'noun', 'whore', 1, null), 'kurvák', ['nominative', 'pl']);
@@ -82,6 +87,17 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     expect(await verbs('wait')).toEqual(['meaning vár verb']);
     expect(await verbs('házakban')).toEqual([]);
     expect(await verbs('')).toEqual([]);
+  });
+
+  it('leads from the page of a verb form to the verb, once, and leaves it out where the verb is missing', async () => {
+    const verbs = async (q: string) => (await search(q, 20, 'verb')).filter((r) => r.match === 'form');
+    for (const q of ['menni', 'mennem', 'menő', 'meno']) {
+      const spelling = q === 'meno' ? 'menő' : q;
+      expect(await verbs(q), q).toEqual([expect.objectContaining({ entryId: ids['megy verb'], lemma: 'megy', glosses: ['to go'], form: { spelling, of: 'megy', doubtful: false, usage: [] } })]);
+    }
+    expect(await search('mert', 20, 'verb')).toEqual([]);
+    // The dictionary's own search still finds the page of the form.
+    expect(await found('mennem')).toEqual(['form mennem']);
   });
 
   it('never finds a retired word or offers the page of a form as a word', async () => {
@@ -184,7 +200,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     expect(castle.examples).toMatchObject([{ hu: 'Ház.', certain: false }]);
     const [house] = await wordSections('ház');
     // The dictionary's own three rows for ház: two forms, and a doubtful one that is not shown.
-    expect(house.tables.map((t) => t.caption)).toEqual(['Cases']);
+    expect(house.tables.map((t) => t.caption)).toEqual(['Cases', 'With an owner: my, your, …']);
     expect(house.tables[0].rows.flatMap((r) => r.cells.flat())).toEqual(['ház', 'házakban']);
     expect(verb.tables).toEqual([]);
     expect(house.lessons).toEqual([{ id: 'waiting', title: 'waiting' }]);
