@@ -18,6 +18,7 @@ import {
   userSettings,
   userSkillState,
   userSrsState,
+  userStoryProgress,
   webauthnChallenges,
   writingSubmissions,
   type User
@@ -96,6 +97,7 @@ export const USER_DATA: UserDataEntry[] = [
     'scheduledDays'
   ]),
   exported('words', userLemmaState, ['entryId', 'senseKey', 'exposures', 'reveals', 'markedKnownAt', 'updatedAt']),
+  exported('stories', userStoryProgress, ['storyId', 'status', 'lastPosition', 'finishedAt']),
   exported('skills', userSkillState, ['userId', 'tag', 'attempts', 'correct', 'score', 'updatedAt']),
   exported('feedback', feedback, [
     'id',

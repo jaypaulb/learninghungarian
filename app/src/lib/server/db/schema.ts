@@ -198,6 +198,23 @@ export const storySentences = pgTable(
   (t) => [primaryKey({ columns: [t.storyId, t.position] })]
 );
 
+// How far a learner has read a story. Once finished it stays finished, also while it is read again.
+export const userStoryProgress = pgTable(
+  'user_story_progress',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    storyId: text('story_id')
+      .notNull()
+      .references(() => stories.id, { onDelete: 'cascade' }),
+    status: text('status', { enum: ['started', 'finished'] }).notNull(),
+    lastPosition: integer('last_position').notNull().default(0), // a position of story_sentences
+    finishedAt: timestamp('finished_at', { withTimezone: true }) // the first time
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.storyId] })]
+);
+
 // An exercise belongs to exactly one of a lesson, an assessment or a story. A story's current questions
 // are the rows whose content_version is the story's: older ones stay because answers refer to them.
 export const exercises = pgTable(
