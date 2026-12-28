@@ -1,0 +1,70 @@
+id: drill-comparison
+title: "Bigger, cheaper, the best"
+skill: comparison
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: this-flat-is
+    ask: form
+    hu: "Ez a lakás ___, mint a másik."
+    en: "This flat is ___ than the other one."
+    pos: adj
+    tags: [comparative]
+    fillers: { nagy: "bigger", kicsi: "smaller", szép: "more beautiful", drága: "more expensive", olcsó: "cheaper" }
+  - id: which-is
+    ask: form
+    hu: "Melyik autó ___?"
+    en: "Which car is ___?"
+    pos: adj
+    tags: [comparative]
+    fillers: { új: "newer", olcsó: "cheaper", jó: "better", drága: "more expensive", gyors: "faster" }
+  - id: this-the-most
+    ask: form
+    hu: "Ez a(z) ___ szoba."
+    en: "This is the ___ room."
+    pos: adj
+    tags: [superlative]
+    fillers: { nagy: "biggest", kicsi: "smallest", szép: "most beautiful", drága: "most expensive" }
+  - id: where-is-the
+    ask: form
+    hu: "Hol van a(z) ___ étterem?"
+    en: "Where is the ___ restaurant?"
+    pos: adj
+    tags: [superlative]
+    fillers: { jó: "best", olcsó: "cheapest", drága: "most expensive" }
+  - id: than
+    ask: choice
+    hu: "Budapest nagyobb, ___ Szeged."
+    en: "Budapest is bigger than Szeged."
+    options: ["mint", "és", "hogy"]
+    answer: "mint"
+    why: "Than is mint."
+  - id: today-warmer
+    ask: choice
+    hu: "Ma ___ van, mint tegnap."
+    en: "It is warmer today than yesterday."
+    options: ["melegebb", "meleg", "legmelegebb"]
+    answer: "melegebb"
+    why: "Compared with one other day: melegebb."
+  - id: the-best-coffee
+    ask: choice
+    hu: "Itt van a ___ kávé Budapesten."
+    en: "The best coffee in Budapest is here."
+    options: ["legjobb", "jobb", "jó"]
+    answer: "legjobb"
+    why: "The best of all: legjobb."
+  - id: more-expensive
+    ask: choice
+    hu: "A vonat ___, mint a busz."
+    en: "The train is more expensive than the bus."
+    options: ["drágább", "több drága"]
+    answer: "drágább"
+    why: "More expensive is one word: drágább."

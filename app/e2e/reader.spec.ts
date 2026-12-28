@@ -201,7 +201,7 @@ test.describe('a visitor', () => {
     await expect(page.getByRole('link', { name: /^Next story/ })).toHaveCount(0);
     await page.getByRole('link', { name: 'Back to the stories' }).click();
     await page.waitForURL('**/read');
-    await expect(page.getByRole('link', { name: 'Ez a kávé nagyon finom!' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ez a kávé nagyon finom!' }).first()).toBeVisible(); // also on the "Start here" card
     expect(sent).toEqual([]);
   });
 
@@ -231,9 +231,13 @@ test.describe('signed in', () => {
     const sent: { path: string; body: { position?: number; met?: Record<string, number> } }[] = [];
     page.on('request', (r) => void (r.method() === 'POST' && sent.push({ path: new URL(r.url()).pathname, body: r.postDataJSON() })));
     await page.goto(STORY);
+    // Sentences 9 and 10 have the word too, and count only if they are first on the screen after the look.
+    const apart = await page.addStyleTag({ content: '#s9 { margin-top: 200vh }' });
     const looked = page.waitForResponse((r) => r.url().endsWith('/api/words/reveal') && r.ok());
     await word(page, 8, 'Ez').click();
     await looked;
+    await expect(sentence(page, 9)).not.toBeInViewport();
+    await apart.evaluate((style) => (style as Element).remove());
     await finish(page).click();
     await expect(page.getByTestId('finished')).toBeVisible();
     await shots(page, 'R02', 'finished', page.getByTestId('finished'));
@@ -345,7 +349,7 @@ test.describe('signed in', () => {
 test('no copy of a page of a signed-in learner is kept; a visitor’s page is left as it was', async ({ request }) => {
   const headers = { 'X-Forwarded-User': `e2e-reader-${crypto.randomUUID()}@example.com` };
   const cache = async (path: string, signedIn: boolean) => (await request.get(path, signedIn ? { headers } : {})).headers()['cache-control'];
-  for (const path of ['/', STORY]) {
+  for (const path of ['/', '/read', STORY]) {
     expect(await cache(path, true), path).toBe('private, no-store');
     expect(await cache(path, false), path).toBeUndefined();
   }

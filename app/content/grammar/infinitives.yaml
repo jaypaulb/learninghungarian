@@ -1,0 +1,84 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: infinitives
+title: "To read, to go: the ending -ni"
+summary: "The form for to do something ends in -ni: tanulni, to learn. It goes with verbs like akar (want), tud (can) and szeret (like)."
+level: A2
+skill: modal-verbs
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a2-modal-verbs]
+related: [can-want-must, present-indefinite]
+drill: drill-infinitives
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Szeretek olvasni"
+  - "Úszni megyek"
+  - "Nehéz magyarul tanulni"
+  - "Látni akarok egy filmet"
+  - "Látni akarom a filmet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        The dictionary lists a verb in its he or she form: tanul (learn). For to learn, add -ni:
+        tanulni. Verbs that end in -ik usually drop it first: dolgozik (work), dolgozni. After two
+        different consonants, and after verbs in -ít, a vowel usually comes before -ni: mondani
+        (to say), segíteni (to help).
+  - type: prose
+    payload:
+      text: >-
+        A few very common verbs change more: enni (to eat), inni (to drink), menni (to go), venni
+        (to buy). Learn these with the verb.
+  - type: prose
+    payload:
+      text: >-
+        Use this form with verbs such as akar (want), tud (can) and szeret (like): Szeretek
+        olvasni (I like reading). It is also used to say what somebody goes to do: Úszni megyek (I
+        am going swimming), and after words like jó (good) and nehéz (hard): Nehéz magyarul
+        tanulni (It is hard to learn Hungarian).
+  - type: table
+    lang: [hu, en, hu]
+    payload:
+      headers: ["Verb", "Meaning", "To …"]
+      forms:
+        lemma: 0
+        pos: verb
+        columns:
+          "2": [infinitive]
+      audioColumns: [2]
+      rows:
+        - ["tanul", "learn", "tanulni"]
+        - ["beszél", "speak", "beszélni"]
+        - ["dolgozik", "work", "dolgozni"]
+        - ["úszik", "swim", "úszni"]
+        - ["mond", "say", "mondani"]
+        - ["segít", "help", "segíteni"]
+        - ["eszik", "eat", "enni"]
+        - ["iszik", "drink", "inni"]
+        - ["megy", "go", "menni"]
+        - ["jön", "come", "jönni"]
+  - type: example
+    payload:
+      hungarian: "Enni akarok."
+      english: "I want to eat."
+  - type: example
+    payload:
+      hungarian: "Szeretek olvasni."
+      english: "I like reading."
+  - type: example
+    payload:
+      hungarian: "Szerintem a városban jobb élni, mert minden közel van."
+      english: "I think it is better to live in the city, because everything is close."
+  - type: callout
+    payload:
+      text: >-
+        The -ni form can have an object, and then that object decides whether akar or szeret takes
+        the definite endings. Látni akarok egy filmet (I want to see a film), but Látni akarom a
+        filmet (I want to see the film).
