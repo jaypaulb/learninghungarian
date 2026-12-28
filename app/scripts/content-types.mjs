@@ -9,7 +9,7 @@ import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema,
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
-import { attached, blockStrings, collector, exerciseStrings, filled, quotedSentences, srsStrings } from './content-strings.mjs';
+import { attached, blockStrings, collector, exerciseStrings, filled, markedStrings, quotedSentences, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 import { IMPORTER } from './dict/import-kaikki.mjs';
 import { passFile, passProblem } from './pass.mjs';
@@ -377,6 +377,7 @@ const course = {
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
+      markedStrings(c, doc);
       // The review cards are not on the lesson page: queued, but not part of its label.
       const cards = collector(doc.file);
       for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
@@ -1130,6 +1131,7 @@ const grammar = {
       c.en(d.title, 'title');
       c.en(d.summary, 'summary');
       d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      markedStrings(c, d);
       return c.list;
     });
   },

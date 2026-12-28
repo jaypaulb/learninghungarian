@@ -4,7 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { analyze, spell } from '../src/lib/server/nlp/client.ts';
 import { contentTypes, requireQaHooks } from './content-types.mjs';
-import { checkAnswerKeys, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, parseAllowlist } from './qa-checks.mjs';
+import { checkAnswerKeys, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, checkUnmarked, parseAllowlist } from './qa-checks.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const CACHE = '.content-qa-cache.json';
@@ -15,10 +15,14 @@ if (process.argv.slice(2).some((a) => a !== '--strict')) throw new Error('usage:
 const strings = [];
 const items = [];
 const skipped = [];
+// The types whose pages carry the "verified by a native speaker" label.
+const pages = [];
 for (const type of contentTypes) {
   requireQaHooks(type);
   const docs = type.discover(CONTENT_DIR, { includeDrafts: true });
-  strings.push(...type.hungarianStrings(docs));
+  const own = type.hungarianStrings(docs);
+  strings.push(...own);
+  if (type.name === 'course' || type.name === 'grammar') pages.push(...own);
   items.push(...type.items(docs));
 }
 const readList = (/** @type {string} */ name) => {
@@ -89,7 +93,8 @@ try {
       // Both run before either is added: a database that fails half way leaves no half result.
       const found = [
         ...(await checkRecognition(strings, known, model ? lemmas : null, allowed)),
-        ...(await checkNumerals(strings, forms))
+        ...(await checkNumerals(strings, forms)),
+        ...(await checkUnmarked(pages, known, model ? lemmas : null, (file) => readFileSync(file, 'utf8'), allowed))
       ];
       findings.push(...found);
       // The same line as the importer's `--unless-full`.

@@ -12,6 +12,7 @@ import {
   checkRecognition,
   checkSpelling,
   checkTranslations,
+  checkUnmarked,
   parseAllowlist,
   words
 } from '../../../../scripts/qa-checks.mjs';
@@ -72,6 +73,22 @@ describe('content checks', () => {
     const strings = [text('könyvemet van blabla')];
     expect(await checkRecognition(strings, known, lemmas)).toMatchObject([{ severity: 'warning', word: 'blabla' }]);
     expect(await checkRecognition(strings, known, null)).toHaveLength(2);
+  });
+
+  it('warns about a Hungarian sentence that English text shows bare, with its line', async () => {
+    const hungarian = new Set(['kérném', 'a', 'számlát', 'fáj', 'fejem', 'mit', 'fogsz', 'csinálni', 'egy', 'kávét']);
+    const known = async (list: string[]) => new Set(list.filter((w) => hungarian.has(w.toLowerCase())));
+    const english = "Say: Kérném a számlát (the bill). 'Fáj a fejem.' means it hurts.\nAsk Mit fogsz\ncsinálni? or egy kávét";
+    const c = collector('a.yaml');
+    c.en(english, 'blocks[0].text');
+    const found = await checkUnmarked(c.list, known, null, () => `text: >-\n  ${english}`);
+    expect(found.map((f) => f.message)).toEqual([
+      'line 2: Hungarian sentence neither quoted nor marked: "Kérném a számlát"',
+      'line 3: Hungarian sentence neither quoted nor marked: "Mit fogsz csinálni?"'
+    ]);
+    c.hu('Kérném a számlát', 'hungarianInEnglish[0]');
+    c.hu('Mit fogsz csinálni?', 'hungarianInEnglish[1]');
+    expect(await checkUnmarked(c.list, known, null, () => '')).toEqual([]);
   });
 
   it('warns about a plural after a numeral, not about possessives or wrong options', async () => {

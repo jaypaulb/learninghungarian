@@ -15,23 +15,24 @@ import { joined } from './drill-frames.mjs';
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
- * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true }} HungarianString
+ * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true, english?: string }} HungarianString
  *   `text` is only the Hungarian: English notes in brackets are already cut.
  *   `en` is the English of the same sentence, where the file has it. `partial` marks what is not a
  *   sentence of its own (Hungarian words picked out of English, word tiles): not in the review queue.
  *   `offPage` marks what the owner's page does not show.
+ *   `english` is the whole English text a `partial` string was picked from.
  * @typedef {{ file: string, at: string, type: string, id?: string, payload: any }} ContentItem
  *   an exercise, an exam or placement item, an `example` block or an `srs` item
  */
 
 const ACCENTED = /[áéíóöőúüű]/i;
-const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
+export const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
 
 /** Without the English notes in brackets. */
 const bare = (/** @type {string} */ s) => s.replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Quotations in English text that are not Hungarian to be reviewed: English, or wrong on purpose. */
-const NOT_HUNGARIAN = new Set(
+export const NOT_HUNGARIAN = new Set(
   readFileSync(new URL('../content/review-not-hungarian.txt', import.meta.url), 'utf8')
     .split('\n')
     .map((line) => line.trim())
@@ -58,8 +59,8 @@ const accentedWords = (/** @type {string} */ s) =>
 
 export function collector(/** @type {string} */ file) {
   const list = /** @type {HungarianString[]} */ ([]);
-  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true }} */ { en, partial } = {}) => {
-    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }) });
+  const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, english?: string }} */ { en, partial, english } = {}) => {
+    if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(english && { english }) });
   };
   const c = {
     list,
@@ -70,7 +71,7 @@ export function collector(/** @type {string} */ file) {
     /** English, perhaps with Hungarian words in it. */
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
       if (typeof s !== 'string') return;
-      push(accentedWords(s), at, 'teaching', { partial: true });
+      push(accentedWords(s), at, 'teaching', { partial: true, english: s });
       for (const q of quotedSentences(s)) push(q, at, 'teaching');
     },
     /** A field whose language the file or a default gives. */
@@ -173,6 +174,14 @@ export function srsStrings(/** @type {ReturnType<typeof collector>} */ c, /** @t
   const [sentence, ...note] = back.split(' — ');
   c.text(sentence, item.lang?.back ?? 'hu', `${at}.back`);
   c.en(note.join(' '), `${at}.back`);
+}
+
+/**
+ * The sentences a lesson or grammar page shows unquoted inside its English text (`hungarianInEnglish`).
+ * They are listed, not quoted in place, so that what the learner reads does not change.
+ */
+export function markedStrings(/** @type {ReturnType<typeof collector>} */ c, /** @type {{ hungarianInEnglish?: string[] }} */ doc) {
+  (doc.hungarianInEnglish ?? []).forEach((s, i) => c.hu(s, `hungarianInEnglish[${i}]`, 'teaching'));
 }
 
 /** A lesson's teaching block. */
