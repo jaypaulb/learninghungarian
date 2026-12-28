@@ -26,6 +26,7 @@ export const STATE_CHANGING = [
   '/session',
   '/?/minutes',
   '/account?/delete',
+  '/account?/goal',
   '/account?/confirm',
   '/account?/recoveryCodes',
   '/account?/removePasskey',

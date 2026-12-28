@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import { env } from '$env/dynamic/public';
   import { NOBODY } from '$lib/account-marker';
+  import { OFFLINE } from '$lib/features';
   import { voice, type Voice } from '$lib/voice';
   import { megabytes } from './audio';
   import type { SavedPage } from './db';
@@ -16,21 +17,23 @@
     title,
     titleEn,
     version,
+    oneVoice = false,
     bytes
-  }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
+  }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Each line has its speaker's voice, whichever is chosen. */ oneVoice?: boolean; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
 
-  let possible = $state(true); // until the browser says otherwise
+  let possible = $state(OFFLINE); // until the browser says otherwise
   let ready = $state(false);
   let saved = $state.raw<SavedPage>();
   let progress = $state('');
   let failure = $state('');
   const owner = $derived($page.data.accountMarker ?? NOBODY);
-  // In the other voice it is saved again.
-  const done = $derived(saved?.voice === $voice);
-  const size = $derived(bytes[$voice] ? ` (${megabytes(bytes[$voice])})` : '');
+  // In the other voice it is saved again. `f` keeps every address as it is stored, which is what a page with fixed voices plays.
+  const asked = $derived<Voice>(oneVoice ? 'f' : $voice);
+  const done = $derived(saved?.voice === asked);
+  const size = $derived(bytes[asked] ? ` (${megabytes(bytes[asked])})` : '');
 
   onMount(async () => {
-    possible = 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
+    possible = OFFLINE && 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
     if (!possible) return;
     saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined);
     ready = true;
@@ -42,7 +45,7 @@
     if ($offline) return void (failure = NEEDS_CONNECTION);
     progress = 'Saving…';
     try {
-      saved = await savePage({ owner, path, title, titleEn, version, voice: $voice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
+      saved = await savePage({ owner, path, title, titleEn, version, voice: asked, oneVoice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
         if (of) progress = `Saving… ${n} of ${of} files`;
       });
       savedHere.set(true);

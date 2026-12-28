@@ -37,6 +37,12 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 19: the family gave a dinner for seven guests: Kati néni, Ádám, Nóra and her family. Paprika has a chair too.
 - Episode 20: it is summer. Péter, his wife Zsófi and their two children moved in on the fourth floor. David welcomed them with tea and cake, as Kati néni does.
 - Episode 46: it is January. The heating broke down, and Kati néni taught the family that a repairman's `mindjárt` (right away) means "not now". The family slept at her flat for a night.
+- Episode 47: David's mother is called Margaret Brown. She gardens, speaks no Hungarian and asks whether David has eaten. He rings her every Sunday. His full name is David Miller.
+- Episode 48: a parcel of tea from David's mother in England went through every flat in the building before it was found under Lili's bed.
+- Episode 49: László, an elderly man with a black hat, moved in on the second floor. He and David say `te` to each other, and David teaches him English on Tuesdays.
+- Episode 50: it is spring. Lili said a poem about a little cloud at school, and David called out the third line. Emma has a boss (`főnök`) at the office.
+- Episode 51: the residents did not vote for a lift, because nobody would stop at Kati néni's door any more. There is a red chair on the second floor instead. László is seventy-nine.
+- Episode 52: it is July. The family went to Lake Balaton with Kati néni. David wanted to swim across and only walked.
 - Episodes 63 to 72 (B2) close the series. They begin in March; the family has been in Budapest for more than two and a half years, Lili is ten and in class five, and one question runs through all ten: does the family stay or go back?
 - Episode 63: Emma's company back home offers her the lead of a whole department from September. She must answer by the end of May. Lili thought that they wanted to sell Paprika and hid him at Kati néni's. Rule of the family since then: no whispering behind doors, and Paprika has a vote. David's favourite mug is broken.
 - Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
@@ -69,6 +75,12 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 Episodes 21 to 45 are kept for level A2.
 
 46. The heating and the repairman (`B1/mindjart-jovok`).
+47. At the bank: "mother's name?" (`B1/anyja-neve`).
+48. The parcel that went through the whole building (`B1/hol-a-csomag`).
+49. `Te` or `maga` (`B1/te-vagy-maga`).
+50. Lili's poem (`B1/a-harmadik-sor`).
+51. The residents' meeting about a lift (`B1/egy-szek-a-masodikon`).
+52. A day at Lake Balaton (`B1/seta-a-balatonban`).
 63. Emma's news, half heard through the door (`B2/az-ajanlat`).
 64. The list that went round the building (`B2/mellette-es-ellene`).
 65. The job interview (`B2/az-allasinterju`).
@@ -85,12 +97,18 @@ Facts:
 - Episode 21: Emma goes to work by bus, and her office is in Duna utca (Duna Street). Her boss is Mr Szabó (`Szabó úr`), who wears a big black hat. Both of them slept through to the last stop.
 - Episode 22: Emma's office draws plans of houses. Lili added a garden, trees and a green frog to one of them, and Mr Szabó liked it.
 - Episode 23: Lili ate five of Kati néni's pancakes and had a stomach ache. The doctor got five pancakes too, and David got one.
+- Episode 24: Ádám plays the guitar. He practised at night for Kati néni's birthday.
+- Episode 25: Kati néni has a smartphone now and sends pictures of her cat at five in the morning.
+- Episode 26: David still trusts a paper map, and the map was right. The "red mark" they followed was a man in a red coat.
 
 Order:
 
 21. The last stop (`A2/a-vegallomas`).
 22. Two black bags (`A2/ket-fekete-taska`).
 23. Five pancakes (`A2/ot-palacsinta`).
+24. Music at night (`A2/zene-ejjel`).
+25. Auntie Kati's phone (`A2/kati-neni-telefonja`).
+26. The red mark (`A2/a-piros-jel`).
 
 ## Tone
 
