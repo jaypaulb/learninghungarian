@@ -119,6 +119,7 @@ test('a word’s page has its meanings, a credited example, its lesson, its gram
   expect(await grammar.innerText()).toBe('In something: -ban and -ben');
   await grammar.click();
   await page.waitForURL('**/grammar/inessive');
+  await shots(page, 'W08', 'grammar-words', group(page, 'Words in the tables'));
   await group(page, 'Words in the tables').getByRole('link', { name: 'ház', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('ház');
 });
