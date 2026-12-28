@@ -5,15 +5,14 @@ import { getDb } from '$lib/server/db';
 import { dictEntries, dictForms } from '$lib/server/db/schema';
 import { liveEntries, liveForms } from './live';
 
-// The import test's open transaction locks every word that is not in the sample, so a write here can wait for it.
-describe.skipIf(!process.env.DATABASE_URL)('live dictionary reads', { timeout: 120_000 }, () => {
+describe.skipIf(!process.env.DATABASE_URL)('live dictionary reads', () => {
   // Made-up words, so that no import touches them.
   const form = `test-${randomUUID()}`;
   const lemmas = [`${form}-live`, `${form}-retired`];
 
   afterAll(async () => {
     await getDb().delete(dictEntries).where(inArray(dictEntries.lemma, lemmas));
-  }, 120_000);
+  });
 
   it('leave out retired words', async () => {
     const rows = lemmas.map((lemma, i) => ({

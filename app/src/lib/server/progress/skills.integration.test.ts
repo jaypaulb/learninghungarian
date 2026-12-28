@@ -1,5 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { describe, it, expect } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
@@ -18,10 +17,6 @@ const state = async (userId: string) =>
 import { setSetting } from '$lib/server/settings';
 
 describe.skipIf(!process.env.DATABASE_URL)('learner skills', () => {
-  beforeAll(() => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-  });
-
   it('leaves no published exercise without a tag', async () => {
     const { rows } = await getDb().execute(sql`
       SELECT e.id FROM exercises e
