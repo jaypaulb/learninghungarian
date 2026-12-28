@@ -1,7 +1,7 @@
 // The paid ElevenLabs calls and the ffmpeg work on a new clip, shared by
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { audioId, dialogueLines, MODEL, PIPER_VOICES, textParts, VOICES } from './audio-lib.mjs';
 
@@ -95,7 +95,8 @@ export async function buyTake(/** @type {string} */ voice, /** @type {string} */
   const files = takeFiles(voice, text, raw);
   for (const { part, file } of files) {
     if (existsSync(file)) continue;
-    mkdirSync(dirname(file), { recursive: true }); // before paying
+    mkdirSync(dirname(file), { recursive: true });
+    accessSync(dirname(file), constants.W_OK); // a download that cannot be saved would be paid for in vain
     const audio = await synth(voice, part);
     writeFileSync(`${file}.part`, audio);
     renameSync(`${file}.part`, file);
