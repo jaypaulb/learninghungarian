@@ -48,7 +48,7 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>)
   // Not waited for: a browser that keeps nothing, or is slow about it, must not hold up the answer.
   const kept = accountId ? keep({ eventId, accountId, url, body, at: Date.now() }).then(() => true, () => false) : Promise.resolve(false);
   const settled = await send(url, body);
-  if (settled) kept.then((is) => is && forget([eventId])).catch(() => {}); // sent once more at worst
+  if (settled) kept.then((is) => (is ? forget([eventId]) : undefined)).catch(() => {}); // sent once more at worst
   inFlight.delete(eventId);
   if (!settled) left = true;
   else if (left && accountId) {

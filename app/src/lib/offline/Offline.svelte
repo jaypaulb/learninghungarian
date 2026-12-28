@@ -10,7 +10,7 @@
   import { sendWaiting } from '$lib/engine/send-answer';
   import { isCurrent } from '$lib/features';
   import { refreshPages } from './pages';
-  import { waiting } from './queue';
+  import { mayWait, waiting } from './queue';
   import { NEEDS_CONNECTION, offline } from './status';
 
   let { marker, userId }: { marker: string | null; userId?: string } = $props();
@@ -79,7 +79,7 @@
     if ($offline) {
       stop();
       notice = `${NEEDS_CONNECTION} Nothing was sent.`;
-    } else if (userId && !warned && new URL(form.action).pathname === '/logout') {
+    } else if (userId && !warned && mayWait() && new URL(form.action).pathname === '/logout') {
       stop();
       signOut(form, userId);
     }
