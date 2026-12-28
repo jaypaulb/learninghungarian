@@ -6,6 +6,8 @@ import { shots } from './helpers/screens';
 
 // No X-Forwarded-User: real sessions, in two tabs of one browser.
 const PW = 'correct horse battery';
+// Every sign-up takes two seconds, and each test has accounts of its own.
+test.describe.configure({ mode: 'parallel' });
 const newEmail = (who: string) => `e2e-tab-${who}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
 
 async function submit(page: Page, path: '/signup' | '/login', email: string) {
@@ -262,6 +264,22 @@ test('“Delete my account” on A’s old page does not delete B', async ({ pag
   await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
   expect(sent).toEqual([]);
   expect((await exported(page)).user.email).toBe(b);
+});
+
+test('A’s recovery codes do not stay on the page for B', async ({ page, context }) => {
+  await signUp(page, 'a');
+  await page.goto('/account');
+  await page.getByLabel('Current password').fill(PW);
+  await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await page.getByRole('button', { name: 'Create recovery codes' }).click();
+  await expect(page.getByText('Save these now.')).toBeVisible();
+  const second = await context.newPage();
+  await signOut(second);
+  const b = await signUp(second, 'b');
+  await comeBack(page);
+  await expect(notice(page)).toContainText(b);
+  await expect(page.getByText('Save these now.')).toBeHidden();
+  await expect(page.getByTestId('confirm')).toBeVisible();
 });
 
 test('a session that was ended elsewhere: the first refusal turns the page into the visitor’s', async ({ page }) => {

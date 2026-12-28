@@ -105,7 +105,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account export', () => {
     const { id } = await getOrCreateUserByEmail(`export-${randomUUID()}@example.com`);
     const [user] = await getDb().update(users).set({ passwordHash }).where(eq(users.id, id)).returning();
     let token = '';
-    await createSession(id, { set: (name: string, value: string) => name === COOKIE && (token = value) } as unknown as Cookies);
+    await createSession(id, { set: (name: string, value: string) => name === COOKIE && (token = value) } as unknown as Cookies, () => true);
     const [session] = await getDb().select().from(sessions).where(eq(sessions.userId, id));
     await recordUsage(id, 11, 22);
     await setSetting(id, 'reviewCap', 12);

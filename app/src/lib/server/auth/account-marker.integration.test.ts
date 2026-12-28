@@ -3,7 +3,7 @@ import type { Cookies } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
 import { ACCOUNT_COOKIE } from '$lib/account-marker';
 import { accountMarker, syncAccountMarker } from './account-marker';
-import { COOKIE, createSession, destroySession, endSessionCookie } from './session';
+import { COOKIE, createSession, decoySession, destroySession, endSessionCookie } from './session';
 import { deleteUserById, getOrCreateUserByEmail } from './user-repo';
 
 function jar(initial: Record<string, string> = {}) {
@@ -33,7 +33,7 @@ describe.skipIf(!process.env.DATABASE_URL)('account marker', () => {
     const { id } = await getOrCreateUserByEmail(`marker-${randomUUID()}@example.com`);
     for (const end of [destroySession, endSessionCookie]) {
       const { values, set, cookies } = jar();
-      await createSession(id, cookies);
+      expect(await createSession(id, cookies, () => true)).toBe(true);
       expect(values.get(ACCOUNT_COOKIE)).toBe(await accountMarker(id));
       expect(values.get(ACCOUNT_COOKIE)).not.toBe(values.get(COOKIE));
       expect(set.mock.calls.find(([name]) => name === ACCOUNT_COOKIE)![2]).toMatchObject({ httpOnly: false, path: '/', sameSite: 'lax' });
@@ -43,6 +43,17 @@ describe.skipIf(!process.env.DATABASE_URL)('account marker', () => {
       expect(values.has(ACCOUNT_COOKIE)).toBe(false);
     }
     await deleteUserById(id);
+  });
+
+  it('does not tell a refused sign-up from a real one, and is not set for a refused sign-in', async () => {
+    const decoy = jar();
+    decoySession(decoy.cookies);
+    expect([...decoy.values.keys()]).toEqual([COOKIE, ACCOUNT_COOKIE]);
+    expect(decoy.values.get(ACCOUNT_COOKIE)).toMatch(/^[\w-]{43}$/);
+
+    const refused = jar();
+    expect(await createSession(randomUUID(), refused.cookies, () => true)).toBe(false);
+    expect(refused.values.size).toBe(0);
   });
 
   it('is put right on a request, and written only when it is wrong', async () => {
