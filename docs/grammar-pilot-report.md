@@ -41,7 +41,7 @@ These are an agent's minutes, and some phases overlapped. They leave out waiting
 | Codex, round 4, changed passages only | 1 (questionable) |
 | `content:qa` with the language service and the full dictionary | 0 errors |
 | `audio:qa` | 10 of 350 clips flagged; 7 replaced by a new take |
-| Looking at the pages at 390 and 1280 px | 2: a title broken inside an ending (changed), tables wider than the page (below) |
+| Looking at the pages at 390 and 1280 px | 2: endings broken after their hyphen, tables wider than the page (both fixed, below) |
 
 The second model review was dropped by the owner's decision on 2026-12-28.
 
@@ -74,12 +74,17 @@ The second model review was dropped by the owner's decision on 2026-12-28.
 
 Three clips passed no automatic check and wait for a listener: `Várom a buszt.` (I am waiting for the bus) in both voices and `Péter keres valamit.` (Péter is looking for something) in the female voice. A new take of each was heard the same way, so the transcriber is the likely fault.
 
+## Fixed in the page itself
+
+The pilot showed two faults of the page and not of the text. Both are fixed for the lessons too, and later authors need do nothing about them.
+
+- **Wide tables.** A `forms` table has one row per word, so a verb with six persons has eight columns, and two of them were cut off even on a desktop. A table that does not fit is now shown as cards, one for each word, with every form under its person. Of the 83 tables in lessons and grammar pages, 16 did not fit a phone (9 of them in lessons) and 4 did not fit a desktop.
+- **Endings.** A line no longer breaks between the hyphen and the ending of `-ban` (in).
+
 ## Recommendation
 
 Go on with the other 72 pages, with these changes to the procedure:
 
-1. **Fix the paradigm table first.** A `forms` table has one row per word, so a verb with six persons needs eight columns. With audio buttons that is wider than the page even on a desktop, and on a phone two persons are visible before scrolling. A table with the persons as rows and one or two words as columns, still checked by the dictionary, would fit. It needs a small change to the schema and to `checkTables`.
-2. **Keep endings on one line.** Browsers break a line after the hyphen of `-ban`, in the text and in titles. This needs a small change where the text is shown, not special characters in the content, which would break the title search.
-3. **Review until a round finds no error, and plan for three rounds.** From the second round on, send only the changed pages.
-4. **Batches of about eight related pages worked well.** The review compares the pages with each other, and three reviews can run side by side. Give rules about choosing (which case, which verb form) more care than paradigms: they had most of the errors.
-5. **Have a native speaker read the rules of `definite-or-indefinite` first** when one is available. It is the page where the checks found most.
+1. **Review until a round finds no error, and plan for three rounds.** From the second round on, send only the changed pages.
+2. **Batches of about eight related pages worked well.** The review compares the pages with each other, and three reviews can run side by side. Give rules about choosing (which case, which verb form) more care than paradigms: they had most of the errors.
+3. **Have a native speaker read the rules of `definite-or-indefinite` first** when one is available. It is the page where the checks found most.
