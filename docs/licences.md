@@ -18,8 +18,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
-| FLUX.2 [klein] 4B (image model) | Apache 2.0 | Illustrations, made on the workstation by `tools/illustrate`. The model card says "Open weights available for commercial use under the Apache 2.0 license" (read 2026-12-28). Do not use its 9B variant: non-commercial. The card also forbids harmful, deceptive and unlawful uses. |
-| OpenAI image output, made through Codex | OpenAI terms | Illustrations, when the local model cannot run. The terms of use (effective 2026-01-01, read 2026-12-28) assign the output to us: "you ... own the Output". Do not present it as made by a person, and do not train a competing model with it. In `image-manifest.json` its `model` says so and its `seed` is 0: a seed cannot remake it. |
+| OpenAI image output, made through Codex | OpenAI terms | Default for illustrations. The terms of use (effective 2026-01-01, read 2026-12-28) assign the output to us: "you ... own the Output". Do not present it as made by a person, and do not train a competing model with it. In `image-manifest.json` the generator and CLI version are recorded and its `seed` is 0: a seed cannot remake it. |
 | ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used
@@ -32,7 +31,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | emMorph database | Non-commercial. |
 | ARASAAC symbols | Non-commercial. |
 | XTTS, F5 and MMS speech models | Non-commercial. |
-| FLUX.2 [klein] 9B and FLUX dev image models | Non-commercial. |
+| FLUX and other local image models | Must not be used: the owner's decision, and the workstation's graphics card is not for this project. |
 
 ## Per-item credit
 
