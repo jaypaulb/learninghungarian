@@ -1,0 +1,1 @@
+ALTER TABLE "user_srs_state" ADD COLUMN "suspended_at" timestamp with time zone;
