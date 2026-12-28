@@ -5,10 +5,12 @@
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
 import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
-import { CASES } from '$lib/engine/morph/tags';
+import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { getDb } from '$lib/server/db';
+import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
+import { allowedLemmas } from '$lib/server/dict/levels';
 import { liveEntries, liveForms } from '$lib/server/dict/live';
 import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
 
@@ -80,48 +82,13 @@ export type Resolution =
       usage?: Usage[];
     } & Explanation);
 
-/**
- * The importer leaves out Wiktionary's pages for inflected forms ("inessive plural of ház"), except
- * some 6,700 with a table of their own or whose word is missing. It does not mark those, so they are
- * recognised here by their meaning. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
- * the ... of verbs") and meanings that merely mention a form are words of their own.
- */
-const GRAMMAR = new Set(
-  `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
-  past future tense definite indefinite participle adverbial infinitive possessive single-possession
-  multiple-possession non-attributive potential causative second-person-object form informal formal archaic
-  nominative accusative dative instrumental causal-final translative terminative essive-formal essive-modal
-  inessive superessive adessive illative sublative allative elative delative ablative temporal locative
-  comparative superlative degree`.split(/\s+/)
-);
-const COMPARED = /^(?:comparative|superlative) degree of /;
-const INFLECTED = new RegExp(`\\b(?:comparative|superlative|singular|plural|participle|infinitive|possessive|${CASES.join('|')})\\b`);
-
-/** The word a gloss says this is a form of, if the gloss says nothing else. */
-function target(gloss: string): string | undefined {
-  // "alternative form of falvak, nominative plural of falu": the second half says it.
-  const said = gloss.replace(/^\([^)]*\) /, '').replace(/^\w+ form of [^\s,:]+[,:] /, '').replace('(single possession) ', '');
-  const [head, rest] = said.split(/ of (.*)/s);
-  const words = head.toLowerCase().split(/[\s/]+/);
-  if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
-  return /^[\p{L}-]+/u.exec(rest)?.[0];
-}
-
-/** The words an entry is only a form of, or nothing if it has a meaning of its own. */
-function formOf({ glosses, tags }: Pick<Candidate, 'glosses' | 'tags'>): string[] | undefined {
-  // As for the importer, a comparative with a table is a word (nagyobb), one without is a page (régebben).
-  if (tags.length && glosses.some((g) => COMPARED.test(g))) return;
-  const targets = glosses.map(target);
-  return targets.every(Boolean) && targets.length ? [...new Set(targets as string[])] : undefined;
-}
-
 /** A reading before it is explained, with the spelling in the dictionary that gave it. */
 type Row = Omit<Candidate, keyof Explanation> & { spelling: string };
 
 /** What `form` and `lemma` find, in a stable order. */
 async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
-  const word = ({ id: entryId, lemma, pos, glosses, level, freqRank: rank }: typeof dictEntries.$inferSelect) =>
-    ({ entryId, lemma, pos, glosses, level, rank });
+  const word = ({ id: entryId, lemma, pos, glosses, level, freqRank: rank, formOf }: typeof dictEntries.$inferSelect) =>
+    ({ entryId, lemma, pos, glosses, level, rank, ...(formOf && { formOf }) });
   const [found, entries] = await Promise.all([liveForms(form), lemma ? liveEntries(lemma) : []]);
   const forms = found.map((f) => ({ ...word(f.entry), spelling: f.form, tags: f.tags, uncertain: f.uncertain }));
   const lemmas = entries.map(word);
@@ -130,10 +97,9 @@ async function rows(form: SQL, lemma?: SQL): Promise<Row[]> {
   // Two spellings (Vár, vár) can give one reading twice.
   const unique = new Map(all.map((c) => [`${c.entryId} ${c.tags} ${c.uncertain}`, c]));
   return [...unique.values()]
-    .map((c): typeof c & Pick<Candidate, 'formOf' | 'usage'> => {
-      const pointsTo = formOf(c);
+    .map((c): typeof c & Pick<Candidate, 'usage'> => {
       const usage = USAGE.filter((u) => c.tags.includes(u));
-      return { ...c, ...(pointsTo && { formOf: pointsTo }), ...(usage.length && { usage }) };
+      return { ...c, ...(usage.length && { usage }) };
     })
     .sort(
       (a, b) =>
@@ -156,10 +122,20 @@ function dropPages(readings: Row[], also: string[] = []): Row[] {
   return readings.filter((c) => !c.formOf?.every((t) => words.has(`${t} ${c.pos}`)));
 }
 
-/** Readings as a possessive form with a case ending, which the dictionary does not list (könyvemet). */
+/** A plural -é form shows its vowel before the k (férfiaké), whatever the singular takes (férfinek). */
+function againstPlural({ spelling, tags }: Row, vowel: Cut['vowel']): boolean {
+  const linking = tags.includes('nonattributive-possessive') && tags.includes('pl') && /([aáeoóöőuúüű])kéi?$/.exec(spelling)?.[1];
+  return !!linking && !!vowel && vowel !== ('aáoóuú'.includes(linking) ? 'back' : 'front');
+}
+
+/**
+ * Readings as a possessive or -é form with a case ending, which the dictionary does not list
+ * (könyvemet, házéban).
+ */
 async function composed(spellings: string[]): Promise<Row[]> {
   const cuts = spellings.flatMap(cutCase);
   if (!cuts.length) return [];
+  // -é never shows the vowel, so an -é form always needs the word's own -nak/-nek form.
   // The word's own -nak/-nek form says whether it takes -ban or -ben. Without it the vowels of the
   // possessive must; and where the two disagree the table is wrong (keresztelője is in it as
   // "keresztelőja"). Otherwise refused: a wrong ending would teach a word that does not exist.
@@ -168,19 +144,29 @@ async function composed(spellings: string[]): Promise<Row[]> {
       AND NOT d.uncertain AND d.form LIKE ${kind === 'back' ? '%nak' : '%nek'})`;
   const proven = ({ vowel, unproven }: Cut) =>
     vowel && (unproven ? takes(vowel) : sql`(${takes(vowel)} OR NOT ${takes(vowel === 'back' ? 'front' : 'back')})`);
+  const owned = sql`array_to_string(${dictForms.tags}, ' ') LIKE '%poss-%'`;
+  const theOneOf = sql`'nonattributive-possessive' = ANY(${dictForms.tags})`;
   const found = await rows(
-    and(
-      sql`array_to_string(${dictForms.tags}, ' ') LIKE '%poss-%'`,
-      or(...cuts.map((c) => and(eq(dictForms.form, c.owned), proven(c))))
-    )!
+    or(...cuts.map((c) => and(eq(dictForms.form, c.base), c.theOneOf ? theOneOf : owned, proven(c))))!
   );
-  return found
-    .filter((c) => !c.formOf && !c.uncertain && !c.usage)
-    .flatMap((c) =>
-      cuts
-        .filter((cut) => cut.owned === c.spelling)
-        .map((cut): Row => ({ ...c, tags: [...c.tags, cut.case].sort(), composed: true }))
-    );
+  return (
+    found
+      .filter((c) => !c.formOf && !c.uncertain && !c.usage)
+      .flatMap((c) =>
+        cuts
+          .filter((cut) => cut.base === c.spelling && !!cut.theOneOf === c.tags.includes('nonattributive-possessive'))
+          .filter((cut) => !againstPlural(c, cut.vowel))
+          .map((cut): Row => ({ ...c, tags: [...c.tags, cut.case].sort(), composed: true }))
+      )
+      // könyvét is "his or her book" far more often than "the book's one".
+      .sort((a, b) => Number(a.tags.includes('nonattributive-possessive')) - Number(b.tags.includes('nonattributive-possessive')))
+  );
+}
+
+/** Whether the dictionary was imported by an importer that marks the pages of inflected forms. */
+async function marksFormPages(): Promise<boolean> {
+  const [meta] = await getDb().select().from(dictMeta).where(eq(dictMeta.source, 'wiktionary-hu'));
+  return Number(/^v(\d+) /.exec(meta?.revision ?? '')?.[1]) >= FORM_OF_REVISION;
 }
 
 /** A form's page calls its own spelling a dictionary form, which it is not. */
@@ -213,9 +199,20 @@ async function spelled(word: string): Promise<Candidates> {
     composed(spellings)
   ]);
   const doubtful = (c: Row) => c.uncertain || c.usage || c.formOf;
+  // An -é reading is far-fetched beside a word a learner knows: estét (good evening) stays certain.
+  // Beside any other listed word it is a second reading, after all the listed ones (szakét).
+  const words = listed.filter((c) => !c.formOf);
+  const known = words.some((c) => allowedLemmas('B2').has(c.lemma));
+  const theOneOf = (c: Row) => c.tags.includes('nonattributive-possessive');
+  const last = (c: Row) => theOneOf(c) && words.length > 0;
   // A noun that only exists with an owner (volta) is listed with its cases already.
-  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId));
-  const exact = [...listed.filter((c) => !doubtful(c)), ...extra, ...listed.filter(doubtful)];
+  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)));
+  const exact = [
+    ...listed.filter((c) => !doubtful(c)),
+    ...extra.filter((c) => !last(c)),
+    ...listed.filter(doubtful),
+    ...extra.filter(last)
+  ];
   if (exact.length) {
     const readings = dropPages(exact, made.map((c) => `${c.spelling} ${c.pos}`)).map(unmarkOwnSpelling(spellings));
     return { candidates: readings.map((c) => explained(c, word)), accentInsensitive: false };
@@ -350,7 +347,12 @@ export async function resolve(form: string, context?: string, offset?: number): 
   const lead = given.length - given.replace(/^[^\p{L}\p{N}]+/u, '').length;
   const at = sentence === undefined ? undefined : position(word, sentence, offset === undefined ? undefined : offset + lead);
   // The service cannot improve on a single reading, and nothing can be chosen without the sentence.
-  if (at === undefined || only) return keep(answer(found, first));
+  if (at === undefined || only) {
+    const reply = answer(found, first);
+    // Only a single reading can be certain. Between a deploy and the re-import none is.
+    if (reply.found && reply.certain) reply.certain = await marksFormPages();
+    return keep(reply);
+  }
 
   const analysis = await analysisOf(sentence!);
   // Not cached: the next request may get the service.

@@ -543,6 +543,8 @@ export const dictEntries = pgTable(
     ipa: text('ipa'),
     audio: jsonb('audio').$type<string[]>(), // source addresses only
     sourceUrl: text('source_url').notNull(),
+    // Set on a kept page for an inflected form (könyvem): the words it is a form of, not a word itself.
+    formOf: text('form_of').array(),
     freqRank: integer('freq_rank'), // W03
     level: text('level'), // W03
     // Set when the word left the source. Rows are never deleted, so references to them stay good.

@@ -433,8 +433,15 @@ const exams = {
           }
         });
         for (const t of s.tasks ?? []) {
-          c.text(t.prompt, t.lang?.prompt, `${s.id}.tasks`);
-          for (const point of t.points) c.text(point, t.lang?.points, `${s.id}.tasks`);
+          const at = `${s.id}[${t.id}]`;
+          c.en(t.task, `${at}.task`);
+          c.hu(t.prompt.hu, `${at}.prompt.hu`, 'teaching');
+          c.en(t.prompt.en, `${at}.prompt.en`);
+          for (const [i, point] of t.points.entries()) {
+            c.hu(point.hu, `${at}.points[${i}].hu`, 'teaching');
+            c.en(point.en, `${at}.points[${i}].en`);
+          }
+          c.hu(t.model, `${at}.model`, 'teaching');
         }
         for (const stage of s.stages ?? []) for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
       }

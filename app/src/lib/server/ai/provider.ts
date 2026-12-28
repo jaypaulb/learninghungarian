@@ -105,7 +105,7 @@ async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Re
     const text =
       job === 'tutor_chat'
         ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`
-        : job === 'writing_feedback'
+        : job === 'writing_feedback' || job === 'exam_scoring'
           ? mockMarking(last)
           : `MOCK_REPLY job=${job}\n${last}`;
     return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
