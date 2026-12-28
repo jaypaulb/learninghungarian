@@ -142,7 +142,7 @@ frames:
 
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
-A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). A slot written straight before a word (`Anna ___megy a boltba.`) takes prefixes in the same way: `be-` gives `bemegy` (goes in). `—` as an option means no ending, or no prefix. The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
+A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). A slot written straight before a word (`Anna ___megy a boltba.`) takes prefixes in the same way: `be-` gives `bemegy` (goes in). `—` as an option there means no ending, or no prefix. Where the slot touches no word (`Nem megy ___.`) write `be`: the import refuses an option whose hyphen would stay in the sentence, and two options that give the same sentence (`be` and `be-`). The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
 
 **One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` or `ask: order` frame gives one. An unknown field stops the import.
 
@@ -198,15 +198,15 @@ An `ask: order` frame shows the English and the words as tiles, and the learner 
 frames:
   - id: nem-megir
     ask: order
-    en: "I haven't written the email."   # what the learner sees; capitals can mark the emphasis: "ANNA wrote it."
-    note: "End with 'az e-mailt'."       # optional: shown in brackets after `en`, to rule out a second right order
-    words: [nem, írtam, meg, az e-mailt] # the tiles, in the right order; the page mixes them
-    answer: "Nem írtam meg az e-mailt."  # the sentence as it is written, and the only order that counts as right
+    en: "I haven't written it."   # what the learner sees; capitals can mark the emphasis: "ANNA wrote it."
+    words: [nem, írtam, meg]      # the tiles, in the right order; the page mixes them
+    answer: "Nem írtam meg."      # the sentence as it is written, and the only order that counts as right
     why: "Negation: after nem the prefix follows the verb."   # required here
 ```
 
-- The import checks that `words`, joined with spaces, are the `answer` without its first capital and its closing `.`, `?` or `!`. Write the first tile in lower case (unless it is a name), and no tile with the closing mark: both would show where the tile goes. A comma inside the sentence stays on its tile (`"elolvastam,"`).
-- **There must be only one right order for that meaning and emphasis.** Hungarian lets most nouns and time words move to the front as the topic: `Az e-mailt nem írtam meg` is right too. So keep words that belong together on one tile (`az e-mailt`), leave out what can move, or fix it with `note`. In `note`, put Hungarian in `'…'`: `content:qa` checks it. Ask the reviewing model about every item: "Is any other order also correct for this exact meaning and emphasis?"
+- The import checks that `words`, joined with spaces, are the `answer` without its first capital and its closing `.`, `?` or `!`. A tile with a closing mark is refused, because it would show the last place. A comma inside the sentence stays on its tile (`"megírtam,"`).
+- Write the first tile in lower case. **Only a name has a capital**, as anything else would show the first place. `content:qa` warns about every first tile with a capital: check that it is a name.
+- **There must be only one right order for that meaning and emphasis**, and the sentence itself must see to it: there is no field for a hint or a second answer. Hungarian lets most nouns, names and time words move to the front as the topic, or behind the verb: beside `Nem írtam meg az e-mailt` (I haven't written the email), `Az e-mailt nem írtam meg` is right too. So write short sentences in which the only free choice is the one being drilled: the verb and its prefix, `nem` or a helper verb, and at most one other part. Leave out the subject and any second noun phrase or adverb, and keep words that belong together on one tile. Ask the reviewing model about every item: "Is any other order also correct for this exact meaning and emphasis?" If the answer is yes, rewrite or drop the item.
 - The ref is `drill:<drill>:<frame>:order`. It does not contain the sentence, so a spelling can be corrected after the release. For a different sentence, use a new frame id: the old one's recorded answers were about the old sentence.
 
 ### The form comes from the dictionary
@@ -232,7 +232,7 @@ The app looks the form up again for each round. If a later dictionary import bre
 
 ### What `content:qa` checks in a drill
 
-Hungarian: each frame's `hu`, each filler word, a choice frame's finished sentence and options (not endings or prefixes: `-ban`, `be-`), and an order frame's `answer` and what its `note` quotes. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
+Hungarian: each frame's `hu`, each filler word, a choice frame's finished sentence and options (not endings or prefixes: `-ban`, `be-`), and an order frame's `answer`. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
 
 ### Choosing sentences and fillers
 
@@ -467,7 +467,7 @@ blocks:
 | Check | Level | Needs | What |
 |---|---|---|---|
 | answer-key | error | files only | `sentence_build` tiles that cannot be joined to the answer, `correctIndex` not a whole number of an option, two options that read the same, `correct` not among the options, a `fill_blank` prompt without exactly one `___` |
-| answer-key | warning | files only | a comma in a `fill_blank` or `transform` answer (a learner who leaves it out is still right) |
+| answer-key | warning | files only | a comma in a `fill_blank` or `transform` answer (a learner who leaves it out is still right); a capital on the first tile of an `ask: order` drill frame, which only a name has |
 | consistency | error | files only | one `srsItems` id with different payloads |
 | translation | warning | files only | an `example` block without English |
 | allowlist | error | files only | an entry without a reason |

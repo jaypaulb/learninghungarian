@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
 import { certainForm, fillSlot, tilesMake, wrongArticle } from '../../../../scripts/drill-frames.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
+import { checkAnswerKeys } from '../../../../scripts/qa-checks.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { collectAudio } from '../../../../scripts/audio-lib.mjs';
@@ -40,7 +41,7 @@ describe('drill files', () => {
     ['no fillers', { frames: [{ ...form, fillers: {} }] }, /a frame needs fillers/],
     ['a fixed article that does not fit', { frames: [{ ...form, hu: 'A ___ vagyok.', fillers: { iskola: 'school' } }] }, /"A iskola vagyok\." has the wrong article/],
     ['an answer that is not an option', { frames: [{ ...choice, answer: 'boltnál' }] }, /answer is not one of the options/],
-    ['the same option twice', { frames: [{ ...choice, options: ['boltban', 'boltban'] }] }, /two options read the same/],
+    ['the same option twice', { frames: [{ ...choice, options: ['boltban', 'boltban'] }] }, /two options give the same sentence/],
     ['a frame id twice', { frames: [form, { ...choice, id: 'f1' }] }, /duplicate frame id/],
     ['a field nobody reads', { frames: [{ ...form, filler: 'bolt' }] }, /filler/],
     ['a skill that is not in skills.yaml', { skill: 'inesive' }, /unknown skill tag "inesive"/]
@@ -83,26 +84,32 @@ it('content:qa reads a prefix in its sentence, not as a word of its own', () => 
 });
 
 describe('order frames', () => {
-  const order = { id: 'o', ask: 'order', en: "I didn't read the book.", note: "end with 'a könyvet'", words: ['nem', 'olvastam', 'el', 'a könyvet'], answer: 'Nem olvastam el a könyvet.', why: 'After nem the prefix follows the verb.' };
+  const order = { id: 'o', ask: 'order', en: "I didn't read it.", words: ['nem', 'olvastam', 'el'], answer: 'Nem olvastam el.', why: 'After nem the prefix follows the verb.' };
 
   it('are read, and content:qa gets their Hungarian', () => {
     const docs = discover({ frames: [order] });
-    expect(type.hungarianStrings(docs).filter((s) => s.at.startsWith('frames')).map((s) => [s.at, s.text])).toEqual([
-      ['frames[o].note', 'a könyvet'],
-      ['frames[o].answer', 'Nem olvastam el a könyvet.']
-    ]);
-    expect(type.items(docs)).toEqual([]);
+    expect(type.hungarianStrings(docs).filter((s) => s.at.startsWith('frames')).map((s) => [s.at, s.text])).toEqual([['frames[o].answer', 'Nem olvastam el.']]);
+    expect(checkAnswerKeys(type.items(docs))).toEqual([]);
+  });
+
+  it('get a warning for a capital on the first tile', () => {
+    const docs = discover({ frames: [{ ...order, words: ['Nem', 'olvastam', 'el'] }] });
+    expect(checkAnswerKeys(type.items(docs))).toEqual([expect.objectContaining({ severity: 'warning', at: 'frames[o]', message: expect.stringContaining('"Nem" has a capital') })]);
   });
 
   it.each([
-    ['tiles in another order', { words: ['nem', 'el', 'olvastam', 'a könyvet'] }, /frame o: the words, joined in the order/],
-    ['a tile missing', { words: ['nem', 'olvastam', 'el'] }, /frame o: the words, joined/],
-    ['a tile with the full stop, which shows the end', { words: ['nem', 'olvastam', 'el', 'a könyvet.'] }, /frame o: the words, joined/],
-    ['an answer without its full stop', { answer: 'Nem olvastam el a könyvet' }, /frame o: the words, joined/],
-    ['a second accepted answer', { answer: ['Nem olvastam el a könyvet.', 'A könyvet nem olvastam el.'] }, /answer: Expected string/],
-    ['a space at the end of a tile', { words: ['nem ', 'olvastam', 'el', 'a könyvet'] }, /no space at its ends/],
+    ['tiles in another order', { words: ['nem', 'el', 'olvastam'] }, /frame o: the words, joined in the order/],
+    ['a tile missing', { answer: 'Nem olvastam el ma.' }, /frame o: the words, joined/],
+    ['a tile with the full stop', { words: ['nem', 'olvastam', 'el.'] }, /no closing/],
+    ['a tile with a mark, not the last', { words: ['nem', 'olvastam!', 'el'], answer: 'Nem olvastam! el.' }, /no closing/],
+    ['a full stop on the tile and in the answer', { words: ['nem', 'olvastam', 'el.'], answer: 'Nem olvastam el..' }, /no closing/],
+    ['a comma on the last tile', { words: ['nem', 'olvastam', 'el,'], answer: 'Nem olvastam el,.' }, /frame o: the words, joined/],
+    ['an answer without its full stop', { answer: 'Nem olvastam el' }, /frame o: the words, joined/],
+    ['a second accepted answer', { answer: ['Nem olvastam el.', 'El nem olvastam.'] }, /answer: Expected string/],
+    ['a space at the end of a tile', { words: ['nem ', 'olvastam', 'el'] }, /no space at its ends/],
     ['two tiles', { words: ['nem', 'olvastam'], answer: 'Nem olvastam.' }, /words/],
     ['no reason line', { why: undefined }, /why: Required/],
+    ['a hint that rules out a second order', { note: 'Begin with nem.' }, /note/],
     ['a slot', { hu: '___' }, /hu/]
   ])('are refused with %s', (_, change, message) => expect(() => discover({ frames: [{ ...order, ...change }] })).toThrow(message));
 
@@ -110,6 +117,32 @@ describe('order frames', () => {
     expect(tilesMake(['Anna', 'nem', 'jön'], 'Anna nem jön.')).toBe(true);
     expect(tilesMake(['mikor', 'jön', 'Anna'], 'Mikor jön Anna?')).toBe(true);
   });
+});
+
+describe('the options of a choice frame', () => {
+  const prefix = { ...choice, hu: 'Anna ___megy a boltba.', options: ['be-', 'ki-', '—'], answer: 'be-' };
+  it('may be prefixes, or none', () => expect(discover({ frames: [prefix] })).toHaveLength(1));
+
+  it.each([
+    ['be', 'be-', 'Anna ___megy a boltba.'],
+    ['-', '—', 'Anna ___megy a boltba.'],
+    ['ban', '-ban', 'A ház___ vagyok.']
+  ])('are refused when %s and %s give one sentence', (a, b, hu) =>
+    expect(() => discover({ frames: [{ ...prefix, hu, options: [a, b], answer: a }] })).toThrow(/two options give the same sentence/));
+
+  it('that give one sentence are an error in content:qa too', () => {
+    const docs = [{ file: 'd.yaml', frames: [{ ...prefix, options: ['be', 'be-'] }] }];
+    expect(checkAnswerKeys(type.items(docs))).toEqual([expect.objectContaining({ severity: 'error', message: 'two options read the same' })]);
+  });
+
+  it.each([
+    ['be-', 'Anna nem megy ___.'],
+    ['be-', '___ fog menni.'],
+    ['be-', 'A ház___ van.'],
+    ['-ban', '___megy.'],
+    ['—', 'Anna nem megy ___.']
+  ])('are refused when %s would keep its hyphen in "%s"', (option, hu) =>
+    expect(() => discover({ frames: [{ ...prefix, hu, options: ['x', option], answer: 'x' }] })).toThrow(/would leave its hyphen in the sentence/));
 });
 
 it('the documented listening example is a drill as it stands', () => {

@@ -17,11 +17,17 @@ export function joined(/** @type {string} */ before, /** @type {string} */ part,
   return /^\p{L}/u.test(after) ? ending.replace(/[-—]$/, '') : ending;
 }
 
+/** True if `part` would keep a hyphen in the finished sentence: `be-` where the slot stands apart from the verb. */
+export function dangling(/** @type {string} */ sentence, /** @type {string} */ part) {
+  const [before, after] = sentence.split(SLOT);
+  return /^[-—]|[-—]$/.test(joined(before, part, after));
+}
+
 const capital = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** True if the tiles, in this order, are the whole sentence: `answer` adds only the capital and the closing `.`, `?` or `!`. */
 export const tilesMake = (/** @type {string[]} */ words, /** @type {string} */ answer) =>
-  /[.?!]$/.test(answer) && capital(words.join(' ')) === answer.slice(0, -1);
+  /[\p{L}\p{N}][.?!]$/u.test(answer) && capital(words.join(' ')) === answer.slice(0, -1);
 
 /** The sentence with `word` in the slot (or `shown` in its place), and `a(z)` as the article the word needs. */
 export function fillSlot(/** @type {string} */ sentence, /** @type {string} */ word, shown = word) {

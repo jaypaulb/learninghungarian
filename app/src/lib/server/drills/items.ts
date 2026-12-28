@@ -67,7 +67,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[]) =
       filler: 'order',
       exercise: {
         type: 'sentence_build',
-        payload: { words: frame.words, answer: frame.answer, translation: frame.note ? `${frame.en} (${frame.note})` : frame.en }
+        payload: { words: frame.words, answer: frame.answer, translation: frame.en }
       },
       sentence: frame.answer,
       translation: frame.en

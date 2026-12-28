@@ -30,14 +30,14 @@ describe('the ref of a choice item', () => {
 });
 
 it('an order frame is one item, whose ref does not depend on its sentence', async () => {
-  const words = ['nem', 'olvastam', 'el', 'a könyvet'];
-  const frame: DrillFrame = { id: 'f', ask: 'order', en: "I didn't read the book.", note: "end with 'a könyvet'", words, answer: 'Nem olvastam el a könyvet.', why: 'After nem.' };
+  const words = ['nem', 'olvastam', 'el'];
+  const frame: DrillFrame = { id: 'f', ask: 'order', en: "I didn't read it.", words, answer: 'Nem olvastam el.', why: 'After nem.' };
   expect(await itemsOf('d', [frame])).toEqual([
     {
       ref: 'drill:d:f:order',
-      exercise: { id: 'drill:d:f:order', type: 'sentence_build', payload: { words, answer: frame.answer, translation: "I didn't read the book. (end with 'a könyvet')" } },
-      sentence: 'Nem olvastam el a könyvet.',
-      translation: "I didn't read the book.",
+      exercise: { id: 'drill:d:f:order', type: 'sentence_build', payload: { words, answer: frame.answer, translation: "I didn't read it." } },
+      sentence: 'Nem olvastam el.',
+      translation: "I didn't read it.",
       why: 'After nem.'
     }
   ]);

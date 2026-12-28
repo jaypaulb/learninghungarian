@@ -154,7 +154,7 @@ const ORDER = parse(readFileSync('content/drills/prefix-position.yaml', 'utf8'))
 /** Presses the tiles of the word-order item on the page, in the right order or backwards, and gives its frame. */
 async function arrange(page: Page, right = true) {
   const shown = await page.locator('[data-exercise-type="sentence_build"] p').first().innerText();
-  const frame = ORDER.frames.find((f: { en: string; note?: string }) => shown === (f.note ? `${f.en} (${f.note})` : f.en));
+  const frame = ORDER.frames.find((f: { en: string }) => f.en === shown);
   for (const word of right ? frame.words : [...frame.words].reverse()) {
     await page.getByRole('group', { name: 'word tiles' }).getByRole('button', { name: word, exact: true }).first().click();
   }
