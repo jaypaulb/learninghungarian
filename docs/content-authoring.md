@@ -112,7 +112,7 @@ Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints
 
 A drill is a list of checked sentences with a slot, and the words that make sense in it. `/practice` lists the drills, and `/practice/<drill id>` asks ten items at a time. Each file in `content/drills/` is one drill. Adding the file is all it takes: the hub, the "Suggested for you" list, the Today card and the sitemap find it by themselves.
 
-A complete drill, with a frame of each of the sentence kinds (for listening, see [Listening](#listening-asking-by-ear)) (`drills/inessive.yaml` is a real one):
+A complete drill, with a frame of each of the kinds that have a slot (see also [Listening](#listening-asking-by-ear) and [Word order](#word-order-tiles-to-arrange)) (`drills/inessive.yaml` is a real one):
 
 ```yaml
 id: drill-place-example     # kebab-case; NEVER change it or a frame's id: answers are stored under them
@@ -142,9 +142,9 @@ frames:
 
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
 
-A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
+A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). A slot written straight before a word (`Anna ___megy a boltba.`) takes prefixes in the same way: `be-` gives `bemegy` (goes in). `—` as an option means no ending, or no prefix. The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
 
-**One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
+**One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` or `ask: order` frame gives one. An unknown field stops the import.
 
 ### Listening: asking by ear
 
@@ -190,6 +190,25 @@ A date item has `options`; there is no typed date. If a clip will not play, the 
 
 The number, price, time and date drills (`drills/{numbers,big-numbers,prices,times,dates}.yaml`) are written by `node scripts/gen-quantity-drills.mjs` from `numbers-hu.ts`. Change the script, not the files.
 
+### Word order: tiles to arrange
+
+An `ask: order` frame shows the English and the words as tiles, and the learner puts them in order. One frame is one item.
+
+```yaml
+frames:
+  - id: nem-megir
+    ask: order
+    en: "I haven't written the email."   # what the learner sees; capitals can mark the emphasis: "ANNA wrote it."
+    note: "End with 'az e-mailt'."       # optional: shown in brackets after `en`, to rule out a second right order
+    words: [nem, írtam, meg, az e-mailt] # the tiles, in the right order; the page mixes them
+    answer: "Nem írtam meg az e-mailt."  # the sentence as it is written, and the only order that counts as right
+    why: "Negation: after nem the prefix follows the verb."   # required here
+```
+
+- The import checks that `words`, joined with spaces, are the `answer` without its first capital and its closing `.`, `?` or `!`. Write the first tile in lower case (unless it is a name), and no tile with the closing mark: both would show where the tile goes. A comma inside the sentence stays on its tile (`"elolvastam,"`).
+- **There must be only one right order for that meaning and emphasis.** Hungarian lets most nouns and time words move to the front as the topic: `Az e-mailt nem írtam meg` is right too. So keep words that belong together on one tile (`az e-mailt`), leave out what can move, or fix it with `note`. In `note`, put Hungarian in `'…'`: `content:qa` checks it. Ask the reviewing model about every item: "Is any other order also correct for this exact meaning and emphasis?"
+- The ref is `drill:<drill>:<frame>:order`. It does not contain the sentence, so a spelling can be corrected after the release. For a different sentence, use a new frame id: the old one's recorded answers were about the old sentence.
+
 ### The form comes from the dictionary
 
 You never write the inflected form. `pos` is the part of speech, as the dictionary writes it: `noun`, `verb`, `adj`, `num`, `pron`, `name`, `det`, `adv` or `postp`. `tags` are the canonical tags of [tags.md](word-engine/tags.md), and must be **all** the tags of the form: `pos: noun` with `[inessive, sg]`, or `pos: verb` with `[1sg, indefinite, present]` for `olvasok` (I read). To see a word's parts of speech and tags:
@@ -213,7 +232,7 @@ The app looks the form up again for each round. If a later dictionary import bre
 
 ### What `content:qa` checks in a drill
 
-Hungarian: each frame's `hu`, each filler word, and a choice frame's finished sentence and options. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
+Hungarian: each frame's `hu`, each filler word, a choice frame's finished sentence and options (not endings or prefixes: `-ban`, `be-`), and an order frame's `answer` and what its `note` quotes. English: `title`, `en`, `why` and the filler meanings. It needs no `lang` marks. It does not put the fillers into a form frame: the inflected forms need the dictionary, and the import already requires one certain form for each filler. So a finished form sentence is never checked as a whole (for example a plural after a numeral); read them in the round.
 
 ### Choosing sentences and fillers
 
@@ -233,7 +252,7 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
 
-`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without a leading hyphen (a hyphen alone stays). `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
+`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without the hyphen of an ending or prefix (a hyphen alone stays), and that of an order frame is the word `order`. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
 ### Removing a drill
 
@@ -245,14 +264,13 @@ A package that needs one of these adds it as a [kind of frame](#adding-a-kind-of
 
 - **Two slots in one sentence** (`Budapest___ Szeged___`, from Budapest to Szeged). `fillSlot` and the schema want exactly one `___`. Until then, ask for the two together with `ask: choice`, or write two frames. To add it: a variant with a list of slots, each with its own `pos` and `tags`, and an item of type `dialogue` (one gap per slot, each on a line of its own unless the package changes that). An item's ref has room for one filler, so a frame needs a fixed pair of words, or pairs with a name.
 - **Several correct answers** (`írj` and `írjál`, both "write!"). An item has one `answer`, and the import refuses a filler with two spellings. That rules out nearly every verb in the second person singular of the imperative. Until then, choose another word. To add it: `fill_blank` gets an optional list of further answers in `exercisePayloads`, `classifyAnswer` accepts any of them, and only then may the rule above let such a filler through, for a frame that asks for it.
-- **An ordering task** (put the words in order). To add it: a variant with the words and the sentence, and an item of type `sentence_build`. That type accepts one order only, so the sentence must have no other natural order.
 
 ### Adding a kind of frame
 
 A new `ask` needs no table, page or endpoint, only:
 
 1. a variant in `drillFrameSchema` (`app/scripts/content-schema.mjs`), and in `drillSchema` any rule about the whole frame;
-2. an entry in `ITEMS` (`app/src/lib/server/drills/items.ts`), which turns a frame into items. An item names one of the [exercise types](#exercises--the-nine-types) and its payload, and `ExerciseHost` shows it. `ask: form` is a `fill_blank` and `ask: choice` an `mcq`. The type also decides whether the `srs` cards count as recognition or production;
+2. an entry in `ITEMS` (`app/src/lib/server/drills/items.ts`), which turns a frame into items. An item names one of the [exercise types](#exercises--the-nine-types) and its payload, and `ExerciseHost` shows it. `ask: form` is a `fill_blank`, `ask: choice` an `mcq` and `ask: order` a `sentence_build`. The type also decides whether the `srs` cards count as recognition or production;
 3. if it has audio: its strings in the `audioStrings` of `drills` (`app/scripts/content-types.mjs`), and the clip addresses added in `importAll`;
 4. a test of each, and a line here.
 

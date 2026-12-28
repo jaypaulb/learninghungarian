@@ -65,8 +65,8 @@ export function collector(/** @type {string} */ file) {
   return c;
 }
 
-/** Whether the blank finishes a word (`Budapest___`), so that its answers are endings, not words. */
-export const attached = (/** @type {string} */ prompt) => /\p{L}___/u.test(prompt);
+/** Whether the blank finishes or starts a word (`Budapest___`, `___megy`), so that its answers are endings or prefixes, not words. */
+export const attached = (/** @type {string} */ prompt) => /\p{L}___|___\p{L}/u.test(prompt);
 
 /** The sentence a learner ends up with. `-en / -ban` fills two blanks. */
 export function filled(/** @type {string} */ prompt, /** @type {string} */ answer) {
@@ -74,7 +74,7 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
   const parts = answer.split(' / ').length === blanks.length - 1 ? answer.split(' / ') : [answer];
   return blanks.reduce((done, next, i) => {
     const part = parts[i - 1] ?? '___';
-    return done + joined(done, part) + next;
+    return done + joined(done, part, next) + next;
   });
 }
 

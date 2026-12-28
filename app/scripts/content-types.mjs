@@ -718,6 +718,9 @@ const drills = {
             c.hu(word, `${at}.fillers`);
             c.en(english, `${at}.fillers[${word}]`);
           }
+        } else if (f.ask === 'order') {
+          c.text(f.note, 'quoted', `${at}.note`);
+          c.hu(f.answer, `${at}.answer`); // the import checks that the tiles make it
         } else {
           c.hu(filled(f.hu, f.answer), `${at}.hu`);
           // `ház___` with the options -ban and -ben: endings, not words.

@@ -91,5 +91,7 @@ describe('scrambledOrder', () => {
   });
   it('reverses when the alphabetical order is the answer', () => {
     expect(show(['Anna', 'Paul', 'vagy'])).toEqual(['vagy', 'Paul', 'Anna']);
+    const tiles = ['fog', 'jönni', 'ma']; // a drill's tiles have no capital and no full stop
+    expect(scrambledOrder(tiles, 'Fog jönni ma.')).toEqual([2, 1, 0]);
   });
 });

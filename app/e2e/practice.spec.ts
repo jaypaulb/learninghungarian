@@ -6,6 +6,7 @@ import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { rightAnswer } from './helpers/drill';
 import { expectWithinBudget } from './helpers/perf';
+import { shots } from './helpers/screens';
 
 const DRILL = '/practice/drill-inessive';
 const progress = (page: Page) => page.getByTestId('round-progress');
@@ -146,6 +147,44 @@ test('the Practice pages are accessible on a phone and a desktop', { tag: '@a11y
     await expect(page.getByTestId('round-result')).toBeVisible();
     await expectNoA11yViolations(page);
   }
+});
+
+const ORDER = parse(readFileSync('content/drills/prefix-position.yaml', 'utf8'));
+
+/** Presses the tiles of the word-order item on the page, in the right order or backwards, and gives its frame. */
+async function arrange(page: Page, right = true) {
+  const shown = await page.locator('[data-exercise-type="sentence_build"] p').first().innerText();
+  const frame = ORDER.frames.find((f: { en: string; note?: string }) => shown === (f.note ? `${f.en} (${f.note})` : f.en));
+  for (const word of right ? frame.words : [...frame.words].reverse()) {
+    await page.getByRole('group', { name: 'word tiles' }).getByRole('button', { name: word, exact: true }).first().click();
+  }
+  await page.getByRole('button', { name: 'Check' }).click();
+  return frame;
+}
+
+test('a word-order round: the tiles in the right order count, and each answer gives its reason', async ({ page, context }) => {
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-practice-order-${randomUUID()}@example.com` });
+  await page.goto(`/practice/${ORDER.id}`);
+  const missed = await arrange(page, false);
+  await expect(page.getByTestId('feedback')).toContainText('Not quite');
+  await expect(page.getByTestId('solution').locator('[lang="hu"]')).toHaveText(missed.answer);
+  await expect(page.getByTestId('solution')).toContainText(missed.why);
+  await page.getByRole('button', { name: 'Next' }).click();
+  const got = await arrange(page);
+  await expect(page.getByTestId('feedback')).toContainText('Correct!');
+  await expect(page.getByTestId('solution').locator('[lang="hu"]')).toHaveText(got.answer);
+  const log = async () => (await exported(page.request)).attemptLog.map((a: { ref: string; result: string }) => [a.ref, a.result]);
+  await expect.poll(async () => (await log()).sort()).toEqual([[missed, 'wrong'], [got, 'correct']].map(([f, result]) => [`drill:${ORDER.id}:${f.id}:order`, result]).sort());
+});
+
+test('a word-order round is accessible, and pictured', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto(`/practice/${ORDER.id}`);
+  await expectNoA11yViolations(page);
+  await shots(page, 'P07', 'order-question');
+  await arrange(page);
+  await expect(page.getByTestId('solution')).toBeVisible();
+  await expectNoA11yViolations(page);
+  await shots(page, 'P07', 'order-answered');
 });
 
 for (const right of [true, false]) {

@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
-import { certainForm, fillSlot, wrongArticle } from '../../../../scripts/drill-frames.mjs';
+import { certainForm, fillSlot, tilesMake, wrongArticle } from '../../../../scripts/drill-frames.mjs';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -77,6 +77,41 @@ describe('listening frames', () => {
   ])('are refused with %s', (_, frame, message) => expect(() => discover({ frames: [frame] })).toThrow(message));
 });
 
+it('content:qa reads a prefix in its sentence, not as a word of its own', () => {
+  const docs = discover({ frames: [{ ...choice, hu: 'Anna ___megy a boltba.', options: ['be-', 'ki-'], answer: 'be-' }] });
+  expect(type.hungarianStrings(docs).map((s) => s.text)).toEqual(['Anna bemegy a boltba.']);
+});
+
+describe('order frames', () => {
+  const order = { id: 'o', ask: 'order', en: "I didn't read the book.", note: "end with 'a könyvet'", words: ['nem', 'olvastam', 'el', 'a könyvet'], answer: 'Nem olvastam el a könyvet.', why: 'After nem the prefix follows the verb.' };
+
+  it('are read, and content:qa gets their Hungarian', () => {
+    const docs = discover({ frames: [order] });
+    expect(type.hungarianStrings(docs).filter((s) => s.at.startsWith('frames')).map((s) => [s.at, s.text])).toEqual([
+      ['frames[o].note', 'a könyvet'],
+      ['frames[o].answer', 'Nem olvastam el a könyvet.']
+    ]);
+    expect(type.items(docs)).toEqual([]);
+  });
+
+  it.each([
+    ['tiles in another order', { words: ['nem', 'el', 'olvastam', 'a könyvet'] }, /frame o: the words, joined in the order/],
+    ['a tile missing', { words: ['nem', 'olvastam', 'el'] }, /frame o: the words, joined/],
+    ['a tile with the full stop, which shows the end', { words: ['nem', 'olvastam', 'el', 'a könyvet.'] }, /frame o: the words, joined/],
+    ['an answer without its full stop', { answer: 'Nem olvastam el a könyvet' }, /frame o: the words, joined/],
+    ['a second accepted answer', { answer: ['Nem olvastam el a könyvet.', 'A könyvet nem olvastam el.'] }, /answer: Expected string/],
+    ['a space at the end of a tile', { words: ['nem ', 'olvastam', 'el', 'a könyvet'] }, /no space at its ends/],
+    ['two tiles', { words: ['nem', 'olvastam'], answer: 'Nem olvastam.' }, /words/],
+    ['no reason line', { why: undefined }, /why: Required/],
+    ['a slot', { hu: '___' }, /hu/]
+  ])('are refused with %s', (_, change, message) => expect(() => discover({ frames: [{ ...order, ...change }] })).toThrow(message));
+
+  it('keep the capital of a name, and a question its mark', () => {
+    expect(tilesMake(['Anna', 'nem', 'jön'], 'Anna nem jön.')).toBe(true);
+    expect(tilesMake(['mikor', 'jön', 'Anna'], 'Mikor jön Anna?')).toBe(true);
+  });
+});
+
 it('the documented listening example is a drill as it stands', () => {
   const doc = readFileSync('../docs/content-authoring.md', 'utf8').split('### Listening: asking by ear')[1];
   const { frames } = parse(doc.split('```yaml\n')[1].split('```')[0]);
@@ -95,6 +130,14 @@ describe('fillSlot', () => {
     expect(fillSlot('a ház___ vagyok', '-ban')).toBe('A házban vagyok');
     expect(fillSlot('a ház___ vagyok', '—')).toBe('A ház vagyok');
     expect(fillSlot('Ez ___ végződés.', '-ban')).toBe('Ez -ban végződés.');
+  });
+
+  it('joins a prefix to its verb without the hyphen', () => {
+    expect(fillSlot('Anna ___megy a boltba.', 'be-')).toBe('Anna bemegy a boltba.');
+    expect(fillSlot('___megyek a boltba.', 'be-')).toBe('Bemegyek a boltba.');
+    expect(fillSlot('Anna ___megy a boltba.', '—')).toBe('Anna megy a boltba.');
+    expect(fillSlot('Anna ___megy a boltba.', 'be-', '___')).toBe('Anna ___megy a boltba.');
+    expect(fillSlot('A ___ igekötő.', 'be-')).toBe('A be- igekötő.');
   });
 
   it('only calls an article wrong when it stands before the slot', () => {

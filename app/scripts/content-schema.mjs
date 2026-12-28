@@ -5,7 +5,7 @@
 // additive — no schema migration.
 import { z } from 'zod';
 import { CANONICAL_TAGS } from './dict/tags.mjs';
-import { SLOT, fillSlot, wrongArticle } from './drill-frames.mjs';
+import { SLOT, fillSlot, tilesMake, wrongArticle } from './drill-frames.mjs';
 // @ts-ignore: Node strips the types itself; the type check does not allow a .ts path
 import { QUANTITY_KINDS } from '../src/lib/engine/numbers-hu.ts';
 
@@ -458,6 +458,17 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
   z
     .object({
       id: kebab,
+      why: z.string().min(1), // required here: the order alone does not say which rule made it
+      ask: z.literal('order'),
+      en: frameBase.en,
+      note: z.string().min(1).optional(), // shown with `en`, to rule out a second right order
+      words: z.array(z.string().regex(/^\S+( \S+)*$/, 'a tile has no space at its ends')).min(3), // in the right order
+      answer: z.string().min(1) // the sentence as it is written; the only order that counts as right
+    })
+    .strict(),
+  z
+    .object({
+      id: kebab,
       why: frameBase.why,
       ask: z.literal('listen'),
       // What was heard is a number, price, time or date: `value` is judged, not the spelling
@@ -512,6 +523,12 @@ export const drillSchema = z
       if (f.ask === 'choice') {
         if (!unique(f.options)) fail(`frame ${f.id}: two options read the same`);
         if (!f.options.includes(f.answer)) fail(`frame ${f.id}: answer is not one of the options`);
+      }
+      if (f.ask === 'order') {
+        if (!tilesMake(f.words, f.answer)) {
+          fail(`frame ${f.id}: the words, joined in the order they are listed, are not the answer; only the answer has the first capital and the closing . ? or !`);
+        }
+        continue;
       }
       if (f.ask === 'listen') {
         if (!unique(f.items.map((i) => i.hu))) fail(`frame ${f.id}: the same thing said twice`);

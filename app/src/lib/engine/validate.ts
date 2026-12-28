@@ -42,7 +42,7 @@ export function classifySequence(words: string[], expected: string): AnswerClass
 /** Tile order for display: alphabetical (same on server and client), reversed if that would give the answer away. */
 export function scrambledOrder(words: string[], answer: string): number[] {
   const order = words.map((_, i) => i).sort((a, b) => (words[a] < words[b] ? -1 : words[a] > words[b] ? 1 : a - b));
-  return order.map((i) => words[i]).join(' ') === answer ? order.reverse() : order;
+  return classifySequence(order.map((i) => words[i]), answer) === 'correct' ? order.reverse() : order;
 }
 
 // Encouraging, bilingual-garnish tone (PRODUCT.md): errors redirect, never blame.
