@@ -1,0 +1,546 @@
+id: story-a-ferde-kereszt
+title: "A ferde kereszt"
+titleEn: "The crooked cross"
+level: B1
+series: hungary
+position: 1
+examTopic: symbols
+version: 1
+status: reviewed
+minutes: 5
+newWords: ["ferde", "kereszt", "korona", "láda", "idegenvezető", "címer", "zászló", "jelkép"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul; the people in it are invented"
+  - "Alaptörvény (Fundamental Law), article I) (coat of arms, flag and its colours): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act CCII of 2011 on the coat of arms and the flag (the flag raised in front of Parliament on national holidays): https://njt.jog.gov.hu/jogszabaly/2011-202-00-00"
+  - "HVG, Negyven éve tért haza a Szent Korona (1945, 1978, National Museum, 1 January 2000, guard): https://hvg.hu/kultura/20180106_Negyven_eve_tert_haza_a_Szent_Korona"
+  - "Magyar Nemzeti Levéltár (National Archives), 3 January 2018 (in the United States from 1953, back in January 1978): https://mnl.gov.hu/mnl/ol/hirek/negyven_eve_erkezett_vissza_hazankba_a_szent_korona"
+  - "Wikipedia, Szent Korona (the chest of 1638 and the cross; Fort Knox): https://hu.wikipedia.org/wiki/Szent_Korona"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Január van, és nagyon hideg."
+    en: "It is January, and it is very cold."
+    tokens:
+      - { t: "Január", g: "January", lemma: "január" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+  - id: s2
+    hu: "Egy iskolai osztály ma az Országházat nézi meg Budapesten."
+    en: "A school class is visiting the Parliament building in Budapest today."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "iskolai", g: "school", lemma: "iskolai" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országházat", g: "Parliament building (object)", name: true }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+  - id: s3
+    hu: "A gyerekek egy nagy, szép teremben állnak. A terem közepén ott van a Szent Korona."
+    en: "The children are standing in a big, beautiful hall. In the middle of the hall is the Holy Crown."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "teremben", g: "in a hall", lemma: "terem", parts: ["terem", "ben"] }
+      - { t: "állnak", g: "stand", lemma: "áll", parts: ["áll", "nak"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "terem", g: "hall", lemma: "terem" }
+      - { t: "közepén", g: "in the middle of", lemma: "közép" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Szent", g: "Holy", lemma: "szent" }
+      - { t: "Korona", g: "crown", lemma: "korona" }
+  - id: s4
+    hu: "– Nézzétek, ferde a kereszt a tetején! – mondja egy kisfiú, Bence. – Elesett vele valaki?"
+    en: "\"Look, the cross on top is crooked!\" says a little boy called Bence. \"Did somebody fall over with it?\""
+    tokens:
+      - { t: "Nézzétek", g: "look (all of you)", lemma: "néz", parts: ["Néz", "z", "étek"] }
+      - { t: "ferde", g: "crooked", lemma: "ferde" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kereszt", g: "cross", lemma: "kereszt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tetején", g: "on the top of it", lemma: "tető" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kisfiú", g: "little boy", lemma: "kisfiú" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "Elesett", g: "fell over", lemma: "elesik", parts: ["Eles", "ett"] }
+      - { t: "vele", g: "with it", lemma: "ő" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s5
+    hu: "Az osztály nevet, de az idegenvezető nem."
+    en: "The class laughs, but the guide does not."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegenvezető", g: "tour guide", lemma: "idegenvezető" }
+      - { t: "nem", g: "not", lemma: "nem" }
+  - id: s6
+    hu: "– Ez nagyon jó kérdés – mondja az idegenvezető. – Régen a koronát egy ládában tartották."
+    en: "\"That's a very good question,\" says the guide. \"Long ago the crown was kept in a chest.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "kérdés", g: "question", lemma: "kérdés" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegenvezető", g: "tour guide", lemma: "idegenvezető" }
+      - { t: "Régen", g: "long ago", lemma: "régen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ládában", g: "in a chest", lemma: "láda", parts: ["ládá", "ban"] }
+      - { t: "tartották", g: "they kept", lemma: "tart", parts: ["tart", "ott", "ák"] }
+  - id: s7
+    hu: "– 1638-ban egyszer nem tudták kinyitni a ládát, mert nem volt jó a kulcs."
+    en: "\"Once, in 1638, they could not open the chest, because the key did not fit.\""
+    tokens:
+      - { t: "1638-ban", g: "in 1638", lemma: "1638", checked: "a number in figures with its case ending" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudták", g: "they could", lemma: "tud", parts: ["tud", "t", "ák"] }
+      - { t: "kinyitni", g: "to open", lemma: "kinyit", parts: ["kinyit", "ni"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ládát", g: "chest (object)", lemma: "láda", parts: ["ládá", "t"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s8
+    hu: "– Végül erővel nyitották ki – mondja az idegenvezető. – Talán akkor lett ferde a kereszt, de ezt senki sem tudja biztosan."
+    en: "\"In the end they opened it by force,\" says the guide. \"Perhaps that was when the cross became crooked, but nobody knows for sure.\""
+    tokens:
+      - { t: "Végül", g: "in the end", lemma: "végül" }
+      - { t: "erővel", g: "by force", lemma: "erő", parts: ["erő", "vel"] }
+      - { t: "nyitották", g: "they opened it", lemma: "nyit", parts: ["nyit", "ott", "ák"] }
+      - { t: "ki", g: "(completes the verb)", lemma: "ki" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegenvezető", g: "tour guide", lemma: "idegenvezető" }
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "ferde", g: "crooked", lemma: "ferde" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kereszt", g: "cross", lemma: "kereszt" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "tudja", g: "knows", lemma: "tud" }
+      - { t: "biztosan", g: "for sure", lemma: "biztosan" }
+  - id: s9
+    hu: "– És miért nem javítják meg? – kérdezi Bence."
+    en: "\"And why don't they repair it?\" asks Bence."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "javítják", g: "they repair", lemma: "javít", parts: ["javít", "ják"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Bence", g: "Bence", name: true }
+  - id: s10
+    hu: "– Ezt én sem tudom. De nézzétek csak ezt a képet! Ez Magyarország címere."
+    en: "\"I don't know that either. But just look at this picture! This is Hungary's coat of arms.\""
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nézzétek", g: "look at", lemma: "néz", parts: ["néz", "z", "étek"] }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "címere", g: "its coat of arms", lemma: "címer", parts: ["címer", "e"] }
+  - id: s11
+    hu: "– A korona a címeren is ott van, és a kereszt ott is ferde."
+    en: "\"The crown is on the coat of arms too, and the cross is crooked there too.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címeren", g: "on the coat of arms", lemma: "címer", parts: ["címer", "en"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kereszt", g: "cross", lemma: "kereszt" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ferde", g: "crooked", lemma: "ferde" }
+  - id: s12
+    hu: "– Mit láttok még a címeren?"
+    en: "\"What else can you see on the coat of arms?\""
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "láttok", g: "you see (all of you)", lemma: "lát", parts: ["lát", "tok"] }
+      - { t: "még", g: "else", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címeren", g: "on the coat of arms", lemma: "címer", parts: ["címer", "en"] }
+  - id: s13
+    hu: "– Piros és ezüst csíkokat – mondja egy lány."
+    en: "\"Red and silver stripes,\" says a girl."
+    tokens:
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ezüst", g: "silver", lemma: "ezüst" }
+      - { t: "csíkokat", g: "stripes (object)", lemma: "csík", parts: ["csík", "ok", "at"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s14
+    hu: "– Én három zöld dombot látok, és a középsőn egy arany koronát és egy kettős keresztet!"
+    en: "\"I can see three green hills, and on the middle one a gold crown and a double cross!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "dombot", g: "hill (object; singular after a number)", lemma: "domb", parts: ["domb", "ot"] }
+      - { t: "látok", g: "see", lemma: "lát" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "középsőn", g: "on the middle one", lemma: "középső", parts: ["középső", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "arany", g: "gold", lemma: "arany" }
+      - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kettős", g: "double", lemma: "kettős" }
+      - { t: "keresztet", g: "cross (object)", lemma: "kereszt", parts: ["kereszt", "et"] }
+  - id: s15
+    hu: "– Nagyon jó! És milyen színű a zászlónk?"
+    en: "\"Very good! And what colour is our flag?\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "milyen", g: "what kind of", lemma: "milyen" }
+      - { t: "színű", g: "coloured", lemma: "színű" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zászlónk", g: "our flag", lemma: "zászló", parts: ["zászló", "nk"] }
+  - id: s16
+    hu: "– Piros, fehér és zöld! – mondja az egész osztály."
+    en: "\"Red, white and green!\" says the whole class."
+    tokens:
+      - { t: "Piros", g: "red", lemma: "piros" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s17
+    hu: "– Igen. A zászlón a piros az erőt jelenti, a fehér a hűséget, a zöld pedig a reményt."
+    en: "\"Yes. On the flag red stands for strength, white for loyalty and green for hope.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zászlón", g: "on the flag", lemma: "zászló", parts: ["zászló", "n"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "erőt", g: "strength (object)", lemma: "erő", parts: ["erő", "t"] }
+      - { t: "jelenti", g: "means", lemma: "jelent", parts: ["jelent", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűséget", g: "loyalty (object)", lemma: "hűség", parts: ["hűség", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zöld", g: "green", lemma: "zöld" }
+      - { t: "pedig", g: "and (in turn)", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "reményt", g: "hope (object)", lemma: "remény", parts: ["remény", "t"] }
+  - id: s18
+    hu: "– Nemzeti ünnepeken itt, az Országház előtt húzzák fel a zászlót."
+    en: "\"On national holidays they raise the flag here, in front of the Parliament building.\""
+    tokens:
+      - { t: "Nemzeti", g: "national", lemma: "nemzeti" }
+      - { t: "ünnepeken", g: "on holidays", lemma: "ünnep", parts: ["ünnep", "ek", "en"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országház", g: "Parliament building", name: true }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "húzzák", g: "they pull", lemma: "húz" }
+      - { t: "fel", g: "up", lemma: "fel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zászlót", g: "flag (object)", lemma: "zászló", parts: ["zászló", "t"] }
+  - id: s19
+    hu: "– A zászló, a címer és a korona: ezek Magyarország fontos jelképei."
+    en: "\"The flag, the coat of arms and the crown: these are important symbols of Hungary.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zászló", g: "flag", lemma: "zászló" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "címer", g: "coat of arms", lemma: "címer" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "ezek", g: "these", lemma: "ez", parts: ["ez", "ek"] }
+      - { t: "Magyarország", g: "Hungary", name: true }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "jelképei", g: "its symbols", lemma: "jelkép", parts: ["jelkép", "ei"] }
+  - id: s20
+    hu: "Bence még mindig a koronát nézi."
+    en: "Bence is still looking at the crown."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "még", g: "(even)", lemma: "még" }
+      - { t: "mindig", g: "still", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+  - id: s21
+    hu: "– Mindig itt volt? – kérdezi."
+    en: "\"Has it always been here?\" he asks."
+    tokens:
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+  - id: s22
+    hu: "– Nem, sokat utazott! A második világháború végén külföldre vitték, és amerikai katonákhoz került."
+    en: "\"No, it travelled a lot! At the end of the Second World War it was taken abroad, and it ended up with American soldiers.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "sokat", g: "a lot", lemma: "sok" }
+      - { t: "utazott", g: "travelled", lemma: "utazik", parts: ["utaz", "ott"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "világháború", g: "world war", lemma: "világháború" }
+      - { t: "végén", g: "at the end of", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "külföldre", g: "abroad", lemma: "külföld", parts: ["külföld", "re"] }
+      - { t: "vitték", g: "they took it", lemma: "visz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "amerikai", g: "American", lemma: "amerikai" }
+      - { t: "katonákhoz", g: "to soldiers", lemma: "katona", parts: ["katoná", "k", "hoz"] }
+      - { t: "került", g: "ended up", lemma: "kerül", parts: ["kerül", "t"] }
+  - id: s23
+    hu: "– 1953-tól Amerikában őrizték, egy katonai bázison. Csak 1978 januárjában jött haza."
+    en: "\"From 1953 it was kept in America, on a military base. It did not come home until January 1978.\""
+    tokens:
+      - { t: "1953-tól", g: "from 1953", lemma: "1953", checked: "a number in figures with its case ending" }
+      - { t: "Amerikában", g: "in America", name: true }
+      - { t: "őrizték", g: "they guarded it", lemma: "őriz", parts: ["őriz", "t", "ék"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "katonai", g: "military", lemma: "katonai" }
+      - { t: "bázison", g: "on a base", lemma: "bázis", parts: ["bázis", "on"] }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "1978", g: "1978", lemma: "1978" }
+      - { t: "januárjában", g: "in January", lemma: "január", parts: ["január", "já", "ban"] }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "haza", g: "home", lemma: "haza" }
+  - id: s24
+    hu: "– És azóta itt van? – kérdezi egy lány."
+    en: "\"And has it been here since then?\" asks a girl."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "azóta", g: "since then", lemma: "azóta" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s25
+    hu: "– Nem. Sokáig a Nemzeti Múzeumban őrizték. 2000. január elsején került az Országházba."
+    en: "\"No. For a long time it was kept in the National Museum. It came to the Parliament building on the first of January 2000.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Nemzeti", g: "National", lemma: "nemzeti" }
+      - { t: "Múzeumban", g: "in the museum", lemma: "múzeum", parts: ["Múzeum", "ban"] }
+      - { t: "őrizték", g: "they kept it", lemma: "őriz", parts: ["őriz", "t", "ék"] }
+      - { t: "2000", g: "2000", lemma: "2000." }
+      - { t: "január", g: "January", lemma: "január" }
+      - { t: "elsején", g: "on the first of", lemma: "elseje", parts: ["elsejé", "n"] }
+      - { t: "került", g: "got", lemma: "kerül", parts: ["kerül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "Országházba", g: "into the Parliament building", name: true }
+  - id: s26
+    hu: "– Akkor a korona új lakásba költözött! – mondja Bence."
+    en: "\"So the crown moved to a new flat!\" says Bence."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "lakásba", g: "into a flat", lemma: "lakás", parts: ["lakás", "ba"] }
+      - { t: "költözött", g: "moved", lemma: "költözik", parts: ["költöz", "ött"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Bence", g: "Bence", name: true }
+  - id: s27
+    hu: "– Így is mondhatjuk. Magyarországnak ma nincs királya, de a korona fontos jelkép maradt."
+    en: "\"We can put it that way. Hungary has no king today, but the crown has remained an important symbol.\""
+    tokens:
+      - { t: "Így", g: "like this", lemma: "így" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mondhatjuk", g: "we can say it", lemma: "mondhat" }
+      - { t: "Magyarországnak", g: "Hungary (has)", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "királya", g: "its king", lemma: "király", parts: ["király", "a"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "fontos", g: "important", lemma: "fontos" }
+      - { t: "jelkép", g: "symbol", lemma: "jelkép" }
+      - { t: "maradt", g: "remained", lemma: "marad", parts: ["marad", "t"] }
+  - id: s28
+    hu: "A korona mellett katonák állnak. Ők vigyáznak rá."
+    en: "Soldiers are standing beside the crown. They are the ones who guard it."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "korona", g: "crown", lemma: "korona" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "katonák", g: "soldiers", lemma: "katona", parts: ["katoná", "k"] }
+      - { t: "állnak", g: "stand", lemma: "áll", parts: ["áll", "nak"] }
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "vigyáznak", g: "take care", lemma: "vigyáz", parts: ["vigyáz", "nak"] }
+      - { t: "rá", g: "of it", lemma: "ő" }
+  - id: s29
+    hu: "Nem mozdulnak, nem beszélnek, és nem mosolyognak."
+    en: "They do not move, they do not speak, and they do not smile."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "mozdulnak", g: "they move", lemma: "mozdul", parts: ["mozdul", "nak"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszélnek", g: "they speak", lemma: "beszél", parts: ["beszél", "nek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mosolyognak", g: "they smile", lemma: "mosolyog", parts: ["mosolyog", "nak"] }
+  - id: s30
+    hu: "– Ők is jelképek? – kérdezi Bence halkan."
+    en: "\"Are they symbols too?\" asks Bence quietly."
+    tokens:
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jelképek", g: "symbols", lemma: "jelkép", parts: ["jelkép", "ek"] }
+      - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "halkan", g: "quietly", lemma: "halkan" }
+  - id: s31
+    hu: "Most az idegenvezető is nevet. És az egyik katona is mosolyog egy kicsit."
+    en: "Now the guide laughs too. And one of the soldiers also smiles a little."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "idegenvezető", g: "tour guide", lemma: "idegenvezető" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one of the", lemma: "egyik" }
+      - { t: "katona", g: "soldier", lemma: "katona" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s32
+    hu: "Este Bence otthon egy nagy koronát rajzol. Az anyja megnézi a képet."
+    en: "In the evening, at home, Bence draws a big crown. His mother looks at the picture."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "koronát", g: "crown (object)", lemma: "korona", parts: ["koroná", "t"] }
+      - { t: "rajzol", g: "draws", lemma: "rajzol" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "anyja", g: "his mother", lemma: "anya" }
+      - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+  - id: s33
+    hu: "– Nagyon szép, de egy kicsit ferde a kereszt – mondja."
+    en: "\"It's very nice, but the cross is a little crooked,\" she says."
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "ferde", g: "crooked", lemma: "ferde" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kereszt", g: "cross", lemma: "kereszt" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+  - id: s34
+    hu: "– Tudom, anya – mondja Bence. – Ennek pontosan így kell lennie!"
+    en: "\"I know, Mum,\" says Bence. \"It has to be exactly like this!\""
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "anya", g: "mum", lemma: "anya" }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "Ennek", g: "for this", lemma: "ez" }
+      - { t: "pontosan", g: "exactly", lemma: "pontosan" }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "lennie", g: "be", lemma: "lesz" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért nyitották ki erővel a ládát 1638-ban?"
+      options: ["Mert nem volt jó a kulcs.", "Mert valaki elesett vele.", "Mert a király nem volt otthon."]
+      correctIndex: 0
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A zászlón a fehér szín ___ jelenti."
+      options: ["a hűséget", "a reményt", "az erőt"]
+      correct: "a hűséget"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Hol őrizték a koronát 1953-tól 1978-ig?"
+      options: ["Az Országházban", "Amerikában", "A Nemzeti Múzeumban"]
+      correctIndex: 1
+  - id: "q4"
+    type: "fill_blank"
+    lang: 
+      prompt: "hu"
+    payload: 
+      prompt: "Bence rajzán is ___ a kereszt."
+      answer: "ferde"
+      hint: "crooked"
+phrases:
+  - { n: 1, hu: "Ez nagyon jó kérdés.", en: "That's a very good question." }
+  - { n: 2, hu: "Senki sem tudja biztosan.", en: "Nobody knows for sure." }
+  - { n: 3, hu: "Mindig itt volt?", en: "Has it always been here?" }
+  - { n: 4, hu: "Ennek pontosan így kell lennie!", en: "It has to be exactly like this!" }
