@@ -4,7 +4,9 @@ import {
   attemptLog, drills, examAttempts, examSections, exams, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress, users
 } from '$lib/server/db/schema';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { goalCounts } from './plan';
+import { actions } from '../../../routes/exams/plan/+page.server';
+import { savePlacement } from '$lib/server/placement';
+import { getPlan, goalCounts } from './plan';
 
 const off = vi.hoisted(() => new Set<string>());
 vi.mock('$lib/features', async (original) => ({ ...(await original<typeof import('$lib/features')>()), isSwitchedOff: (path: string) => off.has(path) }));
@@ -65,5 +67,15 @@ describe('what the planner counts', () => {
     off.add('/practice');
     expect((await goalCounts(userId, 'ecl', 'B1')).grammar).toEqual({ total: 0, done: 0, minutesLeft: 0 });
     off.clear();
+
+    // Placed at B1: the lessons below, done or not, are neither in the total nor in what is done.
+    await savePlacement(userId, 'B1');
+    expect((await goalCounts(userId, 'ecl', 'B2')).lessons).toEqual({ total: 2, done: 0, minutesLeft: 60 });
+    // A goal below the placed level has no lessons left to count, and the plan still saves.
+    expect((await goalCounts(userId, 'cultural', 'A2')).lessons).toEqual({ total: 0, done: 0, minutesLeft: 0 });
+    const body = new URLSearchParams({ exam: 'cultural', level: 'A2', date: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10) });
+    const request = new Request('http://localhost', { method: 'POST', body });
+    expect(await actions.save({ locals: { user: { id: userId } }, request } as never)).toBeUndefined();
+    expect(await getPlan(userId)).toMatchObject({ level: 'A2', done: { lessons: 0 } });
   });
 });

@@ -455,7 +455,8 @@
       reach and your exam date, and save. The lessons, stories, grammar pages and mock exams that are left are spread
       over the weeks until then, with the last two weeks kept for mocks while any is left (the date can be at most 1,095
       days ahead), and the page says about how many minutes a day
-      that takes. You can change or remove the plan at any time.
+      that takes. After a placement test, only the lessons from your starting level on are counted. You can change or remove
+      the plan at any time.
     </p>
   {/snippet}
   {#snippet examPace()}

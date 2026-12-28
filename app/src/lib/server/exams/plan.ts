@@ -3,8 +3,10 @@ import { isSwitchedOff } from '$lib/features';
 import { paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
 import { getDb } from '$lib/server/db';
 import { examAttempts, exams, examSections, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress } from '$lib/server/db/schema';
+import { getPlacement } from '$lib/server/placement';
 import { getSetting } from '$lib/server/settings';
 import { published } from '$lib/server/stories/stories';
+import { fromStart } from '$lib/server/today/current-lesson';
 
 // Where a lesson or a grammar page names no time of its own.
 const LESSON_MINUTES = 20;
@@ -21,7 +23,7 @@ const tally = (done: ReturnType<typeof sql>, minutes: ReturnType<typeof sql>) =>
 
 /**
  * What the site has for this goal, counted now, and how much of it this learner has done: published
- * lessons up to the level, stories at the level, grammar pages up to the level (done once their drill
+ * lessons from where Today starts this learner up to the level, stories at the level, grammar pages up to the level (done once their drill
  * has an answer) and the mock papers for this exam. Areas that are switched off count nothing (grammar also needs practice).
  */
 export async function goalCounts(userId: string, exam: PlanExam, level: Level): Promise<Counts> {
@@ -32,7 +34,7 @@ export async function goalCounts(userId: string, exam: PlanExam, level: Level): 
     .from(lessons)
     .innerJoin(modules, eq(modules.id, lessons.moduleId))
     .leftJoin(lessonProgress, and(eq(lessonProgress.lessonId, lessons.id), eq(lessonProgress.userId, userId)))
-    .where(and(ne(lessons.status, 'draft'), lte(modules.tier, level)));
+    .where(and(ne(lessons.status, 'draft'), fromStart(await getPlacement(userId)), lte(modules.tier, level)));
 
   const [storyRow] = isSwitchedOff('/read')
     ? [none]
