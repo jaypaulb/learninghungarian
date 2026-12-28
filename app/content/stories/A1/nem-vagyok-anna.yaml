@@ -1,0 +1,230 @@
+id: story-nem-vagyok-anna
+title: "Nem vagyok Anna!"
+titleEn: "I'm not Anna!"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["iker"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Bence a kávézóban ül. Ott ül egy nő is."
+    en: "Bence is sitting in the café. A woman is sitting there too."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézóban", g: "café + in", lemma: "kávézó", parts: ["kávézó", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s2
+    hu: "– Szia! Bence vagyok."
+    en: "\"Hi! I'm Bence.\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s3
+    hu: "– Szia! Anna vagyok. Tanár vagyok. És te?"
+    en: "\"Hi! I'm Anna. I'm a teacher. And you?\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Tanár", g: "teacher", lemma: "tanár" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "te", g: "you", lemma: "te" }
+  - id: s4
+    hu: "– Én orvos vagyok."
+    en: "\"I'm a doctor.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s5
+    hu: "Anna nagyon kedves."
+    en: "Anna is very nice."
+    tokens:
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "nice", lemma: "kedves" }
+  - id: s6
+    hu: "Másnap Bence a parkban fut. Ott ül egy nő. Anna?"
+    en: "The next day, Bence is running in the park. A woman is sitting there. Anna?"
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parkban", g: "park + in", lemma: "park", parts: ["park", "ban"] }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s7
+    hu: "– Szia, Anna!"
+    en: "\"Hi, Anna!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s8
+    hu: "– Nem vagyok Anna!"
+    en: "\"I'm not Anna!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s9
+    hu: "– De te vagy Anna, a tanár!"
+    en: "\"But you are Anna, the teacher!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+  - id: s10
+    hu: "– Nem! Flóra vagyok. Színész vagyok."
+    en: "\"No! I'm Flóra. I'm an actor.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Flóra", g: "Flóra", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Színész", g: "actor", lemma: "színész" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s11
+    hu: "Bence nem ért semmit."
+    en: "Bence doesn't understand anything."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ért", g: "understands", lemma: "ért", pos: "verb" }
+      - { t: "semmit", g: "anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s12
+    hu: "Este megint a kávézóban ül. Jön Anna. És jön még egy Anna!"
+    en: "In the evening he is sitting in the café again. Here comes Anna. And here comes another Anna!"
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávézóban", g: "café + in", lemma: "kávézó", parts: ["kávézó", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Anna", g: "Anna", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "Anna", g: "Anna", name: true }
+  - id: s13
+    hu: "– Szia, Bence! Ő a húgom, Flóra. Ikrek vagyunk!"
+    en: "\"Hi, Bence! This is my younger sister, Flóra. We are twins!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "Ő", g: "she", lemma: "ő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "húgom", g: "my younger sister", lemma: "húg", parts: ["húg", "om"] }
+      - { t: "Flóra", g: "Flóra", name: true }
+      - { t: "Ikrek", g: "twins", lemma: "iker", parts: ["Ikr", "ek"] }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+  - id: s14
+    hu: "Bence nevet."
+    en: "Bence laughs."
+    tokens:
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s15
+    hu: "– De jó! Jön a bátyám is. Ott van!"
+    en: "\"How nice! My older brother is coming too. There he is!\""
+    tokens:
+      - { t: "De", g: "how", lemma: "de" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bátyám", g: "my older brother", lemma: "báty", parts: ["báty", "ám"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s16
+    hu: "Az ajtóban egy férfi áll."
+    en: "A man is standing in the doorway."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "door + in", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s17
+    hu: "Flóra nevet."
+    en: "Flóra laughs."
+    tokens:
+      - { t: "Flóra", g: "Flóra", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s18
+    hu: "– Szia, Bence!"
+    en: "\"Hi, Bence!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Bence", g: "Bence", name: true }
+  - id: s19
+    hu: "– Nem vagyok Bence. Dani vagyok. Mi is ikrek vagyunk!"
+    en: "\"I'm not Bence. I'm Dani. We are twins too!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Bence", g: "Bence", name: true }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Mi", g: "we", lemma: "mi", pos: "pron" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ikrek", g: "twins", lemma: "iker", parts: ["ikr", "ek"] }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is Anna's job?"
+      options: ["A doctor", "An actor", "A teacher"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who does Bence meet in the park?"
+      options: ["Anna", "Flóra", "Dani"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Bence not understand?"
+      options: ["Flóra looks like Anna.", "Flóra speaks fast.", "It is dark."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is Dani?"
+      options: ["A waiter", "Flóra's husband", "Bence's twin brother"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Tanár vagyok. És te?", en: "I'm a teacher. And you?" }
+  - { n: 2, hu: "Nem vagyok Anna!", en: "I'm not Anna!" }
+  - { n: 3, hu: "Ő a húgom.", en: "This is my younger sister." }
+  - { n: 4, hu: "Ikrek vagyunk!", en: "We are twins!" }

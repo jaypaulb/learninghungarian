@@ -1,0 +1,240 @@
+id: story-az-uj-sofor
+title: "Az új sofőr"
+titleEn: "The new driver"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["sofőr", "balra", "jobbra", "garázs"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Éjszaka van. A buszban négy ember ül."
+    en: "It is night. Four people are sitting in the bus."
+    tokens:
+      - { t: "Éjszaka", g: "night", lemma: "éjszaka" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "buszban", g: "bus + in", lemma: "busz", parts: ["busz", "ban"] }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s2
+    hu: "A busz megáll. De itt nincs megálló!"
+    en: "The bus stops. But there is no stop here!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "megálló", g: "stop", lemma: "megálló" }
+  - id: s3
+    hu: "– Elnézést! Én vagyok az új sofőr. Hol vagyunk?"
+    en: "\"Excuse me! I'm the new driver. Where are we?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "sofőr", g: "driver", lemma: "sofőr" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+  - id: s4
+    hu: "Az emberek nevetnek."
+    en: "The people laugh."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
+      - { t: "nevetnek", g: "laugh", lemma: "nevet", parts: ["nevet", "nek"] }
+  - id: s5
+    hu: "Egy néni segít."
+    en: "An older lady helps."
+    tokens:
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "older lady", lemma: "néni" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s6
+    hu: "– Ez itt a park! Most balra!"
+    en: "\"This is the park! Now left!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "park", g: "park", lemma: "park" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "balra", g: "to the left", lemma: "balra" }
+  - id: s7
+    hu: "– Köszönöm!"
+    en: "\"Thank you!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s8
+    hu: "– És most jobbra! Itt lakom. Jó éjszakát!"
+    en: "\"And now right! I live here. Good night!\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "lakom", g: "I live", lemma: "lakik", parts: ["lak", "om"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+  - id: s9
+    hu: "– Jó éjszakát! És most hova?"
+    en: "\"Good night! And where to now?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "hova", g: "where to", lemma: "hova" }
+  - id: s10
+    hu: "Egy fiú segít."
+    en: "A boy helps."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "fiú", g: "boy", lemma: "fiú" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s11
+    hu: "– Balra! Itt lakom!"
+    en: "\"Left! I live here!\""
+    tokens:
+      - { t: "Balra", g: "to the left", lemma: "balra" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "lakom", g: "I live", lemma: "lakik", parts: ["lak", "om"] }
+  - id: s12
+    hu: "Egy férfi is segít."
+    en: "A man helps too."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "segít", g: "helps", lemma: "segít" }
+  - id: s13
+    hu: "– Jobbra, és megint jobbra! Köszönöm, jó éjszakát!"
+    en: "\"Right, and right again! Thank you, good night!\""
+    tokens:
+      - { t: "Jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+  - id: s14
+    hu: "Most csak egy nő ül a buszban."
+    en: "Now only one woman is sitting in the bus."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő", pos: "noun" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszban", g: "bus + in", lemma: "busz", parts: ["busz", "ban"] }
+  - id: s15
+    hu: "– És ön? Balra vagy jobbra?"
+    en: "\"And you? Left or right?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "Balra", g: "to the left", lemma: "balra" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+  - id: s16
+    hu: "– Balra. Ott van a garázs."
+    en: "\"Left. The garage is there.\""
+    tokens:
+      - { t: "Balra", g: "to the left", lemma: "balra" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "garázs", g: "garage", lemma: "garázs" }
+  - id: s17
+    hu: "– A garázs? Ott lakik?"
+    en: "\"The garage? Do you live there?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "garázs", g: "garage", lemma: "garázs" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "lakik", g: "you live (polite)", lemma: "lakik", parts: ["lak", "ik"] }
+  - id: s18
+    hu: "– Nem! De ott lakik a busz!"
+    en: "\"No! But the bus lives there!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "lakik", g: "lives", lemma: "lakik", parts: ["lak", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+  - id: s19
+    hu: "A sofőr nevet."
+    en: "The driver laughs."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sofőr", g: "driver", lemma: "sofőr" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s20
+    hu: "– Köszönöm! Holnap is jön?"
+    en: "\"Thank you! Are you coming tomorrow too?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jön", g: "you come (polite)", lemma: "jön" }
+  - id: s21
+    hu: "– Igen! És holnap egy térképet is hozok!"
+    en: "\"Yes! And tomorrow I'll bring a map too!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hozok", g: "I bring", lemma: "hoz", parts: ["hoz", "ok"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the driver's problem?"
+      options: ["The bus is broken.", "The driver doesn't know the way.", "The driver is ill."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who helps the driver?"
+      options: ["The passengers on the bus", "A police officer", "Nobody"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who lives in the garage?"
+      options: ["The woman", "The driver", "The bus"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What will the woman bring tomorrow?"
+      options: ["A friend", "A map", "A ticket"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Balra vagy jobbra?", en: "Left or right?" }
+  - { n: 2, hu: "Itt lakom!", en: "I live here!" }
+  - { n: 3, hu: "Hol vagyunk?", en: "Where are we?" }
+  - { n: 4, hu: "Jó éjszakát!", en: "Good night!" }

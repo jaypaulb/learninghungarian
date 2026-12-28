@@ -1,0 +1,207 @@
+id: story-szep-ido
+title: "Szép idő"
+titleEn: "Lovely weather"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["esernyő"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel van. Éva tévét néz."
+    en: "It is morning. Éva is watching television."
+    tokens:
+      - { t: "Reggel", g: "morning", lemma: "reggel" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "tévét", g: "television (object)", lemma: "tévé", parts: ["tévé", "t"] }
+      - { t: "néz", g: "watches", lemma: "néz" }
+  - id: s2
+    hu: "– Ma nagyon szép idő lesz! – A férfi a tévében mosolyog."
+    en: "\"The weather will be really lovely today!\" The man on television is smiling."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "lovely", lemma: "szép" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tévében", g: "television + in", lemma: "tévé", parts: ["tévé", "ben"] }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s3
+    hu: "De az ég szürke, és esik az eső!"
+    en: "But the sky is grey, and it is raining!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ég", g: "sky", lemma: "ég", pos: "noun" }
+      - { t: "szürke", g: "grey", lemma: "szürke" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+  - id: s4
+    hu: "– Szép idő?! Hol van az esernyő?"
+    en: "\"Lovely weather?! Where is the umbrella?\""
+    tokens:
+      - { t: "Szép", g: "lovely", lemma: "szép" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+  - id: s5
+    hu: "A megállóban sok ember van. Majdnem mindenki esernyő alatt áll."
+    en: "There are many people at the stop. Almost everyone is standing under an umbrella."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "megállóban", g: "stop + in", lemma: "megálló", parts: ["megálló", "ban"] }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s6
+    hu: "De ott áll egy férfi esernyő nélkül."
+    en: "But there is a man standing there without an umbrella."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "nélkül", g: "without", lemma: "nélkül" }
+  - id: s7
+    hu: "– Elnézést! Itt van hely az esernyő alatt!"
+    en: "\"Excuse me! There is room here under the umbrella!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "hely", g: "room", lemma: "hely" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s8
+    hu: "– Köszönöm! Ön nagyon kedves."
+    en: "\"Thank you! You are very kind.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kedves", g: "kind", lemma: "kedves" }
+  - id: s9
+    hu: "Éva gondolkodik."
+    en: "Éva is thinking."
+    tokens:
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
+  - id: s10
+    hu: "– Elnézést, ön a tévében dolgozik?"
+    en: "\"Excuse me, do you work in television?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tévében", g: "television + in", lemma: "tévé", parts: ["tévé", "ben"] }
+      - { t: "dolgozik", g: "you work (polite)", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
+  - id: s11
+    hu: "– Igen. „Ma nagyon szép idő lesz!” Én vagyok az..."
+    en: "\"Yes. The weather will be really lovely today! That's me...\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "lovely", lemma: "szép" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s12
+    hu: "Mindenki nevet. Éva kérdez:"
+    en: "Everyone laughs. Éva asks:"
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Éva", g: "Éva", name: true }
+      - { t: "kérdez", g: "asks", lemma: "kérdez" }
+  - id: s13
+    hu: "– És milyen idő lesz holnap?"
+    en: "\"And what will the weather be like tomorrow?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "milyen", g: "what ... like", lemma: "milyen" }
+      - { t: "idő", g: "weather", lemma: "idő" }
+      - { t: "lesz", g: "will be", lemma: "lesz" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+  - id: s14
+    hu: "– Holnap? Holnap süt a nap!"
+    en: "\"Tomorrow? Tomorrow the sun will shine!\""
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+  - id: s15
+    hu: "– Süt a nap? Akkor holnap is kell az esernyő!"
+    en: "\"The sun will shine? Then we'll need the umbrella tomorrow too!\""
+    tokens:
+      - { t: "Süt", g: "shines", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What weather does the man on television predict for today?"
+      options: ["Rain", "Snow", "Lovely weather"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the weather really like?"
+      options: ["It is raining.", "The sun is shining.", "It is snowing."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where does the man work?"
+      options: ["At the bus stop", "In television", "In a shop"]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Éva say they will need the umbrella tomorrow too?"
+      options: ["The man has no umbrella.", "It is new.", "She doesn't believe the man."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Esik az eső.", en: "It is raining." }
+  - { n: 2, hu: "Süt a nap.", en: "The sun is shining." }
+  - { n: 3, hu: "Milyen idő lesz holnap?", en: "What will the weather be like tomorrow?" }
+  - { n: 4, hu: "Ön nagyon kedves.", en: "You are very kind." }

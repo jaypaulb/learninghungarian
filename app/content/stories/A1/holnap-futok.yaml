@@ -1,0 +1,250 @@
+id: story-holnap-futok
+title: "Holnap futok!"
+titleEn: "I'll run tomorrow!"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Hétfő van. Péter új cipőt vesz."
+    en: "It is Monday. Péter buys new shoes."
+    tokens:
+      - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "cipőt", g: "shoes (object)", lemma: "cipő", parts: ["cipő", "t"] }
+      - { t: "vesz", g: "buys", lemma: "vesz" }
+  - id: s2
+    hu: "– Holnap futok!"
+    en: "\"I'll run tomorrow!\""
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s3
+    hu: "Ma kedd van. Esik az eső."
+    en: "Today is Tuesday. It is raining."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "kedd", g: "Tuesday", lemma: "kedd" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Esik", g: "falls", lemma: "esik", parts: ["Es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+  - id: s4
+    hu: "– Ma nem futok. Holnap futok!"
+    en: "\"I'm not running today. I'll run tomorrow!\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s5
+    hu: "Szerda van. Nem esik az eső, de Péter fáradt."
+    en: "It is Wednesday. It isn't raining, but Péter is tired."
+    tokens:
+      - { t: "Szerda", g: "Wednesday", lemma: "szerda" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "esik", g: "falls", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+  - id: s6
+    hu: "– Ma nem futok. Holnap futok!"
+    en: "\"I'm not running today. I'll run tomorrow!\""
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s7
+    hu: "Csütörtök van. Nagyon meleg van."
+    en: "It is Thursday. It is very hot."
+    tokens:
+      - { t: "Csütörtök", g: "Thursday", lemma: "csütörtök" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "meleg", g: "hot", lemma: "meleg", pos: "noun" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s8
+    hu: "– Holnap futok!"
+    en: "\"I'll run tomorrow!\""
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s9
+    hu: "Péntek van. Péter tortát eszik."
+    en: "It is Friday. Péter is eating cake."
+    tokens:
+      - { t: "Péntek", g: "Friday", lemma: "péntek" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s10
+    hu: "– Holnap futok!"
+    en: "\"I'll run tomorrow!\""
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s11
+    hu: "Szombat van. Jó film van a tévében."
+    en: "It is Saturday. There is a good film on television."
+    tokens:
+      - { t: "Szombat", g: "Saturday", lemma: "szombat" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "film", g: "film", lemma: "film" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tévében", g: "television + in", lemma: "tévé", parts: ["tévé", "ben"] }
+  - id: s12
+    hu: "– Holnap futok!"
+    en: "\"I'll run tomorrow!\""
+    tokens:
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+  - id: s13
+    hu: "Az új cipő az ajtó előtt áll és vár."
+    en: "The new shoes are standing in front of the door and waiting."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vár", g: "waits", lemma: "vár", pos: "verb" }
+  - id: s14
+    hu: "Vasárnap van. Nagymama ebédet főz, és Péter siet."
+    en: "It is Sunday. Grandma is cooking lunch, and Péter is in a hurry."
+    tokens:
+      - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "ebédet", g: "lunch (object)", lemma: "ebéd", parts: ["ebéd", "et"] }
+      - { t: "főz", g: "cooks", lemma: "főz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "siet", g: "is in a hurry", lemma: "siet" }
+  - id: s15
+    hu: "Ott a busz! De a busz már indul!"
+    en: "There's the bus! But the bus is already leaving!"
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "indul", g: "leaves", lemma: "indul" }
+  - id: s16
+    hu: "Péter fut. Fut, fut, fut!"
+    en: "Péter runs. He runs, runs, runs!"
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "Fut", g: "runs", lemma: "fut" }
+      - { t: "fut", g: "runs", lemma: "fut" }
+      - { t: "fut", g: "runs", lemma: "fut" }
+  - id: s17
+    hu: "A busz megáll. A sofőr nevet."
+    en: "The bus stops. The driver laughs."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+      - { t: "megáll", g: "stops", lemma: "megáll" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sofőr", g: "driver", lemma: "sofőr" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s18
+    hu: "– Nagyon jól fut!"
+    en: "\"You run very well!\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "fut", g: "you run (polite)", lemma: "fut" }
+  - id: s19
+    hu: "– Köszönöm! Új a cipő!"
+    en: "\"Thank you! The shoes are new!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Új", g: "new", lemma: "új" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipő", g: "shoes", lemma: "cipő" }
+  - id: s20
+    hu: "Megint hétfő van."
+    en: "It is Monday again."
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "hétfő", g: "Monday", lemma: "hétfő" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s21
+    hu: "– Péter, ma is futsz?"
+    en: "\"Péter, are you running today too?\""
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "futsz", g: "you run", lemma: "fut", parts: ["fut", "sz"] }
+  - id: s22
+    hu: "– Nem. Én csak vasárnap futok!"
+    en: "\"No. I only run on Sundays!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "vasárnap", g: "on Sundays", lemma: "vasárnap" }
+      - { t: "futok", g: "I run", lemma: "fut", parts: ["fut", "ok"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Péter buy on Monday?"
+      options: ["A cake", "New shoes", "A bus ticket"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why doesn't he run on Wednesday?"
+      options: ["It is raining.", "It is too hot.", "He is tired."]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he run on Sunday?"
+      options: ["He wants to catch the bus.", "The weather is good.", "Grandma is running too."]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the driver say?"
+      options: ["Péter is late.", "Péter runs well.", "The shoes are ugly."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Holnap futok!", en: "I'll run tomorrow!" }
+  - { n: 2, hu: "Nagyon meleg van.", en: "It is very hot." }
+  - { n: 3, hu: "Péter siet.", en: "Péter is in a hurry." }
+  - { n: 4, hu: "Nagyon jól fut!", en: "You run very well!" }
