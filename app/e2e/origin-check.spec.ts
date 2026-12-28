@@ -1,15 +1,13 @@
-import { spawn, type ChildProcess } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { createServer, type AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { test, expect } from './helpers/test';
 import { ADMIN_EMAIL } from './helpers/admin';
+import { startApp } from './helpers/app';
 
 // Requests here are made with Node's fetch, which adds no Origin and no content type of its own.
 
 const FOREIGN = 'https://other.example.com';
 const PASSWORD = 'correct horse battery';
-const APP = fileURLToPath(new URL('..', import.meta.url));
 
 let base: string;
 test.beforeAll(({}, testInfo) => void (base = testInfo.project.use.baseURL!));
@@ -175,6 +173,8 @@ const CASES: [route: string, name: string, make: () => Promise<Case>][] = [
       return { path: '/admin/feedback?/resolve', headers: as(ADMIN_EMAIL), body, ok: 303, state: sender.state };
     }
   ],
+  ['/api/placement', '/api/placement', () => learner('/api/placement', { level: 'A2' })],
+  ['/api/can-do', '/api/can-do', () => learner('/api/can-do', { id: 'a1-greet', done: true })],
   ['/exams/[examId]/run', '/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
   ['/exams/[examId]/run', '/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],
   ['/exams/[examId]/run', '/exams/[examId]/run?/begin', async () => (await exam('listening', false)).begin],
@@ -224,7 +224,7 @@ for (const [, name, make] of CASES) {
 }
 
 test('every route that changes something is covered above', () => {
-  const routes = `${APP}src/routes`;
+  const routes = fileURLToPath(new URL('../src/routes', import.meta.url));
   const found = readdirSync(routes, { recursive: true, encoding: 'utf8' })
     .filter((file) => /\+(page\.)?server\.[jt]s$/.test(file))
     .filter((file) =>
@@ -296,26 +296,14 @@ test.describe('without scripts on the page', () => {
 
 test.describe('production mode, behind a proxy', () => {
   const SITE = 'https://magyarul.example.com';
-  let app: ChildProcess;
-  let direct: string;
+  let site: Awaited<ReturnType<typeof startApp>>;
 
   // The same build as production, whose public address (ORIGIN) is not the address it listens on.
-  test.beforeAll(async () => {
-    const port = await new Promise<number>((resolve) => {
-      const probe = createServer().listen(0, '127.0.0.1', () => {
-        const { port } = probe.address() as AddressInfo;
-        probe.close(() => resolve(port));
-      });
-    });
-    direct = `http://localhost:${port}`;
-    const env: NodeJS.ProcessEnv = { ...process.env, NODE_ENV: 'production', HOST: '127.0.0.1', PORT: String(port), ORIGIN: SITE };
-    for (const name of ['DEV_USER_EMAIL', 'ADMIN_EMAILS', 'SMTP_PASS', 'PUBLIC_UMAMI_URL', 'PUBLIC_UMAMI_SITE_ID']) delete env[name];
-    app = spawn(process.execPath, ['build'], { cwd: APP, env, stdio: ['ignore', 'ignore', 'inherit'] });
-    await expect.poll(() => fetch(`${direct}/health`).then((r) => r.status, () => 0), { timeout: 20_000 }).toBe(200);
-  });
-  test.afterAll(() => void app?.kill());
+  test.beforeAll(async () => void (site = await startApp({ NODE_ENV: 'production', ORIGIN: SITE })));
+  test.afterAll(() => void site?.app.kill());
 
   test('only ORIGIN counts, never the Host or a forwarded header', async () => {
+    const direct = site.url;
     const Cookie = await signUp(newEmail(), direct, SITE);
     const data = () => exported({ Cookie }, direct);
     const before = await data();
