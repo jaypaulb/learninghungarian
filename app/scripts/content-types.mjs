@@ -379,7 +379,7 @@ const exams = {
 };
 
 /**
- * Every filler of an `ask: form` frame must have exactly one reliable form with the frame's tags.
+ * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
  * @param {import('pg').PoolClient} client
  * @param {any[]} docs
  */
@@ -396,7 +396,7 @@ async function checkForms(client, docs) {
       if (f.ask !== 'form') continue;
       const words = Object.keys(f.fillers);
       const { rows } = await client.query(
-        `SELECT e.lemma, f.form, f.tags, f.uncertain FROM dict_entries e
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
          LEFT JOIN dict_forms f ON f.entry_id = e.id AND f.tags @> $2::text[]
          WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
         [words, f.tags]
@@ -409,8 +409,8 @@ async function checkForms(client, docs) {
           else console.warn(`WARN ${at} is not in the dictionary sample, so it was not checked and is not asked.`);
           continue;
         }
-        const { problem } = certainForm(mine.filter((r) => r.form !== null), f.tags);
-        if (problem) errors.push(`${at} ${problem} for [${f.tags.join(', ')}]`);
+        const { problem } = certainForm(mine, f);
+        if (problem) errors.push(`${at} ${problem} (asked for: ${f.pos} [${f.tags.join(', ')}])`);
       }
     }
   }
@@ -457,7 +457,7 @@ const drills = {
       await client.query(
         `INSERT INTO drills (id, title, skill, level, status, srs, content_version, content_hash)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT (id) DO UPDATE SET title=$2, skill=$3, level=$4, status=$5, srs=$6, content_version=$7, content_hash=$8`,
+         ON CONFLICT (id) DO UPDATE SET title=$2, skill=$3, level=$4, status=$5, srs=$6, content_version=$7, content_hash=$8, retired_at=NULL`,
         [d.id, d.title, d.skill, d.level, d.status, JSON.stringify(d.srs), d.version, hash]
       );
       await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
@@ -467,8 +467,11 @@ const drills = {
         ]);
       }
     }
-    const orphans = await client.query('SELECT id FROM drills WHERE id <> ALL($1)', [docs.map((/** @type {{ id: string }} */ d) => d.id)]);
-    for (const row of orphans.rows) console.warn(`WARN orphan drill in DB not in repo: ${row.id}`);
+    // Removed, or a draft again. The rows stay: answers point at them.
+    const retired = await client.query('UPDATE drills SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1) RETURNING id', [
+      docs.map((/** @type {{ id: string }} */ d) => d.id)
+    ]);
+    for (const row of retired.rows) console.warn(`WARN drill retired, as it is no longer in the content: ${row.id}`);
     return `${docs.length} drills`;
   },
 

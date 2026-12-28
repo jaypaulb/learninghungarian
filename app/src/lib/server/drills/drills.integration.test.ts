@@ -8,8 +8,10 @@ import { getDb } from '$lib/server/db';
 import { attemptLog, drillFrames, drills, reviewLog, userSkillState } from '$lib/server/db/schema';
 import practiceCard from '$lib/server/today/cards/practice';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
-import { listDrills, suggestedDrills } from './hub';
-import { drillItems } from './items';
+import '$lib/server/seo/sources/drills';
+import { sitemap } from '$lib/server/seo/sitemap';
+import { getDrill, listDrills, suggestedDrills } from './hub';
+import { drillItems, itemsOf } from './items';
 import { recordDrillAnswer } from './record';
 import { buildRound } from './round';
 
@@ -17,25 +19,14 @@ const DRILL = 'drill-inessive';
 const newUser = async () => (await getOrCreateUserByEmail(`drills-${randomUUID()}@example.com`)).id;
 
 describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => {
-  const CHOICE = `test-${randomUUID()}`;
-  beforeAll(async () => {
-    execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } });
-    await getDb().insert(drills).values({ id: CHOICE, title: 'T', skill: 'plural', level: 'C2', status: 'draft', srs: [], contentVersion: 1, contentHash: '' });
-    await getDb().insert(drillFrames).values({
-      drillId: CHOICE,
-      id: 'c1',
-      position: 0,
-      frame: { id: 'c1', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban', why: 'Inside: -ban.' }
-    });
-  });
-  afterAll(async () => void (await getDb().delete(drills).where(eq(drills.id, CHOICE))));
+  beforeAll(() => void execFileSync('node', ['scripts/import-content.js'], { env: { ...process.env, CONTENT_DIR: 'content' } }));
 
   describe('import', () => {
     const type = contentTypes.find((t) => t.name === 'drills')!;
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
     const doc = (fillers: Record<string, string>, extra = {}) => ({
       id: `test-${randomUUID()}`, title: 'T', skill: 'plural', level: 'A1', version: 1, status: 'draft', srs: [], file: 'd.yaml',
-      frames: [{ id: 'f1', ask: 'form', hu: 'A(z) ___.', en: 'The ___.', tags: ['inessive', 'sg'], fillers }],
+      frames: [{ id: 'f1', ask: 'form', hu: 'A(z) ___.', en: 'The ___.', pos: 'noun', tags: ['inessive', 'sg'], fillers }],
       ...extra
     });
     // Everything in a transaction that is rolled back. A temporary dict_entries hides the real one, which other tests are reading.
@@ -55,11 +46,48 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
     afterAll(() => client.end());
 
     it('names every filler without exactly one form for the tags', async () => {
-      // olvas is a verb, so it has no inessive; ír (Irish) has írben and írban.
+      // olvas is a verb; ír (Irish) has írben and írban.
       const error = await run([doc({ bolt: 'shop', olvas: 'read', ír: 'Irish' })]).catch((e: Error) => e.message);
-      expect(error).toMatch(/d\.yaml frame f1: "olvas" has no such form for \[inessive, sg\]/);
+      expect(error).toMatch(/d\.yaml frame f1: "olvas" is not a noun in the dictionary \(asked for: noun \[inessive, sg\]\)/);
       expect(error).toMatch(/"ír" has 2 such forms/);
       expect(error).not.toContain('"bolt"');
+    });
+
+    it('goes by the part of speech: a second reading as another one does not count', async () => {
+      const frame = (pos: string, word: string, tags: string[]) => ({ id: 'f1', ask: 'form', hu: '___.', en: '___.', pos, tags, fillers: { [word]: 'x' } });
+      // vár (castle; to wait) and nappali (living room; daytime) are two entries each.
+      for (const [pos, word, tags, form] of [
+        ['verb', 'vár', ['1sg', 'indefinite', 'present'], 'várok'],
+        ['noun', 'vár', ['inessive', 'sg'], 'várban'],
+        ['noun', 'nappali', ['inessive', 'sg'], 'nappaliban']
+      ] as const) {
+        await run([doc({}, { frames: [frame(pos, word, [...tags])] })]);
+        const [item] = await itemsOf('t', [frame(pos, word, [...tags]) as never]);
+        expect(item.exercise.payload).toMatchObject({ answer: form });
+      }
+      await expect(run([doc({}, { frames: [frame('noun', 'vár', ['1sg', 'indefinite', 'present'])] })])).rejects.toThrow('"vár" has no such form');
+      expect(await itemsOf('t', [frame('noun', 'vár', ['1sg', 'indefinite', 'present']) as never])).toEqual([]);
+    });
+
+    it('retires a drill that is gone, keeps its rows, and takes it back', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const [gone, stays] = [doc({ bolt: 'shop' }), doc({ bolt: 'shop' })];
+      await client.query('BEGIN');
+      try {
+        const state = async () =>
+          (await client.query('SELECT d.retired_at IS NOT NULL AS retired, count(f.id)::int AS frames FROM drills d LEFT JOIN drill_frames f ON f.drill_id = d.id WHERE d.id = ANY($1) GROUP BY d.id ORDER BY d.id = $2', [[gone.id, stays.id], stays.id])).rows;
+        const kept = { retired: false, frames: 1 };
+        await type.importAll(client as never, [gone, stays]);
+        expect(await state()).toEqual([kept, kept]);
+        await type.importAll(client as never, [stays]);
+        expect(await state()).toEqual([{ retired: true, frames: 1 }, kept]);
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining(`drill retired, as it is no longer in the content: ${gone.id}`));
+        await type.importAll(client as never, [gone, stays]);
+        expect(await state()).toEqual([kept, kept]);
+      } finally {
+        await client.query('ROLLBACK');
+        warn.mockRestore();
+      }
     });
 
     it('refuses a word that a full dictionary lacks, and only warns with the sample', async () => {
@@ -101,9 +129,10 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
   });
 
   it('makes one item of a choice frame', async () => {
-    const [item] = await drillItems(CHOICE);
+    const frame = { id: 'c1', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban', why: 'Inside: -ban.' } as const;
+    const [item] = await itemsOf('t', [{ ...frame, options: [...frame.options] }]);
     const { options, correctIndex } = item.exercise.payload as { options: string[]; correctIndex: number };
-    expect(item).toMatchObject({ ref: `drill:${CHOICE}:c1:boltban`, exercise: { type: 'mcq' }, sentence: 'A boltban vagyok.', why: 'Inside: -ban.' });
+    expect(item).toMatchObject({ ref: 'drill:t:c1:boltban', exercise: { type: 'mcq' }, sentence: 'A boltban vagyok.', why: 'Inside: -ban.' });
     expect(options[correctIndex]).toBe('boltban');
   });
 
@@ -112,7 +141,7 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       const refs = (await buildRound(DRILL, null)).map((r) => r.ref);
       expect(new Set(refs).size).toBe(10);
     }
-    expect(await buildRound(CHOICE, null)).toHaveLength(1);
+    expect(await buildRound(DRILL, null, 100)).toHaveLength(48);
     expect(await buildRound('no-such-drill', null)).toEqual([]);
   });
 
@@ -149,6 +178,34 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
       expect(await recordDrillAnswer(userId, ref, 'correct'), ref).toBe(false);
     }
     expect(await getDb().select().from(attemptLog).where(eq(attemptLog.userId, userId))).toEqual([]);
+  });
+
+  it('leaves a retired drill out of the hub, the suggestions, the sitemap, rounds and recording', async () => {
+    const userId = await newUser();
+    const id = `test-${randomUUID()}`;
+    const ref = `drill:${id}:c1:boltban`;
+    const db = getDb();
+    await db.insert(drills).values({ id, title: 'T', skill: 'plural', level: 'C2', status: 'reviewed', srs: [], contentVersion: 1, contentHash: '', retiredAt: new Date() });
+    try {
+      await db.insert(drillFrames).values({
+        drillId: id,
+        id: 'c1',
+        position: 0,
+        frame: { id: 'c1', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban' }
+      });
+      await db.insert(userSkillState).values({ userId, tag: 'plural', attempts: 9, correct: 0, score: 0 });
+      expect((await listDrills(userId)).map((d) => d.id)).not.toContain(id);
+      expect(await getDrill(id)).toBeUndefined();
+      expect((await suggestedDrills(userId)).map((d) => d.id)).not.toContain(id);
+      const urls = JSON.stringify(await sitemap('https://example.com', 'drills'));
+      expect(urls).toContain(DRILL);
+      expect(urls).not.toContain(id);
+      expect(await buildRound(id, userId)).toEqual([]);
+      expect(await recordDrillAnswer(userId, ref, 'correct')).toBe(false);
+      expect(await db.select().from(attemptLog).where(eq(attemptLog.userId, userId))).toEqual([]);
+    } finally {
+      await db.delete(drills).where(eq(drills.id, id));
+    }
   });
 
   it('suggests a drill for a weak skill, on the hub and on Today', async () => {

@@ -1,4 +1,5 @@
-import type { Page } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { rightAnswer } from './helpers/drill';
@@ -6,6 +7,8 @@ import { expectWithinBudget } from './helpers/perf';
 
 const DRILL = '/practice/drill-inessive';
 const progress = (page: Page) => page.getByTestId('round-progress');
+
+const exported = async (request: APIRequestContext) => (await request.get('/account/export')).json();
 
 /** Answers the item on the page with Enter only, and returns the whole sentence. */
 async function answer(page: Page, text: string, feedback: string) {
@@ -50,7 +53,7 @@ test.describe('signed in', () => {
     expect(seen).toContain(wrong);
     expect(new Set(seen).size).toBe(10);
 
-    const { attemptLog } = await (await page.request.get('/account/export')).json();
+    const { attemptLog } = await exported(page.request);
     expect(attemptLog).toHaveLength(20);
     expect(attemptLog[0]).toMatchObject({ source: 'drill', ref: expect.stringMatching(/^drill:drill-inessive:/) });
     await page.goto('/practice');
@@ -75,10 +78,29 @@ test.describe('signed in', () => {
   });
 
   test('an answer to something that is not a drill item is refused', async ({ page }) => {
+    const accountId = (await exported(page.request)).user.id;
     for (const ref of ['drill:drill-inessive:i-am:iskola', 'drill:nope:i-am:bolt', 'x']) {
-      expect((await page.request.post('/api/attempts', { data: { ref, result: 'correct' } })).status(), ref).toBe(404);
+      const data = { ref, result: 'correct', eventId: randomUUID(), accountId };
+      expect((await page.request.post('/api/attempts', { data })).status(), ref).toBe(404);
     }
     expect((await page.request.post('/api/attempts', { data: { result: 'correct' } })).status()).toBe(400);
+  });
+
+  test('an answer sent again counts once, and one without its event or account, or from another account, not at all', async ({ page }) => {
+    const post = async (data: object) => (await page.request.post('/api/attempts', { data: { ref: 'drill:drill-inessive:i-am:bolt', result: 'wrong', ...data } })).status();
+    const event = { eventId: randomUUID(), accountId: (await exported(page.request)).user.id };
+    expect(await post({})).toBe(400);
+    expect(await post({ eventId: event.eventId })).toBe(400);
+    expect(await post({ accountId: event.accountId })).toBe(400);
+    expect(await post({ ...event, accountId: randomUUID() })).toBe(409);
+    expect((await exported(page.request)).attemptLog).toEqual([]);
+
+    expect(await post(event)).toBe(200);
+    const once = await exported(page.request);
+    expect(once.attemptLog).toEqual([expect.objectContaining({ source: 'drill', eventId: event.eventId, result: 'wrong' })]);
+    expect(await post({ ...event, result: 'correct' })).toBe(200);
+    const twice = await exported(page.request);
+    for (const part of ['attemptLog', 'skills', 'srs', 'reviewLog']) expect(twice[part], part).toEqual(once[part]);
   });
 });
 

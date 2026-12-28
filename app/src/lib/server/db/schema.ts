@@ -444,7 +444,8 @@ export const drills = pgTable('drills', {
   status: lessonStatus('status').notNull(),
   srs: jsonb('srs').$type<string[]>().notNull(), // srs_items that every answer reviews
   contentVersion: integer('content_version').notNull(),
-  contentHash: text('content_hash').notNull()
+  contentHash: text('content_hash').notNull(),
+  retiredAt: timestamp('retired_at', { withTimezone: true }) // set while the content has no such drill
 });
 
 export const drillFrames = pgTable(

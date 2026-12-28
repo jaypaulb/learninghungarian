@@ -19,22 +19,20 @@ export function wrongArticle(/** @type {string} */ sentence, /** @type {string} 
   return (article === 'a' && VOWEL.test(word)) || (article === 'az' && !VOWEL.test(word));
 }
 
-// A second spelling with one of these marks is still correct Hungarian, so it makes a form ambiguous.
-const REGISTER = ['formal', 'informal', 'archaic', 'dialectal', 'rare', 'literary', 'alternative'];
-
 /**
- * The one form of a word that has exactly these grammar tags, or why there is none to ask for.
- * @param {{ form: string, tags: string[], uncertain: boolean }[]} rows the word's rows of dict_forms
- * @param {string[]} tags
+ * The spelling a frame asks for: the only one that the word's entries of that part of speech have for
+ * exactly these grammar tags, not counting uncertain forms. Or why there is none.
+ * @param {{ pos: string, form: string | null, tags: string[] | null, uncertain: boolean | null }[]} rows the word's
+ *   rows of dict_forms, with the part of speech of their entry; `form` is null for an entry without forms
+ * @param {{ pos: string, tags: string[] }} frame
  * @returns {{ form: string, problem?: undefined } | { form?: undefined, problem: string }}
  */
-export function certainForm(rows, tags) {
-  const found = rows.filter(
-    (r) => tags.every((t) => r.tags.includes(t)) && r.tags.every((t) => tags.includes(t) || REGISTER.includes(t))
-  );
-  const forms = [...new Set(found.map((r) => r.form))];
-  if (forms.length === 0) return { problem: 'has no such form' };
+export function certainForm(rows, { pos, tags }) {
+  const entries = rows.filter((r) => r.pos === pos);
+  if (entries.length === 0) return { problem: `is not a ${pos} in the dictionary` };
+  const found = entries.filter((r) => r.tags?.length === tags.length && tags.every((t) => r.tags?.includes(t)));
+  const forms = [...new Set(found.flatMap((r) => (r.uncertain || r.form === null ? [] : r.form)))];
+  if (forms.length === 1) return { form: forms[0] };
   if (forms.length > 1) return { problem: `has ${forms.length} such forms (${forms.join(', ')})` };
-  if (!found.some((r) => !r.uncertain && r.tags.length === tags.length)) return { problem: `has only a doubtful form (${forms[0]})` };
-  return { form: forms[0] };
+  return { problem: found.length ? `has only a doubtful form (${found[0].form})` : 'has no such form' };
 }

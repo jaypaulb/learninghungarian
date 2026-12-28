@@ -7,7 +7,7 @@ import { readEventOptions } from '$lib/server/progress/attempt-log';
 
 const VALID = new Set(['correct', 'accent', 'wrong']);
 
-/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item (`ref`). */
+/** One answer to an exercise of a lesson or checkpoint (`exerciseId`), or to a drill item (`ref`, with `eventId` and `accountId`). */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
@@ -16,6 +16,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   }
   const event = readEventOptions(body, locals.user.id);
   if (body.exerciseId === undefined || body.exerciseId === null) {
+    // Without them a replay counts twice, or for whoever is signed in now.
+    if (!body.eventId || !body.accountId) throw error(400, 'a drill answer needs eventId and accountId');
     if (isSwitchedOff('/practice') || !(await recordDrillAnswer(locals.user.id, body.ref, body.result, event))) throw error(404, 'no such drill item');
     return json({ ok: true });
   }

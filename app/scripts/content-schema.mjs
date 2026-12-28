@@ -341,7 +341,11 @@ export const drillFrameSchema = z.discriminatedUnion('ask', [
       ...frameBase,
       ask: z.literal('form'),
       en: frameBase.en.refine(oneSlot, `en needs exactly one ${SLOT}`),
-      tags: z.array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS))).min(1),
+      pos: z.enum(['noun', 'verb', 'adj', 'num', 'pron', 'name', 'det', 'adv', 'postp']), // dict_entries.pos
+      tags: z
+        .array(z.enum(/** @type {[string, ...string[]]} */ (CANONICAL_TAGS)))
+        .min(1)
+        .refine(unique, 'the same tag twice'),
       fillers: z // dictionary word: its English in this sentence
         .record(z.string().min(1), z.string().min(1))
         .refine((f) => Object.keys(f).length > 0, 'a frame needs fillers')

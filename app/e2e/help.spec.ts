@@ -1,5 +1,6 @@
 // The help page is the product manual. Each picture is taken here, after doing what its section says,
 // on a copy of the built app set up as on the live site: production mode, no area switched on, no AI.
+import { randomUUID } from 'node:crypto';
 import { copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
@@ -153,8 +154,9 @@ test('manual: practice', async ({ page }) => {
     await page.getByLabel('Password').fill(PW);
     await page.getByRole('button', { name: 'Create an account' }).click();
     await page.waitForURL('**/learn');
+    const accountId = (await (await page.request.get(`${url}/account/export`)).json()).user.id;
     for (const result of ['correct', 'wrong', 'correct', 'correct', 'accent']) {
-      const saved = await page.request.post(`${url}/api/attempts`, { headers: { Origin: url }, data: { ref: 'drill:drill-inessive:i-am:bolt', result } });
+      const saved = await page.request.post(`${url}/api/attempts`, { headers: { Origin: url }, data: { ref: 'drill:drill-inessive:i-am:bolt', result, eventId: randomUUID(), accountId } });
       expect(saved.ok()).toBeTruthy();
     }
     await page.goto(`${url}/practice`);

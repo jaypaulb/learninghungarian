@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS "drills" (
 	"status" "lesson_status" NOT NULL,
 	"srs" jsonb NOT NULL,
 	"content_version" integer NOT NULL,
-	"content_hash" text NOT NULL
+	"content_hash" text NOT NULL,
+	"retired_at" timestamp with time zone
 );
 --> statement-breakpoint
 DO $$ BEGIN

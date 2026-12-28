@@ -7,7 +7,7 @@ import { certainForm, fillSlot, wrongArticle } from '../../../../scripts/drill-f
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 
 const type = contentTypes.find((t) => t.name === 'drills')!;
-const form = { id: 'f1', ask: 'form', hu: 'A(z) ___ vagyok.', en: 'I am in the ___.', tags: ['inessive', 'sg'], fillers: { bolt: 'shop' } };
+const form = { id: 'f1', ask: 'form', hu: 'A(z) ___ vagyok.', en: 'I am in the ___.', pos: 'noun', tags: ['inessive', 'sg'], fillers: { bolt: 'shop' } };
 const choice = { id: 'f2', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'I am in the shop.', options: ['boltban', 'bolton'], answer: 'boltban' };
 
 function discover(drill: object, options = { includeDrafts: true }) {
@@ -31,6 +31,9 @@ describe('drill files', () => {
     ['two slots', { frames: [{ ...form, hu: 'A(z) ___ és ___.' }] }, /hu needs exactly one ___/],
     ['no slot in the English', { frames: [{ ...form, en: 'I am there.' }] }, /en needs exactly one ___/],
     ['a tag that is not canonical', { frames: [{ ...form, tags: ['inessive', 'singular'] }] }, /tags/],
+    ['no part of speech', { frames: [{ ...form, pos: undefined }] }, /pos: Required/],
+    ['a part of speech the dictionary has not', { frames: [{ ...form, pos: 'NOUN' }] }, /pos/],
+    ['the same tag twice', { frames: [{ ...form, tags: ['sg', 'sg'] }] }, /the same tag twice/],
     ['no fillers', { frames: [{ ...form, fillers: {} }] }, /a frame needs fillers/],
     ['a fixed article that does not fit', { frames: [{ ...form, hu: 'A ___ vagyok.', fillers: { iskola: 'school' } }] }, /"A iskola vagyok\." has the wrong article/],
     ['an answer that is not an option', { frames: [{ ...choice, answer: 'boltnál' }] }, /answer is not one of the options/],
@@ -59,17 +62,24 @@ describe('fillSlot', () => {
 });
 
 describe('certainForm', () => {
-  const row = (form: string, tags: string[], uncertain = false) => ({ form, tags, uncertain });
-  it('takes the one reliable form with exactly the tags', () => {
-    const rows = [row('boltban', ['inessive', 'sg']), row('boltomban', ['inessive', 'poss-1sg', 'sg']), row('boltokban', ['inessive', 'pl'])];
-    expect(certainForm(rows, ['sg', 'inessive'])).toEqual({ form: 'boltban' });
+  const row = (form: string | null, tags: string[] | null, { pos = 'noun', uncertain = false } = {}) => ({ pos, form, tags, uncertain });
+  const frame = { pos: 'noun', tags: ['inessive', 'sg'] };
+  it.each([
+    ['exactly the tags', [row('boltban', ['inessive', 'sg']), row('boltomban', ['inessive', 'poss-1sg', 'sg']), row('boltokban', ['inessive', 'pl'])], 'boltban'],
+    ['the part of speech', [row('nappaliban', ['inessive', 'sg']), row('x', ['inessive', 'sg'], { pos: 'adj' })], 'nappaliban'],
+    ['one spelling in two entries', [row('a', ['inessive', 'sg']), row('a', ['inessive', 'sg'])], 'a'],
+    ['a certain form beside an uncertain one', [row('a', ['inessive', 'sg']), row('b', ['inessive', 'sg'], { uncertain: true })], 'a']
+  ])('goes by %s', (_, rows, form) => {
+    expect(certainForm(rows, frame)).toEqual({ form });
   });
   it.each([
-    ['no form', [row('boltok', ['nominative', 'pl'])], /no such form/],
-    ['two forms', [row('hotelben', ['inessive', 'sg']), row('hotelban', ['inessive', 'sg'])], /2 such forms \(hotelben, hotelban\)/],
-    ['a second, marked spelling', [row('a', ['inessive', 'sg']), row('b', ['inessive', 'rare', 'sg'])], /2 such forms/],
-    ['only an uncertain form', [row('a', ['inessive', 'sg'], true)], /doubtful/]
+    ['no form', [row('boltok', ['nominative', 'pl'])], 'has no such form'],
+    ['an entry without forms', [row(null, null)], 'has no such form'],
+    ['two forms', [row('hotelben', ['inessive', 'sg']), row('hotelban', ['inessive', 'sg'])], 'has 2 such forms (hotelben, hotelban)'],
+    ['two forms in two entries', [row('a', ['inessive', 'sg']), row('b', ['inessive', 'sg'])], 'has 2 such forms (a, b)'],
+    ['only an uncertain form', [row('a', ['inessive', 'sg'], { uncertain: true })], 'has only a doubtful form (a)'],
+    ['a word of another part of speech', [row('a', ['inessive', 'sg'], { pos: 'adj' })], 'is not a noun in the dictionary']
   ])('refuses %s', (_, rows, problem) => {
-    expect(certainForm(rows, ['inessive', 'sg']).problem).toMatch(problem);
+    expect(certainForm(rows, frame)).toEqual({ problem });
   });
 });

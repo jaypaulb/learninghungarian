@@ -1,10 +1,10 @@
-import { asc, count, ne } from 'drizzle-orm';
+import { and, asc, count, isNull, ne } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import { drills } from '$lib/server/db/schema';
 import { registerSitemapSource } from '../sitemap';
 
 // The hub, then every published drill.
-const published = ne(drills.status, 'draft');
+const published = and(ne(drills.status, 'draft'), isNull(drills.retiredAt));
 
 registerSitemapSource('drills', {
   under: '/practice',
