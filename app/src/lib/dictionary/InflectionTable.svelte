@@ -27,7 +27,7 @@
             </th>
             {#each row.cells as forms}
               <td class="border-b border-line p-2 align-top text-text-strong">
-                {#each forms as form}<span lang="hu" class="block whitespace-nowrap font-semibold">{form}</span>{:else}<span aria-hidden="true">–</span><span class="sr-only">no form</span>{/each}
+                {#each forms as { form, other }}<span class="block whitespace-nowrap {other ? 'text-text-muted' : 'font-semibold'}"><span lang="hu">{form}</span>{#if other}<span aria-hidden="true">*</span><span class="sr-only">{' '}(another word)</span>{/if}</span>{:else}<span aria-hidden="true">–</span><span class="sr-only">no form</span>{/each}
               </td>
             {/each}
           </tr>

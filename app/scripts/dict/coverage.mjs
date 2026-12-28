@@ -39,7 +39,7 @@ export async function coverage(client) {
     WHERE e.level IS NOT NULL AND e.retired_at IS NULL
     ORDER BY e.freq_rank NULLS LAST, e.lemma, e.pos`);
   const forms = await client.query(
-    'SELECT entry_id, form, tags, uncertain FROM dict_forms WHERE entry_id = ANY($1)',
+    'SELECT entry_id, form, tags, uncertain, position, other_word AS "otherWord" FROM dict_forms WHERE entry_id = ANY($1)',
     [rows.map((r) => r.id)]
   );
   const formsOf = Map.groupBy(forms.rows, (f) => f.entry_id);

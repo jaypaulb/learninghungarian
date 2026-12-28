@@ -1,0 +1,71 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: in-my-bag
+title: "In my bag, at my friend’s: two endings in a row"
+summary: "First comes whose it is, then the case ending: táska is bag, táskám is my bag, and táskámban is in my bag."
+level: B1
+skill: possessive-with-cases
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-possession-with-cases]
+related: [possessive-endings, in-or-on, to-at-and-from]
+drill: drill-in-my-bag
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Paul lakásában vagyunk"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English puts two words before the noun, in my bag. Hungarian puts two endings after
+        it, and the order is fixed: first the owner, then the case. Lakás (flat), lakásom
+        (my flat), lakásomban (in my flat). The article usually stays: a lakásomban.
+  - type: prose
+    payload:
+      text: >-
+        Any case ending can come second: a lakásomba (into my flat), a főnökömmel (with my
+        boss), a barátomnak (to my friend). At, to and from my friend’s place are a
+        barátomnál, a barátomhoz and a barátomtól.
+  - type: prose
+    payload:
+      text: >-
+        The -a or -e of the his or her form becomes long before most case endings, including
+        all of these: lakása, lakásában and kertje, kertjében. With a named owner the thing
+        keeps the same two endings: Paul lakásában vagyunk (We are in Paul’s flat).
+  - type: table
+    lang: [en, hu, hu, hu]
+    payload:
+      headers: ["Whose flat", "In", "Into", "Out of"]
+      handTyped: { why: "phrases with an article, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [1, 2, 3]
+      rows:
+        - ["my", "a lakásomban", "a lakásomba", "a lakásomból"]
+        - ["your", "a lakásodban", "a lakásodba", "a lakásodból"]
+        - ["his, her", "a lakásában", "a lakásába", "a lakásából"]
+        - ["our", "a lakásunkban", "a lakásunkba", "a lakásunkból"]
+        - ["your (plural)", "a lakásotokban", "a lakásotokba", "a lakásotokból"]
+        - ["their", "a lakásukban", "a lakásukba", "a lakásukból"]
+  - type: example
+    payload:
+      hungarian: "A kulcs a táskámban van."
+      english: "The key is in my bag."
+  - type: example
+    payload:
+      hungarian: "Este elmegyek a barátomhoz."
+      english: "In the evening I'm going to my friend's."
+  - type: example
+    payload:
+      hungarian: "Szombaton buli volt Paul lakásában."
+      english: "There was a party in Paul's flat on Saturday."
+  - type: callout
+    payload:
+      text: >-
+        One long vowel makes the difference: a lakásban is in the flat, and a lakásában is
+        in his or her flat.

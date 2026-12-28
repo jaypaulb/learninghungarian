@@ -1,0 +1,84 @@
+id: drill-myself-and-each-other
+title: "Myself, yourself, each other"
+skill: pronouns
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Pronouns”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: feel-well
+    ask: choice
+    hu: "Jól ___ magam."
+    en: "I feel well."
+    options: ["érzek", "érez", "érzem"]
+    answer: "érzem"
+    why: "Magam is a definite object: érzem."
+  - id: look-at-yourself
+    ask: choice
+    hu: "Nézd meg ___ a tükörben!"
+    en: "Look at yourself in the mirror! (to a friend)"
+    options: ["magam", "magad", "egymás"]
+    answer: "magad"
+    why: "Yourself, to a friend: magad."
+  - id: love-each-other
+    ask: choice
+    hu: "Anna és Péter szeretik ___."
+    en: "Anna and Péter love each other."
+    options: ["egymásnak", "magunkat", "egymást"]
+    answer: "egymást"
+    why: "Each other as the object: egymást."
+  - id: help-each-other
+    ask: choice
+    hu: "Gyakran segítünk ___."
+    en: "We often help each other."
+    options: ["egymást", "egymással", "egymásnak"]
+    answer: "egymásnak"
+    why: "With segítünk, say egymásnak. The object egymást would need segítjük."
+  - id: bought-myself
+    ask: choice
+    hu: "Vettem ___ egy új táskát."
+    en: "I bought myself a new bag."
+    options: ["magamat", "magának", "magamnak"]
+    answer: "magamnak"
+    why: "For myself: magamnak."
+  - id: sees-herself
+    ask: choice
+    hu: "Anna nézi ___ a tükörben."
+    en: "Anna is looking at herself in the mirror."
+    options: ["magamat", "magát", "egymást"]
+    answer: "magát"
+    why: "Herself as the object: magát."
+  - id: take-care
+    ask: choice
+    hu: "Vigyázz ___!"
+    en: "Take care of yourself! (to a friend)"
+    options: ["magadat", "magamra", "magadra"]
+    answer: "magadra"
+    why: "To take care of somebody: vigyáz with -ra or -re."
+  - id: meet-each-other
+    ask: choice
+    hu: "Szombaton találkoznak ___."
+    en: "They are meeting each other on Saturday."
+    options: ["egymást", "egymásnak", "egymással"]
+    answer: "egymással"
+    why: "találkozik takes -val or -vel."
+  - id: own-room
+    ask: choice
+    hu: "Ez a ___ szobám."
+    en: "This is my own room."
+    options: ["magam", "saját", "egymás"]
+    answer: "saját"
+    why: "Own: saját."
+  - id: enjoy-yourselves
+    ask: choice
+    hu: "Érezzétek jól ___!"
+    en: "Enjoy yourselves!"
+    options: ["magadat", "magatokat", "egymást"]
+    answer: "magatokat"
+    why: "Yourselves, to several friends: magatokat."

@@ -124,6 +124,9 @@
 
 {#snippet details(reading: Reading)}
   {#if reading.formOf}<p>A form of <span lang="hu">{reading.formOf.join(', ')}</span>.</p>{/if}
+  {#if reading.otherWord}
+    <p>A form of a less common word that is also spelled <span lang="hu">{reading.lemma}</span>. The meanings are of both words.</p>
+  {/if}
   {#if reading.uncertain}<p class="text-warning-strong">We are not sure of this analysis.</p>{/if}
   <!-- A plain -kor form (hatkor) has no owner to speak of. -->
   {#if reading.composed && reading.tags.some((t) => t.startsWith('poss-') || t === 'nonattributive-possessive')}
@@ -172,6 +175,7 @@
   <span lang="hu" class="text-base font-bold text-text-strong">{reading.lemma}</span>
   <span class="text-text-muted">{partOfSpeech(reading.pos)}</span>
   {#each reading.usage ?? [] as usage}<span class="rounded bg-warning-tint px-1.5 text-xs font-semibold text-warning-strong">{usage}</span>{/each}
+  {#if reading.otherWord}<span class="text-text-muted">(another word)</span>{/if}
 {/snippet}
 
 <span

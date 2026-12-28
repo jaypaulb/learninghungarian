@@ -1,0 +1,79 @@
+id: drill-days-months-and-holidays
+title: "When is it? Days, months, holidays"
+skill: time-expressions
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: museum-closed
+    ask: form
+    hu: "A múzeum ___ zárva van."
+    en: "The museum is closed on ___."
+    pos: noun
+    tags: [superessive, sg]
+    why: "Monday to Saturday: -n, -on, -en or -ön."
+    fillers: { hétfő: "Monday", kedd: "Tuesday", szerda: "Wednesday", csütörtök: "Thursday", péntek: "Friday", szombat: "Saturday" }
+  - id: born-in
+    ask: form
+    hu: "Anna ___ született."
+    en: "Anna was born in ___."
+    pos: noun
+    tags: [inessive, sg]
+    why: "Months: -ban or -ben."
+    fillers: { január: "January", március: "March", május: "May", június: "June", szeptember: "September", december: "December" }
+  - id: sunday-home
+    ask: choice
+    hu: "___ otthon vagyunk."
+    en: "We are at home on Sunday."
+    options: ["Vasárnapra", "Vasárnapig", "Vasárnap"]
+    answer: "Vasárnap"
+    why: "On Sunday has no ending: vasárnap."
+  - id: in-spring
+    ask: choice
+    hu: "___ Pécsre utazunk."
+    en: "We are travelling to Pécs in the spring."
+    options: ["Tavaszig", "Tavasztól", "Tavasszal"]
+    answer: "Tavasszal"
+    why: "In spring: tavasszal."
+  - id: in-summer
+    ask: choice
+    hu: "___ sokat úszom."
+    en: "I swim a lot in summer."
+    options: ["Nyárig", "Nyárra", "Nyáron"]
+    answer: "Nyáron"
+    why: "In summer: nyáron."
+  - id: at-christmas
+    ask: choice
+    hu: "___ együtt van a család."
+    en: "The family is together at Christmas."
+    options: ["Karácsonyig", "Karácsonykor", "Karácsonytól"]
+    answer: "Karácsonykor"
+    why: "Many holidays take -kor."
+  - id: at-noon
+    ask: choice
+    hu: "___ ebédelünk."
+    en: "We have lunch at noon."
+    options: ["Délen", "Délig", "Délben"]
+    answer: "Délben"
+    why: "Délen is in the south."
+  - id: at-seven
+    ask: choice
+    hu: "A film hét ___ kezdődik."
+    en: "The film starts at seven o’clock."
+    options: ["órában", "órakor", "órán"]
+    answer: "órakor"
+    why: "Clock times: -kor, and the a stays short."
+  - id: on-the-date
+    ask: choice
+    hu: "Március ___ nem dolgozunk."
+    en: "We are not working on 15 March."
+    options: ["tizenötödike", "tizenötödikéig", "tizenötödikén"]
+    answer: "tizenötödikén"
+    why: "On a date: -én or -án."
