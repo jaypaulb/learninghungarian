@@ -46,17 +46,34 @@ function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }
 
+/** Accept-Encoding, with its quality values: `gzip;q=0` is a refusal, and `*` stands for what is not named. */
+function takesGzip(header: string | null): boolean {
+  const quality = new Map(
+    (header ?? '').toLowerCase().split(',').map((part) => {
+      const [name, ...parameters] = part.split(';').map((s) => s.trim());
+      return [name, Number(parameters.find((p) => p.startsWith('q='))?.slice(2) ?? 1)];
+    })
+  );
+  const gzip = quality.get('gzip') ?? quality.get('*') ?? 0;
+  return gzip > 0 && gzip >= (quality.get('identity') ?? 0);
+}
+
 /**
  * Pages and data go out compressed: neither the Node adapter (which only has its static files ready
- * compressed) nor the production proxy does it. Audio is left alone, so byte ranges keep working.
+ * compressed) nor the production proxy does it. Audio is left alone, and so is any answer to a range
+ * request, whose byte positions would no longer be true.
  */
 function compress(request: Request, response: Response): Response {
   const { headers } = response;
   if (!/^(text\/html|application\/(json|xml))\b/.test(headers.get('content-type') ?? '')) return response;
   headers.append('vary', 'Accept-Encoding');
-  if (!response.body || headers.has('content-encoding') || !/\bgzip\b/.test(request.headers.get('accept-encoding') ?? '')) return response;
+  const partial = request.headers.has('range') || response.status === 206 || headers.has('content-range');
+  if (!response.body || partial || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
   headers.set('content-encoding', 'gzip');
   headers.delete('content-length');
+  // Other bytes, so another tag. Not a weak one: SvelteKit takes the W/ off before it compares, and would never answer 304.
+  const etag = headers.get('etag');
+  if (etag) headers.set('etag', etag.replace(/"$/, '-gzip"'));
   // Z_SYNC_FLUSH: a page that arrives in parts is passed on part by part
   const gzip = Duplex.toWeb(createGzip({ flush: constants.Z_SYNC_FLUSH })) as ReadableWritablePair<Uint8Array, Uint8Array>;
   return new Response(response.body.pipeThrough(gzip), response);

@@ -141,33 +141,64 @@ describe('the list of what changes something', () => {
 
 describe('compression', () => {
   const PAGE = '<p>Szia!</p>'.repeat(200);
-  async function get(type: string, acceptEncoding?: string, body: BodyInit | null = PAGE) {
+  type Options = { accept?: string; range?: string; status?: number; extra?: Record<string, string>; body?: BodyInit | null };
+  async function get(type: string, { accept, range, status = 200, extra = {}, body = PAGE }: Options = {}) {
     const url = new URL('/learn', SITE);
-    const request = new Request(url, { headers: acceptEncoding ? { 'accept-encoding': acceptEncoding } : {} });
+    const request = new Request(url, { headers: { ...(accept !== undefined && { 'accept-encoding': accept }), ...(range && { range }) } });
     const event = { request, url, route: { id: '/learn' }, locals: {}, cookies: { get: () => undefined } };
-    const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"' };
-    resolve.mockResolvedValueOnce(new Response(body, { headers }));
+    const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"', ...extra };
+    resolve.mockResolvedValueOnce(new Response(body, { status, headers }));
     return handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
   }
 
-  it('sends pages and data gzipped to a browser that takes it', async () => {
+  it('sends pages and data gzipped, under a tag of their own', async () => {
     for (const type of ['text/html', 'application/json; charset=utf-8', 'application/xml']) {
-      const res = await get(type, 'gzip, deflate, br');
+      const res = await get(type, { accept: 'gzip, deflate, br' });
       expect(res.headers.get('content-encoding'), type).toBe('gzip');
       expect(res.headers.get('vary')).toBe('Accept-Encoding');
       expect(res.headers.get('content-length')).toBeNull();
-      expect(res.headers.get('etag')).toBe('"x"');
+      expect(res.headers.get('etag')).toBe('"x-gzip"');
       const sent = Buffer.from(await res.arrayBuffer());
       expect(sent.length).toBeLessThan(PAGE.length / 10);
       expect(gunzipSync(sent).toString()).toBe(PAGE);
     }
   });
 
-  it('leaves everything else as it is', async () => {
-    const plain = await get('text/html');
-    expect(plain.headers.get('content-encoding')).toBeNull();
-    expect(await plain.text()).toBe(PAGE);
-    expect((await get('audio/mpeg', 'gzip')).headers.get('content-encoding')).toBeNull();
-    expect((await get('text/html', 'gzip', null)).headers.get('content-encoding')).toBeNull();
+  it.each([
+    ['gzip', true],
+    ['GZIP;q=0.5', true],
+    ['br;q=1.0, gzip; q=0.8, *;q=0.1', true],
+    ['*', true],
+    ['gzip;q=0', false],
+    ['gzip;q=0.000, *;q=1', false],
+    ['br, *;q=0', false],
+    ['identity, gzip;q=0.5', false],
+    ['gzip;q=nonsense', false],
+    ['br', false],
+    ['', false],
+    [undefined, false]
+  ])('Accept-Encoding "%s": gzip %s', async (accept, gzipped) => {
+    const res = await get('text/html', { accept });
+    expect(res.headers.get('content-encoding')).toBe(gzipped ? 'gzip' : null);
+    expect(res.headers.get('etag')).toBe(gzipped ? '"x-gzip"' : '"x"');
+    expect(res.headers.get('vary')).toBe('Accept-Encoding');
+    if (!gzipped) expect(await res.text()).toBe(PAGE);
+  });
+
+  it('never compresses a part, or a full answer to a request for one', async () => {
+    const part = { status: 206, extra: { 'content-range': 'bytes 0-11/2400', 'content-length': '12' }, body: PAGE.slice(0, 12) };
+    for (const options of [{ ...part, range: 'bytes=0-11' }, part, { range: 'bytes=0-11' }]) {
+      const res = await get('application/json', { accept: 'gzip', ...options });
+      expect(res.headers.get('content-encoding')).toBeNull();
+      expect(res.headers.get('etag')).toBe('"x"');
+      expect(Number(res.headers.get('content-length'))).toBe((await res.text()).length);
+    }
+  });
+
+  it('leaves alone what is not text, is encoded already or has no body', async () => {
+    const accept = 'gzip';
+    expect((await get('audio/mpeg', { accept })).headers.get('content-encoding')).toBeNull();
+    expect((await get('text/html', { accept, extra: { 'content-encoding': 'br' } })).headers.get('content-encoding')).toBe('br');
+    expect((await get('text/html', { accept, body: null })).headers.get('content-encoding')).toBeNull();
   });
 });
