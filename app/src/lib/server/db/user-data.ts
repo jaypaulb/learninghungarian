@@ -97,7 +97,8 @@ export const USER_DATA: UserDataEntry[] = [
     'difficulty',
     'fsrsState',
     'lastReviewAt',
-    'scheduler'
+    'scheduler',
+    'suspendedAt'
   ]),
   exported('reviewLog', reviewLog, [
     'srsItemId',

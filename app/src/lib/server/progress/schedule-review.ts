@@ -1,5 +1,5 @@
-import { and, eq } from 'drizzle-orm';
-import { reviewLog, userSrsState } from '$lib/server/db/schema';
+import { and, eq, sql, type SQLWrapper } from 'drizzle-orm';
+import { reviewLog, srsItems, userSrsState } from '$lib/server/db/schema';
 import { convertFromSm2, NEW_CARD, schedule, type CardState, type ReviewRating } from '$lib/engine/scheduler';
 import type { Tx } from './attempt-log';
 
@@ -14,6 +14,37 @@ export const cardWhere = (userId: string, srsItemId: string, key: CardKey) =>
     eq(userSrsState.modality, key.modality),
     eq(userSrsState.direction, key.direction)
   );
+
+/** A card with this many wrong answers, ever, is set aside at the next one. */
+export const LEECH_LAPSES = 8;
+/** A word held this long in writing gets a card by ear too. */
+const HEAR_AFTER_DAYS = 7;
+
+/** True unless one of this learner's cards of the item is set aside. */
+export const notSetAside = (userId: string, srsItemId: SQLWrapper) =>
+  sql`not exists (select 1 from user_srs_state aside where aside.user_id = ${userId} and aside.srs_item_id = ${srsItemId} and aside.suspended_at is not null)`;
+
+/** The item's first card by ear, due tomorrow: heard right after it was read, it would teach nothing. */
+async function addAudioCard(tx: Tx, userId: string, srsItemId: string, from: Date): Promise<void> {
+  const [item] = await tx.select({ payload: srsItems.payload }).from(srsItems).where(eq(srsItems.id, srsItemId));
+  if (!(item?.payload as { audioUrl?: string } | undefined)?.audioUrl) return;
+  const heard = await tx
+    .select({ id: userSrsState.srsItemId })
+    .from(userSrsState)
+    .where(and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId), eq(userSrsState.modality, 'audio')))
+    .limit(1);
+  if (heard.length) return;
+  await tx.insert(userSrsState).values({
+    userId,
+    srsItemId,
+    skill: 'listening',
+    modality: 'audio',
+    direction: 'recognition',
+    ...NEW_CARD,
+    dueAt: new Date(from.getTime() + 864e5),
+    scheduler: 'fsrs'
+  });
+}
 
 function cardState(row: typeof userSrsState.$inferSelect): CardState {
   if (row.scheduler === 'sm2') return convertFromSm2(row);
@@ -58,7 +89,9 @@ export async function scheduleReview(
     .returning({ id: reviewLog.id });
   if (logged.length === 0) return;
 
-  const next = { ...card, dueAt, scheduler: 'fsrs' as const };
+  const leech = rating === 1 && card.lapses >= LEECH_LAPSES;
+  // Left out otherwise, so that a right answer in a lesson does not bring a set-aside card back.
+  const next = { ...card, dueAt, scheduler: 'fsrs' as const, ...(leech && { suspendedAt: occurredAt }) };
   await tx
     .insert(userSrsState)
     .values({ userId, srsItemId, ...key, ...next })
@@ -72,4 +105,5 @@ export async function scheduleReview(
       ],
       set: next
     });
+  if (key.modality === 'text' && card.intervalDays >= HEAR_AFTER_DAYS) await addAudioCard(tx, userId, srsItemId, now);
 }

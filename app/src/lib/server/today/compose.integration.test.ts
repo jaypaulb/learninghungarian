@@ -57,10 +57,10 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     ]);
   });
 
-  it('caps many due reviews at 40% of the time, and at what one visit to the review page shows', async () => {
+  it('caps many due reviews at 40% of the time, and at the day’s cap', async () => {
     await due(50);
     expect((await composeSession(me, 10))[0]).toEqual({ kind: 'review', name: '16 reviews', href: '/review?limit=16', minutes: 4 });
-    expect((await composeSession(me, 30))[0]).toMatchObject({ name: '20 reviews', minutes: 5 });
+    expect((await composeSession(me, 30))[0]).toMatchObject({ name: '30 reviews', minutes: 7.5 });
   });
 
   it('offers only what is left of the day’s reviews, wherever they were done', async () => {

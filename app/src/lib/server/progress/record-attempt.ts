@@ -14,7 +14,7 @@ import { isSwitchedOff } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { updateSkills } from './skills';
 import { isLogged, logEvent, type EventOptions, type EventSource, type Tx } from './attempt-log';
-import { scheduleReview } from './schedule-review';
+import { notSetAside, scheduleReview } from './schedule-review';
 
 const RANK: Record<AnswerClass, number> = { wrong: 0, accent: 1, correct: 2 };
 
@@ -165,14 +165,12 @@ export async function touchLesson(userId: string, lessonId: string) {
     });
 }
 
-/** The most cards one visit to the review page shows. */
-const MAX_DUE = 20;
-
-export async function dueSrsItems(userId: string, limit = MAX_DUE) {
+/** The learner's due cards, the most overdue first. Set-aside items are not among them. */
+export async function dueSrsItems(userId: string, limit?: number) {
   const db = getDb();
   return db.execute(sql`
-    SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload
+    SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload, i.kind, i.entry_id
     FROM user_srs_state s JOIN srs_items i ON i.id = s.srs_item_id
-    WHERE s.user_id = ${userId} AND s.due_at <= now()
-    ORDER BY s.due_at ASC LIMIT ${Math.min(limit, MAX_DUE)}`);
+    WHERE s.user_id = ${userId} AND s.due_at <= now() AND ${notSetAside(userId, sql`s.srs_item_id`)}
+    ORDER BY s.due_at ASC, s.srs_item_id, s.modality, s.direction LIMIT ${limit ?? null}`);
 }

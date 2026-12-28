@@ -6,12 +6,12 @@ import { ratingFor } from '$lib/engine/scheduler';
 import { logEvent, readEventOptions } from '$lib/server/progress/attempt-log';
 import { cardWhere, scheduleReview } from '$lib/server/progress/schedule-review';
 
-/** Grade a due SRS item from the review session (self-graded card). */
+/** Grade a due card from the review session: self-graded, or a typed or chosen answer the page checked. */
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');
   const body = await request.json().catch(() => null);
-  if (!body?.srsItemId || !['correct', 'wrong'].includes(body.result)) {
-    throw error(400, 'expected { srsItemId, skill, modality, direction, result: correct|wrong }');
+  if (!body?.srsItemId || !['correct', 'accent', 'wrong'].includes(body.result)) {
+    throw error(400, 'expected { srsItemId, skill, modality, direction, result: correct|accent|wrong }');
   }
   const { selfGraded, ...event } = readEventOptions(body, locals.user.id);
   const userId = locals.user.id;
