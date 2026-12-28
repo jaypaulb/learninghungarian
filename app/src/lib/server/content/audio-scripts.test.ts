@@ -173,4 +173,36 @@ describe('audio:generate', () => {
     const entry = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find((e) => e.text.startsWith('–'));
     expect(entry?.files.map((f) => f.voice)).toEqual(['d']);
   }, 60_000);
+
+  it('buys a long talk in parts, joins them with a pause, and after a failure buys only what is missing', () => {
+    const talk = ['egy', 'két', 'há'].map((w) => `${`${w} `.repeat(240)}vége.`).join('\n\n'); // 965 + 965 + 725 characters
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'y.yaml'),
+      `{ id: y, exam: ecl, level: A2, title: Y, version: 1, passRule: [{ id: r, label: R, minEach: 0.6 }], sections: [{ id: l, kind: listening, title: L, minutes: 1, points: 1, parts: [
+        { audioText: ${JSON.stringify(talk)}, items: [{ id: i, type: fill_blank, points: 1, explanation: e, payload: { prompt: ___, answer: szia } }] }] }] }`
+    );
+    const tone = join(root, 'tone.mp3'); // 1 s of sound between two silences of 1 s
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=d=1:r=44100', '-af', 'adelay=1000,apad=pad_dur=1', tone]);
+    const sent = join(root, 'sent.log');
+    writeFileSync(sent, '');
+    const answer = `appendFileSync(${JSON.stringify(sent)}, JSON.parse(init.body).text + '\\0'); return new Response(readFileSync(${JSON.stringify(tone)}));`;
+
+    // the last part fails in both voices
+    const failed = generate(`if (JSON.parse(init.body).text.startsWith('há')) return new Response('', { status: 502 }); ${answer}`);
+    expect(failed.status).not.toBe(0);
+    expect(failed.posts).toBe(4); // two voices, two parts each: the first is kept
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toHaveLength(2);
+
+    expect(generate(answer)).toMatchObject({ status: 0, posts: 2 });
+    const [first, last] = [talk.slice(0, talk.indexOf('há') - 2), talk.slice(talk.indexOf('há'))];
+    expect(readFileSync(sent, 'utf8').split('\0').filter(Boolean).sort()).toEqual([first, first, last, last].sort());
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
+
+    const [id, entry] = Object.entries(loadManifest(env.AUDIO_MANIFEST) as Record<string, { text: string; files: { voice: string }[] }>).find(([, e]) => e.text === talk)!;
+    expect(entry.files.map((f) => f.voice)).toEqual(['f', 'm']);
+    const log = spawnSync('ffmpeg', ['-i', join(env.AUDIO_DIR, 'f', `${id}.mp3`), '-af', 'silencedetect=n=-35dB:d=0.4', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const pauses = [...log.matchAll(/silence_duration: ([\d.]+)/g)].map((m) => Number(m[1]));
+    expect(pauses).toHaveLength(1); // only the pause between the parts: their own silences are gone
+    expect(pauses[0]).toBeCloseTo(0.7, 1);
+  }, 60_000);
 });

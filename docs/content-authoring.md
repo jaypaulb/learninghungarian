@@ -766,6 +766,11 @@ stops the run.
 To check a clip again, delete its `qa` field. `--sample N` copies N random passing
 clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
 
+**Long texts.** A one-voice text over 2,000 characters is bought in parts cut at
+blank lines and joined into one clip, 0.7 s apart; a paragraph is never cut, so keep each under 2,000.
+If a part fails, the run stops and sends nothing again; the parts already paid for
+wait in `app/dist-audio/raw/`, and the next run buys only the missing ones (the quota guard still counts the whole text).
+
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past
 `AUDIO_QUOTA_SHARE` of the limit (default 0.8). **Run one generation at a

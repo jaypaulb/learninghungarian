@@ -5,12 +5,12 @@
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
-import { existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
+import { existsSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { collectAudio, audioId, quotaCheck, PAIR_VOICES, PIPER_VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, synth, trimTail, postProcess } from './audio-synth.mjs';
+import { KEY, api, buyTake, trimTail, postProcess } from './audio-synth.mjs';
 import { installFile, refuseLinks } from './safe-write.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
@@ -83,12 +83,7 @@ if (!bundle || !BUNDLE_NAME.test(bundle) || bundle === GIT_BUNDLE) {
 }
 
 async function run({ voice, text, file, raw, have }) {
-  if (!have) {
-    const audio = await synth(voice, text);
-    mkdirSync(RAW_DIR, { recursive: true });
-    writeFileSync(`${raw}.part`, audio);
-    renameSync(`${raw}.part`, raw);
-  }
+  if (!have) await buyTake(voice, text, raw);
   if (existsSync(raw)) {
     const done = `${raw}.done.mp3`;
     try {

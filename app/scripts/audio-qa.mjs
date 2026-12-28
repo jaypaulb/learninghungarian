@@ -1,7 +1,7 @@
 // Check each clip by speech round trip: transcribe it and compare with its text.
 // Usage is in HELP below (npm run audio:qa -- --help).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -11,7 +11,7 @@ import { normalize } from '../src/lib/engine/validate.ts';
 import { numberToWords, ordinal } from '../src/lib/engine/numbers-hu.ts';
 import { quotaCheck, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, GIT_BUNDLE, bundleOf, clipName, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
-import { KEY, api, synth, postProcess } from './audio-synth.mjs';
+import { KEY, api, buyTake, postProcess } from './audio-synth.mjs';
 import { installFile } from './safe-write.mjs';
 
 const HELP = `npm run audio:qa                 judge every clip without a verdict; spends nothing
@@ -256,9 +256,7 @@ async function main() {
         clip.tries = (clip.tries ?? 0) + 1;
         clip.qa = 'flagged';
         saveManifest(manifest);
-        mkdirSync(rawDir, { recursive: true });
-        writeFileSync(`${raw}.part`, await synth(clip.voice, entry.text));
-        renameSync(`${raw}.part`, raw);
+        await buyTake(clip.voice, entry.text, raw);
       }
       const done = `${raw}.done.mp3`;
       let take;

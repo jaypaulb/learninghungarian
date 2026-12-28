@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 // plain-JS module shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { audioId, audioUrlFor, collectAudio, collectAudioStrings } from '../../../../scripts/audio-lib.mjs';
+import { audioId, audioUrlFor, collectAudio, collectAudioStrings, textParts } from '../../../../scripts/audio-lib.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { loadManifest, requireAudio, verifyManifest } from '../../../../scripts/audio-manifest.mjs';
@@ -14,6 +14,15 @@ describe('audio pipeline', () => {
     expect(audioId('szia')).toBe(audioId('  szia ')); // trimmed
     expect(audioId('szia')).not.toBe(audioId('szió'));
     expect(audioUrlFor('szia')).toBe(`/audio/f/${audioId('szia')}.mp3`);
+  });
+
+  it('cuts a long text at blank lines only, and keeps every word', () => {
+    const [a, b, c] = ['a', 'b', 'c'].map((x) => `${x.repeat(8)}.\n${x}.`); // 12 characters each
+    expect(textParts(`${a}\n\n${b}`, 26)).toEqual([`${a}\n\n${b}`]); // exactly the limit
+    expect(textParts(`${a}\n\n${b}\n \n${c}`, 26)).toEqual([`${a}\n\n${b}`, c]);
+    expect(textParts(`${a}\n\n${b}`, 25)).toEqual([a, b]);
+    expect(textParts(`${a}\n\n${b}`, 5)).toEqual([a, b]); // a paragraph over the limit stays whole
+    expect(textParts(' szia ')).toEqual(['szia']);
   });
 
   it('collects Hungarian strings only: examples, vocab fronts, card fronts, listening audioText', () => {
