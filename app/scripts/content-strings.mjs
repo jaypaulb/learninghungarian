@@ -60,9 +60,10 @@ const accentedWords = (/** @type {string} */ s) =>
 
 export function collector(/** @type {string} */ file) {
   const list = /** @type {HungarianString[]} */ ([]);
-  /** The English seen in the unit being read, or null outside one. */
-  let english = /** @type {string[] | null} */ (null);
-  const joinEnglish = (/** @type {unknown[]} */ parts) => [...new Set(parts.filter((p) => typeof p === 'string' && p))].join('\n');
+  /** What belongs to the unit being read, or null outside one. `deep` takes in its inner units' too. */
+  let unit = /** @type {{ english: string[], deep: boolean } | null} */ (null);
+  const joinEnglish = (/** @type {unknown[]} */ parts) =>
+    [...new Set(parts.flatMap((p) => (typeof p === 'string' && p ? p.split('\n') : [])))].join('\n');
   const push = (/** @type {string} */ text, /** @type {string} */ at, /** @type {StringKind} */ kind, /** @type {{ en?: unknown, partial?: true, shown?: string }} */ { en, partial, shown } = {}) => {
     if (text) list.push({ text, file, at, kind, ...(typeof en === 'string' && en && { en }), ...(partial && { partial }), ...(shown && shown !== text && { shown }) });
   };
@@ -75,7 +76,7 @@ export function collector(/** @type {string} */ file) {
     /** English, perhaps with Hungarian words in it. */
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
       if (typeof s !== 'string') return;
-      english?.push(s);
+      unit?.english.push(s);
       push(accentedWords(s), at, 'teaching', { partial: true });
       // A quotation's translation is somewhere in the text around it.
       for (const q of quoted(s)) push(bare(q), at, 'teaching', { en: s, shown: q });
@@ -84,17 +85,24 @@ export function collector(/** @type {string} */ file) {
      * Reads what belongs together (an exercise, a table row, a block): every Hungarian string read
      * in `read` is confirmed together with all the English read in it, so that no change to the
      * English leaves an old confirmation standing. Wrong options and word tiles are not included.
+     * A `deep` unit also takes in the English of the units inside it (an exam text and its questions).
      */
-    unit(/** @type {() => void} */ read) {
-      const [from, outer] = [list.length, english];
-      english = [];
+    unit(/** @type {() => void} */ read, { deep = false } = {}) {
+      const [from, outer] = [list.length, unit];
+      const mine = { english: /** @type {string[]} */ ([]), deep };
+      unit = mine;
       read();
       for (const s of list.slice(from))
         if (!s.partial && s.kind !== 'option') {
-          const en = joinEnglish([s.en, ...english]);
+          const en = joinEnglish([s.en, ...mine.english]);
           if (en) s.en = en;
         }
-      english = outer;
+      unit = outer;
+      if (outer?.deep) outer.english.push(...mine.english);
+    },
+    /** Something shown with the unit's Hungarian that is not queued itself: the other half of a pair. */
+    beside(/** @type {unknown} */ s) {
+      if (typeof s === 'string') unit?.english.push(s);
     },
     /** A field whose language the file or a default gives. */
     text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching', /** @type {unknown} */ en = undefined) {
@@ -109,10 +117,10 @@ export function collector(/** @type {string} */ file) {
     /** Choices, one language for the set. Those `right` says no to are wrong on purpose. */
     choices(/** @type {string[]} */ options, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {(i: number) => boolean} */ right) {
       options.forEach((o, i) => {
-        const inUnit = english;
-        if (!right(i)) english = null; // a wrong option's English belongs to nothing
+        const inUnit = unit;
+        if (!right(i)) unit = null; // a wrong option's English belongs to nothing
         c.text(o, lang, `${at}[${i}]`, right(i) ? 'answer' : 'option');
-        english = inUnit;
+        unit = inUnit;
       });
     }
   };
@@ -142,9 +150,10 @@ export function exerciseStrings(c, item, at) {
   c.unit(() => readExercise(c, item, at));
 }
 
-/** @param {ReturnType<typeof collector>} c @param {{ type: string, payload: any, lang?: Record<string, string> }} item @param {string} at */
-function readExercise(c, { type, payload: p, lang = {} }, at) {
+/** @param {ReturnType<typeof collector>} c @param {{ type: string, payload: any, lang?: Record<string, string>, explanation?: string }} item @param {string} at */
+function readExercise(c, { type, payload: p, lang = {}, explanation }, at) {
   const path = `${at}.payload`;
+  c.en(explanation, `${at}.explanation`);
   c.en(p.translation, `${path}.translation`);
   c.en(p.hint, `${path}.hint`);
   if (type === 'fill_blank') {
@@ -187,9 +196,16 @@ function readExercise(c, { type, payload: p, lang = {} }, at) {
     if (p.options) c.choices(p.options, lang.options ?? 'en', `${path}.options`, (i) => i === p.correctIndex);
   } else if (type === 'match') {
     c.text(p.prompt, lang.prompt ?? 'en', `${path}.prompt`);
+    // Each answer is confirmed with its own partner, so that two that change places are seen.
+    for (const [l, r] of p.pairs)
+      c.unit(() => {
+        c.beside(p.left[l]);
+        c.beside(p.right[r]);
+        c.text(p.left[l], lang.left, `${path}.left[${l}]`, 'answer');
+        c.text(p.right[r], lang.right, `${path}.right[${r}]`, 'answer');
+      });
     const paired = new Set(p.pairs.map((/** @type {number[]} */ pair) => pair[1]));
-    c.choices(p.left, lang.left, `${path}.left`, () => true);
-    c.choices(p.right, lang.right, `${path}.right`, (i) => paired.has(i));
+    p.right.forEach((/** @type {string} */ o, /** @type {number} */ i) => paired.has(i) || c.text(o, lang.right, `${path}.right[${i}]`, 'option'));
   } else {
     throw new Error(`${at}: content:qa does not know the exercise type "${type}" (content-strings.mjs)`);
   }
@@ -228,7 +244,11 @@ function readBlock(/** @type {ReturnType<typeof collector>} */ c, /** @type {any
     (p.headers ?? []).forEach((/** @type {string} */ h) => c.en(h, `${at}.headers`));
     p.rows.forEach((/** @type {string[]} */ row, /** @type {number} */ r) =>
       // `lang` names each column's language. A row's English columns translate its Hungarian ones.
-      c.unit(() => row.forEach((cell, col) => c.text(cell, block.lang?.[col], `${at}.rows[${r}][${col}]`)))
+      c.unit(() => {
+        // Two Hungarian columns are partners too (a person and its form).
+        if (block.lang?.filter((/** @type {string} */ l) => l === 'hu').length > 1) row.forEach((cell) => c.beside(cell));
+        row.forEach((cell, col) => c.text(cell, block.lang?.[col], `${at}.rows[${r}][${col}]`));
+      })
     );
   } else {
     c.en(p.text, `${at}.text`);

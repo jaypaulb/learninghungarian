@@ -48,6 +48,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   });
 
   const grade = classifyAnswer(spoken(result.transcript), spoken(expected));
-  await recordAttempt(locals.user.id, exerciseId, grade, event);
+  if ((await recordAttempt(locals.user.id, exerciseId, grade, event)) === 'retired')
+    throw error(409, { code: 'retired_exercise', message: 'This exercise has been removed since the page was loaded.' });
   return json({ transcript: result.transcript, result: grade, provider: result.provider });
 };

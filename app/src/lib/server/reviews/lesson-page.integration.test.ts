@@ -1,4 +1,4 @@
-import { describe, it, expect, afterAll } from 'vitest';
+import { describe, it, expect, afterAll, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,7 +16,12 @@ import { syncReviewItems } from '../../../../scripts/review-items.mjs';
 import { load } from '../../../routes/learn/[lessonId]/+page.server';
 import { POST as speech } from '../../../routes/api/speech/+server';
 import { recordReview, nextItem } from './queue';
+import { POST as attempts } from '../../../routes/api/attempts/+server';
+import { sendAnswer, newAnswerEvent } from '$lib/engine/send-answer';
+import { invalidateAll } from '$app/navigation';
 import { setRole } from './reviewers';
+
+vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
 
 /** A lesson of this test's own, imported by the course type from a folder of its own. */
 const run = randomUUID().slice(0, 8);
@@ -105,7 +110,7 @@ describe.skipIf(!process.env.DATABASE_URL)('a lesson and its label', () => {
 
     await importLesson(5, [one]);
     expect(await status()).toBe('completed');
-    expect(await recordAttempt(user.id, retired, 'correct')).toBe(false);
+    expect(await recordAttempt(user.id, retired, 'correct')).toBe('retired');
     expect(await getDb().select().from(exerciseProgress).where(eq(exerciseProgress.userId, user.id))).toHaveLength(1);
 
     await importLesson(6, [one, two]);
@@ -125,5 +130,32 @@ describe.skipIf(!process.env.DATABASE_URL)('a lesson and its label', () => {
     body.set('exerciseId', retired);
     const request = new Request('http://localhost/api/speech', { method: 'POST', body });
     await expect(speech({ locals: { user }, request } as never)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('tells a learner on an old page that the exercise is gone, and takes a repeat as before', async () => {
+    const user = await getOrCreateUserByEmail(`old-tab-${randomUUID()}@example.com`);
+    const [one, two] = [`Hat ${run}.`, `Hét ${run}.`];
+    await importLesson(8, [one, two]);
+    // The page's own sender, with the route standing in for the network.
+    const answers: number[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      const request = new Request(new URL(url, 'http://localhost'), init);
+      const res = await Promise.resolve(attempts({ locals: { user }, request } as never)).catch((e) => new Response(null, { status: e.status }));
+      answers.push(res.status);
+      return res;
+    });
+    const send = (event = newAnswerEvent(user.id)) => sendAnswer('/api/attempts', { ...event, exerciseId: `${lessonId}-ex2`, result: 'correct' });
+    const event = newAnswerEvent(user.id);
+    await send(event);
+    await send(event); // the same submission again
+    await importLesson(9, [one]);
+    await send(event); // and once more, after the exercise has left
+    expect(invalidateAll).not.toHaveBeenCalled();
+    await send();
+    expect(answers).toEqual([200, 200, 200, 409]);
+    expect(invalidateAll).toHaveBeenCalledOnce();
+    const [kept] = await getDb().select().from(exerciseProgress).where(eq(exerciseProgress.userId, user.id));
+    expect(kept.attempts).toBe(1);
+    vi.unstubAllGlobals();
   });
 });

@@ -511,12 +511,12 @@ const exams = {
       c.en(p.description, 'description');
       for (const s of p.sections) {
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
-          c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
-          c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
-          for (const item of part.items) {
-            exerciseStrings(c, item, `${s.id}[${item.id}]`);
-            c.en(item.explanation, `${s.id}[${item.id}].explanation`);
-          }
+          // The questions are about the text: their English belongs to it.
+          c.unit(() => {
+            c.hu(part.text, `${s.id}.parts[${n}].text`, 'teaching');
+            c.hu(part.audioText, `${s.id}.parts[${n}].audioText`);
+            for (const item of part.items) exerciseStrings(c, item, `${s.id}[${item.id}]`);
+          }, { deep: true });
         });
         for (const t of s.tasks ?? []) c.unit(() => {
           const at = `${s.id}[${t.id}]`;
@@ -529,11 +529,11 @@ const exams = {
           }
           c.hu(t.model, `${at}.model`, 'teaching');
         });
-        for (const stage of s.stages ?? []) {
+        for (const stage of s.stages ?? []) c.unit(() => {
           for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
           for (const text of stage.samples) c.hu(text, `${s.id}.stages.samples`, 'teaching');
           for (const picture of stage.images ?? []) c.en(picture.alt, `${s.id}.stages.images`);
-        }
+        });
       }
       return c.list;
     });
@@ -933,6 +933,11 @@ const stories = {
         c.unit(() => {
           c.hu(x.hu, `sentences[${x.id}].hu`, 'teaching');
           c.en(x.en, `sentences[${x.id}].en`);
+          // What a tap on a word shows.
+          for (const t of x.tokens) {
+            for (const shown of [t.t, t.lemma, ...(t.parts ?? [])]) c.beside(shown);
+            c.en(t.g, `sentences[${x.id}].tokens`);
+          }
         });
       }
       (s.phrases ?? []).forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => {
@@ -1262,7 +1267,7 @@ const writing = {
   // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
   // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
   hungarianStrings(/** @type {any[]} */ prompts) {
-    return prompts.flatMap(({ file, id, prompt, points, model }) => {
+    return prompts.flatMap(({ file, id, task, prompt, points, model }) => {
       const c = collector(file);
       const at = `prompts[${id}]`;
       const pair = (/** @type {{ hu: string, en: string }} */ p, /** @type {string} */ place) =>
@@ -1270,7 +1275,10 @@ const writing = {
           c.hu(p.hu, `${place}.hu`, 'teaching');
           c.en(p.en, `${place}.en`);
         });
-      pair(prompt, `${at}.prompt`);
+      c.unit(() => {
+        c.en(task, `${at}.task`); // the kind of text asked for
+        pair(prompt, `${at}.prompt`);
+      }, { deep: true });
       points.forEach((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => pair(p, `${at}.points[${i}]`));
       // The model answer has no English of its own: it answers the prompt.
       c.hu(model, `${at}.model`, 'answer', { en: prompt.en });
