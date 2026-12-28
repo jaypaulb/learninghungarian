@@ -42,6 +42,16 @@ export const FIRST_EXAMPLES = `SELECT DISTINCT ON (e.id) e.id AS entry_id, s.hu,
 /** A lone consonant letter: ElevenLabs answers it with an empty file, so it is not sent. */
 const unspeakable = (/** @type {string} */ text) => /^(?![aáeéiíoóöőuúüű])\p{L}$/iu.test(text);
 
+/**
+ * Where a clip's download waits until it is listed. A recording's name says which recording it is,
+ * credit included: after a dictionary import picks another file, the old download is not taken for it.
+ * @param {{ voice: string, text: string, recording?: { url: string, author: string, licence: string, sourceUrl: string } }} job
+ */
+export function rawName({ voice, text, recording: r }) {
+  const which = r ? `-${audioId(JSON.stringify([commonsTitle(r.url), r.author, r.licence, r.sourceUrl]))}` : '';
+  return `${voice}-${audioId(text)}${which}.mp3`;
+}
+
 /** The voice a generated headword gets: the two voices by turns, the same on every run. */
 export const wordVoice = (/** @type {string} */ lemma) => (parseInt(audioId(lemma).slice(0, 2), 16) % 2 ? 'm' : 'n');
 
@@ -185,7 +195,7 @@ async function main() {
   const { jobs: all, spellings, recorded } = plan(manifest, words, examples, cache);
   const jobs = args['no-recordings'] ? all.filter((j) => !j.recording) : all;
   const now = jobs.slice(0, limit === Infinity ? jobs.length : limit);
-  const rawFile = (/** @type {typeof jobs[number]} */ j) => join(RAW_DIR, `${j.voice}-${audioId(j.text)}.mp3`);
+  const rawFile = (/** @type {typeof jobs[number]} */ j) => join(RAW_DIR, rawName(j));
   const fileOf = (/** @type {typeof jobs[number]} */ j) => join(AUDIO_DIR, clipName(j.voice, audioId(j.text)));
   // A file or a paid download already on disk (an interrupted run) costs nothing.
   const cost = (/** @type {typeof jobs[number]} */ j) => (j.recording || existsSync(fileOf(j)) || existsSync(rawFile(j)) ? 0 : j.text.length);
