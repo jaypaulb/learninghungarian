@@ -104,7 +104,7 @@
       account’s that signs in next.
     </p>{/if}
     <p>
-      Signed in, your browser also keeps each answer, review and finished story until our server has confirmed it: what it was about,
+      Signed in, your browser {#if OFFLINE}also {/if}keeps each answer, review and finished story until our server has confirmed it: what it was about,
       the result, the time, the number of your account and a random number that stops it being counted twice. If your session ends
       in the meantime, it is kept until you sign in again.
       All of this is removed when you sign out{#if OFFLINE}, delete your account or press “Remove everything” on that list{:else} or delete your account{/if}.

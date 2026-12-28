@@ -45,6 +45,8 @@ test.describe('nothing switched on', () => {
     await page.goto(`${site.url}/help`);
     await expect(page.getByRole('heading', { name: 'Lessons', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Without a connection' })).toHaveCount(0);
+    await page.goto(`${site.url}/about`); // "also" would point at the paragraph on saved pages, which is not shown
+    await expect(page.getByText('Signed in, your browser keeps each answer')).toBeVisible();
   });
 
   test.describe('a browser that still has the worker from when saving was on', () => {

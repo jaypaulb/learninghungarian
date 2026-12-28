@@ -1,0 +1,87 @@
+id: drill-subjunctive-after-hogy
+title: "I want you to come"
+skill: subjunctive
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Conjunctions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: want-peter
+    ask: form
+    hu: "Azt akarom, hogy Péter ___."
+    en: "I want Péter to ___."
+    pos: verb
+    tags: [3sg, indefinite, subjunctive, present]
+    why: "After azt akarom, hogy: the command form."
+    fillers: { segít: help, vár: wait, pihen: rest, tanul: study, marad: stay, énekel: sing, olvas: read }
+  - id: doctor-asks
+    ask: form
+    hu: "Az orvos azt kéri, hogy sokat ___."
+    en: "The doctor is asking me to ___ a lot."
+    pos: verb
+    tags: [1sg, indefinite, subjunctive, present]
+    why: "After asking, the command form, here in the I form."
+    fillers: { pihen: rest, sétál: walk, mozog: exercise, olvas: read, fut: run }
+  - id: please-wait
+    ask: choice
+    hu: "Kérem, hogy ___ egy percet."
+    en: "Please wait a minute. (formal, to one person)"
+    options: ["várjon", "vár", "várna"]
+    answer: "várjon"
+    why: "A request: the command form, for Ön."
+  - id: know-anna
+    ask: choice
+    hu: "Tudom, hogy Anna holnap ___."
+    en: "I know that Anna is coming tomorrow."
+    options: ["jön", "jöjjön", "jönne"]
+    answer: "jön"
+    why: "This is a fact, not a wish: the ordinary verb."
+  - id: like-anna-too
+    ask: choice
+    hu: "Azt szeretném, hogy Anna is ___."
+    en: "I would like Anna to come too."
+    options: ["jöjjön", "jön", "jött"]
+    answer: "jöjjön"
+    why: "A wish about somebody: the command form."
+  - id: open-window
+    ask: choice
+    hu: "___ az ablakot?"
+    en: "Do you want me to open the window?"
+    options: ["Kinyissam", "Kinyitottam", "Kinyitni"]
+    answer: "Kinyissam"
+    why: "Asking what to do: the command form, here in the I form."
+  - id: suggest-home
+    ask: choice
+    hu: "Javaslom, hogy ___ haza."
+    en: "I suggest that we go home."
+    options: ["megyünk", "mentünk", "menjünk"]
+    answer: "menjünk"
+    why: "After a suggestion: the command form."
+  - id: see-waiting
+    ask: choice
+    hu: "Azt látom, hogy Péter ___."
+    en: "I can see that Péter is waiting."
+    options: ["várjon", "várjak", "vár"]
+    answer: "vár"
+    why: "This is a fact, not a wish: the ordinary verb."
+  - id: everybody-there
+    ask: choice
+    hu: "Fontos, hogy mindenki időben ott ___."
+    en: "It is important that everybody should be there on time."
+    options: ["legyen", "van", "volt"]
+    answer: "legyen"
+    why: "What should happen: the command form of van is legyen."
+  - id: told-to-sit
+    ask: choice
+    hu: "Anna azt mondta, hogy ___ le."
+    en: "Anna told me to sit down."
+    options: ["ültem", "üljek", "ülök"]
+    answer: "üljek"
+    why: "A request passed on: the command form."
