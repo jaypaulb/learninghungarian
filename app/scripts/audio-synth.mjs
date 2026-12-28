@@ -1,11 +1,12 @@
 // The paid ElevenLabs calls and the ffmpeg work on a new clip, shared by
-// generate-audio.mjs and audio-qa.mjs.
+// generate-audio.mjs, audio-qa.mjs and dict/build-audio.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { audioId, dialogueLines, textParts } from './audio-lib.mjs';
-import { sha256File } from './audio-manifest.mjs';
+import { AUDIO_DIR, addClip, clipName, saveManifest, sha256File } from './audio-manifest.mjs';
+import { installFile } from './safe-write.mjs';
 import { MODEL, speechRequest, validKey, VOICES } from './voices.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
@@ -111,6 +112,8 @@ export async function buyTake(/** @type {string} */ voice, /** @type {string} */
     if (kept(file)) continue;
     mkdirSync(dirname(file), { recursive: true });
     const audio = await synth(voice, part);
+    // An empty file would be taken for a paid download and never bought again.
+    if (!audio.length) throw new Error(`empty audio for "${part}"`);
     writeFileSync(`${file}.sha256`, createHash('sha256').update(audio).digest('hex'));
     writeFileSync(file, audio);
   }
@@ -165,4 +168,35 @@ export function postProcess(/** @type {string} */ raw, /** @type {string} */ don
   // start of very short clips while waking up (field finding, 2026-07-05).
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-ac', '1', '-af', 'adelay=300:all=1,apad=pad_dur=0.2', '-codec:a', 'libmp3lame', '-qscale:a', '5', done]);
   trimTail(done, text);
+}
+
+/**
+ * One new clip: fetch its download with `take` (left out when the clip file is already there), process it,
+ * list it. The manifest is saved after every clip, so a failed run keeps what it paid for.
+ * @param {import('./audio-manifest.mjs').Manifest} manifest
+ * @param {{ voice: string, text: string, file: string, raw: string, bundle: string, take?: () => Promise<void>,
+ *           credit?: { source: string, author: string, licence: string, sourceUrl: string } }} job
+ */
+export async function makeClip(manifest, { voice, text, file, raw, bundle, take, credit }) {
+  await take?.();
+  if (existsSync(raw)) {
+    const done = `${raw}.done.mp3`;
+    try {
+      postProcess(raw, done, text);
+    } catch (e) {
+      // A recording costs nothing: a bad download is fetched again, not kept for every later run.
+      if (credit) {
+        dropTake(raw);
+        rmSync(done, { force: true });
+        throw e;
+      }
+      throw new Error(`${/** @type {Error} */ (e).message}\nThe download is kept in ${raw}: the next run uses it. Delete ${raw}* to fetch the clip again.`);
+    }
+    installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));
+    rmSync(done);
+  }
+  addClip(manifest, { text, voice, bundle, sha256: sha256File(file), ...credit });
+  saveManifest(manifest);
+  dropTake(raw);
+  console.log(`  + ${file}  "${text}"`);
 }
