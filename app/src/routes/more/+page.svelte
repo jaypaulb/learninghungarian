@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  import { MENU, MORE } from '$lib/features';
+  import { MENU, MORE, OFFLINE } from '$lib/features';
   let { data } = $props();
 
   const row = 'flex min-h-14 items-center justify-between gap-4 px-5 py-3 font-semibold hover:bg-action-tint hover:text-action-hover';
@@ -24,7 +24,7 @@
     {#if data.user?.reviewer}
       <li><a href="/review-queue" class={row}>Review queue <span lang="hu" class="font-normal text-text-muted">Ellenőrzés</span></a></li>
     {/if}
-    <li><a href="/offline" class={row}>Saved for offline</a></li>
+    {#if OFFLINE}<li><a href="/offline" class={row}>Saved for offline</a></li>{/if}
     <li><a href="/about" class={row}>About, privacy and data</a></li>
     {#if data.user}
       <li>

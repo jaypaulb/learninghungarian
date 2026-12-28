@@ -6,6 +6,7 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { attemptLog, userDaily } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
+import { addToDay, answerMs } from '$lib/server/habit/activity';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { POST } from '../../../routes/session/+server';
 import { recordSession as record, union } from './daily';
@@ -29,9 +30,11 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
   const rows = () => getDb().select().from(userDaily).where(eq(userDaily.userId, me.id)).orderBy(asc(userDaily.day));
   /** An answer the server received at this minute. */
   const answered = (minute: number, source: 'review' | 'lesson', exerciseId?: string) =>
-    getDb()
-      .insert(attemptLog)
-      .values({ userId: me.id, eventId: randomUUID(), source, exerciseId, result: 'correct', occurredAt: new Date(at(minute)), receivedAt: new Date(at(minute)) });
+    getDb().transaction(async (tx) => {
+      const when = new Date(at(minute));
+      await tx.insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source, exerciseId, result: 'correct', occurredAt: when, receivedAt: when });
+      await addToDay(tx, me.id, when, { activeMs: answerMs(source) }); // as logEvent does
+    });
 
   it('records the start as a row with nothing in it, also when sent twice', async () => {
     await recordSession(me.id, [], NOON);
@@ -108,6 +111,19 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
     expect(await recordSession(me.id, [[at(0), at(2)], [at(7), at(9)]], at(9))).toMatchObject({ minutes: 4, reviews: 1 });
   });
 
+  it('takes no time off a session for an answer given long before and only sent during it', async () => {
+    await getDb().insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source: 'lesson', result: 'correct', occurredAt: new Date(at(-1500)), receivedAt: new Date(at(1)) });
+    await recordSession(me.id, [[at(0), at(5)]], at(5));
+    expect(await rows()).toMatchObject([{ minutes: 5 }]);
+  });
+
+  it('takes no time off a session that began at midnight for an answer of 23:59 delivered in it', async () => {
+    const midnight = Date.parse('2026-03-11T00:00:00Z');
+    await getDb().insert(attemptLog).values({ userId: me.id, eventId: randomUUID(), source: 'lesson', result: 'correct', occurredAt: new Date(midnight - MIN), receivedAt: new Date(midnight + MIN) });
+    await recordSession(me.id, [[midnight, midnight + 5 * MIN]], midnight + 5 * MIN);
+    expect(await rows()).toMatchObject([{ day: '2026-03-11', minutes: 5 }]);
+  });
+
   it('counts an exercise tried again once, also after a break', async () => {
     await answered(1, 'lesson', 'x');
     await recordSession(me.id, [[at(0), at(2)]], at(2));
@@ -129,6 +145,6 @@ describe.skipIf(!process.env.DATABASE_URL)('recordSession', () => {
     await recordAttempt(me.id, 'a1-smoke-test-ex1', 'correct');
     const summary = await recordSession(me.id, [[from - 1000, Date.now()]]);
     expect(summary).toMatchObject({ exercises: 1, words: 1 });
-    expect((await exportUserData(me)).daily).toEqual([expect.objectContaining({ exercises: 1, minutes: 0 })]);
+    expect((await exportUserData(me)).daily).toEqual([expect.objectContaining({ exercises: 1, minutes: 1 })]);
   });
 });
