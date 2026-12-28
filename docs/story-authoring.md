@@ -116,7 +116,7 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
 
     Then run step 6 once more (it writes `hol-a-hold.pass`; only the check may write that file, never you) and `npm run content:import`, which refuses a reviewed story that still has a `??`, whatever its pass file says.
 
-14. **Screenshots** of the story in the reader at 390 px and 1280 px wide, saved in `docs/screens/<package id>/`. The reader is package R02: if `/read` has no story pages yet, say so instead. The reading area is behind `read` in `PUBLIC_FEATURES` (on in `scripts/dev-env.sh` once R02 adds it); make nothing reachable with it off.
+14. **Screenshots** of the story in the reader at 390 px and 1280 px wide, saved in `docs/screens/<package id>/`. Start the test stack and open `/read/<id>` (a draft is imported there). The reading area is behind `read` in `PUBLIC_FEATURES`, on in `scripts/dev-env.sh`; make nothing reachable with it off.
 
 15. **Open the pull request.** Run `scripts/verify.sh` from the repository root. Commit by name the story, its `.pass` file and `app/audio-manifest.json`. In the pull request give the `stories:check` table and its lists, the `content:qa` summary, the `audio:qa` summary, and every review finding with your decision. Write Hungarian there as `magyar szó` (english meaning).
 
