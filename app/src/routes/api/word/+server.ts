@@ -2,12 +2,11 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolve } from '$lib/server/dict/lookup';
+import { entryPath } from '$lib/word/entry';
 import { wordStates } from '$lib/server/words/state';
 
 export const _MAX_CONTEXT = 500;
 export const _PER_MINUTE = 120;
-
-const entryPath = (lemma: string) => `/dictionary/${encodeURIComponent(lemma)}`;
 
 /**
  * Public and read-only: `?form=házban&context=<sentence>&offset=<index of the form in it>`.

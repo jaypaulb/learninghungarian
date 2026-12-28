@@ -266,6 +266,30 @@ parameter is 400.
 
 `entryPath` (`/dictionary/<lemma>`) exists only while the dictionary area is switched on.
 
+## Search and word pages
+
+`search(query, limit)` in `app/src/lib/server/dict/search.ts`, used by `/dictionary` and
+`GET /api/dictionary?q=` (public, 240 requests a minute per address), lists in this order:
+
+1. the word itself, then the words the query is a form of: both from `candidates()`, so whatever the
+   look-up learns to read is found here too;
+2. words that start with it, accents ignored (`lemma_plain`);
+3. words with it in their English meaning.
+
+Groups 2 and 3 go by frequency rank and leave out the pages of inflected forms (`form_of`). Group 3 keeps up to half
+of the places, or `dog` would list only `dogma` and the like. An empty query finds nothing. One of more than
+100 characters is 400 from the endpoint and finds nothing on the page. Every step uses an index.
+
+`/dictionary/<lemma>` has one section for each part of speech (`wordSections` in `page.ts`; the components are
+in `app/src/lib/dictionary/`, and the table of forms goes in `Forms.svelte`). Only words with a level are
+in the sitemap; other pages carry `noindex`. A retired word has no page.
+
+- **Examples** are the certain ones. A word that has none (712 of the 4,972 with a level, `nem` and `jó` among them)
+  shows the suggested ones, under a line that says a computer matched them.
+- **Taught in** follows a card's `entry_id`; a card without one is matched by its spelling and, among homographs,
+  by its meaning (`byMeaning`, as for the levels).
+- **Grammar pages** are those with the word in a table that has `forms`; they link back to the words of those tables.
+
 ## Explaining the endings
 
 `app/src/lib/engine/morph/`: `labels.ts` says what each tag means, `suffixes.ts` divides the word.
