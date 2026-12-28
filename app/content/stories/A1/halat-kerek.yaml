@@ -1,0 +1,224 @@
+id: story-halat-kerek
+title: "Halat kérek!"
+titleEn: "Fish, please!"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["éhes", "almás"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Réka a városban van. Nagyon éhes."
+    en: "Réka is in town. She is very hungry."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "városban", g: "town + in", lemma: "város", parts: ["város", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s2
+    hu: "– Itt a Park Étterem!"
+    en: "\"Here is the Park Restaurant!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Park", g: "park", lemma: "park" }
+      - { t: "Étterem", g: "restaurant", lemma: "étterem" }
+  - id: s3
+    hu: "Jön a pincér."
+    en: "The waiter comes."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pincér", g: "waiter", lemma: "pincér" }
+  - id: s4
+    hu: "– Jó napot! Halat kérek!"
+    en: "\"Hello! Fish, please!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Halat", g: "fish (object)", lemma: "hal", parts: ["Hal", "at"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s5
+    hu: "– Elnézést, hal nincs."
+    en: "\"I'm sorry, there is no fish.\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me, sorry", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+  - id: s6
+    hu: "– Akkor csirkét kérek!"
+    en: "\"Then chicken, please!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csirkét", g: "chicken (object)", lemma: "csirke", parts: ["csirké", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s7
+    hu: "– Csirke sincs."
+    en: "\"There is no chicken either.\""
+    tokens:
+      - { t: "Csirke", g: "chicken", lemma: "csirke" }
+      - { t: "sincs", g: "isn't either", lemma: "sincs" }
+  - id: s8
+    hu: "– És leves van?"
+    en: "\"And is there soup?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "van", g: "is there", lemma: "van" }
+  - id: s9
+    hu: "– Leves sincs."
+    en: "\"There is no soup either.\""
+    tokens:
+      - { t: "Leves", g: "soup", lemma: "leves" }
+      - { t: "sincs", g: "isn't either", lemma: "sincs" }
+  - id: s10
+    hu: "– Akkor mi van ma?"
+    en: "\"Then what is there today?\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is there", lemma: "van" }
+      - { t: "ma", g: "today", lemma: "ma" }
+  - id: s11
+    hu: "– Palacsinta van. Almás palacsinta, kakaós palacsinta..."
+    en: "\"There are pancakes. Apple pancakes, cocoa pancakes...\""
+    tokens:
+      - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "Almás", g: "with apple", lemma: "almás" }
+      - { t: "palacsinta", g: "pancakes", lemma: "palacsinta" }
+      - { t: "kakaós", g: "with cocoa", lemma: "kakaós" }
+      - { t: "palacsinta", g: "pancakes", lemma: "palacsinta" }
+  - id: s12
+    hu: "– Jó, akkor egy almás palacsintát kérek!"
+    en: "\"All right, then an apple pancake, please!\""
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "almás", g: "with apple", lemma: "almás" }
+      - { t: "palacsintát", g: "pancake (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s13
+    hu: "Réka eszik."
+    en: "Réka eats."
+    tokens:
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s14
+    hu: "– Nagyon finom! Még három palacsintát kérek!"
+    en: "\"Very tasty! Three more pancakes, please!\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "Még", g: "more", lemma: "még" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "palacsintát", g: "pancake (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s15
+    hu: "A tányér üres. Réka már nem éhes."
+    en: "The plate is empty. Réka is not hungry any more."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "Réka", g: "Réka", name: true }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s16
+    hu: "– Elnézést! Miért nincs hal a Park Étteremben?"
+    en: "\"Excuse me! Why is there no fish in the Park Restaurant?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Park", g: "park", lemma: "park" }
+      - { t: "Étteremben", g: "restaurant + in", lemma: "étterem", parts: ["Étterem", "ben"] }
+  - id: s17
+    hu: "– A Park Étteremben van hal. De ez a Palacsintaház!"
+    en: "\"There is fish in the Park Restaurant. But this is the Pancake House!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "Park", g: "park", lemma: "park" }
+      - { t: "Étteremben", g: "restaurant + in", lemma: "étterem", parts: ["Étterem", "ben"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "hal", g: "fish", lemma: "hal", pos: "noun" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Palacsintaház", g: "Pancake House", name: true }
+  - id: s18
+    hu: "– Jaj! És hol van a Park Étterem?"
+    en: "\"Oh no! And where is the Park Restaurant?\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Park", g: "park", lemma: "park" }
+      - { t: "Étterem", g: "restaurant", lemma: "étterem" }
+  - id: s19
+    hu: "– Ott, a parkban."
+    en: "\"There, in the park.\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parkban", g: "park + in", lemma: "park", parts: ["park", "ban"] }
+  - id: s20
+    hu: "– Nem baj! Holnap is palacsintát kérek!"
+    en: "\"It doesn't matter! I'd like pancakes tomorrow too!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "palacsintát", g: "pancake (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Réka want at first?"
+      options: ["Fish", "Soup", "Pancakes"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the waiter have?"
+      options: ["Chicken", "Pancakes", "Fish"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is there no fish?"
+      options: ["It is too late.", "Another guest is eating it.", "Réka is in the Pancake House."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Réka want to eat tomorrow?"
+      options: ["Fish", "Chicken", "Pancakes"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Halat kérek!", en: "Fish, please!" }
+  - { n: 2, hu: "Még három palacsintát kérek!", en: "Three more pancakes, please!" }
+  - { n: 3, hu: "Akkor mi van ma?", en: "Then what is there today?" }
+  - { n: 4, hu: "Nem baj!", en: "It doesn't matter!" }

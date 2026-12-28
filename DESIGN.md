@@ -62,6 +62,10 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   `text-action` semibold, over the English at 13 px. A block whose English is hidden is a button with a dotted
   line and a `?`; the English keeps its room, so nothing moves when it returns. Tap mode is plain
   paragraphs at `text-xl leading-loose` with the word popover.
+- **Pictures in a story**: above the sentence they belong to, 4:3, `rounded-lg`, at most `max-w-md`; in tap mode the picture starts a paragraph.
+- **Reading aloud** (`$lib/read/ReadingAloud.svelte`, bedtime stories): a full-screen `<dialog>` with one sentence at
+  `text-3xl` (`md:text-5xl`), the English at 16 px under every word, never hidden, and Back, play, Close and Next at the
+  bottom, 48 px tall. The picture has the top half: it fills it on an upright screen, so its sides are cut, and is shown whole on a wide one.
 - **Story player** (`$lib/read/StoryPlayer.svelte`): a bar fixed to the bottom, above the phone's menu bar, with
   previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
   and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence

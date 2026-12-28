@@ -31,6 +31,10 @@ const DATE = /(?<!\d)(\d{1,2})\.?-(j?(?:án|én|áig|éig|ától|étől|ára|ér
 export function words(/** @type {string} */ text) {
   const dated = text
     .normalize('NFC')
+    // how the transcriber writes what was said: "08:00-kor" is "nyolckor", "50 000" "ötvenezer", "18°C" "tizennyolc fok"
+    .replace(/(?<!\d)0?(\d{1,2}):00(?!\d)/g, '$1')
+    .replace(/(?<=\d)\s(?=000(?!\d))/g, '')
+    .replace(/\s?°C?(?!\p{L})/gu, ' fok')
     .replace(DATE, (all, d, end) => (d >= 1 && d <= 31 ? (Number(d) === 1 ? `else${end}` : `${ordinal(Number(d))}${end}`) : all))
     .replace(/(?<!\d)(\d{1,2})\.(?=\s+\p{Ll})/gu, (all, d) => (d >= 1 && d <= 31 ? ordinal(Number(d)) : all)); // "3. emeleten"
   return normalize(dated)
@@ -121,6 +125,13 @@ export function shortClipProblems(audio, padding = PADDING) {
   return problems;
 }
 
+/**
+ * The word error rate a text may have. In a long one 0.15 would hide dozens of slurred words: clean talks of more
+ * than 250 words score at most 0.008, talks with slurred words 0.019 and more. Shorter texts keep the wide
+ * limit: there, one time of day written differently ("13:00" for "egy óra") weighs as much as a slurred word.
+ */
+const maxErrors = (/** @type {string} */ text) => (words(text).length > 250 ? 0.01 : 0.15);
+
 /** Three words or more are judged by their transcript. */
 const byTranscript = (/** @type {string} */ text) => words(text).length >= 3;
 
@@ -138,7 +149,7 @@ export function judge(text, heard, audio, padding) {
     // a clipped ending is what a bad cut does, and one word of seven is under the threshold
     const ended = words(heard).join('').endsWith(words(text).at(-1) ?? '');
     const cut = cutParts(text, heard);
-    const why = [...(wer > 0.15 ? [`word error rate ${wer.toFixed(2)}`] : []), ...cut.map((n) => `end of part ${n} not heard`), ...(ended ? [] : ['last word not heard'])];
+    const why = [...(wer > maxErrors(text) ? [`word error rate ${wer.toFixed(3)}`] : []), ...cut.map((n) => `end of part ${n} not heard`), ...(ended ? [] : ['last word not heard'])];
     return { ok: !why.length, score: wer + cut.length + (ended ? 0 : 1), why: why.join(', ') };
   }
   const problems = shortClipProblems(audio, padding);
@@ -200,7 +211,7 @@ function report(/** @type {Manifest} */ manifest) {
   );
   return `# Audio check by speech round trip
 
-Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less, and
+Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less (0.01 over 250 words), and
 only if the last word is heard (and the last word of each part of a long text). One or two words are judged by length and pauses, not by the
 transcript. The length is taken without the 0.5 s padding of generated clips and headword
 recordings (voice \`commons\`); other recordings have none deducted.

@@ -1,0 +1,229 @@
+id: story-a-kulcs
+title: "A kulcs"
+titleEn: "The key"
+level: A1
+series: budapest
+position: 8
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. Emma, David és Lili az ajtó előtt állnak."
+    en: "It is evening. Emma, David and Lili are standing in front of the door."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állnak", g: "stand", lemma: "áll", parts: ["áll", "nak"] }
+  - id: s2
+    hu: "– Hol van a kulcs?"
+    en: "\"Where is the key?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s3
+    hu: "– A táskában van egy könyv, egy alma és három toll. De nincs kulcs!"
+    en: "\"In the bag there is a book, an apple and three pens. But there is no key!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "táskában", g: "bag + in", lemma: "táska", parts: ["táská", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyv", g: "book", lemma: "könyv" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "alma", g: "apple", lemma: "alma" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "toll", g: "pen", lemma: "toll" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s4
+    hu: "– A kabátban van két jegy és egy zokni. De nincs kulcs!"
+    en: "\"In the coat there are two tickets and a sock. But there is no key!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kabátban", g: "coat + in", lemma: "kabát", parts: ["kabát", "ban"] }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "jegy", g: "ticket", lemma: "jegy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zokni", g: "sock", lemma: "zokni" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s5
+    hu: "Itt van a szomszéd macska is. Az ajtó előtt alszik."
+    en: "The cat from next door is here too. It is sleeping in front of the door."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "next-door", lemma: "szomszéd" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s6
+    hu: "Jön Kati néni."
+    en: "Here comes Auntie Kati."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s7
+    hu: "– Jó estét! Mi a baj?"
+    en: "\"Good evening! What's the matter?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "baj", g: "trouble", lemma: "baj" }
+  - id: s8
+    hu: "– Nincs kulcs!"
+    en: "\"There's no key!\""
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s9
+    hu: "– De van tea, és van torta!"
+    en: "\"But there is tea, and there is cake!\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "tea", g: "tea", lemma: "tea" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+  - id: s10
+    hu: "Mindenki teát iszik, és tortát eszik. A macska még mindig alszik."
+    en: "Everyone drinks tea and eats cake. The cat is still asleep."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "teát", g: "tea (object)", lemma: "tea", parts: ["teá", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "mindig", g: "always (here: still)", lemma: "mindig" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s11
+    hu: "– Apa, mi van a macska alatt?"
+    en: "\"Dad, what is under the cat?\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s12
+    hu: "– A macska alatt? Itt a kulcs!"
+    en: "\"Under the cat? Here is the key!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s13
+    hu: "Most Emma, David és Lili a lakásban vannak."
+    en: "Now Emma, David and Lili are in the flat."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lakásban", g: "flat + in", lemma: "lakás", parts: ["lakás", "ban"] }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+  - id: s14
+    hu: "– De hol van a macska?"
+    en: "\"But where is the cat?\""
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s15
+    hu: "– Az ágyban alszik!"
+    en: "\"It's asleep in the bed!\""
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s16
+    hu: "– És hol van a kulcs?"
+    en: "\"And where is the key?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kulcs", g: "key", lemma: "kulcs" }
+  - id: s17
+    hu: "– A macska alatt!"
+    en: "\"Under the cat!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the family's problem?"
+      options: ["The flat is cold.", "They can't find the key.", "The cat is ill."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the bag?"
+      options: ["A book, an apple and three pens", "Two tickets and a sock", "A key and an apple"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does everyone have after Auntie Kati comes?"
+      options: ["A new key", "A book", "Tea and cake"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the key at the end?"
+      options: ["In the coat", "Under the cat", "In the bag"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hol van a kulcs?", en: "Where is the key?" }
+  - { n: 2, hu: "Mi a baj?", en: "What's the matter?" }
+  - { n: 3, hu: "A macska még mindig alszik.", en: "The cat is still asleep." }
