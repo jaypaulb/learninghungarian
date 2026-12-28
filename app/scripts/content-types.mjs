@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
@@ -71,6 +71,27 @@ function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /
   if (type === 'listening') return { ...payload, audioUrl: withAudio(payload.audioText, context) };
   if (type === 'speaking') return { ...payload, audioUrl: withAudio(payload.promptText, context) };
   return payload;
+}
+
+/** A teaching block as it is stored: an example and the audio columns of a table get their clips' addresses. */
+function enrichBlock(/** @type {{ type: string, payload: any }} */ { type, payload }, /** @type {string} */ context) {
+  if (type === 'example' && payload.hungarian) return { ...payload, audioUrl: withAudio(payload.hungarian, context) };
+  if (type === 'table' && payload.audioColumns) {
+    const audio = payload.rows.map((/** @type {string[]} */ row) =>
+      row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, context) : null))
+    );
+    return { ...payload, audio };
+  }
+  return payload;
+}
+
+/** The Hungarian of these blocks that needs audio: what `enrichBlock` asks the manifest for. */
+function blockAudio(/** @type {{ type: string, payload: any }[]} */ blocks) {
+  return blocks.flatMap(({ type, payload }) => {
+    if (type === 'example' && payload.hungarian) return [payload.hungarian];
+    if (type !== 'table') return [];
+    return payload.rows.flatMap((/** @type {string[]} */ row) => (payload.audioColumns ?? []).map((/** @type {number} */ c) => row[c]));
+  });
 }
 
 const TIERS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -205,16 +226,7 @@ const course = {
       // Blocks are positional: replace wholesale for this lesson.
       await client.query('DELETE FROM content_blocks WHERE lesson_id=$1', [l.id]);
       for (let i = 0; i < l.blocks.length; i++) {
-        let payload = l.blocks[i].payload;
-        if (l.blocks[i].type === 'example' && payload.hungarian) {
-          payload = { ...payload, audioUrl: withAudio(payload.hungarian, `${l.file} block ${i}`) };
-        }
-        if (l.blocks[i].type === 'table' && payload.audioColumns) {
-          const audio = payload.rows.map((/** @type {string[]} */ row) =>
-            row.map((/** @type {string} */ cell, /** @type {number} */ c) => (payload.audioColumns.includes(c) ? withAudio(cell, `${l.file} block ${i}`) : null))
-          );
-          payload = { ...payload, audio };
-        }
+        const payload = enrichBlock(l.blocks[i], `${l.file} block ${i}`);
         await client.query(
           'INSERT INTO content_blocks (lesson_id, position, type, payload) VALUES ($1,$2,$3,$4)',
           [l.id, i, l.blocks[i].type, JSON.stringify(payload)]
@@ -296,10 +308,7 @@ const course = {
     /** @type {string[]} */
     const texts = [];
     for (const doc of [...assessments, ...lessons]) {
-      for (const b of doc.blocks ?? []) {
-        if (b.type === 'example' && b.payload?.hungarian) texts.push(b.payload.hungarian);
-        if (b.type === 'table') for (const row of b.payload.rows) for (const c of b.payload.audioColumns ?? []) texts.push(row[c]);
-      }
+      texts.push(...blockAudio(doc.blocks ?? []));
       for (const s of doc.srsItems ?? []) {
         // Only vocab fronts are Hungarian; grammar fronts are English prompts.
         if (s.id?.startsWith('vocab:') && s.payload?.front) texts.push(s.payload.front);
@@ -839,6 +848,175 @@ export function readGrammarLevels(/** @type {string} */ contentDir) {
   return parsed.data;
 }
 
+/**
+ * Every cell of a table's `forms` columns must be the one certain form the dictionary has for that
+ * word and those tags, as for the drills. A wrong or doubtful form stops the import.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkTables(client, docs) {
+  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
+  if (n === 0) {
+    if (docs.length) console.warn('WARN the dictionary is empty: the forms in the grammar tables were not checked.');
+    return;
+  }
+  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.forms) continue;
+      const { lemma, pos, columns } = payload.forms;
+      const { rows } = await client.query(
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+         LEFT JOIN dict_forms f ON f.entry_id = e.id
+         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
+        [payload.rows.map((/** @type {string[]} */ row) => row[lemma])]
+      );
+      for (const row of payload.rows) {
+        const mine = rows.filter((r) => r.lemma === row[lemma]);
+        const at = `${d.file} block ${i}: "${row[lemma]}"`;
+        if (mine.length === 0) {
+          if (full) errors.push(`${at} is not in the dictionary`);
+          else console.warn(`WARN ${at} is not in the dictionary sample, so its forms were not checked.`);
+          continue;
+        }
+        for (const [c, tags] of Object.entries(columns)) {
+          const { form, problem } = certainForm(mine, { pos, tags });
+          const asked = `(${pos} [${tags.join(', ')}])`;
+          if (problem) errors.push(`${at} ${problem} ${asked}`);
+          else if (form !== row[Number(c)]) errors.push(`${at}: the table says "${row[Number(c)]}", the dictionary "${form}" ${asked}`);
+        }
+      }
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/**
+ * `handTyped` is for what the dictionary cannot check. A bare word that it has as a certain form, or
+ * as a word with forms, belongs in a table with `forms`. Phrases and endings (`-ban`) are not looked up.
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkHandTyped(client, docs) {
+  const errors = [];
+  for (const d of docs) {
+    for (const [i, { type, lang, payload }] of d.blocks.entries()) {
+      if (type !== 'table' || !payload.handTyped) continue;
+      const cells = payload.rows.flatMap((/** @type {string[]} */ row) => row.filter((cell, c) => lang[c] === 'hu' && /^\p{L}+$/u.test(cell)));
+      const { rows } = await client.query(
+        `SELECT f.form AS word FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
+           WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL
+         UNION
+         SELECT e.lemma FROM dict_entries e
+           WHERE e.lemma = ANY($1) AND e.retired_at IS NULL AND EXISTS (SELECT 1 FROM dict_forms f WHERE f.entry_id = e.id)`,
+        [cells]
+      );
+      if (rows.length)
+        errors.push(`${d.file} block ${i}: handTyped is refused, as the dictionary can check ${rows.map((r) => `"${r.word}"`).join(', ')}: use forms`);
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** @type {ContentType} */
+const grammar = {
+  name: 'grammar',
+  folders: ['grammar'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'grammar');
+    const docs = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return docs;
+    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
+    const all = /** @type {any[]} */ ([]);
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = grammarSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      const topic = parsed.data;
+      if (`${topic.id}.yaml` !== f) throw new Error(`${file}: the id "${topic.id}" is the page's address and must be the file name`);
+      if (!skills.has(topic.skill)) throw new Error(`${file}: unknown skill tag "${topic.skill}" (see content/skills.yaml)`);
+      all.push({ ...topic, file });
+    }
+    // Checked with the drafts in hand: what passes here must also start where drafts are not imported.
+    const byId = new Map(all.map((t) => [t.id, t]));
+    const live = (/** @type {any} */ t) => t.status !== 'draft' && !t.retired;
+    for (const topic of all) {
+      for (const [field, id] of [...topic.related.map((/** @type {string} */ id) => ['related', id]), ...(topic.redirect ? [['redirect', topic.redirect]] : [])]) {
+        const target = byId.get(id);
+        if (!target) throw new Error(`${topic.file}: ${field}: there is no grammar topic "${id}"`);
+        const needsPublished = field === 'redirect' || live(topic);
+        if (needsPublished && !live(target)) throw new Error(`${topic.file}: ${field}: "${id}" is not a published page (draft or retired)`);
+      }
+      if (topic.status !== 'draft' || includeDrafts) docs.push(topic);
+    }
+    return docs;
+  },
+
+  async importAll(client, docs) {
+    // An address that was published stays: its page is kept, or retired in its file.
+    const kept = docs.filter((/** @type {any} */ d) => d.status !== 'draft').map((/** @type {{ id: string }} */ d) => d.id);
+    const vanishing = await client.query("SELECT id FROM grammar_topics WHERE status <> 'draft' AND id <> ALL($1) ORDER BY id", [kept]);
+    if (vanishing.rows.length)
+      throw new Error(
+        `published grammar pages would disappear: ${vanishing.rows.map((r) => `/grammar/${r.id}`).join(', ')}. ` +
+          'Keep each file under its id and its published status; to take a page down add `retired: true`, and `redirect: <id>` if another page replaces it.'
+      );
+    await checkTables(client, docs);
+    await checkHandTyped(client, docs);
+    for (const d of docs) {
+      const published = d.status !== 'draft';
+      const drill = await client.query("SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL AND (status <> 'draft' OR NOT $2)", [d.drill, published]);
+      // A retired page asks nothing, so it may outlive its drill and lessons.
+      if (!d.retired) {
+        if (!drill.rowCount) throw new Error(`${d.file}: there is no published drill "${d.drill}"`);
+        const found = (await client.query("SELECT id FROM lessons WHERE id = ANY($1) AND (status <> 'draft' OR NOT $2)", [d.lessons, published])).rows.map((r) => r.id);
+        const missing = d.lessons.find((/** @type {string} */ id) => !found.includes(id));
+        if (missing) throw new Error(`${d.file}: there is no published lesson "${missing}"`);
+      }
+      const hash = contentHash({ title: d.title, summary: d.summary, level: d.level, blocks: d.blocks });
+      const row = (await client.query('SELECT content_version, content_hash FROM grammar_topics WHERE id=$1', [d.id])).rows[0];
+      guardVersion('grammar topic', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      const blocks = d.blocks.map((/** @type {any} */ b, /** @type {number} */ i) => {
+        const payload = enrichBlock(b, `${d.file} block ${i}`);
+        return { type: b.type, payload: b.lang ? { ...payload, lang: b.lang } : payload };
+      });
+      await client.query(
+        `INSERT INTO grammar_topics (id, title, summary, level, skill, status, drill_id, lessons, related, blocks, sources, content_version, content_hash, retired, redirect_to)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+         ON CONFLICT (id) DO UPDATE SET title=$2, summary=$3, level=$4, skill=$5, status=$6, drill_id=$7, lessons=$8,
+           related=$9, blocks=$10, sources=$11, content_version=$12, content_hash=$13, retired=$14, redirect_to=$15`,
+        [d.id, d.title, d.summary, d.level, d.skill, d.status, drill.rowCount ? d.drill : null, d.lessons, d.related, JSON.stringify(blocks), JSON.stringify(d.sources),
+          d.version, hash, d.retired, d.redirect ?? null]
+      );
+    }
+    // Only drafts can be left over: they were never published.
+    await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1)', [docs.map((/** @type {{ id: string }} */ d) => d.id)]);
+    return `${docs.length} grammar topics`;
+  },
+
+  audioStrings: (docs) => docs.flatMap((/** @type {any} */ d) => blockAudio(d.blocks).map((/** @type {string} */ text) => ({ text, voices: 'paired' }))),
+
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ d) => {
+      const c = collector(d.file);
+      c.en(d.title, 'title');
+      c.en(d.summary, 'summary');
+      d.blocks.forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
+      return c.list;
+    });
+  },
+
+  items: (docs) =>
+    docs.flatMap((/** @type {any} */ { file, blocks }) =>
+      blocks.map((/** @type {any} */ b, /** @type {number} */ i) => ({ file, at: `blocks[${i}]`, type: b.type, payload: b.payload }))
+    )
+};
+
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
 /** @type {ContentType} */
 const wordlists = {
@@ -928,7 +1106,7 @@ const writing = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing];
+export const contentTypes = [course, exams, placement, stories, wordlists, drills, scenarios, writing, grammar];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {

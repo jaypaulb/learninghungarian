@@ -6,7 +6,6 @@
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import HuText from '$lib/word/HuText.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import type { DrillItem } from './types';
 
@@ -49,8 +48,6 @@
 
   const button = 'min-h-11 rounded-md bg-action px-5 py-2 text-sm font-semibold text-on-action hover:bg-action-hover disabled:opacity-60';
 </script>
-
-<KeyboardSwitch />
 
 {#if item}
   <p class="mt-6 text-sm text-text-muted" data-testid="round-progress">{index + 1} of {items.length}</p>

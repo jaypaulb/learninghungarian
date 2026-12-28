@@ -33,6 +33,23 @@
    }
   ]
  },
+ "01dceac9fe45bf46cefc": {
+  "text": "szobában",
+  "chars": 8,
+  "bundle": "p10-grammar",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ce857d7b5501be08b86a1569eff6b205ffe8be810147652c923550bf319c4b00",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bcc5a86b285c3a5f187852698387fe2b4f674e5f519093e1160d8527e9f606d5",
+    "qa": "pass"
+   }
+  ]
+ },
  "02168e4c59c8a4c39718": {
   "text": "Március tizenötödikén sokan kokárdát viselnek.",
   "chars": 46,
@@ -269,6 +286,23 @@
    {
     "voice": "m",
     "sha256": "459f4540a0fea73a025fe90e951ac6152bad82156874dc1677911c242dba6384",
+    "qa": "pass"
+   }
+  ]
+ },
+ "05e1776842c8a9394c19": {
+  "text": "étteremben",
+  "chars": 10,
+  "bundle": "p10-grammar",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ce1fea02a7557b0ee5554692790e0a32ab4e66d9c809903b6a32c75d6451fa10",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cecbe8b300c77150aae65fee9b3a2d3f3f0fdf418d9126bf75cdc43b7af4aae4",
     "qa": "pass"
    }
   ]
@@ -672,6 +706,23 @@
    {
     "voice": "m",
     "sha256": "36c319129305ba651c1b6330f7c8336393fd502962bb4cc10b05641c5658027c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "134defe88cd86157f73f": {
+  "text": "kertben",
+  "chars": 7,
+  "bundle": "p10-grammar",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c4c2177795cda554f37b4657e4fca0e34274976c6650248b174d8b0eae87117c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2a27de426e7672f0d2f3e81bf694e146b7474f22239c1a6352b18850e9048f27",
     "qa": "pass"
    }
   ]
@@ -6081,6 +6132,23 @@
    }
   ]
  },
+ "b4a033f87cd14c34bdb3": {
+  "text": "házban",
+  "chars": 6,
+  "bundle": "p10-grammar",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4a54311ec047bf27cc76ea5575591e14ea0cc283b59dea8841be5fcb1300e894",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4f10f7fd4b8c7419733aceb215f5c268f991f748b1b15df64874af705df3c4b3",
+    "qa": "pass"
+   }
+  ]
+ },
  "b4f2cb3de443b2a3a3f9": {
   "text": "kirándul",
   "chars": 8,
@@ -7022,6 +7090,23 @@
    {
     "voice": "m",
     "sha256": "89a459cbba8c2e344c5ebb95ed7da10be56c52406cf8075b8911117ae005d0fd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cff0b53e4a167e9db935": {
+  "text": "boltban",
+  "chars": 7,
+  "bundle": "p10-grammar",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3a4523c3e807b5515b845b8644c10d8a92d9678e040bfa547d441e42dbe1ce7b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "80806e9db1d9dbc0ed646d8b78ff9d0a4428e12604935a509af22675d7590647",
     "qa": "pass"
    }
   ]

@@ -270,6 +270,12 @@ test('a drill’s sentence can be tapped only after the answer', async ({ page }
   await expect(popover(page)).toBeVisible();
 });
 
+test('a grammar page has tappable examples and one keyboard switch', async ({ page }) => {
+  await page.goto('/grammar/inessive');
+  await expect(page.locator('main [data-at]').first()).toBeVisible();
+  await expect(keyboardSwitch(page)).toHaveCount(1);
+});
+
 test('checkpoints and the placement test start with nothing to tap', async ({ page }) => {
   await page.goto('/assess/a1-assessment');
   await expect(page.locator('[data-exercise-type]').first()).toBeVisible();
