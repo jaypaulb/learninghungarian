@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 
 /**
@@ -304,5 +304,77 @@ const course = {
   }
 };
 
+const examParts = (/** @type {any} */ section) => section.parts ?? [];
+
+/** @type {ContentType} */
+const exams = {
+  name: 'exams',
+  folders: ['exams'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'exams');
+    const papers = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return papers;
+    const ids = new Set();
+    for (const dir of readdirSync(root).sort()) {
+      const dirPath = join(root, dir);
+      if (!statSync(dirPath).isDirectory()) continue;
+      for (const f of readdirSync(dirPath).sort()) {
+        if (!f.endsWith('.yaml')) continue;
+        const file = join(dirPath, f);
+        const parsed = examSchema.safeParse(loadYaml(file));
+        if (!parsed.success) {
+          throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+        }
+        const paper = parsed.data;
+        if (paper.exam !== dir) throw new Error(`${file}: exam ${paper.exam} != directory ${dir}`);
+        if (ids.has(paper.id)) throw new Error(`${file}: duplicate exam id ${paper.id}`);
+        ids.add(paper.id);
+        if (paper.status === 'draft' && !includeDrafts) continue;
+        papers.push({ ...paper, file });
+      }
+    }
+    return papers;
+  },
+
+  async importAll(client, papers) {
+    for (const p of papers) {
+      const hash = contentHash({ passRule: p.passRule, sections: p.sections });
+      const row = (await client.query('SELECT content_version, content_hash FROM exams WHERE id=$1', [p.id])).rows[0];
+      guardVersion('exam', p.id, p.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO exams (id, exam, level, title, description, status, content_version, content_hash, pass_rules)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+         ON CONFLICT (id) DO UPDATE SET exam=$2, level=$3, title=$4, description=$5, status=$6,
+           content_version=$7, content_hash=$8, pass_rules=$9`,
+        [p.id, p.exam, p.level ?? null, p.title, p.description ?? null, p.status, p.version, hash, JSON.stringify(p.passRule)]
+      );
+      await client.query('DELETE FROM exam_sections WHERE exam_id=$1', [p.id]);
+      for (let i = 0; i < p.sections.length; i++) {
+        const { id, kind, title, minutes, points, ...payload } = p.sections[i];
+        if (kind === 'listening') {
+          payload.parts = payload.parts.map((/** @type {{ audioText: string }} */ part) => ({
+            ...part,
+            audioUrl: withAudio(part.audioText, `${p.file} ${id}`)
+          }));
+        }
+        await client.query(
+          'INSERT INTO exam_sections (exam_id, id, position, kind, title, minutes, points, payload) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
+          [p.id, id, i, kind, title, minutes, points, JSON.stringify(payload)]
+        );
+      }
+    }
+    return `${papers.length} exams`;
+  },
+
+  audioStrings(papers) {
+    return papers.flatMap((/** @type {any} */ p) =>
+      p.sections.flatMap((/** @type {any} */ s) =>
+        examParts(s).flatMap((/** @type {any} */ part) => (part.audioText ? [{ text: part.audioText, voices: 'paired' }] : []))
+      )
+    );
+  }
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course];
+export const contentTypes = [course, exams];

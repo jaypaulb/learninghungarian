@@ -1,9 +1,10 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   let confirming = $state(false);
 </script>
 
-<svelte:head><title>Your account · Magyarul</title></svelte:head>
+<Meta title="Your account · Magyarul" description="Your Magyarul account and data." path="/account" noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Back</a>

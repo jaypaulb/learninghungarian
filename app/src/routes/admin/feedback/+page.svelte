@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   const statusCls: Record<string, string> = {
     new: 'bg-amber-100 text-amber-800',
@@ -8,7 +9,7 @@
   };
 </script>
 
-<svelte:head><title>Feedback triage · Magyarul</title></svelte:head>
+<Meta title="Feedback triage · Magyarul" description="Administration." path="/admin/feedback" noindex />
 
 <main class="mx-auto max-w-4xl px-4 py-8 md:px-8">
   <a href="/" class="text-sm text-teal-700 hover:underline">&larr; Home</a>

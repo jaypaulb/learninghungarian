@@ -1,15 +1,19 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import type { AnswerClass } from '$lib/engine/validate';
+  import type { SelfGrade } from '$lib/engine/scheduler';
+  import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
+  import GradeButtons from './GradeButtons.svelte';
 
-  let { payload, onResult }: { payload: { front: string; back: string; audioUrl?: string }; onResult?: (r: AnswerClass) => void } = $props();
+  let { payload, onResult }: { payload: { front: string; back: string; audioUrl?: string }; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
 
   let flipped = $state(false);
   let graded = $state(false);
 
-  function grade(knewIt: boolean) {
+  function grade(result: AnswerClass, selfGraded?: SelfGrade) {
     graded = true;
-    onResult?.(knewIt ? 'correct' : 'wrong');
+    onResult?.(result, { ...newAnswerEvent($page.data.user?.id), selfGraded });
   }
 </script>
 
@@ -38,10 +42,7 @@
   </button>
   {#if flipped && !graded}
     <p class="mt-2 text-center text-xs text-slate-600">Be honest: this schedules when you'll see the word again.</p>
-    <div class="mt-1 flex justify-center gap-3">
-      <button onclick={() => grade(false)} class="min-h-9 rounded-md border border-red-300 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50">Didn't know</button>
-      <button onclick={() => grade(true)} class="min-h-9 rounded-md border border-emerald-300 px-3 py-1.5 text-sm text-emerald-700 hover:bg-emerald-50">Knew it</button>
-    </div>
+    <div class="mt-1"><GradeButtons onGrade={grade} /></div>
   {:else if graded}
     <p class="mt-2 text-center text-sm text-slate-600" role="status" data-testid="feedback">
       Saved! This word will come back for review at the right time.

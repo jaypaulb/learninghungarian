@@ -15,6 +15,7 @@ export function normalize(s: string): string {
   // Trailing sentence punctuation must never fail a learner ("Ők tanárok."
   // vs "Ők tanárok" — MoE review finding).
   return s
+    .normalize('NFC') // some keyboards send a letter and its accent separately
     .trim()
     .toLowerCase()
     .replace(/\s+/g, ' ')

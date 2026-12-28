@@ -1,13 +1,11 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
   import { DESTINATIONS } from '$lib/features';
   const area = $derived(DESTINATIONS.find((d) => d.href === $page.url.pathname));
 </script>
 
-<svelte:head>
-  <title>{area?.label} · Magyarul</title>
-  <meta name="robots" content="noindex" />
-</svelte:head>
+<Meta title="{area?.label} · Magyarul" description="This part of the course is not built yet." path={$page.url.pathname} noindex />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">{area?.label} <span lang="hu" class="font-normal text-text-muted">{area?.hu}</span></h1>
