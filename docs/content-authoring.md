@@ -122,7 +122,7 @@ level: A2                   # the hub groups by it
 version: 1                  # bump when a frame changes
 status: draft               # draft drills never reach production; the ladder is the same as for lessons
 srs: ["grammar:vowel-harmony-ban-ben"]   # optional: review cards of lessons that every answer reviews
-sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §2.5"]
+sources: ["Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"]
 frames:
   - id: i-am
     ask: form               # the learner types the word with the right ending
@@ -374,7 +374,7 @@ skill: inessive-superessive
 version: 1
 status: reviewed
 sources:
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
 provenance:
   authoredBy: "claude-sonnet-5-6"
   validatedBy: "codex (OpenAI)"
@@ -430,6 +430,10 @@ blocks:
         pair of endings, -ba and -be, without the n.
 ```
 
+## Citing sources
+
+Cite the book and, only where its published table of contents confirms it, a chapter by its title; `content:qa` refuses a section, page, chapter or unit number that is not listed, with where it was seen, in `app/content/verified-citations.txt`.
+
 ## Skill tags
 
 `app/content/skills.yaml` lists what exercises train: `id`, `name`, `level` and the `lesson` that teaches it. A lesson sets `defaultSkills: [tag]` for all its exercises, and an exercise that trains something else replaces that with `skills: [tag, ...]`. Checkpoint exercises each set `skills`. An unknown tag stops the import, and the database tests fail if a published exercise has none. Tags are not learner-visible, so changing them needs no `version` bump. Never rename an id: learners' scores are stored under it.
@@ -453,6 +457,7 @@ blocks:
 | consistency | error | files only | one `srsItems` id with different payloads |
 | translation | warning | files only | an `example` block without English |
 | allowlist | error | files only | an entry without a reason |
+| citation | error | files only | a number in `sources` that is not on the verified list ([Citing sources](#citing-sources)), or a line of that list without where it was seen |
 | spelling | error | language service (`scripts/dev-setup.sh --with-nlp`) | a word hunspell does not know |
 | recognition | warning | database with a dictionary | a word the dictionary lacks, also under the service's lemma. A note to look at, not proof of a mistake |
 | numeral | warning | database with a dictionary | a plural noun after a numeral |
@@ -503,8 +508,8 @@ skills: [reading, listening, speaking]   # which of the 4 skills it trains
 minutes: 20
 prerequisites: [a1-alphabet]             # lesson ids that unlock this one
 sources:                 # REQUIRED before status: reviewed — cite real references
-  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §…"
-  - "MagyarOK A1 (Szita/Pelcz), unit 1"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "MagyarOK A1+ (Szita/Pelcz), chapter “Találkozás”"
 provenance:              # added when MoE validation passes
   authoredBy: "claude-opus-4-8"
   validatedBy: "codex (OpenAI)"
