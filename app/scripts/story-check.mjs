@@ -44,8 +44,12 @@ const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'is', 'in', 'on'
 
 const FILLERS = new Set(['to', 'of', 'or', 'and']);
 
-/** Numbers are built, not learned one by one, at the levels of the listening drills: to 100 A1, larger A2. */
-const numberLevel = (/** @type {string} */ word) => {
+/**
+ * Numbers are built, not learned one by one, at the levels of the listening drills: to 100 A1, larger A2.
+ * @param {string} word
+ * @returns {Level | null}
+ */
+const numberLevel = (word) => {
   const n = numberValue(word);
   return n === null ? null : n <= 100 ? 'A1' : 'A2';
 };
