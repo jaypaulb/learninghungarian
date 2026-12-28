@@ -16,6 +16,15 @@ export function resolveSttProvider(): 'whisper' | 'mock' {
   return 'mock';
 }
 
+/** Whether a recording can be checked: not on a production server without a speech backend. */
+export function speechAvailable(): boolean {
+  try {
+    return !!resolveSttProvider();
+  } catch {
+    return false;
+  }
+}
+
 export async function transcribe(audio: Blob, mockTranscript?: string): Promise<SttResult> {
   const provider = resolveSttProvider();
   if (provider === 'mock') {
