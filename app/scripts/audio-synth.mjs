@@ -1,9 +1,11 @@
 // The paid ElevenLabs calls and the ffmpeg work on a new clip, shared by
 // generate-audio.mjs and audio-qa.mjs.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { accessSync, constants, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { audioId, dialogueLines, MODEL, PIPER_VOICES, textParts, VOICES } from './audio-lib.mjs';
+import { sha256File } from './audio-manifest.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
 // Checked before it goes near a header: Node's error for a bad header value prints the value.
@@ -34,6 +36,16 @@ export async function api(/** @type {string} */ path, /** @type {RequestInit} */
     }
     const reason = REASONS[res.status] ?? (res.status >= 500 ? 'server error' : 'request failed');
     throw new Error(`ElevenLabs ${res.status} (${reason}) for ${path}${res.status >= 500 ? unknown : ''}`);
+  }
+}
+
+/** The month's allowance. Node's error for bad JSON prints part of the answer, so it is not passed on. */
+export async function subscription() {
+  const body = String(await api('user/subscription'));
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new Error('ElevenLabs: the answer for user/subscription is not JSON');
   }
 }
 
@@ -86,20 +98,35 @@ function takeFiles(/** @type {string} */ voice, /** @type {string} */ text, /** 
   return parts.length === 1 ? [{ part: parts[0], file: raw }] : parts.map((part) => ({ part, file: join(`${raw}.parts`, `${audioId(part)}.mp3`) }));
 }
 
+/**
+ * Whether a paid download is here. Its checksum is written before it, so a file cut off by a kill or a full
+ * disk is refused, never used and never silently bought again. One without a checksum was put here by hand.
+ */
+function kept(/** @type {string} */ file) {
+  if (!existsSync(file)) return false;
+  if (existsSync(`${file}.sha256`) && readFileSync(`${file}.sha256`, 'utf8') !== sha256File(file)) {
+    throw new Error(`${file} is not the download that was paid for: it is cut off or changed. Delete it to buy it again.`);
+  }
+  return true;
+}
+
 /** The characters still to pay for to have the take `raw`: a kept download, or a kept part of one, costs nothing. */
-export const unpaid = (/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) =>
-  existsSync(raw) ? 0 : takeFiles(voice, text, raw).reduce((n, { part, file }) => n + (existsSync(file) ? 0 : part.length), 0);
+export function unpaid(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
+  if (kept(raw)) return 0;
+  const missing = new Map(takeFiles(voice, text, raw).filter(({ file }) => !kept(file)).map(({ part, file }) => [file, part.length]));
+  return [...missing.values()].reduce((n, chars) => n + chars, 0); // parts with the same words share a file
+}
 
 /** Buy what is still missing of a take of `text`, one part after the other, and leave the whole take in `raw`. */
 export async function buyTake(/** @type {string} */ voice, /** @type {string} */ text, /** @type {string} */ raw) {
+  if (kept(raw)) return;
   const files = takeFiles(voice, text, raw);
   for (const { part, file } of files) {
-    if (existsSync(file)) continue;
+    if (kept(file)) continue;
     mkdirSync(dirname(file), { recursive: true });
-    accessSync(dirname(file), constants.W_OK); // a download that cannot be saved would be paid for in vain
     const audio = await synth(voice, part);
-    writeFileSync(`${file}.part`, audio);
-    renameSync(`${file}.part`, file);
+    writeFileSync(`${file}.sha256`, createHash('sha256').update(audio).digest('hex'));
+    writeFileSync(file, audio);
   }
   if (files.length === 1) return;
   try {
@@ -114,6 +141,21 @@ export async function buyTake(/** @type {string} */ voice, /** @type {string} */
 export function dropTake(/** @type {string} */ raw) {
   rmSync(`${raw}.parts`, { recursive: true, force: true });
   rmSync(raw, { force: true });
+  rmSync(`${raw}.sha256`, { force: true });
+}
+
+/** One run at a time per folder of downloads: a second one could buy the same clip, or save over the manifest. */
+export function lockDownloads(/** @type {string} */ dir) {
+  const lock = join(dir, 'lock');
+  mkdirSync(dir, { recursive: true });
+  try {
+    writeFileSync(lock, String(process.pid), { flag: 'wx' });
+  } catch (e) {
+    if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'EEXIST') throw e;
+    throw new Error(`Another audio run (process ${readFileSync(lock, 'utf8')}) is using ${dir}. If it is no longer running, delete ${lock}.`);
+  }
+  process.on('exit', () => rmSync(lock, { force: true }));
+  for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(1));
 }
 
 // eleven_v3 sometimes appends a long silence then a stray breath/sound after short words.

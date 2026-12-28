@@ -103,7 +103,7 @@ describe('audio:generate', () => {
       mock,
       `import { appendFileSync, readFileSync } from 'node:fs';
       globalThis.fetch = async (url, init) => {
-        if (init.method !== 'POST') return new Response('{"character_count":0,"character_limit":100000}');
+        if (init.method !== 'POST') return new Response(process.env.ALLOWANCE ?? '{"character_count":0,"character_limit":100000}');
         appendFileSync(${JSON.stringify(posts)}, 'x');
         if (url.includes('text-to-dialogue')) appendFileSync(${JSON.stringify(posts)} + '.dialogue', init.body);
         ${speech}
@@ -148,12 +148,25 @@ describe('audio:generate', () => {
     // repair the kept downloads; the next run must not buy those again
     const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
     for (const f of kept) cpSync(clip, join(env.AUDIO_RAW_DIR, f));
+    const refused = generate(`return new Response('')`);
+    expect(refused).toMatchObject({ status: 1, posts: 0 });
+    expect(refused.output).toContain('not the download that was paid for');
+    for (const f of kept) rmSync(join(env.AUDIO_RAW_DIR, `${f}.sha256`));
     const again = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
     expect(again.output).toContain('Audio OK');
     const clips = Object.values(loadManifest(env.AUDIO_MANIFEST) as Record<string, { files: unknown[] }>).flatMap((e) => e.files);
     expect(again.posts).toBe(clips.length - kept.length);
     expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual([]);
   }, 60_000);
+
+  it('refuses a second run in the same folder of downloads, and leaves its lock', () => {
+    writeFileSync(join(env.AUDIO_RAW_DIR, 'lock'), '123');
+    const run = generate(`return new Response('')`);
+    expect(run).toMatchObject({ status: 1, posts: 0 });
+    expect(run.output).toContain('Another audio run (process 123)');
+    expect(readdirSync(env.AUDIO_RAW_DIR)).toEqual(['lock']);
+    rmSync(join(env.AUDIO_RAW_DIR, 'lock'));
+  });
 
   it('buys a dialogue of an exam as one clip, its lines in turn in the two voices', () => {
     mkdirSync(join(content, 'exams', 'ecl'), { recursive: true });
@@ -191,6 +204,11 @@ describe('audio:generate', () => {
     writeFileSync(sent, '');
     const answer = `appendFileSync(${JSON.stringify(sent)}, JSON.parse(init.body).text + '\\0'); return new Response(readFileSync(${JSON.stringify(tones)}[JSON.parse(init.body).text.startsWith('há') ? 1 : 0]));`;
 
+    const secret = generate(answer, { ALLOWANCE: 'body-that-must-not-show' });
+    expect(secret).toMatchObject({ status: 1, posts: 0 });
+    expect(secret.output).toContain('is not JSON');
+    expect(secret.output).not.toContain('body-that');
+
     // the last part fails in both voices
     const failed = generate(`if (JSON.parse(init.body).text.startsWith('há')) return new Response('', { status: 502 }); ${answer}`);
     expect(failed.status).not.toBe(0);
@@ -213,5 +231,17 @@ describe('audio:generate', () => {
     expect(Math.abs(pauses[0][1] - 0.7)).toBeLessThan(0.1);
     expect(Math.abs(Number(log.match(/Duration: 00:00:([\d.]+)/)![1]) - 4.3)).toBeLessThan(0.2); // and the long tone follows
     expect(log).toContain('44100 Hz, mono');
+  }, 60_000);
+
+  it('counts and buys two parts with the same words once', () => {
+    const passage = `${'szó '.repeat(300)}vége.`; // 1,205 characters
+    writeFileSync(
+      join(content, 'exams', 'ecl', 'y.yaml'),
+      readFileSync(join(content, 'exams', 'ecl', 'y.yaml'), 'utf8').replace(/audioText: ".*?"/, `audioText: ${JSON.stringify(`${passage}\n\n${passage}`)}`)
+    );
+    const clip = resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!);
+    const run = generate(`return new Response(readFileSync(${JSON.stringify(clip)}))`);
+    expect(run).toMatchObject({ status: 0, posts: 2 }); // one for each voice
+    expect(run.output).toContain('2 clips to add, 2410 characters');
   }, 60_000);
 });

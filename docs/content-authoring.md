@@ -745,7 +745,7 @@ docker run -d --name lh-whisper -p 127.0.0.1:9000:9000 -e ASR_MODEL=small -e ASR
 With a free graphics card use the tag `v1.10.0-gpu`, `--gpus all` and
 `ASR_MODEL=large-v3`. Strings of three words or more pass at a word error rate of
 0.15 or less, and only if the last word is heard (a clipped ending is what a bad
-cut does). One and two words are not judged by the transcript, which is
+cut does), of the whole and of each part of a long text. One and two words are not judged by the transcript, which is
 unreliable for them, but by their length (0.4 to 3.5 s, without the 0.5 s padding of generated clips)
 and pauses (none over 0.6 s inside). The verdict is kept per file in the manifest (`qa`):
 
@@ -770,7 +770,9 @@ clips and every `listen` clip to `dist-audio/listen/` for a person to hear.
 blank lines after the end of a sentence, and joined into one clip with a pause of about 0.7 s. A longer passage without such a blank line
 stays whole, and one over 5,000 is refused, so put blank lines in a long talk.
 If a part fails, it is not sent again in that run and no other clip is started; the parts already
-paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones.
+paid for wait in `app/dist-audio/raw/`, and the next run buys only the missing ones. A download that does not
+match the checksum written beside it is refused until you delete it. A second run in the same folder is refused
+while the file `lock` is there; after a kill, delete that file.
 
 **Quota guard.** Before it sends anything, `audio:generate` reads the month's
 allowance from ElevenLabs and refuses to start if this run would take use past

@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // plain-JS modules shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { group, judge, parseSilence, shortClipProblems, wordErrorRate, words } from '../../../../scripts/audio-qa.mjs';
+import { cutParts, group, judge, parseSilence, shortClipProblems, wordErrorRate, words } from '../../../../scripts/audio-qa.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { addClip, loadManifest, saveManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';
@@ -33,6 +33,15 @@ describe('comparing text and transcript', () => {
       expect(words(heard)).toEqual(words(text));
     expect(words('5-en vagyunk, 5-kor jövünk')).toEqual(['öten', 'vagyunk', 'ötkor', 'jövünk']);
     expect(judge('Augusztus huszadikán nagy tűzijáték van a Duna fölött.', 'Augustus 20-án nagy tűzi játék van a Duna fölött.', audio(3)).ok).toBe(true);
+  });
+  it('hears whether a part of a long text was cut off, wherever it ends', () => {
+    const part = (w: string) => `${`${w} szó `.repeat(130)}${w} vége.`;
+    const [a, b, c] = ['első', 'másik', 'utolsó'].map(part);
+    const text = [a, b, c].join('\n\n');
+    expect(cutParts(text, text)).toEqual([]);
+    expect(cutParts(text, [a, b.slice(0, -100), c].join(' '))).toEqual([2]);
+    expect(judge(text, [a.replace(' vége.', ''), b, c].join(' '), audio(200))).toMatchObject({ ok: false, why: 'end of part 1 not heard' });
+    expect(cutParts('Rövid.\n\nSzöveg.', 'rövid')).toEqual([]); // one part: judged by its last word
   });
   it('counts missing, added and changed words', () => {
     expect(wordErrorRate('Ma nem megyek haza.', 'Ma nem megyek')).toBe(0.25);
@@ -175,6 +184,7 @@ describe('audio:qa', () => {
     expect(broken.output).toContain('paid download is kept');
     const raw = join(dir, 'raw', `qa-f-${id}.mp3`);
     copyFileSync(good, raw); // repaired
+    rmSync(`${raw}.sha256`);
     expect(qa(['--regen'], [bad(1), right, right])).toMatchObject({ status: 0, bought: 1 });
     expect(clips()[0]).toMatchObject({ qa: 'pass', tries: 1 });
   }, 60_000);
@@ -188,7 +198,7 @@ describe('audio:qa', () => {
     expect(broken).toMatchObject({ bought: 2 });
     expect(broken.output).toContain('paid parts are kept');
     const parts = join(dir, 'raw', `qa-f-${id}.mp3.parts`);
-    for (const f of readdirSync(parts)) copyFileSync(good, join(parts, f)); // repaired
+    for (const f of readdirSync(parts)) f.endsWith('.sha256') ? rmSync(join(parts, f)) : copyFileSync(good, join(parts, f)); // repaired
     expect(qa(['--regen'], [bad(1), bad(2), bad(3)])).toMatchObject({ status: 0, bought: 2 });
     expect(clips()[0]).toMatchObject({ qa: 'listen', tries: 3 });
     expect(readdirSync(join(dir, 'raw'))).toEqual([]); // a used take leaves no parts for the next
