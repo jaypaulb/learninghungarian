@@ -52,6 +52,16 @@
     </div>
   {/key}
 
+  {#if data.words.length > 0}
+    <section aria-labelledby="table-words" class="mt-6">
+      <h2 id="table-words" class="text-lg font-semibold text-text-strong">Words in the tables</h2>
+      <p class="mt-1 text-sm text-text-muted">Their pages in the dictionary:</p>
+      <ul class="flex flex-wrap gap-x-5">
+        {#each data.words as word (word.lemma)}<li><a href={word.path} lang="hu" class={link}>{word.lemma}</a></li>{/each}
+      </ul>
+    </section>
+  {/if}
+
   {#if data.items.length > 0}
     <section aria-labelledby="practise" class="mt-8">
       <h2 id="practise" class="text-lg font-semibold text-text-strong">Practise this</h2>
