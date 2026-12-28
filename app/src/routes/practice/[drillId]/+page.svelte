@@ -20,12 +20,22 @@
     {#if !data.user}· You are not signed in, so your answers are not kept.{/if}
   </p>
 
-  <KeyboardSwitch />
+  {#if !data.drill.sounds}<KeyboardSwitch />{/if}
 
   {#if data.items.length > 0}
     {#key data.items}
       <DrillRound drillId={data.drill.id} items={data.items} onAgain={() => invalidate('drill:round')} />
     {/key}
+  {:else if data.drill.sounds}
+    <div class="mt-6 rounded-xl bg-card p-5 shadow-md" data-testid="checking">
+      <h2 class="text-lg font-semibold text-text-strong">Being checked by native speakers</h2>
+      <p class="mt-2 leading-relaxed">
+        Here you will hear words that differ in one sound, in several voices, and say which one you heard. A clip that
+        blurs the difference would teach you the wrong thing, so a native listener confirms every clip first. Until
+        then there is nothing to play.
+      </p>
+      <a href="/practice" class="mt-2 inline-flex min-h-11 items-center font-semibold text-action underline">Try another drill</a>
+    </div>
   {:else}
     <p class="mt-6">This drill has nothing to ask at the moment. Please try another one.</p>
   {/if}

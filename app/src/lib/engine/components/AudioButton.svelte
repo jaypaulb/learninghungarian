@@ -2,7 +2,8 @@
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
   // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
-  let { src, label = 'Play audio', compact = false, onFail }: { src: string; label?: string; compact?: boolean; onFail?: () => void } = $props();
+  // oneVoice: play this very file, whichever voice the visitor chose
+  let { src, label = 'Play audio', compact = false, oneVoice = false, onFail }: { src: string; label?: string; compact?: boolean; oneVoice?: boolean; onFail?: () => void } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
   let failed = $state(false);
@@ -28,7 +29,7 @@
 
 <audio
   bind:this={audio}
-  src={withBase(forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
+  src={withBase(oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL)}
   preload="none"
   onplay={() => (playing = true)}
   onended={() => (playing = false)}

@@ -6,7 +6,7 @@ import { answered, askAgain, coverage, estimate, flagged, settle, type Place } f
 /** The page on the site that shows a place, if there is one. Stories get theirs with the reader. */
 function href({ kind, ownerId, file }: Place): string | null {
   if (kind === 'lesson') return `${file?.endsWith('_assessment.yaml') ? '/assess' : '/learn'}/${ownerId}`;
-  const area: Record<string, string> = { grammar: '/grammar', drills: '/practice', exams: '/exams', scenarios: '/speak', writing: '/write' };
+  const area: Record<string, string> = { grammar: '/grammar', drills: '/practice', audio: '/practice', exams: '/exams', scenarios: '/speak', writing: '/write' };
   if (kind === 'placement') return '/placement';
   return area[kind] ? `${area[kind]}/${ownerId}` : null;
 }

@@ -208,3 +208,41 @@ describe('certainForm', () => {
     expect(certainForm(rows, frame)).toEqual({ problem });
   });
 });
+
+describe('sound pairs', () => {
+  const pair = [{ hu: 'kor', en: 'age' }, { hu: 'kór', en: 'disease' }];
+  const hear = { id: 'which', ask: 'hear', pairs: [pair] };
+
+  it('want every voice for each word, and one row a word for the listener, with the other word beside it', () => {
+    const docs = discover({ frames: [hear, { ...hear, id: 'same', ask: 'same' }] });
+    expect(type.audioStrings(docs)).toContainEqual({ text: 'kór', voices: 'every' });
+    // Also wanted by a lesson: every voice still.
+    const both = [{ ...type, audioStrings: () => [{ text: 'a', voices: 'every' }, { text: 'a', voices: 'paired' }], discover: () => docs }];
+    expect(collectAudio('unused', both as never)).toEqual([{ text: 'a', voices: 'every' }]);
+    expect(type.clips!(docs)).toMatchObject([{ text: 'kor', en: 'age\nnot “kór” (disease)', owner: 'd' }, { text: 'kór', en: 'disease\nnot “kor” (age)' }]);
+  });
+
+  it.each([
+    ['two sounds that differ', [{ hu: 'csikós', en: 'a' }, { hu: 'csíkos', en: 'b' }], /do not differ in exactly one sound/],
+    ['two spellings of one sound', [{ hu: 'folyt', en: 'a' }, { hu: 'fojt', en: 'b' }], /do not differ in exactly one sound/],
+    ['a sound too many', [{ hu: 'kor', en: 'a' }, { hu: 'korr', en: 'b' }, { hu: 'kór', en: 'b' }], /pairs/],
+    ['more than a word', [{ hu: 'a kor', en: 'a' }, { hu: 'a kór', en: 'b' }], /single words/]
+  ])('are refused with %s', (_, bad, message) => {
+    expect(() => discover({ frames: [{ ...hear, pairs: [bad] }] })).toThrow(message);
+  });
+
+  it('are refused when listed twice', () => {
+    expect(() => discover({ frames: [{ ...hear, pairs: [pair, [...pair].reverse()] }] })).toThrow(/the same pair twice/);
+  });
+
+  it('are 80 in the content, for every vowel, and none is a word kept off the site', () => {
+    const drills = type.discover('content', { includeDrafts: false }).filter((d: any) => d.frames[0].ask === 'hear');
+    const pairs = drills.flatMap((d: any) => d.frames[0].pairs.map((p: { hu: string }[]) => p.map((w) => w.hu)));
+    expect(pairs).toHaveLength(80);
+    for (const d of drills) expect(d.frames.find((f: any) => f.ask === 'same').pairs, d.id).toEqual(d.frames[0].pairs);
+    for (const [short, long] of ['aá', 'eé', 'ií', 'oó', 'öő', 'uú', 'üű'])
+      expect(pairs.some(([a, b]: string[]) => a !== b && a.replace(short, long) === b), short + long).toBe(true);
+    const excluded = readFileSync('content/wordlists/excluded.tsv', 'utf8').split('\n').map((l) => l.split('\t')[0]);
+    expect(pairs.flat().filter((w: string) => excluded.includes(w))).toEqual([]);
+  });
+});

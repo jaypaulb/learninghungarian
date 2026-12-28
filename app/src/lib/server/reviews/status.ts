@@ -22,6 +22,18 @@ export async function confirmedShare(kind: string, ownerId: string): Promise<num
   return row ? row.ok / row.total : 0;
 }
 
+/** The clips of an owner whose latest review is `ok`: the only ones a learner may hear. `voice` is their folder. */
+export async function confirmedClips(ownerId: string): Promise<{ word: string; voice: string; url: string }[]> {
+  const { rows } = await getDb().execute<{ word: string; voice: string; url: string }>(sql`
+    SELECT i.hu AS word, split_part(i.audio_url, '/', 3) AS voice, i.audio_url AS url
+    FROM review_items i
+    JOIN LATERAL (SELECT verdict FROM content_reviews c
+                  WHERE c.content_hash = i.content_hash AND c.dismissed_at IS NULL
+                  ORDER BY c.id DESC LIMIT 1) r ON r.verdict = 'ok'
+    WHERE i.current AND i.kind = 'audio' AND i.owner_id = ${ownerId}`);
+  return rows;
+}
+
 export const isVerified = async (kind: string, ownerId: string) => (await confirmedShare(kind, ownerId)) === 1;
 
 /** The ids of every verified owner of a kind, for lists. */

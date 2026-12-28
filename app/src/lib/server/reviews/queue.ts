@@ -22,10 +22,10 @@ export const lockWording = (tx: Tx, hash: string) => tx.execute(sql`SELECT pg_ad
 
 /**
  * The next sentence nobody has judged, one per wording. `skip` holds the ids this reviewer passed
- * over; `owners` narrows the queue (tests).
+ * over; `clips` leaves only the sound clips, for a listener; `owners` narrows the queue (tests).
  */
-export async function nextItem(skip: number[] = [], owners?: string[]): Promise<QueueItem | null> {
-  const among = owners ? sql`AND i.owner_id IN ${owners}` : sql``;
+export async function nextItem(skip: number[] = [], owners?: string[], clips = false): Promise<QueueItem | null> {
+  const among = sql`${owners ? sql`AND i.owner_id IN ${owners}` : sql``} ${clips ? sql`AND i.kind = 'audio'` : sql``}`;
   const skipped = skip.length
     ? sql`AND content_hash NOT IN (SELECT content_hash FROM review_items WHERE id IN ${skip})`
     : sql``;
@@ -97,11 +97,11 @@ export async function recordReview(
     await lockWording(tx, found.contentHash);
     if (!(await stillReviewer(tx, reviewerId))) return 'forbidden';
     const [item] = await tx
-      .select({ hu: reviewQueueItems.hu, contentHash: reviewQueueItems.contentHash, state: stateOf(sql`review_items.content_hash`) })
+      .select({ kind: reviewQueueItems.kind, hu: reviewQueueItems.hu, contentHash: reviewQueueItems.contentHash, state: stateOf(sql`review_items.content_hash`) })
       .from(reviewQueueItems)
       .where(current);
     if (!item) return 'no-item';
-    const { state, ...wording } = item;
+    const { state, kind, ...wording } = item;
     if (state !== input.state) return 'stale';
     let correction: string | null = null;
     let note: string | null = null;
@@ -111,7 +111,8 @@ export async function recordReview(
       // The box starts with the sentence itself: left as it was, it proposes nothing.
       correction = c === item.hu ? null : c;
       note = n;
-      if (!correction && !note) return 'empty';
+      // A clip is good or it is not: there is no sentence to correct.
+      if (!correction && !note && kind !== 'audio') return 'empty';
     }
     await tx.insert(contentReviews).values({ itemId, reviewerId, verdict, correction, note, ...wording });
     return 'saved';

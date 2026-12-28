@@ -3,7 +3,7 @@ exam: ecl
 level: A2
 title: "ECL A2 mock exam 2"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, choose the heading that fits each short text (two headings are left over), then answer the questions about the article in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -244,7 +244,7 @@ sections:
           - { en: "how long you have to stay at home", hu: "meddig kell otthon maradnia" }
           - { en: "what you would like to ask your teacher for", hu: "mit szeretne kérni a tanárától" }
           - { en: "when you will come again", hu: "mikor megy újra" }
-        words: [40, 65]
+        words: [45, 55]
         model: "Kedves Tanárnő! Sajnos holnap nem tudok menni az órára, mert beteg vagyok. Nagyon fáj a torkom, és lázas vagyok. Az orvos szerint öt napig otthon kell maradnom. Kérem, írja meg, mi a házi feladat, mert itthon is szeretnék tanulni! Jövő kedden már megyek az órára. Köszönöm a segítségét! Üdvözlettel: Daniel Clark"
       - id: w2-holiday
         task: website comment
@@ -256,7 +256,7 @@ sections:
           - { en: "who you travelled with", hu: "kivel utazott" }
           - { en: "what you did there", hu: "mit csinált ott" }
           - { en: "what you liked or did not like", hu: "mi tetszett vagy mi nem tetszett Önnek" }
-        words: [40, 65]
+        words: [45, 55]
         model: "Júliusban egy hétig a Balatonnál voltam a családommal. Egy kis házban laktunk, közel a vízhez. Minden délelőtt úsztunk, délután pedig nagyot sétáltunk. Egyszer hajóval mentünk Tihanyba, és ott megnéztük a templomot. Nagyon tetszett, hogy a víz meleg volt. Az éttermek nem tetszettek, mert drágák voltak. Jövőre is szeretnénk odamenni!"
   - id: listening
     kind: listening

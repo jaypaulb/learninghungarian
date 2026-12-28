@@ -10,4 +10,6 @@ export type DrillItem = {
   /** Other right forms of the answer. */
   also?: string[];
   why?: string;
+  /** Whose recordings the item plays, where they are not made by a machine. */
+  credits?: { author: string; licence: string; licenceUrl?: string; url: string }[];
 };
