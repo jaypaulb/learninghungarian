@@ -147,18 +147,21 @@ export async function deckItem(word: Word, db: Tx | ReturnType<typeof getDb> = g
 export const isDictionaryCard = (srsItemId: string) => /^(vocab:)?dict:/.test(srsItemId);
 
 /**
- * Give the learner the card of a dictionary word, due now: the only way one is added, so that
- * MAX_DECK_WORDS holds. Calling it again changes nothing.
+ * Give the learner a card, due now: the only way one of a dictionary word is added, so that
+ * MAX_DECK_WORDS holds. Calling it again changes nothing. Other cards (a story's phrases) are not
+ * counted: there are only as many as the content has.
  */
 export async function addCard(tx: Tx, userId: string, srsItemId: string): Promise<void> {
   await lockUser(tx, userId);
   const mine = and(eq(userSrsState.userId, userId), eq(userSrsState.srsItemId, srsItemId));
   if ((await tx.select({ id: userSrsState.srsItemId }).from(userSrsState).where(mine)).length) return;
-  const [{ n }] = await tx
-    .select({ n: count() })
-    .from(userSrsState)
-    .where(and(eq(userSrsState.userId, userId), or(like(userSrsState.srsItemId, 'dict:%'), like(userSrsState.srsItemId, 'vocab:dict:%'))));
-  if (n >= MAX_DECK_WORDS) throw new TooManyWords();
+  if (isDictionaryCard(srsItemId)) {
+    const [{ n }] = await tx
+      .select({ n: count() })
+      .from(userSrsState)
+      .where(and(eq(userSrsState.userId, userId), or(like(userSrsState.srsItemId, 'dict:%'), like(userSrsState.srsItemId, 'vocab:dict:%'))));
+    if (n >= MAX_DECK_WORDS) throw new TooManyWords();
+  }
   await tx.insert(userSrsState).values({
     userId,
     srsItemId,
