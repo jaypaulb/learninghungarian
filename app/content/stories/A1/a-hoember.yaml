@@ -1,0 +1,205 @@
+id: story-a-hoember
+title: "A hóember"
+titleEn: "The snowman"
+level: A1
+series: budapest
+position: 16
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Esik a hó. A ház előtt minden fehér."
+    en: "It is snowing. Everything is white in front of the building."
+    tokens:
+      - { t: "Esik", g: "falls", lemma: "esik", parts: ["Es", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó", pos: "noun" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "minden", g: "everything", lemma: "minden", pos: "pron" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+  - id: s2
+    hu: "David levest főz."
+    en: "David is making soup."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "főz", g: "makes", lemma: "főz" }
+  - id: s3
+    hu: "– Emma, hol van a répa?"
+    en: "\"Emma, where is the carrot?\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+  - id: s4
+    hu: "– Nincs a hűtőben?"
+    en: "\"Isn't it in the fridge?\""
+    tokens:
+      - { t: "Nincs", g: "isn't", lemma: "nincs" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hűtőben", g: "fridge + in", lemma: "hűtő", parts: ["hűtő", "ben"] }
+  - id: s5
+    hu: "– Nincs. És hol van a kalap? És hol van a piros sál?"
+    en: "\"No, it isn't. And where is the hat? And where is the red scarf?\""
+    tokens:
+      - { t: "Nincs", g: "isn't", lemma: "nincs" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalap", g: "hat", lemma: "kalap" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sál", g: "scarf", lemma: "sál" }
+  - id: s6
+    hu: "Emma az ablak előtt áll."
+    en: "Emma is standing in front of the window."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablak", g: "window", lemma: "ablak" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s7
+    hu: "– David! A ház előtt áll egy férfi. Olyan, mint te!"
+    en: "\"David! There is a man standing in front of the building. He looks like you!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "Olyan", g: "such", lemma: "olyan" }
+      - { t: "mint", g: "like", lemma: "mint" }
+      - { t: "te", g: "you", lemma: "te" }
+  - id: s8
+    hu: "– Olyan, mint én?"
+    en: "\"Like me?\""
+    tokens:
+      - { t: "Olyan", g: "such", lemma: "olyan" }
+      - { t: "mint", g: "like", lemma: "mint" }
+      - { t: "én", g: "I (here: me)", lemma: "én", pos: "pron" }
+  - id: s9
+    hu: "– Igen! Kalap, piros sál és egy nagy narancssárga orr!"
+    en: "\"Yes! A hat, a red scarf and a big orange nose!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Kalap", g: "hat", lemma: "kalap" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sál", g: "scarf", lemma: "sál" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "narancssárga", g: "orange", lemma: "narancssárga" }
+      - { t: "orr", g: "nose", lemma: "orr" }
+  - id: s10
+    hu: "– Az nem orr. Az a répa!"
+    en: "\"That's not a nose. That's the carrot!\""
+    tokens:
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "orr", g: "nose", lemma: "orr" }
+      - { t: "Az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+  - id: s11
+    hu: "A ház előtt egy nagy hóember áll. Lili is ott van."
+    en: "A big snowman is standing in front of the building. Lili is there too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "hóember", g: "snowman", lemma: "hóember" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s12
+    hu: "– Szia, apa! Ez itt te vagy!"
+    en: "\"Hi, Dad! This is you!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "apa", g: "dad", lemma: "apa" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s13
+    hu: "– Én? Ilyen szép vagyok?"
+    en: "\"Me? Am I this beautiful?\""
+    tokens:
+      - { t: "Én", g: "I (here: me)", lemma: "én", pos: "pron" }
+      - { t: "Ilyen", g: "so", lemma: "ilyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s14
+    hu: "Este mindenki levest eszik. Nincs répa a levesben, de a hóember nagyon szép!"
+    en: "In the evening, everyone eats soup. There is no carrot in the soup, but the snowman is very beautiful!"
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "répa", g: "carrot", lemma: "répa" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesben", g: "soup + in", lemma: "leves", parts: ["leves", "ben"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hóember", g: "snowman", lemma: "hóember" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is David looking for?"
+      options: ["A coat, a scarf and an egg", "A carrot, a hat and a scarf", "A hat, a bag and a carrot"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is standing in front of the building?"
+      options: ["A neighbour", "The postman", "A snowman"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is the snowman's nose?"
+      options: ["A carrot", "An apple", "A red scarf"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is missing from the soup?"
+      options: ["Salt", "The carrot", "Water"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Esik a hó.", en: "It is snowing." }
+  - { n: 2, hu: "Hol van a piros sál?", en: "Where is the red scarf?" }
+  - { n: 3, hu: "Olyan, mint te!", en: "He looks like you!" }
+  - { n: 4, hu: "Ilyen szép vagyok?", en: "Am I this beautiful?" }

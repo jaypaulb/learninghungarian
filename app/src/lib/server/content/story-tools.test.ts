@@ -114,5 +114,10 @@ describe('stories:review-prompt', () => {
     expect(prompt).toContain('kávét = coffee (object) (lemma kávé) [kávé|t]');
     expect(prompt).toContain('q1 (mcq): ');
     expect(prompt).toContain('sentence id | severity | problem | correction');
+    expect(prompt).not.toContain('picture: ');
+    const picture = (alt: string) => ({ file: 'stories/x.webp', alt, prompt: 'p', seed: 0 });
+    const pictured = reviewPrompt({ ...story, illustration: picture('The cover.'), sentences: [{ ...story.sentences[0], image: picture('A cat.') }] });
+    expect(pictured).toContain('cover picture: The cover.\n');
+    expect(pictured).toContain('picture above it: A cat.\n');
   });
 });
