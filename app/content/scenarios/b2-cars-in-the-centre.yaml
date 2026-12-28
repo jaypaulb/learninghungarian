@@ -1,0 +1,37 @@
+id: b2-cars-in-the-centre
+title: Cars in the city centre
+level: B2
+register: formal
+setting: A public meeting about a plan to close the city centre to cars.
+aiRole: "a member of the city council, who supports the plan"
+learnerRole: someone who lives in the city
+goals:
+  - say whether you support the plan
+  - give at least two reasons
+  - "respond to one of the councillor's arguments with a reason or an example"
+  - make one suggestion of your own
+opening:
+  hu: "Azt tervezzük, hogy kitiltjuk az autókat a belvárosból, mert így tisztább lesz a levegő. Önnek mi a véleménye a tervről?"
+  en: "We are planning to ban cars from the city centre, because the air will be cleaner that way. What is your opinion of the plan?"
+phrases:
+  - { hu: "Támogatom a tervet, mert most túl nagy a forgalom.", en: "I support the plan, because there is too much traffic now." }
+  - { hu: "Attól tartok, hogy az üzletek vevőket veszítenek.", en: "I'm afraid that the shops will lose customers." }
+  - { hu: Kevesebb autóval biztonságosabbak lennének az utcák., en: With fewer cars the streets would be safer. }
+  - { hu: "Mi lesz azokkal, akik nehezen járnak?", en: What will happen to people who have difficulty walking? }
+  - { hu: "Ez igaz, de a környező utcákban nagyobb lenne a forgalom.", en: "That's true, but there would be more traffic in the surrounding streets." }
+  - { hu: Előbb a tömegközlekedést kellene fejleszteni., en: Public transport should be improved first. }
+  - { hu: "Nem támogatom a tervet, mert szerintem nem oldaná meg a problémát.", en: "I don't support the plan, because I don't think it would solve the problem." }
+  - { hu: Több külföldi városban már bevált ez a megoldás., en: This solution has already worked in several cities abroad. }
+  - { hu: "Azt javaslom, hogy először csak hétvégén próbálják ki.", en: I suggest that you try it only at weekends first. }
+  - { hu: "Köszönöm, hogy meghallgatta a véleményemet.", en: Thank you for listening to my opinion. }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
+  - "This course, lesson a2-transport-travel (Transport & travel: where to, how, and a ticket)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

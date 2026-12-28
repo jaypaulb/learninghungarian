@@ -1,0 +1,37 @@
+id: b2-working-from-home
+title: Working from home or in the office?
+level: B2
+register: informal
+setting: The office kitchen. The company has just announced that everyone must come in every day from next month.
+aiRole: "a colleague you get on well with, who likes the new rule"
+learnerRole: an employee who has worked partly from home until now
+goals:
+  - say what you think of the new rule
+  - "give at least two reasons, one of them from your own experience"
+  - "respond to one of your colleague's arguments with a reason or an example"
+  - suggest a compromise
+opening:
+  hu: "Hallottad? Jövő hónaptól mindennap be kell jönnünk. Szerintem ez jó döntés, így könnyebb együtt dolgozni. Te mit gondolsz?"
+  en: "Have you heard? From next month we have to come in every day. I think it's a good decision: it's easier to work together this way. What do you think?"
+phrases:
+  - { hu: Szerintem ez hatalmas visszalépés., en: "I think it's a huge step backwards." }
+  - { hu: Otthon sokkal jobban tudok koncentrálni., en: I can concentrate much better at home. }
+  - { hu: Nekem naponta két órám megy el az utazásra., en: I spend two hours a day travelling. }
+  - { hu: "Bevallom, nekem hiányoztak a közös ebédek.", en: I admit I missed having lunch together. }
+  - { hu: "Az a baj, hogy otthon nehéz elválasztani a munkát a magánélettől.", en: "The trouble is that at home it's hard to separate work from private life." }
+  - { hu: "Értem, amit mondasz, de az eredmény nem attól függ, hol ülünk.", en: "I see what you're saying, but results don't depend on where we sit." }
+  - { hu: "Ha valamit gyorsan meg kell beszélni, arra ott a videóhívás.", en: "If something has to be discussed quickly, there are video calls for that." }
+  - { hu: "Mi lenne, ha hetente két napot otthonról dolgozhatnánk?", en: What if we could work from home two days a week? }
+  - { hu: "Az lenne a legjobb, ha minden csapat maga dönthetne erről.", en: It would be best if every team could decide this for itself. }
+  - { hu: "Ebben nem értünk egyet, de megértem az álláspontodat.", en: "We don't agree on this, but I understand your position." }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
+  - "This course, lesson b2-academic-professional (Presentations and meetings)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

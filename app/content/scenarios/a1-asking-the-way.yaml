@@ -1,0 +1,35 @@
+id: a1-asking-the-way
+title: Asking the way
+level: A1
+register: formal
+setting: "A street in the centre of Budapest. You are looking at a map, and a passer-by stops to help."
+aiRole: a passer-by who knows the area
+learnerRole: a visitor who does not know the way
+goals:
+  - "ask where one place is (a station or a museum, for example)"
+  - ask whether it is far
+  - "repeat one direction to check it (left, right or straight on)"
+opening:
+  hu: Jó napot kívánok! Segíthetek?
+  en: Good day! Can I help you?
+phrases:
+  - { hu: "Igen, köszönöm. Hol van a Keleti pályaudvar?", en: "Yes, thank you. Where is Keleti railway station?" }
+  - { hu: Hol van a Nemzeti Múzeum?, en: Where is the National Museum? }
+  - { hu: Messze van?, en: Is it far? }
+  - { hu: Egyenesen?, en: Straight on? }
+  - { hu: Balra?, en: Left? }
+  - { hu: Jobbra?, en: Right? }
+  - { hu: Van itt metró vagy busz?, en: Is there a metro or a bus here? }
+  - { hu: "Nem értem. Egy kicsit lassabban, kérem!", en: "I don't understand. A little more slowly, please!" }
+  - { hu: "Értem, köszönöm szépen!", en: "I see, thank you very much!" }
+  - { hu: Viszontlátásra!, en: Goodbye! }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a1-pronouns-questions (Personal pronouns & basic questions)"
+  - "This course, lesson a2-transport-travel (Transport & travel: where to, how, and a ticket)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

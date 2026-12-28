@@ -1,0 +1,37 @@
+id: b1-parent-teacher-talk
+title: "Talking to your child's teacher"
+level: B1
+register: formal
+setting: "A meeting for parents at a primary school. It is your turn to sit down with your child's class teacher."
+aiRole: "the child's class teacher"
+learnerRole: the parent of a ten-year-old pupil
+goals:
+  - ask how your child is doing in at least one subject
+  - describe one thing your child finds difficult
+  - ask how you can help at home
+  - "say what you will do at home, or suggest when to talk again"
+opening:
+  hu: "Jó napot kívánok! Örülök, hogy el tudott jönni. Miről szeretne beszélni?"
+  en: "Good day! I'm glad you were able to come. What would you like to talk about?"
+phrases:
+  - { hu: Hogy megy a fiamnak a matematika?, en: How is my son doing in maths? }
+  - { hu: Az olvasás még nehezen megy neki., en: He still finds reading difficult. }
+  - { hu: Otthon két nyelven beszélünk., en: We speak two languages at home. }
+  - { hu: "Úgy látom, hogy néha unatkozik az órákon.", en: It seems to me that he is sometimes bored in lessons. }
+  - { hu: Vannak barátai az osztályban?, en: Does he have friends in the class? }
+  - { hu: Hogyan tudnék neki otthon segíteni?, en: How could I help him at home? }
+  - { hu: Szüksége van különórára?, en: Does he need extra lessons? }
+  - { hu: Minden este olvasunk majd együtt., en: "We'll read together every evening." }
+  - { hu: Beszélhetnénk újra egy hónap múlva?, en: Could we talk again in a month? }
+  - { hu: "Köszönöm, hogy időt szánt rám.", en: Thank you for making time for me. }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-dative (To and for someone: the dative -nak/-nek)"
+  - "This course, lesson b1-conditional (The conditional: would, could and polite requests)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

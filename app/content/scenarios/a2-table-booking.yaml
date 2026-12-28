@@ -1,0 +1,35 @@
+id: a2-table-booking
+title: Booking a table by phone
+level: A2
+register: formal
+setting: You phone a restaurant to book a table for the weekend.
+aiRole: the person answering the phone at the restaurant
+learnerRole: "a customer, who can use an invented name"
+goals:
+  - say for how many people you want a table
+  - say the day and the time
+  - ask one question about the restaurant or the food
+  - give a name for the booking
+opening:
+  hu: "Kert Étterem, jó napot kívánok! Miben segíthetek?"
+  en: "Kert (Garden) Restaurant, good day! How can I help you?"
+phrases:
+  - { hu: Jó napot kívánok! Asztalt szeretnék foglalni., en: "Good day! I'd like to book a table." }
+  - { hu: Négy főre kérem., en: "For four people, please." }
+  - { hu: Szombat este hétre szeretném., en: "I'd like it for seven on Saturday evening." }
+  - { hu: Fél nyolc is jó., en: Half past seven is fine too. }
+  - { hu: Lehet kint ülni?, en: Is it possible to sit outside? }
+  - { hu: Van vegetáriánus étel is?, en: Do you have vegetarian food too? }
+  - { hu: Smith névre kérem., en: "In the name of Smith, please." }
+  - { hu: "Köszönöm, akkor szombaton! Viszonthallásra!", en: "Thank you, see you on Saturday, then! Goodbye! (on the phone)" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-food-restaurant (Food & ordering in a restaurant)"
+  - "This course, lesson a2-time (Time: days, parts of day, and 'when?')"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
