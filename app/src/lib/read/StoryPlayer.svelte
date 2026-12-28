@@ -194,6 +194,6 @@
     <!-- The header's switch again. A component for both would be one more file for every page to load. -->
     {@render choice('Speaker voice', VOICES.map(([v, text]) => ({ text, name: `${text} voice`, on: $voice === v, choose: () => voice.set(v) })))}
   </div>
-  <!-- Says when it starts and stops, never each sentence: that would talk over the story. -->
-  <p role="status" class="sr-only">{audio.playing ? 'Playing' : audio.current >= 0 ? 'Paused' : ''}</p>
+  <!-- Names the sentence only while paused: at each one that plays it would talk over the story. -->
+  <p role="status" class="sr-only">{audio.playing ? 'Playing' : audio.current >= 0 ? `Sentence ${audio.current + 1} of ${sentences.length}, paused` : ''}</p>
 </section>
