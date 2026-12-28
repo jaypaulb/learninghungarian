@@ -504,6 +504,26 @@ export const drillFrames = pgTable(
   (t) => [primaryKey({ columns: [t.drillId, t.id] })]
 );
 
+// Grammar guide pages (content/grammar/). Nothing refers to a row, so a page that leaves the content
+// is deleted on the next import. The id is the page's address.
+export const grammarTopics = pgTable('grammar_topics', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  summary: text('summary').notNull(),
+  level: cefrTier('level').notNull(),
+  skill: text('skill').notNull(), // an id from content/skills.yaml
+  status: lessonStatus('status').notNull(),
+  drillId: text('drill_id').references(() => drills.id), // null only for a retired page
+  retired: boolean('retired').notNull().default(false),
+  redirectTo: text('redirect_to'), // where a retired page's address leads; null: gone
+  lessons: text('lessons').array().notNull(),
+  related: text('related').array().notNull(),
+  blocks: jsonb('blocks').$type<{ type: string; payload: Record<string, unknown> }[]>().notNull(),
+  sources: jsonb('sources').$type<string[]>().notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull()
+});
+
 // ---------------------------------------------------------------------------
 // Dictionary (W02), derived from Wiktionary (CC BY-SA). Seeded by
 // `npm run dict:import`, never at container start. No extensions: the

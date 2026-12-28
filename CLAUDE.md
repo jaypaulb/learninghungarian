@@ -8,6 +8,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 - `services/nlp/`: Python language service (HuSpaCy lemmas and tags, hunspell spelling); the app calls it through `app/src/lib/server/nlp/client.ts`.
 - `app/content/<tier>/<module>/*.yaml`: lessons (A1 to B2) and `app/content/<tier>/_assessment.yaml` checkpoints. Audio is generated with ElevenLabs (two voices, `f/` and `m/`, which visitors choose between; `n/` for single-voice audio) and listed in `app/audio-manifest.json`. New MP3s stay out of git, in bundles on a private assets repository. Needs `ELEVENLABS_API_KEY`; `npm run audio:generate` skips clips in the manifest (see `docs/content-authoring.md`, "Audio").
 - `app/content/drills/*.yaml`: the drills of `/practice`, sentence frames with fillers whose forms come from the dictionary (`docs/content-authoring.md`, "Drills").
+- `app/content/grammar/*.yaml`: the pages of `/grammar`; table forms are checked against the dictionary on import (`docs/content-authoring.md`, "Grammar guide pages").
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `docs/ai-routing.md`: which model each AI job may use and the monthly money cap. Every paid call goes through `chat()` with a `job`.
 - `docs/story-authoring.md`: how to write a story (`stories:new`, `stories:tokens`, `stories:review-prompt`), the story file (`app/content/stories/<level>/`, series bibles in `_series/`), and `npm run stories:check`, the level check a story must pass before `status: reviewed`.
