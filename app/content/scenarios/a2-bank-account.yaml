@@ -1,0 +1,37 @@
+id: a2-bank-account
+title: Opening a bank account
+level: A2
+register: formal
+setting: "A bank. You are sitting at a clerk's desk."
+aiRole: a clerk at the bank
+learnerRole: a new customer
+goals:
+  - say that you want to open an account
+  - ask which documents are needed
+  - ask how much the account costs a month
+  - ask when you will get your bank card
+opening:
+  hu: Jó napot kívánok! Miben segíthetek?
+  en: Good day! How can I help you?
+phrases:
+  - { hu: Bankszámlát szeretnék nyitni., en: "I'd like to open a bank account." }
+  - { hu: Milyen papírok kellenek hozzá?, en: What documents are needed for it? }
+  - { hu: Itt van az útlevelem., en: Here is my passport. }
+  - { hu: Ez a lakcímkártyám., en: This is my address card. }
+  - { hu: Mennyibe kerül a számla havonta?, en: How much does the account cost a month? }
+  - { hu: Mikor kapom meg a bankkártyát?, en: When will I get the bank card? }
+  - { hu: Van angol nyelvű alkalmazás is?, en: Is there an app in English too? }
+  - { hu: "Elnézést, ezt nem értem. Elmondaná még egyszer?", en: "Excuse me, I don't understand this. Could you say it again?" }
+  - { hu: Hol kell aláírni?, en: Where do I have to sign? }
+  - { hu: "Köszönöm a segítséget, viszontlátásra!", en: "Thank you for your help, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-shopping-money (Shopping & money: prices and paying)"
+  - "This course, lesson a2-modal-verbs (Can, want, must: tud, akar, kell)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
