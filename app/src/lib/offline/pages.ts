@@ -37,7 +37,7 @@ async function buildOf(html: string): Promise<string> {
   throw new NotSaved('The site has just been updated. Load this page again, then save it.');
 }
 
-type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice'>;
+type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice' | 'oneVoice'>;
 
 /** `since`: the `generation` when this began. */
 async function store(item: Item, since: string, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {

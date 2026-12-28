@@ -1,0 +1,353 @@
+id: story-kati-neni-telefonja
+title: "Kati néni telefonja"
+titleEn: "Auntie Kati's phone"
+level: A2
+series: budapest
+position: 25
+version: 1
+status: reviewed
+minutes: 4
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Kati néni új telefont vett. Nagyon okos telefon volt."
+    en: "Auntie Kati bought a new phone. It was a very smart phone."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "okos", g: "smart, clever", lemma: "okos" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "– Okos? – kérdezte Kati néni. – Akkor miért nem tud főzni?"
+    en: "\"Smart?\" asked Auntie Kati. \"Then why can't it cook?\""
+    tokens:
+      - { t: "Okos", g: "smart, clever", lemma: "okos" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tud", g: "can", lemma: "tud" }
+      - { t: "főzni", g: "to cook", lemma: "főz", parts: ["főz", "ni"] }
+  - id: s3
+    hu: "Lili és Kati néni a kanapén ültek."
+    en: "Lili and Auntie Kati were sitting on the sofa."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapén", g: "sofa + on", lemma: "kanapé", parts: ["kanapé", "n"] }
+      - { t: "ültek", g: "were sitting (they)", lemma: "ül", parts: ["ül", "t", "ek"] }
+  - id: s4
+    hu: "– Itt lehet képet csinálni – mondta Lili. – És itt lehet elküldeni."
+    en: "\"Here you can take a picture,\" said Lili. \"And here you can send it.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "lehet", g: "you can, may", lemma: "lehet" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "csinálni", g: "to take (make)", lemma: "csinál", parts: ["csinál", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "lehet", g: "you can", lemma: "lehet" }
+      - { t: "elküldeni", g: "to send", lemma: "elküld", parts: ["elküld", "eni"] }
+  - id: s5
+    hu: "Kati néni gyorsan tanult. Az első képen a macska aludt."
+    en: "Auntie Kati learned fast. In the first picture the cat was asleep."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "tanult", g: "learned", lemma: "tanul", parts: ["tanul", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "képen", g: "in the picture", lemma: "kép", parts: ["kép", "en"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "aludt", g: "was asleep", lemma: "alszik", parts: ["alud", "t"] }
+  - id: s6
+    hu: "– És ki látja most ezt a képet? – kérdezte."
+    en: "\"And who can see this picture now?\" she asked."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "látja", g: "sees", lemma: "lát", parts: ["lát", "ja"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s7
+    hu: "– Az egész ház – mondta Lili."
+    en: "\"The whole building,\" said Lili."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s8
+    hu: "– Az egész ház! – mondta Kati néni boldogan."
+    en: "\"The whole building!\" said Auntie Kati happily."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s9
+    hu: "Másnap reggel ötkor David telefonja csipogott."
+    en: "At five the next morning David's phone beeped."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "ötkor", g: "five + at", lemma: "öt", parts: ["öt", "kor"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "telefonja", g: "his phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "csipogott", g: "beeped", lemma: "csipog", parts: ["csipog", "ott"] }
+  - id: s10
+    hu: "Egy új kép jött: a macska eszik."
+    en: "A new picture came: the cat eating."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "kép", g: "picture", lemma: "kép" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "eszik", g: "is eating", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s11
+    hu: "Hatkor még egy kép jött: a macska iszik."
+    en: "At six one more picture came: the cat drinking."
+    tokens:
+      - { t: "Hatkor", g: "six + at", lemma: "hat", parts: ["Hat", "kor"] }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "kép", g: "picture", lemma: "kép" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "iszik", g: "is drinking", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s12
+    hu: "– Aranyos – mondta David, és megint elaludt."
+    en: "\"Cute,\" said David, and fell asleep again."
+    tokens:
+      - { t: "Aranyos", g: "cute", lemma: "aranyos" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "elaludt", g: "fell asleep", lemma: "elalszik", parts: ["elalud", "t"] }
+  - id: s13
+    hu: "Fél hétkor húsz kép jött."
+    en: "At half past six, twenty pictures came."
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "hétkor", g: "seven + at", lemma: "hét", parts: ["hét", "kor"] }
+      - { t: "húsz", g: "twenty", lemma: "húsz" }
+      - { t: "kép", g: "picture", lemma: "kép" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+  - id: s14
+    hu: "A macska az ablakban, a macska az ágyban, a macska a cipőben..."
+    en: "The cat in the window, the cat in the bed, the cat in the shoe..."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cipőben", g: "shoe + in", lemma: "cipő", parts: ["cipő", "ben"] }
+  - id: s15
+    hu: "– Jaj, Lili! – mondta Emma. – Mit csináltál?"
+    en: "\"Oh, Lili!\" said Emma. \"What have you done?\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csináltál", g: "you have done", lemma: "csinál", parts: ["csinál", "t", "ál"] }
+  - id: s16
+    hu: "Szerdán azonban egy üzenet sem jött. Csütörtökön sem."
+    en: "On Wednesday, though, not a single message came. Not on Thursday either."
+    tokens:
+      - { t: "Szerdán", g: "Wednesday + on", lemma: "szerda", parts: ["Szerdá", "n"] }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "üzenet", g: "message", lemma: "üzenet" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "Csütörtökön", g: "Thursday + on", lemma: "csütörtök", parts: ["Csütörtök", "ön"] }
+      - { t: "sem", g: "not either", lemma: "sem" }
+  - id: s17
+    hu: "Reggel csend volt, és David mégsem tudott aludni."
+    en: "It was quiet in the morning, and yet David couldn't sleep."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "mégsem", g: "still not", lemma: "mégsem" }
+      - { t: "tudott", g: "could", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+  - id: s18
+    hu: "– Talán beteg – mondta."
+    en: "\"Maybe she's ill,\" he said."
+    tokens:
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s19
+    hu: "Az egész ház ott állt Kati néni ajtaja előtt."
+    en: "Everyone in the building was standing in front of Auntie Kati's door."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "ajtaja", g: "her door", lemma: "ajtó", parts: ["ajta", "ja"] }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s20
+    hu: "Kati néni kinyitotta az ajtót. Nem volt beteg, csak szomorú."
+    en: "Auntie Kati opened the door. She wasn't ill, just sad."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "beteg", g: "ill", lemma: "beteg" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+  - id: s21
+    hu: "– Nem találom a telefont – mondta."
+    en: "\"I can't find the phone,\" she said."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "találom", g: "I find", lemma: "talál", parts: ["talál", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s22
+    hu: "Akkor valami csipogott. A macska felállt a kanapén."
+    en: "Then something beeped. The cat stood up on the sofa."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "csipogott", g: "beeped", lemma: "csipog", parts: ["csipog", "ott"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanapén", g: "sofa + on", lemma: "kanapé", parts: ["kanapé", "n"] }
+  - id: s23
+    hu: "Ott volt a telefon, a macska alatt!"
+    en: "There was the phone, under the cat!"
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+  - id: s24
+    hu: "– Végre! – mondta David. – Kati néni, hol vannak a képek?"
+    en: "\"At last!\" said David. \"Auntie Kati, where are the pictures?\""
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képek", g: "pictures", lemma: "kép", parts: ["kép", "ek"] }
+  - id: s25
+    hu: "Másnap reggel ötkor mindenki kapott egy képet."
+    en: "At five the next morning everybody got a picture."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "morning", lemma: "reggel" }
+      - { t: "ötkor", g: "five + at", lemma: "öt", parts: ["öt", "kor"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képet", g: "picture (object)", lemma: "kép", parts: ["kép", "et"] }
+  - id: s26
+    hu: "Az egész ház volt rajta, az ajtó előtt, pizsamában."
+    en: "It showed everyone in the building, in front of the door, in their pyjamas."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "rajta", g: "in it (on it)", lemma: "rajta" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "pizsamában", g: "pyjamas + in", lemma: "pizsama", parts: ["pizsamá", "ban"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit tanult meg Kati néni?"
+      options: [ "Főzni", "Képet küldeni", "Énekelni" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mikor jött az első üzenet reggel?"
+      options: [ "Ötkor", "Hatkor", "Fél hétkor" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem jött üzenet szerdán?"
+      options: [ "Mert Kati néni beteg volt.", "Mert a telefon rossz volt.", "Mert Kati néni nem találta a telefont." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt a telefon?"
+      options: [ "A kanapén, a macska alatt", "Az ágyban", "A cipőben" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Nem találom a telefont.", en: "I can't find the phone." }
+  - { n: 2, hu: "Itt lehet képet csinálni.", en: "Here you can take a picture." }
+  - { n: 3, hu: "Mit csináltál?", en: "What have you done?" }
+  - { n: 4, hu: "Talán beteg.", en: "Maybe she's ill." }
