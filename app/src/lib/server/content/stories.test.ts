@@ -56,6 +56,8 @@ describe('the story file', () => {
     ['new grammar that is not a tag', (s) => (s.newGrammar = ['imperative']), /newGrammar/],
     ['two questions', (s) => s.questions.pop(), /questions/],
     ['six phrases', (s) => s.phrases.push(...s.phrases), /phrases/],
+    ['a phrase without a number', (s) => delete s.phrases[0].n, /phrases\.0\.n/],
+    ['two phrases with one number', (s) => (s.phrases[1].n = 1), /two phrases have the same number/],
     ['a question without a language', (s) => delete s.questions[0].lang, /questions\.0\.lang/],
     ['choices without a language', (s) => delete s.questions[0].lang.options, /which language the options are in/],
     ['a question of a type stories do not have', (s) => (s.questions[0].type = 'match'), /questions\.0\.type/],
@@ -107,12 +109,33 @@ describe('the stories folder', () => {
     expect(() => discover(folder(change))).toThrow(message);
   });
 
-  it('lists every sentence for both voices', () => {
+  it('lists every sentence for both voices, and a phrase that no sentence says', () => {
     const strings = type.audioStrings(discover(folder(() => {})));
     expect(strings).toEqual([
       { text: 'Kérek egy kávét és két almát.', voices: 'paired' },
-      { text: 'Ez a kávé nagyon finom!', voices: 'paired' }
+      { text: 'Ez a kávé nagyon finom!', voices: 'paired' },
+      { text: 'Köszönöm szépen!', voices: 'paired' }
     ]);
+  });
+
+  it.each([
+    ['100 helyen', 'Van 100 helyen kávé.', true],
+    ['100 helyen', 'A 100. helyen van.', false], // in the hundredth place
+    ['100. helyen', 'A 100. helyen van.', true],
+    ['100. helyen', 'Van 100 helyen kávé.', false],
+    ['Ez 100.', 'Ez 100.', false], // a digit at the end: by its own clip only
+    ['5 óra', 'Az 2,5 óra.', false],
+    ['100 kávé', 'Ez 2 100 kávé.', false],
+    ['Kérek egy kávét.', 'Kérek egy kávét és két almát.', true],
+    ['„Két almát!”', 'Kérek egy kávét és két almát.', true],
+    ['Igen kérek', 'Igen, kérek.', false],
+    ['kávé', 'Kérek egy kávét.', false],
+    ['Kérsz kávét?', 'Kérsz kávét? Igen.', true],
+    ['Kérsz kávét?', 'Kérsz kávét.', false],
+    ['Kérsz kávét.', 'Kérsz kávét?', false]
+  ])('the phrase "%s" is said by "%s": %s', (phrase, hu, said) => {
+    const strings = type.audioStrings([{ sentences: [{ hu }], phrases: [{ hu: phrase }] }]);
+    expect(strings.map((s) => s.text)).toEqual(said ? [hu] : [hu, phrase]);
   });
 
   it('leaves an English choice out of a Hungarian prompt', () => {

@@ -45,7 +45,7 @@ describe.skipIf(!process.env.DATABASE_URL)('what follows a story', { timeout: 60
     }
     await db.insert(stories).values({
       id: S, title: 'T', titleEn: 'T', level: 'A1', series: 'single', position: 0, status: 'reviewed', contentVersion: 1, minutes: 1,
-      newWords: ['kávé', 'alma', 'ház', 'kér'], phrases: [{ hu: 'Egy', en: 'One' }, { hu: 'Két', en: 'Two' }], provenance: {}
+      newWords: ['kávé', 'alma', 'ház', 'kér'], phrases: [{ n: 2, hu: 'Egy', en: 'One' }, { n: 1, hu: 'Két', en: 'Two' }], provenance: {}
     });
     await db.insert(storySentences).values({ storyId: S, position: 0, sid: 's1', hu: 'x', en: 'x', tokens });
     await db.insert(storyLemmas).values(Object.values(entries).map((e) => ({ storyId: S, entryId: e.id, occurrences: 1 })));

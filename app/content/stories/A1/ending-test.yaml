@@ -60,6 +60,6 @@ questions:
       options: ["one", "two", "three"]
       correct: "three"
 phrases:
-  - { hu: "Kérek egy kávét.", en: "A coffee, please." }
-  - { hu: "Három kávét kérek.", en: "Three coffees, please." }
-  - { hu: "Köszönöm szépen!", en: "Thank you very much!" }
+  - { n: 1, hu: "Kérek egy kávét.", en: "A coffee, please." }
+  - { n: 2, hu: "Három kávét kérek.", en: "Three coffees, please." }
+  - { n: 3, hu: "Köszönöm szépen!", en: "Thank you very much!" }

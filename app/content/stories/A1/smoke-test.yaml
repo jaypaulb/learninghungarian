@@ -54,6 +54,6 @@ questions:
       answer: "finom"
       hint: "tasty"
 phrases:
-  - { hu: "Kérek egy kávét.", en: "A coffee, please." }
-  - { hu: "Ez a kávé nagyon finom!", en: "This coffee is very tasty!" }
-  - { hu: "Köszönöm szépen!", en: "Thank you very much!" }
+  - { n: 1, hu: "Kérek egy kávét.", en: "A coffee, please." }
+  - { n: 2, hu: "Ez a kávé nagyon finom!", en: "This coffee is very tasty!" }
+  - { n: 3, hu: "Köszönöm szépen!", en: "Thank you very much!" }

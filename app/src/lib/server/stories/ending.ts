@@ -1,7 +1,7 @@
 // What follows a story: its questions, and its new words and phrases with their review cards.
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
-import { dictEntries, exercises, srsItems, stories, storyLemmas, userSrsState } from '$lib/server/db/schema';
+import { dictEntries, exercises, stories, storyLemmas, userSrsState } from '$lib/server/db/schema';
 import { addCard, deckItem, wordStates, type WordState } from '$lib/server/words/state';
 import { entryFor, live, sentencesOf } from './stories';
 
@@ -13,18 +13,14 @@ async function itemsOf(storyId: string, userId?: string) {
   const db = getDb();
   const [story] = await db.select({ newWords: stories.newWords, phrases: stories.phrases }).from(stories).where(and(eq(stories.id, storyId), live));
   if (!story) return;
-  const [sentences, rows, cards] = await Promise.all([
+  const [sentences, rows] = await Promise.all([
     sentencesOf(storyId),
     db
       .select({ entry: dictEntries, lemma: dictEntries.lemma, pos: dictEntries.pos })
       .from(storyLemmas)
       .innerJoin(dictEntries, eq(dictEntries.id, storyLemmas.entryId))
       .where(and(eq(storyLemmas.storyId, storyId), isNull(dictEntries.retiredAt)))
-      .orderBy(sql`${dictEntries.freqRank} NULLS LAST`, asc(dictEntries.id)),
-    db
-      .select({ id: srsItems.id, hu: sql<string>`${srsItems.payload}->>'front'` })
-      .from(srsItems)
-      .where(sql`starts_with(${srsItems.id}, ${`phrase:${storyId}:`})`)
+      .orderBy(sql`${dictEntries.freqRank} NULLS LAST`, asc(dictEntries.id))
   ]);
   const tokens = sentences.flatMap((s) => s.tokens);
   const found = story.newWords.map((hu) => {
@@ -33,7 +29,7 @@ async function itemsOf(storyId: string, userId?: string) {
     // Without the dictionary, only the English of the bare word fits: `kávét` is "coffee (object)".
     return { hu, entry: entry?.glosses[0] ? entry : undefined, en: entry?.glosses[0] ?? uses.find((t) => t.t.toLowerCase() === hu.toLowerCase())?.g ?? null };
   });
-  const phrases = story.phrases.map(({ hu, en }) => ({ hu, en, cardId: cards.find((c) => c.hu === hu)?.id ?? null }));
+  const phrases = story.phrases.map(({ n, hu, en }) => ({ hu, en, cardId: `phrase:${storyId}:${n}` }));
 
   const [states, held]: [Record<number, WordState>, { id: string }[]] = userId
     ? await Promise.all([
@@ -41,7 +37,7 @@ async function itemsOf(storyId: string, userId?: string) {
         db
           .select({ id: userSrsState.srsItemId })
           .from(userSrsState)
-          .where(and(eq(userSrsState.userId, userId), inArray(userSrsState.srsItemId, phrases.flatMap((p) => p.cardId ?? []))))
+          .where(and(eq(userSrsState.userId, userId), inArray(userSrsState.srsItemId, phrases.map((p) => p.cardId))))
       ])
     : [{}, []];
   return {

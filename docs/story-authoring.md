@@ -176,7 +176,7 @@ One story is one file, `app/content/stories/<level>/<slug>.yaml`, with the level
 | `sources`, `provenance` | As for lessons. |
 | `sentences` | See below. |
 | `questions` | None, or 3 to 5: `id`, `type` (`mcq`, `dropdown` or `fill_blank`), `lang`, `payload` as in a lesson, optional `skills`. |
-| `phrases` | None, or 3 to 5 useful phrases, each `hu` and `en`. |
+| `phrases` | None, or 3 to 5 useful phrases, each `n`, `hu` and `en`. `n` is the number of the phrase's review card: [see below](#the-number-of-a-phrase). |
 
 A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or left out for the narrator) and `tokens`: one per word, in order, without punctuation. A token has:
 
@@ -192,7 +192,18 @@ A sentence has an `id` (unique in the story), `hu`, `en`, `speaker` (`a`, `b` or
 
 **Languages are stated, never guessed.** Hungarian: `title`, `newWords`, `hu`, `t`, `lemma`, `parts`. English: `titleEn`, `en`, `g`, `alt`, `translation`, `hint`. A question says it in `lang: { prompt: en, options: hu }`, with `hu` or `en`; `options` is needed for `mcq` and `dropdown`, and the answer of a `fill_blank` is always Hungarian. The content checks get the Hungarian from `hungarianStrings` of the `stories` content type.
 
-**Audio.** Each sentence's `hu` needs its clip in both voices. Phrases need none: a phrase's review card plays the clip of exactly that text if there is one, or else the sentence of the story that contains the phrase, so take phrases from the story. The import fails without it.
+**Audio.** Each sentence's `hu` needs its clip in both voices, and the import fails without it. So does a phrase that no sentence of the story says: its review card plays the clip of exactly that text if there is one, or else the sentence that says it. Take phrases from the story, and they need no clip. `npm run audio:generate` makes the clips of the others.
+
+A sentence says a phrase when it has the same words with the same punctuation between them; capitals and the punctuation at the ends do not matter. `100 helyen` (in 100 places) is not in `a 100. helyen` (in 100th place), a question is only in a question, and a phrase that ends in a digit always needs its own clip.
+
+### The number of a phrase
+
+Learners hold a phrase's review card and its schedule, so its `n` stays with it for good. Number the phrases 1, 2, 3 at first; the order of the list is free.
+
+- **Correct a phrase** under its own number. Correct the Hungarian or the English, not both in one version: the import takes a phrase that changed in both for another one, and refuses it.
+- **Add or replace a phrase** with a number that the story never used. The card of a phrase that left stays with the learners who have it.
+
+The import refuses, and names the story and the phrases, where a number would put another text on a card: the number of a removed phrase, another phrase under a number in use, or a phrase that already has another number.
 
 ## The level check
 
@@ -275,7 +286,7 @@ For a story that passes:
 
 - `stories`, `story_sentences` (in order of `position`, with the tokens) and the questions in `exercises` (`story_id`, ids `<story id>:<question id>`).
 - **A question that was removed stays in `exercises`, retired** (`retired_at`), because answers refer to it, and it never moves to another story. Always select `retired_at IS NULL`.
-- Each phrase is a review card in `srs_items`, `phrase:<story id>:<n>`. The number stays with the phrase: reordering the list, or correcting either the Hungarian or the English of a phrase, keeps its card (changing both makes a new one). The card of a phrase that was removed, or of a withdrawn story, stays with the learners who have it.
+- Each phrase is a review card in `srs_items`, `phrase:<story id>:<n>`. `<n>` is the phrase's `n` ([The number of a phrase](#the-number-of-a-phrase)), and every card has sound. The card of a phrase that was removed, or of a withdrawn story, stays with the learners who have it.
 - `story_lemmas` says which dictionary words a story uses and how often. An entry is the most frequent word with that spelling (and `pos`, if the token has one), so it is right for finding stories by word, not as a statement about meaning. It is empty until the content is imported into a database that already has the dictionary: after the first `dict:import`, run the content import again.
 - Serve only stories that `live` (`app/src/lib/server/stories/stories.ts`) lets through, and lead a search engine or a published story only to those of `published`. Check the `/read` switch too (`isSwitchedOff('/read')`): nothing about stories may be reachable or listed while it is off. `recordAttempt` stores no answers to story questions while it is off.
 

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -52,7 +52,9 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     await client.query('DELETE FROM exercise_progress WHERE exercise_id IN (SELECT id FROM exercises WHERE story_id = ANY($1))', [ids]);
     await client.query('DELETE FROM exercises WHERE story_id = ANY($1)', [ids]);
     await client.query('DELETE FROM stories WHERE id = ANY($1)', [ids]);
+    await client.query("DELETE FROM srs_items WHERE kind = 'phrase' AND split_part(id, ':', 2) = ANY($1)", [ids]);
   };
+  afterEach(clean);
 
   beforeAll(async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -61,7 +63,6 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     await client.query("INSERT INTO dict_entries (lemma, lemma_plain, pos, glosses, glosses_text, source_url) VALUES ('kávé', 'kave', 'noun', '[]', '', 'x')");
   });
   afterAll(async () => {
-    await clean();
     await client.end();
     vi.restoreAllMocks();
   });
@@ -176,6 +177,7 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
       load((s) => {
         s.version = 2;
         s.sentences = [{ ...s.sentences[1], hu: 'Ez a kávé nagyon finom?' }];
+        delete s.phrases;
       })
     ).rejects.toThrow(/x\.yaml s2/);
     await expect(
@@ -200,11 +202,10 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     ]);
   });
 
-  it('makes a review card of each phrase, which keeps its number when the list changes', async () => {
+  it('makes a review card of each phrase, under the number that the file gives it', async () => {
     const cards = async () =>
       Object.fromEntries((await rows("SELECT id, payload FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':') AND kind = 'phrase'")).map((r) => [r.id.split(':')[2], r.payload]));
     const clip = (hu: string) => audioUrlFor(hu, 'f');
-    await client.query("DELETE FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':')", [ID]);
     await load((s) => (s.version = 200));
     const [one, two, three] = [
       // No clip of its own: it plays the sentence that holds it.
@@ -218,11 +219,11 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     await load((s) => {
       s.version = 201;
       const [, finom, thanks] = s.phrases;
-      s.phrases = [{ ...thanks, en: 'Thanks a lot!' }, { ...finom, hu: 'Ez a kávé finom!' }, { hu: 'Két almát.', en: 'Two apples.' }];
+      s.phrases = [{ ...thanks, en: 'Thanks a lot!' }, { ...finom, hu: 'A kávé nagyon finom!' }, { n: 4, hu: 'Két almát.', en: 'Two apples.' }];
     });
     const now = {
       1: one,
-      2: { front: 'Ez a kávé finom!', back: two.back }, // no clip and no sentence says this
+      2: { ...two, front: 'A kávé nagyon finom!' },
       3: { ...three, back: 'Thanks a lot!' },
       4: { front: 'Két almát.', back: 'Two apples.', audioUrl: clip('Kérek egy kávét és két almát.') }
     };
@@ -230,6 +231,62 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
 
     await type.importAll(client as unknown as pg.PoolClient, []); // the story is withdrawn
     expect(await cards()).toEqual(now);
+  });
+
+  describe('the card of a phrase never gets another text', () => {
+    const fronts = async () =>
+      Object.fromEntries((await rows("SELECT id, payload->>'front' AS hu FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':')")).map((r) => [r.id.split(':')[2], r.hu]));
+    const kavet = { n: 1, hu: 'Kérek egy kávét.', en: 'Please.' };
+    const almat = { n: 2, hu: 'Két almát.', en: 'Please.' }; // the same English on purpose
+    const finom = { n: 3, hu: 'Ez a kávé nagyon finom!', en: 'This coffee is very tasty!' };
+    const thanks = { n: 4, hu: 'Köszönöm szépen!', en: 'Thank you very much!' };
+    let version = 300;
+    const phrases = (...list: object[]) => load((s) => Object.assign(s, { version: ++version, phrases: list }));
+    const old = { 1: kavet.hu, 2: almat.hu, 3: finom.hu };
+
+    beforeEach(async () => {
+      await phrases(kavet, almat, finom);
+      expect(await fronts()).toEqual(old);
+    });
+
+    it('when one of two with the same English is removed and the other corrected', async () => {
+      await phrases(almat, finom, thanks);
+      await phrases({ ...almat, hu: 'Egy kávét és két almát.' }, finom, thanks);
+      expect(await fronts()).toEqual({ ...old, 2: 'Egy kávét és két almát.', 4: thanks.hu });
+    });
+
+    it('when both happen in one import, or the list is put in another order', async () => {
+      await phrases(finom, { ...almat, hu: 'Egy kávét és két almát.' }, thanks);
+      expect(await fronts()).toEqual({ ...old, 2: 'Egy kávét és két almát.', 4: thanks.hu });
+    });
+
+    it.each<[string, object[], RegExp]>([
+      ['numbers that changed places', [{ ...kavet, n: 2 }, { ...almat, n: 1 }, finom], /x\.yaml: phrase 2 "Kérek egy kávét\." .* of story-import-test: this phrase has the number 1/],
+      ['another phrase under a number in use', [{ ...thanks, n: 1 }, almat, finom], /phrase 1 "Köszönöm szépen!".*belongs to "Kérek egy kávét\."/]
+    ])('refuses %s', async (_, list, message) => {
+      await expect(phrases(...list)).rejects.toThrow(message);
+      expect(await fronts()).toEqual(old);
+    });
+
+    it('refuses the number of a phrase that was removed, also with the same English, and takes the phrase back', async () => {
+      await phrases(almat, finom, thanks);
+      await expect(phrases({ ...kavet, hu: 'Egy kávét és két almát.' }, almat, finom)).rejects.toThrow(/"Kérek egy kávét\." \(Please\.\), which was removed: use a new number/);
+      await phrases(kavet, almat, finom);
+      expect(await fronts()).toEqual({ ...old, 4: thanks.hu });
+    });
+
+    it('refuses a phrase without sound; where the site is starting, what was published stays', async () => {
+      const silent = { n: 5, hu: 'Ez a kávé finom!', en: 'This coffee is tasty!' }; // no clip and no sentence says this
+      await expect(phrases(almat, finom, silent)).rejects.toThrow(/x\.yaml phrase 5: missing f and m audio for "Ez a kávé finom!"/);
+      vi.stubEnv('KEEP_REFUSED_CONTENT', '1');
+      try {
+        expect(await phrases(almat, finom, silent)).toBe('0 stories, 1 REFUSED (see WARN)');
+      } finally {
+        vi.unstubAllEnvs();
+      }
+      expect(await fronts()).toEqual(old);
+      expect(await rows('SELECT phrases FROM stories WHERE id=$1')).toEqual([{ phrases: [kavet, almat, finom] }]);
+    });
   });
 
   it('never gives a question to another story', async () => {

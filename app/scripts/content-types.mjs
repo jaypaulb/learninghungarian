@@ -858,14 +858,19 @@ const stories = {
     /** @type {Map<string, string[]>} */
     const tagsById = new Map();
     const { requirePass } = await import('./story-pass.mjs'); // it needs this module
-    const refused = await refusals(docs, '/read', requirePass);
+    const cards = new Map();
+    const refused = await refusals(docs, '/read', async (/** @type {any} */ s) => {
+      requirePass(s);
+      cards.set(s, await phraseCards(client, s));
+    });
     for (const s of docs) {
       if (refused.has(s)) continue;
       const questions = s.questions ?? [];
       // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
         title: s.title, titleEn: s.titleEn, level: s.level, illustration: s.illustration, newWords: s.newWords,
-        newGrammar: s.newGrammar, sentences: s.sentences, phrases: s.phrases,
+        newGrammar: s.newGrammar, sentences: s.sentences,
+        phrases: s.phrases?.map((/** @type {{ hu: string, en: string }} */ { hu, en }) => ({ hu, en })),
         questions: questions.map((/** @type {{ skills?: string[], lang: object }} */ { skills, lang, ...q }) => q)
       });
       const row = (await client.query('SELECT content_version, provenance FROM stories WHERE id=$1', [s.id])).rows[0];
@@ -907,7 +912,12 @@ const stories = {
         if (!rowCount) throw new Error(`${s.file}: the exercise ${id} exists and is not this story's`);
         tagsById.set(id, q.skills ?? []);
       }
-      await writePhraseCards(client, s);
+      for (const { id, payload } of cards.get(s)) {
+        await client.query("INSERT INTO srs_items (id, kind, payload) VALUES ($1,'phrase',$2) ON CONFLICT (id) DO UPDATE SET payload=$2", [
+          id,
+          JSON.stringify(payload)
+        ]);
+      }
       if (dictionary) await writeStoryLemmas(client, s);
     }
     await writeTags(client, tagsById);
@@ -925,7 +935,9 @@ const stories = {
 
   audioStrings(docs) {
     return docs.flatMap((/** @type {any} */ s) =>
-      s.sentences.map((/** @type {{ hu: string }} */ x) => ({ text: x.hu, voices: 'paired' }))
+      [...s.sentences, ...(s.phrases ?? []).filter((/** @type {{ hu: string }} */ p) => !sentenceSaying(s, p.hu))].map(
+        (/** @type {{ hu: string }} */ x) => ({ text: x.hu, voices: 'paired' })
+      )
     );
   },
 
@@ -993,40 +1005,51 @@ async function writeStoryLemmas(/** @type {import('pg').PoolClient} */ client, /
   if (rows.length) console.warn(`WARN ${story.id}: not in the dictionary, so not in story_lemmas: ${rows.map((r) => r.lemma).join(', ')}`);
 }
 
-/** The words of a text without its punctuation and capitals, to find a phrase in a sentence. */
-const bareWords = (/** @type {string} */ hu) => ` ${hu.toLowerCase().split(/[\s\p{P}]+/u).filter(Boolean).join(' ')} `;
+/**
+ * Whether the clip of a sentence also says the phrase: the same text, whole words, with the punctuation
+ * inside it. `100 helyen` (in 100 places) is not in `a 100. helyen` (in 100th place), nor `5 óra` in
+ * `2,5 óra`, and a question is only in a question. When in doubt, no: the phrase then needs its own clip.
+ */
+function says(/** @type {string} */ sentence, /** @type {string} */ phrase) {
+  const words = phrase.toLowerCase().replace(/^[\s"'…\p{Pi}\p{Pf}\p{Ps}]+|[\s"'….,;:!?\p{Pi}\p{Pf}\p{Pe}]+$/gu, '');
+  if (!words || /\d$/.test(words)) return false; // `100` is read otherwise before a point
+  const literal = words.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+  const after = /\?[^\p{L}\p{N}]*$/u.test(phrase) ? '(?=\\?)' : '(?![\\p{L}\\p{N}-]|\\?)';
+  return new RegExp(`(?<![\\p{L}\\p{N}–−-]|\\d[.,:\\s](?=\\d))${literal}${after}`, 'u').test(sentence.toLowerCase());
+}
+const sentenceSaying = (/** @type {any} */ story, /** @type {string} */ phrase) =>
+  /** @type {string | undefined} */ (story.sentences.find((/** @type {{ hu: string }} */ x) => says(x.hu, phrase))?.hu);
 
 /**
- * The review cards of a story's phrases, `phrase:<story id>:<n>`. Learners hold them, so a number stays
- * with its phrase when the list changes: the same Hungarian is the same card, and so is the same
- * English, whose Hungarian was corrected. A phrase that left keeps its card, and its number is not
- * given again. A card plays the phrase's own clip, or else the sentence of the story that holds the phrase.
+ * The review cards of a story's phrases, `phrase:<story id>:<n>`, with the number from the file. Learners
+ * hold them, so this throws where a number would put another text on a card. A phrase that left keeps
+ * its card. A card plays the phrase's own clip, or else a sentence of the story that says it.
  */
-async function writePhraseCards(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
+async function phraseCards(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
   const prefix = `phrase:${story.id}:`;
-  /** @type {{ hu: string, en: string }[]} */
-  const phrases = story.phrases ?? [];
-  const { rows } = await client.query(
-    "SELECT id, payload->>'front' AS hu, payload->>'back' AS en FROM srs_items WHERE starts_with(id, $1) ORDER BY id",
+  const { rows: cards } = await client.query(
+    "SELECT id, payload->>'front' AS hu, payload->>'back' AS en FROM srs_items WHERE starts_with(id, $1)",
     [prefix]
   );
-  let last = Math.max(0, ...rows.map((r) => Number(r.id.slice(prefix.length))));
-  /** @type {Map<{ hu: string, en: string }, string>} */
-  const ids = new Map();
-  for (const field of /** @type {const} */ (['hu', 'en']))
-    for (const p of phrases) {
-      const at = ids.has(p) ? -1 : rows.findIndex((r) => r[field] === p[field]);
-      if (at >= 0) ids.set(p, rows.splice(at, 1)[0].id);
-    }
+  /** @type {{ hu: string }[]} */
+  const before = (await client.query('SELECT phrases FROM stories WHERE id=$1', [story.id])).rows[0]?.phrases ?? [];
   const hasClips = (/** @type {string} */ hu) => ['f', 'm'].every((voice) => hasVoice((manifest ??= loadManifest()), audioId(hu), voice));
-  for (const p of phrases) {
-    const spoken = hasClips(p.hu) ? p.hu : story.sentences.find((/** @type {{ hu: string }} */ x) => bareWords(x.hu).includes(bareWords(p.hu)))?.hu;
-    const payload = { front: p.hu, back: p.en, audioUrl: spoken && withAudio(spoken, story.file) };
-    await client.query("INSERT INTO srs_items (id, kind, payload) VALUES ($1,'phrase',$2) ON CONFLICT (id) DO UPDATE SET payload=$2", [
-      ids.get(p) ?? `${prefix}${++last}`,
-      JSON.stringify(payload)
-    ]);
-  }
+  return (story.phrases ?? []).map((/** @type {import('../src/lib/engine/story').StoryPhrase} */ p) => {
+    const id = `${prefix}${p.n}`;
+    const refuse = (/** @type {string} */ why) => {
+      throw new Error(`${story.file}: phrase ${p.n} "${p.hu}" (${p.en}) of ${story.id}: ${why}`);
+    };
+    const same = cards.find((c) => c.hu === p.hu);
+    if (same && same.id !== id) refuse(`this phrase has the number ${same.id.slice(prefix.length)}: keep it`);
+    const card = cards.find((c) => c.id === id);
+    if (card && card.hu !== p.hu) {
+      const old = `"${card.hu}" (${card.en})`;
+      if (!before.some((b) => b.hu === card.hu)) refuse(`the number belongs to ${old}, which was removed: use a new number`);
+      if (card.en !== p.en) refuse(`the number belongs to ${old}: use a new number for another phrase, or correct one language at a time`);
+    }
+    const spoken = hasClips(p.hu) ? p.hu : (sentenceSaying(story, p.hu) ?? p.hu);
+    return { id, payload: { front: p.hu, back: p.en, audioUrl: withAudio(spoken, `${story.file} phrase ${p.n}`) } };
+  });
 }
 
 /** One story file, valid on its own. */
