@@ -103,8 +103,10 @@ export function plan(manifest, words, examples, commons) {
   for (const { lemma, audio } of words) spellings.set(lemma, [...(spellings.get(lemma) ?? []), ...(audio ?? [])]);
   const usableWords = [];
   for (const [text, addresses] of spellings) {
-    const recording = addresses.map((a) => commons[commonsTitle(a) ?? '']).find(Boolean);
-    if (recording) {
+    const address = addresses.find((a) => commons[commonsTitle(a) ?? '']);
+    if (address) {
+      // Licence and author from the API; the file from the dictionary's address (commons.mjs).
+      const recording = { .../** @type {NonNullable<typeof commons[string]>} */ (commons[/** @type {string} */ (commonsTitle(address))]), url: address };
       usableWords.push(text);
       if (!hasVoice(manifest, audioId(text), 'commons')) jobs.push({ voice: 'commons', text, recording });
     } else if (!clipFor(manifest, text)) jobs.push({ voice: wordVoice(text), text });
@@ -209,7 +211,6 @@ async function main() {
     throw new Error(`name the bundle for the new clips: -- --bundle <name> (a-z, 0-9, -; not "${GIT_BUNDLE}")`);
   }
 
-  let skipped = 0;
   const recording = async (/** @type {typeof jobs[number]} */ j) => {
     const r = /** @type {NonNullable<typeof j.recording>} */ (j.recording);
     const res = await politeFetch(r.url);
@@ -229,25 +230,32 @@ async function main() {
 
   /** @type {unknown} */
   let failure;
-  try {
-    // Recordings one at a time (Commons asks for that); paid clips four at a time, as generate-audio.
-    for (const j of now.filter((j) => j.recording)) {
+  // One bad clip is left for the next run; five in a row means something is wrong.
+  let skipped = 0;
+  const each = async (/** @type {typeof jobs} */ queue) => {
+    let inARow = 0;
+    for (let j; !failure && (j = queue.shift()); ) {
       try {
         await make(j);
+        inARow = 0;
       } catch (e) {
         skipped++;
         console.log(`  ! "${j.text}": ${/** @type {Error} */ (e).message.split('\n')[0]}`);
-        if (skipped > 20) throw new Error('Too many recordings failed: stopping. Run again later.');
+        if (++inARow >= 5) throw new Error('Five clips in a row failed: stopping. Run again later.');
       }
     }
-    const queue = now.filter((j) => !j.recording);
-    await Promise.all(Array.from({ length: 4 }, async () => { for (let j; !failure && (j = queue.shift()); ) await make(j).catch((e) => (failure ??= e)); }));
+  };
+  // Recordings one at a time (Commons asks for that) beside the paid clips, four at a time as generate-audio.
+  const recordings = now.filter((j) => j.recording);
+  const generated = now.filter((j) => !j.recording);
+  try {
+    await Promise.all([recordings, generated, generated, generated, generated].map(each).map((p) => p.catch((e) => (failure ??= e))));
   } finally {
     // What was made is linked even when the run stops early.
     await linkNow();
   }
   if (failure) throw failure;
-  if (skipped) console.log(`${skipped} recordings could not be fetched: run again for them.`);
+  if (skipped) console.log(`${skipped} clips failed: run again for them.`);
   console.log(`Done. Next: npm run audio:qa, then npm run audio:push -- ${bundle ?? '<bundle>'}`);
 }
 

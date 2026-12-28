@@ -183,8 +183,8 @@ function report(/** @type {Manifest} */ manifest) {
 
 Made by \`npm run audio:qa\`. Three words or more pass at a word error rate of 0.15 or less, and
 only if the last word is heard. One or two words are judged by length and pauses, not by the
-transcript. The length is taken without the 0.5 s padding of generated clips; recordings have
-none deducted.
+transcript. The length is taken without the 0.5 s padding of generated clips and headword
+recordings (voice \`commons\`); other recordings have none deducted.
 
 | Verdict | Clips |
 |---|---|
@@ -224,7 +224,8 @@ async function main() {
       continue;
     }
     const generated = (clip.voice === 'd' || clip.voice in VOICES) && !clip.source && !clip.sourceUrl;
-    const padding = generated ? PADDING : 0;
+    // headword recordings are padded like generated clips (dict/build-audio.mjs)
+    const padding = generated || clip.voice === 'commons' ? PADDING : 0;
     const mayBuy = generated && bundleOf(entry, clip) !== GIT_BUNDLE;
     const raw = join(rawDir, `qa-${clip.voice}-${id}.mp3`); // a paid take that is not judged yet
 

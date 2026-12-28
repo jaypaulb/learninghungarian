@@ -1,10 +1,14 @@
 // Human recordings on Wikimedia Commons: which file a dictionary address names, its licence and
-// author, and a polite download (one request at a time, a few a second).
+// author, and a polite download (one request at a time).
+// Wikimedia's robot policy asks for derived files rather than originals, and throttles originals hard:
+// the MP3 copy a dictionary address names is fetched, not the original upload.
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia asks automated clients to say what they are. No personal details.
 const AGENT = 'MagyarulAudioBuild/1.0 (free Hungarian course; audio build script)';
-const PAUSE = 350;
+// Wikimedia allows a client that gives no contact address about 10 file requests a minute.
+const FILE_PAUSE = 6500;
+const API_PAUSE = 1000;
 /** Only these may be used (docs/licences.md): CC0, CC BY, CC BY-SA. */
 const LICENCE = /^(cc0|cc-by(-sa)?-\d\.\d(-[a-z]{2})?)$/i;
 
@@ -45,13 +49,14 @@ export function usable(/** @type {any} */ info) {
 
 let last = 0;
 /** One request, after a pause; a 429 or a server error is tried again. */
-export async function politeFetch(/** @type {string} */ url) {
+export async function politeFetch(/** @type {string} */ url, pause = FILE_PAUSE) {
   for (let attempt = 1; ; attempt++) {
-    await new Promise((r) => setTimeout(r, Math.max(0, last + PAUSE - Date.now())));
+    await new Promise((r) => setTimeout(r, Math.max(0, last + pause - Date.now())));
     last = Date.now();
     const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60_000) });
-    if (res.ok || attempt === 5 || (res.status !== 429 && res.status < 500)) return res;
     const wait = Number(res.headers.get('retry-after')) || 5 * attempt;
+    // A long wait is Commons saying stop: the next run goes on from here.
+    if (res.ok || attempt === 5 || wait > 120 || (res.status !== 429 && res.status < 500)) return res;
     console.log(`Commons answered ${res.status}: waiting ${wait} s.`);
     await new Promise((r) => setTimeout(r, wait * 1000));
   }
@@ -71,7 +76,7 @@ export async function commonsInfo(titles) {
       prop: 'imageinfo', iiprop: 'url|extmetadata', iiextmetadatafilter: 'License|LicenseShortName|Artist',
       titles: batch.join('|')
     });
-    const res = await politeFetch(`${API}?${query}`);
+    const res = await politeFetch(`${API}?${query}`, API_PAUSE);
     const body = res.ok ? await res.json() : null;
     if (!body?.query) throw new Error(`Commons API: HTTP ${res.status}${body?.error ? `, ${body.error.code}` : ''}`);
     const renamed = new Map([...(body.query.normalized ?? []), ...(body.query.redirects ?? [])].map((r) => [r.from, r.to]));

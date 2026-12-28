@@ -94,6 +94,8 @@ export function postProcess(/** @type {string} */ raw, /** @type {string} */ don
 export async function makeClip(manifest, { voice, text, file, raw, bundle, fetch, credit }) {
   if (fetch && !existsSync(raw)) {
     const audio = await fetch();
+    // An empty file would be taken for a paid download and never bought again.
+    if (audio && !audio.length) throw new Error(`empty audio for "${text}"`);
     if (audio) {
       mkdirSync(dirname(raw), { recursive: true });
       writeFileSync(`${raw}.part`, audio);
