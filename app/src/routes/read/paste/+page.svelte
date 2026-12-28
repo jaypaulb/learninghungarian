@@ -4,6 +4,7 @@
   import { PASTE_MAX, TOO_LONG, type Analysed, type PasteToken } from '$lib/read/paste';
   import Meta from '$lib/seo/Meta.svelte';
   import HuText from '$lib/word/HuText.svelte';
+  import { remember } from '$lib/word/WordActions.svelte';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
   import type { Answer } from '$lib/word/WordPopover.svelte';
 
@@ -34,7 +35,10 @@
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
       let at = 0;
       const lines = sent.split('\n').map((line) => ({ text: line, at: (at += line.length + 1) - line.length - 1 }));
-      result = { lines: lines.filter((l) => l.text.trim()), analysed: await res.json() };
+      const analysed: Analysed = await res.json();
+      // Once per reading: a later tap must not put back what the learner has since pressed.
+      remember(analysed.learner);
+      result = { lines: lines.filter((l) => l.text.trim()), analysed };
       number++;
     } catch (e) {
       const why = e instanceof Error && e.name === 'Error' && e.message;
@@ -55,8 +59,7 @@
       chosenByModel: false,
       source,
       accentInsensitive,
-      candidates: source === 'auto' ? [] : [{ ...reading, entryId: reading.entryId! }],
-      learner: result!.analysed.learner
+      candidates: source === 'auto' ? [] : [{ ...reading, entryId: reading.entryId! }]
     };
   }
   const tokens = $derived(result?.analysed.sentences.flatMap((s) => s.tokens) ?? []);

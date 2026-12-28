@@ -56,6 +56,39 @@ test('a pasted text is read, its words are tapped, and no word goes into an addr
   expect(addresses).toEqual(['POST /api/read/analyze']);
 });
 
+test('a word’s buttons keep what was pressed when the popover is opened again', async ({ page }) => {
+  await page.setExtraHTTPHeaders(signedIn());
+  await page.goto('/read/paste');
+  await page.getByLabel(box).fill(TEXT);
+  await page.getByRole('button', { name: 'Read', exact: true }).click();
+
+  const tap = (word: RegExp) => page.getByTestId('tap').locator('[data-at]', { hasText: word }).click();
+  const popover = page.getByTestId('word-popover');
+  const inReview = popover.getByRole('button', { name: 'In your review' });
+  const known = popover.getByRole('button', { name: 'I know this word' });
+
+  await tap(/^kávé$/);
+  await popover.getByRole('button', { name: 'Add to my review' }).click();
+  await expect(inReview).toBeVisible();
+  await known.click();
+  await expect(known).toHaveAttribute('aria-pressed', 'true');
+
+  await page.keyboard.press('Escape');
+  await expect(popover).toBeHidden();
+  await tap(/^kávé$/);
+  await expect(inReview).toBeVisible();
+  await expect(known).toHaveAttribute('aria-pressed', 'true');
+
+  await page.keyboard.press('Escape');
+  await tap(/^boltból$/);
+  await expect(popover).toContainText('shop');
+  await expect(known).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('Escape');
+  await tap(/^kávé$/);
+  await expect(inReview).toBeVisible();
+  await expect(known).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('text over the limit is refused, and a refusal by the server keeps the text', async ({ page }) => {
   await page.setExtraHTTPHeaders(signedIn());
   await page.goto('/read/paste');

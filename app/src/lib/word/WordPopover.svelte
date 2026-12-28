@@ -44,10 +44,7 @@
 
   async function look() {
     // A word of a learner's own text is never put into an address.
-    if (ready) {
-      if (ready.found && ready.learner) remember(ready.learner);
-      return void (answer = ready);
-    }
+    if (ready) return void (answer = ready);
     if (!$page.data.dictionary) return;
     const query = new URLSearchParams({ form: word, context, offset: String(offset) }).toString();
     // Per account, though a change of account loads the page anew.
