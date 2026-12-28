@@ -24,7 +24,7 @@ export type Session = {
 export const LENGTHS = [10, 20, 30];
 export const MAX_SEGMENTS = 500;
 const KEY = 'lh.session';
-/** Without a tap, a key or a scroll for this long, the time since the last one is not counted. */
+/** Without a tap, a key, a scroll or a sound for this long, the time since the last one is not counted. */
 const IDLE_MS = 5 * 60_000;
 /** After this long, a session that was left is not offered again. */
 const STALE_MS = 12 * 3600_000;

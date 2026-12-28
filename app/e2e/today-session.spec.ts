@@ -53,6 +53,13 @@ test('a session from Start to the summary', { tag: '@a11y' }, async ({ page }) =
   await bar(page).getByRole('link', { name: 'Next' }).click();
 
   await expect(bar(page)).toContainText('Step 3 of 4');
+  // The story player is fixed to the bottom of the screen too: neither bar may cover the other.
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await bar(page).getByRole('link', { name: 'Next' }).click({ trial: true });
+    await page.getByRole('button', { name: 'Play the story' }).click({ trial: true });
+  }
+  await shots(page, 'P16', 'story-step', bar(page));
   await page.getByRole('button', { name: 'I have finished the story' }).click();
   await expect(page.getByTestId('finished')).toBeVisible();
   await bar(page).getByRole('link', { name: 'Next' }).click();

@@ -83,6 +83,7 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   The session plan above them has the page's one solid button, "Start"; without a plan, the first card gets it. Not a grid of tiles.
 - **Session bar** (`$lib/session/SessionBar.svelte`): on each step of a Today session, a strip in `action-tint` that sticks
   to the bottom of the screen (above the phone's menu) with "Step 2 of 4", the step's name and "Next".
+  On a story with audio it stands at the end of the page instead, because the story player has that place.
 - **In-page navigation**: back-links top-left, prev/next lesson footer chain.
 
 ## Motion
