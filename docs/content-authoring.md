@@ -32,7 +32,7 @@ app/content/
 
 ## Adding a content type
 
-The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams` and `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)).
+The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)) and `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)).
 
 To add a kind of content, give it its own folder and add an entry to `contentTypes` in `app/scripts/content-types.mjs`. Add it after `course` if it refers to lessons: types are imported in list order.
 
@@ -43,6 +43,7 @@ To add a kind of content, give it its own folder and add an entry to `contentTyp
 | `discover(contentDir, { includeDrafts })` | Reads and validates its files and returns its documents. A missing folder is not an error. Throws on anything invalid, naming the file. No database access. Skips drafts unless `includeDrafts`. |
 | `importAll(client, docs)` | Writes the documents. All types share one transaction, so do not begin or commit. Returns a summary for the log, such as `12 stories`. |
 | `audioStrings(docs)` | The Hungarian strings that need audio, as `{ text, voices }`. `paired` makes the `f` and `m` voices, `single` only the `n` voice, which is never swapped. |
+| `languageFields(docs)` | Optional. For each document, every text a learner sees, as `{ hungarian, english }` lists of `{ text, file, at }`. State the language; do not guess it. |
 
 In `importAll`, get a clip's address with `requireAudio(manifest, text, voices, context)` from `audio-manifest.mjs`. It fails the import when the manifest lacks the clip. A `single` use of a text that another type made `paired` gets the pair.
 

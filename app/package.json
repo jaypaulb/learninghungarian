@@ -16,6 +16,7 @@
     "test:e2e": "node scripts/private-network.mjs playwright test",
     "dict:import": "node scripts/dict/import-kaikki.mjs",
     "dict:levels": "node scripts/dict/build-levels.mjs",
+    "stories:check": "node scripts/stories-check.mjs",
     "content:import": "IMPORT_DRAFTS=1 node scripts/import-content.js",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:qa": "node scripts/audio-qa.mjs",

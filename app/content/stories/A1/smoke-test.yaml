@@ -1,0 +1,60 @@
+# The fixture story that the tests import. A draft, so it never ships. Its sentences are reviewed lesson
+# sentences that already have audio: do not add one that has none.
+id: story-smoke-test
+title: "Kérek egy kávét"
+titleEn: "A coffee, please"
+level: A1
+series: single
+version: 1
+status: draft
+minutes: 1
+newWords: [kávé]
+sentences:
+  - id: s1
+    hu: "Kérek egy kávét és két almát."
+    en: "I'd like a coffee and two apples."
+    speaker: a
+    tokens:
+      - { t: "Kérek", g: "I'd like", lemma: "kér", parts: ["Kér", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "almát", g: "apple (object)", lemma: "alma", parts: ["almá", "t"] }
+  - id: s2
+    hu: "Ez a kávé nagyon finom!"
+    en: "This coffee is very tasty!"
+    speaker: a
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávé", g: "coffee", lemma: "kávé" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+questions:
+  - id: q1
+    type: mcq
+    lang: en
+    payload:
+      prompt: "How many apples does the customer ask for?"
+      options: ["One", "Two", "None"]
+      correctIndex: 1
+  - id: q2
+    type: dropdown
+    lang: hu
+    payload:
+      prompt: "Kérek egy ___ és két almát."
+      options: ["kávé", "kávét"]
+      correct: "kávét"
+      translation: "I'd like a coffee and two apples."
+  - id: q3
+    type: fill_blank
+    lang: hu
+    payload:
+      prompt: "Ez a kávé nagyon ___!"
+      answer: "finom"
+      hint: "tasty"
+phrases:
+  - { hu: "Kérek egy kávét.", en: "A coffee, please." }
+  - { hu: "Ez a kávé nagyon finom!", en: "This coffee is very tasty!" }
+  - { hu: "Köszönöm szépen!", en: "Thank you very much!" }

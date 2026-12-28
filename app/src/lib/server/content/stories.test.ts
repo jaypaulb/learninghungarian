@@ -1,0 +1,349 @@
+import { describe, expect, it, vi } from 'vitest';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { parse, stringify } from 'yaml';
+import { CANONICAL_TAGS } from '$lib/engine/morph/tags';
+import type { Story, StoryToken } from '$lib/engine/story';
+import type { Candidate, Candidates } from '$lib/server/dict/lookup';
+import type { Analysis } from '$lib/server/nlp/client';
+import { POSSESSIVE_WITH_CASE, storySchema } from '../../../../scripts/content-schema.mjs';
+import { contentTypes, readGrammarLevels, readStory } from '../../../../scripts/content-types.mjs';
+import { storyLists } from '../../../../scripts/stories-check.mjs';
+import { checkStory, storyText } from '../../../../scripts/story-check.mjs';
+import services from './fixtures/story-services.json';
+
+const SMOKE = 'content/stories/A1/smoke-test.yaml';
+const fixture = (name: string) => readStory(`src/lib/server/content/fixtures/${name}.yaml`);
+const type = contentTypes.find((t) => t.name === 'stories')!;
+
+// ---- the file ----
+
+/** The fixture story with one thing changed, and what the schema says about it. */
+function problems(change: (story: any) => void): string {
+  const story = parse(readFileSync(SMOKE, 'utf8'));
+  change(story);
+  const result = storySchema.safeParse(story);
+  return result.success ? 'valid' : result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n');
+}
+
+describe('the story file', () => {
+  it('accepts the fixture', () => expect(problems(() => {})).toBe('valid'));
+
+  it.each<[string, (s: any) => void, RegExp]>([
+    ['an id that does not start with story-', (s) => (s.id = 'smoke-test'), /story-<slug>/],
+    ['a level the course does not have', (s) => (s.level = 'C1'), /level/],
+    ['an unknown series', (s) => (s.series = 'misc'), /series/],
+    ['a key that is not in the format', (s) => (s.sentnces = []), /unrecognized key/i],
+    ['two sentences with one id', (s) => (s.sentences[1].id = 's1'), /duplicate sentence id/],
+    ['two questions with one id', (s) => (s.questions[1].id = 'q1'), /duplicate question id/],
+    ['a token that is not in the sentence', (s) => (s.sentences[0].tokens[2].t = 'teát', delete s.sentences[0].tokens[2].parts), /expected the token "teát" at " kávét/],
+    ['a word without a token', (s) => s.sentences[0].tokens.pop(), /no token for "almát\."/],
+    ['a missing word in the middle', (s) => s.sentences[0].tokens.splice(1, 1), /expected the token "kávét"/],
+    ['tokens in the wrong order', (s) => s.sentences[1].tokens.reverse(), /expected the token "finom"/],
+    ['one word cut into two tokens', (s) => s.sentences[1].tokens.splice(4, 1, { t: 'fin', g: 'x', lemma: 'finom' }, { t: 'om', g: 'x', lemma: 'finom' }), /expected the token "om"/],
+    ['punctuation inside a token', (s) => (s.sentences[1].tokens[4].t = 'finom!'), /without the punctuation/],
+    ['parts that do not join to the word', (s) => (s.sentences[0].tokens[2].parts = ['kávé', 'at']), /parts join to "kávéat"/],
+    ['no gloss', (s) => delete s.sentences[0].tokens[0].g, /tokens\.0\.g/],
+    ['no lemma', (s) => delete s.sentences[0].tokens[0].lemma, /"Kérek" needs a lemma/],
+    ['a name in small letters', (s) => (s.sentences[0].tokens[2].name = true), /starts with a capital/],
+    ['a name that is also a sound word', (s) => Object.assign(s.sentences[0].tokens[0], { name: true, sound: true }), /not both/],
+    ['decomposed accents', (s) => (s.title = s.title.normalize('NFD')), /NFC/],
+    ['nine new words', (s) => (s.newWords = ['kér', 'egy', 'kávé', 'és', 'két', 'alma', 'ez', 'a', 'nagyon']), /at most 8/],
+    ['a new word that the story does not use', (s) => (s.newWords = ['tea']), /"tea" is the lemma of no token/],
+    ['a new word listed twice', (s) => (s.newWords = ['kávé', 'kávé']), /listed twice/],
+    ['new grammar that is not a tag', (s) => (s.newGrammar = ['imperative']), /newGrammar/],
+    ['two questions', (s) => s.questions.pop(), /questions/],
+    ['six phrases', (s) => s.phrases.push(...s.phrases), /phrases/],
+    ['a question without a language', (s) => delete s.questions[0].lang, /questions\.0\.lang/],
+    ['a question of a type stories do not have', (s) => (s.questions[0].type = 'match'), /questions\.0\.type/],
+    ['a question whose answer is missing', (s) => (s.questions[2].payload = { prompt: 'Ez ___.' }), /fill_blank/],
+    ['a question that would move a review card', (s) => (s.questions[0].srs = 'vocab:kave'), /unrecognized key/i]
+  ])('refuses %s', (_, change, message) => {
+    expect(problems(change)).toMatch(message);
+  });
+});
+
+describe('the stories folder', () => {
+  /** A content folder with only skills and the fixture story, after a change. */
+  function folder(change: (dir: string) => void) {
+    const dir = mkdtempSync(join(tmpdir(), 'stories-'));
+    cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
+    mkdirSync(join(dir, 'stories/A1'), { recursive: true });
+    cpSync(SMOKE, join(dir, 'stories/A1/smoke-test.yaml'));
+    change(dir);
+    return dir;
+  }
+  const discover = (dir: string, includeDrafts = true) => type.discover(dir, { includeDrafts });
+  const edit = (dir: string, change: (story: any) => void, to = 'smoke-test') => {
+    const story = parse(readFileSync(join(dir, 'stories/A1/smoke-test.yaml'), 'utf8'));
+    change(story);
+    writeFileSync(join(dir, `stories/A1/${to}.yaml`), stringify(story));
+  };
+
+  it('finds a draft only when drafts are asked for', () => {
+    const dir = folder(() => {});
+    expect(discover(dir).map((s: Story) => s.id)).toEqual(['story-smoke-test']);
+    expect(discover(dir, false)).toEqual([]);
+  });
+
+  it.each<[string, (dir: string) => void, RegExp]>([
+    ['a level that is not the folder', (d) => edit(d, (s) => (s.level = 'A2')), /level A2 != directory A1/],
+    ['a folder that is not a level', (d) => mkdirSync(join(d, 'stories/A3')), /A3: not a story level/],
+    ['one id in two files', (d) => edit(d, () => {}, 'again'), /duplicate story id/],
+    ['two questions with one exercise id', (d) => { edit(d, (s) => (s.id = 'story-a', s.questions[0].id = 'b-q1')); edit(d, (s) => (s.id = 'story-a-b', s.questions[0].id = 'q1'), 'b'); }, /duplicate exercise id story-a-b-q1/],
+    ['an unknown skill tag', (d) => edit(d, (s) => (s.questions[0].skills = ['juggling'])), /unknown skill tag "juggling"/]
+  ])('refuses %s', (_, change, message) => {
+    expect(() => discover(folder(change))).toThrow(message);
+  });
+
+  it('lists every sentence for both voices', () => {
+    const strings = type.audioStrings(discover(folder(() => {})));
+    expect(strings).toEqual([
+      { text: 'Kérek egy kávét és két almát.', voices: 'paired' },
+      { text: 'Ez a kávé nagyon finom!', voices: 'paired' }
+    ]);
+  });
+
+  it('says which text is Hungarian and which is English', () => {
+    const [fields] = type.languageFields!(discover(folder((d) =>
+      edit(d, (s) => {
+        s.questions[0].optionsLang = 'hu';
+        s.illustration = { file: 'stories/x.webp', alt: 'A cup of coffee.', prompt: 'coffee', seed: 1 };
+      })
+    )));
+    const at = (list: { at: string; text: string }[]) => Object.fromEntries(list.map((f) => [f.at, f.text]));
+    const [hu, en] = [at(fields.hungarian), at(fields.english)];
+    expect(hu).toMatchObject({
+      title: 'Kérek egy kávét',
+      'sentences[s1].hu': 'Kérek egy kávét és két almát.',
+      'phrases[2].hu': 'Köszönöm szépen!',
+      'questions[q1].payload.options[0]': 'One', // optionsLang is believed, never guessed
+      'questions[q2].payload.correct': 'kávét',
+      'questions[q3].payload.answer': 'finom'
+    });
+    expect(en).toMatchObject({
+      titleEn: 'A coffee, please',
+      'illustration.alt': 'A cup of coffee.',
+      'sentences[s1].tokens[0].g': "I'd like",
+      'questions[q1].payload.prompt': 'How many apples does the customer ask for?',
+      'questions[q2].payload.translation': "I'd like a coffee and two apples.",
+      'questions[q3].payload.hint': 'tasty'
+    });
+    expect(Object.keys(hu).filter((k) => k in en)).toEqual([]);
+  });
+});
+
+// ---- the grammar list ----
+
+describe('grammar-levels.yaml', () => {
+  const { tags, setForms } = readGrammarLevels('content');
+
+  it('has a line for every tag of the dictionary', () => {
+    expect(Object.keys(tags).sort()).toEqual([...CANONICAL_TAGS, POSSESSIVE_WITH_CASE].sort());
+  });
+
+  it('names a lesson of the level it gives', () => {
+    const lessons = new Map(
+      contentTypes.find((t) => t.name === 'course')!.discover('content', { includeDrafts: false })
+        .lessons.map((l: { id: string; file: string }) => [l.id, l.file.split('/')[1]])
+    );
+    for (const [name, row] of [...Object.entries(tags), ...setForms.map((f) => [f.form, f] as const)]) {
+      if (row.lesson) expect(lessons.get(row.lesson), name).toBe(row.level);
+    }
+  });
+});
+
+// ---- the level check ----
+
+const lists = storyLists();
+const key = (id: string) => services.analyses[id as keyof typeof services.analyses] as unknown as Analysis;
+/** The answers of the real dictionary and language service, recorded from `stories:check`. */
+const recorded = (id: string) =>
+  [
+    async (form: string) => services.forms[form as keyof typeof services.forms] as unknown as Candidates,
+    async () => key(id)
+  ] as const;
+
+const word = (lemma: string, pos: string, glosses: string[], tags: string[] = [], more = {}) =>
+  ({ lemma, pos, glosses, tags, uncertain: false, ...more }) as unknown as Candidate;
+
+type Heard = { lemma: string; pos: string; feats: Record<string, unknown> };
+/** A one-sentence story, a dictionary of just these words, and a service that hears what it is told. */
+function run(
+  tokens: (Partial<StoryToken> & { t: string; g: string })[],
+  dictionary: Record<string, Candidate[]>,
+  { heard = {}, accentInsensitive = false, ...story }: Partial<Story> & { heard?: Record<string, Heard>; accentInsensitive?: boolean } = {}
+) {
+  const hu = tokens.map((w) => w.t).join(' ') + '.';
+  const full = { ...readStory(SMOKE), newWords: [], newGrammar: [], ...story, id: 'story-x', sentences: [{ id: 's1', hu, en: 'x', speaker: null, tokens }] } as Story;
+  let at = 0;
+  const analysis = {
+    sentences: [{ tokens: tokens.map(({ t }) => {
+      const start = hu.indexOf(t, at);
+      at = start + t.length;
+      return { text: t, start, end: at, ...(heard[t] ?? { lemma: t, pos: 'X', feats: {} }) };
+    }) }]
+  } as unknown as Analysis;
+  const analyze = vi.fn(async () => analysis);
+  const lookup = async (form: string) => ({ candidates: dictionary[form] ?? [], accentInsensitive }) as unknown as Candidates;
+  return checkStory(full, lists, lookup, analyze).then((r) => ({ ...r, calls: analyze.mock.calls.length, text: r.errors.map((e) => e.message).join('\n') }));
+}
+
+const haz = { ház: [word('ház', 'noun', ['house'], ['nominative', 'sg'])] };
+const HOUSE = { t: 'ház', g: 'house', lemma: 'ház' };
+
+describe('the level check', () => {
+  it('passes the fixture story, asking the language service once', async () => {
+    const story = readStory(SMOKE);
+    const [lookup, answer] = recorded(story.id);
+    const analyze = vi.fn(answer);
+    const report = await checkStory(story, lists, lookup, analyze);
+    expect(report).toMatchObject({ errors: [], total: 11, known: 11, byAuthor: [] });
+    expect(analyze.mock.calls).toEqual([[storyText(story)]]);
+  });
+
+  it('refuses a conditional at A1', async () => {
+    const story = fixture('story-too-hard-grammar');
+    const { errors } = await checkStory(story, lists, ...recorded(story.id));
+    expect(errors.map((e) => e.message).join('\n')).toMatch(/uses conditional \(B1, b1-conditional\)/);
+  });
+
+  it('refuses a story with too many words off the list', async () => {
+    const story = fixture('story-off-list-words');
+    const { errors, total, known } = await checkStory(story, lists, ...recorded(story.id));
+    expect([known, total]).toEqual([7, 10]);
+    expect(errors.map((e) => e.message)).toEqual(['7 of 10 words (70.0%) are at A1; 95% are needed']);
+  });
+
+  const dictionary = { ...haz, kastély: [word('kastély', 'noun', ['castle'], ['nominative', 'sg'])] };
+  const CASTLE = { t: 'kastély', g: 'castle', lemma: 'kastély' };
+  it.each([[19, true], [18, false]])('%i known words and one that is not: passes is %s', async (n, passes) => {
+    const report = await run([...Array(n).fill(HOUSE), CASTLE], dictionary);
+    expect([report.known, report.total]).toEqual([n, n + 1]);
+    expect(report.errors.length === 0).toBe(passes);
+  });
+
+  it('counts a new word as known, and leaves names and sound words out', async () => {
+    const tokens = [HOUSE, CASTLE, { t: 'Anna', g: 'Anna', name: true as const }, { t: 'miau', g: 'miaow', sound: true as const }];
+    const report = await run(tokens, dictionary, { newWords: ['kastély'], heard: { Anna: { lemma: 'Anna', pos: 'PROPN', feats: {} } } });
+    expect(report).toMatchObject({ errors: [], total: 2, known: 2, uncounted: ['Anna', 'miau'] });
+    expect(report.warnings.map((w) => w.message).join()).toMatch(/"kastély" is used 1 time;/);
+  });
+
+  it('refuses a hard word that is passed off as a name', async () => {
+    const report = await run([HOUSE, { t: 'Kastély', g: 'castle', name: true }], { ...haz, Kastély: dictionary.kastély });
+    expect(report.text).toMatch(/marked as a name, but the dictionary has it as kastély \(noun\)/);
+  });
+
+  it('refuses a story without one word to check', async () => {
+    expect((await run([{ t: 'Miau', g: 'miaow', sound: true }], {})).text).toMatch(/no words to check/);
+  });
+
+  // vár: "to wait" is A1, "castle" is B2, and both are spelled the same.
+  const var_ = { vár: [word('vár', 'verb', ['to wait for'], ['3sg', 'indefinite', 'present']), word('vár', 'noun', ['castle, fortress'], ['nominative', 'sg'])] };
+  it.each<[string, Partial<StoryToken>, RegExp]>([
+    ['takes the easy meaning when the gloss says so', { g: 'waits' }, /^$/],
+    ['takes the hard meaning when the gloss says so', { g: 'castle' }, /0 of 1 words/],
+    ['asks when the gloss does not decide', { g: 'fort' }, /Add pos: one of verb \(A1/],
+    ['believes the part of speech the author adds', { g: 'fort', pos: 'noun' }, /0 of 1 words/]
+  ])('one spelling at two levels: %s', async (_, token, message) => {
+    const report = await run([{ t: 'vár', lemma: 'vár', g: '', ...token }], var_);
+    expect(report.text).toMatch(message);
+  });
+
+  it('refuses an unsuitable word unless it is declared, and then warns', async () => {
+    const [bad] = lists.excluded;
+    const token = { t: bad, g: 'x', lemma: bad };
+    const dict = { [bad]: [word(bad, 'noun', ['x'])] };
+    expect((await run([token], dict)).text).toMatch(/list of unsuitable words/);
+    const declared = await run([token], dict, { newWords: [bad] });
+    expect(declared.text).toBe('');
+    expect(declared.warnings.map((w) => w.message).join()).toMatch(/unsuitable/);
+  });
+
+  describe('a word the dictionary does not confirm', () => {
+    const token = { t: 'házacska', g: 'little house', lemma: 'ház' };
+    it.each<[string, Record<string, Candidate[]>, boolean, RegExp]>([
+      ['is not there', {}, false, /not in the dictionary, which does not mean that it is wrong or too hard/],
+      ['is there only with other accents', { házacska: haz.ház }, true, /only with other accents/],
+      ['is a form of another word', { házacska: [word('házacs', 'noun', ['x'])] }, false, /as a form of házacs \(noun\), not of "ház"/],
+      ['is an uncertain form', { házacska: [word('ház', 'noun', ['house'], [], { uncertain: true })] }, false, /not sure/]
+    ])('%s: an error that says so', async (_, dict, accentInsensitive, message) => {
+      const report = await run([token], dict, { accentInsensitive });
+      expect(report.text).toMatch(message);
+      expect(report.offList[0].level).toBe('not confirmed');
+    });
+
+    const service = { házacska: { lemma: 'ház', pos: 'NOUN', feats: { Case: 'Nom', Number: 'Sing' } } };
+    it('is accepted on the word of the author if the language service finds the same word, and is listed', async () => {
+      const report = await run([{ ...token, checked: 'ház + -acska' }], {}, { heard: service });
+      expect(report).toMatchObject({ errors: [], known: 1, byAuthor: [{ message: 'ház + -acska' }] });
+    });
+    it('stays off the list if the service finds another word', async () => {
+      const report = await run([{ ...token, checked: 'x' }], {}, { heard: { házacska: { ...service.házacska, lemma: 'házacs' } } });
+      expect(report.known).toBe(0);
+    });
+  });
+
+  describe('grammar', () => {
+    const present = ['3sg', 'definite', 'present'];
+    const olvassa = { olvassa: [word('olvas', 'verb', ['to read'], present), word('olvas', 'verb', ['to read'], [...present, 'subjunctive'])] };
+    const READ = { t: 'olvassa', g: 'reads', lemma: 'olvas' };
+    const heard = { olvassa: { lemma: 'olvas', pos: 'VERB', feats: { Definite: 'Def', Mood: 'Ind', Number: 'Sing', Person: '3', Tense: 'Pres', VerbForm: 'Fin' } } };
+
+    it('never lets the service decide between plain present and command form', async () => {
+      const report = await run([READ], olvassa, { level: 'A2', heard });
+      expect(report.text).toMatch(/spelled the same here.*Add tags: \[3sg, definite, present\] or/);
+    });
+    it('believes the tags the author adds, and lists them', async () => {
+      const plain = await run([{ ...READ, tags: present as StoryToken['tags'] }], olvassa, { level: 'A2', heard });
+      expect(plain).toMatchObject({ text: '', byAuthor: [{ message: expect.stringMatching(/the author reads it as 3sg/) }] });
+      const command = await run([{ ...READ, tags: [...present, 'subjunctive'] as StoryToken['tags'] }], olvassa, { level: 'A2', heard });
+      expect(command.text).toMatch(/uses subjunctive \(B1/);
+    });
+    it('refuses tags the dictionary does not have for the form', async () => {
+      expect((await run([{ ...READ, tags: ['past'] }], olvassa, { level: 'A2' })).text).toMatch(/no such reading/);
+    });
+    it('needs no answer at a level where both are taught', async () => {
+      expect((await run([READ], olvassa, { level: 'B1', heard })).errors).toEqual([]);
+    });
+
+    const volt = { volt: [word('van', 'verb', ['to be'], ['3sg', 'indefinite', 'past']), word('van', 'verb', ['to be'], ['past-participle'])] };
+    const WAS = { t: 'volt', g: 'was', lemma: 'van' };
+    it('lists a form that the service chose, and asks when it has no answer', async () => {
+      const chosen = await run([WAS], volt, { level: 'A2', heard: { volt: { lemma: 'van', pos: 'VERB', feats: { Definite: 'Ind', Mood: 'Ind', Number: 'Sing', Person: '3', Tense: 'Past', VerbForm: 'Fin' } } } });
+      expect(chosen).toMatchObject({ errors: [], byModel: [{ message: '3sg + indefinite + past, not past-participle' }] });
+      expect((await run([WAS], volt, { level: 'A2' })).text).toMatch(/one spelling, two forms/);
+    });
+
+    const hazban = { házban: [word('ház', 'noun', ['house'], ['sg', 'elative'])] };
+    const FROM = { t: 'házban', g: 'house', lemma: 'ház' };
+    it('allows a form above the level only when the story declares it, with a warning', async () => {
+      expect((await run([FROM], hazban)).text).toMatch(/uses elative \(B1, b1-other-cases\)/);
+      const declared = await run([FROM], hazban, { newGrammar: ['elative'] });
+      expect(declared.text).toBe('');
+      expect(declared.warnings.map((w) => w.message).join()).toMatch(/declares grammar above its level: elative/);
+    });
+
+    it('treats a possessive ending with a case ending as grammar of its own', async () => {
+      const dict = { házamat: [word('ház', 'noun', ['house'], ['sg', 'poss-1sg', 'accusative'])] };
+      const token = { t: 'házamat', g: 'my house', lemma: 'ház' };
+      expect((await run([token], dict, { level: 'A2' })).text).toMatch(/uses possessive-with-case \(B1/);
+      expect((await run([token], dict, { level: 'B1' })).text).toBe('');
+    });
+
+    it('sees the dative that the lemma neki hides, and the ending of mehet', async () => {
+      const nekem = { nekem: [word('neki', 'pron', ['to me'], ['1sg'], { formOf: [] }), word('én', 'pron', ['I'], ['dative', 'sg'])] };
+      expect((await run([{ t: 'nekem', g: 'to me', lemma: 'neki' }], nekem)).text).toMatch(/uses dative/);
+      const mehet = { mehet: [word('mehet', 'verb', ['may go'], ['3sg', 'indefinite', 'present']), word('megy', 'verb', ['to go'], ['potential'])] };
+      expect((await run([{ t: 'mehet', g: 'may go', lemma: 'mehet' }], mehet)).text).toMatch(/uses potential/);
+    });
+
+    it('lets a lesson phrase through as fixed wording, but not its form elsewhere', async () => {
+      const dict = { busszal: [word('busz', 'noun', ['bus'], ['sg', 'instrumental'])], kézzel: [word('kéz', 'noun', ['hand'], ['sg', 'instrumental'])] };
+      expect((await run([{ t: 'busszal', g: 'by bus', lemma: 'busz' }], dict, { level: 'A2' })).text).toBe('');
+      expect((await run([{ t: 'kézzel', g: 'by hand', lemma: 'kéz' }], dict, { level: 'A2' })).text).toMatch(/uses instrumental/);
+    });
+  });
+});

@@ -1,0 +1,335 @@
+// The level gate for stories: what `npm run stories:check` proves about one story. The look-up, the
+// language service and the lists are passed in, so nothing here connects anywhere.
+// What it proves and what it cannot: docs/story-authoring.md, "What the level check proves".
+import { POSSESSIVE_WITH_CASE, STORY_LEVELS } from './content-schema.mjs';
+import { CASES } from './dict/tags.mjs';
+import { udTags } from '../src/lib/engine/morph/ud-tags.ts';
+
+/**
+ * @typedef {import('../src/lib/engine/story').Story} Story
+ * @typedef {import('../src/lib/engine/story').StoryToken} StoryToken
+ * @typedef {import('../src/lib/server/dict/lookup').Candidate} Candidate
+ * @typedef {import('../src/lib/server/dict/lookup').Candidates} Candidates
+ * @typedef {import('../src/lib/server/nlp/client').Analysis} Analysis
+ * @typedef {import('../src/lib/server/nlp/client').Token} ServiceToken
+ * @typedef {Story['level']} Level
+ * @typedef {object} Lists
+ * @property {Map<string, Map<string, Level | null>>} words lemma -> part of speech -> level, from levels.tsv;
+ *   null is ranked but above B2, and no entry means that the list says nothing
+ * @property {Set<string>} excluded words no story may use without declaring them
+ * @property {import('../src/lib/engine/story').GrammarLevels} grammar
+ * @property {{ words: string[], level: Level }[]} setPhrases what the course teaches as fixed wording, lowercase
+ * @typedef {{ at: string, message: string }} Finding
+ * @typedef {{ errors: Finding[], warnings: Finding[], total: number, known: number,
+ *   offList: { word: string, lemma: string, level: string, at: string }[],
+ *   byModel: Finding[], byAuthor: Finding[], uncounted: string[] }} Report
+ *   byModel: readings the language service chose; byAuthor: what only the author vouches for
+ */
+
+export const MIN_KNOWN = 0.95;
+const MAX_WORDS = { A1: 8, A2: 12, B1: 18, B2: 25 };
+const MIN_USES = 3;
+
+/** Entries that are not words of running text. */
+const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'infix', 'interfix', 'circumfix', 'abbrev']);
+/** Little words. A spelling's frequency is counted for one part of speech only, so these share a level: `a`, `át`, `meg`. */
+const LITTLE = new Set(['article', 'det', 'pron', 'adv', 'conj', 'postp', 'prep', 'particle', 'prefix', 'contraction']);
+/** What makes a new word out of a word: the dictionary has many of these as words of their own. */
+const DERIVED = new Set([
+  'comparative', 'superlative', 'participle', 'present-participle', 'past-participle', 'future-participle',
+  'adverbial-participle', 'verbal-noun', 'potential', 'causative', 'negative'
+]);
+const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'is', 'in', 'on', 'at', 'it', 'and', 'also', 'before', 'i', 'you', 'my', 'your', 'his', 'her']);
+
+/** Numbers are built, not learned one by one: 0 to 99 in lesson a1-numbers, hundreds in a2-shopping-money. */
+const UNITS = '(?:egy|kettő|két|három|négy|öt|hat|hét|nyolc|kilenc)';
+const TO_99 = `(?:tizen|huszon|harminc|negyven|ötven|hatvan|hetven|nyolcvan|kilencven)?${UNITS}?`;
+const numberLevel = (/** @type {string} */ word) =>
+  new RegExp(`^${TO_99}$`).test(word) ? 'A1' : new RegExp(`^${UNITS}?száz${TO_99}$`).test(word) ? 'A2' : null;
+
+/** The English content words of a gloss, without -s, -es, -ed, -ing. A gloss of small words only keeps them. */
+function stems(/** @type {string} */ english) {
+  const words = english.replace(/\([^)]*\)/g, ' ').toLowerCase().match(/[a-z]+/g) ?? [];
+  const content = words.filter((w) => !STOP.has(w));
+  return new Set((content.length ? content : words).map((w) => (w.length > 4 ? w.replace(/(ing|es|ed|s|e)$/, '') : w.replace(/s$/, ''))));
+}
+
+/** The readings whose meaning shares a word with the story's gloss; all of them if none does. */
+function byGloss(/** @type {Candidate[]} */ readings, /** @type {string} */ gloss) {
+  const want = stems(gloss);
+  const matching = readings.filter((c) => c.glosses.some((g) => [...stems(g)].some((w) => want.has(w))));
+  return matching.length ? matching : readings;
+}
+
+const isLemma = (/** @type {Candidate} */ c, /** @type {string} */ lemma) =>
+  c.lemma === lemma || (c.pos === 'prefix' && c.lemma === `${lemma}-`) || !!c.formOf?.includes(lemma);
+
+/** Where each token starts in its sentence. The schema has already made sure that they are there, in order. */
+function offsets(/** @type {string} */ hu, /** @type {StoryToken[]} */ tokens) {
+  let at = 0;
+  return tokens.map(({ t }) => {
+    const start = hu.indexOf(t, at);
+    at = start + t.length;
+    return start;
+  });
+}
+
+/** One text for the whole story, so that the service is asked once. */
+export const storyText = (/** @type {Story} */ story) => story.sentences.map((s) => s.hu).join('\n\n');
+
+/**
+ * @param {Story} story
+ * @param {Lists} lists
+ * @param {(form: string) => Promise<Candidates>} lookup every dictionary reading of a form
+ * @param {(text: string) => Promise<Analysis>} analyze the language service; called once
+ * @returns {Promise<Report>}
+ */
+export async function checkStory(story, lists, lookup, analyze) {
+  /** @type {Report} */
+  const report = { errors: [], warnings: [], total: 0, known: 0, offList: [], byModel: [], byAuthor: [], uncounted: [] };
+  const upTo = STORY_LEVELS.indexOf(story.level);
+  const within = (/** @type {Level | null | undefined} */ level) => !!level && STORY_LEVELS.indexOf(level) <= upTo;
+  /** Null: ranked above B2. Undefined: the list has no line for the word as this part of speech. */
+  const levelOf = (/** @type {string} */ lemma, /** @type {string} */ pos) => {
+    const lines = lists.words.get(lemma);
+    const listed = lines?.get(pos) ?? (pos === 'num' ? numberLevel(lemma) : null);
+    if (listed || lines?.has(pos)) return listed;
+    return LITTLE.has(pos) ? [...(lines ?? [])].find(([other]) => LITTLE.has(other))?.[1] : undefined;
+  };
+  const newWords = new Set(story.newWords);
+  /** A word the story may use: declared, or on the list for this part of speech. */
+  const allowed = (/** @type {string} */ lemma, /** @type {string} */ pos) => newWords.has(lemma) || within(levelOf(lemma, pos));
+
+  const usedGrammar = new Set();
+  const tooHard = (/** @type {string} */ tag) => {
+    if (within(lists.grammar.tags[tag]?.level)) return false;
+    usedGrammar.add(tag);
+    return !story.newGrammar.includes(tag);
+  };
+  /** The tags of one reading that a story of this level may not use. */
+  const above = (/** @type {string[]} */ tags) => {
+    const all = [...tags];
+    if (tags.some((t) => t.startsWith('poss-')) && tags.some((t) => CASES.includes(t) && t !== 'nominative')) all.push(POSSESSIVE_WITH_CASE);
+    return all.filter(tooHard);
+  };
+  const taught = (/** @type {string} */ tag) => {
+    const { level, lesson } = lists.grammar.tags[tag];
+    return level ? `${tag} (${level}, ${lesson})` : `${tag} (not taught in the course)`;
+  };
+  const setForms = new Set(lists.grammar.setForms.filter((f) => within(f.level)).map((f) => f.form.toLowerCase()));
+  const phrases = lists.setPhrases.filter((p) => within(p.level));
+
+  const analysis = await analyze(storyText(story));
+  const service = analysis.sentences.flatMap((s) => s.tokens);
+  let base = 0;
+
+  for (const s of story.sentences) {
+    const starts = offsets(s.hu, s.tokens);
+    const lower = s.tokens.map((w) => w.t.toLowerCase());
+    // The course teaches these exact words before their grammar: "jó napot", `busszal`.
+    const fixed = new Set(lower.flatMap((t, i) => (setForms.has(t) ? [i] : [])));
+    for (const { words } of phrases) {
+      for (let i = 0; i + words.length <= lower.length; i++) {
+        if (words.every((w, j) => lower[i + j] === w)) words.forEach((_, j) => fixed.add(i + j));
+      }
+    }
+    if (s.tokens.length > MAX_WORDS[story.level]) {
+      report.warnings.push({ at: s.id, message: `${s.tokens.length} words; ${MAX_WORDS[story.level]} is long for ${story.level}` });
+    }
+
+    for (const [i, w] of s.tokens.entries()) {
+      const at = `${s.id} "${w.t}"`;
+      const error = (/** @type {string} */ message) => report.errors.push({ at, message });
+      const start = base + starts[i];
+      const model = service.find((x) => x.start <= start && start < x.end);
+      const found = await lookup(w.t);
+      const exact = found.accentInsensitive ? [] : found.candidates.filter((c) => !NOT_WORDS.has(c.pos));
+      const lemma = w.lemma ?? '';
+
+      const bad = [lemma, w.t.toLowerCase()].find((x) => lists.excluded.has(x));
+      if (bad && !newWords.has(bad)) error(`"${bad}" is on the list of unsuitable words (excluded.tsv): use another word, or declare it in newWords`);
+      else if (bad) report.warnings.push({ at, message: `"${bad}" is on the list of unsuitable words and is declared in newWords` });
+      if (w.checked) report.byAuthor.push({ at, message: w.checked });
+
+      // ---- which dictionary readings the token can be ----
+      let readings = /** @type {Candidate[]} */ ([]);
+      if (w.name || w.sound) {
+        const kind = w.name ? 'name' : 'intj';
+        report.uncounted.push(w.t);
+        readings = exact.filter((c) => c.pos === kind && !c.uncertain);
+        if (exact.length && !readings.length && !w.checked) {
+          const words = [...new Set(exact.map((c) => `${c.lemma} (${c.pos})`))].join(', ');
+          error(`marked as a ${w.name ? 'name' : 'sound word'}, but the dictionary has it as ${words}: give it a lemma, or say in "checked" why it is one here`);
+        }
+        if (w.sound) continue;
+      } else {
+        if (/^[\p{N}.:]+$/u.test(w.t)) {
+          report.total++;
+          report.known++;
+          continue; // digits
+        }
+        const matching = exact.filter((c) => isLemma(c, lemma) && (!w.pos || c.pos === w.pos));
+        // An uncertain row is about the form's tags. That the word itself exists is not in doubt.
+        readings = matching.filter((c) => !c.uncertain || c.lemma === w.t || c.lemma === lower[i]);
+        if (!readings.length && !w.checked) {
+          error(`${missing(w, found, exact, matching, model)} Correct it, or say in "checked" how you know it is right.`);
+          report.total++;
+          report.offList.push({ word: w.t, lemma, level: 'not confirmed', at: s.id });
+          continue;
+        }
+        const levels = fixed.has(i) ? 'known' : wordLevel(w, readings, model);
+        if (levels === 'unclear') {
+          const options = [...new Set(readings.map((c) => `${c.pos} (${levelOf(lemma, c.pos) ?? 'above B2'}: ${c.glosses[0]?.slice(0, 40) ?? ''})`))];
+          error(`"${lemma}" is at ${story.level} as one kind of word and not as another, and the gloss "${w.g}" does not tell them apart. Add pos: one of ${options.join('; ')}`);
+        }
+        report.total++;
+        if (levels === 'known') report.known++;
+        else {
+          const wanted = byGloss(readings, w.g)[0]?.pos;
+          report.offList.push({ word: w.t, lemma, level: (wanted && levelOf(lemma, wanted)) || 'above B2', at: s.id });
+        }
+      }
+
+      // ---- its grammar ----
+      if (fixed.has(i)) continue;
+      // The service calls the article `a` definite; the tag is about verbs.
+      const modelTags =
+        model && model.pos !== 'X' ? udTags(model.feats, model.pos, model.text).filter((t) => model.pos !== 'DET' || !/definite$/.test(t)) : null;
+      const meant = byGloss(readings, w.g);
+      // Nor does an uncertain row, or a page for one inflected form, say anything about the form's grammar.
+      const sets = [...new Map(meant.filter((c) => !c.uncertain && (!c.formOf || c.tags.length)).map((c) => [[...c.tags].sort().join(' '), c.tags])).values()];
+
+      if (w.tags) {
+        const same = (/** @type {string[]} */ tags) => [...tags].sort().join() === [...(w.tags ?? [])].sort().join();
+        if (sets.length && !w.checked && !sets.some(same)) {
+          error(`tags: the dictionary has no such reading. It has ${sets.map(show).join(' or ')}`);
+          continue;
+        }
+        const hard = above(w.tags);
+        if (hard.length) error(`uses ${hard.map(taught).join(', ')}`);
+        else if (sets.length !== 1) report.byAuthor.push({ at, message: `the author reads it as ${show(w.tags)}` });
+        continue;
+      }
+      if (!sets.length) {
+        // Not in the dictionary: only the service can say what the endings are.
+        if (!modelTags) error('neither the dictionary nor the language service knows its grammar. Add tags');
+        else if (above(modelTags).length) error(`uses ${above(modelTags).map(taught).join(', ')} (read by the language service; if that is wrong, add tags)`);
+        else if (modelTags.some((t) => t !== 'sg' && t !== 'nominative')) report.byModel.push({ at, message: show(modelTags) });
+        continue;
+      }
+      const hard = sets.map(above);
+      if (hard.every((h) => h.length)) {
+        const [fewest] = hard.sort((a, b) => a.length - b.length);
+        error(`uses ${fewest.map(taught).join(', ')}`);
+      } else if (hard.some((h) => h.length)) {
+        const choice = modelTags && sameLemma(lemma, model) ? closest(sets, modelTags) : null;
+        const options = sets.map((tags) => `tags: [${tags.join(', ')}]`).join(' or ');
+        // The service reads `olvassa` as plain present even in "I want her to read it", so it may not decide this one.
+        const command = choice && !above(choice).length && sets.some((t) => above(t).includes('subjunctive'));
+        if (command) error(`the plain present and the command form (B1) are spelled the same here, and the language service cannot tell them apart. Add ${options}`);
+        else if (!choice) error(`one spelling, two forms, and one of them is above ${story.level}. Add ${options}`);
+        else if (above(choice).length) error(`uses ${above(choice).map(taught).join(', ')} (chosen by the language service). If that is wrong, add ${options}`);
+        else report.byModel.push({ at, message: `${show(choice)}, not ${sets.filter((_, n) => above(sets[n]).length).map(show).join(' or ')}` });
+      } else {
+        const hidden = hiddenGrammar(w, meant, exact, model && sameLemma(lemma, model) ? modelTags : null);
+        if (hidden.length) error(`uses ${hidden.map(taught).join(', ')}`);
+      }
+    }
+    base += s.hu.length + 2;
+  }
+
+  // ---- the whole story ----
+  if (!report.total) report.errors.push({ at: story.id, message: 'no words to check: every token is a name or a sound word' });
+  else if (report.known / report.total < MIN_KNOWN) {
+    report.errors.push({
+      at: story.id,
+      message: `${report.known} of ${report.total} words (${percent(report)}) are at ${story.level}; ${MIN_KNOWN * 100}% are needed`
+    });
+  }
+  const uses = new Map();
+  for (const w of story.sentences.flatMap((s) => s.tokens)) if (w.lemma && !w.name && !w.sound) uses.set(w.lemma, (uses.get(w.lemma) ?? 0) + 1);
+  for (const word of newWords) {
+    const n = uses.get(word) ?? 0;
+    if (n < MIN_USES) report.warnings.push({ at: story.id, message: `new word "${word}" is used ${n} time${n === 1 ? '' : 's'}; ${MIN_USES} or more help it stick` });
+  }
+  for (const tag of story.newGrammar) {
+    report.warnings.push({
+      at: story.id,
+      message: usedGrammar.has(tag) ? `declares grammar above its level: ${taught(tag)}` : `newGrammar lists ${tag}, which the story does not need`
+    });
+  }
+  return report;
+
+  /** @returns {'known' | 'off' | 'unclear'} */
+  function wordLevel(/** @type {StoryToken} */ w, /** @type {Candidate[]} */ readings, /** @type {ServiceToken | undefined} */ model) {
+    const lemma = w.lemma ?? '';
+    if (newWords.has(lemma)) return 'known';
+    if (!readings.length) {
+      // Only the author says so: it counts as known only if the language service finds the same word.
+      const listed = w.pos ? [levelOf(lemma, w.pos)] : [...(lists.words.get(lemma)?.values() ?? [])];
+      return sameLemma(lemma, model) && listed.length && listed.every(within) ? 'known' : 'off';
+    }
+    const meant = byGloss(readings, w.g).map((c) => c.pos);
+    // A spelling's frequency is counted for one of its parts of speech, so the others can lack a line.
+    const listed = meant.filter((pos) => levelOf(lemma, pos) !== undefined);
+    const ok = (listed.length ? listed : meant).map((pos) => allowed(lemma, pos));
+    return ok.every(Boolean) ? 'known' : ok.some(Boolean) ? 'unclear' : 'off';
+  }
+
+  /**
+   * Grammar that the choice of lemma hides. `nagyobb` (bigger) and `nekem` (to me) are words of their own
+   * in the dictionary, with no trace of the comparative or the dative, and also forms of `nagy` and `én`.
+   */
+  function hiddenGrammar(
+    /** @type {StoryToken} */ w,
+    /** @type {Candidate[]} */ readings,
+    /** @type {Candidate[]} */ exact,
+    /** @type {string[] | null} */ modelTags
+  ) {
+    const lemma = w.lemma ?? '';
+    if (!lemma || newWords.has(lemma)) return [];
+    const others = exact.filter((c) => !c.uncertain && !isLemma(c, lemma));
+    if (readings.every((c) => c.pos === 'pron')) {
+      const sets = others.filter((c) => c.pos === 'pron').map((c) => above(c.tags));
+      return sets.length && sets.every((h) => h.length) ? sets[0] : [];
+    }
+    // A derived word that is on this level's list is vocabulary: `tanuló` (pupil). But every -hat/-het verb is
+    // listed as a word (`mehet`, may go), and that ending is grammar, except in `lehet` (is possible).
+    const vocabulary = readings.some((c) => allowed(lemma, c.pos));
+    const counts = (/** @type {string} */ t) => (vocabulary ? t === 'potential' && lemma !== 'lehet' && readings[0].pos === 'verb' : DERIVED.has(t));
+    const tags = [...others.flatMap((c) => c.tags), ...(modelTags ?? [])];
+    return [...new Set(tags)].filter((t) => counts(t) && lists.grammar.tags[t].level && tooHard(t));
+  }
+}
+
+export const percent = (/** @type {{ known: number, total: number }} */ r) => `${((100 * r.known) / (r.total || 1)).toFixed(1)}%`;
+
+const show = (/** @type {string[]} */ tags) => (tags.length ? tags.join(' + ') : 'the dictionary form');
+
+/** The service gives a -hat/-het verb a lemma of its own; the dictionary files it under the plain verb. */
+const sameLemma = (/** @type {string} */ lemma, /** @type {ServiceToken | undefined} */ model) =>
+  !!model && [model.lemma.toLowerCase(), model.lemma.toLowerCase().replace(/h[ae]t$/, '')].includes(lemma.toLowerCase());
+
+/** The one reading nearest to what the service says, or null when two are equally near. */
+function closest(/** @type {string[][]} */ sets, /** @type {string[]} */ tags) {
+  const score = (/** @type {string[]} */ set) => set.reduce((n, t) => n + (tags.includes(t) ? 1 : -1), 0) - tags.filter((t) => !set.includes(t)).length;
+  const [first, second] = [...sets].sort((a, b) => score(b) - score(a));
+  return score(first) > score(second) ? first : null;
+}
+
+/** Why the dictionary does not confirm the lemma. "Not found" never means "not a word". */
+function missing(
+  /** @type {StoryToken} */ w,
+  /** @type {Candidates} */ found,
+  /** @type {Candidate[]} */ exact,
+  /** @type {Candidate[]} */ matching,
+  /** @type {ServiceToken | undefined} */ model
+) {
+  if (matching.length) return `the dictionary is not sure that this is a form of "${w.lemma}".`;
+  if (exact.length) {
+    const words = [...new Set(exact.map((c) => `${c.lemma} (${c.pos})`))].join(', ');
+    return `the dictionary has it as a form of ${words}, not of "${w.lemma}"${w.pos ? ` (${w.pos})` : ''}.`;
+  }
+  if (found.accentInsensitive) return `the dictionary has it only with other accents or capitals: a form of ${[...new Set(found.candidates.map((c) => c.lemma))].join(', ')}.`;
+  return `not in the dictionary, which does not mean that it is wrong or too hard${model && model.pos !== 'X' ? ` (the language service reads it as a form of "${model.lemma}")` : ''}.`;
+}

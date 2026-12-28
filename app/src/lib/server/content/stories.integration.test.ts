@@ -1,0 +1,139 @@
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import pg from 'pg';
+import { parse, stringify } from 'yaml';
+import { recordAttempt } from '$lib/server/progress/record-attempt';
+import { findMistake } from '$lib/server/ai/explain';
+import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
+import { contentTypes } from '../../../../scripts/content-types.mjs';
+
+const features = vi.hoisted(() => ({ readIsOff: false }));
+vi.mock('$lib/features', async (original) => ({
+  ...(await original<typeof import('$lib/features')>()),
+  isSwitchedOff: (path: string) => path === '/read' && features.readIsOff
+}));
+
+const type = contentTypes.find((t) => t.name === 'stories')!;
+
+// Requires DATABASE_URL pointing at a running, migrated Postgres.
+describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
+  const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  const ID = 'story-import-test';
+  const rows = async (query: string, values: unknown[] = [ID]) => (await client.query(query, values)).rows;
+
+  /** Imports the fixture story under a test id, after a change. */
+  async function load(change: (story: any) => void = () => {}) {
+    const dir = mkdtempSync(join(tmpdir(), 'story-import-'));
+    cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
+    mkdirSync(join(dir, 'stories/A1'), { recursive: true });
+    const story = parse(readFileSync('content/stories/A1/smoke-test.yaml', 'utf8'));
+    story.id = ID;
+    change(story);
+    writeFileSync(join(dir, 'stories/A1/x.yaml'), stringify(story));
+    return type.importAll(client as unknown as pg.PoolClient, type.discover(dir, { includeDrafts: true }));
+  }
+  const clean = async () => {
+    await client.query('DELETE FROM exercise_progress WHERE exercise_id LIKE $1', [`${ID}-%`]);
+    await client.query('DELETE FROM exercises WHERE story_id=$1', [ID]);
+    await client.query('DELETE FROM stories WHERE id=$1', [ID]);
+  };
+
+  beforeAll(async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {}); // the other stories in the database are "orphans" here
+    await client.connect();
+    await clean();
+  });
+  afterAll(async () => {
+    await clean();
+    await client.end();
+    vi.restoreAllMocks();
+  });
+
+  it('writes the story, its sentences, questions and dictionary words, and again without a change', async () => {
+    for (const _ of [1, 2]) {
+      expect(await load()).toBe('1 stories');
+      expect(await rows('SELECT title_en, level, status, content_version, new_words, jsonb_array_length(phrases) AS phrases FROM stories WHERE id=$1')).toEqual([
+        { title_en: 'A coffee, please', level: 'A1', status: 'draft', content_version: 1, new_words: ['kávé'], phrases: 3 }
+      ]);
+      const sentences = await rows('SELECT position, sid, hu, tokens FROM story_sentences WHERE story_id=$1 ORDER BY position');
+      expect(sentences.map((s) => [s.position, s.sid, s.hu, s.tokens.length])).toEqual([
+        [0, 's1', 'Kérek egy kávét és két almát.', 6],
+        [1, 's2', 'Ez a kávé nagyon finom!', 5]
+      ]);
+      expect(await rows('SELECT id, position, type FROM exercises WHERE story_id=$1 ORDER BY position')).toEqual([
+        { id: `${ID}-q1`, position: 0, type: 'mcq' },
+        { id: `${ID}-q2`, position: 1, type: 'dropdown' },
+        { id: `${ID}-q3`, position: 2, type: 'fill_blank' }
+      ]);
+      expect(await rows('SELECT e.lemma, s.occurrences FROM story_lemmas s JOIN dict_entries e ON e.id = s.entry_id WHERE s.story_id=$1 AND e.lemma = $2', [ID, 'kávé'])).toEqual([
+        { lemma: 'kávé', occurrences: 2 }
+      ]);
+    }
+  });
+
+  it('refuses a changed story with the same version', async () => {
+    await load();
+    await expect(load((s) => (s.sentences[0].en = 'A coffee and two apples, please.'))).rejects.toThrow(/bump 'version:'/);
+  });
+
+  it('refuses a sentence without audio and a picture that is not in the manifest', async () => {
+    await expect(
+      load((s) => {
+        s.version = 2;
+        s.sentences = [{ ...s.sentences[1], hu: 'Ez a kávé nagyon finom?' }];
+      })
+    ).rejects.toThrow(/x\.yaml s2/);
+    await expect(
+      load((s) => {
+        s.version = 2;
+        s.illustration = { file: 'stories/nowhere.webp', alt: 'x', prompt: 'x', seed: 1 };
+      })
+    ).rejects.toThrow(/nowhere\.webp/);
+  });
+
+  it('keeps a question that left the story, with its old version', async () => {
+    await load();
+    await load((s) => {
+      s.version = 2;
+      s.questions[2].id = 'q4';
+    });
+    expect(await rows('SELECT id, content_version FROM exercises WHERE story_id=$1 ORDER BY id')).toEqual([
+      { id: `${ID}-q1`, content_version: 2 },
+      { id: `${ID}-q2`, content_version: 2 },
+      { id: `${ID}-q3`, content_version: 1 },
+      { id: `${ID}-q4`, content_version: 2 }
+    ]);
+  });
+
+  it('lets an exercise belong to one thing only', async () => {
+    await load((s) => (s.version = 3));
+    await expect(client.query("UPDATE exercises SET lesson_id='a1-smoke-test' WHERE id=$1", [`${ID}-q1`])).rejects.toThrow(/exercises_one_owner|foreign key/);
+    await expect(client.query('UPDATE exercises SET story_id=NULL WHERE id=$1', [`${ID}-q1`])).rejects.toThrow(/exercises_one_owner/);
+  });
+
+  it('records an answer as a story answer, without lesson progress; and nothing while reading is switched off', async () => {
+    await load((s) => (s.version = 4));
+    const user = await getOrCreateUserByEmail(`story-${Date.now()}@example.com`);
+    const count = async () => ({
+      events: await rows('SELECT source FROM attempt_log WHERE user_id=$1', [user.id]),
+      lessons: (await rows('SELECT 1 FROM lesson_progress WHERE user_id=$1', [user.id])).length
+    });
+    try {
+      features.readIsOff = true;
+      expect(await recordAttempt(user.id, `${ID}-q1`, 'correct')).toBe(false);
+      expect(await count()).toEqual({ events: [], lessons: 0 });
+      features.readIsOff = false;
+      expect(await recordAttempt(user.id, `${ID}-q1`, 'correct')).toBe(true);
+      expect(await count()).toEqual({ events: [{ source: 'story' }], lessons: 0 });
+      const explain = () => findMistake(user.id, `${ID}-q1`, 'One', 'wrong');
+      expect(await explain()).toMatchObject({ title: 'Kérek egy kávét', expected: 'Two' });
+      features.readIsOff = true;
+      expect(await explain()).toBeNull();
+    } finally {
+      features.readIsOff = false;
+      await deleteUserById(user.id);
+    }
+  });
+});

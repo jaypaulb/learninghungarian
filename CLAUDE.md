@@ -9,6 +9,7 @@ A free Hungarian course, zero to B2, as a SvelteKit web app at https://magyarul.
 - `app/content/<tier>/<module>/*.yaml`: lessons (A1 to B2) and `app/content/<tier>/_assessment.yaml` checkpoints. Audio is generated with ElevenLabs (two voices, `f/` and `m/`, which visitors choose between; `n/` for single-voice audio) and listed in `app/audio-manifest.json`. New MP3s stay out of git, in bundles on a private assets repository. Needs `ELEVENLABS_API_KEY`; `npm run audio:generate` skips clips in the manifest (see `docs/content-authoring.md`, "Audio").
 - `docs/build-agent-handbook.md`: setup, the test stack, migrations and the pull request rules. Read it before changing code.
 - `docs/ai-routing.md`: which model each AI job may use and the monthly money cap. Every paid call goes through `chat()` with a `job`.
+- `docs/story-authoring.md`: the story file (`app/content/stories/<level>/`), and `npm run stories:check`, the level check a story must pass before `status: reviewed`.
 - `docs/content-authoring.md`: how to write and validate lessons (Codex cross-check before `status: reviewed`).
 - `docs/runbooks/hal-deploy.md`: build locally and ship to hal.
 - The root `index.md`, `_layouts/`, `lessons/` and `docs/*.html` are the original Jekyll site on GitHub Pages. Leave them alone.
