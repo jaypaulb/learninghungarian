@@ -34,9 +34,22 @@ export function words(text) {
 
 /**
  * @typedef {{ names?: Set<string>, wrongOptions?: Set<string> }} Allowed
- *   `names` may stand anywhere; `wrongOptions` only where the string is an incorrect choice.
+ *   `names` may stand anywhere, a capitalised one also with a case ending; `wrongOptions` only where the string is an incorrect choice.
  *   Either may hold `word @ file [place]`, allowed only there.
  */
+
+// Case endings, -t and possessive -é/-ék. -val/-vel also doubles the name's last letter (`Sammel`).
+// shortcut: vowel harmony is not checked (`Davidnak` passes); use the dictionary's forms if that matters.
+const ENDING = /^(?:[aeoö]?t|nak|nek|ban|ben|ba|be|ra|re|hoz|hez|höz|nál|nél|tól|től|ról|ről|ból|ből|ért|ig|[oeö]?n|ék?)$/u;
+
+/** Whether this is a listed name with a Hungarian ending. */
+const endedName = (/** @type {string} */ w, /** @type {Set<string> | undefined} */ names) =>
+  [...(names ?? [])].some(
+    (name) =>
+      /^\p{Lu}[^@]*$/u.test(name) &&
+      w.startsWith(name) &&
+      (ENDING.test(w.slice(name.length)) || [`${name.at(-1)}al`, `${name.at(-1)}el`].includes(w.slice(name.length)))
+  );
 
 /** A distinct word, with the first place each file uses it where it is not allowed. */
 function places(/** @type {HungarianString[]} */ strings, /** @type {Allowed} */ { names, wrongOptions }) {
@@ -45,7 +58,7 @@ function places(/** @type {HungarianString[]} */ strings, /** @type {Allowed} */
     for (const w of words(s.text)) {
       // Decided for each place, before places are merged: a wrong choice is no excuse elsewhere.
       const here = [`${w} @ ${s.file}`, `${w} @ ${s.file} ${s.at}`];
-      if (names?.has(w) || (s.kind === 'option' && wrongOptions?.has(w))) continue;
+      if (names?.has(w) || endedName(w, names) || (s.kind === 'option' && wrongOptions?.has(w))) continue;
       if (here.some((key) => names?.has(key) || wrongOptions?.has(key))) continue;
       const files = map.get(w) ?? /** @type {Map<string, HungarianString>} */ (new Map());
       map.set(w, files);

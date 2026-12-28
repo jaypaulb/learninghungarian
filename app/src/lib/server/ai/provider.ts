@@ -71,6 +71,23 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
   });
 }
 
+/** The mock's marking: corrects the first word, and "corrects" one that is not in the text. */
+function mockMarking(request: string): string {
+  const { learnerText, task } = JSON.parse(request);
+  const first: string = learnerText.trim().split(/\s+/)[0] ?? '';
+  const score = { score: 3, why: 'MOCK_REASON' };
+  return JSON.stringify({
+    corrections: [
+      { original: first, corrected: `${first}!`, reason: 'MOCK_REASON', skill: 'accusative' },
+      { original: 'MOCK_NOT_IN_THE_TEXT', corrected: 'x', reason: 'MOCK_REASON', skill: null }
+    ],
+    praise: 'MOCK_PRAISE',
+    ...(task.kind === 'exam' && {
+      scores: { formalAccuracy: score, writtenAccuracy: score, vocabulary: score, style: score, communicativeEffectiveness: score }
+    })
+  });
+}
+
 /** Claude 5 models think unless told otherwise, and only Haiku lets thinking be switched off. */
 function claudeThinking({ model, thinking }: Route) {
   if (!/^claude-[a-z]+-5/.test(model)) return {};
@@ -85,7 +102,12 @@ async function call(route: Route, messages: ChatMessage[], job: Job): Promise<Re
   if (route.provider === 'mock') {
     const last = messages[messages.length - 1]?.content ?? '';
     lastMock = { job, messages };
-    const text = job === 'tutor_chat' ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}` : `MOCK_REPLY job=${job}\n${last}`;
+    const text =
+      job === 'tutor_chat'
+        ? `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`
+        : job === 'writing_feedback'
+          ? mockMarking(last)
+          : `MOCK_REPLY job=${job}\n${last}`;
     return { text, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
   }
 

@@ -111,6 +111,12 @@ describe('content checks', () => {
     expect([...checkAnswerKeys(items), ...checkConsistency(items)].filter((f) => f.severity === 'error')).toEqual([]);
   });
 
+  it('lets a listed name carry a case ending, and nothing else', async () => {
+    const all = async (list: string[]) => ({ unknown: list });
+    const found = await checkSpelling([text('Davidnek Sammel Galwaybe Davidka cafét Daniel')], all, { names: new Set(['David', 'Sam', 'Galway', 'café', 'Dan']) });
+    expect(found.map((f) => f.word)).toEqual(['Davidka', 'cafét', 'Daniel']);
+  });
+
   it('names the type, both hooks and the documentation when a hook is missing', () => {
     expect(() => requireQaHooks({ name: 'stories', items: () => [] })).toThrow(
       /"stories" has no hungarianStrings hook.*hungarianStrings\(docs\) and items\(docs\).*content-authoring\.md, "Adding a content type"/

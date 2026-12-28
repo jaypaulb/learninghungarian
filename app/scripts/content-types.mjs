@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
@@ -698,8 +698,61 @@ const wordlists = {
   items: () => []
 };
 
+/**
+ * The writing tasks. They are not imported: the app reads the file when it is built
+ * (src/lib/server/writing/prompts.ts), and submissions name a task by its id.
+ * @type {ContentType}
+ */
+const writing = {
+  name: 'writing',
+  folders: ['writing'],
+
+  discover(contentDir) {
+    const file = join(contentDir, 'writing', 'prompts.yaml');
+    if (!existsSync(file)) return [];
+    const parsed = writingSchema.safeParse(loadYaml(file));
+    if (!parsed.success) {
+      throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+    }
+    return parsed.data.prompts.map((p) => ({ ...p, file }));
+  },
+
+  async importAll(_client, prompts) {
+    return `${prompts.length} writing tasks`;
+  },
+
+  audioStrings() {
+    return [];
+  },
+
+  // For `content:qa`. Hungarian: the task text, its points and the model answer, at every level.
+  // English: `prompt.en` and the points' `en`, of which only accented words can be Hungarian.
+  hungarianStrings(/** @type {any[]} */ prompts) {
+    return prompts.flatMap(({ file, id, prompt, points, model }) => {
+      const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching') =>
+        text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind }] : [];
+      const en = (/** @type {string} */ text, /** @type {string} */ at) =>
+        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at);
+      return [
+        ...hu(prompt.hu, 'prompt.hu'),
+        ...en(prompt.en, 'prompt.en'),
+        ...points.flatMap((/** @type {{ hu: string, en: string }} */ p, /** @type {number} */ i) => [
+          ...hu(p.hu, `points[${i}].hu`),
+          ...en(p.en, `points[${i}].en`)
+        ]),
+        ...hu(model, 'model', 'answer')
+      ];
+    });
+  },
+
+  // No exercises, example blocks or srs items: there is no answer key to check.
+  items() {
+    return [];
+  }
+};
+
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, wordlists, drills, scenarios];
+export const contentTypes = [course, exams, placement, wordlists, drills, scenarios, writing];
 
 /** `content:qa` must see every type: one without both hooks stops it. */
 export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {
