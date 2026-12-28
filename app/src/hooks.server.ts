@@ -1,8 +1,51 @@
-import type { Handle } from '@sveltejs/kit';
+import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { syncAccountMarker } from '$lib/server/auth/account-marker';
 
+const MULTIPART = 'multipart/form-data';
+const FORM = ['application/x-www-form-urlencoded', MULTIPART];
+
+const routeIds = (files: Record<string, unknown>) =>
+  new Set(Object.keys(files).map((file) => file.slice('./routes'.length, file.lastIndexOf('/')) || '/'));
+/** Endpoints take JSON, except those in NOT_JSON. */
+const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
+const NOT_JSON: Record<string, string[]> = { '/logout': FORM, '/api/speech': [MULTIPART] };
+/** The only files that can hold form actions. */
+const PAGES_WITH_SERVER = routeIds(import.meta.glob('./routes/**/+page.server.{js,ts}'));
+
+function contentTypes(id: string): string[] | undefined {
+  if (ENDPOINTS.has(id)) return NOT_JSON[id] ?? ['application/json'];
+  if (PAGES_WITH_SERVER.has(id)) return FORM;
+}
+
+/**
+ * The one cross-site check, for every request that can change something. SvelteKit's own looks at
+ * form content types only, and `sameSite: lax` lets another site under the same parent domain send
+ * the session cookie. `url.origin` is the ORIGIN setting in the built app, as in SvelteKit's check.
+ */
+function refuseCrossSite({ request, url, route }: RequestEvent): void {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
+  // Without the setting, `url.origin` is made from the Host header, which the sender chooses.
+  if (process.env.NODE_ENV === 'production' && !process.env.ORIGIN) {
+    console.error(`${request.method} refused: ORIGIN is not set. Set it to the public address of the site.`);
+    throw error(403, 'This site is not set up to take requests');
+  }
+  if (request.headers.get('origin') !== url.origin) throw error(403, 'Cross-site request refused');
+
+  // By route id: the address can be spelled in more than one way (/%61pi/attempts).
+  if (route.id === null) throw error(404, 'Not found');
+  const types = contentTypes(route.id);
+  if (!types) {
+    console.error(`${request.method} refused: route ${route.id} has no +server or +page.server file that hooks.server.ts knows`);
+    throw error(403, 'This address takes no such request');
+  }
+  const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
+  // Before the user lookup, which can create an account in test mode: a refused request changes nothing.
+  refuseCrossSite(event);
   // /health must stay dependency-free (no user lookup, no DB write).
   if (event.url.pathname !== '/health') {
     event.locals.user = await resolveUser(event);

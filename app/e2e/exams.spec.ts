@@ -15,9 +15,9 @@ const seconds = async (page: Page) => {
   const [m, s] = (await clock(page).innerText()).split(':').map(Number);
   return m * 60 + s;
 };
-/** An answer given before the new page's scripts are attached is lost. */
-const start = async (page: Page) => {
-  await page.getByRole('button', { name: 'Start the exam' }).click();
+/** Starts the exam or a section. The form loads a new page, and what is done before its scripts are attached is lost. */
+const start = async (page: Page, name: string | RegExp = 'Start the exam') => {
+  await page.getByRole('button', { name }).click({ timeout: 15_000 }); // the section before may still have to run out
   await expect(clock(page)).toBeVisible();
   await waitForHydration(page);
 };
@@ -51,8 +51,6 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
   await shots(page, 'E02', 'start');
 
   await start(page);
-  await page.waitForURL(`**${SAMPLE}/run`);
-  await expect(clock(page)).toBeVisible();
   await page.getByRole('radio', { name: 'Jó napot kívánok!' }).check();
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.request().postData()!.includes('"beer":"sört"'));
   await page.getByLabel('Question 2: your answer').fill('sört');
@@ -70,7 +68,7 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
   expect(await seconds(page)).toBeLessThan(before);
 
   await finish(page);
-  await page.getByRole('button', { name: /^Start “Listening”/ }).click();
+  await start(page, /^Start “Listening”/);
   await expect(page.getByTestId('plays-left').first()).toHaveText('2 of 2 plays left');
   expect(await page.content()).not.toMatch(/Kérek egy kávét|\/audio\//);
   await page.getByRole('button', { name: 'Play the recording' }).first().click();
@@ -112,7 +110,7 @@ test('the clock hands a section in at zero, and a recording plays only as often 
   await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
 
   // Four seconds later the section has been handed in as it stood.
-  await page.getByRole('button', { name: /^Start “One play”/ }).click({ timeout: 15_000 });
+  await start(page, /^Start “One play”/);
   const attempt = await page.locator('input[name="attemptId"]').inputValue();
   const play = (accountId?: string) =>
     page.request.post(`${FIXTURE}/run/play`, {
@@ -150,7 +148,6 @@ test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
 test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
   await page.goto(`${FIXTURE}/run`);
   await start(page);
-  await expect(clock(page)).toBeVisible();
   const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
   await other.goto(`${FIXTURE}/run`);
 
@@ -161,7 +158,7 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
   });
   await page.getByLabel('Question 1: your answer').fill('sört');
 
-  await page.getByRole('button', { name: /^Start “One play”/ }).click({ timeout: 15_000 });
+  await start(page, /^Start “One play”/);
   await finish(page);
   await page.waitForURL(/\/results\/[^?]+$/);
   await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
