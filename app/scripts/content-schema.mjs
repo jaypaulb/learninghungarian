@@ -165,6 +165,29 @@ export const skillsSchema = z.array(
   })
 );
 
+// Conversation role-plays (content/scenarios/). The limits also bound the size of the AI prompt
+// (src/lib/server/ai/conversation.ts).
+const bilingual = z.object({ hu: z.string().min(1).max(200), en: z.string().min(1).max(200) });
+export const scenarioSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/).max(60),
+    title: z.string().min(1).max(80),
+    level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+    register: z.enum(['formal', 'informal']),
+    setting: z.string().min(1).max(200),
+    aiRole: z.string().min(1).max(100),
+    learnerRole: z.string().min(1).max(100),
+    goals: z.array(z.string().min(1).max(100)).min(2).max(4),
+    opening: bilingual,
+    phrases: z.array(bilingual).min(1).max(15),
+    maxTurns: z.number().int().min(2).max(20).default(12),
+    version: z.number().int().positive(),
+    status: z.enum(['draft', 'reviewed', 'community_verified']).default('draft'),
+    sources: z.array(z.string().min(1)).min(1),
+    provenance: z.record(z.string()).optional()
+  })
+  .strict();
+
 export const moduleSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   tier: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
