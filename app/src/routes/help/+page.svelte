@@ -28,7 +28,7 @@
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -264,6 +264,15 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {#snippet dialogues()}
+      <p>
+        The real-life dialogues are conversations between two people: at the market, at the doctor’s, at the bank. They
+        always play both voices, a woman for speaker A and a man for speaker B, whichever voice you chose. That is why the
+        bar has no voice switch there.
+      </p>
+    {/snippet}
+    {@render section('dialogues', 'dialogues', 'A dialogue with speakers A and B. The bar at the bottom has the play buttons and the speed, and no voice switch, although Male is chosen at the top of the page.', dialogues)}
 
     {#snippet readingAloud()}
       <p>

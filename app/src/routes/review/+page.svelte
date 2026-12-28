@@ -65,7 +65,7 @@
     </button>
     {#if current.payload.audioUrl}
       <div class="mt-3 flex justify-center">
-        <AudioButton src={current.payload.audioUrl} label={current.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word'} />
+        <AudioButton src={current.payload.audioUrl} oneVoice={current.payload.oneVoice} label={current.srsItemId.startsWith('phrase:') ? 'Hear the phrase' : 'Hear the word'} />
       </div>
     {/if}
     {#if flipped}

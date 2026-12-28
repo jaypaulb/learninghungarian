@@ -11,6 +11,8 @@ const STORY = '/read/story-reader-test'; // ten sentences, A1: the English under
 const TAP = '/read/story-reader-test-2'; // six sentences, B1: plain text
 const S1 = audioUrlFor('Jó napot kívánok! Egy kávét kérek. Köszönöm szépen!');
 const S2 = audioUrlFor('Kérek egy kávét és két almát.');
+const DIALOGUE = '/read/story-dialogue-test'; // five sentences, real-life: b answers a in the same words
+const HELLO = audioUrlFor('Jó napot kívánok!');
 const S4 = audioUrlFor('Ki ez? — Ő Anna. Ő tanár.');
 const male = (url: string) => url.replace('/f/', '/m/');
 const all = (n: number, from = 1) => Array.from({ length: n - from + 1 }, (_, i) => `s${from + i}`);
@@ -284,6 +286,78 @@ test('another voice says the current sentence again, and either switch changes b
   await page.getByRole('banner').getByRole('button', { name: 'Female voice' }).click();
   await play(page).click();
   expect(await element(page, (a) => new URL(a.src).pathname)).toBe(S1);
+});
+
+test.describe('a real-life dialogue', () => {
+  const src = (page: Page) => element(page, (a) => new URL(a.src).pathname);
+  const choose = (page: Page, voice: 'Female' | 'Male') => page.getByRole('banner').getByRole('button', { name: `${voice} voice`, exact: true }).click();
+
+  for (const voice of ['Female', 'Male'] as const)
+    test(`${voice} chosen: a is the woman and b the man`, async ({ page }) => {
+      const asked = await shortClips(page);
+      await page.goto(DIALOGUE);
+      await choose(page, voice);
+      await expect(bar(page).getByRole('button', { name: /voice/ })).toHaveCount(0);
+      const seen = await highlighted(page);
+      await play(page).click();
+      await expect.poll(seen).toEqual(all(5));
+      await expect(play(page)).toBeVisible();
+      expect([...new Set(asked)]).toEqual([
+        HELLO,
+        male(HELLO),
+        audioUrlFor('Mennyibe kerül a kenyér?'),
+        male(audioUrlFor('A kenyér hatszáz forint.')),
+        audioUrlFor('Köszönöm szépen, viszontlátásra!')
+      ]);
+    });
+
+  test('another choice in the middle of a line leaves it playing', async ({ page }) => {
+    await page.goto(DIALOGUE);
+    await one(page, 2).click();
+    await hold(page);
+    await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0);
+    const at = await element(page, (a) => a.currentTime);
+    for (const voice of ['Male', 'Female'] as const) await choose(page, voice);
+    expect(await src(page)).toBe(male(HELLO));
+    expect(await element(page, (a) => a.currentTime)).toBeGreaterThanOrEqual(at);
+    await expect(pause(page)).toBeVisible();
+  });
+
+  test('a clip that cannot be loaded is not replaced by the other voice', async ({ page }) => {
+    const asked = await shortClips(page, (path) => path === HELLO);
+    await page.goto(DIALOGUE);
+    await choose(page, 'Male');
+    await one(page, 1).click();
+    await expect(sentence(page, 1).getByTitle('Audio failed to play')).toBeVisible();
+    expect([...new Set(asked)]).toEqual([HELLO]);
+  });
+
+  for (const way of ['dictation', 'shadow'])
+    test(`${way} plays the speaker's voice`, async ({ page }) => {
+      await shortClips(page);
+      await page.goto(`${DIALOGUE}/${way}`);
+      await choose(page, 'Male');
+      await page.getByRole('button', { name: 'Play the sentence' }).click();
+      expect(await src(page)).toBe(HELLO);
+    });
+
+  test('the review card of a phrase plays the voice of who says it', async ({ page, context }) => {
+    await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-dialogue-${crypto.randomUUID()}@example.com` });
+    await page.goto(DIALOGUE);
+    expect((await page.request.post(`${DIALOGUE}/review`, { data: { cardId: 'phrase:story-dialogue-test:1' } })).ok()).toBe(true);
+    await page.goto('/review');
+    await choose(page, 'Male');
+    await expect(page.getByRole('button', { name: 'Hear the phrase' })).toBeVisible();
+    expect(await src(page)).toBe(HELLO);
+  });
+
+  test('a story outside the series follows the choice, also with speaker labels', async ({ page }) => {
+    const asked = await shortClips(page);
+    await page.goto('/read/story-smoke-test');
+    await bar(page).getByRole('button', { name: 'Male voice', exact: true }).click();
+    await one(page, 1).click();
+    await expect.poll(() => [...new Set(asked)]).toEqual([male(S2)]);
+  });
 });
 
 test('leaving the page stops it', async ({ page }) => {

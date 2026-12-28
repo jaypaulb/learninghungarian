@@ -9,7 +9,8 @@
   import { forVoice, voice, withBase } from '$lib/voice';
   import PlayIcon from './PlayIcon.svelte';
 
-  let { src, own = null, speed = $bindable(1) }: { src: string; own?: string | null; speed?: number } = $props();
+  // oneVoice: play this very clip, whichever voice the visitor chose
+  let { src, own = null, speed = $bindable(1), oneVoice = false }: { src: string; own?: string | null; speed?: number; oneVoice?: boolean } = $props();
 
   let player: HTMLAudioElement;
   let playing = $state(false);
@@ -30,7 +31,7 @@
     model = true;
     failed = false;
     playing = true;
-    load(withBase(stored ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL));
+    load(withBase(stored || oneVoice ? src : forVoice(src, $voice), env.PUBLIC_AUDIO_BASE_URL));
   }
 
   function playOwn() {
@@ -55,7 +56,7 @@
   }
 
   function error() {
-    if (model && !stored && forVoice(src, $voice) !== src) {
+    if (model && !stored && !oneVoice && forVoice(src, $voice) !== src) {
       stored = true;
       return playModel(then);
     }

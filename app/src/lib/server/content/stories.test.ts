@@ -65,6 +65,10 @@ describe('the story file', () => {
     ['choices without a language', (s) => delete s.questions[0].lang.options, /which language the options are in/],
     ['a question of a type stories do not have', (s) => (s.questions[0].type = 'match'), /questions\.0\.type/],
     ['a question whose answer is missing', (s) => (s.questions[2].payload = { prompt: 'Ez ___.' }), /fill_blank/],
+    ['a register outside the real-life series', (s) => (s.register = 'formal'), /only a real-life dialogue has a register/],
+    ['a real-life dialogue without a register', (s) => (s.series = 'real-life'), /says its register/],
+    ['another register', (s) => Object.assign(s, { series: 'real-life', register: 'polite' }), /register: Invalid/],
+    ['a real-life sentence without a speaker', (s) => (Object.assign(s, { series: 'real-life', register: 'formal' }), delete s.sentences[1].speaker), /s2: every sentence of a real-life dialogue has a speaker/],
     ['a question that would move a review card', (s) => (s.questions[0].srs = 'vocab:kave'), /unrecognized key/i]
   ])('refuses %s', (_, change, message) => {
     expect(problems(change)).toMatch(message);
@@ -119,6 +123,13 @@ describe('the stories folder', () => {
       { text: 'Ez a kávé nagyon finom!', voices: 'paired' },
       { text: 'Köszönöm szépen!', voices: 'paired' }
     ]);
+  });
+
+  it('lists a line of a real-life dialogue for the voice of its speaker only', () => {
+    const [smoke] = discover(folder(() => {})); // its sentences have speakers too, and stay paired
+    const [s1, s2] = smoke.sentences;
+    const strings = type.audioStrings([{ ...smoke, series: 'real-life', sentences: [s1, { ...s2, speaker: 'b' }] }]);
+    expect(strings.map((s) => s.voices)).toEqual(['single', 'male', 'paired']); // the last is a phrase that nobody says
   });
 
   it.each([

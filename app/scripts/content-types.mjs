@@ -8,7 +8,7 @@ import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, scenarioSchema, drillSchema, writingSchema, storySchema, grammarLevelsSchema, grammarSchema, STORY_LEVELS, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { certainForm, fillSlot } from './drill-frames.mjs';
 import { audioId } from './audio-lib.mjs';
-import { hasVoice, loadManifest, requireAudio } from './audio-manifest.mjs';
+import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
@@ -69,8 +69,8 @@ export function guardVersion(kind, id, version, hash, previous) {
 // 404s in lessons. The file itself need not be on this machine.
 /** @type {import('./audio-manifest.mjs').Manifest | undefined} */
 let manifest;
-function withAudio(/** @type {string} */ text, /** @type {string} */ context, /** @type {'dialogue' | undefined} */ kind = undefined) {
-  return requireAudio((manifest ??= loadManifest()), text, kind ?? 'paired', context);
+function withAudio(/** @type {string} */ text, /** @type {string} */ context, /** @type {import('./audio-lib.mjs').VoiceKind} */ kind = 'paired') {
+  return requireAudio((manifest ??= loadManifest()), text, kind, context);
 }
 function enrichPayload(/** @type {string} */ type, /** @type {any} */ payload, /** @type {string} */ context) {
   if (type === 'card_flip') return { ...payload, audioUrl: withAudio(payload.front, context) };
@@ -933,7 +933,7 @@ const stories = {
       if (s.illustration) requireIllustration(loadImageManifest(), s.illustration, s.file);
       const sentences = s.sentences.map((/** @type {import('../src/lib/engine/story').StorySentence} */ x) => {
         if (x.image) requireIllustration(loadImageManifest(), x.image, `${s.file} ${x.id}`);
-        return { ...x, image: x.image && { file: x.image.file, alt: x.image.alt }, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`) };
+        return { ...x, image: x.image && { file: x.image.file, alt: x.image.alt }, audioUrl: withAudio(x.hu, `${s.file} ${x.id}`, voicesOf(s, x)) };
       });
 
       await client.query(
@@ -994,7 +994,7 @@ const stories = {
   audioStrings(docs) {
     return docs.flatMap((/** @type {any} */ s) =>
       [...s.sentences, ...(s.phrases ?? []).filter((/** @type {{ hu: string }} */ p) => !sentenceSaying(s, p.hu))].map(
-        (/** @type {{ hu: string }} */ x) => ({ text: x.hu, voices: 'paired' })
+        (/** @type {{ hu: string, speaker?: 'a' | 'b' | null }} */ x) => ({ text: x.hu, voices: voicesOf(s, x) })
       )
     );
   },
@@ -1077,12 +1077,20 @@ function says(/** @type {string} */ sentence, /** @type {string} */ phrase) {
   return new RegExp(`(?<![\\p{L}\\p{N}–−-]|\\d[.,:\\s](?=\\d))${literal}${after}`, 'u').test(sentence.toLowerCase());
 }
 const sentenceSaying = (/** @type {any} */ story, /** @type {string} */ phrase) =>
-  /** @type {string | undefined} */ (story.sentences.find((/** @type {{ hu: string }} */ x) => says(x.hu, phrase))?.hu);
+  /** @type {import('../src/lib/engine/story').StorySentence | undefined} */ (story.sentences.find((/** @type {{ hu: string }} */ x) => says(x.hu, phrase)));
+
+/**
+ * In a real-life dialogue `a` is always the woman and `b` the man; everything else gets both voices, for the learner to choose.
+ * @returns {import('./audio-lib.mjs').VoiceKind}
+ */
+const voicesOf = (/** @type {any} */ story, /** @type {{ speaker?: 'a' | 'b' | null } | undefined} */ sentence) =>
+  story.series === 'real-life' && sentence?.speaker ? (sentence.speaker === 'a' ? 'single' : 'male') : 'paired';
 
 /**
  * The review cards of a story's phrases, `phrase:<story id>:<n>`, with the number from the file. Learners
  * hold them, so this throws where a number would put another text on a card. A phrase that left keeps
- * its card. A card plays the phrase's own clip, or else a sentence of the story that says it.
+ * its card. A card plays the phrase's own clip, or else a sentence of the story that says it. A phrase of a
+ * real-life dialogue is in the voice of who says it there (`oneVoice`), whatever the learner chose.
  */
 async function phraseCards(/** @type {import('pg').PoolClient} */ client, /** @type {any} */ story) {
   const prefix = `phrase:${story.id}:`;
@@ -1092,7 +1100,6 @@ async function phraseCards(/** @type {import('pg').PoolClient} */ client, /** @t
   );
   /** @type {{ hu: string }[]} */
   const before = (await client.query('SELECT phrases FROM stories WHERE id=$1', [story.id])).rows[0]?.phrases ?? [];
-  const hasClips = (/** @type {string} */ hu) => ['f', 'm'].every((voice) => hasVoice((manifest ??= loadManifest()), audioId(hu), voice));
   return (story.phrases ?? []).map((/** @type {import('../src/lib/engine/story').StoryPhrase} */ p) => {
     const id = `${prefix}${p.n}`;
     const refuse = (/** @type {string} */ why) => {
@@ -1106,8 +1113,17 @@ async function phraseCards(/** @type {import('pg').PoolClient} */ client, /** @t
       if (!before.some((b) => b.hu === card.hu)) refuse(`the number belongs to ${old}, which was removed: use a new number`);
       if (card.en !== p.en) refuse(`the number belongs to ${old}: use a new number for another phrase, or correct one language at a time`);
     }
-    const spoken = hasClips(p.hu) ? p.hu : (sentenceSaying(story, p.hu) ?? p.hu);
-    return { id, payload: { front: p.hu, back: p.en, audioUrl: withAudio(spoken, `${story.file} phrase ${p.n}`) } };
+    const said = sentenceSaying(story, p.hu);
+    const kind = voicesOf(story, said);
+    const clip = (/** @type {string} */ hu) => withAudio(hu, `${story.file} phrase ${p.n}`, kind);
+    let audioUrl;
+    try {
+      audioUrl = clip(p.hu);
+    } catch (e) {
+      if (!said) throw e;
+      audioUrl = clip(said.hu);
+    }
+    return { id, payload: { front: p.hu, back: p.en, audioUrl, ...(kind !== 'paired' && { oneVoice: true }) } };
   });
 }
 
