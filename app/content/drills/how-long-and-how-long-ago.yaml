@@ -1,0 +1,80 @@
+id: drill-how-long-and-how-long-ago
+title: "Two years ago, in five minutes"
+skill: time-expressions
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Postpositions”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: moved-ago
+    ask: form
+    hu: "Két ___ ezelőtt költöztem ide."
+    en: "I moved here two ___ ago."
+    pos: noun
+    tags: [instrumental, sg]
+    why: "Before ezelőtt: -val or -vel."
+    fillers: { év: "years", hónap: "months", hét: "weeks", nap: "days" }
+  - id: going-for
+    ask: form
+    hu: "Két ___ megyek Londonba."
+    en: "I'm going to London for two ___."
+    pos: noun
+    tags: [sublative, sg]
+    why: "The planned length of a stay: -ra or -re."
+    fillers: { év: "years", hónap: "months", hét: "weeks", nap: "days" }
+  - id: ill-since
+    ask: choice
+    hu: "Hétfő ___ beteg vagyok."
+    en: "I have been ill since Monday."
+    options: ["múlva", "alatt", "óta"]
+    answer: "óta"
+    why: "Since: óta."
+  - id: in-five-minutes
+    ask: choice
+    hu: "Öt perc ___ ott vagyok."
+    en: "I'll be there in five minutes."
+    options: ["óta", "közben", "múlva"]
+    answer: "múlva"
+    why: "Counted from now: múlva."
+  - id: within-an-hour
+    ask: choice
+    hu: "Egy óra ___ megírtam a levelet."
+    en: "It took me an hour to write the letter."
+    options: ["óta", "alatt", "ezelőtt"]
+    answer: "alatt"
+    why: "The time something takes: alatt."
+  - id: still-living
+    ask: choice
+    hu: "Két éve itt ___."
+    en: "I have been living here for two years."
+    options: ["laktam", "lakom", "lakni"]
+    answer: "lakom"
+    why: "It is still going on, so the present: lakom."
+  - id: three-days-ago
+    ask: choice
+    hu: "Három ___ láttam Annát."
+    en: "I saw Anna three days ago."
+    options: ["nap múlva", "nappal ezelőtt", "napig"]
+    answer: "nappal ezelőtt"
+    why: "Ago: -val or -vel and ezelőtt."
+  - id: waited-two-hours
+    ask: choice
+    hu: "Tegnap két teljes ___ vártam."
+    en: "I waited for two full hours yesterday."
+    options: ["óra múlva", "óráig", "óra óta"]
+    answer: "óráig"
+    why: "From start to end: -ig."
+  - id: learning-for
+    ask: choice
+    hu: "___ tanulok magyarul."
+    en: "I have been learning Hungarian for two years."
+    options: ["Két év múlva", "Két éve", "Két évvel ezelőtt"]
+    answer: "Két éve"
+    why: "For, and still: két éve."

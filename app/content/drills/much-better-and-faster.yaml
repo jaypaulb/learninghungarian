@@ -1,0 +1,86 @@
+id: drill-much-better-and-faster
+title: "Much better, more slowly, just as good"
+skill: comparison
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Adjectives”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: other-room
+    ask: form
+    hu: "A másik szoba sokkal ___."
+    en: "The other room is much ___."
+    pos: adj
+    tags: [comparative]
+    why: "Much and -bb: sokkal."
+    fillers: { nagy: "bigger", kicsi: "smaller", szép: "nicer", olcsó: "cheaper", drága: "more expensive", világos: "brighter", jó: "better" }
+  - id: town-keeps
+    ask: form
+    hu: "Ez a város egyre ___."
+    en: "This town keeps getting ___."
+    pos: adj
+    tags: [comparative]
+    why: "More and more: egyre and -bb."
+    fillers: { szép: "more beautiful", nagy: "bigger", drága: "more expensive", zajos: "noisier", gazdag: "richer" }
+  - id: much-bigger
+    ask: choice
+    hu: "Ez a lakás ___ nagyobb, mint a másik."
+    en: "This flat is much bigger than the other one."
+    options: ["nagyon", "sok", "sokkal"]
+    answer: "sokkal"
+    why: "Before a -bb form, much is sokkal."
+  - id: two-years-older
+    ask: choice
+    hu: "Anna két ___ idősebb, mint én."
+    en: "Anna is two years older than me."
+    options: ["évet", "évig", "évvel"]
+    answer: "évvel"
+    why: "By how much: -val or -vel."
+  - id: runs-faster
+    ask: choice
+    hu: "Péter ___ fut, mint Anna."
+    en: "Péter runs faster than Anna."
+    options: ["gyorsabb", "gyorsan", "gyorsabban"]
+    answer: "gyorsabban"
+    why: "How he runs: gyorsabb and -an, gyorsabban."
+  - id: better-book
+    ask: choice
+    hu: "Ez a könyv ___, mint a másik."
+    en: "This book is better than the other one."
+    options: ["jobban", "jól", "jobb"]
+    answer: "jobb"
+    why: "What the book is like: jobb."
+  - id: just-as-expensive
+    ask: choice
+    hu: "A második lakás ___ drága, mint az első."
+    en: "The second flat is just as expensive as the first."
+    options: ["sokkal", "egyre", "ugyanolyan"]
+    answer: "ugyanolyan"
+    why: "Just as: ugyanolyan … mint."
+  - id: not-as-good
+    ask: choice
+    hu: "Ez a film nem ___ jó, mint a másik."
+    en: "This film is not as good as the other one."
+    options: ["sokkal", "egyre", "olyan"]
+    answer: "olyan"
+    why: "Not as: nem olyan … mint."
+  - id: the-more
+    ask: choice
+    hu: "Minél többet tanulsz, ___ könnyebb lesz."
+    en: "The more you study, the easier it will be."
+    options: ["sokkal", "annál", "mint"]
+    answer: "annál"
+    why: "The … the: minél … annál."
+  - id: more-slowly
+    ask: choice
+    hu: "Beszélj ___, kérlek!"
+    en: "Please speak more slowly! (to a friend)"
+    options: ["lassabb", "lassú", "lassabban"]
+    answer: "lassabban"
+    why: "How you speak: lassú, lassabb, lassabban."

@@ -692,7 +692,7 @@ async function checkForms(client, docs) {
       if (f.ask !== 'form') continue;
       const words = Object.keys(f.fillers);
       const { rows } = await client.query(
-        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain, f.other_word AS "otherWord" FROM dict_entries e
          LEFT JOIN dict_forms f ON f.entry_id = e.id AND f.tags @> $2::text[]
          WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
         [words, f.tags]
