@@ -21,10 +21,11 @@ const counts = sql`
 export async function coverage() {
   const from = sql`FROM review_items i LEFT JOIN (${latest}) r USING (content_hash) WHERE i.current`;
   const groups = await getDb().execute<Counts & { kind: string; level: string | null }>(sql`
-    SELECT i.kind, i.level, ${counts} ${from} AND i.kind <> 'audio' GROUP BY i.kind, i.level ORDER BY i.kind, i.level NULLS LAST`);
-  const total = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind <> 'audio'`);
+    SELECT i.kind, i.level, ${counts} ${from} AND i.kind NOT IN ('audio', 'usual') GROUP BY i.kind, i.level ORDER BY i.kind, i.level NULLS LAST`);
+  const total = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind NOT IN ('audio', 'usual')`);
   const audio = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind = 'audio'`);
-  return { groups: groups.rows, total: total.rows[0], audio: audio.rows[0] };
+  const usual = await getDb().execute<Counts>(sql`SELECT ${counts} ${from} AND i.kind = 'usual'`);
+  return { groups: groups.rows, total: total.rows[0], audio: audio.rows[0], usual: usual.rows[0] };
 }
 
 /** A break this long between two answers is not time spent reviewing. */
@@ -49,7 +50,7 @@ export function minutesLeft(reviews: { reviewerId: string | null; at: Date; clip
 export async function estimate(remaining: number) {
   const { rows } = await getDb().execute<{ reviewer: string | null; at: string; clip: boolean }>(sql`
     SELECT reviewer_id AS reviewer, created_at AS at,
-           EXISTS (SELECT 1 FROM review_items i WHERE i.content_hash = r.content_hash AND i.kind = 'audio') AS clip
+           EXISTS (SELECT 1 FROM review_items i WHERE i.content_hash = r.content_hash AND i.kind IN ('audio', 'usual')) AS clip
     FROM content_reviews r`);
   return minutesLeft(rows.map((r) => ({ reviewerId: r.reviewer, at: new Date(r.at), clip: r.clip })), remaining);
 }

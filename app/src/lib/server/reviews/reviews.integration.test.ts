@@ -80,9 +80,9 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
       .returning();
     await getDb().insert(reviewQueueItems).values({ kind, ownerId, ref: 'x', hu: 'kor', contentHash: randomUUID() });
     try {
-      expect(await nextItem([], [ownerId], true)).toMatchObject({ id: clip.id, kind: 'audio' });
+      expect(await nextItem([], [ownerId], 'audio')).toMatchObject({ id: clip.id, kind: 'audio' });
       expect(await recordReview(id, { itemId: clip.id, state: '0.0', verdict: 'fix' })).toBe('saved');
-      expect(await nextItem([], [ownerId], true)).toBeNull();
+      expect(await nextItem([], [ownerId], 'audio')).toBeNull();
       expect((await nextItem([], [ownerId]))?.kind).toBe(kind);
       expect((await flagged()).find((f) => f.hash === clip.contentHash)).toMatchObject({ correction: null, note: null, places: [{ kind: 'audio', ref: 'f/kor' }] });
       expect((await answered('kor', 1000)).find((a) => a.hash === clip.contentHash)).toMatchObject({ audioUrl: '/audio/f/x.mp3', verdict: 'fix' });

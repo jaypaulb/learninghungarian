@@ -12,6 +12,7 @@ import { hasVoice, loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
+import { parseUsual } from './dict/usual.mjs';
 import { IMPORTER } from './dict/import-kaikki.mjs';
 import { passFile, passProblem } from './pass.mjs';
 
@@ -31,8 +32,8 @@ import { passFile, passProblem } from './pass.mjs';
  *   what `content:qa` checks for structure: exercises, example blocks, srs items
  * @property {(docs: any) => { text: string, en: string, file: string, owner: string, level: string }[]} [clips]
  *   words whose every clip a native listener confirms before it is used; `en` is shown with it
- * @property {false} [review] leaves the type out of the native review queue (review-items.mjs)
- * @property {string} [reviewKind] the kind its sentences have in the queue; the name if not set
+ * @property {false} [review] exclude ordinary strings from sentence review (review-items.mjs)
+ * @property {string} [reviewKind] the kind its items have in the queue; the name if not set
  */
 
 export function contentHash(/** @type {unknown} */ obj) {
@@ -1335,11 +1336,14 @@ const wordlists = {
   name: 'wordlists',
   // Lists of single dictionary words, some of them kept off the site on purpose: not sentences.
   review: false,
+  reviewKind: 'usual',
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
+    const usual = join(contentDir, 'wordlists', 'usual-forms.tsv');
     if (existsSync(join(contentDir, 'wordlists'))) readGrammarLevels(contentDir);
     return {
+      usual: existsSync(usual) ? parseUsual(readFileSync(usual, 'utf8')) : [],
       labelled: readLabelledLists(join(contentDir, 'wordlists')),
       dir: join(contentDir, 'wordlists'),
       themes: readThemes(join(contentDir, 'wordlists', 'themes')),
