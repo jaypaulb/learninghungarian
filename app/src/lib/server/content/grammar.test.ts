@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stringify } from 'yaml';
-import { contentTypes } from '../../../../scripts/content-types.mjs';
+import { contentTypes, grammarPassHash, requireGrammarPass } from '../../../../scripts/content-types.mjs';
+import { recordPass } from '../../../../scripts/pass.mjs';
 
 const type = contentTypes.find((t) => t.name === 'grammar')!;
 const table = {
@@ -19,12 +20,15 @@ const table = {
 const example = { type: 'example', payload: { hungarian: 'A kulcs a táskámban van.', english: 'The key is in my bag.' } };
 const topic = { id: 't', title: 'In', summary: 'In something.', level: 'A2', skill: 'inessive-superessive', version: 1, status: 'reviewed', drill: 'd', blocks: [table, example] };
 
-function discover(change: object, options = { includeDrafts: true }, file = 't') {
+/** `record`: a pass written by hand with the hash helper, which proves only that nothing changed since. */
+function discover(change: object, options = { includeDrafts: true }, file = 't', record = true) {
   const dir = mkdtempSync(join(tmpdir(), 'content-grammar-'));
   mkdirSync(join(dir, 'grammar'));
   cpSync('content/skills.yaml', join(dir, 'skills.yaml'));
   writeFileSync(join(dir, `grammar/${file}.yaml`), stringify({ ...topic, ...change }));
-  return type.discover(dir, options);
+  const docs = type.discover(dir, options) as { file: string; blocks: unknown[] }[];
+  if (record) for (const d of docs) recordPass(d.file, grammarPassHash(d));
+  return docs;
 }
 const withTable = (lang: string[], payload: object) => ({ blocks: [{ ...table, lang, payload: { ...table.payload, ...payload } }] });
 
@@ -45,6 +49,7 @@ describe('grammar files', () => {
     ['a redirect to nowhere', { retired: true, redirect: 'nope' }, /no grammar topic "nope"/],
     ['a hu column left out of the check', withTable(['hu', 'hu', 'hu'], {}), /every hu column/],
     ['audio on English', withTable(['hu', 'en', 'hu'], { audioColumns: [1] }), /only a hu column/],
+    ['punctuation in a form cell', withTable(['hu', 'en', 'hu'], { rows: [['ház', 'house', 'házban.']] }), /bare form/],
     ['a short row', withTable(['hu', 'en', 'hu'], { rows: [['ház', 'house']] }), /one cell per column/]
   ])('refuses %s', (_, change, message) => {
     expect(() => discover(change)).toThrow(message);
@@ -72,19 +77,43 @@ describe('grammar files', () => {
   });
 });
 
+describe('the recorded pass', () => {
+  it('is needed by a reviewed page, not by a draft or a retired one', () => {
+    const [page] = discover({}, undefined, 't', false);
+    expect(() => requireGrammarPass(page)).toThrow(/no recorded pass.*npm run grammar:check/);
+    for (const change of [{ status: 'draft' }, { retired: true }]) expect(() => requireGrammarPass({ ...page, ...change })).not.toThrow();
+  });
+
+  it('holds until a table changes', () => {
+    const [page] = discover({}) as any[];
+    expect(() => requireGrammarPass(page)).not.toThrow();
+    expect(() => requireGrammarPass({ ...page, title: 'Other', blocks: [page.blocks[0]] })).not.toThrow();
+    const rows = [['ház', 'house', 'házben']];
+    expect(() => requireGrammarPass({ ...page, blocks: [{ ...page.blocks[0], payload: { ...page.blocks[0].payload, rows } }] })).toThrow(/have changed since it passed/);
+  });
+
+  // Needs no dictionary: scripts/verify.sh fails here on a page changed after its check.
+  it('is current for every page of the course', () => {
+    for (const page of type.discover('content', { includeDrafts: true })) requireGrammarPass(page);
+  });
+});
+
 // Requires DATABASE_URL with the content imported (the drill and the dictionary sample).
 describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
-  async function importing(change: object, before: object[] = []) {
+  async function importing(change: object, before: object[] = [], { record = true, emptyDictionary = false } = {}) {
     const { default: pg } = await import('pg');
     const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
     await client.connect();
-    const run = (c: object) => type.importAll(client as never, discover({ id: 't', drill: 'drill-inessive', ...c }, { includeDrafts: true }, (c as { id?: string }).id ?? 't'));
+    const run = (c: object, recorded = true) =>
+      type.importAll(client as never, discover({ id: 't', drill: 'drill-inessive', ...c }, { includeDrafts: true }, (c as { id?: string }).id ?? 't', recorded));
     try {
       await client.query('BEGIN');
       await client.query('DELETE FROM grammar_topics');
       for (const earlier of before) await run(earlier);
-      const summary = await run(change);
-      const rows = (await client.query('SELECT id, retired, redirect_to FROM grammar_topics')).rows;
+      // Rolled back with the rest.
+      if (emptyDictionary) await client.query('UPDATE dict_entries SET retired_at = now()');
+      const summary = await run(change, record);
+      const rows = (await client.query('SELECT id, title, retired, redirect_to FROM grammar_topics')).rows;
       return { summary, rows };
     } finally {
       await client.query('ROLLBACK');
@@ -98,6 +127,36 @@ describe.skipIf(!process.env.DATABASE_URL)('the grammar import', () => {
 
   it('keeps the row of a retired page', async () => {
     await expect(importing({ retired: true }, [{}])).resolves.toMatchObject({ rows: [{ id: 't', retired: true, redirect_to: null }] });
+  });
+
+  const wrong = withTable(['hu', 'en', 'hu'], { rows: [['ház', 'house', 'házben']], audioColumns: undefined });
+
+  it.each([false, true])('refuses a reviewed page without a record (empty dictionary: %s)', async (emptyDictionary) => {
+    await expect(importing(emptyDictionary ? wrong : {}, [], { record: false, emptyDictionary })).rejects.toThrow(/no recorded pass/);
+  });
+
+  // With no dictionary a forged record cannot be told from a real one: only the sample or the full one sees the form.
+  it('refuses a wrong form that has a hand-made record', async () => {
+    await expect(importing(wrong, [], { record: true })).rejects.toThrow(/the table says "házben"/);
+  });
+
+  describe('where the site is starting', () => {
+    beforeEach(() => void vi.stubEnv('KEEP_REFUSED_CONTENT', '1'));
+    afterEach(() => void vi.unstubAllEnvs());
+
+    it.each([
+      ['has no record', { title: 'New', version: 2 }, false],
+      ['has a wrong form and a hand-made record', { ...wrong, title: 'New', version: 2 }, true]
+    ])('keeps the published page when the new one %s', async (_, change, record) => {
+      await expect(importing(change, [{}], { record })).resolves.toMatchObject({
+        summary: '0 grammar topics, 1 REFUSED (see WARN)',
+        rows: [{ id: 't', title: 'In' }]
+      });
+    });
+
+    it('leaves out a page that was never published', async () => {
+      await expect(importing({}, [], { record: false })).resolves.toMatchObject({ rows: [] });
+    });
   });
 
   it.each([

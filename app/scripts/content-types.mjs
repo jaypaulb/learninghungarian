@@ -11,6 +11,8 @@ import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
 import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
+import { IMPORTER } from './dict/import-kaikki.mjs';
+import { passFile, passProblem } from './pass.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' | 'male' }} AudioString
@@ -118,6 +120,34 @@ async function writeTags(
     rows.map((r) => r.tag)
   ]);
 }
+
+/**
+ * Runs `check` on each of `docs`. Where the site is starting (docker-entrypoint.sh), a refused one is
+ * left as it was last imported, or out if it never was, and the site starts. Everywhere else the
+ * import fails.
+ * @template {{ id: string }} T
+ * @param {T[]} docs
+ * @param {string} at the address they are published under
+ * @param {(doc: T) => unknown} check throws to refuse
+ * @returns {Promise<Set<T>>} the refused
+ */
+async function refusals(docs, at, check) {
+  const refused = /** @type {Set<T>} */ (new Set());
+  for (const d of docs) {
+    try {
+      await check(d);
+    } catch (e) {
+      if (!process.env.KEEP_REFUSED_CONTENT) throw e;
+      console.warn(`WARN ${at}/${d.id} was NOT imported; what was published before stays. ${/** @type {Error} */ (e).message}`);
+      refused.add(d);
+    }
+  }
+  return refused;
+}
+
+/** The import's summary of a type, saying how many were refused. */
+const counted = (/** @type {number} */ n, /** @type {string} */ what, /** @type {Set<unknown>} */ refused) =>
+  `${n - refused.size} ${what}${refused.size ? `, ${refused.size} REFUSED (see WARN)` : ''}`;
 
 /** @type {ContentType} */
 const course = {
@@ -746,8 +776,9 @@ const stories = {
     /** @type {Map<string, string[]>} */
     const tagsById = new Map();
     const { requirePass } = await import('./story-pass.mjs'); // it needs this module
+    const refused = await refusals(docs, '/read', requirePass);
     for (const s of docs) {
-      requirePass(s);
+      if (refused.has(s)) continue;
       const questions = s.questions ?? [];
       // Everything a learner sees. Skill tags and language marks stay out.
       const hash = contentHash({
@@ -800,7 +831,7 @@ const stories = {
 
     const orphans = await client.query('SELECT id FROM stories WHERE NOT (id = ANY($1))', [docs.map((/** @type {{ id: string }} */ s) => s.id)]);
     for (const row of orphans.rows) console.warn(`WARN orphan story in DB not in repo: ${row.id}`);
-    return `${docs.length} stories`;
+    return counted(docs.length, 'stories', refused);
   },
 
   audioStrings(docs) {
@@ -887,7 +918,7 @@ export function readGrammarLevels(/** @type {string} */ contentDir) {
  * @param {import('pg').PoolClient} client
  * @param {any[]} docs
  */
-async function checkTables(client, docs) {
+export async function checkTables(client, docs) {
   const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
   if (n === 0) {
     if (docs.length) console.warn('WARN the dictionary is empty: the forms in the grammar tables were not checked.');
@@ -931,7 +962,7 @@ async function checkTables(client, docs) {
  * @param {import('pg').PoolClient} client
  * @param {any[]} docs
  */
-async function checkHandTyped(client, docs) {
+export async function checkHandTyped(client, docs) {
   const errors = [];
   for (const d of docs) {
     for (const [i, { type, lang, payload }] of d.blocks.entries()) {
@@ -950,6 +981,30 @@ async function checkHandTyped(client, docs) {
     }
   }
   if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** Raise it when the two checks above become stricter: every page must then be checked again. */
+const GRAMMAR_CHECK = 1;
+
+/** What a pass was given for: the tables, and the importer that filled the dictionary they were compared with. */
+export function grammarPassHash(/** @type {any} */ page) {
+  return contentHash([
+    GRAMMAR_CHECK,
+    IMPORTER,
+    page.blocks.filter((/** @type {any} */ b) => b.type === 'table').map((/** @type {any} */ { lang, payload: p }) => [lang, p.rows, p.forms, p.handTyped])
+  ]);
+}
+
+/**
+ * Throws unless a page that shows its blocks to learners as reviewed has passed `grammar:check` as it
+ * is now: at import the dictionary may be the sample, or empty.
+ */
+export function requireGrammarPass(/** @type {any} */ page) {
+  if (page.status === 'draft' || page.retired) return;
+  const problem = passProblem(page.file, grammarPassHash(page), "the page's tables or the dictionary importer's revision have changed");
+  if (problem) {
+    throw new Error(`${page.file}: status ${page.status}, but ${problem}. Run npm run grammar:check and commit ${passFile(page.file)}`);
+  }
 }
 
 /** @type {ContentType} */
@@ -999,9 +1054,13 @@ const grammar = {
         `published grammar pages would disappear: ${vanishing.rows.map((r) => `/grammar/${r.id}`).join(', ')}. ` +
           'Keep each file under its id and its published status; to take a page down add `retired: true`, and `redirect: <id>` if another page replaces it.'
       );
-    await checkTables(client, docs);
-    await checkHandTyped(client, docs);
+    const refused = await refusals(docs, '/grammar', async (d) => {
+      await checkTables(client, [d]);
+      await checkHandTyped(client, [d]);
+      requireGrammarPass(d);
+    });
     for (const d of docs) {
+      if (refused.has(d)) continue;
       const published = d.status !== 'draft';
       const drill = await client.query("SELECT 1 FROM drills WHERE id=$1 AND retired_at IS NULL AND (status <> 'draft' OR NOT $2)", [d.drill, published]);
       // A retired page asks nothing, so it may outlive its drill and lessons.
@@ -1029,7 +1088,7 @@ const grammar = {
     }
     // Only drafts can be left over: they were never published.
     await client.query('DELETE FROM grammar_topics WHERE id <> ALL($1)', [docs.map((/** @type {{ id: string }} */ d) => d.id)]);
-    return `${docs.length} grammar topics`;
+    return counted(docs.length, 'grammar topics', refused);
   },
 
   audioStrings: (docs) => docs.flatMap((/** @type {any} */ d) => blockAudio(d.blocks).map((/** @type {string} */ text) => ({ text, voices: 'paired' }))),
