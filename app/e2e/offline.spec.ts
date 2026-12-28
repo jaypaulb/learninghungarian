@@ -118,14 +118,15 @@ test('a visitor answers offline, and the answer joins the account made later', a
   await expect(exercise(page, 2).getByTestId('done')).toBeVisible();
   await page.reload();
   await expect(exercise(page, 2).getByTestId('done')).toBeVisible();
+  // Slow, so that what the visitor saved becomes the account's only while the list is open.
+  await page.route('**/api/offline', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await route.continue();
+  });
   await context.setOffline(false);
   await signUp(page);
   await expect.poll(async () => (await exported(page)).attemptLog.length).toBe(1);
-  // What the visitor saved is the learner's now, made for the account, also if that happens while the list is open.
-  await page.route('**/api/offline', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    await route.continue();
-  });
+  // What the visitor saved is the learner's now, made for the account.
   await page.goto('/offline');
   await expect(page.getByTestId('saved').getByRole('listitem')).toHaveCount(1);
   await goOffline(context, page);
