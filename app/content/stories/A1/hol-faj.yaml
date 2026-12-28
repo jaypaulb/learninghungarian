@@ -1,0 +1,225 @@
+id: story-hol-faj
+title: "Hol fáj?"
+titleEn: "Where does it hurt?"
+level: A1
+series: budapest
+position: 6
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["köhög", "gyógyszer", "nevet"]
+newGrammar: [poss-1sg, poss-2sg]
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "David beteg. Itt az orvos."
+    en: "David is ill. Here is the doctor."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "beteg", g: "ill", lemma: "beteg", pos: "adj" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+  - id: s2
+    hu: "– Jó napot! Hol fáj?"
+    en: "\"Hello! Where does it hurt?\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s3
+    hu: "– Itt fáj. És itt is fáj."
+    en: "\"It hurts here. And it hurts here too.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s4
+    hu: "– Igen, a torok nagyon piros. Hát..."
+    en: "\"Yes, the throat is very red. Well...\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "torok", g: "throat", lemma: "torok" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+  - id: s5
+    hu: "– Nem, nem! A hátam nem fáj!"
+    en: "\"No, no! My back doesn't hurt!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nem", g: "no", lemma: "nem" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s6
+    hu: "– Hát, jó. Köhög is?"
+    en: "\"Well, all right. Do you have a cough too?\""
+    tokens:
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "jó", g: "all right", lemma: "jó" }
+      - { t: "Köhög", g: "you cough (polite)", lemma: "köhög" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s7
+    hu: "– Igen, köhögök. De a hátam nem fáj!"
+    en: "\"Yes, I have a cough. But my back doesn't hurt!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "köhögök", g: "I cough", lemma: "köhög", parts: ["köhög", "ök"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+  - id: s8
+    hu: "Az orvos nevet."
+    en: "The doctor laughs."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s9
+    hu: "– Két „hát” van! Ez itt a hát."
+    en: "\"There are two Hungarian words 'hát'! This here is the back.\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "hát", g: "well / back", lemma: "hát" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hát", g: "back", lemma: "hát", pos: "noun" }
+  - id: s10
+    hu: "– És a másik?"
+    en: "\"And the other one?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+  - id: s11
+    hu: "– „Hát, jó!”"
+    en: "\"Well, all right!\""
+    tokens:
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "jó", g: "all right", lemma: "jó" }
+  - id: s12
+    hu: "David is nevet."
+    en: "David laughs too."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+  - id: s13
+    hu: "– Hát, a magyar nehéz! És most mi kell? Gyógyszer?"
+    en: "\"Well, Hungarian is hard! And what do I need now? Medicine?\""
+    tokens:
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "nehéz", g: "hard", lemma: "nehéz", pos: "adj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "mi", g: "what", lemma: "mi", pos: "pron" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "Gyógyszer", g: "medicine", lemma: "gyógyszer" }
+  - id: s14
+    hu: "– Nem kell gyógyszer. Tea kell és sok víz."
+    en: "\"You don't need medicine. You need tea and a lot of water.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "gyógyszer", g: "medicine", lemma: "gyógyszer" }
+      - { t: "Tea", g: "tea", lemma: "tea" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "víz", g: "water", lemma: "víz" }
+  - id: s15
+    hu: "Este David az ágyban van. Teát iszik."
+    en: "In the evening, David is in bed. He is drinking tea."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Teát", g: "tea (object)", lemma: "tea", parts: ["Teá", "t"] }
+      - { t: "iszik", g: "drinks", lemma: "iszik", parts: ["isz", "ik"] }
+  - id: s16
+    hu: "Jön Emma."
+    en: "Here comes Emma."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s17
+    hu: "– Hol fáj, David?"
+    en: "\"Where does it hurt, David?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "fáj", g: "hurts", lemma: "fáj" }
+      - { t: "David", g: "David", name: true }
+  - id: s18
+    hu: "– Hát, itt."
+    en: "\"Well, here.\""
+    tokens:
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s19
+    hu: "– A hátad?"
+    en: "\"Your back?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hátad", g: "your back", lemma: "hát", parts: ["hát", "ad"] }
+  - id: s20
+    hu: "– Nem a hátam! Hát... mindegy!"
+    en: "\"Not my back! Well... never mind!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hátam", g: "my back", lemma: "hát", parts: ["hát", "am"] }
+      - { t: "Hát", g: "well", lemma: "hát", pos: "intj" }
+      - { t: "mindegy", g: "never mind", lemma: "mindegy" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the doctor see?"
+      options: ["David's back is red.", "David's throat is red.", "David's head is red."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does David talk about his back?"
+      options: ["His back hurts.", "The word for \"well\" is also the word for \"back\".", "The doctor asks about it."]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does David need?"
+      options: ["Medicine and tea", "Tea and a lot of water", "Coffee"]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is David in the evening?"
+      options: ["At the doctor's", "In the kitchen", "In bed"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Hol fáj?", en: "Where does it hurt?" }
+  - { n: 2, hu: "Itt fáj.", en: "It hurts here." }
+  - { n: 3, hu: "Nem kell gyógyszer.", en: "You don't need medicine." }
+  - { n: 4, hu: "Mindegy!", en: "Never mind!" }

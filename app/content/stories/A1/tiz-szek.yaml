@@ -1,0 +1,228 @@
+id: story-tiz-szek
+title: "Tíz szék"
+titleEn: "Ten chairs"
+level: A1
+series: budapest
+position: 19
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["vendég"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Szombat van. Este sok vendég jön."
+    en: "It is Saturday. In the evening, a lot of guests are coming."
+    tokens:
+      - { t: "Szombat", g: "Saturday", lemma: "szombat" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "vendég", g: "guests", lemma: "vendég" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s2
+    hu: "– Mi hárman vagyunk. És hány vendég jön?"
+    en: "\"There are three of us. And how many guests are coming?\""
+    tokens:
+      - { t: "Mi", g: "we", lemma: "mi", pos: "pron" }
+      - { t: "hárman", g: "three of us", lemma: "hárman" }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "vendég", g: "guests", lemma: "vendég" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s3
+    hu: "– Hét."
+    en: "\"Seven.\""
+    tokens:
+      - { t: "Hét", g: "seven", lemma: "hét", pos: "num" }
+  - id: s4
+    hu: "– Három meg hét: tíz. Tíz ember, de csak négy szék!"
+    en: "\"Three plus seven: ten. Ten people, but only four chairs!\""
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "meg", g: "plus", lemma: "meg", pos: "conj" }
+      - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+  - id: s5
+    hu: "– Tíz szék kell. De hol van még hat szék?"
+    en: "\"We need ten chairs. But where can we find six more chairs?\""
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+  - id: s6
+    hu: "Valaki kopog. Kati néni az. Tortát hoz, és egy széket is!"
+    en: "Somebody knocks. It is Auntie Kati. She is bringing a cake, and a chair too!"
+    tokens:
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "Tortát", g: "cake (object)", lemma: "torta", parts: ["Tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "széket", g: "chair (object)", lemma: "szék", parts: ["szék", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s7
+    hu: "– Jó estét! Itt egy torta, és itt egy szék!"
+    en: "\"Good evening! Here is a cake, and here is a chair!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+  - id: s8
+    hu: "– Köszönöm, Kati néni! Öt szék!"
+    en: "\"Thank you, Auntie Kati! Five chairs!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+  - id: s9
+    hu: "Ádám bort hoz. És ő is hoz egy széket!"
+    en: "Ádám brings wine. And he, too, brings a chair!"
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "bort", g: "wine (object)", lemma: "bor", parts: ["bor", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "széket", g: "chair (object)", lemma: "szék", parts: ["szék", "et"] }
+  - id: s10
+    hu: "– Hat szék!"
+    en: "\"Six chairs!\""
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+  - id: s11
+    hu: "Jön Nóra és a család. Öt ember... és öt szék!"
+    en: "Here come Nóra and the family. Five people... and five chairs!"
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "ember", g: "people", lemma: "ember" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+  - id: s12
+    hu: "– Hat meg öt: tizenegy. Tizenegy szék és tíz ember!"
+    en: "\"Six plus five: eleven. Eleven chairs and ten people!\""
+    tokens:
+      - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "meg", g: "plus", lemma: "meg", pos: "conj" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "Tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "szék", g: "chairs", lemma: "szék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "ember", g: "people", lemma: "ember" }
+  - id: s13
+    hu: "Mindenki ül. De egy szék még üres."
+    en: "Everyone is sitting. But one chair is still empty."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+  - id: s14
+    hu: "Jön Paprika, a kiscica."
+    en: "Here comes Paprika, the kitten."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kiscica", g: "kitten", lemma: "kiscica", checked: "kis (small) + cica (cat), written as one word; it is on the course's own A1 word list" }
+  - id: s15
+    hu: "– Miau!"
+    en: "\"Miaow!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+  - id: s16
+    hu: "– Paprika! Itt a szék!"
+    en: "\"Paprika! Here is the chair!\""
+    tokens:
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+  - id: s17
+    hu: "Most már Paprika is ül."
+    en: "Now Paprika is sitting too."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "Paprika", g: "Paprika", name: true, checked: "the kitten's name here, given in Négy macska; as a common noun it means pepper" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many people are there when all the guests are here?"
+      options: ["Seven", "Ten", "Eleven"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How many chairs are there before the guests come?"
+      options: ["Four", "Five", "Six"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Ádám bring?"
+      options: ["A cake and a chair", "Only a chair", "Wine and a chair"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is the last chair for?"
+      options: ["Nóra", "The kitten", "Auntie Kati"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hány vendég jön?", en: "How many guests are coming?" }
+  - { n: 2, hu: "Tíz szék kell.", en: "We need ten chairs." }
+  - { n: 3, hu: "Jó estét!", en: "Good evening!" }
+  - { n: 4, hu: "Egy szék még üres.", en: "One chair is still empty." }
