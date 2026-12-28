@@ -10,15 +10,16 @@
 
   type Props = {
     title: string;
-    sentences: { sid: string; en: string; blocks: Block[]; audioUrl: string | null; image: StoryPicture | null }[];
+    sentences: { sid: string; hu: string; en: string; blocks: Block[]; audioUrl: string | null; image: StoryPicture | null }[];
     at: number; // the sentence on the screen
     playing: boolean; // that sentence
+    failure: string; // why the story could not be finished
     onshow: (index: number) => void;
     onplay: (index: number) => void;
     onclose: () => void;
     onfinish: () => void;
   };
-  let { title, sentences, at = $bindable(), playing, onshow, onplay, onclose, onfinish }: Props = $props();
+  let { title, sentences, at = $bindable(), playing, failure, onshow, onplay, onclose, onfinish }: Props = $props();
 
   let dialog: HTMLDialogElement;
   let text = $state<HTMLElement>();
@@ -37,11 +38,6 @@
     at = to;
     text?.scrollTo(0, 0);
     onshow(to);
-  }
-
-  function finish() {
-    dialog.close();
-    onfinish();
   }
 
   const button = 'min-h-12 rounded-md px-4 font-semibold';
@@ -77,6 +73,7 @@
       {/key}
     </div>
   </div>
+  {#if failure && last}<p role="alert" class="shrink-0 px-4 py-2 text-center text-sm text-error">{failure}</p>{/if}
   <div class="flex shrink-0 items-center justify-between gap-2 border-t border-line px-4 py-2">
     <button type="button" class="{button} border border-action text-action hover:bg-action-tint aria-disabled:opacity-40" aria-disabled={at === 0} onclick={() => go(at - 1)}>&larr; Back</button>
     <div class="flex items-center gap-2">
@@ -85,9 +82,11 @@
           <PlayIcon name={playing ? 'pause' : 'play'} />
         </button>
       {/if}
-      <p role="status" class="text-sm text-text-muted"><span class="sr-only">Sentence </span>{at + 1}<span aria-hidden="true"> / </span><span class="sr-only"> of </span>{sentences.length}</p>
+      <!-- The focus stays on Next, so the new sentence has to be read out from here. -->
+      <p aria-live="polite" aria-atomic="true" class="sr-only">Sentence {at + 1} of {sentences.length}. <span lang="hu">{sentence.hu}</span> {sentence.en}</p>
+      <p class="text-sm text-text-muted"><span class="sr-only">Sentence </span>{at + 1}<span aria-hidden="true"> / </span><span class="sr-only"> of </span>{sentences.length}</p>
       <button type="button" class="min-h-12 px-2 text-sm font-semibold text-action underline" onclick={() => dialog.close()}>Close</button>
     </div>
-    <button type="button" class="{button} bg-action text-on-action hover:bg-action-hover" onclick={() => (last ? finish() : go(at + 1))}>{#if last}The end{:else}Next &rarr;{/if}</button>
+    <button type="button" class="{button} bg-action text-on-action hover:bg-action-hover" onclick={() => (last ? onfinish() : go(at + 1))}>{#if last}The end{:else}Next &rarr;{/if}</button>
   </div>
 </dialog>

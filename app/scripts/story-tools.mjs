@@ -177,7 +177,7 @@ Check, one by one:
 4. Is anything too hard for ${story.level}: word order, idiom, a construction, or a rare meaning of an easy word?
 5. Would a native speaker find any sentence odd, stiff or unidiomatic, even if it is grammatical?
 6. Every question: answerable from the story alone, with the marked answer right and no other answer defensible?
-7. Every picture description: does it agree with the story at that sentence?
+7. Every picture description: does it agree with the story at that sentence, and the cover's with the whole story?
 
 Report every finding on its own line as:
 sentence id | severity | problem | correction
@@ -186,7 +186,7 @@ After the findings, say in one line how many sentences you checked and give your
 
 BEGIN STORY
 title: ${story.title} = ${story.titleEn}
-level: ${story.level}; series: ${story.series}
+${story.illustration ? `cover picture: ${story.illustration.alt}\n` : ''}level: ${story.level}; series: ${story.series}
 new words above the level (on purpose): ${story.newWords.join(', ') || 'none'}
 grammar above the level (on purpose): ${story.newGrammar.join(', ') || 'none'}
 

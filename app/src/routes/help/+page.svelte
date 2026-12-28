@@ -273,8 +273,8 @@
       </p>
       <p>
         “Next” and “Back” turn the page. The round button says the sentence for you, and “Show sentence in English” tells
-        you what it means as a whole. “Close” takes you back to the story; press “Reading aloud” again to go on from the
-        same sentence. “The end”, on the last one, marks the story as finished.
+        you what it means as a whole. “Close” takes you back to the story, at that sentence; press “Reading aloud” again to
+        go on from it. “The end”, on the last one, marks the story as finished.
       </p>
     {/snippet}
     {@render section('reading-aloud', 'reading-aloud', 'One sentence of a story in large type with English under each word, below a picture, with the buttons Back, Close and Next.', readingAloud)}

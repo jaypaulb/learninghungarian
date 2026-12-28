@@ -200,13 +200,33 @@
       }
       finished = true;
       track(EVENTS.storyComplete, { story: story.id });
-      await tick();
-      ending?.focus();
+      await showEnding();
     } catch (e) {
       const why = e instanceof Error && !(e instanceof TypeError) && e.message;
       failure = why || 'Couldn’t save that you finished. Check your connection and try again.';
     }
     busy = false;
+  }
+
+  async function showEnding() {
+    aloud = false; // the page under an open dialog takes no focus
+    aloudAt = 0;
+    await tick();
+    ending?.focus();
+  }
+
+  // ---- reading aloud ----
+
+  const pause = () => audio.playing && player?.toggle(audio.current);
+
+  /** Back to the page, at the sentence that was on the screen. */
+  async function closeAloud() {
+    pause();
+    aloud = false;
+    await tick();
+    const sentence = document.getElementById(sentences[aloudAt].sid);
+    sentence?.scrollIntoView({ block: 'center' });
+    sentence?.focus({ preventScroll: true });
   }
 
   const button =
@@ -267,7 +287,7 @@
       disabled={!ready}
       aria-haspopup="dialog"
       onclick={() => {
-        if (audio.playing) player?.toggle(audio.current); // pauses it
+        pause();
         aloud = true;
       }}>Reading aloud</button
     >
@@ -285,10 +305,12 @@
       keepPlace(index);
     }}
     onplay={(index) => player?.toggle(index)}
-    onclose={() => (aloud = false)}
+    {failure}
+    onclose={closeAloud}
     onfinish={() => {
-      aloudAt = 0;
-      if (!finished) finish();
+      pause();
+      if (finished) showEnding();
+      else finish(); // stays open if that fails
     }}
   />
 {/if}
@@ -352,6 +374,7 @@
     {#each sentences as sentence (sentence.sid)}
       <li
         id={sentence.sid}
+        tabindex="-1"
         use:watch={sentence.index}
         aria-current={audio.current === sentence.index || undefined}
         class="relative -mx-4 scroll-mb-8 scroll-mt-4 px-4 py-4 first:rounded-t-xl last:rounded-b-xl aria-[current]:bg-action-line/50 md:-mx-6 md:px-6"
@@ -403,6 +426,7 @@
       <p>
         {@render speaker(paragraph[0].speaker)}{#each paragraph as sentence (sentence.sid)}<span class={sentence.audioUrl ? 'relative pl-10' : ''}>{@render listen(sentence.index, true)}<span
             id={sentence.sid}
+            tabindex="-1"
             lang="hu"
             use:watch={sentence.index}
             aria-current={audio.current === sentence.index || undefined}
