@@ -9,11 +9,13 @@ Package P11, issue #155, written on 2026-12-28 by one agent (Claude Opus 5.6). I
 | `vowel-harmony` | A1 | `drill-vowel-harmony` (P04) |
 | `accusative` | A1 | `drill-accusative` (P04) |
 | `in-or-on` | A2 | `drill-inessive-superessive` (P04) |
-| `present-indefinite` | A1 | `drill-guide-present-indefinite`, new, 8 frames |
-| `present-definite` | A2 | `drill-guide-present-definite`, new, 8 frames |
-| `definite-or-indefinite` | A2 | `drill-guide-definite-or-indefinite`, new, 12 frames |
-| `past-tense` | A2 | `drill-guide-past-tense`, new, 8 frames |
+| `present-indefinite` | A1 | `drill-present-indefinite` (P05) |
+| `present-definite` | A2 | `drill-present-definite` (P05) |
+| `definite-or-indefinite` | A2 | `drill-definite-or-indefinite` (P05) |
+| `past-tense` | A2 | `drill-past-indefinite` (P05) |
 | `possessive-endings` | A2 | `drill-guide-possessive-endings`, new, 8 frames |
+
+Four more small drills were written and reviewed as stand-ins for the verb pages. They were deleted when the drills of P05 arrived, before any release, so the counts below still include them. A page names one drill: `past-tense` has `drill-past-indefinite`, because its table shows the indefinite forms, and `drill-past-definite` is found on `/practice`.
 
 ## Time
 
