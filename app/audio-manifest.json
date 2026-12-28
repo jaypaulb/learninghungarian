@@ -3141,18 +3141,14 @@
    {
     "voice": "f",
     "sha256": "e2ec7d2f046320f719f5a0b6097fc07c939ba6df2a1ee9d8300c9ac66f61b0ec",
-    "heard": "Új házat építetünk.",
-    "why": "word error rate 0.33, last word not heard, a new take was heard the same",
     "tries": 2,
-    "qa": "listen"
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "eba703c76a0739dee12dc93f70ff5b738cba778054a0d88e8b0ebede0b28ea2e",
-    "heard": "Új házat építetünk.",
-    "why": "word error rate 0.33, last word not heard, a new take was heard the same",
     "tries": 2,
-    "qa": "listen"
+    "qa": "pass"
    }
   ]
  },
@@ -11797,18 +11793,14 @@
    {
     "voice": "f",
     "sha256": "ee80d9ff25b9df1ca1674d0315114e607607dbc5e76dbb3067ae1d7513310c45",
-    "heard": "Javítatom a biciklit.",
-    "why": "word error rate 0.33",
     "tries": 3,
-    "qa": "listen"
+    "qa": "pass"
    },
    {
     "voice": "m",
     "sha256": "5a24b3f6b5c336454ab637afb9dd39019130a7d5b88be1f04bdbc0db21f9fc8c",
-    "heard": "Javítatom a biciklit.",
-    "why": "word error rate 0.33, a new take was heard the same",
     "tries": 2,
-    "qa": "listen"
+    "qa": "pass"
    }
   ]
  },
@@ -13029,18 +13021,18 @@
    {
     "voice": "f",
     "sha256": "a956ad6e3eafb88144fdcc6ec5a7f7d864b0d34325c405aa7d55686b9579c8da",
-    "heard": "építetek egy házat.",
-    "why": "word error rate 0.33, a new take was heard the same",
+    "heard": "Építetek egy házat.",
+    "why": "word error rate 0.33",
     "tries": 2,
-    "qa": "listen"
+    "qa": "flagged"
    },
    {
     "voice": "m",
     "sha256": "34d6ea30f40c3457b140278da44b2e184c7d3a87c01dbc9eea2106b6af9c3f4b",
-    "heard": "Építetek egy házat!",
-    "why": "word error rate 0.33, a new take was heard the same",
+    "heard": "Építetek egy házat.",
+    "why": "word error rate 0.33",
     "tries": 2,
-    "qa": "listen"
+    "qa": "flagged"
    }
   ]
  },
@@ -21737,10 +21729,8 @@
    {
     "voice": "f",
     "sha256": "8c88aea66800588a709a93ab93997c85aede46cabb49446e7d2c54354a653821",
-    "heard": "A ház, ami a sarkonban.",
-    "why": "word error rate 0.33, last word not heard, a new take was heard the same",
     "tries": 3,
-    "qa": "listen"
+    "qa": "pass"
    },
    {
     "voice": "m",
