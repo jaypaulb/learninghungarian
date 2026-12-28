@@ -28,7 +28,7 @@
     ['session', 'The steps of a session'],
     ['session-end', 'The end of a session'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['after-story', 'After a story']] : []),
+    ...(read ? [['read', 'Reading a story'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
     ...(grammar ? [['grammar', 'Grammar']] : []),
@@ -277,6 +277,31 @@
       </p>
     {/snippet}
     {@render section('after-story', 'after-story', 'The new words and useful phrases at the end of a story, one of them added to the review.', afterStory)}
+
+    {#snippet dictationText()}
+      <p>
+        Press “Dictation” at the top of a story to type what you hear, one sentence at a time. Play it as often as you
+        like, at 0.75× if you wish. The buttons under the field type the accented letters. Press Check, and every word is
+        marked: correct, accents only, or wrong. At the end you see your totals. Capitals and punctuation do not matter.
+      </p>
+      <p>
+        Signed in, each checked sentence is saved to your account, with what you typed. It changes no lesson progress.
+        Without an account nothing is kept.
+      </p>
+    {/snippet}
+    {@render section('dictation', 'dictation', 'A checked dictation sentence: each word is marked as correct, accents only or wrong, with the right sentence below.', dictationText)}
+
+    {#snippet shadowingText()}
+      <p>
+        Press “Shadowing” at the top of a story. For each sentence, play the model, press Record and say it the same way,
+        then press “Play both” to hear the model and yourself one after the other. Nothing is scored.
+      </p>
+      <p>
+        Your browser may ask to use the microphone the first time. The recording stays in your browser and is never
+        uploaded. It is gone when you move to another sentence or leave the page, and you need no account.
+      </p>
+    {/snippet}
+    {@render section('shadowing', 'shadowing', 'A sentence in shadowing, with buttons to play it, to record, and to play the model and your recording.', shadowingText)}
   {/if}
 
   {#if paste}
