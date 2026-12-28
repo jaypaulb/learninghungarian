@@ -2,32 +2,60 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { speak } from './tts';
 import { POST } from '../../../routes/api/speak/+server';
 
+// The cases that call ElevenLabs need the database: tts.integration.test.ts.
+const noFetch = () => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+};
+
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
-describe('speak', () => {
-  it('returns the silent MP3 clip when no service is configured', async () => {
-    vi.stubEnv('TTS_BASE_URL', '');
-    const audio = await speak('Jó napot!', 'anna');
+describe('speak without a usable setup', () => {
+  it('returns the silent MP3 clip when there is no key', async () => {
+    vi.stubEnv('ELEVENLABS_API_KEY', '');
+    const fetchMock = noFetch();
+    const audio = await speak('Jó napot!', 'f', 'u1');
     expect(audio.length).toBeGreaterThan(500);
     expect(Buffer.from(audio.slice(0, 3)).toString()).toBe('ID3');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('throws in production when no service is configured', async () => {
-    vi.stubEnv('TTS_BASE_URL', '');
+  it('throws in production when there is no key', async () => {
+    vi.stubEnv('ELEVENLABS_API_KEY', '');
     vi.stubEnv('NODE_ENV', 'production');
-    await expect(speak('Jó napot!', 'anna')).rejects.toThrow('TTS_BASE_URL');
+    await expect(speak('Jó napot!', 'f', 'u1')).rejects.toThrow('ELEVENLABS_API_KEY is not set');
   });
 
-  it('posts to the service when configured', async () => {
-    vi.stubEnv('TTS_BASE_URL', 'http://tts.test');
-    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1, 2, 3])));
-    vi.stubGlobal('fetch', fetchMock);
-    expect([...(await speak('Szia', 'imre'))]).toEqual([1, 2, 3]);
-    expect(fetchMock).toHaveBeenCalledWith('http://tts.test/speak', expect.objectContaining({ method: 'POST' }));
+  it('refuses a key that is not one line, without repeating it', async () => {
+    vi.stubEnv('ELEVENLABS_API_KEY', 'dummy-one\ndummy-two');
+    vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '100');
+    const fetchMock = noFetch();
+    const failed = await speak('Szia', 'f', 'u1').catch((e) => e);
+    expect(failed.message).toContain('not a single line');
+    expect(String(failed.stack)).not.toContain('dummy');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it.each([undefined, '', '0', '-5', '1e999', 'many', '1.5'])('buys nothing with a monthly limit of %s', async (limit) => {
+    vi.stubEnv('ELEVENLABS_API_KEY', 'dummy');
+    vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', limit);
+    const fetchMock = noFetch();
+    await expect(speak('Szia', 'f', 'u1')).rejects.toThrow('SPEECH_MONTHLY_CHARACTERS');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+it('switches replies off when a person’s daily limit is not a number', async () => {
+  vi.stubEnv('ELEVENLABS_API_KEY', 'dummy');
+  vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '100');
+  vi.stubEnv('SPEECH_DAILY_CHARACTERS', 'many');
+  const fetchMock = noFetch();
+  await expect(speak('Szia', 'f', 'u1')).rejects.toThrow('SPEECH_DAILY_CHARACTERS');
+  expect(fetchMock).not.toHaveBeenCalled();
 });
 
 describe('POST /api/speak', () => {
@@ -38,32 +66,35 @@ describe('POST /api/speak', () => {
     } as never) as Promise<Response>;
 
   it('needs a signed-in learner', async () => {
-    await expect(call({ text: 'Szia', voice: 'anna' }, null)).rejects.toMatchObject({ status: 401 });
+    await expect(call({ text: 'Szia', voice: 'f' }, null)).rejects.toMatchObject({ status: 401 });
   });
 
   it('rejects bad and over-long input', async () => {
-    await expect(call({ text: 'Szia', voice: 'zoe' })).rejects.toMatchObject({ status: 400 });
-    await expect(call({ text: ' ?! ', voice: 'anna' })).rejects.toMatchObject({ status: 400 });
-    await expect(call({ text: 'Szia\u0001', voice: 'anna' })).rejects.toMatchObject({ status: 400 });
-    await expect(call({ text: 'a'.repeat(401), voice: 'anna' })).rejects.toMatchObject({ status: 413 });
+    for (const voice of ['anna', 'n', 'f2', undefined]) await expect(call({ text: 'Szia', voice })).rejects.toMatchObject({ status: 400 });
+    await expect(call({ text: ' ?! ', voice: 'f' })).rejects.toMatchObject({ status: 400 });
+    await expect(call({ text: 'Szia\u0001', voice: 'f' })).rejects.toMatchObject({ status: 400 });
+    await expect(call({ text: 'a'.repeat(401), voice: 'f' })).rejects.toMatchObject({ status: 413 });
   });
 
-  it('turns line breaks into spaces before sending', async () => {
-    vi.stubEnv('TTS_BASE_URL', 'http://tts.test');
-    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1])));
-    vi.stubGlobal('fetch', fetchMock);
-    await call({ text: 'Szia!\n\nSzia!', voice: 'anna' }, 'lines');
-    expect(fetchMock).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ body: JSON.stringify({ text: 'Szia! Szia!', voice: 'anna' }) }));
+  it('answers 503 when spoken replies are off', async () => {
+    vi.stubEnv('ELEVENLABS_API_KEY', 'dummy');
+    vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '0');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(call({ text: 'Szia', voice: 'f' }, 'off')).rejects.toMatchObject({
+      status: 503,
+      body: { message: 'Spoken replies are unavailable right now.' }
+    });
+    log.mockRestore();
   });
 
   it('returns audio, and stops one learner at 60 a minute', async () => {
-    vi.stubEnv('TTS_BASE_URL', '');
+    vi.stubEnv('ELEVENLABS_API_KEY', '');
     vi.stubEnv('AUTH_RATE_LIMIT', '');
     for (let i = 0; i < 60; i++) {
-      const res = await call({ text: 'Szia', voice: 'anna' }, 'busy');
+      const res = await call({ text: 'Szia', voice: 'm' }, 'busy');
       expect(res.headers.get('content-type')).toBe('audio/mpeg');
     }
-    await expect(call({ text: 'Szia', voice: 'anna' }, 'busy')).rejects.toMatchObject({ status: 429 });
-    expect((await call({ text: 'Szia', voice: 'anna' }, 'other')).status).toBe(200);
+    await expect(call({ text: 'Szia', voice: 'm' }, 'busy')).rejects.toMatchObject({ status: 429 });
+    expect((await call({ text: 'Szia', voice: 'm' }, 'other')).status).toBe(200);
   });
 });

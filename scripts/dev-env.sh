@@ -28,9 +28,6 @@ export SMOKE_BASE_URL="$ORIGIN"
 # Without the variable the app uses its mock.
 LH_NLP_ADDR="$(docker port "lh-nlp-$LH_SLUG-nlp-1" 8001 2>/dev/null | head -n 1)" || LH_NLP_ADDR=
 if [ -n "$LH_NLP_ADDR" ]; then export NLP_BASE_URL="http://$LH_NLP_ADDR"; else unset NLP_BASE_URL; fi
-# The same for the speech service and `--with-tts`.
-LH_TTS_ADDR="$(docker port "${LH_TTS_NAME:-lh-tts-$LH_SLUG}" 8000 2>/dev/null | head -n 1)" || LH_TTS_ADDR=
-if [ -n "$LH_TTS_ADDR" ]; then export TTS_BASE_URL="http://$LH_TTS_ADDR"; else unset TTS_BASE_URL; fi
 # Signs `npm run dev` in. test-stack.sh removes it, because the tests need visitors.
 export DEV_USER_EMAIL=dev@example.com
 export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
