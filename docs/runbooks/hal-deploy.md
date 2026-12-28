@@ -95,14 +95,14 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
    (cd app && npm run audio:pull && npm run audio:verify)
    ```
 
-2. Keep what is running now: the image as `:previous`, the compose files, and a database dump. `STAMP`
-   names the backup; note it, because going back needs it.
+2. Keep what is running now: the image, the compose files and a database dump, all under one `STAMP`. Note
+   it: going back needs it.
 
    ```bash
    STAMP=$(date +%F-%H%M); echo "STAMP=$STAMP"
-   on "docker tag \$(docker inspect nyolc --format '{{.Image}}') $IMG:previous"
+   on "docker tag \$(docker inspect nyolc --format '{{.Image}}') $IMG:before-$STAMP"
    on "umask 077; mkdir -p '$BACKUPS/nyolc-$STAMP' && cp -p '$SERVICES/nyolc.yml' '$COMPOSE_FILE' .env '$BACKUPS/nyolc-$STAMP/'"
-   on "umask 077; docker exec postgresql pg_dump -U nyolc nyolc > '$BACKUPS/nyolc-$STAMP/nyolc.sql'; tail -n 4 '$BACKUPS/nyolc-$STAMP/nyolc.sql'"   # "PostgreSQL database dump complete"
+   on "umask 077; docker exec postgresql pg_dump -U nyolc nyolc > '$BACKUPS/nyolc-$STAMP/nyolc.sql' && grep 'database dump complete' '$BACKUPS/nyolc-$STAMP/nyolc.sql'"   # must print that line
    ```
 
 3. Build the image and copy it over. Nothing changes for visitors yet.
@@ -146,11 +146,11 @@ on 'docker stop nyolc'
 ```
 
 ```bash
-on "docker tag $IMG:previous $IMG:latest && cp -p '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'"
+on "docker tag $IMG:before-$STAMP $IMG:latest && cp -p '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'"
 compose up -d --pull never nyolc
 ```
 
-Then verify (section 5, first block). Features of the newer version stop, and their data stays for the next
+Then verify (section 5, first block). Remove old `before-` images once nobody needs them. Features of the newer version stop, and their data stays for the next
 release: passkeys, for example, cannot be used until then, while passwords still can.
 
 Only if the database itself is damaged, put the dump back as well, between those two steps. Everything
@@ -222,12 +222,12 @@ on "bash -s -- '$COMPOSE_FILE' nyolc-static" < deploy/hal/add-include.sh
 compose up -d nyolc-static
 ```
 
-If the app's router ever gets other middlewares (a sign-in, for example), give this one the same. Check:
-206, and a `cache-control` line, which only the file server sends:
+If the app's router ever gets other middlewares (a sign-in, for example), give this one the same. Check, after
+a few seconds: this must print a `cache-control` line, which only the file server sends:
 
 ```bash
 CLIP=$(find app/static/audio/f -name '*.mp3' -printf '%f\n' | sort | head -n 1)
-curl -fsS -o /dev/null -D - -r 0-99 "$SITE/audio/f/$CLIP" | grep -iE '^HTTP|cache-control'
+curl -fsS -o /dev/null -D - -r 0-99 "$SITE/audio/f/$CLIP" | grep -i cache-control
 ```
 
 To go back, remove the container. Its route goes with it, and the app serves the files again:
@@ -327,11 +327,12 @@ Done by a release, once. The app counts nothing until both settings in step 4 ar
    ```
 
 5. Verify: the script is public, everything else asks for the stack's sign-in (307), and a visit is counted.
+   Umami ignores headless browsers, so the live check does not count: open the site in an ordinary one.
 
    ```bash
    curl -s -o /dev/null -w '%{http_code}\n' "$STATS/script.js"     # 200
    curl -s -o /dev/null -w '%{http_code}\n' "$STATS/"              # 307
-   on "docker exec postgresql psql -U umami -d umami -Atc 'SELECT count(*) FROM website_event'"      # grows after a visit in a browser
+   on "docker exec postgresql psql -U umami -d umami -Atc 'SELECT count(*) FROM website_event'"      # grows after a visit
    ```
 
 To switch counting off, remove the two `NYOLC_UMAMI_*` lines from the stack's `.env` and recreate the site
