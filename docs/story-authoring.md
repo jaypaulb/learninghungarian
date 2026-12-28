@@ -209,6 +209,8 @@ It refuses to run without the language service and the full dictionary. It runs 
 - a level in `levels.tsv` or `grammar-levels.yaml`, or a word in `excluded.tsv`;
 - a lesson phrase that the story contains.
 
+When the running site starts (`docker-entrypoint.sh` sets `KEEP_REFUSED_CONTENT`), such a story, or one with a `??` gloss, does not stop it: the log says `WARN /read/<id> was NOT imported`, the story stays as it was last imported (a new one stays away), the import's summary counts it (`1 stories, 1 REFUSED (see WARN)`), and the rest of the content is imported.
+
 Then run the check again. The record does not know the dictionary, which is not in git: after a `dict:import` with a new source, check every story again.
 
 It looks at two things:

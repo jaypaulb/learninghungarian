@@ -2,12 +2,12 @@
 //   npm run stories:check [-- file.yaml ...]     every story, drafts included, without a file
 // Records each pass beside the story (x.pass): commit it.
 // Needs the language service and the full dictionary: scripts/dev-setup.sh --with-nlp --with-dictionary
-import { rmSync, writeFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { createServer } from 'vite';
 import { contentTypes, readStory } from './content-types.mjs';
 import { checkStory, percent } from './story-check.mjs';
-import { passFile, passHash, storyLists } from './story-pass.mjs';
+import { recordPass } from './pass.mjs';
+import { passHash, storyLists } from './story-pass.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 const FULL_DICTIONARY = 20_000; // entries; the sample has 2,000 (scripts/dict/import-kaikki.mjs)
@@ -77,8 +77,7 @@ if (import.meta.main) {
       if (report.errors.length) failed++;
       if (!resolve(story.file).startsWith(resolve(CONTENT_DIR, 'stories') + sep)) continue;
       // The import takes a story that is not a draft only with this record.
-      if (report.errors.length) rmSync(passFile(story.file), { force: true });
-      else writeFileSync(passFile(story.file), `${passHash(story, lists)}\n`);
+      recordPass(story.file, report.errors.length ? null : passHash(story, lists));
     }
   });
   console.log(`\nstories:check: ${stories.length - failed} of ${stories.length} stories passed.`);

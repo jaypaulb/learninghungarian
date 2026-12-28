@@ -1,12 +1,13 @@
 // The lists a story is graded by, and the record that it passed. `npm run stories:check` needs the
 // dictionary and the language service, which the server has not at start. So a pass is written beside the
 // story (x.yaml, x.pass) as a hash of what was checked, and the import compares that.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { isDraftGloss } from './content-schema.mjs';
 import { contentHash, readGrammarLevels } from './content-types.mjs';
 import { courseVocab } from './dict/build-levels.mjs';
 import { parseLevels, readLabelledLists } from './dict/levels.mjs';
+import { passFile, passProblem } from './pass.mjs';
 
 /** Raise it when `story-check.mjs` becomes stricter: every story must then be checked again. */
 const CHECK = 4;
@@ -47,7 +48,7 @@ export function passHash(/** @type {import('../src/lib/engine/story').Story} */ 
   ]);
 }
 
-export const passFile = (/** @type {string} */ file) => file.replace(/\.yaml$/, '.pass');
+export { passFile };
 
 /** Throws unless a story that is not a draft has passed the check as it is now. */
 export function requirePass(/** @type {import('../src/lib/engine/story').Story & { file: string }} */ story) {
@@ -58,9 +59,6 @@ export function requirePass(/** @type {import('../src/lib/engine/story').Story &
   const contentDir = join(dirname(story.file), '..', '..');
   if (!listsOf.has(contentDir)) listsOf.set(contentDir, storyLists(contentDir));
   const lists = /** @type {ReturnType<typeof storyLists>} */ (listsOf.get(contentDir));
-  const path = passFile(story.file);
-  const problem = !existsSync(path)
-    ? 'it has no recorded pass'
-    : readFileSync(path, 'utf8').trim() !== passHash(story, lists) && 'the story or a word or grammar list has changed since it passed';
-  if (problem) throw new Error(`${story.file}: status ${story.status}, but ${problem}. Run npm run stories:check and commit ${path}`);
+  const problem = passProblem(story.file, passHash(story, lists), 'the story or a word or grammar list has changed');
+  if (problem) throw new Error(`${story.file}: status ${story.status}, but ${problem}. Run npm run stories:check and commit ${passFile(story.file)}`);
 }
