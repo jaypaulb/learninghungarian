@@ -16,3 +16,5 @@ Retold Hungarian classics: folk tales, and short stories and poems by authors wh
 
 11. Which of the nine? A poor shoemaker, nine children and a rich neighbour (`B2/melyiket-a-kilenc-kozul`, Mór Jókai).
 12. The Bulgarian conductor: a night-long talk in a language the traveller does not speak (`B2/a-bolgar-kalauz`, Dezső Kosztolányi).
+13. Seven pennies: a poor mother looks for the money for soap, laughing (`B2/het-krajcar`, Zsigmond Móricz).
+14. The shepherd who never lied and the king's bet (`B2/az-igazmondo-juhasz`, folk tale).

@@ -42,6 +42,7 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 64: David's list of reasons to stay and to go was lost and went round the building; the neighbours added to it. It hangs on the fridge, with a blue paw print on it.
 - Episode 65: David has a job: from September he organises events at the library near the flat. At the interview in April he wore Ádám's only tie and took `háttér` (background) for `hát` (back); they gave him a chair. Family news now goes on the fridge, beside the list.
 - Episode 66: David's mother visited for a week in the middle of April, and Lili interpreted between her and Kati néni. Kati néni has an older sister abroad; they have written to each other for forty years.
+- Episode 67: Class five held a debate. Lili had to argue for moving, against her own opinion, and won against Nóra. She wants to stay, but she understands both sides now.
 
 ## Order of episodes
 
@@ -73,6 +74,7 @@ Episodes 21 to 45 are kept for level A2.
 64. The list that went round the building (`B2/mellette-es-ellene`).
 65. The job interview (`B2/az-allasinterju`).
 66. David's mother comes to visit (`B2/a-tolmacs`).
+67. The class debate (`B2/a-vita`).
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 

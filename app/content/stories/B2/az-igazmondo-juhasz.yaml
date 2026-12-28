@@ -1,0 +1,769 @@
+id: "story-az-igazmondo-juhasz"
+title: "Az igazmondó juhász"
+titleEn: "The shepherd who never lied"
+level: B2
+series: classics
+position: 14
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["juhász", "burkus"]
+newGrammar: []
+sources: ["Hungarian folk tale, retold in new sentences"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Hol volt, hol nem volt, élt egyszer két király, Mátyás, a magyar, meg a burkus, és ők ketten jó barátok voltak."
+    en: "Once upon a time there lived two kings, Matthias, the Hungarian one, and the Prussian one, and the two of them were good friends."
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "there was", lemma: "van" }
+      - { t: "élt", g: "lived", lemma: "él", pos: "verb", parts: ["él", "t"] }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "meg", g: "and", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ők", g: "they", lemma: "ők" }
+      - { t: "ketten", g: "the two of them", lemma: "ketten" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "barátok", g: "friends", lemma: "barát", parts: ["barát", "ok"] }
+      - { t: "voltak", g: "were", lemma: "van" }
+  - id: s2
+    hu: "Egyszer a burkus király meglátogatta Mátyást, és ebéd közben sok mindenről beszélgettek."
+    en: "Once the Prussian king visited Matthias, and over lunch they talked about all sorts of things."
+    tokens:
+      - { t: "Egyszer", g: "once", lemma: "egyszer" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "meglátogatta", g: "visited", lemma: "meglátogat", parts: ["meglátogat", "t", "a"] }
+      - { t: "Mátyást", g: "Matthias (object)", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ebéd", g: "lunch", lemma: "ebéd" }
+      - { t: "közben", g: "during", lemma: "közben" }
+      - { t: "sok", g: "many", lemma: "sok" }
+      - { t: "mindenről", g: "about all sorts of things", lemma: "minden", parts: ["minden", "ről"] }
+      - { t: "beszélgettek", g: "they talked", lemma: "beszélget" }
+  - id: s3
+    hu: "– Úgy hallom, van egy arany bárányod – mondta a vendég."
+    en: "\"I hear you have a golden lamb,\" said the guest."
+    tokens:
+      - { t: "Úgy", g: "so", lemma: "úgy" }
+      - { t: "hallom", g: "I hear", lemma: "hall", parts: ["hall", "om"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárányod", g: "your lamb", lemma: "bárány", parts: ["bárány", "od"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vendég", g: "guest", lemma: "vendég" }
+  - id: s4
+    hu: "– Van – felelte Mátyás. – És van egy juhászom is, aki még soha életében nem hazudott."
+    en: "\"I have,\" answered Matthias. \"And I also have a shepherd who has never told a lie in his life.\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "juhászom", g: "my shepherd", lemma: "juhász", parts: ["juhász", "om"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "életében", g: "in his life", lemma: "élet", parts: ["élet", "é", "ben"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hazudott", g: "lied", lemma: "hazudik", parts: ["hazud", "ott"] }
+  - id: s5
+    hu: "– Ha rosszat tesz, azt is bevallja, pedig olyankor sokkal könnyebb lenne hazudni."
+    en: "\"If he does something bad, he confesses that as well, although it would be much easier to lie at such times.\""
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "rosszat", g: "something bad (object)", lemma: "rossz", parts: ["rossz", "at"] }
+      - { t: "tesz", g: "he does", lemma: "tesz" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "bevallja", g: "he confesses", lemma: "bevall" }
+      - { t: "pedig", g: "although", lemma: "pedig" }
+      - { t: "olyankor", g: "at such times", lemma: "olyankor" }
+      - { t: "sokkal", g: "much", lemma: "sokkal" }
+      - { t: "könnyebb", g: "easier", lemma: "könnyű" }
+      - { t: "lenne", g: "it would be", lemma: "lesz" }
+      - { t: "hazudni", g: "to lie", lemma: "hazudik", parts: ["hazud", "ni"] }
+  - id: s6
+    hu: "– Olyan ember nincs – nevetett a burkus király. – Fogadjunk, hogy miattam hazudni fog!"
+    en: "\"There's no such person,\" laughed the Prussian king. \"I bet that he'll lie because of me!\""
+    tokens:
+      - { t: "Olyan", g: "such", lemma: "olyan" }
+      - { t: "ember", g: "person", lemma: "ember" }
+      - { t: "nincs", g: "there isn't", lemma: "nincs" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "Fogadjunk", g: "let us bet", lemma: "fogad", parts: ["Fogad", "j", "unk"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "miattam", g: "because of me", lemma: "miatta" }
+      - { t: "hazudni", g: "to lie", lemma: "hazudik", parts: ["hazud", "ni"] }
+      - { t: "fog", g: "he will", lemma: "fog" }
+  - id: s7
+    hu: "– Fogadjunk! – mondta Mátyás. – Én a fél országomat teszem fel, te pedig a tiédnek a felét."
+    en: "\"Let's bet!\" said Matthias. \"I'll stake half my country, and you half of yours.\""
+    tokens:
+      - { t: "Fogadjunk", g: "let us bet", lemma: "fogad", parts: ["Fogad", "j", "unk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "országomat", g: "my country (object)", lemma: "ország", parts: ["ország", "om", "at"] }
+      - { t: "teszem", g: "I stake", lemma: "tesz", parts: ["tesz", "em"] }
+      - { t: "fel", g: "(completes the verb)", lemma: "fel", pos: "adv" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tiédnek", g: "of yours", lemma: "tiéd", parts: ["tiéd", "nek"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felét", g: "its half (object)", lemma: "fél" }
+  - id: s8
+    hu: "Kezet fogtak, és a burkus király már másnap egyszerű ruhába öltözött, és elment a mezőre a juhászhoz."
+    en: "They shook hands, and the very next day the Prussian king put on simple clothes and went out to the shepherd in the fields."
+    tokens:
+      - { t: "Kezet", g: "hand (object)", lemma: "kéz" }
+      - { t: "fogtak", g: "they shook", lemma: "fog", parts: ["fog", "t", "ak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "másnap", g: "the next day", lemma: "másnap" }
+      - { t: "egyszerű", g: "simple", lemma: "egyszerű" }
+      - { t: "ruhába", g: "into clothes", lemma: "ruha", parts: ["ruhá", "ba"] }
+      - { t: "öltözött", g: "dressed", lemma: "öltözik", parts: ["öltöz", "ött"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elment", g: "went (away)", lemma: "elmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mezőre", g: "to the fields", lemma: "mező", parts: ["mező", "re"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhászhoz", g: "to the shepherd", lemma: "juhász", parts: ["juhász", "hoz"] }
+  - id: s9
+    hu: "– Jó napot, fiam! – mondta neki."
+    en: "\"Good day, my son!\" he said to him."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "fiam", g: "my son", lemma: "fiú", pos: "noun" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "neki", g: "to him", lemma: "ő" }
+  - id: s10
+    hu: "– Jó napot, királyom! – felelte a juhász."
+    en: "\"Good day, my king!\" answered the shepherd."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "királyom", g: "my king", lemma: "király", parts: ["király", "om"] }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+  - id: s11
+    hu: "– Honnan tudod, hogy király vagyok?"
+    en: "\"How do you know that I'm a king?\""
+    tokens:
+      - { t: "Honnan", g: "from where", lemma: "honnan" }
+      - { t: "tudod", g: "you know", lemma: "tud", parts: ["tud", "od"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s12
+    hu: "– A hangjáról. Aki egész életében parancsol, az másképp köszön."
+    en: "\"By your voice. A man who has given orders all his life says hello differently.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "hangjáról", g: "from your voice", lemma: "hang", parts: ["hang", "já", "ról"] }
+      - { t: "Aki", g: "who", lemma: "aki" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "életében", g: "in his life", lemma: "élet", parts: ["élet", "é", "ben"] }
+      - { t: "parancsol", g: "orders", lemma: "parancsol" }
+      - { t: "az", g: "that one", lemma: "az" }
+      - { t: "másképp", g: "differently", lemma: "másképp" }
+      - { t: "köszön", g: "greets", lemma: "köszön" }
+  - id: s13
+    hu: "– Akkor halld a parancsomat! Add nekem az arany bárányt!"
+    en: "\"Then hear my order! Give me the golden lamb!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "halld", g: "hear", lemma: "hall", parts: ["hall", "d"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parancsomat", g: "my order (object)", lemma: "parancs", parts: ["parancs", "om", "at"] }
+      - { t: "Add", g: "give", lemma: "ad", parts: ["Ad", "d"] }
+      - { t: "nekem", g: "to me", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárányt", g: "lamb (object)", lemma: "bárány", parts: ["bárány", "t"] }
+  - id: s14
+    hu: "– Kapsz érte hat lovat, egy kocsit és annyi pénzt, amennyit csak akarsz."
+    en: "\"You'll get six horses for it, a carriage, and as much money as you want.\""
+    tokens:
+      - { t: "Kapsz", g: "you get", lemma: "kap", parts: ["Kap", "sz"] }
+      - { t: "érte", g: "for it", lemma: "érte" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "lovat", g: "horse (object)", lemma: "ló" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kocsit", g: "carriage (object)", lemma: "kocsi", parts: ["kocsi", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "annyi", g: "as much", lemma: "annyi" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "amennyit", g: "as much as", lemma: "amennyi", parts: ["amennyi", "t"] }
+      - { t: "csak", g: "(emphasis)", lemma: "csak" }
+      - { t: "akarsz", g: "you want", lemma: "akar", parts: ["akar", "sz"] }
+  - id: s15
+    hu: "– A világ minden kincséért sem adom – felelte a juhász –, mert Mátyás király rám bízta."
+    en: "\"I won't give it for all the treasure in the world,\" answered the shepherd, \"because King Matthias entrusted it to me.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "világ", g: "world", lemma: "világ" }
+      - { t: "minden", g: "all", lemma: "minden" }
+      - { t: "kincséért", g: "for its treasure", lemma: "kincs", parts: ["kincs", "é", "ért"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "adom", g: "I give (it)", lemma: "ad", parts: ["ad", "om"] }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "rám", g: "to me", lemma: "rá" }
+      - { t: "bízta", g: "entrusted (it)", lemma: "bíz", parts: ["bíz", "t", "a"] }
+  - id: s16
+    hu: "A burkus király szomorúan ment vissza, és vacsorázni sem akart."
+    en: "The Prussian king went back sadly and did not even want any supper."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "ment", g: "went", lemma: "megy" }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vacsorázni", g: "to have supper", lemma: "vacsorázik", parts: ["vacsoráz", "ni"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+  - id: s17
+    hu: "A lánya, aki okos volt és szép, megkérdezte, mi bántja."
+    en: "His daughter, who was clever and beautiful, asked him what was troubling him."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lánya", g: "his daughter", lemma: "lány", parts: ["lány", "a"] }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "okos", g: "clever", lemma: "okos" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "megkérdezte", g: "asked", lemma: "megkérdez", parts: ["megkérdez", "t", "e"] }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "bántja", g: "is troubling him", lemma: "bánt", parts: ["bánt", "ja"] }
+  - id: s18
+    hu: "– Elveszítem a fél országomat, mert az a juhász nem adja oda a bárányt."
+    en: "\"I'm going to lose half my country, because that shepherd won't give me the lamb.\""
+    tokens:
+      - { t: "Elveszítem", g: "I lose", lemma: "elveszít", parts: ["Elveszít", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "országomat", g: "my country (object)", lemma: "ország", parts: ["ország", "om", "at"] }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "adja", g: "gives", lemma: "ad" }
+      - { t: "oda", g: "away", lemma: "oda" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bárányt", g: "lamb (object)", lemma: "bárány", parts: ["bárány", "t"] }
+  - id: s19
+    hu: "– Bízza csak rám, édesapám! – mondta a lány."
+    en: "\"Just leave it to me, Father!\" said the girl."
+    tokens:
+      - { t: "Bízza", g: "leave (it)", lemma: "bíz" }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "rám", g: "to me", lemma: "rá" }
+      - { t: "édesapám", g: "my father", lemma: "édesapa", parts: ["édesapá", "m"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+  - id: s20
+    hu: "Egy üveg jó bort tett a kosarába, és ő is elment a mezőre."
+    en: "She put a bottle of good wine in her basket and went out to the fields, too."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "üveg", g: "bottle", lemma: "üveg" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "bort", g: "wine (object)", lemma: "bor", parts: ["bor", "t"] }
+      - { t: "tett", g: "she put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kosarába", g: "into her basket", lemma: "kosár" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "elment", g: "went (away)", lemma: "elmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mezőre", g: "to the fields", lemma: "mező", parts: ["mező", "re"] }
+  - id: s21
+    hu: "A juhász még sohasem látott ilyen szép lányt."
+    en: "The shepherd had never seen such a beautiful girl."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "sohasem", g: "never", lemma: "sohasem" }
+      - { t: "látott", g: "saw", lemma: "lát", parts: ["lát", "ott"] }
+      - { t: "ilyen", g: "such a", lemma: "ilyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "lányt", g: "girl (object)", lemma: "lány", parts: ["lány", "t"] }
+  - id: s22
+    hu: "Ittak egy kicsit, beszélgettek, nevettek, és közben lassan lement a nap."
+    en: "They drank a little, talked and laughed, and meanwhile the sun slowly went down."
+    tokens:
+      - { t: "Ittak", g: "they drank", lemma: "iszik" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "beszélgettek", g: "they talked", lemma: "beszélget" }
+      - { t: "nevettek", g: "they laughed", lemma: "nevet" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "közben", g: "meanwhile", lemma: "közben" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "lement", g: "went down", lemma: "lemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+  - id: s23
+    hu: "A lány is sok pénzt ajánlott a bárányért."
+    en: "The girl, too, offered a lot of money for the lamb."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "pénzt", g: "money (object)", lemma: "pénz", parts: ["pénz", "t"] }
+      - { t: "ajánlott", g: "offered", lemma: "ajánl", parts: ["ajánl", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bárányért", g: "for the lamb", lemma: "bárány", parts: ["bárány", "ért"] }
+  - id: s24
+    hu: "– Pénz nekem nem kell – mondta végül a juhász. – De ha a feleségem leszel, neked adom a bárányt."
+    en: "\"I don't need the money,\" said the shepherd at last. \"But if you'll be my wife, I'll give you the lamb.\""
+    tokens:
+      - { t: "Pénz", g: "money", lemma: "pénz" }
+      - { t: "nekem", g: "for me", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ha", g: "if", lemma: "ha" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "feleségem", g: "my wife", lemma: "feleség", parts: ["feleség", "em"] }
+      - { t: "leszel", g: "you will be", lemma: "lesz", parts: ["lesz", "el"] }
+      - { t: "neked", g: "to you", lemma: "neki" }
+      - { t: "adom", g: "I give", lemma: "ad", parts: ["ad", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bárányt", g: "lamb (object)", lemma: "bárány", parts: ["bárány", "t"] }
+  - id: s25
+    hu: "A lány nem gondolkodott sokáig, mert ő is megszerette a juhászt."
+    en: "The girl did not think about it for long, because she had grown fond of the shepherd, too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megszerette", g: "came to love", lemma: "megszeret", parts: ["megszeret", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhászt", g: "shepherd (object)", lemma: "juhász", parts: ["juhász", "t"] }
+  - id: s26
+    hu: "Így került az arany bárány a burkus királyhoz."
+    en: "That is how the golden lamb came to the Prussian king."
+    tokens:
+      - { t: "Így", g: "so", lemma: "így" }
+      - { t: "került", g: "got", lemma: "kerül", parts: ["kerül", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárány", g: "lamb", lemma: "bárány" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "királyhoz", g: "to the king", lemma: "király", parts: ["király", "hoz"] }
+  - id: s27
+    hu: "Az öreg király egész éjjel táncolt örömében."
+    en: "The old king danced for joy all night long."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "öreg", g: "old", lemma: "öreg" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "éjjel", g: "night", lemma: "éjjel" }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+      - { t: "örömében", g: "in his joy", lemma: "öröm", parts: ["öröm", "é", "ben"] }
+  - id: s28
+    hu: "Reggel aztán a juhász nagyon megijedt: mit fog mondani Mátyásnak?"
+    en: "But in the morning the shepherd got very frightened: what would he say to Matthias?"
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "megijedt", g: "got frightened", lemma: "megijed", parts: ["megijed", "t"] }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "fog", g: "will he", lemma: "fog" }
+      - { t: "mondani", g: "say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "Mátyásnak", g: "to Matthias", name: true }
+  - id: s29
+    hu: "Útközben megállt, a földbe állította a botját, és a tetejére tette a kalapját."
+    en: "On the way he stopped, stood his staff in the ground and put his hat on top of it."
+    tokens:
+      - { t: "Útközben", g: "on the way", lemma: "útközben" }
+      - { t: "megállt", g: "he stopped", lemma: "megáll", parts: ["megáll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "földbe", g: "into the ground", lemma: "föld", parts: ["föld", "be"] }
+      - { t: "állította", g: "stood", lemma: "állít", parts: ["állít", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "botját", g: "his staff (object)", lemma: "bot", parts: ["bot", "já", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tetejére", g: "onto its top", lemma: "tető" }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kalapját", g: "his hat (object)", lemma: "kalap", parts: ["kalap", "já", "t"] }
+  - id: s30
+    hu: "– Te vagy Mátyás király – mondta a botnak. – Jó napot, királyom!"
+    en: "\"You are King Matthias,\" he said to the staff. \"Good day, my king!\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "are", lemma: "van", pos: "verb" }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "botnak", g: "to the staff", lemma: "bot", parts: ["bot", "nak"] }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "királyom", g: "my king", lemma: "király", parts: ["király", "om"] }
+  - id: s31
+    hu: "– Jó napot, juhász! Mi hír az arany bárányról? – kérdezte saját magától mély hangon."
+    en: "\"Good day, shepherd! What news of the golden lamb?\" he asked himself in a deep voice."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "hír", g: "news", lemma: "hír" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárányról", g: "about the lamb", lemma: "bárány", parts: ["bárány", "ról"] }
+      - { t: "kérdezte", g: "he asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "saját", g: "own", lemma: "saját" }
+      - { t: "magától", g: "(from) himself", lemma: "maga", parts: ["magá", "tól"] }
+      - { t: "mély", g: "deep", lemma: "mély" }
+      - { t: "hangon", g: "in a ... voice", lemma: "hang", parts: ["hang", "on"] }
+  - id: s32
+    hu: "– Elveszett."
+    en: "\"It got lost.\""
+    tokens:
+      - { t: "Elveszett", g: "it got lost", lemma: "elvesz", pos: "verb", tags: ["3sg", "indefinite", "past"] }
+  - id: s33
+    hu: "– Hazudsz! A kutyáid megtalálták volna."
+    en: "\"You're lying! Your dogs would have found it.\""
+    tokens:
+      - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutyáid", g: "your dogs", lemma: "kutya", parts: ["kutyá", "id"] }
+      - { t: "megtalálták", g: "would have found it", lemma: "megtalál", parts: ["megtalál", "t", "ák"] }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+  - id: s34
+    hu: "Ment egy kicsit, aztán megint felállította a botot."
+    en: "He went on a little, then set up the staff again."
+    tokens:
+      - { t: "Ment", g: "he went", lemma: "megy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "felállította", g: "he set up", lemma: "felállít", parts: ["felállít", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "botot", g: "staff (object)", lemma: "bot", parts: ["bot", "ot"] }
+  - id: s35
+    hu: "– Megette a farkas."
+    en: "\"The wolf ate it.\""
+    tokens:
+      - { t: "Megette", g: "ate", lemma: "megeszik", pos: "verb", checked: "meg and eszik (to eat): to eat up" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "farkas", g: "wolf", lemma: "farkas" }
+  - id: s36
+    hu: "– Hazudsz! Akkor a többit is megette volna."
+    en: "\"You're lying! Then it would have eaten the others, too.\""
+    tokens:
+      - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "többit", g: "others (object)", lemma: "többi", parts: ["többi", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megette", g: "it would have eaten", lemma: "megeszik", pos: "verb", checked: "meg and eszik (to eat): to eat up" }
+      - { t: "volna", g: "(past conditional)", lemma: "volna" }
+  - id: s37
+    hu: "Nem sokkal később megint megállt."
+    en: "Not much later he stopped again."
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "sokkal", g: "much", lemma: "sokkal" }
+      - { t: "később", g: "later", lemma: "későn" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "megállt", g: "he stopped", lemma: "megáll", parts: ["megáll", "t"] }
+  - id: s38
+    hu: "– Ellopták."
+    en: "\"It was stolen.\""
+    tokens:
+      - { t: "Ellopták", g: "they stole it", lemma: "ellop", parts: ["Ellop", "t", "ák"] }
+  - id: s39
+    hu: "– Hazudsz! Akkor miért nem kiabáltál?"
+    en: "\"You're lying! Then why didn't you shout?\""
+    tokens:
+      - { t: "Hazudsz", g: "you lie", lemma: "hazudik", parts: ["Hazud", "sz"] }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kiabáltál", g: "you shouted", lemma: "kiabál", parts: ["kiabál", "t", "ál"] }
+  - id: s40
+    hu: "Mire a palotához ért, egyetlen jó hazugságot sem talált."
+    en: "By the time he reached the palace, he had not found a single good lie."
+    tokens:
+      - { t: "Mire", g: "by the time", lemma: "mire" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "palotához", g: "to the palace", lemma: "palota", parts: ["palotá", "hoz"] }
+      - { t: "ért", g: "he got", lemma: "ér", parts: ["ér", "t"] }
+      - { t: "egyetlen", g: "a single", lemma: "egyetlen" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "hazugságot", g: "lie (object)", lemma: "hazugság", parts: ["hazugság", "ot"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "talált", g: "he found", lemma: "talál", parts: ["talál", "t"] }
+  - id: s41
+    hu: "Kinyitotta az ajtót, és maga sem tudta, mit fog mondani."
+    en: "He opened the door, and even he did not know what he was going to say."
+    tokens:
+      - { t: "Kinyitotta", g: "he opened", lemma: "kinyit", parts: ["Kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "maga", g: "himself", lemma: "maga" }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "tudta", g: "knew", lemma: "tud", pos: "verb", parts: ["tud", "t", "a"] }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "fog", g: "he will", lemma: "fog" }
+      - { t: "mondani", g: "say", lemma: "mond", parts: ["mond", "ani"] }
+  - id: s42
+    hu: "Mátyás az asztalnál ült, mellette a burkus király és a lánya."
+    en: "Matthias was sitting at the table, with the Prussian king and his daughter beside him."
+    tokens:
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "at the table", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "mellette", g: "beside him", lemma: "mellette" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lánya", g: "his daughter", lemma: "lány", parts: ["lány", "a"] }
+  - id: s43
+    hu: "– Na, juhász, mi hír az arany bárányról? – kérdezte Mátyás."
+    en: "\"Well, shepherd, what news of the golden lamb?\" asked Matthias."
+    tokens:
+      - { t: "Na", g: "well", lemma: "na" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "hír", g: "news", lemma: "hír" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárányról", g: "about the lamb", lemma: "bárány", parts: ["bárány", "ról"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+  - id: s44
+    hu: "A burkus király már előre örült."
+    en: "The Prussian king was already delighted at the thought of winning."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "előre", g: "in advance", lemma: "előre" }
+      - { t: "örült", g: "was glad", lemma: "örül", parts: ["örül", "t"] }
+  - id: s45
+    hu: "A lány azonban nem nézett fel a tányérjáról."
+    en: "But the girl did not look up from her plate."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tányérjáról", g: "from her plate", lemma: "tányér", parts: ["tányér", "já", "ról"] }
+  - id: s46
+    hu: "– Odaadtam, királyom – felelte a juhász –, egy még szebbért."
+    en: "\"I gave it away, my king,\" answered the shepherd, \"for one that is even more beautiful.\""
+    tokens:
+      - { t: "Odaadtam", g: "I gave (it) away", lemma: "odaad", checked: "oda (there) and ad (to give): to hand over", parts: ["Odaad", "t", "am"] }
+      - { t: "királyom", g: "my king", lemma: "király", parts: ["király", "om"] }
+      - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhász", g: "shepherd", lemma: "juhász" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "még", g: "even", lemma: "még" }
+      - { t: "szebbért", g: "for a more beautiful one", lemma: "szebb", parts: ["szebb", "ért"] }
+  - id: s47
+    hu: "– És hol van az a szebb?"
+    en: "\"And where is that more beautiful one?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szebb", g: "more beautiful one", lemma: "szép" }
+  - id: s48
+    hu: "– Itt ül az asztalnál, a két király között."
+    en: "\"Sitting here at the table, between the two kings.\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "at the table", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "között", g: "between", lemma: "között" }
+  - id: s49
+    hu: "– Látod, barátom? – kiáltotta Mátyás. – Nem hazudott!"
+    en: "\"You see, my friend?\" cried Matthias. \"He didn't lie!\""
+    tokens:
+      - { t: "Látod", g: "you see", lemma: "lát", parts: ["Lát", "od"] }
+      - { t: "barátom", g: "my friend", lemma: "barát", parts: ["barát", "om"] }
+      - { t: "kiáltotta", g: "cried", lemma: "kiált", parts: ["kiált", "ott", "a"] }
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "hazudott", g: "he lied", lemma: "hazudik", parts: ["hazud", "ott"] }
+  - id: s50
+    hu: "Mátyás a fél országot, amelyet nyert, rögtön a juhásznak adta."
+    en: "Matthias at once gave the shepherd the half of the country that he had won."
+    tokens:
+      - { t: "Mátyás", g: "Mátyás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "országot", g: "country (object)", lemma: "ország", parts: ["ország", "ot"] }
+      - { t: "amelyet", g: "which (object)", lemma: "amely", parts: ["amely", "et"] }
+      - { t: "nyert", g: "he won", lemma: "nyer", parts: ["nyer", "t"] }
+      - { t: "rögtön", g: "at once", lemma: "rögtön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhásznak", g: "to the shepherd", lemma: "juhász", parts: ["juhász", "nak"] }
+      - { t: "adta", g: "gave", lemma: "ad", parts: ["ad", "t", "a"] }
+  - id: s51
+    hu: "A burkus király pedig a lányát adta hozzá, mert látta, hogy a két fiatal szereti egymást."
+    en: "And the Prussian king gave him his daughter in marriage, because he saw that the two young people loved each other."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "burkus", g: "Prussian", lemma: "burkus", checked: "The old and folk-tale word for Prussian (porosz)" }
+      - { t: "király", g: "king", lemma: "király" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lányát", g: "his daughter (object)", lemma: "lány", parts: ["lány", "á", "t"] }
+      - { t: "adta", g: "gave", lemma: "ad", parts: ["ad", "t", "a"] }
+      - { t: "hozzá", g: "to him", lemma: "hozzá" }
+      - { t: "mert", g: "because", lemma: "mert" }
+      - { t: "látta", g: "he saw", lemma: "lát", parts: ["lát", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "fiatal", g: "young person", lemma: "fiatal" }
+      - { t: "szereti", g: "loves", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "egymást", g: "each other (object)", lemma: "egymás", parts: ["egymás", "t"] }
+  - id: s52
+    hu: "Nagy esküvőt tartottak, és az arany bárány is ott táncolt a vendégek között."
+    en: "They held a great wedding, and the golden lamb danced there among the guests, too."
+    tokens:
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "esküvőt", g: "wedding (object)", lemma: "esküvő", parts: ["esküvő", "t"] }
+      - { t: "tartottak", g: "they held", lemma: "tart", parts: ["tart", "ott", "ak"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arany", g: "golden", lemma: "arany" }
+      - { t: "bárány", g: "lamb", lemma: "bárány" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "vendégek", g: "guests", lemma: "vendég", parts: ["vendég", "ek"] }
+      - { t: "között", g: "among", lemma: "között" }
+  - id: s53
+    hu: "Ha valaki azt mondja, hogy ez nem igaz, kérdezze meg a juhászt: ő nem hazudik."
+    en: "If anybody says that this is not true, let them ask the shepherd: he does not lie."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondja", g: "says", lemma: "mond" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "igaz", g: "true", lemma: "igaz" }
+      - { t: "kérdezze", g: "let him or her ask", lemma: "kérdez", parts: ["kérdez", "z", "e"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "juhászt", g: "shepherd (object)", lemma: "juhász", parts: ["juhász", "t"] }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "hazudik", g: "lies", lemma: "hazudik", parts: ["hazud", "ik"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miben fogadott a két király?"
+      options: ["Abban, hogy kié a legszebb bárány", "Abban, hogy a juhász hazudik-e", "Abban, hogy a juhász felismeri-e a királyt"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért adta oda a juhász a bárányt?"
+      options: ["Mert beleszeretett a királylányba", "Mert sok pénzt kapott érte", "Mert félt a burkus királytól"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mire használta a juhász a botját és a kalapját?"
+      options: ["Arra, hogy elijessze a farkast", "Arra, hogy megmutassa az utat", "Arra, hogy elpróbálja, mit fog mondani a királynak"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a juhász szerint még a báránynál is szebb?"
+      options: ["A burkus király lánya", "Egy másik bárány", "Mátyás király lova"]
+      correctIndex: 0
