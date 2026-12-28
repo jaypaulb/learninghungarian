@@ -1,0 +1,81 @@
+id: drill-as-a-teacher
+title: "I work as a cook"
+skill: essive-formal
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: anna-works
+    ask: form
+    hu: "Anna ___ dolgozik."
+    en: "Anna works as ___."
+    pos: noun
+    tags: [essive-formal, sg]
+    why: "As: -ként, with no article."
+    fillers: { orvos: "a doctor", tanár: "a teacher", eladó: "a shop assistant", mérnök: "an engineer", fordító: "a translator", ügyvéd: "a lawyer", könyvtáros: "a librarian" }
+  - id: summer-job
+    ask: form
+    hu: "Nyáron ___ dolgoztam."
+    en: "In the summer I worked as ___."
+    pos: noun
+    tags: [essive-formal, sg]
+    why: "As: -ként, with no article."
+    fillers: { pincér: "a waiter", szakács: "a cook", postás: "a postal worker", idegenvezető: "a tour guide", kertész: "a gardener" }
+  - id: peter-travelled
+    ask: form
+    hu: "Péter ___ sokat utazott."
+    en: "As ___, Péter travelled a lot."
+    pos: noun
+    tags: [essive-formal, sg]
+    why: "In a role or at a time of life: -ként. A final -a stays short."
+    fillers: { katona: "a soldier", diák: "a student", újságíró: "a journalist", zenész: "a musician", gyerek: "a child" }
+  - id: use-the-room
+    ask: form
+    hu: "Ezt a szobát ___ használjuk."
+    en: "We use this room as ___."
+    pos: noun
+    tags: [essive-formal, sg]
+    why: "What something is used as: -ként. A final -a stays short."
+    fillers: { iroda: "an office", raktár: "a storeroom", nappali: "a living room", hálószoba: "a bedroom", konyha: "a kitchen", műhely: "a workshop" }
+  - id: got-this-as
+    ask: form
+    hu: "Ezt a könyvet ___ kaptam."
+    en: "I got this book as ___."
+    pos: noun
+    tags: [essive-formal, sg]
+    fillers: { ajándék: "a present", emlék: "a souvenir", jutalom: "a reward" }
+  - id: is-a-teacher
+    ask: choice
+    hu: "Anna ___."
+    en: "Anna is a teacher."
+    options: ["tanárként", "tanár", "tanárnak"]
+    answer: "tanár"
+    why: "Only what she is, without another verb: the plain word."
+  - id: as-tall-as
+    ask: choice
+    hu: "Péter olyan magas, ___ az apja."
+    en: "Péter is as tall as his father."
+    options: ["hogy", "mint", "ami"]
+    answer: "mint"
+    why: "As … as is olyan … mint."
+  - id: came-as-guest
+    ask: choice
+    hu: "___ érkeztem."
+    en: "I arrived as a guest."
+    options: ["Vendégtől", "Vendéggel", "Vendégként"]
+    answer: "Vendégként"
+    why: "In the role of a guest: -ként."
+  - id: works-as-ending
+    ask: choice
+    hu: "A nővérem fodrász___ dolgozik."
+    en: "My older sister works as a hairdresser."
+    options: ["-nak", "-ért", "-ként"]
+    answer: "-ként"
+    why: "As, in a job: -ként."
