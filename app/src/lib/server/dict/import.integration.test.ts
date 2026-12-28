@@ -1,4 +1,7 @@
-import { createReadStream, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createReadStream, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
@@ -98,5 +101,56 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(live.rows.map((r) => r.lemma)).toEqual(['qq', 'zzt']);
     expect(await forms('qqban', 'qq')).toEqual([['inessive', 'sg']]);
     expect(await forms('qqnak', 'qq')).toEqual([['dative', 'sg']]);
+  }, 120_000);
+});
+
+// The command a person runs, in a database of its own, because it commits.
+describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level lists', () => {
+  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
+  const name = `${url.pathname.slice(1)}_levels`;
+  const admin = new pg.Client({ connectionString: url.href });
+  url.pathname = name;
+  const env = { ...process.env, DATABASE_URL: url.href };
+  const client = new pg.Client({ connectionString: url.href });
+  const folder = mkdtempSync(join(tmpdir(), 'dict-levels-'));
+  const run = (...args: string[]) => execFileSync('node', args, { env, encoding: 'utf8' });
+  const dictImport = (file: string) => run('scripts/dict/import-kaikki.mjs', '--file', file);
+  const word = async (lemma: string) =>
+    (await client.query("SELECT freq_rank, level, retired_at FROM dict_entries WHERE lemma = $1 AND pos = 'noun'", [lemma]))
+      .rows[0];
+
+  beforeAll(async () => {
+    await admin.connect();
+    await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+    await admin.query(`CREATE DATABASE ${name}`);
+    run('scripts/migrate.js');
+    await client.connect();
+  }, 120_000);
+
+  afterAll(async () => {
+    await client.end();
+    await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
+    await admin.end();
+    rmSync(folder, { recursive: true });
+  });
+
+  it('ranks and levels live words only, and another import gives the same', async () => {
+    const sample = 'scripts/dict/sample-hu.jsonl';
+    dictImport(sample);
+    const hold = await word('hold');
+    expect(hold).toMatchObject({ level: 'A1', freq_rank: expect.any(Number) });
+    expect(await word('cica')).toMatchObject({ level: 'A1' });
+
+    const without = join(folder, 'without-hold.jsonl');
+    const lines = readFileSync(sample, 'utf8').trim().split('\n');
+    writeFileSync(without, lines.filter((l) => JSON.parse(l).word !== 'hold').join('\n') + '\n');
+    dictImport(without);
+    expect(await word('hold')).toMatchObject({ level: null, freq_rank: null, retired_at: expect.any(Date) });
+    // The same file again: nothing to import, and the retired word still gets nothing.
+    expect(dictImport(without)).toContain('Dictionary kept');
+    expect(await word('hold')).toMatchObject({ level: null, freq_rank: null });
+
+    dictImport(sample);
+    expect(await word('hold')).toEqual(hold);
   }, 120_000);
 });

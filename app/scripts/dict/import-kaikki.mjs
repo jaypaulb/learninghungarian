@@ -1,5 +1,6 @@
 // Seeds dict_entries and dict_forms from the Wiktionary extract (kaikki.org, CC BY-SA).
 // Run by command, never at container start:
+// Ends by copying the levels of content/wordlists/levels.tsv onto the words.
 //   npm run dict:import -- --file <path.jsonl[.gz]> | --url <address> [--force] [--unless-full]
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -9,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createGunzip } from 'node:zlib';
 import pg from 'pg';
+import { applyLevels, readLevelsFile } from './levels.mjs';
 import { stripDiacritics } from './plain.mjs';
 import { entryForms, formPageOf } from './tags.mjs';
 
@@ -263,6 +265,10 @@ async function main() {
   try {
     const { rows } = await client.query('SELECT revision, entries FROM dict_meta WHERE source=$1', [SOURCE]);
     if (!values.force && (rows[0]?.revision === revision || (values['unless-full'] && rows[0]?.entries > 20_000))) {
+      // The level lists can change while the source does not.
+      await client.query('BEGIN');
+      await applyLevels(client, readLevelsFile());
+      await client.query('COMMIT');
       console.log(`Dictionary kept: ${rows[0].entries} entries, revision ${rows[0].revision}.`);
       return;
     }
@@ -283,6 +289,7 @@ async function main() {
        ON CONFLICT (source) DO UPDATE SET revision=$2, imported_at=now(), entries=$3, forms=$4`,
       [SOURCE, revision, stats.entries, stats.forms]
     );
+    await applyLevels(client, readLevelsFile());
     await client.query('COMMIT');
     const share = ((100 * stats.unmapped) / (stats.forms || 1)).toFixed(2);
     console.log(
