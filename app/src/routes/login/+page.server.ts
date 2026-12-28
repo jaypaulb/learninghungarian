@@ -20,11 +20,14 @@ export const actions: Actions = {
       return fail(429, { email, error: 'Too many attempts. Wait 15 minutes and try again.' });
     }
     const user = await findByEmail(email);
-    if (!(await verifyPassword(password, user?.passwordHash ?? null)) || !user) {
+    const ok =
+      (await verifyPassword(password, user?.passwordHash ?? null)) &&
+      user &&
+      (await createSession(user.id, cookies, (now) => now.passwordHash === user.passwordHash));
+    if (!ok) {
       keys.forEach(record);
       return fail(400, { email, error: 'Email or password is not right.' });
     }
-    await createSession(user.id, cookies);
     throw redirect(303, '/learn');
   }
 };

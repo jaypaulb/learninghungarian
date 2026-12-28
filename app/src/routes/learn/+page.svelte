@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores';
+  import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   const statusLabel: Record<string, { text: string; cls: string }> = {
     draft: { text: 'draft', cls: 'bg-amber-100 text-amber-800' },
@@ -7,7 +9,20 @@
   };
 </script>
 
-<svelte:head><title>Curriculum · Magyarul</title></svelte:head>
+<Meta
+  title="Curriculum · Magyarul"
+  description="Every lesson of the free Hungarian course, from the alphabet to B2, with a checkpoint for each level."
+  path="/learn"
+  jsonLd={{
+    '@type': 'Course',
+    name: 'Magyarul: Hungarian from zero to B2',
+    description: 'A free Hungarian course from the alphabet to B2: short lessons, audio, exercises and spaced repetition.',
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free' },
+    provider: { '@type': 'Organization', name: 'Magyarul', url: $page.url.origin }
+  }}
+/>
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">Curriculum</h1>
@@ -15,6 +30,12 @@
   <p class="mt-2 text-sm text-slate-600">
     Lessons are AI-drafted and cross-checked by a second model, not yet by a native speaker. Only
     lessons that differ from that are flagged below.
+  </p>
+
+  <p class="mt-3 text-sm text-text">
+    Not starting from zero?
+    {#if data.placement}<a href="/placement" class="font-semibold text-action underline">Take the placement test</a>, or see{:else}See{/if}
+    <a href="/can-do" class="font-semibold text-action underline">what you can do at each level</a>.
   </p>
 
   {#each data.tiers as tier}

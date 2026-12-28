@@ -1,0 +1,177 @@
+import { test, expect, waitForHydration } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { shots } from './helpers/screens';
+import { expectWithinBudget } from './helpers/perf';
+import type { Page } from '@playwright/test';
+
+const SAMPLE = '/exams/sample-how-it-works';
+const FIXTURE = '/exams/fixture-short-clock';
+// A new address on every run: the database keeps what earlier runs did.
+let n = 0;
+test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-exam-${Date.now()}-${n++}@example.com` }));
+
+const clock = (page: Page) => page.getByTestId('clock');
+const seconds = async (page: Page) => {
+  const [m, s] = (await clock(page).innerText()).split(':').map(Number);
+  return m * 60 + s;
+};
+/** Starts the exam or a section. The form loads a new page, and what is done before its scripts are attached is lost. */
+const start = async (page: Page, name: string | RegExp = 'Start the exam') => {
+  await page.getByRole('button', { name }).click({ timeout: 15_000 }); // the section before may still have to run out
+  await expect(clock(page)).toBeVisible();
+  await waitForHydration(page);
+};
+const finish = async (page: Page) => {
+  await page.getByRole('button', { name: 'Finish section' }).click();
+  await page.getByRole('button', { name: 'Yes, finish this section' }).click();
+};
+
+test('a visitor sees the hub and is asked to sign in to sit an exam', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL });
+  const page = await context.newPage();
+  await page.goto('/exams');
+  await expect(page.getByRole('link', { name: 'Sample exam: how a mock exam works' })).toBeVisible();
+  await expectWithinBudget(page);
+  await page.goto(`${SAMPLE}/run`);
+  await expect(page).toHaveURL(/\/login/);
+  await context.close();
+});
+
+test('the sitemap lists the hub and published papers, not drafts', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml).toContain(`${SAMPLE}</loc>`);
+  expect(xml).toContain('/exams</loc>');
+  expect(xml).not.toContain('fixture-short-clock');
+});
+
+test('the sample exam from start to result', async ({ page, baseURL }) => {
+  await page.goto(`${SAMPLE}/run`);
+  await expect(page.getByText('Exam sat in Hungary, state-recognised')).toBeVisible();
+  await expectNoA11yViolations(page);
+  await shots(page, 'E02', 'start');
+
+  await start(page);
+  await page.getByRole('radio', { name: 'Jó napot kívánok!' }).check();
+  const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.request().postData()!.includes('"beer":"sört"'));
+  await page.getByLabel('Question 2: your answer').fill('sört');
+  await saved;
+  await page.getByLabel('Jó reggelt!', { exact: false }).and(page.locator('select')).selectOption({ label: 'Good morning!' });
+  await page.getByLabel('Jó éjszakát!', { exact: false }).and(page.locator('select')).selectOption({ label: 'Good night!' });
+  await expect(page.getByTestId('feedback')).toHaveCount(0);
+
+  // A reload keeps the answers, and the clock goes on from where it was.
+  const before = await seconds(page);
+  await expect.poll(() => seconds(page)).toBeLessThan(before);
+  await page.reload();
+  await expect(page.getByLabel('Question 2: your answer')).toHaveValue('sört');
+  await expect(page.getByRole('radio', { name: 'Jó napot kívánok!' })).toBeChecked();
+  expect(await seconds(page)).toBeLessThan(before);
+
+  await finish(page);
+  await start(page, /^Start “Listening”/);
+  await expect(page.getByTestId('plays-left').first()).toHaveText('2 of 2 plays left');
+  expect(await page.content()).not.toMatch(/Kérek egy kávét|\/audio\//);
+  await page.getByRole('button', { name: 'Play the recording' }).first().click();
+  await expect(page.getByTestId('plays-left').first()).toHaveText('1 of 2 plays left');
+  await page.getByRole('radio', { name: 'Good day!' }).check();
+  await page.getByRole('radio', { name: 'Ordering drinks' }).check();
+  await page.getByLabel('Question 3: choose').selectOption('a coffee');
+  await expectNoA11yViolations(page);
+  await shots(page, 'E02', 'section');
+
+  await finish(page);
+  await page.waitForURL(/\/results\//);
+  // 4 of 5 in the quiz (one match pair unanswered) and 3 of 3 in listening.
+  await expect(page.locator('[data-section="questions"]')).toContainText('4 of 5 points (80%)');
+  await expect(page.locator('[data-section="listening"]')).toContainText('3 of 3 points (100%)');
+  await expect(page.locator('[data-verdict="hungary-state"]')).toContainText('Passed');
+  await expect(page.locator('[data-verdict="international"]')).toContainText('Passed');
+  await expect(page.locator('[data-review="greetings"]')).toContainText('partly right');
+  await expect(page.locator('[data-review="greetings"]')).toContainText('Viszlát! → Goodbye!');
+  await expect(page.getByText('The recording said:')).toHaveCount(2);
+  await expectNoA11yViolations(page);
+  await shots(page, 'E02', 'results');
+
+  await page.goto(SAMPLE);
+  await expect(page.getByRole('link', { name: /7 of 8 points/ })).toBeVisible();
+  // A finished attempt takes no more answers.
+  const attemptId = (await page.getByRole('link', { name: /7 of 8 points/ }).getAttribute('href'))!.split('/').pop();
+  const late = await page.request.post(`${SAMPLE}/run/answer`, {
+    headers: { Origin: baseURL! },
+    data: { attemptId, sectionId: 'listening', answers: { order: 0 } }
+  });
+  expect(late.status()).toBe(409);
+});
+
+test('the clock hands a section in at zero, and a recording plays only as often as stated', async ({ page, baseURL }) => {
+  await page.goto(`${FIXTURE}/run`);
+  await expect(page.getByText('This part is not available yet')).toBeVisible();
+  await start(page);
+  await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
+
+  // Four seconds later the section has been handed in as it stood.
+  await start(page, /^Start “One play”/);
+  const attempt = await page.locator('input[name="attemptId"]').inputValue();
+  const play = (accountId?: string) =>
+    page.request.post(`${FIXTURE}/run/play`, {
+      headers: { Origin: baseURL! },
+      data: { attemptId: attempt, accountId, sectionId: 'once', part: 0, voice: 'f' }
+    });
+  await page.getByRole('button', { name: 'Play the recording' }).click();
+  await expect(page.getByTestId('plays-left')).toHaveText('0 of 1 play left');
+  await expect(page.getByRole('button', { name: /Play/ })).toBeDisabled();
+  expect((await play()).status()).toBe(403);
+  await page.reload();
+  await expect(page.getByTestId('plays-left')).toHaveText('0 of 1 play left');
+  await expect(page.getByRole('button', { name: 'Play the recording' })).toBeDisabled();
+
+  // An answer given in another account is refused.
+  const foreign = await page.request.post(`${FIXTURE}/run/answer`, {
+    headers: { Origin: baseURL! },
+    data: { attemptId: attempt, accountId: '00000000-0000-4000-8000-000000000000', sectionId: 'once', answers: { heard: 0 } }
+  });
+  expect(foreign.status()).toBe(409);
+
+  await finish(page);
+  await page.waitForURL(/\/results\//);
+  await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
+  await expect(page.locator('[data-section="letter"]')).toContainText('not available yet');
+});
+
+test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/exams');
+  await expectNoA11yViolations(page);
+  await page.goto(SAMPLE);
+  await expectNoA11yViolations(page);
+});
+
+test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
+  await page.goto(`${FIXTURE}/run`);
+  await start(page);
+  const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
+  await other.goto(`${FIXTURE}/run`);
+
+  // The answer is still on its way when both clocks reach zero.
+  await page.route('**/run/answer', async (route) => {
+    await expect(clock(other)).toHaveText('0:00', { timeout: 10_000 });
+    await route.continue();
+  });
+  await page.getByLabel('Question 1: your answer').fill('sört');
+
+  await start(page, /^Start “One play”/);
+  await finish(page);
+  await page.waitForURL(/\/results\/[^?]+$/);
+  await expect(page.locator('[data-section="quick"]')).toContainText('1 of 1 points');
+  await expect(page.getByTestId('exam-notice')).toContainText('not the official exam');
+});
+
+test('a learner is told when an answer is too late to count', async ({ page }) => {
+  await page.goto(`${FIXTURE}/run`);
+  await start(page);
+  await page.route('**/run/answer', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 8000)); // past the section's end and the grace time
+    await route.continue();
+  });
+  await page.getByLabel('Question 1: your answer').fill('sört');
+  await expect(page.getByRole('alert')).toContainText('was not counted', { timeout: 20_000 });
+});

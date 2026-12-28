@@ -49,3 +49,17 @@ test('speech api accent-classifies near misses', async ({ request, baseURL }) =>
   const body = await res.json();
   expect(body.result).toBe('accent'); // harom vs három
 });
+
+test('speech api ignores punctuation the transcript adds inside a sentence', async ({ request, baseURL }) => {
+  const res = await request.post('/api/speech', {
+    headers: { Origin: baseURL! },
+    multipart: {
+      audio: { name: 'speech.webm', mimeType: 'audio/webm', buffer: Buffer.from([1, 2, 3]) },
+      exerciseId: 'a1-numbers-ex10',
+      mockTranscript: 'Három, kávét kérek!'
+    }
+  });
+  const body = await res.json();
+  expect(body.result).toBe('correct');
+  expect(body.transcript).toBe('Három, kávét kérek!'); // shown to the learner as heard
+});

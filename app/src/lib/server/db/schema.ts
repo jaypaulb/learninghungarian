@@ -5,13 +5,20 @@ import {
   uuid,
   timestamp,
   integer,
+  smallint,
   real,
   jsonb,
   primaryKey,
+  bigint,
   bigserial,
+  customType,
   unique,
-  index
+  index,
+  serial,
+  boolean
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
 
 // Minimal table proving migrations run end-to-end.
 export const appMeta = pgTable('app_meta', {
@@ -50,6 +57,52 @@ export const passwordResets = pgTable('password_resets', {
   email: text('email').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   handledAt: timestamp('handled_at', { withTimezone: true })
+});
+
+const bytea = customType<{ data: Uint8Array<ArrayBuffer>; driverData: Buffer }>({
+  dataType: () => 'bytea',
+  fromDriver: (value) => new Uint8Array(value),
+  toDriver: (value) => Buffer.from(value)
+});
+
+export const passkeys = pgTable(
+  'passkeys',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    credentialId: text('credential_id').notNull().unique(),
+    publicKey: bytea('public_key').notNull(),
+    counter: bigint('counter', { mode: 'number' }).notNull(),
+    transports: text('transports').array().notNull(),
+    name: text('name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true })
+  },
+  (t) => ({ byUser: index('passkeys_user_idx').on(t.userId) })
+);
+
+// One-time codes for signing in without the password. Only scrypt hashes are stored.
+export const recoveryCodes = pgTable(
+  'recovery_codes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    codeHash: text('code_hash').notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true })
+  },
+  (t) => ({ byUser: index('recovery_codes_user_idx').on(t.userId) })
+);
+
+// Passkey ceremonies under way. user_id is null when signing in: nobody is known yet.
+export const webauthnChallenges = pgTable('webauthn_challenges', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  challenge: text('challenge').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull()
 });
 
 // ---------------------------------------------------------------------------
@@ -256,15 +309,47 @@ export const userSrsState = pgTable(
       .notNull()
       .references(() => srsItems.id),
     skill: text('skill').notNull(), // reading | writing | listening | speaking
-    modality: text('modality').notNull(), // text | audio (SP3)
+    // text | audio. Rows with scheduler `sm2` always say text, also when the practice was audio.
+    modality: text('modality').notNull(),
     direction: text('direction').notNull(), // recognition | production
-    ease: real('ease').notNull().default(2.5),
+    ease: real('ease').notNull().default(2.5), // SM-2 only; kept so that a release can be rolled back
     intervalDays: real('interval_days').notNull().default(0),
     dueAt: timestamp('due_at', { withTimezone: true }).notNull().defaultNow(),
     reps: integer('reps').notNull().default(0),
-    lapses: integer('lapses').notNull().default(0)
+    lapses: integer('lapses').notNull().default(0),
+    // FSRS state, null until the row's first review after the change from SM-2. That review converts
+    // the row (see engine/scheduler.ts); until then `scheduler` says sm2 and the old due date stands.
+    stability: real('stability'),
+    difficulty: real('difficulty'),
+    fsrsState: smallint('fsrs_state'), // 0 new, 2 reviewed
+    lastReviewAt: timestamp('last_review_at', { withTimezone: true }),
+    scheduler: text('scheduler', { enum: ['sm2', 'fsrs'] }).notNull().default('sm2')
   },
   (t) => [primaryKey({ columns: [t.userId, t.srsItemId, t.skill, t.modality, t.direction] })]
+);
+
+// Every review of a card. One answer can review several cards, because an exercise can practise
+// several items, so an event is unique per item.
+export const reviewLog = pgTable(
+  'review_log',
+  {
+    id: bigserial('id', { mode: 'number' }).primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    srsItemId: text('srs_item_id')
+      .notNull()
+      .references(() => srsItems.id),
+    skill: text('skill').notNull(),
+    modality: text('modality').notNull(),
+    direction: text('direction').notNull(),
+    rating: smallint('rating').notNull(), // 1 again, 2 hard, 3 good, 4 easy
+    eventId: uuid('event_id').notNull(), // the answer in attempt_log
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    elapsedDays: real('elapsed_days'), // since the card's last review; null for the first
+    scheduledDays: real('scheduled_days').notNull() // the interval this review set
+  },
+  (t) => [unique().on(t.userId, t.eventId, t.srsItemId)]
 );
 
 // The skill tags of an exercise (content/skills.yaml), replaced on every import.
@@ -294,3 +379,107 @@ export const userSkillState = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.tag] })]
 );
+
+// Mock exams (content/exams/). Sections are replaced on every import; an attempt keeps its own copy
+// of the paper in `state`, so a past result still matches what was sat after the paper changes.
+export const exams = pgTable('exams', {
+  id: text('id').primaryKey(),
+  exam: text('exam', { enum: ['cultural', 'ecl'] }).notNull(),
+  level: cefrTier('level'),
+  title: text('title').notNull(),
+  description: text('description'),
+  status: lessonStatus('status').notNull(),
+  contentVersion: integer('content_version').notNull(),
+  contentHash: text('content_hash').notNull(),
+  passRules: jsonb('pass_rules').$type<PassRule[]>().notNull()
+});
+
+export const examSections = pgTable(
+  'exam_sections',
+  {
+    examId: text('exam_id')
+      .notNull()
+      .references(() => exams.id, { onDelete: 'cascade' }),
+    id: text('id').notNull(),
+    position: integer('position').notNull(),
+    kind: text('kind', { enum: ['quiz', 'reading', 'listening', 'writing', 'speaking'] }).notNull(),
+    title: text('title').notNull(),
+    minutes: real('minutes').notNull(),
+    points: real('points').notNull(),
+    payload: jsonb('payload').$type<SectionPayload>().notNull() // parts, tasks or stages
+  },
+  (t) => [primaryKey({ columns: [t.examId, t.id] })]
+);
+
+export const examAttempts = pgTable(
+  'exam_attempts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    examId: text('exam_id')
+      .notNull()
+      .references(() => exams.id),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    state: jsonb('state').$type<AttemptState>().notNull(),
+    answers: jsonb('answers').$type<Answers>().notNull().default({}),
+    scores: jsonb('scores').$type<Scores>() // set when the attempt is finished
+  },
+  (t) => [index().on(t.userId, t.examId)]
+);
+
+// ---------------------------------------------------------------------------
+// Dictionary (W02), derived from Wiktionary (CC BY-SA). Seeded by
+// `npm run dict:import`, never at container start. No extensions: the
+// production role may not create them.
+// ---------------------------------------------------------------------------
+export const dictEntries = pgTable(
+  'dict_entries',
+  {
+    id: serial('id').primaryKey(),
+    lemma: text('lemma').notNull(),
+    lemmaPlain: text('lemma_plain').notNull(), // lowercased, accents stripped
+    pos: text('pos').notNull(),
+    glosses: jsonb('glosses').$type<string[]>().notNull(),
+    glossesText: text('glosses_text').notNull(),
+    ipa: text('ipa'),
+    audio: jsonb('audio').$type<string[]>(), // source addresses only
+    sourceUrl: text('source_url').notNull(),
+    freqRank: integer('freq_rank'), // W03
+    level: text('level'), // W03
+    // Set when the word left the source. Rows are never deleted, so references to them stay good.
+    retiredAt: timestamp('retired_at', { withTimezone: true })
+  },
+  (t) => [
+    unique().on(t.lemma, t.pos),
+    index('dict_entries_lemma_plain_idx').on(t.lemmaPlain.op('text_pattern_ops')),
+    index('dict_entries_glosses_fts_idx').using('gin', sql`to_tsvector('english', ${t.glossesText})`)
+  ]
+);
+
+export const dictForms = pgTable(
+  'dict_forms',
+  {
+    form: text('form').notNull(),
+    formPlain: text('form_plain').notNull(),
+    entryId: integer('entry_id')
+      .notNull()
+      .references(() => dictEntries.id, { onDelete: 'cascade' }),
+    tags: text('tags').array().notNull(), // docs/word-engine/tags.md, sorted
+    rawTags: text('raw_tags').array().notNull(), // source tags that could not be mapped
+    // The analysis is not to be trusted: never show it to a learner as fact.
+    uncertain: boolean('uncertain').notNull().default(false)
+  },
+  // The key starts with `form`, so it also serves exact (accented) look-ups.
+  (t) => [unique().on(t.form, t.entryId, t.tags), index().on(t.formPlain), index().on(t.entryId)]
+);
+
+export const dictMeta = pgTable('dict_meta', {
+  source: text('source').primaryKey(),
+  revision: text('revision').notNull(),
+  importedAt: timestamp('imported_at', { withTimezone: true }).notNull().defaultNow(),
+  entries: integer('entries').notNull(),
+  forms: integer('forms').notNull()
+});

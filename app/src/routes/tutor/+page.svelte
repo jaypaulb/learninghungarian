@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Meta from '$lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
 
   let { data } = $props();
@@ -50,7 +51,7 @@
   }
 </script>
 
-<svelte:head><title>Tutor · Magyarul</title></svelte:head>
+<Meta title="Tutor · Magyarul" description="Ask the AI tutor about Hungarian grammar, words and your own sentences." path="/tutor" />
 
 <main class="mx-auto flex h-[calc(100dvh-8rem)] max-w-3xl flex-col p-4 md:p-8">
   <div class="flex items-center justify-between">

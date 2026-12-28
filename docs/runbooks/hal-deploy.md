@@ -104,6 +104,40 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
+### Rolling back the FSRS release
+
+Going back to an image from before FSRS (pull request 212) needs one more step. The
+old review page shows every card but always grades the `text` one, so an `audio`
+card would stay due for ever. With the app stopped, run this before starting the old image:
+
+```bash
+ssh hal 'DOCKER_HOST= docker stop nyolc'
+ssh hal 'DOCKER_HOST= docker exec postgresql pg_dump -U nyolc nyolc' > nyolc-before-fsrs-rollback.sql
+ssh hal 'DOCKER_HOST= docker exec -i postgresql psql -U nyolc -d nyolc -v ON_ERROR_STOP=1' <<'SQL'
+BEGIN;
+-- An audio card beside a text card of the same item: the text card carries on.
+DELETE FROM user_srs_state a USING user_srs_state t
+WHERE a.modality = 'audio' AND t.modality = 'text'
+  AND (t.user_id, t.srs_item_id, t.skill, t.direction) = (a.user_id, a.srs_item_id, a.skill, a.direction);
+-- An audio card on its own becomes the text card the old version would have made.
+UPDATE user_srs_state SET modality = 'text' WHERE modality = 'audio';
+-- The old version ignores these. Cleared, so that a later FSRS release converts every card afresh.
+UPDATE user_srs_state
+SET scheduler = 'sm2', stability = NULL, difficulty = NULL, fsrs_state = NULL, last_review_at = NULL
+WHERE scheduler = 'fsrs';
+COMMIT;
+SQL
+```
+
+Leave the added columns, `review_log` and Drizzle's migration journal alone: the old
+version ignores them, and the next release needs them. Running the SQL again does no harm.
+
+What a learner loses: the separate schedule of a word they also practise as text, and
+FSRS's estimate of how well they know each word. Every word keeps a card. Text cards,
+recognition cards included, keep their due date, interval, repetitions and lapses, and
+so does an audio card without a text sibling. Reviews done before the rollback stay in
+`review_log`; the old version adds none.
+
 ## 6.5 Audio and image files
 
 `nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a volume;
@@ -140,6 +174,36 @@ curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio
 
 To go back, delete `app-nyolc-static.yml` from the rules directory: the app
 serves the files again.
+
+## Language service (when a feature needs it)
+
+`deploy/hal/nyolc-nlp.yml` runs HuSpaCy and hunspell on the internal network only.
+Build it here and copy it over, as for the app:
+
+```bash
+docker build -t nyolc-nlp:latest services/nlp
+docker save nyolc-nlp:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-nlp.yml hal:~/docker/compose/hal2020/nyolc-nlp.yml
+```
+
+Include `compose/$HOSTNAME/nyolc-nlp.yml` as in section 3, set
+`NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in `~/docker/.env`, copy the current
+`nyolc.yml` across, and start both services.
+
+## Speech service (`nyolc-tts`)
+
+Needed only once a feature speaks AI replies. Built and shipped like the app:
+
+```bash
+docker build -t nyolc-tts:latest services/tts
+docker save nyolc-tts:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-tts.yml hal:~/docker/compose/hal2020/nyolc-tts.yml
+```
+
+Then follow the header of `deploy/hal/nyolc-tts.yml`, add
+`- compose/$HOSTNAME/nyolc-tts.yml` to the include list, start `nyolc-tts`, and
+recreate `nyolc` so it picks up `NYOLC_TTS_BASE_URL`. Roll back by unsetting that
+variable: speaking then answers 503 and nothing else changes.
 
 ## 7. Backup
 
@@ -197,3 +261,26 @@ are set.
 
 To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
 Back up with `pg_dump -U umami umami`, as in section 7.
+
+## 10. Dictionary data
+
+The dictionary is not loaded at container start (it is over two million rows). The release
+that first ships it, or any release that changes the data or the importer, runs once after
+the deploy:
+
+```bash
+ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
+```
+
+It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
+counts at the end. It runs in one transaction, so a failure leaves the old data in place.
+Running it again with unchanged data does nothing (`--force` imports anyway).
+
+To load the exact copy this release was built with instead (see
+[word-engine](../word-engine/README.md)):
+
+```bash
+gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-assets -D /tmp/dict
+scp /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz hal:/tmp/
+ssh hal 'DOCKER_HOST= docker cp /tmp/wiktionary-hu-2026-10-30.jsonl.gz nyolc:/tmp/ && DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/wiktionary-hu-2026-10-30.jsonl.gz'
+```

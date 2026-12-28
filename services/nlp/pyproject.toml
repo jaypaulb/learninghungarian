@@ -1,0 +1,26 @@
+[project]
+name = "nyolc-nlp"
+version = "0.1.0"
+description = "Hungarian lemmas, grammatical tags and spell checking for Magyarul"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.169.1",
+    "hu-core-news-lg",
+    "spacy>=3.8,<3.9",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+hu-core-news-lg = { url = "https://huggingface.co/huspacy/hu_core_news_lg/resolve/9160ba69dbbcfe1a2346f3c7c2d72831f8250219/hu_core_news_lg-3.8.1-py3-none-any.whl" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

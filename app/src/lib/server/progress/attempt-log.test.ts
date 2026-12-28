@@ -11,12 +11,20 @@ describe('readEventOptions', () => {
   });
 
   it('reads every field', () => {
-    const body = { eventId, accountId: userId, occurredAt: '2026-12-27T10:00:00.000Z', answer: 'szia', ms: 1200 };
+    const body = {
+      eventId,
+      accountId: userId,
+      occurredAt: '2026-12-27T10:00:00.000Z',
+      answer: 'szia',
+      ms: 1200,
+      selfGraded: 'easy'
+    };
     expect(readEventOptions(body, userId)).toEqual({
       eventId,
       occurredAt: new Date('2026-12-27T10:00:00.000Z'),
       answerText: 'szia',
-      durationMs: 1200
+      durationMs: 1200,
+      selfGraded: 'easy'
     });
   });
 
@@ -32,7 +40,8 @@ describe('readEventOptions', () => {
     { ms: -1 },
     { ms: 1.5 },
     { ms: NaN },
-    { ms: 2 ** 31 }
+    { ms: 2 ** 31 },
+    { selfGraded: 'good' }
   ])('refuses %j', (body) => {
     expect(() => readEventOptions(body, userId)).toThrow(expect.objectContaining({ status: 400 }));
   });

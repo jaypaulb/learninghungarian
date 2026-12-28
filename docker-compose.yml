@@ -29,6 +29,8 @@ services:
       # deterministic AI for local dev/e2e
       AI_PROVIDER: ${AI_PROVIDER:-mock}
       STT_PROVIDER: mock
+      # spoken AI replies; start the service with: docker compose --profile tts up -d tts
+      TTS_BASE_URL: http://tts:8000
       PUBLIC_FEATURES: ${PUBLIC_FEATURES:-}
     depends_on:
       db:
@@ -36,5 +38,23 @@ services:
     ports:
       - '3000:3000'
 
+  # Language service (lemmas, grammar tags, spelling). Only with `--profile nlp`.
+  # No published port: docker-compose.nlp-local.yml adds one for development.
+  nlp:
+    build: ./services/nlp
+    profiles: [nlp]
+    mem_limit: 3g
+
+  # Piper speech service, see services/tts/README.md
+  tts:
+    build: ./services/tts
+    profiles: ['tts']
+    mem_limit: 1g
+    ports:
+      - '127.0.0.1:${TTS_PORT:-8010}:8000'
+    volumes:
+      - ttscache:/cache
+
 volumes:
   pgdata:
+  ttscache:

@@ -5,32 +5,21 @@
  * 'accent'  — right word, wrong/missing Hungarian diacritics
  * 'wrong'   — anything else
  */
+import { stripDiacritics } from '../../../scripts/dict/plain.mjs';
+
 export type AnswerClass = 'correct' | 'accent' | 'wrong';
 
-const DIACRITIC_MAP: Record<string, string> = {
-  á: 'a',
-  é: 'e',
-  í: 'i',
-  ó: 'o',
-  ö: 'o',
-  ő: 'o',
-  ú: 'u',
-  ü: 'u',
-  ű: 'u'
-};
+export { stripDiacritics };
 
 export function normalize(s: string): string {
   // Trailing sentence punctuation must never fail a learner ("Ők tanárok."
   // vs "Ők tanárok" — MoE review finding).
   return s
+    .normalize('NFC') // some keyboards send a letter and its accent separately
     .trim()
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .replace(/[.!?]+$/, '');
-}
-
-export function stripDiacritics(s: string): string {
-  return s.replace(/[áéíóöőúüű]/g, (c) => DIACRITIC_MAP[c]);
 }
 
 export function classifyAnswer(input: string, expected: string): AnswerClass {
