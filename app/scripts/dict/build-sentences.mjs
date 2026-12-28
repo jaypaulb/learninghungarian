@@ -116,7 +116,7 @@ export async function misspelt(
   /** @type {{ sourceId: string, hu: string }[]} */ pairs,
   /** @type {(words: string[]) => Promise<{ unknown: string[] }>} */ spell
 ) {
-  const strings = pairs.map((p) => ({ text: p.hu, file: p.sourceId, at: 'hu', kind: /** @type {const} */ ('text') }));
+  const strings = pairs.map((p) => ({ text: p.hu, file: p.sourceId, at: 'hu', kind: /** @type {const} */ ('teaching') }));
   return new Set((await checkSpelling(strings, spell)).map((f) => f.file));
 }
 
