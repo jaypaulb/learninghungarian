@@ -45,23 +45,18 @@ blocks:
         car). Without another object, the person can take -t: várat minket (keeps us
         waiting).
   - type: table
-    lang: [hu, en, hu, hu]
+    lang: [hu, hu, en]
     payload:
-      headers: ["Verb", "Meaning", "has … done", "had … done"]
-      forms:
-        lemma: 0
-        pos: verb
-        columns:
-          "2": [3sg, indefinite, causative, present]
-          "3": [3sg, indefinite, causative, past]
-      audioColumns: [2, 3]
+      headers: ["You do it yourself", "Somebody does it for you", "Meaning of the second"]
+      handTyped: { why: "whole sentences: the dictionary does not list the personal endings of these verbs", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
       rows:
-        - ["mos", "wash", "mosat", "mosatott"]
-        - ["vág", "cut", "vágat", "vágatott"]
-        - ["ír", "write", "írat", "íratott"]
-        - ["csinál", "make, do", "csináltat", "csináltatott"]
-        - ["javít", "repair", "javíttat", "javíttatott"]
-        - ["épít", "build", "építtet", "építtetett"]
+        - ["Mosom az autót.", "Mosatom az autót.", "I am having the car washed."]
+        - ["Levágom a hajamat.", "Levágatom a hajamat.", "I am having my hair cut."]
+        - ["Írom a levelet.", "Íratom a levelet.", "I am having the letter written."]
+        - ["Javítom a biciklit.", "Javíttatom a biciklit.", "I am having the bike repaired."]
+        - ["Sütök egy tortát.", "Süttetek egy tortát.", "I am having a cake baked."]
+        - ["Építek egy házat.", "Építtetek egy házat.", "I am having a house built."]
   - type: example
     payload:
       hungarian: "Tegnap levágattam a hajamat."
