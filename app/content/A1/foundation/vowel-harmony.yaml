@@ -18,6 +18,7 @@ prerequisites: [a1-alphabet]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §1.3 (vowel harmony)"
   - "MagyarOK A1 (Szita/Pelcz), unit 2"
+defaultSkills: [vowel-harmony]
 blocks:
   - type: prose
     payload:
@@ -99,10 +100,12 @@ exercises:
         - "it's simply irregular with no pattern"
       correctIndex: 0
   - id: ex6
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:haz"]
     payload: { front: "ház", back: "house" }
   - id: ex7
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:kert"]
     payload: { front: "kert", back: "garden" }

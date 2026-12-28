@@ -1,4 +1,5 @@
 import { test, expect, waitForHydration } from './helpers/test';
+import { ADMIN_EMAIL } from './helpers/admin';
 
 const learner = `e2e-fb-${Date.now()}@example.com`;
 
@@ -23,7 +24,7 @@ test('admin triages a submission end-to-end', async ({ browser }) => {
 
   // admin resolves
   const adminCtx = await browser.newContext({
-    extraHTTPHeaders: { 'X-Forwarded-User': 'jaypaulb@gmail.com' }
+    extraHTTPHeaders: { 'X-Forwarded-User': ADMIN_EMAIL }
   });
   const ap = await adminCtx.newPage();
   await ap.goto('/admin/feedback');

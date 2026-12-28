@@ -1,0 +1,29 @@
+# nyolc-static — audio and image files for magyarul.nyolc.cc
+#
+# Copy target on hal: ~/docker/compose/hal2020/nyolc-static.yml
+# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
+# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker:
+#
+#   include:
+#     - compose/$HOSTNAME/nyolc-static.yml
+#
+# Files: $DOCKERDIR/appdata/nyolc-static/files/{audio,img}, filled from the
+# workstation (docs/runbooks/hal-deploy.md, "Audio and image files").
+# No `ports:` block — Traefik-only access via t3_proxy (app-nyolc-static.yml).
+
+services:
+  nyolc-static:
+    image: nginx:alpine
+    container_name: nyolc-static
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    profiles: ["apps", "all"]
+    networks: [t3_proxy]
+    volumes:
+      - $DOCKERDIR/appdata/nyolc-static/files:/srv/static:ro
+      - $DOCKERDIR/appdata/nyolc-static/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    environment:
+      TZ: $TZ
+    labels:
+      - "diun.enable=true"
+    # DOCKER-LABELS-PLACEHOLDER

@@ -1,0 +1,3 @@
+# New audio lives outside git (bundles on the private assets repository).
+# Files already tracked stay tracked. Which clips exist: app/audio-manifest.json.
+*.mp3

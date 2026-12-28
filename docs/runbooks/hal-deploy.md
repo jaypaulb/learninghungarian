@@ -104,6 +104,43 @@ ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.ym
 
 Roll back by tagging `:previous` as `:latest` on HAL and running the last line again.
 
+## 6.5 Audio and image files
+
+`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a volume;
+the app image still contains `static/`, so the site works without it. **Once it
+is in place, copy the files before every release**, or new clips answer 404.
+
+On the workstation, from `app/` (`audio:pull` needs `gh` with access to the
+private assets repository):
+
+```bash
+npm run audio:pull
+npm run audio:verify          # must pass: every clip present, with its checksum
+ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
+rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
+[ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/
+```
+
+First time only, after the copy above:
+
+```bash
+scp deploy/hal/nyolc-static.nginx.conf hal:docker/appdata/nyolc-static/nginx.conf
+scp deploy/hal/nyolc-static.yml hal:docker/compose/hal2020/nyolc-static.yml
+# add "- compose/$HOSTNAME/nyolc-static.yml" to the include list, as in section 3
+ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d nyolc-static'
+scp deploy/hal/app-nyolc-static.yml hal:docker/appdata/traefik3/rules/hal2020/app-nyolc-static.yml
+```
+
+Before copying it, make the middlewares in `app-nyolc-static.yml` the same as
+the live app router's, whatever they are at that time. Then verify (a byte range must answer 206):
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 https://magyarul.nyolc.cc/audio/f/<a clip id>.mp3
+```
+
+To go back, delete `app-nyolc-static.yml` from the rules directory: the app
+serves the files again.
+
 ## 7. Backup
 
 ```bash
@@ -124,3 +161,62 @@ ssh hal 'DOCKER_HOST= docker exec postgresql psql -U "$POSTGRES_USER" -d postgre
 ```
 
 - [ ] Restore drill performed on: ____ (result: ____)
+
+## 9. Visit counting (Umami)
+
+Done by a release, once. The app counts nothing until both variables in step 5
+are set.
+
+1. Secrets. `openssl rand -hex 24` twice; add to `hal:~/docker/.env` as
+   `UMAMI_PG_PASSWORD` and `UMAMI_APP_SECRET`.
+2. Database: put the real password into a copy of
+   `deploy/hal/bootstrap-umami-db.sql`, run it as in section 2, delete the copy.
+3. Stack files, then add `- compose/$HOSTNAME/umami.yml` above the placeholder
+   marker in `docker-compose-hal2020.yml`:
+
+   ```bash
+   scp deploy/hal/umami.yml hal:~/docker/compose/hal2020/umami.yml
+   scp deploy/hal/app-umami.yml hal:~/docker/appdata/traefik3/rules/hal2020/app-umami.yml
+   ssh hal 'cd ~/docker && DOCKER_HOST= docker compose -f docker-compose-hal2020.yml up -d umami'
+   ```
+
+4. Open `https://stats.<domain>` (behind the Google sign-in). Sign in as `admin`
+   with Umami's documented first password and **change it at once**. Add the
+   website `magyarul.<domain>` and copy its website ID.
+5. In `hal:~/docker/.env` set, then install the new `nyolc.yml` (section 3) and
+   recreate `nyolc` (section 4):
+
+   ```
+   NYOLC_UMAMI_URL=https://stats.<domain>
+   NYOLC_UMAMI_SITE_ID=<website ID>
+   ```
+
+6. Verify, signed out of Google (a private window):
+   `curl -f https://stats.<domain>/script.js` answers, `https://stats.<domain>/`
+   asks for sign-in, and a visit to the site shows up in the dashboard.
+
+To switch counting off, empty the two `NYOLC_UMAMI_*` values and recreate `nyolc`.
+Back up with `pg_dump -U umami umami`, as in section 7.
+
+## 10. Dictionary data
+
+The dictionary is not loaded at container start (it is over two million rows). The release
+that first ships it, or any release that changes the data or the importer, runs once after
+the deploy:
+
+```bash
+ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz'
+```
+
+It streams about 3 GB, takes several minutes, needs about 1.5 GB of memory and prints its
+counts at the end. It runs in one transaction, so a failure leaves the old data in place.
+Running it again with unchanged data does nothing (`--force` imports anyway).
+
+To load the exact copy this release was built with instead (see
+[word-engine](../word-engine/README.md)):
+
+```bash
+gh release download data-wiktionary-hu-2026-10-30 -R jaypaulb/learninghungarian-assets -D /tmp/dict
+scp /tmp/dict/wiktionary-hu-2026-10-30.jsonl.gz hal:/tmp/
+ssh hal 'DOCKER_HOST= docker cp /tmp/wiktionary-hu-2026-10-30.jsonl.gz nyolc:/tmp/ && DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --file /tmp/wiktionary-hu-2026-10-30.jsonl.gz'
+```

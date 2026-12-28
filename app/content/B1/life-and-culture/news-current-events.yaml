@@ -19,6 +19,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), verbal prefixes (preverbs) and word order with nem; subordinate clauses with hogy"
   - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars), position of verbal particles in negation"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 reading and speaking task types"
+defaultSkills: [opinions]
 blocks:
   - type: prose
     payload:
@@ -114,6 +115,7 @@ exercises:
       hint: "Fill in the word for 'that'."
       translation: "I think that the festival is a good idea."
   - id: ex6
+    skills: [opinions, negation]
     type: transform
     srs: ["grammar:nem-ertek-egyet", "vocab:egyetert"]
     payload:

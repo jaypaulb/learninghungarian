@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Prepares this worktree for development and tests. Safe to run repeatedly, and
 # safe when several worktrees run it at the same moment.
-#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, browsers
+#   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
+#   scripts/dev-setup.sh --with-dictionary  downloads (3 GB) and imports the full dictionary
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -13,11 +14,14 @@ die() { printf '\ndev-setup.sh: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 
 reset=0
-case "${1:-}" in
-  '') ;;
-  --reset-db) reset=1 ;;
-  *) die "unknown option '$1'. Usage: scripts/dev-setup.sh [--reset-db]" ;;
-esac
+dictionary=sample
+for arg in "$@"; do
+  case "$arg" in
+    --reset-db) reset=1 ;;
+    --with-dictionary) dictionary=full ;;
+    *) die "unknown option '$arg'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary]" ;;
+  esac
+done
 
 # ---- tools ----
 step "Checking tools"
@@ -30,8 +34,8 @@ need() { # need <command> <install command>
 need git        "sudo apt-get install -y git"
 need gh         "sudo apt-get install -y gh"
 need docker     "sudo apt-get install -y docker.io && sudo usermod -aG docker \$USER   (then sign in again)"
-need node       "nvm install 22"
-need npm        "nvm install 22"
+need node       "nvm install 24"
+need npm        "nvm install 24"
 need python3    "sudo apt-get install -y python3"
 need ffmpeg     "sudo apt-get install -y ffmpeg"
 need shellcheck "sudo apt-get install -y shellcheck"
@@ -45,9 +49,8 @@ If sudo answers \"no new privileges\", put this in front of the command instead 
 fi
 
 case "$(node -p 'process.versions.node.split(".")[0]')" in
-  22) ;;
-  24) echo "WARNING  Node 24 works, but the project still targets Node 22. npm will print an EBADENGINE warning." ;;
-  *) die "Node $(node -v) is not supported. Install Node 22: nvm install 22 && nvm use 22" ;;
+  24) ;;
+  *) die "Node $(node -v) is not supported. Install Node 24: nvm install 24 && nvm use 24" ;;
 esac
 gh auth token >/dev/null 2>&1 || die "gh is not signed in. Run: gh auth login"
 docker info >/dev/null 2>&1 || die "Docker is not running, or you may not use it. Run: docker info
@@ -118,6 +121,20 @@ step "Content"
 npm run content:import || die "the content import failed.
 If it says the content changed but the version did not, bump 'version:' in that file.
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
+step "Dictionary ($dictionary)"
+if [ "$dictionary" = full ]; then
+  cache="$HOME/.cache/magyarul"
+  full="$cache/raw-wiktextract-data.jsonl.gz"
+  mkdir -p "$cache"
+  if [ ! -f "$full" ]; then
+    curl -fL --retry 3 -C - --progress-bar -o "$full.part" https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz ||
+      die "the download failed. Run this again to resume it."
+    mv "$full.part" "$full"
+  fi
+  npm run dict:import -- --file "$full"
+else
+  npm run dict:import -- --file scripts/dict/sample-hu.jsonl --unless-full
+fi
 step "Playwright browsers"
 npx playwright install chromium firefox
 

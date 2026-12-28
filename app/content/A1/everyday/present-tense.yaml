@@ -18,6 +18,7 @@ prerequisites: [a1-vowel-harmony, a1-verb-to-be]
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), §4.1 (present indefinite)"
   - "MagyarOK A1 (Szita/Pelcz), unit 4"
+defaultSkills: [present-tense]
 blocks:
   - type: prose
     payload:
@@ -75,6 +76,7 @@ exercises:
       answer: "Tanulunk"
       translation: "I learn. -> We learn."
   - id: ex4
+    skills: [present-tense, vowel-harmony]
     type: mcq
     payload:
       prompt: "Why 'ülök' but 'tanulok'?"
@@ -97,6 +99,7 @@ exercises:
       answer: "Magyarul tanulok és beszélek"
       translation: "I'm learning and speaking Hungarian."
   - id: ex7
+    skills: [vocabulary]
     type: card_flip
     srs: ["vocab:beszel"]
     payload: { front: "beszél", back: "to speak (beszélek, beszélsz, beszél…)" }

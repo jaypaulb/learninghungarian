@@ -21,6 +21,7 @@ sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), the conditional, the imperative, the future with fog, the dative and instrumental cases, comparison of adjectives, relative clauses"
   - "Rounds, Carol & Sólyom, Erika: Colloquial Hungarian (Routledge), conversation practice"
   - "ECL Hungarian exam specification (ecl-exams.org), B1 writing and speaking task types"
+defaultSkills: [conditional]
 blocks:
   - type: prose
     payload:
@@ -112,6 +113,7 @@ exercises:
         - "If I have to work, I won't stay."
       correctIndex: 0
   - id: ex2
+    skills: [relative-clauses]
     type: dropdown
     srs: ["vocab:aki"]
     payload:
@@ -119,6 +121,7 @@ exercises:
       options: ["aki", "ami", "ahol"]
       correct: "aki"
   - id: ex3
+    skills: [dative]
     type: fill_blank
     srs: ["grammar:dative-nak-nek", "vocab:kepeslap"]
     payload:
@@ -126,6 +129,7 @@ exercises:
       answer: "Anyámnak"
       translation: "I sent my mother a postcard."
   - id: ex4
+    skills: [imperative]
     type: transform
     payload:
       instruction: "Gábor tells Paul and Anna (two people, ti) to stay. Answer with the imperative only."
@@ -140,6 +144,7 @@ exercises:
       answer: "Ha nem kellene dolgoznom, szívesen maradnék."
       translation: "If I didn't have to work, I'd happily stay."
   - id: ex6
+    skills: [relative-clauses]
     type: sentence_build
     srs: ["vocab:ahol"]
     payload:
@@ -147,6 +152,7 @@ exercises:
       answer: "Egy kis étteremben ebédeltünk, ahol nagyon finom volt a halászlé."
       translation: "We had lunch in a small restaurant where the fish soup was very good."
   - id: ex7
+    skills: [future, verbal-prefix-position]
     type: transform
     srs: ["grammar:fog-future"]
     payload:
@@ -155,6 +161,7 @@ exercises:
       answer: "Tavasszal újra el fogunk menni Pécsre."
       translation: "We're going to Pécs again in the spring. → We will go to Pécs again in the spring."
   - id: ex8
+    skills: [conditional, relative-clauses, dative]
     type: dialogue
     srs: ["vocab:vonat", "grammar:instrumental-assimilation", "grammar:mint-comparison", "vocab:aki", "grammar:dative-nak-nek", "grammar:fog-future", "vocab:gyere"]
     payload:
@@ -185,6 +192,7 @@ exercises:
           after: "! Paul: Akkor gyere velünk!"
           translation: "I'd love to go too! — Then come with us! (Gap: megy in the conditional, no preverb.)"
   - id: ex9
+    skills: [comparison]
     type: listening
     srs: ["grammar:mint-comparison"]
     payload:

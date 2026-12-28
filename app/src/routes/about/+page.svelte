@@ -28,12 +28,28 @@
       <li>Your email address and a hashed (scrypt) password, to identify your account. We never see or store your actual password. A cookie keeps you signed in for 30 days. We only email you if you ask for a password reset, and we store when you asked and when it was dealt with.</li>
       <li>Your progress: which lessons you opened, completed, and the result of each answer. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
       <li>Your review schedule for each word.</li>
+      <li>A score for each grammar point and topic: how many answers you gave, how many were right, and how well the recent ones went.</li>
       <li>Any preferences you set for your account.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor requests you make per day.</li>
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
       hold, or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
+    </p>
+  </section>
+
+  <section class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Counting visits</h2>
+    <p>
+      To see whether changes help, we count visits with Umami, which runs on this project’s own
+      server, so nothing goes to another company. It sets no cookies. It records the page opened,
+      the site you came from, your browser, system, screen size, language and country. Your IP
+      address is used to work out the country and to tell visits apart, and is not stored.
+    </p>
+    <p>
+      It also counts a few actions: creating an account, starting and finishing a lesson (with the
+      lesson’s name), and starting a review. These never include your email address, an account
+      number or anything you typed. If your browser sends “Do Not Track”, nothing is counted.
     </p>
   </section>
 
