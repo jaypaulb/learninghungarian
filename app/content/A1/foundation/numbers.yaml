@@ -21,6 +21,7 @@ sources:
 defaultSkills: [numbers]
 blocks:
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["0-10", "11-19", "tens"]
       rows:
@@ -71,6 +72,7 @@ exercises:
       translation: "one, two, three"
   - id: ex2
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "What is 45?"
       options: ["negyvenöt", "ötvennégy", "negyven öt"]
@@ -93,6 +95,7 @@ exercises:
   - id: ex5
     type: mcq
     srs: ["vocab:het-7"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Hét' means seven — what else does it mean?"
       options: ["week", "month", "seventy"]
