@@ -1,0 +1,37 @@
+id: b1-bill-complaint
+title: Complaining about a bill
+level: B1
+register: formal
+setting: You phone your electricity company because your last bill is much higher than usual.
+aiRole: the customer service adviser
+learnerRole: a customer
+goals:
+  - say what is wrong with the bill
+  - say how much you usually pay and how much this bill is
+  - ask the company to check the bill
+  - ask whether you have to pay it in the meantime
+opening:
+  hu: "Ügyfélszolgálat, jó napot kívánok! Miben segíthetek?"
+  en: "Customer service, good day! How can I help you?"
+phrases:
+  - { hu: A villanyszámlám miatt telefonálok., en: "I'm calling about my electricity bill." }
+  - { hu: Szerintem hibás a számla., en: "I think there's a mistake in the bill." }
+  - { hu: "Általában tízezer forintot fizetek, de ez a számla ötvenezer.", en: "I usually pay ten thousand forints, but this bill is for fifty thousand." }
+  - { hu: Ráadásul két hétig nem is voltam otthon., en: "What's more, I wasn't even at home for two weeks." }
+  - { hu: "Lehet, hogy rosszul olvasták le a mérőórát.", en: Maybe the meter was misread. }
+  - { hu: "Kérem, ellenőrizzék a számlát!", en: Please check the bill! }
+  - { hu: Addig is ki kell fizetnem?, en: Do I have to pay it in the meantime? }
+  - { hu: Írásban is panaszt szeretnék tenni., en: "I'd like to make a complaint in writing too." }
+  - { hu: Mikor kapok választ?, en: When will I get an answer? }
+  - { hu: "Köszönöm a segítségét, viszonthallásra!", en: "Thank you for your help, goodbye! (on the phone)" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-imperative (The imperative: commands and requests)"
+  - "This course, lesson b2-advanced-review (B2 review: a broken radiator)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

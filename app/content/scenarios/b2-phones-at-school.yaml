@@ -1,0 +1,37 @@
+id: b2-phones-at-school
+title: Phones at school
+level: B2
+register: formal
+setting: "An open day at a secondary school. The head teacher asks parents what they think of the school's rule on phones."
+aiRole: "the head teacher, who supports the rule"
+learnerRole: a parent whose child may go to this school
+goals:
+  - say whether you agree with the rule
+  - give at least two reasons
+  - "respond to one of the head teacher's arguments with a reason or an example"
+  - suggest one change or condition
+opening:
+  hu: "Nálunk a diákok reggel leadják a telefonjukat, és csak a tanítás végén kapják vissza. Így jobban figyelnek az órákon. Önnek mi a véleménye erről?"
+  en: At our school the students hand in their phones in the morning and only get them back when lessons end. This way they pay more attention in class. What is your opinion of this?
+phrases:
+  - { hu: Alapvetően egyetértek ezzel a szabállyal., en: Basically I agree with this rule. }
+  - { hu: "Szerintem nem jó megoldás, hogy egész napra elveszik a telefont.", en: "I don't think taking phones away for the whole day is a good solution." }
+  - { hu: A telefon elvonja a gyerekek figyelmét a tanulásról., en: Phones distract children from learning. }
+  - { hu: Telefon nélkül a szünetekben többet beszélgetnek egymással., en: Without phones they talk to each other more during breaks. }
+  - { hu: "Aggaszt, hogy napközben nem tudom elérni a gyerekemet.", en: "It worries me that I can't reach my child during the day." }
+  - { hu: "Inkább arra kellene megtanítani őket, hogyan használják okosan.", en: They should be taught how to use them wisely instead. }
+  - { hu: "Lehet, hogy így jobban figyelnek, de ettől még nem tanulják meg, mikor kell félretenni a telefont.", en: "They may pay more attention this way, but that still doesn't teach them when to put their phones away." }
+  - { hu: "Azt javaslom, hogy tájékoztassák a szülőket, hogyan érhetik el napközben a gyereküket.", en: I suggest that you tell parents how they can reach their child during the day. }
+  - { hu: "Mi történik, ha egy telefon eltűnik vagy összetörik?", en: What happens if a phone disappears or gets broken? }
+  - { hu: "El tudom fogadni a szabályt, feltéve, hogy vészhelyzetben kivételt tesznek.", en: "I can accept the rule, provided that you make an exception in an emergency." }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b2-debate-argumentation (Giving and defending an opinion)"
+  - "This course, lesson b2-subjunctive (The subjunctive after hogy, and wishes)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

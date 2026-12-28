@@ -1,0 +1,37 @@
+id: b1-describing-symptoms
+title: Describing your symptoms in detail
+level: B1
+register: formal
+setting: "A doctor's surgery. Your stomach has hurt for two weeks, and the doctor wants to know more."
+aiRole: the doctor
+learnerRole: a patient
+goals:
+  - say where it hurts and what the pain is like
+  - say when it gets worse or better
+  - say what you have already tried
+  - ask what tests or treatment you need
+opening:
+  hu: "Jó napot kívánok! Foglaljon helyet! Meséljen, milyen panaszai vannak?"
+  en: "Good day! Take a seat! Tell me, what symptoms do you have?"
+phrases:
+  - { hu: Körülbelül két hete fáj a gyomrom., en: My stomach has been hurting for about two weeks. }
+  - { hu: "Erős, szúró fájdalmat érzek a gyomromban.", en: "I feel a strong, stabbing pain in my stomach." }
+  - { hu: "Evés után rosszabb, éjszaka jobb.", en: "It's worse after eating and better at night." }
+  - { hu: "Néha szédülök, és hányingerem van.", en: Sometimes I feel dizzy and sick. }
+  - { hu: "Lázam nincs, de nagyon fáradt vagyok.", en: "I don't have a fever, but I'm very tired." }
+  - { hu: "Bevettem egy fájdalomcsillapítót, de nem segített.", en: "I took a painkiller, but it didn't help." }
+  - { hu: Egy hete nem iszom kávét., en: "I haven't drunk coffee for a week." }
+  - { hu: "Lehet, hogy ez valami komoly?", en: Could it be something serious? }
+  - { hu: Milyen vizsgálatra van szükség?, en: What tests are needed? }
+  - { hu: Mikor jöjjek vissza?, en: When should I come back? }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-health-body (Health & the body: Fáj a fejem)"
+  - "This course, lesson b1-comparatives-superlatives (Comparing things: bigger, the biggest)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

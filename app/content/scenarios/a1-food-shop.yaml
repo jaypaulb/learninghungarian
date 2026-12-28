@@ -1,0 +1,35 @@
+id: a1-food-shop
+title: Buying food in a small shop
+level: A1
+register: formal
+setting: A small food shop. The shopkeeper is behind the counter.
+aiRole: the shopkeeper
+learnerRole: a customer
+goals:
+  - ask for at least two different things
+  - ask the price of at least one thing
+  - say whether you are paying by card or in cash
+opening:
+  hu: Jó napot kívánok! Mit adhatok?
+  en: Good day! What can I get you?
+phrases:
+  - { hu: Jó napot kívánok!, en: Good day! }
+  - { hu: Kérek egy kenyeret., en: "I'd like a loaf of bread, please." }
+  - { hu: Kérek egy liter tejet., en: "I'd like a litre of milk, please." }
+  - { hu: Kérek tíz tojást is., en: "I'd like ten eggs too, please." }
+  - { hu: Van sajt?, en: Do you have cheese? }
+  - { hu: Mennyibe kerül a sajt?, en: How much is the cheese? }
+  - { hu: "Mást nem kérek, köszönöm.", en: "Nothing else, thank you." }
+  - { hu: Kártyával fizetek., en: "I'm paying by card." }
+  - { hu: Készpénzzel fizetek., en: "I'm paying in cash." }
+  - { hu: "Köszönöm, viszontlátásra!", en: "Thank you, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a1-accusative (The accusative (-t): marking the object)"
+  - "This course, lesson a2-shopping-money (Shopping & money: prices and paying)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

@@ -1,0 +1,37 @@
+id: a2-post-office
+title: Sending a parcel at the post office
+level: A2
+register: formal
+setting: "A post office. Your number has just come up, and you go to the counter with a parcel."
+aiRole: the clerk at the counter
+learnerRole: a customer with a parcel
+goals:
+  - say that you want to send a parcel and to which country or town
+  - say what is in the parcel
+  - ask how much it costs
+  - ask when the parcel will arrive
+opening:
+  hu: Jó napot kívánok! Miben segíthetek?
+  en: Good day! How can I help you?
+phrases:
+  - { hu: Ezt a csomagot szeretném feladni., en: "I'd like to send this parcel." }
+  - { hu: Angliába küldöm., en: "I'm sending it to England." }
+  - { hu: Könyvek vannak benne., en: There are books in it. }
+  - { hu: Mennyibe kerül?, en: How much does it cost? }
+  - { hu: Mikor érkezik meg?, en: When will it arrive? }
+  - { hu: Lehet gyorsabban is küldeni?, en: Is there a faster way to send it? }
+  - { hu: Ki kell tölteni valamit?, en: Is there a form to fill in? }
+  - { hu: Két bélyeget is kérek., en: "I'd like two stamps too, please." }
+  - { hu: Kártyával szeretnék fizetni., en: "I'd like to pay by card." }
+  - { hu: "Köszönöm, viszontlátásra!", en: "Thank you, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-definite-conjugation (The definite conjugation)"
+  - "This course, lesson a2-shopping-money (Shopping & money: prices and paying)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

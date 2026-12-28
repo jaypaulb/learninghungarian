@@ -1,0 +1,37 @@
+id: b1-housing-problem
+title: A problem in your rented flat
+level: B1
+register: formal
+setting: "It is winter, and there is a problem with the heating in your rented flat. You phone the owner."
+aiRole: the owner of the flat
+learnerRole: the tenant
+goals:
+  - describe the problem
+  - say how long it has been going on
+  - ask the owner to have it repaired by a certain day
+  - ask who will pay for the repair
+opening:
+  hu: "Halló, jó napot kívánok! Minden rendben van a lakással?"
+  en: "Hello, good day! Is everything all right with the flat?"
+phrases:
+  - { hu: Jó napot kívánok! Nem működik a fűtés., en: "Good day! The heating isn't working." }
+  - { hu: Már három napja csak tizenöt fok van a lakásban., en: It has only been fifteen degrees in the flat for three days now. }
+  - { hu: A radiátorok teljesen hidegek., en: The radiators are completely cold. }
+  - { hu: "Hétfőn írtam Önnek, de nem kaptam választ.", en: "I wrote to you on Monday, but I didn't get an answer." }
+  - { hu: "Kérem, küldjön egy szerelőt minél hamarabb!", en: Please send a repairman as soon as possible! }
+  - { hu: "Meg tudná oldani, hogy péntekig megjavítsák?", en: Could you get it repaired by Friday? }
+  - { hu: Ki fizeti a javítást?, en: Who is paying for the repair? }
+  - { hu: Szerintem ezt a tulajdonosnak kell kifizetnie., en: I think the owner has to pay for this. }
+  - { hu: "Bármikor jöhet a szerelő, egész nap itthon vagyok.", en: "The repairman can come at any time. I'm at home all day." }
+  - { hu: "Rendben, akkor várom a hívását. Viszonthallásra!", en: "All right, I'll wait for your call, then. Goodbye! (on the phone)" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-housing-home (Housing and the home)"
+  - "This course, lesson b2-advanced-review (B2 review: a broken radiator)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
