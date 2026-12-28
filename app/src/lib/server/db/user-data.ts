@@ -37,7 +37,15 @@ export type UserDataEntry =
    * Survives account deletion, with the user reference set to null, for this reason. With `section`,
    * it is also in the account export: the rows whose `by` column is the user.
    */
-  | { table: PgTable; keep: string; by?: PgColumn; section?: string; export?: string[] };
+  | {
+      table: PgTable;
+      keep: string;
+      by?: PgColumn;
+      section?: string;
+      export?: string[];
+      /** Columns emptied when the account goes: what the user typed about anything. */
+      erase?: string[];
+    };
 
 // These two let the compiler check the column names.
 type ColumnNames<T extends PgTable> = (keyof T['_']['columns'] & string)[];
@@ -136,7 +144,8 @@ export const USER_DATA: UserDataEntry[] = [
     by: contentReviews.reviewerId,
     section: 'contentReviews',
     export: ['id', 'hu', 'verdict', 'correction', 'note', 'createdAt'] satisfies ColumnNames<typeof contentReviews>,
-    keep: 'a confirmation or correction is about the wording, so it stays, without the reviewer’s identity'
+    erase: ['note'] satisfies ColumnNames<typeof contentReviews>,
+    keep: 'a verdict or corrected sentence is about the wording, so it stays, without the reviewer’s identity'
   },
   // No foreign key: a reset can be requested for an address that has no account.
   exportedByEmail('resetRequests', passwordResets, ['createdAt', 'handledAt']),

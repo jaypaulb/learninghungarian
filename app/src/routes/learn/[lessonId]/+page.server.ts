@@ -3,7 +3,7 @@ import type { PageServerLoad } from './$types';
 import { aiAvailable } from '$lib/server/ai/provider';
 import { getDb } from '$lib/server/db';
 import { lessons, contentBlocks, exercises, modules } from '$lib/server/db/schema';
-import { eq, asc } from 'drizzle-orm';
+import { and, eq, asc, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { topicsForLesson } from '$lib/server/grammar/topics';
 import { isVerified } from '$lib/server/reviews/status';
@@ -39,7 +39,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const exs = await db
     .select({ id: exercises.id, type: exercises.type, payload: exercises.payload })
     .from(exercises)
-    .where(eq(exercises.lessonId, lesson.id))
+    .where(and(eq(exercises.lessonId, lesson.id), isNull(exercises.retiredAt)))
     .orderBy(asc(exercises.position));
 
   return {

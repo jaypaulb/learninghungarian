@@ -10,7 +10,11 @@ const LEVEL = /(?:^|\/)([ABC][12])\//;
 /** The wording a confirmation belongs to: how the letters are encoded and spaced does not change it. */
 export const normalizeWording = (/** @type {string} */ text) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 
-export const wordingHash = (/** @type {string} */ text) => createHash('sha256').update(normalizeWording(text)).digest('hex');
+/** A confirmation is for the Hungarian together with the English shown with it. */
+export const wordingHash = (/** @type {string} */ hu, /** @type {string | null} */ en = null) =>
+  createHash('sha256')
+    .update(en ? `${normalizeWording(hu)}\0${normalizeWording(en)}` : normalizeWording(hu))
+    .digest('hex');
 
 /**
  * The documents of a type that say which file they are: `docs` itself, or its lists.
@@ -48,7 +52,8 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
       hu,
       en: s.en ?? null,
       audio_url: voice ? audioUrlFor(hu, voice) : null,
-      content_hash: wordingHash(hu)
+      content_hash: wordingHash(hu, s.en),
+      on_page: !s.offPage
     };
     rows.set(JSON.stringify([row.kind, row.owner_id, row.ref, row.content_hash]), row);
   }
@@ -68,11 +73,11 @@ export async function syncReviewItems(client, found, options) {
   const kinds = found.map(({ type }) => type.reviewKind ?? type.name);
   await client.query('UPDATE review_items SET current = false WHERE current AND kind = ANY($1)', [kinds]);
   await client.query(
-    `INSERT INTO review_items (kind, owner_id, ref, file, level, hu, en, audio_url, content_hash)
+    `INSERT INTO review_items (kind, owner_id, ref, file, level, hu, en, audio_url, content_hash, on_page)
      SELECT * FROM jsonb_to_recordset($1::jsonb)
-       AS r(kind text, owner_id text, ref text, file text, level text, hu text, en text, audio_url text, content_hash text)
+       AS r(kind text, owner_id text, ref text, file text, level text, hu text, en text, audio_url text, content_hash text, on_page boolean)
      ON CONFLICT (kind, owner_id, ref, content_hash)
-       DO UPDATE SET current = true, file = excluded.file, level = excluded.level, en = excluded.en, audio_url = excluded.audio_url`,
+       DO UPDATE SET current = true, file = excluded.file, level = excluded.level, en = excluded.en, audio_url = excluded.audio_url, on_page = excluded.on_page`,
     [JSON.stringify(rows)]
   );
   return `${rows.length} sentences for review`;

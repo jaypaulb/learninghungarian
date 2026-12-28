@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
+import { lockWording } from './queue';
 
 export type Counts = { items: number; confirmed: number; flagged: number; remaining: number };
 
@@ -52,33 +53,57 @@ export async function estimate(remaining: number) {
 export type Place = { kind: string; ownerId: string; file: string | null; ref: string };
 export type Flagged = {
   id: number;
+  hash: string;
   hu: string;
   correction: string | null;
   note: string | null;
   createdAt: string;
+  /** Where the wording stands now; none if the content no longer has it. */
   places: Place[];
 };
 
-/** Every sentence still in the content whose latest review asks for a correction. */
+/** Every correction no administrator has settled, whatever was answered later. */
 export async function flagged(): Promise<Flagged[]> {
   const { rows } = await getDb().execute<Omit<Flagged, 'places'> & Place>(sql`
-    SELECT r.id, r.hu, r.correction, r.note, r.created_at AS "createdAt",
+    SELECT r.id, r.content_hash AS hash, r.hu, r.correction, r.note, r.created_at AS "createdAt",
            i.kind, i.owner_id AS "ownerId", i.file, i.ref
-    FROM (${latest}) r JOIN review_items i ON i.content_hash = r.content_hash AND i.current
-    WHERE r.verdict = 'fix'
+    FROM content_reviews r LEFT JOIN review_items i ON i.content_hash = r.content_hash AND i.current
+    WHERE r.verdict = 'fix' AND r.settled_at IS NULL
     ORDER BY r.id DESC, i.kind, i.owner_id, i.id`);
   const found = new Map<number, Flagged>();
   for (const { kind, ownerId, file, ref, ...review } of rows) {
     const entry = found.get(review.id) ?? { ...review, createdAt: new Date(review.createdAt).toISOString(), places: [] };
-    entry.places.push({ kind, ownerId, file, ref });
+    if (kind) entry.places.push({ kind, ownerId, file, ref });
     found.set(review.id, entry);
   }
   return [...found.values()];
 }
 
-/** Sets aside what was said about a flagged wording, so that it comes up in the queue again. */
-export async function askAgain(reviewId: number) {
-  await getDb().execute(sql`
-    UPDATE content_reviews SET dismissed_at = now()
-    WHERE dismissed_at IS NULL AND content_hash = (SELECT content_hash FROM content_reviews WHERE id = ${reviewId})`);
+export type Answered = { hash: string; hu: string; en: string | null; verdict: 'ok' | 'fix' };
+
+/** Sentences with an answer that counts, the latest first; `search` is a part of the sentence. */
+export async function answered(search = '', limit = 20): Promise<Answered[]> {
+  const like = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+  const { rows } = await getDb().execute<Answered>(sql`
+    SELECT r.content_hash AS hash, i.hu, i.en, r.verdict
+    FROM (${latest}) r
+    JOIN LATERAL (SELECT hu, en FROM review_items x WHERE x.content_hash = r.content_hash AND x.current LIMIT 1) i ON true
+    WHERE i.hu ILIKE ${like}
+    ORDER BY r.id DESC LIMIT ${limit}`);
+  return rows;
+}
+
+/** Sets aside everything said about a wording, open corrections too, so that it comes up in the queue again. */
+export async function askAgain(hash: string) {
+  await getDb().transaction(async (tx) => {
+    await lockWording(tx, hash);
+    await tx.execute(sql`
+      UPDATE content_reviews SET dismissed_at = coalesce(dismissed_at, now()), settled_at = coalesce(settled_at, now())
+      WHERE content_hash = ${hash} AND (dismissed_at IS NULL OR settled_at IS NULL)`);
+  });
+}
+
+/** Takes a correction off the report. The answer itself still counts. */
+export async function settle(reviewId: number) {
+  await getDb().execute(sql`UPDATE content_reviews SET settled_at = now() WHERE id = ${reviewId} AND settled_at IS NULL`);
 }

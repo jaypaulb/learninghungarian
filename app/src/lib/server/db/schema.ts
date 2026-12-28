@@ -213,7 +213,9 @@ export const exercises = pgTable(
     type: text('type').notNull(),
     payloadSchemaVersion: integer('payload_schema_version').notNull().default(1),
     payload: jsonb('payload').notNull(),
-    contentVersion: integer('content_version').notNull().default(1)
+    contentVersion: integer('content_version').notNull().default(1),
+    // Set by the import when the exercise has left its lesson. The row stays: answers point at it.
+    retiredAt: timestamp('retired_at', { withTimezone: true })
   },
   (t) => [check('exercises_one_owner', sql`num_nonnulls(${t.lessonId}, ${t.assessmentId}, ${t.storyId}) = 1`)]
 );
@@ -687,7 +689,8 @@ export const reviewQueueItems = pgTable(
     en: text('en'),
     audioUrl: text('audio_url'),
     contentHash: text('content_hash').notNull(), // sha256 of `hu`, or of the audio file for kind `audio`
-    current: boolean('current').notNull().default(true) // false once the content no longer has it
+    current: boolean('current').notNull().default(true), // false once the content no longer has it
+    onPage: boolean('on_page').notNull().default(true) // false: not shown on the owner's page, so not part of its label
   },
   (t) => ({
     wording: unique('review_items_wording').on(t.kind, t.ownerId, t.ref, t.contentHash),
@@ -711,8 +714,10 @@ export const contentReviews = pgTable(
     correction: text('correction'),
     note: text('note'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-    // Set when an administrator asks for the sentence to be looked at again.
-    dismissedAt: timestamp('dismissed_at', { withTimezone: true })
+    // Set when the answer no longer counts: undone by its reviewer, or set aside by an administrator.
+    dismissedAt: timestamp('dismissed_at', { withTimezone: true }),
+    // A correction stays in the administrator's report until this is set.
+    settledAt: timestamp('settled_at', { withTimezone: true })
   },
   (t) => ({
     verdictValues: check('content_reviews_verdict_check', sql`${t.verdict} IN ('ok', 'fix')`),

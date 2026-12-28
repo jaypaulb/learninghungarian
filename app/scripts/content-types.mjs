@@ -9,7 +9,7 @@ import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema,
 import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
 import { loadImageManifest, requireIllustration } from './image-manifest.mjs';
-import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
+import { attached, blockStrings, collector, exerciseStrings, filled, quotedSentences, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
@@ -119,6 +119,17 @@ async function writeTags(
     rows.map((r) => r.id),
     rows.map((r) => r.tag)
   ]);
+}
+
+/**
+ * Exercises that have left an owner that was imported: no longer shown, and kept for the answers.
+ * @param {import('pg').PoolClient} client
+ * @param {'lesson_id' | 'assessment_id' | 'story_id'} column
+ * @param {string[]} owners
+ * @param {string[]} kept
+ */
+async function retireExercises(client, column, owners, kept) {
+  await client.query(`UPDATE exercises SET retired_at = now() WHERE retired_at IS NULL AND ${column} = ANY($1) AND id <> ALL($2)`, [owners, kept]);
 }
 
 /** @type {ContentType} */
@@ -257,7 +268,7 @@ const course = {
                                   payload_schema_version, payload, content_version)
            VALUES ($1,$2,NULL,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET lesson_id=$2, position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
           [globalId, l.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `${l.file} ${ex.id}`)), l.version]
         );
         tagsById.set(globalId, ex.skills ?? l.defaultSkills ?? []);
@@ -286,7 +297,7 @@ const course = {
                                   payload_schema_version, payload, content_version)
            VALUES ($1,NULL,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET assessment_id=$2, position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL`,
           [globalId, a.id, i, ex.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(enrichPayload(ex.type, ex.payload, `assessment ${a.id} ${ex.id}`)), a.version]
         );
         tagsById.set(globalId, ex.skills ?? []);
@@ -294,6 +305,8 @@ const course = {
     }
 
     await writeTags(client, tagsById);
+    await retireExercises(client, 'lesson_id', lessons.map((/** @type {{ id: string }} */ l) => l.id), [...tagsById.keys()]);
+    await retireExercises(client, 'assessment_id', assessments.map((/** @type {{ id: string }} */ a) => a.id), [...tagsById.keys()]);
 
     // Orphan check: DB rows whose IDs vanished from the repo (warn, never delete).
     const repoLessonIds = lessons.map((/** @type {{ id: string }} */ l) => l.id);
@@ -332,9 +345,11 @@ const course = {
       c.en(doc.description, 'description');
       (doc.objectives ?? []).forEach((/** @type {string} */ o, /** @type {number} */ i) => c.en(o, `objectives[${i}]`));
       (doc.blocks ?? []).forEach((/** @type {any} */ b, /** @type {number} */ i) => blockStrings(c, b, `blocks[${i}]`));
-      for (const s of doc.srsItems ?? []) srsStrings(c, s, `srsItems[${s.id}]`);
       for (const ex of doc.exercises ?? []) exerciseStrings(c, ex, `exercises[${ex.id}]`);
-      return c.list;
+      // The review cards are not on the lesson page: queued, but not part of its label.
+      const cards = collector(doc.file);
+      for (const s of doc.srsItems ?? []) srsStrings(cards, s, `srsItems[${s.id}]`);
+      return [...c.list, ...cards.list.map((s) => ({ ...s, offPage: /** @type {true} */ (true) }))];
     });
   },
 
@@ -468,7 +483,8 @@ const placement = {
   folders: [],
   discover(contentDir) {
     const file = join(contentDir, 'placement.yaml');
-    return existsSync(file) ? { file, items: loadYaml(file).items } : { file, items: [] };
+    const items = existsSync(file) ? loadYaml(file).items : [];
+    return { file, items: items.map((/** @type {object} */ i) => ({ ...i, file })) };
   },
   async importAll() {
     return 'placement not imported';
@@ -791,7 +807,7 @@ const stories = {
           `INSERT INTO exercises (id, story_id, position, type, payload_schema_version, payload, content_version)
            VALUES ($1,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (id) DO UPDATE SET position=$3, type=$4,
-             payload_schema_version=$5, payload=$6, content_version=$7 WHERE exercises.story_id=$2`,
+             payload_schema_version=$5, payload=$6, content_version=$7, retired_at=NULL WHERE exercises.story_id=$2`,
           [id, s.id, i, q.type, PAYLOAD_SCHEMA_VERSION, JSON.stringify(q.payload), s.version]
         );
         // Learners' answers hang on the exercise, so it never changes hands.
@@ -801,6 +817,7 @@ const stories = {
       if (dictionary) await writeStoryLemmas(client, s);
     }
     await writeTags(client, tagsById);
+    await retireExercises(client, 'story_id', docs.map((/** @type {{ id: string }} */ s) => s.id), [...tagsById.keys()]);
 
     const orphans = await client.query('SELECT id FROM stories WHERE NOT (id = ANY($1))', [docs.map((/** @type {{ id: string }} */ s) => s.id)]);
     for (const row of orphans.rows) console.warn(`WARN orphan story in DB not in repo: ${row.id}`);
@@ -1125,7 +1142,10 @@ const writing = {
       const hu = (/** @type {string | undefined} */ text, /** @type {string} */ at, kind = 'teaching', /** @type {object} */ extra = {}) =>
         text ? [{ text: text.trim(), file, at: `prompts[${id}].${at}`, kind, ...extra }] : [];
       const en = (/** @type {string} */ text, /** @type {string} */ at) =>
-        hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at, 'teaching', { partial: true });
+        [
+          ...hu((text.match(/(?<![-\p{L}])\p{L}{2,}(?:-\p{L}+)*/gu) ?? []).filter((w) => /[áéíóöőúüű]/i.test(w)).join(' '), at, 'teaching', { partial: true }),
+          ...quotedSentences(text).flatMap((q) => hu(q, at))
+        ];
       return [
         ...hu(prompt.hu, 'prompt.hu', 'teaching', { en: prompt.en }),
         ...en(prompt.en, 'prompt.en'),

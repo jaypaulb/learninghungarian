@@ -8,7 +8,8 @@
   let busy = $state(false);
   let lost = $state(false);
 
-  const action = $derived(data.skip.length ? `?/review&skip=${data.skip.join('.')}` : '?/review');
+  const query = $derived(data.skip.length ? `&skip=${data.skip.join('.')}` : '');
+  const action = $derived(`?/review${query}`);
 
   const send: SubmitFunction = () => {
     busy = true;
@@ -46,7 +47,13 @@
         <span lang="hu">Nem sikerült elmenteni. Próbálja újra.</span> (Not saved. Try again.)
       </p>
     {:else if form?.error}
-      <p class="mt-4 rounded-md bg-warning-tint p-3 text-warning-strong">{form.error}</p>
+      <p class="mt-4 rounded-md bg-warning-tint p-3 text-warning-strong">
+        {form.error}
+        <!-- the typed text stays until the reviewer moves on -->
+        {#if form.moved}
+          <a href="/review-queue" data-sveltekit-reload class="mt-1 block font-semibold underline"><span lang="hu">Tovább</span> (continue)</a>
+        {/if}
+      </p>
     {/if}
   </div>
 
@@ -63,6 +70,7 @@
 
       <form method="POST" {action} use:enhance={send} class="mt-4">
         <input type="hidden" name="item" value={data.item.id} />
+        <input type="hidden" name="state" value={data.item.state} />
         <button name="verdict" value="ok" disabled={busy} class="{big} bg-success text-on-action hover:bg-success-strong">
           {@render label('Jó', 'Good')}
         </button>
@@ -74,6 +82,7 @@
         </summary>
         <form method="POST" {action} use:enhance={send} class="mt-3 space-y-3">
           <input type="hidden" name="item" value={data.item.id} />
+          <input type="hidden" name="state" value={data.item.state} />
           <input type="hidden" name="verdict" value="fix" />
           <label class="block font-semibold text-text-strong">
             {@render label('A helyes mondat', 'The correct sentence')}
@@ -99,5 +108,18 @@
       There is nothing left to check. Thank you!
       {#if data.skip.length}<a href="/review-queue" class="mt-2 block text-action underline"><span lang="hu">Kihagyott mondatok újbóli megjelenítése</span> (show the skipped sentences again)</a>{/if}
     </p>
+  {/if}
+
+  {#if data.last}
+    <form method="POST" action="?/undo{query}" use:enhance={send} class="mt-6 border-t border-line pt-3 text-sm">
+      <input type="hidden" name="id" value={data.last.id} />
+      <p class="text-text-muted">
+        <span lang="hu">Utolsó válasza</span> (your last answer): <span lang="hu">{data.last.verdict === 'ok' ? 'Jó' : 'Javítás kell'}</span>,
+        <span lang="hu" class="break-words" data-testid="last">{data.last.hu}</span>
+      </p>
+      <button disabled={busy} class="mt-2 min-h-11 rounded-md border border-line bg-card px-4 font-semibold">
+        <span lang="hu">Visszavonás</span> (undo)
+      </button>
+    </form>
   {/if}
 </main>

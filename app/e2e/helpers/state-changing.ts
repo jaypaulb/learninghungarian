@@ -45,5 +45,7 @@ export const STATE_CHANGING = [
   '/review-queue?/review',
   '/admin/reviewers?/grant',
   '/admin/reviewers?/remove',
-  '/admin/reviews?/again'
+  '/admin/reviews?/again',
+  '/admin/reviews?/settle',
+  '/review-queue?/undo'
 ];

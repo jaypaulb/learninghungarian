@@ -9,12 +9,15 @@
 // instructions, explanations, backs of cards and meaning options are `en`. A multiple-choice
 // question, a table, a matching item and a writing or speaking task have no default.
 
+import { readFileSync } from 'node:fs';
+
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
- * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true }} HungarianString
+ * @typedef {{ text: string, file: string, at: string, kind: StringKind, en?: string, partial?: true, offPage?: true }} HungarianString
  *   `text` is only the Hungarian: English notes in brackets are already cut.
  *   `en` is the English of the same sentence, where the file has it. `partial` marks what is not a
  *   sentence of its own (Hungarian words picked out of English, word tiles): not in the review queue.
+ *   `offPage` marks what the owner's page does not show.
  * @typedef {{ file: string, at: string, type: string, id?: string, payload: any }} ContentItem
  *   an exercise, an exam or placement item, an `example` block or an `srs` item
  */
@@ -24,6 +27,25 @@ const QUOTED = /(?<!\p{L})'(.+?)'(?!\p{L})/gu;
 
 /** Without the English notes in brackets. */
 const bare = (/** @type {string} */ s) => s.replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Quotations in English text that are not Hungarian to be reviewed: English, or wrong on purpose. */
+const NOT_HUNGARIAN = new Set(
+  readFileSync(new URL('../content/review-not-hungarian.txt', import.meta.url), 'utf8')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+);
+
+/**
+ * The whole sentences quoted with '…' in English text: two words or more, starting with a capital or
+ * ending like a sentence, and not a pattern with a gap (…). Single words and fragments are left out.
+ */
+export const quotedSentences = (/** @type {string} */ s) =>
+  [...s.matchAll(QUOTED)]
+    .map((m) => m[1].trim())
+    .filter((q) => /\s/.test(q) && (/^\p{Lu}/u.test(q) || /[.!?]$/.test(q)) && !/…|\.\.\./.test(q) && !NOT_HUNGARIAN.has(q))
+    .map(bare)
+    .filter(Boolean);
 
 /** The words of English text that can only be Hungarian. Suffixes (`-ban`) and single letters are left out. */
 const accentedWords = (/** @type {string} */ s) =>
@@ -45,7 +67,9 @@ export function collector(/** @type {string} */ file) {
     },
     /** English, perhaps with Hungarian words in it. */
     en(/** @type {unknown} */ s, /** @type {string} */ at) {
-      if (typeof s === 'string') push(accentedWords(s), at, 'teaching', { partial: true });
+      if (typeof s !== 'string') return;
+      push(accentedWords(s), at, 'teaching', { partial: true });
+      for (const q of quotedSentences(s)) push(q, at, 'teaching');
     },
     /** A field whose language the file or a default gives. */
     text(/** @type {unknown} */ s, /** @type {unknown} */ lang, /** @type {string} */ at, /** @type {StringKind} */ kind = 'teaching', /** @type {unknown} */ en = undefined) {

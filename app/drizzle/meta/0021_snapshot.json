@@ -1,5 +1,5 @@
 {
-  "id": "136e2bad-2117-4407-88ba-81bc268ebad3",
+  "id": "567ef546-5aed-44a4-8dda-b05e76764bb1",
   "prevId": "936f1a11-e775-4b6f-b2d0-c37725e8a0d6",
   "version": "7",
   "dialect": "postgresql",
@@ -474,6 +474,12 @@
         },
         "dismissed_at": {
           "name": "dismissed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settled_at": {
+          "name": "settled_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
@@ -1596,6 +1602,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": 1
+        },
+        "retired_at": {
+          "name": "retired_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -2517,6 +2529,13 @@
         },
         "current": {
           "name": "current",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "on_page": {
+          "name": "on_page",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,

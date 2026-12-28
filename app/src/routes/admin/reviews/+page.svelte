@@ -68,9 +68,45 @@
             </li>
           {/each}
         </ul>
-        <form method="POST" action="?/again" use:enhance class="mt-2">
-          <input type="hidden" name="id" value={f.id} />
-          <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again (set this answer aside)</button>
+        {#if f.places.length === 0}<p class="mt-2 text-sm text-text-muted">The content no longer has this sentence.</p>{/if}
+        <div class="mt-2 flex flex-wrap gap-2">
+          <form method="POST" action="?/settle" use:enhance>
+            <input type="hidden" name="id" value={f.id} />
+            <button class="min-h-11 rounded-md border border-line px-3 text-sm">Settled (take off this list)</button>
+          </form>
+          {#if f.places.length}
+            <form method="POST" action="?/again" use:enhance>
+              <input type="hidden" name="hash" value={f.hash} />
+              <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again (set the answers aside)</button>
+            </form>
+          {/if}
+        </div>
+      </li>
+    {:else}
+      <li class="text-text-muted">None.</li>
+    {/each}
+  </ul>
+
+  <h2 class="mt-8 text-lg font-semibold">Answered sentences</h2>
+  <p class="text-sm text-text-muted">To undo a mistake, ask again: the sentence returns to the queue.</p>
+  <form method="GET" class="mt-2 flex flex-wrap items-end gap-2">
+    <label class="grow text-sm font-semibold">
+      Part of the sentence
+      <input type="search" name="q" lang="hu" value={data.search} maxlength="200" class="mt-1 min-h-11 w-full rounded-md border border-line bg-card px-3 text-base font-normal" />
+    </label>
+    <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action">Search</button>
+  </form>
+  <ul class="mt-3 space-y-2">
+    {#each data.answered as a (a.hash)}
+      <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-card px-4 py-2 shadow-md" data-testid="answered">
+        <span class="min-w-0 break-words">
+          <span lang="hu">{a.hu}</span>
+          {#if a.en}<span class="block text-sm text-text-muted">{a.en}</span>{/if}
+          <span class="text-xs font-semibold uppercase text-text-muted">{a.verdict === 'ok' ? 'confirmed' : 'flagged'}</span>
+        </span>
+        <form method="POST" action="?/again" use:enhance>
+          <input type="hidden" name="hash" value={a.hash} />
+          <button class="min-h-11 rounded-md border border-line px-3 text-sm">Ask again</button>
         </form>
       </li>
     {:else}

@@ -27,6 +27,16 @@
     </p>
   </section>
 
+  <section id="verified" class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">What “verified by a native speaker” covers</h2>
+    <p>
+      Every Hungarian sentence and exercise on the page, as it now reads and with the English shown
+      with it, has been confirmed. Not included: single words and short phrases quoted in the
+      explanations, the wrong choices of an exercise, and on a grammar page the practice round,
+      whose sentences are put together as you practise.
+    </p>
+  </section>
+
   <section class="mt-8 space-y-3 leading-relaxed">
     <h2 class="text-lg font-semibold text-slate-800">What we store</h2>
     <ul class="list-disc space-y-1 pl-5">
@@ -41,12 +51,12 @@
       <li>Each text you send on the writing pages: which task, what you wrote, when, the words the spelling check did not know, and the AI’s corrections and scores if it marked the text.</li>
       <li>Any preferences you set for your account, the latest result and date of your placement test, and the statements you tick on the can-do list. If you take the test without signing in, the result stays in your browser.</li>
       <li>Each conversation you practise: the situation, what you and the other side said, when, and the feedback. It is kept until you delete your account. Recordings of your voice are not kept.</li>
-      <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, these stay without your name or anything else that says they were yours, because they are about the Hungarian; write nothing about yourself in a note.</li>
+      <li>If you are a reviewer: that you are one, and for each sentence you judged, the sentence, your verdict, any correction and note, and when. If you delete your account, your notes are deleted with it. Your verdicts and corrected sentences stay, without your name or account, because they are about the Hungarian; so write nothing about yourself in a corrected sentence.</li>
       <li>Messages you send with “Suggest a correction”, and how many tutor and other AI requests you make per day, of which kind and how long they were.</li>
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it, on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
     </p>
   </section>
 

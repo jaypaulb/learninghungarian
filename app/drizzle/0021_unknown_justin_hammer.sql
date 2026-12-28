@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS "content_reviews" (
 	"note" text,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"dismissed_at" timestamp with time zone,
+	"settled_at" timestamp with time zone,
 	CONSTRAINT "content_reviews_verdict_check" CHECK ("content_reviews"."verdict" IN ('ok', 'fix'))
 );
 --> statement-breakpoint
@@ -24,9 +25,11 @@ CREATE TABLE IF NOT EXISTS "review_items" (
 	"audio_url" text,
 	"content_hash" text NOT NULL,
 	"current" boolean DEFAULT true NOT NULL,
+	"on_page" boolean DEFAULT true NOT NULL,
 	CONSTRAINT "review_items_wording" UNIQUE("kind","owner_id","ref","content_hash")
 );
 --> statement-breakpoint
+ALTER TABLE "exercises" ADD COLUMN "retired_at" timestamp with time zone;--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "role" text DEFAULT 'learner' NOT NULL;--> statement-breakpoint
 DO $$ BEGIN
  ALTER TABLE "content_reviews" ADD CONSTRAINT "content_reviews_item_id_review_items_id_fk" FOREIGN KEY ("item_id") REFERENCES "public"."review_items"("id") ON DELETE cascade ON UPDATE no action;

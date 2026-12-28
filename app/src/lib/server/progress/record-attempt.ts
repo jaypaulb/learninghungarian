@@ -8,7 +8,7 @@ import {
   lessons,
   srsItems
 } from '$lib/server/db/schema';
-import { eq, and, sql } from 'drizzle-orm';
+import { eq, and, sql, isNull } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
 import { isSwitchedOff } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
@@ -84,12 +84,12 @@ export async function recordAttemptIn(
   const lessonExercises = await tx
     .select({ id: exercises.id })
     .from(exercises)
-    .where(eq(exercises.lessonId, ex.lessonId!));
+    .where(and(eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const attempted = await tx
     .select({ id: exerciseProgress.exerciseId, first: exerciseProgress.firstResult })
     .from(exerciseProgress)
     .innerJoin(exercises, eq(exercises.id, exerciseProgress.exerciseId))
-    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!)));
+    .where(and(eq(exerciseProgress.userId, userId), eq(exercises.lessonId, ex.lessonId!), isNull(exercises.retiredAt)));
   const complete = attempted.length >= lessonExercises.length;
   const firstAccuracy =
     attempted.length > 0 ? attempted.filter((a) => a.first === 'correct').length / attempted.length : null;

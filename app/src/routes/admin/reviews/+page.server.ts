@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { requireAdmin } from '$lib/server/reviews/access';
-import { askAgain, coverage, estimate, flagged, type Place } from '$lib/server/reviews/coverage';
+import { answered, askAgain, coverage, estimate, flagged, settle, type Place } from '$lib/server/reviews/coverage';
 
 /** The page on the site that shows a place, if there is one. Stories get theirs with the reader. */
 function href({ kind, ownerId, file }: Place): string | null {
@@ -11,11 +11,14 @@ function href({ kind, ownerId, file }: Place): string | null {
   return area[kind] ? `${area[kind]}/${ownerId}` : null;
 }
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ locals, url }) => {
   requireAdmin(locals.user);
   const counts = await coverage();
+  const search = (url.searchParams.get('q') ?? '').replaceAll('\0', '').slice(0, 200);
   return {
     ...counts,
+    search,
+    answered: await answered(search),
     minutesLeft: await estimate(counts.total.remaining),
     flagged: (await flagged()).map((f) => ({ ...f, places: f.places.map((p) => ({ ...p, href: href(p) })) }))
   };
@@ -24,9 +27,16 @@ export const load: PageServerLoad = async ({ locals }) => {
 export const actions: Actions = {
   again: async ({ locals, request }) => {
     requireAdmin(locals.user);
+    const hash = String((await request.formData()).get('hash') ?? '');
+    if (!/^[0-9a-f-]{1,64}$/.test(hash)) return fail(400, { error: 'bad form' });
+    await askAgain(hash);
+    throw redirect(303, '/admin/reviews');
+  },
+  settle: async ({ locals, request }) => {
+    requireAdmin(locals.user);
     const id = Number((await request.formData()).get('id'));
     if (!Number.isInteger(id) || id < 1 || id > 2 ** 31 - 1) return fail(400, { error: 'bad form' });
-    await askAgain(id);
+    await settle(id);
     throw redirect(303, '/admin/reviews');
   }
 };

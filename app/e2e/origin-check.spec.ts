@@ -152,6 +152,17 @@ async function reviewRow(): Promise<[id: number, hash: string]> {
   return [id, hash];
 }
 
+/** A correction on a row of this worker's own, by this account if one is given. */
+async function flaggedRow(email: string | null = null): Promise<[id: number, hash: string]> {
+  const [item, hash] = await reviewRow();
+  const [{ id }] = await sql(
+    `INSERT INTO content_reviews (item_id, content_hash, hu, verdict, note, reviewer_id)
+     VALUES ($1,$2,'x','fix','x',(SELECT id FROM users WHERE email = $3)) RETURNING id`,
+    [item, hash, email]
+  );
+  return [id, hash];
+}
+
 async function roleCase(action: 'grant' | 'remove', from: 'learner' | 'reviewer'): Promise<Case> {
   const email = newEmail();
   await exported(as(email)); // creates the account
@@ -403,7 +414,7 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       return {
         path: '/review-queue?/review',
         headers,
-        body: form({ item: String(id), verdict: 'ok' }),
+        body: form({ item: String(id), state: '0.0', verdict: 'ok' }),
         ok: 303,
         state: () => sql('SELECT count(*)::int AS n FROM content_reviews WHERE content_hash = $1', [hash])
       };
@@ -414,14 +425,39 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   [
     '/admin/reviews?/again',
     async () => {
-      const [item, hash] = await reviewRow();
-      const [{ id }] = await sql(
-        "INSERT INTO content_reviews (item_id, content_hash, hu, verdict, note) VALUES ($1,$2,'x','fix','x') RETURNING id",
-        [item, hash]
-      );
+      const [id, hash] = await flaggedRow();
       return {
         path: '/admin/reviews?/again',
         headers: as(ADMIN_EMAIL),
+        body: form({ hash }),
+        ok: 303,
+        state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])
+      };
+    }
+  ],
+  [
+    '/admin/reviews?/settle',
+    async () => {
+      const [id] = await flaggedRow();
+      return {
+        path: '/admin/reviews?/settle',
+        headers: as(ADMIN_EMAIL),
+        body: form({ id: String(id) }),
+        ok: 303,
+        state: () => sql('SELECT settled_at FROM content_reviews WHERE id = $1', [id])
+      };
+    }
+  ],
+  [
+    '/review-queue?/undo',
+    async () => {
+      const email = newEmail();
+      await exported(as(email)); // creates the account
+      await sql("UPDATE users SET role = 'reviewer' WHERE email = $1", [email]);
+      const [id] = await flaggedRow(email);
+      return {
+        path: '/review-queue?/undo',
+        headers: as(email),
         body: form({ id: String(id) }),
         ok: 303,
         state: () => sql('SELECT dismissed_at FROM content_reviews WHERE id = $1', [id])

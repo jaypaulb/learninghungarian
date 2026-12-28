@@ -15,7 +15,7 @@ test('a learner and a visitor get nothing: not the page, not the data, not a wri
       const data = await (await request.get(`${path}/__data.json`, { headers })).text();
       expect(data, path).toContain('"status":403');
     }
-    for (const path of ['/review-queue?/review', '/admin/reviewers?/grant', '/admin/reviewers?/remove', '/admin/reviews?/again']) {
+    for (const path of ['/review-queue?/review', '/admin/reviewers?/grant', '/admin/reviewers?/remove', '/admin/reviews?/again', '/admin/reviews?/settle', '/review-queue?/undo']) {
       const res = await request.post(path, {
         headers: { ...headers, Accept: 'text/html' },
         form: { item: '1', verdict: 'ok', email: headers['X-Forwarded-User'] ?? email(), id: '1' }
@@ -68,6 +68,14 @@ test.describe('a reviewer on a phone', () => {
     await page.getByRole('button', { name: /^Mentés/ }).click();
     await expect(sentence).not.toHaveText(three);
 
+    // Undone, the sentence is unanswered again.
+    await page.getByRole('button', { name: /^Jó/ }).click();
+    await expect(page.getByTestId('today')).toContainText('3');
+    await expect(sentence).not.toHaveText(await page.getByTestId('last').innerText());
+    await shots(page, 'R05', 'undo', page.getByRole('button', { name: /Visszavonás/ }));
+    await page.getByRole('button', { name: /Visszavonás/ }).click();
+    await expect(page.getByTestId('today')).toContainText('2');
+
     const four = await sentence.innerText();
     await page.getByRole('link', { name: /skip/ }).click();
     await expect(sentence).not.toHaveText(four);
@@ -82,6 +90,16 @@ test.describe('a reviewer on a phone', () => {
     await shots(ap, 'R05', 'correction', flag);
     await flag.getByRole('button', { name: /Ask again/ }).click();
     await expect(flag).toHaveCount(0);
+
+    // A confirmed sentence can be asked again too.
+    await ap.getByRole('searchbox').fill(one.split('\n')[0]);
+    await ap.getByRole('button', { name: 'Search' }).click();
+    const confirmed = ap.getByTestId('answered').filter({ has: ap.getByText(one, { exact: true }) }).first();
+    await shots(ap, 'R05', 'answered', confirmed);
+    const before = await ap.getByTestId('answered').count();
+    await confirmed.getByRole('button', { name: 'Ask again' }).click();
+    await expect(ap).toHaveURL(/\/admin\/reviews$/);
+    expect(before).toBeGreaterThan(0);
 
     // Taken away, the role is gone with the next request.
     await ap.goto('/admin/reviewers');

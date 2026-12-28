@@ -3,12 +3,12 @@
 import { sql } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 
-/** Per owner: its distinct current sentences, and how many have `ok` as their latest review. */
+/** Per owner: the distinct sentences its page shows, and how many have `ok` as their latest review. */
 async function shares(kind: string, ownerId?: string) {
   const { rows } = await getDb().execute<{ owner_id: string; total: number; ok: number }>(sql`
     SELECT i.owner_id, count(*)::int AS total, count(*) FILTER (WHERE r.verdict = 'ok')::int AS ok
     FROM (SELECT DISTINCT owner_id, content_hash FROM review_items
-          WHERE current AND kind = ${kind} ${ownerId === undefined ? sql`` : sql`AND owner_id = ${ownerId}`}) i
+          WHERE current AND on_page AND kind = ${kind} ${ownerId === undefined ? sql`` : sql`AND owner_id = ${ownerId}`}) i
     LEFT JOIN LATERAL (SELECT verdict FROM content_reviews c
                        WHERE c.content_hash = i.content_hash AND c.dismissed_at IS NULL
                        ORDER BY c.id DESC LIMIT 1) r ON true

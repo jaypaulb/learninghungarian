@@ -8,9 +8,9 @@ import { exportUserData } from '$lib/server/db/user-data';
 import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { collector } from '../../../../scripts/content-strings.mjs';
 import { syncReviewItems, wordingHash } from '../../../../scripts/review-items.mjs';
-import { nextItem, recordReview, confirmedToday } from './queue';
+import { nextItem, recordReview, confirmedToday, lockWording, undoReview, lastAnswer } from './queue';
 import { confirmedShare, isVerified, verifiedOwners } from './status';
-import { askAgain, coverage, flagged } from './coverage';
+import { answered, askAgain, coverage, flagged, settle } from './coverage';
 import { setRole } from './reviewers';
 import { canReview } from './access';
 
@@ -48,7 +48,23 @@ async function importLines(lines: string[], id = owner) {
 
 const rows = () => getDb().select().from(reviewQueueItems).where(eq(reviewQueueItems.kind, kind)).orderBy(reviewQueueItems.id);
 const rowOf = async (hu: string) => (await rows()).find((r) => r.hu === hu && r.current)!;
-const reviewer = () => getOrCreateUserByEmail(`reviewer-${randomUUID()}@example.com`);
+async function reviewer() {
+  const user = await getOrCreateUserByEmail(`reviewer-${randomUUID()}@example.com`);
+  await setRole(user.email, 'reviewer');
+  return user;
+}
+/** The state token a page showing this row now would carry. */
+async function stateNow(hash: string) {
+  const { rows } = await getDb().execute<{ state: string }>(
+    sql`SELECT coalesce(max(id), 0) || '.' || count(dismissed_at) AS state FROM content_reviews WHERE content_hash = ${hash}`
+  );
+  return rows[0].state;
+}
+type Input = Parameters<typeof recordReview>[1];
+async function answer(userId: string, input: Omit<Input, 'state'>) {
+  const row = (await rows()).find((r) => r.id === input.itemId);
+  return recordReview(userId, { ...input, state: row ? await stateNow(row.contentHash) : '0.0' });
+}
 
 describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
   afterAll(async () => {
@@ -61,10 +77,10 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     expect((await rows()).map((r) => r.hu)).toEqual([first, second]);
     expect(await confirmedShare(kind, owner)).toBe(0);
 
-    expect(await recordReview(id, { itemId: (await rowOf(first)).id, verdict: 'ok' })).toBe('saved');
+    expect(await answer(id, { itemId: (await rowOf(first)).id, verdict: 'ok' })).toBe('saved');
     expect(await confirmedShare(kind, owner)).toBe(0.5);
     expect(await isVerified(kind, owner)).toBe(false);
-    expect(await recordReview(id, { itemId: (await rowOf(second)).id, verdict: 'ok' })).toBe('saved');
+    expect(await answer(id, { itemId: (await rowOf(second)).id, verdict: 'ok' })).toBe('saved');
     expect(await isVerified(kind, owner)).toBe(true);
     expect(await verifiedOwners(kind)).toEqual(new Set([owner]));
     expect(await confirmedToday(id)).toBe(2);
@@ -95,12 +111,12 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     await importLines([hu]);
     const item = await rowOf(hu);
 
-    expect(await recordReview(id, { itemId: item.id, verdict: 'fix', correction: hu, note: ' ' })).toBe('empty');
-    expect(await recordReview(id, { itemId: item.id, verdict: 'fix', note: 'a\0b' })).toBe('bad');
-    expect(await recordReview(id, { itemId: item.id, verdict: 'fix', note: 'x'.repeat(4001) })).toBe('bad');
-    expect(await recordReview(id, { itemId: item.id, verdict: 'maybe' })).toBe('bad');
-    expect(await recordReview(id, { itemId: 2 ** 31, verdict: 'ok' })).toBe('no-item');
-    expect(await recordReview(id, { itemId: item.id, verdict: 'fix', correction: 'Sziasztok!' })).toBe('saved');
+    expect(await answer(id, { itemId: item.id, verdict: 'fix', correction: hu, note: ' ' })).toBe('empty');
+    expect(await answer(id, { itemId: item.id, verdict: 'fix', note: 'a\0b' })).toBe('bad');
+    expect(await answer(id, { itemId: item.id, verdict: 'fix', note: 'x'.repeat(4001) })).toBe('bad');
+    expect(await answer(id, { itemId: item.id, verdict: 'maybe' })).toBe('bad');
+    expect(await answer(id, { itemId: 2 ** 31, verdict: 'ok' })).toBe('no-item');
+    expect(await answer(id, { itemId: item.id, verdict: 'fix', correction: 'Sziasztok!' })).toBe('saved');
 
     expect((await rowOf(hu)).hu).toBe(hu);
     expect(await isVerified(kind, owner)).toBe(false);
@@ -109,7 +125,12 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     expect(mine).toMatchObject({ correction: 'Sziasztok!', note: null, places: [{ kind, ownerId: owner, ref: 'lines[0]' }] });
     expect((await coverage()).groups).toContainEqual({ kind, level: 'A1', items: 1, confirmed: 0, flagged: 1, remaining: 0 });
 
-    await askAgain(mine.id);
+    // Answered again later, or from a page that did not know of it: the correction stays.
+    expect(await recordReview(id, { itemId: item.id, state: '0.0', verdict: 'ok' })).toBe('stale');
+    expect(await answer(id, { itemId: item.id, verdict: 'ok' })).toBe('saved');
+    expect((await flagged()).some((f) => f.hu === hu)).toBe(true);
+
+    await askAgain(mine.hash);
     expect((await nextItem([], [owner]))?.hu).toBe(hu);
     expect((await flagged()).some((f) => f.hu === hu)).toBe(false);
     // Skipped: the queue passes over that wording.
@@ -122,24 +143,82 @@ describe.skipIf(!process.env.DATABASE_URL)('native review', () => {
     await importLines([hu]);
     const item = await rowOf(hu);
     await importLines([]);
-    expect(await recordReview(id, { itemId: item.id, verdict: 'ok' })).toBe('no-item');
+    expect(await answer(id, { itemId: item.id, verdict: 'ok' })).toBe('no-item');
   });
 
   it('exports a reviewer’s answers, and keeps them without the reviewer when the account is deleted', async () => {
     const user = await reviewer();
     const hu = `Jó éjszakát, ${randomUUID()}!`;
     await importLines([hu]);
-    await recordReview(user.id, { itemId: (await rowOf(hu)).id, verdict: 'ok' });
-    expect((await exportUserData(user)).contentReviews).toEqual([expect.objectContaining({ hu, verdict: 'ok' })]);
+    const note = `write to me at ${user.email}`;
+    expect(await answer(user.id, { itemId: (await rowOf(hu)).id, verdict: 'fix', correction: 'Jó estét!', note })).toBe('saved');
+    expect((await exportUserData(user)).contentReviews).toEqual([expect.objectContaining({ hu, verdict: 'fix', note })]);
 
     await deleteUserById(user.id);
-    const kept = await getDb().select().from(contentReviews).where(eq(contentReviews.contentHash, wordingHash(hu)));
-    expect(kept).toEqual([expect.objectContaining({ reviewerId: null, verdict: 'ok' })]);
+    const kept = await getDb().select().from(contentReviews).where(eq(contentReviews.contentHash, wordingHash(hu, 'English')));
+    expect(kept).toEqual([expect.objectContaining({ reviewerId: null, verdict: 'fix', correction: 'Jó estét!', note: null })]);
+    const { rows: named } = await getDb().execute(sql`SELECT 1 FROM content_reviews WHERE note = ${note}`);
+    expect(named).toEqual([]);
+  });
+
+  it('undoes only one’s own latest answer, and lets a confirmed sentence be asked again', async () => {
+    const [a, b] = [await reviewer(), await reviewer()];
+    const hu = `Jó napot, ${randomUUID()}!`;
+    await importLines([hu]);
+    const item = await rowOf(hu);
+    await answer(a.id, { itemId: item.id, verdict: 'fix', note: 'n' });
+    const mine = (await lastAnswer(a.id))!;
+    expect(await undoReview(b.id, mine.id)).toBe('stale');
+    expect(await undoReview(a.id, mine.id)).toBe('saved');
+    expect(await undoReview(a.id, mine.id)).toBe('stale');
+    expect((await flagged()).some((f) => f.hu === hu)).toBe(false);
+    expect((await nextItem([], [owner]))?.hu).toBe(hu);
+
+    expect(await answer(a.id, { itemId: item.id, verdict: 'ok' })).toBe('saved');
     expect(await isVerified(kind, owner)).toBe(true);
+    expect((await answered(hu))[0]).toMatchObject({ hu, verdict: 'ok' });
+    await askAgain(item.contentHash);
+    expect(await isVerified(kind, owner)).toBe(false);
+    expect(await answered(hu)).toEqual([]);
+  });
+
+  it('settles a correction without changing the answer', async () => {
+    const { id } = await reviewer();
+    const hu = `Szép napot, ${randomUUID()}!`;
+    await importLines([hu]);
+    await answer(id, { itemId: (await rowOf(hu)).id, verdict: 'fix', note: 'n' });
+    // The sentence leaves the content: the correction stays until it is settled.
+    await importLines([]);
+    const mine = (await flagged()).find((f) => f.hu === hu)!;
+    expect(mine.places).toEqual([]);
+    await settle(mine.id);
+    expect((await flagged()).some((f) => f.hu === hu)).toBe(false);
+  });
+
+  it('confirms a sentence together with its translation', () => {
+    expect(wordingHash('Jó nap', 'Good day')).not.toBe(wordingHash('Jó nap', 'Good afternoon'));
+    expect(wordingHash('Jó nap', null)).toBe(wordingHash('Jó nap'));
+  });
+
+  it('refuses a write that was on its way when the role was taken away', async () => {
+    const user = await reviewer();
+    const hu = `Jó hétvégét, ${randomUUID()}!`;
+    await importLines([hu]);
+    const item = await rowOf(hu);
+    let writing!: Promise<unknown>;
+    // The request is held at the wording's lock, the role goes, and only then may it continue.
+    await getDb().transaction(async (tx) => {
+      await lockWording(tx, item.contentHash);
+      writing = recordReview(user.id, { itemId: item.id, state: '0.0', verdict: 'ok' });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      await setRole(user.email, 'learner');
+    });
+    expect(await writing).toBe('forbidden');
+    expect(await getDb().select().from(contentReviews).where(eq(contentReviews.contentHash, item.contentHash))).toEqual([]);
   });
 
   it('gives the role to an account, and takes it away', async () => {
-    const user = await reviewer();
+    const user = await getOrCreateUserByEmail(`role-${randomUUID()}@example.com`);
     const role = async () => (await getDb().select().from(users).where(inArray(users.id, [user.id])))[0];
     expect(canReview(await role())).toBe(false);
     expect(await setRole(` ${user.email.toUpperCase()} `, 'reviewer')).toBe(true);
