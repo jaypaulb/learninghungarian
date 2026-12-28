@@ -1,10 +1,10 @@
 import { and, eq, lte, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
-import { paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
+import { doneOf, paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
 import { getDb } from '$lib/server/db';
 import { examAttempts, exams, examSections, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress } from '$lib/server/db/schema';
 import { getPlacement } from '$lib/server/placement';
-import { getSetting } from '$lib/server/settings';
+import { getSetting, setSetting } from '$lib/server/settings';
 import { published } from '$lib/server/stories/stories';
 import { fromStart } from '$lib/server/today/current-lesson';
 
@@ -75,6 +75,14 @@ export async function goalCounts(userId: string, exam: PlanExam, level: Level): 
 }
 
 export const getPlan = (userId: string) => getSetting<ExamPlan | null>(userId, 'examPlan', null);
+
+/** A new starting level changes which lessons count, so the weekly comparison starts again from today. */
+export async function restartPlan(userId: string): Promise<void> {
+  const plan = await getPlan(userId);
+  if (!plan) return;
+  const done = doneOf(await goalCounts(userId, plan.exam, plan.level));
+  await setSetting(userId, 'examPlan', { ...plan, start: today(), done } satisfies ExamPlan);
+}
 
 /** The line of the Today page; null without a plan, after its date, or while the exams are switched off. */
 export async function todayPace(userId: string): Promise<string | null> {

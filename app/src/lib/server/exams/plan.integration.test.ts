@@ -5,6 +5,9 @@ import {
 } from '$lib/server/db/schema';
 import { useOwnDatabase } from '$lib/server/db/own-database';
 import { actions } from '../../../routes/exams/plan/+page.server';
+import { POST } from '../../../routes/api/placement/+server';
+import { today } from '$lib/exams/plan';
+import { setSetting } from '$lib/server/settings';
 import { savePlacement } from '$lib/server/placement';
 import { getPlan, goalCounts } from './plan';
 
@@ -77,5 +80,16 @@ describe('what the planner counts', () => {
     const request = new Request('http://localhost', { method: 'POST', body });
     expect(await actions.save({ locals: { user: { id: userId } }, request } as never)).toBeUndefined();
     expect(await getPlan(userId)).toMatchObject({ level: 'A2', done: { lessons: 0 } });
+
+    // A new starting level changes the lessons that count, so the comparison starts again; the same level leaves the plan alone.
+    const place = (level: string) =>
+      POST({ locals: { user: { id: userId } }, request: new Request('http://localhost', { method: 'POST', body: JSON.stringify({ level }) }) } as never);
+    await place('A1');
+    expect(await getPlan(userId)).toMatchObject({ start: today(), done: { lessons: 1 } });
+    await setSetting(userId, 'examPlan', { ...(await getPlan(userId))!, start: '2026-01-01' });
+    await place('A1');
+    expect(await getPlan(userId)).toMatchObject({ start: '2026-01-01', done: { lessons: 1 } });
+    await place('B1');
+    expect(await getPlan(userId)).toMatchObject({ start: today(), done: { lessons: 0 } });
   });
 });

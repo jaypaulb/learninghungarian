@@ -524,7 +524,7 @@
   {#snippet examPace()}
     <p>
       While you have a plan, the Today page shows one line under the greeting, for example “On pace for 12 June”. It is
-      worked out once a week.
+      worked out once a week. If a placement test changes your starting level, the comparison starts again from that day.
     </p>
   {/snippet}
   {#if !isSwitchedOff('/exams')}

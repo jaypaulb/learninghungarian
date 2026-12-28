@@ -27,6 +27,9 @@ export type Counts = Record<Kind, { total: number; done: number; minutesLeft: nu
 /** What is stored as the learner's setting `examPlan`. `done`: what was already done on `start`. */
 export type ExamPlan = { exam: PlanExam; level: Level; date: string; start: string; done: Record<Kind, number> };
 
+/** What is done now, as a plan stores it. */
+export const doneOf = (counts: Counts) => Object.fromEntries(KINDS.map((k) => [k, counts[k].done])) as Record<Kind, number>;
+
 export const TIGHT_MINUTES = 60;
 const MOCK_DAYS = 14;
 

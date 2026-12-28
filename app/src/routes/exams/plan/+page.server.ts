@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { addDays, dayName, ECL_DATES, isDate, KINDS, paceLine, PLAN_EXAMS, schedule, today, type ExamPlan, type Kind, type Level, type PlanExam } from '$lib/exams/plan';
+import { addDays, dayName, doneOf, ECL_DATES, isDate, paceLine, PLAN_EXAMS, schedule, today, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
 import { getPlan, goalCounts } from '$lib/server/exams/plan';
 import { setSetting } from '$lib/server/settings';
 
@@ -39,8 +39,7 @@ export const actions: Actions = {
     if (!isDate(date)) return refuse('Choose a date.');
     if (date <= now || date > addDays(now, 3 * 365)) return refuse(`Choose a date after ${dayName(now)}, at most 1,095 days (three years) ahead.`);
 
-    const counts = await goalCounts(locals.user.id, exam, level);
-    const done = Object.fromEntries(KINDS.map((k) => [k, counts[k].done])) as Record<Kind, number>;
+    const done = doneOf(await goalCounts(locals.user.id, exam, level));
     await setSetting(locals.user.id, 'examPlan', { exam, level, date, start: now, done } satisfies ExamPlan);
   },
   remove: async ({ locals }) => {
