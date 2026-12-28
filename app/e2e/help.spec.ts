@@ -267,8 +267,11 @@ test('manual: dictionary', async ({ page }) => {
     await page.getByRole('searchbox').fill('haz');
     await expect(page.getByRole('status')).toContainText('found for “haz”');
     await picture(page, 'dictionary', undefined, 'W08');
+    await page.goto(`${url}/dictionary/olvas`);
+    await picture(page, 'forms', page.getByRole('table', { name: 'Present' }), 'W09');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Dictionary' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tables of forms' })).toBeVisible();
   } finally {
     app.kill();
   }

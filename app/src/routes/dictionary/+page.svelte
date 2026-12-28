@@ -22,6 +22,7 @@
   <h1 class="text-2xl font-bold text-action">Dictionary <span lang="hu" class="font-normal text-text-muted">Szótár</span></h1>
   <p class="mb-6 mt-2 leading-relaxed">
     Type a word as you met it, with its endings and with or without accents, or an English word.
+    For verbs only, use the <a href="/conjugate" class="text-action underline">verb conjugator</a>.
   </p>
 
   <SearchBox bind:value={query} found={data.results}>

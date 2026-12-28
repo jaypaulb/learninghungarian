@@ -48,7 +48,7 @@
     <div class="mt-4 space-y-2 text-sm"><WordActions entryId={section.id} hasMeaning={section.glosses.length > 0} /></div>
   {/if}
 
-  <Forms pos={section.pos} />
+  <Forms {section} />
 
   {#if section.examples.length}
     <section aria-labelledby="{section.pos}-examples" class="mt-5">
