@@ -67,7 +67,7 @@ test.describe('signed in', () => {
     const right = await rightAnswer(page);
     await page.getByLabel('answer').fill('nem');
     await page.keyboard.press('Enter');
-    await expect(page.getByTestId('solution')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
     await page.getByLabel('answer').fill(right);
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('feedback')).toContainText('Correct!');
