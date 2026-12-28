@@ -12,8 +12,9 @@ import { lastMock } from './provider';
 import { tutorReply } from './tutor';
 
 vi.mock('./budget', async (original) => {
-  const actual = await original<typeof import('./budget')>();
-  return { ...actual, reserve: vi.fn(actual.reserve) };
+  // Stubbed: budget.integration.test.ts counts the same month's row, in the same database.
+  const free = async () => ({ id: null, month: '', usd: 0, price: { inPerMTok: 0, outPerMTok: 0 } });
+  return { ...(await original<typeof import('./budget')>()), reserve: vi.fn(free) };
 });
 
 const made: string[] = [];
