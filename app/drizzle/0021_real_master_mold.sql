@@ -20,8 +20,8 @@ CREATE TABLE IF NOT EXISTS "sentences" (
 	"en_licence_url" text NOT NULL,
 	"level" text,
 	CONSTRAINT "sentences_source_source_id_unique" UNIQUE("source","source_id"),
-	CONSTRAINT "sentences_credit_not_blank" CHECK (btrim("sentences"."author") <> '' and btrim("sentences"."source_id") <> '' and btrim("sentences"."licence") <> '' and btrim("sentences"."licence_url") <> ''
-        and btrim("sentences"."en_author") <> '' and btrim("sentences"."en_source_id") <> '' and btrim("sentences"."en_licence") <> '' and btrim("sentences"."en_licence_url") <> '')
+	CONSTRAINT "sentences_credit_not_blank" CHECK ("sentences"."author" ~ '\S' and "sentences"."source_id" ~ '\S' and "sentences"."licence" ~ '\S' and "sentences"."licence_url" ~ '\S'
+        and "sentences"."en_author" ~ '\S' and "sentences"."en_source_id" ~ '\S' and "sentences"."en_licence" ~ '\S' and "sentences"."en_licence_url" ~ '\S')
 );
 --> statement-breakpoint
 DO $$ BEGIN

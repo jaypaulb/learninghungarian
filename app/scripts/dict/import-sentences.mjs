@@ -2,15 +2,18 @@
 // and CC0). Run by command, never at container start; import the dictionary first.
 //   npm run dict:sentences:import -- --file <path.jsonl[.gz]> | --url <address> [--unless-full]
 // Sentences keep their id across imports; one that left the corpus is deleted.
+// Every pair needs an `ok` in content/wordlists/sentence-screening.tsv for its exact texts. A link stays
+// certain only in the dictionary revision the corpus was built with.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import pg from 'pg';
 import { LEVELS } from './levels.mjs';
+import { SCREENING_FILE, parseScreening, screenedOut } from './screen-sentences.mjs';
 import { LICENCE_URLS } from './sentence-licences.mjs';
 
-const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level', 'sourceUrl', 'licenceUrl', 'enSourceUrl', 'enLicenceUrl'];
+const FIELDS = ['hu', 'en', 'source', 'sourceId', 'author', 'licence', 'enSourceId', 'enAuthor', 'enLicence', 'level', 'sourceUrl', 'licenceUrl', 'enSourceUrl', 'enLicenceUrl', 'dictRevision'];
 const FULL = 5000;
 
 /** The rows of a corpus file. Throws unless every one carries its credit. */
@@ -31,11 +34,28 @@ export function parseSentences(/** @type {string} */ text) {
   return rows;
 }
 
-/** Inside the caller's transaction. Words the dictionary lacks are not linked. */
-export async function importSentences(/** @type {import('pg').ClientBase} */ client, /** @type {any[]} */ rows) {
+const readScreening = () => parseScreening(readFileSync(SCREENING_FILE, 'utf8'));
+
+/**
+ * Inside the caller's transaction. Words the dictionary lacks are not linked. Throws, before any
+ * change, if a pair was not judged `ok` as it stands.
+ */
+export async function importSentences(
+  /** @type {import('pg').ClientBase} */ client,
+  /** @type {any[]} */ rows,
+  screening = readScreening()
+) {
+  const out = rows.filter((r) => screenedOut(r, screening));
+  if (out.length) {
+    throw new Error(
+      `${out.length} of ${rows.length} sentences have no "ok" screening verdict for their texts ` +
+        `(first: Tatoeba ${out[0].sourceId}): nothing was changed.`
+    );
+  }
+  const dictionary = (await client.query("SELECT revision FROM dict_meta WHERE source = 'wiktionary-hu'")).rows[0]?.revision ?? null;
   const data = JSON.stringify(rows);
   const table = `jsonb_to_recordset($1) AS s(hu text, en text, source text, "sourceId" text, author text, licence text,
-    "enSourceId" text, "enAuthor" text, "enLicence" text, "licenceUrl" text, "enLicenceUrl" text, level text, words jsonb)`;
+    "enSourceId" text, "enAuthor" text, "enLicence" text, "licenceUrl" text, "enLicenceUrl" text, level text, words jsonb, "dictRevision" text)`;
   await client.query(
     `INSERT INTO sentences (hu, en, source, source_id, author, licence, licence_url, en_source_id, en_author, en_licence, en_licence_url, level)
      SELECT hu, en, source, "sourceId", author, licence, "licenceUrl", "enSourceId", "enAuthor", "enLicence", "enLicenceUrl", level FROM ${table}
@@ -56,14 +76,15 @@ export async function importSentences(/** @type {import('pg').ClientBase} */ cli
   );
   const links = await client.query(
     `INSERT INTO sentence_lemmas (sentence_id, entry_id, certain)
-     SELECT x.id, e.id, bool_or(w.certain) FROM ${table}
+     SELECT x.id, e.id, coalesce(bool_or(w.certain AND s."dictRevision" = $2), false) FROM ${table}
        JOIN sentences x ON x.source = s.source AND x.source_id = s."sourceId"
        CROSS JOIN jsonb_to_recordset(s.words) AS w(lemma text, pos text, certain boolean)
        JOIN dict_entries e ON e.lemma = w.lemma AND e.pos = w.pos AND e.retired_at IS NULL
      GROUP BY x.id, e.id`,
-    [data]
+    [data, dictionary]
   );
-  return { sentences: rows.length, links: links.rowCount, words: rows.reduce((n, r) => n + r.words.length, 0) };
+  const downgraded = rows.reduce((n, r) => n + (r.dictRevision === dictionary ? 0 : r.words.filter((/** @type {any} */ w) => w.certain).length), 0);
+  return { sentences: rows.length, links: links.rowCount, words: rows.reduce((n, r) => n + r.words.length, 0), downgraded };
 }
 
 async function main() {
@@ -94,6 +115,7 @@ async function main() {
       const stats = await importSentences(client, rows);
       await client.query('COMMIT');
       console.log(`Sentence import OK: ${stats.sentences} sentences, ${stats.links} of ${stats.words} word links found in the dictionary.`);
+      if (stats.downgraded) console.log(`${stats.downgraded} certain links are suggestions only: the corpus was built with another dictionary revision.`);
     } catch (e) {
       await client.query('ROLLBACK').catch(() => {});
       throw e;

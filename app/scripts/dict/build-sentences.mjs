@@ -19,7 +19,7 @@ import { LICENCE_URLS, sentenceUrl } from './sentence-licences.mjs';
 import { UD_POS } from './build-levels.mjs';
 import { readLines } from './import-kaikki.mjs';
 import { LEVELS, readLabelledLists, readLevelsFile } from './levels.mjs';
-import { SCREENING_FILE, parseScreening } from './screen-sentences.mjs';
+import { SCREENING_FILE, parseScreening, screenedOut } from './screen-sentences.mjs';
 
 const BASE = 'https://downloads.tatoeba.org/exports';
 const FILES = [
@@ -379,11 +379,9 @@ async function main() {
   console.log(`${pairs.length} pairs pass the checks that need no dictionary.`);
   const screening = parseScreening(existsSync(SCREENING_FILE) ? readFileSync(SCREENING_FILE, 'utf8') : '');
   const screened = pairs.filter((p) => {
-    const why = screening.excluded.get(p.sourceId);
-    if (why) drop(`screening: ${why}`);
-    else if (!values.unscreened && !screening.verdicts.has(`${p.sourceId} ${p.enSourceId}`)) drop('not screened yet');
-    else return true;
-    return false;
+    const why = screenedOut(p, screening, values.unscreened);
+    if (why) drop(why);
+    return !why;
   });
   // The look-up itself decides what is certain. It is TypeScript with the app's aliases, so Vite loads it.
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
@@ -403,10 +401,10 @@ async function main() {
 
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
-  /** @type {(typeof pairs[number] & { level: string, words: { lemma: string, pos: string, certain: boolean }[] })[]} */
+  /** @type {(typeof pairs[number] & { level: string, words: { lemma: string, pos: string, certain: boolean }[], dictRevision: string })[]} */
   const good = [];
   try {
-    const meta = (await client.query("SELECT entries FROM dict_meta WHERE source = 'wiktionary-hu'")).rows[0];
+    const meta = (await client.query("SELECT entries, revision FROM dict_meta WHERE source = 'wiktionary-hu'")).rows[0];
     if (!(meta?.entries > 20_000)) throw new Error('Import the full dictionary first: scripts/dev-setup.sh --with-dictionary');
 
     // Cheap first: a sentence with a word the dictionary lacks is not worth analysing.
@@ -445,7 +443,7 @@ async function main() {
       if (unsuitable) drop(unsuitable);
       else if (!ok) drop('a word that does not resolve to one dictionary word');
       else if (!level) drop('a word with no level');
-      else good.push({ ...pair, level, words: [...words.values()] });
+      else good.push({ ...pair, level, words: [...words.values()], dictRevision: meta.revision });
     }
   } finally {
     await client.end();

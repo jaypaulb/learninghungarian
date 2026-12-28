@@ -134,8 +134,9 @@ same four `en…` fields for the translation, which has its own author.
 **Screening.** `scripts/dict/screen-sentences.mjs` gives pairs to the Codex CLI, 150 at a time, with the
 instruction in `scripts/dict/screen-instruction.txt`: no insults, violence, sexual content, beliefs stated
 as fact, named real people or personal data; a faithful translation; correct Hungarian. Every verdict is in
-`content/wordlists/sentence-screening.tsv` by Tatoeba id, so a rebuild needs no model. A sentence with any
-verdict but `ok` is excluded, and a pair nobody has judged is not kept.
+`content/wordlists/sentence-screening.tsv` by Tatoeba id and a digest of both texts, so a rebuild needs no
+model and a pair edited upstream has to be judged again. A sentence with any verdict but `ok` is excluded,
+and a pair without an `ok` for its texts is neither built nor imported: the import refuses the whole file.
 
 The **level** stored is the level of the sentence's vocabulary: the highest among its words. Grammar is not
 graded, so an A1 sentence can use the conditional. A word spelled like an easier one counts as the easier one.
@@ -149,9 +150,15 @@ the form: exactly one reliable reading. Otherwise the language service's reading
 which `examplesFor` leaves out unless asked (`{ suggestions: true }`). A form with two readings of one word
 (`barátja`) and common homographs (`a`, `egy`, `az`) are therefore only suggestions.
 
-**Where it can be wrong.** The screening is a model's judgement: a second review of 300 random pairs of the
-first screened corpus still failed 13 (6 loose translations, 4 doubtful Hungarian, 3 mild insults). Names are
-mostly not in the dictionary, so most sentences with names are out.
+Certainty holds for the dictionary revision the corpus was built with (`dictRevision` on every row). Imported
+into any other dictionary, the sample one included, or one with no recorded revision, every link is a
+suggestion, and importing another dictionary revision later turns the links already there into suggestions.
+After a dictionary update, build and import the corpus again.
+
+**Where it can be wrong.** The screening is a model's judgement. A first, lenient pass left 13 of 300 random
+pairs failing a stricter review (4.3%), so the whole corpus was judged again with the present instruction; a
+fresh 300 then failed 1 (0.3%). The reviewer was the same model as the screener, so it shares its blind spots.
+Names are mostly not in the dictionary, so most sentences with names are out.
 
 **Rebuilding** (after the dictionary, the levels or a list changes; delete
 `~/.cache/magyarul/tatoeba/*.bz2 *.csv` first for a newer export):
@@ -166,7 +173,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-screened`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-strict`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 

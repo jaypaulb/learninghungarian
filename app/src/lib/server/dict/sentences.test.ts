@@ -13,7 +13,7 @@ import {
   wordsOf
 } from '../../../../scripts/dict/build-sentences.mjs';
 import { parseSentences } from '../../../../scripts/dict/import-sentences.mjs';
-import { SCREENING_FILE, parseAnswer, parseScreening } from '../../../../scripts/dict/screen-sentences.mjs';
+import { SCREENING_FILE, pairKey, parseAnswer, parseScreening, screenedOut, screeningLine } from '../../../../scripts/dict/screen-sentences.mjs';
 
 const lists = readBlocklists('content/wordlists');
 
@@ -97,14 +97,35 @@ describe('example sentence filter', () => {
 
 describe('the screening record', () => {
   it('excludes a sentence that any verdict rejects, and reads only whole answer lines', () => {
-    const { verdicts, excluded } = parseScreening('# note\n1\t2\tok\n3\t4\ttranslation\n');
-    expect(verdicts.get('1 2')).toBe('ok');
+    const pair = { sourceId: '1', enSourceId: '2', hu: 'A kutya ugat.', en: 'The dog barks.' };
+    const record = `# note\n${screeningLine(pair, 'ok')}3\t4\t0123456789abcdef\ttranslation\n`;
+    const { verdicts, excluded } = parseScreening(record);
+    expect(verdicts.get(pairKey(pair))).toBe('ok');
     expect([...excluded]).toEqual([['3', 'translation']]);
-    expect(() => parseScreening('1\t2\tfine')).toThrow(/bad line/);
+    expect(() => parseScreening('1\t2\tok')).toThrow(/bad line/);
+    expect(() => parseScreening('1\t2\t0123456789abcdef\tfine')).toThrow(/bad line/);
     expect([...parseAnswer('1 ok\n2 violence\n3 maybe\n9 ok\nok', 3)]).toEqual([
       [1, 'ok'],
       [2, 'violence']
     ]);
+  });
+});
+
+describe('a verdict', () => {
+  const pair = { sourceId: '1', enSourceId: '2', hu: 'A kutya ugat.', en: 'The dog barks.' };
+  const screening = parseScreening(screeningLine(pair, 'ok'));
+
+  it('holds for the texts that were judged, not for their ids', () => {
+    expect(screenedOut(pair, screening)).toBeNull();
+    for (const edited of [{ ...pair, hu: 'A kutya harap.' }, { ...pair, en: 'The dog bites.' }]) {
+      expect(screenedOut(edited, screening)).toMatch(/edited/);
+      expect(screenedOut(edited, screening, true)).toBeNull();
+    }
+  });
+
+  it('rejects a sentence under every translation once one pairing is rejected', () => {
+    const rejected = parseScreening(screeningLine(pair, 'ok') + screeningLine({ ...pair, enSourceId: '3' }, 'translation'));
+    expect(screenedOut(pair, rejected, true)).toBe('screening: translation');
   });
 });
 
@@ -126,7 +147,7 @@ describe('the committed sample', () => {
   it('holds only pairs judged suitable, with their links', () => {
     const { verdicts, excluded } = parseScreening(readFileSync(SCREENING_FILE, 'utf8'));
     for (const row of rows) {
-      expect(verdicts.get(`${row.sourceId} ${row.enSourceId}`), row.sourceId).toBe('ok');
+      expect(verdicts.get(pairKey(row)), row.sourceId).toBe('ok');
       expect(excluded.has(row.sourceId), row.sourceId).toBe(false);
       expect(row.sourceUrl).toBe(`https://tatoeba.org/en/sentences/show/${row.sourceId}`);
     }

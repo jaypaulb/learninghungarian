@@ -1,5 +1,5 @@
 {
-  "id": "59441a8b-40de-4cfa-b417-1d39124882b7",
+  "id": "bb52e5b3-2256-46fb-aba0-2ab943e4ebee",
   "prevId": "936f1a11-e775-4b6f-b2d0-c37725e8a0d6",
   "version": "7",
   "dialect": "postgresql",
@@ -2583,7 +2583,7 @@
       "checkConstraints": {
         "sentences_credit_not_blank": {
           "name": "sentences_credit_not_blank",
-          "value": "btrim(\"sentences\".\"author\") <> '' and btrim(\"sentences\".\"source_id\") <> '' and btrim(\"sentences\".\"licence\") <> '' and btrim(\"sentences\".\"licence_url\") <> ''\n        and btrim(\"sentences\".\"en_author\") <> '' and btrim(\"sentences\".\"en_source_id\") <> '' and btrim(\"sentences\".\"en_licence\") <> '' and btrim(\"sentences\".\"en_licence_url\") <> ''"
+          "value": "\"sentences\".\"author\" ~ '\\S' and \"sentences\".\"source_id\" ~ '\\S' and \"sentences\".\"licence\" ~ '\\S' and \"sentences\".\"licence_url\" ~ '\\S'\n        and \"sentences\".\"en_author\" ~ '\\S' and \"sentences\".\"en_source_id\" ~ '\\S' and \"sentences\".\"en_licence\" ~ '\\S' and \"sentences\".\"en_licence_url\" ~ '\\S'"
         }
       },
       "isRLSEnabled": false

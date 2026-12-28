@@ -619,10 +619,11 @@ export const sentences = pgTable(
   (t) => [
     unique().on(t.source, t.sourceId),
     // No sentence without its credit: the author, what the links are made of, and the licence.
+    // Each needs a character that is not white space: btrim() would let a tab through.
     check(
       'sentences_credit_not_blank',
-      sql`btrim(${t.author}) <> '' and btrim(${t.sourceId}) <> '' and btrim(${t.licence}) <> '' and btrim(${t.licenceUrl}) <> ''
-        and btrim(${t.enAuthor}) <> '' and btrim(${t.enSourceId}) <> '' and btrim(${t.enLicence}) <> '' and btrim(${t.enLicenceUrl}) <> ''`
+      sql`${t.author} ~ '\\S' and ${t.sourceId} ~ '\\S' and ${t.licence} ~ '\\S' and ${t.licenceUrl} ~ '\\S'
+        and ${t.enAuthor} ~ '\\S' and ${t.enSourceId} ~ '\\S' and ${t.enLicence} ~ '\\S' and ${t.enLicenceUrl} ~ '\\S'`
     )
   ]
 );

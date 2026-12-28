@@ -1,9 +1,10 @@
 // Has a second model judge every pair of a corpus, with screen-instruction.txt, and records each
-// verdict in content/wordlists/sentence-screening.tsv. The build keeps only pairs judged `ok`, so a
-// rebuild needs no model. Needs the Codex CLI, signed in.
+// verdict in content/wordlists/sentence-screening.tsv. The build and the import keep only pairs judged
+// `ok`, so a rebuild needs no model. A verdict holds for the two texts it was given for, not their ids. Needs the Codex CLI, signed in.
 //   node scripts/dict/screen-sentences.mjs <corpus.jsonl.gz> [--minutes 9]
 // Pairs already judged are skipped: run it again until it says nothing is left.
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { appendFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,23 +14,39 @@ import { gunzipSync } from 'node:zlib';
 
 export const SCREENING_FILE = new URL('../../content/wordlists/sentence-screening.tsv', import.meta.url);
 export const VERDICTS = ['ok', 'insult', 'violence', 'sexual', 'belief', 'person', 'data', 'translation', 'spelling'];
-const HEADER = '# Every example pair a second model has judged (scripts/dict/screen-instruction.txt).\n# Tatoeba id (Hungarian)\tTatoeba id (English)\tverdict: ok, or why it is excluded\n';
+const HEADER = '# Every example pair a second model has judged (scripts/dict/screen-instruction.txt).\n# Tatoeba id (Hungarian)\tTatoeba id (English)\tdigest of both texts\tverdict: ok, or why it is excluded\n';
 const SIZE = 150;
 const PARALLEL = 8;
 
-/** `huId enId` → verdict, and the Hungarian ids that any verdict excludes. */
+/** What a verdict belongs to: both ids and a digest of both texts, so an edit upstream voids it. */
+export function pairKey(/** @type {{ sourceId: string, enSourceId: string, hu: string, en: string }} */ pair) {
+  return `${pair.sourceId} ${pair.enSourceId} ${textDigest(pair.hu, pair.en)}`;
+}
+export const textDigest = (/** @type {string} */ hu, /** @type {string} */ en) => createHash('sha256').update(`${hu}\t${en}`).digest('hex').slice(0, 16);
+
+/** `pairKey` → verdict, and the Hungarian ids that any verdict excludes. */
 export function parseScreening(/** @type {string} */ text) {
   /** @type {Map<string, string>} */
   const verdicts = new Map();
   const excluded = new Map();
   for (const line of text.split('\n')) {
     if (!line || line.startsWith('#')) continue;
-    const [hu, en, verdict] = line.split('\t');
-    if (!/^\d+$/.test(hu) || !/^\d+$/.test(en) || !VERDICTS.includes(verdict)) throw new Error(`sentence-screening.tsv: bad line "${line}"`);
-    verdicts.set(`${hu} ${en}`, verdict);
+    const [hu, en, digest, verdict] = line.split('\t');
+    if (!/^\d+$/.test(hu) || !/^\d+$/.test(en) || !/^[0-9a-f]{16}$/.test(digest) || !VERDICTS.includes(verdict)) throw new Error(`sentence-screening.tsv: bad line "${line}"`);
+    verdicts.set(`${hu} ${en} ${digest}`, verdict);
     if (verdict !== 'ok') excluded.set(hu, verdict);
   }
   return { verdicts, excluded };
+}
+
+/**
+ * Why the screening record keeps a pair out, or null. A rejection of either pairing of a sentence holds.
+ * @param {Parameters<typeof pairKey>[0]} pair
+ */
+export function screenedOut(pair, /** @type {ReturnType<typeof parseScreening>} */ { verdicts, excluded }, unscreened = false) {
+  const why = excluded.get(pair.sourceId);
+  if (why) return `screening: ${why}`;
+  return unscreened || verdicts.get(pairKey(pair)) === 'ok' ? null : 'not screened, or edited since it was';
 }
 
 /** The numbered lines of an answer; anything else is left out, so that pair is asked again. */
@@ -43,6 +60,10 @@ export function parseAnswer(/** @type {string} */ text, /** @type {number} */ co
   return found;
 }
 
+/** One line of the screening record. */
+export const screeningLine = (/** @type {Parameters<typeof pairKey>[0]} */ pair, /** @type {string} */ verdict) =>
+  `${pairKey(pair).replaceAll(' ', '\t')}\t${verdict}\n`;
+
 /** One batch through Codex, in an empty folder and read-only: the sentences are untrusted text. */
 function ask(/** @type {string} */ instruction, /** @type {string} */ input) {
   const dir = mkdtempSync(join(tmpdir(), 'screen-'));
@@ -50,8 +71,8 @@ function ask(/** @type {string} */ instruction, /** @type {string} */ input) {
   return new Promise((resolve, reject) => {
     const child = execFile(
       'codex',
-      ['exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--ephemeral', '-C', dir, '-c', 'model_reasoning_effort="low"', '-o', out, instruction],
-      { timeout: 400_000, maxBuffer: 20_000_000 },
+      ['exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--ephemeral', '-C', dir, '-c', 'model_reasoning_effort="high"', '-o', out, instruction],
+      { timeout: 900_000, maxBuffer: 20_000_000 },
       (error) => {
         try {
           if (error) reject(new Error(`codex: ${error.message.slice(-600)}`));
@@ -82,7 +103,7 @@ async function main() {
     .split('\n')
     .filter(Boolean)
     .map((l) => JSON.parse(l))
-    .filter((r) => !verdicts.has(`${r.sourceId} ${r.enSourceId}`));
+    .filter((r) => !verdicts.has(pairKey(r)));
   console.log(`${todo.length} pairs to judge.`);
   const stop = Date.now() + Number(values.minutes ?? 1e6) * 60_000;
   let next = 0;
@@ -94,7 +115,7 @@ async function main() {
       const input = batch.map((r, i) => `${i + 1}\t${r.hu}\t${r.en}`).join('\n');
       try {
         const answer = parseAnswer(await ask(instruction, input), batch.length);
-        appendFileSync(file, [...answer].map(([n, v]) => `${batch[n - 1].sourceId}\t${batch[n - 1].enSourceId}\t${v}\n`).join(''));
+        appendFileSync(file, [...answer].map(([n, v]) => screeningLine(batch[n - 1], v)).join(''));
         judged += answer.size;
         console.log(`judged ${judged} of ${todo.length} (${[...answer.values()].filter((v) => v !== 'ok').length} of ${batch.length} excluded)`);
       } catch (e) {
