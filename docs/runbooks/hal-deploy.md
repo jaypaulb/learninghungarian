@@ -190,6 +190,21 @@ Include `compose/$HOSTNAME/nyolc-nlp.yml` as in section 3, set
 `NYOLC_NLP_BASE_URL=http://nyolc-nlp:8001` in `~/docker/.env`, copy the current
 `nyolc.yml` across, and start both services.
 
+## Speech service (`nyolc-tts`)
+
+Needed only once a feature speaks AI replies. Built and shipped like the app:
+
+```bash
+docker build -t nyolc-tts:latest services/tts
+docker save nyolc-tts:latest | ssh hal 'DOCKER_HOST= docker load'
+scp deploy/hal/nyolc-tts.yml hal:~/docker/compose/hal2020/nyolc-tts.yml
+```
+
+Then follow the header of `deploy/hal/nyolc-tts.yml`, add
+`- compose/$HOSTNAME/nyolc-tts.yml` to the include list, start `nyolc-tts`, and
+recreate `nyolc` so it picks up `NYOLC_TTS_BASE_URL`. Roll back by unsetting that
+variable: speaking then answers 503 and nothing else changes.
+
 ## 7. Backup
 
 ```bash
