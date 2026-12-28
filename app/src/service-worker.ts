@@ -85,20 +85,21 @@ async function page(request: Request, path: string): Promise<Response> {
 const kept = async (request: Request) =>
   (await (await caches.open(MINE)).match(request.url, { ignoreVary: true })) ?? (await caches.match(request.url, { ignoreVary: true }));
 
+const savedFile = (request: Request) =>
+  caches
+    .open(FILES)
+    .then((files) => files.match(request.url))
+    .catch(() => undefined);
+
 worker.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  // Saving a page fetches recordings too, and must get them from the site: that is not a player's request.
+  // Saving a page fetches recordings and pictures too, and must get them from the site: `destination` is empty then.
   if (request.destination === 'audio') {
-    event.respondWith(
-      caches
-        .open(FILES)
-        .then((files) => files.match(request.url))
-        .catch(() => undefined)
-        .then((file) => (file ? part(file, request.headers.get('range')) : fetch(request)))
-    );
+    event.respondWith(savedFile(request).then((file) => (file ? part(file, request.headers.get('range')) : fetch(request))));
   } else if (url.origin !== location.origin) return;
+  else if (request.destination === 'image' && url.pathname.startsWith('/img/')) event.respondWith(savedFile(request).then((file) => file ?? fetch(request)));
   else if (request.headers.has(SAVED_FOR)) // from askPage
     event.respondWith(savedFor(async () => request.headers.get(SAVED_FOR), url.pathname).then(({ copy, other }) => copy ?? other));
   else if (request.mode === 'navigate') event.respondWith(page(request, url.pathname));

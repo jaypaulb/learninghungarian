@@ -55,7 +55,7 @@
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 bind:this={heading} tabindex="-1" class="text-2xl font-bold text-action">Saved for offline</h1>
   <p class="mt-2 leading-relaxed">
-    These pages, with their recordings, open on this device without a connection. Answers you give there are sent when you are connected again.
+    These pages, with their recordings and pictures, open on this device without a connection. Answers you give there are sent when you are connected again.
   </p>
 
   {#if unsent}

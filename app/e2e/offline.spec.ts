@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
@@ -310,6 +311,23 @@ for (const [how, press] of [
     await expect(box(page).getByRole('alert')).toContainText(/not saved|account that is signed in has changed/);
     expect(await held(other)).toEqual({ pages: 0, events: 0, files: 0 });
   });
+
+test('a saved story keeps its pictures', async ({ page, context }) => {
+  // The pictures are not in git, so any will do; gone afterwards, as they are without a connection.
+  const body = readFileSync(new URL('../static/icons/icon-192.png', import.meta.url));
+  let there = true;
+  await context.route('**/img/**', (route) => (there ? route.fulfill({ contentType: 'image/png', body }) : route.abort()));
+  await save(page, '/read/story-picture-test');
+  there = false;
+  await goOffline(context, page);
+  await page.goto('/read/story-picture-test');
+  const pictures = page.locator('main').getByRole('img');
+  await expect(pictures).toHaveCount(2);
+  for (const picture of await pictures.all()) {
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(192);
+  }
+});
 
 test('without a connection, what is not saved says so', { tag: '@a11y' }, async ({ page, context }) => {
   await signUp(page);

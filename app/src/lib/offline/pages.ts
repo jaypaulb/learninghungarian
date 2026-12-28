@@ -2,7 +2,7 @@
 // worker that takes long, and a story's recordings on a slow connection do. The worker serves them.
 import { ACCOUNT_COOKIE, NOBODY, readCookie } from '$lib/account-marker';
 import { withBase, type Voice } from '$lib/voice';
-import { placesOf, recordingsIn } from './audio';
+import { placesOf, filesIn } from './audio';
 import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
 
 /** The list itself, saved along with the first page so that it opens without a connection too. */
@@ -53,16 +53,17 @@ async function store(item: Item, since: string, base: string | undefined, renew:
   const build = await buildOf(html);
 
   const cache = await caches.open(FILES);
-  const recordings = item.path === LIST ? [] : recordingsIn(html);
+  const wanted = item.path === LIST ? [] : filesIn(html);
   const files: string[] = [];
   let bytes = new Blob([html]).size;
   let missing = 0;
   let done = 0;
-  onProgress?.(0, recordings.length);
+  onProgress?.(0, wanted.length);
 
   async function fetchOne(path: string) {
+    const sound = path.startsWith('/audio/');
     for (const place of placesOf(path, item.voice)) {
-      const url = new URL(withBase(place, base), location.origin).href;
+      const url = new URL(sound ? withBase(place, base) : place, location.origin).href;
       const held = renew ? undefined : await cache.match(url);
       // no-cache: a new take keeps its address, and an older one may still be in the browser's own cache
       const res = held ?? (await fetch(url, { cache: renew ? 'no-cache' : 'default' }));
@@ -70,19 +71,19 @@ async function store(item: Item, since: string, base: string | undefined, renew:
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
       const blob = await res.blob();
       if ((await generation()) !== since) throw new Wiped();
-      if (!held) await cache.put(url, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } }));
+      if (!held) await cache.put(url, new Response(blob, { headers: { 'Content-Type': sound ? 'audio/mpeg' : blob.type } }));
       files.push(url);
       bytes += blob.size;
       return;
     }
-    missing++;
+    if (sound) missing++; // a picture has a text in its place
   }
-  const queue = [...recordings];
+  const queue = [...wanted];
   await Promise.all(
     Array.from({ length: AT_ONCE }, async () => {
       for (let path = queue.shift(); path; path = queue.shift()) {
         await fetchOne(path);
-        onProgress?.(++done, recordings.length);
+        onProgress?.(++done, wanted.length);
       }
     })
   );

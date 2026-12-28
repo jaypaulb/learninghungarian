@@ -1,7 +1,7 @@
 import { forVoice, type Voice } from '$lib/voice';
 
-/** The recordings a page or its data names, each once, as the content stores them (/audio/f/..). */
-export const recordingsIn = (text: string) => [...new Set(text.match(/\/audio\/[a-z0-9]+\/[\w-]+\.mp3/g) ?? [])];
+/** The recordings and pictures a page or its data names, each once: a recording as the content stores it (/audio/f/..). */
+export const filesIn = (text: string) => [...new Set(text.match(/\/audio\/[a-z0-9]+\/[\w-]+\.mp3|\/img\/[\w/-]+\.(?:webp|png|jpe?g|avif)/g) ?? [])];
 
 /** Where to look for a recording: the chosen voice may lack it, the stored address always exists. */
 export const placesOf = (path: string, voice: Voice) => [...new Set([forVoice(path, voice), path])];

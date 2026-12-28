@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     user ? learnerWords(user, story.id, story.sentences.flatMap((s) => s.tokens)) : {},
     user ? storyProgress(user, story.id) : null,
     storyEnding(story.id, user),
-    recordingSize(story.sentences)
+    recordingSize([story.sentences, story.sentences.map((s) => s.image && `/img/${s.image.file}`)])
   ]);
   return { story, words, progress, ending, offline: { version: story.contentVersion, bytes } };
 };

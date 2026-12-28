@@ -96,7 +96,7 @@
     <h2 class="text-lg font-semibold text-slate-800">What your device keeps for use without a connection</h2>
     <p>
       Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
-      offline”: the page as you saw it, which includes your email address if you were signed in, its recordings, and the
+      offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
       <a href="/offline" class="text-teal-700 underline">list of what you saved</a>. Pages saved in one account are never
       shown to another, and are removed when another account signs in. What you save without an account becomes the
       account’s that signs in next.

@@ -17,7 +17,7 @@
     titleEn,
     version,
     bytes
-  }: { path: string; /** Pages that go with it. Their recordings must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Of the recordings, where known. */ bytes: Record<Voice, number | null> } = $props();
+  }: { path: string; /** Pages that go with it. Their recordings and pictures must be among this page's. */ also?: string[]; title: string; titleEn?: string; version: number; /** Of the recordings and pictures, where known. */ bytes: Record<Voice, number | null> } = $props();
 
   let possible = $state(true); // until the browser says otherwise
   let ready = $state(false);
@@ -43,7 +43,7 @@
     progress = 'Saving…';
     try {
       saved = await savePage({ owner, path, title, titleEn, version, voice: $voice }, also, env.PUBLIC_AUDIO_BASE_URL, (n, of) => {
-        if (of) progress = `Saving… ${n} of ${of} recordings`;
+        if (of) progress = `Saving… ${n} of ${of} files`;
       });
       savedHere.set(true);
     } catch (e) {

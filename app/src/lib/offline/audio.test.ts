@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { megabytes, placesOf, recordingsIn } from './audio';
+import { megabytes, placesOf, filesIn } from './audio';
 import { fallbackPage } from './fallback';
 import { part } from './range';
 
 describe('recordings of a page', () => {
   it('finds each once, in the data and in the markup, also with another base address', () => {
     const html = '{audioUrl:"/audio/f/ab12.mp3"} <audio src="https://cdn.example/audio/f/ab12.mp3"> "/audio/n/x-1.mp3" /audio/f/no.txt';
-    expect(recordingsIn(html)).toEqual(['/audio/f/ab12.mp3', '/audio/n/x-1.mp3']);
+    expect(filesIn(html)).toEqual(['/audio/f/ab12.mp3', '/audio/n/x-1.mp3']);
+  });
+  it('finds the pictures', () => {
+    expect(filesIn('<img src="/img/stories/a-1.webp"> "/img/stories/a-1.webp" file:"stories/b.webp" /img/x.txt')).toEqual(['/img/stories/a-1.webp']);
   });
   it('tries the chosen voice first, then the stored address', () => {
     expect(placesOf('/audio/f/a.mp3', 'm')).toEqual(['/audio/m/a.mp3', '/audio/f/a.mp3']);

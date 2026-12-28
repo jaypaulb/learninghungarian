@@ -24,7 +24,7 @@ export type Waiting = { eventId: string; accountId: string; url: string; body: R
 
 type Rows = { pages: SavedPage; events: Waiting; meta: { key: string; value: string } };
 
-/** The recordings of all saved pages. */
+/** The recordings and pictures of all saved pages. */
 export const FILES = 'lh-files';
 /** Followed by the build's version. */
 export const SHELL = 'lh-shell-';
