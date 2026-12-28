@@ -2,7 +2,7 @@
 // on a copy of the built app set up as on the live site: production mode, no area switched on, no AI.
 import { copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
@@ -49,6 +49,10 @@ async function submit(page: Page, path: '/signup' | '/login', address: string) {
   await page.waitForURL('**/learn');
 }
 
+/** The picture is taken at two widths: keeps the element in view at both. */
+const keepInView = (element: Locator) =>
+  element.evaluate((e) => window.addEventListener('resize', () => e.scrollIntoView({ block: 'center' })));
+
 /** A wrong answer makes the exercise's words due for review at once. */
 const fail = async (page: Page, exerciseId: string) =>
   expect(
@@ -64,8 +68,7 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await page.goto(site.url + LESSON);
   await answer(page);
   await expect(exercise(page, 1)).toContainText('Correct!');
-  // the picture is taken at two widths: keep the exercise in view at both
-  await exercise(page, 1).evaluate((e) => window.addEventListener('resize', () => e.scrollIntoView({ block: 'center' })));
+  await keepInView(exercise(page, 1));
   await picture(page, 'lessons');
 
   await page.goto(`${site.url}/learn/a1-greetings`);
@@ -92,6 +95,7 @@ test('manual: a visitor’s answers and the account', async ({ page }) => {
   await page.goto(`${site.url}/account`);
   await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
   expect((await (await page.request.get(`${site.url}/account/export`)).json()).attemptLog).toHaveLength(1);
+  await keepInView(page.getByRole('button', { name: 'Delete my account' }));
   await picture(page, 'account');
 
   await page.getByRole('button', { name: 'Sign out' }).click();
@@ -144,6 +148,42 @@ test('manual: Today, review, the can-do list and the tutor, signed in', async ({
   await page.goto(`${site.url}/tutor`);
   await expect(page.getByTestId('tutor-unavailable')).toBeVisible();
   await picture(page, 'tutor');
+});
+
+test('manual: a passkey and a recovery code sign in', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true }
+  });
+  const address = email('passkey');
+  await submit(page, '/signup', address);
+  await page.goto(`${site.url}/account`);
+  await page.getByLabel('Current password').fill(PW);
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await page.getByLabel('Name this device').fill('My phone');
+  await page.getByRole('button', { name: 'Add a passkey' }).click();
+  const passkeys = page.getByTestId('passkeys');
+  await expect(passkeys.getByRole('listitem')).toContainText('My phone');
+  await keepInView(passkeys);
+  await picture(page, 'sign-in');
+  await page.getByRole('button', { name: 'Create recovery codes' }).click();
+  const code = await page.getByTestId('recovery-codes').getByRole('listitem').first().innerText();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(`${site.url}/login`);
+  await page.getByRole('button', { name: 'Use a passkey' }).click();
+  await page.waitForURL('**/learn');
+
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForURL(`${site.url}/`);
+  await page.goto(`${site.url}/login/recovery`);
+  await page.getByLabel('Email').fill(address);
+  await page.getByLabel('Recovery code').fill(code);
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.waitForURL('**/account/password');
 });
 
 test('/help is linked from the footer, shows every picture and is within the budget', async ({ page }) => {

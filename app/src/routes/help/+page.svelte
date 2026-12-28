@@ -15,6 +15,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ['tutor', 'Tutor'],
+    ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
   ];
@@ -152,18 +153,33 @@
   {/snippet}
   {@render section('tutor', 'tutor', 'The tutor page saying that the AI tutor is switched off at the moment.', tutor)}
 
-  {#snippet account()}
+  {#snippet signIn()}
     <p>
-      <a href="/account" class={link}>Your account</a> has two buttons. “Export my data” downloads everything
-      stored about you as one file. “Delete my account” asks once more, then removes the account and all its
-      data for good.
+      A passkey signs you in with your fingerprint, face or screen lock. To add one, open
+      <a href="/account" class={link}>your account</a>, type your password under “Confirm it is you”, name the
+      device and press “Add a passkey”. From then on, press “Use a passkey” when you sign in. Your password
+      keeps working.
     </p>
     <p>
-      Forgot your password? <a href="/forgot" class={link}>Ask for a new one</a>. It is sent by hand, usually
-      within a day or two.
+      Recovery codes are for the day you lose your password. Create them in the same place and save them: they
+      are shown once. Each one signs you in once, under
+      <a href="/login/recovery" class={link}>Use a recovery code</a>, and lets you choose a new password.
+    </p>
+    <p>
+      No codes? <a href="/forgot" class={link}>Ask for a new password</a>. It is sent by hand, usually within a
+      day or two, and it removes your passkeys and recovery codes.
     </p>
   {/snippet}
-  {@render section('account', 'account', 'The account page with the export and delete buttons.', account)}
+  {@render section('sign-in', 'sign-in', 'The account page with one passkey, named My phone, and the form to add another.', signIn)}
+
+  {#snippet account()}
+    <p>
+      At the end of <a href="/account" class={link}>your account</a> page, “Export my data” downloads what is
+      stored about you as one file, without the secrets you sign in with. “Delete my account” asks once more,
+      then removes the account and all its data for good.
+    </p>
+  {/snippet}
+  {@render section('account', 'account', 'The end of the account page, with the export and delete buttons.', account)}
 
   {#snippet credits()}
     <p>
