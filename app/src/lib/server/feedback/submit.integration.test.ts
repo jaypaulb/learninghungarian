@@ -46,6 +46,17 @@ describe.skipIf(!process.env.DATABASE_URL)('submitFeedback', () => {
     ).rejects.toThrow(/rate|too many/i);
   });
 
+  it('keeps the limit when more are sent at once', async () => {
+    const fresh = await getOrCreateUserByEmail(`feedback-${crypto.randomUUID()}@example.com`);
+    const sent = await Promise.allSettled(
+      Array.from({ length: 9 }, (_, i) => submitFeedback({ userId: fresh.id, message: `note ${i}`, consentContact: false }))
+    );
+    expect(sent.filter((r) => r.status === 'fulfilled')).toHaveLength(5);
+    for (const r of sent) if (r.status === 'rejected') expect(r.reason).toMatchObject({ code: 'rate_limited' });
+    const { rows } = await getDb().execute(sql`SELECT count(*)::int AS n FROM feedback WHERE user_id=${fresh.id}`);
+    expect(rows[0].n).toBe(5);
+  });
+
   it('strips control characters from the message', async () => {
     const { id } = await submitFeedback({
       userId,

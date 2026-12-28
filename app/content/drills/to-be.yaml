@@ -1,0 +1,99 @@
+id: drill-to-be
+title: "Is, are, or no word at all?"
+skill: to-be
+level: A1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: anna-teacher
+    ask: choice
+    hu: "Anna ___."
+    en: "Anna is a teacher."
+    options: ["tanár", "tanár van"]
+    answer: "tanár"
+    why: "What somebody is: no van."
+  - id: house-big
+    ask: choice
+    hu: "A ház ___."
+    en: "The house is big."
+    options: ["nagy", "nagy van"]
+    answer: "nagy"
+    why: "What something is like: no van."
+  - id: children-tired
+    ask: choice
+    hu: "A gyerekek ___."
+    en: "The children are tired."
+    options: ["fáradtak", "fáradtak vannak"]
+    answer: "fáradtak"
+    why: "What they are like: no vannak."
+  - id: peter-office
+    ask: choice
+    hu: "Péter ___."
+    en: "Péter is in the office."
+    options: ["az irodában van", "az irodában"]
+    answer: "az irodában van"
+    why: "Where somebody is: van stays."
+  - id: children-garden
+    ask: choice
+    hu: "A gyerekek a kertben ___."
+    en: "The children are in the garden."
+    options: ["vannak", "van"]
+    answer: "vannak"
+    why: "They are, with a place: vannak."
+  - id: i-hungarian
+    ask: choice
+    hu: "Én magyar ___."
+    en: "I am Hungarian."
+    options: ["vagyok", "van"]
+    answer: "vagyok"
+    why: "I am: vagyok."
+  - id: where-are-you
+    ask: choice
+    hu: "Te hol ___?"
+    en: "Where are you?"
+    options: ["vagy", "van", "vagyok"]
+    answer: "vagy"
+    why: "You are, to one person you know well: vagy."
+  - id: we-here
+    ask: choice
+    hu: "Mi itt ___."
+    en: "We are here."
+    options: ["vagyunk", "vannak", "vagytok"]
+    answer: "vagyunk"
+    why: "We are: vagyunk."
+  - id: where-are-you-all
+    ask: choice
+    hu: "Ti hol ___?"
+    en: "Where are you (plural)?"
+    options: ["vagytok", "vannak", "vagyunk"]
+    answer: "vagytok"
+    why: "You are, to several people you call te: vagytok."
+  - id: cold-today
+    ask: choice
+    hu: "Ma ___."
+    en: "It is cold today."
+    options: ["hideg van", "hideg vagyok"]
+    answer: "hideg van"
+    why: "It is cold is the set phrase hideg van."
+  - id: anna-well
+    ask: choice
+    hu: "Anna ___."
+    en: "Anna is well."
+    options: ["jól van", "jól"]
+    answer: "jól van"
+    why: "Jól (well) needs van."
+  - id: peter-was
+    ask: choice
+    hu: "Péter orvos ___."
+    en: "Péter was a doctor."
+    options: ["volt", "van"]
+    answer: "volt"
+    why: "In the past nothing is left out: volt."
