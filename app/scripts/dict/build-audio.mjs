@@ -42,6 +42,9 @@ export const FIRST_EXAMPLES = `SELECT DISTINCT ON (e.id) e.id AS entry_id, s.hu,
 /** A lone consonant letter: ElevenLabs answers it with an empty file, so it is not sent. */
 const unspeakable = (/** @type {string} */ text) => /^(?![aáeéiíoóöőuúüű])\p{L}$/iu.test(text);
 
+/** A part of a huge Wiktionary page, taken for a headword ("i/languages A to L"): not a word, so not spoken. */
+const pageName = (/** @type {string} */ text) => text.includes('/languages ');
+
 /**
  * Where a clip's download waits until it is listed. A recording's name says which recording it is,
  * credit included: after a dictionary import picks another file, the old download is not taken for it.
@@ -120,6 +123,7 @@ export function plan(manifest, words, examples, commons) {
   for (const { lemma, audio } of words) spellings.set(lemma, [...(spellings.get(lemma) ?? []), ...(audio ?? [])]);
   const usableWords = [];
   for (const [text, addresses] of spellings) {
+    if (pageName(text)) continue;
     const address = addresses.find((a) => commons[commonsTitle(a) ?? '']);
     if (address) {
       // Licence and author from the API; the file from the dictionary's address (commons.mjs).

@@ -56,6 +56,11 @@ describe('what audio is missing', () => {
     expect(plan({}, words, [], {}).jobs.map((j) => j.text)).toEqual(['a', 'ő']);
   });
 
+  it('never speaks the name of a part of a Wiktionary page', () => {
+    const words = ['i/languages A to L', 'hogyan jutok el a/az …'].map((lemma) => ({ lemma, audio: null }));
+    expect(plan({}, words, [], {}).jobs.map((j) => j.text)).toEqual(['hogyan jutok el a/az …']);
+  });
+
   it('keeps no download for an empty answer, so that the clip is bought again', async () => {
     const raw = join(mkdtempSync(join(tmpdir(), 'w12-')), 'alma.mp3');
     vi.stubGlobal('fetch', async () => new Response(new Uint8Array()));
