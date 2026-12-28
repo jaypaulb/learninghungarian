@@ -629,6 +629,9 @@ const hungarian = z
   .refine((s) => s === s.normalize('NFC'), 'accented letters must be single characters (Unicode NFC)')
   .refine((s) => s === s.trim(), 'no spaces at the start or end');
 
+/** A gloss that `stories:tokens` drafted and nobody has confirmed. The check and the import both refuse it. */
+export const isDraftGloss = (/** @type {string} */ g) => g.includes('??');
+
 export const storyTokenSchema = z
   .object({
     t: hungarian.pipe(z.string().regex(/^[\p{L}\p{N}]+(?:[-–'’.:][\p{L}\p{N}]+)*$/u, 'a token is one word, without the punctuation around it')),
