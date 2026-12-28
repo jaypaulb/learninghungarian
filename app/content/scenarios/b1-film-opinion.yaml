@@ -1,0 +1,37 @@
+id: b1-film-opinion
+title: Talking about a film
+level: B1
+register: informal
+setting: "You have just seen a film with a friend, and you are walking out of the cinema."
+aiRole: a friend who saw the film with you
+learnerRole: a cinema-goer talking about any film they know
+goals:
+  - say whether you liked the film
+  - give at least one reason
+  - "ask your friend about one part of the film (the ending or the music, for example)"
+  - agree or disagree with something your friend says
+opening:
+  hu: "Na, nekem egy kicsit hosszú volt. Neked hogy tetszett?"
+  en: "Well, I found it a bit long. How did you like it?"
+phrases:
+  - { hu: Nekem nagyon tetszett., en: I liked it a lot. }
+  - { hu: Őszintén szólva nekem nem tetszett., en: "To be honest, I didn't like it." }
+  - { hu: Szerintem egyáltalán nem volt hosszú., en: "I don't think it was long at all." }
+  - { hu: "A történet érdekes volt, de a végét nem értettem.", en: "The story was interesting, but I didn't understand the ending." }
+  - { hu: A főszereplő nagyon jól játszott., en: The lead actor was very good. }
+  - { hu: A zene volt benne a legjobb., en: The music was the best thing in it. }
+  - { hu: Neked tetszett a vége?, en: Did you like the ending? }
+  - { hu: "Igen, ebben egyetértek veled.", en: "Yes, I agree with you on that." }
+  - { hu: "Nem értek egyet, szerintem pont az volt a jó benne.", en: "I don't agree. I think that's exactly what was good about it." }
+  - { hu: Legközelebb nézzünk meg egy vígjátékot!, en: "Next time let's see a comedy!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson b1-news-current-events (Local news and giving your opinion)"
+  - "This course, lesson b1-hobbies-leisure (Hobbies, free time and invitations)"
+  - "ECL topic list for the level, https://eclexam.eu/topics/ (read 2026-12-28; topic only, own wording)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
