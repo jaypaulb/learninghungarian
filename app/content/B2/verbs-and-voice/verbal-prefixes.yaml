@@ -41,6 +41,7 @@ blocks:
         the prefix normally jumps in front of the helper, unless nem or a
         question word already stands there. The table shows the pattern.
   - type: table
+    lang: [en, hu, en]
     payload:
       headers: ["Situation", "Hungarian", "English"]
       rows:
@@ -89,6 +90,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: ["grammar:prefix-perfective", "vocab:elolvas"]
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "'Elolvastam a könyvet' means:"
       options:

@@ -27,6 +27,7 @@ blocks:
         vowels — exactly like English a/an, but for 'the'. The indefinite
         article ('a/an') is 'egy', the same word as the number one.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Hungarian", "English"]
       rows:
@@ -91,6 +92,7 @@ exercises:
     skills: [plural-after-numbers]
     type: mcq
     srs: ["grammar:plural-after-numbers"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'Three houses' in Hungarian:"
       options: ["három ház", "három házak", "házak három"]

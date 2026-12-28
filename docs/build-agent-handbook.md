@@ -91,6 +91,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
+| `npm run content:qa` (in `app/`) | [Content checks](content-authoring.md#content-checks-contentqa). `verify.sh` runs them, and says `PARTIAL` unless the language service and the full dictionary are there. |
 | `scripts/test-stack.sh up` | Builds and starts the app for browser tests. Also `down` and `status`. |
 | `source scripts/dev-env.sh` | Puts this worktree's settings in your shell. Needed before any `npm` command that uses the database or the browser. |
 

@@ -41,6 +41,7 @@ blocks:
         minden' (everything is getting more and more expensive). Adverbs
         compare too: jól (well) → jobban (better).
   - type: table
+    lang: [hu, hu, hu, en]
     payload:
       headers: ["Adjective", "Comparative", "Superlative", "English"]
       rows:
@@ -95,6 +96,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:superlative-leg"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which is 'the best' in Hungarian?"
       options: ["a legjobb", "a legjó", "a legjóbb"]

@@ -46,6 +46,7 @@ export function markingState(attempt: Attempt, aiOn: boolean): MarkingState {
   return scores.markingFailed ?? 'pending';
 }
 
+// An empty text needs no model to say so.
 const nothing: TaskMark = {
   corrections: [],
   praise: '',

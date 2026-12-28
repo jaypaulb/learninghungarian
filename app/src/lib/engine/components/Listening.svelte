@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = {
@@ -56,6 +56,8 @@
         <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">Show answer</button>
       {/if}
       {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+    <!-- Right but for punctuation: show how it is written. -->
+    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
     </div>
   {:else}
     <div class="mt-2 flex flex-wrap gap-2">

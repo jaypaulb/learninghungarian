@@ -1,5 +1,7 @@
 // The writing section of a mock exam. With the mock AI on the test stack; with the AI off, as on the
 // live site, on a copy of the app of its own.
+import { copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import pg from 'pg';
 import { test, expect, waitForHydration } from './helpers/test';
@@ -135,7 +137,8 @@ test('a finished exam is scored on the five criteria and judged', async ({ page 
   await first.getByText('A model answer').click();
   await expect(first.getByTestId('model-answer')).toContainText('átalakítót');
   await expectNoA11yViolations(page);
-  await shots(page, 'E07', 'result-scored', first);
+  await shots(page, 'E07', 'result-scored', first.getByTestId('scores'));
+  await shots(page, 'E07', 'result-scored-verdict', page.getByTestId('verdicts'));
 
   // Opening the result again asks the model for nothing.
   let asked = 0;
@@ -181,11 +184,21 @@ test.describe('with the AI off', () => {
     await expect(page.locator('[data-verdict="each"]')).toContainText('Passed');
     await expect(page.getByTestId('scores')).toHaveCount(0);
     await expect(page.getByTestId('ai-label')).toHaveCount(0);
+    await shots(page, 'E07', 'result-ai-off-verdict');
     const first = page.locator('[data-task="advice"]');
     await expect(first.getByTestId('self-check').getByRole('checkbox')).toHaveCount(10); // 4 points, length, 5 criteria
     await expect(first.getByTestId('model-answer')).toContainText('átalakítót');
     await expect(page.locator('[data-task="forum"]')).toContainText('0 words');
     await expectNoA11yViolations(page);
-    await shots(page, 'E07', 'result-ai-off', first);
+    await shots(page, 'E07', 'result-ai-off', first.getByTestId('self-check'));
+    // The manual's picture is this state: it is what the live site shows.
+    for (const width of [390, 1280]) {
+      copyFileSync(
+        fileURLToPath(new URL(`../../docs/screens/E07/result-ai-off-${width}.png`, import.meta.url)),
+        fileURLToPath(new URL(`../src/routes/help/screens/exams-${width}.png`, import.meta.url))
+      );
+    }
+    await page.goto(`${site.url}/help`);
+    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
   });
 });

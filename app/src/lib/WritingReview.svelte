@@ -54,7 +54,7 @@
   {:else}
     <p class="mt-4">No corrections were suggested.</p>
   {/if}
-  <p class="mt-4" data-testid="praise"><strong>Done well:</strong> {marking.praise}</p>
+  {#if marking.praise}<p class="mt-4" data-testid="praise"><strong>Done well:</strong> {marking.praise}</p>{/if}
 {/if}
 
 {#if scores}

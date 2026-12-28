@@ -28,6 +28,7 @@ blocks:
         thing you want in the accusative: 'Kérek egy sört.' (A beer, please.)
         Everything from the menu takes the -t ending you already know.
   - type: table
+    lang: [hu, en, hu]
     payload:
       headers: ["Hungarian", "English", "As object (-t)"]
       rows:
@@ -70,6 +71,7 @@ srsItems:
 exercises:
   - id: ex1
     type: mcq
+    lang: { prompt: quoted, options: en }
     payload:
       prompt: "The waiter asks 'Mit kér?'. What does it mean?"
       options: ["What would you like?", "How much is it?", "Where are you going?"]
