@@ -30,13 +30,13 @@ frames:
     tags: [1sg, indefinite, present]
     why: "Semmit (nothing, anything) as the object goes with the indefinite forms."
     fillers: { lát: see, hall: hear, kér: want, ért: understand, tud: know, csinál: do, mond: say, vesz: buy }
-  - id: you-a-letter
+  - id: you-a-message
     ask: form
-    hu: "Te ___ egy levelet?"
-    en: "Are you ___ a letter?"
+    hu: "Te ___ egy üzenetet?"
+    en: "Are you ___ a message?"
     pos: verb
     tags: [2sg, indefinite, present]
-    fillers: { ír: writing, olvas: reading, keres: looking for, küld: sending, vár: waiting for, hoz: bringing, visz: taking }
+    fillers: { ír: writing, olvas: reading, keres: looking for, küld: sending, vár: waiting for, hoz: bringing, kap: getting }
   - id: you-when
     ask: form
     hu: "Te mikor ___?"
@@ -104,13 +104,13 @@ frames:
     pos: verb
     tags: [2pl, indefinite, present]
     fillers: { dolgozik: work, lakik: live, tanul: study, énekel: sing, játszik: play, eszik: eat, ül: sit, vár: wait }
-  - id: children-a-song
+  - id: children-a-story
     ask: form
-    hu: "A gyerekek ___ egy dalt."
-    en: "The children are ___ a song."
+    hu: "A gyerekek ___ egy mesét."
+    en: "The children are ___ a story."
     pos: verb
     tags: [3pl, indefinite, present]
-    fillers: { énekel: singing, hallgat: listening to, tanul: learning, keres: looking for, választ: choosing, ír: writing, kér: asking for, játszik: playing }
+    fillers: { hallgat: listening to, olvas: reading, ír: writing, kér: asking for, választ: choosing, keres: looking for, tanul: learning }
   - id: anna-and-peter-now
     ask: form
     hu: "Anna és Péter most ___."
