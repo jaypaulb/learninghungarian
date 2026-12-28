@@ -271,7 +271,9 @@ const course = {
             : s.payload;
         await client.query(
           `INSERT INTO srs_items (id, kind, payload) VALUES ($1,$2,$3)
-           ON CONFLICT (id) DO UPDATE SET kind=$2, payload=$3`,
+           ON CONFLICT (id) DO UPDATE SET kind=$2, payload=$3,
+             -- A new front text is another word: the app links it again when it starts.
+             entry_id = CASE WHEN srs_items.payload->>'front' = $3::jsonb->>'front' THEN srs_items.entry_id END`,
           [s.id, s.id.split(':')[0], JSON.stringify(payload)]
         );
       }

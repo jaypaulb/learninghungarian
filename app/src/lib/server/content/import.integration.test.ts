@@ -25,7 +25,8 @@ async function snapshot() {
            -- stories.integration.test.ts adds and removes a story of its own while this runs
            (SELECT count(*) FROM exercises WHERE story_id IS NULL OR story_id='story-smoke-test') AS exercises,
            (SELECT count(*) FROM content_blocks) AS blocks,
-           (SELECT count(*) FROM srs_items) AS srs,
+           -- words/state.integration.test.ts does the same with cards of its own
+           (SELECT count(*) FROM srs_items WHERE id NOT LIKE 'dict:%' AND id NOT LIKE 'vocab:zz-%') AS srs,
            (SELECT provenance->>'contentHash' FROM lessons WHERE id='a1-smoke-test') AS hash`);
   return rows.rows[0];
 }
@@ -94,7 +95,7 @@ describe.skipIf(!process.env.DATABASE_URL)('content import', { timeout: 30_000 }
       lessons: (await db.execute(sql`SELECT to_jsonb(l) - 'created_at' - 'updated_at' AS r FROM lessons l WHERE id = ${lesson}`)).rows,
       exercises: (await db.execute(sql`SELECT to_jsonb(e) - 'created_at' - 'updated_at' AS r FROM exercises e WHERE lesson_id = ${lesson} ORDER BY position`)).rows,
       content_blocks: (await db.execute(sql`SELECT to_jsonb(b) - 'id' AS r FROM content_blocks b WHERE lesson_id = ${lesson} ORDER BY position`)).rows,
-      srs_items: (await db.execute(sql`SELECT to_jsonb(s) - 'created_at' AS r FROM srs_items s WHERE id IN
+      srs_items: (await db.execute(sql`SELECT to_jsonb(s) - 'created_at' - 'entry_id' AS r FROM srs_items s WHERE id IN
         (SELECT x.srs_item_id FROM exercise_srs_items x JOIN exercises e ON e.id = x.exercise_id WHERE e.lesson_id = ${lesson}) ORDER BY id`)).rows
     };
     await expect(JSON.stringify(dump, null, 2) + '\n').toMatchFileSnapshot('./fixture-rows.snapshot.json');

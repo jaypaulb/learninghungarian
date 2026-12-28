@@ -18,6 +18,7 @@
 
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { page } from '$app/stores';
   import { isSwitchedOff } from '$lib/features';
 
   let {
@@ -133,6 +134,12 @@
   {/if}
   {#if reading.level}
     <p><span class="rounded-full bg-info-tint px-2 py-0.5 text-xs font-semibold text-info-strong">Level {reading.level}</span> <span class="text-xs">our estimate</span></p>
+  {/if}
+  {#if $page.data.user && reading.entryId !== null && !reading.formOf}
+    <!-- Loaded only for a signed-in learner. -->
+    {#await import('./WordActions.svelte') then { default: WordActions }}
+      <WordActions entryId={reading.entryId} hasMeaning={reading.glosses.length > 0} />
+    {/await}
   {/if}
   {#if reading.entryPath && !isSwitchedOff(reading.entryPath)}
     <p><a href={reading.entryPath} class="inline-flex min-h-11 items-center font-semibold text-action underline">Dictionary page</a></p>

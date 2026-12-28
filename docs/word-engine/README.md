@@ -240,3 +240,17 @@ full dictionary: Codex divided them blind and agreed with 179 of the 180 the cod
 Known to be refused although they could be divided: `-hat/-het` with the subjunctive (`olvashassak`), the
 older `-nők` and `-ék` forms, and `-val/-vá` after a two-letter or double consonant (`heggyel`, `tollal`),
 where the spelling hides the stem.
+
+## What a learner knows
+
+`app/src/lib/server/words/state.ts`. `user_lemma_state` counts, per learner, word and sense, how often
+the word was met (`recordExposure`) and looked up (`recordReveal`, which starts the meetings again).
+`knownEntryIds` is the words the learner marked as known, plus the words with a review card 21 days or
+more out (`user_srs_state.interval_days`). Meeting a word never makes it known.
+
+A course card gets its word (`srs_items.entry_id`) when the app starts, after the content import, and
+only where the look-up is certain (`words/link.ts`). So restart the app after a dictionary import.
+A word added from the popover has the card `dict:<entry id>`, shared by all learners.
+
+`GET /api/words?entryId=`, `POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`,
+`POST /api/words/known` `{ entryId, known }`, `POST /api/words/deck` `{ entryId }`: signed in only.

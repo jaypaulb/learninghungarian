@@ -125,7 +125,7 @@ async function itemFor(word: string): Promise<string | null> {
     .select({ id: srsItems.id })
     .from(srsItems)
     .where(and(eq(srsItems.kind, 'vocab'), sql`lower(${srsItems.payload}->>'front') = lower(${word})`))
-    .orderBy(asc(srsItems.id))
+    .orderBy(sql`${srsItems.id} LIKE 'dict:%'`, asc(srsItems.id)) // the course's card first
     .limit(1);
   if (own.length) return own[0].id;
   const [entry] = await liveEntries(eq(dictEntries.lemma, word));
