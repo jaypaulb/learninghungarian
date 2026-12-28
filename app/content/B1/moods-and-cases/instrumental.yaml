@@ -36,6 +36,7 @@ blocks:
         someone) and beszél valakivel (talk to someone). 'Találkoztam Annával'
         means 'I met Anna'; there is no -t on Anna.
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Word", "+ -val / -vel", "English"]
       rows:
@@ -93,6 +94,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["grammar:instrumental-assimilation"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which form means 'with Péter'?"
       options: ["Péterrel", "Péterval", "Péterel"]

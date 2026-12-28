@@ -28,6 +28,7 @@ blocks:
         revolutions (forradalom): 15 March (1848) and 23 October (1956). The
         table also lists people and places you will hear named again and again.
   - type: table
+    lang: [hu, en]
     payload:
       headers: ["Name", "What it is"]
       audioColumns: [0]
@@ -49,6 +50,7 @@ blocks:
         hosts expect you to take off your shoes at the door, so watch what they
         do, or ask. Look the others in the eye when you drink a toast.
   - type: table
+    lang: [hu, en, en]
     payload:
       headers: ["Hungarian", "English", "When"]
       audioColumns: [0]
@@ -84,6 +86,7 @@ exercises:
   - id: ex1
     type: mcq
     srs: []
+    lang: { prompt: en, options: en }
     payload:
       prompt: "What does Hungary remember on 15 March?"
       options: ["the founding of the state", "the 1956 revolution", "the 1848 revolution"]
@@ -91,6 +94,7 @@ exercises:
   - id: ex2
     type: mcq
     srs: ["vocab:levegyem-a-cipomet"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "You arrive at a friend's flat and see a row of shoes by the door. What do you ask?"
       options: ["Levegyem a cipőmet?", "Jó étvágyat!", "Egészségünkre!"]
@@ -105,6 +109,7 @@ exercises:
   - id: ex4
     type: mcq
     srs: ["vocab:lanchid"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "Which bridge did Széchenyi István help to bring about?"
       options: ["a Szabadság híd (Liberty Bridge)", "a Lánchíd (Chain Bridge)", "az Erzsébet híd (Elisabeth Bridge)"]

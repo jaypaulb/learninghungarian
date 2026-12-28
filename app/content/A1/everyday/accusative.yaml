@@ -27,6 +27,7 @@ blocks:
         marks it with -t on the noun, which is why word order is so free.
         Whatever gets the -t is the thing acted upon.
   - type: table
+    lang: [hu, hu, en]
     payload:
       headers: ["Base", "Accusative", "Rule"]
       rows:
@@ -85,6 +86,7 @@ exercises:
   - id: ex5
     type: mcq
     srs: ["grammar:accusative-t"]
+    lang: { prompt: quoted, options: hu }
     payload:
       prompt: "Which word is the OBJECT in 'Péter látja a filmet'?"
       options: ["a filmet (it carries -t)", "Péter", "látja"]

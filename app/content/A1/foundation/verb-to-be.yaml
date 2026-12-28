@@ -28,6 +28,7 @@ blocks:
         person, when you say WHAT someone is (a teacher, tired, Hungarian),
         the verb disappears entirely.
   - type: table
+    lang: [hu, hu, hu]
     payload:
       headers: ["Person", "Form", "Example"]
       rows:
@@ -74,6 +75,7 @@ exercises:
   - id: ex3
     type: mcq
     srs: ["grammar:zero-copula"]
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "How do you say 'She is a teacher'?"
       options: ["Ő tanár.", "Ő van tanár.", "Ő tanár van."]

@@ -21,6 +21,7 @@ sources:
 defaultSkills: [inessive-superessive]
 blocks:
   - type: table
+    lang: [en, hu, hu]
     payload:
       headers: ["Meaning", "Endings", "Examples"]
       rows:
@@ -40,6 +41,7 @@ blocks:
       english: "I live in Budapest, but I work in London."
 srsItems:
   - id: "grammar:city-endings"
+    lang: { back: en }
     payload: { front: "in Budapest / in London", back: "BudapestEN but LondonBAN — Hungarian cities mostly -on/-en, foreign cities -ban/-ben" }
   - id: "vocab:asztal"
     payload: { front: "asztal", back: "table (az asztalon = on the table)" }
@@ -69,6 +71,7 @@ exercises:
       translation: "The coffee is on the table."
   - id: ex4
     type: mcq
+    lang: { prompt: en, options: hu }
     payload:
       prompt: "'At Péter's place':"
       options: ["Péternél", "Péterben", "Péteren"]
@@ -91,4 +94,5 @@ exercises:
   - id: ex7
     type: card_flip
     srs: ["grammar:city-endings"]
+    lang: { prompt: en }
     payload: { front: "Debrecenben — why -ben?", back: "a handful of Hungarian towns take -ban/-ben; learn city + ending together" }
