@@ -72,10 +72,10 @@ frames:
     options: ["Vendégtől", "Vendéggel", "Vendégként"]
     answer: "Vendégként"
     why: "In the role of a guest: -ként."
-  - id: works-as-ending
+  - id: works-as-hairdresser
     ask: choice
-    hu: "A nővérem fodrász___ dolgozik."
+    hu: "A nővérem ___ dolgozik."
     en: "My older sister works as a hairdresser."
-    options: ["-nak", "-ért", "-ként"]
-    answer: "-ként"
+    options: ["fodrásznak", "fodrászként", "fodrászért"]
+    answer: "fodrászként"
     why: "As, in a job: -ként."
