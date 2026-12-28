@@ -1,0 +1,215 @@
+id: story-szia-hello
+title: "Szia! Helló!"
+titleEn: "Hi! Bye!"
+level: A1
+series: budapest
+position: 7
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["mindegy"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Emma a ház előtt áll. Egy férfi jön."
+    en: "Emma is standing in front of the building. A man is coming."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "áll", g: "stands", lemma: "áll" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s2
+    hu: "– Szia!"
+    en: "\"Hi!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+  - id: s3
+    hu: "– Szia? De ez angolul „viszlát”!"
+    en: "\"'Szia'? But in English that means 'goodbye'!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "angolul", g: "in English", lemma: "angolul" }
+      - { t: "viszlát", g: "goodbye", lemma: "viszlát" }
+  - id: s4
+    hu: "De a férfi nem megy, hanem jön!"
+    en: "But the man isn't going. He is coming!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "hanem", g: "but instead", lemma: "hanem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+  - id: s5
+    hu: "– Ádám vagyok. Én is itt lakom."
+    en: "\"I'm Ádám. I live here too.\""
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "lakom", g: "I live", lemma: "lakik", parts: ["lak", "om"] }
+  - id: s6
+    hu: "– Emma vagyok, az új szomszéd."
+    en: "\"I'm Emma, the new neighbour.\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+  - id: s7
+    hu: "Emma és Ádám beszélgetnek."
+    en: "Emma and Ádám chat."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "beszélgetnek", g: "chat", lemma: "beszélget", parts: ["beszélget", "nek"] }
+  - id: s8
+    hu: "– Jaj, már nyolc óra! Helló!"
+    en: "\"Oh no, it's eight o'clock already! Bye!\""
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "nyolc", g: "eight", lemma: "nyolc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "Helló", g: "bye", lemma: "helló" }
+  - id: s9
+    hu: "– Helló? De ez angolul „szia”!"
+    en: "\"'Helló'? But in English that means 'hi'!\""
+    tokens:
+      - { t: "Helló", g: "hello", lemma: "helló" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "angolul", g: "in English", lemma: "angolul" }
+      - { t: "szia", g: "hi", lemma: "szia" }
+  - id: s10
+    hu: "De Ádám nem jön, hanem megy!"
+    en: "But Ádám isn't coming. He is going!"
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "hanem", g: "but instead", lemma: "hanem" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+  - id: s11
+    hu: "Emma nem ért semmit. Itt jön Kati néni."
+    en: "Emma doesn't understand anything. Here comes Auntie Kati."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ért", g: "understands", lemma: "ért", pos: "verb" }
+      - { t: "semmit", g: "anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s12
+    hu: "– Kati néni! Ádám jön: „szia”. Ádám megy: „helló”. Miért?"
+    en: "\"Auntie Kati! Ádám comes: 'szia'. Ádám goes: 'helló'. Why?\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "szia", g: "hi", lemma: "szia" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "helló", g: "bye", lemma: "helló" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+  - id: s13
+    hu: "– Jön? „Szia” vagy „helló”. Megy? „Szia” vagy „helló”. Mindegy!"
+    en: "\"Is he coming? 'Szia' or 'helló'. Is he going? 'Szia' or 'helló'. It doesn't matter!\""
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Szia", g: "hi / bye", lemma: "szia" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "helló", g: "hi / bye", lemma: "helló" }
+      - { t: "Megy", g: "goes", lemma: "megy" }
+      - { t: "Szia", g: "hi / bye", lemma: "szia" }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "helló", g: "hi / bye", lemma: "helló" }
+      - { t: "Mindegy", g: "it doesn't matter", lemma: "mindegy" }
+  - id: s14
+    hu: "Este jön David."
+    en: "In the evening, David arrives."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "David", g: "David", name: true }
+  - id: s15
+    hu: "– Szia, Emma!"
+    en: "\"Hi, Emma!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s16
+    hu: "– Szia, David! Helló, David!"
+    en: "\"Hi, David! Hello, David!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Helló", g: "hello", lemma: "helló" }
+      - { t: "David", g: "David", name: true }
+  - id: s17
+    hu: "– Most jövök vagy megyek?"
+    en: "\"Am I coming or going now?\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "jövök", g: "I come", lemma: "jön", parts: ["jöv", "ök"] }
+      - { t: "vagy", g: "or", lemma: "vagy", pos: "conj" }
+      - { t: "megyek", g: "I go", lemma: "megy", parts: ["megy", "ek"] }
+  - id: s18
+    hu: "– Mindegy!"
+    en: "\"It doesn't matter!\""
+    tokens:
+      - { t: "Mindegy", g: "it doesn't matter", lemma: "mindegy" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Ádám say when he comes?"
+      options: ["Szia!", "Helló!", "Viszlát!"]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Ádám say when he goes?"
+      options: ["Szia!", "Helló!", "Jó napot!"]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Emma hears \"Szia!\" and thinks of the English \"see ya\". What does she think Ádám is saying?"
+      options: ["Goodbye", "Hello", "Good morning"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Auntie Kati explain?"
+      options: ["\"Szia\" is only for coming.", "\"Helló\" is only for going.", "You can use either word when you come and when you go."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Én is itt lakom.", en: "I live here too." }
+  - { n: 2, hu: "Emma vagyok, az új szomszéd.", en: "I'm Emma, the new neighbour." }
+  - { n: 3, hu: "Mindegy!", en: "It doesn't matter!" }
+  - { n: 4, hu: "Emma nem ért semmit.", en: "Emma doesn't understand anything." }

@@ -1,0 +1,186 @@
+id: story-nevnap
+title: "Névnap"
+titleEn: "Name day"
+level: A1
+series: budapest
+position: 13
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["névnap", "virág"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "November van. Itt jön Ádám. Egy szép virágot hoz."
+    en: "It is November. Here comes Ádám. He is bringing a beautiful flower."
+    tokens:
+      - { t: "November", g: "November", lemma: "november" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "jön", g: "comes", lemma: "jön" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "virágot", g: "flower (object)", lemma: "virág", parts: ["virág", "ot"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s2
+    hu: "– Szia, Ádám! Milyen szép virág!"
+    en: "\"Hi, Ádám! What a beautiful flower!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "Milyen", g: "what", lemma: "milyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+  - id: s3
+    hu: "– Igen! Ma Katalin-nap van!"
+    en: "\"Yes! Today is Katalin Day!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "Katalin-nap", g: "Katalin Day", name: true }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s4
+    hu: "– Katalin? Ki az a Katalin?"
+    en: "\"Katalin? Who's this Katalin?\""
+    tokens:
+      - { t: "Katalin", g: "Katalin", name: true }
+      - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Katalin", g: "Katalin", name: true }
+  - id: s5
+    hu: "– Kati néni! Ma névnap van."
+    en: "\"Auntie Kati! Today is a name day.\""
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "névnap", g: "name day", lemma: "névnap" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s6
+    hu: "– Születésnap?"
+    en: "\"Birthday?\""
+    tokens:
+      - { t: "Születésnap", g: "birthday", lemma: "születésnap" }
+  - id: s7
+    hu: "– Nem! Névnap! Itt a naptár. Minden nap egy név. Ma Katalin."
+    en: "\"No! Name day! Here is the calendar. Every day, a name. Today it is Katalin.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Névnap", g: "name day", lemma: "névnap" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptár", g: "calendar", lemma: "naptár" }
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "Katalin", g: "Katalin", name: true }
+  - id: s8
+    hu: "– Aha! Akkor virág kell!"
+    en: "\"I see! Then we need a flower!\""
+    tokens:
+      - { t: "Aha", g: "I see", lemma: "aha" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "virág", g: "flower", lemma: "virág" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+  - id: s9
+    hu: "Este sok virág van a konyhában. Kati néni tortát hoz."
+    en: "In the evening there are a lot of flowers in the kitchen. Auntie Kati brings a cake."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "virág", g: "flowers", lemma: "virág" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s10
+    hu: "Mindenki tortát eszik."
+    en: "Everyone eats cake."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s11
+    hu: "Lili neveket keres a naptárban."
+    en: "Lili is looking for names in the calendar."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "neveket", g: "names (object)", lemma: "név", parts: ["nev", "ek", "et"] }
+      - { t: "keres", g: "looks for", lemma: "keres" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "naptárban", g: "calendar + in", lemma: "naptár", parts: ["naptár", "ban"] }
+  - id: s12
+    hu: "– Itt van Emma! Április!"
+    en: "\"Here is Emma! April!\""
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Április", g: "April", lemma: "április" }
+  - id: s13
+    hu: "– Apa, itt vagy te is! Dávid: december!"
+    en: "\"Dad, you're in here too! Dávid: December!\""
+    tokens:
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "Dávid", g: "Dávid", name: true }
+      - { t: "december", g: "December", lemma: "december" }
+  - id: s14
+    hu: "– December? Nagyon jó! Én is kérek tortát!"
+    en: "\"December? Very good! I'd like some cake too!\""
+    tokens:
+      - { t: "December", g: "December", lemma: "december" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Ádám bring a flower?"
+      options: ["It is Auntie Kati's birthday.", "It is Auntie Kati's name day.", "Auntie Kati is ill."]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is in the calendar?"
+      options: ["A name for every day", "A flower for every day", "Only birthdays"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which month is the name Dávid in?"
+      options: ["April", "November", "December"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Lili's dad ask for when he hears \"December\"?"
+      options: ["A flower", "Cake", "A calendar"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ma névnap van.", en: "Today is a name day." }
+  - { n: 2, hu: "Itt a naptár.", en: "Here is the calendar." }
+  - { n: 3, hu: "Én is kérek tortát!", en: "I'd like some cake too!" }

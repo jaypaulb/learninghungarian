@@ -1,0 +1,260 @@
+id: story-az-uj-osztaly
+title: "Az új osztály"
+titleEn: "The new class"
+level: A1
+series: budapest
+position: 5
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Szeptember van. Ma van az első nap az iskolában."
+    en: "It is September. Today is the first day at school."
+    tokens:
+      - { t: "Szeptember", g: "September", lemma: "szeptember" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+  - id: s2
+    hu: "Lili még új itt."
+    en: "Lili is still new here."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s3
+    hu: "– Hol van a harmadik osztály?"
+    en: "\"Where is class three?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s4
+    hu: "Itt egy ajtó. Az ajtó mögött kis gyerekek énekelnek."
+    en: "Here is a door. Behind the door, small children are singing."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "énekelnek", g: "sing", lemma: "énekel", parts: ["énekel", "nek"] }
+  - id: s5
+    hu: "– Elnézést! Ez a harmadik osztály?"
+    en: "\"Excuse me! Is this class three?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s6
+    hu: "– Nem, ez az első osztály!"
+    en: "\"No, this is class one!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s7
+    hu: "Itt a második ajtó. Az ajtó mögött nagy fiúk és lányok ülnek."
+    en: "Here is the second door. Behind the door, big boys and girls are sitting."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "fiúk", g: "boys", lemma: "fiú", parts: ["fiú", "k"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "lányok", g: "girls", lemma: "lány", parts: ["lány", "ok"] }
+      - { t: "ülnek", g: "sit", lemma: "ül", parts: ["ül", "nek"] }
+  - id: s8
+    hu: "– Elnézést! Ez a harmadik osztály?"
+    en: "\"Excuse me! Is this class three?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s9
+    hu: "– Nem, ez a nyolcadik osztály! Te nagyon kicsi vagy!"
+    en: "\"No, this is class eight! You are very small!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyolcadik", g: "eighth", lemma: "nyolcadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kicsi", g: "small", lemma: "kicsi" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+  - id: s10
+    hu: "Itt a harmadik ajtó."
+    en: "Here is the third door."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+  - id: s11
+    hu: "– Elnézést! Ez a harmadik osztály?"
+    en: "\"Excuse me! Is this class three?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+  - id: s12
+    hu: "– Igen! Jó reggelt! Te vagy Lili?"
+    en: "\"Yes! Good morning! Are you Lili?\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s13
+    hu: "– Igen, én vagyok. Van itt szabad hely?"
+    en: "\"Yes, that's me. Is there a free seat here?\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Van", g: "is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "hely", g: "seat", lemma: "hely" }
+  - id: s14
+    hu: "Egy lány mosolyog."
+    en: "A girl smiles."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "lány", g: "girl", lemma: "lány" }
+      - { t: "mosolyog", g: "smiles", lemma: "mosolyog" }
+  - id: s15
+    hu: "– Igen, itt van szabad hely! Nóra vagyok. Én is új vagyok."
+    en: "\"Yes, there's a free seat here! I'm Nóra. I'm new too.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "hely", g: "seat", lemma: "hely" }
+      - { t: "Nóra", g: "Nóra", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s16
+    hu: "– Te is új vagy? De jó!"
+    en: "\"You're new too? How nice!\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "De", g: "how", lemma: "de" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s17
+    hu: "Este Emma és Lili beszélgetnek."
+    en: "In the evening, Emma and Lili are talking."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "beszélgetnek", g: "talk", lemma: "beszélget", parts: ["beszélget", "nek"] }
+  - id: s18
+    hu: "– Milyen az új iskola, Lili?"
+    en: "\"What is the new school like, Lili?\""
+    tokens:
+      - { t: "Milyen", g: "what ... like", lemma: "milyen" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s19
+    hu: "– Ott sok ajtó van! Az első nem jó, a második nem jó. De a harmadik osztály nagyon jó!"
+    en: "\"There are many doors there! The first one is no good, and the second one is no good. But class three is very good!\""
+    tokens:
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "sok", g: "a lot of", lemma: "sok" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadik", g: "third", lemma: "harmadik" }
+      - { t: "osztály", g: "class", lemma: "osztály" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Which class is Lili looking for?"
+      options: ["Class one", "Class three", "Class eight"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is behind the second door?"
+      options: ["Older children", "Younger children", "The teachers"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How is Nóra like Lili?"
+      options: ["She is very small.", "She likes singing.", "She is new too."]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Lili think of her new class?"
+      options: ["It is very good.", "It is too big.", "It is no good."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Van itt szabad hely?", en: "Is there a free seat here?" }
+  - { n: 2, hu: "Én is új vagyok.", en: "I'm new too." }
+  - { n: 3, hu: "De jó!", en: "How nice!" }
+  - { n: 4, hu: "Milyen az új iskola?", en: "What is the new school like?" }
