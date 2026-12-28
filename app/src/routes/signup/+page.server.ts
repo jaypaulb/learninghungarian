@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { cleanEmail, emailError, passwordError, createUser } from '$lib/server/auth/credentials';
+import { cleanEmail, passwordError, createUser } from '$lib/server/auth/credentials';
+import { newEmailError } from '../../../scripts/email-address.mjs';
 import { signedAge, signedTime } from '$lib/server/auth/signed-time';
 import { createSession } from '$lib/server/auth/session';
 import { tooMany, record } from '$lib/server/auth/rate-limit';
@@ -27,7 +28,7 @@ export const actions: Actions = {
     if (tooMany(ipKey, 20, 60 * 60_000)) {
       return fail(429, { email, error: 'Too many sign-ups from here. Try again in an hour.' });
     }
-    const bad = emailError(email) ?? passwordError(password);
+    const bad = newEmailError(email) ?? passwordError(password);
     if (bad) return fail(400, { email, error: bad });
     if (await isScript(form)) {
       // A person can end up here too (no scripts yet, a password manager), so say that nothing was made,

@@ -47,11 +47,18 @@ export async function resolveFeedback(
         decision === 'accepted'
           ? 'we agreed and the fix is on its way into the course'
           : 'after review we decided to keep the current version';
-      await sendOutcomeEmail(
-        user.email,
-        'Your magyarul.nyolc.cc suggestion — outcome',
-        `Köszönjük! You suggested:\n\n> ${row.message}\n\nOutcome: ${outcome}.\n${note ? `Note: ${note}\n` : ''}\nEvery suggestion makes the course better — thank you.`
-      );
+      try {
+        await sendOutcomeEmail(
+          user.email,
+          'Your magyarul.nyolc.cc suggestion — outcome',
+          `Köszönjük! You suggested:\n\n> ${row.message}\n\nOutcome: ${outcome}.\n${note ? `Note: ${note}\n` : ''}\nEvery suggestion makes the course better — thank you.`
+        );
+      } catch (e) {
+        // Codes only: the error's text can quote the server, which may echo what was sent to sign in.
+        const { code, responseCode } = e as { code?: string; responseCode?: number };
+        console.error(`[outcome-email:failed] to=${user.email} code=${code} responseCode=${responseCode}`);
+        return { notified: false, unsentTo: user.email };
+      }
     }
   }
   return { notified: row.consentContact === 1 };
