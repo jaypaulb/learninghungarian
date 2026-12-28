@@ -149,7 +149,7 @@ sentences:
     en: "\"Still cold!\" he said. \"Maybe there's too much water.\""
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
-      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig" }
+      - { t: "mindig", g: "(always; with még: still)", lemma: "mindig", pos: "adv" }
       - { t: "hideg", g: "cold", lemma: "hideg" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Talán", g: "maybe", lemma: "talán" }
