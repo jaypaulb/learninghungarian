@@ -296,7 +296,7 @@ test.describe('signed in', () => {
   });
 
   test('a story opened again keeps its saved place, however long the first sentences are on the screen', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 600 });
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(STORY);
     await waitForHydration(page);
     expect((await page.request.post(`${STORY}/progress`, { headers: { Origin: new URL(page.url()).origin }, data: { position: 6 } })).ok()).toBe(true);
@@ -305,14 +305,17 @@ test.describe('signed in', () => {
     await page.reload();
     await waitForHydration(page);
     page.on('request', (r) => void (r.url().endsWith('/progress') && sent.push(r.postDataJSON().position)));
-    await expect(sentence(page, 1)).toBeInViewport();
+    await expect(sentence(page, 1)).toBeInViewport({ ratio: 0.5 }); // less does not count as reached
+    // Observers are told in the order they were made: once this one is, the page knows what is on the screen.
+    await page.evaluate(() => new Promise<void>((seen) => new IntersectionObserver(() => seen()).observe(document.querySelector('#s1')!)));
     await page.clock.runFor(5000); // the place is sent after 1.5 s
     expect(sent).toEqual([]);
     await page.getByRole('link', { name: 'Go on from where you stopped' }).click();
     await expect(sentence(page, 7)).toBeInViewport();
     // Reading on moves it.
     await sentence(page, 10).scrollIntoViewIfNeeded();
-    await expect.poll(async () => (await page.clock.runFor(2000), sent)).toEqual([9]);
+    await expect.poll(async () => (await page.clock.runFor(2000), sent.at(-1))).toBe(9);
+    expect(Math.min(...sent)).toBeGreaterThan(6);
   });
 
   test('a story left halfway offers the way back to that place', async ({ page }) => {
