@@ -1,0 +1,469 @@
+id: story-harom-varosbol-egy
+title: "Három városból egy"
+titleEn: "Three towns become one"
+level: B1
+series: hungary
+position: 16
+examTopic: everyday-life
+version: 1
+status: reviewed
+minutes: 6
+newWords: ["híd", "jég", "nővér", "főváros", "oroszlán"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul: the three sisters and what they say are invented, the dates and events are not"
+  - "Wikipedia, Széchenyi lánchíd (the journey to Vienna because of his father that the ice on the Danube stopped in the winter of 1820, his promise of a year's income for a bridge; the building from 1839; William Tierney Clark and Adam Clark; opened on 20 November 1849; the first permanent bridge between Buda and Pest; the stone lions of 1852): https://hu.wikipedia.org/wiki/Sz%C3%A9chenyi_l%C3%A1nch%C3%ADd"
+  - "Wikipedia, Budapest (the written history of the city begins with Roman Aquincum, founded about 89 in today's Óbuda; Pest, Buda and Óbuda united in 1873; the capital's day is 17 November; the name in Széchenyi's book of 1831): https://hu.wikipedia.org/wiki/Budapest"
+  - "Budapest Government Office, study guide of September 2026 (17 November 1873; Pest on the left bank, Buda and Óbuda on the right; 23 districts): https://kormanyhivatalok.hu/sites/default/files/2026-09/kiv_segedanyag_bfkh_honlapra_aug.pdf"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Volt egyszer három nővér a Duna partján: Óbuda, Buda és Pest."
+    en: "Once upon a time there were three sisters on the banks of the Danube: Óbuda, Buda and Pest."
+    tokens:
+      - { t: "Volt", g: "there was", lemma: "van" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "nővér", g: "sister", lemma: "nővér" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Duna", g: "Danube", name: true }
+      - { t: "partján", g: "on its bank", lemma: "part", parts: ["part", "já", "n"] }
+      - { t: "Óbuda", g: "Óbuda", name: true }
+      - { t: "Buda", g: "Buda", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Pest", g: "Pest", name: true }
+  - id: s2
+    hu: "Óbuda volt a legidősebb. Gyakran mesélt a rómaiakról, de a testvérei már nem figyeltek rá."
+    en: "Óbuda was the oldest. She often talked about the Romans, but her sisters no longer listened to her."
+    tokens:
+      - { t: "Óbuda", g: "Óbuda", name: true }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legidősebb", g: "oldest", lemma: "idős", parts: ["leg", "idős", "ebb"] }
+      - { t: "Gyakran", g: "often", lemma: "gyakran" }
+      - { t: "mesélt", g: "told stories", lemma: "mesél", parts: ["mesél", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rómaiakról", g: "about the Romans", lemma: "római", pos: "adj", parts: ["római", "ak", "ról"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "testvérei", g: "her sisters", lemma: "testvér", parts: ["testvér", "ei"] }
+      - { t: "már", g: "(no) longer", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "figyeltek", g: "paid attention", lemma: "figyel" }
+      - { t: "rá", g: "to her", lemma: "ő" }
+  - id: s3
+    hu: "Buda a hegyen lakott, és egy kicsit büszke volt. Pest a másik parton élt, és soha nem aludt."
+    en: "Buda lived on the hill, and was a little proud. Pest lived on the other bank, and never slept."
+    tokens:
+      - { t: "Buda", g: "Buda", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyen", g: "on the hill", lemma: "hegy", parts: ["hegy", "en"] }
+      - { t: "lakott", g: "lived", lemma: "lakik", parts: ["lak", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "büszke", g: "proud", lemma: "büszke" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Pest", g: "Pest", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "parton", g: "on the bank", lemma: "part", parts: ["part", "on"] }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "aludt", g: "slept", lemma: "alszik" }
+  - id: s4
+    hu: "– Olyan nagy a zaj nálad! – kiabálta Buda a másik partra."
+    en: "\"There's so much noise at your place!\" Buda shouted across to the other bank."
+    tokens:
+      - { t: "Olyan", g: "so", lemma: "olyan" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zaj", g: "noise", lemma: "zaj" }
+      - { t: "nálad", g: "at your place", lemma: "nála" }
+      - { t: "kiabálta", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t", "a"] }
+      - { t: "Buda", g: "Buda", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "partra", g: "to the bank", lemma: "part", parts: ["part", "ra"] }
+  - id: s5
+    hu: "– De nálad semmi sem történik! – kiabálta vissza Pest."
+    en: "\"But nothing ever happens at your place!\" Pest shouted back."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nálad", g: "at your place", lemma: "nála" }
+      - { t: "semmi", g: "nothing", lemma: "semmi" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "történik", g: "happens", lemma: "történik", parts: ["történ", "ik"] }
+      - { t: "kiabálta", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t", "a"] }
+      - { t: "vissza", g: "back", lemma: "vissza" }
+      - { t: "Pest", g: "Pest", name: true }
+  - id: s6
+    hu: "Állandó híd nem volt közöttük. Télen jég úszott a Dunán, és akkor nagyon nehéz volt átmenni."
+    en: "There was no permanent bridge between them. In winter ice floated on the Danube, and then it was very difficult to cross."
+    tokens:
+      - { t: "Állandó", g: "permanent", lemma: "állandó" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "közöttük", g: "between them", lemma: "közötte" }
+      - { t: "Télen", g: "in winter", lemma: "tél", parts: ["Tél", "en"] }
+      - { t: "jég", g: "ice", lemma: "jég" }
+      - { t: "úszott", g: "floated (swam)", lemma: "úszik", parts: ["úsz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Dunán", g: "on the Danube", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "akkor", g: "then", lemma: "akkor" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "difficult", lemma: "nehéz" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "átmenni", g: "to cross", lemma: "átmegy" }
+  - id: s7
+    hu: "1820 telén egy fiatal gróf, Széchenyi István Bécsbe akart utazni az apja miatt."
+    en: "In the winter of 1820 a young count, István Széchenyi, wanted to travel to Vienna because of his father."
+    tokens:
+      - { t: "1820", g: "1820", lemma: "1820" }
+      - { t: "telén", g: "in the winter of", lemma: "tele", parts: ["telé", "n"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fiatal", g: "young", lemma: "fiatal" }
+      - { t: "gróf", g: "count", lemma: "gróf" }
+      - { t: "Széchenyi", g: "Széchenyi", name: true }
+      - { t: "István", g: "István", name: true }
+      - { t: "Bécsbe", g: "to Vienna", name: true }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "utazni", g: "to travel", lemma: "utazik", parts: ["utaz", "ni"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "apja", g: "his father", lemma: "apa" }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+  - id: s8
+    hu: "De a jég miatt nem tudott átmenni a folyón. Várt és várt."
+    en: "But because of the ice he could not cross the river. He waited and waited."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jég", g: "ice", lemma: "jég" }
+      - { t: "miatt", g: "because of", lemma: "miatt" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudott", g: "could", lemma: "tud", pos: "verb", parts: ["tud", "ott"] }
+      - { t: "átmenni", g: "to cross", lemma: "átmegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "folyón", g: "(across) the river", lemma: "folyó", parts: ["folyó", "n"] }
+      - { t: "Várt", g: "he waited", lemma: "vár", parts: ["Vár", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s9
+    hu: "– Ha lesz itt egy híd, egy egész évi jövedelmemet odaadom érte! – mondta végül."
+    en: "\"If there is ever a bridge here, I'll give a whole year's income for it!\" he said in the end."
+    tokens:
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "lesz", g: "there will be", lemma: "lesz" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "évi", g: "of a year", lemma: "évi" }
+      - { t: "jövedelmemet", g: "my income (object)", lemma: "jövedelem" }
+      - { t: "odaadom", g: "I'll give", lemma: "odaad", parts: ["odaad", "om"] }
+      - { t: "érte", g: "for it", lemma: "ér", parts: ["ér", "t", "e"] }
+      - { t: "mondta", g: "he said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+  - id: s10
+    hu: "Csak 1839-ben kezdték építeni. Egy angol mérnök tervezte, és egy skót mérnök vezette a munkát."
+    en: "They only began to build it in 1839. An English engineer designed it, and a Scottish engineer led the work."
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "1839-ben", g: "in 1839", lemma: "1839", checked: "a number in figures with its case ending" }
+      - { t: "kezdték", g: "they began", lemma: "kezd", parts: ["kezd", "t", "ék"] }
+      - { t: "építeni", g: "to build", lemma: "épít", parts: ["épít", "eni"] }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "angol", g: "English", lemma: "angol" }
+      - { t: "mérnök", g: "engineer", lemma: "mérnök" }
+      - { t: "tervezte", g: "designed it", lemma: "tervez", parts: ["tervez", "t", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "skót", g: "Scottish", lemma: "skót" }
+      - { t: "mérnök", g: "engineer", lemma: "mérnök" }
+      - { t: "vezette", g: "led", lemma: "vezet", parts: ["vezet", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "munkát", g: "work (object)", lemma: "munka", parts: ["munká", "t"] }
+  - id: s11
+    hu: "1849. november 20-án készen volt a Lánchíd. A két nővér először fogta meg egymás kezét."
+    en: "On 20 November 1849 the Chain Bridge was ready. The two sisters held each other's hand for the first time."
+    tokens:
+      - { t: "1849", g: "1849", lemma: "1849." }
+      - { t: "november", g: "November", lemma: "november" }
+      - { t: "20-án", g: "on the 20th", lemma: "20.", checked: "a number in figures with its case ending" }
+      - { t: "készen", g: "ready", lemma: "kész", parts: ["kész", "en"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Lánchíd", g: "Chain Bridge", lemma: "lánchíd", pos: "noun" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nővér", g: "sister", lemma: "nővér" }
+      - { t: "először", g: "for the first time", lemma: "először" }
+      - { t: "fogta", g: "took", lemma: "fog", parts: ["fog", "t", "a"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
+      - { t: "egymás", g: "each other's", lemma: "egymás" }
+      - { t: "kezét", g: "hand (object)", lemma: "kéz" }
+  - id: s12
+    hu: "Később négy nagy oroszlán is érkezett a hídra. Kettő a budai végén ült le, kettő a pesti végén."
+    en: "Later four big lions arrived on the bridge too. Two sat down at the Buda end and two at the Pest end."
+    tokens:
+      - { t: "Később", g: "later", lemma: "későn" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "oroszlán", g: "lion", lemma: "oroszlán" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "érkezett", g: "arrived", lemma: "érkezik", parts: ["érkez", "ett"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hídra", g: "onto the bridge", lemma: "híd", parts: ["híd", "ra"] }
+      - { t: "Kettő", g: "two", lemma: "kettő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "budai", g: "of Buda", lemma: "budai" }
+      - { t: "végén", g: "at its end", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "ült", g: "sat", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "le", g: "down", lemma: "le" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pesti", g: "of Pest", lemma: "pesti" }
+      - { t: "végén", g: "at its end", lemma: "vég", parts: ["vég", "é", "n"] }
+  - id: s13
+    hu: "– Most már mindennap ihatunk együtt egy kávét – mondta Pest Budának. – A híd nem fél a jégtől."
+    en: "\"Now we can drink a coffee together every day,\" said Pest to Buda. \"The bridge isn't afraid of the ice.\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "mindennap", g: "every day", lemma: "mindennap" }
+      - { t: "ihatunk", g: "we can drink", lemma: "ihat" }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Pest", g: "Pest", name: true }
+      - { t: "Budának", g: "to Buda", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fél", g: "is afraid", lemma: "fél" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "jégtől", g: "of the ice", lemma: "jég", parts: ["jég", "től"] }
+  - id: s14
+    hu: "– Most már egy család vagyunk – mondta Buda. – Legyünk egy város is!"
+    en: "\"Now we're one family,\" said Buda. \"Let's be one city too!\""
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "család", g: "family", lemma: "család" }
+      - { t: "vagyunk", g: "we are", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Buda", g: "Buda", name: true }
+      - { t: "Legyünk", g: "let's be", lemma: "lesz" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "város", g: "city", lemma: "város" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s15
+    hu: "– Jó, de mi legyen a nevünk? – kérdezte Pest."
+    en: "\"All right, but what should our name be?\" asked Pest."
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "legyen", g: "should be", lemma: "lesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevünk", g: "our name", lemma: "név" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Pest", g: "Pest", name: true }
+  - id: s16
+    hu: "– Én vagyok a legszebb, tehát Buda!"
+    en: "\"I'm the most beautiful, so Buda!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legszebb", g: "most beautiful", lemma: "szép" }
+      - { t: "tehát", g: "so", lemma: "tehát" }
+      - { t: "Buda", g: "Buda", name: true }
+  - id: s17
+    hu: "– Nincs igazad! Én vagyok a legnagyobb, tehát Pest! – mondta a másik."
+    en: "\"You're wrong! I'm the biggest, so Pest!\" said the other."
+    tokens:
+      - { t: "Nincs", g: "there is not", lemma: "nincs" }
+      - { t: "igazad", g: "your truth (you are not right)", lemma: "igaz", parts: ["igaz", "ad"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legnagyobb", g: "biggest", lemma: "nagy", parts: ["leg", "nagy", "obb"] }
+      - { t: "tehát", g: "so", lemma: "tehát" }
+      - { t: "Pest", g: "Pest", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+  - id: s18
+    hu: "– Én pedig a legidősebb – mondta Óbuda, de senki sem hallotta."
+    en: "\"And I'm the oldest,\" said Óbuda, but nobody heard her."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legidősebb", g: "oldest", lemma: "idős", parts: ["leg", "idős", "ebb"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Óbuda", g: "Óbuda", name: true }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "(not)", lemma: "sem" }
+      - { t: "hallotta", g: "heard it", lemma: "hall", parts: ["hall", "ott", "a"] }
+  - id: s19
+    hu: "Széchenyi már 1831-ben leírta ezt a nevet egy könyvében: Budapest."
+    en: "Széchenyi had already written down this name in a book of his in 1831: Budapest."
+    tokens:
+      - { t: "Széchenyi", g: "Széchenyi", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "1831-ben", g: "in 1831", lemma: "1831", checked: "a number in figures with its case ending" }
+      - { t: "leírta", g: "wrote it down", lemma: "leír", parts: ["leír", "t", "a"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevet", g: "name (object)", lemma: "nevet", pos: "verb" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvében", g: "in his book", lemma: "könyv", parts: ["könyv", "é", "ben"] }
+      - { t: "Budapest", g: "Budapest", name: true }
+  - id: s20
+    hu: "1873. november 17-én a három városnak már közös vezetése volt. Megszületett az új főváros!"
+    en: "On 17 November 1873 the three towns already had one leadership together. The new capital was born!"
+    tokens:
+      - { t: "1873", g: "1873", lemma: "1873." }
+      - { t: "november", g: "November", lemma: "november" }
+      - { t: "17-én", g: "on the 17th", lemma: "17.", checked: "a number in figures with its case ending" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "városnak", g: "town (had)", lemma: "város", parts: ["város", "nak"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "közös", g: "common", lemma: "közös" }
+      - { t: "vezetése", g: "its leadership", lemma: "vezetés", parts: ["vezetés", "e"] }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Megszületett", g: "was born", lemma: "megszületik", parts: ["Megszület", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "főváros", g: "capital", lemma: "főváros" }
+  - id: s21
+    hu: "– Én hol vagyok a névben? – kérdezte szomorúan Óbuda."
+    en: "\"Where am I in the name?\" asked Óbuda sadly."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "névben", g: "in the name", lemma: "név", parts: ["név", "ben"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "Óbuda", g: "Óbuda", name: true }
+  - id: s22
+    hu: "A két nővér egymásra nézett. Erre nem gondoltak. – Te vagy a legidősebb – mondták végül. – Neked nem kell név, téged mindenki ismer."
+    en: "The two sisters looked at each other. They had not thought of that. \"You're the oldest,\" they said in the end. \"You don't need a name. Everybody knows you.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nővér", g: "sister", lemma: "nővér" }
+      - { t: "egymásra", g: "at each other", lemma: "egymás", parts: ["egymás", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Erre", g: "of this", lemma: "ez" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "gondoltak", g: "they thought", lemma: "gondol", parts: ["gondol", "t", "ak"] }
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "legidősebb", g: "oldest", lemma: "idős", parts: ["leg", "idős", "ebb"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "Neked", g: "you (for)", lemma: "neki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "téged", g: "you (object)", lemma: "te" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "ismer", g: "knows", lemma: "ismer" }
+  - id: s23
+    hu: "Ma Budapestnek huszonhárom kerülete van, és mindenki siet."
+    en: "Today Budapest has twenty-three districts, and everybody is in a hurry."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "Budapestnek", g: "Budapest (has)", name: true }
+      - { t: "huszonhárom", g: "twenty-three", lemma: "huszonhárom" }
+      - { t: "kerülete", g: "its district", lemma: "kerület", parts: ["kerület", "e"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+  - id: s24
+    hu: "Óbuda nem siet. Ül a parton, issza a kávéját, és a turistáknak a rómaiakról mesél."
+    en: "Óbuda is not in a hurry. She sits on the bank, drinks her coffee, and tells the tourists about the Romans."
+    tokens:
+      - { t: "Óbuda", g: "Óbuda", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "siet", g: "hurries", lemma: "siet" }
+      - { t: "Ül", g: "sits", lemma: "ül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parton", g: "on the bank", lemma: "part", parts: ["part", "on"] }
+      - { t: "issza", g: "drinks", lemma: "iszik" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéját", g: "her coffee (object)", lemma: "kávé", parts: ["kávé", "já", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "turistáknak", g: "to the tourists", lemma: "turista", parts: ["turistá", "k", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rómaiakról", g: "about the Romans", lemma: "római", pos: "adj", parts: ["római", "ak", "ról"] }
+      - { t: "mesél", g: "tells stories", lemma: "mesél" }
+  - id: s25
+    hu: "Ők végre figyelnek rá."
+    en: "At last they listen to her."
+    tokens:
+      - { t: "Ők", g: "they", lemma: "ők" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "figyelnek", g: "pay attention", lemma: "figyel", parts: ["figyel", "nek"] }
+      - { t: "rá", g: "to her", lemma: "ő" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért akart hidat Széchenyi István?"
+      options: ["Mert szerette a jeget.", "Mert nem tudott átmenni a Dunán.", "Mert Pesten lakott egy barátja."]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "A Lánchíd ___ lett kész."
+      options: ["1849-ben", "1873-ban", "1831-ben"]
+      correct: "1849-ben"
+  - id: "q3"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Melyik három városból lett Budapest?"
+      options: ["Buda, Pest és Bécs", "Pest, Óbuda és Szeged", "Buda, Pest és Óbuda"]
+      correctIndex: 2
+  - id: "q4"
+    type: "mcq"
+    lang: 
+      prompt: "hu"
+      options: "hu"
+    payload: 
+      prompt: "Miért szomorú Óbuda?"
+      options: ["Mert az ő neve nincs benne az új névben.", "Mert nincs hídja.", "Mert messze lakik a folyótól."]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Én hol vagyok a névben?", en: "Where am I in the name?" }
+  - { n: 2, hu: "Te vagy a legidősebb", en: "You're the oldest" }
+  - { n: 3, hu: "Nincs igazad!", en: "You're wrong!" }

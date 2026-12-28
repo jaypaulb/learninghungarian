@@ -31,6 +31,9 @@ test.describe('signed in', () => {
     await expect(page.locator('meta[name="description"]')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
+    // Only the last answer says that it ends the round: that is what counts a drill as completed.
+    const ends: boolean[] = [];
+    page.on('request', (r) => r.url().endsWith('/api/attempts') && ends.push(r.postDataJSON().endsRound));
     for (let n = 1; n <= 5; n++) {
       await expect(page.getByTestId('round-progress')).toHaveText(`${n} of 5`);
       await page.getByLabel('answer').fill(await rightAnswer(page));
@@ -39,6 +42,7 @@ test.describe('signed in', () => {
     }
     await expect(page.getByTestId('round-result')).toContainText('5 of 5 right first time');
     await expect.poll(async () => (await (await page.request.get('/account/export')).json()).attemptLog.length).toBe(5);
+    expect(ends).toEqual([false, false, false, false, true]);
 
     await page.getByRole('button', { name: /Suggest a correction/ }).click();
     await page.getByLabel(/What's wrong/).fill('A test suggestion.');
