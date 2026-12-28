@@ -47,18 +47,39 @@ export function usable(/** @type {any} */ info) {
   return { url: info.url, author, licence, sourceUrl: info.descriptionurl };
 }
 
+/** A longer wait than this ends the Commons part of the run: the next one goes on from there. */
+const MAX_HOLD = 15 * 60_000;
+export class CommonsStop extends Error {}
+
 let last = 0;
-/** One request, after a pause; a 429 or a server error is tried again. */
+/** Nothing is asked of Commons before this time, whichever request its answer was to. */
+let heldUntil = 0;
+
+const holdFor = (/** @type {string | null} */ header) => {
+  if (!header) return 0;
+  const seconds = Number(header);
+  return Number.isFinite(seconds) ? seconds * 1000 : Math.max(0, Date.parse(header) - Date.now()) || 0;
+};
+
+/**
+ * One request, after a pause; a refusal (429, 503, any Retry-After) holds every later request too,
+ * and it and other server errors are tried again. Throws `CommonsStop` when the hold is too long.
+ */
 export async function politeFetch(/** @type {string} */ url, pause = FILE_PAUSE) {
   for (let attempt = 1; ; attempt++) {
-    await new Promise((r) => setTimeout(r, Math.max(0, last + pause - Date.now())));
+    const stop = () => new CommonsStop(`Commons asks to wait until ${new Date(heldUntil).toISOString()}: run again after that.`);
+    if (heldUntil - Date.now() > MAX_HOLD) throw stop();
+    await new Promise((r) => setTimeout(r, Math.max(0, last + pause - Date.now(), heldUntil - Date.now())));
     last = Date.now();
     const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(60_000) });
-    const wait = Number(res.headers.get('retry-after')) || 5 * attempt;
-    // A long wait is Commons saying stop: the next run goes on from here.
-    if (res.ok || attempt === 5 || wait > 120 || (res.status !== 429 && res.status < 500)) return res;
-    console.log(`Commons answered ${res.status}: waiting ${wait} s.`);
-    await new Promise((r) => setTimeout(r, wait * 1000));
+    if (res.ok) return res;
+    const refused = res.status === 429 || res.status === 503 || res.headers.has('retry-after');
+    if (!refused && res.status < 500) return res;
+    const wait = holdFor(res.headers.get('retry-after')) || 5000 * attempt;
+    heldUntil = Date.now() + wait;
+    if (wait > MAX_HOLD) throw stop();
+    if (attempt === 5) return res;
+    console.log(`Commons answered ${res.status}: waiting ${Math.round(wait / 1000)} s.`);
   }
 }
 

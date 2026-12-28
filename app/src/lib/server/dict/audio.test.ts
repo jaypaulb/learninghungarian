@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { clipFor, plan, wordVoice } from '../../../../scripts/dict/build-audio.mjs';
-import { commonsTitle, usable } from '../../../../scripts/dict/commons.mjs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { clipFor, plan, rawName, wordVoice } from '../../../../scripts/dict/build-audio.mjs';
+import { CommonsStop, commonsTitle, politeFetch, usable } from '../../../../scripts/dict/commons.mjs';
 import { addClip } from '../../../../scripts/audio-manifest.mjs';
 import { makeClip } from '../../../../scripts/audio-synth.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
@@ -69,5 +69,50 @@ describe('what audio is missing', () => {
 
   it('gives the two voices to different words', () => {
     expect(new Set(['alma', 'körte', 'szilva', 'barack', 'meggy', 'dinnye'].map(wordVoice))).toEqual(new Set(['n', 'm']));
+  });
+});
+
+describe('a resumed build', () => {
+  const job = (file: string, author: string) => ({
+    voice: 'commons',
+    text: 'vár',
+    recording: { url: `https://upload.wikimedia.org/wikipedia/commons/6/6a/${file}`, author, licence: 'CC0', sourceUrl: file }
+  });
+
+  it('never takes the download of one recording for another', () => {
+    expect(rawName(job('A.ogg', 'Ann'))).toBe(rawName(job('A.ogg', 'Ann')));
+    expect(rawName(job('B.ogg', 'Ann'))).not.toBe(rawName(job('A.ogg', 'Ann')));
+    expect(rawName(job('A.ogg', 'Ben'))).not.toBe(rawName(job('A.ogg', 'Ann')));
+  });
+});
+
+describe('when Commons refuses', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('holds every request for as long as it asks, and stops when that is too long', async () => {
+    vi.useFakeTimers();
+    const at: number[] = [];
+    const answers = [429, 200, 429];
+    const waits = ['300', null, '3600'];
+    vi.stubGlobal('fetch', async () => {
+      at.push(Date.now());
+      const i = at.length - 1;
+      return new Response('', { status: answers[i], headers: waits[i] ? { 'retry-after': waits[i] } : {} });
+    });
+    const first = politeFetch('https://example.org/a', 0);
+    await vi.advanceTimersByTimeAsync(299_000);
+    expect(at).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect((await first).status).toBe(200);
+    expect(at[1] - at[0]).toBeGreaterThanOrEqual(300_000);
+    const second = expect(politeFetch('https://example.org/b', 0)).rejects.toThrow(CommonsStop);
+    await vi.advanceTimersByTimeAsync(10);
+    await second;
+    // The next recording is not asked for at all.
+    await expect(politeFetch('https://example.org/c', 0)).rejects.toThrow(CommonsStop);
+    expect(at).toHaveLength(3);
   });
 });

@@ -18,7 +18,7 @@ import { audioId, quotaCheck } from '../audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, clipName, hasVoice, loadManifest } from '../audio-manifest.mjs';
 import { KEY, api, makeClip, synth } from '../audio-synth.mjs';
 import { takeImportTurn } from '../import-lock.mjs';
-import { commonsInfo, commonsTitle, politeFetch } from './commons.mjs';
+import { CommonsStop, commonsInfo, commonsTitle, politeFetch } from './commons.mjs';
 
 const RAW_DIR = process.env.AUDIO_RAW_DIR ?? 'dist-audio/raw';
 /** What Commons said about each file, so that a second run does not ask again. */
@@ -257,6 +257,8 @@ async function main() {
         await make(j);
         inARow = 0;
       } catch (e) {
+        // Commons said stop: the recordings left wait for the next run, the other clips go on.
+        if (e instanceof CommonsStop) return console.log(e.message);
         skipped++;
         console.log(`  ! "${j.text}": ${/** @type {Error} */ (e).message.split('\n')[0]}`);
         if (++inARow >= 5) throw new Error('Five clips in a row failed: stopping. Run again later.');
