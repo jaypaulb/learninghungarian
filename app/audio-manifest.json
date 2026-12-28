@@ -658,6 +658,23 @@
    }
   ]
  },
+ "015b465102def4490820": {
+  "text": "– És ki írta a zenéjét?",
+  "chars": 23,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a50f62201c367557df7d4a857bc579ebeffd6cf272ec2467eb0f12a5ff55c7a7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5974b0e634e42937bc4f771d5b1c301044fb97d74934f510bba4b596aa621f8c",
+    "qa": "pass"
+   }
+  ]
+ },
  "016a70b39709d25715fa": {
   "text": "Április elseje van.",
   "chars": 19,
@@ -707,6 +724,23 @@
    {
     "voice": "m",
     "sha256": "d31554a256fe3ff61264de894a4132c5f7fe19fe78f6983603683f47857d4d6d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "018041964e122cb5ebe4": {
+  "text": "– Nagypapa, ki ez a bácsi? – kérdezi Zsófi.",
+  "chars": 43,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f0d9e51d14b803fedbeed9a958dd6c9a32cb28af896e93fba3f6e992587b0b03",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9df1659468baf90cf93ae3b8b3865e2f820dc476c7535fe995fa1595a73fff33",
     "qa": "pass"
    }
   ]
@@ -1282,6 +1316,23 @@
    }
   ]
  },
+ "0284ce67e78fd640693c": {
+  "text": "– Pali bácsi, nem nézte meg a naptárt? – nevet Sofia. – Jöjjön be, ma nekem van tejem!",
+  "chars": 86,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d3fd23c04978def86befaef91665cfbd85a9bc22010b009dd1bfc16e7637e582",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6c5e7d43c344e66ae91d22f29f2bc663404e0ed2e28c354947a74e36cf4ea440",
+    "qa": "pass"
+   }
+  ]
+ },
  "028777288f22ec9abb0d": {
   "text": "Holnap jön a tulaj.",
   "chars": 19,
@@ -1485,6 +1536,23 @@
    }
   ]
  },
+ "02e54f2d7bde24a96ac8": {
+  "text": "– És mikor lett király? – kérdezi Zsófi.",
+  "chars": 40,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a594ae202ebe511a46ab7459464e1481e4a2dd6734768132d4d7fa9f44faf85b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fb9aabaabfcf8bb16bfbfa8698a7946097b95653aa848e5114630f511f8f1023",
+    "qa": "pass"
+   }
+  ]
+ },
  "02e7f955d26905f79894": {
   "text": "megismerkedik",
   "chars": 13,
@@ -1640,6 +1708,23 @@
    {
     "voice": "m",
     "sha256": "97084e97d631a322ceb4d1ea3d89c7fbcc8eb5d5bfc49391293fe429abf8d35e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "032d0d9787bd50e45ed4": {
+  "text": "– Hát István! Ő a fia!",
+  "chars": 22,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a9d359f4d678040bc3ffc6b433ddcdccf7dc87df203f07bd7551c28193465177",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8d9046a980076e8bee21ddb7e69e1367a103fe7c36e710d38e8bb5c690f0bdae",
     "qa": "pass"
    }
   ]
@@ -1823,6 +1908,23 @@
    {
     "voice": "m",
     "sha256": "16157c8078788414a60e0fac88b8b6477ecd2ea75b792af5e8f85f8bd14ee40c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "038e51d6a1457d26cbd7": {
+  "text": "– Nem, sokat utazott! A második világháború végén külföldre vitték, és amerikai katonákhoz került.",
+  "chars": 98,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "26f52cb31397e2e156ffcbd84697d031008b12da9c7282815ec9c71ebefddf6a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d901ae612ea859ac9de9149dcfcc01366302a006f9b03a1d9b6a7629bd21f556",
     "qa": "pass"
    }
   ]
@@ -2915,6 +3017,23 @@
    }
   ]
  },
+ "05af6cc8cd64dc6acb24": {
+  "text": "– Szegény Egressy!",
+  "chars": 18,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "79536c71cf980841e4b26e7bae6d198760bb3d224a2a3fb2fc7180409d98d78e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "31b8823ff4eace0d2634bbbbc3f5a2c6d555fecf55531d0259432dddb74f2888",
+    "qa": "pass"
+   }
+  ]
+ },
  "05b0853c010c3e6248a9": {
   "text": "Tartsd az ajtót!",
   "chars": 16,
@@ -2964,6 +3083,23 @@
    {
     "voice": "n",
     "sha256": "33099259f5c22667d180b43c6165056d3c28706c6eb4db842056b9461f1a5ffd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "05cbb110910f64915eaf": {
+  "text": "– Istvánnak volt egy fia, Imre. Egy híres régi könyvben István tanácsokat ad neki.",
+  "chars": 82,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2e268780729a64b22b35cf1753f7ae0abe9161e5124481d639f6243677729d95",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5b45b95e73a282817636b67c0b38385976a39ad098be8192b74f1c6cc7544af2",
     "qa": "pass"
    }
   ]
@@ -3493,6 +3629,23 @@
    {
     "voice": "n",
     "sha256": "3d26ab46442f280129725bc923fda4847d88ea2071200913ee5ecadeef8fcc2d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "06d30bb01b6c4feb2733": {
+  "text": "Az osztály nevet, de az idegenvezető nem.",
+  "chars": 41,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2b02606825fc7b9ed58df44eede129764918cd1927a84f863e4f2626d71ec988",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e4aebf6bfe00dfe2e498b4ebd39e9251d2fe41ad1736a00931614d794af10a40",
     "qa": "pass"
    }
   ]
@@ -4443,6 +4596,23 @@
    {
     "voice": "m",
     "sha256": "c7550238609ee22f320d3cf17609c0e1f2ca0d7121f0a78a92af3bda4fa0bf69",
+    "qa": "pass"
+   }
+  ]
+ },
+ "08b72d32ab86a014daeb": {
+  "text": "– És az Országházban az ő koronája van?",
+  "chars": 39,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e0a63b65e91fa3ede0da580678e6b0e3a6e00d912372cdf59db00766aa6f0531",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8dbf549dbf0b30e4a09a1a8312a0438b223ea6a764cf7d1eeff987ea5e912670",
     "qa": "pass"
    }
   ]
@@ -6699,6 +6869,23 @@
    }
   ]
  },
+ "0cb0756ff0cf372433dd": {
+  "text": "– Igen. A zászlón a piros az erőt jelenti, a fehér a hűséget, a zöld pedig a reményt.",
+  "chars": 85,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f0a956712c6fc8f803dfc78ef64675aa32d4876ffb3a67676df4b0592e95904f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c3c4e47ca6c774b6829bf3738cd0a302da4bba7cfe0b8f6c2b525741ae034a8e",
+    "qa": "pass"
+   }
+  ]
+ },
  "0cb0cb60261b1f93b961": {
   "text": "Csak ön után.",
   "chars": 13,
@@ -6744,6 +6931,23 @@
    {
     "voice": "n",
     "sha256": "bf287272c8abc010aea1128ef5d6bd56a5f1855cc98707d036e1b5e3fc4f5470",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0cc553b09e97fbcc1da8": {
+  "text": "De nemsokára háború kezdődött. 1849-ben az orosz hadsereg is megtámadta az országot.",
+  "chars": 84,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "910f4332dd988da4953b8924ab13b12a539393c72f9df455f4143f0f42cd39fd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3de1385092b6757b39ce924f35380397c13ea977908def7fb4db6f5659c99a47",
     "qa": "pass"
    }
   ]
@@ -7598,6 +7802,24 @@
    {
     "voice": "n",
     "sha256": "c2fc7ca215ec269304fb41c5697603cdb00bf3c7a8c353c9879004022c52704e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0e6c12b0a5089a65b800": {
+  "text": "Sofia éppen kávét iszik, amikor kopognak. Pali bácsi áll az ajtóban.",
+  "chars": 68,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3e3ff2603615de6103b1b41b2ea8834c37e7ca8f0894c33d61617b6c1a4a853b",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "eab1c08e9b99152e8f3a0e6ecb9c9be1d56b523d485f07275e69097aaadc79b1",
     "qa": "pass"
    }
   ]
@@ -9650,6 +9872,23 @@
    }
   ]
  },
+ "124a054fc9bff6090a3f": {
+  "text": "– Talán ez csak egy szép történet. De a húsz aranyat tényleg ő kapta meg.",
+  "chars": 73,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a85956ca6a98b68c7905f95e98025f17b0cda7d8a1ae5fd286cf120f6b765d09",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4a394c6587784ecacd2d8d401816469fbd7de616e7044dd211835ae4ea3e9afe",
+    "qa": "pass"
+   }
+  ]
+ },
  "124a650b41742d8cee59": {
   "text": "röntgen",
   "chars": 7,
@@ -11139,6 +11378,23 @@
    }
   ]
  },
+ "14c6a11df16dd0bca8ec": {
+  "text": "A meccs végén kettő-kettő az eredmény, így mindketten örülnek. A stadionból a Duna partján sétálnak haza.",
+  "chars": 105,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e568d79ba1cb7a640b240062207d6cce020fb615aa0a928943d860e0d884b64f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e6da8dd3e05c9f15a381018938d0fb114246e16b68817ca7116648860f65fa4d",
+    "qa": "pass"
+   }
+  ]
+ },
  "14cff97123bd5648c5c8": {
   "text": "– Szia, Péter! De jó, hogy látlak itt az utcán! Hogy vagy?\n– Szia, Nóra! Jól, köszönöm. Az uszodából jövök.\n– Te úszol? Régen mindig futottál.\n– Igen, de fáj a térdem, ezért már nem futok. És te? Még a bankban dolgozol?\n– Nem, január óta egy iskolában dolgozom. Angolt tanítok kisgyerekeknek.\n– Az nehéz lehet! Hány gyerek van egy csoportban?\n– Tizenöt. Hangosak, de nagyon kedvesek. Sokat játszunk és énekelünk. És a családod hogy van?\n– Mindenki jól van. A kislányom már kétéves, és egész nap beszél.\n– Olyan nagy már? Nem hiszem el! Még a régi lakásban laktok?\n– Nem, az túl kicsi volt. Nyáron vettünk egy házat a város mellett. Három szoba van benne, és kertünk is van.\n– De jó! És autóval jársz dolgozni?\n– Nem, inkább vonattal. Autóval egy óra az út, vonattal csak húsz perc.\n– Értem. Figyelj, szombaton nálam vacsorázik néhány barátom. Van kedvetek jönni?\n– Szombaton sajnos nem tudunk, mert anyámhoz megyünk. De vasárnap van időnk.\n– Akkor gyertek vasárnap ebédre! Főzök valami finomat.\n– Köszönjük! De tudod, a feleségem nem eszik húst.\n– Nem baj, akkor gombás tésztát csinálok. Süteményt is sütök.\n– Nagyszerű! Akkor mi viszünk egy üveg bort. Hány órára menjünk?\n– Fél egyre. Tudod még a címemet?\n– Persze, Alma utca öt. A lift már jó?\n– Igen, de most a csengő rossz. Telefonálj, ha itt vagytok, és lemegyek!\n– Rendben. Akkor vasárnap találkozunk! Szia!\n– Szia, Péter!",
   "chars": 1378,
@@ -11507,6 +11763,23 @@
    }
   ]
  },
+ "15a321ec4b81f5e4fc82": {
+  "text": "Leülnek a konyhában, és kávét isznak, sok tejjel.",
+  "chars": 49,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "54c994050b4cc1ee89b168588b2b158a4b9ae633f49c840d50058b0da01f036e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3079783d0035ef3ab8f4a49f6199e8fa31a3baa6d441f4c60b3ca44ff6dc8cea",
+    "qa": "pass"
+   }
+  ]
+ },
  "15a70d83ca435172bcbf": {
   "text": "A tényleges ár alacsonyabb volt, mint gondoltam.",
   "chars": 48,
@@ -11868,8 +12141,8 @@
    {
     "voice": "m",
     "sha256": "14e5c0300b0fe7649e9694494ba1eb82e4091431f26cd98f2545f72017b1bb86",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -12972,6 +13245,23 @@
     "author": "Panda10",
     "licence": "CC BY-SA 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hu-senki.ogg",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1838a6ea3fa12e93b2a0": {
+  "text": "– 1956. október 23-án megint forradalom kezdődött. Az emberek szabadságot akartak.",
+  "chars": 82,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "be44a56bd7692dfc42b99ab588bf2c01ba27a2c7a3aa70619c822bff16f28ded",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1e8b31f0e9a09caf23b4ea852c4d0c3514768867a03dedaee9bd8fada3345e1b",
     "qa": "pass"
    }
   ]
@@ -15046,6 +15336,23 @@
    }
   ]
  },
+ "1c58e11a9bc41b268d81": {
+  "text": "– Igen! Január 22. a magyar kultúra napja, mert a Himnusz ezen a napon készült el.",
+  "chars": 82,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f8789418bc7263e14ecbcb595719d8862e978425328406dea7ca95e52d514311",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ba169ce2da7214bedfe63428b16612adf2e587b995c0669b1f66147ff4e827f",
+    "qa": "pass"
+   }
+  ]
+ },
  "1c5b333ef72fef1f7d15": {
   "text": "Szerintem Pécs a legszebb város Magyarországon.",
   "chars": 47,
@@ -15446,6 +15753,23 @@
    {
     "voice": "n",
     "sha256": "98f166e36b783d658ff70aeecd0bc612e36e86b340d19c0dd83e09cb1d67f9e4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1d027822f6a9053ec09b": {
+  "text": "– Most nem beszélünk! Ez a magyar himnusz! – mondja Dóra.",
+  "chars": 57,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "acabd7cec71e3e3f74183da52d4a5d9194cc1c07f8ff54ab37012a7bca7bec49",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a0460c3faf7ae09e2e860253943a76ee663494f5c57a161754f76995a9c0ff1b",
     "qa": "pass"
    }
   ]
@@ -16907,6 +17231,23 @@
    }
   ]
  },
+ "1fc416ea171b3a5a496b": {
+  "text": "– Aztán eszébe jutott az első tanára. Ő egyszer azt mondta neki: „Ha szent zenét írsz, először mindig a harangokra gondolj!”",
+  "chars": 124,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f152901adc5a3cea1e083c5d49073f0e4b98f767d60b6be55be93f2fdeb24f80",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0ba87bd1216646371b6aff23081326b65b7d0b697668e522bb3e089b7e3daf1e",
+    "qa": "pass"
+   }
+  ]
+ },
  "1fc7904afe392f214956": {
   "text": "vezet",
   "chars": 5,
@@ -17935,6 +18276,23 @@
    }
   ]
  },
+ "21c4dd155238bc18973c": {
+  "text": "– Ők is jelképek? – kérdezi Bence halkan.",
+  "chars": 41,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "69f54f8ce79f391cfaa29afdd774fafdb987a41aeb95ffc344df6a6172633ab8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c62770bc0a2516b18dfdaed5062adb05f26370239b2b7ce00894e26921b7680d",
+    "qa": "pass"
+   }
+  ]
+ },
  "21d925c4cb9c6eee0c58": {
   "text": "növekszik",
   "chars": 9,
@@ -18078,6 +18436,23 @@
    {
     "voice": "m",
     "sha256": "b89f61eac78b91e8172a69f43ce1540059cbb4c0789d80bd7aba1464ef8af656",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2201c9caa67d939dc9ec": {
+  "text": "Ma este magyar–angol meccs van, és Dóra meghívta Markot a stadionba.",
+  "chars": 68,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "97b0dfccf7aa9e2ffd93be90d14ec13e6bfb82da973c733191216925fbf3b240",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "60c94ae118684b7c3abb9acd19673285c23cd02aa2fe02c421d78a557c554823",
     "qa": "pass"
    }
   ]
@@ -18674,6 +19049,23 @@
    {
     "voice": "n",
     "sha256": "22627bc7dd95779388be9107637b33e50c23ca640c6a346ed2e93ff429520664",
+    "qa": "pass"
+   }
+  ]
+ },
+ "22fb5d301330a5f7d24e": {
+  "text": "Augusztusban Görgei Artúr tábornok letette a fegyvert.",
+  "chars": 54,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d1ad0cdaa1369c2412f242bc87f80598ac17c59557969bad03793387eb53f4d8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e9382a5fdd4a7e9d9e3e8aa009baeccff9ad9131ca97b6b58e6855129395c7b8",
     "qa": "pass"
    }
   ]
@@ -20112,6 +20504,23 @@
    }
   ]
  },
+ "2558f0f8d906643bb2a4": {
+  "text": "Este a Nemzeti Színházban a közönség egy idő után már zenét akart hallani, és népdalokat is énekeltek.",
+  "chars": 102,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "57e13942049171c4e96d26ec7ad16e8c6bef19f25154e171397c296a0ab41b31",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ed38463d4f27a8b15753d80a18ec69c8b970637e451ad4a136b4bee022e5ef25",
+    "qa": "pass"
+   }
+  ]
+ },
  "2561ba43f7887ea7b413": {
   "text": "viselkedik",
   "chars": 10,
@@ -20573,6 +20982,23 @@
    {
     "voice": "n",
     "sha256": "6e2bf38435399d55db2147a6d1c435a091b008a97860f714e9c8bb413c9497d6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "268113eef7dee0bdcea4": {
+  "text": "Március 15-én reggel Sofia tejet akar venni, de a bolt zárva van.",
+  "chars": 65,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a75afa1e07596c21c2026d90a8ba8bd1ee570f846dfed91284ea303f778e6620",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8333f083f9c0180ac4ced5275cdddda2d18cbbbe9b526d2f7bf39c134de24103",
     "qa": "pass"
    }
   ]
@@ -22649,6 +23075,23 @@
    }
   ]
  },
+ "2aa0c1ebc361a953c0c7": {
+  "text": "Sofia Spanyolországból jött, és egy kis magyar városban lakik.",
+  "chars": 62,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "01c161fa0eb93e8c250c6fa47715b2edea647deae681238889b315483fbaa921",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ea4f79dafcfe21adc900e22267f17624f49b9233f73e35857bf54cd8e61e0f4f",
+    "qa": "pass"
+   }
+  ]
+ },
  "2aa5816c95e526264a0b": {
   "text": "Óriási siker volt.",
   "chars": 18,
@@ -22669,6 +23112,23 @@
    {
     "voice": "n",
     "sha256": "daa236f61396a27b72b6f63418b28ac1da1d96d82d16f45b0cb5e20a6e043f43",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2aa79ded00d91b72f146": {
+  "text": "Dóra vár egy kicsit. – Erkel a csendben szinte hallotta a harangokat, és egy órán belül kész volt a zene.",
+  "chars": 105,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "59cd9cb2b8b0754a36a495e17b5f269414a33e7fbbabe4d62364d2b616abbdcc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2f85ef819e1caf2a1059b78496cf7ca2b65fca35bb8dca4e1ade7e469582c8f2",
     "qa": "pass"
    }
   ]
@@ -23840,6 +24300,40 @@
    }
   ]
  },
+ "2c7b29ccf8dd6f99e7b5": {
+  "text": "Otthon megáll a naptár előtt, és keresi a következő nemzeti ünnepet. Október 23.!",
+  "chars": 81,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c7366dcce91432a3ae1fe917865f01d400d5f69feb2a534ef1733c65fe81c429",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d6cac879d917bd41450e422ff83c144326103de0bade6d3aa87cd882e6300add",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2c7f9fd112d605db20bb": {
+  "text": "Október 6-án kivégezték Batthyány Lajost, Aradon pedig tizenhárom katonai vezetőt végeztek ki.",
+  "chars": 94,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "31ad8f72b85a4b04244460095c859b609404942f4c4e689c57acc9a1fbc91892",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ba4197022d9f81e3f26abcb2ad59c88a7b100ea259b7d811542f29571c98b7f",
+    "qa": "pass"
+   }
+  ]
+ },
  "2c88fcf2e239aa3ea665": {
   "text": "Május elsején nem dolgozunk.",
   "chars": 28,
@@ -24776,6 +25270,23 @@
    }
   ]
  },
+ "2e26169aead579ca6f9d": {
+  "text": "– Ennek a királynak sok dolga volt! Az ország keresztény lett, és István új törvényeket hozott.",
+  "chars": 95,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c0b21ff7bd9ed623b8e1e1cc42e248e50f3d128bdd335b27e9725a7d48def76",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "891d7440b49cffd429d8ee01813bc5d1696d5ed4555066da67fa5cf3ae92d7e7",
+    "qa": "pass"
+   }
+  ]
+ },
  "2e2727d99c4e35563e1f": {
   "text": "Eközben leszállt az éj.",
   "chars": 23,
@@ -25149,6 +25660,23 @@
    }
   ]
  },
+ "2ee8e26c6a58cb0d7cb1": {
+  "text": "Pali bácsi nevet. – Augusztusban nem hordok kabátot.",
+  "chars": 52,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "701c9a30f5723cb1b306f229ca95a3a2e4f4941e7dae9e2b7cdbfc39d7f285b6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ef39b84b42b38becec7c19423d8ca2ba34aedcfa3a56027720a506066c1cac8f",
+    "qa": "pass"
+   }
+  ]
+ },
  "2eea39252674597223bc": {
   "text": "Az eget felhők borítják.",
   "chars": 24,
@@ -25255,6 +25783,23 @@
    {
     "voice": "m",
     "sha256": "e74eefe163e73f964f7acf06c90e24a43d11f6ea11edcddb8cb3d1a956ed366a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "2f1e8ce0c3c19194994a": {
+  "text": "– Miért ilyen szomorú ez a dal? – kérdezi Mark halkan.",
+  "chars": 54,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bf791576eac3229692c508ec5b723283e984427deebf872ea9cd73bcd9954858",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f9cc15eaaf910b26e790e8425bf514268527282b3cc7e2c6d4b877754001e8e0",
     "qa": "pass"
    }
   ]
@@ -26059,8 +26604,8 @@
    {
     "voice": "m",
     "sha256": "be176a6a0adb82e0c493736b5f819a50ee11ab8c79c542f8e16cb855547ce228",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -26310,6 +26855,23 @@
    }
   ]
  },
+ "31078c1094471377f9b9": {
+  "text": "– Pali bácsi, miért van zárva a bolt? És miért van virág a kabátján?",
+  "chars": 68,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4673ca1ca0e2866155af19b5972610e02fe086320933d9a81d60ffc4cc1c0a80",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "12698ce9feca7a79e68a9737fdb7162f62d79a7db7c990e0b0d41546fe1a25fe",
+    "qa": "pass"
+   }
+  ]
+ },
  "3108e7fabd26e8355ddb": {
   "text": "Ő a barátnőm.",
   "chars": 13,
@@ -26547,6 +27109,23 @@
    }
   ]
  },
+ "315b7b6e4adc5eaf4817": {
+  "text": "– Például azt, hogy fogadja szívesen a vendégeket. A vendégek más nyelveket és más szokásokat hoznak magukkal.",
+  "chars": 110,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "936044dfc8e5c6b33eb6791162e5b7e503146614aa13628c2afba1a71446cc09",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "66d5d1ffbfbcd8815e2a34a164c9b084b6e4cd3646134ea84b4574bcd4f4be3e",
+    "qa": "pass"
+   }
+  ]
+ },
  "315d877b9730542c9d1b": {
   "text": "elmélet",
   "chars": 7,
@@ -26663,6 +27242,23 @@
    {
     "voice": "m",
     "sha256": "f06b9e4c8527ab5c5de67980008c78f694d511fcb728c4fa2ae75bf3db19b44e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "31915f41b165486a1dec": {
+  "text": "A meccs előtt az egész stadion feláll, és énekelni kezd.",
+  "chars": 56,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "37dba94ed0372f929474b070611b09608d22f825c7e285f9ed6a110eae39619f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f055dc44b1b9faf7182709761aca89703dd0311051001c25cb889f696ffeff43",
     "qa": "pass"
    }
   ]
@@ -27356,6 +27952,23 @@
    }
   ]
  },
+ "32e3611f9fdbe8de6e3b": {
+  "text": "– Az nem nemzeti ünnep – mondja Pali bácsi –, de a bolt akkor is zárva lesz. Vegyünk sok tejet!",
+  "chars": 95,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0cd1c149aba05a9a70376d3821cdb8b05837e87880a0c913f7a9dcb2eca43528",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b87d2b2cc8cf0f2efe26d8086081adc92a18f6301316980ecfe9078962030fa1",
+    "qa": "pass"
+   }
+  ]
+ },
  "32e3d6b0fa329fa89820": {
   "text": "– De még nincs nyolc óra harminc!",
   "chars": 33,
@@ -27384,6 +27997,23 @@
    {
     "voice": "n",
     "sha256": "df38fb3f1e622f8a1b2571f680b05a93d1a7db89e4b3512268be56b96254be2d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "32e4f9a6e43f3056194b": {
+  "text": "– Az emberek ezt kivágták, és a helyén csak egy lyuk maradt.",
+  "chars": 60,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a9dfd7b57880c68a83702d4f5dd5971823adeb68c0e16043a96f3d8872da242b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d8dedc9c17e5a3c67143a72c63da793b1efb80729af9d32d50cb4f684d456fd9",
     "qa": "pass"
    }
   ]
@@ -28035,6 +28665,23 @@
    }
   ]
  },
+ "33c08df46ab35f845c49": {
+  "text": "Később a tömeg Budára ment, és kiszabadította Táncsics Mihályt, aki az írásai miatt ült börtönben.",
+  "chars": 98,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "947a0124ea0e26734dcf1526eb4ea9dfd1f64be7cbfaf75871eae3b89766b678",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9c2fdeaa4029dd2c62bec33d415eca537973a90fb9f48519209e6a2f3d92f2ec",
+    "qa": "pass"
+   }
+  ]
+ },
  "33c7470036f5b883428a": {
   "text": "Megmutatom neked a lakást.",
   "chars": 26,
@@ -28592,6 +29239,23 @@
    {
     "voice": "n",
     "sha256": "8496c677d39be3245c9cb8e759e30ab5891beda07a560215b6b3f914d9d554c4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "34b80327c4443e853256": {
+  "text": "A korona mellett katonák állnak. Ők vigyáznak rá.",
+  "chars": 49,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "02ab2cda0f6f2dd3a864c5520692ef3dbc9d3f50eedecc744841cf6096e25e32",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b206e2d6a23f501dad169adafb2e8ad1c290ce2ee86f275550ea442ef052f3d6",
     "qa": "pass"
    }
   ]
@@ -31744,6 +32408,23 @@
    }
   ]
  },
+ "3a5993dea8e52782e7ab": {
+  "text": "– A törvény azt mondta, hogy minden tíz falu építsen együtt egy templomot.",
+  "chars": 74,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "91f6996f6cf54af029ffb4b1500756e4ab7ba30c0150df9edd0482a50b037127",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fdf05407e9ab650d20e77746420cfbe9988aff89ac379993ff55964ffa19b476",
+    "qa": "pass"
+   }
+  ]
+ },
  "3a6466d78a17bc3e002b": {
   "text": "kerít",
   "chars": 5,
@@ -32216,6 +32897,23 @@
    {
     "voice": "m",
     "sha256": "c5280bf833a1a3d43cae58da6179b9d18c0ee7b3be1e94d6e1f411134f3c85e7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3b9f5934d9414537cd19": {
+  "text": "– Akkor a korona új lakásba költözött! – mondja Bence.",
+  "chars": 54,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52be1ce281945313573236fa2df63892604fe2e7072503f51f093d878f935d32",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "361add48d333dc5a365564eb71345bb81baac505041a1468a450e145a8ea4dff",
     "qa": "pass"
    }
   ]
@@ -33532,12 +34230,29 @@
    {
     "voice": "f",
     "sha256": "942323b1fbc0216541999107a86421809dcf725f73c8db985cab3175a07fed50",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "d861a16a4e80387a051a2d464609f818a22a7e9b7d7d663579bc2119033c015a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3dad4e65e5f7e90497a1": {
+  "text": "– Este nagy tűzijáték lesz a folyónál. És gyere be, ma is van tejem!",
+  "chars": 68,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "db7d4cd1fe65c7b556753088a78fdb9eefba7d021f2357aad5a4e11ba63f5709",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "640d0d0ac1c5682c30d4bae4fac940437a99e0b6e55c2b9f7691bb00697a2207",
     "qa": "pass"
    }
   ]
@@ -33632,6 +34347,23 @@
    {
     "voice": "m",
     "sha256": "9eda525262ac9b5c9d80345ed0252ae04c459d9dbf1f08c386a0771489af444d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3de7e97888e958dadf09": {
+  "text": "– Van rajtuk pecsét? – kérdezte. – Pecsét nélkül nem lehet.",
+  "chars": 59,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7c506e43fc710a8620c4c46e73c8fef9ed0288c20c5a1c15d2e22b37d19c09ae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "aa62b7f56a63018b8e16173b52dec455e2830f4d5251a8304fc97fca7e3e6faa",
     "qa": "pass"
    }
   ]
@@ -34085,6 +34817,23 @@
    {
     "voice": "m",
     "sha256": "3bb3fbfb3b4b8d58d7e7a46dc9a65ef65fd88dd0ac49ab53ddb51596d93ef610",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3eb5135aef924d05cb45": {
+  "text": "– Később Vajk keresztény lett, és új nevet kapott: István. A felesége Gizella volt, egy bajor herceg lánya.",
+  "chars": 107,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6dca921d8874a651a64f997b2179e16bf56c46b29b8bfa08b6db16aa59449f9c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f0a0cf8bc7bce1681890e9bdac6e9dacab28458c45e1ae7c522195bc640a9010",
     "qa": "pass"
    }
   ]
@@ -34745,6 +35494,23 @@
    {
     "voice": "n",
     "sha256": "68070fca9dceb675bb2a4810e02c9f0e56b3c73164c4cf86adca836cc69d1ace",
+    "qa": "pass"
+   }
+  ]
+ },
+ "3fc7f3153687afa63519": {
+  "text": "– A korona a címeren is ott van, és a kereszt ott is ferde.",
+  "chars": 59,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "742080f6649f5f5729a38c72fc80819501d5e5dfe43d297b68d22da82ee0c293",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "84baede7135ee846160c5386fce4455e9c27d53636fcce1b15623514407f3d32",
     "qa": "pass"
    }
   ]
@@ -38507,6 +39273,23 @@
    }
   ]
  },
+ "46654c52397984f93e42": {
+  "text": "Pecsét persze nem volt. A pecsétet a cenzor adta, miután elolvasta a szöveget.",
+  "chars": 78,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ef3110f78edfd13d31eb600af37b3ac454d12af66fbec371661c3c5901988336",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dae48613443c7b4e8000e781d2662c73ccc1dd566ebee576357f006306844ead",
+    "qa": "pass"
+   }
+  ]
+ },
  "4668f87f347dd1d56dd1": {
   "text": "Miért nem nyilvános telefont használtál?",
   "chars": 40,
@@ -39705,6 +40488,23 @@
    }
   ]
  },
+ "48959b748e4b65b17978": {
+  "text": "– Vasárnap mindenkinek templomba kellett mennie. Csak az maradhatott otthon, aki a tűzre vigyázott.",
+  "chars": 99,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3c2accdc4c90a97d8fe1cf9cad43cefaa27812456e8ba5ac1f597388d3f16dce",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "40a6f80971a994d3c3e76133472cf439de2a5add313fe75cf06781264f987d4a",
+    "qa": "pass"
+   }
+  ]
+ },
  "4895cad1b61d7d0cf4d7": {
   "text": "A maga módján gyönyörű az ősz.",
   "chars": 30,
@@ -39725,6 +40525,23 @@
    {
     "voice": "m",
     "sha256": "89c5eff0fe81f80dc049fe086f30bda0b28cae016164194ea2e560b46675b862",
+    "qa": "pass"
+   }
+  ]
+ },
+ "48ab16babe8182138ff8": {
+  "text": "– Mindig itt volt? – kérdezi.",
+  "chars": 29,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "773e5187664269f40e864edc8c6a023fd7c395bce7f5c316a6a244c518ccd80b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "04e8af2a8b364f437bec54ea1ccfd97291748eb095dca6bcd353d20b29f8e3dd",
     "qa": "pass"
    }
   ]
@@ -39767,6 +40584,23 @@
    {
     "voice": "n",
     "sha256": "b88d6dad25b0418e09a3c8af53bf677e65045131627b41df00468ea04d43e08e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "48c7c9ea02a53031c2c5": {
+  "text": "– 1953-tól Amerikában őrizték, egy katonai bázison. Csak 1978 januárjában jött haza.",
+  "chars": 84,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cc5f84948cb4121deef8d3237d55eee3e1ad14a920f4d895a1ae3f8e0ebb65a1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "084354ef818265b04309cbcb33b85f526c12a39e83dc8327f9162ba4a0f66412",
     "qa": "pass"
    }
   ]
@@ -40236,6 +41070,23 @@
    {
     "voice": "m",
     "sha256": "fd21a3cc8df87dbc970797e4c83bee7319738571a58dec8f77677f45b5a50ea5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "496f3bdf467a529b43ac": {
+  "text": "– Akkor hol van István koronája?",
+  "chars": 32,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b3721244bc3359e92fce4ae570d53cc020ccd016c29498f286ec09ee38900ef8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fc0c16f74b770a555bb739a7cb24b666c9e833dbdb3a7b3b172755123c63f43d",
     "qa": "pass"
    }
   ]
@@ -41392,6 +42243,23 @@
    }
   ]
  },
+ "4b718d59b1c5d7b0071c": {
+  "text": "Este Bence otthon egy nagy koronát rajzol. Az anyja megnézi a képet.",
+  "chars": 68,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6c35d7bec1d559f9a139053741f1f72a82de25c10b21071857af7f4919bed399",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c39160950c7689610629daeaecf55cf77f4cd1c7eb0782fbcf02e118a2c9222c",
+    "qa": "pass"
+   }
+  ]
+ },
  "4b7193449726541d6a43": {
   "text": "Csalással vádoltam meg őt.",
   "chars": 26,
@@ -41470,6 +42338,23 @@
    {
     "voice": "n",
     "sha256": "231e5e7e274674887e7f59a5955ac630b0b8427e7e891b6bc88ad617894e3018",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4b9695053416109cd437": {
+  "text": "– Ő is húsz aranyat kapott?",
+  "chars": 27,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8c6233f7f36cdef96818d163c350e19141ac634d7cece2ac138a7f0964a80c93",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "61849260eb5e27a79bceb58a8bb48b3a5b0fff92c5e9c0486e56384319e63a3c",
     "qa": "pass"
    }
   ]
@@ -41929,6 +42814,23 @@
    }
   ]
  },
+ "4c5a743b9a0fa0cdef18": {
+  "text": "Zsófi feláll, és újra a szoborra néz. A szobor nem szól semmit.",
+  "chars": 63,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "007cd04f2027f83e79fce7e2ff6a7a7a98cc0d00558bd27fd8d28bc070796188",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fa4925e539861d6f31de9296f5d5d8d49d7484a76f989b29ee6ba5857ae451d8",
+    "qa": "pass"
+   }
+  ]
+ },
  "4c6d978179ebcd15cc92": {
   "text": "fenyeget",
   "chars": 8,
@@ -42350,6 +43252,23 @@
    {
     "voice": "m",
     "sha256": "f5a3559e397abd4bcd058545b6d25731c70c56e63467d93a62286e840b1b8ebf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "4cea64fa23d396df6fb2": {
+  "text": "– És miért nem javítják meg? – kérdezi Bence.",
+  "chars": 45,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "22e62fd5596c35c655ed0217ee0d960aec7362eb66f51516fc61c857d9edf3f7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "935da65eeea7982c8f97f0f7b70e1d112fd8585b3d972582474b6ec9e214be5d",
     "qa": "pass"
    }
   ]
@@ -43705,6 +44624,24 @@
    }
   ]
  },
+ "4f070b516778ec2a60eb": {
+  "text": "– Kérjük, nyomtassa ki a tizenkét pontot és a verset! – mondták Landerer Lajosnak. Ő volt a nyomdász.",
+  "chars": 101,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "94a3dba23f2394a7a673dacbe66df5a24a5ad7e162c7f19f48fcf1715022cd3c",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "a6a42af4c42e9f19f57e4a62058f33f6e80c92520c691716b63389b7a22b44ac",
+    "qa": "pass"
+   }
+  ]
+ },
  "4f07198335b5d982824a": {
   "text": "vőlegény",
   "chars": 8,
@@ -44931,6 +45868,23 @@
    }
   ]
  },
+ "5137a92c3dc76b018d41": {
+  "text": "– A legenda szerint a koronát a pápa küldte neki Rómából.",
+  "chars": 57,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "031c20f45d34f721d29427d88106e522180faef801e5e0a1f4b082174b5b71bf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3536f46702570efefd1631f22e41bcc15bb25ee67a936ab00be0a9706eb0b2de",
+    "qa": "pass"
+   }
+  ]
+ },
  "513fd22034521e71efbc": {
   "text": "tud",
   "chars": 3,
@@ -45670,6 +46624,29 @@
     "voice": "n",
     "sha256": "2322be0365225e58d2f36fa3bf3a11dde012ad8379549010e81bc60c26d2c256",
     "qa": "pass"
+   }
+  ]
+ },
+ "5271b776823e6f50b374": {
+  "text": "Sofia a naptárra néz. November 1. is piros!",
+  "chars": 43,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a5c5c394245e7d6fe0fc7b3128ea63de4dad5b0fb68ebea51892a04abea39a59",
+    "qa": "listen",
+    "heard": "Szofia a naptárra néz. November 1 is piros.",
+    "why": "word error rate 0.250",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "6933425e90e0c7ade81f4459ce98cb80d8ce365b279db50b39bccbd2156ca19e",
+    "qa": "listen",
+    "heard": "Szofia a naptárra néz. November 1 is piros.",
+    "why": "word error rate 0.250, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -46606,6 +47583,23 @@
    }
   ]
  },
+ "53e1147335526d26936d": {
+  "text": "– Milyen furcsa név! – nevet Zsófi.",
+  "chars": 35,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "483653f68a1c672a4f22ba48de6b8d7cd8090bd6b1a01cbda6136447c3828536",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e03e5a547d008d8b94010918177b167b7e561e2e0875f78e6db303e6d851ae0c",
+    "qa": "pass"
+   }
+  ]
+ },
  "53f41f9ba495c12e239e": {
   "text": "Építtetek egy házat.",
   "chars": 20,
@@ -46720,6 +47714,23 @@
    {
     "voice": "m",
     "sha256": "2dc9896f9b88b09d529769c9aee72b7afb653585fe4c526e8857f86a01dce074",
+    "qa": "pass"
+   }
+  ]
+ },
+ "543f1e47bf72864072ed": {
+  "text": "Október 22-én két üveg tejet vesz a boltban.",
+  "chars": 44,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b22dc6588c8e99bec8c1520a0bbf36f84a0b6b422a684d3ee534780f10ea42d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b8197c60e0f8790cd48195bf2ceb9e374375c5c17ba3e2bfc905a0eb032b2997",
     "qa": "pass"
    }
   ]
@@ -46893,6 +47904,23 @@
    }
   ]
  },
+ "5462d7825069619bbcdb": {
+  "text": "– Erkel Ferenc, huszonegy évvel később. A Nemzeti Színház igazgatója húsz aranyat ígért a legjobb zenéért.",
+  "chars": 106,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "40907f1762237eb663df03c48d51376185421a7c82ecabeba79f41d7946264db",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c06e22f562139ae2af936fcd5ab2cc676b10930b73c90a0b0a0ddcff24a8dc2d",
+    "qa": "pass"
+   }
+  ]
+ },
  "54698456869fc00faa32": {
   "text": "fagyi",
   "chars": 5,
@@ -47009,6 +48037,23 @@
    {
     "voice": "n",
     "sha256": "337083875a28bd7260bdc3f14e844c88415d66120deeeb13c4e05d4dbc0d0e4a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "54adc8ba0f60073b447f": {
+  "text": "– Körülbelül száz évvel később Géza fejedelem vezette az országot.",
+  "chars": 66,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f8d7effa744558b27a011de991d371d5c25d599abc4455116dd4d72cffabf95e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ec4ca6fd9f3304b9b44c9f9d549febebba06d60ea9bb9e79430ca18481f9840c",
     "qa": "pass"
    }
   ]
@@ -47221,6 +48266,23 @@
    {
     "voice": "m",
     "sha256": "3433e1e1d03dad7be24e3618e2b227020b24309ff7e742dcb5819a7b1bad3b15",
+    "qa": "pass"
+   }
+  ]
+ },
+ "55114791851d89824d22": {
+  "text": "– A magyarok vezetője. De ő nem volt király.",
+  "chars": 44,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c561cdb0bb7e54e262b7e914bfd107ff644143844eea529f98f719b641a8e078",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3694afd296fc476e14e56ea241f26d561a676bc898ba047ce7d716a4442bab37",
     "qa": "pass"
    }
   ]
@@ -49003,6 +50065,23 @@
    }
   ]
  },
+ "57e4d9f00ac7ae0a3a5b": {
+  "text": "Néhány percig csendben sétálnak.",
+  "chars": 32,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4dfe2713b0603ed276a195cd8bf6301c5b090deac42ce5ec02204011a1d9782c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cdcca9374f55803c2f83c7dfc956b2289e1856a61f17aadfca49276152da28a1",
+    "qa": "pass"
+   }
+  ]
+ },
  "57ef1a544e4d388368b6": {
   "text": "Mindannyian éhesek voltak.",
   "chars": 26,
@@ -49322,6 +50401,23 @@
    {
     "voice": "n",
     "sha256": "5d228db58cb273c82cb1757ca6127a563791535bbe9268e6ceb80bb78b5d3540",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5874ddb390b16fbe5897": {
+  "text": "– 895 körül hét magyar törzs érkezett ide, a Kárpát-medencébe. A vezetőjük Árpád volt.",
+  "chars": 86,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "65a42d11af19f51d0c81f94990a9c3a6b57b415c139a79fee64c44a83431af80",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a230f9f3ee25a481f2844528215da72598117b27d93e439be3d963a43dcdbd0d",
     "qa": "pass"
    }
   ]
@@ -49676,6 +50772,24 @@
    {
     "voice": "n",
     "sha256": "5a5adba59cd9245d2be19fdec57864277b7ddd0bf8664edc3bf3b367f3839307",
+    "qa": "pass"
+   }
+  ]
+ },
+ "590357925b45cd80955f": {
+  "text": "– 1638-ban egyszer nem tudták kinyitni a ládát, mert nem volt jó a kulcs.",
+  "chars": 73,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ed497f29aa4e8de45975a076f61d37a155f2773dcce1855c91d4b0f00085f1a8",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "6f6b15a58773d408713f8f192b639d84808e519f48341258029406c6b06bf0ab",
     "qa": "pass"
    }
   ]
@@ -50110,6 +51224,23 @@
    }
   ]
  },
+ "59b995b8959ed5f6b296": {
+  "text": "Magyarország akkor a Habsburg Birodalom része volt, és nem dönthetett szabadon a saját ügyeiről.",
+  "chars": 96,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ca7a4c4be03eb4a80326e0a26a8c7e623e3606da32622a3ee90a50cc3c69f607",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2c280b3fc3e5a63a081f734ac733ea1737f416a399ce3c45dacd6bc1e4abd8b9",
+    "qa": "pass"
+   }
+  ]
+ },
  "59b996e433a7cba58ca2": {
   "text": "Mindenféle könyve van.",
   "chars": 22,
@@ -50459,6 +51590,23 @@
    {
     "voice": "n",
     "sha256": "bec522b54e8cca5e60a9669fec548602878f94817fce5211fb4ba83422c7f72f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5a95ce77d51e29dd76d1": {
+  "text": "Aztán a tömeg ebédelni ment. Egy forradalom is lehet éhes!",
+  "chars": 58,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "766ea4d7a66dfbae8d1563bb4b4cac7971c001633c3f4d349c8de25e3edc7ad7",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "13f7de46f95b3dc9a553f77648efda6942209789033f5811b3067294bc3e7797",
     "qa": "pass"
    }
   ]
@@ -50870,6 +52018,23 @@
    }
   ]
  },
+ "5b68babfd840a6705221": {
+  "text": "– És azóta itt van? – kérdezi egy lány.",
+  "chars": 39,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c1177bd348f267ff6bcf4852b27f82e73584476b1ae94033794c33de68d63051",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "22665099796bc72924481bb0e960bbd91fa49e01778e5aa74543aa2c7c05e023",
+    "qa": "pass"
+   }
+  ]
+ },
  "5b69faf33973b954daad": {
   "text": "kísér",
   "chars": 5,
@@ -51160,6 +52325,23 @@
    {
     "voice": "n",
     "sha256": "ec5398afe62f005d3273d8b1b0d9f1bc95f6169fa72f7b405f143b662be44489",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5bca531d1fb7098cb27f": {
+  "text": "Az utcán mindenhol zászlók vannak. Az emberek kis piros-fehér-zöld virágot viselnek a kabátjukon.",
+  "chars": 97,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "403990f66db06a87e75bac18d01cfe0a3a47d871bbb999ec532042627d9de5b3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "db5077fc5dd68ea3eec2c0777a982d6ce20f705602001ad3ed7c1ea6ce27737b",
     "qa": "pass"
    }
   ]
@@ -51588,6 +52770,23 @@
    {
     "voice": "n",
     "sha256": "15f2b5096f92ffd2be5ca8879b51e35ac96c5b733bd8c5f2dbcc756b9bd14609",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5c8a7a381fc4e4922d3d": {
+  "text": "Volt egy listájuk is, tizenkét ponttal: „Mit kíván a magyar nemzet?” Az első pont a sajtó szabadsága volt.",
+  "chars": 106,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "368f06174c943f42f4275b29bf3f5b66a326161ae029be7d6ab31b30ae888bd2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bf34695d05c25d1c375915dda132be64dd7343faae917ab4210147ccb0a87e3f",
     "qa": "pass"
    }
   ]
@@ -52537,6 +53736,23 @@
    }
   ]
  },
+ "5e199b476b396e4e2c33": {
+  "text": "Este együtt nézik a tűzijátékot. A tűzijáték gyönyörű, de Sofia egy kicsit szégyelli magát.",
+  "chars": 91,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0673843179c01920e18839da2b6658435dc8806622e92b5e1982ac322b594426",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "42b63674881597ab9ffff8e0e86c6baf5d6b160d2bf2c2055eae895d1157765c",
+    "qa": "pass"
+   }
+  ]
+ },
  "5e20819b74a3216f9e77": {
   "text": "Miért üldözik egymást a mókusok?",
   "chars": 32,
@@ -53149,6 +54365,23 @@
    {
     "voice": "m",
     "sha256": "3451d46de494ebcfa557134df9f2a859d17a62712567e552f65802e3d84972af",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5f7d706dc403732bda50": {
+  "text": "Aztán a nyomdához indultak, és egyre többen mentek velük az esőben. Végül körülbelül kétezren álltak a nyomda előtt.",
+  "chars": 116,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e3e412cce353f9bc7519234d2ea874461a61dc9436dac367ddc5ce34f616ddea",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f197484fcd1c0d12c7ff5fbc6124b679cd14717602ef14dea89aca720e8ea0ec",
     "qa": "pass"
    }
   ]
@@ -54619,6 +55852,23 @@
    }
   ]
  },
+ "61c6c9224e14ce99ca06": {
+  "text": "– A történészek szerint valószínűleg nem.",
+  "chars": 41,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0bc81a4c15b44181fb49c97d575965f8eb61b60b75ffff62b37f5c8109ed878b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d4d604eca0551927ef3e772601783f04cb4cda2d891c592a954ab49852e9a600",
+    "qa": "pass"
+   }
+  ]
+ },
  "61c74533ea00eef40a8f": {
   "text": "tényleg",
   "chars": 7,
@@ -56071,6 +57321,23 @@
    }
   ]
  },
+ "6461681e5f0ff19bf409": {
+  "text": "A magyarok elveszítették a háborút, de azt a márciusi napot nem felejtették el. Március 15. ma nemzeti ünnep.",
+  "chars": 109,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "7e9799c0c9c7268c5a8b5bc85fe94617e469864f38689bdc2d3f5fcd50b34bcf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f4643dee5bd1702629b4fd25874c7ede5fdc78024d4818748ee9b0fd014c999e",
+    "qa": "pass"
+   }
+  ]
+ },
  "646b141688c630b56c6d": {
   "text": "Dóra nevet.",
   "chars": 11,
@@ -56558,6 +57825,23 @@
    {
     "voice": "m",
     "sha256": "aac38a372d955b898401584a3c36736404973bdcb065c40f4f02938941b62a7e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "655a0cfbd5defd98c428": {
+  "text": "– Most már elmondom – folytatja Dóra. – A Himnusz először nem dal volt, hanem vers.",
+  "chars": 83,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9d6d72b92bb98627531c1c1e71b2ac391bbe0ac7c325f072d2ed1898d24b6385",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9b91bd0588f782f644f843e6f13f1decbad0652e3fb89997593097cb614afe99",
     "qa": "pass"
    }
   ]
@@ -59287,6 +60571,23 @@
    }
   ]
  },
+ "6a99767d308ec8e3d597": {
+  "text": "– Végül erővel nyitották ki – mondja az idegenvezető. – Talán akkor lett ferde a kereszt, de ezt senki sem tudja biztosan.",
+  "chars": 122,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "134d83b47583c138660bb3428d33967b4d17140cd4d8b1f5948a1dd5d5dc81f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "03141374c6fdc9f1fee12bb3f2d60e965fcb0709a038304c3ee691269eb4b708",
+    "qa": "pass"
+   }
+  ]
+ },
  "6aa017161f60101779ba": {
   "text": "Éppen rizst eszem.",
   "chars": 18,
@@ -61129,6 +62430,23 @@
    }
   ]
  },
+ "6eb9dd102c45b6e47f6a": {
+  "text": "– A fiát Vajknak hívták.",
+  "chars": 24,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "05df76749a9bb174fe7ff713269fce983010aed6adce22672449ebc1c944ac82",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6fd166ef850381ed5e9615068c1158f789389d0b16895c8ad82891397602da55",
+    "qa": "pass"
+   }
+  ]
+ },
  "6ec6fccf872e5bbdce79": {
   "text": "Lenne rá mód.",
   "chars": 13,
@@ -61313,6 +62631,23 @@
    }
   ]
  },
+ "6f1e69e392c00079d9d3": {
+  "text": "– Ma is vannak megyék?",
+  "chars": 22,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0a8796152545cc9cd436845d37f1227361748afe7e89128eb4ee23f0f1994f70",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ca4a976e41e423c23f63fa09ba9811a4b9f6a095ceaab53ff2b961276d94d693",
+    "qa": "pass"
+   }
+  ]
+ },
  "6f2b78da96ece0fe30d1": {
   "text": "jó étvágyat",
   "chars": 11,
@@ -61338,6 +62673,23 @@
    {
     "voice": "m",
     "sha256": "7c7d9d892afeb26091e275e7091f259c61ff396dd6b0f940001e5d7e4690592c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6f35bd6305987a3d1d91": {
+  "text": "A budai várban áll egy szobor: egy király ül a lován, a fején korona van.",
+  "chars": 73,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4c80536932552f0b8ab62d4b659860d44d420a95d7ee1ec009f33146171de575",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7ca85d8240f2da6e21a950cf1a1ca6f0a97246facf3997083c2f2ab60221eb24",
     "qa": "pass"
    }
   ]
@@ -61592,6 +62944,24 @@
     "voice": "m",
     "sha256": "1cd1e2ff1506b8f8d5c5247a7a9faefed1cd134038db2d9d56c0532c9a45f213",
     "qa": "pass"
+   }
+  ]
+ },
+ "6fe9a6c42e6bf072a6d6": {
+  "text": "A történet szerint a fiatalok már majdnem elmentek, amikor a nyomdász halkan megszólalt: „Foglaljanak el egy gépet!”",
+  "chars": 116,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2a6f46909875be1cac7fb5183188bc9356d8fe43ac29277cf338f6c470bb5dd9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c90d2b4a1ef4839aa0513677186f27f2cb783eb23d255faac12421cf96ede701",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -63212,6 +64582,23 @@
    }
   ]
  },
+ "730b374f42e473053a50": {
+  "text": "– Gyenge az az ország, ahol csak egy nyelv és egy szokás van.",
+  "chars": 61,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c65237f511fd7a740791158e8449329cbbf469ec5a20d55ea553eca5dc36432d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0680519196c32d3b7c4f370d3db376ec7edc045f5e9a2d2e7c1a54bb942e64df",
+    "qa": "pass"
+   }
+  ]
+ },
  "730b7b974cc50e9e9336": {
   "text": "kirabol",
   "chars": 7,
@@ -63660,6 +65047,23 @@
    {
     "voice": "n",
     "sha256": "48ce44a3bfb31f1f820a273ab99bc6a9ce7dc13aa8cae5869a46001592e63e4e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "743b5b670dcce93c3112": {
+  "text": "Egy iskolai osztály ma az Országházat nézi meg Budapesten.",
+  "chars": 58,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "76666811d866d3133f02a4e6c0f2bef53ae151c1475eaeab2beba6c6ad279a11",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "de1350894bcc68f7b30b49a7c046fe4a0ab809770d37deb44f865bece6d14b66",
     "qa": "pass"
    }
   ]
@@ -64203,6 +65607,23 @@
    }
   ]
  },
+ "755d0d1953a6de1b8198": {
+  "text": "Másnap hideg van, és esik az eső. Az utcán megint zászlók vannak.",
+  "chars": 65,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e0de996461ff653cfe0a599214ad38b8cdca4e3f68ee5b5a01683d44cd8858ee",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5827d409007fdfa2d9b1e79c52e76bfcd1654b9a27e977aba891a53a57b2a6ff",
+    "qa": "pass"
+   }
+  ]
+ },
  "75601c7c7596623ed269": {
   "text": "könnyedén",
   "chars": 9,
@@ -64721,8 +66142,8 @@
    {
     "voice": "f",
     "sha256": "e9af05652586495a3f9510744181bac707b4fb3f8da6863eaed1a82bb2460919",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -64992,6 +66413,24 @@
    }
   ]
  },
+ "76cca4d706eaf4411a1c": {
+  "text": "Pali bácsi arca komoly lesz.",
+  "chars": 28,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "47dde0a0d6354e38c0901bf674077e2c0fcfb967e714b0a04a34a4c26ae2637b",
+    "qa": "pass",
+    "tries": 2
+   },
+   {
+    "voice": "m",
+    "sha256": "5989d15b9407f459c89e29284ce89368717f86f943823ff812a9ac209856bd1c",
+    "qa": "pass"
+   }
+  ]
+ },
  "76d1c1076b1275b87074": {
   "text": "Kit bántottál meg?",
   "chars": 18,
@@ -65054,6 +66493,23 @@
    {
     "voice": "n",
     "sha256": "e5b7711adcabec9a068ac40f9a23b40fd2ec0bbc103f88a524873cfc092cf426",
+    "qa": "pass"
+   }
+  ]
+ },
+ "770c43a9bb2eeb327425": {
+  "text": "– Nem, ma Szent István ünnepe van! Ő volt az első magyar király, és ő alapította a magyar államot.",
+  "chars": 98,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3be324feb25ffe45fca8042cd73005641550700f8c2cc762bbdab8eb1f0df553",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "61b78ea70f044f6cab7db49e14efaef16badf479acf25734f43063c06f787c13",
     "qa": "pass"
    }
   ]
@@ -66569,6 +68025,57 @@
    }
   ]
  },
+ "7a2373f19a97829a14fd": {
+  "text": "Így is tettek. De volt egy másik probléma is: hol van a vers? A költő otthon felejtette!",
+  "chars": 88,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1b6053bb861196bf4f56511fb3f17dba1fe4c436ce2e53098baabdb99f33de1c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0304d3e53d6cffe3d74fb7fd4d9cfbe6119e824fffe2f797f33a229f70780b86",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7a26bf5a79e6b0454ddd": {
+  "text": "Sokan ma is azt hiszik, hogy Petőfi ott is elmondta a verset.",
+  "chars": 61,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0144c76d549b0aba5cee0018835cc355dd3e8338a2bb8e16525d379d72d3287c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4c3976508aca188b59aa8eb3812d5b6a031c26c28065385c76e2222c4ca2e293",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7a28ac91acbd432f5357": {
+  "text": "– Piros és ezüst csíkokat – mondja egy lány.",
+  "chars": 44,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "80fdea347e1685dad47ab9c5f5e6f3ce808e47d437d952e9f11af48eae596532",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "23e066816aec152c7245238bee216637f1ffff6b6026148896b5bb21783cbd29",
+    "qa": "pass"
+   }
+  ]
+ },
  "7a2d39816ccb318fa383": {
   "text": "lenyomoz",
   "chars": 8,
@@ -66958,6 +68465,23 @@
    }
   ]
  },
+ "7add4c137ee261a7cd69": {
+  "text": "– Van egy régi történet. Erkel csendben ült és gondolkodott, de semmi sem jutott eszébe.",
+  "chars": 88,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e1602a526189aabad3793963a144349a55ce7388aab2a97f71696e855e46b973",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fb6dc4c360d3aa6c0fd0420bbee3fb750706b8210b8b261b99ee55345ad34e6c",
+    "qa": "pass"
+   }
+  ]
+ },
  "7ade613d954dded095c1": {
   "text": "csíp",
   "chars": 4,
@@ -67060,6 +68584,23 @@
    }
   ]
  },
+ "7b0dacad34b4dc949734": {
+  "text": "– Tudom, anya – mondja Bence. – Ennek pontosan így kell lennie!",
+  "chars": 63,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2b390c9a5ff0724df3c3ae4b98c16cd5bb71ac18c7a3da9084ca300253a2cc7f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4d50e7def3b018b9f8d7fadd2d5a941339a27ab43463235fb755af7454284b7d",
+    "qa": "pass"
+   }
+  ]
+ },
  "7b0fbb0c64b9529e9435": {
   "text": "Levelet írtam anyámnak.",
   "chars": 23,
@@ -67148,6 +68689,23 @@
    {
     "voice": "m",
     "sha256": "e0df10c1a2009ffb728cb42b344083177715342d4f4964f2d8428c2a75f06e5e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7b1f9c8c79ad4d1f92e7": {
+  "text": "– Ő Szent István, az első magyar király. Üljünk le ide, elmondom a történetét!",
+  "chars": 78,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "55c1c1c52bef4cbaf4d8c359d881aef3c215559036a7020da3e777a6d6d94076",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "715b0b677cc221e68ae018adf3b0d15e86c6f25479bbda7f0d4f5aaae97939e4",
     "qa": "pass"
    }
   ]
@@ -67525,6 +69083,23 @@
    {
     "voice": "n",
     "sha256": "73a8b1b85317cbc1ecf94f5394dcf54494ed238dd7c81a4845fe15b2384a4292",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7bbb617916403f5b699d": {
+  "text": "És ha esik az eső? Az sem baj. 1848-ban is esett.",
+  "chars": 49,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "08f51f667cb7701f04996394ed0ce8b7faca60b8a14e626b39240e025ef183d4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bfec2818b8525e6f169b84e189077c7ebb322cce437548a0ab05e90870cf6544",
     "qa": "pass"
    }
   ]
@@ -69137,6 +70712,23 @@
    {
     "voice": "n",
     "sha256": "c965836604725e29d4ef83e94815c56848f20bbce28e7a9646b9ecb877626f87",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7eac7871378cbac1ec4d": {
+  "text": "– Sajnos nem. 1031-ben fiatalon meghalt.",
+  "chars": 40,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5542c3e5181ae90af2b0530ba86af1c26c069da5e668a4a3e12a48e1c6888abe",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "35072ba32586a9986050384478531b004d022b9cb08e49512ee10dac25e5f1a1",
     "qa": "pass"
    }
   ]
@@ -71486,6 +73078,23 @@
    }
   ]
  },
+ "832e07e82f184e49e0f2": {
+  "text": "– Jó reggelt! Képzeld, elfogyott a tejem, és a bolt zárva van...",
+  "chars": 64,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "556a7fc43d1f88bbd9e3743321fc5162a5a848bd03e96be707d8d5886b6bf209",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "84d253e2dcf9a1eb68b1c1231edc0d4d00aa345c6f60e5f8d792e574c47eb63e",
+    "qa": "pass"
+   }
+  ]
+ },
  "83327d9196b191631cd6": {
   "text": "kopik",
   "chars": 5,
@@ -71648,6 +73257,23 @@
    }
   ]
  },
+ "836d2c059c4be8674e75": {
+  "text": "– Egy költő, Kölcsey Ferenc írta egy faluban, 1823-ban.",
+  "chars": 55,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "aa3fb88042f5758dd3957e7d3820ce8c8c2417dd0940e8c0c3e39fccf370ba2a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "62db4b3acade70fda2c9c54bc03f2ad73aafd1c96b811977d7624807d77c3574",
+    "qa": "pass"
+   }
+  ]
+ },
  "836f4d6b836f43965ad3": {
   "text": "mondanátok",
   "chars": 10,
@@ -71673,6 +73299,23 @@
    {
     "voice": "m",
     "sha256": "c73d214537a9eb304c8bc15110b5c5608aa459fa4c840eb91615e2568f8d29b0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8379bc0aff46f8f91140": {
+  "text": "Valaki kopog. A szomszéd az, egy idős férfi.",
+  "chars": 44,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b13fe0d27d21072fc21da289f545f1f755747e64d54e197b3291bc0fb8f7559c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "704e5e40f34652f88238283140c227f3be967e332b77e1a208b38a09b6a5b098",
     "qa": "pass"
    }
   ]
@@ -72268,6 +73911,23 @@
    {
     "voice": "n",
     "sha256": "cbf8cb46c0442a6572d8f2c7e3e8d4bee9bef817b7e4d75e604af4bf50448b3b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "84fda87c3fef1ab77430": {
+  "text": "– Nem. Sokáig a Nemzeti Múzeumban őrizték. 2000. január elsején került az Országházba.",
+  "chars": 86,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c639c342b0210cd3d7d9456d8d67c51b268a19003f8de7c7368c4d8b8bed2e84",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "50b194c5cca9de26b5ef4a1aad0a1d10a4f77b9b5ef139d1675bec310b64654a",
     "qa": "pass"
    }
   ]
@@ -72990,6 +74650,23 @@
    }
   ]
  },
+ "866ec9fa1dcadae80b0b": {
+  "text": "A dal lassú és komoly. Dóra is énekel, és nem mosolyog.",
+  "chars": 55,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fbe7f1415640c3b30e8bf93e52acd263f9707d9bc9fbcebb5e1217d85ae0425f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f941b5b09c9854091d023165019d1c0893d9c9206d14bae43ab712aaa9144e01",
+    "qa": "pass"
+   }
+  ]
+ },
  "866ff3eaf62939de5533": {
   "text": "– A kis nyúl is alszik. Vége.",
   "chars": 29,
@@ -73495,6 +75172,23 @@
    {
     "voice": "n",
     "sha256": "1a254e2634a66d22cad9e81d15b2c585daa56b452d97628bffa5ffb666bd0a4b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "87593237b678fcdf6331": {
+  "text": "– Most, hogy mondod, én is hallottam a harangokat a dalban! – mondja Mark. – De egy óra? Nekem egy e-mail is tovább tart!",
+  "chars": 121,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a0826caa1f6cf386562d4de87525cf6fd6f6bc416745d12dcba4e59189adee34",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0be9622c1fd5b79fbe8ed8c3fc31184725ab0c1015f07b9deaa7c2d0bef2bf3d",
     "qa": "pass"
    }
   ]
@@ -74331,6 +76025,23 @@
    }
   ]
  },
+ "888a7d2694fe6d788248": {
+  "text": "– Mit láttok még a címeren?",
+  "chars": 27,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "11bce06d83bb8eedce380aac62ae8a1ba25d2c6fb7f31fba60192e34c63f1b49",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2c1e2d5190b69a41c451f9ad8799f9b94193273d2143cc49f23befce6e02b807",
+    "qa": "pass"
+   }
+  ]
+ },
  "888c3f0444c91665138e": {
   "text": "A szobában sötét van.",
   "chars": 21,
@@ -74986,6 +76697,23 @@
    }
   ]
  },
+ "89aed02fa93ed0ceddfe": {
+  "text": "– Elnézést! Túl hangos voltam? – kérdezi Mark.",
+  "chars": 46,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b8e8506f09efdeced98875ced40e1cb2405a4014fa91e7ba92aba22ac992664e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cb1242f7c7847d7e6a647f6e5baac2789a4036f391cc8bfac0af5bd0852403ab",
+    "qa": "pass"
+   }
+  ]
+ },
  "89b5ab4e747a8612b66c": {
   "text": "szemüveg",
   "chars": 8,
@@ -75333,6 +77061,24 @@
     "voice": "m",
     "sha256": "89cd6b43ea2d24eadcecb7c9b1db38b0afa798ddc4828551d0cb0f27af8aac67",
     "qa": "pass"
+   }
+  ]
+ },
+ "8aa5cfb34a2d487bc015": {
+  "text": "– A kabátomon pedig nem virág van, hanem kokárda. De gyere be, nekem van tejem!",
+  "chars": 79,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bd2053006a6f8941faa3bbce2c4a416e28d2fb908de65310f573b54ba95f7481",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "000a2d0227b624a7b3badeb308ce96609cd4d29af917b56b367e86cefa2c4278",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -75959,6 +77705,23 @@
    {
     "voice": "m",
     "sha256": "402ce2cd7f3a740167fa6718d8cb7a473f937d4d9e3a909a9d3c64cd62934716",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8ba25da20a021e8d7df8": {
+  "text": "– A Himnusznak saját napja is van? – kérdezi Mark.",
+  "chars": 50,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b79c3a5c8953c1d04deb6814b906ea8235f3adacc3d38aee5389db5e634ed515",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3284c2b33ec9663de74834a87694feb984482b07b5ac2365c746027c0462d46c",
     "qa": "pass"
    }
   ]
@@ -78342,6 +80105,23 @@
    }
   ]
  },
+ "8fe5dc969ae0afba40b6": {
+  "text": "– 1844-ben a színházban énekelték először a dalt.",
+  "chars": 49,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c68ddf3ad3f4cd33616f7d83263e87dc9e796225a14b8ad999a80908f8ffb46d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f18b2b0536dbf152bf25eb3325d2f1bf6b7c8eb53a79ab4b983f7435288d4a98",
+    "qa": "pass"
+   }
+  ]
+ },
  "8ff27541670f3cb82af6": {
   "text": "Minden este imádkozom.",
   "chars": 22,
@@ -79194,14 +80974,14 @@
    {
     "voice": "f",
     "sha256": "db2b8108da3318acaa59d3cb8da27fbaf9a040b9c5b2d45ad33233362315a708",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
     "sha256": "8c7e75fff53dadc291baa2941da09566a1fc14b6350d5bf4bbbfb8fea85b69f0",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -80090,6 +81870,23 @@
    }
   ]
  },
+ "92b5e764ab358b94a664": {
+  "text": "– Pali bácsi, mi történt? Megint forradalom volt? De ma nincs kokárda a kabátján!",
+  "chars": 81,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9f2c978874d61a0f068e2500cb563fd6d065f081836efe8644f789bd0d70a96e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "713f03b166951d183ad95173eba33159b08703c35de510648687647bc76464f2",
+    "qa": "pass"
+   }
+  ]
+ },
  "92b684abdc318320ec3a": {
   "text": "doktornő",
   "chars": 8,
@@ -80216,6 +82013,23 @@
    {
     "voice": "n",
     "sha256": "4eca36dcd2d6621594538bdc217f2fb971b91f617692983069b92368fe212ac9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "930c4d77f789bd16815a": {
+  "text": "Szerencsére fejből tudta, és a nyomdában újra leírta az egészet.",
+  "chars": 64,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19808b3e0681f61f37071f771cc67aa9cfa8472c23441661b712ed66a61879af",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9e887313fb99829f8baf51f8aac9c764bd498d9afa88cba7611247d14eac84f5",
     "qa": "pass"
    }
   ]
@@ -80619,6 +82433,23 @@
    {
     "voice": "n",
     "sha256": "9a6f098025fb0a7977f5428a08f5f9da6dcc50ce510d44d550c9cff9be5f0e55",
+    "qa": "pass"
+   }
+  ]
+ },
+ "93a1361339ceae4651b0": {
+  "text": "– Nagyon jó! És milyen színű a zászlónk?",
+  "chars": 40,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "121a707abd5bd89564a53fa1673b6443cef2af7d1f975f68e5699b1ee165cd24",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "affefcac9794c483a6ec694050b804fff3f962fd8bb3fb49590739e283a5d8e3",
     "qa": "pass"
    }
   ]
@@ -81454,6 +83285,23 @@
    }
   ]
  },
+ "957bf7412ff1f67ab518": {
+  "text": "– István 1038-ban halt meg. 1083-ban szent lett, és minden évben augusztus 20-án ünnepeljük.",
+  "chars": 92,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5ffab80229eb6c61ab65f6d932f42c5f71e33721590d13e0324d07750b40a5fd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9eff90f0d1d9a429f26505dd5ea88982c22919d9a49890b0920e479a15a46ab9",
+    "qa": "pass"
+   }
+  ]
+ },
  "95811cf444cdc8eaf908": {
   "text": "augusztus huszonötödike",
   "chars": 23,
@@ -81534,6 +83382,23 @@
    {
     "voice": "m",
     "sha256": "2049e625591af2fc5a67e8d8cbc8d28f1fc4fe3d534011f90ab53a79e91e2b08",
+    "qa": "pass"
+   }
+  ]
+ },
+ "95d2e75e4afb94c716f7": {
+  "text": "A költőnek volt egy új verse is, a Nemzeti dal. Elmondta a kávéházban, aztán az egyetemen is.",
+  "chars": 93,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "19939f77e5670763fe8075733039119961fe15906afbde2ff6c98dab95fb596e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7d08be17fa9a8cb51c8e693cb2c3b206c6434e5f79611361cad5092795db5454",
     "qa": "pass"
    }
   ]
@@ -81952,6 +83817,23 @@
    {
     "voice": "n",
     "sha256": "fa2916a45d2c702a518a6f3c485f7ede192789eee05495a85cc6113d94e6fa5c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "96951dfbc4d8ef9cab50": {
+  "text": "– És mit csinál egy király egész nap?",
+  "chars": 37,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a628d553fa613dcdb199ee3a45187aac3613095e54116c70176cdfbf85eaf457",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3314805f7abad7143d020a1e06ba06b49ce1ca75dca0fd8ca192273eaf011e18",
     "qa": "pass"
    }
   ]
@@ -86496,6 +88378,23 @@
    }
   ]
  },
+ "9f8a8df0aad273183e42": {
+  "text": "– 997-ben Géza meghalt. De ki legyen az új fejedelem?",
+  "chars": 53,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2a11bc1f6364f1c4a03a21371f789360ab78bc51fd7cf9a580bfdab4ce291927",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e8f331214a88701898ca61e8c8b6fd128c3b7bdfe030ea8dd9bc59d485e3658b",
+    "qa": "pass"
+   }
+  ]
+ },
  "9f8f384ef0c3c6ffea6c": {
   "text": "merészel",
   "chars": 8,
@@ -86570,6 +88469,23 @@
     "sha256": "259cb00ffde3fe84f26010089660b20ef2e9b5af18d47dd36290291d318d02e9",
     "qa": "pass",
     "tries": 2
+   }
+  ]
+ },
+ "9fad8f8597e4e8ab3478": {
+  "text": "Bence még mindig a koronát nézi.",
+  "chars": 32,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "97688196c1234be2722b2dfd04d8329d695ad8b0238c414ad2b8ec4d5a0c0e99",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bb3a44dc26e1d7e8bdeb343f956f4c14e52c904e3b1c5323767a14cc11fdaa00",
+    "qa": "pass"
    }
   ]
  },
@@ -87543,6 +89459,23 @@
    {
     "voice": "m",
     "sha256": "15ae20f18132ace46c725e17eb627e5c8735682528d31fe6724bc7fed75c3dcf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a13ceacaee439304d005": {
+  "text": "– A zászló, a címer és a korona: ezek Magyarország fontos jelképei.",
+  "chars": 67,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e9a191fc395ce83b064d6b638d4b2d6f68e6948281b0bda79f75eaa39ca18904",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "27e1ba63dbdb4b5032e12db71f91f5850ca71d3e431889657c4648be96cafb8f",
     "qa": "pass"
    }
   ]
@@ -88622,6 +90555,23 @@
    }
   ]
  },
+ "a3479096ece6044e45a0": {
+  "text": "– Nagyon szép, de egy kicsit ferde a kereszt – mondja.",
+  "chars": 54,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bc52042b2f893fc8d0f5f0cfd4d98dba38e71e9f842c1cd66eec8c7dd7e6256d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d0be038075a646d5fdf98cb38f74e11ab26160e4dc9d041f269511dd0985ef02",
+    "qa": "pass"
+   }
+  ]
+ },
  "a35ab5b28228a41f0d25": {
   "text": "Süttetek egy tortát.",
   "chars": 20,
@@ -88671,6 +90621,23 @@
    {
     "voice": "m",
     "sha256": "8fb2b59c7ab78b6fdc7c9df3892ae6759d9a6b6492af628851a624f516388cb3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a3a5ec48a4294a192e49": {
+  "text": "– Nézzétek, ferde a kereszt a tetején! – mondja egy kisfiú, Bence. – Elesett vele valaki?",
+  "chars": 89,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dc5288cc65541550d9948a6858c32290894b7ff1084456cd3d50fe5aa46eac63",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3f1f468619daaa1b4a60e2984de52dda69186d5185e53229adf316373281b4c6",
     "qa": "pass"
    }
   ]
@@ -89051,6 +91018,23 @@
    }
   ]
  },
+ "a4591406a80115ab3b90": {
+  "text": "– Ez okos dolog. És Imre is jó király lett?",
+  "chars": 43,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2957de5ef36622e81d58d617e1a8578624336685e8a7e21f0065ab7c6f11ad97",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1a6df55e2b453a50f472c70feba8539664ec953027a971a4f187e050f0f49b3f",
+    "qa": "pass"
+   }
+  ]
+ },
  "a45dbfbbb02c55400484": {
   "text": "Nem találok szavakat.",
   "chars": 21,
@@ -89302,6 +91286,23 @@
    }
   ]
  },
+ "a4c1540b154c18d03356": {
+  "text": "– És nincs egy vidám dalotok?",
+  "chars": 29,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "56cbd4226db52db0d245a49038347add556e9bdbc6b2cf8d3617ce7282d369ec",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c0fc8a001700789ee4043c070f654e1942284041a6e266e532e668cfe13b67d6",
+    "qa": "pass"
+   }
+  ]
+ },
  "a4d028e8594dd99c2b2a": {
   "text": "gyümölcsöket",
   "chars": 12,
@@ -89375,6 +91376,23 @@
    {
     "voice": "n",
     "sha256": "691882ede16f42f3421aa15fce45da69db367614f0a6af4959ac814a9f1657f3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a4e9fb5820f6d3d993d4": {
+  "text": "1848. március 14-én este fontos hír érkezett Pestre: Bécsben kitört a forradalom!",
+  "chars": 81,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "baf911ba3cdfa210a8d5bf50b3197cac8cd4526cc5a527954b0bb123fb827f10",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d6d7da157bc0e611d18895b3b64ee132bd3d2375d60cce470c7b493a65d87a7c",
     "qa": "pass"
    }
   ]
@@ -89658,6 +91676,23 @@
    {
     "voice": "m",
     "sha256": "2ade08b090cbe2e73b81f6a2abf8611c33880b866ad6c33334cb99694340dba1",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a5796e76aaea39614fd3": {
+  "text": "Egy percig csendben ülnek. A kávé lassan kihűl.",
+  "chars": 47,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0bd6cd37afabb81bc5ddcc72e23bb1964f53aa28ff5c578faa06a300cb2b3f8e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "43096713dc820d294c26c43cca6a3aa1a545b8f357c682bfcfca984d1ee0df97",
     "qa": "pass"
    }
   ]
@@ -90096,6 +92131,23 @@
    }
   ]
  },
+ "a612ee8ba8929e07feb5": {
+  "text": "Leülnek egy padra.",
+  "chars": 18,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "23ded954315b60e6a7aafcff4d7c2c7c794889f6cda4aa22b6fd8956fb6c40cd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bdac1acbafcb313f283f9b6ac65d733fac4340994348df7b96b1dde794994e8c",
+    "qa": "pass"
+   }
+  ]
+ },
  "a6195bf669201a3a7e47": {
   "text": "Imádom a rockot.",
   "chars": 16,
@@ -90405,6 +92457,23 @@
    {
     "voice": "n",
     "sha256": "f9111f191e0fe51fec7a9c12d7bfdb944f3988a011a9a2c11c77637c179ac01f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a6b405322e931069db21": {
+  "text": "– Ezt senki sem tudja.",
+  "chars": 22,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "538417d7c9d079b266c848a0b8ccd175312253f4b2ac7dd93e2277affdde151c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6152673dda09d28079ddf30ad780180c173b1337f4854e8ce756d9dc9441b805",
     "qa": "pass"
    }
   ]
@@ -92140,6 +94209,23 @@
    }
   ]
  },
+ "aaaa8010a7e207126419": {
+  "text": "– Igen, de egy másik vezető, Koppány is fejedelem akart lenni. Harcoltak egymással, és István győzött.",
+  "chars": 102,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "47f92df96adaf34f5eff18d54a8eed72af95e38a5917430cd5eba03f54653a16",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f7ff6732010dc36353054edf5e27af2e2d82992920cc119a1308d0ce6ffd5e16",
+    "qa": "pass"
+   }
+  ]
+ },
  "aaaabaacf6dda4b8407b": {
   "text": "Megyek a fesztiválra.",
   "chars": 21,
@@ -92966,6 +95052,23 @@
    }
   ]
  },
+ "ac583eabf8f396dfbd51": {
+  "text": "Végre repültek az első lapok az ablakból, és a tömeg a verset olvasta.",
+  "chars": 70,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2e5fc8605191c38d92cfd00c12f033cd5c874dadb5fb21d4e6b9d95efb3c6295",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b9626baaa263b6e1e098eb6239aa18c6958546dc1e6ce64ad34c77a9382fbdf7",
+    "qa": "pass"
+   }
+  ]
+ },
  "ac5bdc75d6c94bfaaebc": {
   "text": "A két ország között erős kereskedelmi kötelékek vannak.",
   "chars": 55,
@@ -93015,6 +95118,23 @@
    {
     "voice": "n",
     "sha256": "5c17b4da3c819863d08092d6566fd91c2042deac99fe89fc96f993ca4279f47e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ac708b7230773d9400db": {
+  "text": "Másnap reggel Mark a konyhában áll, és hangosan énekli a Himnuszt. Az első sorokat már tudja magyarul.",
+  "chars": 102,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "931f64dd8744b699d1017140b76b59cede473b334e43bdd3c719ce4549ec1b28",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e5f7f01a0290a43d20b18f2f617c0b8806c9cebcb0318d53cfa54d45040c79bf",
     "qa": "pass"
    }
   ]
@@ -93212,6 +95332,23 @@
    {
     "voice": "n",
     "sha256": "d6e84ddbb6e015ed1004c0241ff2da0cdbc4535fddd5f885837c31cbf9636beb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "acb7e89f3172d106e6ed": {
+  "text": "– Akkor ez még nem volt keresztény ország.",
+  "chars": 42,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9807d1445fa218d7ee1e04c9817bb36a0109d358954fa0d9c4635bb216b692b0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "70cd2f84701c0d0a1de0c2886b3ef0b0b4ef63bfd4a3656c9b84ace172f178b0",
     "qa": "pass"
    }
   ]
@@ -93424,6 +95561,23 @@
    }
   ]
  },
+ "ad1de6a70256f60f0a50": {
+  "text": "– Van egy másik fontos dalunk is, a Szózat – mondja Dóra. – Az is vers volt először.",
+  "chars": 84,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cb00bd2b63aecd19eb55ce048d7a407580fe09c9eb439df3b4b67c448539ca35",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "933c2ed4283da4520fe2a21c1f629f2ffa615ac25d99d7b1869b46660329b625",
+    "qa": "pass"
+   }
+  ]
+ },
  "ad317794ef951b7a833f": {
   "text": "Egy másik bolygóról jöttem.",
   "chars": 27,
@@ -93513,6 +95667,23 @@
    {
     "voice": "m",
     "sha256": "afb9ecf766d08e779c970ed9f58d4717914878741585e782beaf631da161f5d7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ad48f666e81a72a2b51a": {
+  "text": "– Most már értem – mondja Sofia. – Három piros nap, három nemzeti ünnep: március 15., augusztus 20. és október 23.",
+  "chars": 114,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a6b9e2f891e39941875422d5caef67b75c89c58821ccd58640316bcfe86c0ca8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1c796d27909786bc1fe835f3838994f4896fd934f63c2a1cd99e22029ee1fdcb",
     "qa": "pass"
    }
   ]
@@ -96032,6 +98203,23 @@
    }
   ]
  },
+ "b228f1ea32b376ef3b0a": {
+  "text": "Most az idegenvezető is nevet. És az egyik katona is mosolyog egy kicsit.",
+  "chars": 73,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3a985c26c8e2019efe9663bf68ad257736ff98630a9eb1028c538a16d5ea116d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "92056c7187202032fcee1a294a0228c677ce4f89c4869b670b832217f341cfce",
+    "qa": "pass"
+   }
+  ]
+ },
  "b232ae125d1abd56c439": {
   "text": "robot",
   "chars": 5,
@@ -97775,6 +99963,23 @@
    }
   ]
  },
+ "b4ef3f0568361dbc5900": {
+  "text": "– Én három zöld dombot látok, és a középsőn egy arany koronát és egy kettős keresztet!",
+  "chars": 86,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f94d359eba7b5f1d7eb036e58ccd7fd6550cc4ea812921459fc6fd8bf6d28f34",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0483879b65bf1e81c9d742c54995248ad575c3adce8ad243c284ccbbd9249bdc",
+    "qa": "pass"
+   }
+  ]
+ },
  "b4f2cb3de443b2a3a3f9": {
   "text": "kirándul",
   "chars": 8,
@@ -98184,6 +100389,23 @@
    {
     "voice": "n",
     "sha256": "a502b8554cedf277277fdf535ece9411b13d3482baf0452edf34c414157a3dc4",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b5b822d1248eb3d72cbc": {
+  "text": "A gyerekek egy nagy, szép teremben állnak. A terem közepén ott van a Szent Korona.",
+  "chars": 82,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c8d4d0926393e2e6f8d4b27af61da93f48fe538a64c29055c989de5c9adaf00d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "41d53f21aac88fce357be357398df4332f3948840467cf3be584c2f197d0fd9f",
     "qa": "pass"
    }
   ]
@@ -101560,6 +103782,23 @@
    }
   ]
  },
+ "bc5a4c12e07a01376e68": {
+  "text": "– Igen! Egy évvel később a Himnuszhoz is írt zenét, de akkor Erkel győzött.",
+  "chars": 75,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6630a0cbea9b96e91490c39924b4e986438e0d64b260c12bf62aec14b8cdf5be",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "931e28e5bdbf801caeb030f10af37d03b58d15a4f9eaeb7c8d9c484aaa7cf684",
+    "qa": "pass"
+   }
+  ]
+ },
  "bc5bf376d36a086a5939": {
   "text": "Nem szeretem a bogarakat.",
   "chars": 25,
@@ -102051,6 +104290,23 @@
    }
   ]
  },
+ "bd631be878a108a9c9d5": {
+  "text": "Áprilisban Magyarországnak már saját kormánya volt. A miniszterelnök Batthyány Lajos lett.",
+  "chars": 90,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8a415d36f426ae60a3054b5285f64d162fb5ab3a504951c6472e4f0e4479cf9d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a5d669286a2b758814d5f57dc6892eb9dd1c55b5607b61e5db5657da89e87cca",
+    "qa": "pass"
+   }
+  ]
+ },
  "bd6c07a391022d09baba": {
   "text": "működik",
   "chars": 7,
@@ -102453,6 +104709,23 @@
    {
     "voice": "n",
     "sha256": "cb992d19ce7a1b549bbadace7bf49934192df1dc4c2209d7fa50900d7344abcb",
+    "qa": "pass"
+   }
+  ]
+ },
+ "be37ad052ddb4a0e5ad4": {
+  "text": "– Szegény! És mi történt az apjával?",
+  "chars": 36,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "55c8f0292ef66fe28a8433bee982a5b4d9d7b162a05ce5b89919fa255f326ff8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "25fa3b3b2718d60db7079d7bc8666bfcb4e996a1f1fcafdc4355dc97625c6641",
     "qa": "pass"
    }
   ]
@@ -103041,6 +105314,23 @@
    {
     "voice": "m",
     "sha256": "f5122bac2947cb1e09a7dc5cd4be42028d52a8738d9d6f930ba33bfe4df0790c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bf4f1e29026b18d835ac": {
+  "text": "De az egyik zászló közepén egy nagy lyuk van!",
+  "chars": 45,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "988adcb08dd31766fe5e89c6842a05159732479868339e78eeb5daa453f7fd15",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "42cfc376ecdfb4815f7dd42c16ac7bc31dd75273d28475937b7c4097ec2b7316",
     "qa": "pass"
    }
   ]
@@ -107171,6 +109461,23 @@
    }
   ]
  },
+ "c7133b085d446c7354f0": {
+  "text": "– A Himnusz alatt nem tudok leülni. Állok a konyhában, és közben kihűl a reggelim!",
+  "chars": 82,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1c1811b9172b33207d6e4bc85ad3c5f80c6f9612c7d71ebcd8bb101524f5577a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1d9252b7e5469e14e0e4f01222584efaa3338ef2755055298ce93cf7b475330e",
+    "qa": "pass"
+   }
+  ]
+ },
  "c71546fdfd0f1243ea6f": {
   "text": "Egy nőnek szívrohama lett a repülőn.",
   "chars": 36,
@@ -107577,6 +109884,23 @@
    {
     "voice": "m",
     "sha256": "cd086d73388e6fea0557a74ec527120bfc7624eeb58af9f8b0d3323f10b53832",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c7f81819f077a6d2688e": {
+  "text": "– Így is mondhatjuk. Magyarországnak ma nincs királya, de a korona fontos jelkép maradt.",
+  "chars": 88,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c8d7b0e95f36a52b42a33827c0635c754d0ce53d54750abe1f047c4ad6b96903",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a6c29f821ca66412ec3aa1c9fe575fdb2fe269c1e872bf8f441b6c9ad35c5593",
     "qa": "pass"
    }
   ]
@@ -108092,6 +110416,23 @@
    }
   ]
  },
+ "c8eb8a2ab7fbbab46bb5": {
+  "text": "– Ma nemzeti ünnep van! 1848-ban ezen a napon kezdődött a forradalom Pesten.",
+  "chars": 76,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "69520a84ceb7f44a823feaf8ac2929fff3dc3bccc9fd627765180d8f2b7db7b3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4dfe8608840be92de4e2a8d22b4908891139ec05d4c83f72033bbcc77e81abb5",
+    "qa": "pass"
+   }
+  ]
+ },
  "c8ecf6f671710e48b905": {
   "text": "Nem akarom kipróbálni.",
   "chars": 22,
@@ -108294,6 +110635,23 @@
    {
     "voice": "n",
     "sha256": "f540745af4b435fa29ec93f9dee3441b50064a3f2d6ffa92378737085387d40a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c94d5ebfb4797ce5e5c5": {
+  "text": "Augusztus 20-án nagyon meleg van. Sofia tejet akar venni, de a bolt megint zárva van.",
+  "chars": 85,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "846fe3e0c9453fefae9932926c43267b978fc0af6bb4764eb853784d8a057abd",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "884ea937efcb1eff6a9749a265d5925a3adacd0c87306b94322940e3e8d5d642",
     "qa": "pass"
    }
   ]
@@ -108909,6 +111267,23 @@
    }
   ]
  },
+ "ca7a77f6d0fc487b41b8": {
+  "text": "– Ezt nem tudjuk pontosan. Talán 1000. december 25-én, talán 1001. január 1-jén.",
+  "chars": 80,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "792b954d136bb5890d7ae740f4838b2c78970facc2bd886e287e61cd83180128",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6367194adcc2f2fdbb2a0459f6b6fa8ae4f30e7c6b2c8d762330f26670f8fd49",
+    "qa": "pass"
+   }
+  ]
+ },
  "ca82485180bf97b29030": {
   "text": "otthon",
   "chars": 6,
@@ -108993,6 +111368,24 @@
    {
     "voice": "n",
     "sha256": "7eb13fdff10ebcfb24001b32598219c0ad644bd6ac78be1ab5c1566e5f95ce1e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "caae70a6c001fd06aa6f": {
+  "text": "– Nem, nagyon szép volt! De kérem, holnap ne reggel énekelje!",
+  "chars": 61,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4617193e126d3d2c28910d43ab38492a6cbdcfb214264a233f97a25c7bcf47df",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "c40763befd6d55769226a00424b8ef1665f6316d1453fa1586830bc47b2875ff",
     "qa": "pass"
    }
   ]
@@ -109083,6 +111476,23 @@
    {
     "voice": "m",
     "sha256": "c2e7ccd5079572e519548f2dac1b092a02c9fa6f7a2446694a52e1f4cf03a5d2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cad349e6196a880d8660": {
+  "text": "– A zászló közepén akkor a kommunista állam címere volt.",
+  "chars": 56,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d2b123eaa80fc0aa9e651fd7fdd24d6a2c08d19d9b8255acbbfc06fd355119cc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "04982659e245395c88f0b325a976ad41f8f45c7eb7ee5f0a515366f0c4073e18",
     "qa": "pass"
    }
   ]
@@ -109498,6 +111908,29 @@
     "voice": "m",
     "sha256": "6c63293fcd642f9be3262dd9bc843d7d80348385cb35acda0be61b1a93e3b2c7",
     "qa": "pass"
+   }
+  ]
+ },
+ "cbb6f156771edde8b01e": {
+  "text": "– Miért van lyuk a zászló közepén? – kérdezi Sofia.",
+  "chars": 51,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "99f7b0e7dd00ecd676c814756d69f73a9d42c1dfcc69f8545b41402fb84e703f",
+    "qa": "listen",
+    "heard": "\"Miért vagyunk a zászló közepén?\" kérdezi Sofia.",
+    "why": "word error rate 0.250",
+    "tries": 3
+   },
+   {
+    "voice": "m",
+    "sha256": "5ffb7083c955c7d3efa8a8b4fbe826546c88ef83823a37c2eb5cf25ece5176ac",
+    "qa": "listen",
+    "heard": "\"Miért van lyuk a zászló közepén?\" kérdezi Sophia.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -111713,6 +114146,23 @@
    }
   ]
  },
+ "cfc0ca01fad176834c94": {
+  "text": "Pali bácsi ad neki egy üveg tejet. Sofia örül, és már nem gondol a naptárra.",
+  "chars": 76,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3c8713e4c617d21ac18c069bca0b50f06cd99eae0c51e7743f4d5d35f83b2ea5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "67e2d90c5b98588af015f68de0eb4923a06181efc48fc0b3da3a919b6ab0b490",
+    "qa": "pass"
+   }
+  ]
+ },
  "cfc45abdf2f8690731d9": {
   "text": "Ez gyors volt.",
   "chars": 14,
@@ -111910,6 +114360,23 @@
    {
     "voice": "n",
     "sha256": "a897c0d691619769ba0a42761e9b8b2e0f4dc00164a1e1871de3b8df55540fa5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d0244b919f112c9c047f": {
+  "text": "– István megyéket is szervezett, hogy könnyebb legyen vezetni az országot.",
+  "chars": 74,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "39c25cb4e678ce412cc7c1dbd6c875023b5be6463ca2c93ab1e093687b534b5a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cd94f367b207664bb31e552bd53376dc16ad2ca932faff6207698a039b4f7037",
     "qa": "pass"
    }
   ]
@@ -112843,6 +115310,23 @@
    }
   ]
  },
+ "d185000bb8a6c41688e1": {
+  "text": "– Ez nagyon jó kérdés – mondja az idegenvezető. – Régen a koronát egy ládában tartották.",
+  "chars": 88,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b1386c2ad78bf04242c44017fbfa8618b797a21d6ab3ab3115b7059b81903522",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "20cc25b6d511f700586669f997fad6910d9a2dce4fc120b820860b2af1fdaf3c",
+    "qa": "pass"
+   }
+  ]
+ },
  "d1881a3a6063c8ee273a": {
   "text": "Félek a pókoktól.",
   "chars": 17,
@@ -113234,6 +115718,23 @@
    {
     "voice": "m",
     "sha256": "92e188194a787873b4fb9bbb3822b2449dfdb856243bfbb819b9c59d2d355131",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d230f992e842cff5e30d": {
+  "text": "– Mi az, hogy fejedelem?",
+  "chars": 24,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1eba88bdcc7225d43463a71bec6e5389894cb591786a3619d5194be45fc282eb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "530f996809e0943bd5c420b08a515fce56ac47ab5afc36360d085619853fdc95",
     "qa": "pass"
    }
   ]
@@ -114381,6 +116882,23 @@
    }
   ]
  },
+ "d4754622120fe40d72f9": {
+  "text": "– Egy másik költő, Vörösmarty Mihály írta 1836-ban. A zenéjét Egressy Béni írta 1843-ban.",
+  "chars": 89,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d70b9f8a6a12d9706302d5878641c02e1fb841c67221135a5becba02a07a2bca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "05357f47dfa6d9ae617f307fb48be6fcaa034d0658e85083deaf02c6aaa55a74",
+    "qa": "pass"
+   }
+  ]
+ },
  "d48551f376799e0db2e2": {
   "text": "isteni",
   "chars": 6,
@@ -114714,6 +117232,23 @@
    }
   ]
  },
+ "d5354819ff5736a3b81f": {
+  "text": "Petőfi akkor már nem élt: július végén egy csatában tűnt el. Huszonhat éves volt.",
+  "chars": 81,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c779be04b27357fc26d660b04294c50bf0a1e74def12406d7c2c446f67db98f6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5c3b8f99bfed5c1b5a85e5ea015647dfc5c6c4b2576695ca8b3e97dae0134de0",
+    "qa": "pass"
+   }
+  ]
+ },
  "d54775bd2733ad5dc659": {
   "text": "születési",
   "chars": 9,
@@ -114971,6 +117506,23 @@
    {
     "voice": "m",
     "sha256": "96ce03afdca3d4955a101520d73ab4de2a71d69f39daccd42c4b382e7124ca9c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d59c19043b4554d9cbf4": {
+  "text": "– Itt nincs – mondja komolyan. – De holnap megint keresem!",
+  "chars": 58,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "284c8694c73a8634f77430a44b3c15047d2fb13a46e1fb2225c1a15644450ec3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "459827d0f95b3f45c014eb751e7f968ffabe0718519ec8ac381d7e802169d32c",
     "qa": "pass"
    }
   ]
@@ -115429,6 +117981,23 @@
    {
     "voice": "n",
     "sha256": "51690c0e4c621365459c42e8cffd875602df86e5031008707d58d53f37daab11",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d6c2af75fea3e874be4c": {
+  "text": "A konyhájában van egy naptár. A legtöbb nap fekete, de néhány nap piros.",
+  "chars": 72,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1ec134302f08f6737b4602bfaa6e78a4fd435f5bf6b49b939a7f5b7e81d4306e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e8a42be6c95d35566bce9a30005236f91bfa931581bee16ab5c9a0ee41a60a51",
     "qa": "pass"
    }
   ]
@@ -116501,6 +119070,23 @@
    }
   ]
  },
+ "d890741f63781986d69c": {
+  "text": "– Nemzeti ünnepeken itt, az Országház előtt húzzák fel a zászlót.",
+  "chars": 65,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f5580687674646d97138337fb8ab85d562798f7be7b3cbd8927e64460f7e8fae",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "462965f58d0317358815913661739952102895d4cdc7617bba1cf2e487219e1c",
+    "qa": "pass"
+   }
+  ]
+ },
  "d894da7bc9bb7abc45c2": {
   "text": "anya",
   "chars": 4,
@@ -116891,6 +119477,23 @@
    }
   ]
  },
+ "d9387885eea41d69768d": {
+  "text": "A Pilvax kávéházban találkoztak. Ott volt Petőfi Sándor, a költő, és Jókai Mór, az író is.",
+  "chars": 90,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5b3686848469fda45206b72104a92f70d8365b590ee0f7c2639679a4e87cc9b1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2b0251e0b7af473f4ce1a0742626c3e307c39a0b74a0590b651008e58dbb3f90",
+    "qa": "pass"
+   }
+  ]
+ },
  "d93ae7d32337c7436ec0": {
   "text": "szóbeszéd",
   "chars": 9,
@@ -116911,6 +119514,23 @@
    {
     "voice": "m",
     "sha256": "a6757be7ac5e0fff06138301461bee6797a5e363257b221ddab419a41f6aa645",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d94129d79367e445a34c": {
+  "text": "Pali bácsi a kávéját nézi. – Én akkor még kisfiú voltam, de a zászlóra jól emlékszem.",
+  "chars": 85,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5754171d87414770523a13d585cea9a1ff46b0c067df75eb61d5a85809f08a15",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c9332461994a5142e20d2ce276298fc7dc53d66a1a4bac8aeb9071dc631293a3",
     "qa": "pass"
    }
   ]
@@ -118507,6 +121127,23 @@
    }
   ]
  },
+ "dc5e292efed6d897ec6b": {
+  "text": "– A versben a költő azt kéri, hogy Isten segítsen a magyaroknak. Ezért ilyen komoly.",
+  "chars": 84,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fd6077fce4c93606830b6f4f51104a46eac7e20438e24e6c0f8ba84d0c71ff8e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "79643c6cfc63909da5c60ca1e90db6f5bccf478ff17d707adaea3f533b0d9f72",
+    "qa": "pass"
+   }
+  ]
+ },
  "dc5f93c2a7a3e7411ee3": {
   "text": "Mi forog kockán?",
   "chars": 16,
@@ -118580,6 +121217,23 @@
    {
     "voice": "n",
     "sha256": "8c85e25b128103818f3b3cb093d0b09348da0c403030f0ec0e4e3e68f4d3d9f5",
+    "qa": "pass"
+   }
+  ]
+ },
+ "dca2851db6670d332b17": {
+  "text": "Mark Angliából jött, és két hónapja él Budapesten.",
+  "chars": 50,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "409848168472166db3b634554087559b16e81eef8c5458bb576d5868b14bba59",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a0c64eb14336fd195b201a5b360a4c595fc9db02b6be6bd78b43657771c3b9d",
     "qa": "pass"
    }
   ]
@@ -118993,6 +121647,24 @@
    }
   ]
  },
+ "dd8102bce9c2e896207d": {
+  "text": "A történészek szerint azonban a múzeumnál csak beszédet mondott.",
+  "chars": 64,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9a3e0d09e6f9a7cb3d951d8d356f05ef4c7b3ee322e3fd6d65e2037237d3057f",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "653e90eb63d369f9c15a7e21b9d34178e07d92e24d1b3cfeaf00773ecfabd4dd",
+    "qa": "pass"
+   }
+  ]
+ },
  "dd854232f0992baea6ae": {
   "text": "bőröndnél",
   "chars": 9,
@@ -119117,6 +121789,23 @@
    {
     "voice": "m",
     "sha256": "8c1254d6be555ae8193f9930733e141a56b22235f8d5be6311fe81e72a38978d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ddc437e27cbe7088f080": {
+  "text": "– És mi történt? – kérdezi Mark.",
+  "chars": 32,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9d2aaf9a16151d7457d27cf2469913cc7dde4997f5246ef288ff3edb3c3fac42",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ecd767b7231b3b92350cf3d6538151cf6947ffa57a40c4418201d3889d181b2f",
     "qa": "pass"
    }
   ]
@@ -119957,6 +122646,23 @@
    {
     "voice": "m",
     "sha256": "185dd9bd5a15e41fcdc822ef165487767e08e17571cf239ee61b8471574742bd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "dfda387ed795e38bb327": {
+  "text": "Délután a Nemzeti Múzeum előtt találkoztak. Akkor már nagyon esett az eső.",
+  "chars": 74,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5d49cafe8cb06a0ada0580ff5cb6fa6d73b8190878ef597dfc65eb2261d39a10",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d325c1fa8b1ee6789bab9530954455a5b295b6ba5428987cca8ba53cd94af413",
     "qa": "pass"
    }
   ]
@@ -124204,6 +126910,23 @@
    }
   ]
  },
+ "e805ba46ef84fc0e6acc": {
+  "text": "– Miért szegény? Ma a nemzeti ünnepeken gyakran mind a két dalt énekeljük.",
+  "chars": 74,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "744fae9ffc660c1af7059a5a93f77eab437e84af6562e2fc4cf28c83698cec5e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c50b1232a23fa1f0e924019dac132fc6564932c88bebc87cfc68846d2c07ec5c",
+    "qa": "pass"
+   }
+  ]
+ },
  "e808ffdd5e63c4e86017": {
   "text": "szovjet",
   "chars": 7,
@@ -124347,6 +127070,23 @@
     "voice": "m3",
     "sha256": "13c59ae05691f16f9eee1262033284fd7dc0773f515514b052c8278036e1c0bf",
     "bundle": "sound-pairs-zsofia-attila",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e83101f750646a7eb471": {
+  "text": "Nem mozdulnak, nem beszélnek, és nem mosolyognak.",
+  "chars": 49,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c1623235ec62c8b3508e4473e94b1830a61dacd0a0a4324989a65db8ab0b302a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ce2636246451d94f4682e2ccfb0bb58bcbcf4e8cab3abe6425357032b6b64b38",
     "qa": "pass"
    }
   ]
@@ -125455,6 +128195,23 @@
    {
     "voice": "n",
     "sha256": "c65199404ac5d51f1e16200c6bfcaaec18bd8988e8d80c01ea1a3f20c7334c7e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ea77daf8135a3af4ef21": {
+  "text": "Január van, és nagyon hideg.",
+  "chars": 28,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "289a508881df1f35620c21e976284a2a3fe8c77572f993edb4158af36b4c73ed",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c6a407763a232e1ff42f1970609623ab0784b4533a99bf123adcb9d12d9afac8",
     "qa": "pass"
    }
   ]
@@ -127468,6 +130225,23 @@
    {
     "voice": "n",
     "sha256": "ec2d8728b3a623888efe5b4e0560268f76ecc5c0145d666d1b8f7209c86df22c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ee00ecc83cee49ebee29": {
+  "text": "– Ezt én sem tudom. De nézzétek csak ezt a képet! Ez Magyarország címere.",
+  "chars": 73,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "003cd580ccec9f6ce00af00a104ae9ddb17e18e4062c267b26b1640148cc30f0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e2ece210b76852b35bc19bf6b9be529fc047f19403ab04cebd64d08b0fbe19a3",
     "qa": "pass"
    }
   ]
@@ -129846,6 +132620,23 @@
    }
   ]
  },
+ "f1e489cbc1a2d354a014": {
+  "text": "– De igen, sok van! Csak azokat nem a meccs előtt énekeljük.",
+  "chars": 60,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "13bdce6b6f7b3dcb94d8a236a66aa8606bb5c3035c28069ad217915c356e5204",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e1104f39ddf52543a370d05be93d254f52a1fd20976119d5bd7756416f2e1e2d",
+    "qa": "pass"
+   }
+  ]
+ },
  "f200dcd58bf8a79aeb64": {
   "text": "felrobban",
   "chars": 9,
@@ -129900,8 +132691,8 @@
    {
     "voice": "m",
     "sha256": "f68482655e4c5b44b46b60487842799c1bca4e3ffecc3db08f601b561f600d02",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -131709,6 +134500,23 @@
    }
   ]
  },
+ "f6178cec178978671887": {
+  "text": "Zsófi a pad alá is benéz.",
+  "chars": 25,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "529d7faef719f3eccbe5732ea8ca6a01f078dfbdee4689b5589f8cf17e89d2cc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e8a6ef52047279f3f3d522a2864e278f1c278e188feac97cbce3ab3eeabda85a",
+    "qa": "pass"
+   }
+  ]
+ },
  "f61b2901fb95105702b6": {
   "text": "Megéri az árát.",
   "chars": 15,
@@ -131856,8 +134664,8 @@
    {
     "voice": "f",
     "sha256": "93c7c325edd34914092f9a9ca882bac4c8157f408ab3eea73945e19dec5bf1ee",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -132552,6 +135360,23 @@
    }
   ]
  },
+ "f79d47e98e624eea842b": {
+  "text": "– Igen, tizenkilenc megye van.",
+  "chars": 30,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "29ecd605c271ea873517faec005557bb8f5ab71c7991e52bd13b5933a27620ff",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "18c2195ba1bdf6ca75e70f50f6a90ac3df333b0047a9eb5993f9f6f7a1acc705",
+    "qa": "pass"
+   }
+  ]
+ },
  "f79f69bde75a4554d3ce": {
   "text": "– David! Hol vagy?",
   "chars": 18,
@@ -133043,6 +135868,23 @@
    {
     "voice": "n",
     "sha256": "3ab709c36297e1bf0c42b15e09ede0c42a0a929c28f40bfd4ddc5e074cc1b346",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f8bb5392a1893cbc359d": {
+  "text": "– Piros, fehér és zöld! – mondja az egész osztály.",
+  "chars": 50,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a3150357649778d6013cc04f8640706f080fbd01c5f062e7385dc07eb51027d8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dae386e4ef191bc96fb51efdd1b94cb1da458e8f12d7b284d7b9318d368e884a",
     "qa": "pass"
    }
   ]
@@ -133857,6 +136699,23 @@
    }
   ]
  },
+ "fa4192aa91e4ed83ddcc": {
+  "text": "Másnap reggel hideg volt, és esett az eső. Néhány fiatal mégsem maradt otthon.",
+  "chars": 78,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "63dcd32ae533b77933a4019504153daa50c1932f4e4934a3626adc6634a585e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e41967c0f933e57cdd51f86e3588692ea7a2c634a4e53dbe073152e4a6f22f38",
+    "qa": "pass"
+   }
+  ]
+ },
  "fa4233173eb502f9d4da": {
   "text": "fér",
   "chars": 3,
@@ -134213,6 +137072,23 @@
    {
     "voice": "n",
     "sha256": "cfbc3a518b384abb7f216689b804a288657b069e0077602a9c224d689a24fe30",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fae972f86203a77c0146": {
+  "text": "– Nagyon jó! És mi van november elsején?",
+  "chars": 40,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3341f3809ebc0c17d465d0d00d390c2cc06ff0d52d077288810cb7b8264147d9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "c3efe3dfa56f8cff4f42273d0c69b3c52d383822efd2393ff71e14a2ac720131",
     "qa": "pass"
    }
   ]
@@ -134712,6 +137588,23 @@
    {
     "voice": "m",
     "sha256": "ea6a02b636f69d1f64da47429bb5237f89c1ef39ae791db051db620c039b7e49",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fbc9ebc230053eca04c7": {
+  "text": "– Én mindig a tűzre vigyáztam volna! – mondja Zsófi.",
+  "chars": 52,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6a8104a647039583797dd966a04bd3f7747d57ebb5f7d0d85024461aa04500f9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d0919afcb0829f2c8cf4a4c2a5a592a176480d0cb7845a6d975690a51c6bafff",
     "qa": "pass"
    }
   ]
@@ -135973,8 +138866,8 @@
    {
     "voice": "f",
     "sha256": "a256eaf27e5e0136a0514392927f33c469a022736314026aaa1e9268abe4a519",
-    "tries": 1,
-    "qa": "pass"
+    "qa": "pass",
+    "tries": 1
    },
    {
     "voice": "m",
@@ -137148,6 +140041,24 @@
    {
     "voice": "n",
     "sha256": "3efd4d8aa858373ab9b0635a1189862c1b1dd1e6f1ef821df9b76af0dc5a96ea",
+    "qa": "pass"
+   }
+  ]
+ },
+ "fffc8e1672764c9f7303": {
+  "text": "– Ezt már nem felejtem el – mondja magának.",
+  "chars": 43,
+  "bundle": "b1-stories-1",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a4d473eab28ba77323fa58ecb83e1950e87b79b52eeef06349f7c6866a0d5777",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "df96ad15a091571c164d06ecd7cc91b87dd2a2265e6ecf18344b6034f72f5f71",
     "qa": "pass"
    }
   ]
