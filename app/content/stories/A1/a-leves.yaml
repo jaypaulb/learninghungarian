@@ -1,0 +1,229 @@
+id: story-a-leves
+title: "A leves"
+titleEn: "The soup"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["főz"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Anya levest főz."
+    en: "Mum is making soup."
+    tokens:
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "főz", g: "makes", lemma: "főz" }
+  - id: s2
+    hu: "– Kell egy kis só! Egy kanál, két kanál, három kanál. Jó!"
+    en: "\"It needs a little salt! One spoonful, two spoonfuls, three spoonfuls. Good!\""
+    tokens:
+      - { t: "Kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+  - id: s3
+    hu: "Most a konyhában nincs senki. Jön Apa."
+    en: "Now there is nobody in the kitchen. Here comes Dad."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+  - id: s4
+    hu: "– Anya levest főz! Kell egy kis só. Egy kanál, két kanál, három kanál. Jó!"
+    en: "\"Mum is making soup! It needs a little salt. One spoonful, two spoonfuls, three spoonfuls. Good!\""
+    tokens:
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "levest", g: "soup (object)", lemma: "leves", parts: ["leves", "t"] }
+      - { t: "főz", g: "makes", lemma: "főz" }
+      - { t: "Kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+  - id: s5
+    hu: "Megint nincs senki a konyhában. Jön Nagymama."
+    en: "Again there is nobody in the kitchen. Here comes Grandma."
+    tokens:
+      - { t: "Megint", g: "again", lemma: "megint" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+  - id: s6
+    hu: "– Kell egy kis só! Három kanál. Jó!"
+    en: "\"It needs a little salt! Three spoonfuls. Good!\""
+    tokens:
+      - { t: "Kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+  - id: s7
+    hu: "Jön Zoli."
+    en: "Here comes Zoli."
+    tokens:
+      - { t: "Jön", g: "comes", lemma: "jön" }
+      - { t: "Zoli", g: "Zoli", name: true }
+  - id: s8
+    hu: "– Három kanál só. Jó!"
+    en: "\"Three spoonfuls of salt. Good!\""
+    tokens:
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+  - id: s9
+    hu: "Dél van. Kész a leves. Mindenki eszik egy kicsit."
+    en: "It is noon. The soup is ready. Everyone eats a little."
+    tokens:
+      - { t: "Dél", g: "noon", lemma: "dél", pos: "noun" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Kész", g: "ready", lemma: "kész" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "leves", g: "soup", lemma: "leves" }
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsit" }
+  - id: s10
+    hu: "Csend van."
+    en: "There is silence."
+    tokens:
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s11
+    hu: "– Vizet! Vizet kérek!"
+    en: "\"Water! I'd like some water!\""
+    tokens:
+      - { t: "Vizet", g: "water (object)", lemma: "víz", parts: ["Viz", "et"] }
+      - { t: "Vizet", g: "water (object)", lemma: "víz", parts: ["Viz", "et"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+  - id: s12
+    hu: "– Miért van ilyen sok só a levesben?"
+    en: "\"Why is there so much salt in the soup?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "sok", g: "much", lemma: "sok" }
+      - { t: "só", g: "salt", lemma: "só" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levesben", g: "soup + in", lemma: "leves", parts: ["leves", "ben"] }
+  - id: s13
+    hu: "Anya számol: Anya, Apa, Nagymama, Zoli. Három, hat, kilenc, tizenkettő!"
+    en: "Mum counts: Mum, Dad, Grandma, Zoli. Three, six, nine, twelve!"
+    tokens:
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "számol", g: "counts", lemma: "számol" }
+      - { t: "Anya", g: "mum", lemma: "anya" }
+      - { t: "Apa", g: "dad", lemma: "apa" }
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "hat", g: "six", lemma: "hat", pos: "num" }
+      - { t: "kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "tizenkettő", g: "twelve", lemma: "tizenkettő" }
+  - id: s14
+    hu: "– Tizenkét kanál só!"
+    en: "\"Twelve spoonfuls of salt!\""
+    tokens:
+      - { t: "Tizenkét", g: "twelve", lemma: "tizenkettő" }
+      - { t: "kanál", g: "spoonful", lemma: "kanál" }
+      - { t: "só", g: "salt", lemma: "só" }
+  - id: s15
+    hu: "– Akkor ma pizzát eszünk!"
+    en: "\"Then today we're having pizza!\""
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "pizzát", g: "pizza (object)", lemma: "pizza", parts: ["pizzá", "t"] }
+      - { t: "eszünk", g: "we eat", lemma: "eszik", parts: ["esz", "ünk"] }
+  - id: s16
+    hu: "Itt a pizza. Zoli pizzát eszik."
+    en: "Here is the pizza. Zoli eats some pizza."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pizza", g: "pizza", lemma: "pizza" }
+      - { t: "Zoli", g: "Zoli", name: true }
+      - { t: "pizzát", g: "pizza (object)", lemma: "pizza", parts: ["pizzá", "t"] }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+  - id: s17
+    hu: "– Finom! De kell egy kis só!"
+    en: "\"Tasty! But it needs a little salt!\""
+    tokens:
+      - { t: "Finom", g: "tasty", lemma: "finom" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "kell", g: "is needed", lemma: "kell" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "só", g: "salt", lemma: "só" }
+  - id: s18
+    hu: "– Nem!"
+    en: "\"No!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What is Mum making?"
+      options: ["Pizza", "Soup", "Tea"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How much salt is in the soup?"
+      options: ["Three spoonfuls", "Nine spoonfuls", "Twelve spoonfuls"]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does someone ask for after a little soup?"
+      options: ["Water", "More soup", "Salt"]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Zoli eat in the end?"
+      options: ["Soup", "Pizza", "Nothing"]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Kell egy kis só!", en: "It needs a little salt!" }
+  - { n: 2, hu: "Kész a leves.", en: "The soup is ready." }
+  - { n: 3, hu: "Vizet kérek!", en: "I'd like some water!" }
+  - { n: 4, hu: "Dél van.", en: "It is noon." }

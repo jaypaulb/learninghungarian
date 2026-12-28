@@ -1,0 +1,224 @@
+id: story-kopp-kopp
+title: "Kopp, kopp!"
+titleEn: "Knock, knock!"
+level: A1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 2
+newWords: []
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Éjszaka van. Judit egyedül van otthon. Az ágyban olvas."
+    en: "It is night. Judit is at home alone. She is reading in bed."
+    tokens:
+      - { t: "Éjszaka", g: "night", lemma: "éjszaka" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "olvas", g: "reads", lemma: "olvas" }
+  - id: s2
+    hu: "Kopp, kopp!"
+    en: "Knock, knock!"
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+  - id: s3
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s4
+    hu: "Az ajtó előtt nincs senki."
+    en: "There is nobody outside the door."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "nincs", g: "there is no", lemma: "nincs" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+  - id: s5
+    hu: "Kopp, kopp!"
+    en: "Knock, knock!"
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+  - id: s6
+    hu: "– Ki van az ablak előtt?"
+    en: "\"Who is outside the window?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablak", g: "window", lemma: "ablak" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+  - id: s7
+    hu: "Az ablak előtt sincs senki."
+    en: "There is nobody outside the window either."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "ablak", g: "window", lemma: "ablak" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "sincs", g: "isn't either", lemma: "sincs" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+  - id: s8
+    hu: "Kopp, kopp!"
+    en: "Knock, knock!"
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+  - id: s9
+    hu: "– Valaki van a konyhában!"
+    en: "\"Somebody is in the kitchen!\""
+    tokens:
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+  - id: s10
+    hu: "Judit fél. A konyhában sötét van."
+    en: "Judit is afraid. It is dark in the kitchen."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s11
+    hu: "– Halló! Ki van itt?"
+    en: "\"Hello! Who is here?\""
+    tokens:
+      - { t: "Halló", g: "hello", lemma: "halló" }
+      - { t: "Ki", g: "who", lemma: "ki", pos: "pron" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+  - id: s12
+    hu: "Kopp, kopp!"
+    en: "Knock, knock!"
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+  - id: s13
+    hu: "Most világos van. Az asztal alatt egy sündisznó ül!"
+    en: "Now it is light. A hedgehog is sitting under the table!"
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "világos", g: "light", lemma: "világos" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "asztal", g: "table", lemma: "asztal" }
+      - { t: "alatt", g: "under", lemma: "alatt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sündisznó", g: "hedgehog", lemma: "sündisznó" }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s14
+    hu: "A sündisznó előtt van egy tányér. A sündisznó eszik, és a tányér kopog."
+    en: "There is a plate in front of the hedgehog. The hedgehog is eating, and the plate is making a knocking sound."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sündisznó", g: "hedgehog", lemma: "sündisznó" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sündisznó", g: "hedgehog", lemma: "sündisznó" }
+      - { t: "eszik", g: "eats", lemma: "eszik", parts: ["esz", "ik"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tányér", g: "plate", lemma: "tányér" }
+      - { t: "kopog", g: "makes a knocking sound", lemma: "kopog" }
+  - id: s15
+    hu: "– Szia, sündisznó! És hol van a macska?"
+    en: "\"Hi, hedgehog! And where is the cat?\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "sündisznó", g: "hedgehog", lemma: "sündisznó" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s16
+    hu: "A macska a szekrényben ül. A macska is fél!"
+    en: "The cat is sitting in the cupboard. The cat is afraid too!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szekrényben", g: "cupboard + in", lemma: "szekrény", parts: ["szekrény", "ben"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
+  - id: s17
+    hu: "Judit nevet. Most megint az ágyban van."
+    en: "Judit laughs. Now she is in bed again."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "nevet", g: "laughs", lemma: "nevet" }
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s18
+    hu: "Kopp, kopp!"
+    en: "Knock, knock!"
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+  - id: s19
+    hu: "– Jó éjszakát, sündisznó!"
+    en: "\"Good night, hedgehog!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "sündisznó", g: "hedgehog", lemma: "sündisznó" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is outside the door?"
+      options: ["A man", "The cat", "Nobody"]
+      correctIndex: 2
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is in the kitchen?"
+      options: ["A hedgehog", "A dog", "Judit's mother"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What makes the noise?"
+      options: ["The window", "The plate", "The cupboard"]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the cat?"
+      options: ["Under the table", "In the bed", "In the cupboard"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ki az?", en: "Who is it?" }
+  - { n: 2, hu: "Valaki van a konyhában!", en: "Somebody is in the kitchen!" }
+  - { n: 3, hu: "Jó éjszakát, sündisznó!", en: "Good night, hedgehog!" }

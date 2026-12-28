@@ -24,6 +24,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 - Episode 6: David had a sore throat and a cough. The doctor taught him that `hát` is both "well" and "back".
 - Episode 7: Ádám, a young neighbour, lives in the same building. Emma knows that `szia` and `helló` both serve for coming and for going.
 - Episode 8: the family was locked out until the key turned up under Kati néni's cat. The cat has no name and likes to sleep in their bed.
+- Episode 9: Lili likes hot peppers and David does not. Bread helps against a hot pepper, water does not.
+- Episode 10: David got a new desk. Ádám's family name is Kovács, and his flat is on the first floor.
+- Episode 11: David knows `tejföl` (sour cream) now: he had it in his coffee. Kati néni drinks her coffee black.
+- Episode 12: Kati néni taught David `tessék` (here you are, come in, pardon, hello on the phone).
 
 ## Order of episodes
 
@@ -35,6 +39,10 @@ A family has just moved to Budapest. One everyday situation per episode, in the 
 6. A visit to the doctor (`A1/hol-faj`).
 7. Saying hello and goodbye to a neighbour (`A1/szia-hello`).
 8. The lost key (`A1/a-kulcs`).
+9. Hot peppers from the market (`A1/eros-paprika`).
+10. A big box for the wrong floor (`A1/a-nagy-doboz`).
+11. Sour cream in the coffee (`A1/feher-kave`).
+12. One word for everything (`A1/tessek`).
 
 Later episodes (bank, post office, a birthday, a broken boiler, a holiday) are added here before they are written.
 
