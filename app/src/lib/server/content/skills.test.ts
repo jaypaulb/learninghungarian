@@ -14,7 +14,7 @@ describe('skill tags', () => {
     const tier = new Map(
       lessons.map((l: { id: string; moduleId: string }) => [l.id, modules.find((m: { id: string }) => m.id === l.moduleId).tier])
     );
-    const drills = contentTypes.find((t: { name: string }) => t.name === 'drills').discover('content', { includeDrafts: false });
+    const drills = contentTypes.find((t: { name: string }) => t.name === 'drills')!.discover('content', { includeDrafts: false });
     const used = new Set([
       ...[...lessons, ...assessments].flatMap((d) =>
         d.exercises.flatMap((e: { skills?: string[] }) => e.skills ?? d.defaultSkills ?? [])
