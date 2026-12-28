@@ -7,8 +7,15 @@ import type { Level } from '$lib/placement';
 
 const rows = parseLevels(tsv);
 
+const sets = new Map<Level, ReadonlySet<string>>();
+
 /** Every dictionary word (lemma) at this level or below. */
-export function allowedLemmas(level: Level): Set<string> {
-  const upTo = LEVELS.indexOf(level);
-  return new Set(rows.filter((r) => LEVELS.indexOf(r.level) <= upTo).map((r) => r.lemma));
+export function allowedLemmas(level: Level): ReadonlySet<string> {
+  let found = sets.get(level);
+  if (!found) {
+    const upTo = LEVELS.slice(0, LEVELS.indexOf(level) + 1);
+    found = new Set(rows.filter((r) => r.level && upTo.includes(r.level)).map((r) => r.lemma));
+    sets.set(level, found);
+  }
+  return found;
 }

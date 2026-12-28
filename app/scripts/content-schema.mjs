@@ -107,6 +107,16 @@ export const exerciseSchema = z
     }
   });
 
+/** A picture in story YAML. `file` is its key in image-manifest.json; `prompt` and `seed` remake it (tools/illustrate). */
+export const illustrationSchema = z
+  .object({
+    file: z.string().regex(/^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.webp$/),
+    alt: z.string().trim().min(1),
+    prompt: z.string().trim().min(1),
+    seed: z.number().int().nonnegative()
+  })
+  .strict();
+
 export const contentBlockSchema = z.object({
   type: z.enum(['prose', 'table', 'example', 'callout']),
   payload: z.record(z.unknown())

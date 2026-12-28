@@ -17,8 +17,9 @@ node scripts/dict/make-sample.mjs <extract.jsonl.gz> <hu_50k.txt>   # rebuild th
 
 `scripts/dev-setup.sh` imports `scripts/dict/sample-hu.jsonl` (2,000 words: every course `vocab:` word,
 filled up with frequent ones chosen with [FrequencyWords](https://github.com/hermitdave/FrequencyWords),
-CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports the full file
-(cached in `~/.cache/magyarul/`; delete the file there to get a newer one).
+CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` imports the Hungarian lines of the extract below
+(fetched from the private assets repository, cached in `~/.cache/magyarul/`). `--raw-dictionary`
+downloads and imports the raw 3 GB file instead, for moving to a newer source.
 
 ## The imported data
 
@@ -28,9 +29,9 @@ CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports th
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 77,180 words, 2,258,658 forms |
-| Forms flagged `uncertain` | 1,768 |
-| Forms with an unmapped tag | 227 |
+| Rows after import | 46,902 words, 2,252,103 forms (30,278 pages for a single inflected form left out) |
+| Forms flagged `uncertain` | 1,773 |
+| Forms with an unmapped tag | 232 |
 
 ## What later packages can rely on
 
@@ -41,6 +42,11 @@ CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports th
 - **Words spelled alike with the same part of speech are one entry** (`vesz` is both "take" and "be
   lost"; their meanings and forms are together). Anything that needs one particular sense must wait
   for a sense-level key.
+- **A page for one inflected form is not an entry.** The source has pages such as "inessive plural of
+  `ház`"; the importer (`formPageOf`) leaves them out and adds any spelling the word's own table lacks
+  to the word. A page with its own inflection table (comparatives, verbal nouns) is a word and stays.
+- **Read through `app/src/lib/server/dict/live.ts`** (`liveEntries`, `liveForms`), which leaves out
+  retired words. A query of your own must filter `retired_at IS NULL`; a retired word keeps its forms.
 - **`dict_forms` has no stable identity.** Its key is (`form`, `entry_id`, `tags`); do not reference rows.
 - **Check `uncertain`** before showing an analysis ([tags.md](tags.md#trust-dict_formsuncertain)).
 
@@ -52,8 +58,9 @@ CC BY-SA 4.0). `scripts/dev-setup.sh --with-dictionary` downloads and imports th
 word list for Hungarian exists.
 
 `app/content/wordlists/levels.tsv` (`lemma`, `pos`, `rank`, `level`, `source`; CC BY-SA 4.0) is
-committed. `npm run dict:import` copies it onto the dictionary after every run, so a fresh import
-keeps ranks and levels. Code that grades text uses `allowedLemmas(level)` in
+committed, with a row for every ranked word; `level` is empty where a word has a rank only.
+`npm run dict:import` copies it onto the live words after every run, so a fresh import keeps ranks
+and levels. Retired words get neither. Code that grades text uses `allowedLemmas(level)` in
 `app/src/lib/server/dict/levels.ts`, which reads the file, not the database.
 
 A word's level is the lowest of:
@@ -64,21 +71,29 @@ A word's level is the lowest of:
 
 **Rank.** Each form in [FrequencyWords](https://github.com/hermitdave/FrequencyWords) `hu_50k.txt`
 (film and TV subtitles) is looked up among the dictionary's words and forms. Where one spelling can
-be several words, the language service's lemma and part of speech of the bare form decide. Pages
-Wiktionary has for a mere inflected form ("barátom", my friend) do not count as words. With the
-dictionary of 2026-10-30, 93.32% of the file's total count was assigned (6.16% not in the
-dictionary, mostly names; 0.51% ambiguous and unresolved), and 10,882 words got a rank.
+be several words, the language service's lemma and part of speech of the bare form decide. With the
+dictionary of 2026-10-30, 94.10% of the file's total count was assigned (5.38% not in the
+dictionary, mostly names; 0.51% ambiguous and unresolved), and 11,711 words got a rank.
+
+**Unsuitable words.** `excluded.tsv` (strong swear words, sexual vulgarities, slurs, plain
+insults) takes a word's level away and leaves its rank, so the look-up still explains it.
+`kept.tsv` lists words the dictionary calls vulgar, offensive or derogatory for a secondary sense
+only. `npm run dict:levels` fails and names any levelled word with such a label that is on neither.
+
+**The theme lists** are this project's own selection: written by an AI agent as words a child's story
+might use, then checked by a second model. They are not copied from a published list.
 
 **Where it can be wrong.**
 
-- Subtitles are talk from films: swearing, police and violence words rank high (`kurva`, a strong
-  swear word, is A1), and bookish or classroom words rank low. Nothing filters swear words.
+- Subtitles are talk from films: police and violence words rank high, and bookish or classroom words
+  rank low. An unsuitable word the dictionary does not label is found only by review.
 - A bare form has no context, so the service sometimes picks the wrong homograph, and the count
   then goes to the wrong word or part of speech (the solfège note `mi` ranks 311, from forms of
   `mi` (we, what)).
 - A course or theme word is matched to the homograph whose meaning shares an English word with the
   lesson's; with no such match, every homograph gets the level.
-- `allowedLemmas` works on spellings: if one homograph is A1, the spelling is allowed at A1.
+- **Levels belong to spellings** in `allowedLemmas`: `vár` is allowed at A1 as "to wait", and that
+  also lets through `vár` (castle), which is B2. Story checks need to know this.
 - Phrases taught as `vocab:` items, and names, get no level from frequency.
 
 **Rebuilding** (after the course, a theme list or the dictionary changes):
@@ -87,6 +102,9 @@ dictionary, mostly names; 0.51% ambiguous and unresolved), and 10,882 words got 
 scripts/dev-setup.sh --with-nlp --with-dictionary
 source scripts/dev-env.sh && cd app && npm run dict:levels
 ```
+
+The command reads the sense labels from the file the dictionary was imported from
+(`~/.cache/magyarul/raw-wiktextract-data.jsonl.gz`, or `--dictionary <file>`).
 
 The frequency file is downloaded to `~/.cache/magyarul/`. Commit the new `levels.tsv`; on the
 production host `npm run dict:import` then applies it.
@@ -117,8 +135,8 @@ missing, among them possessives with a case ending such as `könyvemet` (my book
 The model is often wrong about a bare homograph: it reads `vár` in `A vár szép.` (the castle is
 beautiful) as the verb "waits", and the verbal prefix `meg` as "and". That is why it is never certain.
 
-**Inflected-form pages.** The tables also hold Wiktionary's pages such as `házakban` ("inessive
-plural of ház") as words. A look-up drops such a row when the word it points to is a candidate.
+**Inflected-form pages.** The import leaves most of Wiktionary's pages such as `házakban` ("inessive
+plural of ház") out. Some stay (those with a table of their own, or whose word is missing). A look-up drops such a row when the word it points to is a candidate.
 Otherwise it returns it with `formOf: ['ház']`: never certain, no `entryPath`, and not a headword
 (show "a form of ház"). Search and drills must filter these rows themselves.
 

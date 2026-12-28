@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
-import { parseLevels, readThemes } from './dict/levels.mjs';
+import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
  * @typedef {{ text: string, voices: 'paired' | 'single' }} AudioString
@@ -384,13 +384,14 @@ const wordlists = {
   folders: ['wordlists'],
   discover(contentDir) {
     const file = join(contentDir, 'wordlists', 'levels.tsv');
+    readLabelledLists(join(contentDir, 'wordlists'));
     return {
       themes: readThemes(join(contentDir, 'wordlists', 'themes')),
       levels: existsSync(file) ? parseLevels(readFileSync(file, 'utf8')) : []
     };
   },
   async importAll(_client, { themes, levels }) {
-    return `${levels.length} levelled words, ${themes.length} theme words checked`;
+    return `${levels.filter((/** @type {{ level: string | null }} */ r) => r.level).length} levelled words, ${themes.length} theme words checked`;
   },
   audioStrings: () => []
 };

@@ -4,12 +4,13 @@
 //   ... --limit <chars>                      send at most this many characters
 // Requires: ffmpeg on PATH. Voices: see audio-lib.mjs -> static/audio/<voice>/<id>.mp3.
 // Clips already in audio-manifest.json are skipped, whether or not the file is here.
-import { copyFileSync, existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { collectAudio, audioId, quotaCheck, VOICES } from './audio-lib.mjs';
 import { AUDIO_DIR, BUNDLE_NAME, GIT_BUNDLE, addClip, clipName, hasVoice, loadManifest, saveManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, api, synth, trimTail, postProcess } from './audio-synth.mjs';
+import { installFile, refuseLinks } from './safe-write.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
 /** Paid downloads wait here until their clip is in the manifest. */
@@ -25,7 +26,9 @@ if (args.trim) {
   for (const [id, entry] of Object.entries(manifest))
     for (const clip of entry.files) {
       const file = join(AUDIO_DIR, clipName(clip.voice, id));
-      if (clip.source || clip.sourceUrl || !existsSync(file) || !trimTail(file, entry.text)) continue;
+      if (clip.source || clip.sourceUrl || !existsSync(file)) continue;
+      refuseLinks(AUDIO_DIR, clipName(clip.voice, id));
+      if (!trimTail(file, entry.text)) continue;
       clip.sha256 = sha256File(file);
       delete clip.qa; // the file changed: check it again
       delete clip.heard;
@@ -91,9 +94,7 @@ async function run({ voice, text, file, raw, cost }) {
     } catch (e) {
       throw new Error(`${e.message}\nThe paid download is kept in ${raw}: the next run uses it. Delete it to buy the clip again.`);
     }
-    mkdirSync(dirname(file), { recursive: true });
-    copyFileSync(done, `${file}.part`); // never leave half a clip for the next run to adopt
-    renameSync(`${file}.part`, file);
+    installFile(done, AUDIO_DIR, clipName(voice, audioId(text)));
     rmSync(done);
   }
   addClip(manifest, { text, voice, bundle, sha256: sha256File(file) });

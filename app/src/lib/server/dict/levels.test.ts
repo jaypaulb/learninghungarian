@@ -1,16 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { byMeaning, courseVocab, levelOfRank, pickEntry } from '../../../../scripts/dict/build-levels.mjs';
-import { LEVELS, readLevelsFile, readThemes } from '../../../../scripts/dict/levels.mjs';
+import { byMeaning, courseVocab, levelOfRank, pickEntry, unreviewed } from '../../../../scripts/dict/build-levels.mjs';
+import { LEVELS, readLabelledLists, readLevelsFile, readThemes } from '../../../../scripts/dict/levels.mjs';
 import { allowedLemmas } from './levels';
 
 const rows = readLevelsFile();
+const levelled = rows.filter((r) => r.level);
 const entry = (lemma: string, pos: string, gloss = '') => ({ lemma, pos, gloss });
 
 describe('the committed level lists', () => {
-  it('have about 5,000 words, none above B2, each word and part of speech once', () => {
-    expect(rows.length).toBeGreaterThanOrEqual(5000);
-    expect(rows.every((r) => (LEVELS as string[]).includes(r.level))).toBe(true);
+  it('have about 5,000 levelled words, none above B2, each word and part of speech once', () => {
+    expect(levelled.length).toBeGreaterThanOrEqual(5000);
+    expect(levelled.every((r) => (LEVELS as string[]).includes(r.level!))).toBe(true);
     expect(new Set(rows.map((r) => `${r.lemma}\t${r.pos}`)).size).toBe(rows.length);
+  });
+
+  it('keep the rank of every ranked word, levelled or not', () => {
+    const ranks = [...new Set(rows.flatMap((r) => (r.rank ? [r.rank] : [])))];
+    expect(ranks.length).toBeGreaterThan(10_000);
+    expect(Math.max(...ranks)).toBe(ranks.length);
+    expect(rows.some((r) => !r.level && r.rank! > 5000)).toBe(true);
+  });
+
+  it('give an excluded word its rank and no level', () => {
+    const { excluded } = readLabelledLists('content/wordlists');
+    expect(excluded.has('kurva')).toBe(true);
+    expect(levelled.filter((r) => excluded.has(r.lemma))).toEqual([]);
+    expect(allowedLemmas('B2').has('kurva')).toBe(false);
+    expect(rows.find((r) => r.lemma === 'kurva' && r.rank)).toBeDefined();
   });
 
   it('put hold (moon), cica (kitty) and every theme word at A1', () => {
@@ -22,10 +38,11 @@ describe('the committed level lists', () => {
   });
 
   it('put every single-word vocab: item of the A1 lessons at A1', () => {
-    const a1 = new Set(rows.filter((r) => r.level === 'A1').map((r) => r.lemma));
+    const a1 = allowedLemmas('A1');
     const words = courseVocab('content')
       .filter((c) => c.level === 'A1' && !c.front.includes(' '))
-      .map((c) => c.front);
+      // vagyok (I am) has no entry of its own: it is a form of van.
+      .map((c) => (c.front === 'vagyok' ? 'van' : c.front));
     expect(words.length).toBeGreaterThan(20);
     expect(words.filter((w) => !a1.has(w))).toEqual([]);
   });
@@ -38,6 +55,11 @@ describe('the committed level lists', () => {
 });
 
 describe('the builder', () => {
+  it('names the labelled words that are on neither reviewed list', () => {
+    const lists = { excluded: new Set(['b']), kept: new Set(['c']) };
+    expect(unreviewed(['d', 'c', 'b', 'a', 'a'], new Set(['a', 'b', 'c', 'e']), lists)).toEqual(['a']);
+  });
+
   it('turns a rank into a level', () => {
     expect([1, 600, 601, 1500, 1501, 3000, 3001, 5000, 5001].map(levelOfRank)).toEqual([
       'A1', 'A1', 'A2', 'A2', 'B1', 'B1', 'B2', 'B2', undefined

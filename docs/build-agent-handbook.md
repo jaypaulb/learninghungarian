@@ -87,6 +87,7 @@ Run these from the root of your worktree.
 | `scripts/dev-setup.sh --reset-db` | The same, but first drops and recreates this worktree's database. |
 | `scripts/dev-setup.sh --with-nlp` | Also builds and starts the language service in Docker, on port `LH_PORT` + 5000, and `dev-env.sh` then sets `NLP_BASE_URL`. |
 | `cd services/nlp && uv run pytest` | The language service's tests. `verify.sh` does not run them: run them when you change it. |
+| `scripts/dev-setup.sh --with-dictionary` | Imports the full dictionary (the 44 MB Hungarian extract, fetched once into `~/.cache/magyarul/`) instead of the sample. `--raw-dictionary` uses the raw 3 GB extract: only to move to a newer source. |
 | `scripts/dev-setup.sh --with-tts` | The same, then starts the [speech service](../services/tts/README.md) on a port of this worktree's own. |
 | `scripts/verify.sh --fast` | Types, unit tests and database tests. Use it while you work. |
 | `scripts/verify.sh` | Everything. It must pass before you open a pull request. |
@@ -113,11 +114,18 @@ The browser tests use the built app, so run `scripts/test-stack.sh up` again aft
 - **Draft lessons are imported**, so the fixture lesson `a1-smoke-test` exists. Production never imports drafts.
 - **The administrator** is `admin@example.com` (`ADMIN_EMAILS`). Specs import it as `ADMIN_EMAIL` from `./helpers/admin`. Never write a real address in a test.
 - **Sign-in throttling is off** (`AUTH_RATE_LIMIT=off`). In production, more than 8 sign-ins from one address that are being checked at the same instant are refused, even with the right password (a whole class signing in at once).
+- **The whole site's daily AI limit is off** (`AI_GLOBAL_DAILY_LIMIT`). The limits per account still apply.
 - **Sign-up needs two seconds.** The server treats a faster form as a script: it makes no account and asks the person to try again. The page waits by itself, so sign up through the page in tests, not with `request.post`.
 - **Passkeys** use Chromium's virtual authenticator. See `app/e2e/passkeys.spec.ts`.
 - **Checks at start.** `up` waits for `/health`, then proves that the header signs in and that the fixture lesson opens.
 - **Files.** The process id is in `.lh-test-stack.pid`, and the output in `.lh-test-stack.log`. Look there first when a page answers 500.
 - **`verify.sh` fails if any test was skipped.** Database tests skip themselves when `DATABASE_URL` is not set, and a skipped test looks like a passing one.
+- **The browser tests have a network of their own.** Chromium drops every open request (`net::ERR_NETWORK_CHANGED`) when a network interface of the machine comes or goes, which happens whenever anyone starts or stops a container. It has no setting against that. So `npm run test:e2e` runs Playwright through `app/scripts/private-network.mjs`, in a Linux network namespace where it cannot see the machine's interfaces. It needs no `sudo`. Two things follow:
+  - Only the test stack and the database can be reached from a browser test, both at their usual `localhost` addresses. A server that a spec starts itself also works. The internet does not.
+  - `npx playwright test` skips all this. Use `npm run test:e2e -- <options>`.
+
+  If the script prints that the machine does not allow a private network, the tests still run, but a container can fail them. Nothing is retried: a failed or flaky test is a failure.
+- **Four browser workers.** More are no faster, and with several worktrees testing at once they make tests time out. To use another number: `LH_E2E_WORKERS=2 scripts/verify.sh`. For the same reason a test may take 60 seconds, and one `expect` 15.
 - **No sound.** Browsers in tests are muted: `--mute-audio` for Chromium, and `media.volume_scale` set to `0.0` for Firefox. Both are in `app/playwright.config.ts`. A spec that sets its own `launchOptions` replaces those, so it must repeat them, as `speaking.spec.ts` does. Tests run without a visible window. Do not add `--headed` on a machine someone is using.
 
 `docker-compose.yml` is something else: a production-mode stack that checks the image builds and starts. The browser tests cannot pass against it.
@@ -148,6 +156,7 @@ New kinds of content (stories, drills and so on) are registered in `app/scripts/
 Read [word-engine/README.md](word-engine/README.md) first. Entry ids are stable across imports and
 rows are retired, not deleted. Homographs with one part of speech share an entry, so anything that
 needs a particular sense must wait for a sense-level key. Never show a form with `uncertain` set as fact.
+Read words and forms through `app/src/lib/server/dict/live.ts`, so that retired words are never found.
 To look a word up, call `resolve` or `GET /api/word`: [Looking a word up](word-engine/README.md#looking-a-word-up).
 Only `certain: true` is fact: a reading the language model chose (`chosenByModel`) is a suggestion, to be shown with the alternatives.
 
@@ -263,6 +272,9 @@ test('/stories is accessible', { tag: '@a11y' }, async ({ page }) => {
 - The app refuses a post without the site's own `Origin`. `request` and `page.request` from `./helpers/test` send it for you; for a context you open yourself, call `sendOrigin(context.request, baseURL)` first. Never write a port in a test.
 - Every new page gets an accessibility test tagged `@a11y`. `verify.sh` runs those as their own step. They fail on any violation of impact "serious" or "critical".
 - Wait for something visible or for a response. Do not add a fixed delay.
+- A test must pass however often it ran before. The database is kept, and accounts have limits (5 suggestions an hour, 100 tutor messages a day), so use a new address on every run for anything counted, never `ADMIN_EMAIL`.
+- A test must pass on a slow machine. Never require it to finish something before a real deadline. Move the clock instead: `page.clock` for the page, and the stored start time for the server, as `exams.spec.ts` does.
+- After a form that loads a new page, call `waitForHydration(page)` before the next click. Only `goto` does it for you.
 - Never use `test.skip`. `verify.sh` fails on it.
 
 ## Screenshots

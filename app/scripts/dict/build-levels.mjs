@@ -3,15 +3,16 @@
 //   npm run dict:levels [-- --frequency <hu_50k.txt>]
 // How a level is assigned: docs/word-engine/README.md.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { createGunzip } from 'node:zlib';
 import pg from 'pg';
 import { contentTypes } from '../content-types.mjs';
-import { formOf } from './form-of.mjs';
-import { HEADER, LEVELS, LEVELS_FILE, applyLevels, parseLevels, readThemes } from './levels.mjs';
+import { readLines } from './import-kaikki.mjs';
+import { HEADER, LEVELS, LEVELS_FILE, applyLevels, parseLevels, readLabelledLists, readThemes } from './levels.mjs';
 
 // Pinned, so that a rebuild gives the same list.
 const URL_50K =
@@ -19,6 +20,7 @@ const URL_50K =
 const RANK_LIMITS = [600, 1500, 3000, 5000]; // the last rank of A1, A2, B1, B2
 const BATCH = 500;
 // Parts of speech that are not words of running text; used only where a spelling has nothing else.
+const LABELS = ['vulgar', 'offensive', 'derogatory', 'slur'];
 const NOT_WORDS = new Set(['character', 'symbol', 'punct', 'suffix', 'prefix', 'infix', 'interfix', 'circumfix', 'abbrev']);
 const UD_POS = /** @type {Record<string, string[]>} */ ({
   NOUN: ['noun'], PROPN: ['name'], VERB: ['verb'], AUX: ['verb'], ADJ: ['adj'], ADV: ['adv'],
@@ -26,10 +28,6 @@ const UD_POS = /** @type {Record<string, string[]>} */ ({
   NUM: ['num'], INTJ: ['intj'], PART: ['particle']
 });
 const POS_ORDER = ['verb', 'noun', 'adj', 'adv', 'pron', 'conj', 'num', 'article', 'det', 'postp', 'particle', 'intj', 'name'];
-// Wiktionary also has a page for many inflected forms ("barátom", my friend). Those are not words
-// of the list, so they take no count.
-const isWord = (/** @type {string[]} */ glosses) =>
-  !formOf(glosses) && !(glosses.length && glosses.every((g) => g.startsWith('potential form of ')));
 const STOP = new Set(['to', 'a', 'an', 'the', 'of', 'or', 'be', 'before', 'also', 'i', 'you', 'it']);
 
 /** @typedef {{ lemma: string, pos: string, gloss: string }} Entry */
@@ -98,6 +96,34 @@ export function courseVocab(/** @type {string} */ contentDir) {
   return [...found.values()];
 }
 
+/** Spellings with a sense the source labels as unsuitable. The importer does not keep the labels. */
+async function labelledWords(/** @type {string} */ path, /** @type {string} */ revision) {
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(path)) hash.update(chunk);
+  if (!revision.endsWith(`sha256:${hash.digest('hex').slice(0, 16)}`)) {
+    throw new Error(`${path} is not the file the dictionary was imported from (${revision}): give it with --dictionary.`);
+  }
+  const found = new Set();
+  const input = createReadStream(path);
+  for await (const line of readLines(path.endsWith('.gz') ? input.pipe(createGunzip()) : input)) {
+    if (!LABELS.some((label) => line.includes(`"${label}"`))) continue;
+    const d = JSON.parse(line);
+    if (d.lang_code === 'hu' && d.senses?.some((/** @type {any} */ s) => s.tags?.some((/** @type {string} */ t) => LABELS.includes(t)))) {
+      found.add(d.word);
+    }
+  }
+  return found;
+}
+
+/** The levelled spellings that carry a label and are on neither reviewed list. */
+export function unreviewed(
+  /** @type {Iterable<string>} */ levelled,
+  /** @type {Set<string>} */ labelled,
+  /** @type {{ excluded: Set<string>, kept: Set<string> }} */ { excluded, kept }
+) {
+  return [...new Set(levelled)].filter((w) => labelled.has(w) && !excluded.has(w) && !kept.has(w)).sort();
+}
+
 /** Lemma and part of speech of each bare form, asked in batches (the service runs one analysis at a time). */
 async function analyseForms(/** @type {string} */ base, /** @type {string[]} */ forms) {
   /** @type {Map<string, { lemma: string, pos: string }>} */
@@ -127,7 +153,7 @@ async function analyseForms(/** @type {string} */ base, /** @type {string[]} */ 
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { frequency: { type: 'string' } } });
+  const { values } = parseArgs({ options: { frequency: { type: 'string' }, dictionary: { type: 'string' } } });
   const nlp = process.env.NLP_BASE_URL;
   if (!process.env.DATABASE_URL || !nlp) {
     throw new Error('DATABASE_URL and NLP_BASE_URL must be set: scripts/dev-setup.sh --with-nlp --with-dictionary');
@@ -146,6 +172,7 @@ async function main() {
   const frequency = readFrequency(source);
   const themes = readThemes('content/wordlists/themes');
   const course = courseVocab('content');
+  const lists = readLabelledLists('content/wordlists');
 
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
@@ -153,14 +180,17 @@ async function main() {
     const meta = (await client.query("SELECT revision, entries FROM dict_meta WHERE source = 'wiktionary-hu'")).rows[0];
     if (!(meta?.entries > 20_000)) throw new Error('Import the full dictionary first: scripts/dev-setup.sh --with-dictionary');
 
+    const dictionary = values.dictionary ?? join(homedir(), '.cache/magyarul/raw-wiktextract-data.jsonl.gz');
+    const labelled = await labelledWords(dictionary, meta.revision);
+
     // Every spelling we have to look up, with the entries it can be.
     const spellings = [...new Set([...frequency.map((f) => f.form), ...[...themes.map((t) => t.word), ...course.map((c) => c.front)].flatMap((w) => [w, w.toLowerCase()])])];
-    const lookup = async (/** @type {string} */ sql, pages = false) => {
+    const lookup = async (/** @type {string} */ sql) => {
       /** @type {Map<string, Entry[]>} */
       const map = new Map();
       const { rows } = await client.query(sql, [spellings]);
       for (const { spelling, glosses, ...entry } of rows) {
-        if (pages || isWord(glosses)) map.set(spelling, [...(map.get(spelling) ?? []), { ...entry, gloss: glosses.join('; ') }]);
+        map.set(spelling, [...(map.get(spelling) ?? []), { ...entry, gloss: glosses.join('; ') }]);
       }
       return map;
     };
@@ -172,12 +202,6 @@ async function main() {
       `SELECT DISTINCT f.form AS spelling, e.lemma, e.pos, e.glosses FROM dict_forms f
        JOIN dict_entries e ON e.id = f.entry_id
        WHERE f.form = ANY($1) AND NOT f.uncertain AND e.retired_at IS NULL ORDER BY 1, 2, 3`
-    );
-    // A taught word's own page counts even where it is only a "form of" page (vagyok, I am).
-    const asPage = await lookup(
-      `SELECT lemma AS spelling, lemma, pos, glosses FROM dict_entries
-       WHERE lemma = ANY($1) AND retired_at IS NULL ORDER BY pos`,
-      true
     );
     const candidates = (/** @type {string} */ s) =>
       [...new Map([...(asLemma.get(s) ?? []), ...(asForm.get(s) ?? [])].map((e) => [`${e.lemma}\t${e.pos}`, e])).values()];
@@ -217,9 +241,7 @@ async function main() {
     const meant = (/** @type {string} */ word, /** @type {string} */ english) => {
       for (const s of [word, word.toLowerCase()]) {
         const own = asLemma.get(s) ?? asForm.get(s);
-        const found = own ? byMeaning(own, english) : [];
-        if (!asLemma.has(s)) found.push(...(asPage.get(s) ?? []));
-        if (found.length) return found;
+        if (own) return byMeaning(own, english);
       }
       return [];
     };
@@ -240,8 +262,20 @@ async function main() {
       if (level) give(key, level, 'frequency');
     }
 
-    const rows = [...levels]
-      .map(([key, l]) => ({ key, rank: ranks.get(key) ?? null, ...l }))
+    const spelling = (/** @type {string} */ key) => key.split('\t')[0];
+    const unlisted = unreviewed([...levels.keys()].map(spelling), labelled, lists);
+    if (unlisted.length) {
+      throw new Error(
+        `The dictionary calls these words vulgar, offensive or derogatory. Put each on content/wordlists/excluded.tsv ` +
+          `or kept.tsv: ${unlisted.join(', ')}`
+      );
+    }
+    // A row for every ranked word, so that its rank is kept where it has no level.
+    const rows = [...new Set([...ranks.keys(), ...levels.keys()])]
+      .map((key) => {
+        const given = lists.excluded.has(spelling(key)) ? undefined : levels.get(key);
+        return { key, rank: ranks.get(key) ?? null, level: given?.level ?? '', source: given?.source ?? 'frequency' };
+      })
       .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.key < b.key ? -1 : 1));
     const tsv = [
       '# Level word lists of Magyarul: an estimate, not an official list. Built by `npm run dict:levels`; do not edit.',
@@ -264,7 +298,7 @@ async function main() {
     );
     console.log(`Course words with no dictionary entry (${missing.length}): ${missing.join(', ')}`);
     console.log(`Theme words with no dictionary entry: ${rows.filter((r) => r.key.endsWith('\t')).map((r) => r.key.trim()).join(', ')}`);
-    console.log(`Wrote ${rows.length} rows.`);
+    console.log(`Wrote ${rows.length} rows, ${rows.filter((r) => !r.level).length} of them with a rank only.`);
     for (const level of LEVELS) {
       const at = rows.filter((r) => r.level === level);
       console.log(`  ${level}: ${at.length} (${['course', 'theme', 'frequency'].map((s) => `${s} ${at.filter((r) => r.source === s).length}`).join(', ')})`);

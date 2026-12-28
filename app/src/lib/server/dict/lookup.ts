@@ -2,7 +2,6 @@
  * Word look-up (docs/word-engine/README.md, "Looking a word up"). The dictionary answers first; the
  * language service is asked only to choose between readings, one call per sentence.
  */
-import { formOf } from '../../../../scripts/dict/form-of.mjs';
 import { and, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import { udTags } from '$lib/engine/morph/ud-tags';
 import { stripDiacritics } from '$lib/engine/validate';
@@ -58,6 +57,34 @@ export type Resolution =
 
 const MARKED = ['archaic', 'dialectal', 'rare'];
 const marked = (c: Candidate) => Number(c.tags.some((t) => MARKED.includes(t)));
+
+/**
+ * The dictionary also holds Wiktionary's pages for inflected forms ("inessive plural of ház") as
+ * words. A gloss is one only if nothing but grammar words stand before "of": suffix entries ("Forms
+ * the ... of verbs") and meanings that merely mention a form are words of their own.
+ */
+const GRAMMAR = new Set(
+  `singular plural first-person second-person third-person indicative subjunctive imperative conditional present
+  past future tense definite indefinite participle adverbial infinitive possessive single-possession
+  multiple-possession non-attributive potential causative second-person-object form informal formal archaic
+  nominative accusative dative instrumental causal-final translative terminative essive-formal essive-modal
+  inessive superessive adessive illative sublative allative elative delative ablative temporal locative`.split(/\s+/)
+);
+const INFLECTED = /\b(?:singular|plural|participle|infinitive|possessive)\b/;
+
+/** The word a gloss says this is a form of, if the gloss says nothing else. */
+function target(gloss: string): string | undefined {
+  const [head, rest] = gloss.replace(/^\([^)]*\) /, '').split(/ of (.*)/s);
+  const words = head.toLowerCase().split(/[\s/]+/);
+  if (!rest || !INFLECTED.test(head.toLowerCase()) || !words.every((w) => GRAMMAR.has(w))) return;
+  return /^[\p{L}-]+/u.exec(rest)?.[0];
+}
+
+/** The words an entry is only a form of, or nothing if it has a meaning of its own. */
+function formOf(glosses: string[]): string[] | undefined {
+  const targets = glosses.map(target);
+  return targets.every(Boolean) && targets.length ? [...new Set(targets as string[])] : undefined;
+}
 
 /** The only reader of the dictionary tables here: retired words never get out. */
 async function rows(form: SQL, lemma: SQL): Promise<Candidate[]> {

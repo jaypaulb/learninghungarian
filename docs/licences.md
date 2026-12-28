@@ -9,7 +9,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | Wiktionary via kaikki.org | CC BY-SA and GFDL | Credit it. Data derived from it stays CC BY-SA: the dictionary tables, `app/scripts/dict/sample-hu.jsonl` and every export or bundle of them. See [word-engine](word-engine/README.md). |
 | HuSpaCy model | CC BY-SA 4.0 | Credit it. Anything adapted from the model is shared under the same licence. Language service only. |
 | hunspell-hu | GPL, LGPL or MPL | Spelling checks. Keep its licence files with any copy we distribute. |
-| FrequencyWords (OpenSubtitles) | CC BY-SA 4.0 | Frequency ranks. Credit it. Derived data is shared under the same licence: `app/content/wordlists/levels.tsv` and the ranks and levels in the dictionary tables. |
+| FrequencyWords (OpenSubtitles) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Frequency ranks. Credit it. Derived data is shared under the same licence: `app/content/wordlists/levels.tsv` and the ranks and levels in the dictionary tables. |
 | Tatoeba | Text CC BY 2.0 FR; audio per contributor | Credit each author. Store source id and author per sentence. Use audio only where its licence allows it. Per-item rule below. |
 | Wikimedia Commons recordings | Per file | Use only files whose licence allows it. Per-item rule below. |
 | Piper voices (anna, berta, imre) | CC0 (model cards) | None. anna and berta were fine-tuned from an English model trained on Hi-Fi TTS, imre from a CC0 Flemish one. |
@@ -18,6 +18,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | ts-fsrs | MIT | Keep its copyright and licence notice in copies. |
 | Plots of works by Benedek Elek and Móra Ferenc | Public domain | Retell in new words. Copy no file. |
 | Inter typeface | SIL Open Font Licence 1.1 | Keep its licence file (`app/src/fonts/OFL.txt`) with the font files. Do not sell the font on its own. |
+| FLUX.2 [klein] 4B (image model) | Apache 2.0 | Illustrations, made on the workstation by `tools/illustrate`. The model card says "Open weights available for commercial use under the Apache 2.0 license" (read 2026-12-28). Do not use its 9B variant: non-commercial. The card also forbids harmful, deceptive and unlawful uses. |
 | ElevenLabs output | Plan terms | Serve it on the site. No open-licence or public bundles. See [ElevenLabs terms](#elevenlabs-terms). |
 
 ## Must not be used
@@ -30,6 +31,7 @@ Check this before you add data, text, audio, images or a model from outside. A s
 | emMorph database | Non-commercial. |
 | ARASAAC symbols | Non-commercial. |
 | XTTS, F5 and MMS speech models | Non-commercial. |
+| FLUX.2 [klein] 9B and FLUX dev image models | Non-commercial. |
 
 ## Per-item credit
 

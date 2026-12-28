@@ -4,7 +4,8 @@
 #   scripts/dev-setup.sh             tools, Postgres, database, packages, content, dictionary sample, browsers
 #   scripts/dev-setup.sh --reset-db  the same, but drops this worktree's database first
 #   scripts/dev-setup.sh --with-nlp  also builds and starts the language service (port: LH_PORT + 5000)
-#   scripts/dev-setup.sh --with-dictionary  downloads (3 GB) and imports the full dictionary
+#   scripts/dev-setup.sh --with-dictionary  imports the full dictionary (44 MB, from the private assets repository)
+#   scripts/dev-setup.sh --raw-dictionary   the same from the raw 3 GB extract, for a newer source
 #   scripts/dev-setup.sh --with-tts  the same, then starts the speech service on this worktree's own port
 set -euo pipefail
 
@@ -23,9 +24,10 @@ for option in "$@"; do
   case "$option" in
     --reset-db) reset=1 ;;
     --with-dictionary) dictionary=full ;;
+    --raw-dictionary) dictionary=raw ;;
     --with-nlp) with_nlp=1 ;;
     --with-tts) with_tts=1 ;;
-    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--with-nlp] [--with-tts]" ;;
+    *) die "unknown option '$option'. Usage: scripts/dev-setup.sh [--reset-db] [--with-dictionary] [--raw-dictionary] [--with-nlp] [--with-tts]" ;;
   esac
 done
 
@@ -139,8 +141,22 @@ npm run content:import || die "the content import failed.
 If it says the content changed but the version did not, bump 'version:' in that file.
 If you were only trying things out in this worktree, run: scripts/dev-setup.sh --reset-db"
 step "Dictionary ($dictionary)"
+cache="$HOME/.cache/magyarul"
 if [ "$dictionary" = full ]; then
-  cache="$HOME/.cache/magyarul"
+  release=data-wiktionary-hu-2026-10-30
+  full="$cache/wiktionary-hu-2026-10-30.jsonl.gz"
+  if [ ! -f "$full" ]; then
+    mkdir -p "$cache"
+    # Into its own folder first, so that no run ever reads a half-written file.
+    part="$(mktemp -d "$cache/download.XXXXXX")"
+    echo "Fetching the Hungarian extract (44 MB)"
+    gh release download "$release" -R jaypaulb/learninghungarian-assets -p '*.jsonl.gz' -D "$part" ||
+      die "the download failed. It needs gh with access to the private assets repository."
+    mv "$part"/*.jsonl.gz "$full"
+    rmdir "$part"
+  fi
+  npm run dict:import -- --file "$full"
+elif [ "$dictionary" = raw ]; then
   full="$cache/raw-wiktextract-data.jsonl.gz"
   mkdir -p "$cache"
   if [ ! -f "$full" ]; then

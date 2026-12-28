@@ -12,11 +12,11 @@ import { createGunzip } from 'node:zlib';
 import pg from 'pg';
 import { applyLevels, readLevelsFile } from './levels.mjs';
 import { stripDiacritics } from './plain.mjs';
-import { entryForms } from './tags.mjs';
+import { entryForms, formPageOf } from './tags.mjs';
 
 const SOURCE = 'wiktionary-hu';
 /** Part of the revision: raise it when the mapping changes, so the same file is imported again. */
-const IMPORTER = 2;
+const IMPORTER = 4;
 const BATCH = 1000;
 
 const plain = (/** @type {string} */ s) => stripDiacritics(s.normalize('NFC').toLowerCase());
@@ -36,7 +36,8 @@ function entryOf(/** @type {any} */ d) {
 
 /**
  * Brings the dictionary up to date with these JSON lines, inside the caller's transaction. Words
- * keep their id, frequency rank and level; a word that left the source is marked retired.
+ * keep their id, frequency rank and level; a word that left the source is marked retired. A page for
+ * a single inflected form (formPageOf) is no word: its spelling goes to the word it is a form of.
  * @param {import('pg').ClientBase} client
  * @param {AsyncIterable<string> | Iterable<string>} lines
  */
@@ -99,10 +100,10 @@ export async function importDictionary(client, lines) {
     }
   };
 
-  for await (const line of lines) {
-    if (!line) continue;
-    const d = JSON.parse(line);
-    if (d.lang_code !== 'hu' || !d.word || !d.pos) continue;
+  /** @type {Map<string, { line: Buffer, pos: string, of: NonNullable<ReturnType<typeof formPageOf>> }[]>} held until all words are known */
+  const pages = new Map();
+
+  const add = async (/** @type {any} */ d) => {
     const found = entryOf(d);
     const id = `${found.lemma}\n${found.pos}`;
     let entry = entries.get(id);
@@ -120,9 +121,60 @@ export async function importDictionary(client, lines) {
     if (forms.length) pending.push({ entry, forms });
     pendingForms += forms.length;
     if (pendingForms >= BATCH || newEntries.length >= BATCH) await flush();
+  };
+
+  for await (const line of lines) {
+    if (!line) continue;
+    const d = JSON.parse(line);
+    if (d.lang_code !== 'hu' || !d.word || !d.pos) continue;
+    const of = formPageOf(d);
+    const id = `${d.word}\n${d.pos}`;
+    // Copied: a line is a slice of the read buffer, and holding it would hold the whole buffer.
+    if (of) pages.set(id, [...(pages.get(id) ?? []), { line: Buffer.from(line), pos: d.pos, of }]);
+    else await add(d);
+  }
+  await flush();
+
+  // Words by spelling, before any page joins them: a page cannot be the word of another page.
+  /** @type {Map<string, any[]>} */
+  const words = new Map();
+  for (const e of entries.values()) words.set(e.lemma, [...(words.get(e.lemma) ?? []), e]);
+  /** @type {any[]} */
+  const attach = [];
+  let formPages = 0;
+  for (const [id, lines] of pages) {
+    const targets = lines.flatMap(({ pos, of }) =>
+      of.flatMap(({ lemma, form }) => {
+        const found = words.get(lemma) ?? [];
+        const same = found.filter((e) => e.pos === pos);
+        return (same.length ? same : found).map((entry) => ({ entry, form }));
+      })
+    );
+    // Also a word of its own under this part of speech, or a form of nothing we have: keep it.
+    if (entries.has(id) || !targets.length) {
+      for (const { line } of lines) await add(JSON.parse(String(line)));
+      continue;
+    }
+    formPages++;
+    for (const { entry, form } of targets) {
+      attach.push({
+        form: form.form,
+        form_plain: plain(form.form),
+        entry_id: entry.id,
+        tags: form.tags,
+        raw_tags: form.rawTags,
+        uncertain: form.uncertain
+      });
+    }
   }
   await flush();
   if (!entries.size) throw new Error('No Hungarian entries in the input: nothing was changed.');
+  // Only where the word's own table does not have the spelling: the table's analyses are the better ones.
+  const attached = await client.query(
+    `INSERT INTO dict_stage SELECT * FROM jsonb_populate_recordset(NULL::dict_stage, $1) a
+     WHERE NOT EXISTS (SELECT 1 FROM dict_stage s WHERE s.entry_id = a.entry_id AND s.form = a.form)`,
+    [JSON.stringify(attach)]
+  );
 
   for (const e of merged) {
     const r = row(e);
@@ -164,7 +216,7 @@ export async function importDictionary(client, lines) {
     'SELECT t, count(*)::int AS n FROM dict_new, unnest(raw_tags) t GROUP BY t ORDER BY n DESC, t LIMIT 10'
   );
   await client.query('DROP TABLE dict_stage, dict_new');
-  return { entries: entries.size, ...stats.rows[0], topUnmapped: top.rows.map((r) => [r.t, r.n]) };
+  return { entries: entries.size, formPages, attached: attached.rowCount, ...stats.rows[0], topUnmapped: top.rows.map((r) => [r.t, r.n]) };
 }
 
 /**
@@ -244,6 +296,7 @@ async function main() {
       `Dictionary import OK in ${Math.round((Date.now() - started) / 1000)} s: ${stats.entries} entries, ` +
         `${stats.forms} forms, ${stats.uncertain} flagged uncertain, ${stats.unmapped} (${share}%) with an unmapped tag.`
     );
+    console.log(`  ${stats.formPages} form pages are not entries; ${stats.attached} readings added to their words.`);
     for (const [tag, n] of stats.topUnmapped) console.log(`  unmapped ${tag}: ${n}`);
   } catch (e) {
     await client.query('ROLLBACK').catch(() => {});

@@ -149,7 +149,9 @@ private assets repository):
 
 ```bash
 npm run audio:pull
+npm run assets:pull -- img
 npm run audio:verify          # must pass: every clip present, with its checksum
+npm run assets:verify -- img  # the same for the pictures
 ssh hal 'mkdir -p ~/docker/appdata/nyolc-static/files/audio ~/docker/appdata/nyolc-static/files/img'
 rsync -a --info=progress2 static/audio/ hal:docker/appdata/nyolc-static/files/audio/
 [ ! -d static/img ] || rsync -a --info=progress2 static/img/ hal:docker/appdata/nyolc-static/files/img/
@@ -274,7 +276,19 @@ ssh hal 'DOCKER_HOST= docker exec nyolc node scripts/dict/import-kaikki.mjs --ur
 
 It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
 counts at the end. It runs in one transaction, so a failure leaves the old data in place.
-Running it again with unchanged data does nothing (`--force` imports anyway).
+Running it again with unchanged data and importer does nothing (`--force` imports anyway).
+
+**Re-import needed:** a database filled by the first importer version holds wrong verb tags (false
+causatives among them). After deploying the corrected importer, run the command above again; its new
+revision makes it import even from the same file. Word ids, rank and level are kept.
+
+**After any import, restart the app.** The word look-up caches its results and reads the dictionary
+again only when it starts:
+
+```bash
+ssh hal 'DOCKER_HOST= docker restart nyolc'
+curl -f https://magyarul.nyolc.cc/health
+```
 
 To load the exact copy this release was built with instead (see
 [word-engine](../word-engine/README.md)):

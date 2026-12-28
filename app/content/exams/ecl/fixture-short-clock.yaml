@@ -3,7 +3,7 @@ id: fixture-short-clock
 exam: ecl
 level: A2
 title: "Test fixture: a very short exam"
-version: 1
+version: 2
 status: draft
 passRule:
   - id: each
@@ -12,8 +12,8 @@ passRule:
 sections:
   - id: quick
     kind: quiz
-    title: Four seconds
-    minutes: 0.0666667
+    title: One minute
+    minutes: 1
     points: 1
     parts:
       - items:

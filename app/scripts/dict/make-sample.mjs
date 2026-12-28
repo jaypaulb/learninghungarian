@@ -41,7 +41,9 @@ for await (const line of createInterface({ input: createReadStream(extract).pipe
     word: d.word,
     pos: d.pos,
     lang_code: d.lang_code,
-    senses: (d.senses ?? []).map((/** @type {any} */ s) => ({ glosses: s.glosses })),
+    senses: (d.senses ?? []).map((/** @type {any} */ s) =>
+      s.form_of?.length ? { glosses: s.glosses, tags: s.tags, form_of: s.form_of.map((/** @type {any} */ f) => ({ word: f.word })) } : { glosses: s.glosses }
+    ),
     sounds: (d.sounds ?? []).flatMap((/** @type {any} */ s) =>
       s.ipa || s.mp3_url || s.ogg_url ? [{ ipa: s.ipa, mp3_url: s.mp3_url, ogg_url: s.mp3_url ? undefined : s.ogg_url }] : []
     ),
