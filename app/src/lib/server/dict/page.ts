@@ -1,12 +1,13 @@
-// What a word's page shows. The table of forms (W09) and the audio (W12) add their own part.
+// What a word's page shows. The audio (W12) adds its own part.
 import { and, asc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { getDb } from '$lib/server/db';
-import { dictEntries, exercises, exerciseSrsItems, lessons, modules, srsItems } from '$lib/server/db/schema';
+import { dictEntries, dictForms, exercises, exerciseSrsItems, lessons, modules, srsItems } from '$lib/server/db/schema';
 import { topicsForWord } from '$lib/server/grammar/topics';
 import { byMeaning } from '../../../../scripts/dict/levels.mjs';
 import { examplesFor } from './examples';
-import { liveEntries } from './live';
+import { liveEntries, liveForms } from './live';
+import { formTables } from './tables';
 
 type Entry = typeof dictEntries.$inferSelect;
 
@@ -69,7 +70,7 @@ export async function wordSections(spelling: string) {
     asc(dictEntries.id)
   );
   if (!entries.length) return [];
-  const lessonsOf = await taughtIn(entries);
+  const [lessonsOf, forms] = await Promise.all([taughtIn(entries), liveForms(inArray(dictForms.entryId, entries.map((e) => e.id)))]);
   return Promise.all(
     entries.map(async (e) => ({
       id: e.id,
@@ -81,6 +82,7 @@ export async function wordSections(spelling: string) {
       formOf: e.formOf,
       sourceUrl: e.sourceUrl,
       indexable: indexable(e),
+      tables: formTables(e.pos, forms.filter((f) => f.entry.id === e.id)),
       examples: await examplesOf(e.id),
       lessons: lessonsOf(e.id),
       grammar: isSwitchedOff('/grammar') ? [] : await topicsForWord(e.lemma, e.pos)

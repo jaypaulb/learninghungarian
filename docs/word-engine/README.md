@@ -353,3 +353,10 @@ shared by all learners, and each learner can have 5,000 of them.
 A signed-in learner's `GET /api/word` also answers `learner`, their state of each word in it.
 `POST /api/words/{exposure,reveal}` `{ entryId, senseKey? }`, `POST /api/words/known`
 `{ entryId, known }`, `POST /api/words/deck` `{ entryId }`: signed in only.
+
+## The tables on a word's page
+
+`formTables` in `app/src/lib/server/dict/tables.ts` fills each cell with the forms listed under exactly that
+cell's tags, `uncertain` ones left out, and never makes one. So archaic, regional and other marked forms are not
+shown. A cell with several spellings shows them all; as homographs with one part of speech share an entry, they
+can belong to different words (`szó` has both `szavak` and `szók`), and the page says so.

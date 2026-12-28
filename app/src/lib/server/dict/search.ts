@@ -38,21 +38,23 @@ const headwords = (where: SQL) =>
  * Words for what somebody typed, Hungarian or English, best first: the word itself and words it is a
  * form of (as typed, then with accents ignored), words that start with it (accents ignored), and words
  * with it in their meaning. An empty query finds nothing, and so does one that is too long or holds a
- * control character.
+ * control character. With `pos`, only words of that part of speech.
  */
-export async function search(query: string, limit = 20): Promise<Result[]> {
+export async function search(query: string, limit = 20, pos?: string): Promise<Result[]> {
   if (query.length > MAX_QUERY || /\p{Cc}/u.test(query)) return [];
   const q = query.normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!q) return [];
   const max = Math.min(Math.max(limit, 1), MAX_RESULTS);
 
+  const words = (where: SQL) => headwords(and(where, pos ? eq(dictEntries.pos, pos) : undefined)!).limit(2 * max);
+  const wanted = (c: Candidate) => !pos || c.pos === pos;
   const bare = q.replace(EDGES, '') || q;
   // Twice the limit: some of them are listed already.
   const [read, loose, starting, meaning] = await Promise.all([
     candidates(q),
     plainReadings(q, bare),
-    headwords(like(dictEntries.lemmaPlain, `${plainOf(q).replace(/[\\%_]/g, '\\$&')}%`)).limit(2 * max),
-    headwords(sql`to_tsvector('english', ${dictEntries.glossesText}) @@ plainto_tsquery('english', ${q})`).limit(2 * max)
+    words(like(dictEntries.lemmaPlain, `${plainOf(q).replace(/[\\%_]/g, '\\$&')}%`)),
+    words(sql`to_tsvector('english', ${dictEntries.glossesText}) @@ plainto_tsquery('english', ${q})`)
   ]);
 
   const result = (c: Candidate, fold: (s: string) => string): Result => {
@@ -78,9 +80,9 @@ export async function search(query: string, limit = 20): Promise<Result[]> {
     }
     return taken;
   };
-  const exact = read.accentInsensitive ? [] : read.candidates.map((c) => result(c, (s) => s.toLowerCase()));
+  const exact = read.accentInsensitive ? [] : read.candidates.filter(wanted).map((c) => result(c, (s) => s.toLowerCase()));
   // An excluded word may be typed without its accents, but is not offered for another word (szár, stem).
-  const typed = loose.filter((c) => ![c.lemma, ...(c.formOf ?? [])].some((w) => EXCLUDED.includes(w)) || plainOf(q) === q.toLowerCase());
+  const typed = loose.filter(wanted).filter((c) => ![c.lemma, ...(c.formOf ?? [])].some((w) => EXCLUDED.includes(w)) || plainOf(q) === q.toLowerCase());
   const first = take([...wordsFirst(exact), ...wordsFirst(typed.map((c) => result(c, plainOf)))], max);
   const room = max - first.length;
   // An English word is often the start of some Hungarian ones (dog, dogma): half the room is for meanings,

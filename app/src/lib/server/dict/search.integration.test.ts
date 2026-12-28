@@ -74,6 +74,16 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     expect((await search('hazza'))[0]).toMatchObject({ match: 'form', form: { of: 'ház', doubtful: true } });
   });
 
+  it('finds only words of the part of speech asked for, up to the limit', async () => {
+    const verbs = async (q: string, limit?: number) => (await search(q, limit, 'verb')).map((r) => `${r.match} ${r.lemma} ${r.pos}`);
+    expect(await verbs('vár')).toEqual(['word vár verb']);
+    expect(await verbs('haz')).toEqual(['prefix hazudik verb']);
+    expect(await verbs('haz', 1)).toEqual(['prefix hazudik verb']);
+    expect(await verbs('wait')).toEqual(['meaning vár verb']);
+    expect(await verbs('házakban')).toEqual([]);
+    expect(await verbs('')).toEqual([]);
+  });
+
   it('never finds a retired word or offers the page of a form as a word', async () => {
     const all = [...(await found('hazug')), ...(await found('ha')), ...(await found('house'))];
     expect(all.filter((r) => /hazug|házam/.test(r))).toEqual([]);
@@ -132,11 +142,13 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
   });
 
   it('answers the endpoint, and refuses a query that is too long', async () => {
-    const get = (q: string) =>
-      GET({ url: new URL(`http://x/api/dictionary?${new URLSearchParams({ q })}`), getClientAddress: () => '1.2.3.4' } as never);
+    const get = (q: string, more = {}) =>
+      GET({ url: new URL(`http://x/api/dictionary?${new URLSearchParams({ q, ...more })}`), getClientAddress: () => '1.2.3.4' } as never);
     expect((await (await get('haz')).json()).results[0]).toMatchObject({ lemma: 'ház', glosses: ['house'], level: 'A1' });
     expect(await (await get('')).json()).toEqual({ results: [] });
     await expect(get('x'.repeat(MAX_QUERY + 1))).rejects.toMatchObject({ status: 400 });
+    expect((await (await get('vár', { pos: 'verb' })).json()).results.map((r: { pos: string }) => r.pos)).toEqual(['verb']);
+    await expect(get('vár', { pos: 'noun' })).rejects.toMatchObject({ status: 400 });
   });
 
   it('gives a page a section for each part of speech, with examples, lessons and grammar of its own', async () => {
@@ -171,6 +183,10 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary search and pages', { time
     // Suggested sentences only where there is no certain one.
     expect(castle.examples).toMatchObject([{ hu: 'Ház.', certain: false }]);
     const [house] = await wordSections('ház');
+    // The dictionary's own three rows for ház: two forms, and a doubtful one that is not shown.
+    expect(house.tables.map((t) => t.caption)).toEqual(['Cases']);
+    expect(house.tables[0].rows.flatMap((r) => r.cells.flat())).toEqual(['ház', 'házakban']);
+    expect(verb.tables).toEqual([]);
     expect(house.lessons).toEqual([{ id: 'waiting', title: 'waiting' }]);
     expect(house.examples).toMatchObject([{ hu: 'Itt egy ház.', certain: true, author: 'a', enAuthor: 'b' }]);
   });

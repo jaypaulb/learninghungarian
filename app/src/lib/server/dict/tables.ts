@@ -1,0 +1,51 @@
+// The tables of forms on a word's page. A cell holds what the dictionary lists under exactly its tags,
+// so archaic, regional and other marked forms stay out. Nothing is ever made from an ending.
+import { explainTags } from '$lib/engine/morph/labels';
+import { CASES, PERSONS } from '$lib/engine/morph/tags';
+
+export interface FormTable {
+  caption: string;
+  columns: string[];
+  /** `term` is the grammar name. A cell without a form is empty. */
+  rows: { label: string; term?: string; cells: string[][] }[];
+  /** Shown closed, behind its caption. */
+  collapsed?: true;
+}
+
+const TENSES = [
+  ['Present', ['present']],
+  ['Past', ['past']],
+  ['Conditional: would', ['conditional', 'present']],
+  ['Commands and wishes (subjunctive)', ['present', 'subjunctive']]
+] as const;
+const NON_FINITE = ['infinitive', 'present-participle', 'past-participle', 'future-participle', 'adverbial-participle'];
+
+/** The tables that have at least one form, for the forms of one word; none for a word without any. */
+export function formTables(pos: string, forms: { form: string; tags: string[]; uncertain: boolean }[]): FormTable[] {
+  const listed = Map.groupBy(forms.filter((f) => !f.uncertain), (f) => [...f.tags].sort().join());
+  const cell = (...tags: string[]) =>
+    [...new Set(listed.get(tags.sort().join())?.map((f) => f.form))].sort((a, b) => a.length - b.length || a.localeCompare(b, 'hu'));
+  const label = (tag: string) => explainTags(pos, [tag])[0].label;
+  const named = (tag: string) => ({ label: label(tag), term: tag.replaceAll('-', ' ') });
+
+  const tables: FormTable[] =
+    pos === 'verb'
+      ? [
+          ...TENSES.map(([caption, tense]) => ({
+            caption,
+            columns: ['Indefinite', 'Definite'],
+            rows: PERSONS.map((p) => ({ label: label(p), cells: [cell(p, 'indefinite', ...tense), cell(p, 'definite', ...tense)] }))
+          })),
+          { caption: 'Infinitive and participles', columns: ['Form'], rows: NON_FINITE.map((t) => ({ ...named(t), cells: [cell(t)] })) }
+        ]
+      : [
+          { caption: 'Cases', columns: ['Singular', 'Plural'], rows: CASES.map((c) => ({ ...named(c), cells: [cell(c, 'sg'), cell(c, 'pl')] })) },
+          {
+            caption: 'With an owner: my, your, …',
+            columns: ['One thing', 'Several things'],
+            rows: PERSONS.map((p) => ({ label: label(`poss-${p}`), cells: [cell(`poss-${p}`, 'sg'), cell(`poss-${p}`, 'pl')] })),
+            collapsed: true
+          }
+        ];
+  return tables.filter((t) => t.rows.some((r) => r.cells.some((c) => c.length)));
+}
