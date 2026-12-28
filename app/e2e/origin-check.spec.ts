@@ -80,6 +80,20 @@ async function resetRequest(action: string): Promise<Case> {
   };
 }
 
+const EXAM = '/exams/sample-how-it-works/run';
+
+/** An exam that is being sat: in its first section, or with that one handed in and `begun` or not the next. */
+async function exam(section: 'questions' | 'listening', begun = true) {
+  const c = await learner(`${EXAM}?/start`, form({}), 303);
+  await own(c);
+  const attemptId: string = (await exported(c.headers!)).examAttempts[0].id;
+  const finish = { ...c, path: `${EXAM}?/finish`, body: form({ attemptId, sectionId: 'questions', answers: '{}', revisions: '{}' }) };
+  const begin = { ...c, path: `${EXAM}?/begin`, body: form({ sectionId: 'listening' }) };
+  if (section === 'listening') await own(finish);
+  if (section === 'listening' && begun) await own(begin);
+  return { attemptId, finish, begin, json: (path: string, body: Body): Case => ({ ...c, path: EXAM + path, body, ok: 200 }) };
+}
+
 const answer = { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' };
 
 /** Every action and endpoint that takes a POST: [route, name, what a normal request looks like]. */
@@ -159,6 +173,25 @@ const CASES: [route: string, name: string, make: () => Promise<Case>][] = [
       const { id } = (await exported(sender.headers!)).feedback[0];
       const body = form({ id, decision: 'rejected', note: '' });
       return { path: '/admin/feedback?/resolve', headers: as(ADMIN_EMAIL), body, ok: 303, state: sender.state };
+    }
+  ],
+  ['/exams/[examId]/run', '/exams/[examId]/run?/start', () => learner(`${EXAM}?/start`, form({}), 303)],
+  ['/exams/[examId]/run', '/exams/[examId]/run?/finish', async () => (await exam('questions')).finish],
+  ['/exams/[examId]/run', '/exams/[examId]/run?/begin', async () => (await exam('listening', false)).begin],
+  [
+    '/exams/[examId]/run/answer',
+    '/exams/[examId]/run/answer',
+    async () => {
+      const { attemptId, json } = await exam('questions');
+      return json('/answer', { attemptId, sectionId: 'questions', answers: { shop: 0 }, revisions: { shop: 1 } });
+    }
+  ],
+  [
+    '/exams/[examId]/run/play',
+    '/exams/[examId]/run/play',
+    async () => {
+      const { attemptId, json } = await exam('listening');
+      return json('/play', { attemptId, sectionId: 'listening', part: 0, voice: 'f' });
     }
   ],
   ['/admin/resets', '/admin/resets?/reset', () => resetRequest('reset')],

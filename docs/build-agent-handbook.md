@@ -198,12 +198,12 @@ If `app/drizzle/` conflicts:
 `app/src/hooks.server.ts` already protects every POST, PUT, PATCH and DELETE against other sites, before the user is looked up. Never repeat the check in an endpoint or a form action. It refuses:
 
 - with 403, a request whose `Origin` is missing or is not the site's own (`url.origin`, which is the `ORIGIN` setting in the built app, never the `Host` or a forwarded header);
-- with 415, a request with the wrong content type. Under `/api/` that is anything but `application/json`; everywhere else, anything but a form.
+- with 415, a request with the wrong content type. For a `+server.ts` that is anything but `application/json`; for a page's form actions, anything but a form.
 
 So:
 
-1. Put an endpoint that takes JSON under `app/src/routes/api/`, and send `Content-Type: application/json` from the page, even for a request without a body.
-2. An endpoint under `/api/` that takes something else, as `/api/speech` takes a multipart upload, needs its content type added in the hook.
+1. Send `Content-Type: application/json` from the page, even for a request without a body.
+2. An endpoint that takes something else, as `/api/speech` takes a multipart upload, goes in `NOT_JSON` in the hook.
 3. A GET must not change anything: the hook lets it through.
 4. Add a row to `CASES` in `app/e2e/origin-check.spec.ts`. A test there fails if a route that changes something has none.
 

@@ -57,6 +57,13 @@ describe('state-changing requests', () => {
     ['/logout', MULTIPART, 200],
     ['/logout', undefined, 415],
     ['/logout', JSON_TYPE, 415],
+    ['/login', FORM, 200],
+    ['/login', JSON_TYPE, 415],
+    // an endpoint outside /api, beside a page with form actions
+    ['/exams/[examId]/run/answer', JSON_TYPE, 200],
+    ['/exams/[examId]/run/answer', FORM, 415],
+    ['/exams/[examId]/run', FORM, 200],
+    ['/exams/[examId]/run', JSON_TYPE, 415],
     [null, undefined, 415]
   ])('%s with content type %s: %i', async (route, type, status) => {
     expect(await send('POST', route, { origin: SITE, ...(type && { 'content-type': type }) })).toBe(status);
