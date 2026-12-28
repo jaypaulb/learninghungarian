@@ -4,41 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { emptyDatabase } from '$lib/server/db/own-database';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
 
-/**
- * A migrated database of its own: an import retires every word that is not in its input, which in the
- * shared database deadlocks with the tests that add and remove words meanwhile.
- */
-function scratch(suffix: string) {
-  const url = new URL(process.env.DATABASE_URL ?? 'postgres://localhost/none');
-  const name = `${url.pathname.slice(1)}_${suffix}`;
-  const admin = new pg.Client({ connectionString: url.href });
-  url.pathname = name;
-  const env = { ...process.env, DATABASE_URL: url.href };
-  const client = new pg.Client({ connectionString: url.href });
-  return {
-    env,
-    client,
-    async create() {
-      await admin.connect();
-      await admin.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
-      await admin.query(`CREATE DATABASE ${name}`);
-      execFileSync('node', ['scripts/migrate.js'], { env });
-      await client.connect();
-    },
-    async drop() {
-      await client.end();
-      await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);
-      await admin.end();
-    }
-  };
-}
-
-// Imports the committed sample inside one transaction, as the command does.
+// Imports the committed sample inside one transaction, as the command does. In a database of its own:
+// an import retires every word that is not in its input.
 describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
-  const db = scratch('import');
-  const { client } = db;
+  let client: pg.Client;
   const forms = async (form: string, lemma: string) => {
     const r = await client.query(
       'SELECT f.tags FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id WHERE f.form = $1 AND e.lemma = $2',
@@ -48,15 +20,16 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
   };
 
   beforeAll(async () => {
-    await db.create();
+    client = new pg.Client({ connectionString: await emptyDatabase('import') });
+    await client.connect();
     await client.query('BEGIN');
     await importDictionary(client, readLines(createReadStream('scripts/dict/sample-hu.jsonl')));
   }, 120_000);
 
   afterAll(async () => {
     await client.query('ROLLBACK');
-    await db.drop();
-  }, 120_000);
+    await client.end();
+  });
 
   it('gives ház its meanings and at least 30 forms', async () => {
     const r = await client.query(
@@ -164,8 +137,8 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
 
 // The command a person runs.
 describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level lists', () => {
-  const db = scratch('levels');
-  const { env, client } = db;
+  const env = { ...process.env };
+  let client: pg.Client;
   const folder = mkdtempSync(join(tmpdir(), 'dict-levels-'));
   const run = (...args: string[]) => execFileSync('node', args, { env, encoding: 'utf8' });
   const dictImport = (file: string) => run('scripts/dict/import-kaikki.mjs', '--file', file);
@@ -173,12 +146,16 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
     (await client.query("SELECT freq_rank, level, retired_at FROM dict_entries WHERE lemma = $1 AND pos = 'noun'", [lemma]))
       .rows[0];
 
-  beforeAll(() => db.create(), 120_000);
+  beforeAll(async () => {
+    env.DATABASE_URL = await emptyDatabase('levels');
+    client = new pg.Client({ connectionString: env.DATABASE_URL });
+    await client.connect();
+  }, 120_000);
 
   afterAll(async () => {
-    await db.drop();
+    await client.end();
     rmSync(folder, { recursive: true });
-  }, 120_000);
+  });
 
   it('ranks and levels live words only, and another import gives the same', async () => {
     const sample = 'scripts/dict/sample-hu.jsonl';

@@ -18,7 +18,7 @@ function replies(context: string, word: string, lemma: string, pos: string, feat
 }
 
 // Words of the committed 2,000-word sample; holds with the full dictionary too.
-describe.skipIf(!process.env.DATABASE_URL)('word look-up', { timeout: 120_000 }, () => {
+describe.skipIf(!process.env.DATABASE_URL)('word look-up', () => {
   beforeEach(() => service.mockReset());
 
   it('finds házakban as the inessive plural of ház, without the service', async () => {
