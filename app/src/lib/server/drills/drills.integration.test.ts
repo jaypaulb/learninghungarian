@@ -125,6 +125,13 @@ describe.skipIf(!process.env.DATABASE_URL)('drills', { timeout: 30_000 }, () => 
     });
   });
 
+  it('accepts a rare form, but does not show it', async () => {
+    const frame = { id: 'f', ask: 'form', hu: 'Lejárt ___.', en: 'His ___ is up.', why: 'x', pos: 'noun', tags: ['poss-3sg', 'sg'], fillers: { idő: 'time' } };
+    const [item] = await itemsOf('t', [frame as never]);
+    expect(item).toMatchObject({ sentence: 'Lejárt ideje.', exercise: { payload: { answer: 'ideje', accept: ['idője'] } } });
+    expect(item.also).toBeUndefined();
+  });
+
   it('accepts every form of a word in a frame that takes several', async () => {
     const frame = { id: 'f1', ask: 'form', hu: '___!', en: '___!', pos: 'verb', tags: ['2sg', 'indefinite', 'present', 'subjunctive'], fillers: { vár: 'Wait' } };
     const [item] = await itemsOf('t', [{ ...frame, several: true } as never]);

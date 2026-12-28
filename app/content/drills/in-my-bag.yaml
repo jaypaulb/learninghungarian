@@ -1,0 +1,80 @@
+id: drill-in-my-bag
+title: "In my bag, at my friend’s"
+skill: possessive-with-cases
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Possession”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: key-in-bag
+    ask: choice
+    hu: "A kulcs a ___ van."
+    en: "The key is in my bag."
+    options: ["táskában", "táskámban", "táskámba"]
+    answer: "táskámban"
+  - id: to-my-friends
+    ask: choice
+    hu: "Este elmegyek a ___."
+    en: "In the evening I'm going to my friend's."
+    options: ["barátomnál", "barátomtól", "barátomhoz"]
+    answer: "barátomhoz"
+  - id: from-my-friends
+    ask: choice
+    hu: "Most jövök a ___."
+    en: "I'm just coming from my friend's."
+    options: ["barátomhoz", "barátomnál", "barátomtól"]
+    answer: "barátomtól"
+  - id: party-at-pauls
+    ask: choice
+    hu: "Szombaton buli volt Paul ___."
+    en: "There was a party in Paul's flat on Saturday."
+    options: ["lakásban", "lakásában", "lakásába"]
+    answer: "lakásában"
+    why: "His or her flat: lakása, then lakásában."
+  - id: into-your-bag
+    ask: choice
+    hu: "Tedd a könyvet a ___!"
+    en: "Put the book in your bag! (to a friend)"
+    options: ["táskádban", "táskámba", "táskádba"]
+    answer: "táskádba"
+    why: "Into: -ba or -be."
+  - id: in-our-garden
+    ask: choice
+    hu: "A gyerekek a ___ játszanak."
+    en: "The children are playing in our garden."
+    options: ["kertemben", "kertünkbe", "kertünkben"]
+    answer: "kertünkben"
+  - id: with-my-boss
+    ask: choice
+    hu: "Tegnap beszéltem a ___."
+    en: "I talked to my boss yesterday."
+    options: ["főnököddel", "főnökömmel", "főnökömtől"]
+    answer: "főnökömmel"
+    why: "For a conversation with somebody: -val or -vel. After m the v becomes m."
+  - id: find-my-key
+    ask: choice
+    hu: "Nem találom a ___."
+    en: "I can't find my key."
+    options: ["kulcsodat", "kulcsát", "kulcsomat"]
+    answer: "kulcsomat"
+  - id: out-of-pocket
+    ask: choice
+    hu: "Kivettem a pénzt a ___."
+    en: "I took the money out of my pocket."
+    options: ["zsebemben", "zsebembe", "zsebemből"]
+    answer: "zsebemből"
+    why: "Out of: -ból or -ből."
+  - id: to-my-mother
+    ask: choice
+    hu: "Virágot vettem az ___."
+    en: "I bought flowers for my mother."
+    options: ["anyának", "anyámnak", "anyámat"]
+    answer: "anyámnak"
+    why: "For a person who gets something: -nak or -nek."

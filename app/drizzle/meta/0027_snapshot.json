@@ -1,5 +1,5 @@
 {
-  "id": "1a8a7114-bb6f-416b-acef-5812be2f6071",
+  "id": "3dd0beeb-71ac-4cdb-a36d-1a9f3749f92a",
   "prevId": "7f27a237-4ae8-4d0f-ad4f-7c8a0b5d9c19",
   "version": "7",
   "dialect": "postgresql",
@@ -842,6 +842,20 @@
         },
         "uncertain": {
           "name": "uncertain",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "position": {
+          "name": "position",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "other_word": {
+          "name": "other_word",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
@@ -3355,12 +3369,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": 0
-        },
-        "last_reveal_id": {
-          "name": "last_reveal_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         },
         "marked_known_at": {
           "name": "marked_known_at",

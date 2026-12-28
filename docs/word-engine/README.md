@@ -29,8 +29,8 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 | Contents | the lines of the raw extract with `lang_code` `hu`, unchanged |
 | Extracted | 2026-10-30, from the enwiktionary dump of 2026-10-01 |
 | Entries in the file | 78,895 |
-| Rows after import | 46,912 words, 2,252,096 forms (30,268 pages for a single inflected form left out) |
-| Forms flagged `uncertain` | 1,767 |
+| Rows after import | 46,912 words, 2,252,131 forms (30,268 pages for a single inflected form left out) |
+| Forms flagged `uncertain` | 2,870 |
 | Forms with an unmapped tag | 226 |
 
 ## What later packages can rely on
@@ -42,6 +42,13 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **Words spelled alike with the same part of speech are one entry** (`vesz` is both "take" and "be
   lost"; their meanings and forms are together). Anything that needs one particular sense must wait
   for a sense-level key.
+- **The forms of an entry of several words are told apart by `dict_forms.other_word`**: set on the forms
+  of a less common word (`szélek`, edges, beside `szelek`, winds). The commonest word lacks such a form, or has it as a
+  rare one, in a row of its own: `szók` is a plural of `szó` (the note sol) and a rare one of `szó` (word). The commonest is the
+  source's first with a table, but for `COMMONER` in the importer. Meanings and examples are not told apart.
+- **A page for one inflected form that shares its entry with a word** (`szám`, my mouth, beside `szám`, number)
+  gives only `uncertain` forms: `számat` is no form of the number. The look-up still finds them.
+- **`dict_forms.position`** orders the forms with the same tags, 0 for the [usual one](#usual-forms).
 - **A page for one inflected form is not an entry.** The source has pages such as "inessive plural of
   `ház`"; the importer (`formPageOf`) leaves them out and adds any spelling the word's own table lacks
   to the word. A page with its own inflection table (comparatives, verbal nouns) is a word and stays.
@@ -63,6 +70,30 @@ downloads and imports the raw 3 GB file instead, for moving to a newer source.
 - **Check `uncertain`** before showing an analysis ([tags.md](tags.md#trust-dict_formsuncertain)).
 
 `freq_rank` and `level` come from the level word lists, below.
+
+## Usual forms
+
+Where a table gives several forms for one cell, `app/content/wordlists/usual-forms.tsv` says which is the usual
+one (`lemma`, `pos`, `tags`, `forms` with the usual one first, `rare`, `source`; CC BY-SA 4.0). A cell without a row
+keeps the order of the source, which for verbs is a mark of its own: it puts the less usual form in brackets.
+The importer (`placeForms` in `scripts/dict/usual.mjs`) stores the order in `dict_forms.position` and gives a form
+under `rare` the tag `rare`, so it leaves the word page's tables, the drills' sentences and the grammar tables; a drill still accepts it as an answer. The look-up finds it
+and says "rare".
+
+- **`review` rows** are words with a level. Codex judged each cell without seeing the source's order or the
+  numbers. Its choice stands unless the form is not the source's first and the other is at least three times as frequent. A form
+  is rare only where Codex said so twice, in two separate passes, and the numbers do not show it in use.
+- **`frequency` rows** are the other words: a form at least three times as frequent in
+  [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (`hu_full.txt`, 2018) as the source's first one,
+  not counting forms that are also something else (`legyen`). They only order, and mark nothing as rare.
+
+**Limits.** No native speaker has checked the list. The 1,148 `frequency` rows are the ones to check first (`grep frequency`): their
+numbers are from film subtitles, which favour speech over writing, and a cell without numbers of its own follows the sum of
+its part of the table. That can put a casual form first, or the form of a homograph that the dictionary does not list. About three in four cells with several forms belong to words too rare for
+numbers: they keep the source's order. Of `-ik` verbs the standard form comes first (`dolgozom`), although `dolgozok` is common in speech.
+
+To rebuild the `frequency` rows (for a newer source): download `content/2018/hu/hu_full.txt` of FrequencyWords, then
+`node scripts/dict/build-usual.mjs <extract.jsonl.gz> <hu_full.txt>`. After any change of the file raise `IMPORTER`.
 
 ## Level word lists
 
@@ -183,7 +214,7 @@ npm run dict:sentences -- --sample                                  # the corpus
 ```
 
 The corpus is written to `~/.cache/magyarul/tatoeba/` and kept as a release asset of the private
-assets repository (`data-tatoeba-hu-en-2026-12-28-r8`); `--sample` rewrites the committed
+assets repository (`data-tatoeba-hu-en-2026-12-28-r9`); `--sample` rewrites the committed
 `scripts/dict/sample-sentences.jsonl`. To load a corpus: `npm run dict:sentences:import -- --file <path>`.
 The first analysis takes about eight minutes; it is cached, and a rebuild takes one to two minutes.
 
@@ -275,8 +306,8 @@ parameter is 400.
 { found: false, form }
 // or
 { found: true, form, certain, chosenByModel, formOf?, source: 'dictionary' | 'auto', accentInsensitive,
-  lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, glosses /* first three */, level, entryId, entryPath,
-  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, uncertain, formOf?, glosses, level, entryPath }] }
+  lemma, pos, tags, labels, parts?, composed?, usage?, otherWord?, uncertain, glosses /* first three */, level, entryId, entryPath,
+  candidates: [{ entryId, lemma, pos, tags, labels, parts?, composed?, usage?, otherWord?, uncertain, formOf?, glosses, level, entryPath }] }
 ```
 
 `entryPath` (`/dictionary/<lemma>`) exists only while the dictionary area is switched on.
@@ -374,6 +405,7 @@ A signed-in learner's `GET /api/word` also answers `learner`, their state of eac
 ## The tables on a word's page
 
 `formTables` in `app/src/lib/server/dict/tables.ts` fills each cell with the forms listed under exactly that
-cell's tags, `uncertain` ones left out, and never makes one. So archaic, regional and other marked forms are not
-shown. A noun, adjective or verb with any form has all the tables of its kind, with dashes in empty cells. A cell with several spellings shows them all; as homographs with one part of speech share an entry, they
-can belong to different words (`szó` has both `szavak` and `szók`), and the page says so.
+cell's tags, `uncertain` ones left out, and never makes one. So archaic, rare, regional and other marked forms are not
+shown. A noun, adjective or verb with any form has all the tables of its kind, with dashes in empty cells. A cell with several spellings shows the usual one first. A form that only another
+word spelled the same has comes last with an asterisk, and only then the page explains it: `szó` (word) has `szavak`,
+and `szók*` is the plural of the note `szó` (sol).

@@ -23,13 +23,13 @@ function read(token: Token, found: Candidates | undefined): PasteToken {
   if (!found?.candidates.length) return none;
   const chosen = choose(found, token);
   if (!chosen.found) return none;
-  const { lemma, pos, tags, labels, parts, uncertain, glosses, level, entryId, formOf, composed, usage, source } = chosen;
+  const { lemma, pos, tags, labels, parts, uncertain, glosses, level, entryId, formOf, composed, usage, otherWord, source } = chosen;
   return {
     ...none,
     source,
     accentInsensitive: chosen.accentInsensitive,
     reading: {
-      ...{ lemma, pos, tags, labels, parts, uncertain, level, entryId, formOf, composed, usage },
+      ...{ lemma, pos, tags, labels, parts, uncertain, level, entryId, formOf, composed, usage, otherWord },
       glosses: glosses.slice(0, 1),
       // An unresolved form's page is not a headword to send a learner to.
       entryPath: source === 'auto' || formOf ? null : entryPath(lemma)
