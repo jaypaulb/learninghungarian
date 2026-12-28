@@ -420,6 +420,11 @@ const exams = {
         if (ids.has(paper.id)) throw new Error(`${file}: duplicate exam id ${paper.id}`);
         ids.add(paper.id);
         if (paper.status === 'draft' && !includeDrafts) continue;
+        for (const section of paper.sections) {
+          for (const stage of section.kind === 'speaking' ? section.stages : []) {
+            for (const picture of stage.images ?? []) requireIllustration(loadImageManifest(), picture, `${file} ${section.id}`);
+          }
+        }
         papers.push({ ...paper, file });
       }
     }
@@ -489,7 +494,11 @@ const exams = {
           }
           c.hu(t.model, `${at}.model`, 'teaching');
         }
-        for (const stage of s.stages ?? []) for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
+        for (const stage of s.stages ?? []) {
+          for (const text of stage.prompts) c.text(text, stage.lang?.prompt, `${s.id}.stages`);
+          for (const text of stage.samples) c.hu(text, `${s.id}.stages.samples`, 'teaching');
+          for (const picture of stage.images ?? []) c.en(picture.alt, `${s.id}.stages.images`);
+        }
       }
       return c.list;
     });

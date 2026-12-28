@@ -1,6 +1,7 @@
 <script lang="ts">
   import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
+  import SpeakingResult from '$lib/exams/SpeakingResult.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
@@ -9,12 +10,17 @@
   import WritingReview from '$lib/WritingReview.svelte';
   import { countWords } from '$lib/writing';
 
-  let { data } = $props();
+  let { data, form } = $props();
   const share = (got: number, max: number) => Math.round((got / max) * 100);
   const writing = $derived(data.paper.sections.filter((s) => s.kind === 'writing'));
-  const writingIds = $derived(new Set(writing.map((s) => s.id)));
+  const aiKinds = $derived(new Set(data.paper.sections.filter((s) => s.kind === 'writing' || s.kind === 'speaking').map((s) => s.id)));
   const notScored = $derived(data.scores.sections.filter((s) => s.notScored).map((s) => s.title));
-  const estimated = $derived(data.scores.sections.filter((s) => writingIds.has(s.id) && s.available).map((s) => s.title));
+  const estimated = $derived(data.scores.sections.filter((s) => aiKinds.has(s.id) && s.available));
+  /** The AI's estimates a pass rule counts: those of the sections it names, or all of them. */
+  function estimatesIn(rule: string) {
+    const only = data.paper.passRules.find((r) => r.id === rule)?.sections;
+    return estimated.filter((s) => !only || only.includes(s.id));
+  }
 
   const WHY_NOT = {
     off: 'AI marking is switched off, so your writing was not scored.',
@@ -94,11 +100,15 @@
 
   <ul class="mt-4 space-y-3" data-testid="verdicts">
     {#each data.scores.verdicts as v}
+      {@const ai = estimatesIn(v.id)}
+      {@const spoken = ai.some((s) => data.speaking[s.id]?.marks)}
       <li class="rounded-lg p-4 {v.passed ? 'bg-success-tint text-success-strong' : 'bg-warning-tint text-warning-strong'}" data-verdict={v.id}>
-        <p class="font-bold">{v.passed ? 'Passed' : 'Not passed yet'}</p>
+        <!-- An AI's estimate never says "passed". -->
+        <p class="font-bold">{spoken ? (v.passed ? 'Estimate: at or above this mark' : 'Estimate: below this mark') : v.passed ? 'Passed' : 'Not passed yet'}</p>
         <p class="text-sm">{v.label}</p>
         {#if v.leftOut.length}<p class="text-sm">Counted without: {v.leftOut.join(', ')}.</p>{/if}
-        {#if estimated.length}<p class="text-sm">Includes an AI model’s estimate for {estimated.join(', ')}.</p>{/if}
+        {#if ai.length}<p class="text-sm">Includes an AI model’s estimate for {ai.map((s) => s.title).join(', ')}.</p>{/if}
+        {#if spoken}<p class="text-sm">Speaking is judged without pronunciation and fluency. Not an official mark.</p>{/if}
       </li>
     {/each}
   </ul>
@@ -111,9 +121,7 @@
         <span>
           {s.available
             ? `${points(s.got)} of ${points(s.max)} points (${share(s.got, s.max)}%)`
-            : s.notScored
-              ? 'Not scored'
-              : 'This part is not available yet'}
+            : 'Not scored'}
         </span>
       </li>
     {/each}
@@ -144,6 +152,9 @@
     {/each}
   {/each}
 
+  {#each data.paper.sections.filter((s) => s.kind === 'speaking') as section}
+    <SpeakingResult {section} talk={data.speaking[section.id]} canMark={data.canMark} problem={form?.message} />
+  {/each}
   {#each writing as section}
     <h2 class="mt-8 text-lg font-semibold text-text-strong">{section.title}</h2>
     {#if data.scores.writing}

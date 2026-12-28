@@ -1,0 +1,195 @@
+id: drill-illative-sublative
+title: "Into the shop, onto the table"
+skill: direction-endings
+level: A2
+version: 1
+status: reviewed
+srs: ["grammar:hova-endings"]
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter 6, cases"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: i-go-into
+    ask: form
+    hu: "Most a(z) ___ megyek."
+    en: "I'm going into the ___ now."
+    pos: noun
+    tags: [illative, sg]
+    why: "Into a place: -ba or -be."
+    fillers: { bolt: shop, étterem: restaurant, kórház: hospital, bank: bank, könyvtár: library, park: park, templom: church, múzeum: museum }
+  - id: milk-into
+    ask: form
+    hu: "Tejet teszek a(z) ___."
+    en: "I'm putting milk into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { kávé: coffee, tea: tea, hűtő: fridge, pohár: glass, bögre: mug, csésze: cup, leves: soup }
+  - id: money-into
+    ask: form
+    hu: "A pénzt a(z) ___ teszem."
+    en: "I'm putting the money into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { zseb: pocket, táska: bag, doboz: box, szekrény: cupboard, bank: bank, könyv: book }
+  - id: children-go-into
+    ask: form
+    hu: "A gyerekek a(z) ___ mennek."
+    en: "The children are going into the ___."
+    pos: noun
+    tags: [illative, sg]
+    why: "Into a place: -ba or -be."
+    fillers: { iskola: school, óvoda: nursery school, mozi: cinema, cukrászda: cake shop, színház: theatre, állatkert: zoo, erdő: forest }
+  - id: peter-goes-into
+    ask: form
+    hu: "Péter bemegy a(z) ___."
+    en: "Péter goes into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { ház: house, szoba: room, konyha: kitchen, bolt: shop, iroda: office, fürdőszoba: bathroom, templom: church }
+  - id: ball-falls-into
+    ask: form
+    hu: "A labda a(z) ___ esik."
+    en: "The ball falls into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { víz: water, tó: lake, folyó: river, kád: bathtub, tűz: fire, tenger: sea, pocsolya: puddle }
+  - id: bag-into
+    ask: form
+    hu: "A táskát a(z) ___ viszem."
+    en: "I'm taking the bag into the ___."
+    pos: noun
+    tags: [illative, sg]
+    fillers: { szoba: room, konyha: kitchen, nappali: living room, előszoba: hall, ház: house, hálószoba: bedroom, iroda: office }
+  - id: book-onto
+    ask: form
+    hu: "A könyvet a(z) ___ teszem."
+    en: "I'm putting the book on the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { asztal: table, szék: chair, polc: shelf, ágy: bed, hűtő: fridge, föld: floor, kanapé: sofa }
+  - id: cat-jumps-onto
+    ask: form
+    hu: "A macska a(z) ___ ugrik."
+    en: "The cat jumps onto the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { asztal: table, szék: chair, ágy: bed, kanapé: sofa, tető: roof, kerítés: fence, autó: car, szekrény: wardrobe }
+  - id: peter-goes-to
+    ask: form
+    hu: "Péter ma a(z) ___ megy."
+    en: "Péter is going to the ___ today."
+    pos: noun
+    tags: [sublative, sg]
+    why: "These places take -n, -on, -en or -ön for where, so they take -ra or -re for where to."
+    fillers: { posta: post office, piac: market, pálya: sports field, rendőrség: police station, egyetem: university, sziget: island, játszótér: playground }
+  - id: we-hurry-to
+    ask: form
+    hu: "A(z) ___ sietünk."
+    en: "We're hurrying to the ___."
+    pos: noun
+    tags: [sublative, sg]
+    why: "Many events take -ra or -re."
+    fillers: { meccs: match, esküvő: wedding, verseny: competition, találkozó: meeting, vizsga: exam, óra: lesson }
+  - id: picture-onto
+    ask: form
+    hu: "Egy képet teszek a(z) ___."
+    en: "I'm putting a picture on the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { fal: wall, ajtó: door, asztal: table, polc: shelf, hűtő: fridge, szekrény: cupboard, tábla: board }
+  - id: i-write-onto
+    ask: form
+    hu: "Írok valamit a(z) ___."
+    en: "I'm writing something on the ___."
+    pos: noun
+    tags: [sublative, sg]
+    why: "Writing puts something onto a surface: -ra or -re."
+    fillers: { papír: paper, tábla: board, fal: wall, doboz: box, ajtó: door, póló: T-shirt }
+  - id: bird-flies-onto
+    ask: form
+    hu: "A madár a(z) ___ száll."
+    en: "The bird flies onto the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { fa: tree, tető: roof, kerítés: fence, híd: bridge, hajó: ship, ház: house, pad: bench }
+  - id: butter-onto
+    ask: form
+    hu: "Vajat teszek a(z) ___."
+    en: "I'm putting butter on the ___."
+    pos: noun
+    tags: [sublative, sg]
+    fillers: { kenyér: bread, kifli: crescent roll, zsemle: bread roll, krumpli: potato, palacsinta: pancake, hús: meat }
+  - id: key-onto
+    ask: choice
+    hu: "A kulcsot ___ teszem."
+    en: "I'm putting the key on the table."
+    options: ["az asztalra", "az asztalba"]
+    answer: "az asztalra"
+    why: "Onto a surface: -ra or -re."
+  - id: key-into
+    ask: choice
+    hu: "A kulcsot ___ teszem."
+    en: "I'm putting the key into the bag."
+    options: ["a táskába", "a táskára"]
+    answer: "a táskába"
+    why: "Into something: -ba or -be."
+  - id: budapest-to
+    ask: choice
+    hu: "Holnap ___ megyek."
+    en: "I'm going to Budapest tomorrow."
+    options: ["Budapestre", "Budapestbe"]
+    answer: "Budapestre"
+    why: "Budapesten (in Budapest), so Budapestre (to Budapest)."
+  - id: london-to
+    ask: choice
+    hu: "Nyáron ___ megyünk."
+    en: "In the summer we're going to London."
+    options: ["Londonba", "Londonra"]
+    answer: "Londonba"
+    why: "Londonban (in London), so Londonba (to London)."
+  - id: post-office-to
+    ask: choice
+    hu: "Levelet viszek ___."
+    en: "I'm taking a letter to the post office."
+    options: ["a postára", "a postába"]
+    answer: "a postára"
+    why: "a postán (at the post office), so a postára (to the post office)."
+  - id: school-to
+    ask: choice
+    hu: "Reggel ___ megyek."
+    en: "In the morning I go to school."
+    options: ["iskolába", "iskolában"]
+    answer: "iskolába"
+    why: "Where to? -ba or -be, without the n."
+  - id: school-at
+    ask: choice
+    hu: "Egész nap ___ vagyok."
+    en: "I'm at school all day."
+    options: ["iskolában", "iskolába"]
+    answer: "iskolában"
+    why: "Where? -ban or -ben, with the n."
+  - id: bed-onto
+    ask: choice
+    hu: "A macska ___ ugrik."
+    en: "The cat jumps onto the bed."
+    options: ["az ágyra", "az ágyba"]
+    answer: "az ágyra"
+    why: "Onto a surface: -ra or -re."
+  - id: sugar-into
+    ask: choice
+    hu: "Cukrot teszek ___."
+    en: "I'm putting sugar into the coffee."
+    options: ["a kávéba", "a kávéra"]
+    answer: "a kávéba"
+    why: "Into something: -ba or -be."
+  - id: cinema-to
+    ask: choice
+    hu: "Este ___ megyünk."
+    en: "This evening we're going to the cinema."
+    options: ["moziba", "mozira"]
+    answer: "moziba"
+    why: "mozi (cinema) takes -ban for where, so it takes -ba for where to."

@@ -4,6 +4,7 @@
   import DrillRound from '$lib/drills/DrillRound.svelte';
   import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
 
   let { data } = $props();
   const topic = $derived(data.topic);
@@ -43,8 +44,9 @@
   <p class="mt-3 leading-relaxed">{topic.summary}</p>
 
   <!-- the pages are separate: nothing of one topic's blocks or round may carry over to the next -->
+  <div class="mt-4"><KeyboardSwitch /></div>
   {#key topic.id}
-    <div class="mt-6 space-y-4 rounded-xl bg-card p-4 shadow-md md:p-6">
+    <div class="mt-2 space-y-4 rounded-xl bg-card p-4 shadow-md md:p-6">
       <Blocks blocks={topic.blocks} />
     </div>
   {/key}

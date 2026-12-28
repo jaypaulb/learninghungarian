@@ -1,12 +1,13 @@
 <script lang="ts">
+  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import LateNotice from '$lib/exams/LateNotice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
   import { minutesLabel } from '$lib/engine/exam-rules';
   import { EXAM_NOTES } from '$lib/exams/labels';
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
   import ExamSection from '$lib/exams/ExamSection.svelte';
   import SectionList from '$lib/exams/SectionList.svelte';
+  import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
 
   let { data } = $props();
   const next = $derived(data.sections.find((s) => s.id === data.attempt?.sectionId));
@@ -31,12 +32,19 @@
     {/if}
     <div class="mt-4">
       {#key data.attempt.sectionId}
-        <ExamSection
-          examId={data.paper.id}
-          attemptId={data.attempt.id}
-          accountId={$page.data.user!.id}
-          {...data.attempt.running}
-        />
+        {@const running = data.attempt.running}
+        {#if running.talk}
+          <SpeakingSection
+            examId={data.paper.id}
+            attemptId={data.attempt.id}
+            accountId={$page.data.user!.id}
+            section={running.section}
+            remainingMs={running.remainingMs}
+            talk={running.talk}
+          />
+        {:else}
+          <ExamSection examId={data.paper.id} attemptId={data.attempt.id} accountId={$page.data.user!.id} {...running} />
+        {/if}
       {/key}
     </div>
   {:else}
@@ -51,19 +59,14 @@
       <li>In this mock a short answer scores only with its accents right.</li>
       {#if hasWriting}<li>Writing is typed here, without a dictionary. The real ECL writing module allows a printed general one (<a href="https://eclexam.eu/exam-regulation/" rel="external" class="text-action underline">ECL exam regulations</a>).</li>{/if}
     </ul>
-    {#if data.sections.some((s) => s.available)}
-      <form method="POST" action={data.attempt ? '?/begin' : '?/start'} class="mt-6">
-        {#if data.attempt}<input type="hidden" name="sectionId" value={data.attempt.sectionId} />{/if}
-        <!-- Says that the notice about the AI was on this page: without it no text is sent to one. -->
-        {#if data.writingAi}<input type="hidden" name="ai" value="1" />{/if}
-        <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">
-          {data.attempt ? `Start “${next!.title}” (${minutesLabel(next!.minutes)})` : 'Start the exam'}
-        </button>
-      </form>
-    {:else}
-      <p class="mt-6">No part of this exam is available yet.</p>
-    {/if}
+    <form method="POST" action={data.attempt ? '?/begin' : '?/start'} class="mt-6">
+      {#if data.attempt}<input type="hidden" name="sectionId" value={data.attempt.sectionId} />{/if}
+      <!-- Says that the notice about the AI was on this page: without it no text is sent to one. -->
+      {#if data.writingAi}<input type="hidden" name="ai" value="1" />{/if}
+      <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">
+        {data.attempt ? `Start “${next!.title}” (${minutesLabel(next!.minutes)})` : 'Start the exam'}
+      </button>
+    </form>
   {/if}
-
   <ExamNotice kinds={[data.paper.exam]} />
 </main>

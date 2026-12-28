@@ -57,8 +57,9 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 
 `content/exams/<exam>/<slug>.yaml`, where `<exam>` is `cultural` or `ecl`. The schema is `examSchema` in `scripts/content-schema.mjs`; `exams/ecl/sample-how-it-works.yaml` is a working example. A paper has `id`, `exam`, `level` (required for `ecl`), `title`, `version`, `status`, `sources`, `passRule` and `sections`. The research in `docs/exams/` decides the format and the rules.
 
-- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` (below); `speaking` has `stages` and cannot be sat yet.
+- Each section has `id`, `kind`, `title`, `minutes` and `points`. `quiz`, `reading` and `listening` have `parts` of `items`; `points` must equal the items' total. A reading part may have a `text`, a listening part has `audioText` (never shown during the exam) and `plays` (default 2). `writing` has `tasks` (below); `speaking` has `stages` (below).
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
+- A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; make them with `tools/illustrate/make.py <file> --folder exams` (`docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
 - A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
 
@@ -105,7 +106,7 @@ sources: ["..."]
 provenance: { authoredBy: "...", validatedBy: "...", validatedOn: "2026-12-28" }
 ```
 
-Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints). English: `title`, `setting`, `aiRole`, `learnerRole`, `goals` and every `en`. Every goal should be reachable with the phrases. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
+Hungarian: `opening.hu` (the partner's first line) and `phrases[].hu` (the hints). English: `title`, `setting`, `aiRole`, `learnerRole`, `goals` and every `en`. Every goal should be reachable with the phrases. Write a goal as something the learner says or asks ("ask what you should do", not "find out" or "agree"), so that two readers of the transcript would agree whether it was met. While the AI is off, learners have only the opening and the phrases, so together these must be enough to act the scene out. If a goal is to respond to an argument, let the opening contain one. The conversation never asks for a real name or address: say in `learnerRole` or the goal that it can be invented. The length limits of the schema keep the AI prompt bounded: change them together with `MAX_PROMPT_BYTES` in `src/lib/server/ai/conversation.ts`.
 
 ## Drills
 
@@ -140,6 +141,8 @@ frames:
 ```
 
 What the learner sees: `Az ___ (étterem) vagyok.`, "I am in the restaurant.", and the answer is `étteremben` (in the restaurant).
+
+A slot written straight after a word (`A ház___ van.`) takes endings. Write them as usual, `-ban`: the button shows the hyphen and the finished sentence drops it (`házban`). The answer is part of an item's `ref`, but without the hyphen, so adding or removing it keeps recorded answers.
 
 **One item is one frame with one filler.** An `ask: form` frame gives an item for each filler, and an `ask: choice` frame gives one. An unknown field stops the import.
 
@@ -230,7 +233,7 @@ sendAnswer('/api/attempts', { ref: 'drill:drill-inessive:i-am:bolt', result, ...
 
 `eventId` and `accountId`, which `newAnswerEvent` makes, are required: without them the answer is refused (400). An answer from another account is refused too (409).
 
-`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer. `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
+`ref` is `drill:<drill id>:<frame id>:<filler>`, where the filler of a choice is its answer without a leading hyphen (a hyphen alone stays). `recordDrillAnswer` in `app/src/lib/server/drills/record.ts` refuses a `ref` that no drill has (404). In one transaction it then stores the event in `attempt_log` (source `drill`), updates the score of the drill's `skill`, and reviews its `srs` cards. The same event sent twice counts once. Only the first answer to an item is sent, and a visitor's answers are neither sent nor kept. `buildRound` in `round.ts` prefers the items whose latest answer in the last 30 days was wrong.
 
 ### Removing a drill
 

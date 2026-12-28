@@ -2,6 +2,7 @@
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
+  import { page } from '$app/stores';
   import { isSwitchedOff, MENU } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
@@ -10,9 +11,10 @@
   const practice = !isSwitchedOff('/practice');
   const grammar = !isSwitchedOff('/grammar');
 
-  const contents = [
+  const contents = $derived([
     ['menu', 'Finding your way'],
     ['lessons', 'Lessons'],
+    ...($page.data.dictionary ? [['words', 'Tap a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
     ['today', 'Today'],
@@ -22,14 +24,14 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exams', 'Mock exams'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
     ['sign-in', 'Passkeys and recovery codes'],
     ['account', 'Your account'],
     ['credits', 'Credits']
-  ];
+  ]);
   const link = 'text-action underline';
 </script>
 
@@ -93,6 +95,27 @@
     </p>
   {/snippet}
   {@render section('lessons', 'lessons', 'An exercise in the alphabet lesson, answered correctly.', lessons)}
+
+  {#if $page.data.dictionary}
+    {#snippet words()}
+      <p>
+        In a lesson, tap a Hungarian word with a dotted line under it: in the examples, in the word tables, and in
+        the sentences of an exercise you have answered. It shows the dictionary form, what the word means, what its
+        ending says and our own estimate of its level. Escape or a tap elsewhere closes it.
+      </p>
+      <p>
+        With a keyboard, switch on “Look up words with the keyboard” near the top of the page. Each word then
+        takes a Tab stop, and Enter or Space opens it. It is off until you switch it on, so that the page reads
+        and tabs as plain text, and this browser remembers your choice.
+      </p>
+      <p>
+        “Worked out automatically” means it is not certain: the spelling can be read in more than one way, or a
+        computer chose or guessed the reading. The other readings are listed below the first. “Unknown word” means
+        only that our dictionary does not have it.
+      </p>
+    {/snippet}
+    {@render section('words', 'words', 'A word of a lesson example tapped: a small box with its meaning, grammar and level.', words)}
+  {/if}
 
   {#snippet voice()}
     <p>
@@ -242,6 +265,21 @@
   {/snippet}
   {#if !isSwitchedOff('/exams')}
     {@render section('exams', 'exams', 'A mock exam result: the writing section’s self-check list and model answer.', exams)}
+  {/if}
+
+  {#snippet speakingExam()}
+    <p>
+      A speaking section has three stages, as the ECL exam does: a warm-up, a conversation with another candidate,
+      and a talk about four pictures. When the AI is on, it plays the examiner and the other candidate. Speak or
+      type; what was heard is put in the box for you to correct first. Only what you type, correct or confirm as what
+      you said is read when the talk is marked, so a mishearing is never held against you. Afterwards you can ask for comments on your grammar, words, style and whether you got
+      your message across. Pronunciation and fluency are not assessed, because they cannot be judged from text.
+      When the AI is off, as in the picture, the section is practice: record yourself, play it back, check yourself
+      against a list and a sample answer. It is then not scored and not counted.
+    </p>
+  {/snippet}
+  {#if !isSwitchedOff('/exams')}
+    {@render section('exam-speaking', 'exam-speaking', 'The speaking section of a mock exam as self-practice: a notice that it is not scored, the stage and its clock.', speakingExam)}
   {/if}
 
   {#snippet tutor()}

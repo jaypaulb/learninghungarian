@@ -69,6 +69,12 @@ test('manual: menu, lessons, voice and checkpoints, as a visitor', async ({ page
   await expect(exercise(page, 1)).toContainText('Correct!');
   await picture(page, 'lessons', exercise(page, 1));
 
+  await page.goto(`${site.url}/learn/a1-vowel-harmony`);
+  const word = page.locator('[data-at]').getByText('házban', { exact: true }).first();
+  await word.click();
+  await expect(page.getByTestId('word-popover')).toContainText('house');
+  await picture(page, 'words', word, 'W06');
+
   await page.goto(`${site.url}/learn/a1-greetings`);
   await page.getByRole('button', { name: 'Male voice', exact: true }).click();
   await page.reload();
@@ -162,7 +168,7 @@ test('manual: practice', async ({ page }) => {
     }
     await page.goto(`${url}/practice`);
     await expect(page.getByTestId('suggested')).toBeVisible();
-    await expect(page.getByText(/your score is \d+%/)).toBeVisible();
+    await expect(page.getByText(/your score is \d+%/).first()).toBeVisible();
     await picture(page, 'practice', undefined, 'P06');
 
     await page.goto(`${url}/practice/drill-inessive`);
@@ -179,6 +185,25 @@ test('manual: practice', async ({ page }) => {
     await answerByEar(page);
     await expect(page.getByTestId('solution')).toBeVisible();
     await picture(page, 'by-ear', undefined, 'P06');
+  } finally {
+    app.kill();
+  }
+});
+
+test('manual: the speaking part of a mock exam', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'exams', AI_PROVIDER: undefined, ANTHROPIC_API_KEY: undefined, AI_BASE_URL: undefined });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-exam'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/exams/sample-speaking/run`);
+    await page.getByRole('button', { name: 'Start the exam' }).click();
+    await expect(page.getByTestId('speaking-practice')).toBeVisible();
+    await picture(page, 'exam-speaking', undefined, 'E08');
+    await page.goto(`${url}/help`);
+    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
   } finally {
     app.kill();
   }

@@ -1,0 +1,35 @@
+id: a1-train-ticket
+title: Buying a train ticket
+level: A1
+register: formal
+setting: A ticket window at a railway station in Budapest.
+aiRole: the ticket clerk
+learnerRole: a traveller
+goals:
+  - say which town you are going to
+  - ask for a one-way or a return ticket
+  - ask when the train leaves
+opening:
+  hu: Jó napot kívánok! Hová utazik?
+  en: Good day! Where are you travelling to?
+phrases:
+  - { hu: Jó napot kívánok! Szegedre utazom., en: "Good day! I'm travelling to Szeged." }
+  - { hu: Egy jegyet kérek Szegedre., en: "One ticket to Szeged, please." }
+  - { hu: Csak oda kérem., en: "One way only, please." }
+  - { hu: Oda-vissza kérem., en: "A return, please." }
+  - { hu: Ma utazom., en: "I'm travelling today." }
+  - { hu: Holnap reggel utazom., en: "I'm travelling tomorrow morning." }
+  - { hu: Mikor indul a vonat?, en: When does the train leave? }
+  - { hu: Mennyibe kerül a jegy?, en: How much is the ticket? }
+  - { hu: Kártyával fizetek., en: "I'm paying by card." }
+  - { hu: "Köszönöm, viszontlátásra!", en: "Thank you, goodbye!" }
+maxTurns: 12
+version: 1
+status: reviewed
+sources:
+  - "This course, lesson a2-transport-travel (Transport & travel: where to, how, and a ticket)"
+  - "This course, lesson a1-numbers (Numbers 0–100)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"

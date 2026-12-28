@@ -1,1 +1,30 @@
-{}
+{
+ "exams/free-time-bikes.webp": {
+  "bundle": "exam-free-time",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A man and a woman riding bicycles side by side on a path beside a wide river, green trees, sunny day.",
+  "seed": 411,
+  "sha256": "9af43e62ffa2130824cf2505839ab4e5d820a72e62d4c3d0022476d333292008"
+ },
+ "exams/free-time-cooking.webp": {
+  "bundle": "exam-free-time",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A father and his young daughter cooking together at a kitchen counter, the father chopping vegetables, the girl stirring a pot with a wooden spoon.",
+  "seed": 512,
+  "sha256": "fa54d2f8e181fb9a5b466040d4c732493f26ff405590a71a6517a8cd08987e46"
+ },
+ "exams/free-time-football.webp": {
+  "bundle": "exam-free-time",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "Four young adults playing football on the grass in a park, running apart from each other with their arms swinging freely, one of them kicking the ball.",
+  "seed": 517,
+  "sha256": "327448dbc1c63f233c3ec6eeeca9f350d71eac523e8a247a8fdb8e2b180dcaee"
+ },
+ "exams/free-time-reading.webp": {
+  "bundle": "exam-free-time",
+  "model": "black-forest-labs/FLUX.2-klein-4B@e7b7dc27",
+  "prompt": "A woman reading a book in a comfortable armchair beside a window, a sleeping grey cat on the armrest, rain outside, a warm lamp.",
+  "seed": 413,
+  "sha256": "1fe2f7c2b5067f314acffcdaecd76f730fd328ef1d3ae0f910dc309ebb91f8df"
+ }
+}

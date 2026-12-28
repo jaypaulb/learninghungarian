@@ -10,6 +10,7 @@
 // question, a table, a matching item and a writing or speaking task have no default.
 
 import { readFileSync } from 'node:fs';
+import { joined } from './drill-frames.mjs';
 
 /**
  * @typedef {'teaching' | 'answer' | 'option'} StringKind
@@ -98,9 +99,20 @@ export function filled(/** @type {string} */ prompt, /** @type {string} */ answe
   const parts = answer.split(' / ').length === blanks.length - 1 ? answer.split(' / ') : [answer];
   return blanks.reduce((done, next, i) => {
     const part = parts[i - 1] ?? '___';
-    // `-` or `—` alone means no ending.
-    return done + (/\p{L}$/u.test(done) ? part.replace(/^[-—]/, '') : part) + next;
+    return done + joined(done, part) + next;
   });
+}
+
+/**
+ * A dialogue line with its gap filled. The page shows a box between the halves, so the files often
+ * leave out the spaces around it. A one-letter answer is an ending (`almá` + `t`), except the words
+ * `a` and `s`.
+ * @param {{ before: string, answer: string, after: string }} gap
+ */
+export function dialogueSentence({ before, answer, after }) {
+  const ending = /^(?![as])\p{Ll}$/u.test(answer);
+  const start = ending || !before || /[\s-]$/.test(before) ? before : `${before} `;
+  return `${start}${answer}${/^[^\s.,!?;:-]/.test(after) ? ` ${after}` : after}`;
 }
 
 /**
@@ -139,12 +151,7 @@ export function exerciseStrings(c, { type, payload: p, lang = {} }, at) {
   } else if (type === 'dialogue') {
     c.en(p.intro, `${path}.intro`);
     p.gaps.forEach((/** @type {any} */ g, /** @type {number} */ i) => {
-      // The page shows a box between the halves, so the files often leave out the spaces around it.
-      // A one-letter answer is an ending (`almá` + `t`), except the words `a` and `s`.
-      const ending = /^(?![as])\p{Ll}$/u.test(g.answer);
-      const before = ending || !g.before || /[\s-]$/.test(g.before) ? g.before : `${g.before} `;
-      const after = /^[^\s.,!?;:-]/.test(g.after) ? ` ${g.after}` : g.after;
-      c.hu(`${before}${g.answer}${after}`, `${path}.gaps[${i}]`, 'teaching', { en: g.translation });
+      c.hu(dialogueSentence(g), `${path}.gaps[${i}]`, 'teaching', { en: g.translation });
       c.en(g.translation, `${path}.gaps[${i}].translation`);
     });
   } else if (type === 'speaking') {
