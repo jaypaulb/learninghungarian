@@ -22,7 +22,7 @@ export function parseSentences(/** @type {string} */ text) {
       const missing = FIELDS.filter((f) => typeof row[f] !== 'string' || !row[f].trim() || row[f] === '\\N');
       if (missing.length) throw new Error(`sentence ${i + 1}: missing ${missing.join(', ')}`);
       const licences = [row.licence, row.enLicence].every((l) => l === 'CC BY 2.0 FR' || l === 'CC0 1.0');
-      const words = Array.isArray(row.words) && row.words.length && row.words.every((w) => w.lemma && w.pos && typeof w.certain === 'boolean');
+      const words = Array.isArray(row.words) && row.words.length && row.words.every((/** @type {any} */ w) => w.lemma && w.pos && typeof w.certain === 'boolean');
       if (!licences || !words || !LEVELS.includes(row.level)) throw new Error(`sentence ${i + 1}: bad licence, level or words`);
       return row;
     });

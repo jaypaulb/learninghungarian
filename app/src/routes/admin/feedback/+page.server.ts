@@ -42,7 +42,9 @@ export const actions: Actions = {
     const id = String(form.get('id') ?? '');
     const decision = String(form.get('decision') ?? '');
     if (!id || (decision !== 'accepted' && decision !== 'rejected')) throw error(400, 'bad form');
-    await resolveFeedback(id, decision, String(form.get('note') ?? ''));
+    const { unsentTo } = await resolveFeedback(id, decision, String(form.get('note') ?? ''));
+    // No redirect then: the page has to say that the decision is saved and the email is not sent.
+    if (unsentTo) return { decision, unsentTo };
     throw redirect(303, '/admin/feedback');
   }
 };

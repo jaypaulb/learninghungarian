@@ -1,5 +1,6 @@
 // The help page is the product manual. Each picture is taken here, after doing what its section says,
 // on a copy of the built app set up as on the live site: production mode, no area switched on, no AI.
+import { randomUUID } from 'node:crypto';
 import { copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Locator, Page } from '@playwright/test';
@@ -8,6 +9,7 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { rightAnswer } from './helpers/drill';
 
 const PW = 'correct horse battery';
 const LESSON = '/learn/a1-alphabet';
@@ -27,12 +29,12 @@ test.beforeAll(async () => {
 test.afterAll(() => void site?.app.kill());
 
 /** Saves the pictures for the pull request, and the copies that the page shows. */
-async function picture(page: Page, name: string, centre?: Locator) {
-  await shots(page, 'L0', name, centre);
+async function picture(page: Page, name: string, centre?: Locator, packageId = 'L0') {
+  await shots(page, packageId, name, centre);
   for (const width of [390, 1280]) {
     const file = `${name}-${width}.png`;
     copyFileSync(
-      fileURLToPath(new URL(`../../docs/screens/L0/${file}`, import.meta.url)),
+      fileURLToPath(new URL(`../../docs/screens/${packageId}/${file}`, import.meta.url)),
       fileURLToPath(new URL(`../src/routes/help/screens/${file}`, import.meta.url))
     );
   }
@@ -142,6 +144,34 @@ test('manual: Today, review, the can-do list and the tutor, signed in', async ({
   await page.goto(`${site.url}/tutor`);
   await expect(page.getByTestId('tutor-unavailable')).toBeVisible();
   await picture(page, 'tutor');
+});
+
+test('manual: practice', async ({ page }) => {
+  const { url, app } = await startApp({ NODE_ENV: 'production', IMPORT_DRAFTS: undefined, PUBLIC_FEATURES: 'practice' });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('practice'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    const accountId = (await (await page.request.get(`${url}/account/export`)).json()).user.id;
+    for (const result of ['correct', 'wrong', 'correct', 'correct', 'accent']) {
+      const saved = await page.request.post(`${url}/api/attempts`, { headers: { Origin: url }, data: { ref: 'drill:drill-inessive:i-am:bolt', result, eventId: randomUUID(), accountId } });
+      expect(saved.ok()).toBeTruthy();
+    }
+    await page.goto(`${url}/practice`);
+    await expect(page.getByTestId('suggested')).toBeVisible();
+    await expect(page.getByText(/your score is \d+%/)).toBeVisible();
+    await picture(page, 'practice', undefined, 'P03');
+
+    await page.goto(`${url}/practice/drill-inessive`);
+    await page.getByLabel('answer').fill(await rightAnswer(page));
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('solution')).toBeVisible();
+    await picture(page, 'drill', undefined, 'P03');
+  } finally {
+    app.kill();
+  }
 });
 
 test('manual: a passkey and a recovery code sign in', async ({ page }) => {

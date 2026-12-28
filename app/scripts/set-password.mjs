@@ -6,6 +6,7 @@
 import { randomBytes, scryptSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
+import { newEmailError } from './email-address.mjs';
 
 const email = process.argv[2]?.trim().toLowerCase();
 const password = readFileSync(0, 'utf8').replace(/\r?\n$/, '');
@@ -17,6 +18,9 @@ const hash = `scrypt$${salt.toString('base64')}$${scryptSync(password, salt, 64)
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 try {
+  // Only an address that would be new is checked: an account that already has an odd one keeps working.
+  const bad = newEmailError(email);
+  if (bad && !(await client.query('SELECT 1 FROM users WHERE email=$1', [email])).rowCount) throw new Error(bad);
   await client.query('BEGIN');
   const res = await client.query(
     `INSERT INTO users (email, password_hash) VALUES ($1,$2)
