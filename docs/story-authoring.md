@@ -147,7 +147,8 @@ Nothing enforces these; the check's report gives the word count.
 
 - [bedtime](../app/content/stories/_series/bedtime.md): an adult reading aloud to a small child.
 - [budapest](../app/content/stories/_series/budapest.md): a family newly arrived in Budapest.
-- `real-life`, `hungary` and `classics` have no bible yet: the first package that writes one adds it. `single` needs none.
+- [real-life](../app/content/stories/_series/real-life.md): two people in an everyday situation, always in two voices.
+- `hungary` and `classics` have no bible yet: the first package that writes one adds it. `single` needs none.
 
 ## Rules
 

@@ -1,0 +1,208 @@
+id: story-hol-van-a-posta
+title: "Hol van a posta?"
+titleEn: "Where is the post office?"
+level: A1
+series: real-life
+register: formal
+position: 3
+version: 1
+status: draft
+minutes: 2
+newWords: [ "egyenesen", "balra", "jobbra", "mellett", "messze", "zárva", "nyitva" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+sentences:
+  - id: s1
+    hu: "Elnézést! Hol van a posta?"
+    en: "Excuse me! Where is the post office?"
+    speaker: a
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+  - id: s2
+    hu: "A posta? Itt egyenesen, aztán balra."
+    en: "The post office? Straight ahead from here, then left."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "egyenesen", g: "straight on", lemma: "egyenesen" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "balra", g: "to the left", lemma: "balra" }
+  - id: s3
+    hu: "Egyenesen, aztán balra. Messze van?"
+    en: "Straight ahead, then left. Is it far?"
+    speaker: a
+    tokens:
+      - { t: "Egyenesen", g: "straight on", lemma: "egyenesen" }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "balra", g: "to the left", lemma: "balra" }
+      - { t: "Messze", g: "far", lemma: "messze" }
+      - { t: "van", g: "is it", lemma: "van" }
+  - id: s4
+    hu: "Nem, csak öt perc. Ott van egy nagy park."
+    en: "No, only five minutes. There is a big park there."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "park", g: "park", lemma: "park" }
+  - id: s5
+    hu: "És a posta a parkban van?"
+    en: "And is the post office in the park?"
+    speaker: a
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "parkban", g: "park + in", lemma: "park", parts: ["park", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s6
+    hu: "Nem, a park mellett."
+    en: "No, next to the park."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "park", g: "park", lemma: "park" }
+      - { t: "mellett", g: "next to", lemma: "mellett" }
+  - id: s7
+    hu: "Köszönöm! És hol van a bank?"
+    en: "Thank you! And where is the bank?"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+  - id: s8
+    hu: "A bank a posta mellett van."
+    en: "The bank is next to the post office."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "mellett", g: "next to", lemma: "mellett" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s9
+    hu: "Nagyon jó! Köszönöm szépen!"
+    en: "Very good! Thank you very much!"
+    speaker: a
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "szépen", g: "very much", lemma: "szépen" }
+  - id: s10
+    hu: "Szívesen! De ma vasárnap van."
+    en: "You're welcome! But today is Sunday."
+    speaker: b
+    tokens:
+      - { t: "Szívesen", g: "you're welcome", lemma: "szívesen" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap", pos: "noun" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s11
+    hu: "Igen, vasárnap van. Miért?"
+    en: "Yes, it is Sunday. Why?"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "vasárnap", g: "Sunday", lemma: "vasárnap", pos: "noun" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+  - id: s12
+    hu: "Vasárnap a posta zárva van. És a bank is."
+    en: "The post office is closed on Sundays. And so is the bank."
+    speaker: b
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "zárva", g: "closed", lemma: "zárva" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "bank", g: "bank", lemma: "bank" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s13
+    hu: "Jaj! És a cukrászda?"
+    en: "Oh no! And the cake shop?"
+    speaker: a
+    tokens:
+      - { t: "Jaj", g: "oh no", lemma: "jaj" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "cukrászda", g: "cake shop", lemma: "cukrászda" }
+  - id: s14
+    hu: "A cukrászda nyitva van. Itt van jobbra."
+    en: "The cake shop is open. It's here, on the right."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "cukrászda", g: "cake shop", lemma: "cukrászda" }
+      - { t: "nyitva", g: "open", lemma: "nyitva" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "jobbra", g: "on the right", lemma: "jobbra" }
+  - id: s15
+    hu: "Akkor jobbra megyek!"
+    en: "Then I'll go right!"
+    speaker: a
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "megyek", g: "I go", lemma: "megy", parts: ["megy", "ek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is the post office?"
+      options: [ "In the park", "Next to the park", "Next to the cake shop" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How far away is the post office?"
+      options: [ "Five minutes", "Fifteen minutes", "An hour" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why is the bank closed today?"
+      options: [ "It is a holiday.", "It is Sunday.", "It is evening." ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where does she go in the end?"
+      options: [ "To the cake shop", "To the park", "Home" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Hol van a posta?", en: "Where is the post office?" }
+  - { n: 2, hu: "Messze van?", en: "Is it far?" }
+  - { n: 3, hu: "Itt egyenesen, aztán balra.", en: "Straight ahead from here, then left." }
+  - { n: 4, hu: "Itt van jobbra.", en: "It's here, on the right." }
