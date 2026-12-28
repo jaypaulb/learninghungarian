@@ -2,21 +2,10 @@
 // Used by generate-audio.mjs (synthesis) and import-content.js (enrichment).
 import { createHash } from 'node:crypto';
 import { contentTypes } from './content-types.mjs';
+import { VOICES } from './voices.mjs';
 
 // One file per voice and text: static/audio/<voice>/<id>.mp3. The id is the hash of
 // the text, so it is the same in every voice and the client can swap f<->m in a URL.
-/** The ElevenLabs voices (eleven_v3). `f` and `m` are the paired default voices;
- *  `n` is single-voice audio, which is never swapped; the numbered ones speak only the sound pairs.
- *  Dialogues have the key `d`. */
-export const VOICES = {
-  f: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
-  m: { name: 'Miklós', id: 'pR6i7DmuS63EfPdRsvQZ' },
-  n: { name: 'Vica', id: '6nzWVLaMJ6ggJVvvtJdE' },
-  f2: { name: 'Noémi', id: '3w3wekuD5gl2p2VY6XPZ' },
-  m2: { name: 'Csaba', id: 'TCjj4QxGBFJeq0ODYm1f' },
-  f3: { name: 'Zsófia', id: 'LHd1o0sXDSOHnsdcjLbM' },
-  m3: { name: 'Attila', id: '3DRcczmb3qwp5aVD9M9E' }
-};
 /** Everyone who speaks the words of a sound pair. Not `n`: that is the speaker of `f`. */
 export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'm3'];
 /**
@@ -26,7 +15,6 @@ export const PAIR_VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'm3'];
  */
 /** Every registered voice key: the above, dialogues, and recordings from Wikimedia Commons (commons-audio.mjs). */
 export const VOICE_KEYS = [...Object.keys(VOICES), 'd', 'commons'];
-export const MODEL = 'eleven_v3';
 
 /** @param {string} text */
 export function audioId(text) {

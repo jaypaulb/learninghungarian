@@ -849,3 +849,30 @@ export const contentReviews = pgTable(
     byReviewer: index('content_reviews_reviewer_idx').on(t.reviewerId, t.createdAt)
   })
 );
+
+/** Replies spoken by ElevenLabs, kept so that each is bought once (server/speech/tts.ts). About nobody:
+ *  `id` is a hash of the request, and neither the text nor who asked for it is stored. */
+export const speechClips = pgTable('speech_clips', {
+  id: text('id').primaryKey(),
+  audio: bytea('audio').notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }).notNull().defaultNow()
+});
+
+/** Characters sent to ElevenLabs for one person in a day (UTC). A clip that was kept costs nobody anything. */
+export const speechDays = pgTable(
+  'speech_days',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: text('day').notNull(), // YYYY-MM-DD
+    characters: bigint('characters', { mode: 'number' }).notNull()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
+
+/** Characters sent to ElevenLabs in a month, counted before the call. */
+export const speechMonths = pgTable('speech_months', {
+  month: text('month').primaryKey(), // YYYY-MM
+  characters: bigint('characters', { mode: 'number' }).notNull()
+});

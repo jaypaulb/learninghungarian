@@ -478,7 +478,8 @@
       <a href="/speak" class={link}>Speak</a> lists everyday situations, such as ordering a coffee. Open one, and
       with an account, answer the other person in Hungarian: type, using the letter buttons for accents, or press
       “Speak your reply”. What was heard is put in the box for you to correct before you send it. “Hints” shows
-      useful phrases, and the speaker button reads a line aloud.
+      useful phrases. The speaker button reads a line aloud in the voice you chose; when that is not available,
+      the page says so and the text is still there.
     </p>
     <p>
       The other person is played by an AI. When you finish, you get your goals, up to three corrections and some

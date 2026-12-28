@@ -12,7 +12,7 @@ source scripts/dev-env.sh
 # Tests use the mock, even when dev-env.sh found a running language service. The content checks
 # use the real one.
 nlp_url="${NLP_BASE_URL:-}"
-unset NLP_BASE_URL TTS_BASE_URL
+unset NLP_BASE_URL ELEVENLABS_API_KEY
 
 steps=(setup types unit content stack browser a11y)
 fast=0

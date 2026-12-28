@@ -4,12 +4,12 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { audioId, dialogueLines, MODEL, textParts, VOICES } from './audio-lib.mjs';
+import { audioId, dialogueLines, textParts } from './audio-lib.mjs';
 import { sha256File } from './audio-manifest.mjs';
+import { MODEL, speechRequest, validKey, VOICES } from './voices.mjs';
 
 export const KEY = process.env.ELEVENLABS_API_KEY;
-// Checked before it goes near a header: Node's error for a bad header value prints the value.
-if (KEY && !/^[\x21-\x7e]+$/.test(KEY)) throw new Error('ELEVENLABS_API_KEY: the key is not a single line without spaces');
+if (KEY && !validKey(KEY)) throw new Error('ELEVENLABS_API_KEY: the key is not a single line without spaces');
 
 // Never the response body: it is not ours and may repeat what we sent.
 const REASONS = /** @type {Record<number, string>} */ ({ 401: 'the key was refused', 402: 'payment required', 403: 'not allowed', 422: 'the request was rejected', 429: 'too many requests' });
@@ -49,12 +49,10 @@ export async function subscription() {
   }
 }
 
-// stability 1.0 = "Robust": most consistent pronunciation for teaching material
-const speech = (/** @type {string} */ voiceId, /** @type {string} */ text) =>
-  api(`text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
-    method: 'POST',
-    body: JSON.stringify({ text, model_id: MODEL, language_code: 'hu', voice_settings: { stability: 1.0 } })
-  });
+const speech = (/** @type {string} */ voiceId, /** @type {string} */ text) => {
+  const { path, body } = speechRequest(voiceId, text);
+  return api(path, { method: 'POST', body });
+};
 
 /** One clip with both speakers. ElevenLabs asks for at most 2,000 characters in a request. */
 function dialogue(/** @type {string} */ text) {
