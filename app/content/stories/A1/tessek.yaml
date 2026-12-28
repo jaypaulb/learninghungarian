@@ -1,0 +1,203 @@
+id: story-tessek
+title: "Tessék!"
+titleEn: "Here you are!"
+level: A1
+series: budapest
+position: 12
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["tessék"]
+newGrammar: []
+sources: ["Original story written for Magyarul"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "– David, van egy nagyon jó magyar szó: „tessék”!"
+    en: "\"David, there is a very good Hungarian word: 'tessék'!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "szó", g: "word", lemma: "szó" }
+      - { t: "tessék", g: "here you are (and more)", lemma: "tessék" }
+  - id: s2
+    hu: "– Miért jó, Kati néni?"
+    en: "\"Why is it good, Auntie Kati?\""
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s3
+    hu: "– Mert mindig jó!"
+    en: "\"Because it is always good!\""
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s4
+    hu: "Cseng a telefon."
+    en: "The phone rings."
+    tokens:
+      - { t: "Cseng", g: "rings", lemma: "cseng" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+  - id: s5
+    hu: "– Tessék!"
+    en: "\"Hello!\""
+    tokens:
+      - { t: "Tessék", g: "hello (on the phone)", lemma: "tessék" }
+  - id: s6
+    hu: "– Szia, David! Itt Emma. De jól beszélsz magyarul!"
+    en: "\"Hi, David! It's Emma. You speak Hungarian so well!\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "De", g: "how", lemma: "de" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "beszélsz", g: "you speak", lemma: "beszél", parts: ["beszél", "sz"] }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyarul" }
+  - id: s7
+    hu: "Valaki kopog."
+    en: "Somebody knocks."
+    tokens:
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopog", g: "knocks", lemma: "kopog" }
+  - id: s8
+    hu: "– Tessék!"
+    en: "\"Come in!\""
+    tokens:
+      - { t: "Tessék", g: "come in", lemma: "tessék" }
+  - id: s9
+    hu: "– Szia, David! Kérek egy kis cukrot."
+    en: "\"Hi, David! I'd like a little sugar, please.\""
+    tokens:
+      - { t: "Szia", g: "hi", lemma: "szia" }
+      - { t: "David", g: "David", name: true }
+      - { t: "Kérek", g: "I'd like", lemma: "kér", parts: ["Kér", "ek"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "cukrot", g: "sugar (object)", lemma: "cukor", parts: ["cukr", "ot"] }
+  - id: s10
+    hu: "– Tessék, Ádám!"
+    en: "\"Here you are, Ádám!\""
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "Ádám", g: "Ádám", name: true }
+  - id: s11
+    hu: "– Köszönöm!"
+    en: "\"Thank you!\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s12
+    hu: "David a boltban van. Egy néni nagyon gyorsan beszél."
+    en: "David is in the shop. An older lady is talking very fast."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Egy", g: "an", lemma: "egy" }
+      - { t: "néni", g: "older lady", lemma: "néni" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+  - id: s13
+    hu: "– Tessék?"
+    en: "\"Pardon?\""
+    tokens:
+      - { t: "Tessék", g: "pardon", lemma: "tessék" }
+  - id: s14
+    hu: "Most a néni lassan beszél."
+    en: "Now the lady talks slowly."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "néni", g: "older lady", lemma: "néni" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "beszél", g: "speaks", lemma: "beszél" }
+  - id: s15
+    hu: "Este David vacsorát hoz."
+    en: "In the evening, David brings dinner."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "David", g: "David", name: true }
+      - { t: "vacsorát", g: "dinner (object)", lemma: "vacsora", parts: ["vacsorá", "t"] }
+      - { t: "hoz", g: "brings", lemma: "hoz" }
+  - id: s16
+    hu: "– Tessék, Emma!"
+    en: "\"Here you are, Emma!\""
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s17
+    hu: "– Köszönöm! De hol van a kanál?"
+    en: "\"Thank you! But where is the spoon?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanál", g: "spoon", lemma: "kanál" }
+  - id: s18
+    hu: "– Tessék?"
+    en: "\"Pardon?\""
+    tokens:
+      - { t: "Tessék", g: "pardon", lemma: "tessék" }
+  - id: s19
+    hu: "– A kanál!"
+    en: "\"The spoon!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kanál", g: "spoon", lemma: "kanál" }
+  - id: s20
+    hu: "– Ja, a kanál! Tessék!"
+    en: "\"Oh, the spoon! Here you are!\""
+    tokens:
+      - { t: "Ja", g: "oh", lemma: "ja" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kanál", g: "spoon", lemma: "kanál" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "How does David answer the phone?"
+      options: ["Szia!", "Tessék!", "Viszlát!"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does Ádám ask for?"
+      options: ["Sugar", "A spoon", "A phone"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does David mean when he says \"Tessék?\" in the shop?"
+      options: ["Here you are.", "Come in.", "Pardon?"]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does Auntie Kati say it is a good word?"
+      options: ["It is short.", "It is always good.", "It is an old word."]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Kérek egy kis cukrot.", en: "I'd like a little sugar, please." }
+  - { n: 2, hu: "Hol van a kanál?", en: "Where is the spoon?" }
+  - { n: 3, hu: "Tessék?", en: "Pardon?" }
