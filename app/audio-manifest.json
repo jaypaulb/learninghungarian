@@ -97,6 +97,23 @@
    }
   ]
  },
+ "0039de1d09f6554f9830": {
+  "text": "– Milyen volt az éjszaka? – kérdezte.",
+  "chars": 37,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1aa54c100d6fafc42ccea5e88d3a1f97d2c62658dc02e114e7575718c426b587",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e1a610778c134eb20ea7c740f5f034eaf7303a871af57c7a32e052256dc6a8e4",
+    "qa": "pass"
+   }
+  ]
+ },
  "0039e8a66035034c017a": {
   "text": "Vigyázat! A padló nedves.",
   "chars": 25,
@@ -591,6 +608,23 @@
    }
   ]
  },
+ "01229de049d9fdae821c": {
+  "text": "– És kell egy kis tészta is – mondta egy szomszéd.",
+  "chars": 50,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "33d9977528f9a2679aafb3d5e17eaa4c25927494a03a93654ce93ef8ea186f63",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dfca49b751392e5f8407a9a5e52725fba1a1050a24cb3a84d31166bfe68c3d48",
+    "qa": "pass"
+   }
+  ]
+ },
  "012b3df1154769316398": {
   "text": "szándékosan",
   "chars": 11,
@@ -804,6 +838,23 @@
    {
     "voice": "m",
     "sha256": "1d2fc3f6772064aa035b373659d42e05acb5283bce0abb9f8fd588bc60510743",
+    "qa": "pass"
+   }
+  ]
+ },
+ "018bb242ced6e1ddd826": {
+  "text": "Este tízkor végre kész volt a gulyás. Nagyon finom volt, és répa is volt benne.",
+  "chars": 79,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "852873365b203984333cbabbe3fef8baa900a541f64afbc3af3643e82ca076df",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d168fb3971b13b39fbc81e656a2f09b2362f856c3c06c470dfed8032a4aaa418",
     "qa": "pass"
    }
   ]
@@ -1482,6 +1533,23 @@
    {
     "voice": "n",
     "sha256": "246bda695a5a83e55df991f1386057e9f150560819649b77cb9fd4fea2321d0a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "02a314ebbc1451f415e6": {
+  "text": "– Nagyon csendes – mondta Géza.",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c1b18002b1c94d97ec9b484fcaa965ac14bd84c5a122a7cbe46a77f1037ca908",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9229f0cab454bf25d9b5c33c8016fa00ed32e0096dab998b8a2c187fecd634dd",
     "qa": "pass"
    }
   ]
@@ -3981,6 +4049,23 @@
    }
   ]
  },
+ "06966f04ce8a32db9189": {
+  "text": "– Tényleg? – kérdezte Emma. – És mit álmodtál?",
+  "chars": 46,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b20ea11bd8fd5643a2149341c383a6f3f0918b310bcc9c83ec4f9678f7d93883",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "db86baa7094452fceb2b0769d412e4db5cc8b75fd4a404416fa40019e3d88cfd",
+    "qa": "pass"
+   }
+  ]
+ },
  "069eec198cfc5d15d686": {
   "text": "irányít",
   "chars": 7,
@@ -4119,6 +4204,23 @@
    {
     "voice": "n",
     "sha256": "73ee692ec03725f362e1a0c73dc4e1cd19e21c1c24f9adac1df103651f4a54f3",
+    "qa": "pass"
+   }
+  ]
+ },
+ "06e9f8d52728d829454c": {
+  "text": "– Jövő szombaton én is megyek – mondta. – Van még egy hely a motoron?",
+  "chars": 69,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e0d7d5ca0f5c500563efb0fbd96c28f161351b867122cb6c4187eba6eaa7c8e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "198852d033042d15d1efedcdb74adf325d46a6d09885f7eebc9fdbda082cef8a",
     "qa": "pass"
    }
   ]
@@ -5070,6 +5172,23 @@
    {
     "voice": "n",
     "sha256": "ee80251c9d957bc1f6d9e351364582459c8413c4db2cde92cb169bf3764de827",
+    "qa": "pass"
+   }
+  ]
+ },
+ "085fab4cf63a2341fa52": {
+  "text": "– Még mindig hideg! – mondta. – Talán sok a víz.",
+  "chars": 48,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5c9f8c19f81830949cdb9048a704fed72606a46dbd8182f8559d25954dbba0d6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "782b71a01ea876f7afb8f1cbd5b72aa58cc0103adebb106f86e89dacb115c484",
     "qa": "pass"
    }
   ]
@@ -6423,6 +6542,23 @@
    {
     "voice": "n",
     "sha256": "1cbe35a83037ba520de6f659ccb07b640276cc95f9902db1788a06ba7cbe5279",
+    "qa": "pass"
+   }
+  ]
+ },
+ "0aa75ee9d67d9a14d35f": {
+  "text": "Az ablaknál egy idős férfi ült. Az asztalon egy piros virág volt.",
+  "chars": 65,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "57ec0235e1f983911af8cc22f40e350498450f3919ce2e913a6337cda7362a96",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6ca3aa79a86347f8fdd8f749e9fcee6ea38ec36da1d3f246c6261efc9b1a08e8",
     "qa": "pass"
    }
   ]
@@ -9564,6 +9700,23 @@
    }
   ]
  },
+ "0fc8694d2056d1dad7e9": {
+  "text": "David pedig írt még egy sort a füzetbe: „Először a tűz!”",
+  "chars": 56,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e87bc14fe6292061302bc4d31c75e06a1d95928e0e6e88a33e600a3acb9c3df6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e8e47ba053c9aacef0130edea8472a95bb10e3cf83eaa1bd1ce734e1eed922b7",
+    "qa": "pass"
+   }
+  ]
+ },
  "0fcab0e8a49b13b7e1a6": {
   "text": "mondanánk",
   "chars": 9,
@@ -12115,6 +12268,23 @@
    }
   ]
  },
+ "1419c91f9586dc2393c0": {
+  "text": "– Hova mész? – kérdezte Bálint.",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "903a53123bc2ac13e68196fd0748a9d3999020fe3869b86e3255bf91e5322d54",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2ab28ef0f3f56e55fd38b69269ce6403b7742436952336279198190b4e0a98de",
+    "qa": "pass"
+   }
+  ]
+ },
  "141befa48d5c856c1da0": {
   "text": "maradhatnak",
   "chars": 11,
@@ -12188,6 +12358,23 @@
    {
     "voice": "n",
     "sha256": "fee9f5faf568fd84a7b86e4f4357ad6ba2bc4e5d7170856bf150d23b709a513e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "14412222dbbe99234ce1": {
+  "text": "– Én már mindig magyarul álmodom – mondta.",
+  "chars": 42,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4cb212cb2a51fb6c5dd9b3a33b80fb1ea72ad36983c47638af55015225cf909b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4f399538663f578147dbd67bded3d408cc2f912536f804ba43512b5b19f34bde",
     "qa": "pass"
    }
   ]
@@ -16452,6 +16639,23 @@
    }
   ]
  },
+ "1b5b8d5038b20eec5329": {
+  "text": "– Még hideg – mondta.",
+  "chars": 21,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b07ea04e933e9786bc60f89dbec8b00aa157095d5899c1a2f06c8cd64940ff24",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bd960f7f6df4f404a4f3d7888bb9583b0d5a4d6541558d7e28c2fc55bcc823e1",
+    "qa": "pass"
+   }
+  ]
+ },
  "1b68a72e1293e198fa6e": {
   "text": "– Fiatalon nagyon jól úsztam – meséli a vonaton. – Ma átúszom a tavat!",
   "chars": 70,
@@ -16694,6 +16898,23 @@
    {
     "voice": "n",
     "sha256": "2e47f050da702a837db3f086b9c9a694437ee5276701285f00e56660273c5880",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1bdc5071a606443bffbf": {
+  "text": "– Én nem – mondta Géza. – Nem maga volt?",
+  "chars": 40,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e1984317b30669e5850b6ae1d0ee6878f8dbd34298f6d6e5263ac1ddff16acf2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f5bfead051ef1d3ac3f9e1e53ee6f6ffb33e8c9e316896c33275707eb577319b",
     "qa": "pass"
    }
   ]
@@ -16993,6 +17214,23 @@
    {
     "voice": "m",
     "sha256": "11ad3f7a37d6c564605c562469cc7c29506666f88419293f1b4cf553b36e4a9f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1c4a4cebaea24b0e1d27": {
+  "text": "Vasárnap Réka felvette a kabátot, és megkereste a kávézót.",
+  "chars": 58,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "796257275a0342c3961972acbcaa990ed174dbdaf9df2cabb1cb635b804ced47",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "610e9da9a8b47a6108fbf3ac9bc76e71d9ccfc42b8b0a6507f48ce292b787643",
     "qa": "pass"
    }
   ]
@@ -18508,6 +18746,23 @@
    {
     "voice": "n",
     "sha256": "0335fe19547f24c7e689097a24de97d76d8bac8250a3d1c4d700f6986a9f1216",
+    "qa": "pass"
+   }
+  ]
+ },
+ "1ec2a089c4d94113577e": {
+  "text": "– Nem – mondta David. – David vagyok.",
+  "chars": 37,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "076b275bddd6d211430c922f8a44224380b750dab89fef206348016e4706a9ea",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "823331f4fd0ce9d5f6ae142c66942517012fc6211cadddcbd985da642cb1803a",
     "qa": "pass"
    }
   ]
@@ -22384,6 +22639,23 @@
    }
   ]
  },
+ "24a7d79eec6007f7a262": {
+  "text": "A szomszédok sokáig maradtak. Ettek, énekeltek és nagyon gyorsan beszéltek.",
+  "chars": 75,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ab381c46405ddedfc239038ec74c75544778157015848f47849592a69594842e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "baf6842e71a7d30a2ce7504451ba5c844323a7a3615b9bf7d907fbb17581cd29",
+    "qa": "pass"
+   }
+  ]
+ },
  "24a87c06285ca452a49f": {
   "text": "Egy magas férfi állt az ajtóban. Nehéz táska volt nála.",
   "chars": 55,
@@ -22793,6 +23065,23 @@
    }
   ]
  },
+ "2520c2bfbfc6db88836a": {
+  "text": "– Húsz éve anyád ment táncolni – mondta. – És én ültem az ablaknál!",
+  "chars": 67,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4d3ab9589d9242e5acadfb659e1ffdbd0d9f38d425aa872dcd16af01580fdd3b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9fea3b5d821fc7c66a002fa778d7e638948e6a609f2fe396139befc9441f39be",
+    "qa": "pass"
+   }
+  ]
+ },
  "252302e6016493bcea46": {
   "text": "Mekkora az autóm értéke?",
   "chars": 24,
@@ -22950,6 +23239,23 @@
    }
   ]
  },
+ "256f4051b4ff138228fd": {
+  "text": "A férfi a kék kabátot nézte.",
+  "chars": 28,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d57736b0fdd0bd12456f5769e960f64daec8d00b3b66b96b2f0bd9a246ab997e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "abed3542c0e3b36720ad9128fbae22f42265bf9196aa44b5340afb1f684ff773",
+    "qa": "pass"
+   }
+  ]
+ },
  "256f873f663b03a58503": {
   "text": "kicserél",
   "chars": 8,
@@ -23069,6 +23375,23 @@
    {
     "voice": "m",
     "sha256": "ef6809c2e9da1659b04d48418a654ce7636488f4c050477190b2bbf133a66dba",
+    "qa": "pass"
+   }
+  ]
+ },
+ "25a24e8530bca18aea54": {
+  "text": "A fák alatt egy nagy bogrács állt.",
+  "chars": 34,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "77b9e47e4bcaa4504052f2a1e631a8553365d145215ab4870ed7704e31a25975",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "61104ee24e7bfb05baeb409ce1ce3e5fc72f3e88bf231cc46f1120c7b3d3c56a",
     "qa": "pass"
    }
   ]
@@ -23219,6 +23542,23 @@
    }
   ]
  },
+ "25e1c57309da1cee5d0f": {
+  "text": "Nagymama hetvenéves volt. Hétfőn vett egy motort.",
+  "chars": 49,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "bee2202c9d4fe3468bd3d57dc6e4e3fbaa8de74d44dde6a9a65829d431c5a94d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a65f29fbd6226b0f818db821b0db708d76ace64c262f1ecc11f892ffdd7fc251",
+    "qa": "pass"
+   }
+  ]
+ },
  "25eca16ba96bfef377f6": {
   "text": "képe",
   "chars": 4,
@@ -23256,6 +23596,23 @@
    {
     "voice": "m",
     "sha256": "4f447ef0e943e9d6a1e399f780faadd9a94fb9f828fd64d1c6227fa22ecdf64b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "26172cdfb59b817ac2fd": {
+  "text": "– Tessék! – mondta. – A levél is itt van.",
+  "chars": 41,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d16106ebc8720a7bd628e09794364d9f73e4357641845f68d36ac079f83035e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2876cecf8284a483a7c3bd38aa7d8a2a8f495a2ce2e713de7aeb754396017103",
     "qa": "pass"
    }
   ]
@@ -24673,6 +25030,23 @@
    }
   ]
  },
+ "2835089f0aa77c6b1bc0": {
+  "text": "Szombat este felvett egy piros kabátot.",
+  "chars": 39,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "adc27128cd0f1e436d1d1bfa04abbc80642dfa4a0edd804ecefb52ea9880db43",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "00db1a917bfbd1eafb5dc105003c8dd800932d38f40e8f641775ee7ba79811b7",
+    "qa": "pass"
+   }
+  ]
+ },
  "2838f88292c7df82c2af": {
   "text": "Én vagyok a menedzser.",
   "chars": 22,
@@ -25526,6 +25900,23 @@
    }
   ]
  },
+ "29e55f2f79d49aba9d23": {
+  "text": "Reggel hat óra volt.",
+  "chars": 20,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1cefd1a9b9616297f78f3dcc503eaeea985f2ac19d82207fbd05cec205acdb70",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "058c4f02cdaa1705bec8c543982acfc68a58bf4222b833140eb68e82139cad43",
+    "qa": "pass"
+   }
+  ]
+ },
  "29e755f91f9d840e9d4e": {
   "text": "A közönség nevetett.",
   "chars": 20,
@@ -25640,6 +26031,23 @@
     "sha256": "049aff30cc78d39b0c755ee04301cf20504b4bb1f221536072a8581328ed0c06",
     "qa": "pass",
     "tries": 1
+   }
+  ]
+ },
+ "2a103fe063e31d498320": {
+  "text": "– Csak az ablak volt az! – mondta Béni, és becsukta.",
+  "chars": 52,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "afae8b2ce5f96d3fcc1cdb96c7a76e3b7163eadf6b8c4708ff15d6d07e57d251",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "77676d9f7aa285b0396cf275f65d2bfe853e853d8bf810f140a314e1a8882a32",
+    "qa": "pass"
    }
   ]
  },
@@ -29028,6 +29436,23 @@
    }
   ]
  },
+ "2ee5554f96438121d2fe": {
+  "text": "– Én Béni vagyok – mondta a férfi. – Maga kopogott?",
+  "chars": 51,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "923aa489ef044897709e2656181317e02f47774195f3150dabc3678246598e2e",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "fb42d68c8cfbad3d4d7d17a1507bff43dc10dedc37921ef390a94cbed8fa5a91",
+    "qa": "pass"
+   }
+  ]
+ },
  "2ee635b869aef0296042": {
   "text": "– Köszönöm! Éhes vagyok!",
   "chars": 24,
@@ -29361,6 +29786,27 @@
     "voice": "m",
     "sha256": "1ad2ad8bf5cfcf831e37ae66dbb82bd1025c8ddc6fdc8cfd8542ff8304cd1d46",
     "qa": "pass"
+   }
+  ]
+ },
+ "2f709a4c7819583589ce": {
+  "text": "Nagymama nevetett, és elment. Brumm!",
+  "chars": 36,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "77afff02ae3e70a0ec1437085cd248dc48d4192b8d4c93176fc535bbc64ca95b",
+    "qa": "listen",
+    "heard": "Nagymama nevetett és elment. Brummm.",
+    "why": "word error rate 0.200, last word not heard, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "fec3a3c3340c465dc4754f12f26c930b1d48409dab19a5b5dd415d4cde15fd45",
+    "qa": "pass",
+    "tries": 1
    }
   ]
  },
@@ -39743,6 +40189,23 @@
    }
   ]
  },
+ "3f0b4c547f7224d7bda5": {
+  "text": "Délután valaki kopogott. Az egész ház ott állt a lépcsőn!",
+  "chars": 57,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4bd3e4fd62431e1ae76a84946ecbb35611d4d87b23a6982ba9fe1df73d625178",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ac6adbc93dee228382ec6dcf3d262477071db9465568e7f823d90607c10eefd9",
+    "qa": "pass"
+   }
+  ]
+ },
  "3f0d98ae097cc9fceb4e": {
   "text": "feled",
   "chars": 5,
@@ -42518,6 +42981,23 @@
    {
     "voice": "m",
     "sha256": "9e0d14687e3414b9f9192d765d09adde4174591582443f02939621bf4cf9d51d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "43308700d9a24fb89e23": {
+  "text": "– Ki van ott? – kérdezte Géza. Nem jött válasz.",
+  "chars": 47,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9289030ed08776401f1f0cca8f730c114086146825acd4b7c3f6f5870424d9ca",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ee7dae012f52409a5ce976ce2ce8e8c730a43648f9918c0e99b5a0e71a73ebf3",
     "qa": "pass"
    }
   ]
@@ -49718,6 +50198,23 @@
    }
   ]
  },
+ "4def8bd8ff46b84506dd": {
+  "text": "„Kedves Vera! Vasárnap háromkor várok rád a kávézóban, a híd mellett. Piros virág lesz nálam. Feri”",
+  "chars": 99,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1d5a09ed2b5f360299b3579394287cc0bb4d51013cfebe440755db2c914c6a95",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "70a2745c27662761d3221051edd886d4c7b75e77ba2bf724687dedb20a586b39",
+    "qa": "pass"
+   }
+  ]
+ },
  "4df2fd53f47d72e22c5c": {
   "text": "Bárcsak velem lennél!",
   "chars": 21,
@@ -50770,6 +51267,23 @@
    }
   ]
  },
+ "4f5b83c3c498f8ecaed2": {
+  "text": "David mindent felírt egy füzetbe: hagyma, hús, tészta, tésztát soha!",
+  "chars": 68,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d4b9e90d78d58800e639b79e6a71f9cdad81dc2ace7e26e68328fe0cddc8d69f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "256e2e90a9aa5709bb3cce3285bf8734336db13e805c408e5e5c631345f38ca5",
+    "qa": "pass"
+   }
+  ]
+ },
  "4f66272e9eed24760777": {
   "text": "óh",
   "chars": 2,
@@ -51044,6 +51558,23 @@
    }
   ]
  },
+ "4fd12b1faa46d4a92422": {
+  "text": "Este Kati néni az ajtóban állt, és mosolygott.",
+  "chars": 46,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2a6eaf61743d84f5dc6b6c8bcd082f60c026ac0b1b15255133d6e956f81cc2e4",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3e64b21f03625f80ccac86c132ef216050e95939ed7a906af7d31c2ebef200c0",
+    "qa": "pass"
+   }
+  ]
+ },
  "4fd14d19bcf87ac657e0": {
   "text": "nagynéni",
   "chars": 8,
@@ -51239,6 +51770,23 @@
    {
     "voice": "m",
     "sha256": "fe6545813fc28261f51fb0e51401d4b01b4c9d8106d2f50ae2021b39772e8936",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5029d2d800518d75cb94": {
+  "text": "– Csak tizenegy – mondta nagymama. – Nagyon jó volt a zene!",
+  "chars": 59,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5a83be4c7f92ec263b8c1ee08e8384742941bb5924872ac0b27df0348d951c2b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f8fd5db91e222f440cc98fc0221d191859e194b200dc741d8bb008c140d50b30",
     "qa": "pass"
    }
   ]
@@ -52717,6 +53265,23 @@
    {
     "voice": "n",
     "sha256": "c657db64ba8dac631487ab1c067bc19cd74ce7b1e6bc39dcfc2d057f67874e47",
+    "qa": "pass"
+   }
+  ]
+ },
+ "528f4f05726e14adeb7d": {
+  "text": "Kopp, kopp! Most nagyon közel volt!",
+  "chars": 35,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b75a689c044fc89e337c058e21185d2fcd3baa5e6c7f81c9a9b0367d030c0704",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f072a637e05dade54129df6d609aca2d3e1220b26b5ce40d8642b4c44182d220",
     "qa": "pass"
    }
   ]
@@ -56177,6 +56742,23 @@
    }
   ]
  },
+ "579ac7fd4f6c1eed7f91": {
+  "text": "– Nem tudom – mondta David. – Nagyon gyorsan beszélt!",
+  "chars": 53,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5836599211eb3aeb5c4fc28c725fbde610a9388aa436935e6e876f8d5997cd2b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bc28c8fef9c7a722a0a3291f6a3dbba414b3ad73511f91c2b3808938da4371b6",
+    "qa": "pass"
+   }
+  ]
+ },
  "57a31424129ef4a7181f": {
   "text": "Az ablak szélesre volt tárva.",
   "chars": 29,
@@ -58014,6 +58596,23 @@
    }
   ]
  },
+ "5a544551c9e7295118ee": {
+  "text": "– Van nálad telefon? – kérdezte Bálint. – És sál? Hideg van!",
+  "chars": 60,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "238475b3c7275e878936294463c7e131056bf1299870164ad94389c278d4bc6f",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6db514956ba03d43f043e0896c1a73383facce426f2517fd3f40b4f30f55caf7",
+    "qa": "pass"
+   }
+  ]
+ },
  "5a5b96d6324e6ea85c4b": {
   "text": "igazság",
   "chars": 7,
@@ -58246,6 +58845,23 @@
    }
   ]
  },
+ "5abf7dfc47cda7066a8c": {
+  "text": "Feri arca piros volt.",
+  "chars": 21,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1029f89a21ed3496a3332f00574d9442cd0cbbde16bb767b7bb307a726bbcb09",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e2ccecf55ac3211378ad800db5a872228d9c320658657f08457b1d94ce9e5548",
+    "qa": "pass"
+   }
+  ]
+ },
  "5ac03e336de4a186a25d": {
   "text": "háromnegyed tizenegy",
   "chars": 20,
@@ -58440,6 +59056,23 @@
    {
     "voice": "n",
     "sha256": "4b009577bdbac466a80fc7c82a65cc7fdf5ff80f84a5b0428e1fcbb7c1b84f02",
+    "qa": "pass"
+   }
+  ]
+ },
+ "5b3f03d7fe8f6c88d98d": {
+  "text": "– Táncolni! – mondta nagymama.",
+  "chars": 30,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cd14530cae2b00effa09bf26e0bba1c017e70e8071f00047a6c9324e4f8e1342",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "df2f025d83b5155bc463246ad881dcafc8dd53099cd9bd0f97fe1a8c68845027",
     "qa": "pass"
    }
   ]
@@ -63782,6 +64415,23 @@
    }
   ]
  },
+ "635163f9d187fa359e65": {
+  "text": "Bálint egy kicsit gondolkodott.",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ba9591b3e865ae9017ed209d857a021025d6b764892d841a80fc4bdc4b0f1af2",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "014810fed3908a641c246977139d1244f1462b873dee45575c6b27b2857aefc8",
+    "qa": "pass"
+   }
+  ]
+ },
  "6358130e493d38925878": {
   "text": "Ő még szebb.",
   "chars": 12,
@@ -65181,6 +65831,23 @@
    }
   ]
  },
+ "65d09373f8bde7c65672": {
+  "text": "Augusztusban az egész ház az udvaron főzött.",
+  "chars": 44,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "47b54d00841c6d8e38780151be087ee208c0d52da6159e1b402ae12be065ea95",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "24e5c817193c938d85718392f70d8d7c8eebbb2b5bd8a7434097a5383e03a627",
+    "qa": "pass"
+   }
+  ]
+ },
  "65d2538d087ac9b0ece4": {
   "text": "Attól tartok, belső vérzésem van.",
   "chars": 33,
@@ -66369,6 +67036,23 @@
    }
   ]
  },
+ "68012ce5733021b31044": {
+  "text": "Mindenki tett valamit a bográcsba. Emma répát hozott.",
+  "chars": 53,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "71a6fb42e17f8af99dd4f04b277b079394909139ffdc0b97c052a2189604d690",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "df9a808e11caef4e9a67cfd086472537623e1b61d5776dd3bb9ab7c6d64e1903",
+    "qa": "pass"
+   }
+  ]
+ },
  "6802cbbfddb12b7663b4": {
   "text": "maradék",
   "chars": 7,
@@ -66607,6 +67291,23 @@
    {
     "voice": "m",
     "sha256": "1386075dbfb4cb297b57f2940c83971137dc94b9c79f1a9ff3cc2655e5bef686",
+    "qa": "pass"
+   }
+  ]
+ },
+ "685ce15f2c716d2ee9f0": {
+  "text": "A képen egy komoly férfi ült, és Gézára nézett.",
+  "chars": 47,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a5b99a23a709ed1ac0783167a206e4b5996d3285d0189f346ccd7d50f4968933",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e6f0844a5efcae5a85b4e636f9334a83a05229c6f3717b4fa76bf50756729a95",
     "qa": "pass"
    }
   ]
@@ -67757,6 +68458,23 @@
    {
     "voice": "n",
     "sha256": "693c2850caea24b90818e069ece4ca263a8eae85593f38049b3ce6a8436a8c04",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6a29a3982871b83fccc3": {
+  "text": "Bement az első szobába. A falon egy nagy, régi kép volt.",
+  "chars": 56,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2dfae6eec609fe187a0572a6bf8b798114996e52cdd8a68c3e9840344a44e15c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b3e91b22daeb92c0c54384184f73e819853dfb6ae054e8e6444eb0255e25eae7",
     "qa": "pass"
    }
   ]
@@ -69021,6 +69739,23 @@
    }
   ]
  },
+ "6c91e4dcd00ed9022ac4": {
+  "text": "– Igen! – mondta a férfi. – Ezt én írtam, negyven éve!",
+  "chars": 54,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "080a53b626bf8111b6dc35cd71dcd9da756a1756b5e4171e4131a09598f36f73",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "705f30108b58cd3e808682cb35d99dea7c4a185a789c22169afa284bdc59e7bc",
+    "qa": "pass"
+   }
+  ]
+ },
  "6ca1c71f0393a4b2272b": {
   "text": "Tizenkét fia van.",
   "chars": 17,
@@ -69075,6 +69810,23 @@
    {
     "voice": "n",
     "sha256": "5e1df566c0b2d7d03d9e3bbdc0e2b0effbe21d6ce38c3439b55470aced831bb6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6cb80e0f3e9b60ae0380": {
+  "text": "A két őr együtt ment be a harmadik szobába.",
+  "chars": 43,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "b5f1f47a6a00bbac4b19e0f009510a97abaad4193dc931892f07550febb1d5ee",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "eee95c8dd7e28774b22b8d69744cf8eead866224ae42551ccf03665a2a11f352",
     "qa": "pass"
    }
   ]
@@ -69636,6 +70388,23 @@
    {
     "voice": "m",
     "sha256": "6bb8480cdef28e66b59216019783ef2d8b45bad349a1b505968dd1afdef64722",
+    "qa": "pass"
+   }
+  ]
+ },
+ "6defc1ce712c274935f5": {
+  "text": "Lili a macskát kereste.",
+  "chars": 23,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "39a478694512f65c9dc79ae7f1a69f1b159fb94d3d4726087643ca659611be41",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "17fb22b37a8008de5ee88377d14112819e6a5747a13e234b747c62f2064f1225",
     "qa": "pass"
    }
   ]
@@ -70855,6 +71624,23 @@
    {
     "voice": "m",
     "sha256": "00b5f6d688039ee73935e1eed830419823374f06ae9f75a99b06e2b7d229ac1c",
+    "qa": "pass"
+   }
+  ]
+ },
+ "704d864e43f58a4e3253": {
+  "text": "– Talán a répa... – mondta valaki.",
+  "chars": 34,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52d2542b370fe12e5244216b8f56d0e45c210e5efd35261d44b70c9c1bbb1784",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dcedf272b604507e1c126ad36b7084ebdc4c037bd05c3c2f2f50f564e100cbba",
     "qa": "pass"
    }
   ]
@@ -73012,6 +73798,23 @@
    {
     "voice": "n",
     "sha256": "e0c8ded99affb195872d3af18c07851533e8ae433612b62032b2eec357822ff9",
+    "qa": "pass"
+   }
+  ]
+ },
+ "73ee96cb3e1590e728e3": {
+  "text": "– Bálint, hetvenéves vagyok!",
+  "chars": 28,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "56d84101fde503d01c0758e602a32c8bb275f51825ba67fbf337fc563712a047",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "b5fb2aaf67963b1693e049da562e16e788665ef923a0e8e8db0fbeeb88a800c3",
     "qa": "pass"
    }
   ]
@@ -78248,6 +79051,23 @@
    }
   ]
  },
+ "7c9b4c2a5398d37e898f": {
+  "text": "Otthon talált egy levelet a zsebben.",
+  "chars": 36,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f6cd487572bb928135a69815fe407c0b8ec9e35a83fda04b0f5c06fd3cf5bbb6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cb40c5786b6f8ea5583efdea5bfc958371a71e668a8dd71a8aa58318ba2131c9",
+    "qa": "pass"
+   }
+  ]
+ },
  "7c9fc4b4d7ab42d826ec": {
   "text": "Egy hajón születtem.",
   "chars": 20,
@@ -78602,6 +79422,23 @@
    }
   ]
  },
+ "7d237bb41facae281d2b": {
+  "text": "– Az az én kabátom! – mondta.",
+  "chars": 29,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9ed57b1d6afb49943ab262d1948c211efb5334f0c894f61426288f09a5c5192d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d705aa4fe729db45c41f14036b24ecbf6feb914a577e0f624401427e6a2a9b41",
+    "qa": "pass"
+   }
+  ]
+ },
  "7d259cf8699b1e41daa6": {
   "text": "– Én nem félek! Itt jó meleg van.",
   "chars": 33,
@@ -78815,6 +79652,23 @@
    {
     "voice": "m",
     "sha256": "a77ed8ba8c1408642a8f7423bc93d03910fb17c40f33bd003abd165d7ac987d8",
+    "qa": "pass"
+   }
+  ]
+ },
+ "7d920dc6dcccb4ee4a2c": {
+  "text": "Tizenegykor végre hallotta a motort.",
+  "chars": 36,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e305bbcf57e7d5bb931f1b4fbdf774a906d5466c9de581c3bd028d14877dacd8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f2a9e44dbe653283ea048ccaf2e877c47c7d11bc8b99b531acc49890669f1e30",
     "qa": "pass"
    }
   ]
@@ -79805,6 +80659,23 @@
    }
   ]
  },
+ "7f0663c1d3e7a0907664": {
+  "text": "– És mit mondott?",
+  "chars": 17,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2477fe72d381224fd33de51891cfd63a97d973a100e1ef075205c0fd22eaf4fb",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9f864b53d42bf777af848754e4ef2143c0bba82ce42a3da41685fd2b79fd7d5a",
+    "qa": "pass"
+   }
+  ]
+ },
  "7f0c3312e00af3a33806": {
   "text": "száz alma",
   "chars": 9,
@@ -80511,6 +81382,23 @@
     "voice": "m3",
     "sha256": "8b15bdadcde0e345720fdc3e088953ee60b74e9814726a59cdf004579d6a5776",
     "bundle": "sound-pairs-zsofia-attila",
+    "qa": "pass"
+   }
+  ]
+ },
+ "803c1302b95fb0f22d5f": {
+  "text": "– A tűz! Ezt senki sem mondta!",
+  "chars": 30,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "db75508ac43b7e07bb6d7905fbca70e7ae55b2338bdd0342653f63c6cd90f8a3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3ee46b9369a694c5859475732f0c131c85d61c8c58428b2a42f0edb185cdb5d1",
     "qa": "pass"
    }
   ]
@@ -87951,6 +88839,23 @@
    }
   ]
  },
+ "8c67a12ed0067081061d": {
+  "text": "– Tudod, hány óra van? – kérdezte. Nagyon mérges volt.",
+  "chars": 54,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "48e4d9e1f389a8dbe82f4d159e6dd4f92730833434781eda9b48f87e6bf6684b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "53518893b6630742265f084a426b27d9f93cc9aa27abcd443dd8d1f1334d09ef",
+    "qa": "pass"
+   }
+  ]
+ },
  "8c69123789b3f7ca6329": {
   "text": "Tisztelt Kovács Úr!",
   "chars": 19,
@@ -88530,6 +89435,23 @@
    {
     "voice": "n",
     "sha256": "b4a022ef1a342d499f0fe74cf6d9044fc77661b47a121b10ef470cf34dbb02cd",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8d6db66be28659972131": {
+  "text": "– Vera? – kérdezte.",
+  "chars": 19,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d42cd5aa8bcc7b6ef93896329860f3609f0f2be919ce61f79cf8ad28b89bff43",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "93491c3be3413cd78b841eed73f8e97b08febe999a03b49d016968e5a8b9a0fb",
     "qa": "pass"
    }
   ]
@@ -89170,6 +90092,23 @@
    {
     "voice": "m",
     "sha256": "72613fd1147dbfe327ceaabc597b5b2ee063dbde6cdb74a0c60c6793ff8fb11f",
+    "qa": "pass"
+   }
+  ]
+ },
+ "8ebe6f22e61d18fad606": {
+  "text": "– Igen, szeret ott aludni – mondta Kati néni.",
+  "chars": 45,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c976baa3f0b7396b3f037995ab0242d441d15df66daee8b1048e1f2e0ff94ed0",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "2f8a0acf89a475e2d54b7e35539be263c311b0598181e763ce5ca052aa17c108",
     "qa": "pass"
    }
   ]
@@ -92582,6 +93521,23 @@
    }
   ]
  },
+ "9428134d670c5268ee63": {
+  "text": "– Nem, Réka vagyok – mondta a lány, és elővette a levelet. – Ön Feri?",
+  "chars": 69,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "214555f0cb1f8ea3b3868611500f01dd6d162c9f7d1d096d7889dcfef903f639",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "068756f896c65001a9c31fbd70a805d97b10123a741d13f9b9371be58838f089",
+    "qa": "pass"
+   }
+  ]
+ },
  "942e3fc061c0c3fd9729": {
   "text": "Ezt nem tartom lényegesnek.",
   "chars": 27,
@@ -94792,6 +95748,23 @@
    }
   ]
  },
+ "97d1bcfc7206e864cda6": {
+  "text": "– És Vera soha nem jött el? – kérdezte Réka szomorúan.",
+  "chars": 54,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d419f67565a9e19d8d3756ec3b37a4fbaafeb6517904aabadbd543c1dc47309d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "90c727611c9542605a992e771a875a3f7ea0048ec4aa9395a2c4289950f9d026",
+    "qa": "pass"
+   }
+  ]
+ },
  "97df5ccee4b29cab7d26": {
   "text": "Ki nem állhatom.",
   "chars": 16,
@@ -94851,6 +95824,23 @@
    {
     "voice": "m",
     "sha256": "363bceef100f3d2ef71a231fe495103ed7e286de89a428e5c290e7d568fc43de",
+    "qa": "pass"
+   }
+  ]
+ },
+ "97f332f6f78351162a84": {
+  "text": "A képen a komoly férfi most mosolygott.",
+  "chars": 39,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "95da075594c24c5d44c74eba617b5a442bc9c187d50fbb31477583ca0d35eed3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "58dfab79d163f7646d54bc7f677ff2476deae3e68d89ba80ddcb7a30382ab695",
     "qa": "pass"
    }
   ]
@@ -97047,6 +98037,23 @@
    }
   ]
  },
+ "9c2eadbffe73bad55556": {
+  "text": "– Két éve jött ide egy férfi – mondta Kati néni. – Csak két szót tudott: „Fáradt vagyok.”",
+  "chars": 89,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "adf397ed3b4ee90e7d0e7113f93ecdc400e02195c2a27d1dd49e73d76d265d09",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "6b29814ec196b643f6baa5449d9be24cae9a744ab1b12ab85ffda9e7d8fd8d80",
+    "qa": "pass"
+   }
+  ]
+ },
  "9c4af9c49145d41280ba": {
   "text": "Az a híd kőből készült.",
   "chars": 23,
@@ -97385,6 +98392,23 @@
    }
   ]
  },
+ "9cc790df995096d061cb": {
+  "text": "Nyitva volt egy ablak, és fújt a szél.",
+  "chars": 38,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2ebd75a84cf390e44ca467218fa22b5bcfe1bc86f905b52953a2921913f876b9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3a568162e222ca2078517a0cea4d9350a1d6561c52e9171e51b0636dd24024f5",
+    "qa": "pass"
+   }
+  ]
+ },
  "9cd713f21ae20a33857b": {
   "text": "A tolvajt tetten érték.",
   "chars": 23,
@@ -97600,6 +98624,23 @@
    {
     "voice": "m",
     "sha256": "eac62f8cc9e7ca8bd645901ab79e80caed680c7df8e9b738bbf62ab553ef0386",
+    "qa": "pass"
+   }
+  ]
+ },
+ "9d4ab36881a3f0193fd0": {
+  "text": "– Fáradt? – kérdezte.",
+  "chars": 21,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "579673ebdfa4992b3f414e08eb38e1e01e14dc8c61cb623184ab0be2beff5e3d",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f8c78419340eab5331aa2a8be2616b8a72132a53c11415b0d6ca25ccce5a747d",
     "qa": "pass"
    }
   ]
@@ -101494,6 +102535,41 @@
    }
   ]
  },
+ "a37793637b8563ae7efb": {
+  "text": "– Ma gulyást főzünk! – mondta Kati néni. – Először a hagyma!",
+  "chars": 60,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cdd891baef8cb9c4458989c3b1019bc766613be95fe9a134e44d4b2f2e146cf6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a85b250b7fb917ca43d8ef4964c3c84004fd5b6ce9c09f425ff66de2d1e87304",
+    "qa": "pass",
+    "tries": 1
+   }
+  ]
+ },
+ "a3815136c73c27c997fb": {
+  "text": "– Ki az a Vera? – gondolta Réka. – És elment a kávézóba?",
+  "chars": 56,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3e63b255437b984834c0f0459fde28c2e83a1a08b5d9c104ea29965c58383d8c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "61c1a0004aecba7b76ad34ac9b0aca31d259dd4deafeb8e876a978780e1143aa",
+    "qa": "pass"
+   }
+  ]
+ },
  "a39d91ac644315506339": {
   "text": "Egy dalt énekelt.",
   "chars": 17,
@@ -104507,6 +105583,23 @@
    }
   ]
  },
+ "a870429aa9ab437091c7": {
+  "text": "– Ott van! – mondta. – A bogrács alatt alszik!",
+  "chars": 46,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e979c523f303bebbba46c4843ff2cb181758ed8fd91b26a57e4d4126f9df480b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "71dedd735f271b1db6deb4a1ae0a933bba82d133dca5314f7d11bf5ea119ece4",
+    "qa": "pass"
+   }
+  ]
+ },
  "a8711ad22c22727c5d17": {
   "text": "eldönt",
   "chars": 6,
@@ -104897,6 +105990,23 @@
    }
   ]
  },
+ "a93317c59509db5d629d": {
+  "text": "Réka a piacon vett egy régi kék kabátot.",
+  "chars": 40,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "3e4307a2509cd272e3c7c8daf372c0e801e2ae2ffba773ed4eba1783d6929467",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a7b32ff7f00f6d305a6d2fbd07057b0da9f4e76e247d03b296ab135ab7ea7a4a",
+    "qa": "pass"
+   }
+  ]
+ },
  "a9364d101c4053d08a4f": {
   "text": "Félek a medvéktől.",
   "chars": 18,
@@ -104958,6 +106068,26 @@
    {
     "voice": "n",
     "sha256": "309304133999629dd261243b06d962db1020412dcab17319988d1a3eaa3c2b9a",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a947466b72b863a5cfac": {
+  "text": "David mindent értett. Majdnem mindent.",
+  "chars": 38,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "42aac11c1f035d56e0688692df10edf06b3c9db1360bf30fa5e28d7d2ca56889",
+    "qa": "listen",
+    "heard": "Dávid mindent értett. Majdnem mindent.",
+    "why": "word error rate 0.200, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "4810c45126bb02c758e6fa8fe2b38a17e847c951708656e579797e28dfc49f05",
     "qa": "pass"
    }
   ]
@@ -105176,6 +106306,23 @@
    {
     "voice": "n",
     "sha256": "1f35c6c8e7697636bf2ddb4abe545c182bca3d9adf2d0533e820ab2deeaea225",
+    "qa": "pass"
+   }
+  ]
+ },
+ "a9b81c59992e470ba0f1": {
+  "text": "– Egy motort?! – kérdezte Bálint. – De nagymama! A motor veszélyes!",
+  "chars": 67,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ece46b8647ddc332ede30b06041ea0ce9801f2b1eac02882992689fe430f7cf9",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "8b9bd55d76d450540fefcd7508599baadb17599008724056736d974266395ca2",
     "qa": "pass"
    }
   ]
@@ -106235,6 +107382,23 @@
    }
   ]
  },
+ "abbe27ed8e2d4bfd1acf": {
+  "text": "– Nem, először a hús! – mondta Ádám.",
+  "chars": 36,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e1ae2a7518069b35b27aa638fd583e03746aa0576dfaf5eb5f66b67de155a20a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "7c9f618e6c591d09a9c1e8439fcb4a74e114ef378ac4ac9bd6044518672b6142",
+    "qa": "pass"
+   }
+  ]
+ },
  "abc35ca62d9f25da8e17": {
   "text": "osztozik",
   "chars": 8,
@@ -106384,6 +107548,23 @@
    }
   ]
  },
+ "abf9a1a53ef7db209217": {
+  "text": "Éjjel volt. Géza, az új őr, egyedül ült a múzeumban.",
+  "chars": 52,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "376607c9b9b7f1c108168fcb802505178938b5ed8beec64981be1ac5b1a73476",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "9965a6ddcb88cd97ad2a1f50b6676256ad332438a6660bd138d706c51b2ce0bc",
+    "qa": "pass"
+   }
+  ]
+ },
  "ac07809e8c4557db956f": {
   "text": "Szeretek olvasni.",
   "chars": 17,
@@ -106414,6 +107595,23 @@
    {
     "voice": "m",
     "sha256": "2326d2922b85a2dcd1967d7d9a1ec21bab31ce4ae211a63745470fb2d2aad1db",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ac0a995cc636e7700e60": {
+  "text": "– Ma két éve lakunk itt – mondta.",
+  "chars": 33,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4f5075121c14ee276964385e6c7bacaed86c11a6e614f47a1daf364307091ffc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f6175ffcb428f9b0da15a86664123cf68da7e01f13a81a12462dccb106fa80a2",
     "qa": "pass"
    }
   ]
@@ -106956,6 +108154,24 @@
    {
     "voice": "m",
     "sha256": "e4f92e505efb27f8c5350f558feb2610e7bc1c8caa5bb492a79f759d313af380",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ace39929f21612ca2fc1": {
+  "text": "David a füzetet nézte.",
+  "chars": 22,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5be6959704b88cdaeea8be365c3a4c48ab9aff54600596e2c6d895c350ad9e55",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "f5cd127ebeb98d7cca820127b791dfee2b44c82f55cb3deee46b91001a9cdda9",
     "qa": "pass"
    }
   ]
@@ -109718,6 +110934,23 @@
    }
   ]
  },
+ "b1a33f23d64d6e1c3b17": {
+  "text": "David az ablaknál állt, és az udvart nézte.",
+  "chars": 43,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2c34d236805acbd4ab88fd9993bca2cc03ae2b05cc9a2b93bf94462f4a9fc6c6",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e65f8ce3993066b6846728b172ceeb51320e74fbdb1398ce2b93342dc311054a",
+    "qa": "pass"
+   }
+  ]
+ },
  "b1a4620814e8fd0ffbbd": {
   "text": "vacsorázik",
   "chars": 10,
@@ -109839,6 +111072,26 @@
    {
     "voice": "m",
     "sha256": "0758601623d8045852c581455ffb6b72dc13a482e006f066e156327f16dac887",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b1d2a61ce184db4ff436": {
+  "text": "Emma nevetett. Lili bejött a szobába.",
+  "chars": 37,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "6cbc65097364145f14d070f420587618dac35f5d173e09df32fa69fb7b19f52f",
+    "qa": "listen",
+    "heard": "Emma nevetett. Livi bejött a szobába.",
+    "why": "word error rate 0.167, a new take was heard the same",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "d33f6c38bc648acb4f3071ea945041d583b38af27ba4a1b8e3b03f94c1d0909b",
     "qa": "pass"
    }
   ]
@@ -110812,6 +112065,23 @@
    {
     "voice": "n",
     "sha256": "c6ea7fc598c1be16a0e6861f45cde9734be5e5177c4d783bff8115b14ea35b3d",
+    "qa": "pass"
+   }
+  ]
+ },
+ "b2f9b5d428f91a73f5d3": {
+  "text": "– De a levél a zsebben volt! – mondta Vera.",
+  "chars": 43,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8ae74a2c9df16cb8e71dcc562cb575f8217a7c79c32125f76dcca87f0ca21fa1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cf8ede74be8671a5d563b692573b33c8fe2533d63c110072711f81aa6c394f19",
     "qa": "pass"
    }
   ]
@@ -116708,6 +117978,24 @@
    }
   ]
  },
+ "bd157f6f9f321fee130b": {
+  "text": "Kilenc óra. Tíz óra. Fél tizenegy!",
+  "chars": 34,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "20cfd0559e0eb2f6421603ee238e9cdf3f2b001fd8845f244acaf399f0bbf214",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "7d744c42b29566eea46044c5a687d09c02d78e579288415aa1f0459509a9c503",
+    "qa": "pass"
+   }
+  ]
+ },
  "bd17ab7a5a2501d60c50": {
   "text": "Hajnali két óra van.",
   "chars": 20,
@@ -116871,6 +118159,23 @@
    }
   ]
  },
+ "bd5ef3ee5fe2954c29d0": {
+  "text": "Két óra múlva Ádám is megkóstolta.",
+  "chars": 34,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e87322572b1e1ba4964c67896d8c0ba7f8d06a45474639e7b29cd69f69a3de68",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d2d36c745fe0622114cca61e8f7c4703105eb629421d499b4e8b950208df8f84",
+    "qa": "pass"
+   }
+  ]
+ },
  "bd631be878a108a9c9d5": {
   "text": "Áprilisban Magyarországnak már saját kormánya volt. A miniszterelnök Batthyány Lajos lett.",
   "chars": 90,
@@ -116957,6 +118262,23 @@
    }
   ]
  },
+ "bd96523082a9395fbc7b": {
+  "text": "Akkor jött egy idős nő, és megállt az asztalnál.",
+  "chars": 48,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8c3123b018780fdf2897cd097ff0b0a6ec24e6feda6cba9cf26ef5d5249f3ca5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3fcb6ca393b0eb1e934422c78887ab2c9a29627fd6adc681221fd56ea9727169",
+    "qa": "pass"
+   }
+  ]
+ },
  "bda06769aa692e39672b": {
   "text": "tart",
   "chars": 4,
@@ -117022,6 +118344,23 @@
    {
     "voice": "m",
     "sha256": "31575141b4c021afa179a3099e8490a27b3e49ccb55d8a46d3553c8da3a57360",
+    "qa": "pass"
+   }
+  ]
+ },
+ "bdb6c6e33b2f854ea116": {
+  "text": "Azóta minden vasárnap hárman ülnek az ablaknál.",
+  "chars": 47,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "8a9b436fca238fdeef68e356f76388941a4759b758323337f7509957924b8820",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1777a2276a0359bcc8937417472c2a81f0b3094c47974889abb82a7ea4da057b",
     "qa": "pass"
    }
   ]
@@ -119179,6 +120518,23 @@
    }
   ]
  },
+ "c119f4d4244175e0a3ac": {
+  "text": "Vera a zsebbe tette a levelet.",
+  "chars": 30,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "52b08cbacdcd5527c56ed9d9f97cba49cdb717a8e4cb626e55db73d3b7bae815",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "dd14692e9d7b5a1d98ef8e982aea4f8972161df74694719f82306313c502e70f",
+    "qa": "pass"
+   }
+  ]
+ },
  "c12c88853023fe18e1b3": {
   "text": "Végre jó a kávé! Jön Kati néni.",
   "chars": 31,
@@ -119951,6 +121307,23 @@
    }
   ]
  },
+ "c229e66d4550eeb3d0be": {
+  "text": "– De igen! – mondta Feri, és nevetett. – Ő a feleségem!",
+  "chars": 55,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "665128196df183b01d3738d3e58482f8f99a4f6696fad61280985e6c10019156",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5a2b9168c8767cad97d5b3aae2b60d0f04ae7b74fc37712f81d22bf763b940a8",
+    "qa": "pass"
+   }
+  ]
+ },
  "c22a6b8ed7a47532cb70": {
   "text": "két hétig",
   "chars": 9,
@@ -119988,6 +121361,23 @@
    {
     "voice": "n",
     "sha256": "05bce7f09af35ae88dbc5b3b6bbc55b049284f72a49a376a97e83e3dc6bfdd23",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c2308c149e797b9be052": {
+  "text": "– Én is őr vagyok! Ma van az első napom!",
+  "chars": 40,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2832be775947a0017edf65ca44b70b6e2ea89868c246d100cb0e260c5b226942",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "cb9c0ad09100075abe3420a3b564f5c4db6c0d221be68e462e9b4741b24151ba",
     "qa": "pass"
    }
   ]
@@ -122400,6 +123790,23 @@
    }
   ]
  },
+ "c687b3e7a13781915398": {
+  "text": "– Egy boltban voltam, és egy néni sokat beszélt.",
+  "chars": 48,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "dc1e639884e1e50e0138e9779cd5a7c440268f36f6c56eff6ccc46c7dc080ccc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "097cb8ee967682d0465637edfff408b8f899ce9a19590d78b53588b1b635e0dc",
+    "qa": "pass"
+   }
+  ]
+ },
  "c68b4dcfc3484650c6ce": {
   "text": "Ádám gitározott, a többiek pedig nagyon hangosan énekeltek.",
   "chars": 59,
@@ -123251,6 +124658,23 @@
    {
     "voice": "m",
     "sha256": "a6c29f821ca66412ec3aa1c9fe575fdb2fe269c1e872bf8f441b6c9ad35c5593",
+    "qa": "pass"
+   }
+  ]
+ },
+ "c803cd09aca23385d568": {
+  "text": "A két bátor őr leült, és kávét ivott.",
+  "chars": 37,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d93bab29c0852813ad17e9a9e627c8a2249f632ea0fbfff700444c4a102293e1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f5f47f0e51d6fbe5586b824eabb6fe39f8d18a1cf9c31a8d46ec5c6e45c3b3d4",
     "qa": "pass"
    }
   ]
@@ -125023,6 +126447,23 @@
    }
   ]
  },
+ "caca7ce1df02281cf301": {
+  "text": "Reggel jött az igazgató.",
+  "chars": 24,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "cc2c9dd7bfa287a8ffffd11c64a359be1bc963d7c855498e11e839cba32d6432",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ba80bd4c34741399a70560c51859d899043ddf46471abea1a856b4e2cfbb0933",
+    "qa": "pass"
+   }
+  ]
+ },
  "caca8c26ddbb2844dfbc": {
   "text": "kezei",
   "chars": 5,
@@ -125640,6 +127081,23 @@
    }
   ]
  },
+ "cbcdb9cc0eb19d709485": {
+  "text": "– Nem. Margit és Ica is jön.",
+  "chars": 28,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "544d8aedb4649aedb3aa337abd0d8cb8e8f8948c551b4864bec298e7c3b2309c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "347480209e2a60ac74ee50134737e8f29b8eaabdcb4b4b8546194b581eb5092d",
+    "qa": "pass"
+   }
+  ]
+ },
  "cbde114285159af257f1": {
   "text": "húz",
   "chars": 3,
@@ -126038,6 +127496,23 @@
    {
     "voice": "n",
     "sha256": "21dd2feceb8f98f17a959ec71595590a661aed6ef86247c5eaa9fdb088a3dcf6",
+    "qa": "pass"
+   }
+  ]
+ },
+ "cc6bcc11dbbdf32c5953": {
+  "text": "De a szekrényben már volt valaki!",
+  "chars": 33,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "eae20b98a2d5d98aee73c2350bbdc03abc4695f61b7b705a9142e69abbfac81a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1dbd315e66f7aebba34fdd029f39ad0d3fad77288cadab40acefbbbd518b47c3",
     "qa": "pass"
    }
   ]
@@ -126745,6 +128220,26 @@
     "voice": "m",
     "sha256": "c5524c123b48e9f8264bdbf2668be6f76b39397ef9073921a09b30fc5cb38328",
     "qa": "pass"
+   }
+  ]
+ },
+ "cd4a9c8753bca91ce953": {
+  "text": "– És Kati néni azt hitte, hogy ez a nevem! – mondta David.",
+  "chars": 58,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "aab127084d18679959674f720f5d2c7f378cf4ea7be0022f675205c5b86bb8ec",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bf349754dcc5f765b3c58ae968b0d71c3c08f971fcdfb83db4cbe25fbca2064d",
+    "qa": "listen",
+    "heard": "\"És Kati néni azt hitte, hogy ez a nevem\" - mondta Dávid.",
+    "why": "last word not heard, a new take was heard the same",
+    "tries": 1
    }
   ]
  },
@@ -129652,6 +131147,24 @@
    }
   ]
  },
+ "d1d6c4aef8ad33058c12": {
+  "text": "– Ki maga? – kérdezte Géza.",
+  "chars": 27,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1d34bda64775a9c71d22ddb5f498ec1adf829fa044c3ba9050df023cbeb263c9",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "fcc8576a2086f82deb4405e54e4ad11b30ecff9a3eeef7d81e9c4f9c5e889cd5",
+    "qa": "pass"
+   }
+  ]
+ },
  "d1d76c6999105c8effa2": {
   "text": "– Első emelet...",
   "chars": 16,
@@ -130820,6 +132333,23 @@
    }
   ]
  },
+ "d3d86167b9af10c51e10": {
+  "text": "Bálint az ablaknál ült és várt.",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1d970fcecfba1d65b4fd70430bde4591e944c7a55a5bfa73976af973a7bd0245",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f9ef0cd1e5114010f929a30b57af16d40e33bad34b7f344c68a2f35732b73628",
+    "qa": "pass"
+   }
+  ]
+ },
  "d3e92e872b8945715f12": {
   "text": "kérjük",
   "chars": 6,
@@ -130928,6 +132458,23 @@
    {
     "voice": "m",
     "sha256": "5ce694b4abd78b7b59604583abecccf4ce7025f14ec905c054e9541d5e349ef2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d3fc30e5541a30e67430": {
+  "text": "Géza gyorsan becsukta az ajtót.",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "5a0820138d67f78156cf6abfbf552900c1df487a4d8c4c7402a970eb414ca4b8",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f1d1aab4eb21569da9e9c6d2f71e8bcf58b4be62f139e0e7d151be50a2b47822",
     "qa": "pass"
    }
   ]
@@ -131589,6 +133136,23 @@
    {
     "voice": "m",
     "sha256": "6d8afdc3f1b4632040d98767fd82e32bf88e5865f3bfd401801771692c9eb14e",
+    "qa": "pass"
+   }
+  ]
+ },
+ "d525d9e1cb31d5238594": {
+  "text": "Nagymama mosolygott.",
+  "chars": 20,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9faf7af068cee0f1a989461424a31b8110c1a233e9cf1e8dfcf420a283637bfc",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "73984daff03d26b249114b2d1b36887e91630484103dcb90cfb0048ab853ca26",
     "qa": "pass"
    }
   ]
@@ -135053,6 +136617,23 @@
    }
   ]
  },
+ "daecde63284ff77cd82b": {
+  "text": "– Répát? – kérdezte mindenki.",
+  "chars": 29,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "d81fa3c9ce2b63efbafd34bc4b08ac62ccd06ce88bd231177caac4ebb0dc17c3",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "76f2bbf8f09a7b0e7f8de91b9db0393e2b08daaecb8a77ff46f47e103b60925a",
+    "qa": "pass"
+   }
+  ]
+ },
  "daf35cb3357033e8ae78": {
   "text": "Így lesz Davidnek egy új barátja. Minden kedden együtt tanulnak, két pohár tea mellett.",
   "chars": 87,
@@ -135425,6 +137006,23 @@
    {
     "voice": "n",
     "sha256": "25b873108a6409e298a65b07002f7ee50d23aada852456223ea2c9cc217eabbf",
+    "qa": "pass"
+   }
+  ]
+ },
+ "db77bdeb4b0dbfd2c616": {
+  "text": "– Jó, de tízkor haza kell jönni! – mondta Bálint.",
+  "chars": 49,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "1cdfbeb06842755bf0b774d45e926048635b9416cba547a3efdfd77174459623",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d3374b224f90864ff649abf0176fdc72e77135ba357d74ee28675e16123e1f9f",
     "qa": "pass"
    }
   ]
@@ -135941,6 +137539,23 @@
    {
     "voice": "n",
     "sha256": "1be297ec33c8a384515f8da948d87688a23a3c4cf3194499bf58358b2f1c4385",
+    "qa": "pass"
+   }
+  ]
+ },
+ "dc45614fb3b2168a6f8e": {
+  "text": "Egy óra múlva Kati néni megkóstolta a gulyást.",
+  "chars": 46,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ecc9e86f1e74d08a4e22e62f420f46bdfdd6b2e9f8a7a0f7dcf1882b4e114e12",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "3e78acd4553d819aecbb62895b0d1ed5a04edc385c5050f106c26c663314c9a0",
     "qa": "pass"
    }
   ]
@@ -138863,6 +140478,23 @@
    }
   ]
  },
+ "e1488a5ddcc04eb504ec": {
+  "text": "A macska ott aludt. Tűz nem volt.",
+  "chars": 33,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f6acd8fb5bbe5ed01840130be5137836e6bd50f7703fe5bc1a002d2724633031",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "a0ee08c42d96d42eaa2ba2baa4debd258c8d021933d9e61e6b27c62c8d7dbd9e",
+    "qa": "pass"
+   }
+  ]
+ },
  "e159e1803419202bc282": {
   "text": "Hogy van a nagymamád?",
   "chars": 21,
@@ -139411,6 +141043,23 @@
    {
     "voice": "n",
     "sha256": "329cd850b788421ddfe8a08dd2dc52fac0c59ed02c84abb3da4ad9c422aec2e2",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e20445708add0cef688b": {
+  "text": "– Az őr vagyok – mondta egy férfi. – És maga?",
+  "chars": 45,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "a35230f64725088ff28fde93c6468b4b677473b81572048b3e2f0fbfc53f6650",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "ff4833b408e471e980bd3dbdc787fef7231de728a29f9f8a5dd98cfaece86c01",
     "qa": "pass"
    }
   ]
@@ -140113,6 +141762,23 @@
    }
   ]
  },
+ "e34b0bcc7776051b2643": {
+  "text": "– Tészta?! – mondta Kati néni. – Soha!",
+  "chars": 38,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "0f124500afa360b61802f459abde7d5292f85a39baf509a11243bbd57cba87be",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "5f5e072d9c77e4250e90ba3ca06ea32b9b5cb757bf70a4e44e712f3dc440fff9",
+    "qa": "pass"
+   }
+  ]
+ },
  "e34bbfa7ce65634bfb1e": {
   "text": "pirula",
   "chars": 6,
@@ -140631,6 +142297,23 @@
    {
     "voice": "n",
     "sha256": "7aba235be7cc3d9a1aed95679ff3fcaa2d2cda62a63983317cc46453dd34fb3b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "e42a3ddb3e5c7b20a2b6": {
+  "text": "– Tegnap eladtam a piacon – mondta Feri. – Nagyon régi volt.",
+  "chars": 60,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fb539abc3110ed78fced5991154b2a6ac4c2397fa3c34c3fec2b3fe1989e77f5",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "d13654bc4c14ac2bc4e449a0745bf6fb804e073c20adb8f65745c3a9767f4ded",
     "qa": "pass"
    }
   ]
@@ -143710,6 +145393,23 @@
    }
   ]
  },
+ "e9be4cb1049e940bd976": {
+  "text": "A levél nagyon régi volt.",
+  "chars": 25,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "2381608fffddc3b6b7329327e47aa9a689ff8232f11f7d5a50a4b6bbf9db461a",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "78ce203e850be397c8ca9618df984e939ed69d62f5693159059af75f25be648b",
+    "qa": "pass"
+   }
+  ]
+ },
  "e9bed920d76479e539c9": {
   "text": "láttad volna",
   "chars": 12,
@@ -144459,6 +146159,23 @@
    {
     "voice": "m",
     "sha256": "1ffe9df10414e2d886a7f8eb9fdc5e6df2ae768bee36164195db358aea2c5fd7",
+    "qa": "pass"
+   }
+  ]
+ },
+ "eb17f2143c6487245d11": {
+  "text": "– Van – mondta nagymama. – De tízkor haza kell jönni!",
+  "chars": 53,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "9d45f14389b3af782ecbd75d39394949c6e4603d1476add921cd265c254bf37b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "f91ca00757d833d453fba4811ed090c99bd552af6ef34db3900c2f878ae7d291",
     "qa": "pass"
    }
   ]
@@ -145364,6 +147081,23 @@
    {
     "voice": "n",
     "sha256": "0efc3172dc73d97eeaa7a82534af47d23f2bc2a2221c9698f0aa7d58df6e3432",
+    "qa": "pass"
+   }
+  ]
+ },
+ "ec7c75a878c629efce28": {
+  "text": "Hirtelen mindenki a bogrács alá nézett.",
+  "chars": 39,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c2904860143fbe0a8f040de14b83ef403edabcb3c17f41c1da383249c64effac",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "bf329f33e785eb9e6021dbd3ea7ace6a15b3697a7febb37debdcc5597491ad3a",
     "qa": "pass"
    }
   ]
@@ -147634,6 +149368,23 @@
    }
   ]
  },
+ "eff2ae60b13ca9dd2b79": {
+  "text": "Kati néni tortát hozott, Ádám pedig gitárt.",
+  "chars": 43,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c61b2b0429d4ee600ecd2dd32c2d420f4630c81b6b52b9bf0080d6e0bdf0d7b1",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "4f23d2f8d06355e4ef86603f9742ad8de6cccbd64000d6d5ec0f9fc7dac7312c",
+    "qa": "pass"
+   }
+  ]
+ },
  "eff74dce592dd3b9a8ce": {
   "text": "– Az már nagyon messze van – mondta a sofőr.",
   "chars": 44,
@@ -148105,6 +149856,23 @@
    }
   ]
  },
+ "f0b78ee619206b061bcb": {
+  "text": "– Az élet is veszélyes – mondta nagymama.",
+  "chars": 41,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "360bd5da8a96eb046b57da1981cd89f6ebac20ce09cf136b4d2571ff7b289c6b",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "0dc75616b3e98cac1f17c98ef91993b94dd0ecfa9db2f112834145b5dc6015b3",
+    "qa": "pass"
+   }
+  ]
+ },
  "f0b7ce74e433a7314e6d": {
   "text": "ingatlan",
   "chars": 8,
@@ -148544,6 +150312,23 @@
    }
   ]
  },
+ "f1473acea259a436711e": {
+  "text": "– Itt senki sem lát – gondolta Géza, és bement a szekrénybe.",
+  "chars": 60,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "c00c1d32f2d82cc1bd39c48a421f3570b7e462efbdb26fc0343fe5b12f0e0e14",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "375b66808d900398faa28ad68bf94ae9b5162d6b8c99e39905fd096afd60d9bc",
+    "qa": "pass"
+   }
+  ]
+ },
  "f1512e9f18daea633513": {
   "text": "– Jaj! És hol van a Park Étterem?",
   "chars": 33,
@@ -148651,6 +150436,23 @@
    {
     "voice": "m",
     "sha256": "43141d1d45264e839016dad3ed52dd8db51967c22a10666c53aa39f82cd69fea",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f17163bed7abda8c7eac": {
+  "text": "– Egyedül?",
+  "chars": 10,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "f7b639416b1aa0291d252df7d50831173752cb540489c59fb0927ae9bd66f820",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "883699331d07f9999254c4c047a385f99447d2f5d7711c86b158f85d8b8c9d2d",
     "qa": "pass"
    }
   ]
@@ -150242,6 +152044,24 @@
    }
   ]
  },
+ "f470411b59731c9a0040": {
+  "text": "– De hol van a tűz? – kérdezte Lili.",
+  "chars": 36,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "fa1fafd70ac831a371757ebe8d771ca601664f3a7d3af15eefc0908998952823",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "8b7dddb43cb0e26c0b5a6e31ce6596e6261f73c6ccb04d5224411b24e052c2ca",
+    "qa": "pass"
+   }
+  ]
+ },
  "f479b071e38e9eb72068": {
   "text": "Ő egy barátságos ember.",
   "chars": 23,
@@ -150472,6 +152292,23 @@
    {
     "voice": "n",
     "sha256": "d8287ebe1b7c59b3b28428bd9a0a87f5d66b00e0cac47de6a3bd2ade76ae2ec0",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f4fc4539c2e68bd91929": {
+  "text": "Réka mosolygott, és levette a kabátot.",
+  "chars": 38,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "ffea902e77a108341cad4a3e9b35539f1a0647b47f64a5ce196ec087fdc72914",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "70006addb9ade5245d914b1b9d70b249392292c0b3e34c5f5d9c585450a9a4cd",
     "qa": "pass"
    }
   ]
@@ -151183,6 +153020,23 @@
    {
     "voice": "m",
     "sha256": "4d9bfd1d167a9a388be4d50c6a66688f12c64d453531be88bae0a021acf8872b",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f64558d75704205549e1": {
+  "text": "– Én pedig itt ültem és vártam!",
+  "chars": 31,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "442fec0faff44c92dca611613edbd8455905177dde9fb80990c133691b010bdf",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "e38551a3aab0d6a7015a248a5aed1473daf05f0b1f24191d28b4a61e038edfcc",
     "qa": "pass"
    }
   ]
@@ -152056,6 +153910,24 @@
    }
   ]
  },
+ "f78dd967e85e967733bd": {
+  "text": "– Emma! – mondta David. – Magyarul álmodtam!",
+  "chars": 44,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "4683b3047b0811d7165e82123bde9a9f4dfdc5c1adbce47d1087b8a0fb27de13",
+    "qa": "pass",
+    "tries": 1
+   },
+   {
+    "voice": "m",
+    "sha256": "7a3b40e54e92fbca5eabc8fbb5b9fcf049b6573c319072d557a6ea791ade6b12",
+    "qa": "pass"
+   }
+  ]
+ },
  "f79b53e7ddc3ca4f04d6": {
   "text": "Ez csak egy elmélet.",
   "chars": 20,
@@ -152257,6 +154129,23 @@
    {
     "voice": "m",
     "sha256": "043d3069db801bfb4c7cd74828a18cb1d275142bfd7ea638264170b478313c99",
+    "qa": "pass"
+   }
+  ]
+ },
+ "f7d2696800bb8e515629": {
+  "text": "A második szobában egy régi szekrény állt.",
+  "chars": 42,
+  "bundle": "a2-stories-5",
+  "files": [
+   {
+    "voice": "f",
+    "sha256": "e50c47a780ffa0df6b6573fcc289f8dfe655878e7f30044f9aaff5b77b80e84c",
+    "qa": "pass"
+   },
+   {
+    "voice": "m",
+    "sha256": "1d65035541651d1c3f831db71e3e056a2369b83d19ba4d503bb95a0bc3c00feb",
     "qa": "pass"
    }
   ]

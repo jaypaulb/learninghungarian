@@ -1,0 +1,265 @@
+id: story-magyarul-almodtam
+title: "Magyarul álmodtam"
+titleEn: "I dreamed in Hungarian"
+level: A2
+series: budapest
+position: 33
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "álmodik" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Reggel hat óra volt."
+    en: "It was six in the morning."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "– Emma! – mondta David. – Magyarul álmodtam!"
+    en: "\"Emma!\" said David. \"I dreamed in Hungarian!\""
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Magyarul", g: "in Hungarian", lemma: "magyar", parts: ["Magyar", "ul"] }
+      - { t: "álmodtam", g: "I dreamed", lemma: "álmodik", parts: ["álmod", "t", "am"] }
+  - id: s3
+    hu: "– Tényleg? – kérdezte Emma. – És mit álmodtál?"
+    en: "\"Really?\" asked Emma. \"And what did you dream?\""
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "álmodtál", g: "you dreamed", lemma: "álmodik", parts: ["álmod", "t", "ál"] }
+  - id: s4
+    hu: "– Egy boltban voltam, és egy néni sokat beszélt."
+    en: "\"I was in a shop, and an old lady was talking a lot.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+      - { t: "voltam", g: "I was", lemma: "van", parts: ["vol", "t", "am"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "néni", g: "older lady", lemma: "néni" }
+      - { t: "sokat", g: "a lot", lemma: "sok", pos: adj, parts: ["sok", "at"] }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s5
+    hu: "– És mit mondott?"
+    en: "\"And what did she say?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+  - id: s6
+    hu: "– Nem tudom – mondta David. – Nagyon gyorsan beszélt!"
+    en: "\"I don't know,\" said David. \"She was talking very fast!\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s7
+    hu: "Emma nevetett. Lili bejött a szobába."
+    en: "Emma laughed. Lili came into the room."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "bejött", g: "came in", lemma: "bejön", parts: ["bejö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szobába", g: "room + into", lemma: "szoba", parts: ["szobá", "ba"] }
+  - id: s8
+    hu: "– Én már mindig magyarul álmodom – mondta."
+    en: "\"I always dream in Hungarian now,\" she said."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "már", g: "by now", lemma: "már" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+      - { t: "álmodom", g: "I dream", lemma: "álmodik", parts: ["álmod", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s9
+    hu: "David az ablaknál állt, és az udvart nézte."
+    en: "David stood by the window and looked at the courtyard."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "udvart", g: "courtyard (object)", lemma: "udvar", parts: ["udvar", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s10
+    hu: "– Ma két éve lakunk itt – mondta."
+    en: "\"As of today, we've lived here for two years,\" he said."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "éve", g: "years (for two years)", lemma: "év", parts: ["év", "e"] }
+      - { t: "lakunk", g: "we live", lemma: "lakik", parts: ["lak", "unk"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s11
+    hu: "Délután valaki kopogott. Az egész ház ott állt a lépcsőn!"
+    en: "In the afternoon somebody knocked. Everyone in the building was standing on the stairs!"
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "kopogott", g: "knocked", lemma: "kopog", parts: ["kopog", "ott"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lépcsőn", g: "stairs + on", lemma: "lépcső", parts: ["lépcső", "n"] }
+  - id: s12
+    hu: "Kati néni tortát hozott, Ádám pedig gitárt."
+    en: "Auntie Kati had brought a cake, and Ádám a guitar."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "gitárt", g: "guitar (object)", lemma: "gitár", parts: ["gitár", "t"] }
+  - id: s13
+    hu: "– Két éve jött ide egy férfi – mondta Kati néni. – Csak két szót tudott: „Fáradt vagyok.”"
+    en: "\"Two years ago a man came here,\" said Auntie Kati. \"He knew only two words: I'm tired.\""
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "éve", g: "years (ago)", lemma: "év", parts: ["év", "e"] }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "ide", g: "here (to this place)", lemma: "ide" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "tudott", g: "knew", lemma: "tud", parts: ["tud", "ott"] }
+      - { t: "Fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s14
+    hu: "– És Kati néni azt hitte, hogy ez a nevem! – mondta David."
+    en: "\"And you thought that was my name!\" said David."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hitte", g: "thought (you: polite)", lemma: "hisz" }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: conj }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nevem", g: "my name", lemma: "név", parts: ["nev", "em"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s15
+    hu: "Mindenki nevetett."
+    en: "Everybody laughed."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s16
+    hu: "A szomszédok sokáig maradtak. Ettek, énekeltek és nagyon gyorsan beszéltek."
+    en: "The neighbours stayed for a long time. They ate, sang and talked very fast."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "maradtak", g: "stayed", lemma: "marad", parts: ["marad", "t", "ak"] }
+      - { t: "Ettek", g: "they ate", lemma: "eszik", parts: ["E", "tt", "ek"] }
+      - { t: "énekeltek", g: "sang (they)", lemma: "énekel", parts: ["énekel", "t", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszéltek", g: "they talked", lemma: "beszél", parts: ["beszél", "t", "ek"] }
+  - id: s17
+    hu: "David mindent értett. Majdnem mindent."
+    en: "David understood everything. Almost everything."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "értett", g: "understood", lemma: "ért", parts: ["ért", "ett"] }
+      - { t: "Majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+  - id: s18
+    hu: "Este Kati néni az ajtóban állt, és mosolygott."
+    en: "In the evening Auntie Kati stood in the doorway and smiled."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtóban", g: "in the doorway", lemma: "ajtó", parts: ["ajtó", "ban"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s19
+    hu: "– Fáradt? – kérdezte."
+    en: "\"Tired?\" she asked."
+    tokens:
+      - { t: "Fáradt", g: "tired", lemma: "fáradt" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s20
+    hu: "– Nem – mondta David. – David vagyok."
+    en: "\"No,\" said David. \"I'm David.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "David", g: "David", name: true }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt David az álomban?"
+      options: [ "Egy boltban", "Az udvaron", "Egy iskolában" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem értette David a nénit?"
+      options: [ "Mert a néni angolul beszélt.", "Mert a néni nagyon gyorsan beszélt.", "Mert David nem hallott jól." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mióta lakik David a házban?"
+      options: [ "Két hónapja", "Két éve", "Tíz éve" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki hozott tortát?"
+      options: [ "Ádám", "Emma", "Kati néni" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Magyarul álmodtam!", en: "I dreamed in Hungarian!" }
+  - { n: 2, hu: "Ma két éve lakunk itt.", en: "As of today, we've lived here for two years." }
+  - { n: 3, hu: "Nagyon gyorsan beszélt!", en: "She was talking very fast!" }
+  - { n: 4, hu: "Majdnem mindent.", en: "Almost everything." }

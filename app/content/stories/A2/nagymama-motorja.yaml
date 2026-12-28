@@ -1,0 +1,287 @@
+id: story-nagymama-motorja
+title: "Nagymama motorja"
+titleEn: "Grandma's motorbike"
+level: A2
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "motor" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Nagymama hetvenéves volt. Hétfőn vett egy motort."
+    en: "Grandma was seventy. On Monday she bought a motorbike."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven + éves, seventy years old" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "vett", g: "bought", lemma: "vesz", parts: ["ve", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "motort", g: "motorbike (object)", lemma: "motor", parts: ["motor", "t"] }
+  - id: s2
+    hu: "– Egy motort?! – kérdezte Bálint. – De nagymama! A motor veszélyes!"
+    en: "\"A motorbike?!\" asked Bálint. \"But Grandma! Motorbikes are dangerous!\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "motort", g: "motorbike (object)", lemma: "motor", parts: ["motor", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "motor", g: "motorbike", lemma: "motor" }
+      - { t: "veszélyes", g: "dangerous", lemma: "veszélyes" }
+  - id: s3
+    hu: "– Az élet is veszélyes – mondta nagymama."
+    en: "\"Life is dangerous too,\" said Grandma."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "élet", g: "life", lemma: "élet" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "veszélyes", g: "dangerous", lemma: "veszélyes" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+  - id: s4
+    hu: "Szombat este felvett egy piros kabátot."
+    en: "On Saturday evening she put on a red coat."
+    tokens:
+      - { t: "Szombat", g: "Saturday", lemma: "szombat" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "felvett", g: "put on", lemma: "felvesz", parts: ["felve", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "kabátot", g: "coat (object)", lemma: "kabát", parts: ["kabát", "ot"] }
+  - id: s5
+    hu: "– Hova mész? – kérdezte Bálint."
+    en: "\"Where are you going?\" asked Bálint."
+    tokens:
+      - { t: "Hova", g: "where (to)", lemma: "hova" }
+      - { t: "mész", g: "you are going", lemma: "megy", parts: ["mé", "sz"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Bálint", g: "Bálint", name: true }
+  - id: s6
+    hu: "– Táncolni! – mondta nagymama."
+    en: "\"Dancing!\" said Grandma."
+    tokens:
+      - { t: "Táncolni", g: "to dance", lemma: "táncol", parts: ["Táncol", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+  - id: s7
+    hu: "– Egyedül?"
+    en: "\"On your own?\""
+    tokens:
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+  - id: s8
+    hu: "– Nem. Margit és Ica is jön."
+    en: "\"No. Margit and Ica are coming too.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Margit", g: "Margit", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Ica", g: "Ica", name: true }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "jön", g: "is (are) coming", lemma: "jön" }
+  - id: s9
+    hu: "– Van nálad telefon? – kérdezte Bálint. – És sál? Hideg van!"
+    en: "\"Do you have a phone with you?\" asked Bálint. \"And a scarf? It's cold!\""
+    tokens:
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "nálad", g: "with you", lemma: "nála", parts: ["nál", "ad"] }
+      - { t: "telefon", g: "phone", lemma: "telefon" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "sál", g: "scarf", lemma: "sál" }
+      - { t: "Hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s10
+    hu: "– Bálint, hetvenéves vagyok!"
+    en: "\"Bálint, I'm seventy!\""
+    tokens:
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "hetvenéves", g: "seventy years old", lemma: "hetvenéves", checked: "hetven + éves, seventy years old" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s11
+    hu: "– Jó, de tízkor haza kell jönni! – mondta Bálint."
+    en: "\"All right, but you have to come home at ten!\" said Bálint."
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "kell", g: "must, have to", lemma: "kell" }
+      - { t: "jönni", g: "to come", lemma: "jön", parts: ["jön", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Bálint", g: "Bálint", name: true }
+  - id: s12
+    hu: "Nagymama nevetett, és elment. Brumm!"
+    en: "Grandma laughed and went off. Vroom!"
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elment", g: "went off", lemma: "elmegy", parts: ["elmen", "t"] }
+      - { t: "Brumm", g: "vroom", lemma: "brumm", sound: true }
+  - id: s13
+    hu: "Bálint az ablaknál ült és várt."
+    en: "Bálint sat by the window and waited."
+    tokens:
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s14
+    hu: "Kilenc óra. Tíz óra. Fél tizenegy!"
+    en: "Nine o'clock. Ten o'clock. Half past ten!"
+    tokens:
+      - { t: "Kilenc", g: "nine", lemma: "kilenc" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "tizenegy", g: "eleven", lemma: "tizenegy" }
+  - id: s15
+    hu: "Tizenegykor végre hallotta a motort."
+    en: "At eleven he heard the motorbike at last."
+    tokens:
+      - { t: "Tizenegykor", g: "eleven + at", lemma: "tizenegy", parts: ["Tizenegy", "kor"] }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "hallotta", g: "heard", lemma: "hall", parts: ["hall", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "motort", g: "motorbike (object)", lemma: "motor", parts: ["motor", "t"] }
+  - id: s16
+    hu: "– Tudod, hány óra van? – kérdezte. Nagyon mérges volt."
+    en: "\"Do you know what time it is?\" he asked. He was very angry."
+    tokens:
+      - { t: "Tudod", g: "you know", lemma: "tud", parts: ["Tud", "od"] }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "óra", g: "hour(s)", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "mérges", g: "angry", lemma: "mérges" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s17
+    hu: "– Csak tizenegy – mondta nagymama. – Nagyon jó volt a zene!"
+    en: "\"Only eleven,\" said Grandma. \"The music was very good!\""
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "tizenegy", g: "eleven", lemma: "tizenegy" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+  - id: s18
+    hu: "– Én pedig itt ültem és vártam!"
+    en: "\"And I was sitting here, waiting!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "pedig", g: "meanwhile", lemma: "pedig" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "ültem", g: "I was sitting", lemma: "ül", parts: ["ül", "t", "em"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "vártam", g: "I waited", lemma: "vár", parts: ["vár", "t", "am"] }
+  - id: s19
+    hu: "Nagymama mosolygott."
+    en: "Grandma smiled."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+  - id: s20
+    hu: "– Húsz éve anyád ment táncolni – mondta. – És én ültem az ablaknál!"
+    en: "\"Twenty years ago it was your mother who went dancing,\" she said. \"And I was the one sitting by the window!\""
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "éve", g: "years ago", lemma: "év", parts: ["év", "e"] }
+      - { t: "anyád", g: "your mother", lemma: "anya", parts: ["anyá", "d"] }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "táncolni", g: "to dance", lemma: "táncol", parts: ["táncol", "ni"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "ültem", g: "I was sitting", lemma: "ül", parts: ["ül", "t", "em"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablaknál", g: "window + by", lemma: "ablak", parts: ["ablak", "nál"] }
+  - id: s21
+    hu: "Bálint egy kicsit gondolkodott."
+    en: "Bálint thought for a moment."
+    tokens:
+      - { t: "Bálint", g: "Bálint", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "a little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "gondolkodott", g: "thought about it", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+  - id: s22
+    hu: "– Jövő szombaton én is megyek – mondta. – Van még egy hely a motoron?"
+    en: "\"Next Saturday I'm coming too,\" he said. \"Is there room for one more on the motorbike?\""
+    tokens:
+      - { t: "Jövő", g: "next", lemma: "jövő" }
+      - { t: "szombaton", g: "Saturday + on", lemma: "szombat", parts: ["szombat", "on"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "megyek", g: "I am going", lemma: "megy", parts: ["megy", "ek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "hely", g: "place", lemma: "hely" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "motoron", g: "motorbike + on", lemma: "motor", parts: ["motor", "on"] }
+  - id: s23
+    hu: "– Van – mondta nagymama. – De tízkor haza kell jönni!"
+    en: "\"There is,\" said Grandma. \"But you have to come home at ten!\""
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "tízkor", g: "ten + at", lemma: "tíz", parts: ["tíz", "kor"] }
+      - { t: "haza", g: "home", lemma: "haza" }
+      - { t: "kell", g: "must, have to", lemma: "kell" }
+      - { t: "jönni", g: "to come", lemma: "jön", parts: ["jön", "ni"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit vett nagymama hétfőn?"
+      options: [ "Egy autót", "Egy motort", "Egy kabátot" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hova ment nagymama szombat este?"
+      options: [ "Táncolni", "Dolgozni", "Úszni" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt Bálint mérges?"
+      options: [ "Mert hideg volt.", "Mert nem volt motorja.", "Mert nagymama későn jött haza." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki ült az ablaknál húsz éve?"
+      options: [ "Nagymama", "Bálint", "Bálint anyja" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Hova mész?", en: "Where are you going?" }
+  - { n: 2, hu: "Tudod, hány óra van?", en: "Do you know what time it is?" }
+  - { n: 3, hu: "Van nálad telefon?", en: "Do you have a phone with you?" }
+  - { n: 4, hu: "Tízkor haza kell jönni!", en: "You have to come home at ten!" }

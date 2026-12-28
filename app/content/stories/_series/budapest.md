@@ -96,6 +96,8 @@ Facts:
 - Episode 29: It is June, Grandma is visiting, and Lili has fives in every subject. In Hungary five is the best mark; where the family comes from it is one.
 - Episode 30: In July the whole building went away, and everyone left their key with Kati néni. She put all their plants in the family's flat. The family has one small plant, and now a little tree from her.
 - Episode 31: The kitchen tap was mended by Kati néni's brother, who is a teacher.
+- Episode 32: In August the house cooks goulash in the courtyard, and nobody has lit the fire.
+- Episode 33: The family has been in the flat for two years, and David dreams in Hungarian.
 
 Order:
 
@@ -110,6 +112,8 @@ Order:
 29. All fives (`A2/csupa-otos`).
 30. A green flat (`A2/zold-lakas`).
 31. The tap (`A2/a-csap`).
+32. Goulash in the courtyard (`A2/gulyas-az-udvaron`).
+33. I dreamed in Hungarian (`A2/magyarul-almodtam`).
 
 ## Tone
 
