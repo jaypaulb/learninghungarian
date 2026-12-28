@@ -5,7 +5,6 @@
 #
 # In the stack's .env (nothing secret):
 #   NYOLC_BASE_URL          required. The public address, https://magyarul.<domain>
-#   NYOLC_TAG               image tag; empty = latest
 #   NYOLC_PUBLIC_FEATURES   menu areas switched on, for example read,practice
 #   the other NYOLC_* below, when a service they name is in use
 #
@@ -19,7 +18,8 @@
 
 services:
   nyolc:
-    image: ghcr.io/jaypaulb/learninghungarian:${NYOLC_TAG:-latest}
+    # Always :latest, on this host only: the runbook's upgrade and rollback decide which image that is.
+    image: ghcr.io/jaypaulb/learninghungarian:latest
     pull_policy: never # built locally and copied over; the registry's :latest is old
     container_name: nyolc
     security_opt: ["no-new-privileges:true"]

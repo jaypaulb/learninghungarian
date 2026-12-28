@@ -37,7 +37,8 @@ source ~/.config/magyarul-deploy.env
 ```
 
 It defines `on` (run on the host), `compose` (the stack's Docker Compose), `put` (copy a file into the
-stack) and `admin_sql`. Stop at the first command that fails.
+stack), `admin_sql`, `backup` and `running` (which image the site runs). Stop at the first command that
+fails.
 
 ## 2. Database bootstrap (first installation only)
 
@@ -56,8 +57,9 @@ the host; Traefik gets the certificate by itself.
 The middleware in `deploy/hal/middlewares-nyolc.yml` must be in one of the stack's Traefik rule files. Then:
 
 ```bash
-put deploy/hal/nyolc.yml "$SERVICES/nyolc.yml"
-on "bash -s -- '$COMPOSE_FILE' nyolc" < deploy/hal/add-include.sh
+on "test ! -e '$SERVICES/nyolc.yml'" &&          # never over a site that is there: that is section 6
+  put deploy/hal/nyolc.yml "$SERVICES/nyolc.yml" &&
+  on "bash -s -- '$COMPOSE_FILE' nyolc" < deploy/hal/add-include.sh
 ```
 
 ## 4. Start (first installation only)
@@ -71,18 +73,30 @@ After every deploy and every rollback:
 ```bash
 curl -fsS "$SITE/health"; echo                                   # {"status":"ok","db":"ok"}
 on 'docker logs --tail 20 nyolc'                                 # "Migrations applied.", "Content import OK", "Listening on"
-on "docker inspect nyolc --format '{{index .Config.Labels \"org.opencontainers.image.revision\"}}'"
+```
+
+Then prove which image is running. This compares the container's image with the tag, not only names, and
+fails if they differ. After a deploy:
+
+```bash
+running next                 # prints the revision, which must be that of your checkout, and "it is next"
+```
+
+After a rollback:
+
+```bash
+running "before-$STAMP"      # prints the older revision, and "it is before-…"
 ```
 
 After a deploy, also in a browser. This signs up a throwaway account, answers an exercise, grades a review,
-signs out and in again, and deletes the account:
+signs out and in again, and deletes the account. If it says that the account may still exist, delete it by hand:
 
 ```bash
 (cd app && node ../scripts/live-check.mjs "$SITE" /tmp/live-check)
 (cd app && PUBLIC_IP="$PUBLIC_IP" node ../scripts/live-check.mjs "$SITE" /tmp/live-check-public)   # the way in from outside
 ```
 
-Each ends with "All live checks passed". On a rollback to an older image, do the first block only.
+Each ends with "All live checks passed". Not after a rollback: an older version may lack some of these pages.
 
 ## 6. Upgrade
 
@@ -95,14 +109,18 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
    (cd app && npm run audio:pull && npm run audio:verify)
    ```
 
-2. Keep what is running now: the image, the compose files and a database dump, all under one `STAMP`. Note
-   it: going back needs it.
+2. Keep what is running now: the image, the compose files and a database dump, all under one `STAMP`.
 
    ```bash
-   STAMP=$(date +%F-%H%M); echo "STAMP=$STAMP"
-   on "docker tag \$(docker inspect nyolc --format '{{.Image}}') $IMG:before-$STAMP"
-   on "umask 077; mkdir -p '$BACKUPS/nyolc-$STAMP' && cp -p '$SERVICES/nyolc.yml' '$COMPOSE_FILE' .env '$BACKUPS/nyolc-$STAMP/'"
-   on "umask 077; docker exec postgresql pg_dump -U nyolc nyolc > '$BACKUPS/nyolc-$STAMP/nyolc.sql' && grep 'database dump complete' '$BACKUPS/nyolc-$STAMP/nyolc.sql'"   # must print that line
+   STAMP=$(backup) && echo "STAMP=$STAMP"
+   ```
+
+   Write the stamp down with the revision it prints: going back needs it. Every call makes a new backup in a
+   folder of its own and never touches an older one, so it is safe to repeat. **A backup made after the switch
+   holds the new version.** To go back, use the one from before it. This lists them all:
+
+   ```bash
+   on "cd '$BACKUPS' && grep -H revision nyolc-*/image.txt"
    ```
 
 3. Build the image and copy it over. Nothing changes for visitors yet.
@@ -121,7 +139,8 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
    ```
 
 5. Check the resolved configuration before the switch. It prints names, never values. If a line says
-   `FAILED`, copy the old compose file back from the backup and stop: the running site has not changed.
+   `FAILED`, put the old compose file back and stop: the running site has not changed. That is
+   `on "cp '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'"`.
 
    ```bash
    compose config --format json nyolc | node deploy/hal/check-config.mjs "$SITE"
@@ -138,43 +157,57 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
 
 ### Going back
 
-Migrations only add, so an older image runs on the newer database and nobody loses an answer. (Back to an
-image from before FSRS, use the next section for the first step.) Set `STAMP` to the one from step 2.
+Migrations only add, so an older image runs on the newer database and nobody loses an answer. Set `STAMP` to
+the one from step 2, from before the switch, and look at what it holds:
+
+```bash
+on "cat '$BACKUPS/nyolc-$STAMP/image.txt' && docker image inspect '$IMG:before-$STAMP' --format 'tag:   {{.Id}}'"
+```
+
+The revision must be the version you want back, and the two ids the same. Then stop the site. (Back to an image
+from before FSRS, use the next section for this step.)
 
 ```bash
 on 'docker stop nyolc'
 ```
 
+Put the old image and compose file back, and start:
+
 ```bash
-on "docker tag $IMG:before-$STAMP $IMG:latest && cp -p '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'"
-compose up -d --pull never nyolc
+on "docker tag '$IMG:before-$STAMP' '$IMG:latest' && cp '$BACKUPS/nyolc-$STAMP/nyolc.yml' '$SERVICES/nyolc.yml'" &&
+  compose up -d --pull never nyolc
 ```
 
-Then verify (section 5, first block). Remove old `before-` images once nobody needs them. Features of the newer version stop, and their data stays for the next
-release: passkeys, for example, cannot be used until then, while passwords still can.
+Then verify (section 5): the health check, the log, and `running "before-$STAMP"`. Compose starts the image the
+compose file names. The template always names `:latest`, which is what this moves. An older compose file may
+take the tag from `NYOLC_TAG` in the stack's `.env`: that must be `latest` or absent, and `running` fails if
+another image came up.
 
-Only if the database itself is damaged, put the dump back as well, between those two steps. Everything
-since the dump is then lost to learners, new accounts included. The damaged database is kept under another name:
+Features of the newer version stop, and their data stays for the next release: passkeys, for example, cannot be
+used until then, while passwords still can. Remove old `before-` images and backup folders once nobody needs them.
+
+Only if the database itself is damaged, put the dump back as well, after stopping the site and before starting
+it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
+under a new name each time, so this can be repeated:
 
 ```bash
-admin_sql <<'SQL'
-ALTER DATABASE nyolc RENAME TO nyolc_damaged;
+admin_sql <<SQL &&
+ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
 CREATE DATABASE nyolc OWNER nyolc;
 SQL
-on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
+  on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
 ```
 
 ### Rolling back the FSRS release
 
 Going back to an image from before FSRS (pull request 212) needs one more step. The
 old review page shows every card but always grades the `text` one, so an `audio`
-card would stay due for ever. Run this in place of the first step under
-"Going back" above, then go on with the second:
+card would stay due for ever. Run this in place of stopping the site under
+"Going back" above, then go on there. It first makes one more backup, in a folder of its own, and changes
+nothing if that fails. It does not change `STAMP`:
 
 ```bash
-on 'docker stop nyolc'
-on "umask 077; docker exec postgresql pg_dump -U nyolc nyolc > '$BACKUPS/nyolc-before-fsrs-rollback.sql'"
-on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
+on 'docker stop nyolc' && backup && on 'docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<'SQL'
 BEGIN;
 -- An audio card beside a text card of the same item: the text card carries on.
 DELETE FROM user_srs_state a USING user_srs_state t
@@ -271,8 +304,10 @@ back by removing that line and recreating the site: speaking then answers 503 an
 ## 7. Backup
 
 ```bash
-on "umask 077; docker exec postgresql pg_dump -U nyolc nyolc > '$BACKUPS/nyolc-$(date +%F-%H%M).sql'"
+backup
 ```
+
+This is the backup of section 6, step 2. It never overwrites an older one.
 
 The stack also dumps every database each night.
 
@@ -282,7 +317,7 @@ Loads a dump into a database of its own and removes it again. The live database 
 
 ```bash
 admin_sql <<<'CREATE DATABASE nyolc_restore OWNER nyolc;'
-DUMP=$(on "ls -t '$BACKUPS'/nyolc-*/nyolc.sql '$BACKUPS'/nyolc-*.sql 2>/dev/null | head -n 1")
+DUMP=$(on "ls -t '$BACKUPS'/nyolc-*/nyolc.sql | head -n 1")
 on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc_restore < '$DUMP' > /dev/null"
 on "docker exec postgresql psql -U nyolc -d nyolc_restore -Atc 'SELECT count(*) FROM lessons'"      # the number of lessons
 admin_sql <<<'DROP DATABASE nyolc_restore;'
