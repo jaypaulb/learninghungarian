@@ -258,7 +258,10 @@ async function main() {
         clip.qa = 'flagged';
         saveManifest(manifest);
         mkdirSync(rawDir, { recursive: true });
-        writeFileSync(`${raw}.part`, await synth(clip.voice, entry.text));
+        const audio = await synth(clip.voice, entry.text);
+        // An empty file would be taken for a paid download and stop every later run.
+        if (!audio.length) throw new Error(`empty audio for "${entry.text}"`);
+        writeFileSync(`${raw}.part`, audio);
         renameSync(`${raw}.part`, raw);
       }
       const done = `${raw}.done.mp3`;
