@@ -36,7 +36,9 @@
     if (results.length === skipped) track(EVENTS.drillSession, { drill: drillId });
     results.push(result);
     // A visitor's drill answers are not kept anywhere.
-    if ($page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, ...event }));
+    // shortcut: a round whose last clip will not play is skipped there and is not counted as completed.
+    const endsRound = index === items.length - 1;
+    if ($page.data.user) sending.push(sendAnswer('/api/attempts', { ref, result, endsRound, ...event }));
     // Not at once: the Enter that checked the answer would go on to press the button.
     setTimeout(() => next?.focus());
   }
