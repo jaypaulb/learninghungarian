@@ -201,7 +201,7 @@ test.describe('a visitor', () => {
     await expect(page.getByRole('link', { name: /^Next story/ })).toHaveCount(0);
     await page.getByRole('link', { name: 'Back to the stories' }).click();
     await page.waitForURL('**/read');
-    await expect(page.getByRole('link', { name: 'Ez a kávé nagyon finom!' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ez a kávé nagyon finom!' }).first()).toBeVisible(); // also on the "Start here" card
     expect(sent).toEqual([]);
   });
 
@@ -345,7 +345,7 @@ test.describe('signed in', () => {
 test('no copy of a page of a signed-in learner is kept; a visitor’s page is left as it was', async ({ request }) => {
   const headers = { 'X-Forwarded-User': `e2e-reader-${crypto.randomUUID()}@example.com` };
   const cache = async (path: string, signedIn: boolean) => (await request.get(path, signedIn ? { headers } : {})).headers()['cache-control'];
-  for (const path of ['/', STORY]) {
+  for (const path of ['/', '/read', STORY]) {
     expect(await cache(path, true), path).toBe('private, no-store');
     expect(await cache(path, false), path).toBeUndefined();
   }
