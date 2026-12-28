@@ -1,0 +1,87 @@
+id: drill-for-and-to-fetch
+title: "For bread, for the ticket"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: shop-for
+    ask: form
+    hu: "Elmegyek a boltba ___."
+    en: "I'm going to the shop for ___."
+    pos: noun
+    tags: [causal-final, sg]
+    why: "What you go to get: -ért."
+    fillers: { kenyér: "bread", tej: "milk", sajt: "cheese", cukor: "sugar", só: "salt", víz: "water", kávé: "coffee" }
+  - id: paid-a-lot
+    ask: form
+    hu: "Sokat fizettem a(z) ___."
+    en: "I paid a lot for the ___."
+    pos: noun
+    tags: [causal-final, sg]
+    why: "The thing you pay for: -ért."
+    fillers: { jegy: "ticket", lakás: "flat", autó: "car", bicikli: "bike", táska: "bag", szoba: "room" }
+  - id: come-for
+    ask: form
+    hu: "Délután jövök a(z) ___."
+    en: "I'm coming for the ___ this afternoon."
+    pos: noun
+    tags: [causal-final, sg]
+    why: "What or whom you come to get: -ért."
+    fillers: { csomag: "parcel", kulcs: "key", gyerek: "child", táska: "bag", könyv: "book" }
+  - id: grateful
+    ask: form
+    hu: "Hálás vagyok a(z) ___."
+    en: "I'm grateful for the ___."
+    pos: noun
+    tags: [causal-final, sg]
+    fillers: { segítség: "help", tanács: "advice", válasz: "answer", ajándék: "present", lehetőség: "opportunity" }
+  - id: price
+    ask: choice
+    hu: "Ezt a könyvet ezer ___ vettem."
+    en: "I bought this book for a thousand forints."
+    options: ["forintot", "forintnak", "forintért"]
+    answer: "forintért"
+    why: "The price: -ért."
+  - id: flower-present
+    ask: choice
+    hu: "Ezt a virágot ___ vettem ajándékba."
+    en: "I bought this flower for Anna as a present."
+    options: ["Annát", "Annának", "Annától"]
+    answer: "Annának"
+    why: "The person who gets a present: -nak or -nek."
+  - id: pick-up
+    ask: choice
+    hu: "Hétkor megyek ___ az iskolába."
+    en: "I'm going to the school at seven to fetch Anna."
+    options: ["Annának", "Annával", "Annáért"]
+    answer: "Annáért"
+    why: "The person you go to fetch: -ért."
+  - id: two-weeks
+    ask: choice
+    hu: "Két ___ Szegeden dolgoztam."
+    en: "I worked in Szeged for two weeks."
+    options: ["hétért", "hétnek", "hétig"]
+    answer: "hétig"
+    why: "How long the work lasted: -ig."
+  - id: pay-coffee
+    ask: choice
+    hu: "Fizetek a ___."
+    en: "I'm paying for the coffee."
+    options: ["kávéig", "kávéért", "kávéval"]
+    answer: "kávéért"
+    why: "The thing you pay for: -ért."
+  - id: come-for-me
+    ask: choice
+    hu: "Péter hatkor jön ___."
+    en: "Péter is coming at six to fetch me."
+    options: ["nekem", "tőlem", "értem"]
+    answer: "értem"
+    why: "For me, to fetch me: értem."

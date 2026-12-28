@@ -1,0 +1,81 @@
+id: drill-turning-into
+title: "The prince and the frog"
+skill: instrumental
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: prince
+    ask: form
+    hu: "A mesében a herceg ___ változik."
+    en: "In the tale, the prince turns into ___."
+    pos: noun
+    tags: [translative, sg]
+    why: "After a vowel the v stays, and a final -a or -e becomes long. After a consonant the v becomes that consonant."
+    fillers: { béka: "a frog", ló: "a horse", hattyú: "a swan", kutya: "a dog", madár: "a bird", farkas: "a wolf", szarvas: "a deer" }
+  - id: old-factory
+    ask: form
+    hu: "A régi gyárat ___ alakították."
+    en: "They converted the old factory into ___."
+    pos: noun
+    tags: [translative, sg]
+    why: "After a vowel the v stays, and a final -a or -e becomes long. After a consonant the v becomes that consonant."
+    fillers: { múzeum: "a museum", iskola: "a school", szálloda: "a hotel", színház: "a theatre", könyvtár: "a library", étterem: "a restaurant" }
+  - id: news-made
+    ask: form
+    hu: "A hír ___ tette Annát."
+    en: "The news made Anna ___."
+    pos: adj
+    tags: [translative, sg]
+    why: "To make somebody happy, sad and so on: -vá or -vé with tesz."
+    fillers: { boldog: "happy", szomorú: "sad", dühös: "angry", ideges: "nervous", kíváncsi: "curious" }
+  - id: work-made
+    ask: form
+    hu: "Ez a munka ___ tette Pétert."
+    en: "This job made Péter ___."
+    pos: adj
+    tags: [translative, sg]
+    why: "To make somebody rich, famous and so on: -vá or -vé with tesz."
+    fillers: { gazdag: "rich", híres: "famous", boldog: "happy", magányos: "lonely" }
+  - id: became-doctor
+    ask: choice
+    hu: "Anna ___ lett."
+    en: "Anna became a doctor."
+    options: ["orvost", "orvosnak", "orvos"]
+    answer: "orvos"
+    why: "With lett, a job has no ending."
+  - id: water-ice
+    ask: choice
+    hu: "A víz ___ vált."
+    en: "The water turned into ice."
+    options: ["jéggel", "jégért", "jéggé"]
+    answer: "jéggé"
+    why: "What it turns into: -vá or -vé."
+  - id: possible
+    ask: choice
+    hu: "Az internet ezt ___ teszi."
+    en: "The internet makes this possible."
+    options: ["lehetőnek", "lehetővé", "lehetőért"]
+    answer: "lehetővé"
+    why: "A fixed phrase: lehetővé tesz."
+  - id: all-dust
+    ask: choice
+    hu: "Minden ___ vált."
+    en: "Everything turned to dust."
+    options: ["porral", "porrá", "pornak"]
+    answer: "porrá"
+    why: "What it turns into: -vá or -vé."
+  - id: steam
+    ask: choice
+    hu: "A forró víz ___ válik."
+    en: "The hot water turns into steam."
+    options: ["gőzzel", "gőzből", "gőzzé"]
+    answer: "gőzzé"
+    why: "What it turns into: -vá or -vé."
