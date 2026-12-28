@@ -1,20 +1,11 @@
-# Umami — cookie-less visit counting for magyarul, served at stats.<domain>.
+# Umami — cookie-less visit counting, at stats.<domain>. Template: docs/runbooks/hal-deploy.md, section 9.
 #
-# Copy target on hal: ~/docker/compose/hal2020/umami.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker:
+# Database: `umami` in the stack's shared postgresql. create-db.sh makes it, and secrets/umami.env with
+# DATABASE_URL and APP_SECRET.
 #
-#   include:
-#     - compose/$HOSTNAME/umami.yml
-#
-# Database: hal's existing shared `postgresql` service (an `umami` database
-# and role of its own; see bootstrap-umami-db.sql).
-#
-# Required env in ~/docker/.env:
-#   UMAMI_PG_PASSWORD=<random hex>
-#   UMAMI_APP_SECRET=<random hex>
-#
-# Deliberately no `ports:` block — Traefik-only access via t3_proxy.
+# Two routers: visitors' browsers may reach only the tracker script and the collect endpoint; the dashboard
+# and the rest of the API need the stack's sign-in. The headers middleware has no accessControl* options on
+# purpose: with any of them Traefik answers CORS preflights itself, and Umami's own answer is lost.
 
 services:
   umami:
@@ -26,10 +17,10 @@ services:
     networks: [default, t3_proxy]
     environment:
       TZ: $TZ
-      DATABASE_URL: "postgresql://umami:${UMAMI_PG_PASSWORD}@postgresql:5432/umami"
-      APP_SECRET: ${UMAMI_APP_SECRET}
       DISABLE_TELEMETRY: 1
       DISABLE_UPDATES: 1
+    env_file:
+      - "$DOCKERDIR/secrets/umami.env"
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"
@@ -37,4 +28,24 @@ services:
       - "dashboard.icon=sh-umami"
       - "dashboard.category=Apps"
       - "dashboard.description=Visit counting for magyarul"
+      - "dashboard.url_external=https://stats.$DOMAINNAME_1"
+      - "traefik.enable=true"
+      - "traefik.http.routers.umami-collect-rtr.rule=Host(`stats.$DOMAINNAME_1`) && (Path(`/script.js`) || Path(`/api/send`))"
+      - "traefik.http.routers.umami-collect-rtr.entrypoints=websecure-external,websecure-internal"
+      - "traefik.http.routers.umami-collect-rtr.priority=1000"
+      - "traefik.http.routers.umami-collect-rtr.middlewares=middlewares-rate-limit@file,umami-headers"
+      - "traefik.http.routers.umami-collect-rtr.service=umami-svc"
+      - "traefik.http.routers.umami-collect-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.umami-rtr.rule=Host(`stats.$DOMAINNAME_1`)"
+      - "traefik.http.routers.umami-rtr.entrypoints=websecure-external,websecure-internal"
+      - "traefik.http.routers.umami-rtr.middlewares=middlewares-rate-limit@file,umami-headers,middlewares-oauth@file"
+      - "traefik.http.routers.umami-rtr.service=umami-svc"
+      - "traefik.http.routers.umami-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.umami-svc.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.umami-headers.headers.stsseconds=63072000"
+      - "traefik.http.middlewares.umami-headers.headers.forcestsheader=true"
+      - "traefik.http.middlewares.umami-headers.headers.contenttypenosniff=true"
+      - "traefik.http.middlewares.umami-headers.headers.referrerpolicy=same-origin"
+      - "traefik.http.middlewares.umami-headers.headers.customresponseheaders.X-Robots-Tag=none,noindex,nofollow"
+      - "traefik.http.middlewares.umami-headers.headers.customrequestheaders.X-Forwarded-Proto=https"
     # DOCKER-LABELS-PLACEHOLDER

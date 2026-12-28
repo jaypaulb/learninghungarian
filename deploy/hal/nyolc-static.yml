@@ -1,19 +1,10 @@
-# nyolc-static — audio and image files for magyarul.nyolc.cc
-#
-# Copy target on hal: ~/docker/compose/hal2020/nyolc-static.yml
-# Include in ~/docker/docker-compose-hal2020.yml ABOVE the
-# SERVICE-PLACEHOLDER-DO-NOT-DELETE marker:
-#
-#   include:
-#     - compose/$HOSTNAME/nyolc-static.yml
-#
-# Files: $DOCKERDIR/appdata/nyolc-static/files/{audio,img}, filled from the
-# workstation (docs/runbooks/hal-deploy.md, "Audio and image files").
-# No `ports:` block — Traefik-only access via t3_proxy (app-nyolc-static.yml).
+# nyolc-static — audio and image files of the site. Template: docs/runbooks/hal-deploy.md, section 6.5.
+# Serves /audio/ and /img/ from $DOCKERDIR/appdata/nyolc-static/files, ahead of the app's router: the higher
+# priority wins. Its middlewares are the same as the app's. No host port: Traefik only.
 
 services:
   nyolc-static:
-    image: nginx:alpine
+    image: nginx:1.30.6-alpine
     container_name: nyolc-static
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
@@ -26,4 +17,12 @@ services:
       TZ: $TZ
     labels:
       - "diun.enable=true"
+      - "traefik.enable=true"
+      - "traefik.http.routers.nyolc-static-rtr.rule=Host(`magyarul.$DOMAINNAME_1`) && (PathPrefix(`/audio/`) || PathPrefix(`/img/`))"
+      - "traefik.http.routers.nyolc-static-rtr.entrypoints=websecure-external,websecure-internal"
+      - "traefik.http.routers.nyolc-static-rtr.priority=1000"
+      - "traefik.http.routers.nyolc-static-rtr.middlewares=middlewares-rate-limit@file,middlewares-nyolc-headers@file"
+      - "traefik.http.routers.nyolc-static-rtr.service=nyolc-static-svc"
+      - "traefik.http.routers.nyolc-static-rtr.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.nyolc-static-svc.loadbalancer.server.port=80"
     # DOCKER-LABELS-PLACEHOLDER
