@@ -3,6 +3,7 @@
 //   npm run dict:audio -- --bundle dict-1           make what is missing, then link it
 //     ... --limit <n>                               at most n new clips this run
 //     ... --words-only                              no example sentences
+//     ... --no-recordings                           only the generated clips: nothing from Commons
 //   npm run dict:audio -- --link-only               no downloads, no key: the database from the manifest
 // audio-manifest.json is the record of what exists; dict_audio and sentences.audio_id are filled
 // from it, so a second run makes only what is missing, and another database needs only --link-only.
@@ -152,7 +153,7 @@ function writeCache(/** @type {object} */ cache) {
 async function main() {
   const { values: args } = parseArgs({
     options: {
-      'dry-run': { type: 'boolean' }, 'words-only': { type: 'boolean' }, 'link-only': { type: 'boolean' },
+      'dry-run': { type: 'boolean' }, 'words-only': { type: 'boolean' }, 'link-only': { type: 'boolean' }, 'no-recordings': { type: 'boolean' },
       limit: { type: 'string' }, bundle: { type: 'string' }
     }
   });
@@ -181,7 +182,8 @@ async function main() {
   }
 
   const manifest = loadManifest();
-  const { jobs, spellings, recorded } = plan(manifest, words, examples, cache);
+  const { jobs: all, spellings, recorded } = plan(manifest, words, examples, cache);
+  const jobs = args['no-recordings'] ? all.filter((j) => !j.recording) : all;
   const now = jobs.slice(0, limit === Infinity ? jobs.length : limit);
   const rawFile = (/** @type {typeof jobs[number]} */ j) => join(RAW_DIR, `${j.voice}-${audioId(j.text)}.mp3`);
   const fileOf = (/** @type {typeof jobs[number]} */ j) => join(AUDIO_DIR, clipName(j.voice, audioId(j.text)));
