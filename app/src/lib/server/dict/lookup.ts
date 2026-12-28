@@ -4,6 +4,7 @@
  */
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { explainTags } from '$lib/engine/morph/labels';
+import { numberToWords } from '$lib/engine/numbers-hu';
 import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
 import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
 import { udTags } from '$lib/engine/morph/ud-tags';
@@ -134,8 +135,7 @@ function againstPlural({ spelling, tags }: Row, vowel: Cut['vowel']): boolean {
  * Readings as a possessive or -é form with a case ending, which the dictionary does not list
  * (könyvemet, házéban).
  */
-async function composed(spellings: string[]): Promise<Row[]> {
-  const cuts = spellings.flatMap(cutCase);
+async function ownedWithCase(cuts: Cut[]): Promise<Row[]> {
   if (!cuts.length) return [];
   // -é never shows the vowel, so an -é form always needs the word's own -nak/-nek form.
   // The word's own -nak/-nek form says whether it takes -ban or -ben. Without it the vowels of the
@@ -165,6 +165,26 @@ async function composed(spellings: string[]): Promise<Row[]> {
   );
 }
 
+/** The parts of speech that name a time or an hour. */
+const NAMING = ['noun', 'name', 'num'];
+
+/** Readings as a word with -kor on it (hatkor, karácsonykor), which the dictionary does not list. */
+async function atTime(cuts: Cut[]): Promise<Row[]> {
+  const bases = cuts.map((c) => c.base);
+  if (!bases.length) return [];
+  const found = await rows(inArray(dictForms.form, bases), and(inArray(dictEntries.lemma, bases), inArray(dictEntries.pos, NAMING))!);
+  const words = found.filter((c) => c.lemma === c.spelling && NAMING.includes(c.pos) && !c.formOf && !c.uncertain && !c.usage);
+  // A word has a row for its nominative and may have one for itself.
+  return [...new Map(words.map((c) => [c.entryId, { ...c, tags: ['sg', 'temporal'], composed: true as const }])).values()];
+}
+
+/** Readings that the dictionary does not list, worked out from forms that it does. */
+async function composed(spellings: string[]): Promise<Row[]> {
+  const cuts = spellings.flatMap(cutCase);
+  const [owned, plain] = await Promise.all([ownedWithCase(cuts.filter((c) => !c.plain)), atTime(cuts.filter((c) => c.plain))]);
+  return [...plain, ...owned];
+}
+
 /** Whether the dictionary was imported by an importer that marks the pages of inflected forms. */
 async function marksFormPages(): Promise<boolean> {
   const [meta] = await getDb().select().from(dictMeta).where(eq(dictMeta.source, 'wiktionary-hu'));
@@ -190,6 +210,22 @@ function explained({ spelling: _, ...c }: Row, form?: string): Candidate {
   return { ...c, labels, ...(parts && !c.uncertain && !c.formOf && { parts }) };
 }
 
+/**
+ * A time in digits (10-kor, 10:00-kor) is said as the numeral with the ending (tízkor), and read as that.
+ * shortcut: whole hours only; 10:30-kor is said another way and is not found.
+ */
+async function inDigits(word: string): Promise<Candidates | null> {
+  const [, hour, ending] = /^([1-9]\d?)((?:[.:]00)?-)kor$/.exec(word) ?? [];
+  if (!hour || Number(hour) > 24) return null;
+  const base = numberToWords(Number(hour));
+  const found = await atTime([{ base, case: 'temporal', plain: true }]);
+  const candidates = found.map((row) => {
+    const read = explained(row, `${base}kor`);
+    return { ...read, ...(read.parts && { parts: [{ ...read.parts[0], text: hour + ending }, ...read.parts.slice(1)] }) };
+  });
+  return { candidates, accentInsensitive: false };
+}
+
 /** Every reading of these spellings with accents and capitals ignored, by rank, each with the dictionary's spelling. */
 export async function plainReadings(...words: string[]): Promise<Candidate[]> {
   const plain = words.map((w) => stripDiacritics(w.toLowerCase()));
@@ -199,6 +235,8 @@ export async function plainReadings(...words: string[]): Promise<Candidate[]> {
 }
 
 async function spelled(word: string): Promise<Candidates> {
+  const time = await inDigits(word);
+  if (time) return time;
   // A capital may only be the start of a sentence, so both spellings count.
   const spellings = [...new Set([word, word.charAt(0).toLowerCase() + word.slice(1)])];
   // A verbal prefix is filed as `meg-`, but stands alone in a sentence (`értem meg`).
@@ -215,8 +253,12 @@ async function spelled(word: string): Promise<Candidates> {
   const known = words.some((c) => allowedLemmas('B2').has(c.lemma));
   const theOneOf = (c: Row) => c.tags.includes('nonattributive-possessive');
   const last = (c: Row) => theOneOf(c) && words.length > 0;
+  // A word that ends in -kor keeps its own reading: ilyenkor, gyerekkor (childhood) are not split.
+  const isWord = words.some((c) => !c.uncertain);
   // A noun that only exists with an owner (volta) is listed with its cases already.
-  const extra = made.filter((c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)));
+  const extra = made.filter(
+    (c) => !listed.some((l) => l.entryId === c.entryId) && !(known && theOneOf(c)) && !(isWord && c.tags.includes('temporal'))
+  );
   const exact = [
     ...listed.filter((c) => !doubtful(c)),
     ...extra.filter((c) => !last(c)),

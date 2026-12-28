@@ -139,3 +139,79 @@ describe('pageOf', () => {
     expect(pageOf({ word: 'w', senses: [] })).toEqual([]);
   });
 });
+
+describe('a page that is more than a form', () => {
+  const page = (word: string, pos: string, gloss: string, of: string) => ({
+    word,
+    pos,
+    senses: [{ glosses: [gloss], tags: ['form-of'], form_of: [{ word: of }] }]
+  });
+
+  // The meanings as the source has them; the first is the issue's.
+  it.each([
+    ['javak', 'noun', 'plural of jó (“good”): goods', 'jó'],
+    ['ideig', 'noun', 'terminative singular of idő, for a time, for a while', 'idő'],
+    ['futótűzként', 'noun', 'essive-formal singular of futótűz, like wildfire', 'futótűz'],
+    ['fűnek-fának', 'noun', 'dative singular of fű-fa: to everybody, to everyone and their brother', 'fű-fa'],
+    ['készenlétben', 'noun', 'inessive singular of készenlét: at the ready', 'készenlét'],
+    ['viszonzásul', 'noun', 'essive-modal singular of viszonzás: in exchange, in return', 'viszonzás'],
+    ['egyben-másban', 'noun', 'inessive of egy-más: in some ways, in certain ways', 'egy-más'],
+    ['mikorra', 'adv', 'sublative of mikor, by what time, by when', 'mikor'],
+    ['legjobbként', 'adj', 'essive-formal singular of legjobb, as the best', 'legjobb'],
+    ['későbbre', 'adj', 'sublative singular of később: to a later point in time', 'később'],
+    ['árán', 'noun', 'superessive of ára, at (the) price of', 'ára'],
+    ['fűvel-fával', 'noun', 'instrumental singular of fű-fa: with everybody, with everyone and their brother, with the whole world', 'fű-fa'],
+    [
+      'holtáiglan',
+      'adv',
+      'archaic form of holtáig, terminative singular of holta (“his/her death”): till his/her/its death, forever (all his/her life, while he/she lives)',
+      'holta'
+    ],
+    ['holtiglan', 'adv', "archaic form of halálig, terminative singular of holt: till death, forever (all one's life, while one lives)", 'holt']
+  ])('keeps %s as a word', (word, pos, gloss, of) => {
+    expect(formPageOf(page(word, pos, gloss, of))).toBeNull();
+    expect(pageOf(page(word, pos, gloss, of))).toBeNull();
+  });
+
+  it.each([
+    ['jók', 'noun', 'nominative plural of jó', 'jó'],
+    ['bolyhok', 'noun', 'nominative plural of bolyh or boholy', 'bolyh'],
+    ['minket', 'pron', 'accusative of mi (“we”): us (as the direct object of a verb)', 'mi'],
+    ['ezek', 'det', 'nominative plural of ez: these', 'ez'],
+    ['evő', 'verb', 'present participle of eszik: eating', 'eszik']
+  ])('leaves %s as a form of its word', (word, pos, gloss, of) => {
+    expect(pageOf(page(word, pos, gloss, of))).toEqual([of]);
+  });
+});
+
+describe('two possessives of one word that mean different things', () => {
+  const kept = (word: string, gloss: string, of: string) => {
+    const entry = { word, pos: 'noun', senses: [{ glosses: [gloss], tags: ['form-of'], form_of: [{ word: of }] }] };
+    return [formPageOf(entry), pageOf(entry)];
+  };
+
+  it.each([
+    ['borja', 'third-person singular single-possession possessive of borjú, a cow’s calf', 'borjú'],
+    ['borjúja', 'third-person singular single-possession possessive of borjú, a calf owned by a person', 'borjú'],
+    ['karja', 'third-person singular single-possession possessive of kar (“arm, lever”)', 'kar']
+  ])('keeps %s as a word', (word, gloss, of) => {
+    expect(kept(word, gloss, of)).toEqual([null, null]);
+  });
+
+  it('leaves the verb spelled like one of them alone', () => {
+    const verb = { word: 'nője', pos: 'verb', senses: [{ glosses: ['third-person singular subjunctive present definite of nő'], tags: ['form-of'], form_of: [{ word: 'nő' }] }] };
+    expect(formPageOf(verb)).not.toBeNull();
+  });
+
+  it('leaves a possessive that is only translated as a form of its word', () => {
+    expect(kept('lánya', 'third-person singular single-possession possessive of lány: one’s daughter', 'lány')[1]).toEqual(['lány']);
+  });
+});
+
+describe('a table that is wrong in the source', () => {
+  it('gives végi (final) the front vowel of vég (end)', () => {
+    const forms = ['végi', 'végiek', 'véginak', 'végiekat', 'végival', 'végiekon', 'végiból', 'végiért', 'végiéi'];
+    const read = entryForms({ word: 'végi', forms: forms.map((form) => ({ form, source: 'declension', tags: ['dative'] })) });
+    expect(read.map((f) => f.form)).toEqual(['végi', 'végiek', 'véginek', 'végieket', 'végivel', 'végieken', 'végiből', 'végiért', 'végiéi']);
+  });
+});

@@ -52,7 +52,8 @@ const CASE_ENDINGS: Record<string, string[]> = {
   allative: list('hoz hez höz'),
   elative: list('ból ből'),
   delative: list('ról ről'),
-  ablative: list('tól től')
+  ablative: list('tól től'),
+  temporal: list('kor')
 };
 /** By owner, for one thing owned and for several. */
 const POSSESSIVE: Record<string, { sg: string[]; pl: string[] }> = {
@@ -196,6 +197,9 @@ function verbEndings(stem: string, ik: boolean, left: Set<string>): Ending[][] {
   return [[...start, present]];
 }
 
+/** A final a/e stays short before these. */
+const UNLENGTHENED = ['ként', 'kor'];
+
 /** Every way to write `rest` as these endings, after `before`. */
 function match(before: string, rest: string, endings: Ending[]): string[][] {
   const [ending, ...others] = endings;
@@ -205,7 +209,7 @@ function match(before: string, rest: string, endings: Ending[]): string[][] {
     if (shape.startsWith('=') && isVowel(last)) return [];
     const written = shape.replace('=', last ?? '');
     // The final a/e of "his" is long before a case ending: ház|á|ban, but ház|a|ként.
-    const text = others.length && !others[0].shapes.includes('ként') ? lengthen(written) : written;
+    const text = others.length && !UNLENGTHENED.some((s) => others[0].shapes.includes(s)) ? lengthen(written) : written;
     return rest.startsWith(text) ? match(before + text, rest.slice(text.length), others).map((m) => [text, ...m]) : [];
   });
 }
@@ -296,10 +300,10 @@ function addCase(owned: string, grammaticalCase: string): Cased[] {
   const afterVowel = isVowel(last);
   const kind = harmony(owned);
   const rounded = /[öőüű][^aáeéiíoóöőuúüű]*$/.test(owned);
-  const stem = grammaticalCase === 'essive-formal' ? owned : lengthen(owned);
+  const stem = CASE_ENDINGS[grammaticalCase].some((s) => UNLENGTHENED.includes(s)) ? owned : lengthen(owned);
   return CASE_ENDINGS[grammaticalCase].flatMap((shape): Cased[] => {
     const form = stem + shape.replace('=', last);
-    if (['ért', 'ig', 'ként'].includes(shape)) return [{ form }];
+    if (['ért', 'ig', 'ként', 'kor'].includes(shape)) return [{ form }];
     if (grammaticalCase === 'accusative') {
       if (afterVowel) return shape === 't' ? [{ form }] : [];
       if (!/^[ae]t$/.test(shape)) return [];
@@ -322,11 +326,13 @@ export interface Cut extends Omit<Cased, 'form'> {
   case: string;
   /** `base` is an -é form ("the one of": házé, házéi), not a possessive one. */
   theOneOf?: true;
+  /** `base` is a word with no ending (hatkor): the dictionary tabulates no -kor form. */
+  plain?: true;
 }
 
 /**
  * The dictionary has possessive, -é and case forms, but not two of these endings on one word
- * (könyvemet, házéban). Gives what such a word would be made of.
+ * (könyvemet, házéban), and no -kor form (hatkor). Gives what such a word would be made of.
  */
 export function cutCase(form: string): Cut[] {
   const cuts: Cut[] = [];
@@ -339,11 +345,12 @@ export function cutCase(form: string): Cut[] {
   for (const [name, shapes] of Object.entries(CASE_ENDINGS)) {
     for (const length of new Set(shapes.map((s) => s.length))) {
       const rest = form.slice(0, -length);
-      const owned = name === 'essive-formal' ? rest : rest.replace(/á$/, 'a').replace(/é$/, 'e');
+      const owned = shapes.some((s) => UNLENGTHENED.includes(s)) ? rest : rest.replace(/á$/, 'a').replace(/é$/, 'e');
       // Only what can be a possessive form; it saves a query for most words.
       if (/.(m|d|nk|t[oeö]k|[uüi]k|[aei])$/.test(owned)) cut(owned, name);
       // -é is long already and stays. -ul/-ül after it is not said (házéul).
-      if (/.éi?$/.test(rest) && name !== 'essive-modal') cut(rest, name, true);
+      if (/.éi?$/.test(rest) && name !== 'essive-modal' && name !== 'temporal') cut(rest, name, true);
+      if (name === 'temporal' && form === `${rest}kor` && rest) cuts.push({ base: rest, case: name, plain: true });
     }
   }
   return cuts;
