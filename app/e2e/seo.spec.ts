@@ -26,7 +26,8 @@ test('a lesson is described to search engines and share cards', async ({ page, b
 test('the icon every page asks for is there', async ({ request }) => {
   const res = await request.get('/favicon.svg');
   expect(res.status()).toBe(200);
-  expect(res.headers()['content-type']).toContain('image/svg+xml');
+  expect(res.headers()['content-type']).toBe('image/svg+xml');
+  expect(res.headers()['cache-control']).toBe('public, max-age=2592000');
 });
 
 test('the curriculum carries a Course block', async ({ request }) => {
@@ -50,4 +51,17 @@ test('robots.txt keeps crawlers out of private addresses and names the sitemap',
   const text = await (await request.get('/robots.txt')).text();
   for (const path of ['/admin', '/account', '/api', '/more']) expect(text).toContain(`Disallow: ${path}\n`);
   expect(text).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
+});
+
+test('a page is sent compressed, and a repeated visit answers 304 in either form', async ({ request }) => {
+  const get = (headers: Record<string, string>) => request.get('/learn', { headers });
+  const forms = [];
+  for (const encoding of ['gzip', 'gzip;q=0']) {
+    const { etag, vary, ...headers } = (await get({ 'Accept-Encoding': encoding })).headers();
+    expect(headers['content-encoding'], encoding).toBe(encoding === 'gzip' ? 'gzip' : undefined);
+    expect(vary).toContain('Accept-Encoding');
+    expect((await get({ 'Accept-Encoding': encoding, 'If-None-Match': etag })).status(), encoding).toBe(304);
+    forms.push(etag);
+  }
+  expect(forms[0]).not.toBe(forms[1]);
 });
