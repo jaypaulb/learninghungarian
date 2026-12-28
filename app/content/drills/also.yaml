@@ -52,9 +52,9 @@ frames:
     ask: choice
     hu: "Péternek írok, és ___ írok."
     en: "I am writing to Péter, and I am writing to Anna too."
-    options: ["Annának is", "Anna isnak"]
+    options: ["Annának is", "Anna is"]
     answer: "Annának is"
-    why: "The ending comes first, then is."
+    why: "Anna keeps her ending, -nak, and is comes after it."
   - id: anna-and-peter
     ask: choice
     hu: "Anna ___ Péter itt vannak."
