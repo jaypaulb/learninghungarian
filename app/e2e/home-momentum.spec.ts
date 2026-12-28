@@ -8,7 +8,8 @@ test('fresh learner gets the Kezdjük start hero', async ({ page }) => {
   const hero = page.getByTestId('momentum');
   await expect(hero).toContainText('Kezdjük');
   await expect(hero).toContainText('lessons done');
-  await expect(page.getByTestId('continue')).toBeVisible();
+  // the first published A1 lesson; the draft fixture before it never reaches a learner
+  await expect(page.getByTestId('continue')).toHaveAttribute('href', '/learn/a1-alphabet');
 });
 
 test('after an attempt the hero flips to Continue', async ({ page, request, baseURL }) => {
