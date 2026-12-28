@@ -27,7 +27,7 @@ function senseKeyOf(value: unknown): string {
 /** Made on the device, once for each thing the learner did. */
 function eventIdOf(value: unknown): string | undefined {
   if (value === undefined) return undefined;
-  const { success, data } = z.string().uuid().safeParse(value);
+  const { success, data } = z.guid().safeParse(value);
   if (!success) error(400, '`eventId` is a UUID');
   return data;
 }
