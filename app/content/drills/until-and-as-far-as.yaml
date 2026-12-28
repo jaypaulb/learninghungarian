@@ -1,0 +1,88 @@
+id: drill-until-and-as-far-as
+title: "Until Friday, as far as the corner"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: work-until
+    ask: form
+    hu: "Csak ___ dolgozom."
+    en: "I'm only working until ___."
+    pos: noun
+    tags: [terminative, sg]
+    why: "Until: -ig."
+    fillers: { péntek: "Friday", szerda: "Wednesday", kedd: "Tuesday", csütörtök: "Thursday", szombat: "Saturday" }
+  - id: anna-stays
+    ask: form
+    hu: "Anna ___ marad nálunk."
+    en: "Anna is staying with us until ___."
+    pos: noun
+    tags: [terminative, sg]
+    why: "Until: -ig."
+    fillers: { vasárnap: "Sunday", hétfő: "Monday", ősz: "autumn", tavasz: "spring", húsvét: "Easter", karácsony: "Christmas" }
+  - id: bus-goes
+    ask: form
+    hu: "Ez a busz a(z) ___ megy."
+    en: "This bus goes as far as the ___."
+    pos: noun
+    tags: [terminative, sg]
+    why: "As far as: -ig."
+    fillers: { állomás: "station", repülőtér: "airport", kórház: "hospital", egyetem: "university", híd: "bridge", templom: "church" }
+  - id: walk-to
+    ask: form
+    hu: "Sétáljunk el a(z) ___!"
+    en: "Let's walk as far as the ___!"
+    pos: noun
+    tags: [terminative, sg]
+    why: "As far as: -ig."
+    fillers: { sarok: "corner", park: "park", folyó: "river", tó: "lake", piac: "market" }
+  - id: only-one
+    ask: form
+    hu: "Csak egy ___ maradok."
+    en: "I'm only staying for one ___."
+    pos: noun
+    tags: [terminative, sg]
+    why: "How long you are staying: here -ig."
+    fillers: { hét: "week", nap: "day", hónap: "month", perc: "minute", óra: "hour", év: "year" }
+  - id: monday-to-friday
+    ask: choice
+    hu: "A bolt hétfőtől ___ van nyitva."
+    en: "The shop is open from Monday to Friday."
+    options: ["pénteken", "péntekig", "péntekről"]
+    answer: "péntekig"
+  - id: eight-to-six
+    ask: choice
+    hu: "___ hatig dolgozom."
+    en: "I work from eight to six."
+    options: ["Nyolckor", "Nyolctól", "Nyolcért"]
+    answer: "Nyolctól"
+    why: "The start is -tól or -től, the end is -ig."
+  - id: by-wednesday
+    ask: choice
+    hu: "___ elküldöm a levelet."
+    en: "I'll send the letter by Wednesday."
+    options: ["Szerdán", "Szerdáig", "Szerdától"]
+    answer: "Szerdáig"
+    why: "A deadline, by Wednesday: also -ig."
+  - id: how-long
+    ask: choice
+    hu: "___ maradsz? — Vasárnapig."
+    en: "How long are you staying? — Until Sunday."
+    options: ["Mikor", "Meddig", "Miért"]
+    answer: "Meddig"
+    why: "Until when and how far: meddig?"
+  - id: till-evening
+    ask: choice
+    hu: "Reggeltől ___ olvastam."
+    en: "I read from morning till evening."
+    options: ["este", "estig", "estére"]
+    answer: "estig"
+    why: "Until the evening: estig."

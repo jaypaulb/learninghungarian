@@ -1,0 +1,80 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: to-and-for-someone
+title: "To and for someone: -nak and -nek"
+summary: "The person you give, tell or send something to takes -nak or -nek: Annának. To me and to you have words of their own: nekem, neked."
+level: B1
+skill: dative
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b1-dative]
+related: [accusative, to-have, personal-pronouns]
+drill: drill-dative
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Annának adok egy könyvet"
+  - "Péternek segítek"
+  - "Annának adom a könyvet"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English says to Anna, for Anna, or simply puts her after the verb: I am giving Anna
+        a book. In Hungarian the person who gets something, or for whom you do something,
+        usually takes -nak or -nek. The thing given is the object and usually takes -t:
+        Annának adok egy könyvet (I am giving Anna a book).
+  - type: prose
+    payload:
+      text: >-
+        Words with back vowels usually take -nak, and words with only front vowels usually
+        take -nek. A few break the pattern, such as férfi (man), férfinak. A final -a or -e
+        becomes long first: Anna, Annának.
+  - type: prose
+    payload:
+      text: >-
+        To me, to you and so on are separate words: nekem, neked, neki (to him or her),
+        nekünk, nektek, nekik. The polite you is Önnek, or Önöknek for several people. Some
+        verbs take this ending where English has a plain object, such as segít (help) and
+        válaszol (answer): Péternek segítek (I am helping Péter).
+  - type: table
+    lang: [hu, en, hu, hu]
+    payload:
+      headers: ["Word", "Meaning", "To one", "To several"]
+      forms:
+        lemma: 0
+        pos: noun
+        columns:
+          "2": [dative, sg]
+          "3": [dative, pl]
+      audioColumns: [2, 3]
+      rows:
+        - ["tanár", "teacher", "tanárnak", "tanároknak"]
+        - ["barát", "friend", "barátnak", "barátoknak"]
+        - ["szomszéd", "neighbour", "szomszédnak", "szomszédoknak"]
+        - ["gyerek", "child", "gyereknek", "gyerekeknek"]
+        - ["nő", "woman", "nőnek", "nőknek"]
+        - ["kutya", "dog", "kutyának", "kutyáknak"]
+  - type: example
+    payload:
+      hungarian: "Holnap van Anna születésnapja, ezért vettem neki egy könyvet."
+      english: "Tomorrow is Anna's birthday, so I bought her a book."
+  - type: example
+    payload:
+      hungarian: "Mondd meg Péternek, hogy később jövök."
+      english: "Tell Péter I'm coming later."
+  - type: example
+    payload:
+      hungarian: "Megmutatom neked a lakást."
+      english: "I'll show you the flat."
+  - type: callout
+    payload:
+      text: >-
+        In I am giving Anna the book, English marks Anna only by her place in the sentence.
+        Hungarian needs the ending: Annának adom a könyvet. With -t, as in Annát, she would
+        be the thing that is given.
