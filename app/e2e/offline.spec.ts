@@ -5,6 +5,7 @@ import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+import { audioUrlFor } from '../scripts/audio-lib.mjs';
 
 // The only spec with a service worker (playwright.config.ts). Every other one sees what the site sends.
 test.use({ serviceWorkers: 'allow' });
@@ -84,6 +85,33 @@ test('a visitor saves a story, and reads and hears it without a connection', { t
   await expect(page.getByTitle('Audio failed to play')).toHaveCount(0);
   // The recording is whole, so the player can also go to the middle of it.
   expect(await page.locator('audio').evaluate((a: HTMLAudioElement) => a.seekable.end(0) > 0 && a.duration < Infinity)).toBe(true);
+});
+
+test("a saved dialogue keeps each speaker's own voice, whichever is chosen", async ({ page, context }) => {
+  const DIALOGUE = '/read/story-dialogue-test'; // the other voice has every one of these texts too
+  const lines = ['Jó napot kívánok!', 'Mennyibe kerül a kenyér?', 'Köszönöm szépen, viszontlátásra!'].map((hu) => audioUrlFor(hu, 'f'));
+  lines.push(...['Jó napot kívánok!', 'A kenyér hatszáz forint.'].map((hu) => audioUrlFor(hu, 'm')));
+  const choose = (voice: 'Female' | 'Male') => page.getByRole('banner').getByRole('button', { name: `${voice} voice`, exact: true }).click();
+  await page.goto(DIALOGUE);
+  await waitForHydration(page);
+  await choose('Male');
+  await save(page, DIALOGUE);
+  expect((await page.evaluate(async () => (await (await caches.open('lh-files')).keys()).map((r) => new URL(r.url).pathname))).sort()).toEqual(lines.sort());
+  // The same recordings serve both choices, so the other one asks for nothing new.
+  await choose('Female');
+  await expect(box(page).getByRole('button', { name: '✓ Saved for offline' })).toBeVisible();
+  await choose('Male');
+
+  await goOffline(context, page);
+  await page.goto('/offline');
+  await expect(page.getByTestId('saved').getByRole('listitem')).toContainText('both voices');
+  await page.goto(DIALOGUE);
+  await waitForHydration(page);
+  for (const [n, voice] of [[1, 'f'], [2, 'm']] as const) {
+    await page.getByRole('button', { name: `Play sentence ${n}`, exact: true }).click();
+    await expect.poll(() => page.locator('audio').evaluate((a: HTMLAudioElement) => (a.currentTime > 0.2 ? new URL(a.src).pathname : ''))).toBe(audioUrlFor('Jó napot kívánok!', voice));
+  }
+  await expect(page.getByTitle('Audio failed to play')).toHaveCount(0);
 });
 
 test('an answer given in a lesson without a connection survives a reload and is recorded once', async ({ page, context }) => {

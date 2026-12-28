@@ -54,7 +54,7 @@
   {/if}
 
   {#key story.id}
-    <SaveOffline path="/read/{story.id}" also={modes.map(([path]) => path)} title={story.title} titleEn={story.titleEn} {...data.offline} />
+    <SaveOffline path="/read/{story.id}" also={modes.map(([path]) => path)} title={story.title} titleEn={story.titleEn} oneVoice={story.series === 'real-life'} {...data.offline} />
     <Reader {story} words={data.words} progress={data.progress} signedIn={!!data.user} />
     {#if data.ending}<StoryEnding storyId={story.id} ending={data.ending} accountId={data.user?.id} />{/if}
     {#if data.user}
