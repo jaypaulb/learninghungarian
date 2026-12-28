@@ -4,11 +4,18 @@ import { resolveUser } from '$lib/server/auth/resolve-user';
 const MULTIPART = 'multipart/form-data';
 const FORM = ['application/x-www-form-urlencoded', MULTIPART];
 
-/** The route id of every `+server.ts`. They take JSON, except those below; a page's actions take a form. */
-const ENDPOINTS = new Set(
-  Object.keys(import.meta.glob('./routes/**/+server.ts')).map((file) => file.slice('./routes'.length, -'/+server.ts'.length))
-);
+const routeIds = (files: Record<string, unknown>) =>
+  new Set(Object.keys(files).map((file) => file.slice('./routes'.length, file.lastIndexOf('/')) || '/'));
+/** Endpoints take JSON, except those in NOT_JSON. */
+const ENDPOINTS = routeIds(import.meta.glob('./routes/**/+server.{js,ts}'));
 const NOT_JSON: Record<string, string[]> = { '/logout': FORM, '/api/speech': [MULTIPART] };
+/** The only files that can hold form actions. */
+const PAGES_WITH_SERVER = routeIds(import.meta.glob('./routes/**/+page.server.{js,ts}'));
+
+function contentTypes(id: string): string[] | undefined {
+  if (ENDPOINTS.has(id)) return NOT_JSON[id] ?? ['application/json'];
+  if (PAGES_WITH_SERVER.has(id)) return FORM;
+}
 
 /**
  * The one cross-site check, for every request that can change something. SvelteKit's own looks at
@@ -17,11 +24,20 @@ const NOT_JSON: Record<string, string[]> = { '/logout': FORM, '/api/speech': [MU
  */
 function refuseCrossSite({ request, url, route }: RequestEvent): void {
   if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
+  // Without the setting, `url.origin` is made from the Host header, which the sender chooses.
+  if (process.env.NODE_ENV === 'production' && !process.env.ORIGIN) {
+    console.error(`${request.method} refused: ORIGIN is not set. Set it to the public address of the site.`);
+    throw error(403, 'This site is not set up to take requests');
+  }
   if (request.headers.get('origin') !== url.origin) throw error(403, 'Cross-site request refused');
 
   // By route id: the address can be spelled in more than one way (/%61pi/attempts).
-  const id = route.id ?? '';
-  const types = NOT_JSON[id] ?? (ENDPOINTS.has(id) ? ['application/json'] : FORM);
+  if (route.id === null) throw error(404, 'Not found');
+  const types = contentTypes(route.id);
+  if (!types) {
+    console.error(`${request.method} refused: route ${route.id} has no +server or +page.server file that hooks.server.ts knows`);
+    throw error(403, 'This address takes no such request');
+  }
   const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
   if (!type || !types.includes(type)) throw error(415, `Content-Type must be ${types.join(' or ')}`);
 }

@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveUser } from '$lib/server/auth/resolve-user';
+import { STATE_CHANGING } from '../e2e/helpers/state-changing';
 import { handle } from './hooks.server';
 
 vi.mock('$lib/server/auth/resolve-user', () => ({ resolveUser: vi.fn(async () => null) }));
@@ -22,6 +23,7 @@ async function send(method: string, routeId: string | null, headers: Record<stri
 }
 
 beforeEach(() => vi.clearAllMocks());
+afterEach(() => vi.unstubAllEnvs());
 
 describe('state-changing requests', () => {
   for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
@@ -64,7 +66,9 @@ describe('state-changing requests', () => {
     ['/exams/[examId]/run/answer', FORM, 415],
     ['/exams/[examId]/run', FORM, 200],
     ['/exams/[examId]/run', JSON_TYPE, 415],
-    [null, undefined, 415]
+    ['/about', FORM, 403],
+    ['/no-such-route', JSON_TYPE, 403],
+    [null, FORM, 404]
   ])('%s with content type %s: %i', async (route, type, status) => {
     expect(await send('POST', route, { origin: SITE, ...(type && { 'content-type': type }) })).toBe(status);
     expect(resolve).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
@@ -84,4 +88,52 @@ it.each(['GET', 'HEAD', 'OPTIONS'])('%s needs neither header', async (method) =>
 it('/health does not look up a user', async () => {
   expect(await send('GET', '/health', {})).toBe(200);
   expect(resolveUser).not.toHaveBeenCalled();
+});
+
+describe('in production', () => {
+  const headers = { origin: SITE, 'content-type': JSON_TYPE };
+
+  it('refuses every change while ORIGIN is not set, and names the setting in the log', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('ORIGIN', undefined);
+    expect(await send('POST', '/api/attempts', headers)).toBe(403);
+    expect(resolveUser).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('ORIGIN is not set'));
+    expect(await send('GET', '/learn', {})).toBe(200);
+    log.mockRestore();
+  });
+
+  it('takes them when it is set', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('ORIGIN', SITE);
+    expect(await send('POST', '/api/attempts', headers)).toBe(200);
+  });
+});
+
+describe('the list of what changes something', () => {
+  type Module = Record<string, unknown> & { actions?: object };
+  /** From the loaded modules, so that it does not matter how a handler is written or exported. */
+  const handlers = (modules: Record<string, Module>) =>
+    Object.entries(modules)
+      .flatMap(([file, module]) => {
+        const route = file.replace(/^.*?\/(routes|origin-check)(?=\/)/, '').replace(/\/[^/]+$/, '') || '/';
+        const methods = Object.keys(module).filter((name) => ['POST', 'PUT', 'PATCH', 'DELETE', 'fallback'].includes(name));
+        const actions = Object.keys(module.actions ?? {});
+        return [
+          ...methods.map((method) => (method === 'POST' ? route : `${method} ${route}`)),
+          ...actions.map((name) => (name === 'default' ? route : `${route}?/${name}`))
+        ];
+      })
+      .sort();
+
+  it('has every action and method that the routes export', () => {
+    const routes = import.meta.glob<Module>(['./routes/**/+server.{js,ts}', './routes/**/+page.server.{js,ts}'], { eager: true });
+    expect(handlers(routes)).toEqual([...STATE_CHANGING].sort());
+  });
+
+  it('would find an endpoint in JavaScript and a re-exported handler', () => {
+    const fixtures = import.meta.glob<Module>('../e2e/fixtures/origin-check/**/+server.{js,ts}', { eager: true });
+    expect(handlers(fixtures)).toEqual(['/fixture-js', 'PATCH /fixture-re-export']);
+  });
 });
