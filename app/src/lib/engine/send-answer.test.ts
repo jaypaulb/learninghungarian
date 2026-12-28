@@ -3,6 +3,8 @@ import { forget, keep, waiting } from '$lib/offline/queue';
 import type { Waiting } from '$lib/offline/db';
 import { answersSent, newAnswerEvent, sendAnswer, sendWaiting } from './send-answer';
 import { invalidateAll } from '$app/navigation';
+import { get } from 'svelte/store';
+import { unsaved } from '$lib/offline/status';
 
 vi.mock('$app/navigation', () => ({ invalidateAll: vi.fn() }));
 
@@ -168,6 +170,23 @@ describe('an answer that cannot be sent', () => {
     await answer();
     expect(asked().map(([url]) => url)).toEqual(['/api/attempts', '/api/progress/merge']);
     expect(stored).toEqual([]);
+  });
+
+  it('is held by the page, which can say so, when it can be neither sent nor kept', async () => {
+    vi.mocked(keep).mockRejectedValue(new Error('full'));
+    fetchMock.mockRejectedValue(new TypeError('offline'));
+    const body = { exerciseId: 'x', result: 'correct', ...newAnswerEvent('ann') };
+    const sent = sendAnswer('/api/attempts', body);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(get(unsaved)).toBe(1); // at once, not after the retries
+    await vi.advanceTimersByTimeAsync(10_000);
+    await sent;
+    expect(get(unsaved)).toBe(1);
+    fetchMock.mockReset().mockImplementation(async () => new Response('{}'));
+    await vi.runAllTimersAsync();
+    expect(asked()).toEqual([['/api/progress/merge', { accountId: 'ann', events: [body] }]]);
+    expect(get(unsaved)).toBe(0);
+    vi.mocked(keep).mockImplementation(async (event) => void stored.push(event));
   });
 
   it('is sent as ever where the browser keeps nothing', async () => {

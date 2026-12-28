@@ -6,10 +6,10 @@
 // Serves the pages the learner saved (src/lib/offline) when there is no connection. Nothing else is kept
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
-import { ACCOUNT_COOKIE, NOBODY } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, ACCOUNT_HEADER, NOBODY } from '$lib/account-marker';
 import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
-import { all, FILES, get, SHELL, type SavedPage } from '$lib/offline/db';
-import { fallbackPage } from '$lib/offline/fallback';
+import { all, FILES, SHELL } from '$lib/offline/db';
+import { askPage, fallbackPage } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope & {
@@ -44,32 +44,41 @@ async function tidy(activating = false) {
   for (const name of await caches.keys()) if (name.startsWith(SHELL) && !needed.has(name)) await caches.delete(name);
 }
 
-/** Whose pages may be shown now; null for nobody's. The cookie is the truth, where a worker can read it. */
-async function currentOwner(): Promise<string | null> {
-  if (!worker.cookieStore) return (await get('meta', 'owner'))?.value ?? null;
-  if ((await worker.cookieStore.get(SIGNED_OUT_COOKIE)) || (await worker.cookieStore.get(SWEEP_COOKIE))) return null; // their pages are about to be removed
-  return (await worker.cookieStore.get(ACCOUNT_COOKIE))?.value || NOBODY;
-}
-
-async function mySaved(): Promise<SavedPage[]> {
-  const owner = await currentOwner().catch(() => null);
-  return owner === null ? [] : (await all('pages').catch(() => [])).filter((p) => p.owner === owner);
-}
-
 const html = (body: string, status = 200) =>
   new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 
+const stored = () => all('pages').catch(() => []);
+
+/** Whose pages may be shown now; null for nobody's. Only where the worker can read cookies. */
+async function currentOwner(): Promise<string | null> {
+  const cookies = worker.cookieStore!;
+  if ((await cookies.get(SIGNED_OUT_COOKIE)) || (await cookies.get(SWEEP_COOKIE))) return null; // their pages are about to be removed
+  return (await cookies.get(ACCOUNT_COOKIE))?.value || NOBODY;
+}
+
+/** The owner's copy of a page, or else the list of what they saved. The owner is asked last, just before anything is shown. */
+async function savedFor(whose: () => Promise<string | null>, path: string): Promise<{ copy?: Response; other: Response }> {
+  const pages = await stored();
+  const owner = await whose().catch(() => null);
+  const mine = pages.filter((p) => p.owner === owner);
+  const copy = mine.find((p) => p.path === path);
+  return { copy: copy && html(copy.html), other: html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css'))), 503) };
+}
+
 async function page(request: Request, path: string): Promise<Response> {
-  const network = fetch(request);
-  network.catch(() => {}); // it may fail after a saved page was shown
-  const saved = await mySaved();
-  const copy = saved.find((p) => p.path === path);
-  try {
-    if (!copy) return await network;
-    return await Promise.race([network, new Promise<Response>((resolve) => setTimeout(() => resolve(html(copy.html)), PATIENCE))]);
-  } catch {
-    return copy ? html(copy.html) : html(fallbackPage(saved, shell.filter((f) => f.endsWith('.css'))), 503);
+  const network = fetch(request).catch(() => null);
+  const first = await Promise.race([network, new Promise<'late'>((resolve) => setTimeout(() => resolve('late'), PATIENCE))]);
+  if (first instanceof Response) return first;
+  if (!worker.cookieStore) {
+    const some = first === null || (await stored()).some((p) => p.path === path);
+    return (some ? null : await network) ?? html(askPage());
   }
+  if (first === 'late') {
+    const answer = (await savedFor(currentOwner, path)).copy ?? (await network);
+    if (answer) return answer;
+  }
+  const { copy, other } = await savedFor(currentOwner, path);
+  return copy ?? other;
 }
 
 /** From this build, or for a saved page from its own. */
@@ -90,6 +99,8 @@ worker.addEventListener('fetch', (event) => {
         .then((file) => (file ? part(file, request.headers.get('range')) : fetch(request)))
     );
   } else if (url.origin !== location.origin) return;
+  else if (request.headers.has(ACCOUNT_HEADER)) // from askPage
+    event.respondWith(savedFor(async () => request.headers.get(ACCOUNT_HEADER), url.pathname).then(({ copy, other }) => copy ?? other));
   else if (request.mode === 'navigate') event.respondWith(page(request, url.pathname));
   else if (url.pathname.startsWith('/_app/immutable/')) event.respondWith(kept(request).then((file) => file ?? fetch(request)));
   else if (icons.includes(url.pathname)) event.respondWith(fetch(request).catch(async () => (await kept(request)) ?? Response.error()));

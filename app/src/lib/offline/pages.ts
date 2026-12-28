@@ -3,7 +3,7 @@
 import { ACCOUNT_COOKIE, NOBODY, readCookie } from '$lib/account-marker';
 import { withBase, type Voice } from '$lib/voice';
 import { placesOf, recordingsIn } from './audio';
-import { all, FILES, get, put, remove, SHELL, swept, type SavedPage } from './db';
+import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
 
 /** The list itself, saved along with the first page so that it opens without a connection too. */
 export const LIST = '/offline';
@@ -13,8 +13,8 @@ const AT_ONCE = 4;
 const signedInAs = (owner: string) => (readCookie(ACCOUNT_COOKIE) ?? NOBODY) === owner;
 const key = ({ owner, path }: Pick<SavedPage, 'owner' | 'path'>) => [owner, path];
 
-/** One change at a time, over all tabs: what one is saving must not look unused to another. */
-const alone = <T>(work: () => Promise<T>): Promise<T> => (navigator.locks ? (navigator.locks.request('lh-offline', work) as Promise<T>) : work());
+/** What one tab is saving must not look unused to another. */
+const LOCK = 'lh-offline';
 
 export async function savedPages(owner: string): Promise<SavedPage[]> {
   await swept();
@@ -39,7 +39,8 @@ async function buildOf(html: string): Promise<string> {
 
 type Item = Pick<SavedPage, 'owner' | 'path' | 'of' | 'title' | 'titleEn' | 'version' | 'voice'>;
 
-async function store(item: Item, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
+/** `since`: the `generation` when this began. */
+async function store(item: Item, since: string, base: string | undefined, renew: boolean, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   const stale = () => {
     if (!signedInAs(item.owner)) throw new NotSaved('The account that is signed in has changed. Load this page again.');
   };
@@ -68,6 +69,7 @@ async function store(item: Item, base: string | undefined, renew: boolean, onPro
       if (res.status === 404) continue;
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
       const blob = await res.blob();
+      if ((await generation()) !== since) throw new Wiped();
       if (!held) await cache.put(url, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } }));
       files.push(url);
       bytes += blob.size;
@@ -87,7 +89,7 @@ async function store(item: Item, base: string | undefined, renew: boolean, onPro
 
   stale();
   const page = { ...item, build, bytes, missing, files, html };
-  await put('pages', page); // last: a page is saved whole or not at all
+  await putPage(page, since); // last: a page is saved whole or not at all
   return page;
 }
 
@@ -105,18 +107,22 @@ const listOf = (owner: string): Item => ({ owner, path: LIST, title: '', version
 /** `also`: pages that go with it. Throws `NotSaved` with something to tell the learner, or whatever else went wrong. */
 export async function savePage(item: Item, also: string[], base?: string, onProgress?: (done: number, of: number) => void): Promise<SavedPage> {
   await swept();
+  const since = await generation();
   // Undefined where the browser, or a test, does not allow one.
   const worker: ServiceWorkerRegistration | undefined = await navigator.serviceWorker.register('/service-worker.js');
   if (!worker) throw new NotSaved('This browser cannot save pages.');
   await navigator.serviceWorker.ready;
   void navigator.storage?.persist?.().catch(() => {}); // asks the browser not to clear it to make room
-  return alone(async () => {
+  return alone(LOCK, async () => {
     try {
       const before = (await all('pages')).find((p) => p.owner === item.owner && p.path === item.path);
-      const page = await store(item, base, !!before && before.version !== item.version, onProgress);
-      for (const path of also) await store({ ...item, path, of: item.path }, base, false);
-      await store(listOf(item.owner), base, false);
+      const page = await store(item, since, base, !!before && before.version !== item.version, onProgress);
+      for (const path of also) await store({ ...item, path, of: item.path }, since, base, false);
+      await store(listOf(item.owner), since, base, false);
       return page;
+    } catch (e) {
+      if (e instanceof Wiped) throw new NotSaved('This page was not saved: what this device kept was removed in the meantime.');
+      throw e;
     } finally {
       await prune().catch(() => {});
     }
@@ -124,7 +130,7 @@ export async function savePage(item: Item, also: string[], base?: string, onProg
 }
 
 export const removePage = (page: SavedPage) =>
-  alone(async () => {
+  alone(LOCK, async () => {
     await remove('pages', [key(page)]);
     await prune();
   });
@@ -137,9 +143,9 @@ export const removePage = (page: SavedPage) =>
 export async function refreshPages(owner: string, build: string, base?: string): Promise<void> {
   await swept();
   if (!signedInAs(owner)) return;
-  await put('meta', { key: 'owner', value: owner }); // for a worker that cannot read cookies
+  const since = await generation();
   if (!(await all('pages')).length) return;
-  await alone(async () => {
+  await alone(LOCK, async () => {
     if (!signedInAs(owner)) return;
     const pages = await all('pages');
     const others = owner === NOBODY ? [] : pages.filter((p) => p.owner !== owner && p.owner !== NOBODY);
@@ -153,7 +159,7 @@ export async function refreshPages(owner: string, build: string, base?: string):
       if (!adopted && old.build === build && old.version === version) continue;
       const has = adopted && (await all('pages')).some((p) => p.owner === owner && p.path === old.path);
       try {
-        if (!has) await store({ ...old, owner, version }, base, old.version !== version);
+        if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);
         if (adopted) await remove('pages', [key(old)]);
       } catch {
         // the old copy stays, with the scripts it needs

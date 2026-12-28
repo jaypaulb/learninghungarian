@@ -149,7 +149,7 @@
 
   // ---- looking at a hidden meaning ----
 
-  const unsent: { entryId: number; senseKey: string }[] = [];
+  const unsent: { entryId: number; senseKey: string; eventId: string }[] = [];
   let sending: Promise<boolean> = Promise.resolve(true);
 
   /** Sends the looks in order, one queue at a time; false if one could not be saved and is kept for later. */
@@ -171,7 +171,7 @@
     if (!signedIn) changeVisitorCounts((stored) => delete stored[key]);
     else {
       delete counts[key];
-      if (Object.hasOwn(words, key)) unsent.push({ entryId: words[key].entryId, senseKey: senseKey(token.g) });
+      if (Object.hasOwn(words, key)) unsent.push({ entryId: words[key].entryId, senseKey: senseKey(token.g), eventId: crypto.randomUUID() });
       sendLooks();
     }
     // The button is gone: keep the keyboard where it was, on the word, which now reads with its meaning.
@@ -185,7 +185,7 @@
   async function keepForLater(end: Record<string, unknown>) {
     const accountId = $page.data.user!.id;
     let at = Date.now();
-    for (const body of unsent) await keep({ eventId: crypto.randomUUID(), accountId, url: '/api/words/reveal', body, at: at++ });
+    for (const body of unsent) await keep({ eventId: body.eventId, accountId, url: '/api/words/reveal', body, at: at++ });
     unsent.length = 0;
     await keep({ eventId: readingId, accountId, url: `/read/${story.id}/progress`, body: end, at });
     later = true;

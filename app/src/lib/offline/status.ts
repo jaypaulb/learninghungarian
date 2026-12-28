@@ -8,4 +8,6 @@ export const offline = writable(false);
  * sound wherever that host sends no `Access-Control-Allow-Origin`.
  */
 export const savedHere = writable(false);
+/** Answers that are neither sent nor on the device: they are gone when this page is. Set by send-answer.ts. */
+export const unsaved = writable(0);
 export const NEEDS_CONNECTION = 'This needs a connection, and you are offline.';

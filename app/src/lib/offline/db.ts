@@ -55,6 +55,9 @@ function open(): Promise<IDBDatabase> {
   }));
 }
 
+/** Everything was removed from this device since the work began. */
+export class Wiped extends Error {}
+
 /** Settles when it is on the disk. */
 async function run<T>(stores: (keyof Rows)[], mode: IDBTransactionMode, work: (tx: IDBTransaction) => IDBRequest<T> | void): Promise<T> {
   const db = await open();
@@ -62,7 +65,7 @@ async function run<T>(stores: (keyof Rows)[], mode: IDBTransactionMode, work: (t
     const tx = db.transaction(stores, mode);
     const request = work(tx);
     tx.oncomplete = () => resolve(request?.result as T);
-    tx.onabort = () => reject(tx.error ?? request?.error);
+    tx.onabort = () => reject(tx.error ?? request?.error ?? new Wiped());
   });
 }
 
@@ -73,11 +76,32 @@ export const put = <S extends keyof Rows>(store: S, row: Rows[S]) => run([store]
 export const remove = (store: keyof Rows, keys: IDBValidKey[]) =>
   run([store], 'readwrite', (tx) => keys.forEach((key) => tx.objectStore(store).delete(key)));
 
-/** Everything, of whoever used this browser. */
+/** Changes with every `wipe`. Read it before work that takes long, and give it to `putPage` at the end. */
+export const generation = async () => (await get('meta', 'wiped'))?.value ?? '';
+
+/** Stores a page, or throws `Wiped`. The check and the write are one transaction, so no `wipe` fits between them, from any tab. */
+export const putPage = (page: SavedPage, since: string) =>
+  run(['pages', 'meta'], 'readwrite', (tx) => {
+    const wiped = tx.objectStore('meta').get('wiped');
+    wiped.onsuccess = () => {
+      if ((wiped.result?.value ?? '') === since) tx.objectStore('pages').put(page);
+      else tx.abort();
+    };
+  });
+
+/** Everything, of whoever used this browser. A page that is being saved meanwhile is not stored any more. */
 export async function wipe() {
-  await run(['pages', 'events', 'meta'], 'readwrite', (tx) => [...tx.objectStoreNames].forEach((name) => tx.objectStore(name).clear()));
+  await run(['pages', 'events', 'meta'], 'readwrite', (tx) => {
+    tx.objectStore('pages').clear();
+    tx.objectStore('events').clear();
+    tx.objectStore('meta').put({ key: 'wiped', value: crypto.randomUUID() });
+  });
   await caches.delete(FILES);
 }
+
+/** One at a time over all tabs, where the browser can do that. */
+export const alone = <T>(name: string, work: () => Promise<T>): Promise<T> =>
+  globalThis.navigator?.locks ? (navigator.locks.request(name, work) as Promise<T>) : work();
 
 let sweeping: Promise<void> | undefined;
 

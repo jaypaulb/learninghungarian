@@ -174,6 +174,117 @@ test('a saved story brings its dictation and shadowing, and a dictated sentence 
   expect(await held(page)).toEqual({ pages: 1, events: 0, files: 0 });
 });
 
+test('an answer that the device has no room for is not passed off as saved, and is sent from the open page', { tag: '@a11y' }, async ({ page, context }) => {
+  await signUp(page);
+  await save(page, LESSON);
+  await page.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...args) {
+      if (this.name === 'events') throw new DOMException('full', 'QuotaExceededError');
+      return put.apply(this, args);
+    };
+  });
+  await goOffline(context, page);
+  await page.goto(LESSON);
+  await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
+  await expect(page.getByTestId('unsaved')).toContainText('Your last answer is not saved. Keep this page open');
+  await expectNoA11yViolations(page);
+  await shots(page, 'X01', 'answer-not-saved', page.getByTestId('unsaved'));
+  expect((await held(page)).events).toBe(0);
+  await context.setOffline(false);
+  await expect(page.getByTestId('unsaved')).toHaveCount(0);
+  expect((await exported(page)).attemptLog).toHaveLength(1);
+});
+
+test('two tabs that are connected again send a look at a word once', async ({ page, context }) => {
+  await signUp(page);
+  await save(page, STORY);
+  const other = await context.newPage();
+  await other.goto('/about');
+  await goOffline(context, page);
+  await page.goto(STORY);
+  await expect(mark(page)).toBeVisible();
+  await page.getByRole('button', { name: 'Hide all English' }).click();
+  await page.getByRole('button', { name: /tap to check$/ }).first().click();
+  await page.getByRole('button', { name: 'I have finished the story' }).click();
+  await expect(page.getByTestId('finished')).toContainText('will be sent when you are connected');
+  expect((await held(page)).events).toBe(2);
+
+  let looks = 0;
+  await context.route('**/api/words/reveal', async (route) => {
+    looks++;
+    await new Promise((resolve) => setTimeout(resolve, 1000)); // long enough for the other tab to see it waiting
+    await route.continue();
+  });
+  await context.setOffline(false);
+  await expect.poll(async () => (await held(page)).events).toBe(0);
+  expect(looks).toBe(1);
+  const { words } = await exported(page);
+  expect(words.reduce((sum: number, w: { reveals: number }) => sum + w.reveals, 0)).toBe(1);
+});
+
+test('reviews are not graded without a connection, and a grade is never kept on the device', async ({ page, context }) => {
+  await signUp(page);
+  await page.request.post('/api/attempts', { data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' } });
+  await page.goto('/review');
+  await page.getByRole('button', { name: 'flip review card' }).click();
+  const grade = page.getByRole('button', { name: 'Knew it' });
+  await expect(grade).toBeVisible();
+  await goOffline(context, page);
+  await expect(page.getByTestId('no-grading')).toContainText('You can grade this card when you are connected again');
+  await expect(grade).toHaveCount(0);
+  await shots(page, 'X01', 'review-no-grading');
+
+  await context.setOffline(false);
+  await page.route('**/api/review', (route) => route.fulfill({ status: 503 }));
+  await grade.click();
+  await expect(page.getByTestId('unsaved')).toBeVisible();
+  expect((await held(page)).events).toBe(0);
+  await page.unroute('**/api/review');
+  await expect(page.getByTestId('unsaved')).toHaveCount(0);
+  expect((await exported(page)).attemptLog.filter((e: { source: string }) => e.source === 'review')).toHaveLength(1);
+});
+
+for (const [how, press] of [
+  ['forgetting the device', async (tab: Page) => {
+    await tab.goto('/offline');
+    await tab.getByRole('button', { name: 'Remove everything' }).click();
+    await tab.getByRole('button', { name: 'Really remove everything' }).click();
+    await expect(tab.getByText('Nothing is saved yet')).toBeVisible();
+  }],
+  ['signing out', async (tab: Page) => {
+    await tab.getByRole('button', { name: 'Sign out' }).click();
+    await tab.waitForURL((url) => url.pathname === '/');
+  }],
+  ['deleting the account', async (tab: Page) => {
+    await tab.goto('/account');
+    await tab.getByText('Delete my account').click();
+    await tab.getByRole('button', { name: /Really delete/ }).click();
+    await tab.waitForURL((url) => url.pathname !== '/account');
+  }]
+] as const)
+  test(`${how} ends a save that is under way in another tab`, async ({ page, context }) => {
+    await signUp(page);
+    await save(page, LESSON);
+    const other = await context.newPage();
+    await other.goto(LESSON);
+    let goOn!: () => void;
+    const paused = new Promise<void>((resolve) => (goOn = resolve));
+    await page.route('**/audio/**', async (route) => {
+      await paused;
+      await route.continue();
+    });
+    await page.goto(STORY);
+    const asked = page.waitForRequest('**/audio/**');
+    await box(page).getByRole('button', { name: 'Save for offline' }).click();
+    await asked;
+    await press(other);
+    await expect.poll(() => held(other)).toEqual({ pages: 0, events: 0, files: 0 });
+    goOn();
+    await expect(box(page).getByRole('alert')).toContainText(/not saved|account that is signed in has changed/);
+    expect(await held(other)).toEqual({ pages: 0, events: 0, files: 0 });
+  });
+
 test('without a connection, what is not saved says so', { tag: '@a11y' }, async ({ page, context }) => {
   await signUp(page);
   await save(page, LESSON);
@@ -330,12 +441,14 @@ test.describe('a site that changes', () => {
   let proxy: Server;
   let url: string;
   let slow: boolean;
+  let down: boolean;
   let change: (path: string, body: string) => string;
   test.beforeEach(async ({ baseURL }) => {
-    slow = false;
+    slow = down = false;
     change = (_, body) => body;
     const app = new URL(baseURL!);
     proxy = createServer((req, res) => {
+      if (down) return void res.destroy();
       if (slow) return; // never answers
       const headers = { ...req.headers, host: app.host, 'accept-encoding': 'identity' };
       req.pipe(
@@ -363,6 +476,40 @@ test.describe('a site that changes', () => {
     slow = true;
     await page.goto(url + LESSON);
     await expect(exercise(page, 1)).toBeVisible();
+  });
+
+  test('where the worker cannot read cookies, a saved page is shown only to the account that is signed in', async ({ page, context }) => {
+    change = (path, body) => (path === '/service-worker.js' ? body.replaceAll('cookieStore', 'noSuchStore') : body);
+    const address = await signUp(page); // cookies do not depend on the port
+    await save(page, url + LESSON);
+    down = true;
+    await page.goto(url + LESSON);
+    await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
+    await expect(exercise(page, 2).getByTestId('feedback')).toBeVisible();
+    // The session has run out: there was no sign-out to notice.
+    await context.clearCookies();
+    for (const path of [LESSON, '/about']) {
+      await page.goto(url + path, { waitUntil: 'load' });
+      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+      expect(await page.content()).not.toContain(address);
+      expect(await page.content()).not.toContain('Pipeline smoke test');
+    }
+  });
+
+  test('a saved page is not shown to an account that signs in while the site is slow to answer', async ({ page, context }) => {
+    const address = await signUp(page);
+    await save(page, url + LESSON);
+    slow = true;
+    const asked = page.waitForRequest(url + LESSON);
+    const opened = page.goto(url + LESSON, { waitUntil: 'load' });
+    await asked;
+    await context.addCookies([{ name: 'lh_account', value: 'someone-else', url }]);
+    await page.waitForTimeout(6000); // longer than the worker waits before it shows a saved page
+    down = true;
+    proxy.closeAllConnections();
+    await opened;
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    expect(await page.content()).not.toContain(address);
   });
 
   test('a saved lesson is saved again when its content has a new version', async ({ page, context }) => {

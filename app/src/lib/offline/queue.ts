@@ -27,7 +27,12 @@ async function events(): Promise<Waiting[]> {
   return found;
 }
 
+/** Everything else needs the server at once: the grade of a review, above all, decides what comes next. */
+const CAN_WAIT = /^\/(api\/attempts|api\/words\/reveal|read\/[^/]+\/progress)$/;
+
+/** Throws if it cannot be kept. */
 export async function keep(event: Waiting) {
+  if (!CAN_WAIT.test(event.url)) throw new Error(`${event.url} is never kept on the device`);
   await swept();
   await put('events', event);
   mark(true);

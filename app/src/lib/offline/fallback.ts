@@ -1,3 +1,5 @@
+import { ACCOUNT_COOKIE, ACCOUNT_HEADER, NOBODY } from '$lib/account-marker';
+import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
 import type { SavedPage } from './db';
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -45,3 +47,30 @@ ${styles.map((href) => `<link rel="stylesheet" href="${href}" />`).join('')}
 </body>
 </html>`;
 }
+
+/**
+ * For a browser whose service worker cannot read cookies. It holds nothing private: it reads itself who is
+ * signed in, asks the worker for what that account may see at this address (ACCOUNT_HEADER), and looks
+ * once more just before it shows it. If it cannot tell, it asks for no one's pages.
+ */
+export const askPage = () => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Magyarul</title></head>
+<body><script>
+const owner = () => {
+  try {
+    const cookies = Object.fromEntries(document.cookie.split('; ').map((c) => c.split('=')));
+    return cookies['${SIGNED_OUT_COOKIE}'] || cookies['${SWEEP_COOKIE}'] ? '?' : cookies['${ACCOUNT_COOKIE}'] || '${NOBODY}';
+  } catch {
+    return '?';
+  }
+};
+const before = owner();
+fetch(location.pathname, { headers: { '${ACCOUNT_HEADER}': before } })
+  .then((res) => res.text())
+  .then((page) => {
+    if (owner() !== before) return location.reload();
+    document.open();
+    document.write(page);
+    document.close();
+  });
+</script></body></html>`;

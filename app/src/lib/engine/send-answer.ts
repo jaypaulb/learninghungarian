@@ -1,6 +1,8 @@
 import { invalidateAll } from '$app/navigation';
 import { GUEST_BATCH } from '$lib/guest-progress';
+import { alone, type Waiting } from '$lib/offline/db';
 import { forget, keep, waiting } from '$lib/offline/queue';
+import { unsaved } from '$lib/offline/status';
 import type { SelfGrade } from './scheduler';
 
 /**
@@ -20,6 +22,26 @@ const RETRIES = 3;
 const sending = new Set<Promise<unknown>>();
 /** Being sent by this page now, so `sendWaiting` leaves them alone. */
 const inFlight = new Set<string>();
+/** What could be neither sent nor kept on the device, by its event id. Tried again while this page is open. */
+const held = new Map<string, Waiting>();
+const HELD_RETRY = 15_000;
+let again: ReturnType<typeof setTimeout> | undefined;
+
+function hold(event: Waiting) {
+  held.set(event.eventId, event);
+  unsaved.set(held.size);
+  again ??= setTimeout(async () => {
+    again = undefined;
+    await sendWaiting(event.accountId);
+    const [next] = held.values();
+    if (next) hold(next);
+  }, HELD_RETRY);
+}
+
+function release(eventId: string) {
+  if (held.delete(eventId)) unsaved.set(held.size);
+}
+
 let left = false; // one of this page's answers could not be sent
 
 /** Settles when every answer given so far has been stored or put aside, or after five seconds. */
@@ -35,7 +57,8 @@ function track<T>(work: Promise<T>): Promise<T> {
 /**
  * Post an answer in the background. If the request fails it is sent again with the same event, so
  * an answer that did arrive is not counted twice. A learner's answer is also kept on the device until the
- * server has given its verdict, so neither a lost connection nor a reload loses it (`sendWaiting`). A
+ * server has given its verdict, so neither a lost connection nor a reload loses it (`sendWaiting`). One
+ * that cannot be kept there (no room, or a review's grade) is held by this page, which says so. A
  * refusal is final (4xx, such as 409 when another account is signed in now, or the exercise has left the
  * lesson): the answer is dropped. After a 409 the page's data is loaded again, so that it shows the
  * account and exercises there are now.
@@ -45,9 +68,16 @@ export const sendAnswer = (url: string, body: AnswerEvent & Record<string, unkno
 async function deliver(url: string, body: AnswerEvent & Record<string, unknown>): Promise<void> {
   const { eventId, accountId } = body;
   inFlight.add(eventId);
+  const event = accountId ? { eventId, accountId, url, body, at: Date.now() } : null; // a visitor's is kept in guest-progress.ts
   // Not waited for: a browser that keeps nothing, or is slow about it, must not hold up the answer.
-  const kept = accountId ? keep({ eventId, accountId, url, body, at: Date.now() }).then(() => true, () => false) : Promise.resolve(false);
-  const settled = await send(url, body);
+  const kept = event ? keep(event).then(() => true, () => false) : Promise.resolve(false);
+  let settled = false;
+  const failed = async () => {
+    if (!(await kept) && event && !settled) hold(event);
+  };
+  settled = await send(url, body, failed);
+  if (settled) release(eventId);
+  else await failed();
   if (settled) kept.then((is) => (is ? forget([eventId]) : undefined)).catch(() => {}); // sent once more at worst
   inFlight.delete(eventId);
   if (!settled) left = true;
@@ -61,7 +91,7 @@ async function deliver(url: string, body: AnswerEvent & Record<string, unknown>)
 const LATER = [401, 403, 408, 429];
 
 /** True if there is nothing more to do about it: it is stored, or refused for good. */
-async function send(url: string, body: unknown): Promise<boolean> {
+async function send(url: string, body: unknown, failed: () => void): Promise<boolean> {
   for (let retry = 0; ; retry++) {
     const res = await post(url, body);
     if (res?.status === 409) {
@@ -69,6 +99,7 @@ async function send(url: string, body: unknown): Promise<boolean> {
       return true;
     }
     if (res && res.status < 500) return !LATER.includes(res.status);
+    failed();
     if (retry === RETRIES) return false;
     await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** retry));
   }
@@ -80,18 +111,19 @@ const post = (url: string, body: unknown) =>
 let flushing: Promise<boolean> | undefined;
 
 /**
- * Sends what this account did while there was no connection, or that a reload cut off. Everything may be
- * sent more than once: the server counts an event once. True if something was sent.
+ * Sends what this account did while there was no connection, or that a reload cut off, one tab at a time.
+ * Everything may be sent more than once: the server counts an event once. True if something was sent.
  */
 export const sendWaiting = (accountId: string): Promise<boolean> =>
   (flushing ??= track(
-    flush(accountId)
-      .catch(() => false) // this browser keeps nothing
+    alone('lh-send', () => flush(accountId))
+      .catch(() => false)
       .finally(() => (flushing = undefined))
   ));
 
 async function flush(accountId: string): Promise<boolean> {
-  const events = (await waiting(accountId)).filter((e) => !inFlight.has(e.eventId));
+  const stored = await waiting(accountId).catch(() => []); // this browser keeps nothing
+  const events = [...stored, ...[...held.values()].filter((e) => e.accountId === accountId)].filter((e) => !inFlight.has(e.eventId));
   // The merge address takes answers to exercises, many at once, also to one that has been retired since.
   const exercises = events.filter((e) => e.url === '/api/attempts' && e.body.exerciseId);
   const batches = events.filter((e) => !exercises.includes(e)).map((e) => ({ events: [e], url: e.url, body: e.body as unknown }));
@@ -107,9 +139,13 @@ async function flush(accountId: string): Promise<boolean> {
     // One that the server cannot read must not hold back the others.
     if (res.status === 400 && batch.events.length > 1) batches.push(...batch.events.map((e) => merge([e])));
     else {
-      await forget(batch.events.map((e) => e.eventId));
+      const ids = batch.events.map((e) => e.eventId);
+      ids.forEach(release);
+      await forget(ids).catch(() => {}); // sent once more at worst
       sent ||= res.ok;
     }
   }
+  // There may be room on the device by now.
+  for (const e of [...held.values()]) await keep(e).then(() => release(e.eventId), () => {});
   return sent;
 }

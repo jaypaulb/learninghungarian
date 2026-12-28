@@ -11,7 +11,7 @@
   import { isCurrent } from '$lib/features';
   import { isSaved, refreshPages } from './pages';
   import { mayWait, waiting } from './queue';
-  import { NEEDS_CONNECTION, offline, savedHere } from './status';
+  import { NEEDS_CONNECTION, offline, savedHere, unsaved } from './status';
 
   let { marker, userId }: { marker: string | null; userId?: string } = $props();
 
@@ -80,7 +80,7 @@
     if ($offline) {
       stop();
       notice = `${NEEDS_CONNECTION} Nothing was sent.`;
-    } else if (userId && !warned && mayWait() && new URL(form.action).pathname === '/logout') {
+    } else if (userId && !warned && (mayWait() || $unsaved) && new URL(form.action).pathname === '/logout') {
       stop();
       signOut(form, userId);
     }
@@ -88,13 +88,8 @@
 
   async function signOut(form: HTMLFormElement, id: string) {
     warned = true;
-    let left = 0;
-    try {
-      await Promise.race([sendWaiting(id), new Promise((resolve) => setTimeout(resolve, 5000))]);
-      left = (await waiting(id)).length;
-    } catch {
-      // this browser keeps nothing
-    }
+    await Promise.race([sendWaiting(id), new Promise((resolve) => setTimeout(resolve, 5000))]);
+    const left = $unsaved + (await waiting(id).catch(() => [])).length; // [] where this browser keeps nothing
     if (left) notice = `${left} of your answers could not be sent yet, and signing out removes them from this device. To go ahead, sign out again.`;
     else form.requestSubmit();
   }
@@ -108,7 +103,7 @@
   const line = 'mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 text-sm md:px-8';
 </script>
 
-<svelte:window ononline={back} onoffline={look} onsubmitcapture={submitted} />
+<svelte:window ononline={back} onoffline={look} onsubmitcapture={submitted} onbeforeunload={(e) => $unsaved && !warned && e.preventDefault()} />
 
 {#if update}
   <div class={line} role="status" data-testid="update">
@@ -119,6 +114,14 @@
 {#if needsServer}
   <div class={line} role="status" data-testid="needs-connection">
     <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong"><span class="font-semibold">This needs a connection.</span> What is on this page stays here until you are online again.</p>
+  </div>
+{/if}
+{#if $unsaved}
+  <!-- data-unsaved: AccountCheck.svelte does not load the page again by itself. -->
+  <div class={line} role="alert" data-testid="unsaved" data-unsaved>
+    <p class="w-full rounded-lg bg-warning-tint px-4 py-3 text-warning-strong">
+      <span class="font-semibold">{$unsaved === 1 ? 'Your last answer is' : `${$unsaved} of your answers are`} not saved.</span> Keep this page open: we keep trying to send {$unsaved === 1 ? 'it' : 'them'}.
+    </p>
   </div>
 {/if}
 {#if notice}
