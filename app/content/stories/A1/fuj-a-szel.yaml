@@ -1,0 +1,231 @@
+id: story-fuj-a-szel
+title: "Fúj a szél"
+titleEn: "The wind is blowing"
+level: A1
+series: bedtime
+position: 10
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["repül", "fáradt", "újság"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
+    tokens:
+      - { t: "Fúj", g: "blows", lemma: "fúj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s2
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
+      - { t: "Húúú", g: "whoosh", sound: true }
+  - id: s3
+    hu: "– Hol van a sapka?"
+    en: "\"Where is the hat?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+  - id: s4
+    hu: "– A sapka repül!"
+    en: "\"The hat is flying!\""
+    image:
+      file: stories/wind-1-boy.webp
+      alt: "The boy in the windy garden, reaching for a red hat that flies away."
+      prompt: "A windy evening in a garden, bending trees and flying leaves. A small boy of about five with short messy dark brown hair in a teal coat reaches up with both hands for a red woolly hat with a pompom that flies away above him. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+      - { t: "repül", g: "flies", lemma: "repül" }
+  - id: s5
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
+    tokens:
+      - { t: "Fúj", g: "blows", lemma: "fúj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s6
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
+      - { t: "Húúú", g: "whoosh", sound: true }
+  - id: s7
+    hu: "– Hol van a labda?"
+    en: "\"Where is the ball?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "labda", g: "ball", lemma: "labda" }
+  - id: s8
+    hu: "– A labda is repül!"
+    en: "\"The ball is flying too!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "labda", g: "ball", lemma: "labda" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "repül", g: "flies", lemma: "repül" }
+  - id: s9
+    hu: "Fúj a szél."
+    en: "The wind is blowing."
+    tokens:
+      - { t: "Fúj", g: "blows", lemma: "fúj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s10
+    hu: "– Húúú!"
+    en: "\"Whoosh!\""
+    tokens:
+      - { t: "Húúú", g: "whoosh", sound: true }
+  - id: s11
+    hu: "– Hol van az újság?"
+    en: "\"Where is the newspaper?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "újság", g: "newspaper", lemma: "újság" }
+  - id: s12
+    hu: "– Az újság is repül!"
+    en: "\"The newspaper is flying too!\""
+    image:
+      file: stories/wind-2-flying.webp
+      alt: "A red hat, a ball and a newspaper flying over the garden, and the dog and the cat looking up."
+      prompt: "A windy evening in a garden, flying leaves. A red woolly hat with a pompom, an amber ball and one large single sheet of thin grey newspaper, creased and curling in the wind, covered only with plain darker grey blocks and no writing, fly in the air. The newspaper is a floppy loose sheet, not a book. Below them a big shaggy light-brown dog with floppy dark-brown ears and no collar and a slim grey cat with a white chest and white paws look up, their fur blown sideways. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "újság", g: "newspaper", lemma: "újság" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "repül", g: "flies", lemma: "repül" }
+  - id: s13
+    hu: "Csobb! A piros sapka a tóban van."
+    en: "Splash! The red hat is in the pond."
+    tokens:
+      - { t: "Csobb", g: "splash", sound: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tóban", g: "pond + in", lemma: "tó", parts: ["tó", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s14
+    hu: "– Brekeke! Ez egy ház! Egy piros ház!"
+    en: "\"Ribbit! It's a house! A red house!\""
+    image:
+      file: stories/wind-3-frog-house.webp
+      alt: "The frog sitting proudly in the red hat at the edge of the pond."
+      prompt: "Evening at a small round garden pond. A red woolly hat with a pompom lies on its side at the water's edge like a little cave, and a small round bright green frog with a cream belly sits in its opening, proud and happy, as if it were a house. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ház", g: "house", lemma: "ház" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "ház", g: "house", lemma: "ház" }
+  - id: s15
+    hu: "– Nem, béka! Ez egy sapka!"
+    en: "\"No, frog! It's a hat!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "sapka", g: "hat", lemma: "sapka" }
+  - id: s16
+    hu: "A béka a sapkában ül."
+    en: "The frog sits in the hat."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapkában", g: "hat + in", lemma: "sapka", parts: ["sapká", "ban"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s17
+    hu: "– Nem, Péter! Ez egy szép, meleg ház!"
+    en: "\"No, Péter! It's a lovely warm house!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szép", g: "lovely", lemma: "szép" }
+      - { t: "meleg", g: "warm", lemma: "meleg" }
+      - { t: "ház", g: "house", lemma: "ház" }
+  - id: s18
+    hu: "Este van. A szél már nem fúj. A szél fáradt."
+    en: "It is evening. The wind isn't blowing any more. The wind is tired."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "fúj", g: "blows", lemma: "fúj" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+      - { t: "fáradt", g: "tired", lemma: "fáradt" }
+  - id: s19
+    hu: "A béka a piros házban alszik."
+    en: "The frog is asleep in the red house."
+    image:
+      file: stories/wind-4-calm.webp
+      alt: "The quiet garden at night, and the frog asleep in the red hat."
+      prompt: "A calm, still garden at night with a crescent moon and motionless trees. Beside a small round pond a red woolly hat with a pompom lies on its side like a little cave, and a small round bright green frog with a cream belly sleeps inside it with its eyes closed, its head showing. No other characters. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "házban", g: "house + in", lemma: "ház", parts: ["ház", "ban"] }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s20
+    hu: "– Jó éjszakát, szél!"
+    en: "\"Good night, wind!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s21
+    hu: "– Húúú…"
+    en: "\"Whoosh…\""
+    tokens:
+      - { t: "Húúú", g: "whoosh", sound: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the wind take first?"
+      options: ["The ball", "The hat", "The newspaper"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the frog think the hat is?"
+      options: ["A house", "A boat", "A fish"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does the wind stop?"
+      options: ["It is hungry.", "It is cold.", "It is tired."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Fúj a szél.", en: "The wind is blowing." }
+  - { n: 2, hu: "Hol van a sapka?", en: "Where is the hat?" }
+  - { n: 3, hu: "A szél fáradt.", en: "The wind is tired." }

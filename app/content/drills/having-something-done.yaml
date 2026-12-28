@@ -1,0 +1,77 @@
+id: drill-having-something-done
+title: "I had my hair cut"
+skill: passive-impersonal
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: car-mechanic
+    ask: choice
+    hu: "A szerelővel ___ meg az autót."
+    en: "I'm having the mechanic repair the car."
+    options: ["javítom", "javíttatom", "javítják"]
+    answer: "javíttatom"
+    why: "Somebody else does it: javíttat."
+  - id: hair-cut
+    ask: choice
+    hu: "Tegnap a fodrásszal ___ le a hajamat."
+    en: "I had the hairdresser cut my hair yesterday."
+    options: ["vágtam", "vágattam", "vágták"]
+    answer: "vágattam"
+    why: "Somebody else does it: vágat."
+  - id: new-house
+    ask: choice
+    hu: "Egy céggel új házat ___."
+    en: "We are having a company build a new house."
+    options: ["építünk", "építenek", "építtetünk"]
+    answer: "építtetünk"
+    why: "Somebody else does it: építtet."
+  - id: sister-writes
+    ask: choice
+    hu: "Anna a nővérével ___ a levelet."
+    en: "Anna is having her sister write the letter."
+    options: ["írja", "írják", "íratja"]
+    answer: "íratja"
+    why: "Somebody else does it: írat."
+  - id: who-does-it
+    ask: choice
+    hu: "Péter a ___ javíttatja meg a biciklit."
+    en: "Péter is having the mechanic repair the bike."
+    options: ["szerelőt", "szerelőért", "szerelővel"]
+    answer: "szerelővel"
+    why: "The person who does the work: -val or -vel."
+  - id: myself
+    ask: choice
+    hu: "Én magam ___ meg az autót."
+    en: "I am repairing the car myself."
+    options: ["javíttatom", "javítom", "javítják"]
+    answer: "javítom"
+    why: "You do it yourself: the plain verb."
+  - id: dress-made
+    ask: choice
+    hu: "A szabóval ___ egy ruhát."
+    en: "I'm having the tailor sew a dress."
+    options: ["varrok", "varratok", "varrnak"]
+    answer: "varratok"
+    why: "Somebody else does it: varrat."
+  - id: kept-waiting
+    ask: choice
+    hu: "Az orvos egy órát ___ minket."
+    en: "The doctor kept us waiting for an hour."
+    options: ["várt", "váratott", "vártunk"]
+    answer: "váratott"
+    why: "Make somebody wait: várat."
+  - id: feeds-the-dog
+    ask: choice
+    hu: "Anna ___ a kutyát."
+    en: "Anna is feeding the dog."
+    options: ["eszi", "ették", "eteti"]
+    answer: "eteti"
+    why: "Feed: etet, from eszik."
