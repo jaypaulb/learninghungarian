@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { byMeaning, courseVocab, levelOfRank, pickEntry, unreviewed } from '../../../../scripts/dict/build-levels.mjs';
-import { LEVELS, readLabelledLists, readLevelsFile, readThemes } from '../../../../scripts/dict/levels.mjs';
+import { courseVocab, levelOfRank, pickEntry, unreviewed } from '../../../../scripts/dict/build-levels.mjs';
+import { LEVELS, byMeaning, readLabelledLists, readLevelsFile, readThemes } from '../../../../scripts/dict/levels.mjs';
 import { allowedLemmas } from './levels';
 
 const rows = readLevelsFile();
