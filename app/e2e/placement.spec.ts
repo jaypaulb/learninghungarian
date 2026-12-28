@@ -75,6 +75,20 @@ test.describe('signed in', () => {
     await shots(page, 'P15', 'can-do');
   });
 
+  test('two quick ticks are both kept', async ({ page }) => {
+    await page.goto('/can-do');
+    const boxes = ['I can say who is in my family.', 'I can ask what something costs and pay for it.'].map((name) =>
+      page.getByRole('checkbox', { name })
+    );
+    let saved = 0;
+    page.on('response', (r) => void (r.url().endsWith('/api/can-do') && r.ok() && saved++));
+    for (const box of boxes) await box.check();
+    await expect.poll(() => saved).toBe(2);
+    await page.reload();
+    await waitForHydration(page);
+    for (const box of boxes) await expect(box).toBeChecked();
+  });
+
   test('bad input is refused', async ({ request, baseURL }) => {
     const headers = { Origin: baseURL! };
     expect((await request.post('/api/placement', { headers, data: { level: 'C9' } })).status()).toBe(400);

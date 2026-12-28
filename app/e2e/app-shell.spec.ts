@@ -1,35 +1,13 @@
-import { execFile, spawn, type ChildProcess } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { createServer, type AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
 import type { Page } from '@playwright/test';
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
+import { buildApp, copyApp, startApp } from './helpers/app';
 
-const APP = fileURLToPath(new URL('..', import.meta.url));
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 800 };
-
-// PUBLIC_FEATURES is read when the app starts, so each setting tested here gets its own copy of
-// the built app. The shared test stack has whatever scripts/dev-env.sh switches on.
-async function startApp(features: string, cwd = APP): Promise<{ url: string; app: ChildProcess }> {
-  const port = await new Promise<number>((resolve) => {
-    const probe = createServer().listen(0, '127.0.0.1', () => {
-      const { port } = probe.address() as AddressInfo;
-      probe.close(() => resolve(port));
-    });
-  });
-  const url = `http://localhost:${port}`;
-  const env = { ...process.env, NODE_ENV: 'test', HOST: '127.0.0.1', PORT: String(port), ORIGIN: url, PUBLIC_FEATURES: features };
-  for (const name of ['DEV_USER_EMAIL', 'ADMIN_EMAILS', 'SMTP_PASS', 'PUBLIC_UMAMI_URL', 'PUBLIC_UMAMI_SITE_ID']) delete (env as NodeJS.ProcessEnv)[name];
-  const app = spawn(process.execPath, ['build'], { cwd, env, stdio: ['ignore', 'ignore', 'inherit'] });
-  await expect.poll(() => fetch(`${url}/health`).then((r) => r.status, () => 0), { timeout: 20_000 }).toBe(200);
-  return { url, app };
-}
 
 const menu = (page: Page) => page.getByRole('navigation', { name: 'Main' });
 /** The menu's English labels. Only the bar for the current width is exposed by role. */
@@ -38,7 +16,7 @@ const labels = async (page: Page) =>
 
 test.describe('nothing switched on', () => {
   let site: Awaited<ReturnType<typeof startApp>>;
-  test.beforeAll(async () => void (site = await startApp('')));
+  test.beforeAll(async () => void (site = await startApp({ PUBLIC_FEATURES: '' })));
   test.afterAll(() => void site?.app.kill());
 
   test('the menu has exactly Today, Learn, Review and Tutor, and every link opens', async ({ page, request }) => {
@@ -61,7 +39,7 @@ test.describe('nothing switched on', () => {
 
 test.describe('read and practice switched on', () => {
   let site: Awaited<ReturnType<typeof startApp>>;
-  test.beforeAll(async () => void (site = await startApp('read,practice')));
+  test.beforeAll(async () => void (site = await startApp({ PUBLIC_FEATURES: 'read,practice' })));
   test.afterAll(() => void site?.app.kill());
 
   test('phone: they join the bottom bar and the rest moves to /more', async ({ page }) => {
@@ -126,13 +104,7 @@ test.describe('an area whose routes exist', () => {
   let copy: string;
   test.beforeAll(async () => {
     test.setTimeout(120_000);
-    copy = mkdtempSync(join(tmpdir(), 'lh-switches-'));
-    for (const name of ['src', 'package.json', 'tsconfig.json', 'svelte.config.js', 'vite.config.ts', 'tailwind.config.js', 'postcss.config.js']) {
-      cpSync(join(APP, name), join(copy, name), { recursive: true });
-    }
-    symlinkSync(join(APP, 'node_modules'), join(copy, 'node_modules'));
-    // The app imports a few modules from scripts/, and some pages read content/ when built.
-    for (const name of ['scripts', 'content']) cpSync(join(APP, name), join(copy, name), { recursive: true });
+    copy = copyApp();
     const read = join(copy, 'src/routes/read');
     rmSync(read, { recursive: true, force: true });
     mkdirSync(join(read, '[story]/data'), { recursive: true });
@@ -140,12 +112,12 @@ test.describe('an area whose routes exist', () => {
     writeFileSync(join(read, '+page.svelte'), '<h1>All stories</h1>');
     writeFileSync(join(read, '[story]/+page.svelte'), '<h1>One story</h1>');
     writeFileSync(join(read, '[story]/data/+server.ts'), "export const GET = () => new Response('data');");
-    await promisify(execFile)(process.execPath, [join(APP, 'node_modules/vite/bin/vite.js'), 'build'], { cwd: copy });
+    await buildApp(copy);
   });
   test.afterAll(() => rmSync(copy, { recursive: true, force: true }));
 
   test('answers 404 at every depth while it is off, also for links followed in the browser', async ({ page, request }) => {
-    const { url, app } = await startApp('', copy);
+    const { url, app } = await startApp({ PUBLIC_FEATURES: '' }, copy);
     try {
       for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(404);
       for (const path of PATHS.slice(0, 2)) {
@@ -163,7 +135,7 @@ test.describe('an area whose routes exist', () => {
   });
 
   test('answers at every depth once it is on', async ({ page, request }) => {
-    const { url, app } = await startApp('read', copy);
+    const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' }, copy);
     try {
       for (const path of PATHS) expect((await request.get(url + path)).status(), path).toBe(200);
       await page.goto(`${url}/read/a-story`);

@@ -1,5 +1,6 @@
 # The 48 questions of the placement test (/placement), 12 per level. The test draws three at a time.
 # Not imported into the database: the app reads this file when it is built.
+# While status is draft, only development and tests (IMPORT_DRAFTS=1) show the test.
 # Held to the stricter standard of checkpoints: every item has exactly one right answer.
 status: draft
 provenance:

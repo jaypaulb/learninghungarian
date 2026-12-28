@@ -25,5 +25,9 @@ describe.runIf(RUN)('placement and can-do storage', () => {
     await setTick(id, 'a1-greet', false);
     expect(await getTicks(id)).toEqual(['a2-order']);
     expect((await getPlacement(id))?.level).toBe('B1'); // the other setting is left alone
+
+    await Promise.all(['a1-numbers', 'a1-family', 'b1-job', 'b2-long'].map((tick) => setTick(id, tick, true)));
+    await setTick(id, 'b2-long', true); // ticking twice keeps one
+    expect((await getTicks(id)).sort()).toEqual(['a1-family', 'a1-numbers', 'a2-order', 'b1-job', 'b2-long']);
   });
 });

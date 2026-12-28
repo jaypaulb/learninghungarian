@@ -33,8 +33,9 @@
   </p>
 
   <p class="mt-3 text-sm text-text">
-    Not starting from zero? <a href="/placement" class="font-semibold text-action underline">Take the placement test</a>,
-    or see <a href="/can-do" class="font-semibold text-action underline">what you can do at each level</a>.
+    Not starting from zero?
+    {#if data.placement}<a href="/placement" class="font-semibold text-action underline">Take the placement test</a>, or see{:else}See{/if}
+    <a href="/can-do" class="font-semibold text-action underline">what you can do at each level</a>.
   </p>
 
   {#each data.tiers as tier}

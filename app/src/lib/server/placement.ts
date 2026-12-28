@@ -1,17 +1,21 @@
+import { env } from '$env/dynamic/private';
 import { asc, eq, ne } from 'drizzle-orm';
 import { parse } from 'yaml';
 import canDoYaml from '../../../content/can-do.yaml?raw';
 import placementYaml from '../../../content/placement.yaml?raw';
 import { getDb } from '$lib/server/db';
 import { lessons, modules } from '$lib/server/db/schema';
-import { getSetting, setSetting } from '$lib/server/settings';
+import { getSetting, setListItem, setSetting } from '$lib/server/settings';
 import type { Level } from '$lib/placement';
 
 export type PlacementItem = { id: string; level: Level; skills: string[]; type: string; payload: unknown };
 export type CanDoLevel = { level: Level; statements: { id: string; text: string; lessons: string[] }[] };
 
 // placement.test.ts and can-do.test.ts check both files, so they are not validated again here.
-export const PLACEMENT_ITEMS: PlacementItem[] = parse(placementYaml).items;
+const placementFile: { status: string; items: PlacementItem[] } = parse(placementYaml);
+export const PLACEMENT_ITEMS = placementFile.items;
+/** Draft questions are served only where draft lessons are imported: development and tests, never production. */
+export const placementServed = placementFile.status !== 'draft' || Boolean(env.IMPORT_DRAFTS);
 export const CAN_DO: CanDoLevel[] = parse(canDoYaml);
 
 /** The published lessons in course order. */
@@ -35,11 +39,4 @@ export async function savePlacement(userId: string, level: Level): Promise<void>
 
 export const getTicks = (userId: string) => getSetting<string[]>(userId, 'canDo', []);
 
-export async function setTick(userId: string, id: string, done: boolean): Promise<void> {
-  const ticks = new Set(await getTicks(userId));
-  if (done) ticks.add(id);
-  else ticks.delete(id);
-  // shortcut: read then write, so two tabs ticking in the same instant can lose one; the page sends
-  // its own ticks one at a time. Use a jsonb update if that ever matters.
-  await setSetting(userId, 'canDo', [...ticks]);
-}
+export const setTick = (userId: string, id: string, done: boolean) => setListItem(userId, 'canDo', id, done);

@@ -194,7 +194,7 @@ Cover every module in the tier. No `listening`/`speaking` in checkpoints yet
 
 ## Placement test and can-do list
 
-`app/content/placement.yaml` holds the questions of `/placement`: 12 per level, types `mcq`, `dropdown` and `fill_blank`, each with `level` and `skills`. `app/content/can-do.yaml` holds the statements of `/can-do`, linked to lessons. Neither is imported: the app reads them when it is built, so a change needs no `version` bump, only a rebuild. Hold placement items to checkpoint scrutiny (exactly one right answer), keep them different from checkpoint items, and never rename a can-do statement id, because learners' ticks are stored under it.
+`app/content/placement.yaml` holds the questions of `/placement`: 12 per level, types `mcq`, `dropdown` and `fill_blank`, each with `level` and `skills`. `app/content/can-do.yaml` holds the statements of `/can-do`, linked to lessons. Neither is imported: the app reads them when it is built, so a change needs no `version` bump, only a rebuild. While `placement.yaml` is `status: draft`, the test, its links and its sitemap entry exist only where `IMPORT_DRAFTS` is set (development and tests), not in production. Hold placement items to checkpoint scrutiny (exactly one right answer), keep them different from checkpoint items, and never rename a can-do statement id, because learners' ticks are stored under it.
 
 ## Workflow — from idea to production
 

@@ -46,9 +46,11 @@
       <a href="/login" class="text-action underline">Sign in</a> to tick off what you can do.
     {/if}
   </p>
-  <p class="mt-2 text-sm">
-    Not sure of your level? <a href="/placement" class="text-action underline">Take the placement test</a>.
-  </p>
+  {#if data.placement}
+    <p class="mt-2 text-sm">
+      Not sure of your level? <a href="/placement" class="text-action underline">Take the placement test</a>.
+    </p>
+  {/if}
   {#if failed}
     <p class="mt-3 text-sm text-error" role="alert">That tick could not be saved. Please try again.</p>
   {/if}
