@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { MAX_SPEAK_CHARS, speak } from '$lib/server/speech/tts';
+import { DayLimitError, MAX_SPEAK_CHARS, speak } from '$lib/server/speech/tts';
 import { record, tooMany } from '$lib/server/auth/rate-limit';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
@@ -18,7 +18,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (tooMany(key, 60, 60_000)) throw error(429, 'Too many requests. Wait a minute and try again.');
   record(key);
 
-  const audio = await speak(text, voice).catch((e) => {
+  const audio = await speak(text, voice, locals.user.id).catch((e) => {
+    if (e instanceof DayLimitError) throw error(429, 'You have used today’s allowance of spoken replies. The text is still here, and there is more tomorrow.');
     console.error('tts error:', e);
     throw error(503, 'Spoken replies are unavailable right now.');
   });

@@ -99,7 +99,8 @@
     let url = spoken.get(`${voice}:${text}`);
     if (!url) {
       const res = await fetch('/api/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice }) }).catch(() => null);
-      if (!res?.ok) return void (problem = 'The voice is not available right now.');
+      // A 429 says which limit it was: too fast, or today's allowance.
+      if (!res?.ok) return void (problem = (res?.status === 429 && (await res.json().catch(() => null))?.message) || 'The voice is not available right now.');
       url = URL.createObjectURL(await res.blob());
       spoken.set(`${voice}:${text}`, url);
     }

@@ -56,6 +56,7 @@ test.afterAll(() => {
 });
 
 const reply = (page: Page) => page.getByRole('textbox', { name: 'Your reply in Hungarian' });
+const USED_UP = 'You have used today’s allowance of spoken replies. The text is still here, and there is more tomorrow.';
 const bubbles = (page: Page) => page.getByTestId('conversation').getByRole('listitem');
 async function say(page: Page, text: string, lines: number) {
   await reply(page).fill(text);
@@ -175,6 +176,13 @@ test('a reply that cannot be spoken stays readable', async ({ page }) => {
   await expect(bubbles(page)).toHaveCount(1);
   await expect(reply(page)).toBeEnabled();
   await picture(page, 'speak-unavailable', page.getByTestId('speak-error'), '336');
+
+  await page.unroute('**/api/speak');
+  await page.route('**/api/speak', (route) => route.fulfill({ status: 429, json: { message: USED_UP } }));
+  await bubbles(page).getByRole('button', { name: /^Play:/ }).click();
+  await expect(page.getByRole('alert')).toHaveText(USED_UP);
+  await expectNoA11yViolations(page);
+  await picture(page, 'speak-allowance', page.getByTestId('speak-error'), '336');
 });
 
 test('feedback that cannot be read is reported, and the conversation is kept', async ({ page }) => {

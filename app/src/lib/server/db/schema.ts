@@ -856,6 +856,19 @@ export const speechClips = pgTable('speech_clips', {
   usedAt: timestamp('used_at', { withTimezone: true }).notNull().defaultNow()
 });
 
+/** Characters sent to ElevenLabs for one person in a day (UTC). A clip that was kept costs nobody anything. */
+export const speechDays = pgTable(
+  'speech_days',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: text('day').notNull(), // YYYY-MM-DD
+    characters: bigint('characters', { mode: 'number' }).notNull()
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
+
 /** Characters sent to ElevenLabs in a month, counted before the call. */
 export const speechMonths = pgTable('speech_months', {
   month: text('month').primaryKey(), // YYYY-MM

@@ -1,5 +1,5 @@
 {
-  "id": "435c48af-485d-4407-b08b-f6d81417740f",
+  "id": "4bc2fe6d-5cd9-48c2-8dd0-4b07ff751592",
   "prevId": "3dd0beeb-71ac-4cdb-a36d-1a9f3749f92a",
   "version": "7",
   "dialect": "postgresql",
@@ -2970,6 +2970,59 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.speech_days": {
+      "name": "speech_days",
+      "schema": "",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "characters": {
+          "name": "characters",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "speech_days_user_id_users_id_fk": {
+          "name": "speech_days_user_id_users_id_fk",
+          "tableFrom": "speech_days",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "speech_days_user_id_day_pk": {
+          "name": "speech_days_user_id_day_pk",
+          "columns": [
+            "user_id",
+            "day"
+          ]
+        }
+      },
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},

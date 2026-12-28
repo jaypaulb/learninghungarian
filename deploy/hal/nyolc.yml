@@ -60,6 +60,8 @@ services:
       PUBLIC_FEATURES: ${NYOLC_PUBLIC_FEATURES:-}
       # spoken AI replies: characters a month that ElevenLabs may be sent; 0 = off (docs/ai-routing.md)
       SPEECH_MONTHLY_CHARACTERS: ${NYOLC_SPEECH_MONTHLY_CHARACTERS:-0}
+      # of those, for one person in a day
+      SPEECH_DAILY_CHARACTERS: ${NYOLC_SPEECH_DAILY_CHARACTERS:-2000}
     labels:
       - "diun.enable=true"
       - "dashboard.enabled=true"

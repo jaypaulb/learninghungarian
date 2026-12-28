@@ -225,6 +225,23 @@ SQL
   on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
 ```
 
+**If spoken replies are on**, the old dump also forgets characters that ElevenLabs has charged since, and the month's
+allowance could be spent twice. The hard stop is the credit limit of the server's own key at ElevenLabs. As well as that:
+
+1. Before the restore, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`, so the site starts with speech off.
+2. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
+   month (UTC). `eleven_v4_turbo` was charged 48 credits for 200 characters, so this counts 4.2 characters for a credit:
+
+   ```bash
+   CREDITS=1234   # what ElevenLabs shows
+   on 'docker exec -i postgresql psql -v ON_ERROR_STOP=1 -U nyolc -d nyolc' <<SQL
+   INSERT INTO speech_months (month, characters) VALUES (to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM'), $((CREDITS * 42 / 10)))
+   ON CONFLICT (month) DO UPDATE SET characters = excluded.characters;
+   SQL
+   ```
+
+3. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
+
 ### Rolling back the FSRS release
 
 Going back to an image from before FSRS (pull request 212) needs one more step. The
@@ -330,7 +347,8 @@ the limit counts is in [ai-routing.md](../ai-routing.md#spoken-replies).
 
 2. Add `ELEVENLABS_API_KEY=…` to `secrets/nyolc.env` by hand (a key of its own with a credit limit, from
    the password store, never on a command line), and
-   the characters a month, for example `NYOLC_SPEECH_MONTHLY_CHARACTERS=20000`, to the stack's `.env`. Then recreate
+   the characters a month, for example `NYOLC_SPEECH_MONTHLY_CHARACTERS=20000`, to the stack's `.env`. One person gets
+   2,000 a day of them; `NYOLC_SPEECH_DAILY_CHARACTERS` changes that. Then recreate
    the site (`compose up -d --pull never nyolc`).
 
 To switch it off, set the limit to 0 and recreate the site: speaking then answers 503 and nothing else changes.

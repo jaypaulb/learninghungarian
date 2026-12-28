@@ -18,7 +18,7 @@ describe('speak without a usable setup', () => {
   it('returns the silent MP3 clip when there is no key', async () => {
     vi.stubEnv('ELEVENLABS_API_KEY', '');
     const fetchMock = noFetch();
-    const audio = await speak('Jó napot!', 'f');
+    const audio = await speak('Jó napot!', 'f', 'u1');
     expect(audio.length).toBeGreaterThan(500);
     expect(Buffer.from(audio.slice(0, 3)).toString()).toBe('ID3');
     expect(fetchMock).not.toHaveBeenCalled();
@@ -27,14 +27,14 @@ describe('speak without a usable setup', () => {
   it('throws in production when there is no key', async () => {
     vi.stubEnv('ELEVENLABS_API_KEY', '');
     vi.stubEnv('NODE_ENV', 'production');
-    await expect(speak('Jó napot!', 'f')).rejects.toThrow('ELEVENLABS_API_KEY is not set');
+    await expect(speak('Jó napot!', 'f', 'u1')).rejects.toThrow('ELEVENLABS_API_KEY is not set');
   });
 
   it('refuses a key that is not one line, without repeating it', async () => {
     vi.stubEnv('ELEVENLABS_API_KEY', 'dummy-one\ndummy-two');
     vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '100');
     const fetchMock = noFetch();
-    const failed = await speak('Szia', 'f').catch((e) => e);
+    const failed = await speak('Szia', 'f', 'u1').catch((e) => e);
     expect(failed.message).toContain('not a single line');
     expect(String(failed.stack)).not.toContain('dummy');
     expect(fetchMock).not.toHaveBeenCalled();
@@ -44,9 +44,18 @@ describe('speak without a usable setup', () => {
     vi.stubEnv('ELEVENLABS_API_KEY', 'dummy');
     vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', limit);
     const fetchMock = noFetch();
-    await expect(speak('Szia', 'f')).rejects.toThrow('SPEECH_MONTHLY_CHARACTERS');
+    await expect(speak('Szia', 'f', 'u1')).rejects.toThrow('SPEECH_MONTHLY_CHARACTERS');
     expect(fetchMock).not.toHaveBeenCalled();
   });
+});
+
+it('switches replies off when a person’s daily limit is not a number', async () => {
+  vi.stubEnv('ELEVENLABS_API_KEY', 'dummy');
+  vi.stubEnv('SPEECH_MONTHLY_CHARACTERS', '100');
+  vi.stubEnv('SPEECH_DAILY_CHARACTERS', 'many');
+  const fetchMock = noFetch();
+  await expect(speak('Szia', 'f', 'u1')).rejects.toThrow('SPEECH_DAILY_CHARACTERS');
+  expect(fetchMock).not.toHaveBeenCalled();
 });
 
 describe('POST /api/speak', () => {

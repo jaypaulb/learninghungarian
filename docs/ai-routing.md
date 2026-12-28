@@ -88,14 +88,19 @@ use up a learner's daily AI requests. So it has a limit of its own, **beside** `
 
 - `SPEECH_MONTHLY_CHARACTERS`: the characters that may be sent in a calendar month (UTC). **Default 0:
   spoken replies are off**, also those already bought. Anything but a whole number of 0 or more is off too.
+- `SPEECH_DAILY_CHARACTERS`: the characters that may be sent for one person in a day (UTC). Default 2000. Only
+  bought characters count: a kept clip still plays when the allowance is used up. With 0, nobody can buy a clip.
+  The ten typical replies of the measurement below are 47 characters on average, so 2,000 is about 40 replies: three
+  conversations of twelve turns, or the longest exam section (thirty lines, about 1,400) and a short conversation.
 - `ELEVENLABS_API_KEY`: without it, production answers 503. Elsewhere a silent clip is played, so no test calls ElevenLabs.
 
 Off, over the limit, or with ElevenLabs failing, `/api/speak` answers 503 and the page keeps showing the text.
-The log says which it was.
+The log says which it was. Over the person's own daily allowance it answers 429, and the page says that
+today's allowance is used up.
 
-**The limit is taken before the call**, in one update of the month's row in `speech_months`, so requests at the
-same moment cannot pass it together. A request that ElevenLabs turned away (400, 401, 402, 403, 404, 422, 429)
-is given back. Every other failure stays counted, because it may have been billed. To see the month:
+**Both limits are taken before the call**, in one transaction that raises the month's row in `speech_months` and the
+person's row in `speech_days`, so requests at the same moment cannot pass either together. A request that ElevenLabs turned away (400, 401, 402, 403, 404, 422, 429)
+is given back to both. Every other failure stays counted, because it may have been billed. To see the month:
 `SELECT * FROM speech_months`.
 
 **A clip is bought once.** The MP3 is kept in the table `speech_clips` under a hash of the request (text, voice,
@@ -104,9 +109,9 @@ for the same line at the same moment buy one. The table holds at most 200 MB, ab
 speech; the clips not played for longest go first. `backup` leaves their data out of its dump;
 the production stack's own nightly dump has them. The text is not stored.
 
-A learner may ask for 60 clips a minute, and nothing else limits one person: a single account could use up
-the month. **Give the server an ElevenLabs key of its
-own, with a credit limit**: the account also pays for the course audio.
+One person can use at most the daily allowance, so a month's limit of 20,000 lasts one person who uses it all ten
+days: choose the month's limit with the number of learners in mind. **Give the server an ElevenLabs key of its own, with a
+credit limit**: that is the hard stop, and the account also pays for the course audio.
 
 **The model** is `REPLY_MODEL` in `app/scripts/voices.mjs`, where the voices are too. Measured on 2026-12-28
 from the workstation, with the request the site sends. The first byte is timed for a reply of 200 characters,
