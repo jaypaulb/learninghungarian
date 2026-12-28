@@ -1,11 +1,16 @@
 /**
- * Provider-agnostic AI adapter (spec: Claude default, hybrid cost model).
- * Backends:
- *  - anthropic       — activates when ANTHROPIC_API_KEY is set (best quality)
- *  - openai-compat   — any OpenAI-compatible /v1/chat endpoint (Ollama on HAL;
- *                      free, self-hosted default)
- *  - mock            — deterministic, for tests; never a silent fallback in production
+ * Provider-agnostic AI adapter. Which model serves a job is decided in routes.ts, and every call
+ * is paid for through budget.ts. Backends:
+ *  - anthropic      — the Claude API
+ *  - openai-compat  — any OpenAI-compatible /v1/chat endpoint (such as Ollama)
+ *  - mock           — deterministic, for tests; never a silent fallback in production
  */
+import { release, reserve, settle } from './budget';
+import { AiUnavailableError, routeFor, type Job, type Route } from './routes';
+
+export { AiUnavailableError };
+export { aiAvailable } from './budget';
+
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
   content: string;
@@ -18,98 +23,124 @@ export interface ChatResult {
   provider: string;
 }
 
+/** The model answered with nothing, or only part of an answer. */
+export class AiReplyError extends Error {
+  constructor(stop: string) {
+    super(`the model gave no complete reply (${stop})`);
+    this.name = 'AiReplyError';
+  }
+}
+
+interface Reply {
+  text: string;
+  /** undefined when the provider reported no usage. */
+  inputTokens?: number;
+  outputTokens?: number;
+  stop?: string;
+}
+
 // 120s: Ollama cold-loads the model into VRAM on first request (~30-60s
-// observed on HAL) before generating.
+// observed on HAL) before generating. Must stay under the five minutes of budget.ts.
 const TIMEOUT_MS = 120_000;
 
-export class AiUnavailableError extends Error {
-  readonly reason = 'not_configured';
-  constructor() {
-    super('no AI provider is configured');
-    this.name = 'AiUnavailableError';
+const CUT_OFF = ['max_tokens', 'length', 'refusal', 'content_filter', 'model_context_window_exceeded'];
+
+/** Fixed wording only: a provider's error body or a failed request's message can repeat the key. */
+export class AiProviderError extends Error {
+  constructor(what: string) {
+    super(`the AI provider ${what}`);
+    this.name = 'AiProviderError';
   }
 }
 
-export function resolveProvider(): 'anthropic' | 'openai-compat' | 'mock' {
-  const forced = process.env.AI_PROVIDER;
-  if (forced === 'anthropic' || forced === 'openai-compat' || forced === 'mock') return forced;
-  if (process.env.ANTHROPIC_API_KEY) return 'anthropic';
-  if (process.env.AI_BASE_URL) return 'openai-compat';
-  // A real learner must never get the canned test reply.
-  if (process.env.NODE_ENV === 'production') throw new AiUnavailableError();
-  return 'mock';
-}
-
-export function aiAvailable(): boolean {
+async function post(url: string, headers: Record<string, string>, body: unknown) {
+  let res: Response;
   try {
-    resolveProvider();
-    return true;
-  } catch (e) {
-    if (e instanceof AiUnavailableError) return false;
-    throw e;
-  }
-}
-
-export async function chat(messages: ChatMessage[], opts?: { maxTokens?: number }): Promise<ChatResult> {
-  const provider = resolveProvider();
-  const maxTokens = opts?.maxTokens ?? 700;
-
-  if (provider === 'mock') {
-    const last = messages[messages.length - 1]?.content ?? '';
-    return {
-      text: `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`,
-      inputTokens: Math.ceil(last.length / 4),
-      outputTokens: 20,
-      provider
-    };
-  }
-
-  if (provider === 'anthropic') {
-    const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n');
-    const rest = messages.filter((m) => m.role !== 'system');
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    res = await fetch(url, {
       method: 'POST',
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: {
-        'x-api-key': process.env.ANTHROPIC_API_KEY!,
-        'anthropic-version': '2023-06-01',
-        'content-type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: process.env.AI_MODEL || 'claude-sonnet-5',
-        max_tokens: maxTokens,
-        system,
-        messages: rest
-      })
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(body)
     });
-    if (!res.ok) throw new Error(`anthropic HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    const data = await res.json();
+  } catch (e) {
+    throw new AiProviderError((e as Error)?.name === 'TimeoutError' ? 'timed out' : 'could not be reached');
+  }
+  if (!res.ok) throw new AiProviderError(`answered HTTP ${res.status}`);
+  return res.json().catch(() => {
+    throw new AiProviderError('sent a reply that could not be read');
+  });
+}
+
+/** Claude 5 models think unless told otherwise, and only Haiku lets thinking be switched off. */
+function claudeThinking({ model, thinking }: Route) {
+  if (!/^claude-[a-z]+-5/.test(model)) return {};
+  if (thinking === 'off' && model.startsWith('claude-haiku')) return { thinking: { type: 'disabled' } };
+  return { output_config: { effort: thinking === 'off' ? 'low' : thinking } };
+}
+
+async function call(route: Route, messages: ChatMessage[]): Promise<Reply> {
+  if (route.provider === 'mock') {
+    const last = messages[messages.length - 1]?.content ?? '';
+    return { text: `MOCK_TUTOR_REPLY: ${last.slice(0, 60)}`, inputTokens: Math.ceil(last.length / 4), outputTokens: 20 };
+  }
+
+  if (route.provider === 'anthropic') {
+    const data = await post(
+      `${route.baseUrl || 'https://api.anthropic.com/v1'}/messages`,
+      { 'x-api-key': process.env.ANTHROPIC_API_KEY!, 'anthropic-version': '2023-06-01' },
+      {
+        model: route.model,
+        max_tokens: route.maxTokens,
+        ...claudeThinking(route),
+        system: messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n'),
+        messages: messages.filter((m) => m.role !== 'system')
+      }
+    );
     return {
       text: data.content?.map((c: { text?: string }) => c.text ?? '').join('') ?? '',
-      inputTokens: data.usage?.input_tokens ?? 0,
-      outputTokens: data.usage?.output_tokens ?? 0,
-      provider
+      inputTokens: data.usage?.input_tokens,
+      outputTokens: data.usage?.output_tokens,
+      stop: data.stop_reason
     };
   }
 
-  // openai-compat (Ollama)
-  const base = process.env.AI_BASE_URL!; // e.g. http://ollama:11434/v1
-  const res = await fetch(`${base}/chat/completions`, {
-    method: 'POST',
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: process.env.AI_MODEL || 'qwen2.5:7b-instruct',
-      max_tokens: maxTokens,
-      messages
-    })
+  const data = await post(`${route.baseUrl}/chat/completions`, {}, {
+    model: route.model,
+    max_tokens: route.maxTokens,
+    reasoning_effort: route.thinking === 'off' ? 'none' : route.thinking,
+    messages
   });
-  if (!res.ok) throw new Error(`openai-compat HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
   return {
     text: data.choices?.[0]?.message?.content ?? '',
-    inputTokens: data.usage?.prompt_tokens ?? 0,
-    outputTokens: data.usage?.completion_tokens ?? 0,
-    provider
+    inputTokens: data.usage?.prompt_tokens,
+    outputTokens: data.usage?.completion_tokens,
+    stop: data.choices?.[0]?.finish_reason
   };
+}
+
+/** A token is at least one byte, so the byte count (plus framing) cannot be too low. */
+function maxInputTokens(messages: ChatMessage[]): number {
+  return messages.reduce((n, m) => n + Buffer.byteLength(m.content) + 16, 100);
+}
+
+export async function chat(messages: ChatMessage[], opts: { job: Job }): Promise<ChatResult> {
+  const route = routeFor(opts.job);
+  if (!route) throw new AiUnavailableError();
+  const reservation = await reserve(opts.job, maxInputTokens(messages), route.maxTokens);
+  let settled = false;
+  try {
+    const reply = await call(route, messages);
+    settled = true;
+    // Also for an unusable reply: the provider bills what it generated.
+    await settle(reservation, reply.inputTokens, reply.outputTokens);
+    if (!reply.text.trim() || CUT_OFF.includes(reply.stop ?? '')) throw new AiReplyError(CUT_OFF.includes(reply.stop ?? '') ? reply.stop! : 'empty');
+    return {
+      text: reply.text,
+      inputTokens: reply.inputTokens ?? 0,
+      outputTokens: reply.outputTokens ?? 0,
+      provider: route.provider
+    };
+  } finally {
+    if (!settled) await release(reservation);
+  }
 }

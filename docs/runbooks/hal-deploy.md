@@ -106,7 +106,8 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
 
    ```bash
    test -z "$(git status --porcelain)" && scripts/verify.sh
-   (cd app && npm run audio:pull && npm run audio:verify)
+   (cd app && npm run audio:pull && npm run assets:pull -- img)
+   (cd app && npm run audio:verify && npm run assets:verify -- img)
    ```
 
 2. Keep what is running now: the image, the compose files and a database dump, all under one `STAMP`.
@@ -239,7 +240,8 @@ so does an audio card without a text sibling. Reviews done before the rollback s
 clips answer 404. `audio:pull` needs `gh` with access to the private assets repository.
 
 ```bash
-(cd app && npm run audio:pull && npm run audio:verify)           # must pass: every clip present, with its checksum
+(cd app && npm run audio:pull && npm run assets:pull -- img)
+(cd app && npm run audio:verify && npm run assets:verify -- img)     # must pass: every file present, with its checksum
 on 'mkdir -p appdata/nyolc-static/files/audio appdata/nyolc-static/files/img'
 rsync -a --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
 [ ! -d app/static/img ] || rsync -a --info=progress2 app/static/img/ "$HOST:$STACK/appdata/nyolc-static/files/img/"
@@ -385,7 +387,19 @@ on 'docker exec nyolc node scripts/dict/import-kaikki.mjs --url https://kaikki.o
 
 It streams about 3 GB, takes several minutes, needs about 0.5 GB of memory and prints its
 counts at the end. It runs in one transaction, so a failure leaves the old data in place.
-Running it again with unchanged data does nothing (`--force` imports anyway).
+Running it again with unchanged data and importer does nothing (`--force` imports anyway).
+
+**Re-import needed:** a database filled by the first importer version holds wrong verb tags (false
+causatives among them). After deploying the corrected importer, run the command above again; its new
+revision makes it import even from the same file. Word ids, rank and level are kept.
+
+**After any import, restart the app.** The word look-up caches its results and reads the dictionary
+again only when it starts:
+
+```bash
+on 'docker restart nyolc'
+curl -fsS --retry 10 --retry-all-errors "$SITE/health"
+```
 
 To load the exact copy this release was built with instead (see
 [word-engine](../word-engine/README.md)):

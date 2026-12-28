@@ -3,6 +3,8 @@ import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { expectWithinBudget } from './helpers/perf';
 import type { Page } from '@playwright/test';
+import pg from 'pg';
+import { GRACE_MS } from '../src/lib/engine/exam-rules';
 
 const SAMPLE = '/exams/sample-how-it-works';
 const FIXTURE = '/exams/fixture-short-clock';
@@ -17,7 +19,7 @@ const seconds = async (page: Page) => {
 };
 /** Starts the exam or a section. The form loads a new page, and what is done before its scripts are attached is lost. */
 const start = async (page: Page, name: string | RegExp = 'Start the exam') => {
-  await page.getByRole('button', { name }).click({ timeout: 15_000 }); // the section before may still have to run out
+  await page.getByRole('button', { name }).click();
   await expect(clock(page)).toBeVisible();
   await waitForHydration(page);
 };
@@ -25,6 +27,25 @@ const finish = async (page: Page) => {
   await page.getByRole('button', { name: 'Finish section' }).click();
   await page.getByRole('button', { name: 'Yes, finish this section' }).click();
 };
+
+// The fixture's first section lasts a minute. No test waits for it, or has to be quicker than it:
+// they stop the pages' clock and move it, and the server's, to the moment they are about.
+const attemptId = (page: Page) => page.locator('input[name="attemptId"]').inputValue();
+const stopClock = async (page: Page) => page.clock.pauseAt((await page.evaluate(() => Date.now())) + 10_000);
+/** For every page of the test: to the moment when the clock of this one reaches 0:00. */
+const toZero = async (page: Page) => page.clock.fastForward((await seconds(page)) * 1000);
+/** For the server: the first section ended this long ago. */
+async function serverPastEnd(id: string, ms: number) {
+  const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await db.connect();
+  const { rowCount } = await db.query(
+    `update exam_attempts set state = jsonb_set(state, '{sections,quick,startedAt}', to_jsonb($2::text)) where id = $1`,
+    [id, new Date(Date.now() - 60_000 - ms).toISOString()]
+  );
+  await db.end();
+  expect(rowCount).toBe(1);
+}
+const handingIn = (page: Page) => page.getByText('Time is up. Handing in…');
 
 test('a visitor sees the hub and is asked to sign in to sit an exam', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL });
@@ -55,8 +76,11 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
   const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer') && r.request().postData()!.includes('"beer":"sört"'));
   await page.getByLabel('Question 2: your answer').fill('sört');
   await saved;
+  // The matching question is saved after each choice. Reloading before the last save is in could lose it.
+  const matched = page.waitForResponse((r) => r.url().endsWith('/run/answer') && /"greetings":\[\d+,\d+,/.test(r.request().postData()!));
   await page.getByLabel('Jó reggelt!', { exact: false }).and(page.locator('select')).selectOption({ label: 'Good morning!' });
   await page.getByLabel('Jó éjszakát!', { exact: false }).and(page.locator('select')).selectOption({ label: 'Good night!' });
+  await matched;
   await expect(page.getByTestId('feedback')).toHaveCount(0);
 
   // A reload keeps the answers, and the clock goes on from where it was.
@@ -104,14 +128,26 @@ test('the sample exam from start to result', async ({ page, baseURL }) => {
 });
 
 test('the clock hands a section in at zero, and a recording plays only as often as stated', async ({ page, baseURL }) => {
+  await page.clock.install();
   await page.goto(`${FIXTURE}/run`);
   await expect(page.getByText('This part is not available yet')).toBeVisible();
   await start(page);
+  const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer'));
   await page.getByLabel('Question 1: your answer').fill('kávét'); // one of the accepted answers
+  expect((await saved).ok()).toBe(true);
 
-  // Four seconds later the section has been handed in as it stood.
+  // At zero nothing more can be typed. After the grace time the section is handed in as it stood.
+  await stopClock(page);
+  await expect(page.getByLabel('Question 1: your answer')).toBeEnabled();
+  await toZero(page);
+  await expect(clock(page)).toHaveText('0:00');
+  await expect(page.getByLabel('Question 1: your answer')).toBeDisabled();
+  await expect(handingIn(page)).toBeVisible();
+  await serverPastEnd(await attemptId(page), GRACE_MS + 1000);
+  await page.clock.fastForward(GRACE_MS + 1000);
+  await page.clock.resume();
   await start(page, /^Start “One play”/);
-  const attempt = await page.locator('input[name="attemptId"]').inputValue();
+  const attempt = await attemptId(page);
   const play = (accountId?: string) =>
     page.request.post(`${FIXTURE}/run/play`, {
       headers: { Origin: baseURL! },
@@ -146,18 +182,38 @@ test('/exams is accessible', { tag: '@a11y' }, async ({ page }) => {
 });
 
 test('two tabs: the last answer typed in one is not cut off by the other handing in at zero', async ({ page, context }) => {
+  await page.clock.install(); // one clock for both tabs
   await page.goto(`${FIXTURE}/run`);
   await start(page);
   const other = await context.newPage(); // left alone, so it has nothing of its own to hand in
   await other.goto(`${FIXTURE}/run`);
+  await waitForHydration(other);
+  const handedIn: string[] = [];
+  context.on('request', (r) => void (r.url().endsWith('?/finish') && handedIn.push(r.url())));
 
-  // The answer is still on its way when both clocks reach zero.
+  // The answer is still on its way when the other tab's clock reaches zero.
+  let arrive = () => {};
+  const held = new Promise<void>((resolve) => (arrive = resolve));
   await page.route('**/run/answer', async (route) => {
-    await expect(clock(other)).toHaveText('0:00', { timeout: 10_000 });
+    await held;
     await route.continue();
   });
+  await stopClock(page);
   await page.getByLabel('Question 1: your answer').fill('sört');
+  await toZero(other);
+  await expect(clock(other)).toHaveText('0:00');
+  await expect(handingIn(other)).toBeVisible();
+  expect(handedIn).toEqual([]);
 
+  // It arrives within the grace time, and counts.
+  const saved = page.waitForResponse((r) => r.url().endsWith('/run/answer'));
+  await serverPastEnd(await attemptId(page), 0);
+  arrive();
+  expect((await saved).status()).toBe(200);
+
+  await serverPastEnd(await attemptId(page), GRACE_MS + 1000);
+  await page.clock.fastForward(GRACE_MS + 10_000); // the tabs' clocks differ by what each took to load
+  await page.clock.resume();
   await start(page, /^Start “One play”/);
   await finish(page);
   await page.waitForURL(/\/results\/[^?]+$/);
@@ -168,10 +224,11 @@ test('two tabs: the last answer typed in one is not cut off by the other handing
 test('a learner is told when an answer is too late to count', async ({ page }) => {
   await page.goto(`${FIXTURE}/run`);
   await start(page);
+  const id = await attemptId(page);
   await page.route('**/run/answer', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 8000)); // past the section's end and the grace time
+    await serverPastEnd(id, GRACE_MS + 1000);
     await route.continue();
   });
   await page.getByLabel('Question 1: your answer').fill('sört');
-  await expect(page.getByRole('alert')).toContainText('was not counted', { timeout: 20_000 });
+  await expect(page.getByRole('alert')).toContainText('was not counted');
 });

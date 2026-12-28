@@ -59,7 +59,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
       .trim()
       .split('\n')
       .map((l) => JSON.parse(l))
-      .filter((d) => d.word !== 'ló')
+      .filter((d) => d.word !== 'ló' && d.word !== 'házban') // a page for the form would bring it back
       .map((d) => {
         if (d.word !== 'ház' || d.pos !== 'noun') return JSON.stringify(d);
         const forms = d.forms.filter((f: { form: string }) => f.form !== 'házban');
@@ -74,5 +74,29 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(words.rows.map((r) => r.lemma)).toEqual(['ház', 'ló']);
     expect(await forms('házban', 'ház')).toEqual([]);
     expect(await forms('házakban', 'ház')).toHaveLength(1);
+  }, 120_000);
+
+  it('does not make entries of pages for one inflected form, and keeps their spellings', async () => {
+    // Made-up words, so that the expected rows are only these.
+    const line = (word: string, extra: object) => JSON.stringify({ word, pos: 'noun', lang_code: 'hu', ...extra });
+    const page = (word: string, of: string, tags: string[]) =>
+      line(word, { senses: [{ glosses: ['x'], tags: ['form-of', ...tags], form_of: [{ word: of }] }] });
+    const stats = await importDictionary(client, [
+      // Pages may come before their word.
+      page('qqban', 'qq', ['inessive', 'singular']),
+      page('qqnak', 'qq', ['dative', 'singular']),
+      page('zzt', 'zz', ['accusative', 'singular']),
+      line('qq', {
+        senses: [{ glosses: ['a word'] }],
+        forms: [{ form: 'qqban', source: 'declension', tags: ['inessive', 'singular'] }]
+      })
+    ]);
+
+    expect(stats).toMatchObject({ entries: 2, formPages: 2, attached: 1 });
+    const live = await client.query("SELECT lemma FROM dict_entries WHERE retired_at IS NULL ORDER BY lemma");
+    // qqban and qqnak are pages; zzt is kept, because its word is not there.
+    expect(live.rows.map((r) => r.lemma)).toEqual(['qq', 'zzt']);
+    expect(await forms('qqban', 'qq')).toEqual([['inessive', 'sg']]);
+    expect(await forms('qqnak', 'qq')).toEqual([['dative', 'sg']]);
   }, 120_000);
 });

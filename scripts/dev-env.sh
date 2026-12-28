@@ -34,6 +34,8 @@ if [ -n "$LH_TTS_ADDR" ]; then export TTS_BASE_URL="http://$LH_TTS_ADDR"; else u
 # Signs `npm run dev` in. test-stack.sh removes it, because the tests need visitors.
 export DEV_USER_EMAIL=dev@example.com
 export AI_PROVIDER=mock STT_PROVIDER=mock AUTH_RATE_LIMIT=off IMPORT_DRAFTS=1
+# The whole site's AI requests in a day. Test runs share a database and add up, so there is no limit here.
+export AI_GLOBAL_DAILY_LIMIT=1000000000
 # The areas that are switched on in the menu, comma-separated (app/src/lib/features.ts). A package
 # that builds one adds its name after the dash: "${PUBLIC_FEATURES-read,practice}".
 export PUBLIC_FEATURES="${PUBLIC_FEATURES-exams}"

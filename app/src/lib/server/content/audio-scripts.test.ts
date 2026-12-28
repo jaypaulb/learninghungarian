@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // plain-JS modules shared with the scripts
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { unpack } from '../../../../scripts/audio-bundles.mjs';
+import { unpack } from '../../../../scripts/asset-bundles.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { loadManifest, sha256File } from '../../../../scripts/audio-manifest.mjs';

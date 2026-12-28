@@ -86,7 +86,8 @@ export function mapTags(source) {
 /**
  * @typedef {{ form?: string, tags?: string[], source?: string }} SourceForm
  * @typedef {{ name: string, args?: Record<string, string> }} Template
- * @typedef {{ word?: string, forms?: SourceForm[], inflection_templates?: Template[] }} Entry
+ * @typedef {{ tags?: string[], form_of?: { word: string }[] }} Sense
+ * @typedef {{ word?: string, senses?: Sense[], forms?: SourceForm[], inflection_templates?: Template[] }} Entry
  * @typedef {{ form: string, tags: string[], rawTags: string[], uncertain: boolean }} Form
  */
 
@@ -182,9 +183,15 @@ function templateForms(args) {
     const match = /^(\d+)(-alt|-elt|-2po)?$/.exec(name);
     if (!match) continue;
     // "-2po" is the -lak form of the block that starts at that number.
-    const n = Number(match[1]);
-    const cell = match[2] === '-2po' ? CELLS.get(n)?.map((t) => (t === '1sg' ? 'object-2nd' : t === 'indefinite' ? '1sg' : t)) : CELLS.get(n);
+    let n = Number(match[1]);
+    // Four templates (eszik, ...) have no 192 and number the last five cells one too high.
+    if (n >= 193 && n <= 197 && !args['192'] && args['197']) n -= 1;
+    // Cell 83 is filled for every verb but printed only where a causative is declared.
+    if (n === 83 && !args.caus && !args.fullcaus) continue;
+    let cell = match[2] === '-2po' ? CELLS.get(n)?.map((t) => (t === '1sg' ? 'object-2nd' : t === 'indefinite' ? '1sg' : t)) : CELLS.get(n);
     if (!cell) continue;
+    // The second spelling of the definite conditional 1pl (-nók/-nők) is the archaic one.
+    if ((n === 42 || n === 142) && match[2]) cell = [...cell, 'archaic'];
     // The template is also given cells that its flags keep out of the printed table.
     if (args.intrans && (match[2] === '-2po' || OBJECT_CELLS.has(n) || (n === 4 && !args['future-participle']))) continue;
     if (args.impers && cell.some((t) => ['1sg', '2sg', '1pl', '2pl'].includes(t))) continue;
@@ -194,6 +201,28 @@ function templateForms(args) {
     cellWords(value).forEach((w, i) => out.push(form(w, cell, [], shorthand && i > 0)));
   }
   return out;
+}
+
+/**
+ * The source also has a page for a single inflected form ("inessive plural of ház"): every meaning
+ * says "form of", and there is no table of its own. A comparative or verbal noun with a table is a
+ * word in its own right. Returns the words it is a form of, each with the page's spellings (the
+ * others on its head line marked `alternative`), or null for a real word.
+ * @param {Entry} entry
+ * @returns {{ lemma: string, form: Form }[] | null}
+ */
+export function formPageOf(entry) {
+  const senses = entry.senses ?? [];
+  const table = entry.forms?.some((f) => f.source === 'declension' || f.source === 'conjugation');
+  if (!entry.word || table || !senses.length || !senses.every((s) => s.form_of?.length)) return null;
+  const word = entry.word;
+  const others = [...new Set(entryForms(entry).map((f) => f.form))].filter((w) => w !== word);
+  return senses.flatMap((s) => {
+    const { tags, rawTags } = mapTags((s.tags ?? []).filter((t) => t !== 'form-of'));
+    const forms = [form(word, [...tags].sort(), rawTags)];
+    for (const other of others) forms.push(form(other, [...new Set([...tags, 'alternative'])].sort(), rawTags));
+    return (s.form_of ?? []).flatMap((of) => forms.map((f) => ({ lemma: of.word, form: f })));
+  });
 }
 
 /**

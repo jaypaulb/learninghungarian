@@ -54,6 +54,21 @@ describe('gold set: verbs', () => {
       !tags.some((t) => ['archaic', 'potential', 'causative', 'future', 'verbal-noun', 'alternative'].includes(t)) ||
       tags.includes('future-participle');
     expect(produced(verb, 'verb', covered).sort()).toEqual(expected.sort());
+
+    // The derived and archaic analyses that the set above leaves out.
+    const only = (...wanted: string[]) => (tags: string[]) => wanted.every((t) => tags.includes(t));
+    const check = (cells: string[] | undefined, tags: string[][], keep: (tags: string[]) => boolean) =>
+      expect(produced(verb, 'verb', keep).sort()).toEqual(analyses(cells, tags).sort());
+    check(lines.caus, [['causative']], only('causative'));
+    check(
+      lines.acond,
+      [['1pl', 'definite', 'archaic', 'conditional', 'present']],
+      (tags) => only('archaic', 'conditional')(tags) && !tags.includes('potential')
+    );
+    if (lines.apot) {
+      const past = PERSONS.map((p) => [p, 'definite', 'past', 'archaic', 'potential']);
+      check(lines.apot, past, only('definite', 'past', 'archaic', 'potential'));
+    }
   });
 });
 

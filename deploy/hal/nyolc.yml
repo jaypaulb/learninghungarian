@@ -12,7 +12,7 @@
 #   DATABASE_URL            required
 #   GITHUB_FEEDBACK_TOKEN   feedback becomes GitHub issues; without it, it is only logged
 #   SMTP_PASS               outcome emails; without it, they are only logged
-#   ANTHROPIC_API_KEY       AI tutor; without it and NYOLC_AI_BASE_URL the tutor says it is unavailable
+#   ANTHROPIC_API_KEY       AI tutor; also needs NYOLC_AI_MONTHLY_BUDGET_USD above 0
 #   ADMIN_EMAILS            administrators, comma-separated; the app has a default
 # Never name one of these under `environment:` as well: an empty value there wins over the file.
 
@@ -39,10 +39,15 @@ services:
       ORIGIN: ${NYOLC_BASE_URL}
       # serve audio from another address; empty = this site
       PUBLIC_AUDIO_BASE_URL: ${NYOLC_AUDIO_BASE_URL:-}
-      # AI tutor through an OpenAI-compatible service
+      # AI tutor backend: none until one is named. A Claude key (secrets/nyolc.env) also needs a monthly
+      # cap above 0; a local server also needs NYOLC_AI_MODEL.
       AI_BASE_URL: ${NYOLC_AI_BASE_URL:-}
       AI_MODEL: ${NYOLC_AI_MODEL:-}
       AI_DAILY_LIMIT: ${NYOLC_AI_DAILY_LIMIT:-100}
+      # per-job routing, prices and the monthly money cap (docs/ai-routing.md); cap 0 = no paid calls
+      AI_ROUTES: ${NYOLC_AI_ROUTES:-}
+      AI_PRICES: ${NYOLC_AI_PRICES:-}
+      AI_MONTHLY_BUDGET_USD: ${NYOLC_AI_MONTHLY_BUDGET_USD:-0}
       # visit counting (umami.yml); off unless both are set
       PUBLIC_UMAMI_URL: ${NYOLC_UMAMI_URL:-}
       PUBLIC_UMAMI_SITE_ID: ${NYOLC_UMAMI_SITE_ID:-}

@@ -17,7 +17,7 @@ COPY --from=build /app/drizzle ./drizzle
 COPY scripts ./scripts
 COPY content ./content
 # the content importer checks audio against the manifest, not the files
-COPY audio-manifest.json ./
+COPY audio-manifest.json image-manifest.json ./
 COPY static ./static
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh
