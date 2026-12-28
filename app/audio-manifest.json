@@ -57,21 +57,6 @@
     "voice": "m2",
     "sha256": "d593d881b1b280c33852198ccdc380415075d2ef39447c307a84edcbeae6b87a",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "4f5566cb6cf2e808bbf6cf1bc1f6869b298b2681a25a9c66ead0080dd8b66369",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "68426b185ad521d2bc2240df9cec21548ca552c8f98a95fd135f2d7e5ddc2d12",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d91b54cde093bfff2c78884fe246dde7a404f91633e919f5647817b0b58f2c7a",
-    "qa": "pass"
    }
   ]
  },
@@ -505,21 +490,6 @@
     "voice": "m2",
     "sha256": "1e915d613657c61f6ab979437e43154022151efd3cddc6b497217e597db533e1",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8d56d6a5296bc18e4016b2fd81c92a648eb5a46dd771a76a2a4171f9d470a94e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f14874fc681458edbdfbcd769088931e76e21a720377364a3d00898d47040105",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "50786120d41d9aaf9761d5162dcc7945ef1e41b3bfd0c4ac4f4c43ce735a33e6",
-    "qa": "pass"
    }
   ]
  },
@@ -618,24 +588,6 @@
    {
     "voice": "m2",
     "sha256": "512b3e7dd3beac3431e97ce0e58c68140a8a5d704fa2ae949af26515eae1ce7b",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e5e5bdc255e6556360b5fe23a23b2587e7b31fe5245525ac401a6f2ca89fa1b4",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2e2794fafc6b3705e90c199adc672ed473944806b9e1e8f6e7950c0f14c72578",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "bb630cf492cdd1970bd853fdba1b04f4155b6be60e884dfe2a09f41a1c2fbebe",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
@@ -937,21 +889,6 @@
     "voice": "m2",
     "sha256": "aa6df52b1f1f711a29a8195bf2387f66a297ae27f4ca2861fa8123dac92bfc0e",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "1e6f1189ab5bb940f808d8c587f8cfa4ac52824b35bfad750efb2a2f278562ce",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "46873349e8d0af87f5142910b6d4edf878155a68f673a37cd3318a6bb8aa9a19",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d11f7198881f5aa9dd19c87b75b62debeca00d8cd75f484e999cf8cce2e9d1bc",
-    "qa": "pass"
    }
   ]
  },
@@ -1083,21 +1020,6 @@
     "voice": "m2",
     "sha256": "9de5786b28ba8b9c65b9cbf310347bf5b46148af23bd71aa5fd17212fd134cf2",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7be77e4fd6c70277d4df769b7e607ad50d8c26da8e5738a1ba49f93859756ee7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "dac05212c0a27e85f8d005356a6831dcd0b17ad7fd3dab56bee7cda8f08696a7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "1f2b341175c76250541da7543e580077e119aedcfb3f3076546b53fe62ebd759",
-    "qa": "pass"
    }
   ]
  },
@@ -1224,21 +1146,6 @@
     "voice": "m2",
     "sha256": "c20b62a864b900367b80e9744b93297ec8679765780805f762a2cc3b7f5eef65",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8d46d1657d90068ff893833ad504e0040a6a8189dd6da7ec1d245d69832cbc6c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "af7a6f0896f2bb86c8379d120b0dec575e57f080be4e05113d850668d82b0812",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d3a2f5dccf50e161474e1bdf04adb036868f8c4a28da3f9886174a1514035af5",
-    "qa": "pass"
    }
   ]
  },
@@ -1274,24 +1181,6 @@
    {
     "voice": "n",
     "sha256": "4e93bb48508c0a6f4b3b988ad9cce12ed7ee4a49f9a3eff5345a15a1312cb076",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "626c3e5959289cc4dcad00ec6baa691019a81da6574e4dac828dcf697e48fbfa",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f162ee9a804e62c9756947e569a0ed69be497ba19da7d68fb4a77012e4096dd9",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d76b2c39f892a71c78a63dca87a49ff1dc605829375ebed2950eafa7cd9d62fc",
-    "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
   ]
@@ -1387,21 +1276,6 @@
    {
     "voice": "m2",
     "sha256": "77ae483cd8c23cd55ef7b1bacdb24519ecd3eeefb7c37485d0952b82134f6b22",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c5c15f089ae165ed0e98bb55ee988f12b2665153160276e2fb0c5cb3aeb11a03",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "736b84ad78d33b47d615aa817651b3a15399ffadb9064ff4d89adc4a13ac9eee",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "3b83d5dbc28e572d9f60c5cab86b575107a69e69d3cd5b4f491127ade27acf29",
     "qa": "pass"
    }
   ]
@@ -1586,21 +1460,6 @@
     "sha256": "80761ba2888b80691c9a4e9a3b5da83ab77c4eef1dc9a0bd7c4881572a2d0fdc",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f2f8a05e46d8ed848fac4ca7838c225436e53848502632519c17cda2edc4d337",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "9aaa64950e066c2cdc9d06655ea412d175ac662bac227b0011c3f39957729058",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "cf3b009c0215532f1a331569daac20000505e3efb254d2216025a01bbaff817f",
-    "qa": "pass"
    }
   ]
  },
@@ -1775,21 +1634,6 @@
     "voice": "m2",
     "sha256": "9864061c91aaca2154b707edea109f3cee6067fa17bfce788138f17f2eced0f4",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9a0258a5a594634bea27af61aa994820642a14d3aff17dbf21b283ebd17eb5af",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "5993c74948b1e1870714728d892348ccf415b7df210440b0e78100e8540bd325",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5c8f3f33c05eee33dcb7471e21cfff5d1cd066e0ced14dbf2a8a3fbf9fd3a9ef",
-    "qa": "pass"
    }
   ]
  },
@@ -1816,21 +1660,6 @@
    {
     "voice": "m2",
     "sha256": "189215cee175ed6df127c5df5404a4f20eac30ffeed76cfbf2b61970ac846634",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9a45590fc8c76c09f68f2a928d4629d7cde3620980492222bcca8ba8bdf52d72",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "8d81ccf8c7ef2c6624cd019fa5382e73fd44fc78287876bbaf6fa1feebb37a6c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4a0e6ce7f7575b15d4a687ccc285a246d94a21746cc84371d309b8f14ea1166e",
     "qa": "pass"
    }
   ]
@@ -1859,21 +1688,6 @@
     "voice": "m2",
     "sha256": "1c4c6d06c94d4e3f1a12981bed51e1bbe17b7368e8a6585779452f87e3ce6ce2",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e10970cc01f54e406ed3616f3cdd374dbc7509d928b17278e3c3a83aa7151d2e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "039c5f2ce914635dc71bf94dd2267c52d45477f74c9d30015dae3daec251055e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "58f528dc889ad8ece3db021124982696e434c46ef384ec71875f78b540fa934a",
-    "qa": "pass"
    }
   ]
  },
@@ -1900,21 +1714,6 @@
    {
     "voice": "m2",
     "sha256": "752052e24b0ef30c50db5d0e15b8d371b0ca913af9600a077810791819d25280",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "91040b0b913add0df97a5a257c46904f8f57eeaf53bc2304fae685f585ee054e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "64843275844fff8280f9f82075b2306558c98899838b6edc0f18580f0742c864",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "df1e5fd873c2ec072e3bed555e74681f18f33fbe702de5c10ec3573bec728c25",
     "qa": "pass"
    }
   ]
@@ -1951,24 +1750,6 @@
    {
     "voice": "n",
     "sha256": "3962df256f7d1ae27787ed4e24475a4b91ee7f7188bffd1a7cd6c90c59e72086",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "2a37e66946ce0448a9cc82d4a7ba0879d61810f4fe0ff9d4ffeff184c763bc46",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c9e876bd47ee795f1265f49e42a9b60b1a92901e069052c12986b588f1016347",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "1fb989f0f04946088c064d969c341a61b51e44a684d35e22761962e539278fdf",
-    "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
   ]
@@ -2064,21 +1845,6 @@
    {
     "voice": "m2",
     "sha256": "70bc87aa4057ab96f8e1513a44ac856eb4de0663b9cca1b5911c6746dc83b61f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "42f0501d37d0418af7cd3fc69be502d94620ddfc400880ff2a4ff7a2b878bb02",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d382337760cda4b689ea187a29842ad993843295ca84361bc851e99ed63ab00b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "c5db999dc5e474d7069b3013eae99353568d883c0ca02502ac07de4cf72d6f59",
     "qa": "pass"
    }
   ]
@@ -2306,21 +2072,6 @@
     "voice": "m2",
     "sha256": "fdd96c22dd2143178bf6548546f86f19f8e795585ce2b0d12c711397f0aa7ddd",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8ad2bfa92eb31f7ada32782cee1da48a4a139eb5ae656867fb2735f98f7aea07",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2e76ee714eef1dc5f49e9bfe8b8e69470b7887d2abe5363fe89449540ba40c61",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "21d16e2015394f50d162febefd663b4477c6c8eee28b3f58a19992a0795f312b",
-    "qa": "pass"
    }
   ]
  },
@@ -2364,21 +2115,6 @@
    {
     "voice": "m2",
     "sha256": "868fa8792b7ebc88ec6ef166d6bedd039d6419192acc3fdcde89179cb0c4941c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "95bff7f35d0b0b6202ce68d590114117727b42c618b6569ba08abcf24b86b34e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2d35c05c82a14a752caf54469ab6b13fa8c676e4546389d8c798cf1702c3827b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5ceea3902a39c0d3ec17cedbe9c18841afb14daa5e1bb84a086b63d235725d84",
     "qa": "pass"
    }
   ]
@@ -3442,21 +3178,6 @@
     "voice": "m2",
     "sha256": "05084805d46823fd735167f355944ca374d92ceafbe86ddc60d81a57b4d7d5db",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fda3e9b7fbb18f237eab753afb5b043cc618ad99cdb54e0e632ff0e1b712d387",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "83399cdea820638eccc121c5c0097dc361e1cba795e8128a47ec403b1ae206ba",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d430c53dd16224bc047a716d0dd17b977c3e4e21ef787de1cfc6bcaf0274d805",
-    "qa": "pass"
    }
   ]
  },
@@ -3617,21 +3338,6 @@
     "voice": "m2",
     "sha256": "165823138dd27a2521fc787d154f94a71b7acfa33c760e22bc61c3e467d3c3d5",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a6d5a98850e146d6427330f3e63d8993c36c3334e19b5d582198d9fddd3e3672",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "222d90af9e20ac16a5ee42d782c593fc90fda71b8944971f52979892ddbc7f27",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "85c84d7dc269299269f364654436f6248a77516fc792ca07d294ac11a1051517",
-    "qa": "pass"
    }
   ]
  },
@@ -3692,21 +3398,6 @@
    {
     "voice": "m2",
     "sha256": "255b278e6c2d84220cd52a0867a672ef6c21172ca7b975c245ffa63f1bb72180",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8e1a0cbee89c2ce1eb467a1ba1fe136040fe407eef33e8607ee533345446613a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "649c8bc72feb79e8c93210946169bb4aa10a327a12391136ef67adc444a2a24b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "536902fc9a1cc622b303ec5c6d7280289206db0d5aa976525aef3b5148502cd7",
     "qa": "pass"
    }
   ]
@@ -4058,21 +3749,6 @@
     "voice": "m2",
     "sha256": "336b14a0db7b600b9cbe4400273a787838c9a641adea191f990923af43f12779",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b61b47a4523421005c2b16b7a387f428e4c17a01a07080ebf2374fd1cf08309f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "217d12dfec5604fd105ee52c3d10c5dda3939359665f276944406647dcd68704",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b261600bf2a4f402cbfaaf4fd1307c742ac56db20e3f9d95cf0521fa7b620206",
-    "qa": "pass"
    }
   ]
  },
@@ -4111,21 +3787,6 @@
    {
     "voice": "m2",
     "sha256": "1ef0a88c851f1bd3524578283194e67cd4de7fc00c9102a6ff30c737472bc631",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "2987e2ffeb8ef81534560e6cdde062924c5e7b1ee3e2f59abc3b4bb47fb8b06d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2897aac9fe4169132f567bd11022db8fecbd3658311a2be5045fd5aebca639c9",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "317781fb1f9a491601e1d5670a6083754605719b6b8172dae8a5c3a200142638",
     "qa": "pass"
    }
   ]
@@ -4919,21 +4580,6 @@
     "voice": "m2",
     "sha256": "1da5955eb8e4a3e738f863f6f52d8120168259700e6f5537c99c72ce798aebe2",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "384928cf34a78c50c275541a56a503c078423053c097a2d6c65ee9b7c213701c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6670f98c276a9582fa5e7a395d1bcba0f8eed031d8d802467fa6789ccc3b5ccf",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "66c36b75a63ba2c961bc0851a152e454ac17ea4bfad802edbfef8a20086a2394",
-    "qa": "pass"
    }
   ]
  },
@@ -5115,21 +4761,6 @@
     "voice": "m2",
     "sha256": "cc13c50c9bb2057760c18d85bc97bb3f220386ede27ab46aef22fb9bab64f106",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d24010a83c410783bbdf3cfc080ae3d3abb188eef454ada609a1a95af53b6566",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6d1c74b99ba95a29dff9a87e6517b4fbf2e1a028173e34e184f3257910a471fe",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "0eba8c8f58b4122a674168330bc559684e39f1c2339e91a2e493107509f3907e",
-    "qa": "pass"
    }
   ]
  },
@@ -5303,21 +4934,6 @@
     "voice": "m2",
     "sha256": "624761188ec6bdd1d017ff276a859d52052c516bbe8a961221a6fd45cedebcad",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7e414fec1b7dd95c1dbd59e6dd68a0fa9a6a9ad6ab103316317117812724da0f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "42fa34c992d3c6ce571eabdab7f77ba37cfd9bd8a3bad5c4493754e2106f0af7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "eddf3a2354d67868a64c4233544f9b82f64b76cf21f2797ae228310842b78f6a",
-    "qa": "pass"
    }
   ]
  },
@@ -5395,21 +5011,6 @@
    {
     "voice": "m2",
     "sha256": "470b68d115ce4d1469a6b8bc11e0f896a4864e5bca5f5d7ee4621ceeb08e2eb1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "94591dd2dc3ed1b754e52ba3a7e93d0d5ae1cf34a061b3d6f210fddabbed6fda",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "13fbb40c933d700930844eccbe46e61660a0bfa350f3ea1760058bb097caef07",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8a7a64c633f27a3c8cce77c8669638c627ee28c107912c3c1f1d4d55c46d5d2b",
     "qa": "pass"
    }
   ]
@@ -5512,21 +5113,6 @@
    {
     "voice": "m2",
     "sha256": "27a9a6297f1ec64013fee981f4bd2187d798e3fc36c3832458eebed5bd033081",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "820488a3562ed7b425ef8792ae47b778294deabab4f92b07a25d995fecf4345e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c55f1c7062dc65e9067c20d6cd0a62e8a07f0b9941b9b93cc959e58060fd8c7d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b541784cbf78b99b6af6a26a87842e946d29471479da9e108ca6b2c8ac5d9f20",
     "qa": "pass"
    }
   ]
@@ -5926,21 +5512,6 @@
     "voice": "m2",
     "sha256": "301cd05dd231a84e4f0661e998c96bf5e4c3b76a80c80d692f9370960714afeb",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e304e207192d694ad4265a8f20debb166c449aa0feb74c700f591f4f481b8bac",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "5f4bb2ff99abf388944fb5c8656c7bc488f43ec611c8d2ee400a8c4bbe93c025",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8286c7d919f0983cc9530fb3e5e540b6903e0266d71d2dce6601fd41c72ed25f",
-    "qa": "pass"
    }
   ]
  },
@@ -6030,21 +5601,6 @@
    {
     "voice": "m2",
     "sha256": "fd620b5511392b73e2cfbf488de1c666a555e1553d22b7fa9e7049e150084437",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "475ef0fa120153c3275d16c71c6f923c367335c59bb9dcc3a23c92f062dd087d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c731cb5af8e775e835144ef8ffe15f7393c22e25461a61ccc37ee138ae5c0972",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7ed71fc6deaac9172cbc3bf83ba5e8b8c38a4b6165b6c81ade033e84aa79b06d",
     "qa": "pass"
    }
   ]
@@ -6237,21 +5793,6 @@
     "voice": "m2",
     "sha256": "83edc593f67f7548e35f9f16934bcb9426826d77cc3383953863761e3a5824ca",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d39c0565363de8056712894b044ade1d3076329b85d4986cfc9cba3f11a26d7d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "e0b69c52084ab6a1f8065a68e388a0f896d315ef2491ec169aca1a96d03688bb",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "6e42e2c5c43dcf983a487805dcfc1d71bbd360ad6334db2c1cdf7c011bec1303",
-    "qa": "pass"
    }
   ]
  },
@@ -6278,21 +5819,6 @@
    {
     "voice": "m2",
     "sha256": "dbf512c2403f239f9aa458b6f7a792a37a2ae89bcb2f85912990bdea4b859bfb",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "ab306059300d0836d8556a9082ff7052757cd98cbe564c088d2d986ddae86a40",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2018ebacea617e67a48e1485849a69e5dc3dea6ffdb43d0ce1de5010623e5392",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7ea72cf35ff33c80afc542bac3bc60ac3016ba9cd191b42c0150dd3d4bdca895",
     "qa": "pass"
    }
   ]
@@ -6406,21 +5932,6 @@
     "voice": "m2",
     "sha256": "8262112472f2d27846f9df2e69e5452eddad75daaba671f097c71499d709ff3e",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fe9b9d5d631cea1b325bc871824ba69ca41b9a2b23ca452a4c0cd89f055897ad",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "217149d31a3eaf1ca3b45ad512413bf6b81862526efd322355c81ee4b8571399",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "917a84d2083c81e4fe438d250cbfca760504a0f638094564c5f62a2cf724f084",
-    "qa": "pass"
    }
   ]
  },
@@ -6476,21 +5987,6 @@
    {
     "voice": "m2",
     "sha256": "ea4cc5bf81fecd0b804233c8cad0dda741d346682d7f8e643865e23a410c7217",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "2d37beb82b1ebb683b6a30cbc19280d426d15d06f2f0ebe5ff05fcd1498ba7f6",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "049df39d91c7d8b76307a633e8a1a5a6e73e5c618dacec892d48c19da5353f3c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "f3bfbc6234594a280b180ccc8188d504a90f6444c7debd77ced1fd0635121798",
     "qa": "pass"
    }
   ]
@@ -6584,24 +6080,6 @@
     "sha256": "615ee4499501af310ae70bdd3807c593dcfb46df873ba1950b1ed248e3077d89",
     "qa": "pass",
     "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "09e99c2ba180287bbbf705dd6093b6c1e5e35e3a1fb9aa1a2a665554204613e2",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6e08b3c6953104e372f33f1224c0e94410fcf56a58491566282a4096cd397d47",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "18d8cb3f666761294f8ff6de7c855716807f66473d9d1d52e69bb81138e5f27b",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
    }
   ]
  },
@@ -6628,21 +6106,6 @@
    {
     "voice": "m2",
     "sha256": "f1b16e17590a46ceff7e9f36f3c1b59d4d00e73a674941239c7dab17a692902e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "0e1beec56baa0ecba8a8592ee17fef79758bbaf1b6c442562494b0ae6a6b62d4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "4249c6b81049e18d27810b224b682c132af6430bf576bcf59f0ec7758da0ab1f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4f747485258f6c595259300fb2ec06a97af11cdb656035602f34364e7c043c9c",
     "qa": "pass"
    }
   ]
@@ -6705,21 +6168,6 @@
     "voice": "m2",
     "sha256": "4dfeb01c3e864322d57fbf4f4ddd9965362f1b4f7bd1794eeb0a3b94a5595e60",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "ede61a7e5c4588f9b5359888d2104b1032a4bd15dd3f0e61261929890f09a324",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "fd502ac3406e6706575809177cb67aa883c425e9f02e9e4343f31503e6680ee4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7a768e5814be551a2f4e303971ec6b9572d0323bed6b823ae4863e396f51814e",
-    "qa": "pass"
    }
   ]
  },
@@ -6763,21 +6211,6 @@
    {
     "voice": "m2",
     "sha256": "04106dcdcba8b1935f9862d553c65a6dad8f8fb6de81f6d6e91c8801a2b7e643",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8abb028c38d5c8b981da042bff6627f462db8d66d7f062e24de7e81e3bdaea5e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c852e929bdcda062647594b53b35501e48fface3cc3d103589e86b45cf485c09",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "9143501b1925f39720a7bb4feda435f4befc0e55333b2dc5251d3e994f366a26",
     "qa": "pass"
    }
   ]
@@ -7086,21 +6519,6 @@
     "voice": "m2",
     "sha256": "97bdb5a1a4a2c3e92f7291f96b2d294665129f6b76e6a1299353fe3e931258b1",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "2cce1e804cac0615cbfa381963dea335cfa98a8d6a3b4148cc5333f700540108",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "eeec1b272ef2cd9dc9b7ed74873962343cf5f1e69ca51cb19d4f814fca9727bb",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5baee5355ee60e55539c902388652088c353c4533e1baca8ad00c52b054d996e",
-    "qa": "pass"
    }
   ]
  },
@@ -7144,21 +6562,6 @@
    {
     "voice": "m2",
     "sha256": "e6a7983431be3a319594415f655d85d67694243bd42ad9e75b39c7ff6f06c981",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "771db5ba79890dff7c2c1cea99b6d430c81aec378cbade90089c06054cd9c54c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "b09bce12ad0e64ce2bee8375bd87955ddae94f1870214b4c885f47084d608b85",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "949c0d1b23105031701908ecd456986cb4bfce9bd535c6340ea91e348aab971d",
     "qa": "pass"
    }
   ]
@@ -7356,21 +6759,6 @@
     "voice": "m2",
     "sha256": "bd45605c5dc8c5e608a1716e7513213c5c88088c3ccb65008751b7aed0112889",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "388c8761ae88630f365356827574113fd2b1781ed909eb12e1f3feaebb45fa9f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c1d380eaec217ccaedbafe12aa03891a8a6830d70cb2e4f518ddef9bb54d65d7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8ed3c10575c44a12f3d1031b03337fa6cd7292764ccfec26b4693ba6bcad5f80",
-    "qa": "pass"
    }
   ]
  },
@@ -7541,21 +6929,6 @@
    {
     "voice": "m2",
     "sha256": "4349c463e843e5e82af755c99131b5140d9031bafd7ced8764022cf1dc263e3a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "12fded35e127b9e4d0cd9977a72359a9d8c1fed09cee70b7e1335d7e31f1a8ad",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "4b21d081eaf0ec02a4f043828118520044d9fc04b78ca21de5a039012e80296b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "64905aaa748c2f85803ea1063c5fee76601e72f69a61830f8de80aa6209e941d",
     "qa": "pass"
    }
   ]
@@ -8018,21 +7391,6 @@
     "voice": "m2",
     "sha256": "8354cd0d07b8455d048f4b7f2a9e60dfaf81f9ea74cec9b0b238889c1a5e3fe9",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "569f723266d13778d0bf22e949ab715d5cfe9b5ecb2adca29da42e23ddc97765",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "57594724da383a2f15b160bea62ce6e3e634c09471e2f812018bfeede7c2731d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "28bcca9eb7960a151a08098fa51c497ffa939096e258f93f3a44b83e8fb168d5",
-    "qa": "pass"
    }
   ]
  },
@@ -8059,21 +7417,6 @@
    {
     "voice": "m2",
     "sha256": "882d011363c46b6dd0f70c89240b8f9051f59d10bf8d63d90ec713e6b47aaeb4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "96d1e04f97da59978153ebe3f78a8e69dc90a6f230788812f6006321b16e6894",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "7d28f21139030217796b8efeb0a2e6932c5e25dc46c2ec7c1ac4c56ea1bf4088",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ba0f10cfb5c9318db83daa241811580a0efaa430aac890c99110a5e6acb8d2f8",
     "qa": "pass"
    }
   ]
@@ -8321,21 +7664,6 @@
     "voice": "m2",
     "sha256": "6565a934a327a62c9a7a518d089d26549a4553d9a86d7d6e46cddd54d4c4ffc4",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c0d171caddc3c22391b431d418276b1adfd93f7864df07978b324ad3d1d71d85",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "41f84a179e69786aceb040a34d2e0ccd0d5eab6cacec62e2484af9bb64c8e813",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "a046a4b3aeca36489694f723253a42e716ab74c96ba6c8142a35b44790813d50",
-    "qa": "pass"
    }
   ]
  },
@@ -8379,21 +7707,6 @@
    {
     "voice": "m2",
     "sha256": "c8400d120b93112a66d772cd3932871900c0373291dc85323a0cebe14d8fd0c4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d7192441050768cffac83b60f9dcb4927d6daa94250b47be20c28a3b832ad798",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "380f7a0e3548b10f5cbfb63bae6e72a1f1181a89d27b10456bc387349e645c44",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4e1e0005e82110d8f510b452dbf042a4be2f7c9c504d8493038f64cc17626e94",
     "qa": "pass"
    }
   ]
@@ -8455,21 +7768,6 @@
    {
     "voice": "m2",
     "sha256": "a1a783afdb20116bf0346ce9d5c71a0fcebb16a849a6265c1d289add9467f4c1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "86726f2605e5fd70f9b52ca71eaa0cade4086acf9293877c73f917372070b5a1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d8f2b88cad177d1b33155dd7dd8dcbaaf6dc45f51255c4c586f1b223e5d1404f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "154a8db8f13195a5da464be49d211cd8bff18df5ffe22aa4f9b4bfb7a4d56cf2",
     "qa": "pass"
    }
   ]
@@ -8602,24 +7900,6 @@
     "sha256": "fffb07c4a7191781d2e4c105e2969c38eff446cb00e40792b4a058c9fe44ade3",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "44787dea278bc0a9fba332ec933810f833ed43ec691b4a1d5d739f350d098f89",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "9d8007dde30a4510c708772eeaf4cda91b0e9819d2388ad99a901e63e67c3c5a",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4318292d28433321e1889805138b707d0a4ffef4517e84562a1b25a2b5d216e0",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
    }
   ]
  },
@@ -8710,21 +7990,6 @@
    {
     "voice": "m2",
     "sha256": "4abfcadf6f33e02134867202296294087deb287ae4f1806f5926533f482edee7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "80ae169f6e0da9ae181840ec6a0e80a84afc768ba8e4cb5bb36720fb7f58f59d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "0065c197e92e42effaa6db0d1ac509902ad797fde7ca2fb85a052002359b4747",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8d1bdd09db07573e6212c68ad059821f652ba3a4c7327939fbc719b40f724cfb",
     "qa": "pass"
    }
   ]
@@ -8849,21 +8114,6 @@
    {
     "voice": "m2",
     "sha256": "8aff666445ad27fd4007215ca12ae95c9f32c3392c133df1cba34119d836dfde",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b150f34a1f6fe837efb58e0a9759c299daae718843a52f7eee44aa219b1e1ac0",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "5e0989be06f879cdc32d6f5c074bf46ff7eb028712d982c4d0fb5526d0c19ca7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5fea9be82c5e5ec8e4fd7b7951f9679f8306a9932c819f76590eb5c7ab7fde8f",
     "qa": "pass"
    }
   ]
@@ -9291,21 +8541,6 @@
     "voice": "m2",
     "sha256": "c31859124b1ee0be9fb61731eecf138d135cb50198e635764b8e81483bff79e5",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "af1c7aa77ec59828c71b935204b84aed096c2213a6aefdb7adf4c5dde4adc58b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a5935ca1fa8f3640ac6d8c97eda66ecc40e66f9f58925019323f805aa024eefe",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b359531390583a0f7dcc785bf3d01fcb6d7f8e3c2ce7203395626e67ddb77245",
-    "qa": "pass"
    }
   ]
  },
@@ -9349,21 +8584,6 @@
    {
     "voice": "m2",
     "sha256": "040facafce2d26434bc78f393f89c0bdaae8d8f0c345282987d09b6d4ff8cb56",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "70474eccd796e4c426faa061ab36772e1106e4701979e523135f1e754c1a869d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d1a82b40bce2dddde51883fed8449089661995f7d116bfe415d69b28bd98f106",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2bad927698637233140b2bcfd42929268d6b94800ace1153ee7b8a001e0a6b1d",
     "qa": "pass"
    }
   ]
@@ -9409,21 +8629,6 @@
     "voice": "m2",
     "sha256": "055c5b4982bcbec28b4ee6bfcdc9fbc4844d443ee7e0989a5023ffd0cc567aca",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e9bb7edf3e65690667151af4a1bca5cc22a7876bc251ca4fc999785ee6e50635",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "55fe3e357c48de6777ba6016d541c701a2eac8ef712a189e0b2890f05790282b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2e95ea975848403a95550b675576faa51f0f1e88d530eff5d158e5f591bed782",
-    "qa": "pass"
    }
   ]
  },
@@ -9468,21 +8673,6 @@
     "voice": "m2",
     "sha256": "937dc1f009fda51a05c0762b019e91ddd3e36966e859b396d1b81aeb8299cc76",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7e2e867569546f91ebe26fb6671423152a842c8e26e0708369298a4542871e27",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "44089b11af9a2b25c53938bc0d6b6664b118b23df690d9f933fcb9d2aff900ba",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "11671246b28ec8b5ae6e65268cf45768ca220291814f47d8fd1bf02dc3cf85f1",
-    "qa": "pass"
    }
   ]
  },
@@ -9509,21 +8699,6 @@
    {
     "voice": "m2",
     "sha256": "86856b32a4e4e16bd03c6a90edd8392bd23376b9187e824db1dfed9c7c6cc3a2",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "ad96f322e0f6be599a2f4207f3debbb6f8a6c69c070867711b6544daf558f6d1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "ea82fc634c19b982651f1104d22f9c13a03f4014649c3b0d36bbc278fa42a537",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5132d69a3d4f94e8d2e01d2a3cb92acd12d4a28725bec7d1cab3cd46c81c25f4",
     "qa": "pass"
    }
   ]
@@ -9809,21 +8984,6 @@
     "voice": "m2",
     "sha256": "5eb2acacdf72391a1c6912ae4f077a65b768b4a12cb6debcbc0f0a33bace478c",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9d6698ec28384fde3869b90ea4233627abfdd3169368b1031a2a47ba8b9563f7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "2372f1232372757891185be6d339e45ee14ff4d7ad9b91bede6ccb4151325ace",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "12e93e4051fbca3c351a21f4c3b6a7c5f581fe33e465af0f4ebc91ab8e2fefe9",
-    "qa": "pass"
    }
   ]
  },
@@ -9965,24 +9125,6 @@
    {
     "voice": "m2",
     "sha256": "7e54e1d1bec3ccd628594893017af5528e3116d81ea552db8debb23b4d6f7872",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f0a6fea31c643b4a40f171760be574776e71b9f02df3d4806c111b94f4c1e5e2",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a81e827e3c5b31ac1e7b096e9181b3db04095a83202ad64084edef4e897ee3fe",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "e877852b6edccee95650fa8a4928aeb32b4baf25dc064fb2dda4b3080414da53",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
@@ -10281,21 +9423,6 @@
     "voice": "m2",
     "sha256": "2324ec1515a3bf32850e988e4116cc9ad17f026f52d3cdb5cd40dd02e6c1a245",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f1f1dd0e72b0d13af86401b0404abaa73b1e8fee1aa805dc6068f6a414fb76ad",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "9e5958903aa4a393cf951e2593536e0d8213d201e16f456e777e56a10ab258a3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "da3f685d9f19d36a5dc043b282af976cb9e730950533680678d7358cf86862dd",
-    "qa": "pass"
    }
   ]
  },
@@ -10352,21 +9479,6 @@
     "voice": "m2",
     "sha256": "2d2c2acd127c1e02886f44c92e8140684e127861d0021b548c1cdef2c8cafc76",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c6704ee9f64dce356b94a61be430aad1b8558a6133e95ea144aba5f02213df5c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "0510365838639c429798fb222dc24aacaba4988f46a51cdb914e24169f142225",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "a70720363510dffdc3004ae1ec273ea23ef4b272c5f748703d404607f65755b3",
-    "qa": "pass"
    }
   ]
  },
@@ -10393,21 +9505,6 @@
    {
     "voice": "m2",
     "sha256": "ccc6544406503719adaa885cf7fb496f5288e19bf66b4df7eb1fdeb6be030b45",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6655d44e4ca4f8802f37b3ba1f24ebc41c0cf0937d27932ceba23de0aec75d2c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "49f094931efe9fb3494fdc15cd6487b7936e40862dc46d5bab712621de78c477",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8f612df5df0c5cf25949c839cb2a2224a45de14b2bc128633efeaac15b569421",
     "qa": "pass"
    }
   ]
@@ -10601,21 +9698,6 @@
     "voice": "m2",
     "sha256": "5091589d8299f72267573d56cc744c7757ebf3175dcae28e4ae0574d133999ac",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f68b1f19f7a6c7fead1b0cd3eca10362882682637cf330859b5acc2a1cf2c4d9",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f1a13d991fc62521eda46f5214973c0fc54be16c172658758caed62df49aed9d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "23c55ec6effbd804cca5e1b85036872de894906ed066fe958f3eca3d309552cd",
-    "qa": "pass"
    }
   ]
  },
@@ -10642,21 +9724,6 @@
    {
     "voice": "m2",
     "sha256": "b8133cedc3087faddffd6b1a8ec41fcac2a9683b4df84b5f3b62bd3dae2c0f4f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "59bff080b950294716abc3943ab275d67382e7493de783053ed341853a393cea",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "280298d4534e135aca653fdd986ef5520bc56f15fe3cf3fec31fef12fa659b41",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4e6182197363580dd91e28971412ffc9916a023d0cfdd60572eab6694e2859eb",
     "qa": "pass"
    }
   ]
@@ -10978,21 +10045,6 @@
     "voice": "m2",
     "sha256": "a1fbae7fd458ef9dcaf2984eae9e1bff6249fc89ee272e41b46de2764442a1d0",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "43d31540e11a40ae9025be9df576feb80ec6e3227c70dbf08cfc10377d353026",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "b4eefddbe005fab35048d84818a1858df891ccc5b8a08b31871378eb3250be00",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "41c034f27f151902e7f34c8b9c807b48cc7d2d30ccac32aa24315ae72a63d297",
-    "qa": "pass"
    }
   ]
  },
@@ -11070,21 +10122,6 @@
    {
     "voice": "m2",
     "sha256": "f81688d699db9d3b12632b91abfb3b860cd7eb1c34aaf3d7fc8d110a3c811737",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "5708a811ed88b56c62d36449a2a9360322d70ab6b3c6d1f363c19d998d01132d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "11c94422e9e75821d1cb4731ee410cf1b4528805e21b6f87e66d071d9be08531",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "280aafbcb035329609fb0ff67352b16f9718bec4b9d73a515ecfe9e3f9d316d4",
     "qa": "pass"
    }
   ]
@@ -11215,21 +10252,6 @@
     "sha256": "7a415b846d7d89bd88a0eba9a282c61888469050f151893e5d60958c0a2d488a",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "04856ec9d924a05e99679b780636de956402b7d3d03eacbbfc31ee84963604b2",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a43fd27ed2b4cf23fca4f03a0e154913736ecbca91d0516c07a4a9e8b21c6893",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "566b03a70f6913cef6a7985e4d845fc0505107a0e4d06f61842d66fdcd022609",
-    "qa": "pass"
    }
   ]
  },
@@ -11598,21 +10620,6 @@
     "voice": "m2",
     "sha256": "34bd98b6e8c1d5730aaead5fb57d244de18b5ef2b3f48dd54e35628a60ca7c7f",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3187a016cf31526b7b3dc93eb548b8e0c69ff5b15d5c2e4fe3d895efcddbdecb",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "9a36825a23176aa25fa1cf51c5a723f6846ee78fb0e3fbd0e89a93f3827d5f96",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8fdd04c6d6cb943d1f48f52d0832f9e31df183422c9932762512655221116f76",
-    "qa": "pass"
    }
   ]
  },
@@ -11640,21 +10647,6 @@
     "voice": "m2",
     "sha256": "a95e8cab1e70708507a5cb162a61fc3281f3f05660e278acb019d640e0dc6279",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "54b15fbee71191335b00ac9dd112594758317fa9d1c3aaeaed3ec013aa6974ef",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "1b2c9f7121ca16a55b82fefd8993eec54acb0420c85b56f34eba26b89cf61d1f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "f89ba88928ccba3cc6728c9e4c79aa18675780fd44d3184c9c183e2d303c3d01",
-    "qa": "pass"
    }
   ]
  },
@@ -11681,21 +10673,6 @@
    {
     "voice": "m2",
     "sha256": "984428525f8ef4a1be2183581fca9295be62eac873a3b3ea8f9ed5808b186cd4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a01f808174d2f30e3309e5f06464038248718746100ab569d2a181f6c3598186",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d7ae5f4f922631deb127364fb12bc31ff19dbce57d180091d0b69cfa04a2ab10",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "04b2f77166fae8ce35176777ba1686f67a218d1f89be61f973d5a6668daed231",
     "qa": "pass"
    }
   ]
@@ -11939,21 +10916,6 @@
     "voice": "m2",
     "sha256": "c487ac96634206aba7e40c6be6144611f08b2ebe16bfecee055afb10f197551e",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9deacd5f5e7c556588f5104bc15c73f730fa850d5889282533eaea82caefb93d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d6f2467f4ace1422a2d5bdd4171079a0014b9fe6f0d464b2b4e314e02a1e87b1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "01936beac76ed266d7ca14ad6fa21ae5748aa27d129983d27bb16fb8faab1952",
-    "qa": "pass"
    }
   ]
  },
@@ -12026,21 +10988,6 @@
    {
     "voice": "m2",
     "sha256": "643bf6d40eb58c168093bace1a73f69a68c06e9724137de225d26ed58677c264",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "275bbc035a057e6ba981ba1c4289fa786656a12a2931ae0aaf3a439fd9b82078",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6db5b9660dbebc09746017d8398ce227457c43cbd493f869c7dcb7890e17ee98",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "3a65aa66a286c0f88943de7e16b13f577fad3eca9fbf93f1fb1d4005b2266c72",
     "qa": "pass"
    }
   ]
@@ -12274,21 +11221,6 @@
    {
     "voice": "m2",
     "sha256": "19e36812cc25d75543038039a565e4257b99c0af139438070099955c40bd06c6",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3e029f532a4a2f2ec09736b4144572beaf9f2ea7929bfa70c481a9edde3c176e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "65124cfdde37ffbaf2c28b3a30b158d6836414881f6d7528906159a059f80cdc",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2cba745c32d234c1ffa57a3eb603e9131e7a45b472595711f01ba5ff3c612fe3",
     "qa": "pass"
    }
   ]
@@ -12547,21 +11479,6 @@
     "voice": "m2",
     "sha256": "f6363e6805412c7af46defa747127a94365e0dabadc9c494b2a29aff0001ab4f",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b6be69a8121eb816723d3009d915f39cd2eb8e8231ac7e5bfdd946232b88b844",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "31f9cd88f70ecb24142c3b4ddd6bc6c79ffa3f9edc450f48ce21a7a674a0d9ca",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2bfed73a8bf4886ad394cfe8f194fca9ea640565a547f807ef930a3284ddb512",
-    "qa": "pass"
    }
   ]
  },
@@ -12624,21 +11541,6 @@
     "voice": "m2",
     "sha256": "55f56cb54b37c31bf05d77211aa03ec4ed5bb3412836fe19768d910e3c40c860",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "abe93788fd0129c2372201e4bcc0e76c529724e1db8991949f2053a0c010670e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "97974b19e28f95c1a5a0822884987044815bf75d235c26ce516a31a070bca303",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "cdad3db89418adc6f3770b3c01ff6e8d3d3ba16b4b45188a20974568f27c6b92",
-    "qa": "pass"
    }
   ]
  },
@@ -12665,21 +11567,6 @@
    {
     "voice": "m2",
     "sha256": "c372d3ad856edb63822f639c5853af81ed6b0431d73df36bd28db7f3438debc0",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "0535423f29c646db742f431eb5df979989e2ab9f2743ef5951d0146457437b51",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a873c2890ccb9b92fd288555c7a2c9e6bf727eb761448cc39dd825b61980b75a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "6beaa2f441d2c36b8e78c6b07ac9fa6fc8ee6b827855a9e85e3ab4213a363e22",
     "qa": "pass"
    }
   ]
@@ -13141,21 +12028,6 @@
     "voice": "m2",
     "sha256": "4818883af6ec071a27c64dfbdd73451470364280348c144142a747dd120d3366",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "53720e4ffaa2cd240fce5fee75f32b88471f79fea35463d01feeb5a167d35962",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "ad8a7ebb3980a4dd05255d8dc2abee1f802663996ac821a40be4c5f46e6459f3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ce102d69246aed6f12f2fbc6f22f07c05bfc7ea420cf7f8b5ee1e5e3ff016a86",
-    "qa": "pass"
    }
   ]
  },
@@ -13265,21 +12137,6 @@
    {
     "voice": "m2",
     "sha256": "1d7a2881c1f23af2e11c97de37818e6e04570976927fcba65a5ff6e268ddf039",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "0482f27ad092bfc482e0a899ec892351ec2a14e9f38bc239c581f4280b3a8916",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c85f0eaccba958112add9170518b15a518b89a56139a2c6fe2fe50199008060e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "dfd10a745e2812a7d96c3f2783c051f7fe7c093931476d54d9e8328e912e7410",
     "qa": "pass"
    }
   ]
@@ -13435,21 +12292,6 @@
    {
     "voice": "m2",
     "sha256": "5112f63568ebf70647e5738885e19e6faf735ce4e343ee0c48e81e90f7fa56cc",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6549bc8e2b12e240b3d64e4f0957c2c3f5e46b35a11b228a7b2a18a6e7811450",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "653e7fd661da175383cab486789316edfe4a6c0ce210df7bb7aa1d96fa005bf5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "c0a5adb88b2b2e2bd8ca582154f305a82ba62fddc8ff1875da8a4e8eac9da91d",
     "qa": "pass"
    }
   ]
@@ -13772,21 +12614,6 @@
     "voice": "m2",
     "sha256": "fb5925239f1bb25754f99b582ef7c264d20ffad92a550de1c23a76a347401162",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6adfd49ff8426b348c1e816e6d4009cfccb71757c03790f272f1e65d81675086",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "763da349a4ad1cbfc9c1d3138670a1d1be1462d56c426d6247bff8ea632d8b5c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "29b2118fdd6300c56db3b4fce6e05af4191d61dbc0e240e1523543bbe8c5b5f7",
-    "qa": "pass"
    }
   ]
  },
@@ -13876,21 +12703,6 @@
    {
     "voice": "m2",
     "sha256": "d35b20c8d62bacc55ec82b700dec8a66006c10b00d5e8744ae8cd72fea6ddf64",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "75975485a86240531bf65d77ccae2f15d0cc500f9180ddc320e000528d9882d1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "cacf52a41c15a2495ab64de4e49275339c2d80e01c4f0a669cc522a50b41c3d5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d7c27aab594aba60b7a6c2ef991377a30b7272d29f08eafd38c280abf1acfaed",
     "qa": "pass"
    }
   ]
@@ -14052,21 +12864,6 @@
     "voice": "m2",
     "sha256": "b8830fdc5f0c187f8d66925dc0444439461938e7a0a1a7b60af6db429de736e2",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d16cf9940ea5d3ddd8aaf1c2c6fd578257c035fad517b67218ecb8bfde5294b4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "7485f5322a44d9f5f3f07bd4f252562fa4dc7fc0417f4d2538e88d019bd12194",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "41fdc97557c891bb6f5ff93a35820b4380a6931b56b2311a28a0f00327c1a7ef",
-    "qa": "pass"
    }
   ]
  },
@@ -14127,21 +12924,6 @@
    {
     "voice": "m2",
     "sha256": "b3a6d33588c2f159c164672ee12426814bcc8e00719a69577687638cd3f30352",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3476bedf07f8c2d4ee1e228f7c53127c43fc71e4163be1c5678471b315ab436d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "1aec74df2cf6481f2026214d269f4b663bd15293211455aa661e3012e806609e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7314f355f03847d3e014bc6aae8c6c84b05c21913b6cfa981991bbac2a66ae93",
     "qa": "pass"
    }
   ]
@@ -14285,21 +13067,6 @@
     "voice": "m2",
     "sha256": "a1aed711fab5a805bb4e8e375e51c6cbe3957a47e29a676b795a88593106dc51",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fe57f9b7cb2ba53cf3214bfaa5c906603470f3528f35b5f693bc22ee397b499b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "be7229c354c6e032bcaa5c48f1103cb86f64eb84bb252e22910188ad52495178",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "1d9d21b7cc714004a90be7ea938ad4595ac8e2ee41828f946b3bea1b94f45626",
-    "qa": "pass"
    }
   ]
  },
@@ -14343,23 +13110,6 @@
    {
     "voice": "m2",
     "sha256": "a9a9522af350b8fbdf089a615d8d0ecde365f83f52042c62fb98dd32a394d042",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b914c2ded2626f1cfb8bfb6024c975f5ae16f9a7f4e0d2c25da84d386fc6f50d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "9a8b9c60b0b49b30eafca50f3dce46d9754ec3e6c5407b5debc2e8820408cc89",
-    "qa": "listen",
-    "heard": "",
-    "why": "no sound"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "234bf3ba523c9de0f7590155a0795b83517fc4eff1d2b4e4d9a90610ba3f7293",
     "qa": "pass"
    }
   ]
@@ -14549,21 +13299,6 @@
    {
     "voice": "m2",
     "sha256": "8890c7466237e2e100b1d678fbb5e4ae434705c1f513d1b1892c33091dd17c4d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8b4a9323a53030b6048a71e9dd5e2aa3d82a07625a7352185acd562419bb5afa",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a69ef8f917e5e3662cb68e08b2a1ef59b7dc53fb163f3be449577207ac3038cf",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "c3fed503ec68662a71c7b72ed416af6ab1e6e74a7c96e51ccfb7c93a879a184d",
     "qa": "pass"
    }
   ]
@@ -14791,21 +13526,6 @@
     "voice": "m2",
     "sha256": "a3559a279f229cf520ce39d424ff2543a04aa82b6d5b08316f688cc6fc3be6b5",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "bbf702dcaef000350271ba5d42aaa32976e77e959c30aeec9b4b77ac9946d48a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "14ca5ffd344555ebdd03ac4c3bb5555b8c3417de7595668f6cd163e295cbf9a5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "cf145c7b91470af385ed4790017b7266268004ff5a4a6d4144b166bbac8c1af8",
-    "qa": "pass"
    }
   ]
  },
@@ -14912,21 +13632,6 @@
    {
     "voice": "m2",
     "sha256": "8fc35704dbe7ad8b57e5b314b968439c68c2ba87ae4436848472d0f98ed34305",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fdb00bab7d02130e40cc3fcc51cdf0263b543ce217981d1abae3a4325afc13ca",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "cc7d23f6c0901ba304e75629dbf8a012b397628195b6e1c0a17cdc248f5d973b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "3fb4198a3b3be33dad632c983510099eb9b3e49093eb655b7925c84ddf2d38db",
     "qa": "pass"
    }
   ]
@@ -15330,21 +14035,6 @@
     "voice": "m2",
     "sha256": "069da5a03221c43e0acfeca7f5d87c2d02eb42fb1bd755318588a007182c2016",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b370255bac52ee1a72ed233454854fc66884b6fc2087d7821ae22ae7a681e4c3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c1cee2f335a6875958af08dfeee32bd49b502ff027cc348ca83983679d6be1fc",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "67c4e1a4baac92931cb46a87f61efe055adcb1e92b60f5e5e10d3c0b9ebfe922",
-    "qa": "pass"
    }
   ]
  },
@@ -15536,21 +14226,6 @@
    {
     "voice": "m2",
     "sha256": "8b679e9c1e740268ea1f3e7a03c0891c1ef62cd721abe739b4123fe133c9f63a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6ecd99d83521d03aaba0e505ca48fe44b667ec23b5b06614511e881fc96aa890",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "230a1519ee820a919648601728d2544a8e8d2541efeaba89559dae848e789ec0",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "bb89497373e3a1c38470075cf0f0449b24738c7c8a7e653232c91c572ab66b2f",
     "qa": "pass"
    }
   ]
@@ -15772,24 +14447,6 @@
     "voice": "n",
     "sha256": "df9898df74d4046281e53cbe27e9f5e210ff7407c0b2c60ba4f145bbf9239012",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d18c644db2afb3effb126cce36c787763c3d0a93a6455148fd6ab9c9a52a5682",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "5d5c4d1a6135a6024feac98937f5f2f78d81e3e6579b06be145a4c3df8481f75",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2887a2bcc761bac21ea9b21dc643cb3113ad487133d9f2fd0a07c1e31658d808",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
    }
   ]
  },
@@ -15902,21 +14559,6 @@
     "voice": "m2",
     "sha256": "f211c23a3f5841e6015b1e95aa987d943724a16e8483b7b7f59bcac8078a83d1",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f668f71a937ba9baf633dfb45aad6bc92b8852a80d8689e7ada671e30b7d80c5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "267dd84ced7a24341a873e06b3039a01b1cf4c830810e08b6a6307d7803257f2",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "bcea4c3f9994b2474f9b000bef3d4bf6a27c1a34c24475fb4a6e046ed5b8b19d",
-    "qa": "pass"
    }
   ]
  },
@@ -15974,21 +14616,6 @@
     "voice": "m2",
     "sha256": "595fadaa104c1ae0198c69532d8b5b16c83fb337b79fe3cf414f1576c3a88294",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a294c6245154d778b9484d5d2f5e5e4e8ee871a2a5ac18c7fa454f2fb455a424",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "320df44921799b7b1822303bf5d95d8166e47412f8f81b82807ff603b699ead5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "02cc13892c75b5d1b990faed83cb36febe846486c4faad3457949e2bd2d7d9cf",
-    "qa": "pass"
    }
   ]
  },
@@ -16015,21 +14642,6 @@
    {
     "voice": "m2",
     "sha256": "59f648890b5ea19c98643cbd9457abd54cbfc19d57bd5fa04ca6ae69899cdeb6",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c79b3d6cf7e4045fdd7db86440a6c8d0dcd07957902730be3475727bf1319ea9",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c2122f2a43a098a594fd4364bb759918cd2e017477c7043f742ae8916c7530f4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b710cba8e02d4c4fba25bc28a1c8293e05f031958717c9913d1d953f5c7b5b9d",
     "qa": "pass"
    }
   ]
@@ -16330,21 +14942,6 @@
     "voice": "m2",
     "sha256": "d9e8a4db169b9ec6710d7e0722f0452f3ccb214d17623b2179c1bac778643e8f",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a5fd97596066a4130cb5a0d39fc77a325212d4801d6a578ac2d94b58463a5986",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6a0027da53c84174fddda9f7c1727dcceabcbb7ab0b7e215d62247a560fdcd0a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4ca950a865577fee4c1b88a719c6b8c4571aeae57488d24a0a4918f40c18d756",
-    "qa": "pass"
    }
   ]
  },
@@ -16448,21 +15045,6 @@
     "voice": "m2",
     "sha256": "5175782ed744c6d55ef1f2f49bd51411e48990aa06100d4c3b12607116d359ff",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "17e537d8b918008f3258c6057dd11bdf074b69a88eea5471b3272e853efd6f88",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "46e6a3c97e13599135413176b9be7debc723f0c613b1846bbb0cc2b39b95821e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "fa386ebe5b85c655d6fb030298546c6b982e3e4ec1930dfe34124606da833335",
-    "qa": "pass"
    }
   ]
  },
@@ -16530,21 +15112,6 @@
    {
     "voice": "m2",
     "sha256": "8542fb2fb63bd6e3536bc118ea712516ba07945001d9ef422664413b6a6655b6",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "4563181a7a935e1d9ec52bd9e68b71b99374e1d67aaac024de336cd6a2ee646e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d7f86153698842a13fcd9d21d41d4fc818f8a3879a13a8ebd028a17a37ac8ec4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4bab8547989484363e4e17f06ef022ea058cc8432323fb5b6f7409c67bd4aa31",
     "qa": "pass"
    }
   ]
@@ -16645,21 +15212,6 @@
     "voice": "m2",
     "sha256": "a77a4fcfedc859f69ed8c158508ce6cea1cf5aa2bdac772f20e8c4b11bfaea91",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e38451886777c633e628bad1ac61dea78b2d49e3a8db4c6d04f72238b1692b53",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a63aeb739a51836aa0782ff94f219fcc1155630d42b4b1ca017d0af2171cc6a5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8c3bdcf57e0e808eacc5dfcd44f12378470c6461df3805052d5832005dad80d2",
-    "qa": "pass"
    }
   ]
  },
@@ -16750,21 +15302,6 @@
     "voice": "m2",
     "sha256": "dae68740e96f9482ca59b54763b5c7bce36e180c8388efdfd5b04ca4a208c368",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8415b3b6d309247df88a8b51c8b7044e3f82fb7eb7deb6fa335e05e0fe817115",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "0a568e3300ca60cac6bdd8bb525e4c9a5515cc15f1eeae6984005d043938959c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "1495c41188ff714dc2c84030393ffdd34b39fc6578fdb94a02539a431a79f044",
-    "qa": "pass"
    }
   ]
  },
@@ -16823,24 +15360,6 @@
     "sha256": "10d6303822a6da955b5d3e632e82d0dba1753e1f12928188064eb2c58bdf957e",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3ffa3625b58be3dd840ea10253950b21274c236e299a8c335811de364e0e37fc",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d2a80fb55fb68ed781eafdaa6224f895a1f45c997474cb0eb06bf2e87b52f27a",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "13e8a60a82c0c872b43f5a06bdb3758c001097f121e00a9e595d6a81929157bb",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
    }
   ]
  },
@@ -16867,21 +15386,6 @@
    {
     "voice": "m2",
     "sha256": "820236b1bb0fc7d8ccdcd9fc38d770805351b18a3217271062e9f1f753a86773",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "180083db231f7bfb4abcabea3afa6c2a661c5eebcf204d238f8bac5797c2ea20",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "635a4d9fa25f2197467769ae45e1c343bd5732ca3116acf60a025d612ab7c24d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ac2feab3395747135523caa8c696e9944902f6e09399bb8706b03acc1f1e002c",
     "qa": "pass"
    }
   ]
@@ -17025,21 +15529,6 @@
     "voice": "m2",
     "sha256": "5ab5287383b76b8043c8ac23bb455f63ebfa3d2d5b5c1ffd60de4b1c51705ed0",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e04b2912ace346bb231786a6a17026e9e11c246db760a8530dccb544db022d54",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "ef80a14ee817cb12e56ace4dca26773cf9abb786fecd282a116d6ba0b5cee7be",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "209f59456ba65b8d94b518ea64c7f2579009616d0f21ec83c074431bfd513e74",
-    "qa": "pass"
    }
   ]
  },
@@ -17178,21 +15667,6 @@
     "voice": "m2",
     "sha256": "b11fe81c4cb94e074cd60cb3e716c80e45feb94f23f289981712fe486f430213",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "72863b5aae09ddaef2193216f94ff7af870e668ce0c2e9ad2187e2ea8950d681",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "1687a8faa70001f15c27fcd56cea522c7cd4f7e22ef9e8f993fe1285d58db54e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "54a87105e73fd34bafa74b7b566bce3918e5ba6a75339b847b2276ea097afda6",
-    "qa": "pass"
    }
   ]
  },
@@ -17329,21 +15803,6 @@
     "voice": "m2",
     "sha256": "f63d51e2c3d674784d6e63794b34a5c25bc5daa9d2b513348d9525aebda54b34",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "628e8d4d995afc070928772e634627e08a5e7491e69251d34303ec810206a39b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c67fd4953a7731b21357b88b66e11f5a542aab7721117636124e7f6cf18513c1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d32451d3bc77eb3cbfe9675830ffca10979d4046971cf2d6d9122091501f1d5c",
-    "qa": "pass"
    }
   ]
  },
@@ -17450,21 +15909,6 @@
    {
     "voice": "m2",
     "sha256": "24385d749d56f7d9ac87c391eb3f4f210530ff7f9221bf4bb3a379e2f22add63",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d284533defbc741a7fbfe9c3b6f1baa60b444e34d9de8e1e34a42bd6cc4bde41",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c790e03e47f2731130f88d9471488ec150f7d769f849120cca5b947234685c65",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "cf35ef23b662a5fc03bc2559274431be225a8de52d8f09273e4184f2dd472b30",
     "qa": "pass"
    }
   ]
@@ -17831,21 +16275,6 @@
     "voice": "m2",
     "sha256": "cda4a931a962589366c7ba335fe89d6afbcd8db13615f2f1f1753a3580f9babe",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f3d68e243635db30dc0c60df487b3ac7ecd3e48636ce9ad6af8a98303e8607a3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "861b07400ec2966730d3e8959bc9f5d9f50998e59fb46f10e681e8a4e80f23f8",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "f7d930af90a26e57fcc5d8927082238468058f81889efb52777df2b3c362bb28",
-    "qa": "pass"
    }
   ]
  },
@@ -17947,21 +16376,6 @@
    {
     "voice": "m2",
     "sha256": "ef839d5d44db8bede335a25b78bc19ec0d69a3cd143fd923b2eba91805832a73",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "ec66a1bc544d2ef80f4534f1d4e29097112644ffa1433459c23df1033230048b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "8582ec7eb03c7ad4e81d4131a40e6a791e60b9e4c727a92a7f2e6f81166110d5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2d45b2d908321c72893b001ae11808088d7c92a9e532cf7b18f025866afb396e",
     "qa": "pass"
    }
   ]
@@ -18078,24 +16492,6 @@
     "bundle": "p08-sound-pairs",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9b2dcd7d4115adbac6bfba98a07d3c880ed24992c3190fd50b9b0e92d92f307c",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "78519cf277e2e496fe65172397a9266773ad7ef3820a70b25f8a5c811bed6e53",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "9bfdb667217ac7b8f34848d5ca6ea44dca0f37c6dbcdaf5f198522ce3650f1ae",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
    }
   ]
  },
@@ -18301,21 +16697,6 @@
    {
     "voice": "m2",
     "sha256": "6c7c07f7c1fb3d5119cb3e5c8ed3642652a8e62705160745a055beb7653e72fe",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "0de5a41164f0bbf07c15d2cac0402136b2dd29c6494bcc36247245dd5162312c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "392ff1a72a602bbf61097196e0174847370f0f9c6de950e0dcba1076378fa98f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "369ba4febf2e9362b82421857dcab647bce49c9db3f85461cd251ca10296bceb",
     "qa": "pass"
    }
   ]
@@ -18719,21 +17100,6 @@
     "voice": "m2",
     "sha256": "c15fd66b883b7a1f2f05ef2036718203f0be3a36ee628630661848d0fc9cdee6",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fac09f24721b496133ce9f3570bac1a3895a0d3b11c3313a0484ca15473cb71f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "565cc0906bae33f02034868954c4edcf2edf9d2d3cf3278f87d855e335375ec0",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "438afa1cecf0cf72ac20b381a1494fa1593d036dd812bcb1bda65c492225697a",
-    "qa": "pass"
    }
   ]
  },
@@ -18888,21 +17254,6 @@
    {
     "voice": "m2",
     "sha256": "e1d7b81e50ce6494995c0080363d5c0e723438f28fd74f8d263ce04f70513b6d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "df769b8b1e976e0f7a07a5c615b27b346a6298ac6b5d5fe301d7cbe74b6c2a8a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6def971943b716887a2be0fad57f7afbe202e68cc86acbb6314f962d55bf0019",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "c3811d50abd4d9f4bec7b46460d7b7d07ced2014f3670a0598eaa84e50985d84",
     "qa": "pass"
    }
   ]
@@ -19246,21 +17597,6 @@
    {
     "voice": "m2",
     "sha256": "5c820392abba916055fdfe65d3865df74254f3dd4c5fdba86cfc12433683dc94",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "5b02e7a1e8e09de9c0713a84ea139494e1ca9e879c0a363c5a453711c3110bc1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "80dbcb6d4965e732ed0d4bcec7c813953bedf1dfcdeb80468b21e2b06a9cc458",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5c7f26e1a9b89ee1a6ed8cddceae4e6b6f459eae9c18bb45d1989e0adfb0e439",
     "qa": "pass"
    }
   ]
@@ -19647,21 +17983,6 @@
     "voice": "m2",
     "sha256": "3d8961706178e0cbcd49ca6ff93b0498ef322c6d91c1320f1e10448e09088b77",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a43e352a66e2ac4a18059d08f033814542ab9996801527d768b3af47288ed71d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "75c40a1c33a9006f6aafd1d73332a3f810d4baa852ec18bccab716234e0d7d2b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "27a24552bf937ed73f4c07c088c322065fbeb6a39d5b97a9259d281bc7d14516",
-    "qa": "pass"
    }
   ]
  },
@@ -19786,21 +18107,6 @@
     "voice": "m2",
     "sha256": "16ea9b226b2e30e0e508a896c8a0f3caf86b6ccc00c2413087320064244437fa",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7aec3c80bb03fdf054b6b1bbd3e1da7fabc9f237b971ae1e92b3b8be84a139e1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "4c9a729ffa8ec0f47a0d59143fd822d5e25d698e8654e143f0f03abda11af1ba",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "833140572d61aa6edb7532f81568f497290af8e7ebcee03b549a49e3bdebb1f5",
-    "qa": "pass"
    }
   ]
  },
@@ -19846,21 +18152,6 @@
     "sha256": "1b9c13c0a2742ec51b0eccff64d4cf43cbe8115f3367e55dc38b774970695285",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9e6673d78c0f633dbd32f0d564a5263f1f686d9eb9d21fbebcebebf4569dfda2",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d15b057ae602074b9e9c091a7953d50c53c6d82e650e21010fbeb7b6bd9e2713",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "a9fc9af0c2674e064d9264a829377b8307c514cc400f9f8f826412a5287e6a30",
-    "qa": "pass"
    }
   ]
  },
@@ -19923,21 +18214,6 @@
     "sha256": "08755e0f4c0c5b602d79a97c0ebe57786b0a18e8f52eb041f94bbf66cb4defaf",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9906e3e4fe6c02dda9aacb2d64b77b4ac56c356db09599d4f8f31118f4d0578d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "d2b9dfd51ca31ad13b182b258c314e35db61966909959dfb4bd5eb273308ed69",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "489d4e080f0fdda5dda9897067b474afe8aec3fcdd28322576e5ee9cc0363b91",
-    "qa": "pass"
    }
   ]
  },
@@ -20015,21 +18291,6 @@
    {
     "voice": "m2",
     "sha256": "049afe03ac0b782b08954173c8ad96b86031bc39dea0fbd4f3e5e73d8947a16d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "68a563b00716871d122548f988f213d15462698a520727b4f9496635cd4fa247",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f4dfada50808bb45d70b2d55a82125baa2806c049e9d798921e2cd3bc8a93d56",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8c2e60e5547bd90241d404f42e1499afa886c47fe7c2ebe5b4d11337104fc360",
     "qa": "pass"
    }
   ]
@@ -20259,21 +18520,6 @@
    {
     "voice": "m2",
     "sha256": "4773e81468fd509d0731e0adbdc3621e1ce33368aa941df81c27a025ef66cb13",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "47fac186e6ddfd9b19168f3c8e3d3e304f6f66b852cad25fc775cde93c649891",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "ee6257527d70658b27d02bdbb5ca1a49bc78b35e198eb3b4b1ecf483b926c803",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "781927981a193bf6b11fce1e5dcd13ff08adff9e6e7416be21afbe57c95d049a",
     "qa": "pass"
    }
   ]
@@ -20507,21 +18753,6 @@
    {
     "voice": "m2",
     "sha256": "c18c344ea10d0a8327398febbf4cb5b256ac231349eaf1e815b42869c97837d7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "38c9a87e41241a4c5474a93b068a88b77a31a2dd7b819c038957420ab9240b01",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c2f4a4b3f1291f5cfef26cb1e3bc04578af550b21e330bc376232ef4ea978583",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "40000f9f1909558d9b390bd8773cbcb9ececc04df2e9df5931cb5bf1298157f0",
     "qa": "pass"
    }
   ]
@@ -21298,21 +19529,6 @@
     "voice": "m2",
     "sha256": "bbfb0b8c6d934b5fcf1322e35fdff83a00d94a1eb92ee8b70dc7904bebfbe4ac",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "732a962ce91fdaf938f2c5d8589bb54865dbae247fada45a948b89ce1444e971",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "caba27c69dc27f13d44d50cb8a43c689f94fdd63aa5227422b46dc420bc28027",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "6776ee7434700e2be57274ac76a4610952ce289b294d89427817edeedecdd88f",
-    "qa": "pass"
    }
   ]
  },
@@ -21626,21 +19842,6 @@
     "voice": "m2",
     "sha256": "2294345b22390de0bb62dda7d529c0ead0c51e141c71aa9d9d0333247acf0423",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "2b308356d85b70c3c6b59e75c1f52f5ae5284ce9be4fa1c81ce926018c9fb655",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "4666ed3c76763be0225c3ed605ef04d49beff9a9bbe6e5d97b5a51c3e2419da9",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "0d140da5c1d68dda910885771c0b606782d959246f039be8f32db3493f4c8f45",
-    "qa": "pass"
    }
   ]
  },
@@ -21766,21 +19967,6 @@
    {
     "voice": "m2",
     "sha256": "8490f0ce552e97bc0660cbd3ee595242b49824910c555563a060dedce4ebef0f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "73aa780b4efae48eb1a28d7ee4f2c02d13015af5883ecba09f1d8eaaadfdea23",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "cee9325af532bd7dadecee9bc2d65992b20bf7d89611063637c108078c602f53",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "a332d33b1ddb9479285d4f0be1c5412533377d4671dc05d796fe5d54dbdf8f74",
     "qa": "pass"
    }
   ]
@@ -21928,21 +20114,6 @@
     "voice": "m2",
     "sha256": "5dc327cb4e5609c052b4f7735abeb9c8bd64d84f7dd0ac3bdab47f55518e9622",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9cf25beeb969d525091b2519ee122c99bc77290eff726b09157c26afa5dd9ad1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "4ee1dccf8aba0272a3b87a0179620ed3ee99d9172dd85d90a37893affe8d4627",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "e56e049fbab7e2d8df7a0e06b46eb7239923d6370c9101d8437314a1d8b9c42f",
-    "qa": "pass"
    }
   ]
  },
@@ -22021,21 +20192,6 @@
     "voice": "m2",
     "sha256": "d7943e614e1d1a4b7f0614c862fff19567178800cac3183f86070bf5205bdeb2",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9d7fd9a8653cf5fca6626711cd87faaed28a96f40f1a18b9f0759a56b2192f26",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "125e9adb638d9b29c1de8317abbfc956f6fe97d4470f3038c7a4b2f9c7b5178b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "e067578e0ad6e320cb79aa354b76cb87b0d1bc21ae7adeaf352e5819aadca312",
-    "qa": "pass"
    }
   ]
  },
@@ -22098,21 +20254,6 @@
    {
     "voice": "m2",
     "sha256": "35cbf65c8e35733a13003ec253101f68280503bedd433b3be6d083b8b70e6217",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "49d1f3a2ad95a1edfeef9ca61a17395afa4267eec51e2b15178794e08f41aa53",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "caa7dfe7cd7722c31835ee2f3020da270610c6e3df6145e7eb086dd74a60c80e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b7aef47843de79fe31fdf50d241a68cbe2f45d5d535b172755cb9778a5d10799",
     "qa": "pass"
    }
   ]
@@ -22244,21 +20385,6 @@
    {
     "voice": "m2",
     "sha256": "8855486702914d56517ff8289d1ded935b2675cc7d300488fba592d59f99d8aa",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "042af5dc16c036f4fce02c0a54fb780b7162dc9ccdeaa53852c1bbe311324a14",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a5c4ec66b148a6fa91c1dcbfd456c3010e001ceb74c7b10d43fab273359594fa",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "e6420a9b48ddcca682b3ea5ed13f9dc77a1a84803b97fb7dedce36a2a7f45781",
     "qa": "pass"
    }
   ]
@@ -22439,21 +20565,6 @@
    {
     "voice": "m2",
     "sha256": "d51772f743c29ebbfeeb09ff994808a75edb08d6f616c6f284a626f722304af9",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "13e5852956c44771b10ecf272e1674f8ffdd2666a001cf048a00fe8a8059c4b3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "563268755f70e0d5b80759401201ae59b5ff042d64c58e500dadf7c44647d400",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "f158cad35115fc0a0a4957992541b28b4caf1fdbb61953b5b402dc9b93ea7a12",
     "qa": "pass"
    }
   ]
@@ -22798,21 +20909,6 @@
     "voice": "m2",
     "sha256": "71fe0856daf3b639bbdbb01b13dc75d3d88b8d04be09167a31cc4fcfe115c8d7",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "18c7361b5a47f9e63dc0087483fe942d739165c6fd9c61272efde493759baaf1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "feb494b90962c0b757f728eb73643523f10415a6bc0a1e0fa87bd4e1419116f7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "3059006f037d64051549e7641bcffd7ed26f794070de3e72d37d136d3bb943b6",
-    "qa": "pass"
    }
   ]
  },
@@ -22870,21 +20966,6 @@
     "voice": "m2",
     "sha256": "56aca5188c6d6e8d322451f923e75ee258bb1f7be4cc1372405216a69981ee32",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6e2cb0735e4db4664c527da43892910455eef9c5d8e3c8edd246ba43386fa4d6",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "b000356738499d6944a89e306ea9fe42359c3266a649ac67f8757690115b3022",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2b173e33e37a3c23aaba6bf27e8c43eeead1d2b0340ec25f1600eb4d45ae258d",
-    "qa": "pass"
    }
   ]
  },
@@ -22911,21 +20992,6 @@
    {
     "voice": "m2",
     "sha256": "df4a733e433174ecaef55cf05bb536edf7b5c52d62176ca54aa091f8e8e0c18a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "58bd364c5e3c1fb648292258fa8ebb65e6a97e36bfbd802df52d7cb4425da8bd",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "84fe3e984f43fe636b41676ff3bb7d6600988f1937db2107d18dfa8e4e692f52",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "163d1c6aa6961d90028f96682b6c4cddbecbb6be276e0d13bf5c1868ff6e996d",
     "qa": "pass"
    }
   ]
@@ -22954,24 +21020,6 @@
    {
     "voice": "m2",
     "sha256": "12a07cbef05207f7f2cc01850404eb2aca6420db3aaa2bb21321d6912f75d7eb",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a0c0e0c25d363fea51563d9a6b960d4187c543eeeaee3dbfbc88481824050aa6",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "19717661873f02a9a77c2dd54d306db216cee914f801ebb05007692814ad6bb8",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5a0bf698eef1e2475dbd720f55d86b97c34e02cb558a2b8bc15c5777a6efe159",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
@@ -23013,21 +21061,6 @@
     "voice": "m2",
     "sha256": "82bfabd72f277658a188ea871e120658fdb9dae15c5415e7b1a2a84f054244a7",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3c871f4d3d2de6dc102aebc2b48fa57e8378ac49b7d8239fe3e60c1d76b4525a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f798293cee8033134773f8bc24a1eca31e820697d8f6a67652f4d6e4cd25dbad",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "231c6bc2794bfa087b70fd4e930e4739f595dfe6e7fff62a004b9ebac1b135dd",
-    "qa": "pass"
    }
   ]
  },
@@ -23054,21 +21087,6 @@
    {
     "voice": "m2",
     "sha256": "72fe8681448ee56e8d7789e28202bc2fcb6b69e60e097a6231b4809494a89fb7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "fc0fa77dbc96d48897bb81161c46ac5fb8ab8b673cae75821a9e7636f36ced2d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "0530453502093675b5f050afb500f1b50b7a96f1f7b6f5e175cb6e629f4bd4c1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "3d04e53fe9c9a20be61524d5a0152b356638a7c9790c9b6d96db3785e0d4be14",
     "qa": "pass"
    }
   ]
@@ -23125,21 +21143,6 @@
    {
     "voice": "m2",
     "sha256": "0003b81830c2ba4b3fde7b45d190969c738c114d62287c13fddab5e100b1ee93",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e14b4bf8e5ba58dcc5da3e2aad24cdbc05ca4115ad92e4ae08224aa3bbe2583d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6d38fe1f15b5f676d6867bf664e8d5b99cf038bd349ed58a8eaeb2a0376a795a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7c418d824832a0b47d4db343b26447a57c4832baf99f24b57a71df853323f301",
     "qa": "pass"
    }
   ]
@@ -23456,21 +21459,6 @@
     "voice": "m2",
     "sha256": "ed6b1a436bba89006eb79fc5dfbf700ef6d929e9f4ab8c32676f2d0f03480200",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "20d10c82aa4f32f2b73faeb14d28c858c186d1f18a802d6ddbde18cb720f0b85",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "7c3862dfc0f4aadef174c1dfc794a06e8d4439c5e332aa6b7a0ed0ba2f2c8275",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ecbee33338c1b92cb54184cfecc54d83bbb1d55a1df04fb9bc0ecc52f07662d7",
-    "qa": "pass"
    }
   ]
  },
@@ -23720,21 +21708,6 @@
     "sha256": "281498a02daa06bc77e3130e43368c39a6948596098d1a1993a362707fd40ea5",
     "qa": "pass",
     "tries": 1
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f4b1dde103d667cbf4ab3bde9b245c19ea9e2f93d05e5197244a9dbd194b06c3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "846f4adef58cc644f3dba8946d110d8308e81e85db8991d7bb64d2ed4cc0cf8f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ad448a2e7fae30b642b4244546b607c0fd426f5968b6f4e4b21e87e69888d0bd",
-    "qa": "pass"
    }
   ]
  },
@@ -23820,24 +21793,6 @@
    {
     "voice": "m2",
     "sha256": "cf3d96866a6b9518be6fe6fc12a1e50375ae4a8e19c3e86f5857bef826bce2de",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3ef2e3aed944b8558db26ec074a60066ad9e46bea488d7eca1f035ac8c06f413",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "fe0c117a3d7d0953d760b8c965b17b5cca27a3fdc3f902a61398af7896d39cb1",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "0630d21a936d7a81fd454bd2d0e606b5dc3739caadd69ff9e1f2895e84c6a449",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
@@ -23951,21 +21906,6 @@
     "voice": "m2",
     "sha256": "ec92f9a96cbf3bec3c2f84ef8b877e4b56862c62f847cec7c2d52ebc72bafbdd",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3ea86763433911663b00f2ce9f2de6ef6968e255b28841f9d182c13e1f5d239c",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "fdf39b572c74920ff4bc4d5be86bace460fb66a1a4510297105e5e82f463bc11",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "be27c39f613c186859981008372a6ea9b658e717f7d94d71580f8667bfc6dddc",
-    "qa": "pass"
    }
   ]
  },
@@ -23992,21 +21932,6 @@
    {
     "voice": "m2",
     "sha256": "353ec57e410b8973689550143f55574d6601f538f1f06e32b6f7a3a0380e6d3a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "736c8ff053b2a9a4f4f9336822a7977f887369eebc9e4ab0e0fd53166311c1af",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "dc6bd0ba37cb96afacd76d8057d0012c146b1acd63a1ed5d2f1f6d26f0c5313e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "54ff1d7d344b4378fcbf8a8a253d0c340d0d2ef224ff1491663ce12a97cc1aef",
     "qa": "pass"
    }
   ]
@@ -24064,21 +21989,6 @@
     "voice": "m2",
     "sha256": "ccbe1fd0cbaecfd9f1bb0bd2c8cb2a39e38c9005584cf45c81aa814ee4982dce",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "679294b06ae86e08e7f2d0f2cf89a8ee31bc82a1d97f3373ad8e79261976398d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "43d5cee4242b521c178e6c6dbfa5adf0a79048bab8aef33a9958e547370b5b86",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ef9c446a1423775b84631263ffeae667663daa149cdd55c89662342b01572cce",
-    "qa": "pass"
    }
   ]
  },
@@ -24122,21 +22032,6 @@
    {
     "voice": "m2",
     "sha256": "0544c44cd0a520c5ad5872fc0856157856cef04e1fed1b4f24951f3754c6c87b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "d34830dfc9220001b5f0bf75c48e19e5f417863f4a9aa29e56b423c447da42b4",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "296d269dfa0ac8a4c487be6d2ca66305ef49c6cd61634756be72adf659d19ee1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "63a3b4604ef2d3640fac5dff0e19bd07bd135e48faff3c03444522b18b579921",
     "qa": "pass"
    }
   ]
@@ -24215,21 +22110,6 @@
    {
     "voice": "m2",
     "sha256": "6c91c50dd0549755c271d666f7b0a84b564291a49367856d6f5c7fdb819a089d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "69db126d51dbabf963949a6c9b2624e400eac83eee835648b5b1cab3cf45ed6d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "054882d5305d2550d9bfabcdebeef72afcfee70373f52463699e824803a78979",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "cf8432e3df50e38c1d81da78a70ca3a0c29a2b7b38f5dfae0e3dc29fcc6d4dd0",
     "qa": "pass"
    }
   ]
@@ -24555,21 +22435,6 @@
     "voice": "m2",
     "sha256": "a1eccc4d861febaddfb21aa59bfb2621f63d43198a6bc45ad4e94fe77d399efa",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "5e88069533824b59611018c7ee5e8cb84379d1ddf978810cc29f1d5932b21ad2",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "be0b1f3a0bf3da3d4e96c973dec461e45f55ac28f05e7eeaf1e38511b5761282",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "65334ae194aad52d5ffbb03aeb58806a69fae7e12a2b420e672762aaf9c4739e",
-    "qa": "pass"
    }
   ]
  },
@@ -24887,21 +22752,6 @@
     "voice": "m2",
     "sha256": "f776e1e1842d92c7433b6ab886dcf517e4ac16270f0232595876e0d8c8edd7ab",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "25df61ad7769ef56ffc6d2452a50aafe4696dd61302522d76fe73ed71c25aa4f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "b6f4ea9bc6657e302fb200c1e6c47481f0b34c92c6a1fe2eaf1a606c13209dfc",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b3b8f4989d5a9d806aadcede139e2c405a7972380255cf451683e61dd233c0e7",
-    "qa": "pass"
    }
   ]
  },
@@ -24945,21 +22795,6 @@
    {
     "voice": "m2",
     "sha256": "4c432cad0aa5050453d0059c6fcafe180a4bd2fb956efcfd1d3539c2c05aae62",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7854e8b2348d606412bfa3c878d6741834a7e6452dfe19d4f4c5248cb8ea86e3",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "91176b900724f79431cc866a031215779d96bbaaf9ea5dcf473a85914ee101f0",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7ecbce77cb2c6e55840cd315cce66ca919d4d7c36ed8922fbc8d4e936e8b2ad1",
     "qa": "pass"
    }
   ]
@@ -25056,21 +22891,6 @@
     "voice": "m2",
     "sha256": "6f618a0ab8d9f4f6bcac87b280feb5b1cb8bf06ee2895ffff83f0054d29b4868",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9b93fb19716aa916c4193ed485a48da62c80a0eb8dc4e5600b940120a8695342",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "bbbfdcb3eb45c75d1b5b9823f41d51378839fbfde97f150c613b474cb27e8a16",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "8d654a91d9feba9378a125bc41dc8808407582f17cb61a9b5a627284b3116cb5",
-    "qa": "pass"
    }
   ]
  },
@@ -25116,24 +22936,6 @@
    {
     "voice": "m2",
     "sha256": "ad7dd0046cb92a9a44056cf6f99f329d282350e399b6885792801ac1d4972c35",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "a54f594e041b0fcd2a8487cda72b15f1de4bd5af0d1f1b242dd3c61f37965582",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "17a7e329df3c67640085efd10f3565d636390b6c5aa78ad9c546d14de507b1ed",
-    "qa": "pass",
-    "bundle": "p08-sound-pairs"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "7c89a93c46250b7c112a5acbc17be1e3730f2d9d3a0020dbf1714b38ebdf8eb9",
     "qa": "pass",
     "bundle": "p08-sound-pairs"
    }
@@ -25296,21 +23098,6 @@
     "voice": "m2",
     "sha256": "5a96f424e5c441a8824e21d5295e6735a71f181a79bdea2b4a8d44ada528c91d",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9c79cb98311321bceeab4ed398caede50f03e07ced503952fd601e0f27feae62",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "07d5a3d06487ee12b106346eff32955c22a4b09a5de76e23fff745b48a5f378f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "75198cfcae5c194db498c1b3ee29c7061bca7dd4d3c3593fed9c0899fe26b8fa",
-    "qa": "pass"
    }
   ]
  },
@@ -25455,21 +23242,6 @@
    {
     "voice": "m2",
     "sha256": "6530d01e86c374d73ddba535c5667abf74e17ff1242ca4f4a2a438c865eb2f75",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6a24a45c20ed8aad70a596b355c965fedb52e39dd82c8b2a599c82c6dfd20911",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "6359e7c5acf093769f372d20cca5e0f4240f1881cf0411cbae14b92b14bed2ab",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "b6ca553a87f84ef9e4e46995561baf6032fed22005f42092403028bb3b057442",
     "qa": "pass"
    }
   ]
@@ -25717,21 +23489,6 @@
     "voice": "m2",
     "sha256": "3db48ee953e63727b297088ef85655aa7651fd0b686224cbac753e40101f1ea3",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6a49d6c23c05103265a61f7771bdefe6a79c712102e1b30b6c396e7d56d73977",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "3021338ea130939c86d9bff572e01b597276d0fcc893c697d91be4c4fa9d8813",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "feac0a1d44f70ec9a0ba5f2a7c7d9ce50cd05f62336963bf2b4049a33843ab24",
-    "qa": "pass"
    }
   ]
  },
@@ -25843,21 +23600,6 @@
    {
     "voice": "m2",
     "sha256": "3b183809e01e532e3cf704553a1250a6bcfe051fcdff357c3f65dc9fffa29116",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c634760f968800fb693406e15f578b0f3c5894aee48579c3e185d87575370556",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "71f4ce76191fb97376c1c0dffd13a323acc457831ee98ae3c0948e1be96bd021",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "123bec2345316b05e23f52f804a9ff1c4506922198bcbc7b90b1b63d8bfc3cce",
     "qa": "pass"
    }
   ]
@@ -25998,24 +23740,6 @@
     "sha256": "7e10901c38014fdc83c342de257f0d6fe97fa1613e88c0b237f321ed8cd59c70",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "e3ec9e1ad86c82b1d7e66e6144e165cebc62b9f1cdacd7f0b619369ad0df2743",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "41b8f4844dffcef12de42c057a114b14b8f53297a8b4893448039e9d339d45f7",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "2c2cc652a60b0b6a703437dc220038ae9c6d082bcba9d8e9d7c34816d2638df1",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
    }
   ]
  },
@@ -26076,21 +23800,6 @@
    {
     "voice": "m2",
     "sha256": "4e0c6398e1129a23db083060dc9e292fc83516c6038f7994347d87500d6c88e8",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "8b2227ab40a07e61ebddcdeedb8af29a28891cc39b4bf347fb24f7b088282c8b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "b8488f0f032674517128dc019c2bfd1f10b99460fe2425270653174bd557a9f8",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "334e2c499fc18d6172c80f5ff440be43ca19e01557c469f5252a6e3570aa0dbf",
     "qa": "pass"
    }
   ]
@@ -26342,21 +24051,6 @@
     "voice": "m2",
     "sha256": "173cb1ec88e644a6c9bd463a6d2477d5cabdd267e787457761945a84090d333d",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3324fab517191d9272dfbed244ad629d3df0ef05e24ae7b3b4c016f835ee7e21",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c2efc042568b715a284868c344e77323a2fc12dc51e7710e68ab506d457cba50",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "07e73a10c280ba0d693c0476e69ce0ed289abaa31694690de5aee907b3c7a49e",
-    "qa": "pass"
    }
   ]
  },
@@ -26506,24 +24200,6 @@
     "sha256": "0aaa3b6f2f4bac8c6b7562d8db06509f057ebcc068a90b7efc6ba458aaab9dca",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "62d4608e8a2e9f8cc26b233415282f7a7b9d21916ca4318f7e62e305f0aa651b",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "f5acf781713735308e94be5d37461ae0cfc970fd0e2dae80484f2f5e2f98b827",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "4fd995a80b066c15221b0a8afda0c9f72f3b7829d09fd59c48c4a08300029dbc",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
    }
   ]
  },
@@ -26550,21 +24226,6 @@
    {
     "voice": "m2",
     "sha256": "fa8e60635498f3046dab05976efcc4d13ef046f042e2b2dbd30b684df7c8a7d1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "ad7e5e8ef3a58eae92b40877b344a4a90da1c3d2be479c583c1ed038ac717a2e",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "27cb79aaa78655bfeee9a02296c50ac3788f00e4175edc1ecd48ecfa597c6b84",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5a718d939a67aeceec60e72e42d3e79fcf9d48df540243ebbcc116eb5b7da6d4",
     "qa": "pass"
    }
   ]
@@ -26746,21 +24407,6 @@
     "voice": "m2",
     "sha256": "dcb8c177d44a3f42c94302cedc0d2305fd4e9cc3ebf95b3365e34cb75f7f2a98",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "c23723dc1e1366fb5578ff2dc00a4101bf4808146c88c7cabc3e9a7571eb80a1",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "55dd757b4cde8c590ed30f1502640dd0c1a457aa3957ec1b72610b1454180b48",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5525921d1b37bce0be1c290dd2ec7bd08c0c1ecca4bf776c9bf8514d355f1221",
-    "qa": "pass"
    }
   ]
  },
@@ -26939,21 +24585,6 @@
     "voice": "m2",
     "sha256": "cfb1acef8315a4e3521f2c86440b8e13f54b25e19ce1335bafd30984730c6869",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "3375f6288994f171d3a08484130acf91ca56241e4f9eb180990be9cc886589cd",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "23789969ea333bd083a29e0e59aa415a9ea679f174855be8e80878134aa55c84",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "72101aeddf4e8b785a1c712f8565c689a4789ca613516060413fcb3a65ddf956",
-    "qa": "pass"
    }
   ]
  },
@@ -27009,21 +24640,6 @@
    {
     "voice": "m2",
     "sha256": "038248f15715981c1c879cb39cf931e7798dd22311903d63930313c4f8f1c76f",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "b4f0746e864a140dd5e323d53f0f0520a3be467e6c855c8bbd8a92be7301adb7",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "8ada5622c773371b34726c839943b373e595595b07abca836b904ad6621fab24",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "38f105776df4a748aaae10cba9654d1ba1100b8c10f7c937d9c71e532c66c6c5",
     "qa": "pass"
    }
   ]
@@ -27101,21 +24717,6 @@
     "voice": "m2",
     "sha256": "93357022ed3074f37fd30e7e9f91ffb57fcc2b862b346fa42cab62b39e66890b",
     "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "6b7d2231e6cb838f05317fd1fa106bb4f58ad39d3f74837f379e2378b573eb6a",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "5ef361e3bc07c20ae45f0dac5f82ee556d5e88bda071d6af4b5e6ac9d4b5297b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "5c93a0fbcb171c35e90830b8e262a024ba0d1d136208edc64cf832b47adef8f4",
-    "qa": "pass"
    }
   ]
  },
@@ -27171,21 +24772,6 @@
    {
     "voice": "m2",
     "sha256": "50e5b07b8cbc1bdd3e616f49aa996dcdd02fc8defb622e1dc79cdb238dca8d8b",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "f29d3af59c2d3f5c1cb58f8d87ee725073b08c48bcb5ac241841c5ce5c2bc179",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "aee7d32f52564e21c8c6346c89c878f6739466ac8c10e5890451f5db816b1596",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "519d5a64a1a79acae0ef453034dc5b007a92fa694be41812a692b4e480d9b616",
     "qa": "pass"
    }
   ]
@@ -27374,24 +24960,6 @@
    {
     "voice": "m2",
     "sha256": "bb2c0976ea8b68f88f78ef3f284316893a97d4c318564de00f50593b8b02ed07",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "9300b4f239fa345b35e95c197dfe62d82c55c45aae06e83c0d3287797b13c433",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "c41e4c68a6733b7c2c5b1e706e5d27af927622388e8ed112db9e46d245a858c4",
-    "bundle": "p08-sound-pairs",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "d61f23687a938fdd5a7edb6c95b2fa767421444c1a8a9463298d516e98dbcd63",
     "bundle": "p08-sound-pairs",
     "qa": "pass"
    }
@@ -27628,21 +25196,6 @@
    {
     "voice": "m2",
     "sha256": "b5dcdfe6d16eb443bce25ba7c46fd18408bae65ec7b2a87b36571714c3674fce",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-anna",
-    "sha256": "7271a2a8243bbbb06268177fc3c3ea3fa8e3fb47bd39679247788bad95b8115d",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-berta",
-    "sha256": "a494a80399ab66bd4248b612f84a394f9c4927b849307d6df6e0e99dd2f55ec5",
-    "qa": "pass"
-   },
-   {
-    "voice": "piper-imre",
-    "sha256": "ac559bc12908b0807c33c5dd4922f74ee38f6982dc31eec3ea737ff7441f51c3",
     "qa": "pass"
    }
   ]

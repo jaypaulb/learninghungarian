@@ -11,7 +11,7 @@ import { recordDrillAnswer } from './record';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import type { DrillFrame } from './items';
 
-const VOICES = ['f', 'm', 'f2', 'm2', 'piper-anna', 'commons'];
+const VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'commons'];
 const credit = { author: `Author ${randomUUID()}`, licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0', url: 'https://commons.wikimedia.org/wiki/File:x.ogg' };
 const pairs = [[{ hu: 'kor', en: 'age', credit }, { hu: 'kór', en: 'disease' }]] as Extract<DrillFrame, { ask: 'hear' }>['pairs'];
 const twoPairs = [...pairs, [{ hu: 'hal', en: 'fish' }, { hu: 'hall', en: 'to hear' }]] as typeof pairs;
@@ -43,7 +43,7 @@ const heard = (items: { exercise: { payload: unknown } }[]) =>
 describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, () => {
   let mixed: string;
   beforeAll(async () => {
-    mixed = await drill({ ...ok('f', 'f2', 'm2'), m: 'fix' }, { ...ok('f', 'm', 'commons'), 'piper-anna': 'fix' });
+    mixed = await drill({ ...ok('f', 'f2', 'm2'), m: 'fix' }, { ...ok('f', 'm', 'commons'), f3: 'fix' });
   });
   afterAll(async () => {
     await getDb().delete(reviewQueueItems).where(inArray(reviewQueueItems.ownerId, made));
