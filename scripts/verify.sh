@@ -3,6 +3,8 @@
 #   scripts/verify.sh         everything
 #   scripts/verify.sh --fast  no browser steps
 set -euo pipefail
+# Playwright sets FORCE_COLOR. With NO_COLOR too, Node appends a warning to live-check output.
+unset NO_COLOR
 
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/dev-env.sh

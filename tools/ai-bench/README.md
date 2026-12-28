@@ -41,11 +41,7 @@ OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=1 ollama serve
 ollama pull gemma4:26b
 ```
 
-For the processor-only test, start a second server that cannot see the graphics card, and use a provider whose `baseUrl` has its port:
-
-```bash
-CUDA_VISIBLE_DEVICES=-1 OLLAMA_VULKAN=false OLLAMA_HOST=127.0.0.1:11435 OLLAMA_CONTEXT_LENGTH=8192 ollama serve
-```
+For processor-only tests use a server without a graphics card. Do not run models on the workstation’s graphics card.
 
 **Hosted models cost money.** Use one only with a key approved for this purpose, passed in the environment variable that `apiKeyEnv` names. The runner prints a running total and stops before a call that could pass `--max-usd` (default 5) for that run. The limit is per run, so add up several runs yourself. No hosted model has been run yet.
 

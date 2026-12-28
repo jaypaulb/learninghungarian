@@ -1,0 +1,83 @@
+id: drill-future-with-fog
+title: "Will you? The future with fog"
+skill: future
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: tonight-not
+    ask: form
+    hu: "Ma este nem fogok ___."
+    en: "I'm not going to ___ tonight."
+    pos: verb
+    tags: [infinitive]
+    why: "With fog, the other verb takes the -ni form. Alszik changes: aludni."
+    fillers: { dolgozik: "work", főz: "cook", tanul: "study", olvas: "read", táncol: "dance", alszik: "sleep" }
+  - id: tomorrow-will
+    ask: form
+    hu: "Holnap ___ fogok."
+    en: "I'm going to ___ tomorrow."
+    pos: verb
+    tags: [infinitive]
+    why: "With these verbs, which have no prefix, the -ni form normally comes before fog."
+    fillers: { pihen: "rest", takarít: "clean", úszik: "swim", fut: "run", fest: "paint" }
+  - id: what-in-summer
+    ask: choice
+    hu: "Mit ___ csinálni nyáron?"
+    en: "What are you going to do in the summer? (to a friend)"
+    options: ["fogok", "fogsz", "fog"]
+    answer: "fogsz"
+  - id: where-live
+    ask: choice
+    hu: "Hol ___ lakni?"
+    en: "Where are you going to live? (to several friends)"
+    options: ["fogsz", "fogtok", "fognak"]
+    answer: "fogtok"
+  - id: i-will-do-it
+    ask: choice
+    hu: "Meg ___ csinálni."
+    en: "I will do it."
+    options: ["fogok", "fogom", "fogja"]
+    answer: "fogom"
+    why: "It is a definite object: fogom."
+  - id: children-cake
+    ask: choice
+    hu: "A gyerekek meg ___ enni a tortát."
+    en: "The children are going to eat the cake."
+    options: ["fognak", "fogja", "fogják"]
+    answer: "fogják"
+    why: "A tortát is a definite object: fogják."
+  - id: we-not-cook
+    ask: choice
+    hu: "Nem ___ főzni."
+    en: "We're not going to cook."
+    options: ["fognak", "fogok", "fogunk"]
+    answer: "fogunk"
+  - id: not-order
+    ask: choice
+    hu: "Szombaton ___."
+    en: "I'm not going to work on Saturday."
+    options: ["fogok nem dolgozni", "dolgozni nem fog", "nem fogok dolgozni"]
+    answer: "nem fogok dolgozni"
+    why: "To deny the verb, put nem directly before fogok."
+  - id: prefix-order
+    ask: choice
+    hu: "Holnap ___ menni."
+    en: "I'm going to go away tomorrow."
+    options: ["elfogok", "el fogok", "fogok el"]
+    answer: "el fogok"
+    why: "Here the prefix stands before fog, as a separate word."
+  - id: will-be
+    ask: choice
+    hu: "Holnap szép idő ___."
+    en: "The weather will be nice tomorrow."
+    options: ["volt", "lenne", "lesz"]
+    answer: "lesz"
+    why: "Will be: lesz."
