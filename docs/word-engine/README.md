@@ -256,12 +256,19 @@ under four files a minute, so 1,878 recordings take some eight hours).
 The first build stopped with recordings still to download. To continue:
 
 1. Needs: `scripts/dev-setup.sh --with-dictionary` (the pinned dictionary), the sentence corpus imported
-   (`dict:sentences:import` with the release file, so that example clips are linked), ffmpeg. Downloads
-   need **no ElevenLabs key**.
-2. `source scripts/dev-env.sh && cd app && npm run dict:audio -- --bundle dict-2`. Stop it whenever you
-   like and run it again: it goes on where it stopped. After five failures in a row it stops by itself.
-3. It is finished when `npm run dict:audio -- --dry-run` says `Missing: 0 recordings`.
-4. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
+   (`dict:sentences:import` with the release file, so that example clips are linked) and ffmpeg.
+2. `source scripts/dev-env.sh && cd app && npm run dict:audio -- --dry-run`. The `Missing` line says what is
+   left: recordings to download, headwords and sentences to generate. The dry run needs no key.
+3. Downloads cost nothing. **The ElevenLabs key is needed whenever the dry run lists anything to generate**
+   (more than 0 characters): a run then stops with `ELEVENLABS_API_KEY is not set` unless it has the key or
+   is told to leave those alone.
+4. `npm run dict:audio -- --bundle dict-2` downloads and generates everything missing. `--no-recordings`
+   generates only and downloads nothing; `--words-only` leaves out the sentences; `--limit <n>` makes at most
+   n clips. There is no downloads-only flag. `--link-only` makes nothing and needs no key: it fills the
+   database from the manifest. Stop a run whenever you like and run it again: it goes on where it stopped.
+   After five failures in a row it stops by itself.
+5. It is finished when the dry run says `Missing: 0 recordings`.
+6. The files are in `app/static/audio/commons/`, listed in `app/audio-manifest.json` under bundle `dict-2`.
    Then `npm run audio:qa` (needs a transcriber), `npm run audio:push -- dict-2`,
    `npm run dict:coverage`, and commit the manifest and the report. `audio:verify` wants every clip on
    disk: `npm run audio:pull` first in another checkout.
