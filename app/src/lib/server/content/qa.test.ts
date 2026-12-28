@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { collector, exerciseStrings } from '../../../../scripts/content-strings.mjs';
-import { contentTypes } from '../../../../scripts/content-types.mjs';
+import { contentTypes, requireQaHooks } from '../../../../scripts/content-types.mjs';
 import {
   checkAnswerKeys,
   checkConsistency,
@@ -104,10 +104,40 @@ describe('content checks', () => {
   it('covers every content type, and the content has no structural fault', () => {
     const found = contentTypes.map((type) => ({ type, docs: type.discover('content', { includeDrafts: true }) }));
     // Every type has both hooks and every string a language (a missing one throws).
+    contentTypes.forEach(requireQaHooks);
     for (const { type, docs } of found) expect(type.hungarianStrings(docs), type.name).toBeInstanceOf(Array);
     const items = found.flatMap(({ type, docs }) => type.items(docs));
     expect(items.some((i) => i.file.endsWith('placement.yaml'))).toBe(true);
     expect([...checkAnswerKeys(items), ...checkConsistency(items)].filter((f) => f.severity === 'error')).toEqual([]);
+  });
+
+  it('names the type, both hooks and the documentation when a hook is missing', () => {
+    expect(() => requireQaHooks({ name: 'stories', items: () => [] })).toThrow(
+      /"stories" has no hungarianStrings hook.*hungarianStrings\(docs\) and items\(docs\).*content-authoring\.md, "Adding a content type"/
+    );
+  });
+
+  it('checks a drill by its parts, and a choice sentence whole', () => {
+    const drills = contentTypes.find((t) => t.name === 'drills')!;
+    const docs = [
+      {
+        file: 'd.yaml',
+        title: 'Where',
+        frames: [
+          { id: 'a', ask: 'form', hu: 'A(z) ___ vagyok.', en: 'I am in the ___.', fillers: { bolt: 'shop' } },
+          { id: 'b', ask: 'choice', hu: 'A(z) ___ vagyok.', en: 'In it.', options: ['boltban', 'bolton'], answer: 'boltban' }
+        ]
+      }
+    ];
+    const found = drills.hungarianStrings(docs).map((s) => [s.text, s.kind]);
+    expect(found).toEqual([
+      ['A ___ vagyok.', 'teaching'],
+      ['bolt', 'answer'],
+      ['A boltban vagyok.', 'answer'],
+      ['boltban', 'answer'],
+      ['bolton', 'option']
+    ]);
+    expect(drills.items(docs)).toMatchObject([{ type: 'mcq', payload: { correctIndex: 0 } }]);
   });
 
   it('exits 1 on a bad key and 2 when nothing is wrong but not all was checked', () => {

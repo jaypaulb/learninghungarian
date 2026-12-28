@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { analyze, spell } from '../src/lib/server/nlp/client.ts';
-import { contentTypes } from './content-types.mjs';
+import { contentTypes, requireQaHooks } from './content-types.mjs';
 import { checkAnswerKeys, checkConsistency, checkNumerals, checkRecognition, checkSpelling, checkTranslations, parseAllowlist } from './qa-checks.mjs';
 
 const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
@@ -16,9 +16,8 @@ const strings = [];
 const items = [];
 const skipped = [];
 for (const type of contentTypes) {
+  requireQaHooks(type);
   const docs = type.discover(CONTENT_DIR, { includeDrafts: true });
-  if (!type.hungarianStrings || !type.items)
-    throw new Error(`content type "${type.name}" needs hungarianStrings and items (\`() => []\` if it has none)`);
   strings.push(...type.hungarianStrings(docs));
   items.push(...type.items(docs));
 }

@@ -5,9 +5,10 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { lessonSchema, moduleSchema, assessmentSchema, skillsSchema, examSchema, drillSchema, PAYLOAD_SCHEMA_VERSION } from './content-schema.mjs';
+import { certainForm } from './drill-frames.mjs';
 import { loadManifest, requireAudio } from './audio-manifest.mjs';
-import { blockStrings, collector, exerciseStrings, srsStrings } from './content-strings.mjs';
+import { attached, blockStrings, collector, exerciseStrings, filled, srsStrings } from './content-strings.mjs';
 import { parseLevels, readLabelledLists, readThemes } from './dict/levels.mjs';
 
 /**
@@ -461,6 +462,143 @@ const placement = {
   items: ({ file, items }) => items.map((/** @type {any} */ i) => ({ file, at: `items[${i.id}]`, type: i.type, payload: i.payload }))
 };
 
+/**
+ * Every filler of an `ask: form` frame must have one certain spelling for the frame (see `certainForm`).
+ * @param {import('pg').PoolClient} client
+ * @param {any[]} docs
+ */
+async function checkForms(client, docs) {
+  const { n } = (await client.query('SELECT count(*)::int AS n FROM dict_entries WHERE retired_at IS NULL')).rows[0];
+  if (n === 0) {
+    if (docs.length) console.warn('WARN the dictionary is empty: the word forms of the drills were not checked.');
+    return;
+  }
+  const full = n > 20_000; // the committed sample has 2,000 words, the real dictionary 47,000
+  const errors = [];
+  for (const d of docs) {
+    for (const f of d.frames) {
+      if (f.ask !== 'form') continue;
+      const words = Object.keys(f.fillers);
+      const { rows } = await client.query(
+        `SELECT e.lemma, e.pos, f.form, f.tags, f.uncertain FROM dict_entries e
+         LEFT JOIN dict_forms f ON f.entry_id = e.id AND f.tags @> $2::text[]
+         WHERE e.lemma = ANY($1) AND e.retired_at IS NULL`,
+        [words, f.tags]
+      );
+      for (const word of words) {
+        const mine = rows.filter((r) => r.lemma === word);
+        const at = `${d.file} frame ${f.id}: "${word}"`;
+        if (mine.length === 0) {
+          if (full) errors.push(`${at} is not in the dictionary`);
+          else console.warn(`WARN ${at} is not in the dictionary sample, so it was not checked and is not asked.`);
+          continue;
+        }
+        const { problem } = certainForm(mine, f);
+        if (problem) errors.push(`${at} ${problem} (asked for: ${f.pos} [${f.tags.join(', ')}])`);
+      }
+    }
+  }
+  if (errors.length) throw new Error(errors.join('\n'));
+}
+
+/** @type {ContentType} */
+const drills = {
+  name: 'drills',
+  folders: ['drills'],
+
+  discover(contentDir, { includeDrafts }) {
+    const root = join(contentDir, 'drills');
+    const docs = /** @type {any[]} */ ([]);
+    if (!existsSync(root)) return docs;
+    const skills = new Set(loadSkills(contentDir).map((s) => s.id));
+    const ids = new Set();
+    for (const f of readdirSync(root).sort()) {
+      if (!f.endsWith('.yaml')) continue;
+      const file = join(root, f);
+      const parsed = drillSchema.safeParse(loadYaml(file));
+      if (!parsed.success) {
+        throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
+      }
+      const drill = parsed.data;
+      if (ids.has(drill.id)) throw new Error(`${file}: duplicate drill id ${drill.id}`);
+      ids.add(drill.id);
+      if (!skills.has(drill.skill)) throw new Error(`${file}: unknown skill tag "${drill.skill}" (see content/skills.yaml)`);
+      if (drill.status === 'draft' && !includeDrafts) continue;
+      docs.push({ ...drill, file });
+    }
+    return docs;
+  },
+
+  async importAll(client, docs) {
+    await checkForms(client, docs);
+    for (const d of docs) {
+      const cards = (await client.query('SELECT id FROM srs_items WHERE id = ANY($1)', [d.srs])).rows.map((r) => r.id);
+      const missing = d.srs.find((/** @type {string} */ id) => !cards.includes(id));
+      if (missing) throw new Error(`${d.file}: no lesson has the srs item "${missing}"`);
+      const hash = contentHash(d.frames);
+      const row = (await client.query('SELECT content_version, content_hash FROM drills WHERE id=$1', [d.id])).rows[0];
+      guardVersion('drill', d.id, d.version, hash, row && { version: row.content_version, hash: row.content_hash });
+      await client.query(
+        `INSERT INTO drills (id, title, skill, level, status, srs, content_version, content_hash)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (id) DO UPDATE SET title=$2, skill=$3, level=$4, status=$5, srs=$6, content_version=$7, content_hash=$8, retired_at=NULL`,
+        [d.id, d.title, d.skill, d.level, d.status, JSON.stringify(d.srs), d.version, hash]
+      );
+      await client.query('DELETE FROM drill_frames WHERE drill_id=$1', [d.id]);
+      for (const [i, frame] of d.frames.entries()) {
+        await client.query('INSERT INTO drill_frames (drill_id, id, position, frame) VALUES ($1,$2,$3,$4)', [
+          d.id, frame.id, i, JSON.stringify(frame)
+        ]);
+      }
+    }
+    // Removed, or a draft again. The rows stay: answers point at them.
+    const retired = await client.query('UPDATE drills SET retired_at = now() WHERE retired_at IS NULL AND id <> ALL($1) RETURNING id', [
+      docs.map((/** @type {{ id: string }} */ d) => d.id)
+    ]);
+    for (const row of retired.rows) console.warn(`WARN drill retired, as it is no longer in the content: ${row.id}`);
+    return `${docs.length} drills`;
+  },
+
+  audioStrings: () => [],
+  // Parts, not every generated sentence: an inflected form needs the dictionary (the import checks each
+  // one, see checkForms) and these hooks have no database. A choice frame's sentence is in the file.
+  hungarianStrings(docs) {
+    return docs.flatMap((/** @type {any} */ d) => {
+      const c = collector(d.file);
+      c.en(d.title, 'title');
+      for (const f of d.frames) {
+        const at = `frames[${f.id}]`;
+        c.en(f.en, `${at}.en`);
+        c.en(f.why, `${at}.why`);
+        if (f.ask === 'form') {
+          c.hu(f.hu, `${at}.hu`, 'teaching');
+          for (const [word, english] of Object.entries(f.fillers)) {
+            c.hu(word, `${at}.fillers`);
+            c.en(english, `${at}.fillers[${word}]`);
+          }
+        } else {
+          c.hu(filled(f.hu, f.answer), `${at}.hu`);
+          // `ház___` with the options -ban and -ben: endings, not words.
+          if (!attached(f.hu)) c.choices(f.options, 'hu', `${at}.options`, (i) => f.options[i] === f.answer);
+        }
+      }
+      return c.list;
+    });
+  },
+  // Form frames have no stored answer to check; the schema and the import check them.
+  items: (docs) =>
+    docs.flatMap((/** @type {any} */ d) =>
+      d.frames
+        .filter((/** @type {any} */ f) => f.ask === 'choice')
+        .map((/** @type {any} */ f) => ({
+          file: d.file,
+          at: `frames[${f.id}]`,
+          type: 'mcq',
+          payload: { prompt: f.hu, options: f.options, correctIndex: f.options.indexOf(f.answer) }
+        }))
+    )
+};
+
 /** The level word lists. Only checked here: `npm run dict:import` puts them on the dictionary. */
 /** @type {ContentType} */
 const wordlists = {
@@ -496,4 +634,14 @@ const wordlists = {
 };
 
 /** @type {ContentType[]} */
-export const contentTypes = [course, exams, placement, wordlists];
+export const contentTypes = [course, exams, placement, wordlists, drills];
+
+/** `content:qa` must see every type: one without both hooks stops it. */
+export function requireQaHooks(/** @type {Partial<ContentType>} */ type) {
+  const missing = ['hungarianStrings', 'items'].filter((hook) => typeof type[/** @type {'items'} */ (hook)] !== 'function');
+  if (missing.length)
+    throw new Error(
+      `content type "${type.name}" has no ${missing.join(' and no ')} hook. Every type in scripts/content-types.mjs needs both ` +
+        'hungarianStrings(docs) and items(docs) (`() => []` if it has nothing to check): see docs/content-authoring.md, "Adding a content type".'
+    );
+}
