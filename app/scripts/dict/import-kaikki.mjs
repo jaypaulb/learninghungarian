@@ -141,6 +141,7 @@ export async function importDictionary(client, lines) {
   const add = async (/** @type {any} */ d) => {
     const found = entryOf(d);
     const id = `${found.lemma}\n${found.pos}`;
+    const word = `${found.lemma}\t${found.pos}`; // the key of usual-forms.tsv and COMMONER
     let entry = entries.get(id);
     if (entry) {
       entry.glosses = [...new Set([...entry.glosses, ...found.glosses])];
@@ -159,9 +160,9 @@ export async function importDictionary(client, lines) {
       // Words spelled alike share the entry: the forms of all but the commonest are another word's.
       const page = !!found.formOf?.length;
       entry.tables ??= 0;
-      const otherWord = !page && entry.tables !== (COMMONER.get(id) ?? 0);
+      const otherWord = !page && entry.tables !== (COMMONER.get(word) ?? 0);
       if (!page && listed.some((f) => !f.tags.includes('alternative'))) entry.tables++;
-      const forms = placeForms(listed, usual.get(id)).map((f) => ({ ...f, otherWord }));
+      const forms = placeForms(listed, usual.get(word)).map((f) => ({ ...f, otherWord }));
       (page ? ofPages : pending).push({ entry, forms });
       if (!page) pendingForms += forms.length;
     }
