@@ -1,0 +1,246 @@
+id: story-van-meg-hely
+title: "Van még hely?"
+titleEn: "Is there any room left?"
+level: A1
+series: bedtime
+position: 3
+version: 1
+status: reviewed
+minutes: 2
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. Péter az ágyban van."
+    en: "It is evening. Péter is in bed."
+    image:
+      file: stories/any-room-1-in-bed.webp
+      alt: "A small boy in teal pyjamas sitting in a big bed in the evening."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp and a crescent moon in the window. In the middle, a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits alone in a big wooden bed under an amber blanket and looks towards the viewer, smiling."
+      seed: 0
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s2
+    hu: "– Kopp, kopp! Van még hely?"
+    en: "\"Knock, knock! Is there any room left?\""
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s3
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s4
+    hu: "– Brekeke! Én vagyok, a béka."
+    en: "\"Ribbit! It's me, the frog.\""
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+  - id: s5
+    hu: "– Igen, van még hely!"
+    en: "\"Yes, there is still room!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s6
+    hu: "Most a béka is az ágyban van."
+    en: "Now the frog is in the bed too."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s7
+    hu: "– Kopp, kopp! Van még hely?"
+    en: "\"Knock, knock! Is there any room left?\""
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s8
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s9
+    hu: "– Háp, háp! Én vagyok, a kacsa."
+    en: "\"Quack, quack! It's me, the duck.\""
+    tokens:
+      - { t: "Háp", g: "quack", sound: true }
+      - { t: "háp", g: "quack", sound: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kacsa", g: "duck", lemma: "kacsa" }
+  - id: s10
+    hu: "– Igen, van még hely!"
+    en: "\"Yes, there is still room!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s11
+    hu: "Most a kacsa is az ágyban van."
+    en: "Now the duck is in the bed too."
+    image:
+      file: stories/any-room-2-frog-duck.webp
+      alt: "The boy, a frog and a duck side by side in the bed, under one blanket."
+      prompt: "Evening in a cosy bedroom with a lit bedside lamp. Exactly three characters sit side by side in one big wooden bed under one amber blanket: a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, in the middle; a small round bright green frog with a cream belly, on his left; and a plump white duck with an orange beak and two white wings, no arms or paws, on his right. They all smile. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kacsa", g: "duck", lemma: "kacsa" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s12
+    hu: "– Kopp, kopp! Van még hely?"
+    en: "\"Knock, knock! Is there any room left?\""
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s13
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s14
+    hu: "– Vau! Én vagyok, a kutya."
+    en: "\"Woof! It's me, the dog.\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s15
+    hu: "A kutya nagy. Nagyon nagy!"
+    en: "The dog is big. Very big!"
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+  - id: s16
+    hu: "Bumm! Péter már nincs az ágyban."
+    en: "Boom! Péter isn't in the bed any more."
+    image:
+      file: stories/any-room-3-dog.webp
+      alt: "A big dog fills the whole bed with the frog and the duck, and the boy sits on the floor beside it."
+      prompt: "Evening in a cosy bedroom. A big shaggy light-brown dog with floppy dark-brown ears and no collar has just jumped into a big wooden bed and lies across all of it, grinning, with a small round bright green frog with a cream belly and a plump white duck with an orange beak and two white wings, no arms or paws squeezed against the pillow behind the dog. In front of the bed a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, sits on a round rug on the floor, looking up in surprise. Exactly four characters: one dog, one frog, one duck, one boy. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Bumm", g: "boom", sound: true }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nincs", g: "is not", lemma: "nincs" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+  - id: s17
+    hu: "– Kopp, kopp! Van még hely?"
+    en: "\"Knock, knock! Is there any room left?\""
+    tokens:
+      - { t: "Kopp", g: "knock", sound: true }
+      - { t: "kopp", g: "knock", sound: true }
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s18
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s19
+    hu: "– Én vagyok, Péter!"
+    en: "\"It's me, Péter!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+  - id: s20
+    hu: "– Igen, van még hely!"
+    en: "\"Yes, there is still room!\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "hely", g: "room", lemma: "hely" }
+  - id: s21
+    hu: "Most mindenki az ágyban van."
+    en: "Now everybody is in the bed."
+    image:
+      file: stories/any-room-4-asleep.webp
+      alt: "The boy, the dog, the duck and the frog close together in the bed, very sleepy."
+      prompt: "Night in a cosy bedroom, soft blue-teal moonlight. Exactly four characters lie cosily close together, drowsy and content with half-closed eyes, the boy yawning, in one big wooden bed under one amber blanket: a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, in the middle with his arm around a big shaggy light-brown dog with floppy dark-brown ears and no collar; a plump white duck with an orange beak at his feet; and a small round bright green frog with a cream belly on the pillow. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s22
+    hu: "– Jó éjszakát!"
+    en: "\"Good night!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who knocks first?"
+      options: ["The dog", "The frog", "The duck"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What happens when the dog gets into the bed?"
+      options: ["The frog goes home.", "The duck says no.", "Péter is out of the bed."]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who knocks last?"
+      options: ["Péter", "The dog", "The duck"]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Van még hely?", en: "Is there any room left?" }
+  - { n: 2, hu: "Ki az?", en: "Who is it?" }
+  - { n: 3, hu: "Én vagyok, Péter!", en: "It's me, Péter!" }
+  - { n: 4, hu: "Jó éjszakát!", en: "Good night!" }
