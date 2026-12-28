@@ -56,7 +56,7 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
   afterAll(async () => {
     await client.query('ROLLBACK');
     await db.drop();
-  });
+  }, 120_000);
 
   it('gives ház its meanings and at least 30 forms', async () => {
     const r = await client.query(
@@ -178,7 +178,7 @@ describe.skipIf(!process.env.DATABASE_URL)('npm run dict:import and the level li
   afterAll(async () => {
     await db.drop();
     rmSync(folder, { recursive: true });
-  });
+  }, 120_000);
 
   it('ranks and levels live words only, and another import gives the same', async () => {
     const sample = 'scripts/dict/sample-hu.jsonl';
