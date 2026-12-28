@@ -1,0 +1,84 @@
+id: drill-word-order
+title: "What comes before the verb?"
+skill: question-words
+level: A2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: where-lives
+    ask: choice
+    hu: "Hol lakik Péter? — ___."
+    en: "Where does Péter live? — Péter lives in Budapest."
+    options: ["Péter Budapesten lakik", "Péter lakik Budapesten"]
+    answer: "Péter Budapesten lakik"
+    why: "The question was where, so Budapesten stands right before the verb."
+  - id: who-buys
+    ask: choice
+    hu: "Ki ___ a kenyeret?"
+    en: "Who is buying the bread?"
+    options: ["veszi meg", "megveszi"]
+    answer: "veszi meg"
+    why: "After the question word ki the prefix meg- moves behind the verb."
+  - id: who-cooks
+    ask: choice
+    hu: "Ki főz ma? — ___."
+    en: "Who is cooking today? — Anna is cooking today."
+    options: ["Ma Anna főz", "Ma főz Anna"]
+    answer: "Ma Anna főz"
+    why: "The question was who, so Anna stands right before the verb."
+  - id: when-cooks
+    ask: choice
+    hu: "Mikor főz Anna? — ___."
+    en: "When is Anna cooking? — She is cooking today."
+    options: ["Ma főz", "Anna főz"]
+    answer: "Ma főz"
+    why: "The question was when, so ma stands right before the verb."
+  - id: not-buying
+    ask: choice
+    hu: "Túl drága, nem ___."
+    en: "It is too expensive, I am not buying it."
+    options: ["veszem meg", "megveszem"]
+    answer: "veszem meg"
+    why: "After nem the prefix meg- moves behind the verb."
+  - id: when-home
+    ask: choice
+    hu: "Mikor ___?"
+    en: "When are you coming home?"
+    options: ["jössz haza", "hazajössz"]
+    answer: "jössz haza"
+    why: "After the question word mikor, haza moves behind the verb."
+  - id: who-writes
+    ask: choice
+    hu: "Ki ír Péternek? — ___."
+    en: "Who is writing to Péter? — I am."
+    options: ["Én írok Péternek", "Péternek írok"]
+    answer: "Én írok Péternek"
+    why: "The question was who, so én stands right before the verb."
+  - id: why-not-coming
+    ask: choice
+    hu: "Miért ___?"
+    en: "Why are you not coming?"
+    options: ["nem jössz", "jössz nem"]
+    answer: "nem jössz"
+    why: "Nem stands right before the verb."
+  - id: not-working
+    ask: choice
+    hu: "Ma ___."
+    en: "I am not working today."
+    options: ["nem dolgozom", "dolgozom nem"]
+    answer: "nem dolgozom"
+    why: "Nem stands right before the verb."
+  - id: not-anna
+    ask: choice
+    hu: "___, hanem Péter."
+    en: "It is not Anna who is cooking, but Péter."
+    options: ["Nem Anna főz", "Anna nem főz"]
+    answer: "Nem Anna főz"
+    why: "You deny Anna, not the cooking, so nem stands before Anna."
