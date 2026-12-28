@@ -1,0 +1,198 @@
+id: story-huhu
+title: "Huhú!"
+titleEn: "Hoo-hoo!"
+level: A1
+series: bedtime
+position: 6
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["ásít"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Éjszaka van. A kertben sötét van."
+    en: "It is night. It is dark in the garden."
+    image:
+      file: stories/hoo-hoo-1-dark-garden.webp
+      alt: "A dark garden at night with trees and a small pond."
+      prompt: "A garden at night under a dark teal sky with a few stars: dark round trees, bushes, a small pond and a wooden fence, calm and a little mysterious, not frightening. No people and no animals."
+      seed: 0
+    tokens:
+      - { t: "Éjszaka", g: "night", lemma: "éjszaka" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "sötét", g: "dark", lemma: "sötét" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s2
+    hu: "– Huhú!"
+    en: "\"Hoo-hoo!\""
+    tokens:
+      - { t: "Huhú", g: "hoo-hoo", sound: true }
+  - id: s3
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s4
+    hu: "– Vau! Ez egy farkas!"
+    en: "\"Woof! It's a wolf!\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "farkas", g: "wolf", lemma: "farkas" }
+  - id: s5
+    hu: "– Huhú!"
+    en: "\"Hoo-hoo!\""
+    tokens:
+      - { t: "Huhú", g: "hoo-hoo", sound: true }
+  - id: s6
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s7
+    hu: "– Miau! Ez egy medve!"
+    en: "\"Miaow! It's a bear!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "medve", g: "bear", lemma: "medve" }
+  - id: s8
+    hu: "– Huhú!"
+    en: "\"Hoo-hoo!\""
+    tokens:
+      - { t: "Huhú", g: "hoo-hoo", sound: true }
+  - id: s9
+    hu: "– Ki az?"
+    en: "\"Who is it?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az", pos: "pron" }
+  - id: s10
+    hu: "– Brekeke! Ez egy elefánt!"
+    en: "\"Ribbit! It's an elephant!\""
+    image:
+      file: stories/hoo-hoo-2-guessing.webp
+      alt: "The dog, the cat and the frog looking out of a window into the dark, close together."
+      prompt: "Seen from inside a dim room at night: exactly three characters sit close together on a wide window seat in front of a big window and look out with round curious eyes at the dark garden: a big shaggy light-brown dog with floppy dark-brown ears and no collar, a slim grey cat with a white chest and white paws and a small round bright green frog with a cream belly. Their faces are seen from the side. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "elefánt", g: "elephant", lemma: "elefánt" }
+  - id: s11
+    hu: "Péter az ablakban áll."
+    en: "Péter is standing at the window."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakban", g: "window + in", lemma: "ablak", parts: ["ablak", "ban"] }
+      - { t: "áll", g: "stands", lemma: "áll" }
+  - id: s12
+    hu: "– Ki vagy te?"
+    en: "\"Who are you?\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "vagy", g: "you are", lemma: "van" }
+      - { t: "te", g: "you", lemma: "te" }
+  - id: s13
+    hu: "– Huhú! Egy kis bagoly vagyok. Jó reggelt!"
+    en: "\"Hoo-hoo! I'm a little owl. Good morning!\""
+    image:
+      file: stories/hoo-hoo-3-owl.webp
+      alt: "A boy at an open window, and a tiny owl on a branch in front of him."
+      prompt: "Night. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, stands at an open window of a house, seen from outside, and smiles in surprise at one very small round brown owl with big amber eyes sitting on a branch just in front of the window. Exactly one boy and one owl. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Huhú", g: "hoo-hoo", sound: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "bagoly", g: "owl", lemma: "bagoly" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+  - id: s14
+    hu: "– Jó reggelt? De most éjszaka van!"
+    en: "\"Good morning? But it's night now!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "éjszaka", g: "night", lemma: "éjszaka" }
+      - { t: "van", g: "it is", lemma: "van" }
+  - id: s15
+    hu: "– Igen! Én éjszaka nem alszom."
+    en: "\"Yes! I don't sleep at night.\""
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszom", g: "I sleep", lemma: "alszik", parts: ["alsz", "om"] }
+  - id: s16
+    hu: "Péter ásít. A bagoly nem ásít."
+    en: "Péter yawns. The owl doesn't yawn."
+    image:
+      file: stories/hoo-hoo-4-good-night.webp
+      alt: "The boy yawning at the window, and the little owl wide awake on its branch."
+      prompt: "Night with a crescent moon. A small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, leans at an open window of a house, seen from outside, and yawns with one hand in front of his mouth and his eyes nearly closed. On a branch in front of the window one very small round brown owl with big amber eyes is wide awake and lifts one wing. Exactly one boy and one owl. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bagoly", g: "owl", lemma: "bagoly" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s17
+    hu: "– Jó reggelt, bagoly!"
+    en: "\"Good morning, owl!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "bagoly", g: "owl", lemma: "bagoly" }
+  - id: s18
+    hu: "– Huhú! Jó éjszakát, Péter!"
+    en: "\"Hoo-hoo! Good night, Péter!\""
+    tokens:
+      - { t: "Huhú", g: "hoo-hoo", sound: true }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+      - { t: "Péter", g: "Péter", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the dog think is in the garden?"
+      options: ["A bear", "A wolf", "An owl"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is really in the garden?"
+      options: ["A little owl", "An elephant", "A bear"]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the owl not do at night?"
+      options: ["Talk", "Eat", "Sleep"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ki vagy te?", en: "Who are you?" }
+  - { n: 2, hu: "Jó reggelt!", en: "Good morning!" }
+  - { n: 3, hu: "Jó éjszakát, Péter!", en: "Good night, Péter!" }

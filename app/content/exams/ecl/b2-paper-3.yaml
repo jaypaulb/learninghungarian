@@ -1,0 +1,553 @@
+id: ecl-b2-paper-3
+exam: ecl
+level: B2
+title: "ECL B2 mock exam 3"
+description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - "Format, lengths, times and scoring: docs/exams/ecl.md (https://eclexam.eu/exam-structure/, https://ecl.hu/vizsgastruktura/)"
+  - "Pass rules: docs/exams/ecl.md (https://ecl.hu/a-sikeres-vizsga/, https://eclexam.eu/exam-regulation/)"
+  - "All texts, questions and pictures are original; the official samples were read for their shape only"
+passRule:
+  - id: hungary-state
+    label: "Exam sat in Hungary, state-recognised certificate: at least 40% in each module and 60% on average, all in one session"
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-written
+    label: "Exam sat in Hungary, state-recognised certificate for the written part only (reading and writing): at least 40% in each and 60% on average"
+    sections: [reading, writing]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: hungary-state-oral
+    label: "Exam sat in Hungary, state-recognised certificate for the oral part only (listening and speaking): at least 40% in each and 60% on average"
+    sections: [listening, speaking]
+    minEach: 0.4
+    minAverage: 0.6
+  - id: international
+    label: "Exam sat outside Hungary, or the international certificate: at least 60% in each module"
+    minEach: 0.6
+sections:
+  - id: reading
+    kind: reading
+    title: Reading
+    minutes: 45
+    points: 25
+    parts:
+      - text: |-
+          OLVASÁS, 1. RÉSZ
+          Olvassa el a szöveget! Tíz részlet hiányzik belőle. Válassza ki, melyik részlet illik az egyes helyekre! Minden részletet csak egyszer használhat, két részlet kimarad.
+
+          Minta: 0. amelyről mindenki le akarta beszélni
+
+          EGY ÉV A JÉG BIRODALMÁBAN
+
+          Lakatos Nóra harminchat évesen jelentkezett arra az állásra, (0) … . Kutatóként egy teljes évet töltött egy antarktiszi állomáson, (1) … . A hosszú tél alatt ugyanis nem száll le repülőgép, a tenger pedig befagy. Nóra azelőtt sohasem járt ilyen hideg helyen.
+
+          A felvételi beszélgetésen nem a szakmai tudására voltak a leginkább kíváncsiak, hanem arra, hogyan viselkedik, ha dühös. Akkor ezt furcsának tartotta, később azonban megértette, miért fontos. „A barátaim azt hitték, hogy a hideg lesz a legrosszabb” – meséli Nóra. „Ahhoz azonban hozzá lehet szokni, (2) … . A sötétséget sokkal nehezebben viseltem.” Május közepén látták utoljára a napot, (3) … . Volt, aki ilyenkor egész nap aludt volna, és volt, aki hajnalig ébren volt. Az állomás orvosa ezért mindenkinek azt tanácsolta, (4) … .
+
+          Az állomáson tizenöten éltek együtt, hét különböző országból. Nem a munka okozta nekik a legtöbb gondot, hanem az, (5) … . Egyszer két kollégája egy teljes hétig nem szólt egymáshoz, (6) … . Ezután megállapodtak abban, hogy vasárnap este mindenki elmondhatja, mi zavarja, a többiek pedig nem vághatnak közbe. Az első ilyen beszélgetés három órán át tartott, az utolsó már csak húsz percig.
+
+          A napokat a munka rendje határozta meg. Nórának reggel és este is ki kellett mennie a gépekhez, (7) … . Az épület és a gépek között egy hosszú kötél húzódott, (8) … . „Egyszer negyven percig tartott az az út, (9) …” – emlékszik vissza. „Amikor beléptem az ajtón, a szakácsunk szó nélkül a kezembe nyomott egy bögre forró levest. Azt hiszem, annál finomabb levest azóta sem kóstoltam.”
+
+          Amikor július végén végre felbukkant a nap, mind a tizenöten kiszaladtak az épület elé, és percekig csendben álltak. Senki sem készített fényképet: mindannyian tudták, hogy a kép úgysem adná vissza az élményt.
+
+          A következő hetekben mindenki vidámabb lett, még a két régi ellenség is együtt nevetett a vacsoránál. Otthon lenni nehezebb volt, mint várta. Eleinte zavarták a színek, a zajok és a tömeg, és hetekig nem tudott elaludni az ablaka előtt álló utcai lámpa miatt. Az első vásárláskor sírni kezdett, (10) … . Azóta kevesebb dologgal is megelégszik, és ritkábban siet. Arra a kérdésre, hogy visszamenne-e, először nevet, aztán komoly lesz: „Holnap reggel nem. De ha tíz év múlva megkérdezné, valószínűleg azonnal csomagolni kezdenék.”
+        items:
+          - id: r1-1
+            type: dropdown
+            points: 1.25
+            explanation: "'ahonnan' (from where) refers back to the station: 'ahonnan télen még betegség esetén sem lehet hazajutni' (from where you cannot get home in winter even if you are ill). The next sentence gives the reason: no planes, and the sea is frozen."
+            payload:
+              prompt: "1. részlet: ___"
+              options: &pieces
+                - ahonnan télen még betegség esetén sem lehet hazajutni
+                - akármilyen erősen fújt is a szél
+                - akit az egész állomás már régóta ismert
+                - amely csak hetven nappal később jelent meg újra
+                - amelyet jó időben három perc alatt megtettem
+                - amikor húszféle sajt közül kellett választania
+                - bár mind a tizenöten ugyanabból az országból jöttek
+                - ha az ember megfelelően öltözik
+                - hogy naponta fél órát üljön egy erős lámpa előtt
+                - hogyan kerüljék el a felesleges veszekedéseket
+                - nehogy valaki eltévedjen a hóviharban
+                - pusztán azért, mert az egyikük túl hangosan evett
+              correct: ahonnan télen még betegség esetén sem lehet hazajutni
+          - id: r1-2
+            type: dropdown
+            points: 1.25
+            explanation: "One can get used to the cold 'ha az ember megfelelően öltözik' (if one dresses properly)."
+            payload: { prompt: "2. részlet: ___", options: *pieces, correct: ha az ember megfelelően öltözik }
+          - id: r1-3
+            type: dropdown
+            points: 1.25
+            explanation: "'amely' (which) refers back to 'a napot' (the sun): 'amely csak hetven nappal később jelent meg újra' (which did not reappear until seventy days later)."
+            payload: { prompt: "3. részlet: ___", options: *pieces, correct: amely csak hetven nappal később jelent meg újra }
+          - id: r1-4
+            type: dropdown
+            points: 1.25
+            explanation: "The doctor's instruction is introduced by 'hogy' (that): 'hogy naponta fél órát üljön egy erős lámpa előtt' (that they should sit in front of a strong lamp for half an hour a day), to counter the darkness."
+            payload: { prompt: "4. részlet: ___", options: *pieces, correct: hogy naponta fél órát üljön egy erős lámpa előtt }
+          - id: r1-5
+            type: dropdown
+            points: 1.25
+            explanation: "What they found hardest was 'hogyan kerüljék el a felesleges veszekedéseket' (how to avoid needless quarrels). The next sentence tells of such a quarrel."
+            payload: { prompt: "5. részlet: ___", options: *pieces, correct: hogyan kerüljék el a felesleges veszekedéseket }
+          - id: r1-6
+            type: dropdown
+            points: 1.25
+            explanation: "The reason why two colleagues did not speak to each other: 'pusztán azért, mert az egyikük túl hangosan evett' (merely because one of them ate too loudly)."
+            payload: { prompt: "6. részlet: ___", options: *pieces, correct: "pusztán azért, mert az egyikük túl hangosan evett" }
+          - id: r1-7
+            type: dropdown
+            points: 1.25
+            explanation: "She had to go out twice a day, 'akármilyen erősen fújt is a szél' (however strongly the wind blew)."
+            payload: { prompt: "7. részlet: ___", options: *pieces, correct: akármilyen erősen fújt is a szél }
+          - id: r1-8
+            type: dropdown
+            points: 1.25
+            explanation: "What the rope was for: 'nehogy valaki eltévedjen a hóviharban' (so that nobody would get lost in a snowstorm)."
+            payload: { prompt: "8. részlet: ___", options: *pieces, correct: nehogy valaki eltévedjen a hóviharban }
+          - id: r1-9
+            type: dropdown
+            points: 1.25
+            explanation: "'amelyet' (which) refers back to 'az az út' (that walk): 'amelyet jó időben három perc alatt megtettem' (which took me three minutes in good weather)."
+            payload: { prompt: "9. részlet: ___", options: *pieces, correct: amelyet jó időben három perc alatt megtettem }
+          - id: r1-10
+            type: dropdown
+            points: 1.25
+            explanation: "She burst into tears when she first went shopping, 'amikor húszféle sajt közül kellett választania' (when she had to choose from twenty kinds of cheese)."
+            payload: { prompt: "10. részlet: ___", options: *pieces, correct: amikor húszféle sajt közül kellett választania }
+      - text: |-
+          OLVASÁS, 2. RÉSZ
+          Olvassa el Sipos Edit tanárnő véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Hány éve tanít Edit? – huszonhat
+
+          HÁZI FELADAT: KELL VAGY NEM?
+
+          Huszonhat éve tanítok, és legalább tízezer füzetet javítottam ki életemben. Azt hittem, a leckéről már mindent tudok. Múlt kedden azonban az unokaöcsém, Bence újra elgondolkodtatott: van-e értelme a házi feladatnak?
+
+          Bence tizenegy éves, kíváncsi és vidám gyerek, aki imád kérdezni. Aznap náluk vacsoráztam, és végignéztem egy átlagos estéjét. Fél hétkor ért haza az edzésről, gyorsan evett valamit, aztán leült tanulni. Kilenckor még mindig egy nyelvtani gyakorlaton dolgozott, pedig már alig tudta nyitva tartani a szemét. Végül az apja mondta meg neki a megoldást. Másnap Bence ötöst kapott a feladatra. De vajon ki érdemelte meg valójában a jegyet?
+
+          A házi feladat hívei azt mondják, hogy rendszeres gyakorlás nélkül nincs tanulás. Ezzel részben egyetértek: aki idegen nyelvet tanul, annak tényleg érdemes naponta ismételnie. A legnagyobb baj a mennyiséggel van. Húsz egyforma példa nem tanít meg többre, mint öt, legfeljebb arra, hogy a matematika unalmas.
+
+          Egy másik dolog is zavar, és ez nem kevésbé komoly. Az iskolában ugyanaz a tábla és ugyanaz a tanár jut mindenkinek, otthon azonban nagyok a különbségek. Az egyik gyereknek saját szobája van, és egy mérnök segít neki, aki egyben az anyja. A másik a konyhában ír, miközben a kistestvérére vigyáz. Másnap aztán mindkettőjük munkájára azonos szempontok szerint adok jegyet. A házi feladat tehát éppen azokat a különbségeket növeli, amelyeket az iskolának csökkentenie kellene.
+
+          Két éve ezért kísérletbe kezdtem a saját osztályomban. Nem töröltem el a leckét, csak megváltoztattam. Hétvégére semmit sem adok fel. Hétfőtől csütörtökig olyan feladatot adok, amelyre húsz perc is elég, és mindenki három lehetőség közül választhat. A múlt héten például vagy interjút kellett készíteni egy idős rokonnal, vagy verset kellett tanulni, vagy hibákat kellett keresni egy cikkben. Az interjú lett a legnépszerűbb. Az egyik fiú önként két teljes oldalt írt a nagyapja életéről, pedig korábban három mondat is nehezére esett.
+
+          Mi lett az eredmény? A jegyek nem romlottak, de őszintén szólva nem is javultak. Sokkal ritkábban fordul elő viszont, hogy valaki lecke nélkül érkezik, és olyan diákok is jelentkeznek az órán, akik addig csak a padot nézték. A szülők véleménye nagyon különböző. Egy anya megköszönte, hogy végre marad ideje társasjátékozni a fiával, egy apa ellenben az igazgatónál panaszkodott, mert szerinte elkényeztetem a gyerekeket.
+
+          Nem állítom, hogy megtaláltam a tökéletes megoldást. Azt sem szeretném, ha törvény tiltaná a házi feladatot, hiszen minden osztály más. Csupán arra kérem a kollégáimat, hogy mielőtt feladnak valamit, oldják meg ők maguk is, és közben mérjék az időt. Én megtettem. Az a nyelvtani gyakorlat, amellyel Bence küzdött, nekem is harmincöt percembe került.
+        items:
+          - id: r2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "Second paragraph: 'Végül az apja mondta meg neki a megoldást' (in the end his father told him the solution)."
+            payload:
+              prompt: "Ki mondta meg végül Bencének a megoldást? ___"
+              answer: az apja
+              accept: [apja, az édesapja, édesapja, Bence apja, Bence édesapja, az apukája, apukája, a papája, papája, az apa, Bence apukája, az édesapa, az apuka, apa, édesapa, apuka]
+          - id: r2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "Third paragraph: 'A legnagyobb baj a mennyiséggel van' (the biggest problem is the quantity)."
+            payload:
+              prompt: "Edit szerint mivel van a legnagyobb baj a házi feladatnál? ___"
+              answer: a mennyiséggel
+              accept: [mennyiséggel, a mennyisége, a mennyiség, mennyiség, a mennyiségével, mennyiségével, a feladatok mennyiségével, a túl nagy mennyiséggel, a sok feladattal, a túl sok feladattal, a házi feladat mennyiségével, a feladatok nagy mennyiségével, túl nagy mennyiséggel, a lecke mennyiségével, a házi mennyiségével, a leckék mennyiségével, a túl sok leckével, a sok leckével, túl sok feladattal, túl sok leckével, túl sok házi feladattal]
+          - id: r2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'egy mérnök segít neki, aki egyben az anyja' (the child is helped by an engineer, who is also the mother)."
+            payload:
+              prompt: "Mi a foglalkozása annak az anyának, aki segít a gyerekének? ___"
+              answer: mérnök
+              accept: [egy mérnök, mérnöknő, a mérnök, mérnökként dolgozik, egy mérnöknő]
+          - id: r2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'miközben a kistestvérére vigyáz' (while looking after a younger brother or sister)."
+            payload:
+              prompt: "Kire vigyáz az a gyerek, aki a konyhában írja a leckéjét? ___"
+              answer: a kistestvérére
+              accept: [kistestvérére, a testvérére, testvérére, a kisebb testvérére, kisebb testvérére, a fiatalabb testvérére, fiatalabb testvérére, a kistestvére, kistestvére, a tesójára, tesójára, a kisebbik testvérére, a kisebb tesójára, kisebb tesójára, kisebbik testvérére, a saját kistestvérére]
+          - id: r2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "Fourth paragraph: 'A házi feladat tehát éppen azokat a különbségeket növeli, amelyeket az iskolának csökkentenie kellene' (so homework increases the very differences that school ought to reduce)."
+            payload:
+              prompt: "Edit szerint mi nő a gyerekek között a házi feladat miatt? ___"
+              answer: a különbségek
+              accept: [különbségek, a különbség, különbség, a gyerekek közötti különbség, az otthoni különbségek, a társadalmi különbségek, az egyenlőtlenség, egyenlőtlenség, az egyenlőtlenségek, egyenlőtlenségek, a gyerekek közötti különbségek, a köztük lévő különbségek, a társadalmi egyenlőtlenség, a társadalmi egyenlőtlenségek, társadalmi egyenlőtlenségek, a köztük lévő különbség]
+          - id: r2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'mindenki három lehetőség közül választhat' (everybody can choose from three possibilities)."
+            payload:
+              prompt: "Hány feladat közül választhatnak Edit diákjai? ___"
+              answer: három
+              accept: [háromból, három közül, három feladat közül, három feladat, három lehetőség közül, három lehetőség, "3", "3 közül", "3 feladat", "3 feladat közül", "3 lehetőség", "3 lehetőség közül", háromféle feladat közül, háromféle közül, "3-ból", háromféle, háromféle feladat, három választási lehetőség közül]
+          - id: r2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "Fifth paragraph: 'Az interjú lett a legnépszerűbb' (the interview was the most popular)."
+            payload:
+              prompt: "Melyik feladatot választották a legtöbben a múlt héten? ___"
+              answer: az interjút
+              accept: [interjút, az interjú, interjú, az interjúkészítést, interjúkészítést, interjúkészítés, az interjúkészítés, interjú készítését, egy interjút, az interjú készítését, interjút készíteni, interjút egy idős rokonnal, interjú egy idős rokonnal, az interjút egy rokonnal, egy interjú készítését, egy interjú elkészítését, az interjú elkészítését, interjút készíteni egy rokonnal, az interjút idős rokonnal, interjút idős rokonnal]
+          - id: r2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "Sixth paragraph: 'végre marad ideje társasjátékozni a fiával' (she has time at last to play board games with her son)."
+            payload:
+              prompt: "Mire marad végre ideje az egyik anyának a fiával? ___"
+              answer: társasjátékozásra
+              accept: [társasjátékozni, a társasjátékozásra, társasjátékra, a társasjátékra, társasozni, társasozásra, társasjátékozás, társasjáték, a társasozásra, társasjátékokra, társasjátékot játszani, társasjátékkal játszani, társasozás, közös társasjátékozásra, egy társasjátékra, társasjátékozhatnak, társasjátékoznak, társasozhatnak, társasoznak, társasjátékozni vele, közös társasjátékra, közösen társasjátékozni, együtt társasjátékozni, együtt társasozni, közösen társasozni, közös társasozásra]
+          - id: r2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "Sixth paragraph: 'szerinte elkényeztetem a gyerekeket' (he thinks I spoil the children)."
+            payload:
+              prompt: "Az elégedetlen apa szerint mit csinál Edit a gyerekekkel? ___"
+              answer: elkényezteti őket
+              accept: [elkényezteti, elkényezteti a gyerekeket, elkényeztetés, túlságosan elkényezteti őket, túlságosan kényezteti őket, túl sokat kényezteti őket, elkényezteti a diákokat, elkényezteti a tanulókat]
+          - id: r2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "Last paragraph: 'Az a nyelvtani gyakorlat, amellyel Bence küzdött, nekem is harmincöt percembe került' (the grammar exercise that Bence struggled with took even me thirty-five minutes)."
+            payload:
+              prompt: "Hány percig dolgozott Edit azon a feladaton, amelyet Bence kapott? ___"
+              answer: harmincöt percig
+              accept: [harmincöt, harmincöt perc, harmincöt percet, harmincöt percen át, "35", "35 percig", "35 perc", "35 percet", "35 percen át", harmincöt percen keresztül, "35 percen keresztül", harmincöt percébe került, "35 percébe került"]
+  - id: writing
+    kind: writing
+    title: Writing
+    minutes: 60
+    points: 25
+    tasks:
+      - id: w1-speaker
+        task: e-mail
+        prompt:
+          en: "You are organising an evening for your reading club and would like to invite a Hungarian writer. Write an e-mail of about 150 words to the writer."
+          hu: "Ön egy olvasókör estjét szervezi, és szeretne meghívni egy magyar írót. Írjon egy körülbelül 150 szavas e-mailt az írónak!"
+        points:
+          - { en: "who you are and what your club does", hu: "ki Ön, és mivel foglalkozik az olvasókör" }
+          - { en: "why you have chosen this writer", hu: "miért éppen erre az íróra esett a választásuk" }
+          - { en: "when, where and how the evening would take place", hu: "mikor, hol és hogyan zajlana az est" }
+          - { en: "what you can offer, and by when you need an answer", hu: "mit tudnak felajánlani, és mikorra várják a választ" }
+        words: [135, 165]
+        model: |-
+          Tisztelt Írónő!
+
+          Ingrid Larsen vagyok, a szegedi külföldiek olvasókörének vezetője. Tizenketten járunk össze havonta egyszer, hogy magyar könyvekről beszélgessünk, természetesen magyarul.
+
+          Márciusban a legutóbbi regényét olvastuk, és még sohasem vitatkoztunk ennyit. Különösen a befejezés osztotta meg a csoportot: néhányan nagyon szomorúnak, mások éppen boldognak találták. Azóta mindannyian azt szeretnénk tudni, Ön mire gondolt, amikor az utolsó oldalakat írta. Ezért döntöttünk úgy, hogy meghívjuk egy közös estre.
+
+          A találkozót május 14-én, csütörtökön este hatkor tartanánk a városi könyvtár kistermében. Először Ön olvasna fel egy rövid részletet, azután feltennénk a kérdéseinket. Az egész est nem tartana tovább másfél óránál.
+
+          Sajnos nagy tiszteletdíjat nem tudunk fizetni, de az utazás és a szállás költségeit álljuk, és az est előtt szívesen meghívjuk egy tányér szegedi halászlére is.
+
+          Hálásak lennénk, ha április végéig megírná, számíthatunk-e Önre. Ha más időpont lenne kényelmesebb, kérem, írja meg azt is.
+
+          Tisztelettel:
+          Ingrid Larsen
+      - id: w2-advertising
+        task: essay
+        prompt:
+          en: "Should advertising aimed at children be banned? Write an essay of about 150 words for a school or course magazine."
+          hu: "Be kellene tiltani a gyerekeknek szóló reklámokat? Írjon körülbelül 150 szavas esszét egy iskolai vagy tanfolyami újságba!"
+        points:
+          - { en: "how advertisements influence children", hu: "hogyan hatnak a reklámok a gyerekekre" }
+          - { en: "an argument for a ban", hu: "egy érv a tiltás mellett" }
+          - { en: "an argument against a ban", hu: "egy érv a tiltás ellen" }
+          - { en: "your own conclusion", hu: "az Ön következtetése" }
+        words: [135, 165]
+        model: |-
+          Aki járt már kisgyerekkel boltban, pontosan tudja, milyen erősen hatnak a gyerekekre a reklámok. A legkisebb unokahúgom még olvasni sem tud, mégis azonnal azt a csokoládét kéri, amelyet a tévében látott.
+
+          A tiltás hívei szerint egy kisgyerek nem érti, hogy a reklám célja az eladás. Sokszor azt sem veszi észre, hol ér véget a mese, és hol kezdődik a hirdetés. Nem tisztességes tehát olyan embernek eladni valamit, aki a szándékot még nem ismeri fel.
+
+          A tiltás ellen szól viszont, hogy a gyerekcsatornák a reklámokból élnek. Ha kevesebb a bevételük, kevesebb jó műsort tudnak készíteni. Ráadásul a gyerekek előbb-utóbb úgyis találkoznak hirdetésekkel, ezért jobb, ha időben megtanulják, hogyan kezeljék őket.
+
+          Mindkét oldalt megértem, mégis azt gondolom, hogy a teljes tiltás túlzás lenne. Azt azonban helyesnek tartanám, ha a tíz éven aluliaknak szóló műsorokat nem szakíthatnák meg reklámok. A legfontosabb feladat mégis a szülőké: ha együtt nézzük a műsort a gyerekkel, elmagyarázhatjuk neki, ki és miért akar eladni valamit.
+  - id: listening
+    kind: listening
+    title: Listening
+    minutes: 35
+    points: 25
+    parts:
+      - text: |-
+          BESZÉDÉRTÉS, 1. RÉSZ
+          Egy rádióinterjút fog hallani kétszer. Először olvassa el a mondatokat! Azután hallgassa meg az interjút, és válassza ki, melyik válasz illik a mondatba!
+
+          Minta: 0. Péter … készít. (hegedűket)
+        dialogue: true
+        audioText: |-
+          – Kedves hallgatóink, a mai vendégünk Vajda Péter hegedűkészítő. Családi mesterség ez Önöknél?
+          – Egyáltalán nem, előttem senki sem készített hangszert a családban. A szüleim cukrászdát vezettek, és azt remélték, hogy egyszer átveszem. Engem azonban jobban érdekelt egy törött hegedű, amelyet a padlásunkon találtam. Senki sem tudta, kié volt.
+          – Meg tudta javítani?
+          – Teljesen tönkretettem, de közben beleszerettem. Tizenkilenc évesen Olaszországba mentem, és négy évig tanultam egy idős mesternél. Az első évben szinte csak takarítottam és figyeltem. Ma már tudom, hogy ez is a tanulás része volt.
+          – Miért jött haza? Honvágya volt?
+          – Nem, jól éreztem ott magam. A mesterem nyugdíjba ment, bezárta a műhelyt, és nekem adta a szerszámait. Ma is azokkal dolgozom.
+          – Mennyi idő alatt készül el egy hegedű?
+          – Körülbelül három hónap alatt. A lakknak például idő kell, amíg megszárad. Régen évente ötöt is elvállaltam, ma már legfeljebb négyet.
+          – Mi a legfontosabb a munkájában? A jó fa?
+          – Mindenki erre tippel. Szerintem a türelmen múlik a legtöbb. Ha egyszer túl sokat veszek le a fából, kezdhetem elölről. Ha rossz a kedvem, inkább hozzá sem nyúlok.
+          – Kik vásárolnak Öntől?
+          – Régebben főleg zenekari tagok vásároltak tőlem, ma egyre több diák vesz hegedűt, részletre. Gyűjtőknek viszont nem adok el semmit. Nem azért dolgozom, hogy a hegedűm egy múzeumban álljon.
+          – Ön is játszik rajta?
+          – Csak annyira, hogy ki tudjam próbálni. A feleségem zongorista, ő azonnal meghallja, ha valami nem tökéletes.
+          – Nem fél az olcsó, gyári hangszerektől?
+          – Sőt, örülök nekik, mert sok gyerek azokon kezd el játszani. Engem inkább az aggaszt, hogy nincs, aki egyszer majd folytassa a munkámat. Tavaly két tanítványom volt, de egyikük sem maradt karácsonyig.
+          – Milyen tervei vannak?
+          – Szeretném beengedni a műhelybe az iskolásokat, havonta egy osztályt. Hadd lássák, hogyan lesz egy darab fából hang!
+          – Köszönöm, hogy itt volt, és sok sikert kívánok hozzá!
+        items:
+          - id: l1-1
+            type: mcq
+            points: 1.25
+            explanation: "'A szüleim cukrászdát vezettek' (my parents ran a cake shop). They hoped that he would take it over."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter szülei …"
+              options: [cukrászdát vezettek., hangszereket javítottak., iskolában tanítottak.]
+              correctIndex: 0
+          - id: l1-2
+            type: mcq
+            points: 1.25
+            explanation: "'egy törött hegedű, amelyet a padlásunkon találtam' (a broken violin that I found in our attic)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter a törött hegedűt …"
+              options: [egy rokonától kapta., otthon találta., egy piacon vette.]
+              correctIndex: 1
+          - id: l1-3
+            type: mcq
+            points: 1.25
+            explanation: "'A mesterem nyugdíjba ment, bezárta a műhelyt' (my master retired and closed the workshop). He was not homesick."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter azért jött haza Olaszországból, mert …"
+              options: [honvágya volt., bezárt a műhely., rosszul fizették.]
+              correctIndex: 1
+          - id: l1-4
+            type: mcq
+            points: 1.25
+            explanation: "'Régen évente ötöt is elvállaltam, ma már legfeljebb négyet' (I used to take on as many as five a year, now four at most). Three is the number of months one violin takes."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter mostanában évente legfeljebb … hegedű elkészítését vállalja."
+              options: [három, négy, öt]
+              correctIndex: 1
+          - id: l1-5
+            type: mcq
+            points: 1.25
+            explanation: "'Szerintem a türelmen múlik a legtöbb' (I think patience matters most). The wood is what everybody guesses."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter szerint a munkájában … a legfontosabb."
+              options: [a jó fa, a régi szerszám, a türelem]
+              correctIndex: 2
+          - id: l1-6
+            type: mcq
+            points: 1.25
+            explanation: "'Gyűjtőknek viszont nem adok el semmit' (but I sell nothing to collectors)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter … nem ad el hegedűt."
+              options: [diákoknak, gyűjtőknek, zenekari tagoknak]
+              correctIndex: 1
+          - id: l1-7
+            type: mcq
+            points: 1.25
+            explanation: "'A feleségem zongorista, ő azonnal meghallja, ha valami nem tökéletes' (my wife is a pianist; she hears at once if something is not perfect)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "… azonnal meghallja a hegedű legkisebb hibáját is."
+              options: [Péter felesége, Péter mestere, Péter tanítványa]
+              correctIndex: 0
+          - id: l1-8
+            type: mcq
+            points: 1.25
+            explanation: "'örülök nekik, mert sok gyerek azokon kezd el játszani' (I am glad they exist, because many children start playing on them)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter véleménye szerint a gyári hangszerek …"
+              options: [elveszik a munkáját., hamar tönkremennek., sok gyereket közelebb visznek a zenéhez.]
+              correctIndex: 2
+          - id: l1-9
+            type: mcq
+            points: 1.25
+            explanation: "'Engem inkább az aggaszt, hogy nincs, aki egyszer majd folytassa a munkámat' (what worries me more is that there is nobody to carry on my work one day). His two pupils did not stay."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Pétert az aggasztja, hogy …"
+              options: [kevés a megrendelése., nincs utódja., sok az olcsó hangszer.]
+              correctIndex: 1
+          - id: l1-10
+            type: mcq
+            points: 1.25
+            explanation: "'Szeretném beengedni a műhelybe az iskolásokat' (I would like to let schoolchildren into the workshop)."
+            lang: { prompt: hu, options: hu }
+            payload:
+              prompt: "Péter a jövőben szívesen …"
+              options: [fogadna gyerekeket a műhelyében., megtanulna jól hegedülni., visszaköltözne Olaszországba.]
+              correctIndex: 0
+      - text: |-
+          BESZÉDÉRTÉS, 2. RÉSZ
+          Egy előadást fog hallani az éjszakai égről. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+
+          Minta: 0. Hol tartják az előadást? – a csillagvizsgáló udvarán
+        audioText: |-
+          Jó estét kívánok! Üdvözlöm Önöket a csillagvizsgáló udvarán. Mielőtt belenéznénk a távcsőbe, kérem, kapcsolják ki a telefonjukat! Most nem a csörgés miatt kérem ezt, hanem a szemük miatt. A szemünknek ugyanis legalább húsz percre van szüksége ahhoz, hogy hozzászokjon a sötéthez. Ha közben akár csak egy pillantást vetünk egy fényes képernyőre, újabb perceket kell várnunk. Addig is mesélek Önöknek arról, miért látunk egyre kevesebbet az égből, és mit tehetünk ellene.
+
+          Nézzenek fel! Egy igazán sötét helyen több ezer csillagot láthatnánk. Egy nagy város közepén viszont jó, ha néhány tucatot meg tudunk számolni. A nagyszüleink még a kertjükből látták a Tejutat, sok mai gyerek viszont csak fényképről ismeri.
+
+          Mi történt közben? Röviden: túl sok lett a fény. Lámpák világítanak ott is, ahol éjszaka senki sem jár, és sokszor nem lefelé, az útra, hanem felfelé, az égre. Ezt hívjuk fényszennyezésnek, és nem csak a csillagászokat zavarja. Sok költöző madár éjszaka repül, és a kivilágított magas épületek összezavarják őket. A homokban született kis teknősök pedig a tenger helyett gyakran a parti szállodák felé indulnak el, mert azok fénye megtéveszti őket. Még a fák is megérzik a változást: az utcai lámpák mellett ősszel tovább maradnak zöldek.
+
+          Sokan azt felelik erre, hogy a fény biztonságot ad. Ez a legnehezebb kérdés, és nem is akarok hallgatni róla. Természetesen senki sem szeretne sötét utcákon hazamenni, én sem. Egy erős, de rosszul beállított lámpa azonban elvakít bennünket, és éppen azt nem látjuk tőle, aki mögötte áll. Nem kevesebb biztonságot kérünk tehát, hanem okosabb világítást.
+
+          Elmondom, mi történt a mi falunkban. Hat évvel ezelőtt megkértük a polgármestert, hogy cseréltesse ki az utcai lámpákat. Az újak csak lefelé világítanak, és éjfél után sokkal kevesebb fényt adnak. A lakók először tiltakoztak, volt, aki aláírásokat is gyűjtött. Azt mondták, hogy sötétben jönnek majd a betörők. A polgármester ezért egyhónapos próbaidőt javasolt, utána pedig szavazást tartottak. Addigra mindenki megszokta az új fényt, és mindössze kilencen szavaztak a régi lámpákra. A betörők pedig azóta sem jelentkeztek, legalábbis a rendőrség nem tud róluk. A falu ráadásul kevesebbet fizet az áramért, és a megtakarított pénzből felújították a játszóteret.
+
+          Arra viszont senki sem számított, hogy még turisták is jönnek majd hozzánk. Ma már minden augusztusban megtelik a panzió, mert az emberek hullócsillagokat szeretnének látni. A vendégek éjfélkor is ott fekszenek a fűben a takarójukon, és az eget nézik. A pékünk ilyenkor csillag alakú süteményt árul, és azt mondja, hogy soha életében nem volt ilyen jó nyara. Pedig annak idején ő gyűjtötte az aláírásokat!
+
+          Mit tehetnek Önök otthon? Húzzák be este a függönyt, hogy a fény ne jusson ki! A kerti lámpát állítsák be úgy, hogy csak a járdát világítsa meg, és kapcsolják le, amikor lefekszenek! Ha pedig a szomszéd lámpája zavarja Önöket, ne veszekedéssel kezdjék! Hívják meg inkább egy pohár borra a kertbe, és mutassák meg neki az eget! Nálunk ez többször is bevált. Aki egyszer meglátta az igazán csillagos eget, az utána magától is lekapcsolja a felesleges lámpákat.
+
+          Közben már a szemük is kezd hozzászokni a sötéthez. Ha a templomtorony fölé néznek, egy nagyon fényes pontot látnak. Az nem csillag, hanem egy bolygó, a Jupiter. A távcsővel négy holdját is megnézhetik. Kérem, álljanak sorba, és engedjék előre a gyerekeket! Akinek hideg a keze, az a bejáratnál kap egy csésze forró teát. Szép estét és tiszta eget kívánok mindenkinek!
+        items:
+          - id: l2-1
+            type: fill_blank
+            points: 1.25
+            explanation: "'A szemünknek ugyanis legalább húsz percre van szüksége ahhoz, hogy hozzászokjon a sötéthez' (because our eyes need at least twenty minutes to get used to the dark)."
+            payload:
+              prompt: "Legalább hány perc kell ahhoz, hogy a szemünk hozzászokjon a sötéthez? ___"
+              answer: húsz perc
+              accept: [húsz percre, húsz, legalább húsz perc, legalább húsz percre, húsz percig, húsz percet, "20", "20 perc", "20 percre", legalább 20 perc, legalább 20 percre, "20 percig", legalább húsz, legalább 20, "20 percet"]
+          - id: l2-2
+            type: fill_blank
+            points: 1.25
+            explanation: "'sok mai gyerek viszont csak fényképről ismeri' (but many children today know it only from photographs)."
+            payload:
+              prompt: "Honnan ismeri sok mai gyerek a Tejutat? ___"
+              answer: fényképről
+              accept: [csak fényképről, fényképekről, csak fényképekről, a fényképekről, fotóról, fotókról, csak fotóról, csak fotókról, képről, képekről, csak képről, csak képekről, egy fényképről, egy fotóról, egy képről, a fotókról, a képekről, fényképen, fényképeken, csak fényképeken, fotókon, csak fotókon]
+          - id: l2-3
+            type: fill_blank
+            points: 1.25
+            explanation: "'Sok költöző madár éjszaka repül, és a kivilágított magas épületek összezavarják őket' (many migrating birds fly at night, and the lit-up tall buildings confuse them)."
+            payload:
+              prompt: "Milyen épületek zavarják össze éjszaka a költöző madarakat? ___"
+              answer: a kivilágított magas épületek
+              accept: [kivilágított magas épületek, a kivilágított épületek, kivilágított épületek, a kivilágított házak, a magas kivilágított épületek, kivilágított, kivilágítottak, a kivilágítottak, kivilágított házak, magas kivilágított épületek, a megvilágított magas épületek, megvilágított magas épületek, magas és kivilágított, kivilágított és magas, kivilágított magas házak, a kivilágított magas házak]
+          - id: l2-4
+            type: fill_blank
+            points: 1.25
+            explanation: "'Egy erős, de rosszul beállított lámpa azonban elvakít bennünket, és éppen azt nem látjuk tőle, aki mögötte áll' (but a strong, badly adjusted lamp blinds us, and because of it we fail to see the very person standing behind it)."
+            payload:
+              prompt: "Mit tesz velünk egy erős, de rosszul beállított lámpa? ___"
+              answer: elvakít bennünket
+              accept: [elvakít, elvakít minket, vakít, vakít bennünket, vakít minket, elvakítja a szemünket, elvakítja az embert, elvakítja az embereket, elvakulunk, elvakulunk tőle]
+          - id: l2-5
+            type: fill_blank
+            points: 1.25
+            explanation: "'egyhónapos próbaidőt javasolt' (he suggested a trial period of one month)."
+            payload:
+              prompt: "Milyen hosszú próbaidőt javasolt a polgármester? ___"
+              answer: egyhónaposat
+              accept: [egy hónap, egy hónapot, "1 hónapig", "1 hónap", egy hónapon át, egy hónapon keresztül, "1 hónapot", "1 hónapon át", egy teljes hónapig, "1 hónapon keresztül", egyhónapos, egyhónapos próbaidőt, egy hónapig, "1 hónapos", "1 hónaposat", "1 hónapos próbaidőt", egy hónapos, egy hónaposat]
+          - id: l2-6
+            type: fill_blank
+            points: 1.25
+            explanation: "'mindössze kilencen szavaztak a régi lámpákra' (only nine people voted for the old lamps)."
+            payload:
+              prompt: "Hányan szavaztak a régi lámpákra? ___"
+              answer: kilencen
+              accept: [kilenc, kilenc ember, csak kilencen, mindössze kilencen, "9", "9-en", "9 ember", csak 9-en, kilenc lakó, "9 lakó", csak kilenc ember, mindössze 9-en, kilenc fő, "9 fő", mindössze kilenc ember, mindössze kilenc, csak kilenc, csak 9, mindössze 9, csak 9 ember, mindössze 9 ember, összesen kilencen, összesen 9-en, mindössze kilenc lakó, kilenc falubeli]
+          - id: l2-7
+            type: fill_blank
+            points: 1.25
+            explanation: "'a megtakarított pénzből felújították a játszóteret' (they renovated the playground with the money saved)."
+            payload:
+              prompt: "Mit újítottak fel a megtakarított pénzből? ___"
+              answer: a játszóteret
+              accept: [játszóteret, egy játszóteret, a játszótér, játszótér, a falu játszóterét, falu játszóterét, a falusi játszóteret, a játszóterüket, játszóterüket, a helyi játszóteret]
+          - id: l2-8
+            type: fill_blank
+            points: 1.25
+            explanation: "'minden augusztusban megtelik a panzió' (the guest house fills up every August)."
+            payload:
+              prompt: "Melyik hónapban telik meg minden évben a panzió? ___"
+              answer: augusztusban
+              accept: [augusztus, minden augusztusban, az augusztusi hónapban, augusztus hónapban, augusztusban mindig, minden év augusztusában, augusztus folyamán, augusztusonként, minden évben augusztusban]
+          - id: l2-9
+            type: fill_blank
+            points: 1.25
+            explanation: "'Hívják meg inkább egy pohár borra a kertbe, és mutassák meg neki az eget' (instead, invite them into the garden for a glass of wine and show them the sky)."
+            payload:
+              prompt: "Mit mutassunk meg a szomszédnak, ha zavar bennünket a lámpája? ___"
+              answer: az eget
+              accept: [eget, az égboltot, égboltot, a csillagos eget, csillagos eget, az ég, az égbolt, az éjszakai eget, a csillagos égboltot, csillagos égboltot, az éjszakai égboltot, éjszakai eget, éjszakai égboltot]
+          - id: l2-10
+            type: fill_blank
+            points: 1.25
+            explanation: "'Akinek hideg a keze, az a bejáratnál kap egy csésze forró teát' (anybody with cold hands gets a cup of hot tea at the entrance)."
+            payload:
+              prompt: "Mit kap a bejáratnál az, akinek hideg a keze? ___"
+              answer: forró teát
+              accept: [egy csésze forró teát, teát, egy teát, egy csésze teát, egy forró teát, csésze forró teát, csésze teát, meleg teát, egy csésze meleg teát, forró tea, tea, egy csésze tea, egy csésze forró tea, egy csésze meleg tea, egy csészényi forró teát, egy csészényi teát, csészényi forró teát]
+  - id: speaking
+    kind: speaking
+    title: Speaking
+    minutes: 19
+    points: 25
+    stages:
+      - kind: introduction
+        lang: { prompt: hu }
+        minutes: 5
+        prompts:
+          - "Jó napot kívánok! Kérem, mutatkozzon be, és mondja el, mi foglalkoztatja mostanában a leginkább!"
+          - "Melyik tulajdonságára a legbüszkébb, és melyiken változtatna?"
+          - "Mi volt az a tanács, amelynek a legtöbb hasznát vette az életében?"
+          - "Ha egy évig bárhol élhetne a világon, hová menne, és mit csinálna ott?"
+        samples:
+          - "Jó napot kívánok! Ingrid Larsen vagyok, Norvégiából jöttem, és Szegeden kutatok. Mostanában az foglalkoztat a leginkább, hogyan tudnám jobban összeegyeztetni a munkámat a magánéletemmel."
+          - "Arra vagyok a legbüszkébb, hogy ritkán adom fel, a türelmetlenségemen viszont szívesen változtatnék. A legjobb tanácsot a nagymamámtól kaptam: mielőtt haragosan válaszolnék valakinek, aludjak rá egyet. Ha egy évig bárhol élhetnék, Japánba mennék, és megtanulnék japánul."
+      - kind: conversation
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "A városrészükben internetes újságot szeretnének indítani az ott élőknek. Tervezzék meg együtt!"
+          - "Milyen témákról írjanak, és miről ne?"
+          - "Kik írják a cikkeket, és hogyan szerezzenek új szerzőket?"
+          - "Miből fedezzék a költségeket? Legyenek-e reklámok az oldalon?"
+          - "Mit tegyenek, ha valaki sértő megjegyzéseket ír a cikkek alá?"
+        samples:
+          - "Szerintem főleg olyasmiről kellene írnunk, amiről az országos lapok ritkán írnak: a helyi boltokról, a felújításokról és az itt élő érdekes emberekről. A politikát én inkább kihagynám. Te hogy látod?"
+          - "Abban egyetértünk, hogy a helyi hírek a legfontosabbak. A politikát viszont nem lehet teljesen kihagyni, hiszen a városi döntések is mindenkit érintenek. Mi lenne, ha ezekről csak tényeket közölnénk, véleményt nem?"
+          - "Ezt el tudom fogadni. A cikkeket eleinte mi írnánk, később pedig pályázatot hirdethetnénk a gimnazistáknak, és a legjobbakat felkérnénk, hogy írjanak nekünk. Ami a költségeket illeti, néhány helyi hirdetés elég lenne, de világosan jelezni kell, hogy fizetett tartalomról van szó."
+          - "Rendben. A hozzászólásokra pedig legyen egy egyszerű szabály: vitatkozni szabad, sértegetni nem. A sértő hozzászólást azonnal töröljük, a szerzőjét pedig figyelmeztetjük. Ha másodszor is megteszi, többé nem írhat az oldalra."
+      - kind: picture
+        lang: { prompt: hu }
+        minutes: 7
+        prompts:
+          - "Nézze meg a négy képet, és beszéljen arról, hogyan védhetjük a környezetünket!"
+          - "Mit tesz Ön a mindennapokban a környezetért, és mi az, amiről nehezen mondana le?"
+          - "Ön szerint kinek nagyobb a felelőssége: az egyes embereknek vagy a nagyvállalatoknak? Miért?"
+          - "Hogyan lehetne rávenni az embereket arra, hogy kevesebb hulladékot termeljenek?"
+        images:
+          - { file: exams/environment-recycling.webp, alt: "A father and his son sorting bottles and paper into coloured bins.", prompt: "A father and his little son putting glass bottles and paper into three big bins of different colours on a street corner.", seed: 0 }
+          - { file: exams/environment-wind.webp, alt: "Wind turbines on green hills above a small village.", prompt: "Two tall white wind turbines, each with exactly three long thin blades, on green hills above a small village with red roofs, a cyclist on the road in front.", seed: 0 }
+          - { file: exams/environment-planting.webp, alt: "A group of people planting young trees in a park.", prompt: "Four people of different ages planting young trees in a city park, one holding a shovel, one watering a small tree.", seed: 0 }
+          - { file: exams/environment-river.webp, alt: "Volunteers in gloves collecting rubbish on a river bank.", prompt: "Three volunteers in rubber gloves collecting plastic bottles into big sacks on the bank of a river, a rowing boat beside them.", seed: 0 }
+        samples:
+          - "Mind a négy kép a környezetvédelemről szól. Az elsőn egy apa és a kisfia szelektíven gyűjtik a hulladékot, a másodikon szélerőművek állnak egy falu fölött. A harmadikon fákat ültetnek a parkban, az utolsón pedig önkéntesek szedik össze a szemetet a folyóparton."
+          - "Én igyekszem keveset vásárolni, és mindig viszek magammal vászontáskát. A legnehezebben a repülésről mondanék le, mert a családom messze él. Ezért inkább ritkábban utazom, de olyankor hosszabb időre."
+          - "Véleményem szerint a nagyvállalatoké a nagyobb felelősség, mivel ők döntik el, mit és miből gyártanak. Ez azonban nem jelenti azt, hogy a mi döntéseink nem számítanak: amit senki sem vesz meg, azt nem is érdemes gyártani."
+          - "Büntetés helyett én inkább jutalmaznám azokat, akik kevesebb szemetet termelnek, például alacsonyabb szemétszállítási díjjal. Az is sokat segítene, ha a termékeket könnyebben meg lehetne javíttatni."

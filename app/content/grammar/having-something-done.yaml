@@ -1,0 +1,78 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: having-something-done
+title: "Having something done: -at, -et, -tat, -tet"
+summary: "Mosok is I wash, and mosatok is I have something washed. The extra ending says that you get somebody else to do it."
+level: B1
+skill: passive-impersonal
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: []
+related: [with-and-by, definite-or-indefinite]
+drill: drill-having-something-done
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "Megjavíttatom az autót"
+  - "A szerelővel javíttatom meg az autót"
+  - "Megjavítom az autót"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        English says I am having the car repaired. Hungarian does this with an ending on the
+        verb: javít (repair), javíttat (have repaired). The subject gets somebody else to do
+        the action, often by arranging for it: Megjavíttatom az autót (I am having the car
+        repaired).
+  - type: prose
+    payload:
+      text: >-
+        Count the syllables without a prefix and without -ik. One syllable usually takes -at
+        or -et: mos, mosat and ír, írat. Two or more usually take -tat or -tet: csinál,
+        csináltat. Verbs that end in -t look at the sound before it: after a vowel add -tat
+        or -tet (süt, süttet and épít, építtet), after a consonant -at or -et (választ,
+        választat). After that come the usual endings, definite or indefinite. A few verbs
+        change more, such as eszik (eat) and etet (feed), or alszik (sleep) and altat (put
+        to sleep).
+  - type: prose
+    payload:
+      text: >-
+        When the work has an object of its own, the person who does it for you takes -val or
+        -vel: A szerelővel javíttatom meg az autót (I am having the mechanic repair the
+        car). Without another object, the person can take -t: várat minket (keeps us
+        waiting).
+  - type: table
+    lang: [hu, hu, en]
+    payload:
+      headers: ["You do it yourself", "Somebody does it for you", "Meaning of the second"]
+      handTyped: { why: "whole sentences: the dictionary does not list the personal endings of these verbs", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 1]
+      rows:
+        - ["Mosom az autót.", "Mosatom az autót.", "I am having the car washed."]
+        - ["Levágom a hajamat.", "Levágatom a hajamat.", "I am having my hair cut."]
+        - ["Írom a levelet.", "Íratom a levelet.", "I am having the letter written."]
+        - ["Javítom a biciklit.", "Javíttatom a biciklit.", "I am having the bike repaired."]
+        - ["Sütök egy tortát.", "Süttetek egy tortát.", "I am having a cake baked."]
+        - ["Építek egy házat.", "Építtetek egy házat.", "I am having a house built."]
+  - type: example
+    payload:
+      hungarian: "Tegnap levágattam a hajamat."
+      english: "I had my hair cut yesterday."
+  - type: example
+    payload:
+      hungarian: "Új házat építtetünk."
+      english: "We are having a new house built."
+  - type: example
+    payload:
+      hungarian: "Az orvos egy órát váratott minket."
+      english: "The doctor kept us waiting for an hour."
+  - type: callout
+    payload:
+      text: >-
+        Megjavítom az autót says that I repair the car myself. If a mechanic does it for
+        you, use the longer verb: megjavíttatom.

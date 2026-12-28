@@ -1,0 +1,187 @@
+id: story-pszt
+title: "Pszt!"
+titleEn: "Shh!"
+level: A1
+series: bedtime
+position: 8
+version: 1
+status: reviewed
+minutes: 2
+newWords: ["csend", "ásít"]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+sentences:
+  - id: s1
+    hu: "Este van. Nagypapa a fotelben ül."
+    en: "It is evening. Grandpa is sitting in the armchair."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este" }
+      - { t: "van", g: "it is", lemma: "van" }
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fotelben", g: "armchair + in", lemma: "fotel", parts: ["fotel", "ben"] }
+      - { t: "ül", g: "sits", lemma: "ül" }
+  - id: s2
+    hu: "– Pszt! Nagypapa alszik!"
+    en: "\"Shh! Grandpa is asleep!\""
+    image:
+      file: stories/shh-1-grandpa.webp
+      alt: "Grandpa asleep in an armchair, and the boy with a finger on his lips."
+      prompt: "Evening in a cosy living room with a lit floor lamp. A grandfather with a bald head, a big white moustache and round glasses, wearing an amber cardigan and brown trousers, sleeps in a big teal armchair with his eyes closed. Beside the armchair a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons, stands with one finger on his lips. Exactly two people. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s3
+    hu: "– Vau! Jó estét!"
+    en: "\"Woof! Good evening!\""
+    tokens:
+      - { t: "Vau", g: "woof", sound: true }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+  - id: s4
+    hu: "– Pszt! Nagypapa alszik!"
+    en: "\"Shh! Grandpa is asleep!\""
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s5
+    hu: "– Miau! Jó estét!"
+    en: "\"Miaow! Good evening!\""
+    tokens:
+      - { t: "Miau", g: "miaow", sound: true }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+  - id: s6
+    hu: "– Pszt! Nagypapa alszik!"
+    en: "\"Shh! Grandpa is asleep!\""
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s7
+    hu: "– Brekeke! Jó estét!"
+    en: "\"Ribbit! Good evening!\""
+    tokens:
+      - { t: "Brekeke", g: "ribbit", sound: true }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+  - id: s8
+    hu: "– Pszt! Nagypapa alszik!"
+    en: "\"Shh! Grandpa is asleep!\""
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s9
+    hu: "Most csend van. Nagy csend."
+    en: "Now it is quiet. Very quiet."
+    image:
+      file: stories/shh-2-animals.webp
+      alt: "The dog, the cat and the frog on the rug, each with a paw over its mouth."
+      prompt: "Evening in a cosy living room. Exactly three characters sit side by side on a round rug, each holding one paw over its own mouth and looking guilty: a big shaggy light-brown dog with floppy dark-brown ears and no collar, a slim grey cat with a white chest and white paws and a small round bright green frog with a cream belly. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+  - id: s10
+    hu: "Péter ásít. A kutya is ásít."
+    en: "Péter yawns. The dog yawns too."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ásít", g: "yawns", lemma: "ásít" }
+  - id: s11
+    hu: "Nagypapa már nem alszik."
+    en: "Grandpa isn't asleep any more."
+    tokens:
+      - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
+      - { t: "már", g: "any more", lemma: "már" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s12
+    hu: "– Hol van Péter? És hol van a kutya?"
+    en: "\"Where is Péter? And where is the dog?\""
+    tokens:
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s13
+    hu: "Péter alszik. A kutya alszik. A macska alszik."
+    en: "Péter is asleep. The dog is asleep. The cat is asleep."
+    tokens:
+      - { t: "Péter", g: "Péter", name: true }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s14
+    hu: "A béka is alszik."
+    en: "The frog is asleep too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "béka", g: "frog", lemma: "béka" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s15
+    hu: "– Pszt! Mindenki alszik!"
+    en: "\"Shh! Everybody is asleep!\""
+    image:
+      file: stories/shh-3-everybody.webp
+      alt: "Everybody asleep on the rug, and Grandpa awake in his armchair with a finger on his lips."
+      prompt: "Night in a cosy living room with a lit floor lamp. A grandfather with a bald head, a big white moustache and round glasses, wearing an amber cardigan and brown trousers, sits wide awake in a big teal armchair, smiling, with one finger on his lips. On the rug in front of him sleep, close together with closed eyes, exactly four characters: a small boy of about five with short messy dark brown hair, wearing teal pyjamas with plain amber buttons; a big shaggy light-brown dog with floppy dark-brown ears and no collar; a slim grey cat with a white chest and white paws; and a small round bright green frog with a cream belly. All the characters are close together in the middle of the picture, with only background at the left and right edges."
+      seed: 0
+    tokens:
+      - { t: "Pszt", g: "shh", sound: true }
+      - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "alszik", g: "sleeps", lemma: "alszik", parts: ["alsz", "ik"] }
+  - id: s16
+    hu: "– Jó éjszakát!"
+    en: "\"Good night!\""
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "éjszakát", g: "night (object)", lemma: "éjszaka", parts: ["éjszaká", "t"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Where is Grandpa sitting?"
+      options: ["In bed", "In the armchair", "In the garden"]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does somebody keep saying “shh”?"
+      options: ["Grandpa is asleep.", "The cat is ill.", "It is morning."]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Who is awake at the end?"
+      options: ["The frog", "Péter", "Grandpa"]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Nagypapa alszik!", en: "Grandpa is asleep!" }
+  - { n: 2, hu: "Most csend van.", en: "Now it is quiet." }
+  - { n: 3, hu: "Mindenki alszik!", en: "Everybody is asleep!" }
