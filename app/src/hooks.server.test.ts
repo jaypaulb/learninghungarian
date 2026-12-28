@@ -147,6 +147,7 @@ describe('compression', () => {
     const request = new Request(url, { headers: { ...(accept !== undefined && { 'accept-encoding': accept }), ...(range && { range }) } });
     const event = { request, url, route: { id: '/learn' }, locals: {}, cookies: { get: () => undefined } };
     const headers = { 'content-type': type, 'content-length': String(PAGE.length), etag: '"x"', ...extra };
+    if (!headers['content-length']) delete (headers as Partial<typeof headers>)['content-length'];
     resolve.mockResolvedValueOnce(new Response(body, { status, headers }));
     return handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
   }
@@ -156,9 +157,9 @@ describe('compression', () => {
       const res = await get(type, { accept: 'gzip, deflate, br' });
       expect(res.headers.get('content-encoding'), type).toBe('gzip');
       expect(res.headers.get('vary')).toBe('Accept-Encoding');
-      expect(res.headers.get('content-length')).toBeNull();
       expect(res.headers.get('etag')).toBe('"x-gzip"');
       const sent = Buffer.from(await res.arrayBuffer());
+      expect(res.headers.get('content-length')).toBe(String(sent.length));
       expect(sent.length).toBeLessThan(PAGE.length / 10);
       expect(gunzipSync(sent).toString()).toBe(PAGE);
     }
@@ -202,15 +203,12 @@ describe('compression', () => {
     expect((await get('text/html', { accept, body: null })).headers.get('content-encoding')).toBeNull();
   });
 
-  it('stops quietly when the visitor leaves halfway, and stops making the page', async () => {
-    let stopped = false;
-    const endless = new ReadableStream({
-      pull: (page) => page.enqueue(crypto.getRandomValues(new Uint8Array(65_536))),
-      cancel: () => void (stopped = true)
-    });
-    const reader = (await get('text/html', { accept: 'gzip', body: endless })).body!.getReader();
-    await reader.read();
+  it('passes a page that comes in parts on, part by part', async () => {
+    const parts = new ReadableStream({ pull: (page) => page.enqueue(new TextEncoder().encode('<p>first part')) }); // never ends
+    const res = await get('text/html', { accept: 'gzip', body: parts, extra: { 'content-length': '' } });
+    expect(res.headers.get('content-encoding')).toBeNull();
+    const reader = res.body!.getReader();
+    expect(new TextDecoder().decode((await reader.read()).value)).toBe('<p>first part');
     await reader.cancel();
-    await vi.waitFor(() => expect(stopped).toBe(true)); // an error nobody handles would fail the run
   });
 });

@@ -1,5 +1,5 @@
-import { Duplex } from 'node:stream';
-import { constants, createGzip } from 'node:zlib';
+import { promisify } from 'node:util';
+import { gzip } from 'node:zlib';
 import { error, type Handle, type RequestEvent } from '@sveltejs/kit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
@@ -61,22 +61,23 @@ function takesGzip(header: string | null): boolean {
 /**
  * Pages and data go out compressed: neither the Node adapter (which only has its static files ready
  * compressed) nor the production proxy does it. Audio is left alone, and so is any answer to a range
- * request, whose byte positions would no longer be true.
+ * request, whose byte positions would no longer be true. An answer without a length may come in parts (a
+ * page with streamed data does) and also goes out as it is: compressing it would hold the parts back.
  */
-function compress(request: Request, response: Response): Response {
+async function compress(request: Request, response: Response): Promise<Response> {
   const { headers } = response;
   if (!/^(text\/html|application\/(json|xml))\b/.test(headers.get('content-type') ?? '')) return response;
   headers.append('vary', 'Accept-Encoding');
   const partial = request.headers.has('range') || response.status === 206 || headers.has('content-range');
-  if (!response.body || partial || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
+  const inParts = !headers.has('content-length');
+  if (!response.body || partial || inParts || headers.has('content-encoding') || !takesGzip(request.headers.get('accept-encoding'))) return response;
+  const body = await promisify(gzip)(await response.arrayBuffer());
   headers.set('content-encoding', 'gzip');
-  headers.delete('content-length');
+  headers.set('content-length', String(body.length));
   // Other bytes, so another tag. Not a weak one: SvelteKit takes the W/ off before it compares, and would never answer 304.
   const etag = headers.get('etag');
   if (etag) headers.set('etag', etag.replace(/"$/, '-gzip"'));
-  // Z_SYNC_FLUSH: a page that arrives in parts is passed on part by part
-  const gzip = Duplex.toWeb(createGzip({ flush: constants.Z_SYNC_FLUSH })) as ReadableWritablePair<Uint8Array, Uint8Array>;
-  return new Response(response.body.pipeThrough(gzip), response);
+  return new Response(body, response);
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
