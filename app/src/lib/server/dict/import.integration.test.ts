@@ -81,6 +81,30 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary import (sample)', () => {
     expect(await forms('házakban', 'ház')).toHaveLength(1);
   }, 120_000);
 
+  const cell = async (lemma: string, tags: string) =>
+    (
+      await client.query(
+        `SELECT f.form, f.uncertain, f.other_word FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
+         WHERE e.lemma = $1 AND e.pos = 'noun' AND f.tags = $2::text[] ORDER BY f.uncertain, f.other_word, f.position`,
+        [lemma, `{${tags}}`]
+      )
+    ).rows.map((r) => r.form + (r.uncertain ? '?' : r.other_word ? '*' : ''));
+
+  it('puts the usual form first, marks a rare one, and tells the words of one entry apart', async () => {
+    expect(await cell('idő', 'poss-3sg,sg')).toEqual(['ideje']);
+    expect(await cell('idő', 'poss-3sg,rare,sg')).toEqual(['idője']);
+    // wind, then edge
+    expect(await cell('szél', 'nominative,pl')).toEqual(['szelek', 'szélek*']);
+    // word, then the note sol: szók is rare for the first and usual for the second
+    expect(await cell('szó', 'nominative,pl')).toEqual(['szavak', 'szók*', 'szó-k*']);
+    expect(await cell('szó', 'nominative,pl,rare')).toEqual(['szók']);
+  });
+
+  it('doubts the forms of a page for an inflected form that shares the entry of a word', async () => {
+    // szám (my mouth) is a page of száj; its accusative is not the one of szám (number).
+    expect(await cell('szám', 'accusative,sg')).toEqual(['számot', 'számat?']);
+  });
+
   it('takes no row from a -kor page: the look-up composes every -kor form alike', async () => {
     const lines = [
       { word: 'qqo', pos: 'num', lang_code: 'hu', senses: [{ glosses: ['x'] }] },

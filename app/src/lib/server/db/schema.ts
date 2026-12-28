@@ -592,7 +592,11 @@ export const dictForms = pgTable(
     tags: text('tags').array().notNull(), // docs/word-engine/tags.md, sorted
     rawTags: text('raw_tags').array().notNull(), // source tags that could not be mapped
     // The analysis is not to be trusted: never show it to a learner as fact.
-    uncertain: boolean('uncertain').notNull().default(false)
+    uncertain: boolean('uncertain').notNull().default(false),
+    // The place among the forms with the same tags, 0 for the usual one.
+    position: smallint('position').notNull().default(0),
+    // Only another word spelled the same has it: szélek (edges) in the entry of szél (wind; edge).
+    otherWord: boolean('other_word').notNull().default(false)
   },
   // The key starts with `form`, so it also serves exact (accented) look-ups.
   (t) => [unique().on(t.form, t.entryId, t.tags), index().on(t.formPlain), index().on(t.entryId)]

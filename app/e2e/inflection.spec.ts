@@ -62,6 +62,30 @@ test('a table that is too wide scrolls in its own box, with its row labels in pl
   expect((await label.boundingBox())!.x).toBeCloseTo(before, 0);
 });
 
+const ORDER = 'the more usual one comes first';
+const ANOTHER = 'Another word is also spelled';
+
+test('a cell with several forms has the usual one first, and no word about another meaning', async ({ page }) => {
+  await page.goto('/dictionary/ajtó');
+  await page.getByText('With an owner: my, your, …').first().click();
+  await expect(cells(page, 'With an owner: my, your, …', 'his, her, its').first()).toHaveText(/^\s*ajtaja\s*ajtója\s*$/);
+  const forms = page.getByTestId('forms').first();
+  await expect(forms).toContainText(ORDER);
+  await expect(forms).not.toContainText(ANOTHER);
+});
+
+test('forms that only another word spelled the same has are marked', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/dictionary/szó');
+  const plural = cells(page, 'Cases', /^nominative$|· nominative$/).last();
+  // The usual plural of szó (word); szók only as the plural of the note sol.
+  await expect(plural).toHaveText(/^\s*szavak\s*szók\* \(another word\)\s*szó-k\* \(another word\)\s*$/);
+  await expect(page.getByTestId('forms').first()).toContainText(ANOTHER);
+  await expectNoA11yViolations(page);
+  await shots(page, '319', 'szo', table(page, 'Cases'));
+  await page.setViewportSize(PHONE);
+  expect(await overflow(page)).toBe(0);
+});
+
 test('a word without forms says so', async ({ page }) => {
   await page.goto('/dictionary/tele');
   await expect(page.getByTestId('forms').filter({ hasText: 'No table for this word yet' })).toBeVisible();
@@ -102,9 +126,11 @@ test('/conjugate leads from the page of a verb form to the tables of its verb', 
   await page.locator('a[href="/dictionary/hisz#verb-forms"]').click();
   await expect(page.locator('#verb-forms')).toBeInViewport();
   await expect(page.getByRole('table', { name: 'Present' })).toBeVisible();
-  // The verb of mert, mer, is not in the sample.
+  // The verb of mert, mer, is not in the sample, only in the full dictionary, the one that has "macska".
+  const full = (await page.request.get('/dictionary/macska')).ok();
   await page.goto('/conjugate?q=mert');
-  await expect(page.getByRole('status')).toContainText('No verb found for “mert”');
+  await expect(page.getByRole('status')).toContainText(full ? 'found for “mert”' : 'No verb found for “mert”');
+  await expect(page.locator('a[href="/dictionary/mer#verb-forms"]')).toHaveCount(full ? 1 : 0);
 });
 
 test('an adjective has the possessive table too, though the dictionary gives it no such forms', async ({ page }) => {

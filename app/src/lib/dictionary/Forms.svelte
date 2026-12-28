@@ -18,8 +18,11 @@
       {#each section.tables as table (table.caption)}<InflectionTable {table} />{/each}
       <div class="mt-3 space-y-1 text-sm text-text-muted">
         {#if cells.some((c) => !c.length)}<p>– means that our dictionary has no such form.</p>{/if}
-        {#if cells.some((c) => c.length > 1)}
-          <p>Where a cell has more than one form, the dictionary lists them all. One may be rarer, or belong to another meaning of the word.</p>
+        {#if cells.some((c) => c.filter((f) => !f.other).length > 1)}
+          <p>Where a cell has more than one form, the more usual one comes first.</p>
+        {/if}
+        {#if cells.some((c) => c.some((f) => f.other))}
+          <p>* Another word is also spelled <span lang="hu">{section.lemma}</span>, and only that one has this form. The meanings above are of both.</p>
         {/if}
       </div>
     {:else}

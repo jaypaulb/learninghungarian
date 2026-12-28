@@ -3,11 +3,14 @@
 import { explainTags } from '$lib/engine/morph/labels';
 import { CASES, PERSONS } from '$lib/engine/morph/tags';
 
+/** The usual form first. `other`: only another word spelled the same has the form (szélek, edges, beside szelek, winds). */
+type Cell = { form: string; other?: true }[];
+
 export interface FormTable {
   caption: string;
   columns: string[];
   /** `term` is the grammar name. A cell without a form is empty. */
-  rows: { label: string; term?: string; cells: string[][] }[];
+  rows: { label: string; term?: string; cells: Cell[] }[];
   /** Shown closed, behind its caption. */
   collapsed?: true;
 }
@@ -24,10 +27,15 @@ const NON_FINITE = ['infinitive', 'present-participle', 'past-participle', 'futu
  * The tables for the forms of one word; none for a word without any. A noun, adjective or verb with some form
  * has all the tables of its kind, even an empty one; other words (pronouns, numbers) only those with a form.
  */
-export function formTables(pos: string, forms: { form: string; tags: string[]; uncertain: boolean }[]): FormTable[] {
+export function formTables(
+  pos: string,
+  forms: { form: string; tags: string[]; uncertain: boolean; position: number; otherWord: boolean }[]
+): FormTable[] {
   const listed = Map.groupBy(forms.filter((f) => !f.uncertain), (f) => [...f.tags].sort().join());
-  const cell = (...tags: string[]) =>
-    [...new Set(listed.get(tags.sort().join())?.map((f) => f.form))].sort((a, b) => a.length - b.length || a.localeCompare(b, 'hu'));
+  const cell = (...tags: string[]): Cell =>
+    (listed.get(tags.sort().join()) ?? [])
+      .sort((a, b) => Number(a.otherWord) - Number(b.otherWord) || a.position - b.position || a.form.localeCompare(b.form, 'hu'))
+      .map((f) => ({ form: f.form, ...(f.otherWord && { other: true }) }));
   const label = (tag: string) => explainTags(pos, [tag])[0].label;
   const named = (tag: string) => ({ label: label(tag), term: tag.replaceAll('-', ' ') });
 

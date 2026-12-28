@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import rule from '$lib/dictionary/ConjugationRule.svelte?raw';
 import { formTables } from './tables';
 
-const row = (form: string, tags: string, uncertain = false) => ({ form, tags: tags.split(' '), uncertain });
+const row = (form: string, tags: string, more = {}) => ({ form, tags: tags.split(' '), uncertain: false, position: 0, otherWord: false, ...more });
 const cells = (tables: ReturnType<typeof formTables>, caption: string) =>
-  Object.fromEntries(tables.find((t) => t.caption.startsWith(caption))!.rows.map((r) => [r.term ?? r.label, r.cells]));
+  Object.fromEntries(tables.find((t) => t.caption.startsWith(caption))!.rows.map((r) => [r.term ?? r.label, r.cells.map((c) => c.map((f) => f.form + (f.other ? '*' : '')))]));
 
 describe('formTables', () => {
   it('leaves every cell empty that the dictionary does not fill', () => {
@@ -53,16 +53,28 @@ describe('formTables', () => {
 
   it('shows accepted spellings together, and neither doubtful, archaic nor other marked forms', () => {
     const tables = formTables('verb', [
-      row('olvassad', '2sg definite present subjunctive'),
+      row('olvassad', '2sg definite present subjunctive', { position: 1 }),
       row('olvasd', '2sg definite present subjunctive'),
       row('olvasnánk', '1pl conditional definite present'),
       row('olvasnók', '1pl archaic conditional definite present'),
       row('olvashatnánk', '1pl conditional definite potential present'),
-      row('olvasta', '3sg definite past', true)
+      row('olvasta', '3sg definite past', { uncertain: true })
     ]);
     expect(cells(tables, 'Commands')['you']).toEqual([[], ['olvasd', 'olvassad']]);
     expect(cells(tables, 'Conditional').we).toEqual([[], ['olvasnánk']]);
     expect(Object.values(cells(tables, 'Past')).flat(2)).toEqual([]);
+  });
+
+  it('shows the usual form first, then the forms that only another word spelled the same has', () => {
+    const tables = formTables('noun', [
+      row('szélek', 'nominative pl', { otherWord: true }),
+      row('ideje', 'poss-3sg sg'),
+      row('idője', 'poss-3sg sg', { position: 1 }),
+      row('szelek', 'nominative pl', { position: 1 }),
+      row('szók', 'nominative pl rare')
+    ]);
+    expect(cells(tables, 'Cases').nominative).toEqual([[], ['szelek', 'szélek*']]);
+    expect(cells(tables, 'With an owner')['his, her, its']).toEqual([['ideje', 'idője'], []]);
   });
 
   it('has no table for a word without forms', () => {
