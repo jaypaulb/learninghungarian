@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { getDb } from '$lib/server/db';
 import { contentReviews, drillFrames, drills, reviewQueueItems } from '$lib/server/db/schema';
 import { getDrill, listDrills } from './hub';
+import { buildRound } from './round';
 import { drillItems, itemsOf } from './items';
 import { recordingCredits } from './credits';
 import { recordDrillAnswer } from './record';
@@ -13,16 +14,19 @@ import type { DrillFrame } from './items';
 const VOICES = ['f', 'm', 'f2', 'm2', 'piper-anna', 'commons'];
 const credit = { author: `Author ${randomUUID()}`, licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0', url: 'https://commons.wikimedia.org/wiki/File:x.ogg' };
 const pairs = [[{ hu: 'kor', en: 'age', credit }, { hu: 'kór', en: 'disease' }]] as Extract<DrillFrame, { ask: 'hear' }>['pairs'];
-const frames: DrillFrame[] = [{ id: 'which', ask: 'hear', pairs }, { id: 'same', ask: 'same', pairs }];
+const twoPairs = [...pairs, [{ hu: 'hal', en: 'fish' }, { hu: 'hall', en: 'to hear' }]] as typeof pairs;
+const framesOf = (of: typeof pairs): DrillFrame[] => [{ id: 'which', ask: 'hear', pairs: of }, { id: 'same', ask: 'same', pairs: of }];
+const frames = framesOf(pairs);
 const made: string[] = [];
 
-/** A drill of its own, whose clips have these latest reviews: `ok`, `fix`, or none. */
-async function drill(kor: Record<string, 'ok' | 'fix'>, kór: Record<string, 'ok' | 'fix'>) {
+type Reviews = Record<string, 'ok' | 'fix'>;
+/** A drill of its own, whose clips have these latest reviews: `ok`, `fix`, or none. `more` is for the words of a second pair. */
+async function drill(kor: Reviews, kór: Reviews, more?: { hal: Reviews; hall: Reviews }) {
   const id = `sounds-${randomUUID()}`;
   made.push(id);
   await getDb().insert(drills).values({ id, title: 'T', skill: 'vowel-length', level: 'A1', status: 'draft', srs: [], contentVersion: 1, contentHash: 'x' });
-  await getDb().insert(drillFrames).values(frames.map((frame, position) => ({ drillId: id, id: frame.id, position, frame })));
-  for (const [word, reviews] of Object.entries({ kor, kór }))
+  await getDb().insert(drillFrames).values(framesOf(more ? twoPairs : pairs).map((frame, position) => ({ drillId: id, id: frame.id, position, frame })));
+  for (const [word, reviews] of Object.entries({ kor, kór, ...more }))
     for (const voice of VOICES) {
       const [item] = await getDb()
         .insert(reviewQueueItems)
@@ -67,6 +71,28 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
       heard(items).forEach((url) => played.add(url));
     }
     expect([...played].filter((url) => !allowed.includes(url))).toEqual([]);
+  });
+
+  it.each([1, 2])('makes a round of 20 from %i pairs, in several voices, and no clip in two questions running', async (count) => {
+    const three = ok('f', 'm', 'f2');
+    const id = await drill(three, { ...three, m2: 'fix' }, count === 2 ? { hal: three, hall: three } : undefined);
+    for (let n = 0; n < 10; n++) {
+      const round = await buildRound(id, null, 20);
+      expect(round).toHaveLength(20);
+      expect(new Set(round.map((i) => i.ref)).size).toBe(4 * count);
+      const voices = new Set(heard(round).map((url) => url.split('/')[2]));
+      expect(voices.size).toBeGreaterThan(1);
+      expect(voices).not.toContain('m2');
+      round.slice(1).forEach((item, i) => expect(heard([item]).filter((url) => heard([round[i]]).includes(url))).toEqual([]));
+    }
+  });
+
+  it('asks first what was last answered wrong', async () => {
+    const id = await drill(ok('f', 'm', 'f2'), ok('f', 'm', 'f2'));
+    const { id: userId } = await getOrCreateUserByEmail(`sounds-${randomUUID()}@example.com`);
+    const ref = `drill:${id}:which:kor-kór-kór`;
+    await recordDrillAnswer(userId, ref, 'wrong');
+    for (let n = 0; n < 5; n++) expect((await buildRound(id, userId, 1)).map((i) => i.ref)).toEqual([ref]);
   });
 
   it('needs three confirmed voices for each word', async () => {

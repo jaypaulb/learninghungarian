@@ -23,7 +23,13 @@
   const answered = $derived(results.length > index);
   const correct = $derived(results.filter((r) => r === 'correct').length);
   const skipped = $derived(results.filter((r) => r === 'skipped').length);
-  const missed = $derived(items.flatMap((i, n) => (results[n] === 'wrong' || results[n] === 'accent' ? [{ ...i, result: results[n] }] : [])));
+  // A sound pair can come more than once in a round: list it once.
+  const key = (i: DrillItem) => `${i.ref} ${i.sentence}`;
+  const missed = $derived(
+    items
+      .flatMap((i, n) => (results[n] === 'wrong' || results[n] === 'accent' ? [{ ...i, result: results[n] }] : []))
+      .filter((m, n, all) => all.findIndex((o) => key(o) === key(m)) === n)
+  );
 
   function answer(ref: string, result: AnswerClass, event: AnswerEvent) {
     if (answered) return;
@@ -61,7 +67,7 @@
 {#if item}
   <p class="mt-6 text-sm text-text-muted" data-testid="round-progress">{index + 1} of {items.length}</p>
   <div class="mt-2 rounded-xl bg-card p-4 shadow-md md:p-6">
-    {#key item.ref}
+    {#key index}
       <ExerciseHost exercise={item.exercise} onResult={answer} onAudioFail={() => (unplayable = true)} />
     {/key}
     {#if unplayable && !answered}
@@ -97,7 +103,7 @@
     {#if missed.length > 0}
       <h3 class="mt-4 font-semibold">Look at these again</h3>
       <ul class="mt-2 divide-y divide-line">
-        {#each missed as m (m.ref)}
+        {#each missed as m (key(m))}
           <li class="py-2">
             <p lang="hu" class="font-semibold text-text-strong"><HuText text={m.sentence} /></p>
             <p class="text-sm italic">{m.translation}</p>
