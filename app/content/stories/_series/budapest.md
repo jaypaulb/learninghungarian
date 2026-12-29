@@ -148,7 +148,7 @@ Facts:
 - Episode 40: In November Kati néni knitted David a big green pullover. He washed it in hot water, and Paprika wears it now. David got a new one in December.
 - Episode 41: David sat down to dinner one floor too high. Zsófi and Péter have a blue sofa, and two children eat with them that evening.
 - Episode 42: In December the seven people of Emma's office drew names, and every paper said Szabó, because Mr Szabó signs everything. Emma has a blue scarf.
-- Episode 43: The Christmas fish got a name, Béla, and was put into the Danube. They ate pancakes.
+- Episode 43: The "small" Christmas tree that David bought stood in the courtyard and reached the third floor, where Lili put the star on it. Kati néni hung cakes on it.
 - Episode 44: Kati néni's old wall clock has stopped at ten. The house missed midnight on New Year's Eve and kept Grandma's an hour later.
 - Episode 45: In January an Englishman with a dictionary took David for a Hungarian.
 
@@ -176,7 +176,7 @@ Order:
 40. The pullover (`A2/a-pulover`).
 41. The fourth floor (`A2/a-negyedik-emelet`).
 42. Seven presents (`A2/het-ajandek`).
-43. A fish in the bath (`A2/hal-a-kadban`).
+43. The big Christmas tree (`A2/a-nagy-karacsonyfa`).
 44. Two midnights (`A2/ket-ejfel`).
 45. The tourist (`A2/a-turista`).
 
