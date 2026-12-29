@@ -16,8 +16,8 @@ async function choose(page: Page, language: string) {
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'true');
 }
-/** All Hungarian of a lesson's page: what is marked as such, as it reads. */
-const hungarian = (page: Page) => page.locator('main [lang="hu"]').allTextContents();
+/** All Hungarian of a lesson's page: what is marked as such, and every word that can be tapped. */
+const hungarian = (page: Page) => page.locator('main [lang="hu"], main [data-at]').allTextContents();
 
 test('a visitor reads an A1 lesson in German, with its Hungarian unchanged', { tag: '@a11y' }, async ({ page }) => {
   await page.goto(LESSON);
@@ -72,7 +72,7 @@ test('what is not translated yet is in English and says so', { tag: '@a11y' }, a
 
 test('the start page and the pages for signing in are in German', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('main').getByRole('button', { name: 'Deutsch' }).click();
+  await page.getByRole('button', { name: 'Deutsch' }).first().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ungarisch, von null bis B2. Kostenlos.');
   await shots(page, 'Z05', 'start');
   await expectNoA11yViolations(page);

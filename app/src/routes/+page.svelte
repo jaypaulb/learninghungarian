@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import HabitToday from '$lib/habit/HabitToday.svelte';
-  import LanguageChoice from '$lib/LanguageChoice.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import TodaySession from '$lib/session/TodaySession.svelte';
   let { data } = $props();
@@ -58,7 +57,6 @@
       </div>
     </section>
   {:else}
-    <LanguageChoice />
     <h1 class="max-w-xl text-4xl font-bold leading-tight tracking-tight text-action md:text-5xl">
       {$t('Hungarian, from zero to B2. Free.')}
     </h1>

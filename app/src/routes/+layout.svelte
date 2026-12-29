@@ -113,6 +113,10 @@
   <AccountCheck marker={data.accountMarker} email={data.user?.email} />
   <Offline marker={data.accountMarker} userId={data.user?.id} />
   <GuestMerge userId={data.user?.id} />
+  {#if !data.user && $page.route.id === '/'}
+    <!-- For someone who has just arrived. Here and not in the page, which would give every page one more file to load. -->
+    <div class="mx-auto -mb-4 max-w-3xl px-4 pt-4 md:px-8"><LanguageChoice at="top" /></div>
+  {/if}
   <TranslationNote />
   <div lang={$t.lang === 'en' || isTranslated($page) ? undefined : 'en'}>{@render children()}</div>
   {#if data.user && inSession}
@@ -122,7 +126,7 @@
 </div>
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">
-  <LanguageChoice />
+  <LanguageChoice at="foot" />
   <p>
     {$t(
       'Lessons are drafted by AI and cross-checked by a second model. Unless a page says that a native speaker has verified it, expect the odd slip. Found one? Use “Suggest a correction” on the lesson.'

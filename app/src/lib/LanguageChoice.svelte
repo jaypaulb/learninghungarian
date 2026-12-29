@@ -3,15 +3,16 @@
   import { page } from '$app/stores';
   import { t } from '$lib/i18n';
 
-  const label = $props.id();
+  /** Where it is: a page can have it twice. */
+  let { at }: { at: string } = $props();
   const languages = $derived($page.data.languages ?? []);
 </script>
 
 {#if languages.length > 1}
   <form method="POST" action="/language" class="mb-4 flex flex-wrap items-center gap-2 text-sm" data-testid="language">
     <input type="hidden" name="back" value={$page.url.pathname + $page.url.search} />
-    <span id={label} class="font-semibold">{$t('Language of the explanations')} <span aria-hidden="true">🌐</span></span>
-    <span role="group" aria-labelledby={label} class="flex flex-wrap gap-2">
+    <span id="language-{at}" class="font-semibold">{$t('Language of the explanations')} <span aria-hidden="true">🌐</span></span>
+    <span role="group" aria-labelledby="language-{at}" class="flex flex-wrap gap-2">
       {#each languages as { id, name } (id)}
         <button
           name="lang"
