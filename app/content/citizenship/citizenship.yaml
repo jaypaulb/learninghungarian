@@ -140,7 +140,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [citizenship-act]
-    explanation: "The pledge says 'fogadom' (I pledge) instead of 'esküszöm' (I swear), and leaves out the last sentence, 'Isten engem úgy segéljen' (so help me God)."
+    explanation: "The pledge says '`fogadom`' (I pledge) instead of '`esküszöm`' (I swear), and leaves out the last sentence, '`Isten engem úgy segéljen`' (so help me God)."
     payload:
       prompt: "Aki nem esküt szeretne tenni, állampolgársági ___ tehet. A kettő egyenértékű."
       translation: "A person who does not want to take an oath can make a citizenship ___. The two are equal in value."
@@ -215,7 +215,7 @@ questions:
     type: fill_blank
     points: 3
     sources: [citizenship-act]
-    explanation: "'Haza' is the homeland, 'hazámnak' means 'as my homeland'."
+    explanation: "'`Haza`' is the homeland, '`hazámnak`' means 'as my homeland'."
     payload:
       prompt: "Az állampolgársági eskü így kezdődik: „Én, … esküszöm, hogy Magyarországot ___ tekintem.” Írja be a hiányzó szót!"
       translation: "The citizenship oath begins like this: 'I, … swear that I regard Hungary as my ___.' Write in the missing word."
