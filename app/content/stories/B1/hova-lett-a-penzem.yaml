@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 14
 examTopic: rights-duties
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["fizetés", "adó", "közös", "kötelesség", "törvény"]
@@ -13,10 +13,12 @@ newGrammar: []
 sources:
   - "Original story written for Magyarul; the people in it are invented"
   - "Alaptörvény (Fundamental Law): article O (everybody is responsible for themselves and must help with the tasks of the state and the community as far as they can), article R (the laws bind everybody), article XVI (parents must look after their children; grown-up children must look after parents in need), article XXI (whoever damages the environment must put it right or pay for it), article XXX (everybody contributes to common needs, as far as they can), article XXXI (every citizen must defend the country): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
+  - "Act CXVII of 1995 on personal income tax, section 8 (income is taxed): https://njt.jog.gov.hu/jogszabaly/1995-117-00-00"
+  - "Act CXXII of 2019 on social security, sections 23 and 25 (employees also pay a social security contribution): https://njt.jog.gov.hu/jogszabaly/2019-122-00-00"
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "Vera ma kapta meg az első fizetését. Egész hónapban erre várt."
@@ -81,16 +83,18 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "többit", g: "rest (object)", lemma: "többi", parts: ["többi", "t"] }
   - id: s5
-    hu: "Gábor nevet. – A többi nagy része adó. Gratulálok! Mostantól te is fizetsz a közös dolgokért."
-    en: "Gábor laughs. \"Most of the rest is tax. Congratulations! From now on you too pay for the things we share.\""
+    hu: "Gábor nevet. – A többi az adó és a járulék. Gratulálok! Mostantól te is fizetsz a közös dolgokért."
+    en: "Gábor laughs. \"The rest is tax and social security contributions. Congratulations! From now on you too pay for the things we share.\""
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
       - { t: "A", g: "the", lemma: "a" }
       - { t: "többi", g: "rest", lemma: "többi" }
-      - { t: "nagy", g: "large", lemma: "nagy" }
-      - { t: "része", g: "its part", lemma: "rész", parts: ["rész", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
       - { t: "adó", g: "tax", lemma: "adó" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "járulék", g: "contribution (social security)", lemma: "járulék" }
       - { t: "Gratulálok", g: "congratulations", lemma: "gratulál", parts: ["Gratulál", "ok"] }
       - { t: "Mostantól", g: "from now on", lemma: "mostantól" }
       - { t: "te", g: "you", lemma: "te" }
@@ -248,8 +252,8 @@ sentences:
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
       - { t: "Vera", g: "Vera", name: true }
   - id: s16
-    hu: "– Nem. A szülők kötelessége gondoskodni a gyerekükről, amíg fel nem nő. Később pedig a gyerek segít, ha a szüleinek szükségük van rá."
-    en: "\"No. It's parents' duty to look after their child until the child grows up. And later the child helps, if the parents need it.\""
+    hu: "– Nem. A szülők kötelessége gondoskodni a gyerekükről, amíg fel nem nő. A felnőtt gyereknek is kötelessége gondoskodni a szüleiről, ha szükségük van rá."
+    en: "\"No. It's parents' duty to look after their child until the child grows up. Adult children also have a duty to look after their parents, if the parents need it.\""
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "A", g: "the", lemma: "a" }
@@ -262,14 +266,15 @@ sentences:
       - { t: "fel", g: "up", lemma: "fel" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "nő", g: "grows", lemma: "nő" }
-      - { t: "Később", g: "later", lemma: "későn" }
-      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "felnőtt", g: "grown-up", lemma: "felnőtt" }
+      - { t: "gyereknek", g: "child (has)", lemma: "gyerek", parts: ["gyerek", "nek"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "kötelessége", g: "his or her duty", lemma: "kötelesség", parts: ["kötelesség", "e"] }
+      - { t: "gondoskodni", g: "to look after", lemma: "gondoskodik", parts: ["gondoskod", "ni"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "gyerek", g: "child", lemma: "gyerek" }
-      - { t: "segít", g: "helps", lemma: "segít" }
+      - { t: "szüleiről", g: "(about) his or her parents", lemma: "szülő" }
       - { t: "ha", g: "if", lemma: "ha" }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "szüleinek", g: "his or her parents (have)", lemma: "szülő" }
       - { t: "szükségük", g: "their need", lemma: "szükség", parts: ["szükség", "ük"] }
       - { t: "van", g: "there is", lemma: "van" }
       - { t: "rá", g: "of it", lemma: "ő" }
