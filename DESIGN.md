@@ -67,7 +67,7 @@ allowed for text: slate 500 fails WCAG AA on the page surface.
   bottom, 48 px tall. The picture has the top half: it fills it on an upright screen, so its sides are cut, and is shown whole on a wide one.
 - **Story player** (`$lib/read/StoryPlayer.svelte`): a bar fixed to the bottom, above the phone's menu bar, with
   previous, play (solid teal) and next, the speed and the voice. The sentence that plays has `action-line` at half strength behind it
-  and `aria-current`; each sentence has a small round play button. Under “Listen first” the words of a sentence
+  and `aria-current`; each sentence has a small round play button. Where the clip's words are timed, the word being said has a 2 px `action` outline on `card` (`data-speaking`): no motion, nothing shifts, and the coloured endings stay readable. Under “Listen first” the words of a sentence
   keep their room but are invisible until heard. `app.css` keeps focused controls and the page's end clear of the bar.
 - **Main navigation** (`app/src/routes/+layout.svelte`): each area is an English label with the
   Hungarian under it, in lighter weight and marked `lang="hu"`. The first four enabled areas are shown

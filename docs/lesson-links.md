@@ -6,7 +6,7 @@ Last checked against the stories, pages, drills and scenarios of main at `2a5b6a
 
 ## How a link was chosen
 
-- The story has the lesson's level and is reviewed. It uses the lesson's grammar or is about its subject, and the quoted words are in it.
+- The story has the lesson's level and is reviewed. C1 has no stories yet, so its lessons link B2 ones. It uses the lesson's grammar or is about its subject, and the quoted words are in it.
 - The grammar page and the drill cover what the lesson teaches. They may be labelled with another level when no closer one exists.
 - A scenario is linked only when the learner can use the lesson in it. Many lessons have none.
 - The [sound pair drills](content-authoring.md#sound-pairs-which-of-two-words) are not linked: they stay closed until native speakers have confirmed their clips, and the import refuses them. The `a1-smoke-test` draft has no links.
@@ -24,17 +24,19 @@ Last checked against the stories, pages, drills and scenarios of main at `2a5b6a
 | A2 | 14 | 41 | 27 | 23 | 11 | 0 |
 | B1 | 17 | 49 | 26 | 25 | 7 | 0 |
 | B2 | 15 | 31 | 29 | 28 | 5 | 2 |
-| All | 58 | 153 | 97 | 91 | 27 | 2 |
+| C1 | 4 | 2 | 5 | 4 | 0 | 2 |
+| All | 62 | 155 | 102 | 95 | 27 | 4 |
 
 ## Review
 
-Codex (a second model, read-only) opened the linked items beside the lessons, in five rounds:
+Codex (a second model, read-only) opened the linked items beside the lessons, in six rounds:
 
 1. All 58 lessons, 385 linked items. It called a number of them weak; most were replaced by its own suggestion or by a closer item, or removed.
 2. Everything replaced after round 1 and the nine new speaking phrases: 29 fit, 6 weak, none wrong. The nine phrases are correct, natural and taken from their lesson.
 3. Nine B1 stories that reached main later: seven fit and are linked. Two were weak and are not linked: `story-a-jegen` for hobbies and `story-a-mehecske` for traditions.
 4. Five of the real-life dialogues that came after them: `story-allasinterju` and `story-tul-magas-szamla` fit better than the stories they replaced. The other three were weaker than what was linked.
 5. Four of the A2 stories that came last: `story-az-auto-a-ho-alatt` replaced a story with one line of rain in the weather lesson. The other three were weak and are not linked.
+6. The four C1 lessons, ten linked items: all fit. It added `story-melyiket-a-kilenc-kozul` for nouns made from verbs.
 
 No native speaker has checked the mapping.
 
@@ -130,3 +132,12 @@ Nothing closer exists yet, and a lesson needs at least one page and one drill:
 | `b2-debate-argumentation` | `story-a-vita`: “Lili papírján is csak egyetlen szó volt: ellene.” (arguing the other side)<br>`story-kell-e-a-hazi-feladat`: “Tudja, hogy a barátjának ebben igaza van.” (two teachers, two opinions, a point conceded)<br>`story-auto-nelkul-a-belvarosban`: “„Ez szép volt, nem tagadom.”” (both sides give way a little) | `although-and-even-if`, `prefix-position` | `drill-although-and-even-if` | `b2-city-or-country`, `b2-phones-at-school` |
 | `b2-advanced-review` | `story-az-ajanlat`: “Május végéig el kell döntenünk” (prefixes that move, a formal letter, hogy with the subjunctive)<br>`story-a-tolmacs`: “– Mondd meg neki, hogy egyen még” (hogy with the subjunctive, egyen, vigyázzak) | `prefix-position`, `subjunctive-after-hogy`, `passive-meanings` | `drill-prefix-position`, `drill-subjunctive-after-hogy`, `drill-passive-meanings` | `b1-housing-problem` |
 | `b2-capstone` | `story-berelni-vagy-venni`: “A harminchárom éves grafikus tíz éve albérletben él” (renting against buying) | `may-and-can`, `would-present` | `drill-may-and-can`, `drill-conditional` | `a2-flat-viewing` |
+
+## C1
+
+| Lesson | Stories, and what in them fits | Grammar | Drills | Scenario |
+| --- | --- | --- | --- | --- |
+| `c1-long-noun-phrases` | none | `participles` | `drill-participles` | none |
+| `c1-sentence-into-noun` | `story-melyiket-a-kilenc-kozul`: “a legkisebb születésekor” (a clause made into a noun with a possessive ending) | `nouns-from-verbs` | `drill-nouns-from-verbs` | none |
+| `c1-verb-noun-pairs` | `story-berelni-vagy-venni`: “ennek véget vetünk” (one of the pairs, with the case it needs) | `prefix-position`, `everyday-patterns` | `drill-prefix-position` | none |
+| `c1-linking-like-a-writer` | none | `although-and-even-if` | `drill-although-and-even-if` | none |
