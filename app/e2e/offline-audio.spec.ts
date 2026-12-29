@@ -42,3 +42,28 @@ test('recordings that another host serves are saved, and play when neither host 
     stop();
   }
 });
+
+test('a saved dictation review plays its versioned clip with the server stopped', async ({ page }) => {
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'offline,offline-reviews' });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(`review-audio-${crypto.randomUUID()}@example.com`);
+    await page.getByLabel('Password').fill('correct horse battery');
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    expect((await page.request.post(`${url}/api/attempts`, { data: { exerciseId: 'a1-alphabet-ex10', result: 'wrong' } })).ok()).toBe(true);
+    await page.goto(`${url}/review`);
+    await page.getByRole('button', { name: 'Save for offline' }).click();
+    await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible();
+    app.kill();
+    await expect.poll(() => fetch(`${url}/health`).then(() => false, () => true)).toBe(true);
+    await page.goto(`${url}/review`);
+    const card = page.getByTestId('review-dictation');
+    const clip = card.locator('audio');
+    await expect(clip).toHaveAttribute('src', /\.mp3\?v=[a-f0-9-]+$/);
+    await card.getByRole('button', { name: 'Hear the word' }).click();
+    await expect.poll(() => clip.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+  } finally {
+    app.kill();
+  }
+});

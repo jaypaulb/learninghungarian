@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/public';
+import { hasOffline, named, offlineReviews } from './offline/enabled';
 
 /**
  * Every main area of the site, in menu order. `alwaysOn: false` areas appear only when their id is
@@ -42,11 +43,11 @@ export const DESTINATIONS = destinationsFor(env.PUBLIC_FEATURES);
  * offers to save a page, and /offline answers 404. A registered worker stays in a visitor's browser, so this is
  * switched on only once the app has been tried on the devices it is for.
  */
-const named = (publicFeatures: string, name: string) => publicFeatures.split(',').some((s) => s.trim().toLowerCase() === name);
-export const hasOffline = (publicFeatures = '') => named(publicFeatures, 'offline');
+export { hasOffline };
 export const OFFLINE = hasOffline(env.PUBLIC_FEATURES);
+export const OFFLINE_REVIEWS = offlineReviews();
 /** The choice of another language than English (src/lib/i18n.ts), switched on by `languages`. Off, nobody is offered one and a choice made before counts for nothing. */
-export const LANGUAGES = named(env.PUBLIC_FEATURES ?? '', 'languages');
+export const LANGUAGES = named(env.PUBLIC_FEATURES, 'languages');
 export const MENU = menuFor(DESTINATIONS);
 export const MORE = { href: '/more', label: /* i18n */ 'More', hu: 'Továbbiak' };
 

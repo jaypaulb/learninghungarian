@@ -1,6 +1,7 @@
 // Saving pages for use without a connection. The page does it, not the service worker: browsers stop a
 // worker that takes long, and a story's recordings on a slow connection do. The worker serves them.
 import { ACCOUNT_COOKIE, NOBODY, readCookie, SHOWN_LANG_COOKIE } from '$lib/account-marker';
+import { offlineReviews } from './enabled';
 import { withBase, type Voice } from '$lib/voice';
 import { placesOf, filesIn } from './audio';
 import { all, alone, FILES, generation, get, putPage, remove, SHELL, swept, Wiped, type SavedPage } from './db';
@@ -170,9 +171,13 @@ export async function refreshPages(owner: string, build: string, base?: string):
     if (!versions) return;
     for (const old of pages) {
       if (others.includes(old) || (owner === NOBODY && old.owner !== NOBODY)) continue;
+      if (old.path === '/review' && !offlineReviews()) {
+        await remove('pages', [key(old)]);
+        continue;
+      }
       const adopted = old.owner !== owner;
       const version = versions[old.of ?? old.path] ?? old.version;
-      if (!adopted && old.build === build && old.version === version && inShownLang(old)) continue;
+      if (old.path !== '/review' && !adopted && old.build === build && old.version === version && inShownLang(old)) continue;
       const has = adopted && (await all('pages')).some((p) => p.owner === owner && inShownLang(p) && p.path === old.path);
       try {
         if (!has) await store({ ...old, owner, version }, since, base, old.version !== version);

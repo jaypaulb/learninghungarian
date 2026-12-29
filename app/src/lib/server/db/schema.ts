@@ -22,6 +22,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { WHITE_SPACE } from '../../../../scripts/dict/sentence-licences.mjs';
+import type { CardState } from '../../engine/scheduler';
 import type { Feedback, Line } from '../../conversation';
 import type { DrillFrame } from '../drills/items';
 import type { Answers, AttemptState, PassRule, Scores, SectionPayload } from '../../engine/exam-rules';
@@ -467,6 +468,8 @@ export const reviewLog = pgTable(
     eventId: uuid('event_id').notNull(), // the answer in attempt_log
     reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
     elapsedDays: real('elapsed_days'), // since the card's last review; null for the first
+    // Server checkpoint for replay when a grade arrives out of order.
+    beforeCard: jsonb('before_card').$type<Omit<CardState, 'lastReviewAt'> & { lastReviewAt: string | null }>(),
     scheduledDays: real('scheduled_days').notNull() // the interval this review set
   },
   (t) => [unique().on(t.userId, t.eventId, t.srsItemId)]

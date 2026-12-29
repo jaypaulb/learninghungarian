@@ -3,12 +3,13 @@ import { createServer, request as forward, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { startApp } from './helpers/app';
 import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
 import { audioUrlFor } from '../scripts/audio-lib.mjs';
 
-// The only spec with a service worker (playwright.config.ts). Every other one sees what the site sends.
+// Exercise the real service worker, disabled by default in playwright.config.ts.
 test.use({ serviceWorkers: 'allow' });
 
 const LESSON = '/learn/a1-smoke-test';
@@ -32,10 +33,11 @@ async function signUp(page: Page, address = email()) {
   return address;
 }
 
-async function save(page: Page, path: string) {
+const SAVE = { en: ['Save for offline', '✓ Saved for offline'], de: ['Für offline speichern', '✓ Offline gespeichert'] };
+async function save(page: Page, path: string, lang: 'en' | 'de' = 'en') {
   await page.goto(path);
-  await box(page).getByRole('button', { name: 'Save for offline' }).click();
-  await expect(box(page).getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+  await box(page).getByRole('button', { name: SAVE[lang][0] }).click();
+  await expect(box(page).getByRole('button', { name: SAVE[lang][1] })).toBeVisible({ timeout: 40_000 });
 }
 
 /** No connection, for the pages and for the service worker. */
@@ -279,10 +281,11 @@ test('two tabs that are connected again send a look at a word once', async ({ pa
   expect(words.reduce((sum: number, w: { reveals: number }) => sum + w.reveals, 0)).toBe(1);
 });
 
-test('reviews are not graded without a connection, and a grade is never kept on the device', async ({ page, context }) => {
+test('offline without offline-reviews neither saves review cards nor queues grades', async ({ page, context }) => {
   await signUp(page);
   await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
   await page.goto('/review');
+  await expect(box(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'flip review card' }).click();
   const grade = page.getByRole('button', { name: 'Knew it' });
   await expect(grade).toBeVisible();
@@ -298,7 +301,9 @@ test('reviews are not graded without a connection, and a grade is never kept on 
   expect((await held(page)).events).toBe(0);
   await page.unroute('**/api/review');
   await expect(page.getByTestId('unsaved')).toHaveCount(0);
-  expect((await exported(page)).attemptLog.filter((e: { source: string }) => e.source === 'review')).toHaveLength(1);
+  const { attemptLog, reviewLog } = await exported(page);
+  expect(attemptLog.filter((e: { source: string }) => e.source === 'review')).toHaveLength(1);
+  expect(reviewLog).toMatchObject([{ beforeCard: null }, { beforeCard: null }]);
 });
 
 for (const [how, press] of [
@@ -512,6 +517,7 @@ test('the site can be installed', async ({ page, request }) => {
 test.describe('a site that changes', () => {
   // Stands before the app, for visitors: it can answer later than the app, or something else.
   let proxy: Server;
+  let app: URL;
   let url: string;
   let slow: boolean;
   let down: boolean;
@@ -519,7 +525,7 @@ test.describe('a site that changes', () => {
   test.beforeEach(async ({ baseURL }) => {
     slow = down = false;
     change = (_, body) => body;
-    const app = new URL(baseURL!);
+    app = new URL(baseURL!);
     proxy = createServer((req, res) => {
       if (down) return void res.destroy();
       if (slow) return; // never answers
@@ -589,9 +595,61 @@ test.describe('a site that changes', () => {
   for (const [lang, where, heading, tryAgain] of [
     ['en', '', 'This needs a connection', 'Try again'],
     ['de', ', in German', 'Dafür brauchst du eine Verbindung', 'Noch einmal versuchen']
-  ]) {
+  ] as const) {
     /** As if the language had been chosen in another tab. */
     const chosen = () => ({ name: 'lh_lang', value: lang, url });
+
+    test(`a saved review and its queued grade stay with the original account${where}`, async ({ page, context }) => {
+      const site = await startApp({ PUBLIC_FEATURES: 'offline,offline-reviews,languages', ORIGIN: url });
+      app = new URL(site.url);
+      try {
+        await signUp(page);
+        const other = await context.cookies();
+        await context.clearCookies();
+        const address = await signUp(page);
+        const owner = await context.cookies();
+        await page.request.post('/api/attempts', { data: { exerciseId: FLIP_EXERCISE, result: 'wrong' } });
+        await context.addCookies([{ ...chosen(), name: 'lang' }]);
+        await save(page, url + '/review', lang);
+        const savedAnswer = async () => {
+          const marker = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
+          return page.evaluate(async (owner) => {
+            const answer = await fetch('/review', { headers: { 'x-saved-for': owner } });
+            return answer.headers.get('x-saved-answer');
+          }, marker);
+        };
+        down = true;
+        await page.goto(url + '/review');
+        expect(await savedAnswer()).toBe('copy');
+        await page.getByRole('button', { name: 'flip review card' }).click();
+        await page.getByRole('button', { name: 'Knew it' }).click();
+        await expect.poll(async () => (await held(page)).events).toBe(1);
+
+        // Session replaced in another tab without an explicit sign-out or a storage wipe.
+        await page.goto('about:blank', { waitUntil: 'load' });
+        await context.addCookies(other);
+        await page.goto(url + '/review', { waitUntil: 'load' });
+        await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        expect(await savedAnswer()).toBe('list');
+        expect(await page.content()).not.toContain(address);
+        let sent = 0;
+        page.on('request', (req) => { if (req.url() === url + '/api/review') sent++; });
+        down = false;
+        await page.goto(url + '/offline');
+        await expect(page.getByText('Nothing is saved yet')).toBeVisible();
+        await expect(page.getByTestId('unsent')).toHaveCount(0);
+        expect((await exported(page)).reviewLog).toEqual([]);
+        expect((await held(page)).events).toBe(1);
+        expect(sent).toBe(0);
+
+        await context.addCookies(owner);
+        await page.goto(url + '/review');
+        await expect.poll(async () => (await held(page)).events).toBe(0);
+        expect((await exported(page)).reviewLog).toHaveLength(2);
+      } finally {
+        site.app.kill();
+      }
+    });
 
     test(`the list of saved pages goes when the account changes in another tab${where}`, async ({ page, context }) => {
       await signUp(page);
@@ -695,9 +753,7 @@ test.describe('a site that changes', () => {
     const speak = (lang: string) => context.addCookies([{ name: 'lang', value: lang, url }]);
     const saved = page.getByTestId('saved');
     await speak('de');
-    await page.goto(url + ALPHABET);
-    await box(page).getByRole('button', { name: 'Für offline speichern' }).click();
-    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    await save(page, url + ALPHABET, 'de');
     await page.goto(`${url}/offline`);
     await expect(saved).toContainText(GERMAN);
     await expect(saved).not.toContainText('saved in');
@@ -740,9 +796,7 @@ test.describe('a site that changes', () => {
 
   test('without a connection, someone who chose German is told so in German', { tag: '@a11y' }, async ({ page, context }) => {
     await context.addCookies([{ name: 'lang', value: 'de', url }]);
-    await page.goto(url + ALPHABET);
-    await box(page).getByRole('button', { name: 'Für offline speichern' }).click();
-    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    await save(page, url + ALPHABET, 'de');
     down = true;
     await page.goto(`${url}/about`, { waitUntil: 'load' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dafür brauchst du eine Verbindung');

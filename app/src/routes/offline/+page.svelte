@@ -73,7 +73,7 @@
           <div class="min-w-0">
             <a href={page.path} class="inline-flex min-h-11 items-center font-semibold text-action underline"><span lang={titleLang(page)}>{page.title}</span></a>
             <p class="text-sm text-text-muted">
-              {[page.titleEn, !inShownLang(page) && `saved in ${inEnglish.of(page.lang ?? 'en')}`, page.path.startsWith('/read/') ? 'Story' : 'Lesson', page.oneVoice ? 'both voices' : `${page.voice === 'm' ? 'male' : 'female'} voice`, megabytes(page.bytes)].filter(Boolean).join(' · ')}
+              {[page.titleEn, !inShownLang(page) && `saved in ${inEnglish.of(page.lang ?? 'en')}`, page.path === '/review' ? 'Due cards' : page.path.startsWith('/read/') ? 'Story' : 'Lesson', page.oneVoice ? 'both voices' : `${page.voice === 'm' ? 'male' : 'female'} voice`, megabytes(page.bytes)].filter(Boolean).join(' · ')}
             </p>
           </div>
           <button type="button" class="{outlined} border-error text-error hover:bg-error-tint" onclick={() => remove(page)}>Remove<span class="sr-only" lang={titleLang(page)}> {page.title}</span></button>
