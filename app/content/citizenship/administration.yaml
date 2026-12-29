@@ -1,6 +1,6 @@
 id: administration
 title: { en: "Public administration and local government", hu: "A közigazgatás és a helyi önkormányzatok" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -127,7 +127,6 @@ questions:
       prompt: "Budapest egészének a vezetője a ___, a kerületeket polgármesterek vezetik."
       translation: "The head of the whole of Budapest is the ___; the districts are led by mayors."
       answer: "főpolgármester"
-      accept: ["a főpolgármester"]
   - id: administration-08
     type: match
     points: 3
@@ -149,7 +148,6 @@ questions:
       prompt: "A helyi önkormányzat önkormányzati ___ alkot, amely nem lehet ellentétes más jogszabállyal."
       translation: "The local government makes a local government ___, which cannot conflict with other legislation."
       answer: "rendeletet"
-      accept: ["rendeleteket", "rendelet", "rendeletek"]
   - id: administration-10
     type: match
     points: 3
@@ -225,7 +223,6 @@ questions:
       prompt: "Magyarországon a közigazgatás legfőbb szerve a ___."
       translation: "In Hungary the highest body of the public administration is the ___."
       answer: "Kormány"
-      accept: ["a Kormány", "Magyarország Kormánya"]
   - id: administration-17
     type: match
     points: 3
@@ -247,7 +244,7 @@ questions:
       prompt: "Egy város saját ügyeiről helyi ___ is lehet tartani, amelyen a helyi választók szavaznak."
       translation: "A local ___, in which the local voters vote, can also be held on a town's own affairs."
       answer: "népszavazást"
-      accept: ["népszavazás", "helyi népszavazást", "helyi népszavazás", "referendumot", "referendum"]
+      accept: ["referendumot"]
   - id: administration-19
     type: match
     points: 3

@@ -1,6 +1,6 @@
 id: citizenship
 title: { en: "Hungarian citizenship", hu: "A magyar állampolgárság" }
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -47,6 +47,7 @@ words:
 sources:
   fundamental-law: { title: "The Fundamental Law of Hungary", url: "https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00" }
   citizenship-act: { title: "Act LV of 1993 on Hungarian citizenship", url: "https://njt.jog.gov.hu/jogszabaly/1993-55-00-00" }
+  citizenship-decree: { title: "Government Decree 125/1993 (IX. 22.) on the citizenship act, §3(6b)", url: "https://njt.jog.gov.hu/jogszabaly/1993-125-20-22" }
 questions:
   - id: citizenship-01
     type: mcq
@@ -123,7 +124,6 @@ questions:
       prompt: "Az alkotmányos alapismeretek vizsgát ___ nyelven kell letenni."
       translation: "The exam in basic constitutional knowledge must be taken in ___."
       answer: "magyar"
-      accept: ["magyarul"]
   - id: citizenship-08
     type: match
     points: 3
@@ -145,7 +145,6 @@ questions:
       prompt: "Aki nem esküt szeretne tenni, állampolgársági ___ tehet. A kettő egyenértékű."
       translation: "A person who does not want to take an oath can make a citizenship ___. The two are equal in value."
       answer: "fogadalmat"
-      accept: ["fogadalom"]
   - id: citizenship-10
     type: match
     points: 3
@@ -161,8 +160,8 @@ questions:
   - id: citizenship-11
     type: mcq
     points: 2
-    sources: [citizenship-act]
-    explanation: "People who gained a qualification at a school or university that teaches in Hungarian are also exempt, for example."
+    sources: [citizenship-act, citizenship-decree]
+    explanation: "People who gained a qualification at a school or university that teaches in Hungarian are also exempt, for example. At a partly Hungarian-medium institution, the qualification must be from a Hungarian-language class."
     lang: { prompt: hu, options: hu }
     payload:
       prompt: "Kinek nem kell letennie a vizsgát?"
@@ -242,7 +241,7 @@ questions:
       prompt: "Az állampolgársági bizonyítvány a kiállításától számított ___ évig érvényes."
       translation: "The citizenship certificate is valid for ___ years from its issue."
       answer: "három"
-      accept: ["3", "három év", "3 év"]
+      accept: ["3"]
   - id: citizenship-19
     type: match
     points: 3
