@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { FEEDBACK, type AnswerClass } from '$lib/engine/validate';
+  import Verdict from './Verdict.svelte';
+  import type { AnswerClass } from '$lib/engine/validate';
 
   let { payload, onResult }: { payload: { prompt: string; options: string[]; correctIndex: number; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
@@ -29,5 +30,5 @@
       >
     {/each}
   </div>
-  {#if result}<p class="mt-2 text-sm" role="status" data-testid="feedback">{$t(FEEDBACK[result])}</p>{/if}
+  <Verdict {result} class="block mt-2" />
 </div>

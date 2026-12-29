@@ -43,21 +43,23 @@
     {/each}
   </div>
 
-  {#if done}
-    <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-emerald-50' : 'bg-amber-50'}" data-testid="assessment-result">
-      {#if passed}
-        <div aria-hidden="true" class="text-xl">
-          <span class="spark">✨</span><span class="spark">🎉</span><span class="spark">✨</span>
-        </div>
-      {/if}
-      <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
-        {passed ? $t('🎉 Passed!') : $t('Not yet. Keep practising!')}
-      </h2>
-      <p class="mt-1 text-sm text-slate-700">
-        {passed
-          ? $t('{n}/{total} correct on first attempt. Szép munka! The {level} level has stuck.', { n: correct, total: data.exercises.length, level: data.assessment.tier })
-          : $t('{n}/{total} correct on first attempt. Revisit the lessons and try again (80% to pass).', { n: correct, total: data.exercises.length })}
-      </p>
-    </div>
-  {/if}
+  <div aria-live="polite">
+    {#if done}
+      <div class="mt-8 rounded-xl p-6 shadow-md {passed ? 'celebrate bg-emerald-50' : 'bg-amber-50'}" data-testid="assessment-result">
+        {#if passed}
+          <div aria-hidden="true" class="text-xl">
+            <span class="spark">✨</span><span class="spark">🎉</span><span class="spark">✨</span>
+          </div>
+        {/if}
+        <h2 class="text-lg font-bold {passed ? 'text-emerald-800' : 'text-amber-800'}">
+          {passed ? $t('🎉 Passed!') : $t('Not yet. Keep practising!')}
+        </h2>
+        <p class="mt-1 text-sm text-slate-700">
+          {$t('{n}/{total} correct on first attempt.', { n: correct, total: data.exercises.length })}
+          {#if passed}<span lang="hu">Szép munka!</span> {$t('The {level} level has stuck.', { level: data.assessment.tier })}
+          {:else}{$t('Revisit the lessons and try again (80% to pass).')}{/if}
+        </p>
+      </div>
+    {/if}
+  </div>
 </main>

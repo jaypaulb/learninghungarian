@@ -23,7 +23,10 @@ export function normalize(s: string): string {
 }
 
 /** Without punctuation, but `3,5` keeps its comma. */
-const unpunctuated = (s: string) => normalize(s.replace(/(?<!\d)[,;:.!?…]|[,;:.!?…](?!\d)|["„”“]/g, ' '));
+const unpunctuated = (s: string) =>
+  normalize(s.replace(/(?<!\d)[,;:.!?…]|[,;:.!?…](?!\d)|["„”“]/g, ' '))
+    // Compare 03.00 and 3:00 alike, without matching part of a date or longer number.
+    .replace(/(?<!\d[.,:])\b(0?\d|1\d|2[0-3])[.:]([0-5]\d)\b(?![.,:]\d)/g, (_, hour, minute) => `${Number(hour)}:${minute}`);
 
 export function classifyAnswer(input: string, expected: string): AnswerClass {
   // A missed comma is not a wrong answer: the components show the model answer instead.
@@ -52,8 +55,8 @@ export function scrambledOrder(words: string[], answer: string): number[] {
 }
 
 // Encouraging, bilingual-garnish tone (PRODUCT.md): errors redirect, never blame.
-export const FEEDBACK: Record<AnswerClass, string> = {
-  correct: /* i18n */ '✔️ Helyes! Correct!',
-  accent: /* i18n */ '🔶 Right word: check the accents!',
-  wrong: /* i18n */ '✖️ Not quite: try again.'
+export const FEEDBACK: Record<AnswerClass, { hu?: string; en: string }> = {
+  correct: { hu: '✔️ Helyes!', en: /* i18n */ 'Correct!' },
+  accent: { en: /* i18n */ '🔶 Right word: check the accents!' },
+  wrong: { en: /* i18n */ '✖️ Not quite: try again.' }
 };

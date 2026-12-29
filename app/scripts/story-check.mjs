@@ -77,8 +77,10 @@ function byGloss(/** @type {Candidate[]} */ readings, /** @type {string} */ glos
 
 /** Some words are entries of their own and also a form of another, and the first meaning says so: "potential form of megy". */
 function base(/** @type {Candidate} */ c) {
-  const [, compared, potential, future, lemma] = /^(?:(comparative|superlative) degree|(potential) form|(future)) of (\p{L}+)/u.exec(c.glosses[0] ?? '') ?? [];
-  return lemma ? { lemma, tag: compared ?? potential ?? future } : null;
+  // The dictionary also lists the future of van (be) as the present of lesz (become).
+  if (c.lemma === 'lesz' && c.pos === 'verb' && c.tags.includes('present')) return { lemma: 'van', tag: 'future' };
+  const [, compared, potential, lemma] = /^(?:(comparative|superlative) degree|(potential) form) of (\p{L}+)/u.exec(c.glosses[0] ?? '') ?? [];
+  return lemma ? { lemma, tag: compared ?? potential } : null;
 }
 
 const isLemma = (/** @type {Candidate} */ c, /** @type {string} */ lemma) =>

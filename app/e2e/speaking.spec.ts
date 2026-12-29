@@ -119,11 +119,14 @@ for (const [name, status, message] of [
       await ex.getByTestId('record').click();
       await expect(page.locator('body')).toHaveAttribute('data-recorded', 'yes');
       const response = page.waitForResponse((r) => r.url().endsWith('/api/speech'));
-      await ex.getByTestId('stop').click();
+      await ex.getByTestId('stop').press('Space');
       expect((await response).status()).toBe(status);
-      const unavailable = ex.getByText(message);
+      const unavailable = ex.locator('[aria-live="polite"]').getByText(message);
       await expect(unavailable).toBeVisible();
+      await expect(ex.getByTestId('record')).toBeFocused();
       await shots(page, '419', name, unavailable);
+      await page.keyboard.press('Enter');
+      await expect(ex.getByTestId('stop')).toBeFocused();
     } finally {
       app.kill();
     }

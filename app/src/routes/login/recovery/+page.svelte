@@ -42,5 +42,5 @@
     <button class="w-full rounded-md bg-action px-4 py-2.5 font-semibold text-on-action hover:bg-action-hover">{$t('Continue')}</button>
   </form>
   <p class="mt-4 text-sm text-text-muted">{$t('No codes?')} <a href="/forgot" class="text-action underline">{$t('Ask for a new password')}</a></p>
-  <p class="mt-2 text-sm text-text-muted"><a href="/login" class="text-action underline">{$t('Back to sign in')}</a></p>
+  <p class="mt-2 text-sm text-text-muted"><a href="/login" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">{$t('Back to sign in')}</a></p>
 </main>

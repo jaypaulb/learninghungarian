@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
+  import { tick } from 'svelte';
   import { page } from '$app/stores';
   import type { AnswerClass } from '$lib/engine/validate';
   import type { SelfGrade } from '$lib/engine/scheduler';
@@ -13,9 +14,12 @@
   let flipped = $state(false);
   let graded = $state(false);
 
-  function grade(result: AnswerClass, selfGraded?: SelfGrade) {
+  let saved = $state<HTMLParagraphElement>();
+  async function grade(result: AnswerClass, selfGraded?: SelfGrade) {
     graded = true;
     onResult?.(result, { ...newAnswerEvent($page.data.user?.id), selfGraded });
+    await tick();
+    saved?.focus();
   }
 </script>
 
@@ -35,6 +39,7 @@
     </div>
   {:else}
     <button
+      aria-live="polite"
       onclick={() => (flipped = !flipped)}
       class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center hover:bg-slate-100"
     >
@@ -51,7 +56,7 @@
     <p class="mt-2 text-center text-xs text-slate-600">{$t('Be honest: this schedules when you\'ll see the word again.')}</p>
     <div class="mt-1"><GradeButtons onGrade={grade} /></div>
   {:else if graded}
-    <p class="mt-2 text-center text-sm text-slate-600" role="status" data-testid="feedback">
+    <p class="mt-2 text-center text-sm text-slate-600" bind:this={saved} tabindex="-1" role="status" data-testid="feedback">
       {$t('Saved! This word will come back for review at the right time.')}
     </p>
   {/if}

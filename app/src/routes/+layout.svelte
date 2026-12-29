@@ -48,7 +48,7 @@
 />
 
 {#snippet names(d: { label: string; hu: string })}
-  {$t(d.label)} <span lang="hu" class="block text-xs font-normal">{d.hu}</span>
+  {$t(d.label)} <span lang="hu" class="block text-sm font-normal leading-tight">{d.hu}</span>
 {/snippet}
 
 <header class="border-b border-line bg-card/80">
@@ -68,7 +68,7 @@
           onfocusout={(e) => e.relatedTarget && !more?.contains(e.relatedTarget as Node) && closeMore()}
         >
           <summary class="{topItem} cursor-pointer list-none [&::-webkit-details-marker]:hidden {overflowing ? 'bg-action-tint text-action-hover' : ''}">
-            {$t(MORE.label)} <span aria-hidden="true">▾</span> <span lang="hu" class="block text-xs font-normal">{MORE.hu}</span>
+            {$t(MORE.label)} <span aria-hidden="true">▾</span> <span lang="hu" class="block text-sm font-normal leading-tight">{MORE.hu}</span>
           </summary>
           <ul class="absolute right-0 z-20 mt-1 w-56 rounded-md border border-line bg-card p-1 shadow-md">
             {#each MENU.overflow as d}
@@ -83,7 +83,7 @@
       {/if}
     </nav>
     <div class="flex items-center gap-0.5">
-      <div role="group" aria-label={$t('Speaker voice')} class="flex overflow-hidden rounded-md border border-action-line text-xs">
+      <div role="group" aria-label={$t('Speaker voice')} class="flex rounded-md border border-action-line text-xs">
         {#each [['f', $t('Female'), $t('Female voice')], ['m', $t('Male'), $t('Male voice')]] as [v, label, name]}
           <button
             type="button"
@@ -91,7 +91,7 @@
             aria-pressed={$voice === v}
             aria-label={name}
             title={name}
-            class="whitespace-nowrap px-2 py-2 text-text-muted hover:bg-action-tint aria-pressed:bg-action aria-pressed:text-on-action"
+            class="first:rounded-l-md last:rounded-r-md whitespace-nowrap px-2 py-2 text-text-muted hover:bg-action-tint aria-pressed:bg-action aria-pressed:text-on-action"
             >{label}</button
           >
         {/each}

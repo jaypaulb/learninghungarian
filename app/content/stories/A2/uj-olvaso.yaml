@@ -1,0 +1,183 @@
+id: story-uj-olvaso
+title: "Új olvasó"
+titleEn: "A new reader"
+level: A2
+series: real-life
+register: formal
+position: 11
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "beiratkozik", "kitölt", "űrlap", "krimi", "nevet", "kivesz" ]
+newGrammar: [ "conditional", "possessive-with-case", "dative" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Szeretnék beiratkozni a könyvtárba."
+    en: "Good afternoon! I'd like to join the library."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Szeretnék", g: "I'd like", lemma: "szeret", parts: ["Szeret", "né", "k"] }
+      - { t: "beiratkozni", g: "to enrol", lemma: "beiratkozik", parts: ["beiratkoz", "ni"], checked: "the infinitive of beiratkozik (to enrol), the usual word for joining a library" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "könyvtárba", g: "library + to", lemma: "könyvtár", parts: ["könyvtár", "ba"] }
+  - id: s2
+    hu: "Jó napot! Járt már nálunk?"
+    en: "Good afternoon! Have you been here before?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Járt", g: "you have been (polite)", lemma: "jár", parts: ["Jár", "t"] }
+      - { t: "már", g: "before", lemma: "már" }
+      - { t: "nálunk", g: "at our place (this library)", lemma: "mi" }
+  - id: s3
+    hu: "Nem, most vagyok itt először."
+    en: "No, this is my first time here."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "először", g: "for the first time", lemma: "először" }
+  - id: s4
+    hu: "Rendben. Ezt az űrlapot kell kitölteni."
+    en: "All right. You need to fill in this form."
+    speaker: a
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "űrlapot", g: "form (object)", lemma: "űrlap", parts: ["űrlap", "ot"] }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "kitölteni", g: "to fill in", lemma: "kitölt", parts: ["kitölt", "eni"] }
+  - id: s5
+    hu: "Tessék, kész. Hány könyvet lehet kivenni?"
+    en: "Here you are. It's done. How many books can I take out?"
+    speaker: b
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "kész", g: "done", lemma: "kész" }
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "lehet", g: "can one", lemma: "lehet", pos: "verb" }
+      - { t: "kivenni", g: "to take out", lemma: "kivesz" }
+  - id: s6
+    hu: "Hatot. Mit szeret olvasni?"
+    en: "Six. What do you like reading?"
+    speaker: a
+    tokens:
+      - { t: "Hatot", g: "six (object)", lemma: "hat", parts: ["Hat", "ot"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "szeret", g: "you like (polite)", lemma: "szeret" }
+      - { t: "olvasni", g: "to read", lemma: "olvas", parts: ["olvas", "ni"] }
+  - id: s7
+    hu: "Könnyű könyveket keresek. Még csak egy éve tanulok magyarul."
+    en: "I'm looking for easy books. I've only been learning Hungarian for a year."
+    speaker: b
+    tokens:
+      - { t: "Könnyű", g: "easy", lemma: "könnyű" }
+      - { t: "könyveket", g: "books (object)", lemma: "könyv", parts: ["könyv", "ek", "et"] }
+      - { t: "keresek", g: "I look for", lemma: "keres", parts: ["keres", "ek"] }
+      - { t: "Még", g: "still", lemma: "még" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "éve", g: "for ... year(s)", lemma: "év", parts: ["év", "e"] }
+      - { t: "tanulok", g: "I learn", lemma: "tanul", parts: ["tanul", "ok"] }
+      - { t: "magyarul", g: "Hungarian", lemma: "magyarul" }
+  - id: s8
+    hu: "De nagyon szépen beszél! Itt vannak a krimik, ott pedig a mesék."
+    en: "But your Hungarian is very good! The crime novels are here, and the children's stories are there."
+    speaker: a
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szépen", g: "nicely, well", lemma: "szépen" }
+      - { t: "beszél", g: "you speak (polite)", lemma: "beszél" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "krimik", g: "crime novels", lemma: "krimi", parts: ["krimi", "k"], checked: "the plural of krimi, the everyday word for a crime novel" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mesék", g: "children's stories", lemma: "mese", parts: ["mesé", "k"] }
+  - id: s9
+    hu: "A mesék jók. Kiveszem ezt az ötöt."
+    en: "The children's stories are fine. I'll take these five."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "mesék", g: "children's stories", lemma: "mese", parts: ["mesé", "k"] }
+      - { t: "jók", g: "good (plural)", lemma: "jó", parts: ["jó", "k"] }
+      - { t: "Kiveszem", g: "I'll take them out", lemma: "kivesz", parts: ["Kivesz", "em"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ötöt", g: "five (object)", lemma: "öt", parts: ["öt", "öt"] }
+  - id: s10
+    hu: "A gyerekei is tanulnak magyarul?"
+    en: "Are your children learning Hungarian too?"
+    speaker: a
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekei", g: "your children (polite)", lemma: "gyerek", parts: ["gyerek", "ei"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tanulnak", g: "they learn", lemma: "tanul", parts: ["tanul", "nak"] }
+      - { t: "magyarul", g: "Hungarian", lemma: "magyarul" }
+  - id: s11
+    hu: "Nincs gyerekem. A kutyámnak olvasok, ő nem nevet a hibáimon!"
+    en: "I have no children. I read to my dog. He doesn't laugh at my mistakes!"
+    speaker: b
+    tokens:
+      - { t: "Nincs", g: "there is no", lemma: "nincs" }
+      - { t: "gyerekem", g: "my child", lemma: "gyerek", parts: ["gyerek", "em"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kutyámnak", g: "my dog + to", lemma: "kutya", parts: ["kutyá", "m", "nak"] }
+      - { t: "olvasok", g: "I read", lemma: "olvas", parts: ["olvas", "ok"] }
+      - { t: "ő", g: "he or she (the dog)", lemma: "ő" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hibáimon", g: "my mistakes + at", lemma: "hiba", parts: ["hibá", "im", "on"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mióta tanul a férfi magyarul?"
+      options: [ "Egy hónapja", "Egy éve", "Hat éve" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány könyvet lehet egyszerre kivenni?"
+      options: [ "Egyet", "Ötöt", "Hatot" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen könyveket visz a férfi?"
+      options: [ "Meséket", "Krimiket", "Szótárakat" ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kinek olvas a férfi?"
+      options: [ "A gyerekeinek", "A kutyájának", "A könyvtárosnak" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Szeretnék beiratkozni a könyvtárba.", en: "I'd like to join the library." }
+  - { n: 2, hu: "Hány könyvet lehet kivenni?", en: "How many books can I take out?" }
+  - { n: 3, hu: "Most vagyok itt először.", en: "This is my first time here." }
+  - { n: 4, hu: "Könnyű könyveket keresek.", en: "I'm looking for easy books." }

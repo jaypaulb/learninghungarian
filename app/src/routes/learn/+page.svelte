@@ -28,7 +28,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-teal-700">{$t('Curriculum')}</h1>
-  <p class="mt-1 text-slate-600">{$t("Zero to B2, one tier at a time. Kezdjük! (Let's begin!)")}</p>
+  <p class="mt-1 text-slate-600">{$t('Zero to B2, one tier at a time.')} <span lang="hu">Kezdjük!</span> ({$t("Let's begin!")})</p>
   <p class="mt-2 text-sm text-slate-600">
     {$t(
       'Lessons are AI-drafted and cross-checked by a second model. Only lessons that differ from that, for example because a native speaker has verified them, are flagged below.'
@@ -71,8 +71,8 @@
               <li class="flex items-center justify-between gap-3 py-3">
                 <span>
                   <a href="/learn/{lesson.id}" lang={lesson.lang} class="text-teal-700 hover:underline">{lesson.title}</a>
-                  {#if lesson.progress === 'completed'}<span class="ml-1 text-emerald-600" title={$t('completed')}>✓<span class="sr-only">{$t('completed')}</span></span>
-                  {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-amber-500" title={$t('in progress')}>…<span class="sr-only">{$t('in progress')}</span></span>{/if}
+                  {#if lesson.progress === 'completed'}<span class="ml-1 text-success" title={$t('completed')}>✓<span class="sr-only">{$t('completed')}</span></span>
+                  {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-strong" title={$t('in progress')}>…<span class="sr-only">{$t('in progress')}</span></span>{/if}
                 </span>
                 <span class="flex shrink-0 items-center gap-2 text-xs text-slate-600">
                   {#if lesson.status !== 'reviewed'}

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
+  import Verdict from './Verdict.svelte';
   import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
-  import { classifyAnswer, FEEDBACK, normalize, type AnswerClass } from '$lib/engine/validate';
+  import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = {
@@ -42,7 +43,7 @@
 </script>
 
 <div>
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-3">
     {#if payload.audioUrl}
       <AudioButton src={payload.audioUrl} oneVoice={payload.oneVoice} label={payload.secondUrl ? $t('Play the first word') : $t('Play the Hungarian')} onFail={onAudioFail} />
     {/if}
@@ -56,8 +57,9 @@
   {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
 
   {#if payload.mode === 'transcribe'}
-    <div class="mt-2 flex items-center gap-3">
+    <div class="mt-2 flex flex-wrap items-center gap-3">
       <input
+        lang="hu"
         bind:value
         onkeydown={(e) => e.key === 'Enter' && checkTranscribe()}
         class="w-64 min-w-0 rounded-md border border-slate-300 px-3 py-1"
@@ -65,14 +67,14 @@
       />
       <button onclick={checkTranscribe} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800">{$t('Check')}</button>
     </div>
-    <div class="mt-2 flex items-center gap-3">
-      {#if result}<span class="text-sm" role="status" data-testid="feedback">{$t(FEEDBACK[result])}</span>{/if}
+    <div class="mt-2 flex flex-wrap items-center gap-3">
+      <Verdict {result} />
       {#if result && result !== 'correct'}
         <button onclick={() => (revealed = true)} class="text-sm text-slate-600 hover:underline">{$t('Show answer')}</button>
       {/if}
-      {#if revealed}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
-    <!-- Right but for punctuation: show how it is written. -->
-    {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span class="text-sm font-semibold text-teal-700">{payload.answer}</span>{/if}
+      <span lang="hu" aria-live="polite" class="font-semibold text-action">{#if revealed}{payload.answer}{/if}</span>
+      <!-- Right but for punctuation: show how it is written. -->
+      {#if result === 'correct' && normalize(value) !== normalize(payload.answer ?? '')}<span lang="hu" class="font-semibold text-action">{payload.answer}</span>{/if}
     </div>
   {:else}
     <div class="mt-2 flex flex-wrap gap-2">
@@ -88,7 +90,7 @@
         >
       {/each}
     </div>
-    {#if result}<p class="mt-2 text-sm" role="status" data-testid="feedback">{$t(FEEDBACK[result])}</p>{/if}
+    <Verdict {result} class="block mt-2" />
   {/if}
   {#if result && payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
 </div>

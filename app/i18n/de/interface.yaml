@@ -30,13 +30,16 @@ strings:
   "Be honest: this schedules when you'll see the word again.": "Sei ehrlich: Davon hängt ab, wann du das Wort wiedersiehst."
   Breadcrumb: Navigationspfad
   Built to reach B2.: Führt bis B2.
+  Cancel: Abbrechen
   Carry on: Weitermachen
   Change the goal: Ziel ändern
   Changelog: Änderungen
   Check: Prüfen
+  Checking…: Wird geprüft …
   Continue: Weiter
   Continue from exercise {n} of {total}: Weiter ab Übung {n} von {total}
   Continue where you left off: Mach da weiter, wo du aufgehört hast
+  Correct!: Richtig!
   Couldn't check that. Try again!: Das ließ sich nicht prüfen. Versuch es noch einmal!
   Couldn’t open. Reload the page.: Das ließ sich nicht öffnen. Lade die Seite neu.
   Couldn’t save this page. Check your connection and try again.: Diese Seite konnte nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch einmal.
@@ -107,7 +110,6 @@ strings:
   "Keep this page open: we keep trying to send them.": "Lass diese Seite offen: Wir versuchen weiter, sie zu senden."
   Kezdjük! (Let’s begin!): Kezdjük! (Fangen wir an!)
   Knew it: Gewusst
-  Köszönjük! Your suggestion is queued for review. Every correction makes the course better.: Köszönjük! (Danke!) Dein Vorschlag wartet jetzt auf die Prüfung. Jede Korrektur macht den Kurs besser.
   Language of the explanations: Sprache der Erklärungen
   Last week: Letzte Woche
   Learn: Lernen
@@ -121,6 +123,7 @@ strings:
     Die Lektionen sind von einer KI entworfen und von einem zweiten Modell gegengeprüft. Solange auf einer
     Seite nicht steht, dass sie muttersprachlich geprüft ist, kann hier und da ein Fehler stecken. Hast du
     einen gefunden? Nimm in der Lektion „Korrektur oder Verbesserung vorschlagen“.
+  Let's begin!: Fangen wir an!
   Listen, then {task}.: "Hör zu, dann: {task}."
   "Listen: {task}": "Hör zu: {task}"
   Load the page again: Seite neu laden
@@ -133,7 +136,6 @@ strings:
   Microphone permission was blocked. Allow it in the address bar and try again.: Der Zugriff auf das Mikrofon ist gesperrt. Erlaube ihn in der Adressleiste und versuch es noch einmal.
   Minutes: Minuten
   More: Mehr
-  Nem találjuk (We can’t find that page): Nem találjuk (Wir finden diese Seite nicht)
   New here?: Neu hier?
   New words: Neue Wörter
   Next: Weiter
@@ -143,6 +145,7 @@ strings:
   No content imported yet.: Noch keine Inhalte importiert.
   No passkey was used. Try again, or carry on without one.: Es wurde kein Passkey benutzt. Versuch es noch einmal oder mach ohne weiter.
   Not starting from zero?: Du fängst nicht bei null an?
+  Not yet. Keep practising!: Noch nicht. Üb weiter!
   Nothing was sent.: Es wurde nichts gesendet.
   Offline: Offline
   On pace for {date}: Im Plan für den {date}
@@ -169,6 +172,7 @@ strings:
   Review: Wiederholen
   Review now: Jetzt wiederholen
   Review queue: Wiederholungen
+  Revisit the lessons and try again (80% to pass).: Sieh dir die Lektionen noch einmal an und versuch es erneut (80 % zum Bestehen).
   Save for offline: Für offline speichern
   Saved for offline: Offline gespeichert
   Saved! This word will come back for review at the right time.: Gespeichert! Dieses Wort kommt zur richtigen Zeit zur Wiederholung zurück.
@@ -194,6 +198,7 @@ strings:
   "Speaking: a phrase from {title}": "Sprechen: ein Satz aus {title}"
   Speech checking is unavailable right now.: Die Ausspracheprüfung ist gerade nicht verfügbar.
   Start: Starten
+  Starting…: Wird gestartet …
   Step {n} of {total}: Schritt {n} von {total}
   Stop: Stopp
   Stories: Geschichten
@@ -219,6 +224,7 @@ strings:
   The recording is too large.: Die Aufnahme ist zu groß.
   The site has just been updated. Load this page again, then save it.: Die Website wurde gerade aktualisiert. Lade diese Seite neu und speichere sie dann.
   The tutor is unavailable right now.: Der Tutor ist gerade nicht verfügbar.
+  The {level} level has stuck.: Die Stufe {level} sitzt.
   There is not enough room on this device. Remove a saved page first.: Auf diesem Gerät ist nicht genug Platz. Entferne zuerst eine gespeicherte Seite.
   Thinking…: Einen Moment …
   This browser cannot save pages.: Dieser Browser kann keine Seiten speichern.
@@ -248,6 +254,7 @@ strings:
   Tutor: Tutor
   Use a passkey: Passkey benutzen
   Use a recovery code: Wiederherstellungscode benutzen
+  We can’t find that page: Wir finden diese Seite nicht
   Welcome back.: Willkommen zurück.
   What is on this page stays here until you are online again.: Was auf dieser Seite steht, bleibt hier, bis du wieder online bist.
   What this means: Was das bedeutet
@@ -268,12 +275,12 @@ strings:
   Your last change was not saved.: Deine letzte Änderung wurde nicht gespeichert.
   Your progress: Dein Fortschritt
   Your saved pages: Deine gespeicherten Seiten
-  Zero to B2, one tier at a time. Kezdjük! (Let's begin!): Von null bis B2, Stufe für Stufe. Kezdjük! (Fangen wir an!)
+  Your suggestion is queued for review. Every correction makes the course better.: Danke! Dein Vorschlag wartet jetzt auf die Prüfung. Jede Korrektur macht den Kurs besser.
+  Zero to B2, one tier at a time.: Von null bis B2, Stufe für Stufe.
   a run of {n} active days: "{n} aktive Tage in Folge"
   about {n} min: etwa {n} Min.
   answer: Antwort
   audio: Ton
-  checking your pronunciation…: deine Aussprache wird geprüft …
   choose: auswählen
   community-verified: von der Community geprüft
   completed: abgeschlossen
@@ -334,15 +341,11 @@ strings:
   "{n} reviews": "{n} Wiederholungen"
   "{n} today, {waiting} more waiting": "{n} heute, {waiting} weitere warten"
   "{n} words due for review": "{n} Wörter sind zur Wiederholung fällig"
-  "{reviews} in this session": "{reviews} in dieser Einheit"
-  "{title}: a free {level} Hungarian lesson.": "{title}: eine kostenlose Ungarischlektion der Stufe {level}."
-  ✔️ Helyes! Correct!: ✔️ Helyes! Richtig!
-  "✖️ Not quite: try again.": "✖️ Nicht ganz: Versuch es noch einmal."
-  "🔶 Right word: check the accents!": "🔶 Richtiges Wort: Achte auf die Akzente!"
-  Not yet. Keep practising!: Noch nicht. Üb weiter!
   "{n}/{total} answered. First attempt counts.": "{n}/{total} beantwortet. Der erste Versuch zählt."
-  "{n}/{total} correct on first attempt. Revisit the lessons and try again (80% to pass).": "{n}/{total} beim
-    ersten Versuch richtig. Sieh dir die Lektionen noch einmal an und versuch es erneut (80 % zum Bestehen)."
-  "{n}/{total} correct on first attempt. Szép munka! The {level} level has stuck.": "{n}/{total} beim ersten Versuch richtig. Szép munka! (Gut gemacht!) Die Stufe {level} sitzt."
+  "{n}/{total} correct on first attempt.": "{n}/{total} beim ersten Versuch richtig."
+  "{reviews} in this session": "{reviews} in dieser Einheit"
   "{title}: a free Hungarian checkpoint.": "{title}: ein kostenloser Zwischentest für Ungarisch."
+  "{title}: a free {level} Hungarian lesson.": "{title}: eine kostenlose Ungarischlektion der Stufe {level}."
+  "✖️ Not quite: try again.": "✖️ Nicht ganz: Versuch es noch einmal."
   🎉 Passed!: 🎉 Bestanden!
+  "🔶 Right word: check the accents!": "🔶 Richtiges Wort: Achte auf die Akzente!"

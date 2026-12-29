@@ -1,0 +1,332 @@
+id: story-sator-a-kertben
+title: "Sátor a kertben"
+titleEn: "A tent in the garden"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "sátor" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "– Ma a kertben alszunk! – mondta apa szombaton."
+    en: "\"Today we're sleeping in the garden!\" said Dad on Saturday."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertben", g: "garden + in", lemma: "kert", parts: ["kert", "ben"] }
+      - { t: "alszunk", g: "we are sleeping", lemma: "alszik", parts: ["alsz", "unk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "szombaton", g: "Saturday + on", lemma: "szombat", parts: ["szombat", "on"] }
+  - id: s2
+    hu: "Panni és Misi táncolni kezdtek."
+    en: "Panni and Misi began to dance."
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Misi", g: "Misi", name: true }
+      - { t: "táncolni", g: "to dance", lemma: "táncol", parts: ["táncol", "ni"] }
+      - { t: "kezdtek", g: "they started", lemma: "kezd", parts: ["kezd", "t", "ek"] }
+  - id: s3
+    hu: "Apa egész délután dolgozott, és végül állt a sátor."
+    en: "Dad worked all afternoon, and in the end the tent was standing."
+    tokens:
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "egész", g: "whole, all", lemma: "egész" }
+      - { t: "délután", g: "afternoon", lemma: "délután", pos: noun }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sátor", g: "tent", lemma: "sátor" }
+  - id: s4
+    hu: "– Én nem megyek – mondta anya. – Én az ágyban szeretek aludni."
+    en: "\"I'm not going,\" said Mum. \"I like sleeping in bed.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "megyek", g: "I am going", lemma: "megy", parts: ["megy", "ek"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "anya", g: "Mum", lemma: "anya" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyban", g: "bed + in", lemma: "ágy", parts: ["ágy", "ban"] }
+      - { t: "szeretek", g: "I like", lemma: "szeret" }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+  - id: s5
+    hu: "Este mindenki a sátorban feküdt: apa, Panni, Misi és Morzsi, a kutya."
+    en: "In the evening everybody was lying in the tent: Dad, Panni, Misi and Morzsi, the dog."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sátorban", g: "tent + in", lemma: "sátor", parts: ["sátor", "ban"] }
+      - { t: "feküdt", g: "was lying", lemma: "fekszik", parts: ["feküd", "t"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "Misi", g: "Misi", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Morzsi", g: "Morzsi", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+  - id: s6
+    hu: "Sötét volt, és fújt a szél."
+    en: "It was dark, and the wind was blowing."
+    tokens:
+      - { t: "Sötét", g: "dark", lemma: "sötét" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "fújt", g: "was blowing", lemma: "fúj", parts: ["fúj", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szél", g: "wind", lemma: "szél" }
+  - id: s7
+    hu: "– Apa, szomjas vagyok – mondta Misi."
+    en: "\"Dad, I'm thirsty,\" said Misi."
+    tokens:
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "szomjas", g: "thirsty", lemma: "szomjas" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Misi", g: "Misi", name: true }
+  - id: s8
+    hu: "– A konyhában van víz – mondta apa."
+    en: "\"There's water in the kitchen,\" said Dad."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "kitchen + in", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+  - id: s9
+    hu: "Misi bement a házba."
+    en: "Misi went into the house."
+    tokens:
+      - { t: "Misi", g: "Misi", name: true }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házba", g: "house + into", lemma: "ház", parts: ["ház", "ba"] }
+  - id: s10
+    hu: "– Apa, hideg van – mondta Panni tíz perc múlva. – És hol van Misi?"
+    en: "\"Dad, it's cold,\" said Panni ten minutes later. \"And where's Misi?\""
+    tokens:
+      - { t: "Apa", g: "Dad", lemma: "apa" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Misi", g: "Misi", name: true }
+  - id: s11
+    hu: "Panni is bement a házba."
+    en: "Panni went into the house too."
+    tokens:
+      - { t: "Panni", g: "Panni", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "házba", g: "house + into", lemma: "ház", parts: ["ház", "ba"] }
+  - id: s12
+    hu: "– Milyen szép csend van! – mondta apa, és elaludt."
+    en: "\"How lovely and quiet it is!\" said Dad, and fell asleep."
+    tokens:
+      - { t: "Milyen", g: "what, how", lemma: "milyen" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elaludt", g: "fell asleep", lemma: "elalszik", parts: ["elalud", "t"] }
+  - id: s13
+    hu: "Éjjel felébredt. Esett az eső, és Morzsi sem volt ott."
+    en: "In the night he woke up. It was raining, and Morzsi wasn't there either."
+    tokens:
+      - { t: "Éjjel", g: "at night", lemma: "éjjel" }
+      - { t: "felébredt", g: "woke up", lemma: "felébred", parts: ["felébred", "t"] }
+      - { t: "Esett", g: "was falling", lemma: "esik", parts: ["Es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Morzsi", g: "Morzsi", name: true }
+      - { t: "sem", g: "not either", lemma: "sem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+  - id: s14
+    hu: "– Én itt maradok! – mondta apa. – Ez az én sátram!"
+    en: "\"I'm staying here!\" said Dad. \"This is my tent!\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "maradok", g: "I am staying", lemma: "marad", parts: ["marad", "ok"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "én", g: "my (emphatic)", lemma: "én", pos: pron }
+      - { t: "sátram", g: "my tent", lemma: "sátor", parts: ["sátr", "am"] }
+  - id: s15
+    hu: "Reggel apa bement a konyhába. Vizes volt a haja, és fájt a háta."
+    en: "In the morning Dad went into the kitchen. His hair was wet, and his back hurt."
+    tokens:
+      - { t: "Reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhába", g: "kitchen + into", lemma: "konyha", parts: ["konyhá", "ba"] }
+      - { t: "Vizes", g: "wet", lemma: "vizes" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "haja", g: "his hair", lemma: "haj", parts: ["haj", "a"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "fájt", g: "hurt", lemma: "fáj", parts: ["fáj", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "háta", g: "his back", lemma: "hát", parts: ["hát", "a"], pos: noun }
+  - id: s16
+    hu: "Anya és a gyerekek az asztalnál ültek, és kakaót ittak."
+    en: "Mum and the children were sitting at the table, drinking cocoa."
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalnál", g: "table + at", lemma: "asztal", parts: ["asztal", "nál"] }
+      - { t: "ültek", g: "were sitting (they)", lemma: "ül", parts: ["ül", "t", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "kakaót", g: "cocoa (object)", lemma: "kakaó", parts: ["kakaó", "t"] }
+      - { t: "ittak", g: "were drinking, drank (they)", lemma: "iszik", parts: ["i", "tt", "ak"] }
+  - id: s17
+    hu: "– Jól aludtál? – kérdezte anya."
+    en: "\"Did you sleep well?\" asked Mum."
+    tokens:
+      - { t: "Jól", g: "well", lemma: "jól" }
+      - { t: "aludtál", g: "you slept", lemma: "alszik", parts: ["alud", "t", "ál"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "anya", g: "Mum", lemma: "anya" }
+  - id: s18
+    hu: "– Nagyon jól! – mondta apa. – És ti?"
+    en: "\"Very well!\" said Dad. \"And you?\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ti", g: "you (several people)", lemma: "ti", pos: pron }
+  - id: s19
+    hu: "– Mi is – mondta anya. – Morzsi is nagyon szereti az ágyat."
+    en: "\"So did we,\" said Mum. \"Morzsi loves the bed too.\""
+    tokens:
+      - { t: "Mi", g: "we", lemma: "mi", pos: pron }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "anya", g: "Mum", lemma: "anya" }
+      - { t: "Morzsi", g: "Morzsi", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "nagyon", g: "a lot, very much", lemma: "nagyon" }
+      - { t: "szereti", g: "likes", lemma: "szeret", parts: ["szeret", "i"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ágyat", g: "bed (object)", lemma: "ágy", parts: ["ágy", "at"] }
+  - id: s20
+    hu: "Este apa korán lefeküdt. A gyerekek már aludtak."
+    en: "In the evening Dad went to bed early. The children were already asleep."
+    tokens:
+      - { t: "Este", g: "in the evening", lemma: "este" }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "korán", g: "early", lemma: "korán" }
+      - { t: "lefeküdt", g: "went to bed", lemma: "lefekszik", parts: ["lefeküd", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "aludtak", g: "slept", lemma: "alszik", parts: ["alud", "t", "ak"] }
+  - id: s21
+    hu: "– És hol van anya? – gondolta apa, és a kertbe nézett."
+    en: "\"And where's Mum?\" thought Dad, and looked into the garden."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "anya", g: "Mum", lemma: "anya" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kertbe", g: "garden + into", lemma: "kert", parts: ["kert", "be"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s22
+    hu: "A sátorban egy kis lámpa égett."
+    en: "A little lamp was burning in the tent."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sátorban", g: "tent + in", lemma: "sátor", parts: ["sátor", "ban"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "lámpa", g: "lamp", lemma: "lámpa" }
+      - { t: "égett", g: "was burning (was on)", lemma: "ég", parts: ["ég", "ett"], pos: verb }
+  - id: s23
+    hu: "Anya ott ült egyedül, és könyvet olvasott."
+    en: "Mum was sitting there alone, reading a book."
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "olvasott", g: "was reading", lemma: "olvas", parts: ["olvas", "ott"] }
+  - id: s24
+    hu: "– Végre csend van! – mondta."
+    en: "\"It's quiet at last!\" she said."
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért ment be Misi a házba?"
+      options: [ "Mert szomjas volt.", "Mert hideg volt.", "Mert éhes volt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki volt a sátorban, amikor apa felébredt?"
+      options: [ "Mindenki", "Senki", "Csak apa" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit szeret Morzsi is nagyon?"
+      options: [ "A sátrat", "Az ágyat", "A konyhát" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált anya este a sátorban?"
+      options: [ "Olvasott.", "Aludt.", "Kakaót ivott." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Szomjas vagyok.", en: "I'm thirsty." }
+  - { n: 2, hu: "Jól aludtál?", en: "Did you sleep well?" }
+  - { n: 3, hu: "Milyen szép csend van!", en: "How lovely and quiet it is!" }
+  - { n: 4, hu: "Én itt maradok!", en: "I'm staying here!" }
