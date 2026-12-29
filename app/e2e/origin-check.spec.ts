@@ -182,18 +182,22 @@ async function word(path: string, more: Record<string, unknown> = {}) {
   return learner(path, { entryId, ...more });
 }
 
-async function classCase(action: 'assign' | 'preview' | 'join' | 'leave'): Promise<Case> {
+async function classCase(action: 'assign' | 'preview' | 'join' | 'leave' | 'replaceCode' | 'removeMember'): Promise<Case> {
   const teacher = await learner('/classes?/create', form({ name: 'Evening class' }), 303);
   await own(teacher);
   const { id } = (await exported(teacher.headers!)).classes[0];
   const path = '/classes?/' + action;
   if (action === 'assign')
     return { ...teacher, path, body: form({ classId: id, item: 'lesson:a1-alphabet', due: '2030-01-15' }) };
-  const [{ code }] = await sql('SELECT join_code AS code FROM classes WHERE id = $1', [id]);
+  const codes = () => sql('SELECT join_code AS code FROM classes WHERE id = $1', [id]);
+  if (action === 'replaceCode') return { ...teacher, path, body: form({ classId: id }), state: codes };
+  const [{ code }] = await codes();
   const member = await learner(path, form({ code, classId: id, nickname: 'Sam', agree: 'yes' }), 303);
   if (action === 'preview')
     return { ...member, ok: 200, answers: async (res) => expect(await res.text()).toContain('Evening class') };
-  if (action === 'leave') await own({ ...member, path: '/classes?/join' });
+  if (action === 'leave' || action === 'removeMember') await own({ ...member, path: '/classes?/join' });
+  if (action === 'removeMember')
+    return { ...teacher, path, body: form({ classId: id, nickname: 'Sam' }), state: member.state };
   return member;
 }
 
@@ -345,6 +349,8 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ['/classes?/assign', () => classCase('assign')],
   ['/classes?/preview', () => classCase('preview')],
   ['/classes?/join', () => classCase('join')],
+  ['/classes?/replaceCode', () => classCase('replaceCode')],
+  ['/classes?/removeMember', () => classCase('removeMember')],
   ['/classes?/leave', () => classCase('leave')],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
   ['/account?/goal', () => learner('/account?/goal', form({ minutes: '20' }), 200)],

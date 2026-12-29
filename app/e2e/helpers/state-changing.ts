@@ -30,6 +30,8 @@ export const STATE_CHANGING = [
   '/classes?/preview',
   '/classes?/join',
   '/classes?/leave',
+  '/classes?/replaceCode',
+  '/classes?/removeMember',
   '/account?/delete',
   '/account?/reviewCap',
   '/review?/retry',

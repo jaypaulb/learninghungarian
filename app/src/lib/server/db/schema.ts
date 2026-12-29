@@ -927,8 +927,8 @@ export const classAssignments = pgTable('class_assignments', {
   id: uuid('id').primaryKey().defaultRandom(),
   classId: uuid('class_id').notNull().references(() => classes.id, { onDelete: 'cascade' }),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
-  lessonId: text('lesson_id').references(() => lessons.id),
-  storyId: text('story_id').references(() => stories.id),
+  lessonId: text('lesson_id').references(() => lessons.id, { onDelete: 'cascade' }),
+  storyId: text('story_id').references(() => stories.id, { onDelete: 'cascade' }),
   due: date('due').notNull()
 }, (t) => [
   check('class_assignment_one_item', sql`num_nonnulls(${t.lessonId}, ${t.storyId}) = 1`),

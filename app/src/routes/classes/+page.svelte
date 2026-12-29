@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
   import type { PageProps } from './$types';
   let { data, form }: PageProps = $props();
@@ -20,6 +21,28 @@
       <li>No work assigned yet.</li>
     {/each}
   </ul>
+{/snippet}
+
+{#snippet confirmChange(classId: string, nickname?: string)}
+  <details class="group mt-1 text-sm">
+    <summary class="cursor-pointer py-3 font-semibold text-error">
+      <span class="group-open:hidden">{nickname ? 'Remove ' + nickname : 'Replace join code'}</span>
+      <span class="hidden group-open:inline">Cancel</span>
+    </summary>
+    <form method="POST" action={nickname ? '?/removeMember' : '?/replaceCode'}>
+      <input type="hidden" name={ACCOUNT_COOKIE} value={data.accountMarker} />
+      <input type="hidden" name="classId" value={classId} />
+      {#if nickname}
+        <input type="hidden" name="nickname" value={nickname} />
+        <p>You will lose access to {nickname}’s results. They can rejoin with a valid code.</p>
+      {:else}
+        <p>The old code will stop working immediately. Current members will stay in the class.</p>
+      {/if}
+      <button class="mt-2 min-h-11 rounded-md bg-error px-4 font-semibold text-on-action">
+        {nickname ? 'Confirm removal of ' + nickname : 'Confirm new code'}
+      </button>
+    </form>
+  </details>
 {/snippet}
 
 <main class="mx-auto max-w-3xl break-words px-4 py-8 text-text md:px-8">
@@ -70,6 +93,7 @@
       <h3 class="text-lg font-semibold text-text-strong">{group.name}</h3>
       <p class="mt-1">Join code <code class="select-all break-all rounded bg-action-tint px-2 py-1" data-testid="code">{group.code}</code></p>
       <p class="mt-2 text-sm text-text-muted">Share only with your learners. Anyone with the code can join.</p>
+      {@render confirmChange(group.id)}
       <h4 class="mt-5 font-semibold">Assignments</h4>
       {@render work(group.work)}
       {#if data.choices}
@@ -111,8 +135,10 @@
               {/each}
             </tbody>
           </table>
-        {:else}
-          <ul>{#each members as member}<li>{member}</li>{/each}</ul>
+        {/each}
+        <h4 class="mt-5 font-semibold">Manage members</h4>
+        {#each members as member}
+          {@render confirmChange(group.id, member)}
         {/each}
       {:else}
         <p class="mt-1 text-sm text-text-muted">No learners have joined yet.</p>

@@ -71,10 +71,42 @@ test('preview, agree, see assigned work and leave without sharing a profile', as
   await expect(page.getByRole('table')).toHaveCount(0);
 });
 
+test('a teacher confirms a new code and removes a member', async ({ page, request }) => {
+  const teacher = account();
+  const learner = account();
+  await request.post('/classes?/create', { headers: teacher, form: { name: 'Evening group' } });
+  await page.setExtraHTTPHeaders(teacher);
+  await page.goto('/classes');
+  const code = await page.getByTestId('code').innerText();
+  const classId = await page.locator('form[action="?/assign"] input[name="classId"]').inputValue();
+  const form = { code, classId, nickname: 'Sam', agree: 'yes' };
+  await request.post('/classes?/join', { headers: learner, form });
+  await page.goto('/classes');
+  await page.getByText('Replace join code', { exact: true }).click();
+  const replace = page.getByRole('button', { name: 'Confirm new code' });
+  await expect(replace).toBeVisible();
+  await page.getByTestId('code').evaluate((node) => node.textContent = '••••••••••••••••••••');
+  await shots(page, 'Z04', 'replace-code', replace);
+  await replace.click();
+  await expect(page.getByTestId('code')).toHaveText(/^[\w-]{20}$/);
+  await waitForHydration(page);
+  expect(await page.getByTestId('code').innerText()).not.toBe(code);
+  const old = await request.post('/classes?/preview', { headers: { ...learner, Accept: 'text/html' }, form });
+  expect(old.status()).toBe(400);
+  await page.getByText('Remove Sam', { exact: true }).click();
+  const remove = page.getByRole('button', { name: 'Confirm removal of Sam' });
+  await expect(remove).toBeVisible();
+  await page.getByTestId('code').evaluate((node) => node.textContent = '••••••••••••••••••••');
+  await shots(page, 'Z04', 'remove-member', remove);
+  await remove.click();
+  await expect(page.getByText('No learners have joined yet.')).toBeVisible();
+  expect((await (await request.get('/account/export', { headers: learner })).json()).classMemberships).toEqual([]);
+});
+
 test('classes require sign-in', async ({ page, request }) => {
   await page.goto('/classes');
   await expect(page).toHaveURL(/\/login/);
-  for (const action of ['preview', 'join', 'create', 'assign', 'leave'])
+  for (const action of ['preview', 'join', 'create', 'assign', 'leave', 'replaceCode', 'removeMember'])
     expect((await request.post('/classes?/' + action, { form: { name: 'Morning' } })).status()).toBe(401);
 });
 

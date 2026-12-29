@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { assign, assignments, classPage, createClass, invitation, joinClass, leaveClass } from '$lib/server/classes';
+import { assign, assignments, classPage, createClass, invitation, joinClass, leaveClass, removeMember, replaceCode } from '$lib/server/classes';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -45,9 +45,25 @@ export const actions = {
     const nickname = name.safeParse(form.get('nickname'));
     if (!nickname.success || form.get('agree') !== 'yes' || form.get('classId') !== result.group.id)
       return fail(400, { message: 'Check the class, enter a nickname and confirm sharing before joining.' });
-    if (!(await joinClass(userId, result.group.id, nickname.data)))
-      return fail(409, { message: 'You already belong to this class or that nickname is taken.' });
+    if (!(await joinClass(userId, result.group.id, nickname.data, result.code)))
+      return fail(409, { message: 'Check your code, membership and nickname with your teacher.' });
     redirect(303, '/classes');
+  },
+  replaceCode: async ({ locals, request }) => {
+    const userId = signedIn(locals);
+    const group = id.safeParse((await request.formData()).get('classId'));
+    if (!group.success || !(await replaceCode(userId, group.data)))
+      return fail(400, { message: 'Could not replace the code. Check the class.' });
+    redirect(303, '/classes#class-' + group.data);
+  },
+  removeMember: async ({ locals, request }) => {
+    const userId = signedIn(locals);
+    const form = await request.formData();
+    const group = id.safeParse(form.get('classId'));
+    const nickname = name.safeParse(form.get('nickname'));
+    if (!group.success || !nickname.success || !(await removeMember(userId, group.data, nickname.data)))
+      return fail(400, { message: 'Could not remove that member. Check the class list.' });
+    redirect(303, '/classes#class-' + group.data);
   },
   leave: async ({ locals, request }) => {
     const userId = signedIn(locals);

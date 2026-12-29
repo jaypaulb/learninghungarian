@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { getDb } from './db';
-import { classAssignments, classMembers, classes, exerciseProgress, lessonProgress, userStoryProgress } from './db/schema';
+import { classAssignments, classMembers, classes, exerciseProgress, lessonProgress, lessons, stories, userStoryProgress } from './db/schema';
 import { exportUserData } from './db/user-data';
 import { deleteUserById, getOrCreateUserByEmail } from './auth/user-repo';
-import { assign, classPage, createClass, invitation, joinClass, leaveClass, roster } from './classes';
+import { assign, classPage, createClass, invitation, joinClass, leaveClass, removeMember, replaceCode, roster } from './classes';
 
 const account = () => getOrCreateUserByEmail(`classes-${crypto.randomUUID()}@example.com`);
 const due = '2030-01-15';
@@ -15,8 +15,8 @@ describe.skipIf(!process.env.DATABASE_URL)('class privacy', () => {
     const [teacher, member, outsider] = await Promise.all([account(), account(), account()]);
     const group = await createClass(teacher.id, 'Evening');
     const other = await createClass(outsider.id, 'Other');
-    expect(await joinClass(member.id, group.id, 'Sam')).toBe(true);
-    expect(await joinClass(member.id, other.id, 'Different nickname')).toBe(true);
+    expect(await joinClass(member.id, group.id, 'Sam', group.joinCode)).toBe(true);
+    expect(await joinClass(member.id, other.id, 'Different nickname', other.joinCode)).toBe(true);
     expect(await assign(outsider.id, group.id, 'lesson:a1-alphabet', due)).toBe(false);
     expect(await assign(teacher.id, group.id, 'lesson:a1-smoke-test', due)).toBe(false);
     expect(await assign(teacher.id, group.id, 'lesson:a1-alphabet', due)).toBe(true);
@@ -56,8 +56,8 @@ describe.skipIf(!process.env.DATABASE_URL)('class privacy', () => {
   it('removes memberships on account deletion and the whole class on teacher deletion', async () => {
     const [teacher, first, second] = await Promise.all([account(), account(), account()]);
     const group = await createClass(teacher.id, 'Morning');
-    await joinClass(first.id, group.id, 'First');
-    await joinClass(second.id, group.id, 'Second');
+    await joinClass(first.id, group.id, 'First', group.joinCode);
+    await joinClass(second.id, group.id, 'Second', group.joinCode);
     expect(await assign(teacher.id, group.id, 'lesson:a1-alphabet', due)).toBe(true);
     await deleteUserById(first.id);
     expect((await roster(teacher.id, group.id)).map((r) => r.nickname)).toEqual(['Second']);
@@ -66,6 +66,45 @@ describe.skipIf(!process.env.DATABASE_URL)('class privacy', () => {
     expect(await db.select().from(classes).where(eq(classes.id, group.id))).toEqual([]);
     expect(await db.select().from(classMembers).where(eq(classMembers.classId, group.id))).toEqual([]);
     expect(await db.select().from(classAssignments).where(eq(classAssignments.classId, group.id))).toEqual([]);
+  });
+
+  it('only the owner can replace the code or remove a member, including after a preview', async () => {
+    const [teacher, member, outsider] = await Promise.all([account(), account(), account()]);
+    const group = await createClass(teacher.id, 'Morning');
+    expect(await joinClass(member.id, group.id, 'Sam', group.joinCode)).toBe(true);
+    expect(await removeMember(outsider.id, group.id, 'Sam')).toBe(false);
+    expect(await replaceCode(outsider.id, group.id)).toBe(false);
+    expect(await invitation(outsider.id, group.joinCode)).toMatchObject({ id: group.id });
+    expect(await replaceCode(teacher.id, group.id)).toBe(true);
+    expect(await invitation(outsider.id, group.joinCode)).toBeNull();
+    expect(await joinClass(outsider.id, group.id, 'Alex', group.joinCode)).toBe(false);
+    expect(await roster(teacher.id, group.id)).toHaveLength(1);
+    expect(await removeMember(teacher.id, group.id, 'Sam')).toBe(true);
+    expect(await roster(teacher.id, group.id)).toEqual([]);
+    expect((await classPage(member.id)).learning).toEqual([]);
+    const [{ code }] = (await classPage(teacher.id)).teaching;
+    expect(await joinClass(outsider.id, group.id, 'Alex', code)).toBe(true);
+  });
+
+  it('deleting a story or lesson deletes only its own assignments', async () => {
+    const teacher = await account();
+    const group = await createClass(teacher.id, 'Afternoon');
+    await getDb().transaction(async (tx) => {
+      const [lesson] = await tx.select().from(lessons).limit(1);
+      const [story] = await tx.select().from(stories).limit(1);
+      const lessonId = crypto.randomUUID();
+      const storyId = crypto.randomUUID();
+      await tx.insert(lessons).values({ ...lesson, id: lessonId });
+      await tx.insert(stories).values({ ...story, id: storyId });
+      const work = { classId: group.id, userId: teacher.id, due };
+      await tx.insert(classAssignments).values([{ ...work, lessonId }, { ...work, storyId }]);
+      const remaining = () => tx.select({ lessonId: classAssignments.lessonId }).from(classAssignments)
+        .where(eq(classAssignments.classId, group.id));
+      await tx.delete(stories).where(eq(stories.id, storyId));
+      expect(await remaining()).toEqual([{ lessonId }]);
+      await tx.delete(lessons).where(eq(lessons.id, lessonId));
+      expect(await remaining()).toEqual([]);
+    });
   });
 
   it('limits code lookups per account for one hour', async () => {

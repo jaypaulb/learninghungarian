@@ -6,8 +6,10 @@ import { getDb } from './db';
 import { classes, classMembers, stories } from './db/schema';
 import { publishedLessons } from './placement';
 
+const newCode = () => randomBytes(15).toString('base64url');
+
 export async function createClass(userId: string, name: string) {
-  const joinCode = randomBytes(15).toString('base64url');
+  const joinCode = newCode();
   const [created] = await getDb().insert(classes).values({ userId, name, joinCode }).returning();
   return created;
 }
@@ -22,9 +24,27 @@ export async function invitation(userId: string, code: string) {
   return group ?? null;
 }
 
-export async function joinClass(userId: string, classId: string, nickname: string) {
-  const rows = await getDb().insert(classMembers).values({ classId, userId, nickname }).onConflictDoNothing().returning();
-  return rows.length > 0;
+export async function joinClass(userId: string, classId: string, nickname: string, code: string) {
+  // A teacher can replace the code between preview and joining, even during the request.
+  const result = await getDb().execute(sql`
+    insert into class_members (class_id, user_id, nickname)
+    select id, ${userId}, ${nickname} from classes
+    where id = ${classId} and join_code = ${code} and user_id <> ${userId} for share
+    on conflict do nothing`);
+  return result.rowCount === 1;
+}
+
+export async function replaceCode(userId: string, classId: string) {
+  const result = await getDb().update(classes).set({ joinCode: newCode() })
+    .where(and(eq(classes.id, classId), eq(classes.userId, userId)));
+  return result.rowCount === 1;
+}
+
+export async function removeMember(userId: string, classId: string, nickname: string) {
+  const result = await getDb().execute(sql`
+    delete from class_members m using classes c
+    where c.id = ${classId} and c.user_id = ${userId} and m.class_id = c.id and m.nickname = ${nickname}`);
+  return result.rowCount === 1;
 }
 
 export function leaveClass(userId: string, classId: string) {
