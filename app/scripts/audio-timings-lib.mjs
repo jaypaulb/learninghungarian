@@ -53,3 +53,17 @@ export function wordTimes(words, heard) {
   const trusted = same >= 0.8 * want.length && spans.every((s, n) => s.all && s.same >= s.all / 2 && (!n || s.start >= spans[n - 1].start));
   return trusted ? spans.flatMap((s) => [Math.round(s.start * 1000), Math.round(s.end * 1000)]) : null;
 }
+
+/**
+ * Whether these are times a reader can use: a start and an end for each word, in order. The reader and
+ * the tool that makes them both ask this, so that what the one refuses the other makes again.
+ * @param {unknown} ms
+ * @param {number} [words] how many words the text has, if that is known
+ */
+export const validTimes = (ms, words) =>
+  Array.isArray(ms) &&
+  ms.length > 0 &&
+  ms.length % 2 === 0 &&
+  (words === undefined || ms.length === 2 * words) &&
+  // a start not before the start before it, an end not before its own start
+  ms.every((t, i) => Number.isFinite(t) && t >= 0 && (i % 2 ? t >= ms[i - 1] : i < 2 || t >= ms[i - 2]));

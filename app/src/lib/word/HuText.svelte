@@ -148,5 +148,8 @@
               {anchor}
               onclose={close}
             />{:catch}<span role="alert" class="text-sm text-error">Couldn’t open. Reload the page.</span
-            >{/await}{/if}{:else}{piece.text}{/if}{/each}</span
+            >{/await}{/if}{:else if spoken && /\d/.test(piece.text) && piece.at >= spoken[0] && piece.at < spoken[1]}<span
+          data-speaking
+          class="rounded bg-card outline outline-2 outline-action">{piece.text}</span
+        >{:else}{piece.text}{/if}{/each}</span
   >{/if}

@@ -132,10 +132,17 @@ export function staleTimings(/** @type {Manifest} */ manifest, dir = 'audio-timi
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((n) => n.endsWith('.json'))
-    .flatMap((name) => Object.entries(/** @type {Record<string, { sha256: string }>} */ (JSON.parse(readFileSync(join(dir, name), 'utf8')))))
-    .filter(([key, { sha256 }]) => {
+    .flatMap((name) => {
+      try {
+        return Object.entries(/** @type {Record<string, { sha256?: string } | null>} */ (Object(JSON.parse(readFileSync(join(dir, name), 'utf8')))));
+      } catch {
+        console.log(`${join(dir, name)} does not parse: its clips get no word highlighting. Restore it from git.`);
+        return [];
+      }
+    })
+    .filter(([key, entry]) => {
       const [voice, id] = key.split('/');
-      return !manifest[id]?.files.some((f) => f.voice === voice && f.sha256 === sha256);
+      return !manifest[id]?.files.some((f) => f.voice === voice && f.sha256 === entry?.sha256);
     })
     .map(([key]) => key);
 }

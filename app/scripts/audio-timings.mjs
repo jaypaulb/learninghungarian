@@ -1,7 +1,7 @@
 // Word times for read-along highlighting in the story reader, by ElevenLabs forced alignment.
 //   ELEVENLABS_API_KEY=... npm run audio:timings -- --story <id>[:<sid>] [--story ...]
 //   npm run audio:timings -- --all --dry-run      clips, minutes and credits, nothing sent
-// Clips already timed are skipped. One file per audio bundle in audio-timings/, committed to git.
+// Clips already timed are skipped, unless the reader would refuse their times. One file per audio bundle in audio-timings/, committed to git.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +10,7 @@ import { parse } from 'yaml';
 import { audioId, quotaCheck } from './audio-lib.mjs';
 import { AUDIO_DIR, bundleOf, clipName, loadManifest, sha256File } from './audio-manifest.mjs';
 import { KEY, subscription } from './audio-synth.mjs';
-import { wordTimes } from './audio-timings-lib.mjs';
+import { validTimes, wordTimes } from './audio-timings-lib.mjs';
 
 const DIR = 'audio-timings';
 const STORIES = 'content/stories';
@@ -37,7 +37,8 @@ for (const path of /** @type {string[]} */ (readdirSync(STORIES, { recursive: tr
     for (const clip of manifest[id]?.files.filter((c) => ['f', 'm', 'n'].includes(c.voice)) ?? []) {
       const key = `${clip.voice}/${id}`;
       const bundle = bundleOf(manifest[id], clip);
-      if (files[bundle]?.[key]?.sha256 === clip.sha256) continue;
+      const old = files[bundle]?.[key];
+      if (old?.sha256 === clip.sha256 && validTimes(old.ms, sentence.tokens.length)) continue;
       jobs.set(key, { key, bundle, sha256: clip.sha256, file: join(AUDIO_DIR, clipName(clip.voice, id)), hu: sentence.hu, words: sentence.tokens.map((/** @type {{ t: string }} */ t) => t.t) });
     }
   }

@@ -4,6 +4,7 @@ import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
+import { startApp } from './helpers/app';
 import { audioUrlFor } from '../scripts/audio-lib.mjs';
 
 // Runs in Chromium and in Firefox (playwright.config.ts).
@@ -15,6 +16,8 @@ const DIALOGUE = '/read/story-dialogue-test'; // five sentences, real-life: b an
 const HELLO = audioUrlFor('Jó napot kívánok!');
 const S4 = audioUrlFor('Ki ez? — Ő Anna. Ő tanár.');
 const male = (url: string) => url.replace('/f/', '/m/');
+/** The clip's own path, also when it is asked for by its take. */
+const plain = (path: string) => path.replace(/^\/audio\/take\/\w+\//, '/audio/');
 const all = (n: number, from = 1) => Array.from({ length: n - from + 1 }, (_, i) => `s${from + i}`);
 
 const clip = (name: string) => readFileSync(new URL(`fixtures/clips/${name}.mp3`, import.meta.url));
@@ -34,7 +37,7 @@ const element = <T>(page: Page, read: (a: HTMLAudioElement) => T) => page.locato
 async function shortClips(page: Page, missing: (path: string) => boolean = () => false) {
   const asked: string[] = [];
   await page.route('**/audio/**', (route) => {
-    const path = new URL(route.request().url()).pathname;
+    const path = plain(new URL(route.request().url()).pathname);
     asked.push(path);
     if (missing(path)) return route.fulfill({ status: 404 });
     return route.fulfill({ contentType: 'audio/mpeg', body: path === S1 ? ONE : TWO });
@@ -78,7 +81,7 @@ test('plays the story from the first sentence to the last, highlights each, and 
 
 test('fetches one clip ahead and no more, and goes on where it was paused', async ({ page }) => {
   const asked: string[] = [];
-  page.on('request', (r) => void (r.url().includes('/audio/') && asked.push(new URL(r.url()).pathname)));
+  page.on('request', (r) => void (r.url().includes('/audio/') && asked.push(plain(new URL(r.url()).pathname))));
   await page.goto(STORY); // with its real clips: the first is some seconds long
   await play(page).click();
   await hold(page);
@@ -193,7 +196,7 @@ for (const [voice, first] of [['Female', S1], ['Male', male(S1)]] as const) {
     let answer = () => {};
     const late = new Promise<void>((done) => (answer = done));
     await page.route('**/audio/**', async (route) => {
-      const path = new URL(route.request().url()).pathname;
+      const path = plain(new URL(route.request().url()).pathname);
       asked.push(path);
       if (path !== first) return route.fulfill({ contentType: 'audio/mpeg', body: TWO });
       await late;
@@ -210,7 +213,7 @@ for (const [voice, first] of [['Female', S1], ['Male', male(S1)]] as const) {
     await expect.poll(() => element(page, (a) => a.error?.code)).toBe(4); // it has failed
     await page.clock.runFor(1000); // the next sentence would start after 300 ms
     await expect(play(page)).toBeVisible();
-    expect(await element(page, (a) => [a.paused, new URL(a.src).pathname])).toEqual([true, first]);
+    expect(await element(page, (a) => [a.paused, new URL(a.src).pathname.replace(/^\/audio\/take\/\w+\//, '/audio/')])).toEqual([true, first]);
     expect(await seen()).toEqual(['s1']);
 
     await play(page).click();
@@ -277,7 +280,7 @@ test('another voice says the current sentence again, and either switch changes b
   await bar(page).getByRole('button', { name: 'Male voice', exact: true }).click();
   await hold(page);
   await expect(page.getByRole('banner').getByRole('button', { name: 'Male voice', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  expect(await element(page, (a) => new URL(a.src).pathname)).toBe(male(S1));
+  expect(plain(await element(page, (a) => new URL(a.src).pathname))).toBe(male(S1));
   await expect.poll(() => element(page, (a) => a.played.length)).toBeGreaterThan(0);
   await expect(pause(page)).toBeVisible();
   await expect(sentence(page, 1)).toHaveAttribute('aria-current', 'true');
@@ -285,11 +288,11 @@ test('another voice says the current sentence again, and either switch changes b
   await pause(page).click();
   await page.getByRole('banner').getByRole('button', { name: 'Female voice' }).click();
   await play(page).click();
-  expect(await element(page, (a) => new URL(a.src).pathname)).toBe(S1);
+  expect(plain(await element(page, (a) => new URL(a.src).pathname))).toBe(S1);
 });
 
 test.describe('a real-life dialogue', () => {
-  const src = (page: Page) => element(page, (a) => new URL(a.src).pathname);
+  const src = async (page: Page) => plain(await element(page, (a) => new URL(a.src).pathname));
   const choose = (page: Page, voice: 'Female' | 'Male') => page.getByRole('banner').getByRole('button', { name: `${voice} voice`, exact: true }).click();
 
   for (const voice of ['Female', 'Male'] as const)
@@ -492,11 +495,11 @@ test.describe('read-along: the word that is being said', () => {
   // The committed times of the fixture's real clips (audio-timings/), as the server reads them.
   const TIMINGS: Record<string, { ms: number[] }> = Object.assign(
     {},
-    ...readdirSync(new URL('../audio-timings/', import.meta.url)).map((name) => JSON.parse(readFileSync(new URL(`../audio-timings/${name}`, import.meta.url), 'utf8')))
+    ...readdirSync(new URL('../audio-timings/', import.meta.url)).filter((n) => n.endsWith('.json')).map((name) => JSON.parse(readFileSync(new URL(`../audio-timings/${name}`, import.meta.url), 'utf8')))
   );
   /** A moment of each word of a clip, in seconds: just before its time, where the reader has already marked it. */
   const moments = (url: string) => {
-    const { ms } = TIMINGS[url.replace(/^\/audio\/|\.mp3$/g, '')];
+    const { ms } = TIMINGS[plain(url).replace(/^\/audio\/|\.mp3$/g, '')];
     return ms.flatMap((start, i) => (i % 2 ? [] : [start / 1000 - 0.05]));
   };
   const marked = (page: Page) => page.locator('[data-speaking]');
@@ -575,5 +578,54 @@ test.describe('read-along: the word that is being said', () => {
     await dialog.getByRole('button', { name: 'Pause' }).click();
     await seek(page, moments(await element(page, (a) => new URL(a.src).pathname))[1]);
     await expect(dialog.locator('[data-speaking]')).toHaveCount(1);
+  });
+
+  test('a take that is not to be had plays as the clip is now, with its sentence marked only', async ({ page }) => {
+    await page.route('**/audio/take/**', (route) => route.fulfill({ status: 404 }));
+    await page.goto(STORY);
+    await one(page, 1).click();
+    await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.6);
+    expect(await element(page, (a) => new URL(a.src).pathname)).toBe(S1);
+    await expect(sentence(page, 1)).toHaveAttribute('aria-current', 'true');
+    await expect(marked(page)).toHaveCount(0);
+    await expect(chip(page)).toHaveCount(0);
+  });
+
+  test.describe('with a saved recording of another take', () => {
+    test.use({ serviceWorkers: 'allow' });
+
+    test('the words are never marked over it', async ({ page }) => {
+      const { url, app } = await startApp({}); // its own, to be stopped
+      await page.goto(`${url}${STORY}`);
+      await page.getByRole('button', { name: 'Save for offline' }).click();
+      await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
+      const length = () => element(page, (a) => a.duration);
+      /** What the player gets for sentence 1: how long it is. */
+      const heard = async () => {
+        await page.reload();
+        await waitForHydration(page);
+        await one(page, 1).click();
+        await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.2);
+        return length();
+      };
+      const real = await heard(); // the saved take is the timed one
+      await expect(marked(page)).toHaveCount(1);
+      // What was saved before the recording was made again: the same address, other bytes.
+      await page.evaluate(
+        async ([path, bytes]) => {
+          const files = await caches.open('lh-files');
+          for (const key of await files.keys())
+            if (key.url.endsWith(path as string)) await files.put(key, new Response(new Uint8Array(bytes as number[]), { headers: { 'Content-Type': 'audio/mpeg' } }));
+        },
+        [S1, [...TWO]] as const
+      );
+      expect(await heard()).toBeCloseTo(real, 1); // the site has the take that was timed
+      await expect(marked(page)).toHaveCount(1);
+      // Without it, the saved one is all there is: it plays, with no word marked.
+      app.kill();
+      await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');
+      expect(await heard()).toBeLessThan(1);
+      await expect(marked(page)).toHaveCount(0);
+    });
   });
 });
