@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ABOUT_PAGES } from '$lib/exams/about';
-  import { CHECKED_NAME, RECHECKED_NAME } from '$lib/exams/labels';
+  import { CHECKED_NAME } from '$lib/exams/labels';
   import Meta from '$lib/seo/Meta.svelte';
 
   let { data } = $props();
@@ -19,7 +19,7 @@
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">{about.title}</h1>
-  <p class="mt-2 text-sm text-text-muted" data-testid="checked">Last checked {['ecl', 'origo', 'citizenship'].includes(about.slug) ? RECHECKED_NAME : CHECKED_NAME}. This page is a study aid, not legal advice.</p>
+  <p class="mt-2 text-sm text-text-muted" data-testid="checked">Last checked {CHECKED_NAME}. This page is a study aid, not legal advice.</p>
 
   {#each about.sections as section}
     <section class="mt-8">

@@ -2,17 +2,15 @@
 
 Last checked: 2026-12-29
 
-Two factsheets remain unverified. C1 and the EU residence card factsheet returned HTTP 404. The newest copies found predate their last reading.
-
 One list for the whole folder. Package L5 opens every address here again before the exam pages are released.
 
-- **How** says what was read: the page or document itself, or a copy at web.archive.org because the site refused a direct request. No statement in this folder rests on a search summary alone.
+- **How** says what was read: the page or document itself, or a copy at web.archive.org for a historical address. No statement in this folder rests on a search summary alone.
 - **Archive link** is the newest copy found through 2026-12-29. Where its date is earlier than the date read, the page may have changed in between, so the copy is not proof of what was read. Some copies were made for this package on 2026-12-27 (UTC).
-- Three facts about access. `oif.gov.hu` answers direct requests with HTTP 404. `ecl.hu` and `eclexam.eu` draw the figures per level by script, so a plain download shows them only in the page's code. The Origó sample list appears only after you choose a language and level.
+- Three facts about access. The old `oif.gov.hu/factsheets/` links return HTTP 404. Both replacements return HTTP 200. C1 is in Hungarian because the [English page](https://oif.gov.hu/en/factsheets-hungarian-cultural-knowledge-exam) has only a heading and an upload notice. `ecl.hu` and `eclexam.eu` draw the figures per level by script, so a plain download shows them only in the page's code. The Origó sample list appears only after you choose a language and level.
 
 | Tag | What | Address | Read | How | Archive link |
 |---|---|---|---|---|---|
-| C1 | Authority factsheet on the cultural knowledge exam | https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam | 2026-12-27 | Archive copy | [2026-08-07](https://web.archive.org/web/20260807111133/https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam) |
+| C1 | Authority factsheet on the cultural knowledge exam | https://oif.gov.hu/tajekoztatok-magyar-kulturalis-ismereti-vizsga (until December 2026: https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam) | 2026-12-29 | Page in Hungarian | [2026-08-07](https://web.archive.org/web/20260807111133/https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam) |
 | C2 | Government Decree 35/2024 (II. 29.) | https://njt.jog.gov.hu/jogszabaly/2024-35-20-22 | 2026-12-29 | Page | [2026-08-13](https://web.archive.org/web/20260813193531/https://njt.jog.gov.hu/jogszabaly/2024-35-20-22) |
 | C3 | Government Office notice on the cultural knowledge exam | https://kormanyhivatalok.hu/sites/default/files/2025-01/magyar-kulturalis-ismereti-vizsga-tajekoztato.pdf | 2026-12-29 | Page | [2026-12-06](https://web.archive.org/web/20261206114058/https://kormanyhivatalok.hu/sites/default/files/2025-01/magyar-kulturalis-ismereti-vizsga-tajekoztato.pdf) |
 | C4 | Government Office department page | https://kormanyhivatalok.hu/kormanyhivatalok/budapest/megye/szervezet/jogi-es-koordinacios-foosztaly | 2026-12-29 | Page | [2026-12-27](https://web.archive.org/web/20261227230639/https://kormanyhivatalok.hu/kormanyhivatalok/budapest/megye/szervezet/jogi-es-koordinacios-foosztaly) |
@@ -76,7 +74,7 @@ Read on 2026-12-29 (ECL and Origó). Only to record their shape. They are copyri
 | What | Address | Read | How |
 |---|---|---|---|
 | Act XC of 2023, which the decree carries out | https://njt.jog.gov.hu/jogszabaly/2023-90-00-00 | 2026-12-29 | Page |
-| Authority factsheet on the EU residence card | https://oif.gov.hu/factsheets/eu-residence-card | 2026-12-27 | [Archive copy of 2026-10-15](https://web.archive.org/web/20261015143148/https://oif.gov.hu/factsheets/eu-residence-card) |
+| Authority factsheet on the EU residence card | https://oif.gov.hu/en/eu-residence-card (until December 2026: https://oif.gov.hu/factsheets/eu-residence-card) | 2026-12-29 | Page in English. [Archive copy of 2026-10-15](https://web.archive.org/web/20261015143148/https://oif.gov.hu/factsheets/eu-residence-card) |
 | ECL regulations for exams in Hungary | https://ecl.hu/vizsgaszabalyzat/ | 2026-12-29 | Page |
 
 ## Looked for and not read

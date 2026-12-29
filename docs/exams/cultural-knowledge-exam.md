@@ -1,6 +1,6 @@
 # The Hungarian cultural knowledge exam
 
-Last checked: 2026-12-27
+Last checked: 2026-12-29
 
 `magyar kulturális ismereti vizsga` (Hungarian cultural knowledge exam), the exam tied to two residence cards. This file reports what official pages say. It is not legal advice.
 
@@ -53,7 +53,7 @@ For E02 and E03: 12 questions, two per topic, 30 points and 16 to pass are offic
 
 ## The six topics
 
-The official list is in Annex 2 of the decree [C2]; the authority publishes an English version [C1].
+The official list is in Annex 2 of the decree [C2]; the authority also lists the topics in Hungarian [C1].
 
 1. National symbols and holidays: coat of arms, flag, crown, the `Himnusz` (national anthem), the `Szózat` (a patriotic poem and song, often sung beside the anthem [C6]), national holidays.
 2. The most important events of Hungarian history: the founding of the state, the revolution and war of independence of 1848–49, the Trianon peace treaty, the 1956 revolution, the change of regime of 1990.
@@ -148,11 +148,11 @@ The lists below say, in our own words, which facts the guide covers. All of them
 
 ## Sources
 
-"Page" means the page or document itself was read. "Archive copy" means the site refused a direct request (HTTP 404) and the copy at web.archive.org was read.
+"Page" means the page or document itself was read. The archived English factsheet records the previous address. Its replacement has no substantive English text yet.
 
 | Tag | Source | Read | How |
 |---|---|---|---|
-| C1 | https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam (last edited 2026-03-03) | 2026-12-27 | Archive copy of 2026-08-07: https://web.archive.org/web/20260807111133/https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam |
+| C1 | https://oif.gov.hu/tajekoztatok-magyar-kulturalis-ismereti-vizsga (until December 2026: https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam) | 2026-12-29 | Page in Hungarian. Archive copy of 2026-08-07: https://web.archive.org/web/20260807111133/https://oif.gov.hu/factsheets/hungarian-cultural-knowledge-exam |
 | C2 | Government Decree 35/2024 (II. 29.): https://njt.jog.gov.hu/jogszabaly/2024-35-20-22 | 2026-12-27 | Page |
 | C3 | Government Office notice: https://kormanyhivatalok.hu/sites/default/files/2025-01/magyar-kulturalis-ismereti-vizsga-tajekoztato.pdf | 2026-12-27 | Page |
 | C4 | Government Office department page: https://kormanyhivatalok.hu/kormanyhivatalok/budapest/megye/szervezet/jogi-es-koordinacios-foosztaly | 2026-12-27 | Page |
