@@ -14,6 +14,7 @@
   let phase = $state<'idle' | 'starting' | 'recording' | 'checking' | 'done'>('idle');
   let signedOut = $state(false);
   let saidOther = $state<boolean | null>(null); // null: it was not judged
+  let notSent = $state(false);
   let problem = $state('');
   let recording: Recording | null = null;
   let gone = false;
@@ -60,6 +61,7 @@
     form.append('other', other.hu);
     const res = await fetch('/api/pronounce', { method: 'POST', body: form, signal: AbortSignal.timeout(20_000) }).catch(() => null);
     const body = await res?.json().catch(() => null);
+    notSent = !res;
     signedOut = res?.status === 401;
     if (res?.status === 429) problem = body?.message ?? 'Wait a minute and try again.';
     saidOther = (res?.ok ? body?.other : null) ?? null;
@@ -99,7 +101,7 @@
             <p class="mt-3">This sounded like <span lang="hu" class="font-semibold">{other.hu}</span> ({other.en}). Compare the two:</p>
             <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">{@render clip(word)} {@render clip(other)}</p>
           {:else if saidOther === null}
-            <p class="mt-3">We could not check this one. Play the word again and compare it yourself.</p>
+            <p class="mt-3">{notSent && $offline ? NEEDS_CONNECTION : 'We could not check this one. Play the word again and compare it yourself.'}</p>
           {:else}
             <p class="mt-3">No remark. Play the word again and compare it with how you said it.</p>
           {/if}
