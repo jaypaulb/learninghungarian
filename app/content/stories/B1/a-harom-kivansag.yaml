@@ -4,7 +4,7 @@ titleEn: "The three wishes"
 level: B1
 series: classics
 position: 3
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["kívánság", "kolbász", "tündér", "orr", "tűz"]
@@ -165,7 +165,7 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ember", g: "man", lemma: "ember" }
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
-      - { t: "okosabbak", g: "wiser", lemma: "okosabb", parts: ["okosabb", "ak"] }
+      - { t: "okosabbak", g: "wiser", lemma: "okosabb", parts: ["okos", "abb", "ak"] }
       - { t: "leszünk", g: "we'll be", lemma: "lesz", parts: ["lesz", "ünk"] }
   - id: s8
     hu: "Az asszony tüzet rakott. Szép, meleg tűz volt, de nem volt mit sütni rajta. – De jó lenne most egy hosszú kolbász! – mondta."

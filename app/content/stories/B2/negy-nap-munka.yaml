@@ -4,7 +4,7 @@ titleEn: "Four days' work, three days' rest"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["fordítóiroda", "értekezlet"]
@@ -317,7 +317,7 @@ sentences:
       - { t: "tartja", g: "keeps", lemma: "tart", parts: ["tart", "ja"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kapcsolatot", g: "contact (object)", lemma: "kapcsolat", parts: ["kapcsolat", "ot"] }
-      - { t: "fáradtabbnak", g: "more tired", lemma: "fáradtabb", parts: ["fáradtabb", "nak"] }
+      - { t: "fáradtabbnak", g: "more tired", lemma: "fáradtabb", parts: ["fáradt", "abb", "nak"] }
       - { t: "érzi", g: "feels", lemma: "érez" }
       - { t: "magát", g: "herself", lemma: "maga", parts: ["magá", "t"] }
       - { t: "mint", g: "than", lemma: "mint" }
