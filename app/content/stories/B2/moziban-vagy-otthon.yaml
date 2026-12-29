@@ -4,7 +4,7 @@ titleEn: "At the cinema or at home?"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -68,6 +68,7 @@ sentences:
   - id: s4
     hu: "Két utcával odébb Rácz Tibor éppen kikapcsolja a telefonját, és leül a kanapéra."
     en: "Two streets away Tibor Rácz is just switching off his phone and sitting down on the sofa."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "utcával", g: "by ... streets", lemma: "utca", parts: ["utcá", "val"] }
@@ -144,6 +145,7 @@ sentences:
   - id: s9
     hu: "Júlia szerint éppen az a baj, hogy otthon bármikor meg lehet állítani a filmet."
     en: "According to Júlia, that is exactly the trouble: at home you can stop the film at any time."
+    paragraph: true
     tokens:
       - { t: "Júlia", g: "Júlia", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -220,6 +222,7 @@ sentences:
   - id: s14
     hu: "Tibor azonban emlékeztet arra, hogy nem mindenki él egy mozi közelében."
     en: "Tibor, however, reminds us that not everybody lives near a cinema."
+    paragraph: true
     tokens:
       - { t: "Tibor", g: "Tibor", name: true }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -281,6 +284,7 @@ sentences:
   - id: s18
     hu: "Júlia mozijában a székek régiek, és hetente csak három filmet játszanak."
     en: "In Júlia's cinema the seats are old, and they show only three films a week."
+    paragraph: true
     tokens:
       - { t: "Júlia", g: "Júlia", name: true }
       - { t: "mozijában", g: "in her cinema", lemma: "mozi", parts: ["mozi", "já", "ban"] }
@@ -359,6 +363,7 @@ sentences:
   - id: s23
     hu: "A fiatalok sem gondolkodnak egyformán erről."
     en: "The young do not all think the same way about this, either."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fiatalok", g: "young people", lemma: "fiatal", parts: ["fiatal", "ok"] }
@@ -420,6 +425,7 @@ sentences:
   - id: s27
     hu: "Egy idős házaspár minden hónapban ugyanarra a két helyre ül a hetedik sorban."
     en: "An elderly couple sit in the same two seats in the seventh row every month."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "idős", g: "elderly", lemma: "idős" }
@@ -462,6 +468,7 @@ sentences:
   - id: s30
     hu: "Tavaly télen a moziban elromlott a fűtés, és Júlia két hétre bezárt."
     en: "Last winter the heating at the cinema broke down, and Júlia closed for two weeks."
+    paragraph: true
     tokens:
       - { t: "Tavaly", g: "last year", lemma: "tavaly" }
       - { t: "télen", g: "in winter", lemma: "tél", parts: ["tél", "en"] }
@@ -535,6 +542,7 @@ sentences:
   - id: s34
     hu: "A film előtt röviden elmondta, miért éppen ezt választotta."
     en: "Before the film he briefly explained why he had chosen this one."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "film", g: "film", lemma: "film" }
@@ -594,6 +602,7 @@ sentences:
   - id: s38
     hu: "A hatodik estén Júlia is megjelent, és leült az utolsó sorba, a konyhaajtó mellé."
     en: "On the sixth evening Júlia turned up, too, and sat down in the last row, beside the kitchen door."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hatodik", g: "sixth", lemma: "hatodik" }
@@ -635,6 +644,7 @@ sentences:
   - id: s41
     hu: "Azóta havonta egyszer Tibor választja ki a csütörtöki filmet, és ő beszél előtte a nézőknek."
     en: "Since then, once a month, Tibor has chosen the Thursday film, and he talks to the audience before it."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "havonta", g: "per month", lemma: "havonta" }
@@ -685,6 +695,7 @@ sentences:
   - id: s44
     hu: "„Előfordult már, hogy megállított egy filmet?” – kérdeztük tőle."
     en: "\"Have you ever stopped a film?\" we asked her."
+    paragraph: true
     tokens:
       - { t: "Előfordult", g: "it happened", lemma: "előfordul", parts: ["Előfordul", "t"] }
       - { t: "már", g: "ever", lemma: "már" }
@@ -697,6 +708,7 @@ sentences:
   - id: s45
     hu: "„Csak egyszer” – ismerte el. „Akkor is csak azért, hogy felhívjam Tibort, és elmondjam, mennyire félek.”"
     en: "\"Only once,\" she admitted. \"And then only to ring Tibor and tell him how frightened I was.\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "egyszer", g: "once", lemma: "egyszer" }

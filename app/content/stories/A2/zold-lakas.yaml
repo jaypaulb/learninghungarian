@@ -4,7 +4,7 @@ titleEn: "A green flat"
 level: A2
 series: budapest
 position: 30
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: []
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Júliusban a család egy hétre elutazott."
     en: "In July the family went away for a week."
+    paragraph: true
     tokens:
       - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -42,6 +43,7 @@ sentences:
   - id: s3
     hu: "– Van egy kis virág az ablakban – mondta. – Csak egy kis víz kell."
     en: "\"There's a little plant in the window,\" he said. \"It only needs a little water.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -58,6 +60,7 @@ sentences:
   - id: s4
     hu: "– Persze! – mondta Kati néni. – Én nagyon szeretem a virágokat!"
     en: "\"Of course!\" said Auntie Kati. \"I love plants!\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -71,6 +74,7 @@ sentences:
   - id: s5
     hu: "A család egy kis házban lakott az erdőben. Sétáltak, olvastak és sokat aludtak."
     en: "The family stayed in a little house in the forest. They went for walks, read and slept a lot."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "család", g: "family", lemma: "család" }
@@ -88,6 +92,7 @@ sentences:
   - id: s6
     hu: "– Szegény virág! – mondta Lili. – Egyedül van otthon."
     en: "\"Poor plant!\" said Lili. \"It's at home on its own.\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "virág", g: "plant", lemma: "virág" }
@@ -99,6 +104,7 @@ sentences:
   - id: s7
     hu: "Vasárnap este végre otthon voltak. David kinyitotta az ajtót, és megállt."
     en: "On Sunday evening they were home at last. David opened the door and stopped."
+    paragraph: true
     tokens:
       - { t: "Vasárnap", g: "Sunday", lemma: "vasárnap" }
       - { t: "este", g: "in the evening", lemma: "este" }
@@ -114,6 +120,7 @@ sentences:
   - id: s8
     hu: "– Emma... – mondta lassan. – Ez nem a mi lakásunk."
     en: "\"Emma...\" he said slowly. \"This isn't our flat.\""
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -126,6 +133,7 @@ sentences:
   - id: s9
     hu: "Zöld volt a konyha. Zöld volt a szoba is."
     en: "The kitchen was green. The room was green too."
+    paragraph: true
     tokens:
       - { t: "Zöld", g: "green", lemma: "zöld" }
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
@@ -157,6 +165,7 @@ sentences:
   - id: s11
     hu: "– Itt is van erdő! – mondta Lili boldogan."
     en: "\"There's a forest here too!\" said Lili happily."
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "is", g: "too", lemma: "is" }
@@ -168,6 +177,7 @@ sentences:
   - id: s12
     hu: "A kanapén egy nagy levél alatt két macska aludt. Paprika is otthon volt!"
     en: "On the sofa two cats were asleep under a big leaf. Paprika was at home too!"
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kanapén", g: "sofa + on", lemma: "kanapé", parts: ["kanapé", "n"] }
@@ -185,6 +195,7 @@ sentences:
   - id: s13
     hu: "Akkor bejött Kati néni. – Mi ez? – kérdezte David."
     en: "Then Auntie Kati came in. \"What's this?\" asked David."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "bejött", g: "came in", lemma: "bejön", parts: ["be", "jö", "tt"] }
@@ -197,6 +208,7 @@ sentences:
   - id: s14
     hu: "– Júliusban mindenki elutazott – mondta Kati néni. – Ádám is elutazott, és az első emelet is üres volt."
     en: "\"In July everybody went away,\" said Auntie Kati. \"Ádám went away too, and the first floor was empty as well.\""
+    paragraph: true
     tokens:
       - { t: "Júliusban", g: "in July", lemma: "július", parts: ["Július", "ban"] }
       - { t: "mindenki", g: "everyone", lemma: "mindenki" }
@@ -251,6 +263,7 @@ sentences:
   - id: s17
     hu: "David a virágokat nézte. – És hol van a mi kis virágunk?"
     en: "David looked at the plants. \"And where's our little plant?\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -266,6 +279,7 @@ sentences:
   - id: s18
     hu: "Kati néni gondolkodott. Megnézte az asztalt, az ablakot és a fürdőszobát is."
     en: "Auntie Kati thought for a moment. She looked at the table, the window and the bathroom too."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -282,6 +296,7 @@ sentences:
   - id: s19
     hu: "– Ó! – mondta. – A kis virág nálam van. Itt már nem volt hely!"
     en: "\"Oh!\" she said. \"The little plant is at my place. There was no room left here!\""
+    paragraph: true
     tokens:
       - { t: "Ó", g: "oh", lemma: "ó" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -298,6 +313,7 @@ sentences:
   - id: s20
     hu: "Hétfőn a szomszédok elvitték a virágokat."
     en: "On Monday the neighbours took the plants away."
+    paragraph: true
     tokens:
       - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -308,6 +324,7 @@ sentences:
   - id: s21
     hu: "– Szép volt az erdő – mondta Lili szomorúan."
     en: "\"The forest was beautiful,\" said Lili sadly."
+    paragraph: true
     tokens:
       - { t: "Szép", g: "beautiful", lemma: "szép" }
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
@@ -319,6 +336,7 @@ sentences:
   - id: s22
     hu: "Este valaki kopogott. Kati néni állt az ajtóban."
     en: "In the evening somebody knocked. Auntie Kati was standing in the doorway."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
@@ -345,6 +363,7 @@ sentences:
   - id: s24
     hu: "– Ez az új erdő – mondta. – Csak egy kis víz kell!"
     en: "\"This is the new forest,\" she said. \"It only needs a little water!\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }

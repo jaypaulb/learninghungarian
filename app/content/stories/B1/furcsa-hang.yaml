@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 7
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "fékez", "fék", "szerviz", "javítás", "korrekt", "gumikacsa", "ülés", "biztonsági" ]
@@ -32,6 +32,7 @@ sentences:
     hu: "Jó reggelt! Furcsa hangot ad, amikor fékezek."
     en: "Good morning! It makes a strange noise when I brake."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -44,6 +45,7 @@ sentences:
     hu: "Mióta csinálja ezt?"
     en: "How long has it been doing that?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Mióta", g: "since when", lemma: "mióta" }
       - { t: "csinálja", g: "it does", lemma: "csinál" }
@@ -52,6 +54,7 @@ sentences:
     hu: "Körülbelül egy hete. Attól félek, hogy veszélyes."
     en: "For about a week. I'm afraid it's dangerous."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Körülbelül", g: "about", lemma: "körülbelül" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -64,6 +67,7 @@ sentences:
     hu: "Megnézem a féket. Mikor volt utoljára szervizben?"
     en: "I'll look at the brakes. When was it last at a garage?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["Megnéz", "em"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -76,6 +80,7 @@ sentences:
     hu: "Tavaly ősszel. Mennyibe fog kerülni a javítás?"
     en: "Last autumn. How much will the repair cost?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Tavaly", g: "last year", lemma: "tavaly" }
       - { t: "ősszel", g: "in autumn", lemma: "ősszel" }
@@ -88,6 +93,7 @@ sentences:
     hu: "Előbb megkeresem a hibát, és csak utána mondok árat. Ha drága lesz, szólok."
     en: "First I'll find the fault, and only then will I give you a price. If it's going to be expensive, I'll tell you."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Előbb", g: "first", lemma: "előbb" }
       - { t: "megkeresem", g: "I'll find it", lemma: "megkeres", parts: ["megkeres", "em"] }
@@ -106,6 +112,7 @@ sentences:
     hu: "Köszönöm, ez így korrekt. Itt megvárhatom?"
     en: "Thank you, that's fair. Can I wait for it here?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -117,6 +124,7 @@ sentences:
     hu: "Persze, üljön le nyugodtan."
     en: "Of course, do sit down."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "üljön", g: "sit (polite)", lemma: "ül", parts: ["ül", "j", "ön"] }
@@ -126,6 +134,7 @@ sentences:
     hu: "Kész vagyok! A féknek semmi baja."
     en: "I've finished! There's nothing wrong with the brakes."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Kész", g: "finished", lemma: "kész" }
       - { t: "vagyok", g: "I am", lemma: "van" }
@@ -137,6 +146,7 @@ sentences:
     hu: "Akkor mi adta azt a hangot?"
     en: "Then what was making that noise?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -148,6 +158,7 @@ sentences:
     hu: "Ez a gumikacsa. Az ülés alatt találtam. Amikor fékez, ez adja a hangot."
     en: "This rubber duck. I found it under the seat. When you brake, this is what makes the noise."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -166,6 +177,7 @@ sentences:
     hu: "Ez a kislányom kacsája! Egy hete keressük az egész lakásban!"
     en: "This is my little girl's duck! We've been looking for it all over the flat for a week!"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -181,6 +193,7 @@ sentences:
     hu: "Ezért nem kérek pénzt. De a kacsának mostantól legyen biztonsági öve!"
     en: "I won't charge you for that. But from now on the duck should have a seat belt!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Ezért", g: "for this", lemma: "ezért" }
       - { t: "nem", g: "not", lemma: "nem" }

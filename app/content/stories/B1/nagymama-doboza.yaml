@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 6
 examTopic: history
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["doboz", "határ", "béke", "köztársaság", "szovjet"]
@@ -45,6 +45,7 @@ sentences:
   - id: s3
     hu: "Luca a nagymamájához megy. A nagymama már nagyon idős, de mindenre emlékszik."
     en: "Luca goes to her grandmother. Grandma is very old now, but she remembers everything."
+    paragraph: true
     tokens:
       - { t: "Luca", g: "Luca", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -61,6 +62,7 @@ sentences:
   - id: s4
     hu: "– Három nap? – mondja a nagymama. – Várj egy percet!"
     en: "\"Three days?\" says Grandma. \"Wait a minute!\""
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "nap", g: "day", lemma: "nap" }
@@ -73,6 +75,7 @@ sentences:
   - id: s5
     hu: "Hoz egy régi dobozt. A dobozban három dolog van: egy térkép, egy levél és egy újság."
     en: "She brings an old box. There are three things in the box: a map, a letter and a newspaper."
+    paragraph: true
     tokens:
       - { t: "Hoz", g: "brings", lemma: "hoz" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -93,6 +96,7 @@ sentences:
   - id: s6
     hu: "– Az első nap 1920. június 4. – mondja a nagymama. – Az első világháború után vagyunk."
     en: "\"The first day is 4 June 1920,\" says Grandma. \"The First World War is over.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -127,6 +131,7 @@ sentences:
   - id: s8
     hu: "Luca megnézi a térképet. – De ez az ország sokkal nagyobb!"
     en: "Luca looks at the map. \"But this country is much bigger!\""
+    paragraph: true
     tokens:
       - { t: "Luca", g: "Luca", name: true }
       - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
@@ -141,6 +146,7 @@ sentences:
   - id: s9
     hu: "– Ez egy régi térkép. A háború után az ország nagy része, körülbelül kétharmada, más országokhoz került."
     en: "\"This is an old map. After the war a large part of the country, about two thirds, became part of other countries.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -192,6 +198,7 @@ sentences:
   - id: s12
     hu: "– Hogy lehet ez? – kérdezi Luca."
     en: "\"How is that possible?\" asks Luca."
+    paragraph: true
     tokens:
       - { t: "Hogy", g: "how", lemma: "hogy" }
       - { t: "lehet", g: "can be", lemma: "lesz" }
@@ -201,6 +208,7 @@ sentences:
   - id: s13
     hu: "– A háza ott maradt, ahol volt. Csak a határ költözött el."
     en: "\"His house stayed where it was. Only the border moved.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "háza", g: "his house", lemma: "ház", parts: ["ház", "a"] }
@@ -216,6 +224,7 @@ sentences:
   - id: s14
     hu: "A nagymama most a levelet veszi ki a dobozból. – A második nap 1956. október 23."
     en: "Now Grandma takes the letter out of the box. \"The second day is 23 October 1956.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
@@ -266,12 +275,14 @@ sentences:
   - id: s17
     hu: "– És győztek?"
     en: "\"And did they win?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "győztek", g: "they won", lemma: "győz", parts: ["győz", "t", "ek"] }
   - id: s18
     hu: "– Néhány napig azt hittük, hogy igen, és végre béke lesz. De november 4-én a szovjet hadsereg megtámadta Budapestet."
     en: "\"For a few days we believed they had, and that there would be peace at last. But on 4 November the Soviet army attacked Budapest.\""
+    paragraph: true
     tokens:
       - { t: "Néhány", g: "a few", lemma: "néhány" }
       - { t: "napig", g: "for days", lemma: "nap", parts: ["nap", "ig"] }
@@ -314,6 +325,7 @@ sentences:
   - id: s20
     hu: "Luca nevet, de a nagymama szeme egy kicsit könnyes."
     en: "Luca laughs, but there are tears in Grandma's eyes."
+    paragraph: true
     tokens:
       - { t: "Luca", g: "Luca", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -327,6 +339,7 @@ sentences:
   - id: s21
     hu: "– És melyik a harmadik nap? – kérdezi Luca gyorsan."
     en: "\"And which is the third day?\" asks Luca quickly."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "melyik", g: "which", lemma: "melyik" }
@@ -339,6 +352,7 @@ sentences:
   - id: s22
     hu: "– Megint október 23., csak harminchárom évvel később."
     en: "\"23 October again, only thirty-three years later.\""
+    paragraph: true
     tokens:
       - { t: "Megint", g: "again", lemma: "megint" }
       - { t: "október", g: "October", lemma: "október" }
@@ -350,6 +364,7 @@ sentences:
   - id: s23
     hu: "Az újság első oldalán van egy fénykép: emberek állnak az Országház előtt."
     en: "On the front page of the newspaper there is a photograph: people are standing in front of the Parliament building."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "újság", g: "newspaper", lemma: "újság" }
@@ -366,6 +381,7 @@ sentences:
   - id: s24
     hu: "– 1989 októberében, ezen a napon kezdődött az új magyar köztársaság."
     en: "\"In October 1989, on this day, the new Hungarian republic began.\""
+    paragraph: true
     tokens:
       - { t: "1989", g: "1989", lemma: "1989" }
       - { t: "októberében", g: "in October", lemma: "október", parts: ["október", "é", "ben"] }
@@ -395,6 +411,7 @@ sentences:
   - id: s26
     hu: "– És melyik pártra szavaztál?"
     en: "\"And which party did you vote for?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "melyik", g: "which", lemma: "melyik" }
@@ -403,6 +420,7 @@ sentences:
   - id: s27
     hu: "– Az titok! – mosolyog a nagymama. – A bátyám is hazajött azon a nyáron."
     en: "\"That's a secret!\" says Grandma with a smile. \"My brother came home that summer too.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "titok", g: "secret", lemma: "titok" }
@@ -428,6 +446,7 @@ sentences:
   - id: s29
     hu: "Luca felírja a három dátumot a füzetébe. Aztán gondolkodik egy kicsit."
     en: "Luca writes the three dates down in her notebook. Then she thinks a little."
+    paragraph: true
     tokens:
       - { t: "Luca", g: "Luca", name: true }
       - { t: "felírja", g: "writes down", lemma: "felír" }
@@ -443,6 +462,7 @@ sentences:
   - id: s30
     hu: "– Nagymama, vihetem a dobozt az iskolába? A te történeted jobb, mint a könyv."
     en: "\"Grandma, can I take the box to school? Your story is better than the book.\""
+    paragraph: true
     tokens:
       - { t: "Nagymama", g: "grandmother", lemma: "nagymama" }
       - { t: "vihetem", g: "I can take", lemma: "vihet" }
@@ -460,6 +480,7 @@ sentences:
   - id: s31
     hu: "– Vidd csak! De a levelet hozd vissza! És a paprikáról se felejts el beszélni!"
     en: "\"Go on, take it! But bring the letter back! And don't forget to talk about the paprika!\""
+    paragraph: true
     tokens:
       - { t: "Vidd", g: "take it!", lemma: "visz" }
       - { t: "csak", g: "just", lemma: "csak" }

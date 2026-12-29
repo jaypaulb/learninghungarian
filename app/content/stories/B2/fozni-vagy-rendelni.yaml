@@ -4,7 +4,7 @@ titleEn: "To cook or to order?"
 level: B2
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -72,6 +72,7 @@ sentences:
   - id: s5
     hu: "Edit szerint a főzés nem munka, hanem a nap legjobb része."
     en: "Edit thinks that cooking is not work but the best part of the day."
+    paragraph: true
     tokens:
       - { t: "Edit", g: "Edit", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -135,6 +136,7 @@ sentences:
   - id: s9
     hu: "Azt is fontosnak tartja, hogy tudja, mi van az ételben."
     en: "She also thinks it important to know what is in the food."
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "is", g: "also", lemma: "is" }
@@ -163,6 +165,7 @@ sentences:
   - id: s11
     hu: "Márton minderre csak a fejét rázza."
     en: "Márton only shakes his head at all this."
+    paragraph: true
     tokens:
       - { t: "Márton", g: "Márton", name: true }
       - { t: "minderre", g: "at all this", lemma: "mindez" }
@@ -201,6 +204,7 @@ sentences:
   - id: s15
     hu: "Naponta más étteremből rendel, és szerinte így már az egész világ konyháját ismeri."
     en: "He orders from a different restaurant every day, and he says that this way he already knows the whole world's cooking."
+    paragraph: true
     tokens:
       - { t: "Naponta", g: "every day", lemma: "naponta" }
       - { t: "más", g: "different", lemma: "más" }
@@ -246,6 +250,7 @@ sentences:
   - id: s18
     hu: "Edit szerint azonban az étel egy dobozban mindig egy kicsit magányos."
     en: "In Edit's opinion, however, food in a box is always a little lonely."
+    paragraph: true
     tokens:
       - { t: "Edit", g: "Edit", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -303,6 +308,7 @@ sentences:
   - id: s22
     hu: "Márton erre azt feleli, hogy ő a barátaival tölti az estét, nem az edényekkel."
     en: "Márton answers that he spends the evening with his friends, not with pots and pans."
+    paragraph: true
     tokens:
       - { t: "Márton", g: "Márton", name: true }
       - { t: "erre", g: "to this", lemma: "ez" }
@@ -340,6 +346,7 @@ sentences:
   - id: s24
     hu: "Hogy kiderüljön, kinek van igaza, egy hétre szerepet cseréltek."
     en: "To find out who was right, they changed roles for a week."
+    paragraph: true
     tokens:
       - { t: "Hogy", g: "so that", lemma: "hogy", pos: "conj" }
       - { t: "kiderüljön", g: "it should turn out", lemma: "kiderül", parts: ["kiderül", "j", "ön"] }
@@ -368,6 +375,7 @@ sentences:
   - id: s26
     hu: "Az első napon Márton megkérdezte, meddig kell főzni a tojást, hogy lágy legyen."
     en: "On the first day Márton asked how long an egg has to be boiled to be soft-boiled."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -445,6 +453,7 @@ sentences:
   - id: s31
     hu: "Edit hete is másképp alakult, mint várta."
     en: "Edit's week, too, turned out differently from what she had expected."
+    paragraph: true
     tokens:
       - { t: "Edit", g: "Edit", name: true }
       - { t: "hete", g: "her week", lemma: "hét" }
@@ -520,6 +529,7 @@ sentences:
   - id: s36
     hu: "A pénzről is érdekes dolgok derültek ki."
     en: "Interesting things came to light about money, too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "pénzről", g: "about money", lemma: "pénz", parts: ["pénz", "ről"] }
@@ -561,6 +571,7 @@ sentences:
   - id: s39
     hu: "Az utolsó este mindketten az édesanyjukhoz mentek vacsorára."
     en: "On the last evening they both went to their mother's for dinner."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "utolsó", g: "last", lemma: "utolsó" }
@@ -589,6 +600,7 @@ sentences:
   - id: s41
     hu: "„Na, ezt nem lehet megrendelni!” – mondta Edit büszkén."
     en: "\"Well, this can't be ordered!\" said Edit proudly."
+    paragraph: true
     tokens:
       - { t: "Na", g: "well", lemma: "na" }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
@@ -601,6 +613,7 @@ sentences:
   - id: s42
     hu: "Az édesanyjuk zavarba jött, és letette a kanalat."
     en: "Their mother was embarrassed, and she put down her spoon."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "édesanyjuk", g: "their mother", lemma: "édesanya" }
@@ -636,6 +649,7 @@ sentences:
   - id: s45
     hu: "Hosszú csend lett, aztán Márton akkorát nevetett, hogy a kutya is felébredt."
     en: "There was a long silence, and then Márton laughed so loudly that even the dog woke up."
+    paragraph: true
     tokens:
       - { t: "Hosszú", g: "long", lemma: "hosszú" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -682,6 +696,7 @@ sentences:
   - id: s48
     hu: "„A rádió” – felelte az anyja. „Volt fél órám, amikor senki sem zavart.”"
     en: "\"The radio,\" answered her mother. \"I had half an hour when nobody disturbed me.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rádió", g: "radio", lemma: "rádió" }
@@ -698,6 +713,7 @@ sentences:
   - id: s49
     hu: "Azóta Edit hetente egyszer rendel, Márton pedig szerdánként főz."
     en: "Since then Edit has ordered food once a week, and Márton cooks on Wednesdays."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "Edit", g: "Edit", name: true }

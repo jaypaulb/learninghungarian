@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 17
 examTopic: everyday-life
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["térkép", "folyó", "határ", "tenger", "szomszéd"]
@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "– A könyvem unalmas, és éhes vagyok – mondja az apjának."
     en: "\"My book is boring, and I'm hungry,\" she says to her father."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "könyvem", g: "my book", lemma: "könyv", parts: ["könyv", "em"] }
@@ -52,6 +53,7 @@ sentences:
   - id: s3
     hu: "– Akkor tanuljunk vacsora közben! – mondja az apja, Iván. – Nézd csak! Ez az asztal most Magyarország."
     en: "\"Then let's study during dinner!\" says her father, Iván. \"Just look! This table is Hungary now.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "tanuljunk", g: "let's study", lemma: "tanul", parts: ["tanul", "j", "unk"] }
@@ -71,6 +73,7 @@ sentences:
   - id: s4
     hu: "Az apja két kést tesz az asztalra. – Ez a Duna, ez pedig a Tisza. A két nagy folyónk."
     en: "Her father puts two knives on the table. \"This is the Danube, and this is the Tisza. Our two big rivers.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "apja", g: "her father", lemma: "apa" }
@@ -93,6 +96,7 @@ sentences:
   - id: s5
     hu: "– És a leves? – kérdezi Borka."
     en: "\"And the soup?\" asks Borka."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -102,6 +106,7 @@ sentences:
   - id: s6
     hu: "– A tányér leves a Balaton. Ez Közép-Európa legnagyobb tava. Magyar tengernek is hívjuk."
     en: "\"The plate of soup is Lake Balaton. It's the largest lake in Central Europe. We also call it the Hungarian sea.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tányér", g: "plate", lemma: "tányér" }
@@ -119,6 +124,7 @@ sentences:
   - id: s7
     hu: "– Ez egy forró tenger – mondja Borka, és eszik belőle. – De jó! Miből van?"
     en: "\"It's a hot sea,\" says Borka, and eats some of it. \"This is so good! What's it made of?\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -136,6 +142,7 @@ sentences:
   - id: s8
     hu: "– Húsból, krumpliból és sok paprikából. Ez gulyásleves. A gulyás régen a pásztorok étele volt, akik az Alföldön éltek az állataikkal."
     en: "\"Meat, potatoes and a lot of paprika. It's goulash soup. Long ago goulash was the food of the herdsmen, who lived on the Great Plain with their animals.\""
+    paragraph: true
     tokens:
       - { t: "Húsból", g: "from meat", lemma: "hús", parts: ["Hús", "ból"] }
       - { t: "krumpliból", g: "from potato", lemma: "krumpli", parts: ["krumpli", "ból"] }
@@ -160,6 +167,7 @@ sentences:
   - id: s9
     hu: "– Miért ilyen piros?"
     en: "\"Why is it so red?\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "ilyen", g: "so", lemma: "ilyen" }
@@ -167,6 +175,7 @@ sentences:
   - id: s10
     hu: "– A paprika miatt. Paprika nélkül nincs magyar konyha. Szegedről és Kalocsáról híres paprika jön. Tedd ide a paprikát, délre!"
     en: "\"Because of the paprika. There's no Hungarian cooking without paprika. Famous paprika comes from Szeged and Kalocsa. Put the paprika here, in the south!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "paprika", g: "paprika", lemma: "paprika" }
@@ -190,6 +199,7 @@ sentences:
   - id: s11
     hu: "Aztán egy hagyma érkezik Makóról, és az apa pohara Tokajból."
     en: "Then an onion arrives from Makó, and her father's glass from Tokaj."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -204,6 +214,7 @@ sentences:
   - id: s12
     hu: "– A bor északról jön, és csak az enyém – mondja gyorsan."
     en: "\"The wine comes from the north, and it's only for me,\" he says quickly."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bor", g: "wine", lemma: "bor" }
@@ -218,6 +229,7 @@ sentences:
   - id: s13
     hu: "– Hol vannak a hegyek? – kérdezi Borka."
     en: "\"Where are the mountains?\" asks Borka."
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
@@ -228,6 +240,7 @@ sentences:
   - id: s14
     hu: "Az apja egy nagy krumplit tesz északra, a két kés közé. – Ez a Kékes. 1014 méter magas."
     en: "Her father puts a big potato in the north, between the two knives. \"This is Kékes. It is 1,014 metres high.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "apja", g: "her father", lemma: "apa" }
@@ -249,6 +262,7 @@ sentences:
   - id: s15
     hu: "– Ilyen kicsi? – nevet Borka. – Tavaly nyáron felmentünk rá, és nagyon elfáradtam!"
     en: "\"So small?\" laughs Borka. \"Last summer we went up it, and I got very tired!\""
+    paragraph: true
     tokens:
       - { t: "Ilyen", g: "so", lemma: "ilyen" }
       - { t: "kicsi", g: "small", lemma: "kicsi" }
@@ -264,6 +278,7 @@ sentences:
   - id: s16
     hu: "– Nálunk ez a legmagasabb. Ne nyúlj hozzá!"
     en: "\"It's the highest we have. Don't touch it!\""
+    paragraph: true
     tokens:
       - { t: "Nálunk", g: "we (in our country)", lemma: "mi", pos: "pron" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -275,6 +290,7 @@ sentences:
   - id: s17
     hu: "– És ki lakik a határon túl?"
     en: "\"And who lives beyond the border?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -285,6 +301,7 @@ sentences:
   - id: s18
     hu: "– Hét szomszédunk van. Hozz hét szelet kenyeret!"
     en: "\"We have seven neighbours. Bring seven slices of bread!\""
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét" }
       - { t: "szomszédunk", g: "our neighbour", lemma: "szomszéd", parts: ["szomszéd", "unk"] }
@@ -296,6 +313,7 @@ sentences:
   - id: s19
     hu: "Borka a határra, az asztal szélére teszi a kenyereket: Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia és Ausztria."
     en: "Borka puts the bread on the border, at the edge of the table: Slovakia, Ukraine, Romania, Serbia, Croatia, Slovenia and Austria."
+    paragraph: true
     tokens:
       - { t: "Borka", g: "Borka", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -317,6 +335,7 @@ sentences:
   - id: s20
     hu: "– És hol van Budapest? – Ez a só Budapest. A város a Duna két partján van. Nélküle semmi sem jó."
     en: "\"And where is Budapest?\" \"This salt is Budapest. The city is on both banks of the Danube. Nothing is any good without it.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -340,6 +359,7 @@ sentences:
   - id: s21
     hu: "– Akkor én most hol ülök? – kérdezi Borka."
     en: "\"So where am I sitting now?\" asks Borka."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "én", g: "I", lemma: "én" }
@@ -351,6 +371,7 @@ sentences:
   - id: s22
     hu: "– Te Romániában ülsz, én pedig Ausztriában. Nyugodtan egyél!"
     en: "\"You're sitting in Romania, and I'm in Austria. Go ahead and eat!\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "Romániában", g: "in Romania", name: true }
@@ -363,6 +384,7 @@ sentences:
   - id: s23
     hu: "– Most már mindent tudok! – mondja Borka, és tovább eszik. – Jó étvágyat, Magyarország!"
     en: "\"Now I know everything!\" says Borka, and goes on eating. \"Enjoy your meal, Hungary!\""
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -379,6 +401,7 @@ sentences:
   - id: s24
     hu: "Vacsora után a tenger üres, és a szomszédok is elfogytak. A két folyó piszkos, de a só még ott áll."
     en: "After dinner the sea is empty, and the neighbours are all gone too. The two rivers are dirty, but the salt is still standing there."
+    paragraph: true
     tokens:
       - { t: "Vacsora", g: "dinner", lemma: "vacsora" }
       - { t: "után", g: "after", lemma: "után" }
@@ -403,6 +426,7 @@ sentences:
   - id: s25
     hu: "Borka még egyszer megnézi a térképet. – Apa! Hol van a Kékes?"
     en: "Borka looks at the map once more. \"Dad! Where is Kékes?\""
+    paragraph: true
     tokens:
       - { t: "Borka", g: "Borka", name: true }
       - { t: "még", g: "more", lemma: "még" }
@@ -418,6 +442,7 @@ sentences:
   - id: s26
     hu: "Az apja nem tud válaszolni. Tele van a szája."
     en: "Her father cannot answer. His mouth is full."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "apja", g: "her father", lemma: "apa" }

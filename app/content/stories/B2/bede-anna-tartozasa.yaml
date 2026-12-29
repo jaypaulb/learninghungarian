@@ -4,7 +4,7 @@ titleEn: "The debt of Anna Bede"
 level: B2
 series: classics
 position: 15
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -68,6 +68,7 @@ sentences:
   - id: s4
     hu: "Az elnök, egy szürke hajú, szigorú ember, a homlokát törölte a zsebkendőjével."
     en: "The presiding judge, a stern man with grey hair, was wiping his forehead with his handkerchief."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "elnök", g: "presiding judge", lemma: "elnök" }
@@ -84,6 +85,7 @@ sentences:
   - id: s5
     hu: "– Vár még kint valaki? – kérdezte hideg hangon a szolgától."
     en: "\"Is anybody still waiting outside?\" he asked the servant in a cold voice."
+    paragraph: true
     tokens:
       - { t: "Vár", g: "waits", lemma: "vár" }
       - { t: "még", g: "still", lemma: "még" }
@@ -97,6 +99,7 @@ sentences:
   - id: s6
     hu: "– Csak egy lány."
     en: "\"Only a girl.\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -104,12 +107,14 @@ sentences:
   - id: s7
     hu: "– Jöjjön be!"
     en: "\"Let her come in!\""
+    paragraph: true
     tokens:
       - { t: "Jöjjön", g: "should come", lemma: "jön" }
       - { t: "be", g: "in", lemma: "be" }
   - id: s8
     hu: "Az ajtó kinyílt, és egy fiatal falusi lány lépett be, fekete kendővel a fején."
     en: "The door opened, and a young girl from a village came in with a black scarf on her head."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ajtó", g: "door", lemma: "ajtó" }
@@ -146,6 +151,7 @@ sentences:
   - id: s10
     hu: "– Mit akarsz itt, gyermekem?"
     en: "\"What do you want here, my child?\""
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "akarsz", g: "you want", lemma: "akar", parts: ["akar", "sz"] }
@@ -154,6 +160,7 @@ sentences:
   - id: s11
     hu: "– Nagy bajom van, uram, nagyon nagy – felelte a lány."
     en: "\"I'm in great trouble, sir, very great,\" answered the girl."
+    paragraph: true
     tokens:
       - { t: "Nagy", g: "big", lemma: "nagy" }
       - { t: "bajom", g: "my trouble", lemma: "baj", parts: ["baj", "om"] }
@@ -167,6 +174,7 @@ sentences:
   - id: s12
     hu: "A hangja olyan szomorú volt, hogy az álmos bíró is kinyitotta a szemét."
     en: "Her voice was so sad that even the sleepy judge opened his eyes."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hangja", g: "her voice", lemma: "hang", parts: ["hang", "ja"] }
@@ -184,6 +192,7 @@ sentences:
   - id: s13
     hu: "A lány egy papírt vett elő a ruhájából, és odaadta az elnöknek."
     en: "The girl took a paper out of her dress and gave it to the presiding judge."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -234,6 +243,7 @@ sentences:
   - id: s16
     hu: "– Egy hete kaptuk ezt a levelet – magyarázta a lány. – Anyám azt mondta, hogy a törvénnyel nem lehet vitatkozni."
     en: "\"We got this letter a week ago,\" the girl explained. \"My mother said that you can't argue with the law.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "hete", g: "week ago", lemma: "hét" }
@@ -279,6 +289,7 @@ sentences:
   - id: s19
     hu: "Az elnök megtörölte a szemüvegét, és még egyszer végignézte a papírt."
     en: "The judge wiped his glasses and looked through the paper once more."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "elnök", g: "presiding judge", lemma: "elnök" }
@@ -313,6 +324,7 @@ sentences:
   - id: s21
     hu: "– A törvény mindenkire vonatkozik – mondta, inkább magának, mint a lánynak."
     en: "\"The law applies to everybody,\" he said, more to himself than to the girl."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "törvény", g: "law", lemma: "törvény" }
@@ -327,6 +339,7 @@ sentences:
   - id: s22
     hu: "Aztán behívta a szolgát."
     en: "Then he called in the servant."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "behívta", g: "he called in", lemma: "behív", checked: "be (in) and hív (to call): to invite in" }
@@ -335,6 +348,7 @@ sentences:
   - id: s23
     hu: "– Kísérje Bede Annát a börtönbe!"
     en: "\"Take Anna Bede to the prison!\""
+    paragraph: true
     tokens:
       - { t: "Kísérje", g: "escort", lemma: "kísér", parts: ["Kísér", "j", "e"] }
       - { t: "Bede", g: "Bede", name: true }
@@ -344,6 +358,7 @@ sentences:
   - id: s24
     hu: "A lány csendben elindult, de az ajtóban megállt, mintha még mondani akarna valamit."
     en: "The girl set off silently, but in the doorway she stopped, as if she wanted to say something more."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -374,6 +389,7 @@ sentences:
   - id: s26
     hu: "– Van még valami? – kérdezte az elnök."
     en: "\"Is there anything else?\" asked the judge."
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "még", g: "else", lemma: "még" }
@@ -384,6 +400,7 @@ sentences:
   - id: s27
     hu: "– Semmi, uram, csak az, hogy én nem Anna vagyok, hanem Erzsi, a húga."
     en: "\"Nothing, sir, only that I'm not Anna but Erzsi, her younger sister.\""
+    paragraph: true
     tokens:
       - { t: "Semmi", g: "nothing", lemma: "semmi" }
       - { t: "uram", g: "sir", lemma: "úr" }
@@ -401,6 +418,7 @@ sentences:
   - id: s28
     hu: "A teremben nagy csend lett."
     en: "There was a great silence in the room."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "teremben", g: "in the room", lemma: "terem", parts: ["terem", "ben"] }
@@ -410,6 +428,7 @@ sentences:
   - id: s29
     hu: "– Annát egy héttel ezelőtt temettük el – folytatta a lány."
     en: "\"We buried Anna a week ago,\" the girl continued."
+    paragraph: true
     tokens:
       - { t: "Annát", g: "Anna (object)", name: true }
       - { t: "egy", g: "one", lemma: "egy" }
@@ -423,6 +442,7 @@ sentences:
   - id: s30
     hu: "– De hiszen akkor te nem csináltál semmi rosszat! – kiáltotta az elnök."
     en: "\"But then you haven't done anything wrong!\" cried the judge."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hiszen", g: "after all", lemma: "hiszen" }
@@ -438,6 +458,7 @@ sentences:
   - id: s31
     hu: "– Én? Én még soha senkit sem bántottam, uram."
     en: "\"Me? I've never hurt anybody, sir.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "Én", g: "I", lemma: "én" }
@@ -450,6 +471,7 @@ sentences:
   - id: s32
     hu: "– Akkor miért jöttél ide, te bolond lány?"
     en: "\"Then why did you come here, you foolish girl?\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "miért", g: "why", lemma: "miért" }
@@ -461,6 +483,7 @@ sentences:
   - id: s33
     hu: "Erzsinek könnyek folytak végig az arcán."
     en: "Tears ran down Erzsi's face."
+    paragraph: true
     tokens:
       - { t: "Erzsinek", g: "Erzsi (possessor)", name: true }
       - { t: "könnyek", g: "tears", lemma: "könny", parts: ["könny", "ek"] }
@@ -471,6 +494,7 @@ sentences:
   - id: s34
     hu: "– Anna nagyon szeretett egy fiút, és az a fiú hozta a bajt a házunkba."
     en: "\"Anna loved a boy very much, and it was that boy who brought trouble to our house.\""
+    paragraph: true
     tokens:
       - { t: "Anna", g: "Anna", name: true }
       - { t: "nagyon", g: "very much", lemma: "nagyon" }
@@ -576,6 +600,7 @@ sentences:
   - id: s41
     hu: "A bírók egymásra néztek, és egyikük sem tudott megszólalni."
     en: "The judges looked at one another, and none of them could speak."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bírók", g: "judges", lemma: "bíró", parts: ["bíró", "k"] }
@@ -623,6 +648,7 @@ sentences:
   - id: s44
     hu: "– Várj csak, lányom – mondta végül egészen más hangon. – Most eszembe jutott valami."
     en: "\"Wait a moment, my girl,\" he said at last in quite a different voice. \"Something has just come to my mind.\""
+    paragraph: true
     tokens:
       - { t: "Várj", g: "wait", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "csak", g: "just", lemma: "csak" }
@@ -639,6 +665,7 @@ sentences:
   - id: s45
     hu: "Úgy tett, mintha nagyon gondolkodna."
     en: "He acted as if he were thinking very hard."
+    paragraph: true
     tokens:
       - { t: "Úgy", g: "so", lemma: "úgy" }
       - { t: "tett", g: "he acted", lemma: "tesz" }
@@ -648,6 +675,7 @@ sentences:
   - id: s46
     hu: "– Igen, igen, tévedés történt. Rossz levelet küldtünk nektek."
     en: "\"Yes, yes, there has been a mistake. We sent you the wrong letter.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -660,6 +688,7 @@ sentences:
   - id: s47
     hu: "A lány felemelte a fejét, és egyszerre felragyogott az arca."
     en: "The girl raised her head, and all at once her face lit up."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lány", g: "girl", lemma: "lány" }
@@ -674,6 +703,7 @@ sentences:
   - id: s48
     hu: "– Ugye? – mondta. – Ugye?"
     en: "\"You see?\" she said. \"You see?\""
+    paragraph: true
     tokens:
       - { t: "Ugye", g: "isn't it so", lemma: "ugye" }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -681,6 +711,7 @@ sentences:
   - id: s49
     hu: "Az elnök felállt, odament hozzá, és megsimogatta a haját."
     en: "The judge stood up, went over to her and stroked her hair."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "elnök", g: "presiding judge", lemma: "elnök" }
@@ -694,6 +725,7 @@ sentences:
   - id: s50
     hu: "– Menj haza, lányom, és mondd meg édesanyádnak, hogy Anna ártatlan volt."
     en: "\"Go home, my girl, and tell your mother that Anna was innocent.\""
+    paragraph: true
     tokens:
       - { t: "Menj", g: "go", lemma: "megy" }
       - { t: "haza", g: "home", lemma: "haza" }
@@ -709,6 +741,7 @@ sentences:
   - id: s51
     hu: "– Mi ezt mindig is tudtuk – felelte halkan Erzsi, és a szívére tette a kezét."
     en: "\"We always knew that,\" answered Erzsi softly, and she put her hand on her heart."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
