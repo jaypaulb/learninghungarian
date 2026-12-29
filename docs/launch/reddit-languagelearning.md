@@ -1,0 +1,59 @@
+# r/languagelearning: do not post a standalone announcement
+
+**Draft only. Nothing has been posted and no moderator has been written to.**
+
+## What the rules forbid
+
+Read on 2026-12-29.
+
+From the [community rules](https://www.reddit.com/r/languagelearning/about/rules/):
+
+> Users may not post self-owned content (apps, videos, blogs, etc) without permission.
+
+> **Do not post disallowed content** These include: posts focused on one language, [...] and AI language learning tools or chatbots.
+
+> **No AI** Do not use AI to compose your posts. You can use it to check your writing but your words must be your own.
+
+From the [rules for promotion](https://www.reddit.com/r/languagelearning/wiki/rules_for_promotion/):
+
+> ALL self-promotion outside of the monthly stickied thread is allowed only by permission.
+
+> Do not write with AI, we can see it a mile away and it will result in rejection.
+
+> If your product only serves a very specific niche, works for a very limited set of languages, was vibe coded in a relatively short amount of time (i.e. it took you less than 6 months to develop), you are likely falling short on this criterion. Please just use the stickied thread.
+
+The course covers one language, has an AI tutor and AI conversation, and was built recently. A post of its own, or a request for one, is very unlikely to be allowed, and the text could not come from this file anyway.
+
+## What is allowed instead
+
+One comment in the monthly stickied thread "Share Your Resources", written by you. The rules page says it reappears on the 4th of each month and stays about two weeks.
+
+Its conditions: no services; not the same thing again within six months; say that you made it; do not post it elsewhere in the community without permission. The moderators may still judge the AI features to be disallowed content.
+
+Do not ask anyone to upvote it.
+
+## Facts to write it from (your words, not these)
+
+- https://magyarul.nyolc.cc
+- I made it
+- Free, no adverts, Hungarian only, A1 to B2
+- 58 lessons, 212 stories and dialogues with audio
+- Drafted with AI and checked by machine; not yet confirmed by any native speaker; labelled that way on the pages
+- AI conversation and writing feedback need an account and send your text to an AI company
+- [Jaypaul: who you think it is for, in your own words]
+
+## Claims and sources
+
+All dated 2026-12-29.
+
+- Rules quoted above: the two linked pages.
+- Thread timing and conditions: the rules for promotion page.
+- The course has an AI tutor and AI conversation: https://magyarul.nyolc.cc/about; release 4 in `/changelog`.
+- Built recently: the first release in https://magyarul.nyolc.cc/changelog is dated 28 December 2026. The repository's older site predates it.
+- Free, no adverts: https://magyarul.nyolc.cc/about.
+- Lessons: `select count(*) from lessons where status='reviewed'` = 58, the same number as lesson links on live `/learn`.
+- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 212, of which 30 with `series='real-life'`; the same number of story links on live `/read`.
+- AI-drafted, machine-checked, labelled: https://magyarul.nyolc.cc/about; `docs/content-authoring.md`.
+- No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
+- What AI features send: https://magyarul.nyolc.cc/about.
+- capacity: to add from the load test report when issue 182 closes.
