@@ -1,0 +1,226 @@
+id: story-fogadoora
+title: "Fogadóóra"
+titleEn: "A talk with the teacher"
+level: B1
+series: real-life
+register: formal
+position: 2
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "matematika", "rendszeres", "segítőkész", "viselkedik", "szakács", "tanulás", "olvasás", "eljön" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó estét! Kiss Dani apja vagyok. Van egy kis ideje?"
+    en: "Good evening! I'm Dani Kiss's father. Do you have a little time?"
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Kiss", g: "Kiss", name: true }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "apja", g: "his father", lemma: "apa" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "Van", g: "do you have", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "small", lemma: "kis" }
+      - { t: "ideje", g: "your time (polite)", lemma: "idő" }
+  - id: s2
+    hu: "Jó estét! Persze, üljön le. Örülök, hogy eljött."
+    en: "Good evening! Of course, please sit down. I'm glad you came."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "üljön", g: "sit (polite)", lemma: "ül", parts: ["ül", "j", "ön"] }
+      - { t: "le", g: "(part of the verb: sit down)", lemma: "le" }
+      - { t: "Örülök", g: "I'm glad", lemma: "örül", parts: ["Örül", "ök"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "eljött", g: "you came (polite)", lemma: "eljön", parts: ["eljö", "tt"], checked: "the past of eljön (to come along), el and jön (to come)" }
+  - id: s3
+    hu: "Hogy megy Daninak a tanulás?"
+    en: "How is Dani getting on with his studies?"
+    speaker: b
+    tokens:
+      - { t: "Hogy", g: "how", lemma: "hogy" }
+      - { t: "megy", g: "is going", lemma: "megy" }
+      - { t: "Daninak", g: "Dani + for", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanulás", g: "studying, learning", lemma: "tanulás" }
+  - id: s4
+    hu: "Matematikából nagyon ügyes. Az olvasás viszont nehezebben megy."
+    en: "He's very good at maths. Reading, on the other hand, is harder for him."
+    speaker: a
+    tokens:
+      - { t: "Matematikából", g: "maths + in", lemma: "matematika", parts: ["Matematiká", "ból"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "ügyes", g: "good, clever", lemma: "ügyes" }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "olvasás", g: "reading", lemma: "olvasás" }
+      - { t: "viszont", g: "on the other hand", lemma: "viszont" }
+      - { t: "nehezebben", g: "with more difficulty", lemma: "nehezen" }
+      - { t: "megy", g: "is going", lemma: "megy" }
+  - id: s5
+    hu: "Ezt otthon is látom. Mit tehetnénk?"
+    en: "I see that at home too. What could we do?"
+    speaker: b
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "látom", g: "I see it", lemma: "lát", parts: ["lát", "om"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "tehetnénk", g: "we could do", lemma: "tehet" }
+  - id: s6
+    hu: "Olvassanak együtt minden este tíz percet. Ennyi elég, de legyen rendszeres."
+    en: "Read together for ten minutes every evening. That's enough, but do it regularly."
+    speaker: a
+    tokens:
+      - { t: "Olvassanak", g: "read (polite, plural)", lemma: "olvas", parts: ["Olvas", "s", "anak"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "percet", g: "minute(s) (object form)", lemma: "perc", parts: ["perc", "et"] }
+      - { t: "Ennyi", g: "this much", lemma: "ennyi" }
+      - { t: "elég", g: "enough", lemma: "elég" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "legyen", g: "let it be", lemma: "lesz" }
+      - { t: "rendszeres", g: "regular", lemma: "rendszeres" }
+  - id: s7
+    hu: "Rendben. És hogyan viselkedik az órán?"
+    en: "All right. And how does he behave in class?"
+    speaker: b
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hogyan", g: "how", lemma: "hogyan" }
+      - { t: "viselkedik", g: "behaves", lemma: "viselkedik", parts: ["viselked", "ik"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "órán", g: "lesson + in", lemma: "óra", parts: ["órá", "n"] }
+  - id: s8
+    hu: "Kedves és segítőkész, csak néha túl sokat beszél."
+    en: "He's kind and helpful, but sometimes he talks too much."
+    speaker: a
+    tokens:
+      - { t: "Kedves", g: "kind", lemma: "kedves" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "segítőkész", g: "helpful", lemma: "segítőkész" }
+      - { t: "csak", g: "but, only", lemma: "csak" }
+      - { t: "néha", g: "sometimes", lemma: "néha" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "sokat", g: "much, a lot", lemma: "sok" }
+      - { t: "beszél", g: "he speaks", lemma: "beszél" }
+  - id: s9
+    hu: "Beszél? Otthon alig szól hozzám!"
+    en: "Talks? At home he hardly speaks to me!"
+    speaker: b
+    tokens:
+      - { t: "Beszél", g: "he speaks", lemma: "beszél" }
+      - { t: "Otthon", g: "at home", lemma: "otthon" }
+      - { t: "alig", g: "hardly", lemma: "alig" }
+      - { t: "szól", g: "speaks", lemma: "szól" }
+      - { t: "hozzám", g: "to me", lemma: "hozzá" }
+  - id: s10
+    hu: "Igazán? Ha Dani mesél, mindig ön a fő téma."
+    en: "Really? When Dani talks, you're always the main topic."
+    speaker: a
+    tokens:
+      - { t: "Igazán", g: "really", lemma: "igazán" }
+      - { t: "Ha", g: "when, if", lemma: "ha" }
+      - { t: "Dani", g: "Dani", name: true }
+      - { t: "mesél", g: "talks, tells stories", lemma: "mesél" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fő", g: "main", lemma: "fő", pos: "adj" }
+      - { t: "téma", g: "topic", lemma: "téma" }
+  - id: s11
+    hu: "Én? Miért, mit mesél rólam?"
+    en: "Me? Why, what does he say about me?"
+    speaker: b
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
+      - { t: "mesél", g: "tells", lemma: "mesél" }
+      - { t: "rólam", g: "about me", lemma: "róla" }
+  - id: s12
+    hu: "Azt, hogy ön a világ legjobb szakácsa."
+    en: "That you're the best cook in the world."
+    speaker: a
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "világ", g: "world", lemma: "világ" }
+      - { t: "legjobb", g: "best", lemma: "jó" }
+      - { t: "szakácsa", g: "its cook", lemma: "szakács", parts: ["szakács", "a"] }
+  - id: s13
+    hu: "De hiszen én csak tojást tudok sütni!"
+    en: "But I can only fry eggs!"
+    speaker: b
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "hiszen", g: "after all", lemma: "hiszen" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "tojást", g: "egg (object)", lemma: "tojás", parts: ["tojás", "t"] }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "sütni", g: "to fry", lemma: "süt", parts: ["süt", "ni"] }
+  - id: s14
+    hu: "Tudom. Azt is mondta, hogy szombatonként a nagymamánál esznek."
+    en: "I know. He also said that you eat at his grandmother's on Saturdays."
+    speaker: a
+    tokens:
+      - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mondta", g: "said it", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "szombatonként", g: "on Saturdays", lemma: "szombatonként" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamánál", g: "grandmother + at", lemma: "nagymama", parts: ["nagymamá", "nál"] }
+      - { t: "esznek", g: "you eat (polite, plural)", lemma: "eszik", parts: ["esz", "nek"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miben ügyes Dani?"
+      options: [ "Az olvasásban", "A matematikában", "A főzésben" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit tanácsol a tanár?"
+      options: [ "Hogy olvassanak együtt minden este.", "Hogy Dani többet beszéljen.", "Hogy Dani menjen másik iskolába." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen Dani az órán?"
+      options: [ "Szomorú és fáradt", "Csendes és szomorú", "Kedves, de néha túl sokat beszél" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mond az apa a főzésről?"
+      options: [ "Csak tojást tud sütni.", "Mindent meg tud főzni.", "Csak levest tud főzni." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Van egy kis ideje?", en: "Do you have a little time?" }
+  - { n: 2, hu: "Mit tehetnénk?", en: "What could we do?" }
+  - { n: 3, hu: "Hogyan viselkedik az órán?", en: "How does he behave in class?" }
+  - { n: 4, hu: "Örülök, hogy eljött.", en: "I'm glad you came." }
