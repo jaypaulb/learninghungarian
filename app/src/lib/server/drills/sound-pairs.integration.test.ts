@@ -134,7 +134,7 @@ describe.skipIf(!process.env.DATABASE_URL)('sound pairs', { timeout: 30_000 }, (
 
     // The list is the service's: with gy in it, gy is offered against each of its rivals, and never the rival itself.
     vi.stubEnv('PRON_BASE_URL', 'http://pron.test');
-    vi.stubGlobal('fetch', async () => Response.json({ judged: { gy: ['g', 'd', 'ty', 'ny', 'j'] } }));
+    vi.stubGlobal('fetch', async () => Response.json({ judged: { gy: ['g', 'd', 'ty', 'ny', 'j'] }, words: ['gy'], sentences: [] }));
     const withGy = await said();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
