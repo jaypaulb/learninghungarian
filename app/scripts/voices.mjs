@@ -28,3 +28,14 @@ export const speechRequest = (/** @type {string} */ voiceId, /** @type {string} 
   // stability 1.0 = "Robust": most consistent pronunciation for teaching material
   body: JSON.stringify({ text, model_id: model, language_code: 'hu', voice_settings: { stability: 1.0 } })
 });
+
+/** Same transcription settings for course clips and learner recordings. */
+export function scribe(/** @type {string} */ key, /** @type {Blob} */ audio, /** @type {string} */ filename) {
+  const form = new FormData();
+  form.append('file', audio, filename);
+  form.append('model_id', 'scribe_v3');
+  form.append('language_code', 'hu');
+  form.append('tag_audio_events', 'false');
+  // no redirects: fetch would take the key along to another host
+  return fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, redirect: 'error', signal: AbortSignal.timeout(60_000), body: form });
+}
