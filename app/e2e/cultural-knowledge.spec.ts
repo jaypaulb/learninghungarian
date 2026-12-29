@@ -148,7 +148,7 @@ test('a visitor takes a quiz: the English at a tap, and each answer explained at
   await box.getByRole('button', { name: 'Check' }).click();
   await expect(box.getByTestId('feedback')).toContainText('Not right');
   await expect(box.getByTestId('feedback')).toContainText(right);
-  await expect(box.getByTestId('feedback')).toContainText(first.explanation);
+  await expect(box.getByTestId('feedback')).toContainText(first.explanation.replaceAll('`', ''));
   await expect(box.getByTestId('feedback').getByRole('link')).toHaveCount(first.sources.length);
   await expect(page.getByTestId('exam-notice')).toContainText('study aid, not legal advice');
   await expectNoA11yViolations(page);

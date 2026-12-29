@@ -82,7 +82,7 @@ test.describe('signed-in pages', () => {
     await question.locator('summary').press('Enter');
     await question.getByRole('button', { name: 'Check' }).press('Space');
     await expect(status.getByTestId('feedback')).toHaveCSS('animation-name', 'none');
-    await expect(status.locator('[lang="hu"]')).not.toBeEmpty();
+    await expect(status.getByText('Right answer:').locator('[lang="hu"]')).not.toBeEmpty();
     await expectPhoneReflow(page);
     await expectNoA11yViolations(page);
   });
