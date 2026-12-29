@@ -96,7 +96,7 @@ export async function getStory(id: string) {
   if (!story) return;
   const { title, titleEn, level, series, status, minutes, contentVersion } = story;
   const [sentences, next] = await Promise.all([sentencesOf(id), nextInSeries(story)]);
-  return { id, title, titleEn, level, series, status, minutes, contentVersion, sentences, next };
+  return { id, title, titleEn, level, series, status, minutes, contentVersion, notes: story.notes, sentences, next };
 }
 
 /** The row of the token's dictionary word; `rows` come most frequent first. */
