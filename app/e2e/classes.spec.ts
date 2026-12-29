@@ -1,25 +1,39 @@
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
+import { STATE_CHANGING } from './helpers/state-changing';
 import { shots } from './helpers/screens';
 
 const account = () => ({ 'X-Forwarded-User': `class-${crypto.randomUUID()}@example.com` });
+
+const actions = STATE_CHANGING.filter((path) => path.startsWith('/classes?/'));
+const menuName = 'Classes Osztályok';
 
 test('the classes switch controls navigation, routes and form actions', async ({ page, request }) => {
   const headers = account();
   const off = await startApp({ PUBLIC_FEATURES: 'read,exams,write,speak' });
   try {
     await page.setExtraHTTPHeaders(headers);
-    for (const path of ['/more', '/account']) {
+    for (const path of ['/more', '/account', '/help']) {
       await page.goto(off.url + path);
       await expect(page.locator('a[href^="/classes"]')).toHaveCount(0);
+      await expect(page.locator('body')).not.toContainText(/Osztályok|\bclasses\b|join a class|teach a class/i);
     }
     expect((await request.get(off.url + '/classes', { headers })).status()).toBe(404);
-    expect((await request.post(off.url + '/classes?/create', { headers, form: { name: 'Evening' } })).status()).toBe(404);
+    const sitemap = await request.get(off.url + '/sitemap.xml');
+    expect(sitemap.ok()).toBe(true);
+    expect(await sitemap.text()).not.toContain('/classes');
+    for (const action of actions) {
+      expect((await request.post(off.url + action, { headers, form: { name: 'Evening' } })).status(), action).toBe(404);
+    }
+    const data = await (await request.get(off.url + '/account/export', { headers })).json();
+    expect(data.classes).toEqual([]);
+    expect(data.classAssignments).toEqual([]);
+    expect(data.classMemberships).toEqual([]);
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Main' });
     await nav.locator('summary').click();
-    await nav.getByRole('link', { name: 'Classes' }).click();
+    await nav.getByRole('link', { name: menuName }).click();
     await expect(page.getByRole('heading', { name: 'Your classes' })).toBeVisible();
   } finally {
     off.app.kill();
@@ -31,7 +45,7 @@ test('preview, agree, see assigned work and leave without sharing a profile', as
   const learner = account();
   await page.setExtraHTTPHeaders(teacher);
   await page.goto('/more');
-  await page.getByRole('link', { name: 'Teach a class' }).click();
+  await page.getByRole('main').getByRole('link', { name: menuName }).click();
   await page.getByLabel('Class name').fill('Evening group');
   await page.getByRole('button', { name: 'Create class' }).click();
   const code = await page.getByTestId('code').innerText();
@@ -79,6 +93,12 @@ test('preview, agree, see assigned work and leave without sharing a profile', as
     await link.click();
     await page.waitForURL('**' + path);
     await expect(page.locator('main h1')).toContainText(title);
+    if (path.startsWith('/learn/')) {
+      await page.emulateMedia({ media: 'print' });
+      await expect(page.getByRole('heading', { name: 'Answer key' })).toBeVisible();
+      await expect(page.locator('header')).toBeHidden();
+      await page.emulateMedia({ media: 'screen' });
+    }
     await page.goto('/classes');
   }
   await request.post('/api/attempts', { headers: learner, data: { exerciseId: 'a1-alphabet-ex1', result: 'correct' } });
@@ -135,8 +155,8 @@ test('a teacher confirms a new code and removes a member', async ({ page, reques
 test('classes require sign-in', async ({ page, request }) => {
   await page.goto('/classes');
   await expect(page).toHaveURL(/\/login/);
-  for (const action of ['preview', 'join', 'create', 'assign', 'leave', 'replaceCode', 'removeMember'])
-    expect((await request.post('/classes?/' + action, { form: { name: 'Morning' } })).status()).toBe(401);
+  for (const action of actions)
+    expect((await request.post(action, { form: { name: 'Morning' } })).status(), action).toBe(401);
 });
 
 test('class forms are accessible', { tag: '@a11y' }, async ({ page, request }) => {
@@ -146,4 +166,40 @@ test('class forms are accessible', { tag: '@a11y' }, async ({ page, request }) =
   await page.goto('/classes');
   await expect(page.getByLabel('Due date')).toBeVisible();
   await expectNoA11yViolations(page);
+});
+
+test('all class forms refuse a submission from a stale account', async ({ request }) => {
+  const headers = account();
+  for (const action of actions) {
+    const response = await request.post(action, { headers, form: { name: 'Evening', lh_account: 'another-account' } });
+    expect(response.status(), action).toBe(409);
+  }
+  expect((await (await request.get('/account/export', { headers })).json()).classes).toEqual([]);
+});
+
+test.describe('with the offline app', () => {
+  test.use({ serviceWorkers: 'allow' });
+
+  test('the teacher roster is never saved or replayed offline', async ({ page, context, request }) => {
+    const headers = account();
+    await request.post('/classes?/create', { headers, form: { name: 'Evening group' } });
+    await context.setExtraHTTPHeaders(headers);
+    await page.goto('/classes');
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    const code = await page.getByTestId('code').innerText();
+    const classId = await page.locator('form[action="?/assign"] input[name="classId"]').inputValue();
+    const nickname = 'Private roster member';
+    await request.post('/classes?/join', { headers: account(), form: { code, classId, nickname, agree: 'yes' } });
+    const response = await page.goto('/classes');
+    expect(response?.headers()['cache-control']).toContain('no-store');
+    await expect(page.getByText('Remove ' + nickname, { exact: true })).toBeVisible();
+    await expect(page.getByTestId('save-offline')).toHaveCount(0);
+    expect(await page.evaluate(async () => !!(await caches.match('/classes')))).toBe(false);
+    expect(await (await request.get('/api/offline')).json()).not.toHaveProperty('/classes');
+    await context.setOffline(true);
+    await expect(page.getByTestId('needs-connection')).toBeVisible();
+    await page.goto('/classes', { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    expect(await page.content()).not.toContain(nickname);
+  });
 });

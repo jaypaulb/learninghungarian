@@ -13,12 +13,7 @@
 
   <ul class="mt-6 divide-y divide-line overflow-hidden rounded-xl bg-card shadow-md">
     {#each MENU.overflow as d}
-      {#if d.id === 'classes' && data.user}
-        <li><a href="/classes#join" class={row}>Join a class</a></li>
-        <li><a href="/classes#teach" class={row}>Teach a class</a></li>
-      {:else}
-        <li><a href={d.href} class={row}>{d.label} {#if d.hu}<span lang="hu" class="font-normal text-text-muted">{d.hu}</span>{/if}</a></li>
-      {/if}
+      <li><a href={d.href} class={row}>{d.label} <span lang="hu" class="font-normal text-text-muted">{d.hu}</span></a></li>
     {/each}
     {#if data.user}
       <li><a href="/account" class={row}><span class="whitespace-nowrap">Your account</span> <span class="min-w-0 truncate font-normal text-text-muted">{data.user.email}</span></a></li>

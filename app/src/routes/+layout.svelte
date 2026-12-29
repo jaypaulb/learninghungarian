@@ -71,7 +71,7 @@
             {#each MENU.overflow as d}
               <li>
                 <a href={d.href} aria-current={isCurrent(d.href, path) ? 'page' : undefined} class="{topItem} flex min-h-11 items-center justify-between">
-                  {d.label} {#if d.hu}<span lang="hu" class="font-normal">{d.hu}</span>{/if}
+                  {d.label} <span lang="hu" class="font-normal">{d.hu}</span>
                 </a>
               </li>
             {/each}
