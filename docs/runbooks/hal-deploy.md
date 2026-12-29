@@ -222,6 +222,10 @@ SQL
 
 While the old version runs, what only the newer one has (its pages, new stories and drills) answers "not found".
 
+Put back the audio and pictures the old image expects, before it starts. On the workstation, in a checkout of the old
+revision (printed above), run the first five commands of section 6.5: a recording that was made again since gets its old
+bytes back, and nothing is removed.
+
 Put the old image and compose file back, and start:
 
 ```bash
@@ -239,7 +243,11 @@ used until then, while passwords still can. Remove old `before-` images and back
 
 If the database itself is damaged, or the older image still refuses to start on it, put the dump back as well, after stopping the site and before starting
 it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
-under a new name each time, so this can be repeated:
+under a new name each time, so this can be repeated.
+
+**If spoken replies are on**, first set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`: the site must
+start on the old dump with speech off. The old dump forgets characters that ElevenLabs has charged since, and the
+month's allowance could be spent twice.
 
 ```bash
 admin_sql <<SQL &&
@@ -249,11 +257,10 @@ SQL
   on "docker exec -i postgresql psql -q -v ON_ERROR_STOP=1 -U nyolc -d nyolc < '$BACKUPS/nyolc-$STAMP/nyolc.sql' > /dev/null"
 ```
 
-**If spoken replies are on**, the old dump also forgets characters that ElevenLabs has charged since, and the month's
-allowance could be spent twice. The hard stop is the credit limit of the server's own key at ElevenLabs. As well as that:
+Now start the old image as above. **If spoken replies are on**, reconcile the spending after that start. The hard stop
+is the credit limit of the server's own key at ElevenLabs. As well as that:
 
-1. Before the restore, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the stack's `.env`, so the site starts with speech off.
-2. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
+1. Once the site is up, look up at ElevenLabs the credits that the server's key has used since the first of this
    month (UTC). `eleven_v4_turbo` was charged 48 credits for 200 characters, so this counts 4.2 characters for a credit:
 
    ```bash
@@ -264,7 +271,7 @@ allowance could be spent twice. The hard stop is the credit limit of the server'
    SQL
    ```
 
-3. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
+2. Put the limit back in `.env` and recreate the site (`compose up -d --pull never nyolc`).
 
 ### Rolling back the FSRS release
 
@@ -368,12 +375,12 @@ the loopback settings under [Watching](#watching) first. Check that the selected
    curl -fsS -o /dev/null -D - -r 0-99 "$SITE${CLIP%%\?*}"
    ```
 
-3. Install the cron entry from section 7 once, then start Kuma using the commands under
-   [Watching](#watching). Set up its administrator and alerts over the tunnel. Finish the app
+3. Install the cron entry from section 7 once, then start Kuma with its administrator and monitors, using the
+   commands under [Watching](#watching). Add the alerts over the tunnel. Finish the app
    switch and checks in sections 6 and 5. Confirm the next daily upload and record the
    section 8 restore drill. Keep DNS changes separate.
 
-On rollback, restore the matching release's verified media with the same checksum sync.
+On rollback, restore the matching release's verified media before the old image starts ("Going back", section 6).
 Keep nginx running when the app lacks the files. Only if the app image has the complete
 verified media can it take over both paths by removing the file server and its route.
 
@@ -450,24 +457,44 @@ The stack also dumps every database each night.
 
 The release operator installs `deploy/hal/backup-nyolc.sh` as an executable in the stack folder.
 Run as the stack operator with Docker access, GNU date and rclone. Configure an encrypted rclone remote
-on independent storage. Keep its credentials and encryption keys separately available for disaster recovery.
+on independent storage: the script refuses any other type of remote, because the About page says the storage company
+cannot read the copies. Keep its credentials and encryption keys separately available for disaster recovery.
 Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
 On Google Drive, a copy the script removes stays in the trash for about 30 days, which also allows a wrong removal to be
-undone. The About page counts this in its "up to about twelve weeks". Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false`
-in the same file removes copies for good at once. The About page must then say "for up to eight weeks" again, without the
+undone. The About page counts this in its "roughly twelve weeks". Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false`
+in the same file removes copies for good at once. The About page must then say "for roughly eight weeks" again, without the
 sentence on the trash.
 Test the destination with that account. Allow temporary space for a full compressed database dump.
-Add this line to that operator's crontab, replacing the path, and route cron failures to the owner.
+Add this to that operator's crontab, replacing the path, and route cron failures to the owner.
 
 ```cron
-15 2 * * * cd '<stack-folder>' && . ./secrets/backup.env && export BACKUP_REMOTE && flock -n .backup-nyolc.lock ./backup-nyolc.sh
+15 3 * * * cd '<stack-folder>' && . ./secrets/backup.env && export BACKUP_REMOTE && ./backup-nyolc.sh
 ```
 
+The time is the host's own. The cron of Debian and Ubuntu has no time zone per job and ignores `CRON_TZ`
+(`man 5 crontab`). In the EU the clocks change between 02:00 and 03:00 local time, so 02:15 is missing on one night in
+spring and comes twice on one in autumn. 03:15 comes exactly once every night. In central Europe it is 02:15 or 01:15 UTC,
+the same date as the one the script takes, which is in UTC.
+
 The job takes a full custom-format dump with built-in compression and checks its directory.
-It reads each upload back byte for byte before pruning dated dumps in that folder. Daily keeps the
-latest 14 successful dates, weekly the latest eight UTC Sundays. A second dump on
-the same date is refused before the upload, so the first one stays. Investigate missing dates, mismatches and cron errors
-before retrying. This covers the database including speech clips. Keep the existing deployment backup
+It uploads under a name that does not count (`uploading-…`), reads the copy back byte for byte, gives it its
+final name, and only then prunes dated dumps in that folder. Daily keeps the latest 14 successful dates, weekly the
+latest eight UTC Sundays. Names with a date in the future, or with one that does not exist, are neither counted nor removed.
+The script holds a lock (`.backup-nyolc.lock`, beside it), so a run by hand and the nightly one never overlap.
+Every failure ends with an error and one line, `backup-nyolc <date>: failed at <stage>: <reason>`.
+
+- **A failed upload or read-back** changes no copy that counts. Find the cause and run the script again.
+- **`daily/… exists already: not replaced`:** that day's copy is made. A second dump of the same date never replaces the first.
+- **The weekly copy failed on a Sunday:** run the script again the same UTC day. It checks that day's daily copy and fills
+  the empty weekly place from it, without a new dump. On a later day do that by hand, while the daily copy is still kept
+  (14 days). `--ignore-existing` replaces nothing, and `cmp` prints nothing when the two are the same:
+
+  ```bash
+  sunday=<YYYY-MM-DD>
+  rclone copyto --ignore-existing "$BACKUP_REMOTE/daily/nyolc-$sunday.dump" "$BACKUP_REMOTE/weekly/nyolc-$sunday.dump"
+  cmp <(rclone cat "$BACKUP_REMOTE/daily/nyolc-$sunday.dump") <(rclone cat "$BACKUP_REMOTE/weekly/nyolc-$sunday.dump")
+  ```
+ This covers the database including speech clips. Keep the existing deployment backup
 for images and configuration, and recover media from the asset bundles.
 
 ## 8. Restore drill
@@ -515,17 +542,31 @@ Drill record (the counts stay in the private operations log):
   local drill and starting the release on the restored database passed.
 - Production: date (UTC) ______, dump date ______, explanation of differences ______, result ______.
 
-**Disaster recovery requires owner approval.** Stop writes and keep the damaged database as in section 6.
-Use the drill download and restore into a fresh database as above. If the original is lost, recreate the
-role first (section 2) and compare with the last recorded counts. With the app stopped and connections
-closed, use `admin_sql` to rename the damaged database as in section 6 if present, then
-`ALTER DATABASE "<verified-scratch-name>" RENAME TO nyolc;` instead of creating an empty database.
-Skip scratch cleanup. Restore the matching app release and configuration, reconcile speech spending
-(section 6), start the app and run section 5. Changes since the snapshot may be lost.
+**Disaster recovery requires owner approval.** Changes since the snapshot are lost. In this order:
+
+1. Stop the site: `on 'docker stop nyolc'`. If spoken replies are on, set `NYOLC_SPEECH_MONTHLY_CHARACTERS=0` in the
+   stack's `.env`.
+2. If the whole database server is lost, run section 2 first. It makes the role, and also an empty database `nyolc`.
+3. On the stack host, restore the newest copy into a scratch database with the first block of the drill above. Compare
+   its counts with the live database, or with the last recorded ones. Do not run the clean-up.
+4. Back in the workstation shell of section 1, move whatever is called `nyolc` now (the damaged database, or the empty
+   one of step 2) out of the way, and put the scratch database in its place:
+
+   ```bash
+   SCRATCH=nyolc_drill_<date>_<time>   # the name that step 3 printed
+   admin_sql <<SQL
+   ALTER DATABASE nyolc RENAME TO "nyolc_damaged_$(date +%Y%m%d_%H%M%S)";
+   ALTER DATABASE "$SCRATCH" RENAME TO nyolc;
+   SQL
+   ```
+
+5. Restore the matching media (section 6.5), configuration and image, start the site, and run section 5.
+6. If spoken replies are on, reconcile the spending as at the end of "Going back" in section 6.
 
 ### Local deployment backup drill
 
-Loads a dump into a database of its own and removes it again. The live database is not touched.
+Loads a dump into a database of its own and removes it again. The live database is not touched. The off-site drill ran
+on the stack host: leave that shell, and run this one in the workstation shell of section 1.
 
 ```bash
 admin_sql <<<'CREATE DATABASE nyolc_restore OWNER nyolc;'
@@ -673,17 +714,37 @@ then deploy, copy the files (6.5), import (sections 10 and 11) and run the comma
 
 Set `KUMA_LOOPBACK` to the IPv4 loopback address in the stack environment. Choose a free
 `KUMA_PORT` (default 3001). It keeps its data in SQLite, in `appdata/nyolc-uptime-kuma` of the stack folder.
-The dashboard is local to the host. Tunnel to that port over SSH,
-create the administrator on first access and keep the data directory on local persistent storage.
+Keep that folder on local persistent storage. The dashboard is local to the host: open it through an SSH tunnel to that port.
 
-```bash
-put deploy/hal/uptime-kuma.yml "$SERVICES/uptime-kuma.yml"
-on "bash -s -- '$COMPOSE_FILE' uptime-kuma" < deploy/hal/add-include.sh
-compose up -d uptime-kuma
+**The first visitor of a new Uptime Kuma becomes its administrator.** So the last command below starts it and creates the
+administrator and the monitors at once, with `deploy/hal/uptime-kuma-monitors.mjs`. First write the monitors to a
+file outside the repository, because it names internal services:
+
+```json
+[
+  { "name": "Site health", "url": "https://<site>/health", "keyword": "\"db\":\"ok\"" },
+  { "name": "A recording", "url": "https://<site>/audio/f/<filename>.mp3" }
+]
 ```
 
-In Uptime Kuma create HTTP GET monitors every minute with two retries. Require 200 and check
-the expected body. Replace placeholders with published paths and configured internal service URLs.
+```bash
+MONITORS_FILE=~/.config/magyarul-monitors.json
+read -rsp 'New password for the administrator "magyarul" (16 characters or more): ' KUMA_PASSWORD; echo
+put deploy/hal/uptime-kuma.yml "$SERVICES/uptime-kuma.yml"
+on "bash -s -- '$COMPOSE_FILE' uptime-kuma" < deploy/hal/add-include.sh
+compose up -d uptime-kuma && {
+  KUMA_PASSWORD=$KUMA_PASSWORD node -p '"Object.assign(process.env, " + JSON.stringify({ KUMA_USER: "magyarul",
+    KUMA_PASSWORD: process.env.KUMA_PASSWORD, WAIT: "1", MONITORS: fs.readFileSync(process.argv[1], "utf8") }) + ");"' "$MONITORS_FILE"
+  cat deploy/hal/uptime-kuma-monitors.mjs
+} | on 'docker exec -i uptime-kuma node --input-type=module -'
+```
+
+It must print `administrator created`, a line for each monitor, and then their states. It is safe to repeat with the
+same password: it adds only what is missing. The password travels on standard input, so it is in no command line,
+file or container setting. Keep it in the owner's password store.
+
+Every monitor asks once a minute, with two retries, and wants an answer in the 200s. A `keyword` must be in the body.
+Watch these, with published paths and the configured internal service URLs:
 
 - `$SITE/health` with `"db":"ok"`, and `$SITE/` with the site title.
 - `$SITE/learn/<lesson-id>` and `$SITE/read/<story-id>` with their titles.
