@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { houseExampleIsCertain } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
@@ -140,9 +141,7 @@ test('a word’s page has its meanings, a credited example, its lesson, its gram
   await expect(noun).toContainText('our estimate');
   await expect(noun.getByRole('link', { name: 'Dictionary data from Wiktionary' })).toHaveAttribute('href', /en\.wiktionary\.org\/wiki\/h%C3%A1z/);
 
-  // The links of the corpus are certain only with the full dictionary, the one that has "macska": with the sample every sentence is a suggestion.
-  const full = (await page.request.get('/dictionary/macska')).ok();
-  await expect(noun.getByTestId('suggested')).toHaveCount(full ? 0 : 1);
+  await expect(noun.getByTestId('suggested')).toHaveCount((await houseExampleIsCertain()) ? 0 : 1);
   const example = noun.getByTestId('example').first();
   await expect(example.locator('[lang="hu"]').first()).toContainText(/ház/i);
   const sources = example.locator('a[href^="https://tatoeba.org/en/sentences/show/"]');

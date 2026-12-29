@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
@@ -16,7 +17,7 @@ const bar = (page: Page) => page.getByTestId('session-bar');
 
 /** One review due, a finished lesson, and the alphabet lesson done up to exercise 5. */
 async function partWay(page: Page) {
-  await answer(page, 'a1-smoke-test-ex1', 'wrong');
+  await answer(page, FLIP_EXERCISE, 'wrong');
   for (let n = 1; n <= 8; n++) await answer(page, `a1-greetings-ex${n}`);
   for (let n = 1; n <= 5; n++) await answer(page, `a1-alphabet-ex${n}`);
 }
