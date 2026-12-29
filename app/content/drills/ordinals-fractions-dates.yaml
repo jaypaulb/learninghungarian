@@ -2,7 +2,7 @@ id: drill-ordinals-fractions-dates
 title: "Third floor, 28 December"
 skill: numbers
 level: B2
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Numerals”"
@@ -65,8 +65,8 @@ frames:
     ask: choice
     hu: "___ költöztem Budapestre."
     en: "I moved to Budapest in 2020."
-    options: ["Kétezer-húszban", "Kétezer-húszon", "Kétezer-húszkor"]
-    answer: "Kétezer-húszban"
+    options: ["Kétezerhúszban", "Kétezerhúszon", "Kétezerhúszkor"]
+    answer: "Kétezerhúszban"
     why: "In a year: -ban or -ben."
   - id: ten-per-cent
     ask: choice

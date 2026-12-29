@@ -4,7 +4,7 @@ title: "I won’t write it: when the prefix moves"
 summary: "The prefix stands before the verb, as in megírom, but nem, a question word or a command usually sends it behind: Nem írom meg."
 level: B2
 skill: verbal-prefix-position
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
@@ -24,6 +24,7 @@ hungarianInEnglish:
   - "Elolvasom a könyvet"
   - "Olvasd el!"
   - "Szeretek korán felkelni"
+  - "Fel szeretnék kelni korán"
   - "Nem értek egyet"
   - "Már elolvastam a könyvet"
 blocks:
@@ -43,9 +44,10 @@ blocks:
     payload:
       text: >-
         With akar, tud, fog, kell, lehet and a few more, the prefix usually jumps in front of
-        them. If nem or a question word already stands there, it stays on the -ni form. Szeret
-        (like) never takes the prefix in front of it: Szeretek korán felkelni (I like getting up
-        early).
+        them. If nem or a question word already stands there, it stays on the -ni form. After
+        szeret (like) it stays there too: Szeretek korán felkelni (I like getting up early). But
+        szeretnék (I would like) behaves like akar (want): Fel szeretnék kelni korán (I would like
+        to get up early).
   - type: prose
     payload:
       text: >-
