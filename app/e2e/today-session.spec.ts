@@ -80,13 +80,15 @@ test('a session from Start to the summary', { tag: '@a11y' }, async ({ page }) =
   await expectNoA11yViolations(page);
   await shots(page, 'P16', 'summary');
 
-  const [day] = await daily(page);
-  expect(day).toMatchObject({ reviews: 1, stories: 1 });
-  expect(day.minutes).toBeLessThanOrEqual(17);
+  // The review and the story can fall on opposite sides of midnight UTC.
+  const days: { reviews: number; stories: number; activeMs: number }[] = await daily(page);
+  expect(days.reduce((n, d) => n + d.reviews, 0)).toBe(1);
+  expect(days.reduce((n, d) => n + d.stories, 0)).toBe(1);
+  expect(Math.floor(days.reduce((n, d) => n + d.activeMs, 0) / 60_000)).toBeLessThanOrEqual(17);
   // Opened again, it adds nothing, and Today offers a new session.
   await page.reload();
   await expect(summary).toContainText('17 minutes of study');
-  expect(await daily(page)).toEqual([day]);
+  expect(await daily(page)).toEqual(days);
   await page.getByRole('link', { name: 'Back to Today' }).click();
   await expect(page.getByRole('link', { name: 'Start' })).toBeVisible();
 });
