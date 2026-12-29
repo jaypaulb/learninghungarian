@@ -1,6 +1,6 @@
 id: a1-accusative
 title: "The accusative (-t): marking the object"
-version: 3
+version: 4
 position: 3
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Mark direct objects with -t
   - Insert the right linking vowel (házat, kertet, könyvet)
   - Order a coffee, buy a ticket — real object sentences
-skills: [reading, writing]
+skills: [reading, writing, speaking]
 minutes: 30
 prerequisites: [a1-nouns-articles]
 sources:
@@ -115,8 +115,15 @@ exercises:
           answer: "t"
           after: "!"
           translation: "Here you are! Thank you for the purchase!"
+  - id: ex9
+    type: speaking
+    srs: ["grammar:accusative-t"]
+    payload:
+      promptText: "Kérek egy kávét és két almát."
+      expected: "Kérek egy kávét és két almát."
+      translation: "I'd like a coffee and two apples."
 links:
-  stories: [story-halat-kerek]
+  stories: [story-halat-kerek, story-a-konyvtarban, story-a-leves]
   grammar: [accusative]
   drills: [drill-accusative]
   scenarios: [a1-coffee]
