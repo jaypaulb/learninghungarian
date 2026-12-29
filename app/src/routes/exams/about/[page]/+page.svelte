@@ -29,6 +29,10 @@
     </section>
   {/each}
 
+  {#if about.slug === 'cultural-knowledge'}
+    <p class="mt-8"><a href="/exams/cultural-knowledge" class="font-semibold text-action underline">Study the six topics</a></p>
+  {/if}
+
   <section class="mt-8 rounded-lg border border-line bg-card p-4">
     <h2 class="font-semibold text-text-strong">Official sources</h2>
     <p class="mt-1 text-sm text-text-muted">Rules change, so check the official pages.</p>

@@ -1,0 +1,180 @@
+id: story-csomag-a-postan
+title: "Csomag a postán"
+titleEn: "A parcel at the post office"
+level: A2
+series: real-life
+register: formal
+position: 3
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "csomag", "értesítés", "aláír", "illat", "kolbász" ]
+newGrammar: [ "causal-final" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Egy csomagért jöttem. Itt az értesítés."
+    en: "Good afternoon! I'm here for a parcel. Here's the notice."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "csomagért", g: "parcel + for", lemma: "csomag", parts: ["csomag", "ért"] }
+      - { t: "jöttem", g: "I came", lemma: "jön" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "értesítés", g: "notification slip", lemma: "értesítés" }
+  - id: s2
+    hu: "Jó napot! Egy pillanat, megnézem. Van igazolványa?"
+    en: "Good afternoon! One moment, I'll have a look. Do you have any ID?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "pillanat", g: "moment", lemma: "pillanat" }
+      - { t: "megnézem", g: "I'll look at it", lemma: "megnéz", parts: ["megnéz", "em"] }
+      - { t: "Van", g: "have", lemma: "van" }
+      - { t: "igazolványa", g: "your ID (polite)", lemma: "igazolvány", parts: ["igazolvány", "a"] }
+  - id: s3
+    hu: "Igen, tessék."
+    en: "Yes, here you are."
+    speaker: b
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "tessék", g: "here you are", lemma: "tessék" }
+  - id: s4
+    hu: "Köszönöm. Nagy a csomag?"
+    en: "Thank you. Is it a big parcel?"
+    speaker: a
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csomag", g: "parcel", lemma: "csomag" }
+  - id: s5
+    hu: "Nem tudom. A nagymamám küldte."
+    en: "I don't know. My grandmother sent it."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymamám", g: "my grandmother", lemma: "nagymama", parts: ["nagymamá", "m"] }
+      - { t: "küldte", g: "sent it", lemma: "küld", parts: ["küld", "t", "e"] }
+  - id: s6
+    hu: "Á, megvan! Ez nagyon nehéz. Itt kell aláírni."
+    en: "Ah, here it is! It's very heavy. You need to sign here."
+    speaker: a
+    tokens:
+      - { t: "Á", g: "ah", sound: true }
+      - { t: "megvan", g: "here it is, found it", lemma: "megvan" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nehéz", g: "heavy", lemma: "nehéz" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "aláírni", g: "to sign", lemma: "aláír", parts: ["aláír", "ni"] }
+  - id: s7
+    hu: "Itt?"
+    en: "Here?"
+    speaker: b
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+  - id: s8
+    hu: "Igen, ott. Köszönöm. És nagyon jó illata van!"
+    en: "Yes, there. Thank you. And it smells very good!"
+    speaker: a
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "illata", g: "its smell", lemma: "illat", parts: ["illat", "a"] }
+      - { t: "van", g: "has", lemma: "van" }
+  - id: s9
+    hu: "Tényleg! Akkor már tudom: a nagymamám kolbászt küldött!"
+    en: "It does! Now I know: my grandmother has sent sausage!"
+    speaker: b
+    tokens:
+      - { t: "Tényleg", g: "really", lemma: "tényleg" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamám", g: "my grandmother", lemma: "nagymama", parts: ["nagymamá", "m"] }
+      - { t: "kolbászt", g: "sausage (object)", lemma: "kolbász", parts: ["kolbász", "t"] }
+      - { t: "küldött", g: "sent", lemma: "küld", parts: ["küld", "ött"] }
+  - id: s10
+    hu: "Kolbászt? Az egész posta reggel óta éhes!"
+    en: "Sausage? The whole post office has been hungry since this morning!"
+    speaker: a
+    tokens:
+      - { t: "Kolbászt", g: "sausage (object)", lemma: "kolbász", parts: ["Kolbász", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "posta", g: "post office", lemma: "posta" }
+      - { t: "reggel", g: "morning", lemma: "reggel", pos: "noun" }
+      - { t: "óta", g: "since", lemma: "óta" }
+      - { t: "éhes", g: "hungry", lemma: "éhes" }
+  - id: s11
+    hu: "Értem. Van itt egy kés?"
+    en: "I see. Is there a knife here?"
+    speaker: b
+    tokens:
+      - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kés", g: "knife", lemma: "kés" }
+  - id: s12
+    hu: "Van. És kenyér is!"
+    en: "There is. And bread too!"
+    speaker: a
+    tokens:
+      - { t: "Van", g: "there is", lemma: "van" }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "kenyér", g: "bread", lemma: "kenyér" }
+      - { t: "is", g: "also", lemma: "is" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki küldte a csomagot?"
+      options: [ "A férfi anyja", "A férfi nagymamája", "A posta" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen a csomag?"
+      options: [ "Nagyon nehéz", "Nagyon kicsi", "Nagyon régi" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "A férfi szerint mi van a csomagban?"
+      options: [ "Könyv", "Ruha", "Kolbász" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kér a férfi a végén?"
+      options: [ "Egy kést", "Egy tollat", "Egy könyvet" ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Egy csomagért jöttem.", en: "I'm here for a parcel." }
+  - { n: 2, hu: "Van igazolványa?", en: "Do you have any ID?" }
+  - { n: 3, hu: "Itt kell aláírni.", en: "You need to sign here." }
+  - { n: 4, hu: "Egy pillanat, megnézem.", en: "One moment, I'll have a look." }
