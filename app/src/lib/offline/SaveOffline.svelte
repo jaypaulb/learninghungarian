@@ -1,7 +1,7 @@
 <!-- “Save for offline” on a lesson or a story. Use it inside {#key path}. -->
 <script lang="ts">
   import { t } from '$lib/i18n';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { page } from '$app/stores';
   import { env } from '$env/dynamic/public';
   import { NOBODY } from '$lib/account-marker';
@@ -10,7 +10,7 @@
   import { megabytes } from './audio';
   import type { SavedPage } from './db';
   import { NotSaved, savedPages, savePage } from './pages';
-  import { NEEDS_CONNECTION, offline, savedHere } from './status';
+  import { NEEDS_CONNECTION, offline, refreshed, savedHere } from './status';
 
   let {
     path,
@@ -36,8 +36,13 @@
   onMount(async () => {
     possible = OFFLINE && 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
     if (!possible) return;
-    saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined);
+    await look();
     ready = true;
+  });
+  const look = async () => void (saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined));
+  // Saved in another language, it counts again once it has been replaced.
+  $effect(() => {
+    if ($refreshed && untrack(() => ready && !saved)) void look();
   });
 
   async function save() {
@@ -63,7 +68,7 @@
 </script>
 
 {#if possible}
-  <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-testid="save-offline">
+  <div lang={$t.own} class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" data-testid="save-offline" data-title={title} data-title-en={titleEn}>
     <!-- Not `disabled` once pressed, which would drop the focus. -->
     <button
       type="button"

@@ -15,6 +15,7 @@ export default {
     return {
       title: t('Your cultural knowledge exam'),
       action: next ? t('Topic: {topic}', { topic: next.title.en }) : t('Sit a mock exam'),
+      course: next && { text: next.title.en },
       href: `/exams/cultural-knowledge${next ? `/${next.id}` : '#mocks'}`
     };
   }

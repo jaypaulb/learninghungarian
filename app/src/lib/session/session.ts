@@ -2,10 +2,19 @@
 // carry its id in their address. What the learner answers and reads is saved by those pages, as always.
 
 import { isSwitchedOff } from '$lib/features';
-import type { Translate } from '$lib/i18n';
+import { around, type Translate } from '$lib/i18n';
 
-/** One step of the plan. `hu` and `en`: a Hungarian title after the name, and its meaning. */
-export type Step = { kind: 'review' | 'lesson' | 'story' | 'speaking'; name: string; hu?: string; en?: string; href: string; minutes: number };
+/**
+ * What StepName.svelte makes a step's name from. Never the name itself: the browser keeps the steps, and
+ * the learner can choose another language before the session is over. `titles`: of the lesson, by language.
+ */
+export type StepName =
+  | { kind: 'review'; reviews: number; /** There are more than these today. */ more: boolean }
+  | { kind: 'lesson'; titles: Record<string, string>; /** It starts with the explanation. */ explanation: boolean; exercises: { n: number; first: number; last: number } }
+  | { kind: 'story'; hu: string; en: string }
+  | { kind: 'speaking'; titles: Record<string, string> };
+/** One step of the plan. */
+export type Step = StepName & { href: string; minutes: number };
 /** From and to, in milliseconds of the server's clock. */
 export type Segment = [number, number];
 export type Summary = { minutes: number; reviews: number; exercises: number; stories: number; words: number };
@@ -30,7 +39,8 @@ export type Session = {
 /** The session lengths offered, in minutes. */
 export const LENGTHS = [10, 20, 30];
 export const MAX_SEGMENTS = 500;
-const KEY = 'lh.session';
+/** Named anew when what a step holds changes, so that a session from before is not read. */
+const KEY = 'lh.session.2';
 /** Without a tap, a key, a scroll or a sound for this long, the time since the last one is not counted. */
 const IDLE_MS = 5 * 60_000;
 /** After this long, a session that was left is not offered again. */
@@ -105,6 +115,28 @@ export async function startSession(userId: string, steps: Step[]): Promise<Sessi
   const now = Date.now() + offset;
   const session: Session = { id: crypto.randomUUID(), userId, start: started?.start, steps, at: 0, offset, segments: [[now, now]] };
   return saveSession(session) ? session : null;
+}
+
+/** "exercises 6 to 10", or how many and from where if some in between are done. */
+function range({ n, first, last }: { n: number; first: number; last: number }, t: Translate): string {
+  if (n === 1) return t('exercise {n}', { n: first });
+  if (last - first === n - 1) return t('exercises {first} to {last}', { first, last });
+  return t('{n} exercises, from number {first}', { n, first });
+}
+
+/** The name of a step in the language of `t`, in pieces: a title is marked with the language it is in, `lang`. */
+export function stepName(step: StepName, t: Translate): { text: string; lang?: string }[] {
+  if (step.kind === 'review') {
+    const reviews = step.reviews === 1 ? t('1 review') : t('{n} reviews', { n: step.reviews });
+    return [{ text: step.more ? t('{reviews} in this session', { reviews }) : reviews }];
+  }
+  if (step.kind === 'story') return [{ text: `${t('Story:')} ` }, { text: step.hu, lang: 'hu' }, { text: ' (' }, { text: step.en, lang: t.of() }, { text: ')' }];
+  const [before, after] =
+    step.kind === 'speaking'
+      ? around(t, /* i18n */ 'Speaking: a phrase from {title}', 'title')
+      : around(t, step.explanation ? /* i18n */ 'Lesson: {title}, the explanation and {exercises}' : /* i18n */ 'Lesson: {title}, {exercises}', 'title', { exercises: range(step.exercises, t) });
+  const translated = Object.hasOwn(step.titles, t.lang);
+  return [{ text: before }, { text: step.titles[translated ? t.lang : 'en'], lang: t.own && (translated ? t.lang : 'en') }, { text: after }];
 }
 
 export const about = (minutes: number, t: Translate) => t('about {n} min', { n: Math.max(1, Math.round(minutes)) });

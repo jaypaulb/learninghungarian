@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import { page } from '$app/stores';
+  import InEnglish from '$lib/content/InEnglish.svelte';
   import Meta from '$lib/seo/Meta.svelte';
   let { data } = $props();
   const statusLabel: Record<string, { text: string; cls: string }> = {
@@ -64,13 +65,14 @@
       {/if}
       {#each tier.modules as mod}
         <div class="mt-4 rounded-xl bg-white p-6 shadow-md">
-          <h3 lang={mod.lang} class="text-lg font-semibold text-slate-700">{mod.title}</h3>
-          {#if mod.description}<p lang={mod.lang} class="mt-1 text-sm text-slate-600">{mod.description}</p>{/if}
+          <h3 lang={$t.of(mod.textLang)} class="text-lg font-semibold text-slate-700">{mod.title}</h3>
+          {#if !mod.textLang || (mod.description && !mod.description.textLang) || mod.lessons.some((l) => !l.textLang)}<InEnglish />{/if}
+          {#if mod.description}<p lang={$t.of(mod.description.textLang)} class="mt-1 text-sm text-slate-600">{mod.description.text}</p>{/if}
           <ul class="mt-3 divide-y divide-slate-100">
             {#each mod.lessons as lesson}
               <li class="flex items-center justify-between gap-3 py-3">
                 <span>
-                  <a href="/learn/{lesson.id}" lang={lesson.lang} class="text-teal-700 hover:underline">{lesson.title}</a>
+                  <a href="/learn/{lesson.id}" lang={$t.of(lesson.textLang)} class="text-teal-700 hover:underline">{lesson.title}</a>
                   {#if lesson.progress === 'completed'}<span class="ml-1 text-success" title={$t('completed')}>✓<span class="sr-only">{$t('completed')}</span></span>
                   {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-strong" title={$t('in progress')}>…<span class="sr-only">{$t('in progress')}</span></span>{/if}
                 </span>

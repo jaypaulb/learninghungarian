@@ -5,7 +5,7 @@ import { record, tooMany } from '$lib/server/auth/rate-limit';
 import { resolveUser } from '$lib/server/auth/resolve-user';
 import { refuseOtherAccount } from '$lib/server/auth/account-marker';
 import { syncAccountMarker } from '$lib/server/auth/session';
-import { chosenLanguage } from '$lib/server/i18n';
+import { chosenLanguage, syncShownLanguage } from '$lib/server/i18n';
 import { linkCourseWords } from '$lib/server/words/link';
 
 const MULTIPART = 'multipart/form-data';
@@ -138,6 +138,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.user = await resolveUser(event);
     event.locals.accountMarker = await syncAccountMarker(event.cookies, event.locals.user?.id);
     event.locals.lang = await chosenLanguage(event.locals.user?.id, event.cookies);
+    syncShownLanguage(event.cookies, event.locals.lang);
     await refuseOtherAccount(event.request, event.route.id, event.locals.accountMarker);
   } else {
     event.locals.user = null;

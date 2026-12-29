@@ -6,10 +6,11 @@
   import type { SelfGrade } from '$lib/engine/scheduler';
   import { newAnswerEvent, type AnswerEvent } from '$lib/engine/send-answer';
   import AudioButton from './AudioButton.svelte';
+  import Marked from '$lib/content/Marked.svelte';
   import HuText from '$lib/word/HuText.svelte';
   import GradeButtons from './GradeButtons.svelte';
 
-  let { payload, onResult }: { payload: { front: string; back: string; audioUrl?: string }; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
+  let { payload, langs = {}, help, onResult }: { payload: { front: string; back: string; audioUrl?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event: AnswerEvent) => void } = $props();
 
   let flipped = $state(false);
   let graded = $state(false);
@@ -35,7 +36,7 @@
     <div class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center">
       <span class="text-lg font-semibold text-slate-700" lang="hu"><HuText text={payload.front} /></span>
       <span class="mx-2 text-slate-600">=</span>
-      <span class="text-lg text-teal-700">{payload.back}</span>
+      <span class="text-lg text-teal-700"><Marked text={payload.back} {help} /></span>
     </div>
   {:else}
     <button
@@ -45,7 +46,7 @@
     >
       <span class="sr-only">{$t('flip card:')}</span>
       {#if flipped}
-        <span class="text-lg font-semibold text-slate-700">{payload.back}</span>
+        <span class="text-lg font-semibold text-slate-700"><Marked text={payload.back} {help} /></span>
       {:else}
         <span class="text-lg font-semibold text-slate-700" lang="hu">{payload.front}</span>
         <span class="mt-1 block text-xs font-normal text-slate-600">{$t('tap to reveal')}</span>

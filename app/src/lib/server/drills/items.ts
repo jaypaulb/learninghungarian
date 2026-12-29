@@ -63,7 +63,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
       const said = { sentence: hu, translation: en };
       const items: NewItem[] = [{ filler: value ?? hu, exercise: { type: 'listening', payload: heard }, ...said }];
       if (frame.write) {
-        const payload = { prompt: `${en} in words: ${SLOT}`, answer: hu, quantity: { ...quantity!, wordsOnly: true }, wide: true };
+        const payload = { prompt: `${en} in words: ${SLOT}`, answer: hu, quantity: { ...quantity!, wordsOnly: true }, wide: true, lang: { prompt: 'en' } };
         items.push({ filler: `write-${value}`, exercise: { type: 'fill_blank', payload }, ...said });
       }
       return items;
@@ -76,7 +76,7 @@ const ITEMS: { [A in DrillFrame['ask']]: (frame: FrameOf<A>, forms: FormRow[], c
         filler: bare(frame.answer) || frame.answer,
         exercise: {
           type: 'mcq',
-          payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en }
+          payload: { prompt: fillSlot(frame.hu, frame.answer, SLOT), options, correctIndex: options.indexOf(frame.answer), translation: frame.en, lang: { prompt: 'hu', options: 'hu' } }
         },
         sentence: fillSlot(frame.hu, frame.answer),
         translation: frame.en

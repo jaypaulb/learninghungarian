@@ -887,7 +887,7 @@ The lessons explain Hungarian in English. `app/i18n/<language>/` holds the same 
 ```
 app/i18n/de/
 ├── interface.yaml              # menus, buttons, messages: English text -> German
-├── course.yaml                 # titles of modules and lessons, descriptions of modules
+├── course.yaml                 # titles of modules and lessons, descriptions of modules, names of skills
 ├── lessons/a1-numbers.yaml     # one file per lesson, by the lesson's id
 └── assessments/a1-assessment.yaml
 ```
@@ -903,17 +903,20 @@ strings:
 ```
 
 - **The app reads these files itself.** They are not imported, so a translation needs no new `version` of the lesson and no database change. It takes effect with the next build.
-- **What has no translation is shown in English.** The same goes for a translation whose `en` is no longer what the lesson says: it is out of date, and the learner gets the correct English instead. An exercise is shown in one language only: if one of its texts is out of date, all of it is in English, so that no choice stands out.
+- **What has no translation is shown in English.** The same goes for a translation whose `en` is no longer what the lesson says: it is out of date, and the learner gets the correct English instead. A teaching block, an exercise and the list of objectives are each shown in one language only: if one of its texts is missing, out of date or wrong, all of it is in English, so that no choice stands out, and the page says so at that place.
 - **`npm run i18n:check` says what is missing, out of date or wrong.** It fails for a mistake: a gap `___` that got lost, two choices that became the same, a Hungarian word that disappeared, Hungarian that was changed in a table column. The unit tests run the same check. Missing and out-of-date texts are only reported (`-- --strict` fails on them too).
 - **`npm run i18n:check -- add de a2-definite-conjugation`** writes a lesson's texts with an empty `de:` to fill in, and keeps what is there. `course`, `interface` and `a1-assessment` work in place of a lesson's id.
 - **After changing English**, correct the translation as well, or run the check and leave it out of date: set `en` to the new text only when the translation says the same again.
-- **`reviews`** lists who checked the file, `[]` for nobody. Every translated page says that it is machine-translated and has not been checked by a native speaker. That line may go only when a native speaker has checked everything it stands on.
+- **`reviews`** lists who checked the file, `[]` for nobody. Every page says to someone who chose the language that it is machine-translated and has not been checked by a native speaker. That line may go only when a native speaker has checked everything it stands on.
 
 How to write German:
 
 - Say `du` to the learner, everywhere. Quotation marks are „…“.
-- Compare sounds with German, not with English: `s` is like „sch“ in „Schiff“, `sz` like „ß“ in „Straße“. The right choice of an exercise must stay right, and the wrong ones wrong.
+- Compare sounds with German, not with English: `s` is like „sch“ in „Schiff“, `sz` like „ß“ in „Fuß“. A short vowel is like the long German one, only short: German „mit“, „Motto“ and „können“ have other vowels. The right choice of an exercise must stay right, and the wrong ones wrong.
+- Say „Prädikat“, „konjugieren“, „Digraph“ and „Nullkopula“, and state a rule by what a word does in the sentence, not by where it stands.
 - In a Hungarian sentence with a note, only the note changes: `a ház___ (in the house)` becomes `a ház___ (im Haus)`.
+
+A text with `{n}` must be right for 1 as well: one translation per plural form, as below, or wording that needs none.
 
 **A further language** is a further folder: `mkdir app/i18n/uk`, then `add uk interface`, `add uk course` and `add uk <lesson>` for each. The choice in the footer shows every folder. A language with more than two plural forms gives a text with `{n}` one translation per form:
 

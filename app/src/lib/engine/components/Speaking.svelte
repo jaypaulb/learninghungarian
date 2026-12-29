@@ -12,8 +12,9 @@
   let {
     payload,
     exerciseId,
+    help,
     onResult
-  }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
+  }: { payload: Payload; exerciseId: string; help?: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
 
   let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'unavailable' | 'error'>('idle');
   let unavailable = $state('');
@@ -94,7 +95,7 @@
     <p class="text-sm font-semibold text-slate-600">🎤 {$t('Say it out loud:')}</p>
   </div>
   <p class="mt-1 text-lg font-semibold text-slate-700" lang="hu">{payload.promptText}</p>
-  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p lang={help} class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
 
   <div class="mt-2 flex flex-wrap items-center gap-3">
     {#if phase !== 'unsupported' && phase !== 'denied' && phase !== 'signin'}

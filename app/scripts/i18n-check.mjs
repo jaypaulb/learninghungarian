@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stringify } from 'yaml';
-import { contentTypes, loadYaml } from './content-types.mjs';
+import { contentTypes, loadSkills, loadYaml } from './content-types.mjs';
 import { interfaceTexts, mistakes, same, slots, translatable } from './i18n.mjs';
 
 const app = fileURLToPath(new URL('..', import.meta.url));
@@ -37,7 +37,8 @@ export function wanted() {
       'course',
       [
         ...modules.flatMap((/** @type {any} */ m) => [...field(`modules[${m.id}].title`, m.title), ...field(`modules[${m.id}].description`, m.description)]),
-        ...lessons.flatMap((/** @type {any} */ l) => field(`lessons[${l.id}].title`, l.title))
+        ...lessons.flatMap((/** @type {any} */ l) => field(`lessons[${l.id}].title`, l.title)),
+        ...loadSkills(join(app, 'content')).flatMap((s) => field(`skills[${s.id}].name`, s.name))
       ]
     ],
     ...assessments.map((/** @type {any} */ a) => [`assessments/${a.id}`, [...field('title', a.title), ...field('description', a.description), ...translatable(a)]]),

@@ -3,25 +3,30 @@
   import { flushSync } from 'svelte';
   import { t } from '$lib/i18n';
   import { COURSE_NOTICE } from './notice';
-  import { question } from './question';
+  import InEnglish from './InEnglish.svelte';
+  import Marked from './Marked.svelte';
+  import { question, type Piece } from './question';
 
-  let { path, exercises }: { path: string; exercises: { type: string; payload: unknown }[] } = $props();
+  let { path, exercises }: { path: string; exercises: { type: string; payload: unknown; textLang?: string }[] } = $props();
   const printing = new MediaQuery('print');
   let preview = $state(false);
 </script>
 
 <svelte:window onbeforeprint={() => flushSync(() => { preview = true; })} onafterprint={() => (preview = false)} />
 
-<div class="hidden print:block">
+{#snippet piece(p: Piece, help?: string)}{#if p.lang === 'own'}{p.text}{:else}<Marked {...p} {help} />{/if}{/snippet}
+
+<div lang={$t.own} class="hidden print:block">
   {#if (printing.current || preview) && exercises.length}
-    {@const questions = exercises.map((e) => question(e, $t))}
+    {@const questions = exercises.map((e) => ({ ...question(e, $t), textLang: e.textLang, help: $t.of(e.textLang) }))}
     <h2 class="mt-5 text-lg font-semibold">{$t('Practice')}</h2>
     <ol class="list-decimal pl-6">
       {#each questions as q}
         <li class="mt-4 break-inside-avoid">
-          <p class="whitespace-pre-line">{q.prompt}</p>
-          {#if q.hint}<p class="text-sm italic">{q.hint}</p>{/if}
-          {#if q.choices}<p>{q.choices.join('  ·  ')}</p>{/if}
+          <InEnglish textLang={q.textLang} />
+          <p class="whitespace-pre-line">{#each q.prompt as p}{@render piece(p, q.help)}{/each}</p>
+          {#if q.hint}<p lang={q.help} class="text-sm italic">{q.hint}</p>{/if}
+          {#if q.choices}<p>{#each q.choices as p, i}{i ? '  ·  ' : ''}{@render piece(p, q.help)}{/each}</p>{/if}
           <div class="h-9 border-b border-current"></div>
         </li>
       {/each}
@@ -29,7 +34,7 @@
     <section class="break-before-page">
       <h2 class="text-lg font-semibold">{$t('Answer key')}</h2>
       <ol class="mt-3 list-decimal space-y-2 pl-6">
-        {#each questions as q}<li class="break-inside-avoid">{q.answer}</li>{/each}
+        {#each questions as q}<li class="break-inside-avoid">{@render piece(q.answer, q.help)}</li>{/each}
       </ol>
     </section>
   {/if}

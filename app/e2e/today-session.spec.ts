@@ -102,9 +102,9 @@ for (const size of [{ width: 390, height: 844 }, { width: 1280, height: 800 }])
     await expect(bar(page)).toBeVisible();
     // The plan chooses its own story, so this session is given the one with questions and new words.
     const address = await page.evaluate(() => {
-      const session = JSON.parse(sessionStorage.getItem('lh.session')!);
-      session.steps = [{ kind: 'story', name: 'Story:', href: '/read/story-ending-test', minutes: 3 }, ...session.steps];
-      sessionStorage.setItem('lh.session', JSON.stringify(session));
+      const session = JSON.parse(sessionStorage.getItem('lh.session.2')!);
+      session.steps = [{ kind: 'story', hu: 'T', en: 'E', href: '/read/story-ending-test', minutes: 3 }, ...session.steps];
+      sessionStorage.setItem('lh.session.2', JSON.stringify(session));
       Storage.prototype.setItem = () => {}; // the page saves its own copy as it closes
       return `/read/story-ending-test?session=${session.id}`;
     });
@@ -201,10 +201,10 @@ test('a step in an area that is switched off since is left out', async ({ page }
     await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
     // As it was when the session began with Read switched on, and was left at the story.
     await page.evaluate(() => {
-      const session = JSON.parse(sessionStorage.getItem('lh.session')!);
-      session.steps.push({ kind: 'story', name: 'Story:', hu: 'T', en: 'E', href: '/read/story-reader-test', minutes: 1 });
+      const session = JSON.parse(sessionStorage.getItem('lh.session.2')!);
+      session.steps.push({ kind: 'story', hu: 'T', en: 'E', href: '/read/story-reader-test', minutes: 1 });
       session.at = 1;
-      sessionStorage.setItem('lh.session', JSON.stringify(session));
+      sessionStorage.setItem('lh.session.2', JSON.stringify(session));
     });
     await page.reload();
     await waitForHydration(page);

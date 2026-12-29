@@ -9,6 +9,7 @@
   import PrintButton from '$lib/content/PrintButton.svelte';
   import Worksheet from '$lib/content/Worksheet.svelte';
   import Blocks from '$lib/content/Blocks.svelte';
+  import InEnglish from '$lib/content/InEnglish.svelte';
   import Endings from '$lib/content/Endings.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
@@ -83,7 +84,7 @@
     description,
     educationalLevel: data.module.tier,
     timeRequired: data.lesson.minutes ? `PT${data.lesson.minutes}M` : undefined,
-    inLanguage: 'en',
+    inLanguage: $t.own && data.translated ? $t.lang : 'en',
     isAccessibleForFree: true
   }}
 />
@@ -93,11 +94,11 @@
     <ol class="flex flex-wrap items-center gap-x-2">
       <li><a href="/learn" class="text-teal-700 hover:underline">{$t('Curriculum')}</a></li>
       <li><span aria-hidden="true" class="mr-2">/</span><a href="/learn#{data.module.tier}" class="text-teal-700 hover:underline">{data.module.tier}</a></li>
-      <li><span aria-hidden="true" class="mr-2">/</span>{data.module.title}</li>
+      <li><span aria-hidden="true" class="mr-2">/</span><span lang={$t.of(data.module.titleLang)}>{data.module.title}</span></li>
     </ol>
   </nav>
   <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <h1 lang={data.textLang} class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} /></h1>
+    <h1 class="text-2xl font-bold text-teal-700"><Endings text={data.lesson.title} lang={$t.of(data.lesson.titleLang)} /></h1>
     <PrintButton />
     <StatusBadge status={data.lesson.status} />
     {#if data.lesson.minutes}<span class="text-sm text-slate-600">{$t('about {n} min', { n: data.lesson.minutes })}</span>{/if}
@@ -118,8 +119,9 @@
     </p>
   {/if}
 
+  <InEnglish textLang={data.lesson.objectives.length ? data.lesson.titleLang && data.lesson.objectivesLang : data.lesson.titleLang} />
   {#if data.lesson.objectives.length > 0}
-    <ul lang={data.textLang} class="mt-2 list-inside list-disc text-sm text-slate-600">
+    <ul lang={$t.of(data.lesson.objectivesLang)} class="mt-2 list-inside list-disc text-sm text-slate-600">
       {#each data.lesson.objectives as objective}<li><Endings text={objective} /></li>{/each}
     </ul>
   {/if}
@@ -132,7 +134,7 @@
     <p class="print:hidden mt-3 flex flex-wrap items-center gap-x-4 text-sm" data-testid="grammar-links">
       <span class="text-text-muted">{$t('Grammar:')}</span>
       {#each data.grammar as topic (topic.id)}
-        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} /></a>
+        <a href="/grammar/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline"><Endings text={topic.title} lang={$t.of()} /></a>
       {/each}
     </p>
   {/if}
@@ -147,7 +149,7 @@
 
   <div class="mt-4 print:hidden"><KeyboardSwitch /></div>
 
-  <div lang={data.textLang} class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
+  <div class="mt-2 space-y-4 rounded-xl bg-white p-4 shadow-md md:p-6">
     <Blocks blocks={data.blocks} />
   </div>
 
@@ -195,7 +197,7 @@
                   <a href={item.href} class="inline-flex min-h-11 flex-wrap items-center gap-x-2 py-1 font-semibold text-action underline">
                     {#if item.titleEn}
                       <span lang="hu">{item.title}</span> <span lang="en" class="text-sm font-normal text-text-muted">{item.titleEn}</span>
-                    {:else}<Endings text={item.title} />{/if}
+                    {:else}<Endings text={item.title} lang={$t.of()} />{/if}
                   </a>
                 </li>
               {/each}
@@ -209,12 +211,12 @@
   <nav aria-label={$t('Lessons')} class="mt-8 flex items-center justify-between gap-4">
     {#if data.prev}
       <a href="/learn/{data.prev.id}" class="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50" data-testid="prev-lesson"
-        >&larr; {data.prev.title}</a
+        >&larr; <span lang={$t.of(data.prev.titleLang)}>{data.prev.title}</span></a
       >
     {:else}<span></span>{/if}
     {#if data.next}
       <a href="/learn/{data.next.id}" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" data-testid="next-lesson"
-        >{data.next.title} &rarr;</a
+        ><span lang={$t.of(data.next.titleLang)}>{data.next.title}</span> &rarr;</a
       >
     {:else}
       <a href="/learn" class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800" data-testid="next-lesson"
@@ -228,7 +230,7 @@
   {#if data.lesson.sources.length > 0}
     <footer class="mt-8 border-t border-slate-200 pt-4">
       <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">{$t('Sources')}</h3>
-      <ul class="mt-1 text-xs text-slate-600">
+      <ul lang={$t.of()} class="mt-1 text-xs text-slate-600">
         {#each data.lesson.sources as source}<li>{source}</li>{/each}
       </ul>
     </footer>

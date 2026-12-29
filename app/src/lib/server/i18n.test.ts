@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Cookies } from '@sveltejs/kit';
-import { interfaceTexts, mistakes, translatable, translated, translatedText } from '../../../scripts/i18n.mjs';
+import { exerciseFields, blockFields, interfaceTexts, mistakes, notes, translatable, translated, usable } from '../../../scripts/i18n.mjs';
 import { check, languages, wanted } from '../../../scripts/i18n-check.mjs';
-import { english, translator } from '$lib/i18n';
-import { chosenLanguage, contentTexts, languageChoice } from './i18n';
+import { around, english, translator } from '$lib/i18n';
+import { passwordError } from './auth/credentials';
+import { PASSWORD_MIN } from './auth/password';
+import { chosenLanguage, contentTexts, courseTexts, languageChoice, translatorFor } from './i18n';
 
 vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'languages' } }));
 
@@ -19,6 +21,17 @@ describe('the interface', () => {
     expect([t('Step {n} of {total}', { n: 1, total: 3 }), t('{n} reviews', { n: 1 }), t('{n} reviews', { n: 5 })]).toEqual(['3/1', '1 one', '5 many']);
   });
 
+  it('gives the English for an entry that is empty, as `add` writes it, or has no form for the number', () => {
+    const t = translator('xx', { Send: null, Back: '', '{n} words': { one: '{n} W' }, '{n} days': { one: null, other: null }, Odd: 3 } as never);
+    expect([t('Send'), t('Back'), t('{n} words', { n: 1 }), t('{n} words', { n: 5 }), t('{n} days', { n: 2 }), t('Odd')]).toEqual(['Send', 'Back', '1 W', '5 words', '2 days', 'Odd']);
+  });
+
+  it('gives the two sides of a text in another language', () => {
+    const t = translator('xx', { 'Read {what} aloud {n} times': '{n}x laut: {what}' });
+    expect(around(t, 'Read {what} aloud {n} times', 'what', { n: 2 })).toEqual(['2x laut: ', '']);
+    expect(around(english, 'Read {what} aloud {n} times', 'what', { n: 2 })).toEqual(['Read ', ' aloud 2 times']);
+  });
+
   it('finds the texts in the sources', () => {
     const source = `{$t('It\\'s on')} {$t("a", { n })} const x = [/* i18n */ 'b']; set('no'); $t(\n  'c'\n)`;
     expect(interfaceTexts(source)).toEqual(["It's on", 'a', 'b', 'c']);
@@ -26,19 +39,48 @@ describe('the interface', () => {
 });
 
 describe('a translation of an exercise', () => {
-  const payload = { prompt: 'Which?', options: ['one', 'two'], correct: 'two', hint: 'Think.' };
+  const payload = { prompt: 'Which?', options: ['one', 'two'], correct: 'two', lang: { prompt: 'en', options: 'en' } };
   const entries = { 'exercises[ex1].prompt': { en: 'Which?', to: 'P' }, 'exercises[ex1].options': { en: ['one', 'two'], to: ['A', 'B'] } };
+  const inIt = (p: object, all: object = entries, id = 'ex1') => translated(p, exerciseFields({ type: 'dropdown', payload: p }, `exercises[${id}]`), all as typeof entries, `exercises[${id}]`);
 
   it('replaces its texts, with the right answer of a drop-down, and leaves the original alone', () => {
-    expect(translated(payload, entries, 'exercises[ex1]')).toEqual({ prompt: 'P', options: ['A', 'B'], correct: 'B', hint: 'Think.' });
+    expect(inIt(payload)).toEqual({ ...payload, prompt: 'P', options: ['A', 'B'], correct: 'B' });
     expect(payload.correct).toBe('two');
-    expect(translated(payload, entries, 'exercises[ex10]')).toBe(payload);
+    expect(inIt(payload, entries, 'ex10')).toBeNull();
   });
 
-  it('is left out as a whole once one of its English texts has changed', () => {
-    expect(translated({ ...payload, prompt: 'Which one?' }, entries, 'exercises[ex1]')).toEqual({ ...payload, prompt: 'Which one?' });
-    expect(translatedText('New', { en: 'Old', to: 'X' })).toBe('New');
-    expect(translatedText('New', undefined)).toBe('New');
+  it('is left out as a whole once one of its texts has changed, is new, or has no usable translation', () => {
+    const { 'exercises[ex1].options': _, ...noChoices } = entries;
+    const hint = { 'exercises[ex1].hint': { en: 'Think.', to: 'H' } };
+    expect(inIt({ ...payload, prompt: 'Which one?' })).toBeNull();
+    expect(inIt(payload, noChoices)).toBeNull();
+    expect(inIt({ ...payload, hint: 'Think.' })).toBeNull();
+    expect(inIt({ ...payload, hint: 'Think.' }, { ...entries, ...hint })).toMatchObject({ hint: 'H', options: ['A', 'B'] });
+    expect(inIt(payload, { ...entries, 'exercises[ex1].options': { en: ['one', 'two'], to: ['A', 'A'] } })).toBeNull();
+    expect(inIt(payload, { ...entries, ...hint })).not.toBeNull(); // of a hint that is gone
+  });
+
+  it('is the whole of a table or none of it', () => {
+    const table = { headers: ['Word', 'Meaning'], rows: [['ház (house)', 'house'], ['kert', 'garden']], lang: ['hu', 'en'] };
+    const headers = { 'blocks[0].headers': { en: table.headers, to: ['Wort', 'Bedeutung'] } };
+    const rows = (...to: string[][]) => ({ 'blocks[0].rows': { en: table.rows, to } });
+    const german = (all: object) => translated(table, blockFields({ type: 'table', payload: table }, 'blocks[0]'), all as never, 'blocks[0]');
+    expect(german({ ...headers, ...rows(['ház (Haus)', 'Haus'], ['kert', 'Garten']) })).toMatchObject({ headers: ['Wort', 'Bedeutung'], rows: [['ház (Haus)', 'Haus'], ['kert', 'Garten']] });
+    expect(german(headers)).toBeNull();
+    expect(german(rows(['ház (Haus)', 'Haus'], ['kert', 'Garten']))).toBeNull();
+    expect(german({ ...headers, ...rows(['ház (Haus)', 'Haus'], ['kert', '']) })).toBeNull();
+    expect(german({ ...headers, ...rows(['ház (Haus)', 'Haus']) })).toBeNull();
+    expect(german({ ...headers, ...rows(['haz (Haus)', 'Haus'], ['kert', 'Garten']) })).toBeNull();
+  });
+
+  it('counts only if it was made from the English there is now', () => {
+    expect([usable('New', { en: 'Old', to: 'X' }), usable('New', undefined), usable('New', { en: 'New', to: 'X' })]).toEqual([false, false, true]);
+  });
+
+  it('tells the notes in Hungarian from the Hungarian', () => {
+    expect(notes('ház (house), kert (garden)')).toEqual(['ház ', '(house)', ', kert ', '(garden)', '']);
+    expect(notes('Egyetértek (veled).')).toEqual(['Egyetértek (veled).']);
+    expect(notes('(1) ház')).toEqual(['(1) ház']);
   });
 
   it('must keep gaps, choices and the Hungarian', () => {
@@ -63,6 +105,27 @@ describe('the files in app/i18n', () => {
   it('says so when a lesson has no translation', async () => {
     expect(await contentTexts('de', 'lessons', 'a2-modal-verbs')).toBeNull();
     expect(await contentTexts('de', 'lessons', 'a1-numbers')).not.toBeNull();
+  });
+
+  it('says of each part of a lesson what it is in', async () => {
+    const texts = (await contentTexts('de', 'lessons', 'a1-numbers'))!;
+    const plain = { type: 'prose', position: 0, payload: { text: 'Never translated.' } };
+    expect(texts.blocks([plain])).toEqual([plain]); // no textLang
+    expect(texts.list('objectives', ['Never translated.'])).toEqual({ texts: ['Never translated.'] });
+  });
+});
+
+describe('what a German page gets from the server', () => {
+  it('has the length of a password in German, with its number', async () => {
+    const t = await translatorFor('de');
+    expect(passwordError('x', t)).toBe(`Nimm mindestens ${PASSWORD_MIN} Zeichen.`);
+    expect(passwordError('x'.repeat(5000), t)).toMatch(/^Nimm höchstens \d+ Zeichen\.$/);
+    expect(passwordError('x')).toBe(`Use at least ${PASSWORD_MIN} characters.`);
+  });
+
+  it('has the names of skills in German, for the start page', async () => {
+    expect((await courseTexts('de'))('skills[vowel-harmony].name', 'Vowel harmony')).toEqual({ text: 'Vokalharmonie', textLang: 'de' });
+    expect((await courseTexts('en'))('skills[vowel-harmony].name', 'Vowel harmony')).toEqual({ text: 'Vowel harmony' });
   });
 });
 

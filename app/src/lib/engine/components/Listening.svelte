@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { english, t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
+  import Marked from '$lib/content/Marked.svelte';
   import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
   import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
   import AudioButton from './AudioButton.svelte';
@@ -23,12 +24,14 @@
     /** What to do, instead of "type exactly what you hear" or "what does it mean?". */
     instruction?: string;
   };
-  let { payload, onResult, onAudioFail }: { payload: Payload; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
+  let { payload, langs = {}, help, onResult, onAudioFail }: { payload: Payload; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void; onAudioFail?: () => void } = $props();
 
   let value = $state('');
   let picked = $state<number | null>(null);
   let result = $state<AnswerClass | null>(null);
   let revealed = $state(false);
+
+  const say = $derived(payload.instruction ? english : $t);
 
   function checkTranscribe() {
     const q = payload.quantity;
@@ -50,11 +53,12 @@
     {#if payload.secondUrl}
       <AudioButton src={payload.secondUrl} oneVoice={payload.oneVoice} label={$t('Play the second word')} onFail={onAudioFail} />
     {/if}
-    <p class="text-sm font-semibold text-slate-600">
-      🎧 {payload.mode === 'transcribe' ? $t('Listen, then {task}.', { task: payload.instruction ?? $t('type exactly what you hear') }) : $t('Listen: {task}', { task: payload.instruction ?? $t('what does it mean?') })}
+    <!-- An instruction of its own is English, and so is the sentence around it. -->
+    <p lang={payload.instruction && help} class="text-sm font-semibold text-slate-600">
+      🎧 {payload.mode === 'transcribe' ? say(/* i18n */ 'Listen, then {task}.', { task: payload.instruction ?? $t('type exactly what you hear') }) : say(/* i18n */ 'Listen: {task}', { task: payload.instruction ?? $t('what does it mean?') })}
     </p>
   </div>
-  {#if payload.hint}<p class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
+  {#if payload.hint}<p lang={help} class="mt-1 text-xs italic text-slate-600">{payload.hint}</p>{/if}
 
   {#if payload.mode === 'transcribe'}
     <div class="mt-2 flex flex-wrap items-center gap-3">
@@ -81,16 +85,15 @@
       {#each payload.options ?? [] as option, i}
         <button
           onclick={() => choose(i)}
-          lang={payload.optionsLang}
           class="{payload.oneVoice ? 'min-h-11 min-w-20 font-semibold ' : ''}rounded-md border px-3 py-1 text-sm {picked === i
             ? result === 'correct'
               ? 'border-emerald-500 bg-emerald-50'
               : 'border-red-400 bg-red-50'
-            : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+            : 'border-slate-300 hover:bg-slate-50'}"><Marked text={option} lang={langs.options} {help} /></button
         >
       {/each}
     </div>
     <Verdict {result} class="block mt-2" />
   {/if}
-  {#if result && payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if result && payload.translation}<p lang={help} class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
 </div>

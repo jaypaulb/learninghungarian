@@ -11,8 +11,70 @@
  */
 
 const letters = (/** @type {unknown} */ s) => typeof s === 'string' && /\p{L}/u.test(s);
-/** Hungarian with a note in brackets, `ház (house)`: only the note is translated. */
-const noted = (/** @type {unknown} */ s) => typeof s === 'string' && /\([^)]*\p{L}/u.test(s);
+/** Brackets in Hungarian text that are Hungarian themselves: `Egyetértek (veled).` */
+const NOT_NOTES = ['(veled)', '(valakivel)', '(Kovács úr)'];
+/**
+ * Hungarian and the English notes in brackets in it, `ház (house)`, in turns: every second part is a note.
+ * @param {string} s
+ */
+export function notes(s) {
+  const parts = [''];
+  for (const [i, part] of s.split(/(\([^)]*\p{L}[^)]*\))/u).entries()) {
+    if (i % 2 && !NOT_NOTES.includes(part)) parts.push(part, '');
+    else parts[parts.length - 1] += part;
+  }
+  return parts;
+}
+/** Hungarian with such a note: only the note is translated. */
+const noted = (/** @type {unknown} */ s) => typeof s === 'string' && notes(s).length > 1;
+
+/** @returns {{ fields: Field[], add: (path: string, text: any, lang?: string) => void }} */
+function collect() {
+  /** @type {Field[]} */
+  const fields = [];
+  const add = (/** @type {string} */ path, /** @type {any} */ text, lang = 'en') => {
+    const cells = [text].flat();
+    if (lang === 'hu' ? cells.some(noted) : cells.some(letters)) fields.push({ path, en: text, ...(lang === 'hu' && { hu: () => true }) });
+  };
+  return { fields, add };
+}
+
+/** What a learner reads as help in a teaching block. `lang` is beside the payload in the YAML file and in it in the database. */
+export function blockFields(/** @type {any} */ { type, payload: p, lang = p.lang ?? [] }, /** @type {string} */ at) {
+  const { fields, add } = collect();
+  if (type === 'example') add(`${at}.english`, p.english);
+  else if (type === 'table') {
+    add(`${at}.headers`, p.headers);
+    const hu = (/** @type {number} */ c) => lang[c] === 'hu';
+    if (p.rows.some((/** @type {string[]} */ row) => row.some((cell, c) => (hu(c) ? noted(cell) : letters(cell))))) {
+      fields.push({ path: `${at}.rows`, en: p.rows, hu });
+    }
+  } else add(`${at}.text`, p.text);
+  return fields;
+}
+
+/**
+ * The language of an exercise's prompt and choices, with the defaults of content-strings.mjs. A multiple-choice question has none.
+ * @param {any} exercise
+ * @returns {{ prompt?: string, options?: string }}
+ */
+export const textLangs = ({ type, payload, lang = payload.lang ?? {} }) => ({
+  prompt: lang.prompt ?? (type === 'mcq' ? undefined : 'hu'),
+  options: lang.options ?? payload.optionsLang ?? { dropdown: 'hu', listening: 'en' }[/** @type {string} */ (type)]
+});
+
+/** The same for an exercise. */
+export function exerciseFields(/** @type {any} */ exercise, /** @type {string} */ at) {
+  const { type, payload: p } = exercise;
+  const { fields, add } = collect();
+  const lang = textLangs(exercise);
+  if (type === 'card_flip') add(`${at}.back`, p.back);
+  else if (type !== 'sentence_build' && type !== 'dialogue') add(`${at}.prompt`, p.prompt, lang.prompt);
+  add(`${at}.options`, p.options, lang.options);
+  for (const name of ['instruction', 'intro', 'hint', 'translation']) add(`${at}.${name}`, p[name]);
+  (p.gaps ?? []).forEach((/** @type {any} */ g, /** @type {number} */ i) => add(`${at}.gaps[${i}].translation`, g.translation));
+  return fields;
+}
 
 /**
  * What a learner reads as help in these teaching blocks, exercises and review cards. Pure Hungarian is left out.
@@ -20,31 +82,8 @@ const noted = (/** @type {unknown} */ s) => typeof s === 'string' && /\([^)]*\p{
  * @returns {Field[]}
  */
 export function translatable({ blocks = [], exercises = [], srsItems = [] }) {
-  /** @type {Field[]} */
-  const fields = [];
-  const add = (/** @type {string} */ path, /** @type {any} */ text, lang = 'en') => {
-    const cells = [text].flat();
-    if (lang === 'hu' ? cells.some(noted) : cells.some(letters)) fields.push({ path, en: text, ...(lang === 'hu' && { hu: () => true }) });
-  };
-  blocks.forEach(({ type, payload: p, lang = [] }, i) => {
-    const at = `blocks[${i}]`;
-    if (type === 'example') add(`${at}.english`, p.english);
-    else if (type === 'table') {
-      add(`${at}.headers`, p.headers);
-      const hu = (/** @type {number} */ c) => lang[c] === 'hu';
-      if (p.rows.some((/** @type {string[]} */ row) => row.some((cell, c) => (hu(c) ? noted(cell) : letters(cell))))) {
-        fields.push({ path: `${at}.rows`, en: p.rows, hu });
-      }
-    } else add(`${at}.text`, p.text);
-  });
-  for (const { id, type, payload: p, lang = {} } of exercises) {
-    const at = `exercises[${id}]`;
-    if (type === 'card_flip') add(`${at}.back`, p.back);
-    else if (type !== 'sentence_build' && type !== 'dialogue') add(`${at}.prompt`, p.prompt, lang.prompt ?? 'hu');
-    add(`${at}.options`, p.options, lang.options ?? (type === 'dropdown' ? 'hu' : 'en'));
-    for (const name of ['instruction', 'intro', 'hint', 'translation']) add(`${at}.${name}`, p[name]);
-    (p.gaps ?? []).forEach((/** @type {any} */ g, /** @type {number} */ i) => add(`${at}.gaps[${i}].translation`, g.translation));
-  }
+  const { fields, add } = collect();
+  fields.push(...blocks.flatMap((b, i) => blockFields(b, `blocks[${i}]`)), ...exercises.flatMap((e) => exerciseFields(e, `exercises[${e.id}]`)));
   for (const { id, payload: p } of srsItems) {
     if (!id.startsWith('vocab:')) add(`srsItems[${id}].front`, p.front);
     // A grammar card's back is Hungarian with an English note after a dash or in brackets.
@@ -59,25 +98,26 @@ export const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON
 const keys = (/** @type {string} */ path) => path.split(/[.[\]]+/).filter(Boolean);
 
 /**
- * The payload with the translations of `at` (such as `exercises[ex3]`) in it. All of them or none: a field
- * whose English is no longer the one that was translated leaves the whole of it in English, so that no
- * choice stands out by its language and no answer is lost.
+ * The payload of a teaching block or an exercise with the translations of all its `fields` in it, which are
+ * under `at` (such as `exercises[ex3]`). All of them or null: with one missing, wrong, or made from other
+ * English than there is now, the whole of it stays English, so that no choice stands out by its language,
+ * no answer is lost and what is said about its language is true.
  * @template T
  * @param {T} payload
+ * @param {Field[]} fields
  * @param {Entries} entries
  * @param {string} at
- * @returns {T}
+ * @returns {T | null}
  */
-export function translated(payload, entries, at) {
-  const mine = Object.entries(entries).filter(([path]) => path.startsWith(`${at}.`));
-  if (!mine.length) return payload;
+export function translated(payload, fields, entries, at) {
   /** @type {any} */
   const copy = structuredClone(payload);
-  for (const [path, { en, to }] of mine) {
+  for (const { path, en, hu } of fields) {
+    if (!usable(en, entries[path], hu)) return null;
+    const { to } = entries[path];
     const steps = keys(path.slice(at.length));
     const last = /** @type {string} */ (steps.pop());
-    const holder = steps.reduce((/** @type {any} */ o, key) => o?.[key], copy);
-    if (!same(holder?.[last], en)) return payload;
+    const holder = steps.reduce((/** @type {any} */ o, key) => o[key], copy);
     // A drop-down names its right answer by its text.
     if (last === 'options' && holder.correct !== undefined) holder.correct = to[/** @type {string[]} */ (en).indexOf(holder.correct)];
     holder[last] = to;
@@ -85,11 +125,11 @@ export function translated(payload, entries, at) {
   return copy;
 }
 
-/** One text, or the English if there is no translation of exactly this. */
-export const translatedText = (/** @type {string} */ en, /** @type {Entry | undefined} */ entry) =>
-  entry && entry.en === en ? /** @type {string} */ (entry.to) : en;
+/** Whether this is a translation of exactly this English, without mistakes. */
+export const usable = (/** @type {Text} */ en, /** @type {Entry | undefined} */ entry, /** @type {Field['hu']} */ hu = undefined) =>
+  !!entry && same(entry.en, en) && !mistakes(en, entry.to, hu).length;
 
-const outside = (/** @type {string} */ s) => s.replace(/\([^)]*\)/g, '()');
+const outside = (/** @type {string} */ s) => notes(s).map((part, i) => (i % 2 ? '()' : part)).join('');
 /** Words that can only be Hungarian in an English text. */
 const hungarian = (/** @type {string} */ s) => (s.match(/\p{L}*[áéíóöőúüű]\p{L}*/giu) ?? []).map((w) => w.toLowerCase());
 const count = (/** @type {string} */ s, /** @type {string} */ part) => s.split(part).length;

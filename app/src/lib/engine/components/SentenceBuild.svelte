@@ -4,7 +4,7 @@
   import Verdict from './Verdict.svelte';
   import { classifySequence, scrambledOrder, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { words: string[]; answer: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, langs = {}, help, onResult }: { payload: { words: string[]; answer: string; translation?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   // Click-to-place tiles: keyboard-accessible, no drag-drop dependency.
   let placed = $state<number[]>([]);
@@ -40,7 +40,7 @@
 </script>
 
 <div>
-  {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p lang={help} class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
   <div class="mt-2 min-h-10 rounded-md border border-dashed border-slate-300 p-2" role="group" aria-label={$t('your sentence')}>
     {#each placed as i}
       <button lang="hu" onclick={() => unplace(i)} class="mr-1 min-h-9 rounded-md bg-teal-700 px-3 py-1.5 text-on-action">{payload.words[i]}</button>

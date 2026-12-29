@@ -2,12 +2,16 @@
   import { t } from '$lib/i18n';
   import Meta from '$lib/seo/Meta.svelte';
   import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
+  import InEnglish from '$lib/content/InEnglish.svelte';
   import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
   import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
   import { addGuestEvent } from '$lib/guest-progress';
 
   let { data } = $props();
+
+  const title = $derived(data.assessment.title);
+  const about = $derived(data.assessment.description);
 
   // First result per exercise counts — assessment scoring is first-attempt.
   let results = $state<Record<string, AnswerClass>>({});
@@ -25,15 +29,16 @@
 </script>
 
 <Meta
-  title="{data.assessment.title} · Magyarul"
-  description={data.assessment.description ?? $t('{title}: a free Hungarian checkpoint.', { title: data.assessment.title })}
+  title="{title.text} · Magyarul"
+  description={about?.text ?? $t('{title}: a free Hungarian checkpoint.', { title: title.text })}
   path="/assess/{data.assessment.id}"
 />
 
 <main class="mx-auto max-w-3xl px-4 py-8 md:px-8">
   <a href="/learn" class="text-sm text-teal-700 hover:underline">&larr; {$t('Curriculum')}</a>
-  <h1 lang={data.textLang} class="mt-2 text-2xl font-bold text-teal-700">{data.assessment.title}</h1>
-  {#if data.assessment.description}<p lang={data.textLang} class="mt-1 text-slate-600">{data.assessment.description}</p>{/if}
+  <h1 lang={$t.of(title.textLang)} class="mt-2 text-2xl font-bold text-teal-700">{title.text}</h1>
+  {#if about}<p lang={$t.of(about.textLang)} class="mt-1 text-slate-600">{about.text}</p>{/if}
+  <InEnglish textLang={about ? title.textLang && about.textLang : title.textLang} />
   <p class="mt-2 text-sm text-text-muted">{$t('{n}/{total} answered. First attempt counts.', { n: answered, total: data.exercises.length })}</p>
   <KeyboardSwitch />
 

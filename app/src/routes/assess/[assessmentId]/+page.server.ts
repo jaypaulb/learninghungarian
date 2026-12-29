@@ -20,16 +20,15 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     .orderBy(asc(exercises.position));
 
   const texts = await contentTexts(locals.lang, 'assessments', assessment.id);
-  const text = (field: string, en: string) => texts?.text(field, en) ?? en;
+  const text = (field: string, en: string) => texts?.text(field, en) ?? { text: en };
   return {
-    // Whether it is in the learner's language, for TranslationNote.svelte, and what it is in if not.
+    // Whether it has a translation, for TranslationNote.svelte. Each part says itself whether it is in it: `textLang`.
     translated: locals.lang === 'en' || !!texts,
-    textLang: locals.lang === 'en' || texts ? undefined : 'en',
     assessment: {
       id: assessment.id,
       tier: assessment.tier,
       title: text('title', assessment.title),
-      description: assessment.description && text('description', assessment.description)
+      description: assessment.description ? text('description', assessment.description) : null
     },
     exercises: texts?.exercises(exs) ?? exs,
     explain: !!locals.user && (await aiAvailable('explain_mistake'))

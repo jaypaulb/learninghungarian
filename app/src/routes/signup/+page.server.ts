@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { translatorFor } from '$lib/server/i18n';
 import { cleanEmail, passwordError, createUser } from '$lib/server/auth/credentials';
 import { newEmailError } from '../../../scripts/email-address.mjs';
 import { signedAge, signedTime } from '$lib/server/auth/signed-time';
@@ -20,7 +21,7 @@ async function isScript(form: FormData): Promise<boolean> {
 }
 
 export const actions: Actions = {
-  default: async ({ request, cookies, getClientAddress }) => {
+  default: async ({ request, cookies, locals, getClientAddress }) => {
     const form = await request.formData();
     const email = cleanEmail(form.get('email'));
     const password = String(form.get('password') ?? '');
@@ -28,7 +29,7 @@ export const actions: Actions = {
     if (tooMany(ipKey, 20, 60 * 60_000)) {
       return fail(429, { email, error: /* i18n */ 'Too many sign-ups from here. Try again in an hour.' });
     }
-    const bad = newEmailError(email) ?? passwordError(password);
+    const bad = newEmailError(email) ?? passwordError(password, await translatorFor(locals.lang));
     if (bad) return fail(400, { email, error: bad });
     if (await isScript(form)) {
       // A person can end up here too (no scripts yet, a password manager), so say that nothing was made,

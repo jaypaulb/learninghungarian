@@ -57,21 +57,25 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const texts = await contentTexts(lang, 'lessons', lesson.id);
   const course = await courseTexts(lang);
   const titled = await lessonTitles(lang);
+  const objectives = texts?.list('objectives', lesson.objectives) ?? { texts: lesson.objectives };
+  const moduleTitle = course(`modules[${lesson.moduleId}].title`, module.title);
+  const { title, titleLang } = titled(lesson);
 
   return {
-    // Whether the lesson is in the learner's language, for TranslationNote.svelte, and what it is in if not.
+    // Whether the lesson has a translation, for TranslationNote.svelte. Each part says itself whether it is in it: `textLang`.
     translated: lang === 'en' || !!texts,
-    textLang: lang === 'en' || texts ? undefined : 'en',
     answered: answered.map((a) => a.id),
     lesson: {
       id: lesson.id,
-      title: titled(lesson).title,
-      objectives: lesson.objectives.map((o, i) => texts?.text(`objectives[${i}]`, o) ?? o),
+      title,
+      titleLang,
+      objectives: objectives.texts,
+      objectivesLang: objectives.textLang,
       status: (await isVerified('lesson', lesson.id)) ? ('native_verified' as const) : lesson.status,
       minutes: lesson.estimatedMinutes,
       sources: lesson.sources
     },
-    module: { ...module, title: course(`modules[${lesson.moduleId}].title`, module.title) },
+    module: { ...module, title: moduleTitle.text, titleLang: moduleTitle.textLang },
     blocks: texts?.blocks(blocks) ?? blocks,
     exercises: texts?.exercises(exs) ?? exs,
     offline: { version: lesson.contentVersion, bytes: await recordingSize([blocks, exs]) },

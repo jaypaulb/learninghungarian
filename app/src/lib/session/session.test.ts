@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { extend, readSession, saveSession, stepAt, stepHref, type Segment, type Session } from './session';
+import { english, translator } from '$lib/i18n';
+import { extend, readSession, saveSession, stepAt, stepHref, stepName, type Segment, type Session, type StepName } from './session';
 
 const off = vi.hoisted(() => ({ area: '' }));
 vi.mock('$lib/features', () => ({ isSwitchedOff: (path: string) => !!off.area && path.startsWith(off.area) }));
@@ -22,7 +23,7 @@ describe('extend', () => {
   });
 });
 
-const steps = ['/review?limit=3', '/learn/a?from=next', '/learn/b#b-ex9'].map((href) => ({ kind: 'lesson' as const, name: 'x', href, minutes: 1 }));
+const steps = ['/review?limit=3', '/learn/a?from=next', '/learn/b#b-ex9'].map((href) => ({ kind: 'story' as const, hu: 'x', en: 'y', href, minutes: 1 }));
 const session: Session = { id: 'ID', userId: 'me', steps, at: 1, offset: 0, segments: [[0, Date.now()]] };
 
 it('puts the session in the address of each step, and the summary after the last', () => {
@@ -33,6 +34,29 @@ it('puts the session in the address of each step, and the summary after the last
     '/session?session=ID'
   ]);
   expect(['/review', '/learn/b', '/learn/c'].map((p) => stepAt(session, p))).toEqual([0, 2, -1]);
+});
+
+describe('the name of a step', () => {
+  const t = translator('xx', { 'Lesson: {title}, {exercises}': 'L {exercises} {title}', 'exercise {n}': 'E{n}', '{n} reviews': 'R{n}', 'Story:': 'S:' });
+  const name = (step: StepName, by = english) => stepName(step, by).map((p) => p.text).join('');
+  const lesson = { kind: 'lesson' as const, titles: { en: 'One', xx: 'Eins' }, explanation: false, exercises: { n: 1, first: 4, last: 4 } };
+
+  it('is made when it is shown, so that it follows the language', () => {
+    const kept = JSON.parse(JSON.stringify(lesson)); // as from sessionStorage
+    expect([name(kept), name(kept, t)]).toEqual(['Lesson: One, exercise 4', 'L E4 Eins']);
+    expect(stepName(kept, t)[1]).toEqual({ text: 'Eins', lang: 'xx' });
+    expect(stepName({ ...kept, titles: { en: 'One' } }, t)[1]).toEqual({ text: 'One', lang: 'en' });
+  });
+
+  it('says how much there is', () => {
+    const exercises = (n: number, first: number, last: number, explanation = false) => name({ ...lesson, explanation, exercises: { n, first, last } });
+    expect([exercises(5, 1, 5, true), exercises(3, 6, 8), exercises(4, 6, 10)]).toEqual([
+      'Lesson: One, the explanation and exercises 1 to 5', 'Lesson: One, exercises 6 to 8', 'Lesson: One, 4 exercises, from number 6'
+    ]);
+    expect([name({ kind: 'review', reviews: 1, more: false }), name({ kind: 'review', reviews: 16, more: true })]).toEqual(['1 review', '16 reviews in this session']);
+    expect([name({ kind: 'speaking', titles: { en: 'One' } }), name({ kind: 'story', hu: 'T', en: 'E' })]).toEqual(['Speaking: a phrase from One', 'Story: T (E)']);
+    expect(stepName({ kind: 'story', hu: 'T', en: 'E' }, t).map((p) => p.lang)).toEqual([undefined, 'hu', undefined, 'en', undefined]);
+  });
 });
 
 describe('what the tab keeps', () => {

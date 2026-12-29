@@ -6,10 +6,10 @@
 // Serves the pages the learner saved (src/lib/offline) when there is no connection. Nothing else is kept
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
-import { ACCOUNT_COOKIE, NOBODY } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, NOBODY, SHOWN_LANG_COOKIE } from '$lib/account-marker';
 import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
 import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage, SAVED_FOR } from '$lib/offline/fallback';
+import { askPage, fallbackPage, SAVED_FOR, SAVED_IN } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope & {
@@ -49,18 +49,20 @@ const html = (body: string, status = 200) =>
 
 const stored = () => all('pages').catch(() => []);
 
-/** Whose pages may be shown now; null for nobody's. Only where the worker can read cookies. */
-async function currentOwner(): Promise<string | null> {
+type Whose = { owner: string | null; lang: string };
+
+/** Whose pages may be shown now, null for nobody's, and in which language. Only where the worker can read cookies. */
+async function current(): Promise<Whose | null> {
   const cookies = worker.cookieStore!;
   if ((await cookies.get(SIGNED_OUT_COOKIE)) || (await cookies.get(SWEEP_COOKIE))) return null; // their pages are about to be removed
-  return (await cookies.get(ACCOUNT_COOKIE))?.value || NOBODY;
+  return { owner: (await cookies.get(ACCOUNT_COOKIE))?.value || NOBODY, lang: (await cookies.get(SHOWN_LANG_COOKIE))?.value || 'en' };
 }
 
-/** The owner's copy of a page, or else the list of what they saved. The owner is asked last, just before anything is shown. */
-async function savedFor(whose: () => Promise<string | null>, path: string): Promise<{ copy?: Response; other: Response }> {
+/** The owner's copy of a page in the language chosen, or else the list of what they saved in it. Both are asked last, just before anything is shown. */
+async function savedFor(whose: () => Promise<Whose | null>, path: string): Promise<{ copy?: Response; other: Response }> {
   const pages = await stored();
-  const owner = await whose().catch(() => null);
-  const mine = pages.filter((p) => p.owner === owner);
+  const now = await whose().catch(() => null);
+  const mine = pages.filter((p) => p.owner === now?.owner && (p.lang ?? 'en') === now.lang);
   const copy = mine.find((p) => p.path === path);
   return { copy: copy && html(copy.html), other: html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css'))), 503) };
 }
@@ -75,10 +77,10 @@ async function page(request: Request, path: string): Promise<Response> {
     return (some ? null : await network) ?? html(askPage());
   }
   if (first === 'late') {
-    const answer = (await savedFor(currentOwner, path)).copy ?? (await network);
+    const answer = (await savedFor(current, path)).copy ?? (await network);
     if (answer) return answer;
   }
-  const { copy, other } = await savedFor(currentOwner, path);
+  const { copy, other } = await savedFor(current, path);
   return copy ?? other;
 }
 
@@ -102,7 +104,7 @@ worker.addEventListener('fetch', (event) => {
   } else if (url.origin !== location.origin) return;
   else if (request.destination === 'image' && url.pathname.startsWith('/img/')) event.respondWith(savedFile(request).then((file) => file ?? fetch(request)));
   else if (request.headers.has(SAVED_FOR)) // from askPage
-    event.respondWith(savedFor(async () => request.headers.get(SAVED_FOR), url.pathname).then(({ copy, other }) => copy ?? other));
+    event.respondWith(savedFor(async () => ({ owner: request.headers.get(SAVED_FOR), lang: request.headers.get(SAVED_IN) ?? 'en' }), url.pathname).then(({ copy, other }) => copy ?? other));
   else if (request.mode === 'navigate') event.respondWith(page(request, url.pathname));
   else if (url.pathname.startsWith('/_app/immutable/')) event.respondWith(kept(request).then((file) => file ?? fetch(request)));
   else if (icons.includes(url.pathname)) event.respondWith(fetch(request).catch(async () => (await kept(request)) ?? Response.error()));

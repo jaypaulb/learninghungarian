@@ -1,12 +1,18 @@
 <!-- Today's minutes against the learner's goal and, at the start of a week, last week in numbers. -->
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { around, t } from '$lib/i18n';
   import HabitLine from './HabitLine.svelte';
-  import type { habitToday } from '$lib/server/habit/progress';
+  import type { PageData } from '../../routes/$types';
 
-  let { habit }: { habit: Awaited<ReturnType<typeof habitToday>> } = $props();
+  let { habit }: { habit: NonNullable<PageData['habit']> } = $props();
   const week = $derived(habit.week);
 </script>
+
+{#snippet practise({ text, textLang }: { text: string; textLang?: string })}
+  {@const [before, after] = around($t, /* i18n */ 'practise {skill}', 'skill')}
+  <!-- In the middle of a sentence English names are written small; German nouns are not. -->
+  {before}<span lang={$t.of(textLang)}>{textLang ? text : text.toLowerCase()}</span>{after}
+{/snippet}
 
 <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label={$t('Daily goal')} data-testid="goal">
   <label for="goal-bar" class="block font-semibold tabular-nums text-text-strong">
@@ -35,8 +41,8 @@
     {#if week.suggestion}
       <p class="mt-3 text-text">
         {$t('For this week:')}
-        {#if week.suggestion.href}<a href={week.suggestion.href} class="font-semibold text-action underline">{$t('practise {skill}', { skill: week.suggestion.name.toLowerCase() })}</a>.
-        {:else}{$t('practise {skill}', { skill: week.suggestion.name.toLowerCase() })}.{/if}
+        {#if week.suggestion.href}<a href={week.suggestion.href} class="font-semibold text-action underline">{@render practise(week.suggestion)}</a>.
+        {:else}{@render practise(week.suggestion)}.{/if}
       </p>
     {/if}
   </section>

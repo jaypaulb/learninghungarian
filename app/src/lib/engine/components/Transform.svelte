@@ -3,7 +3,7 @@
   import Verdict from './Verdict.svelte';
   import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; instruction: string; answer: string; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, langs = {}, help, onResult }: { payload: { prompt: string; instruction: string; answer: string; translation?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let value = $state('');
   let result = $state<AnswerClass | null>(null);
@@ -16,9 +16,9 @@
 </script>
 
 <div>
-  <p class="text-sm font-semibold text-slate-600">{payload.instruction}</p>
+  <p lang={help} class="text-sm font-semibold text-slate-600">{payload.instruction}</p>
   <p lang="hu" class="mt-1 text-text">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  {#if payload.translation}<p lang={help} class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
   <div class="mt-2 flex flex-wrap items-center gap-3">
     <input
       lang="hu"

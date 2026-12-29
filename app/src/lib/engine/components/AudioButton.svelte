@@ -54,6 +54,7 @@
   <AudioFailed />
 {:else}
   <button
+    lang={$t.own}
     onclick={play}
     class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-action-line px-2 text-action motion-safe:transition-colors {playing
       ? 'bg-action-line text-action-hover'

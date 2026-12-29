@@ -561,6 +561,11 @@ test.describe('a site that changes', () => {
     await page.goto(url + LESSON);
     await exercise(page, 2).getByRole('button', { name: 'hello (informal)' }).click();
     await expect(exercise(page, 2).getByTestId('feedback')).toBeVisible();
+    // Another language was chosen, and the page has not been saved in it.
+    await context.addCookies([{ name: 'lh_lang', value: 'de', url }]);
+    await page.goto(url + LESSON, { waitUntil: 'load' });
+    await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+    await context.clearCookies({ name: 'lh_lang' });
     // The session has run out: there was no sign-out to notice.
     await context.clearCookies();
     for (const path of [LESSON, '/about']) {
@@ -613,6 +618,56 @@ test.describe('a site that changes', () => {
     await goOffline(context, page);
     await page.goto(url + LESSON);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(changed);
+  });
+
+  test('a saved page is shown and listed only in the language chosen now, and is saved again in it', async ({ page, context }) => {
+    const ALPHABET = '/learn/a1-alphabet';
+    const [german, english] = ['Das ungarische Alphabet und seine Laute', 'The Hungarian alphabet & sounds'];
+    const speak = (lang: string) => context.addCookies([{ name: 'lang', value: lang, url }]);
+    await speak('de');
+    await page.goto(url + ALPHABET);
+    await box(page).getByRole('button', { name: 'Für offline speichern' }).click();
+    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    await page.goto(`${url}/offline`);
+    await expect(page.getByTestId('saved')).toContainText(german);
+
+    // English from now on, and saving again does not work.
+    await speak('en');
+    change = (path, body) => (path === '/api/offline' ? 'no' : body);
+    await page.goto(`${url}/offline`);
+    await expect(page.getByText('Nothing is saved yet.')).toBeVisible();
+    down = true;
+    for (const path of [ALPHABET, '/offline']) {
+      await page.goto(url + path, { waitUntil: 'load' });
+      await expect(page.getByRole('heading', { name: 'This needs a connection' })).toBeVisible();
+      expect(await page.content()).not.toContain(german);
+    }
+
+    // It works again: the same page is there in English, title and all.
+    down = false;
+    change = (_, body) => body;
+    await page.goto(`${url}/offline`);
+    await expect(page.getByTestId('saved')).toContainText(english, { timeout: 40_000 });
+    await expect(page.getByTestId('saved')).not.toContainText(german);
+    down = true;
+    await page.goto(url + ALPHABET);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(english);
+  });
+
+  test('a tab from before the language was changed saves what the site shows now', async ({ page, context }) => {
+    const ALPHABET = '/learn/a1-alphabet';
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    await page.goto(url + ALPHABET);
+    const save = box(page).getByRole('button', { name: 'Für offline speichern' });
+    await expect(save).toBeEnabled();
+    const other = await context.newPage();
+    await context.addCookies([{ name: 'lang', value: 'en', url }]);
+    await other.goto(`${url}/about`);
+    await save.click();
+    await expect(box(page).getByRole('button', { name: '✓ Offline gespeichert' })).toBeVisible({ timeout: 40_000 });
+    await other.goto(`${url}/offline`);
+    await expect(other.getByTestId('saved')).toContainText('The Hungarian alphabet & sounds');
+    await expect(other.getByTestId('saved')).not.toContainText('Das ungarische Alphabet');
   });
 
   test('a new version of the site is offered, and saved pages keep working in it', async ({ page, context }) => {

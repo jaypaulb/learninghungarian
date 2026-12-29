@@ -1,15 +1,14 @@
 import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
-import { english, type Translate } from '$lib/i18n';
-import { lessonTitles } from '$lib/server/i18n';
+import { titlesOf } from '$lib/server/i18n';
 import { getDb } from '$lib/server/db';
 import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
 import { dueToday } from '$lib/server/progress/review-cap';
 import { levelEstimate } from '$lib/server/progress/skills';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
-import type { Step } from '$lib/session/session';
+import type { Step, StepName } from '$lib/session/session';
 import { currentLesson, firstFromStart } from './current-lesson';
 
 // Estimates, in seconds.
@@ -47,36 +46,23 @@ async function lessonToDo(userId: string, speech: boolean) {
   return next ? { ...next, ...(await unanswered(userId, next.id, speech)) } : null;
 }
 
-/** "exercises 6 to 10", or how many and from where if some in between are done. */
-function range(numbers: number[], t: Translate): string {
-  const [first, last] = [numbers[0], numbers.at(-1)!];
-  if (numbers.length === 1) return t('exercise {n}', { n: first });
-  if (last - first === numbers.length - 1) return t('exercises {first} to {last}', { first, last });
-  return t('{n} exercises, from number {first}', { n: numbers.length, first });
-}
-
 /**
  * What matters most for this learner now, in order, within `minutes`: reviews that are due, the next
  * part of the current lesson, a story, and a speaking exercise. What has nothing to offer is left out,
  * and its time goes to what follows.
  */
-export async function composeSession(userId: string, minutes = 20, t = english): Promise<Step[]> {
+export async function composeSession(userId: string, minutes = 20): Promise<Step[]> {
   let left = minutes * 60;
   const steps: Step[] = [];
-  const add = (seconds: number, step: Omit<Step, 'minutes'>) => {
+  const add = (seconds: number, step: StepName & { href: string }) => {
     steps.push({ ...step, minutes: seconds / 60 });
     left -= seconds;
   };
   const speech = await speechAvailable();
-  const titled = await lessonTitles(t.lang);
 
   const { today } = await dueToday(userId);
   const due = Math.min(today, Math.floor((left * REVIEW_SHARE) / REVIEW));
-  if (due) {
-    const reviews = due === 1 ? t('1 review') : t('{n} reviews', { n: due });
-    const name = due < today ? t('{reviews} in this session', { reviews }) : reviews;
-    add(due * REVIEW, { kind: 'review', name, href: `/review?limit=${due}` });
-  }
+  if (due) add(due * REVIEW, { kind: 'review', reviews: due, more: due < today, href: `/review?limit=${due}` });
 
   const lesson = await lessonToDo(userId, speech);
   if (lesson) {
@@ -91,9 +77,9 @@ export async function composeSession(userId: string, minutes = 20, t = english):
     if (numbers.length)
       add(reading + numbers.length * EXERCISE, {
         kind: 'lesson',
-        name: blocks
-          ? t('Lesson: {title}, the explanation and {exercises}', { title: titled(lesson).title, exercises: range(numbers, t) })
-          : t('Lesson: {title}, {exercises}', { title: titled(lesson).title, exercises: range(numbers, t) }),
+        titles: await titlesOf(lesson),
+        explanation: blocks > 0,
+        exercises: { n: numbers.length, first: numbers[0], last: numbers.at(-1)! },
         href: `/learn/${lesson.id}?from=next`
       });
   }
@@ -102,7 +88,7 @@ export async function composeSession(userId: string, minutes = 20, t = english):
     const level = (await levelEstimate(userId)) ?? 'A1';
     // The finished ones stay in the list: they tell which series the learner is in.
     const story = startHere((await listStories(userId)).filter((s) => s.finishedAt || (s.level === level && s.minutes * 60 <= left)));
-    if (story) add(story.minutes * 60, { kind: 'story', name: t('Story:'), hu: story.title, en: story.titleEn, href: `/read/${story.id}` });
+    if (story) add(story.minutes * 60, { kind: 'story', hu: story.title, en: story.titleEn, href: `/read/${story.id}` });
   }
 
   if (speech && left >= EXERCISE) {
@@ -115,7 +101,7 @@ export async function composeSession(userId: string, minutes = 20, t = english):
       .where(and(eq(exercises.type, 'speaking'), isNull(exercises.retiredAt), ne(lessons.status, 'draft'), eq(lessonProgress.status, 'completed')))
       .orderBy(sql`${exerciseProgress.lastAttemptAt} NULLS FIRST`, asc(exercises.id)) // the one said longest ago
       .limit(1);
-    if (phrase) add(EXERCISE, { kind: 'speaking', name: t('Speaking: a phrase from {title}', { title: titled({ id: phrase.lessonId, title: phrase.title }).title }), href: `/learn/${phrase.lessonId}#${phrase.id}` });
+    if (phrase) add(EXERCISE, { kind: 'speaking', titles: await titlesOf({ id: phrase.lessonId, title: phrase.title }), href: `/learn/${phrase.lessonId}#${phrase.id}` });
   }
   return steps;
 }

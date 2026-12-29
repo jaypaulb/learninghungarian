@@ -27,6 +27,13 @@ sameDay('the goal bar, last week’s card and the progress page', async ({ page 
   await expect(week).toContainText('Minutes 5');
   await shots(page, 'X02', 'goal', goal);
   await shots(page, 'X02', 'week-card', week);
+  // The grammar point's name follows the language, with the noun's capital letter in German.
+  await expect(week).toContainText('practise sounds and spelling.');
+  await page.context().addCookies([{ name: 'lang', value: 'de', url: page.url() }]);
+  await page.reload();
+  await expect(week).toContainText('Laute und Schreibung üben.');
+  await page.context().clearCookies({ name: 'lang' });
+  await page.reload();
 
   await goal.getByRole('link', { name: 'Your progress' }).click();
   await expect(page.getByTestId('progress-minutes-in-total')).toHaveText('8');

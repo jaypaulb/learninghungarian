@@ -144,6 +144,6 @@
               ready={known?.(piece.at, piece.at + piece.text.length)}
               {anchor}
               onclose={close}
-            />{:catch}<span role="alert" class="text-sm text-error">{$t('Couldn’t open. Reload the page.')}</span
+            />{:catch}<span role="alert" lang={$t.own} class="text-sm text-error">{$t('Couldn’t open. Reload the page.')}</span
             >{/await}{/if}{:else}{piece.text}{/if}{/each}</span
   >{/if}

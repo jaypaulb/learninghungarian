@@ -13,4 +13,4 @@
   let { status }: { status: keyof typeof STATUS } = $props();
 </script>
 
-<span class="rounded-full px-2 py-0.5 text-xs {STATUS[status].cls}">{$t(STATUS[status].text)}</span>
+<span lang={$t.own} class="rounded-full px-2 py-0.5 text-xs {STATUS[status].cls}">{$t(STATUS[status].text)}</span>

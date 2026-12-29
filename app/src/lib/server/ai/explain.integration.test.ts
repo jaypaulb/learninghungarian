@@ -3,7 +3,7 @@ import { describe, it, expect, afterAll, afterEach, vi } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
 import { getDb } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
+import { exercises, users } from '$lib/server/db/schema';
 import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { reserve } from './budget';
 import { POST } from '../../../routes/api/tutor/explain/+server';
@@ -118,6 +118,26 @@ describe('explaining a mistake', () => {
     await explainMistake(userId, mistake!, 'de');
     expect(system()).toContain('to a German speaker');
     expect(system()).toContain('Explain in German.');
+    expect(lastMock!.messages[1].content).toContain('any meanings in German.');
+  });
+
+  it('is told that the exercise was in English where its translation is out of date, and still answers in the learner’s language', async () => {
+    const userId = await newUser();
+    const id = 'a1-alphabet-ex6';
+    await recordAttempt(userId, id, 'wrong');
+    expect((await findMistake(userId, id, 'x', 'wrong', 'de'))?.prompt).toContain('German: Kaffee und Tee');
+    const [{ payload }] = await getDb().select({ payload: exercises.payload }).from(exercises).where(eq(exercises.id, id));
+    await getDb().update(exercises).set({ payload: { ...(payload as object), translation: 'coffee with tea' } }).where(eq(exercises.id, id));
+    try {
+      const mistake = await findMistake(userId, id, 'x', 'wrong', 'de');
+      expect(mistake?.prompt).toContain('English: coffee with tea');
+      expect(mistake?.prompt).toContain('(coffee and tea)');
+      await explainMistake(userId, mistake!, 'de');
+      expect(system()).toContain('Explain in German.');
+      expect(lastMock!.messages[1].content).toContain('any meanings in English.');
+    } finally {
+      await getDb().update(exercises).set({ payload }).where(eq(exercises.id, id));
+    }
   });
 
   it('refuses an over-long answer before any money is reserved', async () => {

@@ -16,7 +16,7 @@
 </script>
 
 {#if $page.data.dictionary || always}
-  <label class="flex min-h-11 w-fit cursor-pointer has-[:disabled]:cursor-default has-[:disabled]:opacity-60 items-center gap-2 text-sm text-text-muted">
+  <label lang={$t.own} class="flex min-h-11 w-fit cursor-pointer has-[:disabled]:cursor-default has-[:disabled]:opacity-60 items-center gap-2 text-sm text-text-muted">
     <input
       type="checkbox"
       role="switch"

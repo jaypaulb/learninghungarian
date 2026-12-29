@@ -6,6 +6,8 @@ export type TodayCard = {
   title: string;
   /** The link's text: what the learner opens. */
   action: string;
+  /** The title of something in the course that `action` has in it, and its language where that is not English. */
+  course?: { text: string; lang?: string };
   href: string;
 };
 

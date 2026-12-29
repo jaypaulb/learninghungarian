@@ -1,9 +1,10 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
   import Verdict from './Verdict.svelte';
+  import Marked from '$lib/content/Marked.svelte';
   import type { AnswerClass } from '$lib/engine/validate';
 
-  let { payload, onResult }: { payload: { prompt: string; options: string[]; correctIndex: number; translation?: string }; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
+  let { payload, langs = {}, help, onResult }: { payload: { prompt: string; options: string[]; correctIndex: number; translation?: string }; langs?: { prompt?: string; options?: string }; help?: string; onResult?: (r: AnswerClass, event?: undefined, answer?: string) => void } = $props();
 
   let picked = $state<number | null>(null);
   let result = $state<AnswerClass | null>(null);
@@ -16,8 +17,8 @@
 </script>
 
 <div>
-  <p class="text-slate-700">{payload.prompt}</p>
-  {#if payload.translation}<p class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
+  <p class="text-slate-700"><Marked text={payload.prompt} lang={langs.prompt} {help} /></p>
+  {#if payload.translation}<p lang={help} class="mt-1 text-sm italic text-slate-600">{payload.translation}</p>{/if}
   <div class="mt-2 flex flex-wrap gap-2">
     {#each payload.options as option, i}
       <button
@@ -26,7 +27,7 @@
           ? result === 'correct'
             ? 'border-emerald-500 bg-emerald-50'
             : 'border-red-400 bg-red-50'
-          : 'border-slate-300 hover:bg-slate-50'}">{option}</button
+          : 'border-slate-300 hover:bg-slate-50'}"><Marked text={option} lang={langs.options} {help} /></button
       >
     {/each}
   </div>
