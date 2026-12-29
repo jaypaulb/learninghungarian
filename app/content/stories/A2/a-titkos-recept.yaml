@@ -1,0 +1,313 @@
+id: story-a-titkos-recept
+title: "A titkos recept"
+titleEn: "The secret recipe"
+level: A2
+series: single
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "recept" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Rózsi néni tortája híres volt. Az egész falu szerette."
+    en: "Auntie Rózsi's cake was famous. The whole village loved it."
+    tokens:
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "tortája", g: "her cake", lemma: "torta", parts: ["tortá", "ja"] }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "szerette", g: "liked", lemma: "szeret", parts: ["szeret", "t", "e"] }
+  - id: s2
+    hu: "– Mi van benne? – kérdezte a szomszéd."
+    en: "\"What's in it?\" asked the neighbour."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+  - id: s3
+    hu: "– Titok – mondta Rózsi néni."
+    en: "\"It's a secret,\" said Auntie Rózsi."
+    tokens:
+      - { t: "Titok", g: "secret", lemma: "titok" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s4
+    hu: "– Citrom? – kérdezte az orvos."
+    en: "\"Lemon?\" asked the doctor."
+    tokens:
+      - { t: "Citrom", g: "lemon", lemma: "citrom" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "orvos", g: "doctor", lemma: "orvos" }
+  - id: s5
+    hu: "– Titok – mondta Rózsi néni."
+    en: "\"It's a secret,\" said Auntie Rózsi."
+    tokens:
+      - { t: "Titok", g: "secret", lemma: "titok" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s6
+    hu: "– Nagymama, én is tudni akarom! – mondta Bori, az unokája."
+    en: "\"Grandma, I want to know too!\" said Bori, her granddaughter."
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "tudni", g: "to know", lemma: "tud", parts: ["tud", "ni"] }
+      - { t: "akarom", g: "I want (it)", lemma: "akar", parts: ["akar", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "unokája", g: "her grandchild", lemma: "unoka", parts: ["unoká", "ja"] }
+  - id: s7
+    hu: "– Majd egyszer – mondta Rózsi néni."
+    en: "\"One day,\" said Auntie Rózsi."
+    tokens:
+      - { t: "Majd", g: "(some time) later", lemma: "majd" }
+      - { t: "egyszer", g: "one day, once", lemma: "egyszer" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s8
+    hu: "Bori húszéves volt. Rózsi néni végre azt mondta: – Jó. Ma megkapod a receptet."
+    en: "Bori was twenty years old. At last Auntie Rózsi said, \"All right. Today you're getting the recipe.\""
+    tokens:
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "húszéves", g: "twenty years old", lemma: "húszéves", checked: "húsz (twenty) and éves (years old) together" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "végre", g: "at last", lemma: "végre" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "megkapod", g: "you get (it)", lemma: "megkap", parts: ["megkap", "od"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
+  - id: s9
+    hu: "Becsukta az ajtót, aztán az ablakot is."
+    en: "She closed the door, then the window too."
+    tokens:
+      - { t: "Becsukta", g: "closed", lemma: "becsuk", parts: ["Becsuk", "t", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtót", g: "door (object)", lemma: "ajtó", parts: ["ajtó", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s10
+    hu: "– Kell liszt, cukor, vaj és hat tojás – mondta. Bori mindent felírt."
+    en: "\"You need flour, sugar, butter and six eggs,\" she said. Bori wrote everything down."
+    tokens:
+      - { t: "Kell", g: "is needed", lemma: "kell" }
+      - { t: "liszt", g: "flour", lemma: "liszt", pos: noun }
+      - { t: "cukor", g: "sugar", lemma: "cukor" }
+      - { t: "vaj", g: "butter", lemma: "vaj", pos: noun }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "felírt", g: "wrote down", lemma: "felír", parts: ["felír", "t"] }
+  - id: s11
+    hu: "– És mi a titok? – kérdezte Bori. – Ki írta ezt a receptet? A te nagymamád?"
+    en: "\"And what's the secret?\" asked Bori. \"Who wrote this recipe? Your grandmother?\""
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "írta", g: "wrote", lemma: "ír", parts: ["ír", "t", "a"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "receptet", g: "recipe (object)", lemma: "recept", parts: ["recept", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "te", g: "your (you)", lemma: "te" }
+      - { t: "nagymamád", g: "your grandmother", lemma: "nagymama", parts: ["nagymamá", "d"] }
+  - id: s12
+    hu: "Rózsi néni egy kicsit várt. Aztán az asztalra tett egy zacskó lisztet."
+    en: "Auntie Rózsi waited a moment. Then she put a bag of flour on the table."
+    tokens:
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"], pos: verb }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalra", g: "on the table", lemma: "asztal", parts: ["asztal", "ra"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "zacskó", g: "bag", lemma: "zacskó" }
+      - { t: "lisztet", g: "flour (object)", lemma: "liszt", parts: ["liszt", "et"], pos: noun }
+  - id: s13
+    hu: "– A recept ott van – mondta. – Hátul."
+    en: "\"The recipe is there,\" she said. \"On the back.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "recept", g: "recipe", lemma: "recept" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Hátul", g: "at the back", lemma: "hátul" }
+  - id: s14
+    hu: "Ez állt rajta: „Gyors torta. Liszt, cukor, vaj és hat tojás.”"
+    en: "It said: \"Quick cake. Flour, sugar, butter and six eggs.\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "állt", g: "stood (was written)", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Gyors", g: "quick", lemma: "gyors" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "Liszt", g: "flour", lemma: "liszt", pos: noun }
+      - { t: "cukor", g: "sugar", lemma: "cukor" }
+      - { t: "vaj", g: "butter", lemma: "vaj", pos: noun }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hat", g: "six", lemma: "hat" }
+      - { t: "tojás", g: "egg", lemma: "tojás" }
+  - id: s15
+    hu: "– Nagymama! – mondta Bori. – Ezt a lisztet az egész falu ismeri!"
+    en: "\"Grandma!\" said Bori. \"The whole village knows this flour!\""
+    tokens:
+      - { t: "Nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "lisztet", g: "flour (object)", lemma: "liszt", parts: ["liszt", "et"], pos: noun }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "ismeri", g: "knows (it)", lemma: "ismer", parts: ["ismer", "i"] }
+  - id: s16
+    hu: "– Persze – mondta Rózsi néni. – De senki sem nézi meg, mi van hátul."
+    en: "\"Of course,\" said Auntie Rózsi. \"But nobody looks to see what's on the back.\""
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Rózsi", g: "Rózsi", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "nézi", g: "looks at", lemma: "néz", parts: ["néz", "i"] }
+      - { t: "meg", g: "(part of the verb: look at)", lemma: "meg" }
+      - { t: "mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "hátul", g: "at the back", lemma: "hátul" }
+  - id: s17
+    hu: "Bori nagyon nevetett."
+    en: "Bori laughed a lot."
+    tokens:
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "nagyon", g: "a lot, very much", lemma: "nagyon" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s18
+    hu: "Vasárnap Bori sütött egy tortát. A szomszéd két nagy szeletet evett."
+    en: "On Sunday Bori baked a cake. The neighbour ate two big slices."
+    tokens:
+      - { t: "Vasárnap", g: "on Sunday", lemma: "vasárnap" }
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "sütött", g: "baked", lemma: "süt", parts: ["süt", "ött"], pos: verb }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "tortát", g: "cake (object)", lemma: "torta", parts: ["tortá", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "szeletet", g: "slice (object)", lemma: "szelet", parts: ["szelet", "et"] }
+      - { t: "evett", g: "ate", lemma: "eszik", parts: ["ev", "ett"] }
+  - id: s19
+    hu: "– Nagyon finom! – mondta. – Mi van benne?"
+    en: "\"It's delicious!\" the neighbour said. \"What's in it?\""
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "finom", g: "tasty", lemma: "finom" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "benne", g: "in it", lemma: "ő" }
+  - id: s20
+    hu: "A zacskó ott állt az asztalon."
+    en: "The bag was standing there on the table."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "zacskó", g: "bag", lemma: "zacskó" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+  - id: s21
+    hu: "Bori a nagymamára nézett. A nagymama az ablakot nézte."
+    en: "Bori looked at Grandma. Grandma looked at the window."
+    tokens:
+      - { t: "Bori", g: "Bori", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymamára", g: "Grandma + at", lemma: "nagymama", parts: ["nagymamá", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ablakot", g: "window (object)", lemma: "ablak", parts: ["ablak", "ot"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s22
+    hu: "– Titok – mondta Bori."
+    en: "\"It's a secret,\" said Bori."
+    tokens:
+      - { t: "Titok", g: "secret", lemma: "titok" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Bori", g: "Bori", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt híres a faluban?"
+      options: [ "Rózsi néni tortája", "Az orvos", "A szomszéd háza" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi kell a tortába?"
+      options: [ "Citrom és tejföl", "Liszt, cukor, vaj és tojás", "Csak liszt és víz" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol volt a recept?"
+      options: [ "Egy régi könyvben", "Az ablakban", "A zacskón, hátul" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mondott Bori vasárnap?"
+      options: [ "Mindent", "„Titok”", "„Hat tojás”" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Mi van benne?", en: "What's in it?" }
+  - { n: 2, hu: "Majd egyszer.", en: "One day." }
+  - { n: 3, hu: "Én is tudni akarom!", en: "I want to know too!" }
+  - { n: 4, hu: "Nagyon finom!", en: "It's delicious!" }

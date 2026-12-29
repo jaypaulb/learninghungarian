@@ -2,6 +2,8 @@
 // on a copy of the built app set up as on the live site: production mode, no area switched on, no AI.
 import { randomUUID } from 'node:crypto';
 import { copyFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import type { Locator, Page } from '@playwright/test';
@@ -176,7 +178,70 @@ test('manual: Today, review, the can-do list and the tutor, signed in', async ({
 
   await page.goto(`${site.url}/tutor`);
   await expect(page.getByTestId('tutor-unavailable')).toBeVisible();
-  await picture(page, 'tutor');
+});
+
+test('manual: the placement test', async ({ page }) => {
+  await page.goto(`${site.url}/placement`);
+  await page.getByRole('button', { name: 'Start the test' }).click();
+  // The test starts at A2: three it does not know there, then three at A1.
+  for (let i = 1; i <= 6; i++) {
+    await expect(page.getByRole('heading', { name: `Question ${i}` })).toBeVisible();
+    await page.getByRole('button', { name: 'I don’t know' }).click();
+  }
+  await expect(page.getByTestId('placement-result')).toContainText('You can start at A1');
+  await picture(page, 'placement', undefined, 'P15');
+});
+
+// The site refuses its mock in production, so a stand-in answers as a model would.
+test('manual: the tutor and writing, with the AI on', async ({ page }) => {
+  const TEXT = 'Jó napot! Anna vagyok. Angol vagyok, de most Budapestben lakom. Tanár vagyok egy iskolában. Szeretem a kávét és a könyveket. Hétvégén sokat sétálok a parkban. Egy kicsit beszélek magyarul, és most tanulok. Viszontlátásra!';
+  const marked = {
+    corrections: [{ original: 'Budapestben', corrected: 'Budapesten', reason: 'Budapest takes the -n ending, not -ban or -ben.', skill: null }],
+    praise: 'Your sentences are short and clear, and every point of the task is there.'
+  };
+  const model = createServer((req, res) => {
+    let body = '';
+    req.on('data', (d) => (body += d));
+    req.on('end', () => {
+      const marking = JSON.parse(body).messages.at(-1).content.startsWith('{"task"');
+      const content = marking
+        ? JSON.stringify(marked)
+        : 'Use -ban or -ben for “in”. A házban (in the house) takes -ban, because ház has a back vowel. A kertben (in the garden) takes -ben, because kert has a front vowel.';
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ choices: [{ message: { content }, finish_reason: 'stop' }] }));
+    });
+  });
+  await new Promise<void>((done) => model.listen(0, '127.0.0.1', done));
+  const route = { provider: 'openai-compat', model: 'stand-in', baseUrl: `http://127.0.0.1:${(model.address() as AddressInfo).port}` };
+  const { url, app } = await startApp({
+    NODE_ENV: 'production',
+    IMPORT_DRAFTS: undefined,
+    PUBLIC_FEATURES: 'write',
+    AI_PROVIDER: undefined,
+    AI_ROUTES: JSON.stringify({ tutor_chat: route, writing_feedback: route })
+  });
+  try {
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('ai'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/tutor`);
+    await page.getByLabel('message').fill('When is it -ban and when -ben?');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByTestId('chat-log')).toContainText('A kertben');
+    await picture(page, 'tutor');
+
+    await page.goto(`${url}/write/a1-introduce-yourself`);
+    await page.getByLabel('Your text in Hungarian').fill(TEXT);
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await page.getByTestId('marked-text').getByRole('button', { name: 'Budapestben' }).click();
+    await expect(page.getByTestId('correction')).toContainText('Budapesten');
+    await picture(page, 'write', page.getByTestId('correction'), 'S05');
+  } finally {
+    app.kill();
+    model.close();
+  }
 });
 
 test('manual: practice', async ({ page }) => {
@@ -253,7 +318,7 @@ test('manual: the speaking part of a mock exam', async ({ page }) => {
     await expect(page.getByTestId('speaking-practice')).toBeVisible();
     await picture(page, 'exam-speaking', undefined, 'E08');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'Mock exams' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mock exams', exact: true })).toBeVisible();
   } finally {
     app.kill();
   }
@@ -264,6 +329,10 @@ test('manual: the exam pages and the study plan', async ({ page }) => {
   try {
     await page.goto(`${url}/exams/about/ecl`);
     await picture(page, 'exam-page', undefined, 'E09');
+    await page.goto(`${url}/exams`);
+    await expect(page.getByRole('link', { name: 'ECL A2 mock exam 1' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Cultural knowledge mock exam 5' })).toBeVisible();
+    await picture(page, 'exam-hub', undefined, 'L5');
     await page.goto(`${url}/signup`);
     await page.getByLabel('Email').fill(email('help-plan'));
     await page.getByLabel('Password').fill(PW);
@@ -292,9 +361,21 @@ test('manual: the cultural knowledge exam', async ({ page }) => {
     await page.goto(`${url}/exams/cultural-knowledge/symbols`);
     await picture(page, 'cultural-topic', undefined, 'E03');
     await page.goto(`${url}/help`);
-    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The cultural knowledge exam', exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
     await expect(page.locator('[data-topic]')).toHaveCount(6);
+    await page.goto(`${url}/signup`);
+    await page.getByLabel('Email').fill(email('help-mock'));
+    await page.getByLabel('Password').fill(PW);
+    await page.getByRole('button', { name: 'Create an account' }).click();
+    await page.waitForURL('**/learn');
+    await page.goto(`${url}/help`);
+    await page.getByRole('region', { name: 'Mock exams for the cultural knowledge exam' }).getByRole('link', { name: 'mock exams' }).click();
+    await page.getByRole('link', { name: 'Cultural knowledge mock exam 1' }).click();
+    await page.goto(`${url}/exams/cultural-mock-1/run`);
+    await page.getByRole('button', { name: 'Start the exam' }).click();
+    await expect(page.getByRole('button', { name: 'Befejezem a vizsgát' })).toBeEnabled();
+    await picture(page, 'cultural-mock', undefined, 'L5');
   } finally {
     app.kill();
   }
@@ -308,8 +389,18 @@ test('manual: reading a story', async ({ page }) => {
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
     await picture(page, 'read', hidden.first(), 'R03');
+    const notes = page.getByRole('complementary', { name: 'Story notes' });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(notes.locator('[lang="hu"]')).toHaveText('néni');
+      await expect(notes).toContainText('a polite word for an older woman');
+      await notes.scrollIntoViewIfNeeded();
+      await expect(notes).toBeInViewport({ ratio: 1 });
+    }
+    await picture(page, 'story-notes', notes, '339');
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Story notes' })).toContainText('below the last sentence');
   } finally {
     app.kill();
   }
@@ -381,6 +472,12 @@ test('manual: dictation and shadowing', async ({ page }) => {
   } finally {
     app.kill();
   }
+});
+
+test('manual: the end of a lesson', async ({ page }) => {
+  await page.goto('/learn/a1-accusative');
+  await expect(page.getByTestId('keep-going')).toBeVisible();
+  await picture(page, 'keep-going', page.getByTestId('keep-going'), 'X06');
 });
 
 test('manual: grammar', async ({ page }) => {
@@ -511,6 +608,9 @@ test('/help is linked from the footer, shows every picture and is within the bud
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Help' })).toBeVisible();
+  const downloads = page.getByRole('region', { name: 'Printing and downloads' });
+  await expect(downloads.getByRole('link', { name: 'Downloads' })).toHaveAttribute('href', '/data');
+  await expect(downloads.getByRole('link', { name: 'Anki decks' })).toHaveAttribute('href', '/data/anki');
   await expectWithinBudget(page);
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 800 });

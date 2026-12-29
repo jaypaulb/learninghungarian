@@ -1,0 +1,332 @@
+id: story-az-operaban
+title: "Az operában"
+titleEn: "At the opera"
+level: A2
+series: budapest
+position: 37
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "opera", "színpad" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Emma két operajegyet kapott az irodában."
+    en: "Emma was given two opera tickets at the office."
+    paragraph: true
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "operajegyet", g: "opera ticket (object)", lemma: "operajegy", parts: ["operajegy", "et"], checked: "opera and jegy (ticket) together" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+  - id: s2
+    hu: "– Szombaton operába megyünk! – mondta."
+    en: "\"We're going to the opera on Saturday!\" she said."
+    paragraph: true
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "operába", g: "opera + to", lemma: "opera", parts: ["operá", "ba"] }
+      - { t: "megyünk", g: "we are going", lemma: "megy", parts: ["megy", "ünk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s3
+    hu: "David még soha nem járt operában."
+    en: "David had never been to the opera."
+    paragraph: true
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "még", g: "yet (with never)", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "járt", g: "had been", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "operában", g: "opera + in", lemma: "opera", parts: ["operá", "ban"] }
+  - id: s4
+    hu: "– Magyarul énekelnek? – kérdezte."
+    en: "\"Do they sing in Hungarian?\" he asked."
+    paragraph: true
+    tokens:
+      - { t: "Magyarul", g: "in Hungarian", lemma: "magyarul" }
+      - { t: "énekelnek", g: "sing", lemma: "énekel", parts: ["énekel", "nek"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s5
+    hu: "– Persze! – mondta Emma. – Budapesten vagyunk."
+    en: "\"Of course!\" said Emma. \"We're in Budapest.\""
+    paragraph: true
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+  - id: s6
+    hu: "Szombat este ott ültek. Sötét volt, és szólt a zene."
+    en: "On Saturday evening they were sitting there. It was dark, and the music was playing."
+    paragraph: true
+    tokens:
+      - { t: "Szombat", g: "Saturday", lemma: "szombat" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ültek", g: "were sitting (they)", lemma: "ül", parts: ["ül", "t", "ek"] }
+      - { t: "Sötét", g: "dark", lemma: "sötét" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szólt", g: "was playing", lemma: "szól", parts: ["szól", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zene", g: "music", lemma: "zene" }
+  - id: s7
+    hu: "Egy magas férfi állt a színpadon, és nagyon szépen énekelt."
+    en: "A tall man stood on the stage and sang very beautifully."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "állt", g: "stood", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadon", g: "on the stage", lemma: "színpad", parts: ["színpad", "on"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szépen", g: "beautifully", lemma: "szépen" }
+      - { t: "énekelt", g: "was singing", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s8
+    hu: "David figyelt. Egy szót sem értett."
+    en: "David listened. He didn't understand a single word."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "figyelt", g: "listened", lemma: "figyel", parts: ["figyel", "t"] }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "értett", g: "understood", lemma: "ért", parts: ["ért", "ett"] }
+  - id: s9
+    hu: "– Két éve tanulok magyarul! – gondolta szomorúan."
+    en: "\"I've been learning Hungarian for two years!\" he thought sadly."
+    paragraph: true
+    tokens:
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "éve", g: "for (two) years", lemma: "év", parts: ["év", "e"] }
+      - { t: "tanulok", g: "I have been learning", lemma: "tanul", parts: ["tanul", "ok"] }
+      - { t: "magyarul", g: "Hungarian (in Hungarian)", lemma: "magyarul" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s10
+    hu: "– Te érted? – kérdezte nagyon csendesen."
+    en: "\"Do you understand it?\" he asked very quietly."
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "érted", g: "do you understand it", lemma: "ért", parts: ["ért", "ed"], pos: verb }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "csendesen", g: "quietly", lemma: "csendesen" }
+  - id: s11
+    hu: "– Nem – mondta Emma. – Talán túl gyors."
+    en: "\"No,\" said Emma. \"Maybe it's too fast.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "gyors", g: "fast", lemma: "gyors" }
+  - id: s12
+    hu: "Aztán egy nő jött a színpadra, és sírt."
+    en: "Then a woman came onto the stage and cried."
+    paragraph: true
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadra", g: "onto the stage", lemma: "színpad", parts: ["színpad", "ra"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+  - id: s13
+    hu: "– Miért sír? – kérdezte David."
+    en: "\"Why is she crying?\" asked David."
+    paragraph: true
+    tokens:
+      - { t: "Miért", g: "why", lemma: "miért" }
+      - { t: "sír", g: "is crying", lemma: "sír", pos: verb }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s14
+    hu: "– Nem tudom – mondta Emma. – Talán fáj a foga."
+    en: "\"I don't know,\" said Emma. \"Maybe she has toothache.\""
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Talán", g: "maybe", lemma: "talán" }
+      - { t: "fáj", g: "hurts, aches", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "foga", g: "her tooth", lemma: "fog", parts: ["fog", "a"], pos: noun }
+  - id: s15
+    hu: "A szünetben mindenki kávét ivott és beszélgetett. Az opera szép volt, de David szomorú volt."
+    en: "In the interval everybody drank coffee and chatted. The opera was beautiful, but David was sad."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szünetben", g: "interval + in", lemma: "szünet", parts: ["szünet", "ben"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "ivott", g: "drank", lemma: "iszik", parts: ["iv", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "beszélgetett", g: "chatted", lemma: "beszélget", parts: ["beszélget", "ett"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "opera", g: "opera", lemma: "opera" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s16
+    hu: "Mellette egy idős hölgy állt."
+    en: "An elderly lady was standing beside him."
+    tokens:
+      - { t: "Mellette", g: "next to him", lemma: "mellette", parts: ["Mellett", "e"] }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "idős", g: "old, elderly", lemma: "idős" }
+      - { t: "hölgy", g: "lady", lemma: "hölgy" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s17
+    hu: "– Elnézést – mondta David. – Ön mindent értett?"
+    en: "\"Excuse me,\" said David. \"Did you understand everything?\""
+    paragraph: true
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "értett", g: "understood", lemma: "ért", parts: ["ért", "ett"] }
+  - id: s18
+    hu: "– Egy szót sem! – mondta a hölgy boldogan."
+    en: "\"Not a word!\" said the lady happily."
+    paragraph: true
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "sem", g: "not even", lemma: "sem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hölgy", g: "lady", lemma: "hölgy" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s19
+    hu: "– De ön magyar!"
+    en: "\"But you're Hungarian!\""
+    paragraph: true
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+  - id: s20
+    hu: "– Persze! De ez egy olasz opera."
+    en: "\"Of course! But this is an Italian opera.\""
+    paragraph: true
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "olasz", g: "Italian", lemma: "olasz", pos: adj }
+      - { t: "opera", g: "opera", lemma: "opera" }
+  - id: s21
+    hu: "– Olasz?! – David most nagyon boldog volt. – Emma! Itt senki sem ért semmit!"
+    en: "\"Italian?!\" David was very happy now. \"Emma! Nobody here understands anything!\""
+    paragraph: true
+    tokens:
+      - { t: "Olasz", g: "Italian", lemma: "olasz", pos: adj }
+      - { t: "David", g: "David", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "ért", g: "understands", lemma: "ért", pos: verb }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s22
+    hu: "A szünet után David csak a zenét hallgatta."
+    en: "After the interval David just listened to the music."
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szünet", g: "interval, break", lemma: "szünet" }
+      - { t: "után", g: "after", lemma: "után" }
+      - { t: "David", g: "David", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "hallgatta", g: "listened to", lemma: "hallgat", parts: ["hallgat", "t", "a"] }
+  - id: s23
+    hu: "A nő a színpadon megint sírt, és David is sírt egy kicsit."
+    en: "The woman on the stage cried again, and David cried a little too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nő", g: "woman", lemma: "nő" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színpadon", g: "on the stage", lemma: "színpad", parts: ["színpad", "on"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+  - id: s24
+    hu: "– Fáj a fogad? – kérdezte Emma."
+    en: "\"Do you have toothache?\" asked Emma."
+    paragraph: true
+    tokens:
+      - { t: "Fáj", g: "hurts", lemma: "fáj" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fogad", g: "your tooth", lemma: "fog", parts: ["fog", "ad"], pos: noun }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt David szomorú?"
+      options: [ "Mert fájt a foga.", "Mert nem értett semmit.", "Mert nem volt jegy." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Kit kérdezett David a szünetben?"
+      options: [ "Egy idős hölgyet", "Egy magas férfit", "Emmát" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen opera volt?"
+      options: [ "Magyar", "Angol", "Olasz" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált David a szünet után?"
+      options: [ "A zenét hallgatta.", "Magyarul tanult.", "Hazament." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Még soha nem járt operában.", en: "He had never been to the opera." }
+  - { n: 2, hu: "Egy szót sem értett.", en: "He didn't understand a single word." }
+  - { n: 3, hu: "Talán túl gyors.", en: "Maybe it's too fast." }
+  - { n: 4, hu: "Itt senki sem ért semmit!", en: "Nobody here understands anything!" }

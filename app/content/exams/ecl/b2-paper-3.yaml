@@ -3,7 +3,7 @@ exam: ecl
 level: B2
 title: "ECL B2 mock exam 3"
 description: "A complete paper in the ECL format: reading, writing, listening and speaking, at the real lengths and times. In reading, put the missing parts back into the article (two parts are left over), then answer the questions about the opinion piece in one to four words. In listening, read the questions first and play each recording twice: choose the answer that fits the sentence, then answer in one to four words. An answer with anything extra is marked wrong, as in the real exam. Dictionaries are allowed in writing only. All texts and pictures are our own."
-version: 1
+version: 2
 status: reviewed
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -126,7 +126,7 @@ sections:
             payload: { prompt: "10. részlet: ___", options: *pieces, correct: amikor húszféle sajt közül kellett választania }
       - text: |-
           OLVASÁS, 2. RÉSZ
-          Olvassa el Sipos Edit tanárnő véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Olvassa el Sipos Edit tanárnő véleménycikkét, és válaszoljon a kérdésekre egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hány éve tanít Edit? – huszonhat
 
@@ -161,7 +161,7 @@ sections:
             payload:
               prompt: "Edit szerint mivel van a legnagyobb baj a házi feladatnál? ___"
               answer: a mennyiséggel
-              accept: [mennyiséggel, a mennyisége, a mennyiség, mennyiség, a mennyiségével, mennyiségével, a feladatok mennyiségével, a túl nagy mennyiséggel, a sok feladattal, a túl sok feladattal, a házi feladat mennyiségével, a feladatok nagy mennyiségével, túl nagy mennyiséggel, a lecke mennyiségével, a házi mennyiségével, a leckék mennyiségével, a túl sok leckével, a sok leckével, túl sok feladattal, túl sok leckével, túl sok házi feladattal]
+              accept: [mennyiséggel, a mennyisége, a mennyiség, mennyiség, a mennyiségével, mennyiségével, a feladatok mennyiségével, a túl nagy mennyiséggel, a sok feladattal, a túl sok feladattal, a házi feladat mennyiségével, a feladatok nagy mennyiségével, túl nagy mennyiséggel, a lecke mennyiségével, a házi mennyiségével, a leckék mennyiségével, a túl sok leckével, a sok leckével, túl sok feladattal, túl sok leckével, túl sok házi feladattal, a házi feladatok mennyiségével]
           - id: r2-3
             type: fill_blank
             points: 1.25
@@ -201,7 +201,7 @@ sections:
             payload:
               prompt: "Melyik feladatot választották a legtöbben a múlt héten? ___"
               answer: az interjút
-              accept: [interjút, az interjú, interjú, az interjúkészítést, interjúkészítést, interjúkészítés, az interjúkészítés, interjú készítését, egy interjút, az interjú készítését, interjút készíteni, interjút egy idős rokonnal, interjú egy idős rokonnal, az interjút egy rokonnal, egy interjú készítését, egy interjú elkészítését, az interjú elkészítését, interjút készíteni egy rokonnal, az interjút idős rokonnal, interjút idős rokonnal]
+              accept: [interjút, az interjú, interjú, az interjúkészítést, interjúkészítést, interjúkészítés, az interjúkészítés, interjú készítését, egy interjút, az interjú készítését, interjút készíteni, interjút egy idős rokonnal, interjú egy idős rokonnal, az interjút egy rokonnal, egy interjú készítését, egy interjú elkészítését, az interjú elkészítését, interjút készíteni egy rokonnal, az interjút idős rokonnal, interjút idős rokonnal, az interjús feladatot]
           - id: r2-8
             type: fill_blank
             points: 1.25
@@ -209,7 +209,7 @@ sections:
             payload:
               prompt: "Mire marad végre ideje az egyik anyának a fiával? ___"
               answer: társasjátékozásra
-              accept: [társasjátékozni, a társasjátékozásra, társasjátékra, a társasjátékra, társasozni, társasozásra, társasjátékozás, társasjáték, a társasozásra, társasjátékokra, társasjátékot játszani, társasjátékkal játszani, társasozás, közös társasjátékozásra, egy társasjátékra, társasjátékozhatnak, társasjátékoznak, társasozhatnak, társasoznak, társasjátékozni vele, közös társasjátékra, közösen társasjátékozni, együtt társasjátékozni, együtt társasozni, közösen társasozni, közös társasozásra]
+              accept: [társasjátékozni, a társasjátékozásra, társasjátékra, a társasjátékra, társasozni, társasozásra, társasjátékozás, társasjáték, a társasozásra, társasjátékokra, társasjátékot játszani, társasjátékkal játszani, társasozás, közös társasjátékozásra, egy társasjátékra, társasjátékozhatnak, társasjátékoznak, társasozhatnak, társasoznak, társasjátékozni vele, közös társasjátékra, közösen társasjátékozni, együtt társasjátékozni, együtt társasozni, közösen társasozni, közös társasozásra, társasjátékozni a fiával, a fiával társasjátékozni]
           - id: r2-9
             type: fill_blank
             points: 1.25
@@ -402,7 +402,7 @@ sections:
               correctIndex: 0
       - text: |-
           BESZÉDÉRTÉS, 2. RÉSZ
-          Egy előadást fog hallani az éjszakai égről. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne írjon teljes mondatot vagy felesleges információt!
+          Egy előadást fog hallani az éjszakai égről. A szöveget kétszer fogja hallani. Először olvassa el a kérdéseket! Azután hallgassa meg a szöveget, és válaszoljon egy–négy szóval! Ne ismételje meg a kérdést, és ne írjon felesleges információt!
 
           Minta: 0. Hol tartják az előadást? – a csillagvizsgáló udvarán
         audioText: |-
@@ -445,15 +445,15 @@ sections:
             payload:
               prompt: "Milyen épületek zavarják össze éjszaka a költöző madarakat? ___"
               answer: a kivilágított magas épületek
-              accept: [kivilágított magas épületek, a kivilágított épületek, kivilágított épületek, a kivilágított házak, a magas kivilágított épületek, kivilágított, kivilágítottak, a kivilágítottak, kivilágított házak, magas kivilágított épületek, a megvilágított magas épületek, megvilágított magas épületek, magas és kivilágított, kivilágított és magas, kivilágított magas házak, a kivilágított magas házak]
+              accept: [kivilágított magas épületek, a kivilágított épületek, kivilágított épületek, a kivilágított házak, a magas kivilágított épületek, kivilágított, kivilágítottak, a kivilágítottak, kivilágított házak, magas kivilágított épületek, a megvilágított magas épületek, megvilágított magas épületek, magas és kivilágított, kivilágított és magas, kivilágított magas házak, a kivilágított magas házak, a megvilágított épületek, megvilágított épületek]
           - id: l2-4
             type: fill_blank
             points: 1.25
             explanation: "'Egy erős, de rosszul beállított lámpa azonban elvakít bennünket, és éppen azt nem látjuk tőle, aki mögötte áll' (but a strong, badly adjusted lamp blinds us, and because of it we fail to see the very person standing behind it)."
             payload:
-              prompt: "Mit tesz velünk egy erős, de rosszul beállított lámpa? ___"
-              answer: elvakít bennünket
-              accept: [elvakít, elvakít minket, vakít, vakít bennünket, vakít minket, elvakítja a szemünket, elvakítja az embert, elvakítja az embereket, elvakulunk, elvakulunk tőle]
+              prompt: "Kit nem látunk a rosszul beállított lámpa miatt? ___"
+              answer: aki mögötte áll
+              accept: ["azt, aki mögötte áll", azt aki mögötte áll, a mögötte állót, mögötte állót, a mögötte álló embert, mögötte álló embert, a mögötte lévő embert, aki mögötte van, a mögötte lévőt, a mögötte álló személyt, a lámpa mögött állót, lámpa mögött állót]
           - id: l2-5
             type: fill_blank
             points: 1.25
@@ -461,7 +461,7 @@ sections:
             payload:
               prompt: "Milyen hosszú próbaidőt javasolt a polgármester? ___"
               answer: egyhónaposat
-              accept: [egy hónap, egy hónapot, "1 hónapig", "1 hónap", egy hónapon át, egy hónapon keresztül, "1 hónapot", "1 hónapon át", egy teljes hónapig, "1 hónapon keresztül", egyhónapos, egyhónapos próbaidőt, egy hónapig, "1 hónapos", "1 hónaposat", "1 hónapos próbaidőt", egy hónapos, egy hónaposat]
+              accept: [egy hónap, egy hónapot, "1 hónapig", "1 hónap", egy hónapon át, egy hónapon keresztül, "1 hónapot", "1 hónapon át", egy teljes hónapig, "1 hónapon keresztül", egyhónapos, egyhónapos próbaidőt, egy hónapig, "1 hónapos", "1 hónaposat", "1 hónapos próbaidőt", egy hónapos, egy hónaposat, egy teljes hónap, egy teljes hónapot]
           - id: l2-6
             type: fill_blank
             points: 1.25

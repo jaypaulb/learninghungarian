@@ -91,6 +91,25 @@ test.describe('a visitor', () => {
     await expect(word(page, 10, 'nagyon')).toContainText('very');
   });
 
+  test('tap mode follows the marked paragraph starts and interlinear keeps every sentence', async ({ page }) => {
+    await page.goto(STORY);
+    await expect(page.getByTestId('interlinear').locator('li')).toHaveCount(10);
+    await page.getByRole('button', { name: 'Tap for help' }).click();
+    const tap = page.getByTestId('tap');
+    const paragraphs = tap.locator('p');
+    await expect(paragraphs).toHaveCount(7);
+    expect(await paragraphs.evaluateAll((ps) => ps.map((p) => p.querySelector('[id]')?.id))).toEqual(['s1', 's2', 's3', 's4', 's5', 's6', 's8']);
+    await shots(page, '303', 'tap', paragraphs.last());
+  });
+
+  test('shows the dash of a speech that goes on only once, and words keep their meanings', async ({ page }) => {
+    await page.goto('/read/story-a-borond');
+    const sentence = page.getByTestId('tap').locator('#s20');
+    await expect(sentence).toHaveText(/^Olyan levelet írt/);
+    await sentence.locator('[data-at]').first().click();
+    await expect(popover(page).getByTestId('story-gloss')).toHaveText('Here: such');
+  });
+
   test('taps words of the plain text at B1, and can switch the mode of any story', { tag: '@a11y' }, async ({ page }) => {
     await page.goto(NEXT);
     await expect(page.getByRole('button', { name: 'Tap for help' })).toHaveAttribute('aria-pressed', 'true');

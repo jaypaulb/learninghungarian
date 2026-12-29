@@ -4,7 +4,7 @@ titleEn: "The other coat"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["kabát", "zseb", "gyűrű", "híd", "hagyma", "kesztyű"]
@@ -59,6 +59,7 @@ sentences:
   - id: s3
     hu: "A megállóban a kesztyűjét kereste. De a zsebben nem volt se kesztyű, se hagyma, csak egy kis doboz."
     en: "At the stop he looked for his gloves. But in the pocket there were no gloves and no onion, just a little box."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "megállóban", g: "at the stop", lemma: "megálló", parts: ["megálló", "ban"] }
@@ -98,6 +99,7 @@ sentences:
   - id: s5
     hu: "Akkor értette meg, hogy ez nem az ő kabátja. Ez is szürke volt, de egy kicsit hosszabb."
     en: "Then he understood that this was not his coat. It was grey as well, but a little longer."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "értette", g: "he understood", lemma: "ért" }
@@ -138,6 +140,7 @@ sentences:
   - id: s7
     hu: "A másik zsebben egy papírt is talált. „Tíz órakor a hídon. Ne felejtsd el a gyűrűt! És ne félj!”"
     en: "In the other pocket he found a piece of paper, too. \"Ten o'clock on the bridge. Don't forget the ring! And don't be afraid!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "másik", g: "other", lemma: "másik" }
@@ -172,6 +175,7 @@ sentences:
   - id: s9
     hu: "– Jaj, ne! – mondta. – Egy férfi most az én kabátomban megy a hídra, és nincs nála a gyűrű!"
     en: "\"Oh no!\" he said. \"A man is going to the bridge in my coat right now, and he doesn't have the ring with him!\""
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh", lemma: "jaj" }
       - { t: "ne", g: "no", lemma: "ne" }
@@ -193,6 +197,7 @@ sentences:
   - id: s10
     hu: "Visszafutott az étterembe. – Elment már valaki szürke kabátban? – kérdezte a pincért."
     en: "He ran back to the restaurant. \"Has anybody in a grey coat left yet?\" he asked the waiter."
+    paragraph: true
     tokens:
       - { t: "Visszafutott", g: "ran back", lemma: "visszafut", parts: ["Visszafut", "ott"], checked: "vissza (back) and fut (to run), third person singular past" }
       - { t: "az", g: "the", lemma: "az" }
@@ -208,6 +213,7 @@ sentences:
   - id: s11
     hu: "– Igen, egy magas férfi, öt perce. Nagyon ideges volt, és nem evett semmit."
     en: "\"Yes, a tall man, five minutes ago. He was very nervous, and he didn't eat anything.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -225,6 +231,7 @@ sentences:
   - id: s12
     hu: "Már nem volt ideje a villamosra várni. Bence megköszönte a segítséget, és futni kezdett."
     en: "He no longer had time to wait for the tram. Bence thanked him for his help and began to run."
+    paragraph: true
     tokens:
       - { t: "Már", g: "any more", lemma: "már" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -260,6 +267,7 @@ sentences:
   - id: s14
     hu: "– Hova siet ilyen későn, fiatalember? – kérdezte egy néni a sarkon. – Egy esküvőre! – kiáltotta Bence. – Vagyis majdnem!"
     en: "\"Where are you off to in such a hurry so late, young man?\" asked an old lady on the corner. \"To a wedding!\" cried Bence. \"Well, almost!\""
+    paragraph: true
     tokens:
       - { t: "Hova", g: "where to", lemma: "hova" }
       - { t: "siet", g: "are you hurrying (formal)", lemma: "siet" }
@@ -280,6 +288,7 @@ sentences:
   - id: s15
     hu: "A híd közepén ketten álltak egy esernyő alatt: egy nő piros sapkában és egy magas férfi Bence kabátjában."
     en: "In the middle of the bridge two people were standing under an umbrella: a woman in a red hat and a tall man in Bence's coat."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "híd", g: "bridge", lemma: "híd" }
@@ -302,6 +311,7 @@ sentences:
   - id: s16
     hu: "A férfi éppen letérdelt. – Nóra – mondta –, már öt éve szeretnék kérdezni tőled valamit."
     en: "The man was just kneeling down. \"Nóra,\" he said, \"for five years I've been wanting to ask you something.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfi", g: "man", lemma: "férfi" }
@@ -319,6 +329,7 @@ sentences:
   - id: s17
     hu: "Aztán a zsebébe nyúlt, és büszkén elővett egy hagymát."
     en: "Then he reached into his pocket and proudly took out an onion."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "a", g: "the", lemma: "a" }
@@ -332,6 +343,7 @@ sentences:
   - id: s18
     hu: "Csend lett. Nóra a hagymára nézett, aztán a férfira. – Márton, ez egy hagyma – mondta végül."
     en: "Silence fell. Nóra looked at the onion, then at the man. \"Márton, this is an onion,\" she said at last."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lett", g: "became (fell)", lemma: "lesz" }
@@ -351,6 +363,7 @@ sentences:
   - id: s19
     hu: "– Nem! Vagyis igen, de... Nem értem! – mondta Márton, és a másik zsebében is keresni kezdett. Ott csak két kesztyű volt."
     en: "\"No! I mean yes, but... I don't understand!\" said Márton, and he began to search his other pocket as well. There were only two gloves there."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Vagyis", g: "I mean", lemma: "vagyis" }
@@ -375,6 +388,7 @@ sentences:
   - id: s20
     hu: "– Várjanak! – kiabálta valaki. Bence végre odaért, de alig kapott levegőt."
     en: "\"Wait!\" somebody shouted. Bence had got there at last, but he could hardly breathe."
+    paragraph: true
     tokens:
       - { t: "Várjanak", g: "wait! (formal, to several people)", lemma: "vár", parts: ["Vár", "j", "anak"] }
       - { t: "kiabálta", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t", "a"] }
@@ -389,6 +403,7 @@ sentences:
   - id: s21
     hu: "– Az az én hagymám! – mondta. – Ez pedig az ön doboza."
     en: "\"That's my onion!\" he said. \"And this is your box.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "az", g: "the", lemma: "az" }
@@ -403,6 +418,7 @@ sentences:
   - id: s22
     hu: "A két férfi egymásra nézett. Az egyiken túl hosszú volt a szürke kabát, a másikon túl rövid."
     en: "The two men looked at each other. The grey coat was too long on one of them and too short on the other."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
@@ -424,6 +440,7 @@ sentences:
   - id: s23
     hu: "Nóra nevetni kezdett, és nem tudta abbahagyni. – Kelj fel, Márton, vizes lesz a nadrágod!"
     en: "Nóra began to laugh, and she could not stop. \"Get up, Márton! Your trousers will get wet!\""
+    paragraph: true
     tokens:
       - { t: "Nóra", g: "Nóra", name: true }
       - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
@@ -442,6 +459,7 @@ sentences:
   - id: s24
     hu: "– De még nem kérdeztem semmit! – Nem baj – mondta Nóra. – Igen a válasz."
     en: "\"But I haven't asked anything yet!\" \"That doesn't matter,\" said Nóra. \"The answer is yes.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "még", g: "still", lemma: "még" }
@@ -458,6 +476,7 @@ sentences:
   - id: s25
     hu: "A férfiak kabátot cseréltek. Bence visszakapta a kesztyűjét is, de a hagymát nem."
     en: "The men swapped coats. Bence got his gloves back, too, but not the onion."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "férfiak", g: "men", lemma: "férfi", parts: ["férfi", "ak"] }
@@ -475,6 +494,7 @@ sentences:
   - id: s26
     hu: "– Azt szeretném megtartani – mondta Nóra –, ha megengedi."
     en: "\"I'd like to keep that,\" said Nóra, \"if you'll allow me.\""
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "szeretném", g: "I would like", lemma: "szeret", parts: ["szeret", "né", "m"] }
@@ -486,6 +506,7 @@ sentences:
   - id: s27
     hu: "Fél évvel később Bence meghívót kapott az esküvőre. Az esküvőn virág helyett hagyma volt az asztalokon, szép fehér vázákban."
     en: "Half a year later Bence got an invitation to the wedding. At the wedding there were onions on the tables instead of flowers, in lovely white vases."
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half", lemma: "fél" }
       - { t: "évvel", g: "by (a) year", lemma: "év", parts: ["év", "vel"] }

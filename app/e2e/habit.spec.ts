@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './helpers/test';
+import { sameDay, now } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { shots } from './helpers/screens';
@@ -9,8 +10,8 @@ import { dayOf, mondayOf, plusDays } from '../src/lib/habit/days';
 
 test.beforeEach(({ context }) => context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-habit-${crypto.randomUUID()}@example.com` }));
 
-test('the goal bar, last week’s card and the progress page', async ({ page }) => {
-  const lastWeek = `${plusDays(mondayOf(dayOf(Date.now())), -1)}T12:00:00Z`;
+sameDay('the goal bar, last week’s card and the progress page', async ({ page }) => {
+  const lastWeek = `${plusDays(mondayOf(dayOf(now)), -1)}T12:00:00Z`;
   const answer = async (n: number, result: string, occurredAt?: string) =>
     expect((await page.request.post('/api/attempts', { data: { exerciseId: `a1-alphabet-ex${n}`, result, occurredAt } })).ok()).toBeTruthy();
   for (const n of [1, 2, 3, 4, 5]) await answer(n, 'correct', lastWeek);

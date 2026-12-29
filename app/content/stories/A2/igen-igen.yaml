@@ -1,0 +1,387 @@
+id: story-igen-igen
+title: "Igen, igen!"
+titleEn: "Yes, yes!"
+level: A2
+series: budapest
+position: 35
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "kapus" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Este volt, de az iskolában minden szék foglalt volt."
+    en: "It was evening, but every chair in the school was taken."
+    tokens:
+      - { t: "Este", g: "evening", lemma: "este", pos: noun }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+      - { t: "foglalt", g: "taken", lemma: "foglalt", pos: adj }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s2
+    hu: "Most a szülők ültek ott, és a tanárnő beszélt."
+    en: "Now the parents were sitting there, and the teacher was talking."
+    tokens:
+      - { t: "Most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
+      - { t: "ültek", g: "were sitting (they)", lemma: "ül", parts: ["ül", "t", "ek"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s3
+    hu: "David egy nagyon kis széken ült."
+    en: "David was sitting on a very small chair."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "széken", g: "chair + on", lemma: "szék", parts: ["szék", "en"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+  - id: s4
+    hu: "A tanárnő gyorsan beszélt, és David nem értett mindent."
+    en: "The teacher was talking fast, and David didn't understand everything."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "David", g: "David", name: true }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értett", g: "understood", lemma: "ért", parts: ["ért", "ett"] }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+  - id: s5
+    hu: "Ezért csak mosolygott, és azt mondta: „Igen, igen!”"
+    en: "So he just smiled and said, \"Yes, yes!\""
+    tokens:
+      - { t: "Ezért", g: "that is why", lemma: "ezért" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "mosolygott", g: "smiled", lemma: "mosolyog", parts: ["mosolyg", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+  - id: s6
+    hu: "– Ön is jön szombaton? – kérdezte a tanárnő."
+    en: "\"Are you coming on Saturday too?\" asked the teacher."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "jön", g: "are coming (you, polite)", lemma: "jön" }
+      - { t: "szombaton", g: "Saturday + on", lemma: "szombat", parts: ["szombat", "on"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+  - id: s7
+    hu: "– Igen, igen! – mondta David."
+    en: "\"Yes, yes!\" said David."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s8
+    hu: "A tanárnő kérdezett még valamit. David csak egy szót értett: „labda”."
+    en: "The teacher asked something else. David only understood one word: \"ball\"."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "kérdezett", g: "asked", lemma: "kérdez", parts: ["kérdez", "ett"] }
+      - { t: "még", g: "else (still, more)", lemma: "még" }
+      - { t: "valamit", g: "something (object)", lemma: "valami", parts: ["valami", "t"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "szót", g: "word (object)", lemma: "szó", parts: ["szó", "t"] }
+      - { t: "értett", g: "understood", lemma: "ért", parts: ["ért", "ett"] }
+      - { t: "labda", g: "ball", lemma: "labda" }
+  - id: s9
+    hu: "– Igen, igen! – mondta."
+    en: "\"Yes, yes!\" he said."
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s10
+    hu: "Minden szülő Davidre nézett."
+    en: "All the parents looked at David."
+    tokens:
+      - { t: "Minden", g: "every", lemma: "minden" }
+      - { t: "szülő", g: "parent", lemma: "szülő" }
+      - { t: "Davidre", g: "at David", name: true }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+  - id: s11
+    hu: "– Ön nagyon bátor! – mondta egy apa."
+    en: "\"You're very brave!\" said one of the fathers."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "bátor", g: "brave", lemma: "bátor" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "apa", g: "father", lemma: "apa" }
+  - id: s12
+    hu: "– Mi volt az iskolában? – kérdezte otthon Emma."
+    en: "\"What happened at the school?\" asked Emma at home."
+    tokens:
+      - { t: "Mi", g: "what", lemma: "mi" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskolában", g: "school + in", lemma: "iskola", parts: ["iskolá", "ban"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s13
+    hu: "– Szombaton megyek valahova – mondta David. – De nem tudom, hova."
+    en: "\"I'm going somewhere on Saturday,\" said David. \"But I don't know where.\""
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "megyek", g: "I am going", lemma: "megy", parts: ["megy", "ek"] }
+      - { t: "valahova", g: "somewhere", lemma: "valahova" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudom", g: "I know it", lemma: "tud", parts: ["tud", "om"] }
+      - { t: "hova", g: "where to", lemma: "hova" }
+  - id: s14
+    hu: "Lili nevetett, de nem mondott semmit."
+    en: "Lili laughed, but she didn't say anything."
+    tokens:
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondott", g: "said", lemma: "mond", parts: ["mond", "ott"] }
+      - { t: "semmit", g: "nothing, anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s15
+    hu: "Szombaton David az iskola előtt állt. Volt nála egy térkép és egy esernyő."
+    en: "On Saturday David was standing in front of the school. He had a map and an umbrella with him."
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iskola", g: "school", lemma: "iskola" }
+      - { t: "előtt", g: "in front of", lemma: "előtt" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Volt", g: "was", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "esernyő", g: "umbrella", lemma: "esernyő" }
+  - id: s16
+    hu: "A többi apa rövidnadrágban jött."
+    en: "The other fathers came in shorts."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "többi", g: "other", lemma: "többi" }
+      - { t: "apa", g: "father", lemma: "apa" }
+      - { t: "rövidnadrágban", g: "shorts + in", lemma: "rövidnadrág", parts: ["rövidnadrág", "ban"] }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+  - id: s17
+    hu: "– Itt a kapus! – mondta valaki, és hozott két nagy kesztyűt."
+    en: "\"Here's the goalkeeper!\" said somebody, and brought two big gloves."
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapus", g: "goalkeeper", lemma: "kapus", pos: noun }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "kesztyűt", g: "gloves (object)", lemma: "kesztyű", parts: ["kesztyű", "t"] }
+  - id: s18
+    hu: "– Milyen kapus? – kérdezte David."
+    en: "\"What goalkeeper?\" asked David."
+    tokens:
+      - { t: "Milyen", g: "what, what kind of", lemma: "milyen" }
+      - { t: "kapus", g: "goalkeeper", lemma: "kapus", pos: noun }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+  - id: s19
+    hu: "– Te vagy a kapus, apa! – mondta Lili. – A szülők ma a tanárok ellen játszanak."
+    en: "\"You're the goalkeeper, Dad!\" said Lili. \"The parents are playing against the teachers today.\""
+    tokens:
+      - { t: "Te", g: "you", lemma: "te" }
+      - { t: "vagy", g: "you are", lemma: "van", pos: verb }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapus", g: "goalkeeper", lemma: "kapus", pos: noun }
+      - { t: "apa", g: "Dad", lemma: "apa" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szülők", g: "parents", lemma: "szülő", parts: ["szülő", "k"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárok", g: "teachers", lemma: "tanár", parts: ["tanár", "ok"] }
+      - { t: "ellen", g: "against", lemma: "ellen", pos: postp }
+      - { t: "játszanak", g: "play (they)", lemma: "játszik", parts: ["játsz", "anak"] }
+  - id: s20
+    hu: "David a kapuban állt. Esett az eső, és ő nagyon félt."
+    en: "David stood in the goal. It was raining, and he was very scared."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuban", g: "goal + in", lemma: "kapu", parts: ["kapu", "ban"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "Esett", g: "was falling", lemma: "esik", parts: ["Es", "ett"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "eső", g: "rain", lemma: "eső" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "félt", g: "was scared, was afraid", lemma: "fél", parts: ["fél", "t"], pos: verb, tags: [3sg, indefinite, past] }
+  - id: s21
+    hu: "Jött egy magas tanár, és jött a labda is!"
+    en: "A tall teacher was coming, and so was the ball!"
+    tokens:
+      - { t: "Jött", g: "came", lemma: "jön", parts: ["Jö", "tt"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "labda", g: "ball", lemma: "labda" }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s22
+    hu: "David gyorsan kinyitotta az esernyőt. Bumm!"
+    en: "David quickly opened his umbrella. Bang!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyőt", g: "umbrella (object)", lemma: "esernyő", parts: ["esernyő", "t"] }
+      - { t: "Bumm", g: "boom", sound: true }
+  - id: s23
+    hu: "A labda az esernyőre esett, és nem ment be a kapuba."
+    en: "The ball landed on the umbrella and didn't go into the goal."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "labda", g: "ball", lemma: "labda" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "esernyőre", g: "umbrella + onto", lemma: "esernyő", parts: ["esernyő", "re"] }
+      - { t: "esett", g: "fell", lemma: "esik", parts: ["es", "ett"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ment", g: "went", lemma: "megy", parts: ["men", "t"] }
+      - { t: "be", g: "(part of the verb: go in)", lemma: "be" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuba", g: "goal + into", lemma: "kapu", parts: ["kapu", "ba"] }
+  - id: s24
+    hu: "– Ezt szabad? – kérdezte a magas tanár. Senki sem tudta."
+    en: "\"Is that allowed?\" asked the tall teacher. Nobody knew."
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "szabad", g: "allowed", lemma: "szabad" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "magas", g: "tall", lemma: "magas" }
+      - { t: "tanár", g: "teacher", lemma: "tanár" }
+      - { t: "Senki", g: "nobody", lemma: "senki" }
+      - { t: "sem", g: "not (after nobody)", lemma: "sem" }
+      - { t: "tudta", g: "knew", lemma: "tud", parts: ["tud", "t", "a"] }
+  - id: s25
+    hu: "A gyerekek nagyon hangosan kiabálták: „David! David!”"
+    en: "The children shouted very loudly: \"David! David!\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "hangosan", g: "loudly", lemma: "hangosan" }
+      - { t: "kiabálták", g: "shouted (they)", lemma: "kiabál", parts: ["kiabál", "t", "ák"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "David", g: "David", name: true }
+  - id: s26
+    hu: "Délután megint jött a tanárnő, és megint gyorsan beszélt."
+    en: "In the afternoon the teacher came again, and again she talked fast."
+    tokens:
+      - { t: "Délután", g: "in the afternoon", lemma: "délután" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "gyorsan", g: "fast", lemma: "gyorsan" }
+      - { t: "beszélt", g: "was talking", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s27
+    hu: "David már majdnem azt mondta: „Igen, igen!”"
+    en: "David almost said, \"Yes, yes!\""
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "igen", g: "yes", lemma: "igen" }
+  - id: s28
+    hu: "– Elnézést, nem értem – mondta végül. – Még egyszer, kérem, de nagyon lassan!"
+    en: "\"I'm sorry, I don't understand,\" he said at last. \"Once more, please, but very slowly!\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értem", g: "I understand", lemma: "ért", parts: ["ért", "em"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "Még", g: "more, again", lemma: "még" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "kérem", g: "please", lemma: "kér", parts: ["kér", "em"], tags: [1sg, definite, present] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért mondta David mindig azt: „Igen, igen”?"
+      options: [ "Mert nem értett mindent.", "Mert szeret játszani.", "Mert nagyon éhes volt." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki játszott a szülők ellen?"
+      options: [ "A gyerekek", "A tanárok", "A szomszédok" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit csinált David a kapuban?"
+      options: [ "Énekelt.", "Elment.", "Kinyitotta az esernyőt." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mondott David délután?"
+      options: [ "„Igen, igen!”", "„Elnézést, nem értem.”", "„Nagyon bátor vagyok.”" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Ön is jön szombaton?", en: "Are you coming on Saturday too?" }
+  - { n: 2, hu: "Nem tudom, hova.", en: "I don't know where." }
+  - { n: 3, hu: "Ezt szabad?", en: "Is that allowed?" }
+  - { n: 4, hu: "Elnézést, nem értem.", en: "I'm sorry, I don't understand." }

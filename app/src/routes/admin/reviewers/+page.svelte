@@ -8,7 +8,7 @@
 
 <main class="mx-auto max-w-2xl px-4 py-8 md:px-8">
   <h1 class="text-2xl font-bold text-action">Reviewers</h1>
-  <p class="text-sm"><a href="/admin/reviews" class="text-action underline">Review coverage &rarr;</a></p>
+  <p class="text-sm"><a href="/admin/reviews" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action underline">Review coverage &rarr;</a></p>
   <p class="mt-2 text-sm text-text-muted">
     A reviewer can confirm and correct Hungarian sentences. Addresses are not checked at sign-up, so give the role
     only after the person has told you that they made the account.

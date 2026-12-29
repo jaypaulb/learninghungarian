@@ -1,0 +1,350 @@
+id: story-ket-ejfel
+title: "Két éjfél"
+titleEn: "Two midnights"
+level: A2
+series: budapest
+position: 44
+version: 2
+status: reviewed
+minutes: 5
+newWords: [ "éjfél", "pezsgő" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "December utolsó napja volt. Az egész ház Kati néninél táncolt."
+    en: "It was the last day of December. The whole building was dancing at Auntie Kati's."
+    tokens:
+      - { t: "December", g: "December", lemma: "december" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "napja", g: "day (of)", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "ház", g: "building", lemma: "ház" }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néninél", g: "auntie + at", lemma: "néni", parts: ["néni", "nél"] }
+      - { t: "táncolt", g: "danced", lemma: "táncol", parts: ["táncol", "t"] }
+  - id: s2
+    hu: "Volt ott zene, torta és egy nagy üveg pezsgő."
+    en: "There was music, cake and a big bottle of champagne."
+    tokens:
+      - { t: "Volt", g: "was", lemma: "van", parts: ["Vol", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "zene", g: "music", lemma: "zene" }
+      - { t: "torta", g: "cake", lemma: "torta" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "üveg", g: "bottle", lemma: "üveg" }
+      - { t: "pezsgő", g: "champagne", lemma: "pezsgő", pos: noun }
+  - id: s3
+    hu: "– Éjfélkor pezsgőt iszunk! – mondta Kati néni."
+    en: "\"At midnight we're drinking champagne!\" said Auntie Kati."
+    tokens:
+      - { t: "Éjfélkor", g: "midnight + at", lemma: "éjfél", parts: ["Éjfél", "kor"] }
+      - { t: "pezsgőt", g: "champagne (object)", lemma: "pezsgő", parts: ["pezsgő", "t"], pos: noun }
+      - { t: "iszunk", g: "we drink", lemma: "iszik", parts: ["isz", "unk"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s4
+    hu: "Ádám gitározott, Zsófi pedig énekelt."
+    en: "Ádám played the guitar, and Zsófi sang."
+    tokens:
+      - { t: "Ádám", g: "Ádám", name: true }
+      - { t: "gitározott", g: "was playing the guitar", lemma: "gitározik", parts: ["gitároz", "ott"], tags: [3sg, indefinite, past] }
+      - { t: "Zsófi", g: "Zsófi", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "énekelt", g: "was singing", lemma: "énekel", parts: ["énekel", "t"] }
+  - id: s5
+    hu: "– Hány óra van? – kérdezte Emma."
+    en: "\"What time is it?\" asked Emma."
+    tokens:
+      - { t: "Hány", g: "how many", lemma: "hány" }
+      - { t: "óra", g: "o'clock, hour", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s6
+    hu: "Kati néni a falra nézett. Ott volt egy nagy régi óra. – Tíz óra – mondta."
+    en: "Auntie Kati looked at the wall. There was a big old clock there. \"Ten o'clock,\" she said."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falra", g: "wall + at", lemma: "fal", parts: ["fal", "ra"] }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "óra", g: "clock", lemma: "óra" }
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s7
+    hu: "Sokáig táncoltak."
+    en: "They danced for a long time."
+    tokens:
+      - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "táncoltak", g: "danced (they)", lemma: "táncol", parts: ["táncol", "t", "ak"] }
+  - id: s8
+    hu: "– És most hány óra van? – kérdezte megint Emma."
+    en: "\"And what time is it now?\" asked Emma again."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "hány", g: "how many", lemma: "hány" }
+      - { t: "óra", g: "o'clock, hour", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s9
+    hu: "– Tíz óra – mondta Kati néni."
+    en: "\"Ten o'clock,\" said Auntie Kati."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+  - id: s10
+    hu: "– Még mindig? – kérdezte David, és elővette a telefont. – Nem! Már fél egy van!"
+    en: "\"Still?\" asked David, and took out his phone. \"No! It's already half past twelve!\""
+    tokens:
+      - { t: "Még", g: "still (with mindig)", lemma: "még" }
+      - { t: "mindig", g: "always (with még: still)", lemma: "mindig" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővette", g: "took out", lemma: "elővesz", parts: ["előve", "tt", "e"], checked: "past tense of elővesz: elő + vette" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s11
+    hu: "A régi óra nem ment."
+    en: "The old clock wasn't working."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "óra", g: "clock", lemma: "óra" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ment", g: "was working", lemma: "megy", parts: ["men", "t"] }
+  - id: s12
+    hu: "Mindenki csendben állt."
+    en: "Everybody stood in silence."
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+  - id: s13
+    hu: "– Nem volt éjfél – mondta Lili szomorúan. – Akkor új év sincs."
+    en: "\"There wasn't a midnight,\" said Lili sadly. \"Then there's no new year either.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "éjfél", g: "midnight", lemma: "éjfél" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "sincs", g: "isn't either", lemma: "sincs" }
+  - id: s14
+    hu: "Kati néni a pezsgőt nézte, és majdnem sírt."
+    en: "Auntie Kati looked at the champagne and almost cried."
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pezsgőt", g: "champagne (object)", lemma: "pezsgő", parts: ["pezsgő", "t"], pos: noun }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
+  - id: s15
+    hu: "Akkor csengett David telefonja. A nagymama volt az."
+    en: "Then David's phone rang. It was Grandma."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "csengett", g: "rang", lemma: "cseng", parts: ["cseng", "ett"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "telefonja", g: "his phone", lemma: "telefon", parts: ["telefon", "ja"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "it", lemma: "az" }
+  - id: s16
+    hu: "– Anya, itt már új év van – mondta David szomorúan."
+    en: "\"Mum, it's already the new year here,\" said David sadly."
+    tokens:
+      - { t: "Anya", g: "Mum", lemma: "anya" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "év", g: "year", lemma: "év" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+  - id: s17
+    hu: "– Nálam még nem – mondta a nagymama. – Itt még csak fél tizenkettő van."
+    en: "\"Not at my place yet,\" said Grandma. \"It's only half past eleven here.\""
+    tokens:
+      - { t: "Nálam", g: "at my place", lemma: "nála" }
+      - { t: "még", g: "yet, still", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "fél", g: "half", lemma: "fél" }
+      - { t: "tizenkettő", g: "twelve", lemma: "tizenkettő" }
+      - { t: "van", g: "is", lemma: "van" }
+  - id: s18
+    hu: "– Fél tizenkettő! – mondta Lili. – Akkor van még egy éjfél!"
+    en: "\"Half past eleven!\" said Lili. \"Then there's one more midnight!\""
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "tizenkettő", g: "twelve", lemma: "tizenkettő" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Lili", g: "Lili", name: true }
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "még", g: "more", lemma: "még" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "éjfél", g: "midnight", lemma: "éjfél" }
+  - id: s19
+    hu: "Fél óra múlva mindenki a telefont nézte."
+    en: "Half an hour later everybody was looking at the phone."
+    tokens:
+      - { t: "Fél", g: "half", lemma: "fél" }
+      - { t: "óra", g: "hour", lemma: "óra" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "telefont", g: "phone (object)", lemma: "telefon", parts: ["telefon", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s20
+    hu: "– Öt, négy, három, kettő, egy!"
+    en: "\"Five, four, three, two, one!\""
+    tokens:
+      - { t: "Öt", g: "five", lemma: "öt" }
+      - { t: "négy", g: "four", lemma: "négy" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "kettő", g: "two", lemma: "kettő" }
+      - { t: "egy", g: "one", lemma: "egy" }
+  - id: s21
+    hu: "– Boldog új évet! – mondták a szomszédok. A nagymama is mondta, de angolul."
+    en: "\"Happy New Year!\" said the neighbours. Grandma said it too, but in English."
+    tokens:
+      - { t: "Boldog", g: "happy", lemma: "boldog" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "évet", g: "year (object)", lemma: "év", parts: ["év", "et"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagymama", g: "Grandma", lemma: "nagymama" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "angolul", g: "in English", lemma: "angolul" }
+  - id: s22
+    hu: "Kati néni kinyitotta a pezsgőt. Pukk!"
+    en: "Auntie Kati opened the champagne. Pop!"
+    tokens:
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "kinyitotta", g: "opened", lemma: "kinyit", parts: ["kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "pezsgőt", g: "champagne (object)", lemma: "pezsgő", parts: ["pezsgő", "t"], pos: noun }
+      - { t: "Pukk", g: "pop", sound: true }
+  - id: s23
+    hu: "– Ez egy nagyon jó éjfél volt – mondta."
+    en: "\"That was a very good midnight,\" she said."
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "éjfél", g: "midnight", lemma: "éjfél" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s24
+    hu: "A régi óra még a falon van. Mindig tíz óra van rajta."
+    en: "The old clock is still on the wall. It always says ten o'clock."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "óra", g: "clock", lemma: "óra" }
+      - { t: "még", g: "still", lemma: "még" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falon", g: "wall + on", lemma: "fal", parts: ["fal", "on"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "óra", g: "o'clock", lemma: "óra" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+  - id: s25
+    hu: "– Nem baj – mondja Kati néni. – Nálam hosszú az este."
+    en: "\"It doesn't matter,\" says Auntie Kati. \"Evenings are long at my place.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "baj", g: "trouble, problem", lemma: "baj" }
+      - { t: "mondja", g: "says", lemma: "mond", tags: [3sg, definite, present] }
+      - { t: "Kati", g: "Kati", name: true }
+      - { t: "néni", g: "auntie", lemma: "néni" }
+      - { t: "Nálam", g: "at my place", lemma: "nála" }
+      - { t: "hosszú", g: "long", lemma: "hosszú" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "este", g: "evening", lemma: "este", pos: noun }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nem tudta senki, hogy éjfél van?"
+      options: [ "Mert mindenki aludt.", "Mert rossz volt a régi óra.", "Mert sötét volt." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Ki telefonált?"
+      options: [ "David anyja", "A főnök", "Péter" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hány óra volt a nagymamánál, amikor telefonált?"
+      options: [ "Tíz óra", "Fél egy", "Fél tizenkettő" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit akartak inni éjfélkor?"
+      options: [ "Teát", "Pezsgőt", "Kávét" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Hány óra van?", en: "What time is it?" }
+  - { n: 2, hu: "Boldog új évet!", en: "Happy New Year!" }
+  - { n: 3, hu: "Már fél egy van!", en: "It's already half past twelve!" }
+  - { n: 4, hu: "Nem baj.", en: "It doesn't matter." }

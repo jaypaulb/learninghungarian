@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 18
 examTopic: everyday-life
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["útlevél", "híd", "igazolvány", "unió", "euró"]
@@ -58,6 +58,7 @@ sentences:
   - id: s3
     hu: "Ma Dezső az unokájával, Katával látogatja meg őt. Kinyitja a fiókot, és kiveszi az útlevelét."
     en: "Today Dezső is going to visit him with his granddaughter, Kata. He opens the drawer and takes out his passport."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "Dezső", g: "Dezső", name: true }
@@ -77,6 +78,7 @@ sentences:
   - id: s4
     hu: "– Nagyapa, az nem kell! – mondja Kata. – Magyar állampolgárok vagyunk, elég a személyi igazolvány."
     en: "\"Grandpa, you don't need that!\" says Kata. \"We're Hungarian citizens, so an identity card is enough.\""
+    paragraph: true
     tokens:
       - { t: "Nagyapa", g: "Grandpa", lemma: "nagyapa" }
       - { t: "az", g: "that", lemma: "az" }
@@ -94,6 +96,7 @@ sentences:
   - id: s5
     hu: "– Biztos, ami biztos – mondja a nagyapja. Az útlevelet a zsebébe teszi, a szemüvege mellé."
     en: "\"Better safe than sorry,\" says her grandfather. He puts the passport in his pocket, beside his glasses."
+    paragraph: true
     tokens:
       - { t: "Biztos", g: "certain", lemma: "biztos" }
       - { t: "ami", g: "what", lemma: "ami" }
@@ -112,6 +115,7 @@ sentences:
   - id: s6
     hu: "Nem autóval mennek, mert a híd a két város között csak fél kilométer hosszú."
     en: "They do not go by car, because the bridge between the two towns is only half a kilometre long."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "autóval", g: "by car", lemma: "autó", parts: ["autó", "val"] }
@@ -130,6 +134,7 @@ sentences:
   - id: s7
     hu: "– Amikor gyerek voltam, itt nem volt híd – meséli Dezső. – 1944-ben felrobbantották, és csak a két vége maradt meg."
     en: "\"When I was a child, there was no bridge here,\" says Dezső. \"It was blown up in 1944, and only its two ends were left.\""
+    paragraph: true
     tokens:
       - { t: "Amikor", g: "when", lemma: "amikor" }
       - { t: "gyerek", g: "child", lemma: "gyerek" }
@@ -152,6 +157,7 @@ sentences:
   - id: s8
     hu: "– És hogyan beszéltetek Ferivel?"
     en: "\"And how did you and Feri talk to each other?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hogyan", g: "how", lemma: "hogyan" }
@@ -160,6 +166,7 @@ sentences:
   - id: s9
     hu: "– Leveleket írtunk egymásnak. A házát láttam az ablakból, de a levél csak egy hét múlva ért oda!"
     en: "\"We wrote letters to each other. I could see his house from the window, but a letter took a week to get there!\""
+    paragraph: true
     tokens:
       - { t: "Leveleket", g: "letters (object)", lemma: "levél" }
       - { t: "írtunk", g: "we wrote", lemma: "ír", parts: ["ír", "t", "unk"] }
@@ -181,6 +188,7 @@ sentences:
   - id: s10
     hu: "– Miért nem építették fel hamarabb a hidat?"
     en: "\"Why didn't they rebuild the bridge sooner?\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -192,6 +200,7 @@ sentences:
   - id: s11
     hu: "– Sokáig csak beszéltek róla. Végül 2001 októberében nyitották meg. Feri a közepén várt rám."
     en: "\"For a long time they only talked about it. In the end they opened it in October 2001. Feri was waiting for me in the middle.\""
+    paragraph: true
     tokens:
       - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -210,12 +219,14 @@ sentences:
   - id: s12
     hu: "– Örültetek egymásnak?"
     en: "\"Were you glad to see each other?\""
+    paragraph: true
     tokens:
       - { t: "Örültetek", g: "you were glad (several people)", lemma: "örül", parts: ["Örül", "t", "etek"] }
       - { t: "egymásnak", g: "to each other", lemma: "egymás", parts: ["egymás", "nak"] }
   - id: s13
     hu: "– Persze! De utána még évekig útlevelet kértek tőlünk a hídon. A sor néha nagyon hosszú volt."
     en: "\"Of course! But for years after that they still asked us for our passports on the bridge. The queue was sometimes very long.\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "De", g: "but", lemma: "de" }
@@ -236,6 +247,7 @@ sentences:
   - id: s14
     hu: "Kata megáll a híd közepén. – És ma hol van a határ?"
     en: "Kata stops in the middle of the bridge. \"And where is the border today?\""
+    paragraph: true
     tokens:
       - { t: "Kata", g: "Kata", name: true }
       - { t: "megáll", g: "stops", lemma: "megáll" }
@@ -251,6 +263,7 @@ sentences:
   - id: s15
     hu: "– Itt, a lábad alatt – mondja a nagyapja. – Csak egy tábla mutatja."
     en: "\"Here, under your feet,\" says her grandfather. \"Only a sign shows it.\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "a", g: "the", lemma: "a" }
@@ -288,6 +301,7 @@ sentences:
   - id: s17
     hu: "– És ki dönt az unióban? – kérdezi Kata."
     en: "\"And who decides in the Union?\" asks Kata."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -299,6 +313,7 @@ sentences:
   - id: s18
     hu: "– Az országok együtt. Van egy közös parlament is. Minden ötödik évben mi is választunk képviselőket."
     en: "\"The countries together. There is a shared parliament too. Every five years we elect members to it as well.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "országok", g: "countries", lemma: "ország", parts: ["ország", "ok"] }
@@ -318,6 +333,7 @@ sentences:
   - id: s19
     hu: "A híd végén Dezső lassan megy. Kiveszi a zsebéből az útlevelét, és körülnéz."
     en: "At the end of the bridge Dezső walks slowly. He takes his passport out of his pocket and looks around."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "híd", g: "bridge", lemma: "híd" }
@@ -358,6 +374,7 @@ sentences:
   - id: s21
     hu: "– Szomorú vagy, nagyapa? – kérdezi Kata."
     en: "\"Are you sad, Grandpa?\" asks Kata."
+    paragraph: true
     tokens:
       - { t: "Szomorú", g: "sad", lemma: "szomorú" }
       - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
@@ -367,6 +384,7 @@ sentences:
   - id: s22
     hu: "– Egy kicsit. Olyan szép a fényképem benne! Még fiatal vagyok rajta."
     en: "\"A little. My photograph in it is so nice! I'm still young in it.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
@@ -382,6 +400,7 @@ sentences:
   - id: s23
     hu: "Feri a kávézó előtt vár rájuk. Már ő is öreg, de még mindig gyorsan beszél. – Fizetek! – mondja Dezső, és egy kis magyar pénzt vesz elő."
     en: "Feri is waiting for them in front of the café. He is old now too, but he still talks fast. \"I'll pay!\" says Dezső, and takes out a little Hungarian money."
+    paragraph: true
     tokens:
       - { t: "Feri", g: "Feri", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -411,6 +430,7 @@ sentences:
   - id: s24
     hu: "– Tedd el! – nevet Feri. – Itt euró van. A híd kész, de a pénzünk még más."
     en: "\"Put it away!\" laughs Feri. \"We use euros here. The bridge is ready, but our money is still different.\""
+    paragraph: true
     tokens:
       - { t: "Tedd", g: "put!", lemma: "tesz" }
       - { t: "el", g: "away", lemma: "el" }

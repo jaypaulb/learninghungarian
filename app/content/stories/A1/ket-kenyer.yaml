@@ -4,7 +4,7 @@ titleEn: "Two loaves of bread"
 level: A1
 series: budapest
 position: 2
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: []
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Este van. A hűtő üres."
     en: "It is evening. The fridge is empty."
+    paragraph: true
     tokens:
       - { t: "Este", g: "evening", lemma: "este" }
       - { t: "van", g: "it is", lemma: "van" }
@@ -35,6 +36,7 @@ sentences:
   - id: s3
     hu: "– Jó estét! Két kenyeret kérek."
     en: "\"Good evening! Two loaves of bread, please.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -44,12 +46,14 @@ sentences:
   - id: s4
     hu: "– Hét kenyeret?"
     en: "\"Seven loaves?\""
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét" }
       - { t: "kenyeret", g: "bread (object)", lemma: "kenyér", parts: ["kenyer", "et"] }
   - id: s5
     hu: "– Igen, két kenyeret."
     en: "\"Yes, two loaves.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "két", g: "two", lemma: "két" }
@@ -57,6 +61,7 @@ sentences:
   - id: s6
     hu: "– Tessék! Hét kenyér."
     en: "\"Here you are! Seven loaves.\""
+    paragraph: true
     tokens:
       - { t: "Tessék", g: "here you are", lemma: "tessék" }
       - { t: "Hét", g: "seven", lemma: "hét" }
@@ -64,6 +69,7 @@ sentences:
   - id: s7
     hu: "Otthon Emma számol."
     en: "At home, Emma is counting."
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "Emma", g: "Emma", name: true }
@@ -71,6 +77,7 @@ sentences:
   - id: s8
     hu: "– Egy, kettő, három, négy, öt, hat, hét!"
     en: "\"One, two, three, four, five, six, seven!\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "kettő", g: "two", lemma: "kettő" }
@@ -92,6 +99,7 @@ sentences:
   - id: s10
     hu: "– Hét kenyér? Nem két kenyér?"
     en: "\"Seven loaves? Not two loaves?\""
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét" }
       - { t: "kenyér", g: "bread", lemma: "kenyér" }
@@ -101,6 +109,7 @@ sentences:
   - id: s11
     hu: "– Két, hét, két, hét! Nehéz!"
     en: "\"'Két', 'hét', 'két', 'hét'! It's hard!\""
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "hét", g: "seven", lemma: "hét" }
@@ -110,6 +119,7 @@ sentences:
   - id: s12
     hu: "Itt van Kati néni is."
     en: "Auntie Kati is here too."
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "van", g: "is", lemma: "van" }
@@ -119,6 +129,7 @@ sentences:
   - id: s13
     hu: "– Két vagy hét? Kettő! Így jó!"
     en: "\"'Két' or 'hét'? 'Kettő'! That's better!\""
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "vagy", g: "or", lemma: "vagy" }
@@ -129,6 +140,7 @@ sentences:
   - id: s14
     hu: "– Aha! Kettő, nem hét! Köszönöm!"
     en: "\"I see! 'Kettő', not 'hét'! Thank you!\""
+    paragraph: true
     tokens:
       - { t: "Aha", g: "I see", lemma: "aha" }
       - { t: "Kettő", g: "two", lemma: "kettő" }
@@ -138,6 +150,7 @@ sentences:
   - id: s15
     hu: "– De mi lesz most? Sok a kenyér!"
     en: "\"But what now? There is too much bread!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -149,6 +162,7 @@ sentences:
   - id: s16
     hu: "– Hét kenyér, hét lakás!"
     en: "\"Seven loaves, seven flats!\""
+    paragraph: true
     tokens:
       - { t: "Hét", g: "seven", lemma: "hét" }
       - { t: "kenyér", g: "bread", lemma: "kenyér" }
@@ -157,6 +171,7 @@ sentences:
   - id: s17
     hu: "Ma este a házban mindenki kenyeret eszik."
     en: "This evening everyone in the building is eating bread."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "este", g: "evening", lemma: "este" }

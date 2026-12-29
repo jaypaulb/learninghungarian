@@ -1,0 +1,249 @@
+id: story-sorszam
+title: "Sorszám nélkül"
+titleEn: "Without a number"
+level: B1
+series: real-life
+register: formal
+position: 3
+version: 3
+status: reviewed
+minutes: 2
+newWords: [ "meghosszabbít", "tartózkodási", "engedély", "visszaigazolás", "másolat", "aláírás", "sorszám", "értesít" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot kívánok! Kérem a következőt!"
+    en: "Good morning! Next, please!"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Kérem", g: "I ask for, please", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "következőt", g: "next one (object)", lemma: "következő", parts: ["következő", "t"] }
+  - id: s2
+    hu: "Jó napot! Szeretném meghosszabbítani a tartózkodási engedélyemet. A papírokat már elküldtem az interneten."
+    en: "Good morning! I'd like to extend my residence permit. I have already sent in the papers online."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Szeretném", g: "I'd like", lemma: "szeret", parts: ["Szeret", "né", "m"] }
+      - { t: "meghosszabbítani", g: "to extend", lemma: "meghosszabbít", parts: ["meghosszabbít", "ani"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tartózkodási", g: "residence", lemma: "tartózkodási", pos: "adj" }
+      - { t: "engedélyemet", g: "my permit (object)", lemma: "engedély", parts: ["engedély", "em", "et"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papírokat", g: "papers (object)", lemma: "papír", parts: ["papír", "ok", "at"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "elküldtem", g: "I sent", lemma: "elküld", parts: ["elküld", "t", "em"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "interneten", g: "on the internet", lemma: "internet", parts: ["internet", "en"] }
+  - id: s3
+    hu: "Időpontra jött?"
+    en: "Do you have an appointment?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Időpontra", g: "appointment + for", lemma: "időpont", parts: ["Időpont", "ra"] }
+      - { t: "jött", g: "you came (polite)", lemma: "jön" }
+  - id: s4
+    hu: "Igen, tíz órára foglaltam időpontot. Itt a visszaigazolás."
+    en: "Yes, I booked one for ten o'clock. Here's the confirmation."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "tíz", g: "ten", lemma: "tíz" }
+      - { t: "órára", g: "o'clock + for", lemma: "óra", parts: ["órá", "ra"] }
+      - { t: "foglaltam", g: "I booked", lemma: "foglal", parts: ["foglal", "t", "am"] }
+      - { t: "időpontot", g: "appointment (object)", lemma: "időpont", parts: ["időpont", "ot"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "visszaigazolás", g: "confirmation", lemma: "visszaigazolás", checked: "the noun from visszaigazol (to confirm): the message that confirms a booking" }
+  - id: s5
+    hu: "Köszönöm. Kérem az útlevelét és az űrlapot."
+    en: "Thank you. Your passport and the form, please."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Kérem", g: "I ask for, please", lemma: "kér", parts: ["Kér", "em"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "útlevelét", g: "your passport (polite, object)", lemma: "útlevél", parts: ["útlevel", "é", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "űrlapot", g: "form (object)", lemma: "űrlap", parts: ["űrlap", "ot"] }
+  - id: s6
+    hu: "Tessék, és itt vannak a másolatok is."
+    en: "Here you are, and here are the copies too."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vannak", g: "are", lemma: "van", parts: ["van", "nak"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másolatok", g: "copies", lemma: "másolat", parts: ["másolat", "ok"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s7
+    hu: "Lássuk csak... Itt hiányzik egy aláírás."
+    en: "Let me see... There's a signature missing here."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Lássuk", g: "let's see", lemma: "lát" }
+      - { t: "csak", g: "just", lemma: "csak" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "hiányzik", g: "is missing", lemma: "hiányzik", parts: ["hiányz", "ik"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "aláírás", g: "signature", lemma: "aláírás" }
+  - id: s8
+    hu: "Elnézést. Hol kell aláírnom?"
+    en: "I'm sorry. Where do I have to sign?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Elnézést", g: "I'm sorry", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "kell", g: "must", lemma: "kell" }
+      - { t: "aláírnom", g: "(for me) to sign", lemma: "aláír", parts: ["aláír", "nom"] }
+  - id: s9
+    hu: "A második oldalon, itt lent. Köszönöm, így már jó."
+    en: "On the second page, down here. Thank you, that's fine now."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "második", g: "second", lemma: "második" }
+      - { t: "oldalon", g: "page + on", lemma: "oldal", parts: ["oldal", "on"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "lent", g: "down, below", lemma: "lent" }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "így", g: "like this", lemma: "így" }
+      - { t: "már", g: "now", lemma: "már" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s10
+    hu: "Mikor kapok választ?"
+    en: "When will I get an answer?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Mikor", g: "when", lemma: "mikor" }
+      - { t: "kapok", g: "I get", lemma: "kap", parts: ["kap", "ok"] }
+      - { t: "választ", g: "answer (object)", lemma: "válasz", parts: ["válasz", "t"], pos: "noun" }
+  - id: s11
+    hu: "Pontos napot még nem tudok mondani. Levélben értesítjük. Ha kérdése van, írjon nekünk nyugodtan."
+    en: "I can't give you an exact day yet. We'll notify you by letter. If you have any questions, feel free to write to us."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Pontos", g: "exact", lemma: "pontos" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudok", g: "I can", lemma: "tud", parts: ["tud", "ok"] }
+      - { t: "mondani", g: "to say", lemma: "mond", parts: ["mond", "ani"] }
+      - { t: "Levélben", g: "letter + by", lemma: "levél", parts: ["Levél", "ben"] }
+      - { t: "értesítjük", g: "we'll notify you", lemma: "értesít", parts: ["értesít", "jük"] }
+      - { t: "Ha", g: "if", lemma: "ha" }
+      - { t: "kérdése", g: "your question (polite)", lemma: "kérdés", parts: ["kérdés", "e"] }
+      - { t: "van", g: "there is", lemma: "van" }
+      - { t: "írjon", g: "write (polite)", lemma: "ír", parts: ["ír", "j", "on"] }
+      - { t: "nekünk", g: "for us (to us)", lemma: "mi" }
+      - { t: "nyugodtan", g: "feel free", lemma: "nyugodtan" }
+  - id: s12
+    hu: "Köszönöm. Megkérdezhetem, miért ilyen üres ma az iroda?"
+    en: "Thank you. May I ask why the office is so empty today?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Megkérdezhetem", g: "may I ask", lemma: "megkérdez", parts: ["Megkérdez", "het", "em"] }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "ilyen", g: "so", lemma: "ilyen" }
+      - { t: "üres", g: "empty", lemma: "üres" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "iroda", g: "office", lemma: "iroda" }
+  - id: s13
+    hu: "A gép nem ad sorszámot. Kint mindenki sorszámra vár."
+    en: "The machine isn't giving out any numbers. Everybody outside is waiting for one."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "gép", g: "machine", lemma: "gép" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "ad", g: "gives", lemma: "ad" }
+      - { t: "sorszámot", g: "queue number (object)", lemma: "sorszám", parts: ["sorszám", "ot"], checked: "sor (queue) and szám (number): the number a waiting customer takes" }
+      - { t: "Kint", g: "outside", lemma: "kint" }
+      - { t: "mindenki", g: "everybody", lemma: "mindenki" }
+      - { t: "sorszámra", g: "queue number + for", lemma: "sorszám", parts: ["sorszám", "ra"], checked: "sor (queue) and szám (number): the number a waiting customer takes" }
+      - { t: "vár", g: "waits", lemma: "vár" }
+  - id: s14
+    hu: "És én? Nekem sincs sorszámom!"
+    en: "And me? I don't have a number either!"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "Nekem", g: "I (have)", lemma: "én" }
+      - { t: "sincs", g: "there is not ... either", lemma: "sincs" }
+      - { t: "sorszámom", g: "my queue number", lemma: "sorszám", parts: ["sorszám", "om"], checked: "sor (queue) and szám (number): the number a waiting customer takes" }
+  - id: s15
+    hu: "Ön volt az egyetlen, aki egyszerűen bejött."
+    en: "You were the only one who simply came in."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "volt", g: "were (polite)", lemma: "van" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "egyetlen", g: "only one", lemma: "egyetlen" }
+      - { t: "aki", g: "who", lemma: "aki" }
+      - { t: "egyszerűen", g: "simply", lemma: "egyszerűen" }
+      - { t: "bejött", g: "came in", lemma: "bejön" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért ment a férfi a hivatalba?"
+      options: [ "Hogy meghosszabbítsa az engedélyét.", "Hogy új útlevelet kérjen.", "Hogy sorszámot húzzon." ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi hiányzott az űrlapról?"
+      options: [ "Az útlevél", "Egy aláírás", "Egy másolat" ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hogyan kap választ a férfi?"
+      options: [ "Telefonon", "Személyesen", "Levélben" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért volt üres az iroda?"
+      options: [ "Mert kint mindenki sorszámra várt.", "Mert már bezárt.", "Mert ünnep volt." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Tíz órára foglaltam időpontot.", en: "I booked an appointment for ten o'clock." }
+  - { n: 2, hu: "Hol kell aláírnom?", en: "Where do I have to sign?" }
+  - { n: 3, hu: "Mikor kapok választ?", en: "When will I get an answer?" }
+  - { n: 4, hu: "Szeretném meghosszabbítani a tartózkodási engedélyemet.", en: "I'd like to extend my residence permit." }

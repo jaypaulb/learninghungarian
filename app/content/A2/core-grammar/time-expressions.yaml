@@ -1,6 +1,6 @@
 id: a2-time
 title: "Time: days, parts of day, and 'when?'"
-version: 3
+version: 4
 position: 3
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Name the days and say 'on Monday' (hétfőn)
   - Use reggel, délben, este as time adverbs
   - Answer 'Mikor?' in everyday plans
-skills: [reading, listening]
+skills: [reading, listening, speaking]
 minutes: 25
 prerequisites: [a1-numbers]
 sources:
@@ -94,3 +94,14 @@ exercises:
       words: ["Szombaton", "délután", "tanulok"]
       answer: "Szombaton délután tanulok"
       translation: "On Saturday afternoon I study."
+  - id: ex7
+    type: speaking
+    payload:
+      promptText: "Pénteken este moziba megyünk."
+      expected: "Pénteken este moziba megyünk."
+      translation: "On Friday evening we're going to the cinema."
+links:
+  stories: [story-nagymama-motorja, story-kati-neni-telefonja, story-idopontot-kerek]
+  grammar: [telling-the-time, days-months-and-holidays]
+  drills: [drill-days-months-and-holidays]
+  scenarios: [a2-weekend-plans]

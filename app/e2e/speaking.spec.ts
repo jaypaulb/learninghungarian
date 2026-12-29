@@ -76,10 +76,10 @@ for (const provider of ['whisper', 'elevenlabs']) {
         await page.goto(`${url}/${path}`);
         const notice = page.getByText('We send your recording to ElevenLabs to turn it into text and do not keep it.');
         if (provider === 'elevenlabs') {
-          await expect(notice).toHaveCount(path === 'about' ? 2 : 1);
+          await expect(notice).toHaveCount(2); // About: lessons and mock exams. Help: speaking and the mock exam's speaking part.
           await expect(notice.first()).toBeVisible();
           await expect(page.getByText('text on this site’s own server')).toHaveCount(0);
-          if (path === 'help') await shots(page, '419', 'privacy', notice);
+          if (path === 'help') await shots(page, '419', 'privacy', notice.first());
         } else {
           await expect(notice).toHaveCount(0);
           if (path === 'about') {
@@ -119,11 +119,14 @@ for (const [name, status, message] of [
       await ex.getByTestId('record').click();
       await expect(page.locator('body')).toHaveAttribute('data-recorded', 'yes');
       const response = page.waitForResponse((r) => r.url().endsWith('/api/speech'));
-      await ex.getByTestId('stop').click();
+      await ex.getByTestId('stop').press('Space');
       expect((await response).status()).toBe(status);
-      const unavailable = ex.getByText(message);
+      const unavailable = ex.locator('[aria-live="polite"]').getByText(message);
       await expect(unavailable).toBeVisible();
+      await expect(ex.getByTestId('record')).toBeFocused();
       await shots(page, '419', name, unavailable);
+      await page.keyboard.press('Enter');
+      await expect(ex.getByTestId('stop')).toBeFocused();
     } finally {
       app.kill();
     }

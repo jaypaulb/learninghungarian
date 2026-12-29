@@ -4,7 +4,7 @@ titleEn: "The three wishes"
 level: B1
 series: classics
 position: 3
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["kívánság", "kolbász", "tündér", "orr", "tűz"]
@@ -45,6 +45,7 @@ sentences:
   - id: s2
     hu: "Egy este az ember későn ért haza az erdőből. – Nem fogod elhinni, mi történt velem! – mondta."
     en: "One evening the man got home late from the forest. \"You won't believe what happened to me!\" he said."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "este", g: "evening", lemma: "este" }
@@ -90,6 +91,7 @@ sentences:
   - id: s4
     hu: "– És te segítettél neki? – Persze. Kihúztam a kocsit a sárból. A tündér megkérdezte, szegények vagyunk-e. – És mit mondtál? – Azt, hogy nagyon."
     en: "\"And did you help her?\" \"Of course. I pulled the carriage out of the mud. The fairy asked me if we were poor.\" \"And what did you say?\" \"That we were very poor.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
@@ -115,6 +117,7 @@ sentences:
   - id: s5
     hu: "– Akkor azt mondta, hogy három kívánságunk lehet. Csak ki kell mondanunk, mit kívánunk, és megkapjuk. De csak hármat!"
     en: "\"Then she said that we could have three wishes. We only have to say what we wish for, and we'll get it. But only three!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -137,6 +140,7 @@ sentences:
   - id: s6
     hu: "– Három kívánság! – mondta az asszony, és le kellett ülnie. – Kérhetünk földet, lovakat, egy nagy házat..."
     en: "\"Three wishes!\" said the woman, and she had to sit down. \"We can ask for land, horses, a big house...\""
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "kívánság", g: "wishes", lemma: "kívánság" }
@@ -156,6 +160,7 @@ sentences:
   - id: s7
     hu: "– Ma ne kérjünk semmit! – mondta az ember. – Reggel okosabbak leszünk."
     en: "\"Let's not ask for anything today!\" said the man. \"In the morning we'll be wiser.\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "ne", g: "don't", lemma: "ne" }
@@ -165,11 +170,12 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "ember", g: "man", lemma: "ember" }
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
-      - { t: "okosabbak", g: "wiser", lemma: "okosabb", parts: ["okosabb", "ak"] }
+      - { t: "okosabbak", g: "wiser", lemma: "okosabb", parts: ["okos", "abb", "ak"] }
       - { t: "leszünk", g: "we'll be", lemma: "lesz", parts: ["lesz", "ünk"] }
   - id: s8
     hu: "Az asszony tüzet rakott. Szép, meleg tűz volt, de nem volt mit sütni rajta. – De jó lenne most egy hosszú kolbász! – mondta."
     en: "The woman made a fire. It was a lovely warm fire, but there was nothing to cook on it. \"A long sausage would be so nice now!\" she said."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "asszony", g: "woman", lemma: "asszony" }
@@ -196,6 +202,7 @@ sentences:
   - id: s9
     hu: "És abban a pillanatban már sült is a tűzön egy hosszú kolbász."
     en: "And at that very moment a long sausage was already cooking on the fire."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "abban", g: "in that", lemma: "az" }
@@ -212,6 +219,7 @@ sentences:
   - id: s10
     hu: "– Mit csináltál? – kiáltotta az ember. – Három kívánságunk volt, és te kolbászt kértél?"
     en: "\"What have you done?\" cried the man. \"We had three wishes, and you asked for a sausage?\""
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "csináltál", g: "have you done", lemma: "csinál", parts: ["csinál", "t", "ál"] }
@@ -228,6 +236,7 @@ sentences:
   - id: s11
     hu: "– Nem baj, maradt még kettő – mondta az asszony. Az ember mérgesen leült a tűzhöz, és elővette a pipáját."
     en: "\"Never mind, there are still two left,\" said the woman. The man sat down angrily by the fire and took out his pipe."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "baj", g: "problem", lemma: "baj" }
@@ -250,6 +259,7 @@ sentences:
   - id: s12
     hu: "De nem figyelt, és a kolbász a földre esett. – Mindig ilyen ügyetlen vagy! – kiáltotta az asszony. – Nőjön az orrodra az a kolbász!"
     en: "But he was not paying attention, and the sausage fell on the ground. \"You're always so clumsy!\" cried the woman. \"May that sausage grow on your nose!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -276,6 +286,7 @@ sentences:
   - id: s13
     hu: "És a kolbász már ott is volt az ember orrán."
     en: "And at once the sausage was there, on the man's nose."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -290,6 +301,7 @@ sentences:
   - id: s14
     hu: "Húzták jobbra, húzták balra, de hiába. Az asszony végül elővett egy nagy kést. – Azt ne! – kiáltotta az ember."
     en: "They pulled it to the right, they pulled it to the left, but in vain. In the end the woman took out a big knife. \"Not that!\" cried the man."
+    paragraph: true
     tokens:
       - { t: "Húzták", g: "they pulled", lemma: "húz", parts: ["Húz", "t", "ák"] }
       - { t: "jobbra", g: "to the right", lemma: "jobbra" }
@@ -312,6 +324,7 @@ sentences:
   - id: s15
     hu: "– Még van egy kívánságunk – mondta az asszony. – Kérjünk sok pénzt! – És a kolbász? – Veszünk rá egy szép aranydobozt."
     en: "\"We still have one wish,\" said the woman. \"Let's ask for a lot of money!\" \"And the sausage?\" \"We'll buy a nice gold box for it.\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
       - { t: "van", g: "there is (we have)", lemma: "van" }
@@ -334,6 +347,7 @@ sentences:
   - id: s16
     hu: "Az ember szomorúan nézett rá a kolbász mögül. A macska pedig az ember elé ült, és az orrát nézte."
     en: "The man looked at her sadly from behind the sausage. And the cat sat down in front of the man and watched his nose."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ember", g: "man", lemma: "ember" }
@@ -385,6 +399,7 @@ sentences:
   - id: s18
     hu: "– Jól van – mondta az asszony. – Essen le a kolbász az orrodról! És a kolbász leesett."
     en: "\"All right,\" said the woman. \"May the sausage fall off your nose!\" And the sausage fell off."
+    paragraph: true
     tokens:
       - { t: "Jól", g: "all right (well)", lemma: "jól" }
       - { t: "van", g: "is", lemma: "van" }
@@ -404,6 +419,7 @@ sentences:
   - id: s19
     hu: "Így ment el a harmadik kívánság is. Nem lett földjük, nem lettek lovaik, és nagy házuk sem lett."
     en: "And that was how they used up the third wish, too. They got no land, they got no horses, and they got no big house, either."
+    paragraph: true
     tokens:
       - { t: "Így", g: "like this", lemma: "így" }
       - { t: "ment", g: "went", lemma: "megy" }
@@ -445,6 +461,7 @@ sentences:
   - id: s21
     hu: "– Finom volt – mondta az ember vacsora után. – De az a legjobb, hogy már nincs az orromon!"
     en: "\"It was delicious,\" said the man after dinner. \"But the best thing is that it isn't on my nose any more!\""
+    paragraph: true
     tokens:
       - { t: "Finom", g: "delicious", lemma: "finom" }
       - { t: "volt", g: "was", lemma: "van" }
@@ -465,6 +482,7 @@ sentences:
   - id: s22
     hu: "Attól a naptól nem vitatkoztak többé. Sokat dolgoztak, és lassan lett földjük és lovuk is."
     en: "From that day on they did not argue any more. They worked a lot, and slowly they got land and a horse, too."
+    paragraph: true
     tokens:
       - { t: "Attól", g: "from that", lemma: "az" }
       - { t: "a", g: "the", lemma: "a" }

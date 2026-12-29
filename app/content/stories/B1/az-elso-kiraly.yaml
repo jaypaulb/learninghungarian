@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 4
 examTopic: history
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["szobor", "fejedelem", "keresztény", "korona", "megye"]
@@ -45,6 +45,7 @@ sentences:
   - id: s2
     hu: "– Nagypapa, ki ez a bácsi? – kérdezi Zsófi."
     en: "\"Grandpa, who is this man?\" asks Zsófi."
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "grandpa", lemma: "nagypapa" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -56,6 +57,7 @@ sentences:
   - id: s3
     hu: "– Ő Szent István, az első magyar király. Üljünk le ide, elmondom a történetét!"
     en: "\"He is Saint Stephen, the first Hungarian king. Let's sit down here and I'll tell you his story!\""
+    paragraph: true
     tokens:
       - { t: "Ő", g: "he", lemma: "ő" }
       - { t: "Szent", g: "Saint", lemma: "szent" }
@@ -73,6 +75,7 @@ sentences:
   - id: s4
     hu: "Leülnek egy padra."
     en: "They sit down on a bench."
+    paragraph: true
     tokens:
       - { t: "Leülnek", g: "they sit down", lemma: "leül", parts: ["Leül", "nek"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -80,6 +83,7 @@ sentences:
   - id: s5
     hu: "– 895 körül hét magyar törzs érkezett ide, a Kárpát-medencébe. A vezetőjük Árpád volt."
     en: "\"Around 895 seven Hungarian tribes arrived here, in the Carpathian Basin. Their leader was Árpád.\""
+    paragraph: true
     tokens:
       - { t: "895", g: "895", lemma: "895" }
       - { t: "körül", g: "around", lemma: "körül" }
@@ -121,6 +125,7 @@ sentences:
   - id: s8
     hu: "– Mi az, hogy fejedelem?"
     en: "\"What does 'fejedelem' mean?\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "az", g: "that", lemma: "az" }
@@ -129,6 +134,7 @@ sentences:
   - id: s9
     hu: "– A magyarok vezetője. De ő nem volt király."
     en: "\"The leader of the Hungarians. But he wasn't a king.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "magyarok", g: "Hungarians", lemma: "magyar", parts: ["magyar", "ok"] }
@@ -149,6 +155,7 @@ sentences:
   - id: s11
     hu: "– Milyen furcsa név! – nevet Zsófi."
     en: "\"What a strange name!\" laughs Zsófi."
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what a", lemma: "milyen" }
       - { t: "furcsa", g: "strange", lemma: "furcsa" }
@@ -158,6 +165,7 @@ sentences:
   - id: s12
     hu: "– Később Vajk keresztény lett, és új nevet kapott: István. A felesége Gizella volt, egy bajor herceg lánya."
     en: "\"Later Vajk became a Christian, and he was given a new name: István. His wife was Gizella, the daughter of a Bavarian duke.\""
+    paragraph: true
     tokens:
       - { t: "Később", g: "later", lemma: "későn" }
       - { t: "Vajk", g: "Vajk", name: true }
@@ -192,6 +200,7 @@ sentences:
   - id: s14
     hu: "– Hát István! Ő a fia!"
     en: "\"István, of course! He's his son!\""
+    paragraph: true
     tokens:
       - { t: "Hát", g: "of course", lemma: "hát" }
       - { t: "István", g: "István", name: true }
@@ -201,6 +210,7 @@ sentences:
   - id: s15
     hu: "– Igen, de egy másik vezető, Koppány is fejedelem akart lenni. Harcoltak egymással, és István győzött."
     en: "\"Yes, but another leader, Koppány, wanted to be the prince too. They fought each other, and István won.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "de", g: "but", lemma: "de" }
@@ -220,6 +230,7 @@ sentences:
   - id: s16
     hu: "– És mikor lett király? – kérdezi Zsófi."
     en: "\"And when did he become king?\" asks Zsófi."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mikor", g: "when", lemma: "mikor" }
@@ -230,6 +241,7 @@ sentences:
   - id: s17
     hu: "– Ezt nem tudjuk pontosan. Talán 1000. december 25-én, talán 1001. január 1-jén."
     en: "\"We don't know that exactly. Perhaps on 25 December 1000, perhaps on 1 January 1001.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -260,6 +272,7 @@ sentences:
   - id: s19
     hu: "– És mit csinál egy király egész nap?"
     en: "\"And what does a king do all day?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -271,6 +284,7 @@ sentences:
   - id: s20
     hu: "– Ennek a királynak sok dolga volt! Az ország keresztény lett, és István új törvényeket hozott."
     en: "\"This king had a lot to do! The country became Christian, and István made new laws.\""
+    paragraph: true
     tokens:
       - { t: "Ennek", g: "this (had)", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -304,6 +318,7 @@ sentences:
   - id: s22
     hu: "– Ma is vannak megyék?"
     en: "\"Are there still counties today?\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "is", g: "still (also)", lemma: "is" }
@@ -312,6 +327,7 @@ sentences:
   - id: s23
     hu: "– Igen, tizenkilenc megye van."
     en: "\"Yes, there are nineteen counties.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "tizenkilenc", g: "nineteen", lemma: "tizenkilenc" }
@@ -353,6 +369,7 @@ sentences:
   - id: s26
     hu: "– Én mindig a tűzre vigyáztam volna! – mondja Zsófi."
     en: "\"I would always have watched the fire!\" says Zsófi."
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "mindig", g: "always", lemma: "mindig" }
@@ -365,6 +382,7 @@ sentences:
   - id: s27
     hu: "– Istvánnak volt egy fia, Imre. Egy híres régi könyvben István tanácsokat ad neki."
     en: "\"István had a son, Imre. In a famous old book István gives him advice.\""
+    paragraph: true
     tokens:
       - { t: "Istvánnak", g: "István (had)", name: true }
       - { t: "volt", g: "was", lemma: "van" }
@@ -418,6 +436,7 @@ sentences:
   - id: s30
     hu: "– Ez okos dolog. És Imre is jó király lett?"
     en: "\"That's clever. And did Imre become a good king too?\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "okos", g: "clever", lemma: "okos" }
@@ -431,6 +450,7 @@ sentences:
   - id: s31
     hu: "– Sajnos nem. 1031-ben fiatalon meghalt."
     en: "\"Unfortunately not. In 1031 he died young.\""
+    paragraph: true
     tokens:
       - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -440,6 +460,7 @@ sentences:
   - id: s32
     hu: "– Szegény! És mi történt az apjával?"
     en: "\"Poor Imre! And what happened to his father?\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor (thing)", lemma: "szegény" }
       - { t: "És", g: "and", lemma: "és" }
@@ -450,6 +471,7 @@ sentences:
   - id: s33
     hu: "– István 1038-ban halt meg. 1083-ban szent lett, és minden évben augusztus 20-án ünnepeljük."
     en: "\"István died in 1038. In 1083 he became a saint, and we celebrate him every year on 20 August.\""
+    paragraph: true
     tokens:
       - { t: "István", g: "István", name: true }
       - { t: "1038-ban", g: "in 1038", lemma: "1038", checked: "a number in figures with its case ending" }
@@ -467,6 +489,7 @@ sentences:
   - id: s34
     hu: "Zsófi feláll, és újra a szoborra néz. A szobor nem szól semmit."
     en: "Zsófi stands up and looks at the statue again. The statue says nothing."
+    paragraph: true
     tokens:
       - { t: "Zsófi", g: "Zsófi", name: true }
       - { t: "feláll", g: "stands up", lemma: "feláll" }
@@ -483,6 +506,7 @@ sentences:
   - id: s35
     hu: "– És az Országházban az ő koronája van?"
     en: "\"And is that his crown in the Parliament building?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "az", g: "the", lemma: "az" }
@@ -494,6 +518,7 @@ sentences:
   - id: s36
     hu: "– A történészek szerint valószínűleg nem."
     en: "\"According to historians, probably not.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "történészek", g: "historians", lemma: "történész", parts: ["történész", "ek"] }
@@ -503,6 +528,7 @@ sentences:
   - id: s37
     hu: "– Akkor hol van István koronája?"
     en: "\"Then where is István's crown?\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -512,6 +538,7 @@ sentences:
   - id: s38
     hu: "– Ezt senki sem tudja."
     en: "\"Nobody knows that.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "senki", g: "nobody", lemma: "senki" }
@@ -520,6 +547,7 @@ sentences:
   - id: s39
     hu: "Zsófi a pad alá is benéz."
     en: "Zsófi looks under the bench too."
+    paragraph: true
     tokens:
       - { t: "Zsófi", g: "Zsófi", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -530,6 +558,7 @@ sentences:
   - id: s40
     hu: "– Itt nincs – mondja komolyan. – De holnap megint keresem!"
     en: "\"It isn't here,\" she says seriously. \"But tomorrow I'll look for it again!\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "nincs", g: "is not", lemma: "nincs" }

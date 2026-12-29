@@ -1,0 +1,335 @@
+id: story-egy-mondat
+title: "Egy mondat"
+titleEn: "One sentence"
+level: A2
+series: single
+version: 2
+status: reviewed
+minutes: 4
+newWords: [ "színész", "rendező" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Dezső színész volt, de a színházban még soha nem beszélt."
+    en: "Dezső was an actor, but he had never spoken in the theatre."
+    paragraph: true
+    tokens:
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "színész", g: "actor", lemma: "színész" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színházban", g: "theatre + in", lemma: "színház", parts: ["színház", "ban"] }
+      - { t: "még", g: "yet (with never)", lemma: "még" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "beszélt", g: "had spoken", lemma: "beszél", parts: ["beszél", "t"] }
+  - id: s2
+    hu: "Mindig ő volt a fa vagy az ajtó. – De én jó színész vagyok! – gondolta."
+    en: "He was always the tree or the door. \"But I'm a good actor!\" he thought."
+    tokens:
+      - { t: "Mindig", g: "always", lemma: "mindig" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fa", g: "tree", lemma: "fa" }
+      - { t: "vagy", g: "or", lemma: "vagy" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ajtó", g: "door", lemma: "ajtó" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "színész", g: "actor", lemma: "színész" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+  - id: s3
+    hu: "Hétfőn azonban jött a rendező. – Dezső, most kap egy mondatot! – mondta."
+    en: "On Monday, however, the director came. \"Dezső, now you're getting a sentence!\" he said."
+    paragraph: true
+    tokens:
+      - { t: "Hétfőn", g: "on Monday", lemma: "hétfő", parts: ["Hétfő", "n"] }
+      - { t: "azonban", g: "however", lemma: "azonban" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rendező", g: "director (of a play)", lemma: "rendező", pos: noun }
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "kap", g: "you get (polite)", lemma: "kap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "mondatot", g: "sentence (object)", lemma: "mondat", parts: ["mondat", "ot"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+  - id: s4
+    hu: "Ez volt a mondat: „Uram, itt a levél!”"
+    en: "This was the sentence: \"Sir, here's the letter!\""
+    tokens:
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mondat", g: "sentence", lemma: "mondat" }
+      - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+  - id: s5
+    hu: "Dezső egész héten ezt a mondatot tanulta."
+    en: "Dezső spent the whole week learning this sentence."
+    tokens:
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "egész", g: "all, whole", lemma: "egész" }
+      - { t: "héten", g: "week + during", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mondatot", g: "sentence (object)", lemma: "mondat", parts: ["mondat", "ot"] }
+      - { t: "tanulta", g: "was learning", lemma: "tanul", parts: ["tanul", "t", "a"] }
+  - id: s6
+    hu: "– Uram, itt a levél! – mondta a boltban."
+    en: "\"Sir, here's the letter!\" he said in the shop."
+    paragraph: true
+    tokens:
+      - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "boltban", g: "shop + in", lemma: "bolt", parts: ["bolt", "ban"] }
+  - id: s7
+    hu: "– Uram, itt a levél! – mondta a buszon is. A sofőr nem értette."
+    en: "\"Sir, here's the letter!\" he said on the bus too. The driver didn't understand."
+    tokens:
+      - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "levél", g: "letter", lemma: "levél" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszon", g: "bus + on", lemma: "busz", parts: ["busz", "on"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "sofőr", g: "driver", lemma: "sofőr" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "értette", g: "understood", lemma: "ért", parts: ["ért", "ett", "e"] }
+  - id: s8
+    hu: "– Nagyon jó – mondta este a felesége. – De most már aludni akarok."
+    en: "\"Very good,\" said his wife in the evening. \"But now I want to sleep.\""
+    paragraph: true
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "felesége", g: "his wife", lemma: "feleség", parts: ["feleség", "e"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "aludni", g: "to sleep", lemma: "alszik", parts: ["alud", "ni"] }
+      - { t: "akarok", g: "I want", lemma: "akar", parts: ["akar", "ok"] }
+  - id: s9
+    hu: "Szombaton a színházban minden szék foglalt volt. A rendező is ott ült."
+    en: "On Saturday every seat in the theatre was taken. The director was sitting there too."
+    paragraph: true
+    tokens:
+      - { t: "Szombaton", g: "Saturday + on", lemma: "szombat", parts: ["Szombat", "on"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színházban", g: "theatre + in", lemma: "színház", parts: ["színház", "ban"] }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "szék", g: "chair, seat", lemma: "szék" }
+      - { t: "foglalt", g: "taken", lemma: "foglalt", pos: adj }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "rendező", g: "director (of a play)", lemma: "rendező", pos: noun }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+  - id: s10
+    hu: "A király egy nagy széken ült, és várt."
+    en: "The king sat on a big chair and waited."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király", pos: noun }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "széken", g: "chair + on", lemma: "szék", parts: ["szék", "en"] }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "várt", g: "waited", lemma: "vár", parts: ["vár", "t"] }
+  - id: s11
+    hu: "Dezső lassan bement. Mindenki őt nézte."
+    en: "Dezső went in slowly. Everybody was looking at him."
+    tokens:
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "bement", g: "went in", lemma: "bemegy" }
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "őt", g: "him", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s12
+    hu: "– Uram, itt a... itt a... – mondta. – Uram, itt a busz!"
+    en: "\"Sir, here's the... here's the...\" he said. \"Sir, here's the bus!\""
+    paragraph: true
+    tokens:
+      - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Uram", g: "sir", lemma: "úr", parts: ["Ur", "am"] }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "busz", g: "bus", lemma: "busz" }
+  - id: s13
+    hu: "Nagy csend volt."
+    en: "There was a great silence."
+    paragraph: true
+    tokens:
+      - { t: "Nagy", g: "great", lemma: "nagy" }
+      - { t: "csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s14
+    hu: "A király Dezsőre nézett. Aztán felállt."
+    en: "The king looked at Dezső. Then he stood up."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király", pos: noun }
+      - { t: "Dezsőre", g: "at Dezső", name: true }
+      - { t: "nézett", g: "looked", lemma: "néz", parts: ["néz", "ett"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "felállt", g: "stood up", lemma: "feláll", parts: ["feláll", "t"] }
+  - id: s15
+    hu: "– Végre! – mondta. – Már két órája várok!"
+    en: "\"At last!\" he said. \"I've been waiting for two hours!\""
+    paragraph: true
+    tokens:
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Már", g: "already", lemma: "már" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "órája", g: "for (two) hours", lemma: "óra", parts: ["órá", "ja"] }
+      - { t: "várok", g: "I have been waiting", lemma: "vár", parts: ["vár", "ok"], pos: verb }
+  - id: s16
+    hu: "És elment."
+    en: "And he left."
+    paragraph: true
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "elment", g: "went away, left", lemma: "elmegy", parts: ["elmen", "t"] }
+  - id: s17
+    hu: "Az egész színház nevetett."
+    en: "The whole theatre laughed."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "színház", g: "theatre", lemma: "színház" }
+      - { t: "nevetett", g: "laughed", lemma: "nevet", parts: ["nevet", "ett"] }
+  - id: s18
+    hu: "Dezső szomorúan ült a színház mögött."
+    en: "Dezső sat sadly behind the theatre."
+    paragraph: true
+    tokens:
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "szomorúan", g: "sadly", lemma: "szomorúan" }
+      - { t: "ült", g: "was sitting", lemma: "ül", parts: ["ül", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "színház", g: "theatre", lemma: "színház" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+  - id: s19
+    hu: "– Csak egy mondat volt – mondta. – És nem tudtam!"
+    en: "\"It was only one sentence,\" he said. \"And I didn't know it!\""
+    paragraph: true
+    tokens:
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "mondat", g: "sentence", lemma: "mondat" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "tudtam", g: "I knew", lemma: "tud", parts: ["tud", "t", "am"] }
+  - id: s20
+    hu: "Akkor jött a rendező."
+    en: "Then the director came."
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "jött", g: "came", lemma: "jön", parts: ["jö", "tt"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "rendező", g: "director (of a play)", lemma: "rendező", pos: noun }
+  - id: s21
+    hu: "– Dezső! – mondta. – Holnap megint a buszt kérem!"
+    en: "\"Dezső!\" he said. \"Tomorrow I want the bus again!\""
+    paragraph: true
+    tokens:
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "buszt", g: "bus (object)", lemma: "busz", parts: ["busz", "t"] }
+      - { t: "kérem", g: "I ask for, I want", lemma: "kér", parts: ["kér", "em"] }
+  - id: s22
+    hu: "Azóta Dezső híres színész, és már három mondatot mond."
+    en: "Since then Dezső has been a famous actor, and now he gets to say three sentences."
+    paragraph: true
+    tokens:
+      - { t: "Azóta", g: "since then", lemma: "azóta" }
+      - { t: "Dezső", g: "Dezső", name: true }
+      - { t: "híres", g: "famous", lemma: "híres" }
+      - { t: "színész", g: "actor", lemma: "színész" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "mondatot", g: "sentence (object)", lemma: "mondat", parts: ["mondat", "ot"] }
+      - { t: "mond", g: "says", lemma: "mond" }
+  - id: s23
+    hu: "A király pedig minden este busszal megy haza."
+    en: "And every evening the king goes home by bus."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "király", g: "king", lemma: "király", pos: noun }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "este", g: "evening", lemma: "este", pos: noun }
+      - { t: "busszal", g: "by bus", lemma: "busz" }
+      - { t: "megy", g: "goes", lemma: "megy" }
+      - { t: "haza", g: "home", lemma: "haza" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt Dezső a színházban hétfő előtt?"
+      options: [ "A király", "A fa vagy az ajtó", "A rendező" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Hol mondta Dezső a mondatot szombat előtt?"
+      options: [ "A boltban és a buszon", "Csak a színházban", "Az iskolában" ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit mondott Dezső szombaton?"
+      options: [ "„Uram, itt a levél!”", "„Uram, itt a busz!”", "„Már két órája várok!”" ]
+      correctIndex: 1
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kért a rendező?"
+      options: [ "Egy levelet", "Egy új királyt", "A buszt" ]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Már két órája várok!", en: "I've been waiting for two hours!" }
+  - { n: 2, hu: "Most már aludni akarok.", en: "Now I want to sleep." }
+  - { n: 3, hu: "Mindenki őt nézte.", en: "Everybody was looking at him." }
+  - { n: 4, hu: "Csak egy mondat volt.", en: "It was only one sentence." }

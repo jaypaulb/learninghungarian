@@ -4,7 +4,7 @@ titleEn: "Three envelopes"
 level: B2
 series: budapest
 position: 71
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: []
@@ -29,12 +29,13 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "konyhaasztalra", g: "onto the kitchen table", lemma: "konyhaasztal", checked: "konyha (kitchen) and asztal (table), one word" }
   - id: s2
-    hu: "– Holnap reggel telefonálnom kell – mondta. – Ma este tehát döntünk."
-    en: "\"I have to telephone tomorrow morning,\" she said. \"So we decide this evening.\""
+    hu: "– Ma éjfélig válaszolnom kell – mondta. – Ma este tehát döntünk."
+    en: "\"I have to reply by midnight tonight,\" she said. \"So we decide this evening.\""
+    paragraph: true
     tokens:
-      - { t: "Holnap", g: "tomorrow", lemma: "holnap" }
-      - { t: "reggel", g: "morning", lemma: "reggel" }
-      - { t: "telefonálnom", g: "for me to telephone", lemma: "telefonál", parts: ["telefonál", "nom"] }
+      - { t: "Ma", g: "today (tonight)", lemma: "ma" }
+      - { t: "éjfélig", g: "by midnight", lemma: "éjfél", parts: ["éjfél", "ig"] }
+      - { t: "válaszolnom", g: "for me to reply", lemma: "válaszol", parts: ["válaszol", "nom"] }
       - { t: "kell", g: "it is necessary", lemma: "kell" }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -44,6 +45,7 @@ sentences:
   - id: s3
     hu: "– Megint listát írunk? – kérdezte Lili."
     en: "\"Are we writing a list again?\" asked Lili."
+    paragraph: true
     tokens:
       - { t: "Megint", g: "again", lemma: "megint" }
       - { t: "listát", g: "list (object)", lemma: "lista", parts: ["listá", "t"] }
@@ -53,6 +55,7 @@ sentences:
   - id: s4
     hu: "– Nem. Mindenki egyetlen szót ír, titokban: maradunk vagy megyünk."
     en: "\"No. Everybody secretly writes one word: 'staying' or 'going'.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
@@ -66,6 +69,7 @@ sentences:
   - id: s5
     hu: "– És mi lesz, ha nem ugyanazt írjuk?"
     en: "\"And what if we don't write the same?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi" }
@@ -77,6 +81,7 @@ sentences:
   - id: s6
     hu: "– Akkor legalább tudjuk, miről kell beszélnünk – felelte Emma."
     en: "\"Then at least we'll know what we have to talk about,\" answered Emma."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "legalább", g: "at least", lemma: "legalább" }
@@ -89,6 +94,7 @@ sentences:
   - id: s7
     hu: "Meghívták Kati nénit is, hogy ő nyissa ki a borítékokat, mert ő mindig igazságos."
     en: "They invited Auntie Kati, too, to open the envelopes, because she is always fair."
+    paragraph: true
     tokens:
       - { t: "Meghívták", g: "they invited", lemma: "meghív", parts: ["Meghív", "t", "ák"] }
       - { t: "Kati", g: "Kati", name: true }
@@ -125,6 +131,7 @@ sentences:
   - id: s9
     hu: "Vacsora után David és Lili más-más szobába mentek írni."
     en: "After dinner David and Lili went into separate rooms to write."
+    paragraph: true
     tokens:
       - { t: "Vacsora", g: "dinner", lemma: "vacsora" }
       - { t: "után", g: "after", lemma: "után" }
@@ -196,6 +203,7 @@ sentences:
   - id: s14
     hu: "Lili az ágya alatt írt, mert ott tudott a legjobban gondolkodni."
     en: "Lili wrote under her bed, because that was where she could think best."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -225,6 +233,7 @@ sentences:
   - id: s16
     hu: "Emma a konyhában maradt, és ő végzett a leghamarabb."
     en: "Emma stayed in the kitchen, and she was the first to finish."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -238,6 +247,7 @@ sentences:
   - id: s17
     hu: "Nyolckor négyen ülték körül az asztalt, ötödikként pedig Paprika ült a hűtő tetején."
     en: "At eight the four of them were sitting round the table, and Paprika sat on top of the fridge as the fifth."
+    paragraph: true
     tokens:
       - { t: "Nyolckor", g: "at eight", lemma: "nyolc", parts: ["Nyolc", "kor"] }
       - { t: "négyen", g: "the four of them", lemma: "négy", parts: ["négy", "en"] }
@@ -269,6 +279,7 @@ sentences:
   - id: s19
     hu: "– „Megyünk” – olvasta. – Ez David írása."
     en: "\"We go,\" she read. \"This is David's writing.\""
+    paragraph: true
     tokens:
       - { t: "Megyünk", g: "we go", lemma: "megy", parts: ["Megy", "ünk"] }
       - { t: "olvasta", g: "she read", lemma: "olvas", parts: ["olvas", "t", "a"] }
@@ -278,6 +289,7 @@ sentences:
   - id: s20
     hu: "Emma csodálkozva nézett a férjére, de nem szólt."
     en: "Emma looked at her husband in surprise, but said nothing."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "csodálkozva", g: "in surprise", lemma: "csodálkozik", parts: ["csodálkoz", "va"] }
@@ -290,6 +302,7 @@ sentences:
   - id: s21
     hu: "A másodikban is ugyanez állt, nagy, kerek betűkkel."
     en: "The second said the same, in big round letters."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "másodikban", g: "in the second", lemma: "második", parts: ["második", "ban"] }
@@ -302,6 +315,7 @@ sentences:
   - id: s22
     hu: "– „Megyünk.” Ezt Lili írta."
     en: "\"We go. Lili wrote this one.\""
+    paragraph: true
     tokens:
       - { t: "Megyünk", g: "we go", lemma: "megy", parts: ["Megy", "ünk"] }
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
@@ -310,6 +324,7 @@ sentences:
   - id: s23
     hu: "Kati néni hangja már egy kicsit halkabb volt."
     en: "Auntie Kati's voice was already a little quieter."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -336,6 +351,7 @@ sentences:
   - id: s25
     hu: "– „Maradunk” – mondta végül."
     en: "\"We stay,\" she said at last."
+    paragraph: true
     tokens:
       - { t: "Maradunk", g: "we stay", lemma: "marad", parts: ["Marad", "unk"] }
       - { t: "mondta", g: "she said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -343,6 +359,7 @@ sentences:
   - id: s26
     hu: "Hosszú csend lett."
     en: "There was a long silence."
+    paragraph: true
     tokens:
       - { t: "Hosszú", g: "long", lemma: "hosszú" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -366,6 +383,7 @@ sentences:
   - id: s28
     hu: "– De hát te kaptad az állást! – kiáltotta David. – Miért akarsz maradni?"
     en: "\"But you're the one who got the job!\" cried David. \"Why do you want to stay?\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hát", g: "(emphasis)", lemma: "hát" }
@@ -381,6 +399,7 @@ sentences:
   - id: s29
     hu: "– Miattatok – felelte Emma. – Neked itt most kezdődik valami a könyvtárban, Lilinek pedig itt van az egész élete."
     en: "\"Because of you two,\" answered Emma. \"For you something is just beginning at the library, and Lili has her whole life here.\""
+    paragraph: true
     tokens:
       - { t: "Miattatok", g: "because of you (all)", lemma: "miatta" }
       - { t: "felelte", g: "answered", lemma: "felel", parts: ["felel", "t", "e"] }
@@ -402,6 +421,7 @@ sentences:
   - id: s30
     hu: "– És te miért írtad azt, hogy megyünk?"
     en: "\"And why did you write that we were going?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you (one person)", lemma: "te" }
@@ -413,6 +433,7 @@ sentences:
   - id: s31
     hu: "– Miattad – vallotta be David. – Nem akartam, hogy egyszer megbánd."
     en: "\"Because of you,\" admitted David. \"I didn't want you to regret it one day.\""
+    paragraph: true
     tokens:
       - { t: "Miattad", g: "because of you (one person)", lemma: "miatta" }
       - { t: "vallotta", g: "admitted", lemma: "vall", parts: ["vall", "ott", "a"] }
@@ -426,6 +447,7 @@ sentences:
   - id: s32
     hu: "– Én is anya miatt írtam – szólalt meg Lili –, de közben sírtam."
     en: "\"I wrote it for Mum, too,\" said Lili, \"but I was crying meanwhile.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "is", g: "also", lemma: "is" }
@@ -441,6 +463,7 @@ sentences:
   - id: s33
     hu: "Kati néni ekkor az asztalra csapott, de olyan erősen, hogy Paprika felébredt."
     en: "At this Auntie Kati banged on the table so hard that Paprika woke up."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -457,6 +480,7 @@ sentences:
   - id: s34
     hu: "– Van egy szabály ebben a családban – mondta szigorúan. – Nincs suttogás!"
     en: "\"There is a rule in this family,\" she said sternly. \"No whispering!\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -471,6 +495,7 @@ sentences:
   - id: s35
     hu: "– Mi nem suttogtunk – tiltakozott David."
     en: "\"We didn't whisper,\" protested David."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "we", lemma: "mi" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -480,6 +505,7 @@ sentences:
   - id: s36
     hu: "– De igen, csak írásban. Mindenki azt írta le, ami szerinte a többieknek a legjobb."
     en: "\"Yes, you did, only in writing. Everybody wrote down what they thought was best for the others.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "igen", g: "yes", lemma: "igen" }
@@ -511,6 +537,7 @@ sentences:
   - id: s38
     hu: "Most senki sem ment ki a konyhából."
     en: "This time nobody left the kitchen."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "senki", g: "nobody", lemma: "senki" }
@@ -550,6 +577,7 @@ sentences:
   - id: s41
     hu: "– Maradunk! – olvasta fel Lili olyan hangosan, hogy még a negyediken is hallották."
     en: "\"We're staying!\" Lili read out so loudly that they heard it even on the fourth floor."
+    paragraph: true
     tokens:
       - { t: "Maradunk", g: "we stay", lemma: "marad", parts: ["Marad", "unk"] }
       - { t: "olvasta", g: "read", lemma: "olvas", parts: ["olvas", "t", "a"] }
@@ -566,6 +594,7 @@ sentences:
   - id: s42
     hu: "– És te, anya? Nem fogod sajnálni, hogy nem vállalod el azt a remek állást?"
     en: "\"And you, Mum? Won't you regret turning down that wonderful job?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you (one person)", lemma: "te" }
@@ -584,6 +613,7 @@ sentences:
   - id: s43
     hu: "Emma gondolkodott egy kicsit, mert most már csak az igazat akarta mondani."
     en: "Emma thought for a moment, because now she only wanted to tell the truth."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
@@ -600,6 +630,7 @@ sentences:
   - id: s44
     hu: "– Néha biztosan fogom – felelte. – De azt hiszem, még jobban fájna, ha valahol máshol kellene kinyitnom a bőröndömet."
     en: "\"Sometimes I certainly will,\" she answered. \"But I think it would hurt even more if I had to open my suitcase somewhere else.\""
+    paragraph: true
     tokens:
       - { t: "Néha", g: "sometimes", lemma: "néha" }
       - { t: "biztosan", g: "surely", lemma: "biztosan" }
@@ -636,6 +667,7 @@ sentences:
   - id: s46
     hu: "Kati néni eddig bírta."
     en: "That was as long as Auntie Kati could hold out."
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -660,6 +692,7 @@ sentences:
   - id: s48
     hu: "– Ezt reggel főztem – mondta. – Ha mentek, ezzel búcsúzunk, ha maradtok, ezzel ünneplünk."
     en: "\"I cooked this in the morning,\" she said. \"If you go, we say goodbye with it; if you stay, we celebrate with it.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -676,6 +709,7 @@ sentences:
   - id: s49
     hu: "Csak éjszaka vették észre, hogy a hűtőn van egy negyedik boríték is."
     en: "Only at night did they notice that there was a fourth envelope, too, on the fridge."
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "éjszaka", g: "at night", lemma: "éjszaka" }
@@ -719,6 +753,7 @@ sentences:
   - id: s52
     hu: "– Ez mit jelent? – kérdezte David."
     en: "\"What does this mean?\" asked David."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "mit", g: "what (object)", lemma: "mi", parts: ["mi", "t"] }
@@ -728,6 +763,7 @@ sentences:
   - id: s53
     hu: "Lili a saját kék ujjait nézte, aztán gyorsan a háta mögé dugta a kezét."
     en: "Lili looked at her own blue fingers, then quickly hid her hands behind her back."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -746,6 +782,7 @@ sentences:
   - id: s54
     hu: "– Azt, hogy ő is marad."
     en: "\"That he is staying, too.\""
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
