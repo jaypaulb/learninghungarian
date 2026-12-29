@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './helpers/test';
-import { sameDay, now } from './helpers/fixed-date';
+import { fixedDate, sameDay, now } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { startApp } from './helpers/app';
@@ -31,7 +31,7 @@ sameDay('the goal bar, last week’s card and the progress page', async ({ page 
   await shots(page, 'X02', 'week-card', week);
   // The grammar point's name follows the language, with the noun's capital letter in German.
   await expect(week).toContainText('practise sounds and spelling.');
-  const { url, app } = await startApp(WITH_LANGUAGES);
+  const { url, app } = await startApp({ ...fixedDate, ...WITH_LANGUAGES });
   try {
     await page.context().addCookies([{ name: 'lang', value: 'de', url }]);
     await page.goto(url);
