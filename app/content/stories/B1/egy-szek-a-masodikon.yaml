@@ -4,7 +4,7 @@ titleEn: "A chair on the second floor"
 level: B1
 series: budapest
 position: 51
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["lakó", "gyűlés", "lift", "szavaz", "udvar"]
@@ -312,7 +312,7 @@ sentences:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "okot", g: "reason (object)", lemma: "ok", parts: ["ok", "ot"] }
       - { t: "írt", g: "he wrote", lemma: "ír", parts: ["ír", "t"] }
-      - { t: "fel", g: "up", lemma: "fel", pos: "adv" }
+      - { t: "fel", g: "(part of the verb: wrote down)", lemma: "fel", pos: "adv" }
       - { t: "hogy", g: "that", lemma: "hogy" }
       - { t: "miért", g: "why", lemma: "miért" }
       - { t: "jó", g: "good", lemma: "jó" }

@@ -19,6 +19,7 @@ test.describe('a visitor', () => {
     await filters.getByRole('link', { name: 'B1' }).click();
     await expect(page).toHaveURL(/\/read\?level=B1$/);
     await filters.getByRole('link', { name: 'Classics' }).click();
+    await expect(page).toHaveURL(/\/read\?level=B1&series=classics$/);
     await filters.getByRole('link', { name: 'up to 5 min' }).click();
     await expect(page).toHaveURL(/\/read\?level=B1&series=classics&max=5$/);
     await expect(page.getByRole('heading', { level: 2, name: 'B1', exact: true })).toBeVisible();
