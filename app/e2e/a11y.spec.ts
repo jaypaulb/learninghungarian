@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { FLIP_EXERCISE } from './helpers/review';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { shots } from './helpers/screens';
@@ -26,7 +27,7 @@ test.describe('signed-in pages', () => {
   test('/review has no serious accessibility violations, on either side of the card', { tag: '@a11y' }, async ({ page, request, baseURL }) => {
     await request.post('/api/attempts', {
       headers: { Origin: baseURL! },
-      data: { exerciseId: 'a1-smoke-test-ex1', result: 'wrong' }
+      data: { exerciseId: FLIP_EXERCISE, result: 'wrong' }
     });
     await page.goto('/review');
     const card = page.getByRole('button', { name: 'flip review card' });

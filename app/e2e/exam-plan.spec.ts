@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { test, expect, waitForHydration } from './helpers/test';
+import { sameDay } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { expectWithinBudget } from './helpers/perf';
 import { shots } from './helpers/screens';
@@ -72,17 +73,18 @@ test.describe('signed in', () => {
     await expect(page.getByTestId('pace')).toBeHidden();
   });
 
-  test('a plan for another exam on an ECL date can be saved again', async ({ page }) => {
+  sameDay('a plan for another exam on an ECL date can be saved again', async ({ page }) => {
     await page.goto('/exams/plan');
     // The last ECL date of the list; any date once they have all passed.
-    const date = (await page.getByLabel('ECL exam date').locator('option').last().getAttribute('value')) || inDays(100);
+    const date = await page.getByLabel('ECL exam date').locator('option').last().getAttribute('value');
+    expect(date).toBeTruthy();
     await page.getByLabel('Exam', { exact: true }).selectOption('citizenship');
-    await page.getByLabel('Any date').fill(date);
+    await page.getByLabel('Any date').fill(date!);
     await page.getByRole('button', { name: 'Save the plan' }).click();
     await expect(page.getByTestId('plan')).toContainText('Citizenship');
     await page.reload();
     await waitForHydration(page);
-    await expect(page.getByLabel('Any date')).toHaveValue(date);
+    await expect(page.getByLabel('Any date')).toHaveValue(date!);
     const saved = page.waitForResponse((r) => r.url().includes('?/save'));
     await page.getByRole('button', { name: 'Save the plan' }).click();
     expect(await (await saved).json()).toMatchObject({ type: 'success' });
