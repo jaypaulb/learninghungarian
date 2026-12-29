@@ -80,12 +80,13 @@ it('leaves out the dash of a speech that goes on, and keeps it after the narrato
   expect(shown(s('– Szép volt.'), s('– És nagy.', { speaker: 'b' }))).toBe('– És nagy.');
 });
 
+const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false }) as Story[];
+
 // The English has quotation marks, so it says on its own whether a speech is still open.
 // It looks only at sentences that the author joined, and takes the join as right. It does not prove that
 // both have the same speaker: with a mark missing between two speakers it passes, because the first one's
 // English ends in a quotation mark all the same. Only reading the story shows that.
 it('agrees with the English of every story about where a speech goes on', () => {
-  const stories = contentTypes.find((t) => t.name === 'stories')!.discover('content', { includeDrafts: false }) as Story[];
   const joined = stories.flatMap((story) =>
     paragraphsOf(story.sentences.map((x) => ({ ...x, speaker: x.speaker ?? null }))).flatMap((p) =>
       p.slice(1).flatMap((x, i) => (/^[–—]/.test(x.hu) ? [{ at: `${story.id} ${x.id}`, left: repeatedDash(x, p[i]) > 0, open: /["”]$/.test(p[i].en) }] : []))

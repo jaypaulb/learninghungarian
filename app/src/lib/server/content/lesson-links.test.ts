@@ -39,13 +39,13 @@ describe('the links of a lesson', () => {
     expect(lessonLinksSchema.safeParse(links).success).toBe(false);
   });
 
+  const found = Object.fromEntries(contentTypes.map((t) => [t.name, t.discover('content', { includeDrafts: false })]));
   it('hold where drafts are not imported', () => {
-    const found = Object.fromEntries(contentTypes.map((t) => [t.name, t.discover('content', { includeDrafts: false })]));
     expect(() => checkLessonLinks(found.course.lessons, found)).not.toThrow();
   });
 
   it('lead on from every published lesson, as docs/lesson-links.md records, and each has something to say aloud', () => {
-    const { lessons } = contentTypes.find((t) => t.name === 'course')!.discover('content', { includeDrafts: false }) as { lessons: any[] };
+    const { lessons } = found.course as { lessons: any[] };
     const rows = readFileSync('../docs/lesson-links.md', 'utf8').split('\n');
     expect(lessons.length).toBeGreaterThan(50);
     for (const { id, links, exercises } of lessons) {
