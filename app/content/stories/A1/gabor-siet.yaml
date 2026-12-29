@@ -4,7 +4,7 @@ titleEn: "Gábor is in a hurry"
 level: A1
 series: single
 position: 4
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: ["iroda"]
@@ -53,6 +53,7 @@ sentences:
   - id: s5
     hu: "Gábor fut. Itt az iroda!"
     en: "Gábor runs. Here is the office!"
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "fut", g: "runs", lemma: "fut" }
@@ -78,6 +79,7 @@ sentences:
   - id: s8
     hu: "– Halló, Éva? Hol van mindenki?"
     en: "\"Hello, Éva? Where is everyone?\""
+    paragraph: true
     tokens:
       - { t: "Halló", g: "hello", lemma: "halló" }
       - { t: "Éva", g: "Éva", name: true }
@@ -87,6 +89,7 @@ sentences:
   - id: s9
     hu: "– Gábor? Én az ágyban vagyok."
     en: "\"Gábor? I'm in bed.\""
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "Én", g: "I", lemma: "én" }
@@ -96,6 +99,7 @@ sentences:
   - id: s10
     hu: "– Miért? Beteg vagy?"
     en: "\"Why? Are you ill?\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "Beteg", g: "ill", lemma: "beteg" }
@@ -103,6 +107,7 @@ sentences:
   - id: s11
     hu: "– Nem! Ma vasárnap van!"
     en: "\"No! Today is Sunday!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -111,6 +116,7 @@ sentences:
   - id: s12
     hu: "Megint reggel van. Hét óra."
     en: "It is morning again. Seven o'clock."
+    paragraph: true
     tokens:
       - { t: "Megint", g: "again", lemma: "megint" }
       - { t: "reggel", g: "morning", lemma: "reggel" }
@@ -136,6 +142,7 @@ sentences:
   - id: s15
     hu: "– Gábor? Hol vagy?"
     en: "\"Gábor? Where are you?\""
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "Hol", g: "where", lemma: "hol" }
@@ -143,6 +150,7 @@ sentences:
   - id: s16
     hu: "– Én az ágyban vagyok."
     en: "\"I'm in bed.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "az", g: "the", lemma: "az" }
@@ -151,6 +159,7 @@ sentences:
   - id: s17
     hu: "– Miért? Beteg vagy?"
     en: "\"Why? Are you ill?\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "Beteg", g: "ill", lemma: "beteg" }
@@ -158,6 +167,7 @@ sentences:
   - id: s18
     hu: "– Nem! Ma vasárnap van!"
     en: "\"No! Today is Sunday!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -166,6 +176,7 @@ sentences:
   - id: s19
     hu: "– Nem, Gábor! Ma hétfő van!"
     en: "\"No, Gábor! Today is Monday!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "Gábor", g: "Gábor", name: true }
@@ -175,6 +186,7 @@ sentences:
   - id: s20
     hu: "Gábor siet. Nagyon siet!"
     en: "Gábor is in a hurry. He is in a great hurry!"
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "siet", g: "hurries", lemma: "siet" }

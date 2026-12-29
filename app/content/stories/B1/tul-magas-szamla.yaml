@@ -1,0 +1,248 @@
+id: story-tul-magas-szamla
+title: "Túl magas számla"
+titleEn: "A bill that is too high"
+level: B1
+series: real-life
+register: formal
+position: 1
+version: 2
+status: reviewed
+minutes: 2
+newWords: [ "ügyfélszolgálat", "ügyfélszám", "villanyszámla", "mérőóra", "kijavít", "szerepel", "gyertyafény", "írás" ]
+newGrammar: []
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Ügyfélszolgálat, jó napot kívánok! Miben segíthetek?"
+    en: "Customer service, good afternoon! How can I help you?"
+    speaker: a
+    tokens:
+      - { t: "Ügyfélszolgálat", g: "customer service", lemma: "ügyfélszolgálat" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "kívánok", g: "I wish", lemma: "kíván", parts: ["kíván", "ok"] }
+      - { t: "Miben", g: "what + in", lemma: "mi", parts: ["Mi", "ben"] }
+      - { t: "segíthetek", g: "I can help", lemma: "segít", parts: ["segít", "het", "ek"] }
+  - id: s2
+    hu: "Jó napot! Három napja kaptam meg a villanyszámlámat, és háromszor annyi, mint tavaly."
+    en: "Good afternoon! I received my electricity bill three days ago, and it's three times as much as last year."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Három", g: "three", lemma: "három" }
+      - { t: "napja", g: "... days ago", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "kaptam", g: "I received", lemma: "kap", parts: ["kap", "t", "am"] }
+      - { t: "meg", g: "(part of the verb: received)", lemma: "meg" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "villanyszámlámat", g: "my electricity bill (object)", lemma: "villanyszámla", parts: ["villanyszámlá", "m", "at"], checked: "villany (electricity) and számla (bill), the everyday word" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "háromszor", g: "three times", lemma: "háromszor" }
+      - { t: "annyi", g: "as much", lemma: "annyi" }
+      - { t: "mint", g: "as", lemma: "mint" }
+      - { t: "tavaly", g: "last year", lemma: "tavaly" }
+  - id: s3
+    hu: "Értem. Megmondaná az ügyfélszámát?"
+    en: "I see. Could you tell me your customer number?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Értem", g: "I see", lemma: "ért", parts: ["Ért", "em"], pos: "verb", tags: [1sg, definite, present] }
+      - { t: "Megmondaná", g: "would you tell me (polite)", lemma: "megmond", parts: ["Megmond", "aná"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "ügyfélszámát", g: "your customer number (polite, object)", lemma: "ügyfélszám", parts: ["ügyfélszám", "á", "t"], checked: "ügyfél (customer) and szám (number)" }
+  - id: s4
+    hu: "Persze. Itt van a számla tetején: öt, hét, három, egy."
+    en: "Of course. It's here at the top of the bill: five, seven, three, one."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számla", g: "bill", lemma: "számla" }
+      - { t: "tetején", g: "its top + on", lemma: "tető" }
+      - { t: "öt", g: "five", lemma: "öt" }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "egy", g: "one", lemma: "egy" }
+  - id: s5
+    hu: "Köszönöm, megtaláltam. Változott valami az elmúlt évben? Van új gép otthon?"
+    en: "Thank you, I've found it. Has anything changed in the past year? Is there a new appliance at home?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "megtaláltam", g: "I found it", lemma: "megtalál", parts: ["megtalál", "t", "am"] }
+      - { t: "Változott", g: "changed", lemma: "változik", parts: ["Változ", "ott"] }
+      - { t: "valami", g: "something, anything", lemma: "valami" }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "elmúlt", g: "past", lemma: "elmúlt", pos: "adj" }
+      - { t: "évben", g: "year + in", lemma: "év", parts: ["év", "ben"] }
+      - { t: "Van", g: "is there", lemma: "van" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "gép", g: "machine, appliance", lemma: "gép" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+  - id: s6
+    hu: "Nem, minden ugyanaz. Egyedül élek, és egész nap dolgozom."
+    en: "No, everything is the same. I live alone, and I work all day."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "minden", g: "everything", lemma: "minden" }
+      - { t: "ugyanaz", g: "the same", lemma: "ugyanaz" }
+      - { t: "Egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "élek", g: "I live", lemma: "él", parts: ["él", "ek"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "nap", g: "day", lemma: "nap" }
+      - { t: "dolgozom", g: "I work", lemma: "dolgozik", parts: ["dolgoz", "om"] }
+  - id: s7
+    hu: "Akkor lehet, hogy rossz számot írtak fel. Meg tudná nézni most a mérőórát?"
+    en: "Then the wrong number may have been written down. Could you look at the meter now?"
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "lehet", g: "it is possible", lemma: "lehet", pos: "verb" }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "rossz", g: "wrong", lemma: "rossz" }
+      - { t: "számot", g: "number (object)", lemma: "szám", parts: ["szám", "ot"] }
+      - { t: "írtak", g: "they wrote", lemma: "ír", parts: ["ír", "t", "ak"] }
+      - { t: "fel", g: "(part of the verb: wrote down)", lemma: "fel", pos: "adv" }
+      - { t: "Meg", g: "(part of the verb: look at)", lemma: "meg" }
+      - { t: "tudná", g: "could you (polite)", lemma: "tud", parts: ["tud", "ná"] }
+      - { t: "nézni", g: "to look", lemma: "néz", parts: ["néz", "ni"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mérőórát", g: "meter (object)", lemma: "mérőóra", parts: ["mérőórá", "t"], checked: "mérő (measuring) and óra (clock): an electricity, gas or water meter" }
+  - id: s8
+    hu: "Igen, itt vagyok mellette. Négyezer-kétszáztizenöt."
+    en: "Yes, I'm right next to it. Four thousand two hundred and fifteen."
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Igen", g: "yes", lemma: "igen" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mellette", g: "next to it", lemma: "mellette" }
+      - { t: "Négyezer-kétszáztizenöt", g: "four thousand two hundred and fifteen", lemma: "négyezer-kétszáztizenöt" }
+  - id: s9
+    hu: "Nálunk hétezer-kétszáztizenöt szerepel. Valaki négyes helyett hetest írt."
+    en: "We have seven thousand two hundred and fifteen here. Somebody wrote a seven instead of a four."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Nálunk", g: "at our place (in our records)", lemma: "mi" }
+      - { t: "hétezer-kétszáztizenöt", g: "seven thousand two hundred and fifteen", lemma: "hétezer-kétszáztizenöt" }
+      - { t: "szerepel", g: "appears", lemma: "szerepel" }
+      - { t: "Valaki", g: "somebody", lemma: "valaki" }
+      - { t: "négyes", g: "a four", lemma: "négyes" }
+      - { t: "helyett", g: "instead of", lemma: "helyett" }
+      - { t: "hetest", g: "a seven (object)", lemma: "hetes", parts: ["hetes", "t"] }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+  - id: s10
+    hu: "Tehát nem kell kifizetnem ezt a számlát?"
+    en: "So I don't have to pay this bill?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Tehát", g: "so", lemma: "tehát" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kell", g: "have to", lemma: "kell" }
+      - { t: "kifizetnem", g: "(for me) to pay", lemma: "kifizet", parts: ["kifizet", "nem"] }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "számlát", g: "bill (object)", lemma: "számla", parts: ["számlá", "t"] }
+  - id: s11
+    hu: "Ezt nem. Kijavítjuk a hibát, és küldünk egy újat."
+    en: "Not this one. We'll correct the mistake and send you a new one."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "Kijavítjuk", g: "we'll correct it", lemma: "kijavít", parts: ["Kijavít", "juk"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hibát", g: "mistake (object)", lemma: "hiba", parts: ["hibá", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "küldünk", g: "we'll send", lemma: "küld", parts: ["küld", "ünk"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "újat", g: "new one (object)", lemma: "új", parts: ["új", "at"] }
+  - id: s12
+    hu: "Köszönöm. Írásban is megkapom, amit most megbeszéltünk?"
+    en: "Thank you. Will I also get written confirmation of what we've just discussed?"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Írásban", g: "writing + in", lemma: "írás", parts: ["Írás", "ban"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "megkapom", g: "I'll get it", lemma: "megkap", parts: ["megkap", "om"] }
+      - { t: "amit", g: "what (object)", lemma: "ami", parts: ["ami", "t"] }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "megbeszéltünk", g: "we discussed", lemma: "megbeszél", parts: ["megbeszél", "t", "ünk"] }
+  - id: s13
+    hu: "Természetesen, még ma elküldjük."
+    en: "Of course, we'll send it today."
+    speaker: a
+    paragraph: true
+    tokens:
+      - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
+      - { t: "még", g: "(with ma: this very day)", lemma: "még" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "elküldjük", g: "we'll send it", lemma: "elküld" }
+  - id: s14
+    hu: "Nagyon megnyugodtam. Már három napja gyertyafénynél vacsorázom!"
+    en: "That's a great relief. I've been having dinner by candlelight for three days!"
+    speaker: b
+    paragraph: true
+    tokens:
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "megnyugodtam", g: "I have calmed down", lemma: "megnyugszik" }
+      - { t: "Már", g: "for ... now", lemma: "már" }
+      - { t: "három", g: "three", lemma: "három" }
+      - { t: "napja", g: "for ... days", lemma: "nap", parts: ["nap", "ja"] }
+      - { t: "gyertyafénynél", g: "candlelight + by", lemma: "gyertyafény", parts: ["gyertyafény", "nél"], checked: "gyertya (candle) and fény (light)" }
+      - { t: "vacsorázom", g: "I have dinner", lemma: "vacsorázik", parts: ["vacsoráz", "om"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért telefonál a férfi?"
+      options: [ "Mert nincs áram otthon.", "Mert túl magas a villanyszámlája.", "Mert új lakásba költözik." ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a hiba?"
+      options: [ "Rossz számot írtak fel.", "A férfi új gépet vett.", "A férfi nem fizetett időben." ]
+      correctIndex: 0
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit küld még ma az ügyfélszolgálat?"
+      options: [ "Egy szerelőt", "Egy új mérőórát", "Írásban azt, amit megbeszéltek" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mióta vacsorázik a férfi gyertyafénynél?"
+      options: [ "Egy hete", "Három napja", "Tegnap óta" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Háromszor annyi, mint tavaly.", en: "It's three times as much as last year." }
+  - { n: 2, hu: "Megmondaná az ügyfélszámát?", en: "Could you tell me your customer number?" }
+  - { n: 3, hu: "Kijavítjuk a hibát.", en: "We'll correct the mistake." }
+  - { n: 4, hu: "Írásban is megkapom, amit most megbeszéltünk?", en: "Will I also get written confirmation of what we've just discussed?" }

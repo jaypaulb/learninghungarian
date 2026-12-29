@@ -32,6 +32,7 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
   const topics = page.locator('[data-topic]');
   await expect(topics).toHaveCount(6);
+  for (let n = 1; n <= 5; n++) await expect(page.getByTestId('mocks').locator(`a[href="/exams/cultural-mock-${n}"]`)).toBeVisible();
   for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]')).toHaveCount(3);
   await expectNoA11yViolations(page);
   await expectWithinBudget(page);
@@ -60,6 +61,22 @@ test('Today leads a learner who plans for this exam to the next topic, and nobod
   await shots(page, 'E03', 'today', card);
   await card.click();
   await expect(page).toHaveURL(TOPIC);
+
+  // With every reader read, it leads to the mocks.
+  await page.goto('/exams/cultural-knowledge');
+  const readers = await page.locator('[data-topic] a[href^="/read/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+  expect(readers).toHaveLength(18);
+  const finish = { position: 0, met: {}, readingId: crypto.randomUUID() };
+  const replies = await page.evaluate(
+    ([paths, body]) => Promise.all(paths.map((p) => fetch(`${p}/progress`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).then((r) => r.status))),
+    [readers, JSON.stringify(finish)] as const
+  );
+  expect(new Set(replies)).toEqual(new Set([200]));
+  await page.goto('/');
+  await page.getByRole('link', { name: /Sit a mock exam/ }).click();
+  await expect(page).toHaveURL('/exams/cultural-knowledge#mocks');
+  await expect(page.locator('#mocks')).toBeInViewport();
+  await expect(page.locator('#mocks')).toHaveText('Mock exams');
 
   const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' });
   try {

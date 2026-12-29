@@ -4,7 +4,7 @@ titleEn: "A glove is looking for its other half"
 level: B1
 series: budapest
 position: 57
-version: 1
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["kesztyű", "hirdetés", "puha", "torta"]
@@ -35,6 +35,7 @@ sentences:
   - id: s2
     hu: "– Szegény! – mondja. – Biztosan keresi a párját."
     en: "\"Poor thing!\" she says. \"It must be looking for its other half.\""
+    paragraph: true
     tokens:
       - { t: "Szegény", g: "poor", lemma: "szegény" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -45,6 +46,7 @@ sentences:
   - id: s3
     hu: "Otthon ír egy hirdetést, és kiteszi a kapura: „Piros kesztyű vagyok. Szép és puha. Egyedül élek, és keresem a páromat. Kérem, hívjon!” Az apja telefonszámát is odaírja."
     en: "At home she writes a notice and puts it up on the gate: \"I'm a red glove. Beautiful and soft. I live alone, and I'm looking for my other half. Please call!\" She adds her father's phone number, too."
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "ír", g: "writes", lemma: "ír" }
@@ -94,6 +96,7 @@ sentences:
   - id: s5
     hu: "Tízkor megszólal David telefonja. – Jó napot! A hirdetést olvastam – mondja egy férfi. – Imre vagyok, hetvenéves."
     en: "At ten David's phone rings. \"Hello! I've read the notice,\" says a man. \"I'm Imre, and I'm seventy.\""
+    paragraph: true
     tokens:
       - { t: "Tízkor", g: "at ten", lemma: "tíz", parts: ["Tíz", "kor"] }
       - { t: "megszólal", g: "rings", lemma: "megszólal" }
@@ -113,6 +116,7 @@ sentences:
   - id: s6
     hu: "– Nagyszerű! – mondja David. – Önnél van a másik? – Milyen másik? – Hát a párja! – Nincs párom – feleli a férfi. – Azért telefonálok."
     en: "\"Great!\" says David. \"Do you have the other one?\" \"What other one?\" \"Well, the other half!\" \"I have no other half,\" answers the man. \"That's why I'm calling.\""
+    paragraph: true
     tokens:
       - { t: "Nagyszerű", g: "great", lemma: "nagyszerű" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -136,6 +140,7 @@ sentences:
   - id: s7
     hu: "David nem érti. – És milyen színű? – kérdezi. – A hajam? Már fehér."
     en: "David does not understand. \"And what colour is it?\" he asks. \"My hair? It's white now.\""
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -151,6 +156,7 @@ sentences:
   - id: s8
     hu: "– Jöjjön el délután négykor! – mondja végül David. – Majd együtt megnézzük."
     en: "\"Come at four in the afternoon!\" says David in the end. \"We'll have a look at it together.\""
+    paragraph: true
     tokens:
       - { t: "Jöjjön", g: "come (polite)", lemma: "jön" }
       - { t: "el", g: "over (part of the verb: come over)", lemma: "el" }
@@ -165,6 +171,7 @@ sentences:
   - id: s9
     hu: "Tíz perc múlva egy nő telefonál. Margitnak hívják, és kedves hangja van. – Ön tényleg szép és puha? – kérdezi."
     en: "Ten minutes later a woman calls. Her name is Margit, and she has a kind voice. \"Are you really beautiful and soft?\" she asks."
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -187,6 +194,7 @@ sentences:
   - id: s10
     hu: "David egy ideig hallgat. – Nem én – mondja aztán –, hanem a kesztyű! De Margit ezt már nem hallja. – Délután ott leszek! – mondja, és leteszi."
     en: "David is silent for a while. \"Not me,\" he then says, \"the glove!\" But Margit does not hear that. \"I'll be there this afternoon!\" she says, and hangs up."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -214,6 +222,7 @@ sentences:
   - id: s11
     hu: "Négykor csengetnek. Az ajtó előtt egy idős férfi áll virággal, mellette egy idős hölgy tortával."
     en: "At four the bell rings. In front of the door stands an elderly man with flowers, and beside him an elderly lady with a cake."
+    paragraph: true
     tokens:
       - { t: "Négykor", g: "at four", lemma: "négy", parts: ["Négy", "kor"] }
       - { t: "csengetnek", g: "(somebody) rings", lemma: "csenget", parts: ["csenget", "nek"] }
@@ -232,7 +241,8 @@ sentences:
       - { t: "tortával", g: "with a cake", lemma: "torta", parts: ["tortá", "val"] }
   - id: s12
     hu: "– Hol van? – kérdezik egyszerre. Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
-    en: "\"Where's the red glove?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    en: "\"Where is it?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }
@@ -249,6 +259,7 @@ sentences:
   - id: s13
     hu: "Nagy csend lesz. Imre a kesztyűt nézi, Margit Davidet, David pedig a cipőjét."
     en: "Everyone goes silent. Imre looks at the glove, Margit at David, and David at his shoes."
+    paragraph: true
     tokens:
       - { t: "Nagy", g: "big", lemma: "nagy" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -266,6 +277,7 @@ sentences:
   - id: s14
     hu: "– Lili – kérdezi Emma –, mit írtál pontosan a hirdetésbe? Lili elmondja. Az első sort is."
     en: "\"Lili,\" asks Emma, \"what exactly did you write in the notice?\" Lili tells them. The first line, too."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "kérdezi", g: "asks", lemma: "kérdez", parts: ["kérdez", "i"] }
@@ -284,6 +296,7 @@ sentences:
   - id: s15
     hu: "Margit nevetni kezd. Nagyon szépen nevet, és Imre már nem a kesztyűt nézi."
     en: "Margit begins to laugh. She has a very beautiful laugh, and Imre is no longer looking at the glove."
+    paragraph: true
     tokens:
       - { t: "Margit", g: "Margit", name: true }
       - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
@@ -301,6 +314,7 @@ sentences:
   - id: s16
     hu: "– Ezt a szép tortát meg kell enni – mondja Emma. – Főzök hozzá teát."
     en: "\"This lovely cake must be eaten,\" says Emma. \"I'll make some tea to go with it.\""
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -317,6 +331,7 @@ sentences:
   - id: s17
     hu: "Két óra múlva Imre és Margit még mindig a konyhában ül. Imre a fiatalkoráról mesél, Margit pedig mosolyog."
     en: "Two hours later Imre and Margit are still sitting in the kitchen. Imre is talking about when he was young, and Margit is smiling."
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "óra", g: "hours", lemma: "óra" }
@@ -339,6 +354,7 @@ sentences:
   - id: s18
     hu: "Este együtt indulnak haza. – Vigyázzon, csúszik a lépcső! – mondja Imre, és Margit megfogja a kezét."
     en: "In the evening they set off home together. \"Be careful, the stairs are slippery!\" says Imre, and Margit takes his hand."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "együtt", g: "together", lemma: "együtt" }
@@ -358,6 +374,7 @@ sentences:
   - id: s19
     hu: "– És a kesztyű? – kérdezi Lili. – Ő még mindig egyedül van!"
     en: "\"And the glove?\" asks Lili. \"It's still alone!\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -372,6 +389,7 @@ sentences:
   - id: s20
     hu: "Ekkor átjön Kati néni. – Nem láttátok a piros kesztyűmet? Az egyiken Paprika alszik, a másikat pedig elvesztettem."
     en: "At that moment Auntie Kati comes over. \"Have you seen my red glove? Paprika is sleeping on one of them, and I've lost the other.\""
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "átjön", g: "comes over", lemma: "átjön", checked: "át (over) and jön (to come): to come over" }
@@ -393,6 +411,7 @@ sentences:
   - id: s21
     hu: "Lili boldogan odaadja neki. – Tessék, Kati néni! Ma ez már a második pár."
     en: "Lili happily gives it to her. \"Here you are, Auntie Kati! That's the second pair today.\""
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "boldogan", g: "happily", lemma: "boldogan" }

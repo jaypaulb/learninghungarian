@@ -172,7 +172,7 @@ export function scoreItem(item: Item, value: Answer | undefined): ItemScore {
   if (item.type === 'fill_blank') {
     const given = (value as string) ?? '';
     const right = [p.answer!, ...(p.accept ?? [])];
-    return single(classifyAny(given, right), given, right.join(' / '));
+    return single(classifyAny(given, right), given, p.answer!);
   }
   const chosen = (value as (number | null)[] | undefined) ?? [];
   const rightOf = new Map(p.pairs);

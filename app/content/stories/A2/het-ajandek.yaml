@@ -1,0 +1,371 @@
+id: story-het-ajandek
+title: "Hét ajándék"
+titleEn: "Seven presents"
+level: A2
+series: budapest
+position: 42
+version: 1
+status: reviewed
+minutes: 5
+newWords: []
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Decemberben Szabó úr, a főnök, egy kalapot tett az asztalra."
+    en: "In December Mr Szabó, the boss, put a hat on the table."
+    tokens:
+      - { t: "Decemberben", g: "December + in", lemma: "december", parts: ["December", "ben"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kalapot", g: "hat (object)", lemma: "kalap", parts: ["kalap", "ot"] }
+      - { t: "tett", g: "put", lemma: "tesz", parts: ["te", "tt"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalra", g: "on the table", lemma: "asztal", parts: ["asztal", "ra"] }
+  - id: s2
+    hu: "A kalapban hét kis papír volt."
+    en: "There were seven little pieces of paper in the hat."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "kalapban", g: "hat + in", lemma: "kalap", parts: ["kalap", "ban"] }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "papír", g: "paper", lemma: "papír" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s3
+    hu: "– Mindenki húz egy papírt – mondta. – A papíron van egy név. Ő kap egy ajándékot. De ez titok!"
+    en: "\"Everybody draws a piece of paper,\" he said. \"There's a name on the paper. That person gets a present. But it's a secret!\""
+    tokens:
+      - { t: "Mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "húz", g: "draws, pulls", lemma: "húz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "papíron", g: "paper + on", lemma: "papír", parts: ["papír", "on"] }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "Ő", g: "that person (he, she)", lemma: "ő" }
+      - { t: "kap", g: "gets", lemma: "kap" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "ajándékot", g: "present (object)", lemma: "ajándék", parts: ["ajándék", "ot"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "ez", g: "this", lemma: "ez" }
+      - { t: "titok", g: "secret", lemma: "titok" }
+  - id: s4
+    hu: "Emma húzott egy papírt. Ez állt rajta: „Szabó”."
+    en: "Emma drew a piece of paper. It said: \"Szabó\"."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "húzott", g: "drew, pulled", lemma: "húz", parts: ["húz", "ott"], pos: verb }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "állt", g: "stood (was written)", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+  - id: s5
+    hu: "– A főnök! – gondolta. – Mit szeret a főnök?"
+    en: "\"The boss!\" she thought. \"What does the boss like?\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "szeret", g: "likes", lemma: "szeret" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+  - id: s6
+    hu: "Judit is húzott egy papírt. Nagyon komoly volt az arca."
+    en: "Judit drew a piece of paper too. Her face was very serious."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "húzott", g: "drew, pulled", lemma: "húz", parts: ["húz", "ott"], pos: verb }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "komoly", g: "serious", lemma: "komoly" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arca", g: "her face", lemma: "arc", parts: ["arc", "a"] }
+  - id: s7
+    hu: "Egész héten mindenki furcsa volt az irodában."
+    en: "Everybody at the office was strange all week."
+    tokens:
+      - { t: "Egész", g: "all, whole", lemma: "egész" }
+      - { t: "héten", g: "week + during", lemma: "hét", parts: ["hét", "en"] }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "irodában", g: "office + in", lemma: "iroda", parts: ["irodá", "ban"] }
+  - id: s8
+    hu: "– Szereti a csokoládét, Szabó úr? – kérdezte Judit."
+    en: "\"Do you like chocolate, Mr Szabó?\" asked Judit."
+    tokens:
+      - { t: "Szereti", g: "do you like (polite)", lemma: "szeret", parts: ["Szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csokoládét", g: "chocolate (object)", lemma: "csokoládé", parts: ["csokoládé", "t"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s9
+    hu: "– Szereti a zenét? – kérdezte egy férfi."
+    en: "\"Do you like music?\" asked a man."
+    tokens:
+      - { t: "Szereti", g: "do you like (polite)", lemma: "szeret", parts: ["Szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "zenét", g: "music (object)", lemma: "zene", parts: ["zené", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s10
+    hu: "– Szereti a kék színt? – kérdezte Emma."
+    en: "\"Do you like the colour blue?\" asked Emma."
+    tokens:
+      - { t: "Szereti", g: "do you like (polite)", lemma: "szeret", parts: ["Szeret", "i"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "színt", g: "colour (object)", lemma: "szín", parts: ["szín", "t"], pos: noun }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s11
+    hu: "– Milyen kedvesek ma! – mondta Szabó úr boldogan."
+    en: "\"How kind you all are today!\" said Mr Szabó happily."
+    tokens:
+      - { t: "Milyen", g: "how", lemma: "milyen" }
+      - { t: "kedvesek", g: "kind (several people)", lemma: "kedves", parts: ["kedves", "ek"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+  - id: s12
+    hu: "Pénteken hét ajándék volt az asztalon."
+    en: "On Friday there were seven presents on the table."
+    tokens:
+      - { t: "Pénteken", g: "Friday + on", lemma: "péntek", parts: ["Péntek", "en"] }
+      - { t: "hét", g: "seven", lemma: "hét" }
+      - { t: "ajándék", g: "present", lemma: "ajándék" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "asztalon", g: "table + on", lemma: "asztal", parts: ["asztal", "on"] }
+  - id: s13
+    hu: "– Ki kapja az első ajándékot? – kérdezte Szabó úr."
+    en: "\"Who gets the first present?\" asked Mr Szabó."
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "kapja", g: "gets (it)", lemma: "kap", parts: ["kap", "ja"], tags: [present, definite, 3sg] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "első", g: "first", lemma: "első" }
+      - { t: "ajándékot", g: "present (object)", lemma: "ajándék", parts: ["ajándék", "ot"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s14
+    hu: "– Ön – mondta Emma. Egy kék sál volt."
+    en: "\"You do,\" said Emma. It was a blue scarf."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "sál", g: "scarf", lemma: "sál" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+  - id: s15
+    hu: "– Köszönöm! És ki kapja a másodikat?"
+    en: "\"Thank you! And who gets the second one?\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ki", g: "who", lemma: "ki" }
+      - { t: "kapja", g: "gets (it)", lemma: "kap", parts: ["kap", "ja"], tags: [present, definite, 3sg] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másodikat", g: "second (object)", lemma: "második", parts: ["második", "at"] }
+  - id: s16
+    hu: "– Azt is ön kapja – mondta Judit."
+    en: "\"You get that one too,\" said Judit."
+    tokens:
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ön", g: "you (polite)", lemma: "ön" }
+      - { t: "kapja", g: "get (it) (you, polite)", lemma: "kap", parts: ["kap", "ja"], tags: [present, definite, 3sg] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s17
+    hu: "Szabó úr megkapta a harmadikat, a negyediket és végül a hetediket is."
+    en: "Mr Szabó got the third one, the fourth one and in the end the seventh one too."
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "megkapta", g: "got", lemma: "megkap", parts: ["megkap", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "harmadikat", g: "third (object)", lemma: "harmadik", parts: ["harmadik", "at"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "negyediket", g: "fourth (object)", lemma: "negyedik", parts: ["negyedik", "et"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hetediket", g: "seventh (object)", lemma: "hetedik", parts: ["hetedik", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+  - id: s18
+    hu: "– De miért kapok én mindent? – kérdezte."
+    en: "\"But why am I getting everything?\" he asked."
+    tokens:
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "miért", g: "why", lemma: "miért" }
+      - { t: "kapok", g: "I get, am getting", lemma: "kap", parts: ["kap", "ok"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+  - id: s19
+    hu: "– Mert minden papíron az áll: „Szabó” – mondta Emma."
+    en: "\"Because every piece of paper says 'Szabó',\" said Emma."
+    tokens:
+      - { t: "Mert", g: "because", lemma: "mert" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "papíron", g: "paper + on", lemma: "papír", parts: ["papír", "on"] }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "áll", g: "stands (is written)", lemma: "áll" }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s20
+    hu: "Szabó úr elővett egy papírt. – Persze! – mondta. – Én vagyok a főnök. Én mindent aláírok!"
+    en: "Mr Szabó took out a piece of paper. \"Of course!\" he said. \"I'm the boss. I sign everything!\""
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Persze", g: "of course", lemma: "persze" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "főnök", g: "boss", lemma: "főnök" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "mindent", g: "everything (object)", lemma: "minden", parts: ["minden", "t"] }
+      - { t: "aláírok", g: "I sign", lemma: "aláír", parts: ["aláír", "ok"] }
+  - id: s21
+    hu: "– És hol van a név? – kérdezte Emma."
+    en: "\"And where's the name?\" asked Emma."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "név", g: "name", lemma: "név" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Emma", g: "Emma", name: true }
+  - id: s22
+    hu: "– Hátul – mondta Szabó úr."
+    en: "\"On the back,\" said Mr Szabó."
+    tokens:
+      - { t: "Hátul", g: "at the back", lemma: "hátul" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+  - id: s23
+    hu: "Emma megfordította a papírt. Az állt rajta: „Judit”."
+    en: "Emma turned the paper over. It said: \"Judit\"."
+    tokens:
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "megfordította", g: "turned over", lemma: "megfordít", parts: ["megfordít", "ott", "a"], checked: "past tense of megfordít (to turn over)" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Az", g: "that", lemma: "az" }
+      - { t: "állt", g: "stood (was written)", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "rajta", g: "on it", lemma: "rajta" }
+      - { t: "Judit", g: "Judit", name: true }
+  - id: s24
+    hu: "Csend volt. Aztán mindenki nevetni kezdett."
+    en: "There was silence. Then everybody began to laugh."
+    tokens:
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "mindenki", g: "everyone", lemma: "mindenki" }
+      - { t: "nevetni", g: "to laugh", lemma: "nevet", parts: ["nevet", "ni"] }
+      - { t: "kezdett", g: "started", lemma: "kezd", parts: ["kezd", "ett"] }
+  - id: s25
+    hu: "Judit megkapta a csokoládét, Emma pedig a kék sálat."
+    en: "Judit got the chocolate, and Emma got the blue scarf."
+    tokens:
+      - { t: "Judit", g: "Judit", name: true }
+      - { t: "megkapta", g: "got", lemma: "megkap", parts: ["megkap", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "csokoládét", g: "chocolate (object)", lemma: "csokoládé", parts: ["csokoládé", "t"] }
+      - { t: "Emma", g: "Emma", name: true }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kék", g: "blue", lemma: "kék" }
+      - { t: "sálat", g: "scarf (object)", lemma: "sál", parts: ["sál", "at"] }
+  - id: s26
+    hu: "Szabó úr egy új fekete kalapot kapott."
+    en: "Mr Szabó got a new black hat."
+    tokens:
+      - { t: "Szabó", g: "Szabó", name: true, checked: "a family name here" }
+      - { t: "úr", g: "Mr", lemma: "úr" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "fekete", g: "black", lemma: "fekete" }
+      - { t: "kalapot", g: "hat (object)", lemma: "kalap", parts: ["kalap", "ot"] }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+  - id: s27
+    hu: "– Jövőre én írom a neveket – mondta Emma."
+    en: "\"Next year I'm writing the names,\" said Emma."
+    tokens:
+      - { t: "Jövőre", g: "next year", lemma: "jövőre" }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "írom", g: "I am writing (them)", lemma: "ír", parts: ["ír", "om"], pos: verb }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "neveket", g: "names (object)", lemma: "név", parts: ["nev", "ek", "et"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Emma", g: "Emma", name: true }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit húzott mindenki?"
+      options: [ "Egy papírt", "Egy ajándékot", "Egy kalapot" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért kapott Szabó úr hét ajándékot?"
+      options: [ "Mert születésnapja volt.", "Mert minden papíron az állt: „Szabó”.", "Mert mindent kért." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit olvasott Emma a másik oldalon?"
+      options: [ "„Szabó”", "„Emma”", "„Judit”" ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit kapott végül Emma?"
+      options: [ "Egy új kalapot", "Egy kék sálat", "Csokoládét" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "De ez titok!", en: "But it's a secret!" }
+  - { n: 2, hu: "Milyen kedvesek ma!", en: "How kind you all are today!" }
+  - { n: 3, hu: "Miért kapok én mindent?", en: "Why am I getting everything?" }
+  - { n: 4, hu: "Én mindent aláírok!", en: "I sign everything!" }

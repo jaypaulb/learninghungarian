@@ -62,6 +62,7 @@ For versioned content call `guardVersion(kind, id, version, hash, previous)` bef
 - A paper has at most one writing section; it needs an `ecl` paper at A2, B1 or B2 and holds one or two tasks. A task has `id` (not shared with any item), `task` (the kind of text), `prompt` and `points` with `en` and `hu`, `words` (`[min, max]`, at most 200) and a `model` answer of that length, shown with the result. Lengths and times come from `docs/exams/ecl.md`; write our own tasks. The score is the mean of the tasks on the five criteria, as a share of the section's `points`. A learner's text is at most 3,000 characters.
 - A speaking stage has a `kind` (`introduction`, never marked; `conversation`; `picture`, the individual talk), `minutes` (they must add up to the section's), `prompts` (the examiner's questions in Hungarian, at most six of 200 characters; the first opens the stage) and `samples` (our own answers, shown to compare with). A `picture` stage has one to four `images` in the story illustration shape (`file`, `alt`, `prompt`, `seed`), each listed in `image-manifest.json`; use zero for the legacy content seed. Make pictures through Codex with `uv run tools/illustrate/make.py <file> --folder exams` (omit the seed from the job file, see `docs/story-authoring.md`). With the AI off the section is self-practice and is not marked.
 - An item is `mcq`, `dropdown`, `fill_blank` (with an optional `accept` list of other right answers) or `match` (`left`, `right`, `pairs` as `[left, right]` indexes; extra right items are distractors). It has `points` and an `explanation`, shown only in the results. A match item's points are shared equally between its pairs, so a real ECL matching task of ten is ten items' worth of points. Missing accents score nothing.
+  For `fill_blank`, results show only `answer`. List a clock time once because `3.00`, `03.00`, `3:00` and `03:00` all count as the same time.
 - A pass rule has `id`, `label` (shown to the learner) and any of `minPoints`, `minEach` (share of the points in every section) and `minAverage`; all that are named must be met. `sections: [ids]` narrows a rule, for the written or oral part. Every rule is judged and shown.
 
 ```yaml
@@ -83,6 +84,7 @@ Never present our cultural exam's question types or points per question as the o
 - `words`: 30 to 50 pairs of `hu` and `en`, from the topic's readers and `docs/exams/cultural-knowledge-exam.md`. The importer makes each one a review card (`vocab:cultural:<hu>`) with this `en` on its back, so a word may be several words long and need not be in the dictionary. No word may be in two topics.
 - `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
 - `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
+- The mocks are `content/exams/cultural/mock-<n>.yaml`. Their one section has `fromBank`, a list of question ids, in place of `parts`: two of each topic, 30 points, and no question in two mocks (`src/lib/server/content/cultural-mocks.test.ts`). A question of a mock is part of it: when one changes, raise the `version` of its topic and of that mock.
 - Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
@@ -578,6 +580,24 @@ blocks: [...]            # teaching content, see below
 srsItems: [...]          # spaced-repetition atoms, see below
 exercises: [...]         # practice, see below
 ```
+
+### Links (what comes after the lesson)
+
+```yaml
+links:                   # optional, and each kind is optional
+  stories: [story-halat-kerek]
+  grammar: [accusative]
+  drills: [drill-accusative]
+  scenarios: [a1-coffee]
+```
+
+They become the cards of “Keep going” after the last exercise, in this order. A kind without a link, or whose
+area is switched off, has no card. Each entry is the `id` in the target's file. The import refuses an unknown
+id, and in a published lesson one that is a draft or retired: before you take such a page down, remove the
+links to it. Which links each lesson has, and why, is in [lesson-links.md](lesson-links.md): keep its row in step
+(a test compares them). Links are not part of the hashed content, so changing them needs no `version` bump. The import
+also refuses a drill of [sound pairs](#sound-pairs-which-of-two-words): it stays closed until native speakers
+have confirmed its clips.
 
 ### Blocks (teaching content, rendered in order)
 

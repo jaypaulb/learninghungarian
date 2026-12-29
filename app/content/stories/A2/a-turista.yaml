@@ -1,0 +1,346 @@
+id: story-a-turista
+title: "A turista"
+titleEn: "The tourist"
+level: A2
+series: budapest
+position: 45
+version: 1
+status: reviewed
+minutes: 4
+newWords: [ "turista", "szótár" ]
+newGrammar: []
+sources: [ "Original story written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Januárban egy hideg napon David a híd mellett sétált."
+    en: "One cold day in January David was walking beside the bridge."
+    tokens:
+      - { t: "Januárban", g: "January + in", lemma: "január", parts: ["Január", "ban"] }
+      - { t: "egy", g: "one", lemma: "egy" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+      - { t: "napon", g: "day + on", lemma: "nap", parts: ["nap", "on"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "sétált", g: "was walking", lemma: "sétál", parts: ["sétál", "t"] }
+  - id: s2
+    hu: "Egy férfi állt ott. Egy térkép volt nála, és szomorú volt az arca."
+    en: "A man was standing there. He had a map with him, and his face was sad."
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "állt", g: "was standing", lemma: "áll", parts: ["áll", "t"] }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "térkép", g: "map", lemma: "térkép" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "nála", g: "with him", lemma: "nála" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "szomorú", g: "sad", lemma: "szomorú" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "az", g: "the", lemma: "az" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+  - id: s3
+    hu: "– Egy turista – gondolta David. – Két éve én is ilyen voltam."
+    en: "\"A tourist,\" thought David. \"Two years ago I was like that too.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "turista", g: "tourist", lemma: "turista" }
+      - { t: "gondolta", g: "thought", lemma: "gondol", parts: ["gondol", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Két", g: "two", lemma: "két" }
+      - { t: "éve", g: "(two) years ago", lemma: "év", parts: ["év", "e"] }
+      - { t: "én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "ilyen", g: "like this", lemma: "ilyen" }
+      - { t: "voltam", g: "I was", lemma: "van" }
+  - id: s4
+    hu: "– Elnézést – mondta a férfi nagyon lassan. – Hol van... a múzeum?"
+    en: "\"Excuse me,\" said the man very slowly. \"Where is... the museum?\""
+    tokens:
+      - { t: "Elnézést", g: "excuse me", lemma: "elnézés", parts: ["Elnézés", "t"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "lassan", g: "slowly", lemma: "lassan" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "múzeum", g: "museum", lemma: "múzeum" }
+  - id: s5
+    hu: "David nagyon boldog volt. Végre őt kérdezte valaki!"
+    en: "David was very happy. At last somebody was asking him!"
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "boldog", g: "happy", lemma: "boldog" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Végre", g: "at last", lemma: "végre" }
+      - { t: "őt", g: "him", lemma: "ő", parts: ["ő", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "valaki", g: "somebody", lemma: "valaki" }
+  - id: s6
+    hu: "– Át a hídon – mondta. – Aztán jobbra. Ott van egy nagy... egy nagy állat."
+    en: "\"Across the bridge,\" he said. \"Then right. There's a big... a big animal there.\""
+    tokens:
+      - { t: "Át", g: "across", lemma: "át" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hídon", g: "bridge + on", lemma: "híd", parts: ["híd", "on"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "jobbra", g: "to the right", lemma: "jobbra" }
+      - { t: "Ott", g: "there", lemma: "ott" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "állat", g: "animal", lemma: "állat" }
+  - id: s7
+    hu: "– Állat? – kérdezte a férfi, és elővett egy kis szótárt. – Kutya?"
+    en: "\"Animal?\" asked the man, and took out a little dictionary. \"A dog?\""
+    tokens:
+      - { t: "Állat", g: "animal", lemma: "állat" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővett", g: "took out", lemma: "elővesz", parts: ["előve", "tt"], checked: "past tense of elővesz: elő + vett" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "szótárt", g: "dictionary (object)", lemma: "szótár", parts: ["szótár", "t"] }
+      - { t: "Kutya", g: "dog", lemma: "kutya" }
+  - id: s8
+    hu: "– Nem kutya – mondta David. – Nagy és sárga."
+    en: "\"Not a dog,\" said David. \"Big and yellow.\""
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "kutya", g: "dog", lemma: "kutya" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "Nagy", g: "big", lemma: "nagy" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+  - id: s9
+    hu: "– Macska? – kérdezte a férfi."
+    en: "\"A cat?\" asked the man."
+    tokens:
+      - { t: "Macska", g: "cat", lemma: "macska" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s10
+    hu: "– Majdnem! Nagyon nagy macska!"
+    en: "\"Almost! A very big cat!\""
+    tokens:
+      - { t: "Majdnem", g: "almost", lemma: "majdnem" }
+      - { t: "Nagyon", g: "very", lemma: "nagyon" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "macska", g: "cat", lemma: "macska" }
+  - id: s11
+    hu: "A turista a szótárt nézte. David is a szótárt nézte."
+    en: "The tourist looked at the dictionary. David looked at the dictionary too."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "turista", g: "tourist", lemma: "turista" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szótárt", g: "dictionary (object)", lemma: "szótár", parts: ["szótár", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szótárt", g: "dictionary (object)", lemma: "szótár", parts: ["szótár", "t"] }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+  - id: s12
+    hu: "– Oroszlán! – mondták együtt."
+    en: "\"A lion!\" they said together."
+    tokens:
+      - { t: "Oroszlán", g: "lion", lemma: "oroszlán" }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "együtt", g: "together", lemma: "együtt" }
+  - id: s13
+    hu: "Tíz perc múlva még mindig a híd mellett álltak. Esett a hó."
+    en: "Ten minutes later they were still standing beside the bridge. It was snowing."
+    tokens:
+      - { t: "Tíz", g: "ten", lemma: "tíz" }
+      - { t: "perc", g: "minute", lemma: "perc" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "még", g: "still (with mindig)", lemma: "még" }
+      - { t: "mindig", g: "always (with még: still)", lemma: "mindig" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "híd", g: "bridge", lemma: "híd" }
+      - { t: "mellett", g: "beside", lemma: "mellett" }
+      - { t: "álltak", g: "were standing (they)", lemma: "áll", parts: ["áll", "t", "ak"] }
+      - { t: "Esett", g: "was falling", lemma: "esik", parts: ["Es", "ett"], tags: [3sg, indefinite, past] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+  - id: s14
+    hu: "– Ön nagyon jól beszél magyarul – mondta David."
+    en: "\"You speak Hungarian very well,\" said David."
+    tokens:
+      - { t: "Ön", g: "you (polite)", lemma: "ön" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "beszél", g: "speak (you, polite)", lemma: "beszél" }
+      - { t: "magyarul", g: "in Hungarian", lemma: "magyar", parts: ["magyar", "ul"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+  - id: s15
+    hu: "– Köszönöm! – mondta a férfi. – De nem vagyok magyar. Angol vagyok."
+    en: "\"Thank you!\" said the man. \"But I'm not Hungarian. I'm English.\""
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "Angol", g: "English", lemma: "angol" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+  - id: s16
+    hu: "David sokáig nézte a férfit."
+    en: "David looked at the man for a long time."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nézte", g: "was looking at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfit", g: "man (object)", lemma: "férfi", parts: ["férfi", "t"] }
+  - id: s17
+    hu: "– Én is – mondta végül."
+    en: "\"So am I,\" he said at last."
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "in the end", lemma: "végül" }
+  - id: s18
+    hu: "Csend volt. Aztán nagyon nevettek."
+    en: "There was silence. Then they laughed a lot."
+    tokens:
+      - { t: "Csend", g: "silence", lemma: "csend" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "nagyon", g: "very much, a lot", lemma: "nagyon" }
+      - { t: "nevettek", g: "they laughed", lemma: "nevet", parts: ["nevet", "t", "ek"] }
+  - id: s19
+    hu: "– Akkor most angolul? – kérdezte a férfi."
+    en: "\"In English now, then?\" asked the man."
+    tokens:
+      - { t: "Akkor", g: "then", lemma: "akkor" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "angolul", g: "in English", lemma: "angolul" }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "férfi", g: "man", lemma: "férfi" }
+  - id: s20
+    hu: "David egy kicsit gondolkodott."
+    en: "David thought for a moment."
+    tokens:
+      - { t: "David", g: "David", name: true }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "gondolkodott", g: "thought", lemma: "gondolkodik", parts: ["gondolkod", "ott"] }
+  - id: s21
+    hu: "– Nem – mondta. – Budapesten vagyunk. Magyarul!"
+    en: "\"No,\" he said. \"We're in Budapest. In Hungarian!\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Budapesten", g: "in Budapest", name: true }
+      - { t: "vagyunk", g: "we are", lemma: "van", parts: ["vagy", "unk"] }
+      - { t: "Magyarul", g: "in Hungarian", lemma: "magyar", parts: ["Magyar", "ul"] }
+  - id: s22
+    hu: "Együtt mentek át a hídon. Az oroszlán nem sárga volt, hanem fehér."
+    en: "They went across the bridge together. The lion wasn't yellow but white."
+    tokens:
+      - { t: "Együtt", g: "together", lemma: "együtt" }
+      - { t: "mentek", g: "went (they)", lemma: "megy", parts: ["men", "t", "ek"] }
+      - { t: "át", g: "across", lemma: "át" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hídon", g: "bridge + on", lemma: "híd", parts: ["híd", "on"] }
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "oroszlán", g: "lion", lemma: "oroszlán" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "sárga", g: "yellow", lemma: "sárga" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "hanem", g: "but instead", lemma: "hanem" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+  - id: s23
+    hu: "– Ma egy turista azt hitte, hogy magyar vagyok! – mondta David otthon."
+    en: "\"Today a tourist thought I was Hungarian!\" said David at home."
+    tokens:
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "turista", g: "tourist", lemma: "turista" }
+      - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
+      - { t: "hitte", g: "thought, believed", lemma: "hisz", parts: ["hi", "tt", "e"] }
+      - { t: "hogy", g: "that", lemma: "hogy" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "vagyok", g: "I am", lemma: "van" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+  - id: s24
+    hu: "– És ő magyar volt? – kérdezte Lili."
+    en: "\"And was he Hungarian?\" asked Lili."
+    tokens:
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "ő", g: "he", lemma: "ő" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Lili", g: "Lili", name: true }
+  - id: s25
+    hu: "– Nem – mondta David boldogan. – Ő is angol."
+    en: "\"No,\" said David happily. \"He's English too.\""
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "David", g: "David", name: true }
+      - { t: "boldogan", g: "happily", lemma: "boldogan" }
+      - { t: "Ő", g: "he", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "angol", g: "English", lemma: "angol" }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mit keresett a férfi?"
+      options: [ "A hidat", "A múzeumot", "A szótárt" ]
+      correctIndex: 1
+  - id: q2
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Mi volt a „nagyon nagy macska”?"
+      options: [ "Egy kutya", "Paprika", "Egy oroszlán" ]
+      correctIndex: 2
+  - id: q3
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Miért nevetett a két férfi?"
+      options: [ "Mert mindketten angolok voltak.", "Mert esett a hó.", "Mert nem volt múzeum." ]
+      correctIndex: 0
+  - id: q4
+    type: mcq
+    lang: { prompt: hu, options: hu }
+    payload:
+      prompt: "Milyen nyelven akart David tovább beszélni?"
+      options: [ "Angolul", "Magyarul", "Németül" ]
+      correctIndex: 1
+phrases:
+  - { n: 1, hu: "Budapesten vagyunk.", en: "We're in Budapest." }
+  - { n: 2, hu: "Ön nagyon jól beszél magyarul.", en: "You speak Hungarian very well." }
+  - { n: 3, hu: "Aztán jobbra.", en: "Then right." }
+  - { n: 4, hu: "Angol vagyok.", en: "I'm English." }
