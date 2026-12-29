@@ -71,9 +71,10 @@
     <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
     <p>
       Every night we copy the database, so that a fault does not lose your progress. The copy is encrypted before it goes to
-      a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, so what
-      you delete stays in a copy for up to eight weeks. Copies on our own server, such as the one made before each update
-      of the site, have no fixed removal date; we remove them by hand. We use copies only to repair the site.
+      a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones. A copy
+      we remove stays in the storage company’s trash for about a month before it is gone, so what you delete stays in a
+      copy for up to about twelve weeks. Copies on our own server, such as the one made before each update of the site,
+      have no fixed removal date; we remove them by hand. We use copies only to repair the site.
     </p>
   </section>
 

@@ -452,8 +452,10 @@ The release operator installs `deploy/hal/backup-nyolc.sh` as an executable in t
 Run as the stack operator with Docker access, GNU date and rclone. Configure an encrypted rclone remote
 on independent storage. Keep its credentials and encryption keys separately available for disaster recovery.
 Set `BACKUP_REMOTE='<remote>:<dedicated-folder>'` in `secrets/backup.env` (mode 600, shell syntax).
-If the storage is Google Drive, add `export RCLONE_DRIVE_USE_TRASH=false`: a removed copy would otherwise stay in its
-trash for another 30 days, longer than the About page says.
+On Google Drive, a copy the script removes stays in the trash for about 30 days, which also allows a wrong removal to be
+undone. The About page counts this in its "up to about twelve weeks". Option for the owner: `export RCLONE_DRIVE_USE_TRASH=false`
+in the same file removes copies for good at once. The About page must then say "for up to eight weeks" again, without the
+sentence on the trash.
 Test the destination with that account. Allow temporary space for a full compressed database dump.
 Add this line to that operator's crontab, replacing the path, and route cron failures to the owner.
 
