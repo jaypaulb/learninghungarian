@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 5
 examTopic: history
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["nyomda", "nyomdász", "vers", "költő", "pecsét", "kávéház"]
@@ -21,7 +21,7 @@ sources:
 provenance:
   authoredBy: "claude-opus-5-6"
   validatedBy: "codex (OpenAI)"
-  validatedOn: "2026-12-28"
+  validatedOn: "2026-12-29"
 sentences:
   - id: s1
     hu: "1848. március 14-én este fontos hír érkezett Pestre: Bécsben kitört a forradalom!"
@@ -160,9 +160,19 @@ sentences:
       - { t: "nyomda", g: "printing house", lemma: "nyomda" }
       - { t: "előtt", g: "in front of", lemma: "előtt" }
   - id: s8
-    hu: "– Kérjük, nyomtassa ki a tizenkét pontot és a verset! – mondták Landerer Lajosnak. Ő volt a nyomdász."
-    en: "\"Please print the twelve points and the poem!\" they said to Lajos Landerer. He was the printer."
+    hu: "Egy ismert történet szerint ezt mondták Landerer Lajosnak, a nyomdásznak: „Kérjük, nyomtassa ki a tizenkét pontot és a verset!”"
+    en: "According to a well-known story, this is what they said to Lajos Landerer, the printer: \"Please print the twelve points and the poem!\""
     tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "ismert", g: "well known", lemma: "ismert" }
+      - { t: "történet", g: "story", lemma: "történet" }
+      - { t: "szerint", g: "according to", lemma: "szerint" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
+      - { t: "Landerer", g: "Landerer", name: true }
+      - { t: "Lajosnak", g: "to Lajos", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nyomdásznak", g: "to the printer", lemma: "nyomdász", parts: ["nyomdász", "nak"] }
       - { t: "Kérjük", g: "please (we ask)", lemma: "kér" }
       - { t: "nyomtassa", g: "print! (polite)", lemma: "nyomtat" }
       - { t: "ki", g: "(completes the verb)", lemma: "ki" }
@@ -172,13 +182,6 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "verset", g: "poem (object)", lemma: "vers", parts: ["vers", "et"] }
-      - { t: "mondták", g: "they said", lemma: "mond", parts: ["mond", "t", "ák"] }
-      - { t: "Landerer", g: "Landerer", name: true }
-      - { t: "Lajosnak", g: "to Lajos", name: true }
-      - { t: "Ő", g: "he", lemma: "ő" }
-      - { t: "volt", g: "was", lemma: "van" }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "nyomdász", g: "printer", lemma: "nyomdász" }
   - id: s9
     hu: "– Van rajtuk pecsét? – kérdezte. – Pecsét nélkül nem lehet."
     en: "\"Is there a stamp on them?\" he asked. \"It's not possible without a stamp.\""
@@ -439,20 +442,20 @@ sentences:
       - { t: "végeztek", g: "they executed", lemma: "végez" }
       - { t: "ki", g: "(completes the verb)", lemma: "ki" }
   - id: s25
-    hu: "Petőfi akkor már nem élt: július végén egy csatában tűnt el. Huszonhat éves volt."
-    en: "Petőfi was no longer alive by then: he had disappeared in a battle at the end of July. He was twenty-six years old."
+    hu: "Petőfi már július végén eltűnt egy csatában. Valószínűleg ott halt meg. Huszonhat éves volt."
+    en: "Petőfi had already disappeared in a battle at the end of July. He probably died there. He was twenty-six years old."
     tokens:
       - { t: "Petőfi", g: "Petőfi", name: true }
-      - { t: "akkor", g: "then", lemma: "akkor" }
-      - { t: "már", g: "(no) longer", lemma: "már" }
-      - { t: "nem", g: "not", lemma: "nem" }
-      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "már", g: "already", lemma: "már" }
       - { t: "július", g: "July", lemma: "július" }
       - { t: "végén", g: "at the end of", lemma: "vég", parts: ["vég", "é", "n"] }
+      - { t: "eltűnt", g: "disappeared", lemma: "eltűnik", parts: ["eltűn", "t"] }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "csatában", g: "in a battle", lemma: "csata", parts: ["csatá", "ban"] }
-      - { t: "tűnt", g: "disappeared", lemma: "tűnik", parts: ["tűn", "t"] }
-      - { t: "el", g: "(completes the verb)", lemma: "el" }
+      - { t: "Valószínűleg", g: "probably", lemma: "valószínűleg" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "halt", g: "died", lemma: "hal", parts: ["hal", "t"] }
+      - { t: "meg", g: "(completes the verb)", lemma: "meg" }
       - { t: "Huszonhat", g: "twenty-six", lemma: "huszonhat" }
       - { t: "éves", g: "years old", lemma: "éves" }
       - { t: "volt", g: "was", lemma: "van" }
