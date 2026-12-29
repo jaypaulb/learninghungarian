@@ -1,8 +1,32 @@
 import { recordingForm, refuseLargeRecording } from './recording';
 import { afterEach, expect, it, vi } from 'vitest';
-import { resolveSttProvider } from './stt';
+import { DailySpeechLimit, reserveDaily, resolveSttProvider } from './stt';
 
-afterEach(() => { vi.unstubAllEnvs(); });
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+});
+
+it('counts whole seconds per learner until UTC midnight', () => {
+  vi.stubEnv('STT_DAILY_SECONDS_PER_LEARNER', '10');
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2099-06-01T23:59:59Z'));
+  const user = crypto.randomUUID();
+  reserveDaily(user, 7);
+  expect(() => reserveDaily(user, 4)).toThrow(DailySpeechLimit);
+  reserveDaily(user, 3);
+  expect(() => reserveDaily(user, 1)).toThrow(DailySpeechLimit);
+  reserveDaily(crypto.randomUUID(), 10);
+  vi.setSystemTime(new Date('2099-06-02T00:00:00Z'));
+  reserveDaily(user, 10);
+});
+
+it.each([undefined, '0', '-1', '1.5', 'bad'])('defaults the daily limit to 600 for %s', (value) => {
+  vi.stubEnv('STT_DAILY_SECONDS_PER_LEARNER', value);
+  const user = crypto.randomUUID();
+  reserveDaily(user, 600);
+  expect(() => reserveDaily(user, 1)).toThrow(DailySpeechLimit);
+});
 
 for (const mode of ['production', 'test']) {
   for (const url of [undefined, 'http://localhost']) {

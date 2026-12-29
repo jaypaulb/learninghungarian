@@ -34,7 +34,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
   if (!ex || ex.retiredAt || ex.type !== 'speaking') throw error(404, 'unknown speaking exercise');
   const expected = (ex.payload as { expected: string }).expected;
 
-  const result = await checkRecording(form, true);
+  const result = await checkRecording(locals.user.id, form, true);
   const grade = classifyAnswer(spoken(result.transcript), spoken(expected));
   if ((await recordAttempt(locals.user.id, exerciseId, grade, event)) === 'retired')
     throw error(409, { code: 'retired_exercise', message: 'This exercise has been removed since the page was loaded.' });

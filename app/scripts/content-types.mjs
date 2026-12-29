@@ -561,7 +561,7 @@ const culturalCard = (/** @type {{ hu: string, en: string }} */ w) => ({ id: `vo
 
 /**
  * The six topics of the cultural knowledge exam. The app reads the files when it is built
- * (src/lib/server/exams/cultural.ts); only the words' review cards are imported.
+ * (src/lib/server/exams/cultural.ts), questions too; only the words' review cards are imported.
  * @type {ContentType}
  */
 const cultural = {
@@ -612,12 +612,16 @@ const cultural = {
         c.en(t.title.en, 'title.en');
       });
       for (const w of t.words) srsStrings(c, culturalCard(w), `words[${w.hu}]`);
+      for (const q of t.questions) exerciseStrings(c, q, `questions[${q.id}]`);
       return c.list;
     });
   },
 
   items: (topics) =>
-    topics.flatMap((/** @type {any} */ t) => t.words.map((/** @type {any} */ w) => ({ file: t.file, at: `words[${w.hu}]`, type: 'srs', ...culturalCard(w) })))
+    topics.flatMap((/** @type {any} */ t) => [
+      ...t.words.map((/** @type {any} */ w) => ({ file: t.file, at: `words[${w.hu}]`, type: 'srs', ...culturalCard(w) })),
+      ...t.questions.map((/** @type {any} */ q) => ({ file: t.file, at: `questions[${q.id}]`, type: q.type, payload: q.payload }))
+    ])
 };
 
 // content/placement.yaml is not imported: the app reads it when it is built. Listed here so that
