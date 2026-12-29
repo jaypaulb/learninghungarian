@@ -37,8 +37,7 @@ describe.skipIf(!process.env.DATABASE_URL)('text exports', () => {
         expect(lines).toContain(course ? '#columns:Front\tBack\tLesson' :
           '#columns:Front\tBack\tPart of speech\tExample sentence\tExample translation\tCredit');
         const rows = lines.filter((l) => !l.startsWith('#')).map((l) => l.split('\t'));
-        // The C1 lessons are not in the course yet.
-        if (level !== 'C1') expect(rows.length).toBeGreaterThan(0);
+        expect(rows.length).toBeGreaterThan(0);
         expect(rows.every((r) => r.length === width && r[0] && r[1])).toBe(true);
         if (course) {
           expect(lines).toContain('#tags column:3');
