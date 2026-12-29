@@ -1,5 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
+  import interLicence from '../../fonts/OFL.txt?url';
   let { data } = $props();
   // A package that starts using an outside source adds a row here and in NOTICE.md (rules: docs/licences.md).
   // `hints`: only while the site gives hints on sounds.
@@ -16,7 +17,7 @@
     { hints: true, name: 'FLEURS, by Google (Hungarian)', use: 'Recordings for testing the hints on sounds; none is played on this site', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://huggingface.co/datasets/google/fleurs' },
     { name: 'ts-fsrs', use: 'Review scheduler', licence: 'MIT', url: 'https://github.com/open-spaced-repetition/ts-fsrs' },
     { name: 'Plots of works by Benedek Elek and Móra Ferenc', use: 'Stories retold in new words; no file is copied', licence: 'Public domain', url: 'https://mek.oszk.hu' },
-    { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', url: 'https://rsms.me/inter/' },
+    { name: 'Inter typeface', use: 'The lettering on this site', licence: 'SIL Open Font Licence 1.1', licenceUrl: interLicence, url: 'https://rsms.me/inter/' },
     { name: 'OpenAI image generation through Codex', use: 'Making the illustrations', licence: 'OpenAI terms of use', url: 'https://openai.com/policies/row-terms-of-use/' },
     { name: 'ElevenLabs', use: 'Spoken audio served on this site, and spoken replies in conversations, made when you ask to hear one (voices Vica, Miklós, Noémi, Csaba, Zsófia and Attila)', licence: 'ElevenLabs plan terms', url: 'https://elevenlabs.io/terms-of-use' }
   ].filter((s) => !('hints' in s) || data.pronunciation));

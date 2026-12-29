@@ -50,6 +50,11 @@ need shellcheck "sudo apt-get install -y shellcheck"
 need curl       "sudo apt-get install -y curl"
 need ss         "sudo apt-get install -y iproute2"
 need flock      "sudo apt-get install -y util-linux"
+# fonts.spec.ts measures the fonts that show until Inter has loaded, and those come from the machine.
+if [ -z "$(fc-list :family=Arial 2>/dev/null; fc-list :family=Roboto 2>/dev/null)" ]; then
+  printf 'MISSING  %-11s install it with: %s\n' "Roboto font" "sudo apt-get install -y fontconfig fonts-roboto   (or install Arial)" >&2
+  missing=1
+fi
 if [ "$missing" = 1 ]; then
   die "install what is listed above, then run this again.
 If sudo answers \"no new privileges\", put this in front of the command instead of sudo:

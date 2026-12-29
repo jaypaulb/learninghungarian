@@ -14,7 +14,7 @@ sentence collection imported. The figures come from the content and the database
 | Speaking and writing | 30 conversations; writing feedback on the five criteria of the ECL exam | 30 conversations (A1 8, A2 10, B1 7, B2 5) and 40 writing tasks, marked on the five ECL criteria | Query 5; send a text at `/write` | **Met** |
 | Exams | Full preparation for the cultural knowledge exam; three ECL-format mocks at each of A2, B1 and B2; a study planner | Six topics with 250 words and a quiz each, five cultural knowledge mocks, nine ECL-format papers (three at each level), a planner | Query 6; `/exams`, `/exams/plan` | **Met**. No teacher or examiner has read the papers |
 | Trust | Every Hungarian string passes automated checks and two independent model reviews; native confirmation tracked per sentence, aim 80% of lesson and story sentences | 30,739 strings checked: 0 errors, 1,493 warnings. Every published lesson, story, drill, grammar page, conversation, paper and topic records a review by one other model. **Confirmed by a native speaker: 0%** (0 of 10,739 lesson and story items in the review queue) | `npm run content:qa` with the language service; `validatedBy` in the content files; query 7 | **Missed.** The queue works and nobody has confirmed anything yet. The second model review was dropped by the owner on 28 December |
-| Product | Installable, reads offline, phone-first, WCAG 2.1 AA, Lighthouse 95 or better on lesson, story and dictionary pages | Installable without an error from Chromium; saved lessons and stories open without a connection in Chromium, Firefox and WebKit, not yet tried on a real iPhone. Automated accessibility tests: no violations. Lighthouse, 31 public pages: 100 for accessibility and good practice everywhere; speed 95 or better on 27 of them. Lesson 98, dictionary 96 and 95, **stories 92 and 94** | The table below; `offline.spec.ts`; [accessibility audit](accessibility-audit-2026-12-29.md) | **Partly met.** Speed is 92 to 94 on Today, stories and a grammar page; the iPhone is open ([#349](https://github.com/jaypaulb/learninghungarian/issues/349)) |
+| Product | Installable, reads offline, phone-first, WCAG 2.1 AA, Lighthouse 95 or better on lesson, story and dictionary pages | Installable without an error from Chromium; saved lessons and stories open without a connection in Chromium, Firefox and WebKit, not yet tried on a real iPhone. Automated accessibility tests: no violations. Lighthouse, 31 public pages: 100 for accessibility and good practice everywhere; speed 95 or better on all of them with the font change below (27 at release 6). Lesson 98, dictionary 96 and 98, stories 96 and 97 | The table below; `offline.spec.ts`; [accessibility audit](accessibility-audit-2026-12-29.md) | **Partly met.** The speed target is met; the iPhone is open ([#349](https://github.com/jaypaulb/learninghungarian/issues/349)) |
 | Reach | Measured: visits, sign-ups, 30-day return rate, session length | Visits are counted without cookies. Sign-ups, return after 7 and 30 days and median minutes a day come from the site's own records. The figures are not published | An administrator reads visits in the visit counter and the rest at `/admin/stats` | **Met**: it is measured. A 30-day return rate exists only from 30 days after the first sign-ups |
 
 "Met" is about the number and the working feature. That the Hungarian is right is the row "Trust", and it is open.
@@ -25,17 +25,17 @@ Phone settings, one page of every public type, on the release image: `scripts/li
 
 | Page | Speed | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| `/` | 94 ¹ | 100 | 100 | 100 |
-| `/learn` | 97 | 100 | 100 | 100 |
-| `/learn/a1-accusative` | 98 | 100 | 100 | 100 |
-| `/read` | 96 | 100 | 100 | 100 |
-| `/read/story-a-harmadik-ajto` | 92 ¹ | 100 | 100 | 100 |
-| `/read/story-csendes-haz` | 94 ¹ | 100 | 100 | 100 |
+| `/` | 98 ¹ | 100 | 100 | 100 |
+| `/learn` | 99 ¹ | 100 | 100 | 100 |
+| `/learn/a1-accusative` | 98 ¹ | 100 | 100 | 100 |
+| `/read` | 98 ¹ | 100 | 100 | 100 |
+| `/read/story-a-harmadik-ajto` | 96 ¹ | 100 | 100 | 100 |
+| `/read/story-csendes-haz` | 97 ¹ | 100 | 100 | 100 |
 | `/dictionary` | 96 | 100 | 100 | 100 |
-| `/dictionary/olvas` | 95 ¹ | 100 | 100 | 100 |
+| `/dictionary/olvas` | 98 ¹ | 100 | 100 | 100 |
 | `/conjugate?q=olvas` | 95 | 100 | 100 | 100 |
 | `/grammar` | 96 | 100 | 100 | 100 |
-| `/grammar/inessive` | 93 ¹ | 100 | 100 | 100 |
+| `/grammar/inessive` | 97 ¹ | 100 | 100 | 100 |
 | `/practice` | 99 | 100 | 100 | 100 |
 | `/practice/drill-accusative` | 98 | 100 | 100 | 100 |
 | `/speak` | 97 | 100 | 100 | 100 |
@@ -57,13 +57,41 @@ Phone settings, one page of every public type, on the release image: `scripts/li
 | `/can-do` | 96 | 100 | 100 | 100 |
 | `/placement` | 98 | 100 | 100 | 100 |
 
-¹ Median of three runs. The version before this one scores the same on these pages, except `/grammar/inessive` (95).
+¹ Measured again with the font change below: the speed is the median of five runs. The other three columns, and every other row, are from release 6.
 ² Kept out of search engines on purpose (`noindex`), which is all that costs these pages points; the target does not apply to them.
 
-On the slow pages the first paint comes after 2.3 to 2.7 seconds. **Unexplained:** `/grammar/inessive` lost two points
-with this release, 93 (six runs, 93 to 94) against 95 (six runs, all 95): first paint 2.6 s against 2.3 s, 226 KiB in 25 requests
-against 223 KiB in 23. It now loads a second, tiny stylesheet (`Blocks.css`, 244 bytes) before it paints. With that
-file blocked the score stayed at 93, so that alone does not explain it.
+### What held the slow pages back
+
+At release 6 the stories scored 92 and 94, Today 94 and `/grammar/inessive` 93. The cause was the font. A page with a single `ő`
+or `ű` fetched the whole Latin Extended file of Inter, 82 KB, next to the Latin one, 49 KB. Lighthouse counts both against the
+first paint. Those two letters and the signs of the pronunciations now have a file of 5 KB. Today has no such letter: its score
+went on a jump of the text when Inter took the place of the device's own font, which is now scaled to Inter's width.
+
+Before (main at `fcab084a`) and after, built the same way, on the test stack and not the production image, the runs taken in turn:
+medians of five on 29 December 2026, on a 24-core machine. The dictionary was the full one, the sentence collection a sample.
+
+| Page | Speed | First paint | Largest paint | Blocking time | Layout shift | Weight | Requests | Machine load |
+|---|---|---|---|---|---|---|---|---|
+| `/read/story-a-harmadik-ajto` | 92 → 96 | 2.61 → 2.15 s | 2.71 → 2.26 s | 0 → 45 ms | 0 → 0 | 246 → 172 KiB | 23 → 23 | 4 to 8 |
+| `/read/story-csendes-haz` | 94 → 97 | 2.47 → 2.01 s | 2.56 → 2.11 s | 0 → 20 ms | 0 → 0 | 241 → 166 KiB | 23 → 23 | 4 to 8 |
+| `/` | 94 → 98 | 1.81 → 1.81 s | 1.96 → 1.81 s | 0 → 0 ms | 0.128 → 0 | 127 → 127 KiB | 16 → 16 | 3 to 12 |
+| `/grammar/inessive` | 95 → 97 | 2.41 → 1.96 s | 2.41 → 2.11 s | 0 → 13 ms | 0.014 → 0.012 | 232 → 158 KiB | 24 → 24 | 4 to 14 |
+| `/dictionary/olvas` | 95 → 98 | 2.41 → 1.96 s | 2.41 → 1.96 s | 0 → 0 ms | 0.028 → 0.018 | 218 → 143 KiB | 20 → 20 | 3 to 12 |
+| `/learn/a1-accusative` | 98 → 98 | 1.96 → 1.96 s | 1.96 → 1.96 s | 27 → 26 ms | 0.001 → 0.001 | 155 → 155 KiB | 24 → 24 | 3 to 10 |
+| `/learn` | 97 → 99 | 2.11 → 1.70 s | 2.11 → 1.70 s | 0 → 2 ms | 0 → 0 | 206 → 132 KiB | 14 → 14 | 3 to 9 |
+| `/read` | 95 → 98 | 2.22 → 1.93 s | 2.41 → 2.00 s | 0 → 21 ms | 0 → 0 | 227 → 152 KiB | 15 → 15 | 3 to 8 |
+
+The layout shift depends on the phone's own font and its width: a line that almost fills the screen can still break differently.
+Over 18 pages at 360, 390 and 412 pixels the scaled fonts cut the shift by about two thirds, for Roboto (3.4 to 1.1 in all) and for
+Arial (2.5 to 0.8). Some pages still move as much as before, `/grammar/inessive` at 360 pixels (0.29) and `/learn/a1-accusative` at
+390 (0.24). Several scalings did about equally well over all three widths; the one chosen is also steady at 412 pixels, which
+is the width Lighthouse uses.
+
+**The two points of `/grammar/inessive` at release 6** are real and not noise: 95, 95, 95 for release 5 and 93, 93, 93 for release 6,
+in turn on the same machine. The difference is 0.15 s of first paint, one round trip of the simulated connection. No single file
+explains it: with either of two small files that release 6 added blocked, the score was 93 and 94, and with both 93. The likely
+reason is that the number and order of the small files decide whether the simulation needs one more round trip. Main scored 95 again
+before the font change. With the 82 KB font blocked, release 6 scores 97.
 
 ## Queries
 
