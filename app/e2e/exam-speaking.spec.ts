@@ -67,8 +67,8 @@ test('the three stages with an examiner and another candidate, and the marks', a
   await page.getByRole('banner').getByRole('button', { name: 'Female voice' }).click();
 
   // Spoken: what was heard is put in the box, and nothing is sent by itself.
-  await page.getByRole('button', { name: '🎤 Speak your reply' }).click();
-  await expect(page.getByRole('button', { name: '■ Stop recording' })).toBeVisible();
+  await page.getByRole('button', { name: '🎤 Speak your reply' }).press('Space');
+  await expect(page.getByRole('button', { name: '■ Stop recording' })).toBeFocused();
   // A clip stopped as it starts holds no audio and is refused as unreadable: talk for a second.
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: '■ Stop recording' }).click();
@@ -126,8 +126,11 @@ test('with no AI the stages are self-practice and nothing is marked or sent', as
     await start(page, url);
     await expect(page.getByTestId('speaking-practice')).toContainText('not scored');
     await page.getByRole('button', { name: /^Go on to stage 2/ }).click();
-    await page.getByRole('button', { name: '🎤 Record yourself' }).click();
-    await page.getByRole('button', { name: '■ Stop recording' }).click();
+    const record = page.getByRole('button', { name: '🎤 Record yourself' });
+    await record.press('Space');
+    await expect(page.getByRole('button', { name: '■ Stop recording' })).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(record).toBeFocused();
     await expect(page.getByTestId('take')).toHaveAttribute('src', /^blob:/);
     await page.getByText('Check yourself', { exact: true }).click();
     await page.getByTestId('samples').getByText('A sample answer').click();

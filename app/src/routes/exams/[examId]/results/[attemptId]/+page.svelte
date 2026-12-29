@@ -12,6 +12,7 @@
 
   let { data, form } = $props();
   const share = (got: number, max: number) => Math.round((got / max) * 100);
+  const questionLang = $derived(data.paper.exam === 'cultural' ? 'hu' : undefined);
   const writing = $derived(data.paper.sections.filter((s) => s.kind === 'writing'));
   const aiKinds = $derived(new Set(data.paper.sections.filter((s) => s.kind === 'writing' || s.kind === 'speaking').map((s) => s.id)));
   const notScored = $derived(data.scores.sections.filter((s) => s.notScored).map((s) => s.title));
@@ -114,7 +115,7 @@
   </ul>
 
   <h2 class="mt-6 text-lg font-semibold text-text-strong">Points by section</h2>
-  <ul class="mt-2 divide-y divide-line rounded-lg border border-line bg-card">
+  <ul aria-live="polite" class="mt-2 divide-y divide-line rounded-lg border border-line bg-card">
     {#each data.scores.sections as s}
       <li class="flex flex-wrap justify-between gap-2 px-4 py-3" data-section={s.id}>
         <span class="font-semibold">{s.title}</span>
@@ -139,12 +140,12 @@
             Question {item.n}: {score.result === 'correct' ? 'right' : score.result === 'accent' ? 'check the accents' : score.got ? 'partly right' : 'not right'}
             ({points(score.got)} of {points(item.points)})
           </p>
-          <p class="mt-1">{item.payload.prompt}</p>
+          <p class="mt-1" lang={questionLang}>{item.payload.prompt}</p>
           <dl class="mt-2 text-sm">
             <dt class="font-semibold">Your answer</dt>
-            <dd>{score.given || 'No answer'}</dd>
+            <dd lang={score.given ? questionLang : undefined}>{score.given || 'No answer'}</dd>
             <dt class="mt-1 font-semibold">Right answer</dt>
-            <dd>{score.right}</dd>
+            <dd lang={questionLang}>{score.right}</dd>
           </dl>
           <p class="mt-2 text-sm text-text-muted">{item.explanation}</p>
         </article>
