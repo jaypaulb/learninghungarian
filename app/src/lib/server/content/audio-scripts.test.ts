@@ -281,3 +281,21 @@ describe('audio:generate', () => {
     expect(loadManifest(env.AUDIO_MANIFEST)[audioId(line)].files.map((f: { voice: string }) => f.voice)).toEqual(['m', 'n']);
   }, 60_000);
 });
+
+it('times a clip again when the reader would refuse the times it has', () => {
+  const dir = mkdtempSync(join(root, 'timings-'));
+  const hu = 'Jó napot!';
+  const id = audioId(hu);
+  for (const d of ['content/stories', 'audio-timings', 'static/audio/f']) mkdirSync(join(dir, d), { recursive: true });
+  const clip = join(dir, 'static/audio/f', `${id}.mp3`);
+  cpSync(resolve('static/audio/f', readdirSync('static/audio/f').find((f) => f.endsWith('.mp3'))!), clip);
+  const sha256 = sha256File(clip);
+  writeFileSync(join(dir, 'content/stories/s.yaml'), stringify({ id: 's', sentences: [{ id: 's1', hu, tokens: [{ t: 'Jó' }, { t: 'napot' }] }] }));
+  writeFileSync(join(dir, 'audio-manifest.json'), JSON.stringify({ [id]: { text: hu, chars: hu.length, bundle: 'in-git', files: [{ voice: 'f', sha256 }] } }));
+  const toTime = (ms: unknown) => {
+    writeFileSync(join(dir, 'audio-timings/in-git.json'), JSON.stringify({ [`f/${id}`]: { sha256, ms } }));
+    return execFileSync(process.execPath, [resolve('scripts/audio-timings.mjs'), '--story', 's', '--dry-run'], { cwd: dir, encoding: 'utf8' }).split(' clips')[0];
+  };
+  expect(toTime([0, 100, 200, 300])).toBe('0');
+  for (const bad of [[0, 100], [400, 600, null, 1200], [200, 300, 0, 100], undefined]) expect(toTime(bad)).toBe('1');
+});
