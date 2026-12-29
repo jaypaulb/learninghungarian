@@ -1,0 +1,91 @@
+id: drill-where-does-the-prefix-go
+title: "Joined, behind or in front?"
+skill: verbal-prefix-position
+level: B2
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Sentence elements and word order”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: yes-i-will
+    ask: choice
+    hu: "Igen, ___ a jegyet."
+    en: "Yes, I'll buy the ticket."
+    options: ["megveszem", "veszem meg", "meg veszem"]
+    answer: "megveszem"
+    why: "A plain statement: joined to the verb."
+  - id: wont-buy
+    ask: choice
+    hu: "Nem ___ a jegyet."
+    en: "I won't buy the ticket. (simply saying no)"
+    options: ["veszem meg", "megveszem", "meg veszem"]
+    answer: "veszem meg"
+    why: "After nem, when you simply say no: behind the verb."
+  - id: where-buy
+    ask: choice
+    hu: "Hol ___ a jegyet?"
+    en: "Where will you buy the ticket?"
+    options: ["meg veszed", "veszed meg", "megveszed"]
+    answer: "veszed meg"
+    why: "After a question word such as hol: behind the verb."
+  - id: buy-it
+    ask: choice
+    hu: "___ a jegyet!"
+    en: "Buy the ticket! (to a friend)"
+    options: ["Veszi meg", "Vedd meg", "Vetted meg"]
+    answer: "Vedd meg"
+    why: "A command to a friend: vedd, with the prefix behind it."
+  - id: dont-open
+    ask: choice
+    hu: "Ne ___ az ajtót!"
+    en: "Don't open the door! (to a friend)"
+    options: ["nyitod ki", "kinyitni", "nyisd ki"]
+    answer: "nyisd ki"
+    why: "After ne: behind the verb, in the command form."
+  - id: want-to-read
+    ask: choice
+    hu: "___ a könyvet."
+    en: "I want to read the book."
+    options: ["Elakarom olvasni", "Olvasni akarom el", "El akarom olvasni"]
+    answer: "El akarom olvasni"
+    why: "With akar, in a plain statement: in front of akar, as a separate word."
+  - id: dont-want-to-read
+    ask: choice
+    hu: "Nem ___ a könyvet."
+    en: "I don't want to read the book. (simply saying no)"
+    options: ["akarom elolvasni", "el akarom olvasni", "akarom olvasni el"]
+    answer: "akarom elolvasni"
+    why: "A helper after nem: the prefix stays on the -ni form."
+  - id: only-peter
+    ask: choice
+    hu: "Csak Péter ___."
+    en: "Only Péter came."
+    options: ["eljött", "el jött", "jött el"]
+    answer: "jött el"
+    why: "After somebody singled out with csak: behind the verb."
+  - id: everybody-came
+    ask: choice
+    hu: "Mindenki ___."
+    en: "Everybody came."
+    options: ["el jött", "eljött", "jött el"]
+    answer: "eljött"
+    why: "Mindenki does not move the prefix."
+  - id: table-reserved
+    ask: choice
+    hu: "Az asztal ___ foglalva."
+    en: "The table is reserved."
+    options: ["levan", "van le", "le van"]
+    answer: "le van"
+    why: "With -va or -ve and van, in a plain statement: in front of van, as a separate word."
+  - id: already-written
+    ask: choice
+    hu: "Már ___ a levelet."
+    en: "I have already written the letter."
+    options: ["írtam meg", "meg írtam", "megírtam"]
+    answer: "megírtam"
+    why: "Már does not move the prefix."
