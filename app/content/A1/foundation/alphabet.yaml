@@ -1,6 +1,6 @@
 id: a1-alphabet
 title: "The Hungarian alphabet & sounds"
-version: 6
+version: 7
 position: 1
 status: reviewed
 provenance:
@@ -45,9 +45,9 @@ blocks:
   - type: callout
     payload:
       text: >-
-        The accent marks are not stress marks — they mark vowel LENGTH
-        (and for a/á, e/é also a quality change). Stress in Hungarian is
-        always on the first syllable of the word.
+        The acute accents (´ and ˝) are not stress marks — they mark vowel LENGTH
+        (and for a/á, e/é also a quality change); the two dots on ö and ü do
+        not. Stress in Hungarian is always on the first syllable of the word.
   - type: table
     lang: [en, en, hu]
     payload:

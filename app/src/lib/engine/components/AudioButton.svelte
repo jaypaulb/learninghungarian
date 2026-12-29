@@ -4,18 +4,19 @@
 </script>
 
 <script lang="ts">
+  import { t } from '$lib/i18n';
   import { env } from '$env/dynamic/public';
   import { voice, forVoice, withBase } from '$lib/voice';
   import { savedHere } from '$lib/offline/status';
   import AudioFailed from './AudioFailed.svelte';
   // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
   // oneVoice: play this very file, whichever voice the visitor chose
-  let { src, label = 'Play audio', compact = false, oneVoice = false, onFail }: { src: string; label?: string; compact?: boolean; oneVoice?: boolean; onFail?: () => void } = $props();
+  let { src, label = $t('Play audio'), compact = false, oneVoice = false, onFail }: { src: string; label?: string; compact?: boolean; oneVoice?: boolean; onFail?: () => void } = $props();
   let audio: HTMLAudioElement | undefined = $state();
   let playing = $state(false);
   let failed = $state(false);
   // The spoken name starts with the visible text, so voice control finds the button (WCAG 2.5.3).
-  const text = $derived(playing ? 'playing' : 'play');
+  const text = $derived(playing ? $t('playing') : $t('play'));
 
   function fail() {
     failed = true; // loud, not silent
@@ -53,6 +54,7 @@
   <AudioFailed />
 {:else}
   <button
+    lang={$t.own}
     onclick={play}
     class="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-action-line px-2 text-action motion-safe:transition-colors {playing
       ? 'bg-action-line text-action-hover'

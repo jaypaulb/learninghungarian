@@ -1,0 +1,167 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Sort Hungarian vowels into back, front unrounded, and front rounded classes
+    de: Ungarische Vokale den Gruppen hinten, vorn ungerundet und vorn gerundet zuordnen
+  objectives[1]:
+    en: Choose the right suffix form (-ban/-ben, -nak/-nek) by a word's vowel class
+    de: Die richtige Form einer Endung (-ban/-ben, -nak/-nek) nach der Vokalgruppe des Wortes wählen
+  objectives[2]:
+    en: Understand why vowel harmony matters for every suffix you will ever learn
+    de: Verstehen, warum die Vokalharmonie für jede Endung wichtig ist, die du je lernen wirst
+  blocks[0].text:
+    en: "Hungarian builds meaning by attaching suffixes to words — and most suffixes come in two (sometimes three)
+      forms. Which form you use depends on the vowels of the word: words with BACK vowels take back-vowel
+      suffixes, words with FRONT vowels take front-vowel suffixes. This is vowel harmony, and it runs through
+      the entire language. Learn it now and every later lesson gets easier."
+    de: "Das Ungarische drückt vieles aus, indem es Endungen an Wörter hängt — und die meisten Endungen haben zwei
+      (manchmal drei) Formen. Welche Form du nimmst, hängt von den Vokalen des Wortes ab: Wörter mit HINTEREN
+      Vokalen bekommen Endungen mit hinterem Vokal, Wörter mit VORDEREN Vokalen Endungen mit vorderem Vokal.
+      Das ist die Vokalharmonie, und sie zieht sich durch die ganze Sprache. Wenn du sie jetzt lernst, wird
+      jede spätere Lektion leichter."
+  blocks[1].headers:
+    en:
+      - Class
+      - Vowels
+      - Example word
+    de:
+      - Gruppe
+      - Vokale
+      - Beispielwort
+  blocks[1].rows:
+    en:
+      - - Back
+        - a, á, o, ó, u, ú
+        - ház (house)
+      - - Front unrounded
+        - e, é, i, í
+        - kert (garden)
+      - - Front rounded
+        - ö, ő, ü, ű
+        - gyümölcs (fruit)
+    de:
+      - - hinten
+        - a, á, o, ó, u, ú
+        - ház (Haus)
+      - - vorn, ungerundet
+        - e, é, i, í
+        - kert (Garten)
+      - - vorn, gerundet
+        - ö, ő, ü, ű
+        - gyümölcs (Obst)
+  blocks[2].english:
+    en: "in the house — in the garden (same suffix, harmonised: -ban/-ben)"
+    de: "im Haus — im Garten (dieselbe Endung, an den Vokal angepasst: -ban/-ben)"
+  blocks[3].text:
+    en: "i and í are \"neutral\" in many words: some i/í-only words take back suffixes (híd → hídon, 'on the
+      bridge') because of their historical vowels. When in doubt, learn the word together with one suffixed
+      form."
+    de: "i und í sind in vielen Wörtern „neutral“: Manche Wörter, die nur i/í enthalten, bekommen Endungen mit
+      hinterem Vokal (híd → hídon, „auf der Brücke“). Das liegt an ihren früheren Vokalen. Im Zweifel lernst
+      du das Wort am besten zusammen mit einer Form mit Endung."
+  blocks[4].headers:
+    en:
+      - Suffix meaning
+      - Back form
+      - Front form
+    de:
+      - Bedeutung der Endung
+      - Form für hintere Vokale
+      - Form für vordere Vokale
+  blocks[4].rows:
+    en:
+      - - in (inside)
+        - -ban
+        - -ben
+      - - to / for (dative)
+        - -nak
+        - -nek
+      - - from (out of)
+        - -ból
+        - -ből
+      - - "with (v assimilates after consonants: házzal, kerttel)"
+        - -val
+        - -vel
+    de:
+      - - "in (Ort: wo?)"
+        - -ban
+        - -ben
+      - - "Dativ (wem? für wen?)"
+        - -nak
+        - -nek
+      - - aus (heraus)
+        - -ból
+        - -ből
+      - - "mit (nach Konsonanten gleicht sich das v an: házzal, kerttel)"
+        - -val
+        - -vel
+  exercises[ex1].prompt:
+    en: Which class do the vowels of 'ház' belong to?
+    de: Zu welcher Gruppe gehören die Vokale von „ház“?
+  exercises[ex1].options:
+    en:
+      - back
+      - front unrounded
+      - front rounded
+    de:
+      - hinten
+      - vorn, ungerundet
+      - vorn, gerundet
+  exercises[ex2].prompt:
+    en: a ház___ (in the house)
+    de: a ház___ (im Haus)
+  exercises[ex3].prompt:
+    en: a kert___ (in the garden)
+    de: a kert___ (im Garten)
+  exercises[ex4].prompt:
+    en: London___ élek. (I live in London.)
+    de: London___ élek. (Ich lebe in London.)
+  exercises[ex4].hint:
+    en: The vowel 'o' in London is a back vowel.
+    de: Der Vokal „o“ in London ist ein hinterer Vokal.
+  exercises[ex4].translation:
+    en: I live in London.
+    de: Ich lebe in London.
+  exercises[ex5].prompt:
+    en: Why does 'híd' (bridge) take the back suffix in 'hídon'?
+    de: Warum bekommt „híd“ (Brücke) in „hídon“ die Endung mit hinterem Vokal?
+  exercises[ex5].options:
+    en:
+      - i/í can be neutral; some i-words historically take back suffixes
+      - all one-syllable words take back suffixes
+      - it's simply irregular with no pattern
+    de:
+      - i/í können neutral sein; manche Wörter mit i bekommen aus historischen Gründen Endungen mit hinterem
+        Vokal
+      - alle einsilbigen Wörter bekommen Endungen mit hinterem Vokal
+      - das ist einfach unregelmäßig, ohne jedes Muster
+  exercises[ex6].back:
+    en: house
+    de: Haus
+  exercises[ex7].back:
+    en: garden
+    de: Garten
+  exercises[ex8].options:
+    en:
+      - in the house
+      - in the garden
+      - to the house
+    de:
+      - im Haus
+      - im Garten
+      - zum Haus
+  exercises[ex9].translation:
+    en: I live in London.
+    de: Ich lebe in London.
+  srsItems[grammar:vowel-harmony-ban-ben].front:
+    en: in the house / in the garden
+    de: im Haus / im Garten
+  srsItems[grammar:vowel-harmony-ban-ben].back:
+    en: a házban / a kertben (-ban after back vowels, -ben after front vowels)
+    de: a házban / a kertben (-ban nach hinteren Vokalen, -ben nach vorderen Vokalen)
+  srsItems[vocab:haz].back:
+    en: house
+    de: Haus
+  srsItems[vocab:kert].back:
+    en: garden
+    de: Garten

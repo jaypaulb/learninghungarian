@@ -14,4 +14,4 @@ export const refreshed = writable(0);
 export const unsaved = writable(0);
 /** A visitor's last answer could not be kept in this browser. Set by guest-progress.ts. */
 export const guestFull = writable(false);
-export const NEEDS_CONNECTION = 'This needs a connection, and you are offline.';
+export const NEEDS_CONNECTION = /* i18n */ 'This needs a connection, and you are offline.';

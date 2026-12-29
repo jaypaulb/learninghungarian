@@ -50,6 +50,10 @@
         "id": "a1-smoke-test-ex2",
         "type": "mcq",
         "payload": {
+          "lang": {
+            "prompt": "quoted",
+            "options": "en"
+          },
           "prompt": "What does 'szia' mean?",
           "options": [
             "hello (informal)",

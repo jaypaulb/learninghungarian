@@ -1,0 +1,98 @@
+reviews: []
+strings:
+  objectives[0]:
+    en: Count from 0 to 100
+    de: Von 0 bis 100 zählen
+  objectives[1]:
+    en: Build compound numbers (tizenegy, huszonhárom, negyvenöt)
+    de: Zusammengesetzte Zahlen bilden (tizenegy, huszonhárom, negyvenöt)
+  objectives[2]:
+    en: Use 'kettő' vs 'két' correctly
+    de: „kettő“ und „két“ richtig verwenden
+  blocks[0].headers:
+    en:
+      - 0-10
+      - 11-19
+      - tens
+    de:
+      - 0-10
+      - 11-19
+      - Zehner
+  blocks[1].text:
+    en: "Compound numbers are written as one word. 11–19 use tizen- + the unit (tizenegy = 11), 21–29 use huszon-
+      + the unit (huszonegy = 21). From 31 upward, simply join the ten and the unit: harmincegy (31),
+      negyvenöt (45), kilencvenkilenc (99)."
+    de: "Zusammengesetzte Zahlen schreibt man in einem Wort. Von 11 bis 19 steht tizen- + die Einerzahl (tizenegy
+      = 11), von 21 bis 29 huszon- + die Einerzahl (huszonegy = 21). Ab 31 hängst du einfach den Zehner und
+      den Einer aneinander: harmincegy (31), negyvenöt (45), kilencvenkilenc (99)."
+  blocks[2].text:
+    en: "kettő vs két: both mean 'two'. The usual neutral form before a noun is 'két' (két kávé — two coffees);
+      'kettő' stands alone (Hány? Kettő.) and can replace 'két' for emphasis or clarity — e.g. to avoid
+      mishearing 'két' as 'hét' (seven)."
+    de: "kettő oder két: Beides bedeutet „zwei“. Vor einem Substantiv ist „két“ die übliche, neutrale Form (két
+      kávé — zwei Kaffee); „kettő“ steht allein (Hány? Kettő. — Wie viele? Zwei.) und kann „két“ ersetzen,
+      wenn du etwas betonen oder deutlich machen willst — zum Beispiel, damit niemand „hét“ (sieben) statt
+      „két“ versteht."
+  blocks[3].english:
+    en: How old are you? — I am 28 years old.
+    de: Wie alt bist du? — Ich bin 28 Jahre alt.
+  exercises[ex1].translation:
+    en: one, two, three
+    de: eins, zwei, drei
+  exercises[ex2].prompt:
+    en: What is 45?
+    de: Was ist 45?
+  exercises[ex3].instruction:
+    en: Write the number as a word
+    de: Schreib die Zahl als Wort
+  exercises[ex3].translation:
+    en: 28 = huszon + nyolc, one word
+    de: 28 = huszon + nyolc, ein Wort
+  exercises[ex4].prompt:
+    en: ___ kávét kérek. (I'd like two coffees — usual neutral form.)
+    de: ___ kávét kérek. (Ich hätte gern zwei Kaffee — übliche, neutrale Form.)
+  exercises[ex4].hint:
+    en: The everyday neutral choice before a noun.
+    de: Die alltägliche, neutrale Wahl vor einem Substantiv.
+  exercises[ex5].prompt:
+    en: "'Hét' means seven — what else does it mean?"
+    de: „Hét“ bedeutet sieben — und was noch?
+  exercises[ex5].options:
+    en:
+      - week
+      - month
+      - seventy
+    de:
+      - Woche
+      - Monat
+      - siebzig
+  exercises[ex6].translation:
+    en: I am 28 years old.
+    de: Ich bin 28 Jahre alt.
+  exercises[ex7].back:
+    en: hundred (100)
+    de: hundert (100)
+  exercises[ex9].hint:
+    en: Watch the long vowels.
+    de: Achte auf die langen Vokale.
+  exercises[ex9].translation:
+    en: three
+    de: drei
+  exercises[ex10].translation:
+    en: Three coffees, please.
+    de: Drei Kaffee, bitte.
+  srsItems[vocab:harom].back:
+    en: three (3)
+    de: drei (3)
+  srsItems[vocab:het-7].back:
+    en: seven (7) — also 'week'!
+    de: sieben (7) — auch „Woche“!
+  srsItems[vocab:szaz].back:
+    en: hundred (100)
+    de: hundert (100)
+  srsItems[grammar:ketto-vs-ket].front:
+    en: two coffees / How many? Two.
+    de: zwei Kaffee / Wie viele? Zwei.
+  srsItems[grammar:ketto-vs-ket].back:
+    en: két kávé / Kettő. (két before nouns, kettő standing alone)
+    de: két kávé / Kettő. (két vor Substantiven, kettő allein stehend)

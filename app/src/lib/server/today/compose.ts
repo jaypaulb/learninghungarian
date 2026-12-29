@@ -1,13 +1,14 @@
 import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
 import { startHere } from '$lib/read/library';
+import { titlesOf } from '$lib/server/i18n';
 import { getDb } from '$lib/server/db';
 import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
 import { dueToday } from '$lib/server/progress/review-cap';
 import { levelEstimate } from '$lib/server/progress/skills';
 import { speechAvailable } from '$lib/server/speech/stt';
 import { listStories } from '$lib/server/stories/stories';
-import type { Step } from '$lib/session/session';
+import type { Step, StepName } from '$lib/session/session';
 import { currentLesson, firstFromStart } from './current-lesson';
 
 // Estimates, in seconds.
@@ -45,23 +46,15 @@ async function lessonToDo(userId: string, speech: boolean) {
   return next ? { ...next, ...(await unanswered(userId, next.id, speech)) } : null;
 }
 
-/** "exercises 6 to 10", or how many and from where if some in between are done. */
-function range(numbers: number[]): string {
-  const [first, last] = [numbers[0], numbers.at(-1)!];
-  if (numbers.length === 1) return `exercise ${first}`;
-  if (last - first === numbers.length - 1) return `exercises ${first} to ${last}`;
-  return `${numbers.length} exercises, from number ${first}`;
-}
-
 /**
- * What matters most for this learner now, in order, within `minutes`: reviews that are due, the next
+ * What matters most for this learner now, in order, within `minutes`, with titles in `lang`: reviews that are due, the next
  * part of the current lesson, a story, and a speaking exercise. What has nothing to offer is left out,
  * and its time goes to what follows.
  */
-export async function composeSession(userId: string, minutes = 20): Promise<Step[]> {
+export async function composeSession(userId: string, minutes = 20, lang = 'en'): Promise<Step[]> {
   let left = minutes * 60;
   const steps: Step[] = [];
-  const add = (seconds: number, step: Omit<Step, 'minutes'>) => {
+  const add = (seconds: number, step: StepName & { href: string }) => {
     steps.push({ ...step, minutes: seconds / 60 });
     left -= seconds;
   };
@@ -69,10 +62,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
 
   const { today } = await dueToday(userId);
   const due = Math.min(today, Math.floor((left * REVIEW_SHARE) / REVIEW));
-  if (due) {
-    const name = `${due} review${due === 1 ? '' : 's'}${due < today ? ' in this session' : ''}`;
-    add(due * REVIEW, { kind: 'review', name, href: `/review?limit=${due}` });
-  }
+  if (due) add(due * REVIEW, { kind: 'review', reviews: due, more: due < today, href: `/review?limit=${due}` });
 
   const lesson = await lessonToDo(userId, speech);
   if (lesson) {
@@ -87,7 +77,9 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
     if (numbers.length)
       add(reading + numbers.length * EXERCISE, {
         kind: 'lesson',
-        name: `Lesson: ${lesson.title}, ${blocks ? 'the explanation and ' : ''}${range(numbers)}`,
+        titles: await titlesOf(lesson, lang),
+        explanation: blocks > 0,
+        exercises: { n: numbers.length, first: numbers[0], last: numbers.at(-1)! },
         href: `/learn/${lesson.id}?from=next`
       });
   }
@@ -96,7 +88,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
     const level = (await levelEstimate(userId)) ?? 'A1';
     // The finished ones stay in the list: they tell which series the learner is in.
     const story = startHere((await listStories(userId)).filter((s) => s.finishedAt || (s.level === level && s.minutes * 60 <= left)));
-    if (story) add(story.minutes * 60, { kind: 'story', name: 'Story:', hu: story.title, en: story.titleEn, href: `/read/${story.id}` });
+    if (story) add(story.minutes * 60, { kind: 'story', hu: story.title, en: story.titleEn, href: `/read/${story.id}` });
   }
 
   if (speech && left >= EXERCISE) {
@@ -109,7 +101,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
       .where(and(eq(exercises.type, 'speaking'), isNull(exercises.retiredAt), ne(lessons.status, 'draft'), eq(lessonProgress.status, 'completed')))
       .orderBy(sql`${exerciseProgress.lastAttemptAt} NULLS FIRST`, asc(exercises.id)) // the one said longest ago
       .limit(1);
-    if (phrase) add(EXERCISE, { kind: 'speaking', name: `Speaking: a phrase from ${phrase.title}`, href: `/learn/${phrase.lessonId}#${phrase.id}` });
+    if (phrase) add(EXERCISE, { kind: 'speaking', titles: await titlesOf({ id: phrase.lessonId, title: phrase.title }, lang), href: `/learn/${phrase.lessonId}#${phrase.id}` });
   }
   return steps;
 }

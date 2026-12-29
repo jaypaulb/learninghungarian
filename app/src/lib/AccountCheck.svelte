@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n';
   // Keeps a page from acting for an account that is no longer the one signed in, because someone
   // signed out or in in another tab. A loaded document belongs to one account until it is unloaded:
   // everything it sends says which, the server refuses it for any other (hooks.server.ts), and a
@@ -27,12 +28,12 @@
 
   const what = (before: string | null, now: string | null) =>
     before === now
-      ? 'The account that is signed in has changed.'
+      ? $t('The account that is signed in has changed.')
       : !now
-        ? 'You are signed out now.'
+        ? $t('You are signed out now.')
         : before
-          ? 'Another account is signed in now.'
-          : 'You are signed in now.';
+          ? $t('Another account is signed in now.')
+          : $t('You are signed in now.');
   const changed = () => what(mine, unusable ? mine : readCookie(ACCOUNT_COOKIE));
 
   /** What loading the page again would throw away: typed text, and what a page marks as unsaved. */
@@ -48,7 +49,7 @@
       if (held) held = !(notice = '');
     } else if (unsaved()) {
       held = true;
-      notice = `${changed()} This page is from before that. Copy anything you want to keep, then load it again.`;
+      notice = `${changed()} ${$t('This page is from before that. Copy anything you want to keep, then load it again.')}`;
     } else reload();
   }
 
@@ -74,7 +75,7 @@
       const left = JSON.parse(sessionStorage.getItem(LEFT) ?? 'null');
       sessionStorage.removeItem(LEFT);
       if (!left || left.marker === mine) return;
-      notice = `${what(left.marker, mine)} This page was loaded again${email ? ` for ${email}` : ''}.${left.lost ? ' Your last change was not saved.' : ''}`;
+      notice = `${what(left.marker, mine)} ${email ? $t('This page was loaded again for {email}.', { email }) : $t('This page was loaded again.')}${left.lost ? ` ${$t('Your last change was not saved.')}` : ''}`;
     } catch {
       // storage is blocked
     }
@@ -96,7 +97,7 @@
       if (url.origin !== location.origin || method === 'GET' || method === 'HEAD') return send(input, init);
       if (stale() && !CHANGES_ACCOUNT.includes(url.pathname)) {
         lost = true;
-        const message = `${changed()} This was not saved.`;
+        const message = `${changed()} ${$t('This was not saved.')}`;
         check();
         // Not the server's 409, after which a page loads its data again itself, whatever is typed there.
         return new Response(JSON.stringify({ message }), { status: 412, headers: { 'Content-Type': 'application/json' } });
@@ -142,7 +143,7 @@
       <button
         type="button"
         onclick={() => (held ? reload() : (notice = ''))}
-        class="min-h-11 rounded-md border border-warning-strong px-4 font-semibold">{held ? 'Load the page again' : 'OK'}</button
+        class="min-h-11 rounded-md border border-warning-strong px-4 font-semibold">{held ? $t('Load the page again') : 'OK'}</button
       >
     </div>
   </div>

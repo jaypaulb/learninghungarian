@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { answerWhich, fakePron, sayItDrill, sayWord } from './helpers/say-it';
 import { shots } from './helpers/screens';
 import { test, expect } from './helpers/test';
@@ -26,8 +27,8 @@ const NOT_CHECKED = 'We could not check this one. Play the word again and compar
 const SENTENCE_NOT_CHECKED = 'We could not check a sound in this one. Play the sentence again and compare it yourself.';
 
 /** A copy of the app with this service, or without one. */
-async function withApp(pronUrl: string | undefined, run: (url: string) => Promise<void>) {
-  const { url, app } = await startApp({ PRON_BASE_URL: pronUrl });
+async function withApp(pronUrl: string | undefined, run: (url: string) => Promise<void>, more = {}) {
+  const { url, app } = await startApp({ PRON_BASE_URL: pronUrl, ...more });
   try {
     await run(url);
   } finally {
@@ -230,6 +231,23 @@ test('a speaking exercise shows the hint beside its result, and the result stays
     await page.goto(`${url}/credits`);
     for (const name of [/letter model/, /phoneme model/, /FLEURS/]) await expect(page.getByRole('row', { name })).toBeVisible();
   });
+  pron.close();
+});
+
+test('the hint of a speaking exercise is in the language chosen, and its Hungarian stays marked', { tag: '@a11y' }, async ({ page, context }) => {
+  const pron = await fakePron({ remark: { word: 'kilenc', sound: 'e', heard: 'é' } });
+  await withApp(pron.url, async (url) => {
+    await signIn(page);
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    const ex = await speak(page, url);
+    const hint = ex.getByTestId('sound-hint');
+    await expect(hint).toContainText('In kilenc klang das e wie é.');
+    await expect(hint).toContainText('Automatische Rückmeldung, sie kann falsch sein.');
+    await expect(hint.locator('[lang="hu"]')).toHaveText(['kilenc', 'e', 'é']);
+    const report = ex.getByRole('button', { name: 'Diesen Hinweis melden' });
+    expect(await report.locator('span').evaluate((el) => el.closest('[lang]')!.getAttribute('lang'))).toBe('de');
+    await expectNoA11yViolations(page);
+  }, WITH_LANGUAGES);
   pron.close();
 });
 

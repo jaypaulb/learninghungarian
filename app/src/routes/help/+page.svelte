@@ -3,7 +3,7 @@
   import type { Snippet } from 'svelte';
   import Meta from '$lib/seo/Meta.svelte';
   import { page } from '$app/stores';
-  import { isSwitchedOff, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
+  import { isSwitchedOff, LANGUAGES, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 
@@ -30,6 +30,7 @@
     ...($page.data.dictionary ? [['save-word', 'Saving a word']] : []),
     ['voice', 'Female or male voice'],
     ['visitor', 'Learning without an account'],
+    ...(LANGUAGES ? [['language', 'Explanations in another language']] : []),
     ...(OFFLINE ? [['offline', 'Without a connection']] : []),
     ...(OFFLINE_REVIEWS ? [['offline-reviews', 'Offline reviews']] : []),
     ...(data.placement ? [['placement', 'Placement test']] : []),
@@ -277,6 +278,26 @@
     </p>
   {/snippet}
   {@render section('visitor', 'visitor', 'The question after signing in: add this device’s progress to your account, or discard it.', visitor)}
+
+  {#if LANGUAGES}
+  {#snippet language()}
+    <p>
+      At the foot of every page, under “Language of the explanations”, choose Deutsch (German) or English. The menu,
+      Today, the list of lessons, the lessons of level A1 and the pages for signing in then change to that language.
+      The Hungarian and the recordings stay as they are.
+    </p>
+    <p>
+      The German was made by a machine and has not yet been checked by a native speaker. A line at the top of each
+      page says so. A page or lesson that has no German yet is shown in English, and that line says so too. What a word
+      means when you tap it is always in English.
+    </p>
+    <p>
+      Signed in, your choice is kept in your account and follows you to your other devices. Without an account it is kept
+      in this browser. If you find a mistake, use “Suggest a correction or improvement” at the end of the lesson.
+    </p>
+  {/snippet}
+  {@render section('language', 'language', 'An exercise of the alphabet lesson with its question and choices in German.', language)}
+  {/if}
 
   {#if OFFLINE}
   {#snippet offline()}

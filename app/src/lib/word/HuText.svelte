@@ -23,6 +23,7 @@
   import { onDestroy } from 'svelte';
   import { beforeNavigate } from '$app/navigation';
   import { page } from '$app/stores';
+  import { t } from '$lib/i18n';
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
   import type { Answer } from './WordPopover.svelte';
@@ -147,7 +148,7 @@
               ready={known?.(piece.at, piece.at + piece.text.length)}
               {anchor}
               onclose={close}
-            />{:catch}<span role="alert" class="text-sm text-error">Couldn’t open. Reload the page.</span
+            />{:catch}<span role="alert" lang={$t.own} class="text-sm text-error">{$t('Couldn’t open. Reload the page.')}</span
             >{/await}{/if}{:else if spoken && /\d/.test(piece.text) && piece.at >= spoken[0] && piece.at < spoken[1]}<span
           data-speaking
           class="rounded bg-card outline outline-2 outline-action">{piece.text}</span

@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { startApp } from './helpers/app';
+import { WITH_LANGUAGES } from './helpers/languages';
 import { fakePron, recordSentence, sayItDrill, sayWord } from './helpers/say-it';
 import { FLIP_EXERCISE } from './helpers/review';
 import type { Locator, Page } from '@playwright/test';
@@ -215,6 +216,23 @@ test('theme on /practice and speaking with pronunciation feedback', { tag: '@a11
     app.kill();
     pron.close();
     await drill.remove();
+  }
+});
+
+test('theme on pages in German', { tag: '@a11y' }, async ({ page, context }) => {
+  const { url, app } = await startApp(WITH_LANGUAGES);
+  try {
+    await context.addCookies([{ name: 'lang', value: 'de', url }]);
+    for (const [name, path] of [['german-home', '/'], ['german-lesson', '/learn/a1-alphabet'], ['german-label', '/about']]) {
+      await page.goto(url + path);
+      await expect(page.getByTestId('translation-note')).toBeVisible();
+      await expect(page.getByRole('combobox', { name: 'Farbschema' })).toHaveValue('device');
+      await expectNoA11yViolations(page);
+      await pictures(page, name);
+    }
+    await pictures(page, 'german-foot', page.getByRole('contentinfo').getByRole('button', { name: 'Deutsch' }));
+  } finally {
+    app.kill();
   }
 });
 

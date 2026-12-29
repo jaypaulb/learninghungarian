@@ -31,6 +31,8 @@ app/content/
 └── drills/                    # one file per drill, see "Drills"
 ```
 
+The same texts in another language are in `app/i18n/<language>/`, see "Other languages".
+
 ## Adding a content type
 
 The importer and audio discovery only read folders that a content type claims. An unclaimed folder directly under `app/content/` stops the import (and so the production container's start), so a typo cannot be silently ignored. `course` claims `A1` to `C2`, `exams` claims `exams`, `stories` claims `stories` (see [story-authoring](story-authoring.md)), `wordlists` claims `wordlists` (the level lists, see [word-engine](word-engine/README.md#level-word-lists)), `cultural` claims `cultural` and `citizenship` ([Exam topics](#exam-topics)), `drills` claims `drills` and `grammar` claims `grammar`.
@@ -505,6 +507,8 @@ blocks:
 
 The story reader outlines the word being said, in the clips whose words have been timed. The others highlight their sentence only.
 
+The whole library was timed on 2026-12-29. After buying new clips, time them with the two commands below, using `--all` for every clip that has no times yet (dry run first).
+
 ```bash
 cd app
 npm run audio:timings -- --story <id> --dry-run       # or <id>:<sentence id>, or --all
@@ -906,6 +910,54 @@ Pictures follow the same pattern (`app/image-manifest.json`, `npm run assets:pul
   above 10 completion rates will suffer.
 - Curriculum sequence lives in `devdocs/curriculum-plan.md` (52-week map,
   A1→B2); pick the next lesson from there rather than inventing scope.
+
+## Other languages
+
+The lessons explain Hungarian in English. `app/i18n/<language>/` holds the same explanations in another language: `de` (German) is there, for the interface, all A1 lessons and the A1 checkpoint. The Hungarian is never translated or repeated in a way that could change it, and the recordings are the same.
+
+```
+app/i18n/de/
+├── interface.yaml              # menus, buttons, messages: English text -> German
+├── course.yaml                 # titles of modules and lessons, descriptions of modules, names of skills
+├── lessons/a1-numbers.yaml     # one file per lesson, by the lesson's id
+└── assessments/a1-assessment.yaml
+```
+
+A lesson's file has each text with the English it was made from:
+
+```yaml
+reviews: []
+strings:
+  exercises[ex1].prompt:
+    en: What is 45?
+    de: Was ist 45?
+```
+
+- **The app reads these files itself.** They are not imported, so a translation needs no new `version` of the lesson and no database change. It takes effect with the next build.
+- **What has no translation is shown in English.** The same goes for a translation whose `en` is no longer what the lesson says: it is out of date, and the learner gets the correct English instead. A teaching block, an exercise and the list of objectives are each shown in one language only: if one of its texts is missing, out of date or wrong, all of it is in English, so that no choice stands out, and the page says so at that place.
+- **`npm run i18n:check` says what is missing, out of date or wrong.** It fails for a mistake: a gap `___` that got lost, two choices that became the same, a Hungarian word that disappeared, Hungarian that was changed in a table column. The unit tests run the same check. Missing and out-of-date texts are only reported (`-- --strict` fails on them too).
+- **`npm run i18n:check -- add de a2-definite-conjugation`** writes a lesson's texts with an empty `de:` to fill in, and keeps what is there. `course`, `interface` and `a1-assessment` work in place of a lesson's id.
+- **After changing English**, correct the translation as well, or run the check and leave it out of date: set `en` to the new text only when the translation says the same again.
+- **`reviews`** lists who checked the file, `[]` for nobody. Every page says to someone who chose the language that it is machine-translated and has not been checked by a native speaker. That line may go only when a native speaker has checked everything it stands on.
+
+How to write German:
+
+- Say `du` to the learner, everywhere. Quotation marks are „…“.
+- Compare sounds with German, not with English: `s` is like „sch“ in „Schiff“, `sz` like „ß“ in „Fuß“. A short vowel is like the long German one, only short: German „mit“, „Motto“ and „können“ have other vowels. The right choice of an exercise must stay right, and the wrong ones wrong.
+- Say „Prädikat“, „konjugieren“, „Digraph“ and „Nullkopula“, and state a rule by what a word does in the sentence, not by where it stands.
+- In a Hungarian sentence with a note, only the note changes: `a ház___ (in the house)` becomes `a ház___ (im Haus)`.
+
+A text with `{n}` must be right for 1 as well: one translation per plural form, as below, or wording that needs none.
+
+**A further language** is a further folder: `mkdir app/i18n/uk`, then `add uk interface`, `add uk course` and `add uk <lesson>` for each. The choice in the footer shows every folder. A language with more than two plural forms gives a text with `{n}` one translation per form:
+
+```yaml
+"{n} reviews":
+  one: "{n} повторення"
+  few: "{n} повторення"
+  many: "{n} повторень"
+  other: "{n} повторення"
+```
 
 ## Native review
 
