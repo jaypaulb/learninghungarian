@@ -40,7 +40,7 @@
     ['checkpoints', 'Checkpoints'],
     ['can-do', 'What you can do'],
     ...(isSwitchedOff('/write') ? [] : [['write', 'Writing']]),
-    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-writing', 'Writing in a mock exam'], ['exam-speaking', 'Speaking in a mock exam']]),
+    ...(isSwitchedOff('/exams') ? [] : [['exam-guide', 'Which exam do I need?'], ['cultural-knowledge', 'The cultural knowledge exam'], ['cultural-mock', 'Mock exams for the cultural knowledge exam'], ['exam-plan', 'Study plan'], ['exams', 'Mock exams'], ['exam-writing', 'Writing in a mock exam'], ['exam-speaking', 'Speaking in a mock exam']]),
     ['tutor', 'Tutor'],
     ['explain', 'Explain this'],
     ...(isSwitchedOff('/speak') ? [] : [['speak', 'Speak']]),
@@ -559,7 +559,20 @@
       Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
       in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
       account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
-      plan is for this exam, the Today page leads you to the next topic.
+      plan is for this exam, the Today page leads you to the next topic, and to the mock exams once you have read every story.
+    </p>
+  {/snippet}
+  {#snippet culturalMock()}
+    <p>
+      There are five <a href="/exams/cultural-knowledge#mocks" class={link}>mock exams</a> for the cultural knowledge exam,
+      sat signed in. As in the real exam, you have 60 minutes for 12 questions, two on each topic, and pass with 16 of 30
+      points. The types of question are our own choice, because the official ones are not published.
+    </p>
+    <p>
+      While you sit one, everything in it is in Hungarian and nothing tells you whether an answer is right. Finish with
+      “<span lang="hu">Befejezem a vizsgát</span>” (I finish the exam), then “<span lang="hu">Igen, befejezem</span>” (yes, I
+      finish). The result is in English: your points, whether you passed, and why each answer is right. No question comes
+      up in two of the mocks.
     </p>
   {/snippet}
   {#snippet examPlan()}
@@ -581,6 +594,7 @@
   {#if !isSwitchedOff('/exams')}
     {@render section('exam-guide', 'exam-page', 'The page about the ECL exam: when it was checked, what the exam is and how it is passed.', examGuide)}
     {@render section('cultural-knowledge', 'cultural-topic', 'A topic of the cultural knowledge exam: its stories and its word list.', culturalKnowledge)}
+    {@render section('cultural-mock', 'cultural-mock', 'A cultural knowledge mock exam being sat: the time left and the first questions, in Hungarian.', culturalMock)}
     {@render section('exam-plan', 'planner', 'The study plan: the goal, what is done, the minutes a day and the weeks.', examPlan)}
     <div class="mt-3 leading-relaxed">{@render examPace()}</div>
     <picture>

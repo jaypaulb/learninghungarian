@@ -4,7 +4,7 @@ titleEn: "A glove is looking for its other half"
 level: B1
 series: budapest
 position: 57
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["kesztyű", "hirdetés", "puha", "torta"]
@@ -232,7 +232,7 @@ sentences:
       - { t: "tortával", g: "with a cake", lemma: "torta", parts: ["tortá", "val"] }
   - id: s12
     hu: "– Hol van? – kérdezik egyszerre. Lili hozza a piros kesztyűt. – Itt! – mondja büszkén."
-    en: "\"Where's the red glove?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
+    en: "\"Where is it?\" they ask at the same time. Lili brings the red glove. \"Here!\" she says proudly."
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "van", g: "is", lemma: "van" }

@@ -55,3 +55,9 @@ it('makes a paragraph of each turn, and of at most five sentences of the narrato
   expect(paragraphsOf(all).map((p) => p.map((x) => x.hu).join(' '))).toEqual(['1 2 3 4 5', '6', '– a', '– b', '7', 'x y', 'z']);
   expect(paragraphsOf([s('1'), { ...s('2'), image: {} }, s('3')]).map((p) => p.length)).toEqual([1, 2]);
 });
+
+it('uses marks instead of guessed breaks, keeping pictures at paragraph starts', () => {
+  const all = [...'1234567'].map((hu) => ({ hu, speaker: null, paragraph: hu === '7' }));
+  expect(paragraphsOf([...all, { hu: '–', speaker: 'a' }]).map((p) => p.length)).toEqual([6, 2]);
+  expect(paragraphsOf([{ ...all[0], paragraph: true }, { ...all[1], image: {} }]).map((p) => p.length)).toEqual([1, 1]);
+});

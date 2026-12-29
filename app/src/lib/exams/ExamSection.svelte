@@ -4,6 +4,7 @@
   import { GRACE_MS, type Answer, type Answers, type publicSection } from '$lib/engine/exam-rules';
   import ExamItem from './ExamItem.svelte';
   import ExamRecording from './ExamRecording.svelte';
+  import { RUN_TEXT } from './run-text';
   import WritingTask from './WritingTask.svelte';
 
   let {
@@ -14,7 +15,8 @@
     remainingMs,
     answers: saved,
     revisions: savedRevisions,
-    plays
+    plays,
+    lang
   }: {
     examId: string;
     attemptId: string;
@@ -24,7 +26,10 @@
     answers: Answers;
     revisions: Record<string, number>;
     plays: number[];
+    /** Set for a paper that is sat only in Hungarian. */
+    lang?: 'hu';
   } = $props();
+  const text = $derived(RUN_TEXT[lang ?? 'en']);
 
   // svelte-ignore state_referenced_locally
   let answers = $state<Answers>({ ...saved });
@@ -50,7 +55,7 @@
   const seconds = $derived(Math.ceil(remaining / 1000));
   const clock = $derived(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
   // Read out twice, not every second.
-  const warning = $derived(seconds <= 60 ? 'One minute left.' : seconds <= 300 ? 'Five minutes left.' : '');
+  const warning = $derived(seconds <= 60 ? text.oneMinute : seconds <= 300 ? text.fiveMinutes : '');
 
   // The time left comes from the server and is counted down on a clock the learner cannot set.
   onMount(() => {
@@ -124,7 +129,7 @@
 
   const pickRevisions = (ids: Iterable<string>) => Object.fromEntries([...ids].map((id) => [id, revisions[id]]));
 
-  const NOT_COUNTED = 'This section had already closed, or you are signed in to another account, so your last answer was not counted.';
+  const NOT_COUNTED = 'not counted';
 
   // The one reading of the server's reply to a save, for the queue and for the last save at zero.
   async function send(ids: string[]): Promise<'taken' | 'refused' | 'failed'> {
@@ -150,7 +155,7 @@
     if (refused === NOT_COUNTED) refused = ''; // signed in again: it counts after all
     for (const [id, revision] of waiting) {
       if (revisions[id] !== revision) continue; // changed since: it goes again
-      if (reply.stale.includes(id)) refused = 'A newer answer from another tab is the one saved.';
+      if (reply.stale.includes(id)) refused = 'stale';
       unconfirmed.delete(id);
     }
     keep();
@@ -194,8 +199,8 @@
 <svelte:window onpagehide={flush} onkeydown={(e) => e.key === 'Escape' && confirming && confirmFinish(false)} />
 
 <div class="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2">
-  <h2 class="text-lg font-semibold text-text-strong">{section.title}</h2>
-  <p class="text-lg font-bold tabular-nums {seconds <= 60 ? 'text-error' : 'text-text-strong'}" role="timer" aria-label="Time left" data-testid="clock">
+  <h2 class="text-lg font-semibold text-text-strong">{lang ? text.title : section.title}</h2>
+  <p class="text-lg font-bold tabular-nums {seconds <= 60 ? 'text-error' : 'text-text-strong'}" role="timer" aria-label={text.timeLeft} data-testid="clock">
     {clock}
   </p>
 </div>
@@ -203,8 +208,8 @@
 
 <!-- Hidden, not removed: the questions below must not move once they can be answered. -->
 <p class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong {ready ? 'invisible' : ''}" role="status" data-testid="exam-loading">
-  Loading. You can answer in a moment; the clock is already running.
-  <noscript>Answering needs JavaScript: turn it on and reload the page.</noscript>
+  {text.loading}
+  <noscript>{text.noScript}</noscript>
 </p>
 
 <fieldset class="mt-4 min-w-0 space-y-6 disabled:opacity-60" disabled={!ready || locked} data-unsaved={unsaved || refused ? '' : undefined}>
@@ -218,7 +223,7 @@
         <ExamRecording url="/exams/{examId}/run/play" body={{ attemptId, sectionId: section.id, part: p }} plays={part.plays} used={plays[p]} />
       {/if}
       {#each part.items as item (item.id)}
-        <ExamItem {item} number={numbers.get(item.id)!} value={answers[item.id]} onanswer={(v) => answer(item.id, v)} />
+        <ExamItem {item} {lang} {text} number={numbers.get(item.id)!} value={answers[item.id]} onanswer={(v) => answer(item.id, v)} />
       {/each}
     </div>
   {/each}
@@ -226,11 +231,11 @@
 
 {#if refused}
   <div class="mt-4 rounded-lg bg-warning-tint p-4 text-warning-strong" role="alert">
-    <p>{refused}</p>
-    <button type="button" onclick={() => location.reload()} class="mt-2 min-h-11 font-semibold underline">Show what is saved</button>
+    <p>{refused === NOT_COUNTED ? text.notCounted : text.stale}</p>
+    <button type="button" onclick={() => location.reload()} class="mt-2 min-h-11 font-semibold underline">{text.showSaved}</button>
   </div>
 {:else if unsaved}
-  <p class="mt-4 text-sm text-warning-strong" role="alert">Your last answer is not saved yet. Check your connection.</p>
+  <p class="mt-4 text-sm text-warning-strong" role="alert">{text.unsaved}</p>
 {/if}
 
 
@@ -244,18 +249,18 @@
   <input type="hidden" name="answers" bind:this={answersField} />
   <input type="hidden" name="revisions" bind:this={revisionsField} />
   {#if locked}
-    <p role="status">Time is up. Handing in…</p>
+    <p role="status">{text.timeUp}</p>
   {:else if confirming}
-    <p class="mb-2 text-sm">A finished section cannot be opened again.</p>
+    <p class="mb-2 text-sm">{text.noReturn}</p>
     <div class="flex flex-wrap gap-3">
-      <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">Yes, finish this section</button>
+      <button class="min-h-11 rounded-md bg-action px-4 font-semibold text-on-action hover:bg-action-hover">{text.yesFinish}</button>
       <button type="button" onclick={() => confirmFinish(false)} class="min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
-        Keep working
+        {text.keepWorking}
       </button>
     </div>
   {:else}
     <button type="button" onclick={() => confirmFinish(true)} disabled={!ready} class="disabled:opacity-60 min-h-11 rounded-md border border-action px-4 font-semibold text-action hover:bg-action-tint">
-      Finish section
+      {text.finish}
     </button>
   {/if}
 </form>

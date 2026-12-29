@@ -4,7 +4,7 @@ titleEn: "The clever girl"
 level: B1
 series: classics
 position: 5
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["király", "korsó", "szita", "galamb", "szamár", "feladat"]
@@ -178,17 +178,17 @@ sentences:
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "feladatot", g: "task (object)", lemma: "feladat", parts: ["feladat", "ot"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["legnehezebb", "et"] }
+      - { t: "legnehezebbet", g: "hardest one (object)", lemma: "legnehezebb", parts: ["leg", "nehez", "ebb", "et"] }
   - id: s8
     hu: "„Jöjjön is, meg ne is! Köszönjön is, meg ne is! Hozzon is ajándékot, meg ne is!”"
-    en: "\"Let her come and not come! Let her say hello and not say hello! Let her bring a present and not bring one!\""
+    en: "\"Let her come and not come! Let her greet me and yet not greet me! Let her bring a present and not bring one!\""
     tokens:
       - { t: "Jöjjön", g: "should come", lemma: "jön" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "meg", g: "and", lemma: "meg" }
       - { t: "ne", g: "not", lemma: "ne" }
       - { t: "is", g: "also", lemma: "is" }
-      - { t: "Köszönjön", g: "should say hello", lemma: "köszön", parts: ["Köszön", "j", "ön"] }
+      - { t: "Köszönjön", g: "should greet", lemma: "köszön", parts: ["Köszön", "j", "ön"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "meg", g: "and", lemma: "meg" }
       - { t: "ne", g: "not", lemma: "ne" }
@@ -212,7 +212,7 @@ sentences:
       - { t: "király", g: "king", lemma: "király" }
       - { t: "mérges", g: "angry", lemma: "mérges" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
-      - { t: "ránk", g: "we (with us)", lemma: "mi" }
+      - { t: "ránk", g: "upon us (angry with us)", lemma: "mi" }
       - { t: "Ne", g: "don't", lemma: "ne" }
       - { t: "félj", g: "be afraid (with ne: don't)", lemma: "fél", parts: ["fél", "j"] }
       - { t: "apám", g: "father (my)", lemma: "apa", parts: ["apá", "m"] }
@@ -297,10 +297,10 @@ sentences:
       - { t: "is", g: "also", lemma: "is" }
   - id: s13
     hu: "– De köszönni is kell! – mondta az öreg miniszter. A lány nem szólt semmit, csak mosolygott, és szépen meghajtotta a fejét."
-    en: "\"But you must say hello, too!\" said the old minister. The girl said nothing. She only smiled and bowed her head politely."
+    en: "\"But you must greet the king, too!\" said the old minister. The girl said nothing. She only smiled and bowed her head politely."
     tokens:
       - { t: "De", g: "but", lemma: "de" }
-      - { t: "köszönni", g: "to say hello", lemma: "köszön", parts: ["köszön", "ni"] }
+      - { t: "köszönni", g: "to greet", lemma: "köszön", parts: ["köszön", "ni"] }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "kell", g: "one must", lemma: "kell" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

@@ -4,7 +4,7 @@ titleEn: "The thieving translator"
 level: B2
 series: classics
 position: 18
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -27,7 +27,7 @@ sentences:
       - { t: "akikről", g: "about whom", lemma: "aki", parts: ["aki", "k", "ről"] }
       - { t: "már", g: "already", lemma: "már" }
       - { t: "évek", g: "years", lemma: "év", parts: ["év", "ek"] }
-      - { t: "óta", g: "for (with óta)", lemma: "óta" }
+      - { t: "óta", g: "for (after a length of time)", lemma: "óta" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "hallottunk", g: "we heard", lemma: "hall", parts: ["hall", "ott", "unk"] }
       - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
@@ -702,25 +702,6 @@ sentences:
     tokens:
       - { t: "Sokáig", g: "for a long time", lemma: "sokáig" }
       - { t: "hallgattunk", g: "we were silent", lemma: "hallgat", parts: ["hallgat", "t", "unk"] }
-  - id: s48
-    hu: "Amikor hazafelé indultunk, láttam, hogy Esti a kabátja zsebeit nézi át, egyiket a másik után."
-    en: "When we were setting off home, I saw Esti going through the pockets of his coat, one after the other."
-    tokens:
-      - { t: "Amikor", g: "when", lemma: "amikor" }
-      - { t: "hazafelé", g: "homewards", lemma: "hazafelé" }
-      - { t: "indultunk", g: "we set off", lemma: "indul", parts: ["indul", "t", "unk"] }
-      - { t: "láttam", g: "I saw", lemma: "lát", parts: ["lát", "t", "am"] }
-      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
-      - { t: "Esti", g: "Esti", name: true, checked: "The family name of Kornél Esti, the hero of the book; as a common word it means evening" }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "kabátja", g: "his coat", lemma: "kabát", parts: ["kabát", "ja"] }
-      - { t: "zsebeit", g: "his pockets (object)", lemma: "zseb", parts: ["zseb", "ei", "t"] }
-      - { t: "nézi", g: "looks", lemma: "néz", parts: ["néz", "i"] }
-      - { t: "át", g: "through", lemma: "át" }
-      - { t: "egyiket", g: "one (object)", lemma: "egyik", parts: ["egyik", "et"] }
-      - { t: "a", g: "the", lemma: "a" }
-      - { t: "másik", g: "other", lemma: "másik" }
-      - { t: "után", g: "after", lemma: "után" }
 questions:
   - id: q1
     type: mcq

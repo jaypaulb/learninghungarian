@@ -200,6 +200,7 @@ export const storySentences = pgTable(
     hu: text('hu').notNull(),
     en: text('en').notNull(),
     speaker: text('speaker', { enum: ['a', 'b'] }), // dialogues only
+    paragraph: boolean('paragraph').notNull().default(false),
     tokens: jsonb('tokens').$type<StoryToken[]>().notNull(),
     audioUrl: text('audio_url'), // null only until the next import: rows from before the column
     image: jsonb('image').$type<StoryPicture>() // shown above the sentence

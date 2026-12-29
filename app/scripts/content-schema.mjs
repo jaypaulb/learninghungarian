@@ -279,7 +279,8 @@ const sectionBase = {
 };
 const items = z.array(examItem).min(1);
 const sectionSchema = z.discriminatedUnion('kind', [
-  z.object({ ...sectionBase, kind: z.literal('quiz'), parts: z.array(z.object({ items }).strict()).min(1) }),
+  // `fromBank`: the ids of the cultural topics' questions its one part was made of (content-types.mjs).
+  z.object({ ...sectionBase, kind: z.literal('quiz'), fromBank: z.array(z.string()).min(1).optional(), parts: z.array(z.object({ items }).strict()).min(1) }),
   z.object({ ...sectionBase, kind: z.literal('reading'), parts: z.array(z.object({ text: z.string().min(1).optional(), items }).strict()).min(1) }),
   z.object({
     ...sectionBase,
@@ -737,6 +738,7 @@ const storySentence = z
     hu: hungarian.refine((s) => s.length <= 250, 'a sentence is at most 250 characters'),
     en: z.string().trim().min(1),
     speaker: z.enum(['a', 'b']).nullable().default(null),
+    paragraph: z.boolean().optional().transform((start) => start || undefined), // omit false from the content hash
     image: illustrationSchema.optional(), // the reader shows it above the sentence
     tokens: z.array(storyTokenSchema).min(1)
   })
