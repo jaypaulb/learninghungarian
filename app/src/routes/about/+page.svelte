@@ -178,7 +178,7 @@
   </section>
 
   <section class="mt-8 space-y-3 leading-relaxed">
-    <h2 class="text-lg font-semibold text-heading">The voices{#if LANGUAGES} and the language of the explanations{/if}</h2>
+    <h2 class="text-lg font-semibold text-heading">The voices{LANGUAGES ? ' and the language of the explanations' : ''}</h2>
     <p>
       The spoken audio is synthetic, made with ElevenLabs, and so are the replies you have read aloud in a
       conversation. You can switch between a female and a male

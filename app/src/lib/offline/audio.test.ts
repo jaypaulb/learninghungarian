@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { translator } from '$lib/translator';
 import { megabytes, placesOf, filesIn } from './audio';
 import { askPage, fallbackPage, savedPage } from './fallback';
 import { part } from './range';
@@ -23,6 +24,7 @@ describe('recordings of a page', () => {
   it('says how large', () => {
     expect(megabytes(2_412_000)).toBe('2.4 MB');
     expect(megabytes(4)).toBe('under 0.1 MB');
+    expect(megabytes(2_412_000, translator('de'))).toBe('2,4 MB');
   });
 });
 

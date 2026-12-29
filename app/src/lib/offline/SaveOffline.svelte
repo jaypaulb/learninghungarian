@@ -35,7 +35,7 @@
   let isCopy = $state(false);
   // One in another language is saved again by itself. Until there is a connection for that, it is what can be had.
   const done = $derived(!!saved && saved.voice === asked && (inShownLang(saved) || $offline || isCopy));
-  const size = $derived(bytes[asked] ? ` (${megabytes(bytes[asked])})` : '');
+  const size = $derived(bytes[asked] ? ` (${megabytes(bytes[asked], $t)})` : '');
 
   onMount(async () => {
     possible = OFFLINE && 'serviceWorker' in navigator && 'caches' in window && 'indexedDB' in window;
