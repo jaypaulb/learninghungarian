@@ -79,6 +79,20 @@ Amounts are rounded up to 0.0001 USD, so very cheap calls are counted a little h
 The tutor is shown as unavailable when the largest possible request would no longer fit under the cap.
 The learner's daily limits (`AI_DAILY_LIMIT`, `AI_GLOBAL_DAILY_LIMIT`) apply as before.
 
+## Speech to text
+
+Speaking exercises, conversations and mock exams use Whisper when only `STT_BASE_URL` is set.
+Selecting `elevenlabs` with `STT_PROVIDER` sends the recording to ElevenLabs Scribe v3 in Hungarian.
+It requires `ELEVENLABS_API_KEY` and a positive `STT_MONTHLY_SECONDS`. A missing key or a missing,
+invalid or zero limit turns checking off, even with a Whisper URL. The site does not keep recordings.
+
+[ElevenLabs API pricing](https://elevenlabs.io/pricing/api), read 2026-12-29, lists Scribe v3 at
+US$0.20 per hour, about US$0.0000556 per second. The site decodes up to 21 seconds per recording
+and rounds each duration up to whole seconds. Before sending, it reserves those seconds atomically
+in `speech_months.characters` under `stt:YYYY-MM` (UTC). A recording that does not fit is never sent.
+Failed sends stay counted. The next calendar month starts fresh. This counter is independent of
+spoken replies and the language model budget.
+
 ## Spoken replies
 
 The conversation partner on `/speak` and the examiner of a mock exam can be heard. `POST /api/speak`
@@ -101,7 +115,7 @@ today's allowance is used up.
 **Both limits are taken before the call**, in one transaction that raises the month's row in `speech_months` and the
 person's row in `speech_days`, so requests at the same moment cannot pass either together. A request that ElevenLabs turned away (400, 401, 402, 403, 404, 422, 429)
 is given back to both. Every other failure stays counted, because it may have been billed. To see the month:
-`SELECT * FROM speech_months`.
+`SELECT * FROM speech_months WHERE month NOT LIKE 'stt:%'`.
 
 **A clip is bought once.** The MP3 is kept in the table `speech_clips` under a hash of the request (text, voice,
 model and settings), so a new container still has it. A clip that is there costs nothing, and two requests

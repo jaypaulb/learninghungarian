@@ -13,7 +13,7 @@
     onResult
   }: { payload: Payload; exerciseId: string; onResult?: (r: AnswerClass, event: AnswerEvent, answer?: string) => void } = $props();
 
-  let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'error'>('idle');
+  let phase = $state<'idle' | 'starting' | 'recording' | 'uploading' | 'done' | 'unsupported' | 'denied' | 'signin' | 'unavailable' | 'error'>('idle');
   let transcript = $state('');
   let result = $state<AnswerClass | null>(null);
   let recorder: MediaRecorder | null = null;
@@ -67,6 +67,7 @@
       form.append('accountId', accountId);
       const res = await fetch('/api/speech', { method: 'POST', body: form });
       if (res.status === 401) return void (phase = 'signin');
+      if (res.status === 503) return void (phase = 'unavailable');
       if (res.status === 409) await invalidateAll(); // another account is signed in now
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
@@ -89,7 +90,7 @@
   {#if payload.translation}<p class="text-sm italic text-slate-600">{payload.translation}</p>{/if}
 
   <div class="mt-2 flex items-center gap-3">
-    {#if phase === 'idle' || phase === 'done' || phase === 'error'}
+    {#if phase === 'idle' || phase === 'done' || phase === 'unavailable' || phase === 'error'}
       <button onclick={start} class="rounded-md bg-teal-700 px-3 py-1 text-sm font-semibold text-white hover:bg-teal-800" data-testid="record">
         {phase === 'idle' ? '● Record' : '● Try again'}
       </button>
@@ -111,6 +112,8 @@
     <p class="mt-2 text-sm text-amber-700">Microphone permission was blocked. Allow it in the address bar and try again.</p>
   {:else if phase === 'signin'}
     <p class="mt-2 text-sm text-amber-800" role="status">Speaking is checked for signed-in learners. <a href="/signup" class="font-semibold underline">Create a free account</a>.</p>
+  {:else if phase === 'unavailable'}
+    <p class="mt-2 text-sm text-warning-strong" role="status">Speech checking is unavailable right now.</p>
   {:else if phase === 'error'}
     <p class="mt-2 text-sm text-red-600">{$offline ? NEEDS_CONNECTION : "Couldn't check that. Try again!"}</p>
   {/if}

@@ -1,0 +1,570 @@
+id: story-kepeslapok-sandortol
+title: "Képeslapok Sándortól"
+titleEn: "Postcards from Sándor"
+level: B1
+series: single
+position: 0
+version: 1
+status: reviewed
+minutes: 7
+newWords: ["képeslap", "postás", "bélyeg", "tenger", "delfin"]
+newGrammar: []
+sources:
+  - "Original story written for Magyarul"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Vera néni egyedül élt egy kis falu utolsó házában. A férje már meghalt, a fia pedig külföldön dolgozott, és ritkán telefonált."
+    en: "Auntie Vera lived alone in the last house of a little village. Her husband had died, and her son worked abroad and seldom phoned."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "egyedül", g: "alone", lemma: "egyedül" }
+      - { t: "élt", g: "lived", lemma: "él", parts: ["él", "t"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kis", g: "little", lemma: "kis" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "utolsó", g: "last", lemma: "utolsó" }
+      - { t: "házában", g: "in its house", lemma: "ház", parts: ["ház", "á", "ban"] }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "férje", g: "her husband", lemma: "férj", parts: ["férj", "e"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "meghalt", g: "had died", lemma: "meghal", parts: ["meghal", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fia", g: "her son", lemma: "fiú", parts: ["fi", "a"] }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "külföldön", g: "abroad", lemma: "külföld", parts: ["külföld", "ön"] }
+      - { t: "dolgozott", g: "worked", lemma: "dolgozik", parts: ["dolgoz", "ott"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "ritkán", g: "seldom", lemma: "ritka", parts: ["ritká", "n"] }
+      - { t: "telefonált", g: "phoned", lemma: "telefonál", parts: ["telefonál", "t"] }
+  - id: s2
+    hu: "Egy hétfőn Tamás, a postás egy képeslapot hozott neki. Kék tenger volt rajta és egy fehér hajó."
+    en: "One Monday Tamás, the postman, brought her a postcard. It showed a blue sea and a white ship."
+    tokens:
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "hétfőn", g: "on (a) Monday", lemma: "hétfő", parts: ["hétfő", "n"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képeslapot", g: "postcard (object)", lemma: "képeslap", parts: ["képeslap", "ot"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "neki", g: "to her", lemma: "ő" }
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "tenger", g: "sea", lemma: "tenger" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "hajó", g: "ship", lemma: "hajó" }
+  - id: s3
+    hu: "„Kedves Vera! Itt mindig süt a nap. Ma delfineket láttam. Üdvözlettel: Sándor”"
+    en: "\"Dear Vera, It is always sunny here. Today I saw dolphins. Best wishes, Sándor\""
+    tokens:
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "süt", g: "is shining", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "Ma", g: "today", lemma: "ma" }
+      - { t: "delfineket", g: "dolphins (object)", lemma: "delfin", parts: ["delfin", "ek", "et"] }
+      - { t: "láttam", g: "I saw", lemma: "lát", parts: ["lát", "t", "am"] }
+      - { t: "Üdvözlettel", g: "best wishes (with greetings)", lemma: "üdvözlet", parts: ["Üdvözlet", "tel"] }
+      - { t: "Sándor", g: "Sándor", name: true }
+  - id: s4
+    hu: "– Ki az a Sándor? – kérdezte Vera néni. – Én egyetlen Sándort sem ismerek!"
+    en: "\"Who is this Sándor?\" asked Auntie Vera. \"I don't know a single Sándor!\""
+    tokens:
+      - { t: "Ki", g: "who", lemma: "ki" }
+      - { t: "az", g: "that", lemma: "az" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Sándor", g: "Sándor", name: true }
+      - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "egyetlen", g: "a single", lemma: "egyetlen" }
+      - { t: "Sándort", g: "Sándor (object)", name: true }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "ismerek", g: "I know", lemma: "ismer", parts: ["ismer", "ek"] }
+  - id: s5
+    hu: "– Talán egy régi barát – mondta a postás, és gyorsan felült a biciklijére."
+    en: "\"Perhaps an old friend,\" said the postman, and quickly got on his bicycle."
+    tokens:
+      - { t: "Talán", g: "perhaps", lemma: "talán" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "barát", g: "friend", lemma: "barát" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "gyorsan", g: "quickly", lemma: "gyorsan" }
+      - { t: "felült", g: "got on", lemma: "felül", parts: ["felül", "t"], pos: "verb" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "biciklijére", g: "onto his bicycle", lemma: "bicikli", parts: ["bicikli", "jé", "re"] }
+  - id: s6
+    hu: "Vera néni egész délután a képeslapot nézte. Régen ő is el akart menni a tengerhez, de soha nem volt rá ideje."
+    en: "Auntie Vera looked at the postcard all afternoon. Long ago she had wanted to go to the sea, too, but she had never had time for it."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "egész", g: "whole", lemma: "egész" }
+      - { t: "délután", g: "afternoon", lemma: "délután" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeslapot", g: "postcard (object)", lemma: "képeslap", parts: ["képeslap", "ot"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Régen", g: "long ago", lemma: "régen" }
+      - { t: "ő", g: "she", lemma: "ő" }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "el", g: "(part of the verb: go away)", lemma: "el" }
+      - { t: "akart", g: "wanted", lemma: "akar", parts: ["akar", "t"] }
+      - { t: "menni", g: "to go", lemma: "megy" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tengerhez", g: "to the sea", lemma: "tenger", parts: ["tenger", "hez"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "rá", g: "for it", lemma: "ő" }
+      - { t: "ideje", g: "time (hers)", lemma: "idő", parts: ["ide", "je"] }
+  - id: s7
+    hu: "Egy hónap múlva új képeslap jött, magas hegyekkel. „Kedves Vera! Itt már esik a hó. Elvesztettem a sapkámat, de találtam egy kutyát.”"
+    en: "A month later a new postcard came, showing high mountains. \"Dear Vera, It is snowing here already. I have lost my hat, but I have found a dog.\""
+    tokens:
+      - { t: "Egy", g: "a", lemma: "egy" }
+      - { t: "hónap", g: "month", lemma: "hónap" }
+      - { t: "múlva", g: "later", lemma: "múlva" }
+      - { t: "új", g: "new", lemma: "új" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "jött", g: "came", lemma: "jön" }
+      - { t: "magas", g: "high", lemma: "magas" }
+      - { t: "hegyekkel", g: "with mountains", lemma: "hegy", parts: ["hegy", "ek", "kel"] }
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "esik", g: "is falling", lemma: "esik", parts: ["es", "ik"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hó", g: "snow", lemma: "hó" }
+      - { t: "Elvesztettem", g: "I lost", lemma: "elveszt", parts: ["Elveszt", "ett", "em"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapkámat", g: "my hat (object)", lemma: "sapka", parts: ["sapká", "m", "at"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "találtam", g: "I found", lemma: "talál", parts: ["talál", "t", "am"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kutyát", g: "dog (object)", lemma: "kutya", parts: ["kutyá", "t"] }
+  - id: s8
+    hu: "Vera néni a konyhában a falra tette a képeslapokat. Vett egy térképet is, és megkereste rajta a helyeket, ahol Sándor járt."
+    en: "Auntie Vera put the postcards on the wall in the kitchen. She bought a map, too, and found the places where Sándor had been."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "konyhában", g: "in the kitchen", lemma: "konyha", parts: ["konyhá", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falra", g: "onto the wall", lemma: "fal", parts: ["fal", "ra"] }
+      - { t: "tette", g: "put", lemma: "tesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeslapokat", g: "postcards (object)", lemma: "képeslap", parts: ["képeslap", "ok", "at"] }
+      - { t: "Vett", g: "she bought", lemma: "vesz" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "térképet", g: "map (object)", lemma: "térkép", parts: ["térkép", "et"] }
+      - { t: "is", g: "also", lemma: "is" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "megkereste", g: "she looked for (and found)", lemma: "megkeres", parts: ["megkeres", "t", "e"] }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "helyeket", g: "places (object)", lemma: "hely", parts: ["hely", "ek", "et"] }
+      - { t: "ahol", g: "where", lemma: "ahol" }
+      - { t: "Sándor", g: "Sándor", name: true }
+      - { t: "járt", g: "had been", lemma: "jár", parts: ["jár", "t"] }
+  - id: s9
+    hu: "A szomszédok egyre gyakrabban jöttek át hozzá. – Na, merre jár most a mi Sándorunk? – kérdezték."
+    en: "The neighbours came over to see her more and more often. \"Well, where is our Sándor now?\" they asked."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "egyre", g: "more and more", lemma: "egyre" }
+      - { t: "gyakrabban", g: "more often", lemma: "gyakran", pos: "adv" }
+      - { t: "jöttek", g: "they came", lemma: "jön" }
+      - { t: "át", g: "over", lemma: "át" }
+      - { t: "hozzá", g: "to her", lemma: "hozzá" }
+      - { t: "Na", g: "well", lemma: "na" }
+      - { t: "merre", g: "where (which way)", lemma: "merre" }
+      - { t: "jár", g: "is (travelling)", lemma: "jár" }
+      - { t: "most", g: "now", lemma: "most" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "mi", g: "we (our)", lemma: "mi" }
+      - { t: "Sándorunk", g: "our Sándor", name: true }
+      - { t: "kérdezték", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "ék"] }
+  - id: s10
+    hu: "Vera néni kávét főzött nekik, és késő estig beszélgettek a tengerről, a hegyekről és a kutyáról."
+    en: "Auntie Vera made coffee for them, and they talked until late in the evening about the sea, the mountains and the dog."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "kávét", g: "coffee (object)", lemma: "kávé", parts: ["kávé", "t"] }
+      - { t: "főzött", g: "made (brewed)", lemma: "főz", parts: ["főz", "ött"] }
+      - { t: "nekik", g: "for them", lemma: "ők" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "késő", g: "late", lemma: "késő" }
+      - { t: "estig", g: "until (late in the) evening", lemma: "est" }
+      - { t: "beszélgettek", g: "they talked", lemma: "beszélget" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tengerről", g: "about the sea", lemma: "tenger", parts: ["tenger", "ről"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "hegyekről", g: "about the mountains", lemma: "hegy", parts: ["hegy", "ek", "ről"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kutyáról", g: "about the dog", lemma: "kutya", parts: ["kutyá", "ról"] }
+  - id: s11
+    hu: "Az egyik szomszéd egy könyvet hozott a delfinekről, a másik pedig süteményt a kávéhoz."
+    en: "One neighbour brought a book about dolphins, and the other brought cakes to go with the coffee."
+    tokens:
+      - { t: "Az", g: "the", lemma: "az" }
+      - { t: "egyik", g: "one", lemma: "egyik" }
+      - { t: "szomszéd", g: "neighbour", lemma: "szomszéd", pos: "noun" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "könyvet", g: "book (object)", lemma: "könyv", parts: ["könyv", "et"] }
+      - { t: "hozott", g: "brought", lemma: "hoz", parts: ["hoz", "ott"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "delfinekről", g: "about dolphins", lemma: "delfin", parts: ["delfin", "ek", "ről"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "másik", g: "other", lemma: "másik" }
+      - { t: "pedig", g: "and", lemma: "pedig" }
+      - { t: "süteményt", g: "cake (object)", lemma: "sütemény", parts: ["sütemény", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kávéhoz", g: "to (go with) the coffee", lemma: "kávé", parts: ["kávé", "hoz"] }
+  - id: s12
+    hu: "Tavasszal már tizenkét képeslap volt a falon. Egy este Vera néni feltette a szemüvegét, és nagyon jól megnézte őket."
+    en: "By spring there were twelve postcards on the wall. One evening Auntie Vera put on her glasses and looked at the postcards very carefully."
+    tokens:
+      - { t: "Tavasszal", g: "in spring", lemma: "tavasz" }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "tizenkét", g: "twelve", lemma: "tizenkét" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "volt", g: "there were", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falon", g: "on the wall", lemma: "fal", parts: ["fal", "on"] }
+      - { t: "Egy", g: "one", lemma: "egy" }
+      - { t: "este", g: "in the evening", lemma: "este" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "feltette", g: "she put on", lemma: "feltesz" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemüvegét", g: "her glasses (object)", lemma: "szemüveg", parts: ["szemüveg", "é", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jól", g: "well", lemma: "jól" }
+      - { t: "megnézte", g: "looked at", lemma: "megnéz", parts: ["megnéz", "t", "e"] }
+      - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
+  - id: s13
+    hu: "Valami furcsa volt. Sándor mindenhol járt a világon, de minden bélyeg magyar volt."
+    en: "Something was strange. Sándor had been everywhere in the world, but every stamp was Hungarian."
+    tokens:
+      - { t: "Valami", g: "something", lemma: "valami" }
+      - { t: "furcsa", g: "strange", lemma: "furcsa" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "Sándor", g: "Sándor", name: true }
+      - { t: "mindenhol", g: "everywhere", lemma: "mindenhol" }
+      - { t: "járt", g: "had been", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "világon", g: "in the world", lemma: "világ", parts: ["világ", "on"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "bélyeg", g: "stamp", lemma: "bélyeg" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "volt", g: "was", lemma: "van" }
+  - id: s14
+    hu: "Aztán a betűket nézte. Ezt a szép, nagy „K” betűt a „Kedves” szóban már látta valahol."
+    en: "Then she looked at the letters. She had already seen this beautiful, big \"K\" in the word \"Kedves\" (Dear) somewhere."
+    tokens:
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "betűket", g: "letters of the alphabet (object)", lemma: "betű", parts: ["betű", "k", "et"] }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "nagy", g: "big", lemma: "nagy" }
+      - { t: "K", g: "K", lemma: "K" }
+      - { t: "betűt", g: "letter (object)", lemma: "betű", parts: ["betű", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "szóban", g: "in the word", lemma: "szó", parts: ["szó", "ban"] }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "látta", g: "she had seen", lemma: "lát", parts: ["lát", "t", "a"] }
+      - { t: "valahol", g: "somewhere", lemma: "valahol" }
+  - id: s15
+    hu: "Kinyitotta a fiókot, és elővett egy régi papírt: „Kedves Vera néni! A csomag a kapu mögött van. Tamás, a postás”"
+    en: "She opened the drawer and took out an old piece of paper: \"Dear Auntie Vera, The parcel is behind the gate. Tamás, the postman\""
+    tokens:
+      - { t: "Kinyitotta", g: "she opened", lemma: "kinyit", parts: ["Kinyit", "ott", "a"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "fiókot", g: "drawer (object)", lemma: "fiók", parts: ["fiók", "ot"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "elővett", g: "she took out", lemma: "elővesz", checked: "elő (out, forward) and vesz (to take): to take out" }
+      - { t: "egy", g: "an", lemma: "egy" }
+      - { t: "régi", g: "old", lemma: "régi" }
+      - { t: "papírt", g: "paper (object)", lemma: "papír", parts: ["papír", "t"] }
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "csomag", g: "parcel", lemma: "csomag" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapu", g: "gate", lemma: "kapu" }
+      - { t: "mögött", g: "behind", lemma: "mögött" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+  - id: s16
+    hu: "Vera néni hosszan nézte a két „K” betűt, aztán mosolyogni kezdett."
+    en: "Auntie Vera looked at the two \"K\"s for a long time. Then she began to smile."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "hosszan", g: "for a long time", lemma: "hosszan" }
+      - { t: "nézte", g: "looked at", lemma: "néz", parts: ["néz", "t", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "K", g: "K", lemma: "K" }
+      - { t: "betűt", g: "letters (object)", lemma: "betű", parts: ["betű", "t"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+      - { t: "mosolyogni", g: "to smile", lemma: "mosolyog", parts: ["mosolyog", "ni"] }
+      - { t: "kezdett", g: "began", lemma: "kezd", parts: ["kezd", "ett"] }
+  - id: s17
+    hu: "Másnap reggel a kapuban várta. Tamás kezében megint egy képeslap volt."
+    en: "The next morning she was waiting for him at the gate. There was a postcard in Tamás's hand again."
+    tokens:
+      - { t: "Másnap", g: "the next day", lemma: "másnap" }
+      - { t: "reggel", g: "in the morning", lemma: "reggel" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "kapuban", g: "in the gateway", lemma: "kapu", parts: ["kapu", "ban"] }
+      - { t: "várta", g: "she was waiting for him", lemma: "vár", parts: ["vár", "t", "a"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "kezében", g: "in his hand", lemma: "kéz" }
+      - { t: "megint", g: "again", lemma: "megint" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "volt", g: "there was", lemma: "van" }
+  - id: s18
+    hu: "– Jó reggelt, Sándor! – mondta Vera néni."
+    en: "\"Good morning, Sándor!\" said Auntie Vera."
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
+      - { t: "Sándor", g: "Sándor", name: true }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+  - id: s19
+    hu: "A postás arca piros lett. – Ne haragudjon! – mondta végül. – A nagyapám gyűjtötte ezeket a képeslapokat. Több száz van otthon, de soha senki nem írt rájuk semmit."
+    en: "The postman's face turned red. \"Please don't be angry!\" he said at last. \"My grandfather collected these postcards. There are several hundred at home, but nobody ever wrote anything on them.\""
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "postás", g: "postman", lemma: "postás" }
+      - { t: "arca", g: "his face", lemma: "arc", parts: ["arc", "a"] }
+      - { t: "piros", g: "red", lemma: "piros" }
+      - { t: "lett", g: "became", lemma: "lesz" }
+      - { t: "Ne", g: "don't", lemma: "ne" }
+      - { t: "haragudjon", g: "be angry (formal, with ne: don't)", lemma: "haragszik", parts: ["haragud", "j", "on"] }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "végül", g: "finally", lemma: "végül" }
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "nagyapám", g: "my grandfather", lemma: "nagyapa", parts: ["nagyapá", "m"] }
+      - { t: "gyűjtötte", g: "he collected", lemma: "gyűjt", parts: ["gyűjt", "ött", "e"] }
+      - { t: "ezeket", g: "these", lemma: "ez", parts: ["ez", "ek", "et"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "képeslapokat", g: "postcards (object)", lemma: "képeslap", parts: ["képeslap", "ok", "at"] }
+      - { t: "Több", g: "several (more than one)", lemma: "több" }
+      - { t: "száz", g: "hundred", lemma: "száz" }
+      - { t: "van", g: "there are", lemma: "van" }
+      - { t: "otthon", g: "at home", lemma: "otthon" }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "soha", g: "never", lemma: "soha" }
+      - { t: "senki", g: "nobody", lemma: "senki" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "írt", g: "wrote", lemma: "ír", parts: ["ír", "t"] }
+      - { t: "rájuk", g: "on them", lemma: "rá" }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s20
+    hu: "– Húsz éve szinte csak számlákat hozok önnek – tette hozzá. – Azt akartam, hogy egyszer valami szép is jöjjön."
+    en: "\"For twenty years I've brought you almost nothing but bills,\" he added. \"I wanted something nice to come for once.\""
+    tokens:
+      - { t: "Húsz", g: "twenty", lemma: "húsz" }
+      - { t: "éve", g: "for ... years", lemma: "év", parts: ["év", "e"] }
+      - { t: "szinte", g: "almost", lemma: "szinte" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "számlákat", g: "bills (object)", lemma: "számla", parts: ["számlá", "k", "at"] }
+      - { t: "hozok", g: "I've been bringing", lemma: "hoz", parts: ["hoz", "ok"] }
+      - { t: "önnek", g: "to you (polite)", lemma: "ön", parts: ["ön", "nek"] }
+      - { t: "tette", g: "put (with hozzá: added)", lemma: "tesz" }
+      - { t: "hozzá", g: "(part of the verb: added)", lemma: "hozzá" }
+      - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
+      - { t: "akartam", g: "I wanted", lemma: "akar", parts: ["akar", "t", "am"] }
+      - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
+      - { t: "egyszer", g: "once", lemma: "egyszer" }
+      - { t: "valami", g: "something", lemma: "valami" }
+      - { t: "szép", g: "nice (beautiful)", lemma: "szép" }
+      - { t: "is", g: "too", lemma: "is" }
+      - { t: "jöjjön", g: "come", lemma: "jön" }
+  - id: s21
+    hu: "Vera néni sokáig nem szólt semmit. – És maga járt már a tengernél? – kérdezte aztán."
+    en: "Auntie Vera said nothing for a long time. \"And have you ever been to the sea?\" she then asked."
+    tokens:
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "sokáig", g: "for a long time", lemma: "sokáig" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "szólt", g: "said", lemma: "szól", parts: ["szól", "t"] }
+      - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "maga", g: "you (formal)", lemma: "maga", pos: "pron" }
+      - { t: "járt", g: "have (you) been (formal)", lemma: "jár", parts: ["jár", "t"] }
+      - { t: "már", g: "ever (already)", lemma: "már" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tengernél", g: "at the sea", lemma: "tenger", parts: ["tenger", "nél"] }
+      - { t: "kérdezte", g: "she asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
+      - { t: "aztán", g: "then", lemma: "aztán" }
+  - id: s22
+    hu: "– Én? Soha – mondta Tamás. – Csak ezt a falut és a két szomszéd falut ismerem."
+    en: "\"Me? Never,\" said Tamás. \"I only know this village and the two neighbouring villages.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "Soha", g: "never", lemma: "soha" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "Csak", g: "only", lemma: "csak" }
+      - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falut", g: "village (object)", lemma: "falu", parts: ["falu", "t"] }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "két", g: "two", lemma: "két" }
+      - { t: "szomszéd", g: "neighbouring", lemma: "szomszéd", pos: "adj" }
+      - { t: "falut", g: "village (object)", lemma: "falu", parts: ["falu", "t"] }
+      - { t: "ismerem", g: "I know", lemma: "ismer", parts: ["ismer", "em"] }
+  - id: s23
+    hu: "– Én sem jártam még ott – mondta Vera néni. – De van egy jó térképem."
+    en: "\"I haven't been there yet, either,\" said Auntie Vera. \"But I have a good map.\""
+    tokens:
+      - { t: "Én", g: "I", lemma: "én" }
+      - { t: "sem", g: "not (either)", lemma: "sem" }
+      - { t: "jártam", g: "I have been", lemma: "jár", parts: ["jár", "t", "am"] }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "ott", g: "there", lemma: "ott" }
+      - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "néni", g: "Auntie", lemma: "néni" }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "van", g: "there is (I have)", lemma: "van" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "térképem", g: "my map", lemma: "térkép", parts: ["térkép", "em"] }
+  - id: s24
+    hu: "Júniusban a falu egy hétig nem kapott levelet. Aztán minden házba egyszerre érkezett egy képeslap. Kék tenger volt rajta és egy fehér hajó."
+    en: "In June the village got no letters for a week. Then a postcard came to every house at the same time. It showed a blue sea and a white ship."
+    tokens:
+      - { t: "Júniusban", g: "in June", lemma: "június", parts: ["Június", "ban"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "falu", g: "village", lemma: "falu" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "hétig", g: "for (a) week", lemma: "hét", parts: ["hét", "ig"] }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "kapott", g: "got", lemma: "kap", parts: ["kap", "ott"] }
+      - { t: "levelet", g: "letter (object)", lemma: "levél" }
+      - { t: "Aztán", g: "then", lemma: "aztán" }
+      - { t: "minden", g: "every", lemma: "minden" }
+      - { t: "házba", g: "to (every) house", lemma: "ház", parts: ["ház", "ba"] }
+      - { t: "egyszerre", g: "at the same time", lemma: "egyszerre" }
+      - { t: "érkezett", g: "arrived", lemma: "érkezik", parts: ["érkez", "ett"] }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "képeslap", g: "postcard", lemma: "képeslap" }
+      - { t: "Kék", g: "blue", lemma: "kék" }
+      - { t: "tenger", g: "sea", lemma: "tenger" }
+      - { t: "volt", g: "was", lemma: "van" }
+      - { t: "rajta", g: "on it", lemma: "rajta", pos: "pron" }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "fehér", g: "white", lemma: "fehér" }
+      - { t: "hajó", g: "ship", lemma: "hajó" }
+  - id: s25
+    hu: "„Kedves szomszédok! Itt tényleg mindig süt a nap. Delfint még nem láttunk, de Tamás már kétszer elvesztette a sapkáját. Üdvözlettel: Vera és Sándor”"
+    en: "\"Dear neighbours, It really is always sunny here. We haven't seen any dolphins yet, but Tamás has already lost his hat twice. Best wishes, Vera and Sándor\""
+    tokens:
+      - { t: "Kedves", g: "dear", lemma: "kedves" }
+      - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "tényleg", g: "really", lemma: "tényleg" }
+      - { t: "mindig", g: "always", lemma: "mindig" }
+      - { t: "süt", g: "is shining", lemma: "süt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "nap", g: "sun", lemma: "nap" }
+      - { t: "Delfint", g: "dolphin (object)", lemma: "delfin", parts: ["Delfin", "t"] }
+      - { t: "még", g: "yet", lemma: "még" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "láttunk", g: "we have seen", lemma: "lát", parts: ["lát", "t", "unk"] }
+      - { t: "de", g: "but", lemma: "de" }
+      - { t: "Tamás", g: "Tamás", name: true }
+      - { t: "már", g: "already", lemma: "már" }
+      - { t: "kétszer", g: "twice", lemma: "kétszer" }
+      - { t: "elvesztette", g: "he has lost", lemma: "elveszt", parts: ["elveszt", "ett", "e"] }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapkáját", g: "his hat (object)", lemma: "sapka", parts: ["sapká", "já", "t"] }
+      - { t: "Üdvözlettel", g: "best wishes (with greetings)", lemma: "üdvözlet", parts: ["Üdvözlet", "tel"] }
+      - { t: "Vera", g: "Vera", name: true }
+      - { t: "és", g: "and", lemma: "és" }
+      - { t: "Sándor", g: "Sándor", name: true }
+  - id: s26
+    hu: "A bélyeg ezúttal nem magyar volt."
+    en: "This time the stamp was not Hungarian."
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "bélyeg", g: "stamp", lemma: "bélyeg" }
+      - { t: "ezúttal", g: "this time", lemma: "ezúttal" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "magyar", g: "Hungarian", lemma: "magyar" }
+      - { t: "volt", g: "was", lemma: "van" }
+questions:
+  - id: "q1"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Ki hozza a képeslapokat Vera néninek?"
+      options: ["A fia", "A postás", "Egy régi barát"]
+      correctIndex: 1
+  - id: "q2"
+    type: "dropdown"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Mind a tizenkét képeslapon ___ bélyeg volt."
+      options: ["régi", "magyar", "kék"]
+      correct: "magyar"
+  - id: "q3"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért írt Tamás képeslapokat?"
+      options: ["Mert valami szépet akart adni Vera néninek.", "Mert sokat utazott.", "Mert Vera néni megkérte rá."]
+      correctIndex: 0
+  - id: "q4"
+    type: "mcq"
+    lang: { prompt: "hu", options: "hu" }
+    payload:
+      prompt: "Miért nem kapott a falu egy hétig levelet?"
+      options: ["Mert a postás beteg volt.", "Mert senki sem írt.", "Mert a postás a tengernél volt."]
+      correctIndex: 2
+phrases:
+  - { n: 1, hu: "Ne haragudjon!", en: "Please don't be angry! (formal)" }
+  - { n: 2, hu: "Itt mindig süt a nap.", en: "It is always sunny here." }
+  - { n: 3, hu: "Én sem jártam még ott.", en: "I haven't been there yet, either." }
