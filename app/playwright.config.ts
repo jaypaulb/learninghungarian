@@ -15,7 +15,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     { name: 'firefox', use: { browserName: 'firefox' }, testMatch: ['story-audio.spec.ts', 'offline-audio.spec.ts'] },
-    { name: 'firefox-account', use: { browserName: 'firefox' }, testMatch: 'offline.spec.ts', grep: /an account that (signs in while the site is slow|changes its language)/ }
+    { name: 'firefox-account', use: { browserName: 'firefox' }, testMatch: 'offline.spec.ts', grep: /an account that (signs in while the site is slow|changes its language)|the list of saved pages goes/ }
   ],
   use: {
     baseURL: process.env.SMOKE_BASE_URL ?? 'http://localhost:3000',

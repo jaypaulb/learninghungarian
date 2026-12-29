@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { megabytes, placesOf, filesIn } from './audio';
-import { fallbackPage, savedPage } from './fallback';
+import { askPage, fallbackPage, savedPage } from './fallback';
 import { part } from './range';
 
 describe('recordings of a page', () => {
@@ -77,4 +77,11 @@ it('a saved page in another language than the one chosen says so, in the one cho
   expect(savedPage({ html }, 'en')).toBe(html); // from before there was a choice
   expect(savedPage({ html, lang: 'de' }, 'en')).toMatch(/<body class="a"><aside id="saved-in" lang="en"[^>]*>\s*<div[^>]*><p>This page was saved in German\. [^<]*<\/p><\/div>\s*<\/aside><div>Zahlen/);
   expect(savedPage({ html }, 'de')).toMatch(/<aside id="saved-in" lang="de".*Diese Seite wurde auf Englisch gespeichert\..*Machine-translated/s);
+});
+
+it('the page that asks has its own message in each language, and English without scripts', () => {
+  const page = askPage();
+  expect(page).toMatch(/<noscript><main lang="en"/);
+  expect(page).toMatch(/<template lang="en"><main lang="en"[^>]*>\s*<h1>This needs a connection/);
+  expect(page).toMatch(/<template lang="de"><main lang="de"[^>]*>\s*<h1>Dafür brauchst du eine Verbindung.*Machine-translated/s);
 });

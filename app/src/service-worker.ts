@@ -7,7 +7,7 @@
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { build, version } from '$service-worker';
 import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
+import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
@@ -40,8 +40,8 @@ async function tidy(activating = false) {
   for (const name of await caches.keys()) if (name.startsWith(SHELL) && !needed.has(name)) await caches.delete(name);
 }
 
-const html = (body: string, status = 200) =>
-  new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+const html = (body: string, status = 200, headers = {}) =>
+  new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
 
 const stored = () => all('pages').catch(() => []);
 
@@ -49,7 +49,9 @@ const stored = () => all('pages').catch(() => []);
 async function savedFor(owner: string | null, lang: string, path: string): Promise<Response> {
   const mine = (await stored()).filter((p) => p.owner === owner);
   const copy = mine.find((p) => p.path === path);
-  return copy ? html(savedPage(copy, lang)) : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css')), lang), 503);
+  return copy
+    ? html(savedPage(copy, lang), 200, { [SAVED_ANSWER]: 'copy' })
+    : html(fallbackPage(mine, shell.filter((f) => f.endsWith('.css')), lang), 503, { [SAVED_ANSWER]: 'list' });
 }
 
 async function page(request: Request, path: string): Promise<Response> {

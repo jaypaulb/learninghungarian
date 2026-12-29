@@ -586,6 +586,76 @@ test.describe('a site that changes', () => {
     expect(await page.content()).not.toContain(address);
   });
 
+  for (const [lang, where, heading, tryAgain] of [
+    ['en', '', 'This needs a connection', 'Try again'],
+    ['de', ', in German', 'Dafür brauchst du eine Verbindung', 'Noch einmal versuchen']
+  ]) {
+    /** As if the language had been chosen in another tab. */
+    const chosen = () => ({ name: 'lh_lang', value: lang, url });
+
+    test(`the list of saved pages goes when the account changes in another tab${where}`, async ({ page, context }) => {
+      await signUp(page);
+      const mine = (await context.cookies(url)).find((c) => c.name === 'lh_account')!.value;
+      await save(page, url + LESSON);
+      await context.addCookies([chosen()]);
+      down = true;
+      await page.goto(`${url}/about`, { waitUntil: 'load' });
+      const title = page.getByText('Pipeline smoke test');
+      await expect(title).toBeVisible();
+      for (const event of ['focus', 'pageshow', 'visibilitychange'])
+        for (const [value, titles] of [['someone-else', 0], [mine, 1]] as const) {
+          await context.addCookies([{ name: 'lh_account', value, url }]);
+          await page.evaluate((name) => void (name === 'visibilitychange' ? document : window).dispatchEvent(new Event(name)), event);
+          await expect(title).toHaveCount(titles);
+          await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        }
+    });
+
+    test(`an address with two slashes does not bring in the page of another site${where}`, async ({ page, context, browser }) => {
+      const asked: string[] = [];
+      const other = createServer((req, res) => {
+        asked.push(`${req.method} ${req.url}`);
+        res.writeHead(200, { 'content-type': 'text/html', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'x-saved-for, x-saved-in' });
+        res.end("<h1>Another site</h1><script>window.name = 'was here'</script>");
+      });
+      await new Promise<void>((resolve) => other.listen(0, '127.0.0.1', resolve));
+      try {
+        const path = `//127.0.0.1:${(other.address() as AddressInfo).port}/x`;
+        await save(page, url + LESSON);
+        await context.addCookies([chosen()]);
+        down = true;
+        const ask = await (await page.goto(url + path, { waitUntil: 'load' }))!.text();
+        await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+        expect(await page.evaluate(() => window.name)).toBe('');
+        expect(asked).toEqual([]);
+
+        // The same page where no worker answers it: what comes from the network is not written either.
+        const without = await browser.newContext({ serviceWorkers: 'block' });
+        await without.addCookies([chosen()]);
+        const alone = await without.newPage();
+        for (const answer of ['unmarked', 'none']) {
+          await alone.route('**/*', (route) =>
+            route.request().isNavigationRequest()
+              ? route.fulfill({ contentType: 'text/html', body: ask })
+              : answer === 'none'
+                ? route.abort()
+                : route.fulfill({ contentType: 'text/html', body: "<h1>Another site</h1><script>window.name = 'was here'</script>" })
+          );
+          await alone.goto(`${url}/about`);
+          await expect(alone.getByRole('heading', { name: heading })).toBeVisible();
+          await expect(alone.getByRole('link', { name: tryAgain })).toBeVisible();
+          await expect(alone.locator('html')).toHaveAttribute('lang', lang);
+          expect(await alone.evaluate(() => window.name)).toBe('');
+          await alone.unrouteAll();
+        }
+        await without.close();
+      } finally {
+        other.closeAllConnections();
+        other.close();
+      }
+    });
+  }
+
   test('a saved lesson is saved again when its content has a new version', async ({ page, context }) => {
     await save(page, url + LESSON);
     const changed = 'Pipeline smoke test, second version';
@@ -684,6 +754,12 @@ test.describe('a site that changes', () => {
     await expect(page.getByRole('main')).not.toContainText(/connection|saved/i);
     await shots(page, 'Z05', 'not-saved');
     await expectNoA11yViolations(page);
+    // The list follows a choice made in another tab.
+    for (const [lang, heading] of [['en', 'This needs a connection'], ['de', 'Dafür brauchst du eine Verbindung']]) {
+      await context.addCookies([{ name: 'lh_lang', value: lang, url }]);
+      await page.evaluate(() => void window.dispatchEvent(new Event('focus')));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    }
     await page.getByRole('link', { name: GERMAN }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
     await expect(savedIn(page)).toHaveCount(0);
