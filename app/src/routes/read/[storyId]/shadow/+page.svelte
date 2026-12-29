@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import SentenceAudio from '$lib/read/SentenceAudio.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { startRecording, type Recording } from '$lib/speech/record';
+  import SentenceAudio from '#lib/read/SentenceAudio.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { startRecording, type Recording } from '#lib/speech/record.ts';
 
   let { data } = $props();
   const story = $derived(data.story);

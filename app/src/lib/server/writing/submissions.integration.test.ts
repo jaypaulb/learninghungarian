@@ -1,21 +1,21 @@
 import { randomUUID } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aiAvailable, AiUnavailableError, chat } from '$lib/server/ai/provider';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { exportUserData } from '$lib/server/db/user-data';
-import { spell } from '$lib/server/nlp/client';
-import { DAILY_SUBMISSIONS } from '$lib/writing';
+import { aiAvailable, AiUnavailableError, chat } from '#lib/server/ai/provider.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { exportUserData } from '#lib/server/db/user-data.ts';
+import { spell } from '#lib/server/nlp/client.ts';
+import { DAILY_SUBMISSIONS } from '#lib/writing.ts';
 import { PROMPTS } from './prompts';
 import { getSubmission, SubmissionLimitError, submissionsToday, submitWriting } from './submissions';
 
-vi.mock('$lib/server/ai/provider', async (original) => ({
-  ...(await original<typeof import('$lib/server/ai/provider')>()),
+vi.mock('#lib/server/ai/provider.ts', async (original) => ({
+  ...(await original<typeof import('#lib/server/ai/provider.ts')>()),
   aiAvailable: vi.fn(),
   chat: vi.fn()
 }));
-vi.mock('$lib/server/nlp/client', () => ({ spell: vi.fn() }));
+vi.mock('#lib/server/nlp/client.ts', () => ({ spell: vi.fn() }));
 
 const prompt = PROMPTS.find((p) => p.id === 'b1-friend-advice')!;
 const TEXT = 'Én látok a ház. Nagyon szep.';

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { callsByJob, metered, QuotaError } from './metering';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
 import { sql } from 'drizzle-orm';
 
 describe.skipIf(!process.env.DATABASE_URL)('ai metering', () => {

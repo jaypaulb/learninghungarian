@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import SearchBox from '$lib/dictionary/SearchBox.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import SearchBox from '#lib/dictionary/SearchBox.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   const missing = $derived(page.status === 404);
   const word = $derived((page.params.lemma ?? '').slice(0, 100));

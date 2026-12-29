@@ -1,15 +1,15 @@
 <script lang="ts">
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import LateNotice from '$lib/exams/LateNotice.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import LateNotice from '#lib/exams/LateNotice.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import { page } from '$app/state';
-  import { minutesLabel } from '$lib/engine/exam-rules';
-  import { EXAM_NOTES } from '$lib/exams/labels';
-  import ExamSection from '$lib/exams/ExamSection.svelte';
-  import { RUN_TEXT } from '$lib/exams/run-text';
-  import SectionList from '$lib/exams/SectionList.svelte';
-  import { TRACKS, trackOf } from '$lib/exams/tracks';
-  import SpeakingSection from '$lib/exams/SpeakingSection.svelte';
+  import { minutesLabel } from '#lib/engine/exam-rules.ts';
+  import { EXAM_NOTES } from '#lib/exams/labels.ts';
+  import ExamSection from '#lib/exams/ExamSection.svelte';
+  import { RUN_TEXT } from '#lib/exams/run-text.ts';
+  import SectionList from '#lib/exams/SectionList.svelte';
+  import { TRACKS, trackOf } from '#lib/exams/tracks.ts';
+  import SpeakingSection from '#lib/exams/SpeakingSection.svelte';
 
   let { data } = $props();
   // The exams with a track are only in Hungarian, so their mocks are too while they are sat.

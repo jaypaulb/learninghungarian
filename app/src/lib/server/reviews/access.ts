@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { isAdminEmail } from '$lib/server/feedback/admin';
-import type { User } from '$lib/server/db/schema';
+import { isAdminEmail } from '#lib/server/feedback/admin.ts';
+import type { User } from '#lib/server/db/schema.ts';
 
 // `user` is the row read from the database for this request (auth/resolve-user.ts), never anything
 // the browser sends, so a role that is taken away is gone with the next request.

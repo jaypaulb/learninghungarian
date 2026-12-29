@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Endings from '$lib/content/Endings.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import Endings from '#lib/content/Endings.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
 
   let query = $state('');

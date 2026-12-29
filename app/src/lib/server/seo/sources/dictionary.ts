@@ -1,7 +1,7 @@
 import { and, asc, countDistinct, isNotNull, isNull } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictEntries } from '$lib/server/db/schema';
-import { entryPath } from '$lib/word/entry';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries } from '#lib/server/db/schema.ts';
+import { entryPath } from '#lib/word/entry.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // The search page, then every spelling with a level: `indexable` in dict/page.ts. Words of one spelling share a page.

@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { submitFeedback, FeedbackError } from '$lib/server/feedback/submit';
+import { submitFeedback, FeedbackError } from '#lib/server/feedback/submit.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, /* i18n */ 'Not signed in');

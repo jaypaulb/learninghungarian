@@ -1,8 +1,8 @@
 // What a word sounds like (W12): its recording and its first example sentence, for the popover and
 // the word page. A Commons recording and a Tatoeba sentence are shown with their credit, always.
 import { inArray } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictAudio } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictAudio } from '#lib/server/db/schema.ts';
 import { dictionaryClip, examplesFor } from './examples';
 
 export type HeadwordClip = { src: string; credit: { author: string; licence: string; sourceUrl: string } | null };

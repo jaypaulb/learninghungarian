@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
-import { english } from '$lib/i18n';
-import { getDb } from '$lib/server/db';
-import { users, type User } from '$lib/server/db/schema';
+import { english } from '#lib/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { users, type User } from '#lib/server/db/schema.ts';
 import { hashPassword, PASSWORD_MAX, PASSWORD_MIN } from './password';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

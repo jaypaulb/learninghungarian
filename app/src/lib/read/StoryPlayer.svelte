@@ -7,7 +7,7 @@
   clip by itself, but may refuse a new element.
 -->
 <script module lang="ts">
-  import { forVoice, voice, withBase, type Voice } from '$lib/voice';
+  import { forVoice, voice, withBase, type Voice } from '#lib/voice.ts';
 
   export type StoryAudio = {
     current: number; // the sentence that plays, or that Play starts from; -1 for none
@@ -26,8 +26,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import * as env from '$app/env/public';
-  import { savedHere } from '$lib/offline/status';
-  import type { Times } from '$lib/server/stories/timings';
+  import { savedHere } from '#lib/offline/status.ts';
+  import type { Times } from '#lib/server/stories/timings.ts';
   import { spokenAt } from './timings';
   import PlayIcon from './PlayIcon.svelte';
 

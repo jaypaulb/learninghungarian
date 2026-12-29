@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import { describe, expect, it } from 'vitest';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { contentTypes } from '../../../../scripts/content-types.mjs';
 import { syncReviewItems } from '../../../../scripts/review-items.mjs';
 import { parseUsual, placeForms, USUAL_FILE } from '../../../../scripts/dict/usual.mjs';

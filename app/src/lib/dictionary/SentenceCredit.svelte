@@ -1,6 +1,6 @@
 <!-- The credit a Tatoeba sentence and its translation need wherever either is shown (docs/licences.md). -->
 <script lang="ts">
-  import type { examplesFor } from '$lib/server/dict/examples';
+  import type { examplesFor } from '#lib/server/dict/examples.ts';
 
   type Example = Awaited<ReturnType<typeof examplesFor>>[number];
   let {

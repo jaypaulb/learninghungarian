@@ -1,11 +1,11 @@
 <!-- Example sentences of a word. The licence asks for the whole credit beside every one, in both languages. -->
 <script lang="ts">
   import { page } from '$app/state';
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import type { WordSection } from '$lib/server/dict/page';
-  import { entryPath } from '$lib/word/entry';
-  import HuText from '$lib/word/HuText.svelte';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import type { WordSection } from '#lib/server/dict/page.ts';
+  import { entryPath } from '#lib/word/entry.ts';
+  import HuText from '#lib/word/HuText.svelte';
   import SentenceCredit from './SentenceCredit.svelte';
 
   let { examples, lemma }: { examples: WordSection['examples']; lemma: string } = $props();

@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { cleanEmail, findByEmail } from '$lib/server/auth/credentials';
-import { useRecoveryCode } from '$lib/server/auth/recovery-codes';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { createSession, grantProof } from '$lib/server/auth/session';
+import { cleanEmail, findByEmail } from '#lib/server/auth/credentials.ts';
+import { useRecoveryCode } from '#lib/server/auth/recovery-codes.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { createSession, grantProof } from '#lib/server/auth/session.ts';
 
 export const load: PageServerLoad = ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');

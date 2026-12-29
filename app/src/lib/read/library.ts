@@ -1,5 +1,5 @@
 // The library page at /read: what its address may ask for, and which story to offer next.
-import type { StorySeries } from '$lib/engine/story';
+import type { StorySeries } from '#lib/engine/story.ts';
 
 /** The series' names on the page, in the order they are shown within a level. */
 export const SERIES: Record<StorySeries, string> = {

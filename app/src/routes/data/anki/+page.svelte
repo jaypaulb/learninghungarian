@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
-  import { COURSE_NOTICE } from '$lib/content/notice';
-  import { COURSE_LEVELS, LEVELS } from '$lib/placement';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { COURSE_NOTICE } from '#lib/content/notice.ts';
+  import { COURSE_LEVELS, LEVELS } from '#lib/placement.ts';
 </script>
 
 <Meta title="Hungarian flashcards for Anki · Magyarul" path="/data/anki"

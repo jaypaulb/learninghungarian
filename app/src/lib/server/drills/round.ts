@@ -1,7 +1,7 @@
 import { and, desc, eq, gte, sql } from 'drizzle-orm';
-import type { DrillItem } from '$lib/drills/types';
-import { getDb } from '$lib/server/db';
-import { attemptLog } from '$lib/server/db/schema';
+import type { DrillItem } from '#lib/drills/types.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { attemptLog } from '#lib/server/db/schema.ts';
 import { drillItems, shuffle } from './items';
 
 const LOOK_BACK_MS = 30 * 864e5;

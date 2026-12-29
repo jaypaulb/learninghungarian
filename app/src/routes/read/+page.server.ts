@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { matches, readFilters, startHere } from '$lib/read/library';
-import { pasteAvailable } from '$lib/server/read/paste';
-import { verifiedOwners } from '$lib/server/reviews/status';
-import { knownShares, listStories } from '$lib/server/stories/stories';
+import { matches, readFilters, startHere } from '#lib/read/library.ts';
+import { pasteAvailable } from '#lib/server/read/paste.ts';
+import { verifiedOwners } from '#lib/server/reviews/status.ts';
+import { knownShares, listStories } from '#lib/server/stories/stories.ts';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
   const userId = locals.user?.id ?? null;

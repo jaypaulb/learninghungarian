@@ -1,6 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
 
 export const listReviewers = async () =>
   (await getDb().select({ email: users.email }).from(users).where(eq(users.role, 'reviewer')).orderBy(asc(users.email))).map(

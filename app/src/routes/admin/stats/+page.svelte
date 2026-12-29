@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   let { data } = $props();
   const share = (back: number | null, of: number) => (back === null ? '·' : `${Math.round((back / of) * 100)}% (${back})`);
 </script>

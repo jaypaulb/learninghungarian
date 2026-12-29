@@ -4,10 +4,10 @@
 </script>
 
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import * as env from '$app/env/public';
-  import { voice, forVoice, withBase } from '$lib/voice';
-  import { savedHere } from '$lib/offline/status';
+  import { voice, forVoice, withBase } from '#lib/voice.ts';
+  import { savedHere } from '#lib/offline/status.ts';
   import AudioFailed from './AudioFailed.svelte';
   // compact: icon only, for tables with dozens of buttons; the area to touch is 44 px, larger than what shows
   // oneVoice: play this very file, whichever voice the visitor chose

@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { exerciseProgress, lessonProgress, users } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { exerciseProgress, lessonProgress, users } from '#lib/server/db/schema.ts';
 import { getPlacement, getTicks, savePlacement, setTick } from './placement';
 
 const RUN = Boolean(process.env.DATABASE_URL);

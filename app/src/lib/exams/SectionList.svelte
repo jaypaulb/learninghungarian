@@ -1,6 +1,6 @@
 <script lang="ts">
   // What the paper holds and how it is passed, before it is sat.
-  import { minutesLabel, points, type outline, type PassRule } from '$lib/engine/exam-rules';
+  import { minutesLabel, points, type outline, type PassRule } from '#lib/engine/exam-rules.ts';
 
   let {
     sections,

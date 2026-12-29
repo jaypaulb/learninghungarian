@@ -1,5 +1,5 @@
-import { TRACKS } from '$lib/exams/tracks';
-import { topicsOf } from '$lib/server/exams/cultural';
+import { TRACKS } from '#lib/exams/tracks.ts';
+import { topicsOf } from '#lib/server/exams/cultural.ts';
 import { registerSitemapSource } from '../sitemap';
 
 const pages = Object.keys(TRACKS).flatMap((track) => {

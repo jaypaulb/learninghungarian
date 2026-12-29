@@ -1,9 +1,9 @@
 import { error, json } from '@sveltejs/kit';
 import { inArray } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { getDb } from '$lib/server/db';
-import { lessons } from '$lib/server/db/schema';
-import { isLang, titlesOf } from '$lib/server/i18n';
+import { getDb } from '#lib/server/db/index.ts';
+import { lessons } from '#lib/server/db/schema.ts';
+import { isLang, titlesOf } from '#lib/server/i18n.ts';
 
 /** `?lang=de&lesson=<id>&lesson=<id>`: the lessons' titles in that language, by id, null for one that is not translated. For a Today session begun in another language. */
 export const GET: RequestHandler = async ({ locals, url, setHeaders }) => {

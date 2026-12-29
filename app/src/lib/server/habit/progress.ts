@@ -2,13 +2,13 @@
 import { and, asc, eq, gte, isNotNull, isNull, lt, ne, sql } from 'drizzle-orm';
 import { parse } from 'yaml';
 import skillsYaml from '../../../../content/skills.yaml?raw';
-import { isSwitchedOff } from '$lib/features';
-import { dayOf, habit, mondayOf, plusDays } from '$lib/habit/days';
-import { getDb } from '$lib/server/db';
-import { drills, lessonProgress, lessons, modules, userDaily, userSkillState, userSrsState, userStoryProgress, srsItems, dictEntries } from '$lib/server/db/schema';
-import { CAN_DO, getTicks, publishedLessons } from '$lib/server/placement';
-import { getSetting, setSetting } from '$lib/server/settings';
-import { knownEntryIds } from '$lib/server/words/state';
+import { isSwitchedOff } from '#lib/features.ts';
+import { dayOf, habit, mondayOf, plusDays } from '#lib/habit/days.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills, lessonProgress, lessons, modules, userDaily, userSkillState, userSrsState, userStoryProgress, srsItems, dictEntries } from '#lib/server/db/schema.ts';
+import { CAN_DO, getTicks, publishedLessons } from '#lib/server/placement.ts';
+import { getSetting, setSetting } from '#lib/server/settings.ts';
+import { knownEntryIds } from '#lib/server/words/state.ts';
 
 export const GOALS = [5, 10, 20, 30];
 export const getGoal = (userId: string) => getSetting(userId, 'dailyGoalMinutes', 10);

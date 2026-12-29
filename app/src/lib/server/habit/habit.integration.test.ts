@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { asc, eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { srsItems, stories, userDaily } from '$lib/server/db/schema';
-import { logEvent } from '$lib/server/progress/attempt-log';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { recordDrillAnswer } from '$lib/server/drills/record';
-import { drillItems } from '$lib/server/drills/items';
-import { saveReading } from '$lib/server/stories/stories';
-import { addCard } from '$lib/server/words/state';
-import { setTick } from '$lib/server/placement';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { srsItems, stories, userDaily } from '#lib/server/db/schema.ts';
+import { logEvent } from '#lib/server/progress/attempt-log.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
+import { recordDrillAnswer } from '#lib/server/drills/record.ts';
+import { drillItems } from '#lib/server/drills/items.ts';
+import { saveReading } from '#lib/server/stories/stories.ts';
+import { addCard } from '#lib/server/words/state.ts';
+import { setTick } from '#lib/server/placement.ts';
 import { addDays } from './test-days';
 import { grammarPoints, habitToday, progressOf, weekCard } from './progress';
 
@@ -115,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
     await getDb().insert(srsItems).values({ id: card, kind: 'vocab', payload: { front: 'alma', back: 'apple' } }).onConflictDoNothing();
     await getDb().transaction((tx) => addCard(tx, me.id, card));
     await addDays(me.id, { '2026-03-10': 90, '2026-03-12': 150, '2026-03-02': 999 }, { stories: 1 });
-    const { scheduleReview } = await import('$lib/server/progress/schedule-review');
+    const { scheduleReview } = await import('#lib/server/progress/schedule-review.ts');
     await getDb().transaction((tx) =>
       scheduleReview(tx, me.id, card, { skill: 'reading', modality: 'text', direction: 'recognition' }, 3, randomUUID(), new Date('2026-03-12T10:00:00Z'))
     );
@@ -127,7 +127,7 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
 
   it('gives the numbers of the progress page', async () => {
     for (let i = 0; i < 6; i++) await recordAttempt(me.id, 'a1-smoke-test-ex1', 'correct');
-    await setTick(me.id, (await import('$lib/server/placement')).CAN_DO[0].statements[0].id, true);
+    await setTick(me.id, (await import('#lib/server/placement.ts')).CAN_DO[0].statements[0].id, true);
     await addDays(me.id, { '2020-01-01': 120 });
     const progress = await progressOf(me.id);
     expect(progress.minutes).toEqual({ week: 6, total: 8 });
@@ -138,7 +138,7 @@ describe.skipIf(!process.env.DATABASE_URL)('activity and progress', () => {
   });
 
   it('names the weakest grammar points that have a drill, and never one point twice', async () => {
-    const { updateSkills } = await import('$lib/server/progress/skills');
+    const { updateSkills } = await import('#lib/server/progress/skills.ts');
     await getDb().transaction(async (tx) => {
       for (let i = 0; i < 5; i++) await updateSkills(tx, me.id, ['accusative'], 'wrong', new Date());
       await updateSkills(tx, me.id, ['dative'], 'wrong', new Date()); // too few answers to mean anything

@@ -1,8 +1,8 @@
 // What follows a story: its questions, and its new words and phrases with their review cards.
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictEntries, exercises, stories, storyLemmas, userSrsState } from '$lib/server/db/schema';
-import { addCard, deckItem, wordStates, type WordState } from '$lib/server/words/state';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, exercises, stories, storyLemmas, userSrsState } from '#lib/server/db/schema.ts';
+import { addCard, deckItem, wordStates, type WordState } from '#lib/server/words/state.ts';
 import { entryFor, live, sentencesOf } from './stories';
 
 /** `cardId` is null where there is nothing to review: the dictionary lacks the word, or its meaning. */

@@ -4,9 +4,9 @@
  * function runs in the transaction that stored what happened, so nothing sent twice counts twice.
  */
 import { eq, sql } from 'drizzle-orm';
-import { dayOf } from '$lib/habit/days';
-import { stories, userDaily } from '$lib/server/db/schema';
-import type { EventSource, Tx } from '$lib/server/progress/attempt-log';
+import { dayOf } from '#lib/habit/days.ts';
+import { stories, userDaily } from '#lib/server/db/schema.ts';
+import type { EventSource, Tx } from '#lib/server/progress/attempt-log.ts';
 
 export const ANSWER_MS = 60_000;
 export const REVIEW_MS = 15_000;

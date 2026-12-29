@@ -4,12 +4,12 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
-  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import { addGuestEvent, guestEvents } from '$lib/guest-progress';
-  import type { StoryEnding } from '$lib/server/stories/ending';
-  import WordList from '$lib/word/WordList.svelte';
+  import ExerciseHost from '#lib/engine/ExerciseHost.svelte';
+  import { sendAnswer, type AnswerEvent } from '#lib/engine/send-answer.ts';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import { addGuestEvent, guestEvents } from '#lib/guest-progress.ts';
+  import type { StoryEnding } from '#lib/server/stories/ending.ts';
+  import WordList from '#lib/word/WordList.svelte';
 
   let { storyId, ending, accountId }: { storyId: string; ending: StoryEnding; accountId?: string } = $props();
 

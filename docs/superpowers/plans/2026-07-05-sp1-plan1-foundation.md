@@ -449,11 +449,11 @@ Replace `app/src/routes/health/health.test.ts`:
 ```ts
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({
   checkDbConnection: vi.fn()
 }));
 
-import { checkDbConnection } from '$lib/server/db';
+import { checkDbConnection } from '#lib/server/db/index.ts';
 import { GET } from './+server';
 
 describe('GET /health', () => {
@@ -484,7 +484,7 @@ Replace `app/src/routes/health/+server.ts`:
 
 ```ts
 import { json } from '@sveltejs/kit';
-import { checkDbConnection } from '$lib/server/db';
+import { checkDbConnection } from '#lib/server/db/index.ts';
 
 export async function GET() {
   const dbOk = await checkDbConnection();

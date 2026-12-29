@@ -3,7 +3,7 @@
 // and are the same on every machine, whatever dictionary it holds.
 import tsv from '../../../../content/wordlists/levels.tsv?raw';
 import { LEVELS, parseLevels } from '../../../../scripts/dict/levels.mjs';
-import type { Level } from '$lib/placement';
+import type { Level } from '#lib/placement.ts';
 
 const rows = parseLevels(tsv);
 

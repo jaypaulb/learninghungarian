@@ -1,6 +1,6 @@
 <script lang="ts">
   // A recording with a limited number of plays. Each one is fetched, and counted, on the server.
-  import { voice } from '$lib/voice';
+  import { voice } from '#lib/voice.ts';
 
   let {
     url,

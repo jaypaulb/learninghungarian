@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { AiUnavailableError } from '$lib/server/ai/provider';
-import { metered } from '$lib/server/ai/metering';
+import { AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { metered } from '#lib/server/ai/metering.ts';
 import { POST } from './+server';
 
-vi.mock('$lib/server/ai/tutor', () => ({
+vi.mock('#lib/server/ai/tutor.ts', () => ({
   tutorReply: vi.fn(async () => {
     throw new AiUnavailableError();
   })
 }));
-vi.mock('$lib/server/ai/metering', () => ({
+vi.mock('#lib/server/ai/metering.ts', () => ({
   QuotaError: class extends Error {},
   metered: vi.fn((_user: string, _job: string, call: () => unknown) => call())
 }));

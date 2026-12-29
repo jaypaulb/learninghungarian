@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
   import { invalidateAll } from '$app/navigation';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { voice } from '$lib/voice';
-  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { voice } from '#lib/voice.ts';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '#lib/speech/record.ts';
   import {
     HUNGARIAN_LETTERS,
     isOver,
@@ -11,7 +11,7 @@
     MAX_LEARNER_CHARS,
     type Feedback,
     type Line
-  } from '$lib/conversation';
+  } from '#lib/conversation.ts';
 
   let { data } = $props();
   const s = $derived(data.scenario);

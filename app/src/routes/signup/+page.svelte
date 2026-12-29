@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { noteSignup } from '$lib/analytics';
-  import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '$lib/signup';
+  import { t } from '#lib/i18n.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { noteSignup } from '#lib/analytics.ts';
+  import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '#lib/signup.ts';
   import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
   let { data, form } = $props();

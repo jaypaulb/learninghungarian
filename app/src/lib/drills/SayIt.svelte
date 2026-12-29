@@ -2,10 +2,10 @@
   // After a sound pair: the learner says the word, and may get one hint. No mark, and nothing is kept.
   import { onDestroy } from 'svelte';
   import { page } from '$app/state';
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
-  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import { NEEDS_CONNECTION, offline } from '#lib/offline/status.ts';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '#lib/speech/record.ts';
   import type { DrillItem } from './types';
 
   let { word, other }: NonNullable<DrillItem['say']> = $props();

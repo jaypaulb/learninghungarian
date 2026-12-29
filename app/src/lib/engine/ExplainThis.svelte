@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
-  import { handOver } from '$lib/follow-up';
+  import { NEEDS_CONNECTION, offline } from '#lib/offline/status.ts';
+  import { handOver } from '#lib/follow-up.ts';
 
   // `saved` settles when the answer has reached the server, which explains only answered exercises.
   let { exerciseId, answer, result, saved }: { exerciseId: string; answer: string; result: 'wrong' | 'accent'; saved?: Promise<unknown> } = $props();

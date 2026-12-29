@@ -1,7 +1,7 @@
 <script lang="ts">
   // A question as it is asked in an exam: it takes an answer and says nothing about it.
-  import Match from '$lib/engine/components/Match.svelte';
-  import { MAX_ANSWER, points, type Answer, type PublicItem } from '$lib/engine/exam-rules';
+  import Match from '#lib/engine/components/Match.svelte';
+  import { MAX_ANSWER, points, type Answer, type PublicItem } from '#lib/engine/exam-rules.ts';
 
   import { RUN_TEXT, type RunText } from './run-text';
 

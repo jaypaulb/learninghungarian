@@ -1,8 +1,8 @@
 import { randomInt } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { and, count, eq, isNull } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { recoveryCodes } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { recoveryCodes } from '#lib/server/db/schema.ts';
 import { hashPassword, verifyPassword } from './password';
 import { withLiveSession } from './session';
 

@@ -1,9 +1,9 @@
 import nodemailer from 'nodemailer';
 import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { feedback } from '$lib/server/db/schema';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { feedback } from '#lib/server/db/schema.ts';
 import { resolveFeedback } from './outcome';
 import { submitFeedback } from './submit';
 

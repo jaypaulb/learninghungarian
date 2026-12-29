@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { CAN_DO, setTick } from '$lib/server/placement';
+import { CAN_DO, setTick } from '#lib/server/placement.ts';
 
 const IDS = new Set(CAN_DO.flatMap((l) => l.statements.map((s) => s.id)));
 

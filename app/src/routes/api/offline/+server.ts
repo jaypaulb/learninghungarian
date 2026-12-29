@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { getDb } from '$lib/server/db';
-import { lessons, stories } from '$lib/server/db/schema';
-import { live } from '$lib/server/stories/stories';
+import { getDb } from '#lib/server/db/index.ts';
+import { lessons, stories } from '#lib/server/db/schema.ts';
+import { live } from '#lib/server/stories/stories.ts';
 import type { RequestHandler } from './$types';
 
 /** The content version of every page that can be saved, for `refreshPages`. The same for everyone. */

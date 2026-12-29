@@ -1,5 +1,5 @@
-import { numberValue } from '$lib/engine/numbers-hu';
-import { classifyAnswer, type AnswerClass } from '$lib/engine/validate';
+import { numberValue } from '#lib/engine/numbers-hu.ts';
+import { classifyAnswer, type AnswerClass } from '#lib/engine/validate.ts';
 
 export type Marked = {
   /** The sentence's own words, each as the learner did with it. */

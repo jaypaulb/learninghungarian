@@ -1,7 +1,7 @@
 /** The owner's numbers. Counts only: no query here selects anything that says who somebody is. */
 import { sql } from 'drizzle-orm';
-import { dayOf, mondayOf, plusDays } from '$lib/habit/days';
-import { getDb } from '$lib/server/db';
+import { dayOf, mondayOf, plusDays } from '#lib/habit/days.ts';
+import { getDb } from '#lib/server/db/index.ts';
 
 export const WEEKS = 12;
 /** Active again "in days 7 to 13" and "in days 30 to 36" after the day of sign-up: a week from each of these. */

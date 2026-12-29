@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { findTopic, topicReaders, topicWords } from '$lib/server/exams/cultural';
+import { findTopic, topicReaders, topicWords } from '#lib/server/exams/cultural.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   const topic = findTopic(params.track, params.topic);

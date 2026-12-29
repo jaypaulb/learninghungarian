@@ -1,7 +1,7 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity';
   import { flushSync } from 'svelte';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { COURSE_NOTICE } from './notice';
   import InEnglish from './InEnglish.svelte';
   import Marked from './Marked.svelte';

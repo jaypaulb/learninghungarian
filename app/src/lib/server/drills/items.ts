@@ -4,12 +4,12 @@
  */
 import { and, arrayContains, asc, eq, inArray, isNull, or } from 'drizzle-orm';
 import type { z } from 'zod';
-import type { DrillItem } from '$lib/drills/types';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, drillFrames, drills } from '$lib/server/db/schema';
-import { liveEntries, liveForms } from '$lib/server/dict/live';
-import { judged, type Judged } from '$lib/server/pron/client';
-import { confirmedClips } from '$lib/server/reviews/status';
+import type { DrillItem } from '#lib/drills/types.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms, drillFrames, drills } from '#lib/server/db/schema.ts';
+import { liveEntries, liveForms } from '#lib/server/dict/live.ts';
+import { judged, type Judged } from '#lib/server/pron/client.ts';
+import { confirmedClips } from '#lib/server/reviews/status.ts';
 import { linked } from './credits';
 import type { drillFrameSchema } from '../../../../scripts/content-schema.mjs';
 import { bare, certainForm, fillSlot, SLOT, soundsApart } from '../../../../scripts/drill-frames.mjs';

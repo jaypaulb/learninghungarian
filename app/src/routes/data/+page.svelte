@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
-  import { COURSE_NOTICE } from '$lib/content/notice';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { COURSE_NOTICE } from '#lib/content/notice.ts';
   const link = 'inline-flex min-h-11 items-center font-semibold text-action underline';
 </script>
 

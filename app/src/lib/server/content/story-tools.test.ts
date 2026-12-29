@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import type { Resolution } from '$lib/server/dict/lookup';
+import type { Resolution } from '#lib/server/dict/lookup.ts';
 import { storySchema } from '../../../../scripts/content-schema.mjs';
 import { readStory } from '../../../../scripts/content-types.mjs';
 import { addTokens, draftToken, newStory, replaceFile, requireStoryFile, reviewPrompt } from '../../../../scripts/story-tools.mjs';

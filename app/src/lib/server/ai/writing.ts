@@ -2,8 +2,8 @@
 import { parse } from 'yaml';
 import { z } from 'zod';
 import skillsYaml from '../../../../content/skills.yaml?raw';
-import { CRITERIA, segments, UNWRITABLE, type Correction, type WritingScores } from '$lib/writing';
-import type { WritingPrompt } from '$lib/server/writing/prompts';
+import { CRITERIA, segments, UNWRITABLE, type Correction, type WritingScores } from '#lib/writing.ts';
+import type { WritingPrompt } from '#lib/server/writing/prompts.ts';
 import { metered } from './metering';
 import { AiReplyError, chat, type ChatMessage } from './provider';
 

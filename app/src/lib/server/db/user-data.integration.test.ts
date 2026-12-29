@@ -5,12 +5,12 @@ import type { Cookies } from '@sveltejs/kit';
 import { getDb } from './index';
 import { feedback, passwordResets, sessions, speechDays, users, type User } from './schema';
 import { USER_DATA, type UserDataEntry } from './user-data';
-import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { hashPassword } from '$lib/server/auth/password';
-import { COOKIE, createSession } from '$lib/server/auth/session';
-import { metered } from '$lib/server/ai/metering';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
-import { setSetting } from '$lib/server/settings';
+import { deleteUserById, getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { hashPassword } from '#lib/server/auth/password.ts';
+import { COOKIE, createSession } from '#lib/server/auth/session.ts';
+import { metered } from '#lib/server/ai/metering.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
+import { setSetting } from '#lib/server/settings.ts';
 import { GET } from '../../../routes/account/export/+server';
 
 type UserReference = { table: string; rule: string };

@@ -7,10 +7,10 @@
 import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { getDb } from '$lib/server/db';
-import { examAttempts } from '$lib/server/db/schema';
-import { alone, ask, LONGEST_REPLY, MAX_PROMPT_BYTES, promptBytes, tidy } from '$lib/server/ai/conversation';
-import { aiAvailable, AiUnavailableError, type ChatMessage } from '$lib/server/ai/provider';
+import { getDb } from '#lib/server/db/index.ts';
+import { examAttempts } from '#lib/server/db/schema.ts';
+import { alone, ask, LONGEST_REPLY, MAX_PROMPT_BYTES, promptBytes, tidy } from '#lib/server/ai/conversation.ts';
+import { aiAvailable, AiUnavailableError, type ChatMessage } from '#lib/server/ai/provider.ts';
 import {
   applyMarks,
   GRACE_MS,
@@ -22,8 +22,8 @@ import {
   type Stage,
   type Talk,
   type TalkLine
-} from '$lib/engine/exam-rules';
-import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '$lib/conversation';
+} from '#lib/engine/exam-rules.ts';
+import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '#lib/conversation.ts';
 import { changeAttempt, deadline, getAttempt, requireRunning } from '.';
 
 /** Per section: enough for eighteen minutes of talk, and it bounds what a model call can cost. */

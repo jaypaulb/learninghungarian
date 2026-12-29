@@ -4,9 +4,9 @@
  */
 import { error } from '@sveltejs/kit';
 import { and, asc, desc, eq, isNull } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { examAttempts, examSections, exams, users } from '$lib/server/db/schema';
-import { logEvent, type Tx } from '$lib/server/progress/attempt-log';
+import { getDb } from '#lib/server/db/index.ts';
+import { examAttempts, examSections, exams, users } from '#lib/server/db/schema.ts';
+import { logEvent, type Tx } from '#lib/server/progress/attempt-log.ts';
 import {
   cleanAnswer,
   cleanText,
@@ -18,7 +18,7 @@ import {
   type AttemptState,
   type Paper,
   type Section
-} from '$lib/engine/exam-rules';
+} from '#lib/engine/exam-rules.ts';
 
 export type Attempt = typeof examAttempts.$inferSelect;
 

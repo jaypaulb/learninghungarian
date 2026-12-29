@@ -1,4 +1,4 @@
-import { CASES } from './tags';
+import { CASES } from './tags.ts';
 
 /**
  * What each grammar tag (docs/word-engine/tags.md) means, for a learner: a short label without

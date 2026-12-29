@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { reminderFile } from '$lib/habit/reminder';
+import { reminderFile } from '#lib/habit/reminder.ts';
 
 /** `?time=HH:MM`: a calendar file with a daily reminder. Nothing is stored and nothing is sent later. */
 export const GET: RequestHandler = ({ locals, url }) => {

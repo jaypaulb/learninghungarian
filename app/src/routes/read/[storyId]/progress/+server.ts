@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { saveReading } from '$lib/server/stories/stories';
-import { jsonBody } from '$lib/server/words/request';
+import { saveReading } from '#lib/server/stories/stories.ts';
+import { jsonBody } from '#lib/server/words/request.ts';
 
 const isCount = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0;
 

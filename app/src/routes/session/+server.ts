@@ -1,9 +1,9 @@
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { signedAge, signedTime } from '$lib/server/auth/signed-time';
-import { recordSession } from '$lib/server/today/daily';
-import { MAX_SEGMENTS } from '$lib/session/session';
+import { signedAge, signedTime } from '#lib/server/auth/signed-time.ts';
+import { recordSession } from '#lib/server/today/daily.ts';
+import { MAX_SEGMENTS } from '#lib/session/session.ts';
 
 const moment = z.number().int().min(0).max(8.64e15); // what a Date can hold
 const wire = z.object({ start: z.string().max(200).optional(), segments: z.array(z.tuple([moment, moment])).max(MAX_SEGMENTS) });

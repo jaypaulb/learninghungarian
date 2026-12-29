@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { search, starterWords } from '$lib/server/dict/search';
+import { search, starterWords } from '#lib/server/dict/search.ts';
 
 // `?q=` is how the search form works before the page's scripts have loaded.
 export const load: PageServerLoad = async ({ url }) => {

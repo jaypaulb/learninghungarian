@@ -3,17 +3,17 @@
  * language service is asked only to choose between readings, one call per sentence.
  */
 import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
-import { explainTags } from '$lib/engine/morph/labels';
-import { numberToWords } from '$lib/engine/numbers-hu';
-import { cutCase, explain, type Cut, type Explanation } from '$lib/engine/morph/suffixes';
-import { FORM_OF_REVISION } from '$lib/engine/morph/tags';
-import { udTags } from '$lib/engine/morph/ud-tags';
-import { stripDiacritics } from '$lib/engine/validate';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, dictMeta } from '$lib/server/db/schema';
-import { allowedLemmas } from '$lib/server/dict/levels';
-import { liveEntries, liveForms } from '$lib/server/dict/live';
-import { analyze, type Analysis, type Token } from '$lib/server/nlp/client';
+import { explainTags } from '#lib/engine/morph/labels.ts';
+import { numberToWords } from '#lib/engine/numbers-hu.ts';
+import { cutCase, explain, type Cut, type Explanation } from '#lib/engine/morph/suffixes.ts';
+import { FORM_OF_REVISION } from '#lib/engine/morph/tags.ts';
+import { udTags } from '#lib/engine/morph/ud-tags.ts';
+import { stripDiacritics } from '#lib/engine/validate.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms, dictMeta } from '#lib/server/db/schema.ts';
+import { allowedLemmas } from '#lib/server/dict/levels.ts';
+import { liveEntries, liveForms } from '#lib/server/dict/live.ts';
+import { analyze, type Analysis, type Token } from '#lib/server/nlp/client.ts';
 
 /** Not in ordinary modern use, says the dictionary. */
 const USAGE = ['archaic', 'dated', 'dialectal', 'rare'] as const;

@@ -1,8 +1,8 @@
 // A Today session in the browser. It lives in this tab's sessionStorage, and the pages of its steps
 // carry its id in their address. What the learner answers and reads is saved by those pages, as always.
 
-import { isSwitchedOff } from '$lib/features';
-import { around, type Translate } from '$lib/i18n';
+import { isSwitchedOff } from '#lib/features.ts';
+import { around, type Translate } from '#lib/i18n.ts';
 
 /** A lesson's by language: in English, and in each the learner has had meanwhile, null where it has none. */
 type Titles = Record<string, string | null>;

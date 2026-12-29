@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { openAsBlob } from 'node:fs';
 import { join } from 'node:path';
-import { directory, episodes } from '$lib/server/podcast';
+import { directory, episodes } from '#lib/server/podcast.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, request, url }) => {

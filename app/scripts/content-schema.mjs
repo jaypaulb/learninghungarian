@@ -1,6 +1,6 @@
 // Content validation schemas — plain JS + zod so BOTH the import script
 // (runtime image, no TS tooling) and the SvelteKit app (re-exported via
-// $lib/content) share one source of truth. Payloads are versioned and
+// #lib/content) share one source of truth. Payloads are versioned and
 // type-discriminated: new exercise types (listening/speaking, SP3) are
 // additive — no schema migration.
 import { z } from 'zod';

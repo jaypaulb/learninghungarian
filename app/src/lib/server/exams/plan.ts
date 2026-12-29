@@ -1,13 +1,13 @@
 import { and, eq, lte, ne, sql } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { doneOf, paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
-import type { Translate } from '$lib/i18n';
-import { getDb } from '$lib/server/db';
-import { examAttempts, exams, examSections, grammarTopics, lessonProgress, lessons, modules, stories, userSettings, userStoryProgress } from '$lib/server/db/schema';
-import { getPlacement, type PlacementResult } from '$lib/server/placement';
-import { getSetting } from '$lib/server/settings';
-import { published } from '$lib/server/stories/stories';
-import { fromStart } from '$lib/server/today/current-lesson';
+import { isSwitchedOff } from '#lib/features.ts';
+import { doneOf, paceLine, today, type Counts, type ExamPlan, type Level, type PlanExam } from '#lib/exams/plan.ts';
+import type { Translate } from '#lib/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { examAttempts, exams, examSections, grammarTopics, lessonProgress, lessons, modules, stories, userSettings, userStoryProgress } from '#lib/server/db/schema.ts';
+import { getPlacement, type PlacementResult } from '#lib/server/placement.ts';
+import { getSetting } from '#lib/server/settings.ts';
+import { published } from '#lib/server/stories/stories.ts';
+import { fromStart } from '#lib/server/today/current-lesson.ts';
 
 // Where a lesson or a grammar page names no time of its own.
 const LESSON_MINUTES = 20;

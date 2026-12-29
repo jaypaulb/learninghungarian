@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { findPrompt, PROMPTS } from '$lib/server/writing/prompts';
-import { mySubmissions } from '$lib/server/writing/submissions';
+import { findPrompt, PROMPTS } from '#lib/server/writing/prompts.ts';
+import { mySubmissions } from '#lib/server/writing/submissions.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

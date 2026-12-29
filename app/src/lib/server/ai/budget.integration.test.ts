@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { inspect } from 'node:util';
 import { sql } from 'drizzle-orm';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { POST } from '../../../routes/api/tutor/+server';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import { aiAvailable, monthBudget, release, reserve, settle } from './budget';
 import { chat } from './provider';
 

@@ -1,22 +1,22 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import Meta from '$lib/seo/Meta.svelte';
-  import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
-  import StatusBadge from '$lib/content/StatusBadge.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import PrintButton from '$lib/content/PrintButton.svelte';
-  import Worksheet from '$lib/content/Worksheet.svelte';
-  import Blocks from '$lib/content/Blocks.svelte';
-  import InEnglish from '$lib/content/InEnglish.svelte';
-  import Endings from '$lib/content/Endings.svelte';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
-  import { lessonCounter } from '$lib/analytics';
-  import SaveOffline from '$lib/offline/SaveOffline.svelte';
-  import { sendAnswer, type AnswerEvent } from '$lib/engine/send-answer';
-  import { addGuestEvent, guestEvents } from '$lib/guest-progress';
+  import Meta from '#lib/seo/Meta.svelte';
+  import ExerciseHost from '#lib/engine/ExerciseHost.svelte';
+  import StatusBadge from '#lib/content/StatusBadge.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import PrintButton from '#lib/content/PrintButton.svelte';
+  import Worksheet from '#lib/content/Worksheet.svelte';
+  import Blocks from '#lib/content/Blocks.svelte';
+  import InEnglish from '#lib/content/InEnglish.svelte';
+  import Endings from '#lib/content/Endings.svelte';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
+  import { lessonCounter } from '#lib/analytics.ts';
+  import SaveOffline from '#lib/offline/SaveOffline.svelte';
+  import { sendAnswer, type AnswerEvent } from '#lib/engine/send-answer.ts';
+  import { addGuestEvent, guestEvents } from '#lib/guest-progress.ts';
 
   let { data } = $props();
   const description = $derived(

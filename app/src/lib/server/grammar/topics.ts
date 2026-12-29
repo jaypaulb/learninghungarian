@@ -1,8 +1,8 @@
 import { and, arrayContains, asc, eq, inArray, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { dictEntries, grammarTopics, lessons } from '$lib/server/db/schema';
-import { liveEntries } from '$lib/server/dict/live';
-import { entryPath } from '$lib/word/entry';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, grammarTopics, lessons } from '#lib/server/db/schema.ts';
+import { liveEntries } from '#lib/server/dict/live.ts';
+import { entryPath } from '#lib/word/entry.ts';
 
 // Production never imports drafts, so whatever is in the table and not retired may be shown.
 const live = eq(grammarTopics.retired, false);

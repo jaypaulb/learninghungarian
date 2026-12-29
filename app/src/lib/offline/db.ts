@@ -1,7 +1,7 @@
 // What this browser keeps for use without a connection: the pages the learner saved, and answers that
 // have not reached the server. The About page describes both: change it together with this file.
 // The service worker reads it too, so nothing here may need a window when it is imported.
-import { clearSignOut, signedOutHere } from '$lib/guest-progress';
+import { clearSignOut, signedOutHere } from '#lib/guest-progress.ts';
 
 export type SavedPage = {
   /** The account it was saved in, as its marker (account-marker.ts), or NOBODY. Shown to no other. */

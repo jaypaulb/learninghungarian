@@ -1,9 +1,9 @@
 <script lang="ts">
   // The hint on one sound of a speaking exercise. It may come later than the result, or not at all.
   import { onMount } from 'svelte';
-  import { t } from '$lib/i18n';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import type { SentenceHint } from '$lib/server/pron/client';
+  import { t } from '#lib/i18n.ts';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import type { SentenceHint } from '#lib/server/pron/client.ts';
   import AudioButton from './AudioButton.svelte';
 
   let { audio, exerciseId, model, shown }: { audio: Blob; exerciseId: string; model?: string; shown: boolean } = $props();

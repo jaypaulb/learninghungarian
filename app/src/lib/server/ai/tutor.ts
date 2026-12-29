@@ -1,6 +1,6 @@
 import { parse } from 'yaml';
 import skillsYaml from '../../../../content/skills.yaml?raw';
-import { levelEstimate, weakest } from '$lib/server/progress/skills';
+import { levelEstimate, weakest } from '#lib/server/progress/skills.ts';
 import { chat, type ChatMessage, type ChatResult } from './provider';
 
 const SYSTEM_PROMPT = `You are a friendly, precise Hungarian tutor on magyarul.nyolc.cc,

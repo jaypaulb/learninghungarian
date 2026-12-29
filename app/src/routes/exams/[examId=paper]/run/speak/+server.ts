@@ -1,12 +1,12 @@
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
-import { ConversationError } from '$lib/server/ai/conversation';
-import { QuotaError } from '$lib/server/ai/metering';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { nextStage, sayInExam } from '$lib/server/exams/speaking';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
+import { AiReplyError, AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { ConversationError } from '#lib/server/ai/conversation.ts';
+import { QuotaError } from '#lib/server/ai/metering.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { nextStage, sayInExam } from '#lib/server/exams/speaking.ts';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
 
 const at = { attemptId: z.string().max(40), sectionId: z.string().max(100), accountId: z.string().optional() };
 const wire = z.discriminatedUnion('action', [

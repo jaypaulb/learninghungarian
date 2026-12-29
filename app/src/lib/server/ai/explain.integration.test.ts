@@ -2,9 +2,9 @@
 import { describe, it, expect, afterAll, afterEach, vi } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
-import { getDb } from '$lib/server/db';
-import { exercises, users } from '$lib/server/db/schema';
-import { recordAttempt } from '$lib/server/progress/record-attempt';
+import { getDb } from '#lib/server/db/index.ts';
+import { exercises, users } from '#lib/server/db/schema.ts';
+import { recordAttempt } from '#lib/server/progress/record-attempt.ts';
 import { reserve } from './budget';
 import { POST } from '../../../routes/api/tutor/explain/+server';
 import { findMistake, explainMistake, MAX_ANSWER, MAX_PROMPT_BYTES, taskOf } from './explain';

@@ -1,6 +1,6 @@
 <!-- The plan of today's session on the home page, with one button to start it, or to go on with one that was left. -->
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { onMount } from 'svelte';
   import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';

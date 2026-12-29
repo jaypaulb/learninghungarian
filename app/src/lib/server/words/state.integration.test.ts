@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq, inArray } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, dictMeta, srsItems, userLemmaState, userSrsState } from '$lib/server/db/schema';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { dictEntries, dictMeta, srsItems, userLemmaState, userSrsState } from '#lib/server/db/schema.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { POST as deck } from '../../../routes/api/words/deck/+server';
 import { POST as reveal } from '../../../routes/api/words/reveal/+server';
 import { linkCourseWords } from './link';

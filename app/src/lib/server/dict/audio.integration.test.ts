@@ -1,6 +1,6 @@
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { addClip, loadManifest } from '../../../../scripts/audio-manifest.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 import { FIRST_EXAMPLES, link } from '../../../../scripts/dict/build-audio.mjs';

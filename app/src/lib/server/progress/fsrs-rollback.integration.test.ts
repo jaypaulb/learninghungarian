@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { srsItems, userSrsState } from '$lib/server/db/schema';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { srsItems, userSrsState } from '#lib/server/db/schema.ts';
 import { POST } from '../../../routes/api/review/+server';
 
 describe.skipIf(!process.env.DATABASE_URL)('going back from FSRS', { timeout: 60_000 }, () => {

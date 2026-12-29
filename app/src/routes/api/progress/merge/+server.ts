@@ -1,9 +1,9 @@
 import { error, json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { hasProgress, mergeEvents } from '$lib/server/progress/merge';
-import { eventTime, readEventOptions } from '$lib/server/progress/attempt-log';
-import { EXERCISE_ID_MAX, GUEST_BATCH } from '$lib/guest-progress';
+import { hasProgress, mergeEvents } from '#lib/server/progress/merge.ts';
+import { eventTime, readEventOptions } from '#lib/server/progress/attempt-log.ts';
+import { EXERCISE_ID_MAX, GUEST_BATCH } from '#lib/guest-progress.ts';
 
 const body = z.object({
   events: z

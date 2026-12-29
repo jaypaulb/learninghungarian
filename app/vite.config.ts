@@ -22,7 +22,6 @@ export default defineConfig({
   plugins: [sveltekit({
     adapter: adapter(),
     preprocess: vitePreprocess(),
-    alias: { '$lib': 'src/lib' },
     version: { pollInterval: 0 },
     // Offline.svelte registers it after the page loads.
     serviceWorker: { register: false }

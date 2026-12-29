@@ -1,12 +1,12 @@
 <!-- A learner's own text, in the reader's tap mode. The text lives in this component and nowhere else. -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { PASTE_MAX, TOO_LONG, type Analysed, type PasteToken } from '$lib/read/paste';
-  import Meta from '$lib/seo/Meta.svelte';
-  import HuText from '$lib/word/HuText.svelte';
-  import { remember } from '$lib/word/WordActions.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
-  import type { Answer } from '$lib/word/WordPopover.svelte';
+  import { PASTE_MAX, TOO_LONG, type Analysed, type PasteToken } from '#lib/read/paste.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import HuText from '#lib/word/HuText.svelte';
+  import { remember } from '#lib/word/WordActions.svelte';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
+  import type { Answer } from '#lib/word/WordPopover.svelte';
 
   let { data } = $props();
 

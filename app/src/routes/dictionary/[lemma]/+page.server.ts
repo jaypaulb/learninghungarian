@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { wordSections } from '$lib/server/dict/page';
-import { wordStates } from '$lib/server/words/state';
+import { wordSections } from '#lib/server/dict/page.ts';
+import { wordStates } from '#lib/server/words/state.ts';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
   const sections = await wordSections(params.lemma);

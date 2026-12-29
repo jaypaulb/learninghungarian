@@ -1,8 +1,8 @@
 <script lang="ts">
   // One writing task while it is sat. The text goes the same way as every other exam answer.
   import { tick } from 'svelte';
-  import { MAX_TEXT, type PublicTask } from '$lib/engine/exam-rules';
-  import { countWords } from '$lib/writing';
+  import { MAX_TEXT, type PublicTask } from '#lib/engine/exam-rules.ts';
+  import { countWords } from '#lib/writing.ts';
 
   let { task, number, value, onanswer }: { task: PublicTask; number: number; value: string; onanswer: (text: string) => void } = $props();
 

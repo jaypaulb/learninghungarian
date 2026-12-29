@@ -1,5 +1,5 @@
 import { error, type Cookies } from '@sveltejs/kit';
-import { ACCOUNT_COOKIE, ACCOUNT_HEADER, CHANGES_ACCOUNT, NOBODY } from '$lib/account-marker';
+import { ACCOUNT_COOKIE, ACCOUNT_HEADER, CHANGES_ACCOUNT, NOBODY } from '#lib/account-marker.ts';
 import { sign } from './signed-time';
 
 /** The same for every session of an account, so signing out and in again does not make its pages stale. */

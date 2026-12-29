@@ -1,11 +1,11 @@
 // The cards of the review page: which are served today, what each asks, and the set-aside words.
 import { and, eq, isNotNull, sql } from 'drizzle-orm';
-import { cutGap, meaningOptions } from '$lib/engine/review-cards';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, srsItems, userSrsState } from '$lib/server/db/schema';
-import { examplesFor } from '$lib/server/dict/examples';
-import { liveEntries, liveForms } from '$lib/server/dict/live';
-import { OFFLINE_REVIEWS } from '$lib/features';
+import { cutGap, meaningOptions } from '#lib/engine/review-cards.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms, srsItems, userSrsState } from '#lib/server/db/schema.ts';
+import { examplesFor } from '#lib/server/dict/examples.ts';
+import { liveEntries, liveForms } from '#lib/server/dict/live.ts';
+import { OFFLINE_REVIEWS } from '#lib/features.ts';
 import { cardState, type StoredCard } from './schedule-review';
 import { dueToday } from './review-cap';
 

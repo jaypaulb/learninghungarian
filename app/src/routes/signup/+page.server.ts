@@ -1,13 +1,13 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { translatorFor } from '$lib/server/i18n';
-import { cleanEmail, passwordError, createUser } from '$lib/server/auth/credentials';
+import { translatorFor } from '#lib/server/i18n.ts';
+import { cleanEmail, passwordError, createUser } from '#lib/server/auth/credentials.ts';
 import { newEmailError } from '../../../scripts/email-address.mjs';
-import { signedAge, signedTime } from '$lib/server/auth/signed-time';
-import { createSession } from '$lib/server/auth/session';
-import { tooMany, record } from '$lib/server/auth/rate-limit';
-import { isAdminEmail } from '$lib/server/feedback/admin';
-import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '$lib/signup';
+import { signedAge, signedTime } from '#lib/server/auth/signed-time.ts';
+import { createSession } from '#lib/server/auth/session.ts';
+import { tooMany, record } from '#lib/server/auth/rate-limit.ts';
+import { isAdminEmail } from '#lib/server/feedback/admin.ts';
+import { SIGNUP_MAX_MS, SIGNUP_MIN_MS } from '#lib/signup.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   if (locals.user) throw redirect(303, '/learn');

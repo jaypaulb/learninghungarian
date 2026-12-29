@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { NOBODY } from '$lib/account-marker';
-  import { isSwitchedOff } from '$lib/features';
-  import { clearGuest, guestEvents } from '$lib/guest-progress';
-  import { megabytes } from '$lib/offline/audio';
-  import { wipe, type SavedPage } from '$lib/offline/db';
-  import { inShownLang, removePage, savedPages } from '$lib/offline/pages';
-  import { waiting } from '$lib/offline/queue';
-  import { refreshed } from '$lib/offline/status';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { NOBODY } from '#lib/account-marker.ts';
+  import { isSwitchedOff } from '#lib/features.ts';
+  import { clearGuest, guestEvents } from '#lib/guest-progress.ts';
+  import { megabytes } from '#lib/offline/audio.ts';
+  import { wipe, type SavedPage } from '#lib/offline/db.ts';
+  import { inShownLang, removePage, savedPages } from '#lib/offline/pages.ts';
+  import { waiting } from '#lib/offline/queue.ts';
+  import { refreshed } from '#lib/offline/status.ts';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   let pages = $state.raw<SavedPage[]>();

@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { checkDbConnection } from '$lib/server/db';
+import { checkDbConnection } from '#lib/server/db/index.ts';
 
 export async function GET() {
   const dbOk = await checkDbConnection();

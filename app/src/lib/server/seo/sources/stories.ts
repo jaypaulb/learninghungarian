@@ -1,7 +1,7 @@
 import { asc, count } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { stories } from '$lib/server/db/schema';
-import { published } from '$lib/server/stories/stories';
+import { getDb } from '#lib/server/db/index.ts';
+import { stories } from '#lib/server/db/schema.ts';
+import { published } from '#lib/server/stories/stories.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // The list, then every published story.

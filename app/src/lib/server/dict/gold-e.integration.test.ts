@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { inArray } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms } from '#lib/server/db/schema.ts';
 import { candidates, resolve } from './lookup';
 
 const gold = readFileSync('src/lib/server/dict/gold-e-forms.tsv', 'utf8')

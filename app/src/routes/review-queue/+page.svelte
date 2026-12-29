@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enhance, type SubmitFunction } from '$app/forms';
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import * as env from '$app/env/public';
 
   let { data, form } = $props();

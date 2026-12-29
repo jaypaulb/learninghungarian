@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });

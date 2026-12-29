@@ -2,9 +2,9 @@
 // but the site's own scripts, styles, fonts and icons: no page is stored because someone opened it.
 import { version } from '$app/env';
 import { immutable } from '$app/manifest';
-import { all, FILES, SHELL } from '$lib/offline/db';
-import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR, SAVED_IN, savedPage } from '$lib/offline/fallback';
-import { part } from '$lib/offline/range';
+import { all, FILES, SHELL } from '#lib/offline/db.ts';
+import { askPage, fallbackPage, SAVED_ANSWER, SAVED_FOR, SAVED_IN, savedPage } from '#lib/offline/fallback.ts';
+import { part } from '#lib/offline/range.ts';
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
 

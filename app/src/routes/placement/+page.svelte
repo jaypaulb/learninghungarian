@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte';
   import { goto } from '$app/navigation';
-  import ExerciseHost from '$lib/engine/ExerciseHost.svelte';
-  import { BLOCK, LEVELS, placement, type Level } from '$lib/placement';
-  import type { AnswerClass } from '$lib/engine/validate';
+  import ExerciseHost from '#lib/engine/ExerciseHost.svelte';
+  import { BLOCK, LEVELS, placement, type Level } from '#lib/placement.ts';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
 
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
 

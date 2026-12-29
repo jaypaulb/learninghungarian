@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { tick } from 'svelte';
-  import { NEEDS_CONNECTION, offline } from '$lib/offline/status';
+  import { NEEDS_CONNECTION, offline } from '#lib/offline/status.ts';
 
   let {
     lessonId,

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import WritingReview from '$lib/WritingReview.svelte';
-  import { countWords } from '$lib/writing';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import WritingReview from '#lib/WritingReview.svelte';
+  import { countWords } from '#lib/writing.ts';
 
   let { data } = $props();
   const submission = $derived(data.submission);

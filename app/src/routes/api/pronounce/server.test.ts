@@ -3,8 +3,8 @@ import { expect, it, vi } from 'vitest';
 import { POST } from './+server';
 
 const { toWav } = vi.hoisted(() => ({ toWav: vi.fn() }));
-vi.mock('$lib/server/speech/audio', () => ({ toWav }));
-vi.mock('$lib/server/pron/client', () => ({ pronunciationOn: () => true, saidOther: async () => true }));
+vi.mock('#lib/server/speech/audio.ts', () => ({ toWav }));
+vi.mock('#lib/server/pron/client.ts', () => ({ pronunciationOn: () => true, saidOther: async () => true }));
 
 const post = () => {
   const form = new FormData();

@@ -1,8 +1,8 @@
 <!-- The dictionary's search box with its results. Without scripts it is a plain form that loads its page with ?q=… -->
 <script lang="ts">
   import { tick, untrack, type Snippet } from 'svelte';
-  import type { Result } from '$lib/server/dict/search';
-  import { entryPath, partOfSpeech } from '$lib/word/entry';
+  import type { Result } from '#lib/server/dict/search.ts';
+  import { entryPath, partOfSpeech } from '#lib/word/entry.ts';
 
   let {
     value = $bindable(''),

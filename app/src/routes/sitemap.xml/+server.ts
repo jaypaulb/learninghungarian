@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { sitemap } from '$lib/server/seo/sitemap';
+import { sitemap } from '#lib/server/seo/sitemap.ts';
 import type { RequestHandler } from './$types';
 
 // Each file there registers its pages (docs/build-agent-handbook.md, "Public pages").

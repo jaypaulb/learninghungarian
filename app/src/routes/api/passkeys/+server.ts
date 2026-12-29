@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { addPasskey, registrationOptions } from '$lib/server/auth/passkeys';
-import { hasProof } from '$lib/server/auth/session';
+import { addPasskey, registrationOptions } from '#lib/server/auth/passkeys.ts';
+import { hasProof } from '#lib/server/auth/session.ts';
 
 const CONFIRM = 'Confirm that it is you first.';
 

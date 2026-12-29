@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ACCOUNT_COOKIE } from '$lib/account-marker';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { ACCOUNT_COOKIE } from '#lib/account-marker.ts';
+  import Meta from '#lib/seo/Meta.svelte';
   import type { PageProps } from './$types';
   let { data, form }: PageProps = $props();
   let notice = $state<HTMLElement>();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { translator } from '$lib/translator';
+import { translator } from '#lib/translator.ts';
 import { megabytes, placesOf, filesIn } from './audio';
 import { askPage, fallbackPage, savedPage } from './fallback';
 import { part } from './range';

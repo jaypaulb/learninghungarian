@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { isTranslated, t } from '$lib/i18n';
+  import { isTranslated, t } from '#lib/i18n.ts';
   import '../app.css';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { startAnalytics, reportSignup } from '$lib/analytics';
-  import { voice, restoreVoice, type Voice } from '$lib/voice';
-  import { MENU, MORE, isCurrent } from '$lib/features';
-  import AccountCheck from '$lib/AccountCheck.svelte';
-  import GuestMerge from '$lib/GuestMerge.svelte';
-  import LanguageChoice from '$lib/LanguageChoice.svelte';
-  import TranslationNote from '$lib/TranslationNote.svelte';
-  import Offline from '$lib/offline/Offline.svelte';
-  import { offline } from '$lib/offline/status';
+  import { startAnalytics, reportSignup } from '#lib/analytics.ts';
+  import { voice, restoreVoice, type Voice } from '#lib/voice.ts';
+  import { MENU, MORE, isCurrent } from '#lib/features.ts';
+  import AccountCheck from '#lib/AccountCheck.svelte';
+  import GuestMerge from '#lib/GuestMerge.svelte';
+  import LanguageChoice from '#lib/LanguageChoice.svelte';
+  import TranslationNote from '#lib/TranslationNote.svelte';
+  import Offline from '#lib/offline/Offline.svelte';
+  import { offline } from '#lib/offline/status.ts';
   onMount(restoreVoice);
   // The server writes it into the page, but a page opened from this one can be in another language: it was changed in another tab.
   $effect(() => void (document.documentElement.lang = $t.lang));
@@ -140,7 +140,7 @@
   <div lang={$t.lang === 'en' || isTranslated(page) ? undefined : 'en'}>{@render children()}</div>
   {#if data.user && inSession}
     <!-- Loaded only here: other pages do without it. -->
-    {#await import('$lib/session/SessionBar.svelte') then { default: SessionBar }}<SessionBar userId={data.user.id} />{/await}
+    {#await import('#lib/session/SessionBar.svelte') then { default: SessionBar }}<SessionBar userId={data.user.id} />{/await}
   {/if}
 </div>
 

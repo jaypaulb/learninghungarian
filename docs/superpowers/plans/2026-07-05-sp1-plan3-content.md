@@ -14,7 +14,7 @@
 
 ## Content format
 
-`app/content/<tier>/<module-dir>/<lesson>.yaml` + `app/content/<tier>/assessment.yaml`, validated by zod schemas in `$lib/content/schema.ts` (shared with the Plan 4 engine — payloads are type-discriminated and versioned). Author-managed `version:` per lesson; changing content without bumping version fails the import (drift guard).
+`app/content/<tier>/<module-dir>/<lesson>.yaml` + `app/content/<tier>/assessment.yaml`, validated by zod schemas in `app/scripts/content-schema.mjs` (shared with the Plan 4 engine — payloads are type-discriminated and versioned). Author-managed `version:` per lesson; changing content without bumping version fails the import (drift guard).
 
 ## Import (`app/scripts/import-content.js` → `npm run content:import`)
 

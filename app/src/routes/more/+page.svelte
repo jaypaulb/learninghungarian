@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { MENU, MORE, OFFLINE } from '$lib/features';
+  import { t } from '#lib/i18n.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { MENU, MORE, OFFLINE } from '#lib/features.ts';
   let { data } = $props();
 
   const row = 'flex min-h-14 items-center justify-between gap-4 px-5 py-3 font-semibold hover:bg-action-tint hover:text-action-hover';

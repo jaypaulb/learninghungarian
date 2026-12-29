@@ -1,13 +1,13 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { tasksOf } from '$lib/engine/exam-rules';
-import { record, tooMany } from '$lib/server/auth/rate-limit';
-import { QuotaError } from '$lib/server/ai/metering';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { getAttempt } from '$lib/server/exams';
-import { markSpeaking, speakingAvailable, unmarkedSections } from '$lib/server/exams/speaking';
-import { markingState } from '$lib/server/exams/writing';
-import { misspelled } from '$lib/server/writing/submissions';
+import { tasksOf } from '#lib/engine/exam-rules.ts';
+import { record, tooMany } from '#lib/server/auth/rate-limit.ts';
+import { QuotaError } from '#lib/server/ai/metering.ts';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { getAttempt } from '#lib/server/exams/index.ts';
+import { markSpeaking, speakingAvailable, unmarkedSections } from '#lib/server/exams/speaking.ts';
+import { markingState } from '#lib/server/exams/writing.ts';
+import { misspelled } from '#lib/server/writing/submissions.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   if (!locals.user) redirect(303, '/login');

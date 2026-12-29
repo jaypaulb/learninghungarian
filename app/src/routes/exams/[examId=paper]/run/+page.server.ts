@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { answerIds, outline, publicSection } from '$lib/engine/exam-rules';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
+import { answerIds, outline, publicSection } from '#lib/engine/exam-rules.ts';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
 import {
   changeAttempt,
   deadline,
@@ -12,8 +12,8 @@ import {
   saveAnswers,
   startAttempt,
   startSection
-} from '$lib/server/exams';
-import { speakingAvailable, stageDeadline } from '$lib/server/exams/speaking';
+} from '#lib/server/exams/index.ts';
+import { speakingAvailable, stageDeadline } from '#lib/server/exams/speaking.ts';
 
 const results = (examId: string, attemptId: string) => `/exams/${examId}/results/${attemptId}`;
 

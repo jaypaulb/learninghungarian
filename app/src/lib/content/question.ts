@@ -1,6 +1,6 @@
 import { textLangs } from '../../../scripts/i18n.mjs';
-import { around, english } from '$lib/i18n';
-import { scrambledOrder } from '$lib/engine/validate';
+import { around, english } from '#lib/i18n.ts';
+import { scrambledOrder } from '#lib/engine/validate.ts';
 import type { exercisePayloads } from '../../../scripts/content-schema.mjs';
 import type { z } from 'zod';
 

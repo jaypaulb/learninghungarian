@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { and, eq, isNull, ne, sql } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
+import { isSwitchedOff } from '#lib/features.ts';
 import { record, tooMany } from './auth/rate-limit';
 import { getDb } from './db';
 import { classes, classMembers, stories } from './db/schema';

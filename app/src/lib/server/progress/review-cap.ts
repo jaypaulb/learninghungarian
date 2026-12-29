@@ -1,9 +1,9 @@
 // The most reviews a learner is asked in a day: the setting `reviewCap`, counted since midnight UTC.
 import { and, count, eq, gte } from 'drizzle-orm';
-import { reviewCounts } from '$lib/engine/review-cards';
-import { getDb } from '$lib/server/db';
-import { attemptLog } from '$lib/server/db/schema';
-import { getSetting } from '$lib/server/settings';
+import { reviewCounts } from '#lib/engine/review-cards.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { attemptLog } from '#lib/server/db/schema.ts';
+import { getSetting } from '#lib/server/settings.ts';
 import { dueSrsItems } from './record-attempt';
 
 export const REVIEW_CAP = 30;

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import ExamNotice from '$lib/exams/ExamNotice.svelte';
-  import { STATUS_LABELS } from '$lib/exams/labels';
-  import { TRACKS } from '$lib/exams/tracks';
-  import Readers from '$lib/exams/Readers.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
-  import WordList from '$lib/word/WordList.svelte';
+  import ExamNotice from '#lib/exams/ExamNotice.svelte';
+  import { STATUS_LABELS } from '#lib/exams/labels.ts';
+  import { TRACKS } from '#lib/exams/tracks.ts';
+  import Readers from '#lib/exams/Readers.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
+  import WordList from '#lib/word/WordList.svelte';
 
   let { data } = $props();
   const topic = $derived(data.topic);

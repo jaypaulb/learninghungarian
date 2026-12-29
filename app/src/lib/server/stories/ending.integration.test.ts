@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { eq, like } from 'drizzle-orm';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { StoryToken } from '$lib/engine/story';
-import { deleteUserById, getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, exercises, srsItems, stories, storyLemmas, storySentences, userSrsState } from '$lib/server/db/schema';
-import { exportUserData } from '$lib/server/db/user-data';
-import { dueSrsItems } from '$lib/server/progress/record-attempt';
-import { addToDeck, MAX_DECK_WORDS } from '$lib/server/words/state';
+import type { StoryToken } from '#lib/engine/story.ts';
+import { deleteUserById, getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { dictEntries, exercises, srsItems, stories, storyLemmas, storySentences, userSrsState } from '#lib/server/db/schema.ts';
+import { exportUserData } from '#lib/server/db/user-data.ts';
+import { dueSrsItems } from '#lib/server/progress/record-attempt.ts';
+import { addToDeck, MAX_DECK_WORDS } from '#lib/server/words/state.ts';
 import { POST } from '../../../routes/read/[storyId]/review/+server';
 import { storyEnding } from './ending';
 

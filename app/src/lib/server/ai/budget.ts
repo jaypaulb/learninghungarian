@@ -3,7 +3,7 @@
  * and settled to the real cost after it, so parallel requests cannot pass AI_MONTHLY_BUDGET_USD.
  */
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import { AiUnavailableError, routeFor, settings, type Job, type Price, type Route } from './routes';
 
 // Anthropic's list prices on 2026-12-27 (docs/ai-bench). AI_PRICES overrides them.

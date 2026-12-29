@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { tutorReply } from '$lib/server/ai/tutor';
-import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
-import { metered, QuotaError } from '$lib/server/ai/metering';
+import { tutorReply } from '#lib/server/ai/tutor.ts';
+import { aiAvailable, AiReplyError, AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { metered, QuotaError } from '#lib/server/ai/metering.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (!locals.user) throw error(401, 'Not signed in');

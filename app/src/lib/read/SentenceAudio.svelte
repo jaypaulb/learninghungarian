@@ -5,9 +5,9 @@
 -->
 <script lang="ts">
   import * as env from '$app/env/public';
-  import AudioFailed from '$lib/engine/components/AudioFailed.svelte';
-  import { savedHere } from '$lib/offline/status';
-  import { forVoice, voice, withBase } from '$lib/voice';
+  import AudioFailed from '#lib/engine/components/AudioFailed.svelte';
+  import { savedHere } from '#lib/offline/status.ts';
+  import { forVoice, voice, withBase } from '#lib/voice.ts';
   import PlayIcon from './PlayIcon.svelte';
 
   // oneVoice: play this very clip, whichever voice the visitor chose

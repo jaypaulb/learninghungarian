@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { assign, assignments, classPage, createClass, invitation, joinClass, leaveClass, removeMember, replaceCode } from '$lib/server/classes';
+import { assign, assignments, classPage, createClass, invitation, joinClass, leaveClass, removeMember, replaceCode } from '#lib/server/classes.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

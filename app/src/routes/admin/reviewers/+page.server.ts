@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { requireAdmin } from '$lib/server/reviews/access';
-import { listReviewers, setRole } from '$lib/server/reviews/reviewers';
+import { requireAdmin } from '#lib/server/reviews/access.ts';
+import { listReviewers, setRole } from '#lib/server/reviews/reviewers.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   requireAdmin(locals.user);

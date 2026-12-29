@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import { markDictation, MAX_ANSWER_CHARS, storableAnswer, type Marked } from '$lib/read/dictation';
-  import SentenceAudio from '$lib/read/SentenceAudio.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { newAnswerEvent, sendAnswer } from '#lib/engine/send-answer.ts';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import { markDictation, MAX_ANSWER_CHARS, storableAnswer, type Marked } from '#lib/read/dictation.ts';
+  import SentenceAudio from '#lib/read/SentenceAudio.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const story = $derived(data.story);

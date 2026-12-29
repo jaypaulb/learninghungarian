@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import type { AnswerClass } from '$lib/engine/validate';
-  import type { SelfGrade } from '$lib/engine/scheduler';
+  import { t } from '#lib/i18n.ts';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
+  import type { SelfGrade } from '#lib/engine/scheduler.ts';
 
   let { onGrade }: { onGrade: (result: AnswerClass, selfGraded?: SelfGrade) => void } = $props();
   const button = 'min-h-11 rounded-md border px-3 py-2 text-sm';

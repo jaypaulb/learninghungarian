@@ -1,6 +1,6 @@
 <script lang="ts">
   // A speaking section after the exam: the marks if there are any, what was said, and our own answers.
-  import { ORAL_ACCURACY, points, SPEAKING_CRITERIA, speakingPoints, type Section, type Talk } from '$lib/engine/exam-rules';
+  import { ORAL_ACCURACY, points, SPEAKING_CRITERIA, speakingPoints, type Section, type Talk } from '#lib/engine/exam-rules.ts';
   import { SPEAKERS, STAGES } from './labels';
 
   let { section, talk, canMark, problem }: { section: Section; talk?: Talk; canMark: boolean; problem?: string } = $props();

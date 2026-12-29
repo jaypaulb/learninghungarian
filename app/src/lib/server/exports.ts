@@ -1,11 +1,11 @@
 import { glob, readFile } from 'node:fs/promises';
 import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { parse } from 'yaml';
-import { COURSE_NOTICE } from '$lib/content/notice';
-import { COURSE_LEVELS, LEVELS, type CourseLevel, type Level } from '$lib/placement';
-import { getDb } from '$lib/server/db';
-import { dictEntries, lessons, modules, sentenceLemmas, sentences } from '$lib/server/db/schema';
-import { liveEntries } from '$lib/server/dict/live';
+import { COURSE_NOTICE } from '#lib/content/notice.ts';
+import { COURSE_LEVELS, LEVELS, type CourseLevel, type Level } from '#lib/placement.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, lessons, modules, sentenceLemmas, sentences } from '#lib/server/db/schema.ts';
+import { liveEntries } from '#lib/server/dict/live.ts';
 import { sentenceUrl } from '../../../scripts/dict/sentence-licences.mjs';
 import levels from '../../../content/wordlists/levels.tsv?raw';
 import grammar from '../../../content/wordlists/grammar-levels.yaml?raw';

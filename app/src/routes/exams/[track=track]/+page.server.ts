@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { listExams } from '$lib/server/exams';
-import { TRACKS } from '$lib/exams/tracks';
-import { oralPractice, topicReaders, topicsOf } from '$lib/server/exams/cultural';
+import { listExams } from '#lib/server/exams/index.ts';
+import { TRACKS } from '#lib/exams/tracks.ts';
+import { oralPractice, topicReaders, topicsOf } from '#lib/server/exams/cultural.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   const [readers, exams, oral] = await Promise.all([topicReaders(locals.user?.id), listExams(), oralPractice(params.track)]);

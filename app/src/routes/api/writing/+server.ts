@@ -1,10 +1,10 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { readEventOptions } from '$lib/server/progress/attempt-log';
-import { findPrompt } from '$lib/server/writing/prompts';
-import { SubmissionLimitError, submitWriting } from '$lib/server/writing/submissions';
-import { isSwitchedOff } from '$lib/features';
-import { DAILY_SUBMISSIONS, MAX_CHARS, UNWRITABLE } from '$lib/writing';
+import { readEventOptions } from '#lib/server/progress/attempt-log.ts';
+import { findPrompt } from '#lib/server/writing/prompts.ts';
+import { SubmissionLimitError, submitWriting } from '#lib/server/writing/submissions.ts';
+import { isSwitchedOff } from '#lib/features.ts';
+import { DAILY_SUBMISSIONS, MAX_CHARS, UNWRITABLE } from '#lib/writing.ts';
 
 export const POST: RequestHandler = async ({ locals, request }) => {
   if (isSwitchedOff('/write')) throw error(404, 'Not found');

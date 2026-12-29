@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { assertionOptions, userIdForPasskey } from '$lib/server/auth/passkeys';
-import { grantProof } from '$lib/server/auth/session';
+import { assertionOptions, userIdForPasskey } from '#lib/server/auth/passkeys.ts';
+import { grantProof } from '#lib/server/auth/session.ts';
 
 /** Starts confirming, with a passkey, that the person signed in is the owner of the account. */
 export const POST: RequestHandler = async ({ locals }) => {

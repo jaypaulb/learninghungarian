@@ -1,12 +1,12 @@
 <!-- “Save for offline” on a lesson or a story. Use it inside {#key path}. -->
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { onMount, untrack } from 'svelte';
   import { page } from '$app/state';
   import * as env from '$app/env/public';
-  import { NOBODY } from '$lib/account-marker';
-  import { OFFLINE } from '$lib/features';
-  import { voice, type Voice } from '$lib/voice';
+  import { NOBODY } from '#lib/account-marker.ts';
+  import { OFFLINE } from '#lib/features.ts';
+  import { voice, type Voice } from '#lib/voice.ts';
   import { megabytes } from './audio';
   import type { SavedPage } from './db';
   import { inShownLang, NotSaved, savedPages, savePage } from './pages';

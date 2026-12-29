@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { CAN_DO, getTicks, publishedLessons } from '$lib/server/placement';
+import { CAN_DO, getTicks, publishedLessons } from '#lib/server/placement.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   const titles = new Map((await publishedLessons()).map((l) => [l.id, l.title]));

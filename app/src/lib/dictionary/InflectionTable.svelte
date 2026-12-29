@@ -1,6 +1,6 @@
 <!-- One table of a word's forms. Where it is too wide, it scrolls in its own box beside its row labels. -->
 <script lang="ts">
-  import type { FormTable } from '$lib/server/dict/tables';
+  import type { FormTable } from '#lib/server/dict/tables.ts';
 
   let { table }: { table: FormTable } = $props();
   // A box that scrolls must be reachable with the keyboard; one that does not is no stop.

@@ -1,6 +1,6 @@
 import { asc, count, ne } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { exams } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { exams } from '#lib/server/db/schema.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // The hub, then every published paper. Run and result pages are private.

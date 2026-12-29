@@ -1,10 +1,10 @@
 <script lang="ts">
-  import StatusBadge from '$lib/content/StatusBadge.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import SaveOffline from '$lib/offline/SaveOffline.svelte';
-  import Reader from '$lib/read/Reader.svelte';
-  import StoryEnding from '$lib/read/StoryEnding.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import StatusBadge from '#lib/content/StatusBadge.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import SaveOffline from '#lib/offline/SaveOffline.svelte';
+  import Reader from '#lib/read/Reader.svelte';
+  import StoryEnding from '#lib/read/StoryEnding.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const story = $derived(data.story);

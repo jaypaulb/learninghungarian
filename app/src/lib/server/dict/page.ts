@@ -1,9 +1,9 @@
 // What a word's page shows. The audio (W12) adds its own part.
 import { and, asc, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { getDb } from '$lib/server/db';
-import { dictEntries, dictForms, exercises, exerciseSrsItems, lessons, modules, srsItems } from '$lib/server/db/schema';
-import { topicsForWord } from '$lib/server/grammar/topics';
+import { isSwitchedOff } from '#lib/features.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, dictForms, exercises, exerciseSrsItems, lessons, modules, srsItems } from '#lib/server/db/schema.ts';
+import { topicsForWord } from '#lib/server/grammar/topics.ts';
 import { byMeaning } from '../../../../scripts/dict/levels.mjs';
 import { examplesFor } from './examples';
 import { liveEntries, liveForms } from './live';

@@ -5,8 +5,8 @@
  */
 import { createHash } from 'node:crypto';
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import type { Voice } from '$lib/voice';
+import { getDb } from '#lib/server/db/index.ts';
+import type { Voice } from '#lib/voice.ts';
 import { fetchWhole } from '../../../../scripts/fetch-whole.mjs';
 import { REPLY_MODEL, speechRequest, validKey, VOICES } from '../../../../scripts/voices.mjs';
 

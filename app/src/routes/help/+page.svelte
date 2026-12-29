@@ -1,9 +1,9 @@
 <script lang="ts">
   // The product manual. Every section is exercised by e2e/help.spec.ts, which also takes the pictures.
   import type { Snippet } from 'svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import { page } from '$app/state';
-  import { isSwitchedOff, LANGUAGES, MENU, OFFLINE, OFFLINE_REVIEWS } from '$lib/features';
+  import { isSwitchedOff, LANGUAGES, MENU, OFFLINE, OFFLINE_REVIEWS } from '#lib/features.ts';
 
   const screens = import.meta.glob<string>('./screens/*.png', { eager: true, query: '?url', import: 'default' });
 

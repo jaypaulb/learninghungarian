@@ -1,9 +1,9 @@
 import { invalidateAll } from '$app/navigation';
-import { GUEST_BATCH } from '$lib/guest-progress';
-import { alone, type Waiting } from '$lib/offline/db';
-import { forget, keep, waiting } from '$lib/offline/queue';
+import { GUEST_BATCH } from '#lib/guest-progress.ts';
+import { alone, type Waiting } from '#lib/offline/db.ts';
+import { forget, keep, waiting } from '#lib/offline/queue.ts';
 import { get } from 'svelte/store';
-import { offline, unsaved } from '$lib/offline/status';
+import { offline, unsaved } from '#lib/offline/status.ts';
 import type { SelfGrade } from './scheduler';
 
 /**

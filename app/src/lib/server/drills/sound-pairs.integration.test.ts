@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs';
 import { inArray, eq } from 'drizzle-orm';
 import { parse } from 'yaml';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { getDb } from '$lib/server/db';
-import { contentReviews, drillFrames, drills, reviewQueueItems } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { contentReviews, drillFrames, drills, reviewQueueItems } from '#lib/server/db/schema.ts';
 import { getDrill, listDrills } from './hub';
 import { buildRound } from './round';
 import { drillItems, itemsOf } from './items';
 import { recordingCredits } from './credits';
 import { recordDrillAnswer } from './record';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import type { DrillFrame } from './items';
 
 const VOICES = ['f', 'm', 'f2', 'm2', 'f3', 'commons'];

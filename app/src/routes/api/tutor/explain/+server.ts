@@ -1,9 +1,9 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { explainMistake, findMistake, MAX_ANSWER } from '$lib/server/ai/explain';
-import { aiAvailable, AiReplyError, AiUnavailableError } from '$lib/server/ai/provider';
-import { isLang } from '$lib/server/i18n';
-import { metered, QuotaError } from '$lib/server/ai/metering';
+import { explainMistake, findMistake, MAX_ANSWER } from '#lib/server/ai/explain.ts';
+import { aiAvailable, AiReplyError, AiUnavailableError } from '#lib/server/ai/provider.ts';
+import { isLang } from '#lib/server/i18n.ts';
+import { metered, QuotaError } from '#lib/server/ai/metering.ts';
 
 /** The explanation is returned and not stored. */
 export const POST: RequestHandler = async ({ locals, request }) => {

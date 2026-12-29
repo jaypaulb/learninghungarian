@@ -1,11 +1,11 @@
 import { eq, inArray } from 'drizzle-orm';
-import type { AnswerClass } from '$lib/engine/validate';
-import { getDb } from '$lib/server/db';
-import { drills, srsItems } from '$lib/server/db/schema';
-import { addToDay } from '$lib/server/habit/activity';
-import { logEvent, type EventOptions } from '$lib/server/progress/attempt-log';
-import { reviewItems } from '$lib/server/progress/record-attempt';
-import { updateSkills } from '$lib/server/progress/skills';
+import type { AnswerClass } from '#lib/engine/validate.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { drills, srsItems } from '#lib/server/db/schema.ts';
+import { addToDay } from '#lib/server/habit/activity.ts';
+import { logEvent, type EventOptions } from '#lib/server/progress/attempt-log.ts';
+import { reviewItems } from '#lib/server/progress/record-attempt.ts';
+import { updateSkills } from '#lib/server/progress/skills.ts';
 import { answeredType } from './items';
 
 /**

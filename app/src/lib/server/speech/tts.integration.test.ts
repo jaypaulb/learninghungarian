@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { sql } from 'drizzle-orm';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
 import { POST } from '../../../routes/api/speak/+server';
 import { REPLY_MODEL, VOICES } from '../../../../scripts/voices.mjs';
 import { DayLimitError, keep, speak as speakFor } from './tts';

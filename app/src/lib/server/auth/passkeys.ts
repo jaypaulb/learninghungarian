@@ -8,9 +8,9 @@ import {
 } from '@simplewebauthn/server';
 import type { Cookies } from '@sveltejs/kit';
 import { and, asc, eq, gt, isNull, lt } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { passkeys, users, webauthnChallenges, type User } from '$lib/server/db/schema';
-import type { Tx } from '$lib/server/progress/attempt-log';
+import { getDb } from '#lib/server/db/index.ts';
+import { passkeys, users, webauthnChallenges, type User } from '#lib/server/db/schema.ts';
+import type { Tx } from '#lib/server/progress/attempt-log.ts';
 import { withLiveSession } from './session';
 
 const CHALLENGE_MS = 5 * 60_000;

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { emptyDatabase } from '$lib/server/db/own-database';
+import { emptyDatabase } from '#lib/server/db/own-database.ts';
 import { importDictionary, readLines } from '../../../../scripts/dict/import-kaikki.mjs';
 
 // Imports the committed sample inside one transaction, as the command does. In a database of its own:

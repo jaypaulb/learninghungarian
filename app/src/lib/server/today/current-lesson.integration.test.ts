@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { exercises, lessonProgress, lessons, modules } from '$lib/server/db/schema';
-import { savePlacement } from '$lib/server/placement';
-import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { exercises, lessonProgress, lessons, modules } from '#lib/server/db/schema.ts';
+import { savePlacement } from '#lib/server/placement.ts';
+import { recordAttempt, touchLesson } from '#lib/server/progress/record-attempt.ts';
 import { composeSession } from './compose';
 import { currentLesson } from './current-lesson';
 

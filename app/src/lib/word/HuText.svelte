@@ -23,7 +23,7 @@
   import { onDestroy } from 'svelte';
   import { beforeNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { keyboardWords } from './keyboard';
   import { lookupFor, pieces } from './split';
   import type { Answer } from './WordPopover.svelte';

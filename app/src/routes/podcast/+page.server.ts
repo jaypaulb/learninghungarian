@@ -1,5 +1,5 @@
-import { isSwitchedOff } from '$lib/features';
-import { episodes, feedPath, levels, rights } from '$lib/server/podcast';
+import { isSwitchedOff } from '#lib/features.ts';
+import { episodes, feedPath, levels, rights } from '#lib/server/podcast.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

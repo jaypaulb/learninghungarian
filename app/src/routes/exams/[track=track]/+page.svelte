@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { ABOUT_PAGES } from '$lib/exams/about';
-  import { CHECKED_NAME } from '$lib/exams/labels';
-  import { TRACKS } from '$lib/exams/tracks';
-  import Readers from '$lib/exams/Readers.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { ABOUT_PAGES } from '#lib/exams/about.ts';
+  import { CHECKED_NAME } from '#lib/exams/labels.ts';
+  import { TRACKS } from '#lib/exams/tracks.ts';
+  import Readers from '#lib/exams/Readers.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   const track = $derived(TRACKS[data.track]);

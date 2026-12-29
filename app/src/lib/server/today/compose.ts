@@ -1,14 +1,14 @@
 import { and, asc, count, eq, isNull, ne, sql } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { startHere } from '$lib/read/library';
-import { titlesOf } from '$lib/server/i18n';
-import { getDb } from '$lib/server/db';
-import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '$lib/server/db/schema';
-import { dueToday } from '$lib/server/progress/review-cap';
-import { levelEstimate } from '$lib/server/progress/skills';
-import { speechAvailable } from '$lib/server/speech/stt';
-import { listStories } from '$lib/server/stories/stories';
-import type { Step, StepName } from '$lib/session/session';
+import { isSwitchedOff } from '#lib/features.ts';
+import { startHere } from '#lib/read/library.ts';
+import { titlesOf } from '#lib/server/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { contentBlocks, exerciseProgress, exercises, lessonProgress, lessons } from '#lib/server/db/schema.ts';
+import { dueToday } from '#lib/server/progress/review-cap.ts';
+import { levelEstimate } from '#lib/server/progress/skills.ts';
+import { speechAvailable } from '#lib/server/speech/stt.ts';
+import { listStories } from '#lib/server/stories/stories.ts';
+import type { Step, StepName } from '#lib/session/session.ts';
 import { currentLesson, firstFromStart } from './current-lesson';
 
 // Estimates, in seconds.

@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import { lockWording, stateOf } from './queue';
 
 export type Counts = { items: number; confirmed: number; flagged: number; remaining: number };

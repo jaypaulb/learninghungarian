@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { getDb } from '$lib/server/db';
-import { conversationSessions } from '$lib/server/db/schema';
-import { conversationAvailable, findScenario } from '$lib/server/ai/conversation';
+import { getDb } from '#lib/server/db/index.ts';
+import { conversationSessions } from '#lib/server/db/schema.ts';
+import { conversationAvailable, findScenario } from '#lib/server/ai/conversation.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
   const scenario = await findScenario(params.id);

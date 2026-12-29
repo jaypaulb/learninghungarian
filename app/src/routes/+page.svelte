@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import HabitToday from '$lib/habit/HabitToday.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import TodaySession from '$lib/session/TodaySession.svelte';
+  import { t } from '#lib/i18n.ts';
+  import HabitToday from '#lib/habit/HabitToday.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import TodaySession from '#lib/session/TodaySession.svelte';
   let { data } = $props();
 </script>
 

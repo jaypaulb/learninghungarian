@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { Snapshot } from './$types';
-  import ConjugationRule from '$lib/dictionary/ConjugationRule.svelte';
-  import SearchBox from '$lib/dictionary/SearchBox.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
+  import ConjugationRule from '#lib/dictionary/ConjugationRule.svelte';
+  import SearchBox from '#lib/dictionary/SearchBox.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data } = $props();
   let query = $state(untrack(() => data.q));

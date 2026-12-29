@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
-import { aiAvailable } from '$lib/server/ai/provider';
-import { findPrompt } from '$lib/server/writing/prompts';
-import { submissionsToday } from '$lib/server/writing/submissions';
-import { DAILY_SUBMISSIONS } from '$lib/writing';
+import { aiAvailable } from '#lib/server/ai/provider.ts';
+import { findPrompt } from '#lib/server/writing/prompts.ts';
+import { submissionsToday } from '#lib/server/writing/submissions.ts';
+import { DAILY_SUBMISSIONS } from '#lib/writing.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, params }) => {

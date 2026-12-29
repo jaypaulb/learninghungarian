@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import type { User } from '$lib/server/db/schema';
+import type { User } from '#lib/server/db/schema.ts';
 import { getOrCreateUserByEmail } from './user-repo';
 import { COOKIE, userForSession } from './session';
 

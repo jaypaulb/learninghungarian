@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { exerciseSchema } from '../../../scripts/content-schema.mjs';
 import { loadSkills, loadYaml } from '../../../scripts/content-types.mjs';
-import { LEVELS } from '$lib/placement';
+import { LEVELS } from '#lib/placement.ts';
 import { CAN_DO, PLACEMENT_ITEMS } from './placement';
 
 const skills = new Set(loadSkills('content').map((s) => s.id));

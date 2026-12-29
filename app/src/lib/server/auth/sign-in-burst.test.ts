@@ -7,17 +7,17 @@ const slow = async (right: unknown) => {
   await new Promise((r) => setTimeout(r, 5));
   return check(right);
 };
-vi.mock('$lib/server/auth/credentials', () => ({
+vi.mock('#lib/server/auth/credentials.ts', () => ({
   cleanEmail: (v: unknown) => String(v),
   findByEmail: async () => ({ id: 'u1', passwordHash: 'hash' })
 }));
-vi.mock('$lib/server/auth/password', () => ({ verifyPassword: (password: string) => slow(password === 'right') }));
-vi.mock('$lib/server/auth/passkeys', () => ({
+vi.mock('#lib/server/auth/password.ts', () => ({ verifyPassword: (password: string) => slow(password === 'right') }));
+vi.mock('#lib/server/auth/passkeys.ts', () => ({
   userIdForPasskey: async (response: { id: string }) => ((await slow(response.id === 'right')) ? 'u1' : null),
   assertionOptions: vi.fn(),
   hasPasskey: vi.fn()
 }));
-vi.mock('$lib/server/auth/session', () => ({ createSession: async () => true }));
+vi.mock('#lib/server/auth/session.ts', () => ({ createSession: async () => true }));
 
 import { actions } from '../../../routes/login/+page.server';
 import { PUT } from '../../../routes/api/passkeys/sign-in/+server';

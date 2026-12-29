@@ -1,19 +1,19 @@
 import { describe, expect, test, vi } from 'vitest';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db/index.ts';
 import {
   attemptLog, drills, examAttempts, examSections, exams, grammarTopics, lessonProgress, lessons, modules, stories, userStoryProgress, users
-} from '$lib/server/db/schema';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+} from '#lib/server/db/schema.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { actions } from '../../../routes/exams/plan/+page.server';
 import { POST } from '../../../routes/api/placement/+server';
-import { today } from '$lib/exams/plan';
-import { setSetting } from '$lib/server/settings';
-import * as placement from '$lib/server/placement';
-import { savePlacement } from '$lib/server/placement';
+import { today } from '#lib/exams/plan.ts';
+import { setSetting } from '#lib/server/settings.ts';
+import * as placement from '#lib/server/placement.ts';
+import { savePlacement } from '#lib/server/placement.ts';
 import { getPlan, goalCounts, restartPlan } from './plan';
 
 const off = vi.hoisted(() => new Set<string>());
-vi.mock('$lib/features', async (original) => ({ ...(await original<typeof import('$lib/features')>()), isSwitchedOff: (path: string) => off.has(path) }));
+vi.mock('#lib/features.ts', async (original) => ({ ...(await original<typeof import('#lib/features.ts')>()), isSwitchedOff: (path: string) => off.has(path) }));
 
 const lesson = (id: string, moduleId: string, status: 'draft' | 'reviewed' = 'reviewed') => ({ id, moduleId, position: 1, title: id, status, estimatedMinutes: 30 });
 const story = (id: string, level: 'A1' | 'B1') => ({

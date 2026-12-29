@@ -4,16 +4,16 @@
   // stages are self-practice: a recording that stays on this device, and a list to check it against.
   import { onDestroy, onMount, tick } from 'svelte';
   import { invalidateAll } from '$app/navigation';
-  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '$lib/speech/record';
-  import { voice as chosen } from '$lib/voice';
-  import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '$lib/conversation';
+  import { MAX_AUDIO_BYTES, startRecording, TOO_LARGE, type Recording } from '#lib/speech/record.ts';
+  import { voice as chosen } from '#lib/voice.ts';
+  import { HUNGARIAN_LETTERS, MAX_LEARNER_CHARS } from '#lib/conversation.ts';
   import {
     GRACE_MS,
     ORAL_ACCURACY,
     SPEAKING_CRITERIA,
     type publicSection,
     type TalkLine
-  } from '$lib/engine/exam-rules';
+  } from '#lib/engine/exam-rules.ts';
   import { STAGES, SPEAKERS } from './labels';
 
   let {

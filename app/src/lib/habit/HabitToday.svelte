@@ -1,6 +1,6 @@
 <!-- Today's minutes against the learner's goal and, at the start of a week, last week in numbers. -->
 <script lang="ts">
-  import { around, t } from '$lib/i18n';
+  import { around, t } from '#lib/i18n.ts';
   import HabitLine from './HabitLine.svelte';
   import type { PageData } from '../../routes/$types';
 

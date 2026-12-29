@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
   import { page } from '$app/state';
-  import InEnglish from '$lib/content/InEnglish.svelte';
+  import InEnglish from '#lib/content/InEnglish.svelte';
   import { textLangs } from '../../../scripts/i18n.mjs';
-  import type { AnswerClass } from '$lib/engine/validate';
+  import type { AnswerClass } from '#lib/engine/validate.ts';
   import { newAnswerEvent, type AnswerEvent } from './send-answer';
   import FillBlank from './components/FillBlank.svelte';
   import Mcq from './components/Mcq.svelte';

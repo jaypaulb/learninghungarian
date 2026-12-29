@@ -1,9 +1,9 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { goto, invalidateAll } from '$app/navigation';
-  import { newAnswerEvent } from '$lib/engine/send-answer';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { countWords, MAX_CHARS } from '$lib/writing';
+  import { newAnswerEvent } from '#lib/engine/send-answer.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { countWords, MAX_CHARS } from '#lib/writing.ts';
 
   let { data } = $props();
   let text = $state('');

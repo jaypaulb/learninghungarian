@@ -1,18 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { OFFLINE_REVIEWS } from '$lib/features';
-  import SaveOffline from '$lib/offline/SaveOffline.svelte';
-  import { waiting } from '$lib/offline/queue';
-  import Meta from '$lib/seo/Meta.svelte';
-  import SentenceCredit from '$lib/dictionary/SentenceCredit.svelte';
-  import AudioButton from '$lib/engine/components/AudioButton.svelte';
-  import GradeButtons from '$lib/engine/components/GradeButtons.svelte';
-  import { classifyAnswer, FEEDBACK, type AnswerClass } from '$lib/engine/validate';
-  import type { SelfGrade } from '$lib/engine/scheduler';
-  import { newAnswerEvent, sendAnswer } from '$lib/engine/send-answer';
-  import { offline } from '$lib/offline/status';
-  import { track, EVENTS } from '$lib/analytics';
-  import { entryPath } from '$lib/word/entry';
+  import { OFFLINE_REVIEWS } from '#lib/features.ts';
+  import SaveOffline from '#lib/offline/SaveOffline.svelte';
+  import { waiting } from '#lib/offline/queue.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import SentenceCredit from '#lib/dictionary/SentenceCredit.svelte';
+  import AudioButton from '#lib/engine/components/AudioButton.svelte';
+  import GradeButtons from '#lib/engine/components/GradeButtons.svelte';
+  import { classifyAnswer, FEEDBACK, type AnswerClass } from '#lib/engine/validate.ts';
+  import type { SelfGrade } from '#lib/engine/scheduler.ts';
+  import { newAnswerEvent, sendAnswer } from '#lib/engine/send-answer.ts';
+  import { offline } from '#lib/offline/status.ts';
+  import { track, EVENTS } from '#lib/analytics.ts';
+  import { entryPath } from '#lib/word/entry.ts';
 
   let { data } = $props();
   let index = $state(0);
@@ -25,13 +25,13 @@
   // The sitting: it loses the other cards of a word that an answer set aside.
   let queue = $derived(data.due);
   const blocked = $derived($offline && !OFFLINE_REVIEWS);
-  let scheduler: typeof import('$lib/engine/offline-reviews') | undefined;
+  let scheduler: typeof import('#lib/engine/offline-reviews.ts') | undefined;
   let restoring = $state(OFFLINE_REVIEWS);
   let localSchedule = $state('');
   onMount(async () => {
     if (!OFFLINE_REVIEWS || !data.user) return;
     try {
-      scheduler = await import('$lib/engine/offline-reviews');
+      scheduler = await import('#lib/engine/offline-reviews.ts');
       const pending = await waiting(data.user.id).catch(() => []);
       if (pending.length) queue = scheduler.dueOffline(data.due, pending, new Date(), data.remaining);
     } finally {

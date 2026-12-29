@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { aiUsage, examAttempts } from '$lib/server/db/schema';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { GRACE_MS } from '$lib/engine/exam-rules';
+import { getDb } from '#lib/server/db/index.ts';
+import { aiUsage, examAttempts } from '#lib/server/db/schema.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { GRACE_MS } from '#lib/engine/exam-rules.ts';
 import { changeAttempt, getAttempt, requirePaper, startAttempt, startSection } from '.';
 import { markWriting } from './writing';
 import { MAX_LINES, markSpeaking, nextStage, sayInExam } from './speaking';
-import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '$lib/conversation';
+import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS } from '#lib/conversation.ts';
 
 /** A stand-in for the model behind an OpenAI-compatible address: it answers with these, in order. */
 function model(...replies: string[]) {

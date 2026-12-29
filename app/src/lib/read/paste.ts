@@ -1,7 +1,7 @@
 // A learner's own text, as /api/read/analyze answers it. No state, no server.
-import type { Level } from '$lib/placement';
-import type { Candidate } from '$lib/server/dict/lookup';
-import type { WordState } from '$lib/server/words/state';
+import type { Level } from '#lib/placement.ts';
+import type { Candidate } from '#lib/server/dict/lookup.ts';
+import type { WordState } from '#lib/server/words/state.ts';
 
 export const PASTE_MAX = 5000;
 export const PASTES_PER_HOUR = 30;

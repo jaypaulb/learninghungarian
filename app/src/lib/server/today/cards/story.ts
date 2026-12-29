@@ -1,5 +1,5 @@
-import { startHere } from '$lib/read/library';
-import { listStories } from '$lib/server/stories/stories';
+import { startHere } from '#lib/read/library.ts';
+import { listStories } from '#lib/server/stories/stories.ts';
 import type { TodayCardSource } from '..';
 
 export default {

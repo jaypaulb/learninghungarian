@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Section from '$lib/dictionary/Section.svelte';
-  import FeedbackForm from '$lib/engine/FeedbackForm.svelte';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { entryPath } from '$lib/word/entry';
-  import KeyboardSwitch from '$lib/word/KeyboardSwitch.svelte';
-  import { remember } from '$lib/word/WordActions.svelte';
+  import Section from '#lib/dictionary/Section.svelte';
+  import FeedbackForm from '#lib/engine/FeedbackForm.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { entryPath } from '#lib/word/entry.ts';
+  import KeyboardSwitch from '#lib/word/KeyboardSwitch.svelte';
+  import { remember } from '#lib/word/WordActions.svelte';
 
   let { data } = $props();
   const lemma = $derived(data.sections[0].lemma);

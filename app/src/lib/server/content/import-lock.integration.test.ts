@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
 import { describe, expect, it } from 'vitest';
-import { useOwnDatabase } from '$lib/server/db/own-database';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
 import { takeImportTurn } from '../../../../scripts/import-lock.mjs';
 
 // Keep the allowance for three sequential imports on a busy shared database.

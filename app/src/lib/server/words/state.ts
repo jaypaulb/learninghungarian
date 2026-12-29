@@ -4,11 +4,11 @@
  */
 import { and, count, eq, gte, inArray, isNotNull, isNull, like, or, sql, type SQL } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';
-import { NEW_CARD } from '$lib/engine/scheduler';
-import { getDb } from '$lib/server/db';
-import { dictEntries, srsItems, userLemmaState, users, userSrsState } from '$lib/server/db/schema';
-import { liveEntries } from '$lib/server/dict/live';
-import type { Tx } from '$lib/server/progress/attempt-log';
+import { NEW_CARD } from '#lib/engine/scheduler.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { dictEntries, srsItems, userLemmaState, users, userSrsState } from '#lib/server/db/schema.ts';
+import { liveEntries } from '#lib/server/dict/live.ts';
+import type { Tx } from '#lib/server/progress/attempt-log.ts';
 
 /** A review card this far out counts as known. */
 export const KNOWN_INTERVAL_DAYS = 21;

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { answersSent } from '$lib/engine/send-answer';
-  import Meta from '$lib/seo/Meta.svelte';
-  import { extend, readSession, report, saveSession, type Summary } from '$lib/session/session';
+  import { answersSent } from '#lib/engine/send-answer.ts';
+  import Meta from '#lib/seo/Meta.svelte';
+  import { extend, readSession, report, saveSession, type Summary } from '#lib/session/session.ts';
 
   let { data } = $props();
   let phase = $state<'busy' | 'none' | 'failed' | 'done'>('busy');

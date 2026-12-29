@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNull, like, notInArray, sql, type SQL } from 'drizzle-orm';
 import excludedTsv from '../../../../content/wordlists/excluded.tsv?raw';
-import { stripDiacritics } from '$lib/engine/validate';
-import { dictEntries } from '$lib/server/db/schema';
+import { stripDiacritics } from '#lib/engine/validate.ts';
+import { dictEntries } from '#lib/server/db/schema.ts';
 import { liveEntries } from './live';
 import { candidates, EDGES, plainReadings, type Candidate, type Usage } from './lookup';
 

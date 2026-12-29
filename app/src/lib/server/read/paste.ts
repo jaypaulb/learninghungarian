@@ -2,13 +2,13 @@
  * Reads a learner's own text. NOTHING here may store or log the text or a piece of it: the page
  * promises that. So it does not use `resolve`, which remembers what it was asked.
  */
-import { LEVELS, type Level } from '$lib/placement';
-import type { Analysed, PasteToken } from '$lib/read/paste';
-import { dictionaryLoaded } from '$lib/server/dict/loaded';
-import { candidates, choose, type Candidates } from '$lib/server/dict/lookup';
-import { analyze, type Token } from '$lib/server/nlp/client';
-import { knownEntryIds, wordStates } from '$lib/server/words/state';
-import { entryPath } from '$lib/word/entry';
+import { LEVELS, type Level } from '#lib/placement.ts';
+import type { Analysed, PasteToken } from '#lib/read/paste.ts';
+import { dictionaryLoaded } from '#lib/server/dict/loaded.ts';
+import { candidates, choose, type Candidates } from '#lib/server/dict/lookup.ts';
+import { analyze, type Token } from '#lib/server/nlp/client.ts';
+import { knownEntryIds, wordStates } from '#lib/server/words/state.ts';
+import { entryPath } from '#lib/word/entry.ts';
 
 /** The live site may run without the language service or the dictionary, and then nothing here is offered. */
 export const pasteAvailable = async () => (!!process.env.NLP_BASE_URL || process.env.NODE_ENV !== 'production') && (await dictionaryLoaded());

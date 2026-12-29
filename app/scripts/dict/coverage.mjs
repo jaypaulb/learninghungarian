@@ -1,23 +1,12 @@
 // How complete the dictionary is for the words that have a level (W12).
 //   npm run dict:coverage      prints, and writes docs/word-engine/coverage.md
 import { writeFileSync } from 'node:fs';
-import { registerHooks } from 'node:module';
+import { formTables } from '#lib/server/dict/tables.ts';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { takeImportTurn } from '../import-lock.mjs';
 import { FIRST_EXAMPLES } from './build-audio.mjs';
 import { commonsTitle } from './commons.mjs';
-
-// "Has a table" is what the word page draws, so its own rule is used. Plain node needs help with the
-// app's two kinds of import inside those files.
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier.startsWith('$lib/')) return next(new URL(`../../src/lib/${specifier.slice(5)}.ts`, import.meta.url).href, context);
-    if (specifier === './tags' && context.parentURL?.endsWith('.ts')) return next('./tags.ts', context);
-    return next(specifier, context);
-  }
-});
-const { formTables } = await import('../../src/lib/server/dict/tables.ts');
 
 const REPORT = new URL('../../../docs/word-engine/coverage.md', import.meta.url);
 /** The epic's targets, as shares of the levelled words. */

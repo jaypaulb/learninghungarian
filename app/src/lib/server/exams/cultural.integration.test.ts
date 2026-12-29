@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { eq, sql } from 'drizzle-orm';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { getDb } from '$lib/server/db';
-import { useOwnDatabase } from '$lib/server/db/own-database';
-import { attemptLog, dictEntries, srsItems, users, userSrsState } from '$lib/server/db/schema';
-import { addCard, addToDeck, deckItem } from '$lib/server/words/state';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { useOwnDatabase } from '#lib/server/db/own-database.ts';
+import { attemptLog, dictEntries, srsItems, users, userSrsState } from '#lib/server/db/schema.ts';
+import { addCard, addToDeck, deckItem } from '#lib/server/words/state.ts';
 import { POST as ATTEMPT } from '../../../routes/api/attempts/+server';
 import { POST } from '../../../routes/exams/[track=track]/[topic]/review/+server';
 import { findTopic, rightAnswers, topicWords } from './cultural';

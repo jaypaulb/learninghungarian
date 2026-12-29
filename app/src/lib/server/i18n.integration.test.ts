@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
 import { POST } from '../../routes/language/+server';
 import { chosenLanguage, syncShownLanguage } from './i18n';
 

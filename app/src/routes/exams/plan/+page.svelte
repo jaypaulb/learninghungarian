@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import { dayName, KINDS, LEVELS, named, PLAN_EXAMS, type Week } from '$lib/exams/plan';
-  import Meta from '$lib/seo/Meta.svelte';
+  import { dayName, KINDS, LEVELS, named, PLAN_EXAMS, type Week } from '#lib/exams/plan.ts';
+  import Meta from '#lib/seo/Meta.svelte';
 
   let { data, form } = $props();
   const values = $derived(form?.values ?? data.plan ?? { exam: 'ecl', level: 'B2', date: '' });

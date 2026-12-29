@@ -1,9 +1,9 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { isSwitchedOff } from '$lib/features';
-import { buildRound } from '$lib/server/drills/round';
-import { isVerified } from '$lib/server/reviews/status';
-import { getTopic, tableWords } from '$lib/server/grammar/topics';
+import { isSwitchedOff } from '#lib/features.ts';
+import { buildRound } from '#lib/server/drills/round.ts';
+import { isVerified } from '#lib/server/reviews/status.ts';
+import { getTopic, tableWords } from '#lib/server/grammar/topics.ts';
 
 export const load: PageServerLoad = async ({ params, locals, depends }) => {
   depends('drill:round');

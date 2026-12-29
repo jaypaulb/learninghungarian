@@ -1,11 +1,11 @@
-import { addCard, MAX_DECK_WORDS } from '$lib/server/words/state';
+import { addCard, MAX_DECK_WORDS } from '#lib/server/words/state.ts';
 import { randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { and, eq, like } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { aiUsage, dictEntries, userSkillState, userSrsState, srsItems } from '$lib/server/db/schema';
-import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
-import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Line } from '$lib/conversation';
+import { getDb } from '#lib/server/db/index.ts';
+import { aiUsage, dictEntries, userSkillState, userSrsState, srsItems } from '#lib/server/db/schema.ts';
+import { getOrCreateUserByEmail } from '#lib/server/auth/user-repo.ts';
+import { MAX_LEARNER_CHARS, MAX_REPLY_CHARS, SESSIONS_PER_DAY, type Line } from '#lib/conversation.ts';
 import { POST } from '../../../routes/api/conversation/+server';
 import * as budget from './budget';
 import { addWord, feedbackMessages, findScenario, findSession, finish, MAX_PROMPT_BYTES, promptBytes, say, turn, turnMessages, type Scenario } from './conversation';
@@ -14,7 +14,7 @@ vi.mock('./budget', async (original) => {
   const real = await original<typeof import('./budget')>();
   return { ...real, reserve: vi.fn(real.reserve) };
 });
-vi.mock('$lib/features', async (original) => ({ ...(await original<typeof import('$lib/features')>()), isSwitchedOff: () => false }));
+vi.mock('#lib/features.ts', async (original) => ({ ...(await original<typeof import('#lib/features.ts')>()), isSwitchedOff: () => false }));
 
 /** A stand-in for the model behind an OpenAI-compatible address: it answers with these, in order. */
 function model(...replies: string[]) {

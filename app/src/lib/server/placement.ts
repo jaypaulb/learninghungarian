@@ -3,10 +3,10 @@ import { asc, eq, ne } from 'drizzle-orm';
 import { parse } from 'yaml';
 import canDoYaml from '../../../content/can-do.yaml?raw';
 import placementYaml from '../../../content/placement.yaml?raw';
-import { getDb } from '$lib/server/db';
-import { lessons, modules } from '$lib/server/db/schema';
-import { getSetting, setListItem, setSetting } from '$lib/server/settings';
-import type { Level } from '$lib/placement';
+import { getDb } from '#lib/server/db/index.ts';
+import { lessons, modules } from '#lib/server/db/schema.ts';
+import { getSetting, setListItem, setSetting } from '#lib/server/settings.ts';
+import type { Level } from '#lib/placement.ts';
 
 export type PlacementItem = { id: string; level: Level; skills: string[]; type: string; payload: unknown };
 export type CanDoLevel = { level: Level; statements: { id: string; text: string; lessons: string[] }[] };

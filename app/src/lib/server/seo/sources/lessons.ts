@@ -1,6 +1,6 @@
 import { asc, count, ne } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { lessons } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { lessons } from '#lib/server/db/schema.ts';
 import { registerSitemapSource } from '../sitemap';
 
 // Drafts are only ever imported for tests, and are not published.

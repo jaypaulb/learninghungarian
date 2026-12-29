@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Meta from '$lib/seo/Meta.svelte';
+  import Meta from '#lib/seo/Meta.svelte';
   import { invalidateAll } from '$app/navigation';
-  import { takeOver } from '$lib/follow-up';
+  import { takeOver } from '#lib/follow-up.ts';
   import { onMount } from 'svelte';
 
   let { data } = $props();

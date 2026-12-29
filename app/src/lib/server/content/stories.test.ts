@@ -3,14 +3,14 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
-import { CANONICAL_TAGS } from '$lib/engine/morph/tags';
-import type { Story, StoryToken } from '$lib/engine/story';
-import type { Candidate, Candidates } from '$lib/server/dict/lookup';
-import type { Analysis } from '$lib/server/nlp/client';
+import { CANONICAL_TAGS } from '#lib/engine/morph/tags.ts';
+import type { Story, StoryToken } from '#lib/engine/story.ts';
+import type { Candidate, Candidates } from '#lib/server/dict/lookup.ts';
+import type { Analysis } from '#lib/server/nlp/client.ts';
 import { POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE, storySchema } from '../../../../scripts/content-schema.mjs';
 import { contentTypes, readGrammarLevels, readStory } from '../../../../scripts/content-types.mjs';
 import { passFile, passHash, requirePass, storyLists } from '../../../../scripts/story-pass.mjs';
-import { numberValue } from '$lib/engine/numbers-hu';
+import { numberValue } from '#lib/engine/numbers-hu.ts';
 import { checkStory, storyText } from '../../../../scripts/story-check.mjs';
 import services from './fixtures/story-services.json';
 

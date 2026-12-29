@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq, isNull } from 'drizzle-orm';
-import { isSwitchedOff } from '$lib/features';
-import { contentTexts, inEnglish } from '$lib/server/i18n';
-import { getDb } from '$lib/server/db';
-import { assessments, exerciseProgress, exercises, exerciseTags, lessons, stories } from '$lib/server/db/schema';
+import { isSwitchedOff } from '#lib/features.ts';
+import { contentTexts, inEnglish } from '#lib/server/i18n.ts';
+import { getDb } from '#lib/server/db/index.ts';
+import { assessments, exerciseProgress, exercises, exerciseTags, lessons, stories } from '#lib/server/db/schema.ts';
 import { chat, type ChatResult } from './provider';
 import { learnerLevel, skillName } from './tutor';
 

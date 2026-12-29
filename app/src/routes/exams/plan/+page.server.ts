@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { addDays, dayName, doneOf, ECL_DATES, isDate, paceLine, PLAN_EXAMS, schedule, today, type ExamPlan, type Level, type PlanExam } from '$lib/exams/plan';
-import { getPlan, goalCounts } from '$lib/server/exams/plan';
-import { getPlacement } from '$lib/server/placement';
-import { setSetting } from '$lib/server/settings';
+import { addDays, dayName, doneOf, ECL_DATES, isDate, paceLine, PLAN_EXAMS, schedule, today, type ExamPlan, type Level, type PlanExam } from '#lib/exams/plan.ts';
+import { getPlan, goalCounts } from '#lib/server/exams/plan.ts';
+import { getPlacement } from '#lib/server/placement.ts';
+import { setSetting } from '#lib/server/settings.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
   if (!locals.user) redirect(303, '/login');

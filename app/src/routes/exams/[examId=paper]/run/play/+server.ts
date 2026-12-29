@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { error } from '@sveltejs/kit';
 import * as env from '$app/env/public';
 import type { RequestHandler } from './$types';
-import { forVoice, withBase } from '$lib/voice';
-import { changeAttempt, deadline, getAttempt, requireRunning } from '$lib/server/exams';
+import { forVoice, withBase } from '#lib/voice.ts';
+import { changeAttempt, deadline, getAttempt, requireRunning } from '#lib/server/exams/index.ts';
 
 /**
  * From this server's own disk (the image ships `static/`, and the app runs beside it): asking itself

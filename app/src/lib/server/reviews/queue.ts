@@ -1,6 +1,6 @@
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { contentReviews, reviewQueueItems, users } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { contentReviews, reviewQueueItems, users } from '#lib/server/db/schema.ts';
 import { canReview } from './access';
 
 export type QueueItem = { id: number; kind: string; hu: string; en: string | null; audioUrl: string | null; state: string };

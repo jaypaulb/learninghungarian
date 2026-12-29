@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blocksOf, repeatedDash } from '$lib/engine/reader';
+import { blocksOf, repeatedDash } from '#lib/engine/reader.ts';
 import { LEAD, spokenAt, stretchOf } from './timings';
 
 // three words: 0.3-0.5 s, 0.6-0.9 s, and after a pause 2.0-2.4 s

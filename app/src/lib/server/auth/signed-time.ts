@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { getDb } from '$lib/server/db';
-import { appMeta } from '$lib/server/db/schema';
+import { getDb } from '#lib/server/db/index.ts';
+import { appMeta } from '#lib/server/db/schema.ts';
 
 const KEY = 'signing_secret';
 let known: string | undefined; // it never changes, and every signed-in request needs it

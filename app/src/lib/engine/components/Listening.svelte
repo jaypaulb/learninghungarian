@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { english, t } from '$lib/i18n';
+  import { english, t } from '#lib/i18n.ts';
   import Verdict from './Verdict.svelte';
-  import Marked from '$lib/content/Marked.svelte';
-  import { classifyQuantity, type QuantityKind } from '$lib/engine/numbers-hu';
-  import { classifyAnswer, normalize, type AnswerClass } from '$lib/engine/validate';
+  import Marked from '#lib/content/Marked.svelte';
+  import { classifyQuantity, type QuantityKind } from '#lib/engine/numbers-hu.ts';
+  import { classifyAnswer, normalize, type AnswerClass } from '#lib/engine/validate.ts';
   import AudioButton from './AudioButton.svelte';
 
   type Payload = {

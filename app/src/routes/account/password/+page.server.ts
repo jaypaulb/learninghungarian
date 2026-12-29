@@ -1,10 +1,10 @@
 import { fail, redirect, type Cookies } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { sessions, users, type User } from '$lib/server/db/schema';
-import { passwordError } from '$lib/server/auth/credentials';
-import { hashPassword } from '$lib/server/auth/password';
-import { createSession, endProof, hasProof, withLiveSession } from '$lib/server/auth/session';
+import { sessions, users, type User } from '#lib/server/db/schema.ts';
+import { passwordError } from '#lib/server/auth/credentials.ts';
+import { hashPassword } from '#lib/server/auth/password.ts';
+import { createSession, endProof, hasProof, withLiveSession } from '#lib/server/auth/session.ts';
 
 /** Only straight after a recovery code, in the session that it started. */
 async function recovered(user: User | null, cookies: Cookies): Promise<User> {
