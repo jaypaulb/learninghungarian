@@ -9,6 +9,7 @@ import { recordAttempt } from '$lib/server/progress/record-attempt';
 import { findMistake } from '$lib/server/ai/explain';
 import { getOrCreateUserByEmail, deleteUserById } from '$lib/server/auth/user-repo';
 import { useOwnDatabase } from '$lib/server/db/own-database';
+import { GET as offlineVersions } from '../../../routes/api/offline/+server';
 import { recordDictation } from '$lib/server/stories/listening';
 import { getStory, listStories, saveReading, storyProgress } from '$lib/server/stories/stories';
 import { audioId, audioUrlFor } from '../../../../scripts/audio-lib.mjs';
@@ -128,13 +129,19 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     expect((await getStory(ID))!.sentences.map((s) => s.paragraph)).toEqual([false, true]);
   });
 
-  it('splits a sentence in two: its id, its dictation and the readers\' places stay', async () => {
+  it('splits a sentence in two: its dictation, the readers\' places and the phrase cards stay', async () => {
     await load((s) => s.sentences.reverse());
     const me = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
     const done = await getOrCreateUserByEmail(`story-${randomUUID()}@example.com`);
     await saveReading(me.id, ID, { position: 1 });
     await saveReading(done.id, ID, { position: 1, finish: { readingId: randomUUID(), met: {} } });
     expect(await recordDictation(me.id, `story:${ID}:s2`, 'correct')).toBe(true);
+
+    const cards = () => rows("SELECT id, payload FROM srs_items WHERE starts_with(id, 'phrase:' || $1 || ':') ORDER BY id");
+    const savedVersion = async () => (await (await offlineVersions({} as never)).json())[`/read/${ID}`];
+    const before = await cards();
+    expect(before).toHaveLength(3);
+    expect(await savedVersion()).toBe(2);
 
     await load((s) => {
       const [last, first] = s.sentences;
@@ -148,6 +155,8 @@ describe.skipIf(!process.env.DATABASE_URL)('importing a story', () => {
     expect(await storyProgress(done.id, ID)).toEqual({ status: 'finished', lastPosition: 1 });
     expect(await rows("SELECT ref FROM attempt_log WHERE user_id=$1 AND source='story'", [me.id])).toEqual([{ ref: `story:${ID}:s2` }]);
     for (const sid of ['s2', 's3']) expect(await recordDictation(me.id, `story:${ID}:${sid}`, 'correct')).toBe(true);
+    expect(await cards()).toEqual(before);
+    expect(await savedVersion()).toBe(3); // so a copy saved for offline use is fetched again
     for (const user of [me, done]) await deleteUserById(user.id);
   });
 
