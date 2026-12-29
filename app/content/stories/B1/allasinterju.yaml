@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 5
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "idetalál", "recepciós", "vélemény", "gyenge", "őszinte", "fordítva", "pulóver", "tárgyal" ]
@@ -32,6 +32,7 @@ sentences:
     hu: "Jó napot! Igen, köszönöm."
     en: "Hello! Yes, thank you."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -41,6 +42,7 @@ sentences:
     hu: "Meséljen egy kicsit magáról!"
     en: "Tell me a little about yourself."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Meséljen", g: "tell (polite)", lemma: "mesél", parts: ["Mesél", "j", "en"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -50,6 +52,7 @@ sentences:
     hu: "Három éve élek Magyarországon. Előtte egy szállodában dolgoztam recepciósként."
     en: "I've been living in Hungary for three years. Before that I worked in a hotel as a receptionist."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Három", g: "three", lemma: "három" }
       - { t: "éve", g: "for ... years", lemma: "év", parts: ["év", "e"] }
@@ -64,6 +67,7 @@ sentences:
     hu: "Miért szeretne nálunk dolgozni?"
     en: "Why would you like to work for us?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "szeretne", g: "you would like (polite)", lemma: "szeret", parts: ["szeret", "ne"] }
@@ -73,6 +77,7 @@ sentences:
     hu: "Szeretek emberekkel foglalkozni, és jó véleményeket olvastam a cégről."
     en: "I like working with people, and I've read good reviews of the company."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Szeretek", g: "I like", lemma: "szeret" }
       - { t: "emberekkel", g: "people + with", lemma: "ember", parts: ["ember", "ek", "kel"] }
@@ -87,6 +92,7 @@ sentences:
     hu: "Milyen nyelveken beszél?"
     en: "What languages do you speak?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what kind of", lemma: "milyen" }
       - { t: "nyelveken", g: "languages + in", lemma: "nyelv", parts: ["nyelv", "ek", "en"] }
@@ -95,6 +101,7 @@ sentences:
     hu: "Angolul, spanyolul, és ahogy hallja, egy kicsit magyarul."
     en: "English, Spanish and, as you can hear, a little Hungarian."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Angolul", g: "English", lemma: "angolul" }
       - { t: "spanyolul", g: "Spanish (in Spanish)", lemma: "spanyol", parts: ["spanyol", "ul"] }
@@ -108,6 +115,7 @@ sentences:
     hu: "Nem is kicsit! És mi a gyenge pontja?"
     en: "More than a little! And what is your weak point?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "is", g: "(with nem: not just)", lemma: "is" }
@@ -121,6 +129,7 @@ sentences:
     hu: "Néha túl őszinte vagyok."
     en: "I'm sometimes too honest."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Néha", g: "sometimes", lemma: "néha" }
       - { t: "túl", g: "too", lemma: "túl" }
@@ -130,6 +139,7 @@ sentences:
     hu: "Szerintem ez nem hiba."
     en: "I don't think that's a fault."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Szerintem", g: "in my opinion", lemma: "szerinte" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -139,6 +149,7 @@ sentences:
     hu: "Akkor megmondhatom, hogy fordítva vette fel a pulóverét?"
     en: "Then may I tell you that you've put your jumper on the wrong way round?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "megmondhatom", g: "may I tell you", lemma: "megmond", parts: ["megmond", "hat", "om"] }
@@ -152,6 +163,7 @@ sentences:
     hu: "Jaj! Reggel óta tárgyalok, és senki sem szólt!"
     en: "Oh no! I've been in meetings since this morning, and nobody said a word!"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh no", lemma: "jaj" }
       - { t: "Reggel", g: "morning", lemma: "reggel", pos: "noun" }
@@ -165,6 +177,7 @@ sentences:
     hu: "Látja? Szüksége van rám."
     en: "You see? You need me."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Látja", g: "you see (polite)", lemma: "lát", parts: ["Lát", "ja"] }
       - { t: "Szüksége", g: "your need (polite)", lemma: "szükség", parts: ["Szükség", "e"] }
@@ -174,6 +187,7 @@ sentences:
     hu: "Azt hiszem, igaza van. Mikor tudna kezdeni?"
     en: "I think you're right. When could you start?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hiszem", g: "I think", lemma: "hisz", parts: ["hisz", "em"] }

@@ -4,7 +4,7 @@ titleEn: "Five pancakes"
 level: A2
 series: budapest
 position: 23
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: []
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Hétfő reggel Lili az ágyban maradt."
     en: "On Monday morning Lili stayed in bed."
+    paragraph: true
     tokens:
       - { t: "Hétfő", g: "Monday", lemma: "hétfő" }
       - { t: "reggel", g: "morning", lemma: "reggel" }
@@ -28,6 +29,7 @@ sentences:
   - id: s2
     hu: "– Apa, fáj a hasam! – mondta."
     en: "\"Dad, my tummy hurts!\" she said."
+    paragraph: true
     tokens:
       - { t: "Apa", g: "dad", lemma: "apa" }
       - { t: "fáj", g: "hurts", lemma: "fáj" }
@@ -37,6 +39,7 @@ sentences:
   - id: s3
     hu: "Az orvosnál sok ember várt. Lili és David is leült."
     en: "A lot of people were waiting at the doctor's. Lili and David sat down too."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "orvosnál", g: "doctor + at", lemma: "orvos", parts: ["orvos", "nál"] }
@@ -51,6 +54,7 @@ sentences:
   - id: s4
     hu: "– Mi a baj? – kérdezte az orvos."
     en: "\"What's the matter?\" asked the doctor."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi", pos: pron }
       - { t: "a", g: "the", lemma: "a" }
@@ -61,6 +65,7 @@ sentences:
   - id: s5
     hu: "– Fáj a hasam – mondta Lili. – A fejem is fáj. És a lábam is!"
     en: "\"My tummy hurts,\" said Lili. \"My head hurts too. And so does my leg!\""
+    paragraph: true
     tokens:
       - { t: "Fáj", g: "hurts", lemma: "fáj" }
       - { t: "a", g: "the", lemma: "a" }
@@ -78,6 +83,7 @@ sentences:
   - id: s6
     hu: "– A lábad is? Érdekes – mondta az orvos."
     en: "\"Your leg too? Interesting,\" said the doctor."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lábad", g: "your leg", lemma: "láb", parts: ["láb", "ad"] }
@@ -99,6 +105,7 @@ sentences:
   - id: s8
     hu: "– Semmit – mondta Lili. – Csak vacsorát."
     en: "\"Nothing,\" said Lili. \"Only dinner.\""
+    paragraph: true
     tokens:
       - { t: "Semmit", g: "nothing (object)", lemma: "semmi", parts: ["Semmi", "t"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -108,6 +115,7 @@ sentences:
   - id: s9
     hu: "– És mi volt a vacsora?"
     en: "\"And what was for dinner?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "mi", g: "what", lemma: "mi", pos: pron }
@@ -117,6 +125,7 @@ sentences:
   - id: s10
     hu: "– Palacsinta... Kati néni sütötte."
     en: "\"Pancakes... Auntie Kati made them.\""
+    paragraph: true
     tokens:
       - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
       - { t: "Kati", g: "Kati", name: true }
@@ -125,6 +134,7 @@ sentences:
   - id: s11
     hu: "– Hány palacsintát ettél?"
     en: "\"How many pancakes did you eat?\""
+    paragraph: true
     tokens:
       - { t: "Hány", g: "how many", lemma: "hány" }
       - { t: "palacsintát", g: "pancakes (object)", lemma: "palacsinta", parts: ["palacsintá", "t"] }
@@ -132,6 +142,7 @@ sentences:
   - id: s12
     hu: "Lili nem válaszolt. A padlót nézte."
     en: "Lili didn't answer. She was looking at the floor."
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -142,6 +153,7 @@ sentences:
   - id: s13
     hu: "– Kettőt – mondta. – Talán hármat. Jó, ötöt."
     en: "\"Two,\" she said. \"Maybe three. All right, five.\""
+    paragraph: true
     tokens:
       - { t: "Kettőt", g: "two (object)", lemma: "kettő", parts: ["Kettő", "t"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -152,6 +164,7 @@ sentences:
   - id: s14
     hu: "– Ötöt?! – kérdezte David. – Én csak egyet kaptam!"
     en: "\"Five?!\" asked David. \"I only got one!\""
+    paragraph: true
     tokens:
       - { t: "Ötöt", g: "five (object)", lemma: "öt", parts: ["Öt", "öt"] }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
@@ -163,6 +176,7 @@ sentences:
   - id: s15
     hu: "Az orvos mosolygott."
     en: "The doctor smiled."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "orvos", g: "doctor", lemma: "orvos" }
@@ -170,6 +184,7 @@ sentences:
   - id: s16
     hu: "– Ma csak teát lehet inni, és sokat kell pihenni – mondta."
     en: "\"Today you can only drink tea, and you have to rest a lot,\" said the doctor."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -184,6 +199,7 @@ sentences:
   - id: s17
     hu: "Ekkor egy furcsa hangot hallottak."
     en: "Then they heard a strange sound."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then, at that moment", lemma: "ekkor" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -193,6 +209,7 @@ sentences:
   - id: s18
     hu: "– Ez az én hasam volt – mondta az orvos. – Ma még nem ettem semmit."
     en: "\"That was my tummy,\" said the doctor. \"I haven't eaten anything yet today.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "az", g: "the", lemma: "az" }
@@ -210,6 +227,7 @@ sentences:
   - id: s19
     hu: "Délután Lili már jól volt. Kati néni hozott egy nagy tányért."
     en: "In the afternoon Lili was fine again. Auntie Kati brought a big plate."
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "Lili", g: "Lili", name: true }
@@ -225,6 +243,7 @@ sentences:
   - id: s20
     hu: "– Palacsinta! – mondta. – Lili, hányat kérsz?"
     en: "\"Pancakes!\" she said. \"Lili, how many would you like?\""
+    paragraph: true
     tokens:
       - { t: "Palacsinta", g: "pancakes", lemma: "palacsinta" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -234,6 +253,7 @@ sentences:
   - id: s21
     hu: "– Köszönöm, ma egyet sem – mondta Lili. – De ismerek valakit, aki nagyon éhes!"
     en: "\"None today, thank you,\" said Lili. \"But I know somebody who is very hungry!\""
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "ma", g: "today", lemma: "ma" }
@@ -250,6 +270,7 @@ sentences:
   - id: s22
     hu: "Este az orvos egy tányért talált az asztalon."
     en: "In the evening the doctor found a plate on the table."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "az", g: "the", lemma: "az" }

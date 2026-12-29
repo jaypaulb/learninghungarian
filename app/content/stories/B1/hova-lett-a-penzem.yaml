@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 14
 examTopic: rights-duties
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["fizetés", "adó", "közös", "kötelesség", "törvény"]
@@ -38,6 +38,7 @@ sentences:
   - id: s2
     hu: "Megnézi a papírt, aztán leül, és még egyszer megnézi. – Itt valami hiba van!"
     en: "She looks at the paper, then she sits down and looks at it once more. \"There's a mistake here!\""
+    paragraph: true
     tokens:
       - { t: "Megnézi", g: "looks at", lemma: "megnéz", parts: ["Megnéz", "i"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -55,6 +56,7 @@ sentences:
   - id: s3
     hu: "– Mi a baj? – kérdezi a kollégája, Gábor, aki már tíz éve dolgozik itt."
     en: "\"What's the matter?\" asks her colleague, Gábor, who has been working here for ten years."
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "a", g: "the", lemma: "a" }
@@ -72,6 +74,7 @@ sentences:
   - id: s4
     hu: "– Az én fizetésem nem ennyi. Ki kapta a többit?"
     en: "\"My pay isn't this little. Who got the rest?\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "én", g: "I (my, stressed)", lemma: "én", pos: "pron" }
@@ -85,6 +88,7 @@ sentences:
   - id: s5
     hu: "Gábor nevet. – A többi az adó és a járulék. Gratulálok! Mostantól te is fizetsz a közös dolgokért."
     en: "Gábor laughs. \"The rest is tax and social security contributions. Congratulations! From now on you too pay for the things we share.\""
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -106,6 +110,7 @@ sentences:
   - id: s6
     hu: "– Milyen közös dolgokért? Én egyedül élek!"
     en: "\"What do you mean, things we share? I live alone!\""
+    paragraph: true
     tokens:
       - { t: "Milyen", g: "what kind of", lemma: "milyen" }
       - { t: "közös", g: "common", lemma: "közös" }
@@ -116,6 +121,7 @@ sentences:
   - id: s7
     hu: "– Figyelj egy kicsit ma este, amikor hazamész – mondja Gábor."
     en: "\"Pay a little attention this evening on your way home,\" says Gábor."
+    paragraph: true
     tokens:
       - { t: "Figyelj", g: "pay attention!", lemma: "figyel", parts: ["Figyel", "j"] }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -129,6 +135,7 @@ sentences:
   - id: s8
     hu: "Vera délután ötkor indul haza. Még mindig mérges. Egy szép új táskát akart venni."
     en: "Vera sets off for home at five in the afternoon. She is still angry. She wanted to buy a nice new bag."
+    paragraph: true
     tokens:
       - { t: "Vera", g: "Vera", name: true }
       - { t: "délután", g: "in the afternoon", lemma: "délután" }
@@ -147,6 +154,7 @@ sentences:
   - id: s9
     hu: "Ma nem busszal megy, hanem sétál. A híd közepén megáll. Ezt a hidat valaki kifizette."
     en: "Today she doesn't go by bus but walks. In the middle of the bridge she stops. Somebody paid for this bridge."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -205,6 +213,7 @@ sentences:
   - id: s12
     hu: "– Jó, jó, értem már – mondja a mentőautónak."
     en: "\"All right, all right, I get it,\" she says to the ambulance."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
       - { t: "jó", g: "all right", lemma: "jó" }
@@ -216,6 +225,7 @@ sentences:
   - id: s13
     hu: "Otthon felhívja a nagyapját. – Nagyapa, te is fizettél adót?"
     en: "At home she calls her grandfather. \"Grandpa, did you pay tax too?\""
+    paragraph: true
     tokens:
       - { t: "Otthon", g: "at home", lemma: "otthon" }
       - { t: "felhívja", g: "calls", lemma: "felhív" }
@@ -229,6 +239,7 @@ sentences:
   - id: s14
     hu: "– Negyven évig. Nem örültem neki, de a törvény mindenkire vonatkozik."
     en: "\"For forty years. I wasn't happy about it, but the law applies to everybody.\""
+    paragraph: true
     tokens:
       - { t: "Negyven", g: "forty", lemma: "negyven" }
       - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
@@ -243,6 +254,7 @@ sentences:
   - id: s15
     hu: "– És ez az egyetlen kötelességünk? – kérdezi Vera."
     en: "\"And is this our only duty?\" asks Vera."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -254,6 +266,7 @@ sentences:
   - id: s16
     hu: "– Nem. A szülők kötelessége gondoskodni a gyerekükről, amíg fel nem nő. A felnőtt gyereknek is kötelessége gondoskodni a szüleiről, ha szükségük van rá."
     en: "\"No. It's parents' duty to look after their child until the child grows up. Adult children also have a duty to look after their parents, if the parents need it.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "A", g: "the", lemma: "a" }
@@ -305,6 +318,7 @@ sentences:
   - id: s18
     hu: "– Ez elég sok munka – mondja Vera lassan."
     en: "\"That's quite a lot of work,\" says Vera slowly."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "elég", g: "quite", lemma: "elég" }
@@ -316,6 +330,7 @@ sentences:
   - id: s19
     hu: "– Soknak tűnik, de nem lehetetlen. Mindenki annyit segít, amennyit tud."
     en: "\"It seems a lot, but it isn't impossible. Everybody helps as much as they can.\""
+    paragraph: true
     tokens:
       - { t: "Soknak", g: "a lot (to be)", lemma: "sok", parts: ["Sok", "nak"] }
       - { t: "tűnik", g: "seems", lemma: "tűnik", parts: ["tűn", "ik"] }
@@ -330,6 +345,7 @@ sentences:
   - id: s20
     hu: "– És te mit tettél ma a közös dolgainkért, nagyapa?"
     en: "\"And what did you do today for the things we share, Grandpa?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "te", g: "you", lemma: "te" }
@@ -343,6 +359,7 @@ sentences:
   - id: s21
     hu: "– Ma? Ma a parkban ültem egy padon – mondja a nagyapa. – Az is közös. Valakinek azt is használni kell!"
     en: "\"Today? Today I sat on a bench in the park,\" says Grandpa. \"That's something we share too. Somebody has to use it as well!\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "Ma", g: "today", lemma: "ma" }
@@ -365,6 +382,7 @@ sentences:
   - id: s22
     hu: "Vera nevet. A táskára most nincs elég pénze, de egy tortára van. A boltban megveszi a legnagyobbat."
     en: "Vera laughs. She does not have enough money for the bag now, but she has enough for a cake. In the shop she buys the biggest one."
+    paragraph: true
     tokens:
       - { t: "Vera", g: "Vera", name: true }
       - { t: "nevet", g: "laughs", lemma: "nevet", pos: "verb" }
@@ -386,6 +404,7 @@ sentences:
   - id: s23
     hu: "Másnap reggel az irodában az asztal közepére teszi a tortát."
     en: "The next morning, at the office, she puts the cake in the middle of the table."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -400,6 +419,7 @@ sentences:
   - id: s24
     hu: "– Az első fizetésemből – mondja. – Vigyázat, közös!"
     en: "\"From my first pay,\" she says. \"Careful, it's to share!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -410,6 +430,7 @@ sentences:
   - id: s25
     hu: "Gábor vesz egy szeletet, aztán még egyet."
     en: "Gábor takes a slice, and then another one."
+    paragraph: true
     tokens:
       - { t: "Gábor", g: "Gábor", name: true }
       - { t: "vesz", g: "takes", lemma: "vesz" }
@@ -421,6 +442,7 @@ sentences:
   - id: s26
     hu: "– Hé! – mondja Vera. – Az már adó!"
     en: "\"Hey!\" says Vera. \"Now that's tax!\""
+    paragraph: true
     tokens:
       - { t: "Hé", g: "hey", lemma: "hé" }
       - { t: "mondja", g: "says", lemma: "mond" }

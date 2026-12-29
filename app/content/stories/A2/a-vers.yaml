@@ -4,7 +4,7 @@ titleEn: "The poem"
 level: A2
 series: budapest
 position: 27
-version: 3
+version: 4
 status: reviewed
 minutes: 4
 newWords: [ "vers" ]
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Áprilisban Lili nagyon furcsa volt."
     en: "In April Lili was very strange."
+    paragraph: true
     tokens:
       - { t: "Áprilisban", g: "April + in", lemma: "április", parts: ["Április", "ban"] }
       - { t: "Lili", g: "Lili", name: true }
@@ -52,6 +53,7 @@ sentences:
   - id: s4
     hu: "– Ki van ott, Lili? – kérdezte Emma."
     en: "\"Who is in there, Lili?\" asked Emma."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "van", g: "is", lemma: "van" }
@@ -62,6 +64,7 @@ sentences:
   - id: s5
     hu: "– Csak a macska! – mondta Lili."
     en: "\"Only the cat!\" said Lili."
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "a", g: "the", lemma: "a" }
@@ -71,6 +74,7 @@ sentences:
   - id: s6
     hu: "A macska tényleg ott ült a tükör előtt."
     en: "The cat really was sitting there in front of the mirror."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -93,6 +97,7 @@ sentences:
   - id: s8
     hu: "– Levelet ír – mondta Emma este. – Talán szerelmes!"
     en: "\"She's writing a letter,\" said Emma that evening. \"Maybe she's in love!\""
+    paragraph: true
     tokens:
       - { t: "Levelet", g: "letter (object)", lemma: "levél", parts: ["Level", "et"] }
       - { t: "ír", g: "is writing", lemma: "ír" }
@@ -104,6 +109,7 @@ sentences:
   - id: s9
     hu: "– Kilencéves! – mondta David."
     en: "\"She's nine!\" said David."
+    paragraph: true
     tokens:
       - { t: "Kilencéves", g: "nine years old", lemma: "kilencéves", checked: "kilenc + éves, nine years old" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -111,6 +117,7 @@ sentences:
   - id: s10
     hu: "Május első vasárnapja volt. Emma reggel bement a konyhába."
     en: "It was the first Sunday in May. In the morning Emma went into the kitchen."
+    paragraph: true
     tokens:
       - { t: "Május", g: "May", lemma: "május" }
       - { t: "első", g: "first", lemma: "első" }
@@ -137,6 +144,7 @@ sentences:
   - id: s12
     hu: "– Ma van anyák napja – mondta. – Az iskolában minden gyerek tanult egy verset."
     en: "\"Today is Mother's Day,\" she said. \"At school every child learned a poem.\""
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "van", g: "is", lemma: "van" }
@@ -153,6 +161,7 @@ sentences:
   - id: s13
     hu: "Emma az asztalnál ült, és Lili elkezdte a verset:"
     en: "Emma was sitting at the table, and Lili began the poem:"
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "az", g: "the", lemma: "az" }
@@ -166,6 +175,7 @@ sentences:
   - id: s14
     hu: "– Te vagy a nap reggel, te vagy a hold este..."
     en: "\"You are the sun in the morning, you are the moon in the evening...\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
@@ -180,6 +190,7 @@ sentences:
   - id: s15
     hu: "Aztán csend volt."
     en: "Then there was silence."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "csend", g: "silence", lemma: "csend" }
@@ -187,6 +198,7 @@ sentences:
   - id: s16
     hu: "– Elfelejtettem! – mondta Lili, és majdnem sírt."
     en: "\"I've forgotten it!\" said Lili, and nearly cried."
+    paragraph: true
     tokens:
       - { t: "Elfelejtettem", g: "I forgot", lemma: "elfelejt", parts: ["Elfelejt", "ett", "em"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -197,6 +209,7 @@ sentences:
   - id: s17
     hu: "Akkor bejött a macska, és leült a szék elé."
     en: "Then the cat came in and sat down in front of the chair."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "bejött", g: "came in", lemma: "bejön", parts: ["bejö", "tt"] }
@@ -210,12 +223,14 @@ sentences:
   - id: s18
     hu: "– Miau! – mondta."
     en: "\"Miaow!\" it said."
+    paragraph: true
     tokens:
       - { t: "Miau", g: "miaow", lemma: "miau" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
   - id: s19
     hu: "– Persze! – mondta Lili, és elmondta az egész verset:"
     en: "\"Of course!\" said Lili, and recited the whole poem:"
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -248,6 +263,7 @@ sentences:
   - id: s21
     hu: "Emma sírt egy kicsit."
     en: "Emma cried a little."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "sírt", g: "cried", lemma: "sír", parts: ["sír", "t"] }
@@ -256,6 +272,7 @@ sentences:
   - id: s22
     hu: "– Ez a vers gyönyörű – mondta."
     en: "\"This poem is beautiful,\" she said."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
@@ -265,6 +282,7 @@ sentences:
   - id: s23
     hu: "– A macska már jól tudja – mondta Lili. – Minden este hallotta."
     en: "\"The cat knows it by heart by now,\" said Lili. \"It heard it every evening.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -279,6 +297,7 @@ sentences:
   - id: s24
     hu: "Este David ment be a fürdőszobába. Ő is becsukta az ajtót."
     en: "In the evening it was David who went into the bathroom. He closed the door too."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "David", g: "David", name: true }

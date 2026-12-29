@@ -6,12 +6,13 @@ import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { english } from '$lib/i18n';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
+import { contentReviews, dictEntries, reviewQueueItems, stories, storyLemmas, storySentences, userLemmaState, userStoryProgress } from '$lib/server/db/schema';
 import { exportUserData } from '$lib/server/db/user-data';
 import { markKnown, MAX_WORD_ROWS, recordExposure, recordReveal, TooManyWords } from '$lib/server/words/state';
 import { POST } from '../../../routes/read/[storyId]/progress/+server';
 import { getStory, knownShares, learnerWords, listStories, saveReading, storyProgress } from './stories';
 import { load } from '../../../routes/read/+page.server';
+import { load as loadStory } from '../../../routes/read/[storyId]/+page.server';
 import type { PageServerData } from '../../../routes/read/$types';
 import card from '../today/cards/story';
 import '../seo/sources/stories';
@@ -223,6 +224,32 @@ describe.skipIf(!process.env.DATABASE_URL)('reading stories', { timeout: 60_000 
     expect((await card.load(getDb(), me.id, english))?.href).toBe('/read/story-draft');
     expect((await listStories(me.id)).map((s) => s.progress)).toEqual(['started', null]);
     expect((await listStories((await learner()).id)).map((s) => s.progress)).toEqual([null, null]);
+  });
+
+  it('says “verified by a native speaker” only when every sentence of the story is confirmed, and never of a draft', async () => {
+    await story('story-draft', { status: 'draft' });
+    const statuses = async (id: string) => {
+      const page = (await loadStory({ params: { storyId: id }, locals: { user: null } } as never)) as { story: { status: string } };
+      return [page.story.status, (await library(null)).stories.find((s) => s.id === id)?.status];
+    };
+    const confirm = async (ownerId: string, ref: string) => {
+      const [{ itemId }] = await getDb()
+        .select({ itemId: reviewQueueItems.id })
+        .from(reviewQueueItems)
+        .where(and(eq(reviewQueueItems.ownerId, ownerId), eq(reviewQueueItems.ref, ref)));
+      await getDb().insert(contentReviews).values({ itemId, contentHash: `${ownerId}-${ref}`, hu: 'x', verdict: 'ok' });
+    };
+    for (const ownerId of ['story-a', 'story-draft'])
+      await getDb().insert(reviewQueueItems).values(['s0', 's1'].map((ref) => ({ kind: 'story', ownerId, ref, hu: 'x', contentHash: `${ownerId}-${ref}` })));
+
+    await confirm('story-a', 's0');
+    expect(await statuses('story-a')).toEqual(['reviewed', 'reviewed']);
+    await confirm('story-a', 's1');
+    expect(await statuses('story-a')).toEqual(['native_verified', 'native_verified']);
+
+    await confirm('story-draft', 's0');
+    await confirm('story-draft', 's1');
+    expect(await statuses('story-draft')).toEqual(['draft', 'draft']);
   });
 
   it('lists the published stories in the sitemap, page by page', async () => {

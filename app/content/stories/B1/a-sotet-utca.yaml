@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 15
 examTopic: rights-duties
-version: 3
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["lámpa", "panasz", "polgármester", "hivatal", "aláír"]
@@ -63,6 +63,7 @@ sentences:
   - id: s3
     hu: "– Ez így nem mehet tovább! – mondja a néni szerdán. – Írjunk levelet a polgármesternek!"
     en: "\"It can't go on like this!\" says the old lady on Wednesday. \"Let's write a letter to the mayor!\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "így", g: "like this", lemma: "így" }
@@ -80,6 +81,7 @@ sentences:
   - id: s4
     hu: "– Mit tehetünk? – kérdezi Ákos. – Mi csak egyszerű emberek vagyunk."
     en: "\"What can we do?\" asks Ákos. \"We're only ordinary people.\""
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "tehetünk", g: "we can do", lemma: "tehet" }
@@ -93,6 +95,7 @@ sentences:
   - id: s5
     hu: "– Mindenkinek joga van panaszt írni a hivatalnak. Egyedül vagy másokkal együtt. Ez az Alaptörvényben is benne van."
     en: "\"Everybody has a right to write a complaint to the authorities. Alone or together with others. It's even in the Fundamental Law.\""
+    paragraph: true
     tokens:
       - { t: "Mindenkinek", g: "everybody (has)", lemma: "mindenki", parts: ["Mindenki", "nek"] }
       - { t: "joga", g: "the right", lemma: "jog", parts: ["jog", "a"] }
@@ -114,6 +117,7 @@ sentences:
   - id: s6
     hu: "– Tényleg? Akkor a kutyám is ír! Ő is a mi utcánkban lakik."
     en: "\"Really? Then my dog will write too! He lives in our street as well.\""
+    paragraph: true
     tokens:
       - { t: "Tényleg", g: "really", lemma: "tényleg" }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -130,6 +134,7 @@ sentences:
   - id: s7
     hu: "– A kutyád inkább ne írjon. De te aláírhatod a levelet."
     en: "\"Your dog had better not write. But you can sign the letter.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kutyád", g: "your dog", lemma: "kutya", parts: ["kutyá", "d"] }
@@ -144,6 +149,7 @@ sentences:
   - id: s8
     hu: "Teréz néni leül az asztalhoz. „Tisztelt Polgármester Úr!” – kezdi. „Az utcánkban nem látjuk egymást. Kérjük, javítsák meg a lámpát!”"
     en: "Aunt Teréz sits down at the table. \"Dear Mr Mayor,\" she begins. \"In our street we cannot see each other. Please repair the lamp!\""
+    paragraph: true
     tokens:
       - { t: "Teréz", g: "Teréz", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
@@ -167,6 +173,7 @@ sentences:
   - id: s9
     hu: "– Nem lesz ez túl kedves? – kérdezi Ákos."
     en: "\"Won't that sound too friendly?\" asks Ákos."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "lesz", g: "will be", lemma: "lesz" }
@@ -178,6 +185,7 @@ sentences:
   - id: s10
     hu: "– Egy panasz is lehet kedves. Úgy többen olvassák végig!"
     en: "\"A complaint can be friendly too. More people read it to the end that way!\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "panasz", g: "complaint", lemma: "panasz" }
@@ -191,6 +199,7 @@ sentences:
   - id: s11
     hu: "Este minden háznál csengetnek. Végül huszonhárom szomszéd aláírja a levelet."
     en: "In the evening they ring the bell at every house. In the end twenty-three neighbours sign the letter."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "minden", g: "every", lemma: "minden" }
@@ -220,6 +229,7 @@ sentences:
   - id: s13
     hu: "– És ha nemet mondanak? – kérdezi Ákos hazafelé."
     en: "\"And if they say no?\" asks Ákos on the way home."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -231,6 +241,7 @@ sentences:
   - id: s14
     hu: "– Akkor meg kell mondaniuk, miért. Ha nem értünk egyet, újra írhatunk, de nem biztos, hogy még egyszer megvizsgálják az ügyet."
     en: "\"Then they have to say why. If we don't agree, we can write again, but it isn't certain that they will look into the matter once more.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -255,6 +266,7 @@ sentences:
   - id: s15
     hu: "– És ha megint nemet mondanak?"
     en: "\"And if they say no again?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -264,6 +276,7 @@ sentences:
   - id: s16
     hu: "– Van egy biztos, aki az emberek alapvető jogaival foglalkozik. Neki bárki írhat. Ha pedig egy hivatal döntése sérti a jogainkat, néha a bírósághoz is fordulhatunk."
     en: "\"There is a commissioner who deals with people's basic rights. Anybody can write to him or her. And if an office's decision violates our rights, we can sometimes turn to the courts too.\""
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -293,6 +306,7 @@ sentences:
   - id: s17
     hu: "– Honnan tudja ezt, Teréz néni?"
     en: "\"How do you know this, Aunt Teréz?\""
+    paragraph: true
     tokens:
       - { t: "Honnan", g: "from where", lemma: "honnan" }
       - { t: "tudja", g: "you know (polite)", lemma: "tud" }
@@ -302,6 +316,7 @@ sentences:
   - id: s18
     hu: "– Negyven évig dolgoztam egy hivatalban – mondja a néni. – Én írtam a válaszokat."
     en: "\"I worked in a government office for forty years,\" says the old lady. \"I was the one who wrote the replies.\""
+    paragraph: true
     tokens:
       - { t: "Negyven", g: "forty", lemma: "negyven" }
       - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
@@ -318,6 +333,7 @@ sentences:
   - id: s19
     hu: "Egy hétig semmi sem történik. Ákos minden reggel megnézi a postát."
     en: "For a week nothing happens. Ákos checks the post every morning."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "hétig", g: "for a week", lemma: "hét", parts: ["hét", "ig"] }
@@ -333,6 +349,7 @@ sentences:
   - id: s20
     hu: "– Türelem! – mondja a néni. – A hivatalnak is kell egy kis idő. De válaszolni fognak."
     en: "\"Patience!\" says the old lady. \"The office needs a little time too. But they will answer.\""
+    paragraph: true
     tokens:
       - { t: "Türelem", g: "patience", lemma: "türelem" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -351,6 +368,7 @@ sentences:
   - id: s21
     hu: "Két hét múlva megérkezik a válasz: „Köszönjük a levelüket. Önöknek igazuk van.”"
     en: "Two weeks later the answer arrives: \"Thank you for your letter. You are right.\""
+    paragraph: true
     tokens:
       - { t: "Két", g: "two", lemma: "két" }
       - { t: "hét", g: "week", lemma: "hét" }
@@ -367,6 +385,7 @@ sentences:
   - id: s22
     hu: "Másnap két férfi jön egy nagy autóval, és este hatkor újra világos van."
     en: "The next day two men come in a big car, and at six in the evening it is light again."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "két", g: "two", lemma: "két" }
@@ -400,6 +419,7 @@ sentences:
   - id: s24
     hu: "Teréz néni megint leül az asztalhoz. „Tisztelt Polgármester Úr! Nagyon szép az új lámpa.”"
     en: "Aunt Teréz sits down at the table again. \"Dear Mr Mayor, The new lamp is very nice.\""
+    paragraph: true
     tokens:
       - { t: "Teréz", g: "Teréz", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
@@ -418,6 +438,7 @@ sentences:
   - id: s25
     hu: "– Mit ír, Teréz néni? – kérdezi Ákos. – Most már minden rendben van!"
     en: "\"What are you writing, Aunt Teréz?\" asks Ákos. \"Everything is all right now!\""
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "ír", g: "you write (polite)", lemma: "ír" }
@@ -433,6 +454,7 @@ sentences:
   - id: s26
     hu: "„Sajnos most már látjuk az utat is. Arról holnap írunk.”"
     en: "\"Unfortunately now we can see the road too. We will write about that tomorrow.\""
+    paragraph: true
     tokens:
       - { t: "Sajnos", g: "unfortunately", lemma: "sajnos" }
       - { t: "most", g: "now", lemma: "most" }
