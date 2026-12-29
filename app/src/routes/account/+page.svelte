@@ -90,6 +90,10 @@
       <dd class="text-text">{new Date(data.user.createdAt).toLocaleDateString()}</dd>
     </div>
   </dl>
+  <div class="mt-3 flex flex-wrap gap-x-6 font-semibold text-action underline">
+    <a class="py-3" href="/classes#join">Join a class</a>
+    <a class="py-3" href="/classes#teach">Teach a class</a>
+  </div>
 
   {#if data.confirmed}
     <p bind:this={confirmedNote} tabindex="-1" role="status" class="mt-8 rounded-md bg-success-tint px-4 py-3 text-sm text-success-strong">

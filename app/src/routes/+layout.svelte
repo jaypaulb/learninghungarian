@@ -21,7 +21,7 @@
   const inSession = $derived($page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
-  const underMore = $derived(overflowing || ['/more', '/account', '/about', '/offline'].includes(path));
+  const underMore = $derived(overflowing || ['/more', '/account', '/classes', '/about', '/offline'].includes(path));
 
   let more: HTMLDetailsElement | undefined = $state();
   const closeMore = () => more?.removeAttribute('open');
