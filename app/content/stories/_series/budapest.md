@@ -100,7 +100,7 @@ Episodes 21 to 45 are kept for level A2.
 
 Later episodes (bank, post office, a birthday, a holiday) are added here before they are written.
 
-## A2 episodes (21 to 40)
+## A2 episodes (21 to 42)
 
 These episodes come after a second summer: the family has now been in Budapest for more than a year.
 
@@ -126,6 +126,8 @@ Facts:
 - Episode 38: David ran after a tram with three kilos of potatoes and got a medal as the hundredth runner in a race.
 - Episode 39: Paprika was fed on every floor and weighed eight kilos; after a month with a card on his collar he weighs five.
 - Episode 40: In November Kati néni knitted David a big green pullover. He washed it in hot water, and Paprika wears it now. David got a new one in December.
+- Episode 41: David sat down to dinner one floor too high. Zsófi and Péter have a blue sofa, and two children eat with them that evening.
+- Episode 42: In December the seven people of Emma's office drew names, and every paper said Szabó, because Mr Szabó signs everything. Emma has a blue scarf.
 
 Order:
 
@@ -149,6 +151,8 @@ Order:
 38. The medal (`A2/az-erem`).
 39. I have already eaten (`A2/mar-ettem`).
 40. The pullover (`A2/a-pulover`).
+41. The fourth floor (`A2/a-negyedik-emelet`).
+42. Seven presents (`A2/het-ajandek`).
 
 ## Tone
 
