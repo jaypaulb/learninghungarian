@@ -153,15 +153,6 @@
       scroll-padding-bottom: 8.5rem;
     }
   }
-  /* The 44px player controls can wrap above the phone menu. */
-  @media (max-width: 420px) {
-    html:has([data-story-player]) {
-      scroll-padding-bottom: 12rem;
-    }
-    html:has([data-story-player]) body {
-      padding-bottom: 8rem;
-    }
-  }
   /* And for the bar of a Today session. On a story with audio it stays at the end of the page: two bars
      would take up too much of a phone's screen. */
   html:has([data-session-bar]) {

@@ -135,15 +135,6 @@
 </div>
 
 <footer class="mx-auto mt-12 max-w-3xl border-t border-line px-4 pb-24 pt-6 text-xs text-text-muted md:px-8 md:pb-6">
-  <label class="mb-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
-    Theme
-    <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
-      value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
-      <option value="device">Follow the device</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </label>
   <p>
     Lessons are drafted by AI and cross-checked by a second model. Unless a page says that a native
     speaker has verified it, expect the odd slip. Found one? Use “Suggest a correction” on the lesson.
@@ -155,6 +146,15 @@
     <a href="/changelog" class="text-action hover:underline">Changelog</a>
     <a href="https://github.com/jaypaulb/learninghungarian" class="text-action hover:underline">Source code</a>
   </p>
+  <label class="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
+    Theme
+    <select class="min-h-11 rounded-md border border-field-strong bg-card px-3 text-text"
+      value={theme} onchange={(event) => chooseTheme(event.currentTarget.value)}>
+      <option value="device">Follow the device</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
 </footer>
 
 <nav aria-label="Main" class="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-card md:hidden">

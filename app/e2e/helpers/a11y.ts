@@ -9,6 +9,9 @@ export async function expectNoA11yViolations(page: Page) {
   await page.emulateMedia({ colorScheme: 'dark' });
   try {
     await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+    // A transitioning audio button can still be halfway between the two palettes.
+    await page.evaluate(() => Promise.allSettled(document.getAnimations()
+      .filter((a) => a instanceof CSSTransition).map((a) => a.finished)));
     await check(page, new AxeBuilder({ page }).withRules(['color-contrast']));
   } finally {
     await page.emulateMedia({ colorScheme: null });
