@@ -383,7 +383,7 @@ describe.skipIf(!process.env.DATABASE_URL)('passkeys and recovery codes', () => 
       for (const [k, v] of Object.entries({ email, password: 'correct horse', subject: '', shown_at: token })) form.set(k, v);
       const request = new Request('https://learn.example.com/', { method: 'POST', body: form });
       const set = vi.fn();
-      const attempt = async () => signupActions.default({ request, cookies: { set }, getClientAddress: () => randomUUID() } as never);
+      const attempt = async () => signupActions.default({ request, cookies: { set }, locals: { lang: 'en' }, getClientAddress: () => randomUUID() } as never);
       const result = await attempt().catch((e) => e);
       const made = await getDb().delete(users).where(eq(users.email, email)).returning();
       if (made.length === 1) {

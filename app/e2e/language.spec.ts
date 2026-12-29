@@ -21,8 +21,15 @@ async function choose(page: Page, language: string) {
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'true');
 }
-/** All Hungarian of a lesson's page: what is marked as such, and every word that can be tapped. */
-const hungarian = (page: Page) => page.locator('main [lang="hu"], main [data-at]').allTextContents();
+/** All Hungarian of a lesson's page: what is marked as such, without the notes in another language in it, and every word that can be tapped. */
+const hungarian = (page: Page) =>
+  page.locator('main [lang="hu"], main [data-at]').evaluateAll((all) =>
+    all.map((el) => {
+      const copy = el.cloneNode(true) as Element;
+      copy.querySelectorAll('[lang]:not([lang="hu"])').forEach((note) => note.remove());
+      return copy.textContent;
+    })
+  );
 
 test('a visitor reads an A1 lesson in German, with its Hungarian unchanged', { tag: '@a11y' }, async ({ page }) => {
   await page.goto('/learn/a1-greetings'); // examples and a table of phrases, all with recordings
@@ -70,7 +77,7 @@ test('what is not translated yet is in English and says so', { tag: '@a11y' }, a
   await expect(note(page)).toContainText('Dieser Teil des Kurses ist noch nicht übersetzt.');
   await expect(page.getByTestId('in-english')).toHaveCount(0); // said once, for all of it
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title!);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('lang', 'en');
+  expect(await langOf(page.getByRole('heading', { level: 1 }).getByText(title!))).toBe('en');
   await shots(page, 'Z05', 'lesson-in-english');
   await expectNoA11yViolations(page);
 
