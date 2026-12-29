@@ -12,7 +12,7 @@ newGrammar: []
 sources:
   - "Original story written for Magyarul; the people in it are invented"
   - "Alaptörvény (Fundamental Law), Article G (the child of a Hungarian citizen is a Hungarian citizen by birth; nobody can be deprived of it): https://njt.jog.gov.hu/jogszabaly/2011-4301-02-00"
-  - "Act LV of 1993 on Hungarian Citizenship, §8 and §10 (renouncing citizenship: a declaration to the President of the Republic, for a citizen who lives abroad and has, or is likely to get, another citizenship; an identity card or a passport proves citizenship): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
+  - "Act LV of 1993 on Hungarian Citizenship, §8, §10 and §13 (renouncing citizenship: a declaration to the President of the Republic, for a citizen who lives abroad and has, or is likely to get, another citizenship; the declaration is handed in signed; an identity card or a passport proves citizenship): https://njt.jog.gov.hu/jogszabaly/1993-55-00-00"
   - "European Union, Your Europe, Travel documents for EU nationals (a citizen of an EU country can travel with a valid identity card): https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm"
 provenance:
   authoredBy: "claude-opus-5-6"
@@ -77,13 +77,18 @@ sentences:
       - { t: "vagyok", g: "I am", lemma: "van" }
       - { t: "magyar", g: "Hungarian", lemma: "magyar" }
   - id: s5
-    hu: "– Micsoda? Mi történt? – Elveszett az útlevelem."
-    en: "\"What? What happened?\" \"My passport is lost.\""
+    hu: "– Micsoda? Mi történt?"
+    en: "\"What? What happened?\""
     paragraph: true
     tokens:
       - { t: "Micsoda", g: "what", lemma: "micsoda" }
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "történt", g: "happened", lemma: "történik", parts: ["történ", "t"] }
+  - id: s5b
+    hu: "– Elveszett az útlevelem."
+    en: "\"My passport is lost.\""
+    paragraph: true
+    tokens:
       - { t: "Elveszett", g: "is lost", lemma: "elvész", pos: "verb", tags: ["3sg", "indefinite", "past"] }
       - { t: "az", g: "the", lemma: "az" }
       - { t: "útlevelem", g: "my passport", lemma: "útlevél", parts: ["útlevel", "em"] }
@@ -143,8 +148,8 @@ sentences:
       - { t: "születésed", g: "your birth", lemma: "születés", parts: ["születés", "ed"] }
       - { t: "óta", g: "since", lemma: "óta" }
   - id: s9
-    hu: "– És nem vehetik el tőlem? – Nem. Ezt az Alaptörvény mondja ki."
-    en: "\"And they can't take it away from me?\" \"No. The Fundamental Law says so.\""
+    hu: "– És nem vehetik el tőlem?"
+    en: "\"And they can't take it away from me?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -152,6 +157,11 @@ sentences:
       - { t: "vehetik", g: "they can take", lemma: "vehet" }
       - { t: "el", g: "away", lemma: "el" }
       - { t: "tőlem", g: "from me", lemma: "tőle" }
+  - id: s9b
+    hu: "– Nem. Ezt az Alaptörvény mondja ki."
+    en: "\"No. The Fundamental Law says so.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "no", lemma: "nem", pos: "adv" }
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -217,14 +227,19 @@ sentences:
       - { t: "nekem", g: "for me", lemma: "én" }
       - { t: "így", g: "like this", lemma: "így" }
   - id: s14
-    hu: "– Van érvényes személyi igazolványod? – Persze, itt van a zsebemben."
-    en: "\"Have you got a valid identity card?\" \"Of course, it's here in my pocket.\""
+    hu: "– Van érvényes személyi igazolványod?"
+    en: "\"Have you got a valid identity card?\""
     paragraph: true
     tokens:
       - { t: "Van", g: "have you got (is there)", lemma: "van" }
       - { t: "érvényes", g: "valid", lemma: "érvényes" }
       - { t: "személyi", g: "identity (personal)", lemma: "személyi" }
       - { t: "igazolványod", g: "card (yours)", lemma: "igazolvány", parts: ["igazolvány", "od"] }
+  - id: s14b
+    hu: "– Persze, itt van a zsebemben."
+    en: "\"Of course, it's here in my pocket.\""
+    paragraph: true
+    tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "itt", g: "here", lemma: "itt" }
       - { t: "van", g: "(it) is", lemma: "van" }

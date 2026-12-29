@@ -157,8 +157,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "embert", g: "person (object)", lemma: "ember", parts: ["ember", "t"] }
   - id: s10
-    hu: "– És ha az ügyész nagyon hangosan beszél? – Az sem segít neki."
-    en: "\"And if the prosecutor talks very loudly?\" \"That doesn't help him either.\""
+    hu: "– És ha az ügyész nagyon hangosan beszél?"
+    en: "\"And if the prosecutor talks very loudly?\""
     paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
@@ -168,6 +168,11 @@ sentences:
       - { t: "nagyon", g: "very", lemma: "nagyon" }
       - { t: "hangosan", g: "loudly", lemma: "hangosan" }
       - { t: "beszél", g: "speaks", lemma: "beszél" }
+  - id: s10b
+    hu: "– Az sem segít neki."
+    en: "\"That doesn't help him either.\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "that", lemma: "az" }
       - { t: "sem", g: "not (either)", lemma: "sem" }
       - { t: "segít", g: "helps", lemma: "segít" }
@@ -234,14 +239,18 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "bíróval", g: "at the referee (with)", lemma: "bíró", parts: ["bíró", "val"] }
   - id: s15
-    hu: "– És döntő is van? – Döntő nincs, de van Kúria. Az a legfőbb bíróság."
-    en: "\"And is there a final too?\" \"There's no final, but there is the Kúria. That's the highest court.\""
-    paragraph: true
+    hu: "– És döntő is van?"
+    en: "\"And is there a final too?\""
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "döntő", g: "final", lemma: "döntő" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "van", g: "there is", lemma: "van" }
+  - id: s15b
+    hu: "– Döntő nincs, de van Kúria. Az a legfőbb bíróság."
+    en: "\"There's no final, but there is the Kúria. That's the highest court.\""
+    paragraph: true
+    tokens:
       - { t: "Döntő", g: "final", lemma: "döntő" }
       - { t: "nincs", g: "there is no", lemma: "nincs" }
       - { t: "de", g: "but", lemma: "de" }
@@ -271,14 +280,19 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "Alaptörvénynek", g: "with the Fundamental Law", name: true }
   - id: s17
-    hu: "– Ott hány bíró van? – Tizenöt."
-    en: "\"How many judges are there?\" \"Fifteen.\""
+    hu: "– Ott hány bíró van?"
+    en: "\"How many judges are there?\""
     paragraph: true
     tokens:
       - { t: "Ott", g: "there", lemma: "ott" }
       - { t: "hány", g: "how many", lemma: "hány" }
       - { t: "bíró", g: "judge", lemma: "bíró" }
       - { t: "van", g: "are there", lemma: "van" }
+  - id: s17b
+    hu: "– Tizenöt."
+    en: "\"Fifteen.\""
+    paragraph: true
+    tokens:
       - { t: "Tizenöt", g: "fifteen", lemma: "tizenöt" }
   - id: s18
     hu: "– Értem – bólint Marci. – Tizenegy játékos és négy csere."
@@ -308,8 +322,8 @@ sentences:
       - { t: "bíró", g: "judge", lemma: "bíró" }
       - { t: "leszek", g: "I will be", lemma: "lesz", parts: ["lesz", "ek"] }
   - id: s20
-    hu: "– Ahhoz legalább harmincöt évesnek kell lenned. – Nem baj. Addig focizom."
-    en: "\"You have to be at least thirty-five for that.\" \"That's all right. I'll play football until then.\""
+    hu: "– Ahhoz legalább harmincöt évesnek kell lenned."
+    en: "\"You have to be at least thirty-five for that.\""
     paragraph: true
     tokens:
       - { t: "Ahhoz", g: "for that", lemma: "az" }
@@ -318,6 +332,11 @@ sentences:
       - { t: "évesnek", g: "years old", lemma: "éves", parts: ["éves", "nek"] }
       - { t: "kell", g: "(you) must", lemma: "kell" }
       - { t: "lenned", g: "be (your being)", lemma: "lesz" }
+  - id: s20b
+    hu: "– Nem baj. Addig focizom."
+    en: "\"That's all right. I'll play football until then.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "baj", g: "problem (trouble)", lemma: "baj" }
       - { t: "Addig", g: "until then", lemma: "addig" }
