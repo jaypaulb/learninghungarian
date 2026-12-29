@@ -53,7 +53,7 @@
       max-width: none;
     }
     :global(main.worksheet [data-at]) { text-decoration: none; }
-    :global(main.worksheet :is(tr, p, h1, h2)) { break-inside: avoid; }
+    :global(main.worksheet :is(tr, p, li, h1, h2)) { break-inside: avoid; }
     :global(main.worksheet :is(h1, h2)) { break-after: avoid; }
     :global(main.worksheet .overflow-x-auto) { overflow: visible; }
     :global(main.worksheet td) { overflow-wrap: anywhere; }
