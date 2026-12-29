@@ -728,7 +728,12 @@ const drills = {
     for (const f of readdirSync(root).sort()) {
       if (!f.endsWith('.yaml')) continue;
       const file = join(root, f);
-      const parsed = drillSchema.safeParse(loadYaml(file));
+      const parsed = drillSchema.safeParse(loadYaml(file), {
+        error: (issue) => {
+          if (issue.input === undefined) return 'Required';
+          if (issue.code === 'invalid_type' && issue.expected === 'string' && Array.isArray(issue.input)) return 'Expected string, received array';
+        }
+      });
       if (!parsed.success) {
         throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
       }

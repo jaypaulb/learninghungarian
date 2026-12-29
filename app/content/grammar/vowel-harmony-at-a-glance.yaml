@@ -1,0 +1,77 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: vowel-harmony-at-a-glance
+title: "Vowel harmony in every ending"
+summary: "Which shape of an ending does a word take? The common endings side by side: two shapes for most, three for some, and one for a few."
+level: A2
+skill: vowel-harmony
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Vowel harmony”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [a1-vowel-harmony]
+related: [vowel-harmony, cases-at-a-glance, verb-endings-at-a-glance]
+drill: drill-vowel-harmony
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Look at the vowels of the word. If it has a, á, o, ó, u or ú, it usually takes the back
+        shape: ház (house), autó (car). This is usually so even if i, í or é stand beside them:
+        taxi. If it has only e, é, i, í, ö, ő, ü or ű, it usually takes a front shape: kert
+        (garden).
+  - type: prose
+    payload:
+      text: >-
+        For endings with three shapes, a front word also needs its last vowel. After ö, ő, ü or ű
+        use the shape with ö: bőrönd (suitcase), bőröndhöz. After the others use the shape with e:
+        kerthez.
+  - type: prose
+    payload:
+      text: >-
+        After a vowel, on is usually just -n: autón. The v of -val, -vel becomes the same as a
+        consonant before it: házzal. In a compound the last part decides. The same rule holds for
+        verbs: olvasok (I read), nézek (I watch), főzök (I cook).
+  - type: table
+    lang: [en, hu, hu, hu]
+    payload:
+      headers: ["Meaning", "Back: ház", "Front: kert", "Last vowel ö, ü: bőrönd"]
+      handTyped: { why: "endings on their own, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: []
+      rows:
+        - ["in", "-ban", "-ben", "-ben"]
+        - ["into", "-ba", "-be", "-be"]
+        - ["out of", "-ból", "-ből", "-ből"]
+        - ["onto", "-ra", "-re", "-re"]
+        - ["off, about", "-ról", "-ről", "-ről"]
+        - ["at, by", "-nál", "-nél", "-nél"]
+        - ["from", "-tól", "-től", "-től"]
+        - ["to, for", "-nak", "-nek", "-nek"]
+        - ["with", "-val", "-vel", "-vel"]
+        - ["on", "-on", "-en", "-ön"]
+        - ["to, up to", "-hoz", "-hez", "-höz"]
+        - ["I, on a verb", "-ok", "-ek", "-ök"]
+        - ["you (plural), on a verb", "-tok", "-tek", "-tök"]
+  - type: example
+    payload:
+      hungarian: "Holnap az orvoshoz megyek."
+      english: "I am going to the doctor tomorrow."
+  - type: example
+    payload:
+      hungarian: "Ma Péterhez megyek, holnap Enikőhöz."
+      english: "I am going to Péter's today and to Enikő's tomorrow."
+  - type: example
+    payload:
+      hungarian: "A kertben ülök, és olvasok."
+      english: "I am sitting in the garden and reading."
+  - type: callout
+    payload:
+      text: >-
+        Some endings have only one shape, so you need not choose: -ért (for), -ig (until), -kor
+        (at), and -ként (as). And a few words break the rule: híd (bridge) has only í, but it
+        takes hídhoz (to the bridge).
