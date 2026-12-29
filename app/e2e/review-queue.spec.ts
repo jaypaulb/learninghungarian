@@ -72,7 +72,7 @@ test.describe('a reviewer on a phone', () => {
     await page.getByRole('link', { name: /Review queue/ }).click();
     await expect(page.getByTestId('review-item')).toBeVisible();
     // The total survives midnight. The page counts only confirmations made today in Hungary.
-    const day = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
+    const day = (at = new Date()) => at.toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' });
     let seen = day();
     const checkCount = async (total: number) => {
       const { rows } = await db.query(
@@ -87,7 +87,7 @@ test.describe('a reviewer on a phone', () => {
         await waitForHydration(page);
         seen = today;
       }
-      const count = rows.filter((r) => r.created_at.toLocaleDateString('en-CA', { timeZone: 'Europe/Budapest' }) === today).length;
+      const count = rows.filter((r) => day(r.created_at) === today).length;
       await expect(page.getByTestId('today').locator('strong')).toHaveText(String(count));
     };
     await checkCount(0);
@@ -138,7 +138,7 @@ test.describe('a reviewer on a phone', () => {
     await expect(sentence).not.toHaveText(await page.getByTestId('last').innerText());
     await shots(page, 'R05', 'undo', page.getByRole('button', { name: /Visszavonás/ }));
     await page.getByRole('button', { name: /Visszavonás/ }).click();
-    await expect(page.getByTestId('last')).toHaveText(three);
+    await expect(page.getByTestId('last')).toHaveCount(0);
     await checkCount(2);
 
     const four = await sentence.innerText();
