@@ -167,6 +167,9 @@ GitHub Actions is disabled (cost not approved), so the image is built here and c
    compose config --format json nyolc | node deploy/hal/check-config.mjs "$SITE"
    ```
 
+   Before switching, sync the verified media in section 6.5. For the first release with
+   checksum URLs, follow [Install the operations files](#install-the-operations-files) as well.
+
 6. Switch. The site is away for the few seconds the container takes to start.
 
    ```bash
@@ -302,15 +305,15 @@ so does an audio card without a text sibling. Reviews done before the rollback s
 
 ## 6.5 Audio and image files
 
-`nyolc-static` (nginx) serves `/audio/` and `/img/` of the site from a folder; the app image still contains
-`static/`, so the site works without it. **Once it is in place, copy the files before every release**, or new
-clips answer 404. `audio:pull` needs `gh` with access to the private assets repository.
+`nyolc-static` (nginx) serves `/audio/` and `/img/` from a folder. **Copy the files before
+every release** from the same revision as the app, or new clips can answer 404 or cache old bytes
+under the new version. Keep older files for saved pages. `audio:pull` needs `gh` with access to the private assets repository.
 
 ```bash
 (cd app && npm run audio:pull && npm run assets:pull -- img)
 (cd app && npm run audio:verify && npm run assets:verify -- img)     # must pass: every file present, with its checksum
 on 'mkdir -p appdata/nyolc-static/files/audio appdata/nyolc-static/files/img'
-rsync -a --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
+rsync -ac --info=progress2 app/static/audio/ "$HOST:$STACK/appdata/nyolc-static/files/audio/"
 [ ! -d app/static/img ] || rsync -a --info=progress2 app/static/img/ "$HOST:$STACK/appdata/nyolc-static/files/img/"
 ```
 
@@ -324,19 +327,59 @@ on "bash -s -- '$COMPOSE_FILE' nyolc-static" < deploy/hal/add-include.sh
 compose up -d nyolc-static
 ```
 
-If the app's router ever gets other middlewares (a sign-in, for example), give this one the same. Check, after
-a few seconds: this must print a `cache-control` line, which only the file server sends:
+Keep the same middleware on both routers. The release manifest supplies the first 12 hex digits
+of the file checksum in `?v=`. Paired female URLs also carry the male checksum after a dash.
+The voice switch uses the male checksum alone. nginx looks up the path. Browsers cache the full URL.
+Saved pages keep that same URL. Rebuild and reimport on a retake even when the text is unchanged.
 
-```bash
-CLIP=$(find app/static/audio/f -name '*.mp3' -printf '%f\n' | sort | head -n 1)
-curl -fsS -o /dev/null -D - -r 0-99 "$SITE/audio/f/$CLIP" | grep -i cache-control
-```
+### Install the operations files
 
-To go back, remove the container. Its route goes with it, and the app serves the files again:
+Use the section 1 shell and the backup stamp from section 6. Start with the media sync above and
+a running file server. Configure the encrypted remote and backup environment in section 7 and
+the loopback settings under [Watching](#watching) first. Check that the selected port is free.
+
+1. Copy the backup job and validate the new file server configuration in the pinned image.
+   Keep the previous configuration beside it. Recreate only the file server so its single-file
+   mount picks up the new inode.
+
+   ```bash
+   put deploy/hal/backup-nyolc.sh backup-nyolc.sh
+   on 'chmod 700 backup-nyolc.sh && test -r secrets/backup.env && command -v rclone && command -v flock'
+   put deploy/hal/nyolc-static.nginx.conf appdata/nyolc-static/nginx.next
+   on "cd appdata/nyolc-static && cp -p nginx.conf 'nginx.conf.$STAMP'"
+   on 'docker run --rm --network none -v "$PWD/appdata/nyolc-static/nginx.next:/etc/nginx/conf.d/default.conf:ro" nginx:1.30.6-alpine nginx -t'
+   on 'mv appdata/nyolc-static/nginx.next appdata/nyolc-static/nginx.conf'
+   compose up -d --no-deps --force-recreate nyolc-static
+   ```
+
+2. Check both responses for HTTP 206, a 100-byte range and CORS. Expect `max-age=31536000`
+   on the versioned URL and `2592000` on the old link. If either fails, copy the stamped
+   configuration back to `nginx.conf` and repeat the file server recreation before proceeding.
+
+   ```bash
+   CLIP=$(cd app && node --input-type=module -e "
+     import { loadManifest } from './scripts/audio-manifest.mjs';
+     import { clipUrl } from './scripts/clip-url.mjs';
+     const m = loadManifest();
+     const id = Object.keys(m).find(id => m[id].files.some(f => f.voice === 'f'));
+     console.log(clipUrl(m, id, 'f'));
+   ")
+   curl -fsS -o /dev/null -D - -r 0-99 "$SITE$CLIP"
+   curl -fsS -o /dev/null -D - -r 0-99 "$SITE${CLIP%%\?*}"
+   ```
+
+3. Install the cron entry from section 7 once, then start Kuma using the commands under
+   [Watching](#watching). Set up its administrator and alerts over the tunnel. Finish the app
+   switch and checks in sections 6 and 5. Confirm the next daily upload and record the
+   section 8 restore drill. Keep DNS changes separate.
+
+On rollback, restore the matching release's verified media with the same checksum sync.
+Keep nginx running when the app lacks the files. Only if the app image has the complete
+verified media can it take over both paths by removing the file server and its route.
 
 ```bash
 compose rm -sf nyolc-static
-on "sed -i '/\\/nyolc-static\\.yml\$/d' '$COMPOSE_FILE'"
+on "sed -i '/\/nyolc-static\.yml\$/d' '$COMPOSE_FILE'"
 ```
 
 ## Language service (when a feature needs it)
@@ -702,10 +745,9 @@ the existing one-hop depth may count the proxy instead. Verify two clients get s
    Respect origin browser TTL and edge TTL, bypass when the header is absent, and retain the full
    path and query in the cache key. Never force a TTL or strip cookies.
 2. Make only GET and HEAD eligible. Hashed `/_app/immutable/` assets already get one year immutable
-   from the Node adapter. `/audio/` and `/img/` get 30 days from nginx (section 6.5), not a year: a
-   clip's address comes from its text, so a clip made again keeps its address, and a browser would
-   hold the old one for as long as the header says. Keep range responses and CORS. Purge replaced
-   files on release. A year becomes safe once a clip's address carries its bytes (second pass).
+   from the Node adapter. nginx gives versioned MP3s one year and unversioned audio and images
+   30 days (section 6.5). Keep the entire query in the cache key, preserve range responses
+   and CORS, and purge replaced unversioned files on release.
 3. For HTML allow only the lists and detail pages under `/learn`, `/read`, `/dictionary` and `/grammar`
    with no cookies or Authorization. Respect `public, max-age=300, s-maxage=3600` (five minutes
    in a browser, one hour at the edge). The app also varies visitor HTML by Cookie. Explicitly
@@ -716,3 +758,81 @@ the existing one-hop depth may count the proxy instead. Verify two clients get s
    in and check for BYPASS or DYNAMIC, `private, no-store` and the correct account. Sign out and
    check the visitor copy again. Save a lesson, disconnect, open it and play a clip. Revert to DNS
    only and restore the previous ingress and address settings if these checks fail.
+
+## Before a launch
+
+Read the [local capacity report](../ops/load-test-2026-12-29.md). With the owner's explicit
+go-ahead, book a quiet hour for a production load test and agree on a ceiling and someone to
+stop the run. Confirm a fresh off-site backup, healthy monitors and a working alert first.
+
+Use a separate production journey with published paths and dedicated accounts signed in normally.
+Keep the local k6 script's localhost guard. Its test header, draft content and mock services work
+only on the test stack. Leave rate limits on. Exclude billable requests and real learner accounts.
+
+Start with ten users, then try 25, 50, 100, 150 and 200 only while within the approved ceiling.
+Record requests per second, overall and per-route p95, 429s, 5xx, timeouts, answer checks, database
+waits, CPU, free memory and uplink use at each step. Stop on a failed check, timeout, 5xx, monitor
+alarm, sustained throttling, p95 above one second or falling throughput. Check whether a shared
+client IP triggered the limits. Confirm recovery after the run. Plan below the last clean step
+with room for normal traffic, and record the time, release, cache state and results privately.
+
+### Commands for an approved quiet hour
+
+Use a workstation outside the hosting network with the section 1 settings. In one terminal,
+watch Kuma and run the following. Read the CPU and memory figures, network byte deltas,
+database waits and the interface's transmit rate against the uplink limit. Ctrl-C ends the watch.
+
+```bash
+source ~/.config/magyarul-deploy.env
+while :; do
+  on 'uptime; free -h; docker stats --no-stream nyolc nyolc-static postgresql; cat /proc/net/dev'
+  admin_sql <<'SQL'
+SELECT state, wait_event_type, count(*) FROM pg_stat_activity
+WHERE datname = 'nyolc' GROUP BY state, wait_event_type;
+SQL
+  sleep 5
+done
+```
+
+In another terminal, use this **visitor GET probe only after approval**. It follows published
+links and checks the MP3 separately. It never writes answers. Alongside it, sign in normally
+with a dedicated test account and verify one exercise and due review save and survive reload.
+Record their response times separately. The local mixed workload's numbers are not directly
+comparable. Start with the first command below. Ctrl-C stops the probe immediately. A non-200
+aborts it. Check the end summary, host and alerts before choosing another step.
+
+```bash
+source ~/.config/magyarul-deploy.env
+launch_step() {
+  k6 run --no-usage-report --vus "$1" --duration 30s --graceful-stop 0s -e SITE="$SITE" - <<'JS'
+import http from 'k6/http';
+import exec from 'k6/execution';
+import { sleep } from 'k6';
+export const options = { maxRedirects: 0, thresholds: { http_req_duration: ['p(95)<1000'], http_req_failed: ['rate==0'] } };
+function get(path) {
+  const r = http.get(__ENV.SITE + path, { timeout: '5s' });
+  if (r.status !== 200) exec.test.abort(path + ' HTTP ' + r.status);
+  return r;
+}
+export default function () {
+  for (const path of ['/', '/learn', '/learn/a1-greetings', '/grammar/inessive', '/dictionary',
+                      '/exams', '/exams/cultural-knowledge/symbols/quiz']) {
+    get(path);
+    sleep(1);
+  }
+  const clip = get('/read/story-tessek').body.match(/\/audio\/[a-z0-9]+\/[a-f0-9]+\.mp3\?v=[a-f0-9-]+/);
+  if (!clip || get(clip[0]).headers['Content-Type'] !== 'audio/mpeg') exec.test.abort('Story audio failed');
+  sleep(1);
+}
+JS
+}
+launch_step 10
+```
+
+Choose just one next command after each clean step. Stop at the agreed ceiling.
+
+- `launch_step 25`
+- `launch_step 50`
+- `launch_step 100`
+- `launch_step 150`
+- `launch_step 200`

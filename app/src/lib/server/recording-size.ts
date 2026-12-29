@@ -7,7 +7,7 @@ const known = new Map<string, number>();
 
 async function sizeOf(path: string): Promise<number | null> {
   if (!known.has(path)) {
-    const file = await stat(join('static', path)).catch(() => null);
+    const file = await stat(join('static', path.split('?')[0])).catch(() => null);
     if (!file) return null;
     known.set(path, file.size);
   }

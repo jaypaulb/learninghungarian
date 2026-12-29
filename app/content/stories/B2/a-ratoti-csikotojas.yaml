@@ -4,7 +4,7 @@ titleEn: "The foal's egg of Rátót"
 level: B2
 series: classics
 position: 17
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["csikó", "bokor", "rátóti"]
@@ -34,6 +34,7 @@ sentences:
   - id: s2
     hu: "Egy őszi reggel egy rátóti ember a földjére ment, és a fűben furcsa dolgot talált."
     en: "One autumn morning a man from Rátót went out to his field and found a strange thing in the grass."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "őszi", g: "autumn", lemma: "őszi" }
@@ -95,6 +96,7 @@ sentences:
   - id: s6
     hu: "Az ember hazafutott, és rövid idő múlva az egész falu ott állt a tök körül."
     en: "The man ran home, and a short time later the whole village was standing round the pumpkin."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ember", g: "man", lemma: "ember" }
@@ -122,6 +124,7 @@ sentences:
   - id: s8
     hu: "– Leesett a hold! – kiáltotta egy fiú."
     en: "\"The moon has fallen down!\" shouted a boy."
+    paragraph: true
     tokens:
       - { t: "Leesett", g: "fell down", lemma: "leesik", parts: ["Lees", "ett"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -132,6 +135,7 @@ sentences:
   - id: s9
     hu: "– Hiszen tegnap este még fent volt – felelte az anyja."
     en: "\"But it was still up there last night,\" answered his mother."
+    paragraph: true
     tokens:
       - { t: "Hiszen", g: "but", lemma: "hiszen" }
       - { t: "tegnap", g: "yesterday", lemma: "tegnap" }
@@ -145,6 +149,7 @@ sentences:
   - id: s10
     hu: "Végül megkérdezték a legöregebb embert, mert ő már a szomszéd városban is járt."
     en: "In the end they asked the oldest man, because he had even been to the next town."
+    paragraph: true
     tokens:
       - { t: "Végül", g: "finally", lemma: "végül" }
       - { t: "megkérdezték", g: "they asked", lemma: "megkérdez", parts: ["megkérdez", "t", "ék"] }
@@ -178,6 +183,7 @@ sentences:
   - id: s12
     hu: "– Emberek, ez tojás – mondta végül."
     en: "\"People, this is an egg,\" he said at last."
+    paragraph: true
     tokens:
       - { t: "Emberek", g: "people", lemma: "ember", parts: ["Ember", "ek"] }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -187,6 +193,7 @@ sentences:
   - id: s13
     hu: "– De milyen állat tojik ekkorát? – kérdezte a falu bírája."
     en: "\"But what animal lays one this big?\" asked the village head."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "milyen", g: "what kind of", lemma: "milyen" }
@@ -200,6 +207,7 @@ sentences:
   - id: s14
     hu: "– Csak a ló lehet az, mert annál nagyobb állatunk nincs. Ez egy csikótojás!"
     en: "\"It can only be a horse, because we have no bigger animal. This is a foal's egg!\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "a", g: "the", lemma: "a" }
@@ -217,6 +225,7 @@ sentences:
   - id: s15
     hu: "A rátótiak nagyon megörültek, hiszen szegények voltak, és az egész faluban csak két ló élt."
     en: "The people of Rátót were delighted, for they were poor, and only two horses lived in the whole village."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rátótiak", g: "people of Rátót", lemma: "rátóti", checked: "Rátót (the village) with -i: from Rátót" }
@@ -236,6 +245,7 @@ sentences:
   - id: s16
     hu: "Volt azonban egy nagy baj."
     en: "There was, however, one big problem."
+    paragraph: true
     tokens:
       - { t: "Volt", g: "there was", lemma: "van" }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -263,6 +273,7 @@ sentences:
   - id: s18
     hu: "– Majd mi ülünk rajta! – döntött a bíró. – Mindenki egy napig, és én kezdem."
     en: "\"Then we'll sit on it ourselves!\" decided the village head. \"Everybody for one day, and I'll begin.\""
+    paragraph: true
     tokens:
       - { t: "Majd", g: "(shows the future)", lemma: "majd" }
       - { t: "mi", g: "we", lemma: "mi" }
@@ -280,6 +291,7 @@ sentences:
   - id: s19
     hu: "Hazavitték a tököt, puha szénára tették, és a bíró ráült a legszebb kabátjában."
     en: "They took the pumpkin home, laid it on soft hay, and the village head sat on it in his finest coat."
+    paragraph: true
     tokens:
       - { t: "Hazavitték", g: "they took home", lemma: "hazavisz", pos: "verb", checked: "haza (home) and visz (to carry): to take home" }
       - { t: "a", g: "the", lemma: "a" }
@@ -311,6 +323,7 @@ sentences:
   - id: s21
     hu: "Aki éppen ült, annak a többiek meleg levest hoztak, és csak halkan volt szabad beszélni mellette."
     en: "The others brought hot soup to whoever was sitting, and one was only allowed to talk quietly beside them."
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "éppen", g: "just then", lemma: "éppen" }
@@ -344,6 +357,7 @@ sentences:
   - id: s23
     hu: "– Nekem fog dolgozni, mert az én földemen találtam – mondta az egyik."
     en: "\"It will work for me, because I found it on my land,\" said one."
+    paragraph: true
     tokens:
       - { t: "Nekem", g: "for me", lemma: "neki" }
       - { t: "fog", g: "it will", lemma: "fog" }
@@ -359,6 +373,7 @@ sentences:
   - id: s24
     hu: "– De én ültem rajta vasárnap is! – kiáltotta a másik."
     en: "\"But I was the one who sat on it on Sunday, too!\" shouted another."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "én", g: "I", lemma: "én" }
@@ -372,6 +387,7 @@ sentences:
   - id: s25
     hu: "Így telt el három hét, és a tojás egyre puhább lett."
     en: "Three weeks passed like this, and the egg grew softer and softer."
+    paragraph: true
     tokens:
       - { t: "Így", g: "this way", lemma: "így" }
       - { t: "telt", g: "passed", lemma: "telik", parts: ["tel", "t"] }
@@ -387,6 +403,7 @@ sentences:
   - id: s26
     hu: "– Ez jó jel – mondta az öreg. – Már mozog benne a csikó."
     en: "\"That's a good sign,\" said the old man. \"The foal is already moving in it.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "jó", g: "good", lemma: "jó" }
@@ -402,6 +419,7 @@ sentences:
   - id: s27
     hu: "A negyedik héten azonban olyan szaga lett, hogy a pap már nem akart ráülni."
     en: "In the fourth week, however, it began to smell so bad that the priest no longer wanted to sit on it."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "negyedik", g: "fourth", lemma: "negyedik" }
@@ -432,6 +450,7 @@ sentences:
   - id: s29
     hu: "– Megromlott a tojás – mondta. – Valaki biztosan felkelt róla éjszaka."
     en: "\"The egg has gone bad,\" he said. \"Somebody must have got up from it at night.\""
+    paragraph: true
     tokens:
       - { t: "Megromlott", g: "went bad", lemma: "megromlik", pos: "verb", checked: "meg and romlik (to go bad): to spoil, of food" }
       - { t: "a", g: "the", lemma: "a" }
@@ -445,6 +464,7 @@ sentences:
   - id: s30
     hu: "Mindenki a szomszédjára nézett, de senki sem vallott be semmit."
     en: "Everybody looked at their neighbour, but nobody admitted anything."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "a", g: "the", lemma: "a" }
@@ -459,6 +479,7 @@ sentences:
   - id: s31
     hu: "Nem volt mit tenni, felvitték a tojást a falu melletti dombra, hogy eldobják."
     en: "There was nothing for it: they carried the egg up the hill beside the village to throw it away."
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "there was", lemma: "van" }
@@ -489,6 +510,7 @@ sentences:
   - id: s33
     hu: "A tök gurulni kezdett lefelé, egyre gyorsabban, köveken és füvön keresztül."
     en: "The pumpkin began to roll downhill, faster and faster, over stones and through the grass."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tök", g: "pumpkin", lemma: "tök" }
@@ -516,6 +538,7 @@ sentences:
   - id: s35
     hu: "A bokor alatt azonban egy nyúl aludt."
     en: "But a hare was asleep under the bush."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bokor", g: "bush", lemma: "bokor" }
@@ -543,6 +566,7 @@ sentences:
   - id: s37
     hu: "– Ott a csikó! – kiáltotta az egész falu egyszerre."
     en: "\"There's the foal!\" shouted the whole village at the same time."
+    paragraph: true
     tokens:
       - { t: "Ott", g: "there", lemma: "ott" }
       - { t: "a", g: "the", lemma: "a" }
@@ -555,6 +579,7 @@ sentences:
   - id: s38
     hu: "– Nézzétek a hosszú fülét! Az anyjának is éppen ilyen van!"
     en: "\"Look at its long ears! Its mother has ears just like that, too!\""
+    paragraph: true
     tokens:
       - { t: "Nézzétek", g: "look at (you all)", lemma: "néz", parts: ["Néz", "z", "étek"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -569,6 +594,7 @@ sentences:
   - id: s39
     hu: "Mindenki a nyúl után futott, elöl a bíró, leghátul az öreg."
     en: "Everybody ran after the hare, the village head in front and the old man at the very back."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "a", g: "the", lemma: "a" }
@@ -584,6 +610,7 @@ sentences:
   - id: s40
     hu: "– Csikó, ne fuss el! – kiabálták. – Itthon vagy, mi ültünk rajtad!"
     en: "\"Foal, don't run away!\" they shouted. \"You're at home here! We're the ones who sat on you!\""
+    paragraph: true
     tokens:
       - { t: "Csikó", g: "foal", lemma: "csikó" }
       - { t: "ne", g: "don't", lemma: "ne" }
@@ -598,6 +625,7 @@ sentences:
   - id: s41
     hu: "A nyúl azonban meg sem állt az erdőig, és többé senki sem látta."
     en: "But the hare did not stop until it reached the forest, and nobody ever saw it again."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nyúl", g: "hare", lemma: "nyúl" }
@@ -615,6 +643,7 @@ sentences:
   - id: s42
     hu: "A rátótiak nagyon elfáradtak, és leültek a domb mellett."
     en: "The people of Rátót were very tired, and they sat down beside the hill."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "rátótiak", g: "people of Rátót", lemma: "rátóti", checked: "Rátót (the village) with -i: from Rátót" }
@@ -628,6 +657,7 @@ sentences:
   - id: s43
     hu: "– Kár érte – mondta a bíró. – Micsoda ló lett volna belőle!"
     en: "\"What a pity,\" said the village head. \"What a horse it would have become!\""
+    paragraph: true
     tokens:
       - { t: "Kár", g: "pity", lemma: "kár" }
       - { t: "érte", g: "for it", lemma: "érte" }
@@ -642,6 +672,7 @@ sentences:
   - id: s44
     hu: "– Még meg sem született, és már így futott – sóhajtott a tanító."
     en: "\"It wasn't even born yet, and it already ran like that,\" sighed the teacher."
+    paragraph: true
     tokens:
       - { t: "Még", g: "yet", lemma: "még" }
       - { t: "meg", g: "(completes the verb)", lemma: "meg" }
@@ -657,6 +688,7 @@ sentences:
   - id: s45
     hu: "Az öreg sokáig gondolkodott, és végül ő is megszólalt."
     en: "The old man thought for a long time, and at last he spoke, too."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "öreg", g: "old man", lemma: "öreg" }
@@ -670,6 +702,7 @@ sentences:
   - id: s46
     hu: "– Csak egy hibát csináltunk – mondta. – Egy héttel tovább kellett volna ülni rajta."
     en: "\"We made only one mistake,\" he said. \"We should have sat on it for a week longer.\""
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "egy", g: "one", lemma: "egy" }
@@ -686,6 +719,7 @@ sentences:
   - id: s47
     hu: "Ebben mindenki egyetértett, és nyugodtan hazamentek vacsorázni."
     en: "Everybody agreed on this, and they went home calmly to have dinner."
+    paragraph: true
     tokens:
       - { t: "Ebben", g: "in this", lemma: "ez" }
       - { t: "mindenki", g: "everybody", lemma: "mindenki" }
@@ -697,6 +731,7 @@ sentences:
   - id: s48
     hu: "A bokor körül pedig a következő évben sok kis tök nőtt a fűben."
     en: "And around the bush, the next year, many little pumpkins grew in the grass."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bokor", g: "bush", lemma: "bokor" }

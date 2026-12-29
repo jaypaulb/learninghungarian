@@ -4,7 +4,7 @@ titleEn: "Who is walking on the roof?"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["tető", "domb", "kecske", "lépés", "ördög", "eladó", "szarv"]
@@ -40,6 +40,7 @@ sentences:
   - id: s2
     hu: "– Semmi – mondta az eladó, és a cipőjét nézte. – Nappal nagyon csendes hely."
     en: "\"Nothing,\" said the seller, looking at his shoes. \"It's a very quiet place in the daytime.\""
+    paragraph: true
     tokens:
       - { t: "Semmi", g: "nothing", lemma: "semmi" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -56,6 +57,7 @@ sentences:
   - id: s3
     hu: "Az első éjszaka András háromkor felébredt. Valaki járt a tetőn. Kopp, kopp, kopp."
     en: "On the first night András woke up at three. Somebody was walking on the roof. Knock, knock, knock."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "első", g: "first", lemma: "első" }
@@ -94,6 +96,7 @@ sentences:
   - id: s5
     hu: "Reggel elment a boltba kenyérért. Amikor belépett, mindenki elhallgatott."
     en: "In the morning he went to the shop for bread. When he stepped in, everybody fell silent."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "elment", g: "went", lemma: "elmegy" }
@@ -107,6 +110,7 @@ sentences:
   - id: s6
     hu: "– Ön vette meg a házat a domb alatt? – kérdezte az eladónő. – És hogy aludt?"
     en: "\"Are you the one who bought the house below the hill?\" asked the shop assistant. \"And how did you sleep?\""
+    paragraph: true
     tokens:
       - { t: "Ön", g: "you (polite)", lemma: "ön" }
       - { t: "vette", g: "bought", lemma: "vesz", parts: ["ve", "tt", "e"] }
@@ -125,6 +129,7 @@ sentences:
   - id: s7
     hu: "– Köszönöm, jól – mondta András. Nem volt igaz, de nem akart a lépésekről beszélni."
     en: "\"Well, thank you,\" said András. It was not true, but he did not want to talk about the footsteps."
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "jól", g: "well", lemma: "jól" }
@@ -142,6 +147,7 @@ sentences:
   - id: s8
     hu: "Az eladónő a többiekre nézett, aztán adott neki egy kiló almát ajándékba."
     en: "The shop assistant looked at the others, then gave him a kilo of apples as a present."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "eladónő", g: "shop assistant", lemma: "eladónő" }
@@ -158,6 +164,7 @@ sentences:
   - id: s9
     hu: "A második éjszaka megint hallotta a lépéseket. Most már ketten jártak a tetőn: az egyik nehéz volt, a másik könnyű."
     en: "On the second night he heard the footsteps again. Now two of them were walking on the roof: one was heavy, the other light."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "második", g: "second", lemma: "második" }
@@ -204,6 +211,7 @@ sentences:
   - id: s11
     hu: "Reggel arra gondolt, hogy talán vissza kellene mennie a városba. De nagyon szerette a kertet és a jó levegőt."
     en: "In the morning he thought that perhaps he ought to go back to the city. But he really loved the garden and the fresh air."
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "arra", g: "of that", lemma: "az" }
@@ -227,6 +235,7 @@ sentences:
   - id: s12
     hu: "Délután megkérdezte a szomszédját, Feri bácsit. – Ki lakott régen ebben a házban? – Egy idős asszony, Juli néni. De ő már húsz éve meghalt."
     en: "In the afternoon he asked his neighbour, old Feri. \"Who used to live in this house?\" \"An elderly woman, Auntie Juli. But she died twenty years ago.\""
+    paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
       - { t: "megkérdezte", g: "asked", lemma: "megkérdez", parts: ["megkérdez", "t", "e"] }
@@ -254,6 +263,7 @@ sentences:
   - id: s13
     hu: "– És... nem szokott visszajönni? – kérdezte András nagyon halkan."
     en: "\"And... doesn't she come back sometimes?\" asked András very quietly."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -266,6 +276,7 @@ sentences:
   - id: s14
     hu: "– Juli néni? Ő nem – mondta Feri bácsi. Furcsán mosolygott, és gyorsan bement a házába."
     en: "\"Auntie Juli? Not her,\" said old Feri. He smiled strangely and quickly went into his house."
+    paragraph: true
     tokens:
       - { t: "Juli", g: "Juli", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -284,6 +295,7 @@ sentences:
   - id: s15
     hu: "A harmadik éjszaka András nem feküdt le. Leült egy fa alá, és várt."
     en: "On the third night András did not go to bed. He sat down under a tree and waited."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -318,6 +330,7 @@ sentences:
   - id: s17
     hu: "Háromkor meglátta. A ház tetején valaki állt a sötétben, és két hosszú szarv volt a fején!"
     en: "At three he saw it. On top of the house somebody was standing in the dark, with two long horns on their head!"
+    paragraph: true
     tokens:
       - { t: "Háromkor", g: "at three", lemma: "három", parts: ["Három", "kor"] }
       - { t: "meglátta", g: "he saw it", lemma: "meglát", parts: ["meglát", "t", "a"] }
@@ -338,6 +351,7 @@ sentences:
   - id: s18
     hu: "– Az ördög! – kiáltotta András. Az ördög lenézett rá, és ennyit mondott: – Mee!"
     en: "\"The devil!\" cried András. The devil looked down at him and said just this: \"Baa!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ördög", g: "devil", lemma: "ördög" }
@@ -354,6 +368,7 @@ sentences:
   - id: s19
     hu: "Ekkor előjött a hold a felhők mögül. A tetőn egy nagy fehér kecske állt, mellette pedig egy kicsi. Nyugodtan ették a füvet a régi tetőről."
     en: "At that moment the moon came out from behind the clouds. A big white goat was standing on the roof, and next to it a little one. They were calmly eating the grass off the old roof."
+    paragraph: true
     tokens:
       - { t: "Ekkor", g: "then", lemma: "ekkor" }
       - { t: "előjött", g: "came out", lemma: "előjön", parts: ["előjö", "tt"], checked: "elő (out, forward) and jön (to come), third person singular past" }
@@ -383,6 +398,7 @@ sentences:
   - id: s20
     hu: "András hátrament, és végre mindent megértett. A tető hátul majdnem a dombig ért. Egy kecskének ez csak egy lépés volt."
     en: "András went round to the back, and at last he understood everything. At the back the roof almost reached the hill. For a goat this was only one step."
+    paragraph: true
     tokens:
       - { t: "András", g: "András", name: true }
       - { t: "hátrament", g: "went round to the back", lemma: "hátramegy", parts: ["hátramen", "t"], checked: "hátra (to the back) and megy (to go), third person singular past" }
@@ -407,6 +423,7 @@ sentences:
   - id: s21
     hu: "Reggel Feri bácsi kopogott az ajtón. – Nem látta véletlenül a kecskéimet?"
     en: "In the morning old Feri knocked on the door. \"You haven't seen my goats by any chance, have you?\""
+    paragraph: true
     tokens:
       - { t: "Reggel", g: "in the morning", lemma: "reggel" }
       - { t: "Feri", g: "Feri", name: true }
@@ -422,6 +439,7 @@ sentences:
   - id: s22
     hu: "– De, láttam. Három óra óta a tetőmön reggeliznek – mondta András. – Miért nem szólt nekem senki?"
     en: "\"Yes, I have. They've been having breakfast on my roof since three o'clock,\" said András. \"Why didn't anybody tell me?\""
+    paragraph: true
     tokens:
       - { t: "De", g: "yes (I have)", lemma: "de" }
       - { t: "láttam", g: "I have seen (them)", lemma: "lát", parts: ["lát", "t", "am"] }
@@ -441,6 +459,7 @@ sentences:
   - id: s23
     hu: "– Kíváncsiak voltunk – felelte Feri bácsi. – Az előző szomszédom már a második nap elköltözött. Ön sokkal bátrabb."
     en: "\"We were curious,\" answered old Feri. \"My previous neighbour moved away on the very second day. You're much braver.\""
+    paragraph: true
     tokens:
       - { t: "Kíváncsiak", g: "curious", lemma: "kíváncsi", parts: ["Kíváncsi", "ak"] }
       - { t: "voltunk", g: "we were", lemma: "van", pos: "verb" }
@@ -461,6 +480,7 @@ sentences:
   - id: s24
     hu: "Aztán egy nagy darab kecskesajtot tett az asztalra. András evett belőle. Életében nem evett még ilyen finom sajtot."
     en: "Then he put a big piece of goat's cheese on the table. András ate some of it. He had never eaten such delicious cheese in his life."
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -483,6 +503,7 @@ sentences:
   - id: s25
     hu: "– Jól van – mondta. – Maradhatnak a kecskék. De nem jöhetnének egy kicsit később?"
     en: "\"All right,\" he said. \"The goats can stay. But couldn't they come a little later?\""
+    paragraph: true
     tokens:
       - { t: "Jól", g: "well", lemma: "jól" }
       - { t: "van", g: "is", lemma: "van" }
@@ -499,6 +520,7 @@ sentences:
   - id: s26
     hu: "Azóta minden reggel nyolckor halk lépések hallatszanak a tetőről. András ilyenkor felkel, kávét főz, és két csészét tesz az asztalra: egyet magának, egyet Feri bácsinak. Sajt is mindig van."
     en: "Ever since then, soft footsteps have been heard from the roof at eight every morning. András gets up then, makes coffee and puts two cups on the table: one for himself, one for old Feri. There is always cheese, too."
+    paragraph: true
     tokens:
       - { t: "Azóta", g: "since then", lemma: "azóta" }
       - { t: "minden", g: "every", lemma: "minden" }

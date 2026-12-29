@@ -3,7 +3,7 @@ title: "Az autó a hó alatt"
 titleEn: "The car under the snow"
 level: A2
 series: single
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: [ "lapát" ]
@@ -40,6 +40,7 @@ sentences:
   - id: s3
     hu: "– Jaj, elkésem! – mondta Attila. – Hol a lapát?"
     en: "\"Oh no, I'm going to be late!\" said Attila. \"Where's the shovel?\""
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh no", lemma: "jaj" }
       - { t: "elkésem", g: "I'll be late", lemma: "elkésik", parts: ["elkés", "em"] }
@@ -51,6 +52,7 @@ sentences:
   - id: s4
     hu: "Felvette a kabátot és a sapkát, és kiment az utcára."
     en: "He put on his coat and cap and went out into the street."
+    paragraph: true
     tokens:
       - { t: "Felvette", g: "put on", lemma: "felvesz", parts: ["Felve", "tt", "e"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -95,6 +97,7 @@ sentences:
   - id: s7
     hu: "Az idős szomszéd, Erzsi néni, az ablakban állt, és mosolygott."
     en: "The elderly neighbour, Auntie Erzsi, was standing at her window, smiling."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "idős", g: "old, elderly", lemma: "idős" }
@@ -109,6 +112,7 @@ sentences:
   - id: s8
     hu: "Egy óra múlva végre kész volt. Attila letette a lapátot."
     en: "An hour later he was finished at last. Attila put down the shovel."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "óra", g: "hour", lemma: "óra" }
@@ -136,6 +140,7 @@ sentences:
   - id: s10
     hu: "– Kék? – mondta Attila lassan. – De az én autóm piros!"
     en: "\"Blue?\" said Attila slowly. \"But my car is red!\""
+    paragraph: true
     tokens:
       - { t: "Kék", g: "blue", lemma: "kék" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -149,6 +154,7 @@ sentences:
   - id: s11
     hu: "Akkor kijött Erzsi néni. Forró tea volt nála."
     en: "Then Auntie Erzsi came out. She had some hot tea with her."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "kijött", g: "came out", lemma: "kijön", parts: ["kijö", "tt"] }
@@ -161,6 +167,7 @@ sentences:
   - id: s12
     hu: "– Köszönöm, fiam! – mondta. – Nyolcvanéves vagyok, és tízkor vár az orvos."
     en: "\"Thank you, dear!\" she said. \"I'm eighty years old, and the doctor is expecting me at ten.\""
+    paragraph: true
     tokens:
       - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
       - { t: "fiam", g: "my boy (to a younger man)", lemma: "fiú", parts: ["fi", "am"], pos: noun }
@@ -175,6 +182,7 @@ sentences:
   - id: s13
     hu: "Attila megitta a teát, és mosolygott."
     en: "Attila drank the tea and smiled."
+    paragraph: true
     tokens:
       - { t: "Attila", g: "Attila", name: true }
       - { t: "megitta", g: "drank (up)", lemma: "megiszik", parts: ["megi", "tt", "a"], checked: "past tense of megiszik: meg + itta" }
@@ -185,12 +193,14 @@ sentences:
   - id: s14
     hu: "– Szívesen – mondta."
     en: "\"You're welcome,\" he said."
+    paragraph: true
     tokens:
       - { t: "Szívesen", g: "you're welcome", lemma: "szívesen" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
   - id: s15
     hu: "Erzsi néni boldogan elment a kék autóval."
     en: "Auntie Erzsi happily drove off in the blue car."
+    paragraph: true
     tokens:
       - { t: "Erzsi", g: "Erzsi", name: true }
       - { t: "néni", g: "auntie", lemma: "néni" }
@@ -233,6 +243,7 @@ sentences:
   - id: s18
     hu: "Délben az egész utca tiszta volt."
     en: "At noon the whole street was clean."
+    paragraph: true
     tokens:
       - { t: "Délben", g: "at noon", lemma: "dél", parts: ["Dél", "ben"] }
       - { t: "az", g: "the", lemma: "az" }
@@ -256,6 +267,7 @@ sentences:
   - id: s20
     hu: "– És hol a piros autó? – kérdezte Erzsi néni."
     en: "\"And where's the red car?\" asked Auntie Erzsi."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -268,6 +280,7 @@ sentences:
   - id: s21
     hu: "Attila hirtelen leült a hóba."
     en: "Attila suddenly sat down in the snow."
+    paragraph: true
     tokens:
       - { t: "Attila", g: "Attila", name: true }
       - { t: "hirtelen", g: "suddenly", lemma: "hirtelen" }
@@ -277,6 +290,7 @@ sentences:
   - id: s22
     hu: "– Az irodánál – mondta. – Tegnap busszal jöttem haza!"
     en: "\"At the office,\" he said. \"I came home by bus yesterday!\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "irodánál", g: "office + at", lemma: "iroda", parts: ["irodá", "nál"] }

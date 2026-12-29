@@ -4,7 +4,7 @@ titleEn: "To rent or to buy?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -68,6 +68,7 @@ sentences:
   - id: s4
     hu: "– Tíz év alatt öt kerületben laktam – meséli a konyhájában, ahol minden szék más színű."
     en: "\"In ten years I've lived in five districts of the city,\" she says in her kitchen, where every chair is a different colour."
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "év", g: "years", lemma: "év" }
@@ -105,6 +106,7 @@ sentences:
   - id: s6
     hu: "Szerinte a saját lakás sokak számára nem szabadságot, hanem láncot jelent."
     en: "In her view, a flat of their own ties many people down instead of giving them freedom."
+    paragraph: true
     tokens:
       - { t: "Szerinte", g: "in her opinion", lemma: "szerinte" }
       - { t: "a", g: "the", lemma: "a" }
@@ -120,6 +122,7 @@ sentences:
   - id: s7
     hu: "– Több barátom húsz évre eladósodott, és nem mer felmondani, pedig utálja a munkáját."
     en: "\"Several of my friends have gone into debt for the next twenty years and don't dare to quit, even though they hate their jobs.\""
+    paragraph: true
     tokens:
       - { t: "Több", g: "several", lemma: "több" }
       - { t: "barátom", g: "my friend", lemma: "barát", parts: ["barát", "om"] }
@@ -137,6 +140,7 @@ sentences:
   - id: s8
     hu: "És ha Rékánál elromlik valami, egyszerűen felhívja a tulajdonost."
     en: "And if something breaks at Réka's place, she simply calls the owner."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ha", g: "if", lemma: "ha" }
@@ -150,6 +154,7 @@ sentences:
   - id: s9
     hu: "Azt azonban nem titkolja, hogy a gyakori költözésnek is megvan az ára."
     en: "She does not hide the fact, however, that frequent moves come at a price too."
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "azonban", g: "however", lemma: "azonban" }
@@ -185,6 +190,7 @@ sentences:
   - id: s11
     hu: "Egészen másképp látja a kérdést Gergely, aki tavaly költözött a feleségével és két gyerekével egy külvárosi lakásba."
     en: "Gergely, who moved to a flat in the suburbs with his wife and two children last year, sees the question quite differently."
+    paragraph: true
     tokens:
       - { t: "Egészen", g: "quite", lemma: "egészen" }
       - { t: "másképp", g: "differently", lemma: "másképp" }
@@ -206,6 +212,7 @@ sentences:
   - id: s12
     hu: "– Nyolc évig béreltünk, és közben háromszor kellett költöznünk, mindig a tulajdonos miatt – emlékszik vissza."
     en: "\"We rented for eight years, and in that time we had to move three times, always because of the owner,\" he recalls."
+    paragraph: true
     tokens:
       - { t: "Nyolc", g: "eight", lemma: "nyolc" }
       - { t: "évig", g: "for years", lemma: "év", parts: ["év", "ig"] }
@@ -247,6 +254,7 @@ sentences:
   - id: s14
     hu: "A harmadik költözés után a nagyobb lányuk megkérdezte, érdemes-e egyáltalán kicsomagolnia a játékait."
     en: "After the third move their elder daughter asked whether it was worth unpacking her toys at all."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "harmadik", g: "third", lemma: "harmadik" }
@@ -264,6 +272,7 @@ sentences:
   - id: s15
     hu: "– Akkor határoztuk el, hogy ennek véget vetünk – mondja Gergely."
     en: "\"That was when we decided to put an end to it,\" says Gergely."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "határoztuk", g: "we decided", lemma: "határoz", parts: ["határoz", "t", "uk"] }
@@ -277,6 +286,7 @@ sentences:
   - id: s16
     hu: "Az új otthonuk kisebb az előzőnél, messze van a központtól, és a felújítás még mindig nem fejeződött be."
     en: "Their new home is smaller than the last one, it is far from the centre, and the renovation still isn't finished."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "új", g: "new", lemma: "új" }
@@ -307,6 +317,7 @@ sentences:
   - id: s18
     hu: "– Itt oda verek szöget a falba, ahová akarok – nevet."
     en: "\"Here I can knock a nail into the wall wherever I like,\" he laughs."
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "oda", g: "(to) there", lemma: "oda" }
@@ -357,6 +368,7 @@ sentences:
   - id: s21
     hu: "Igaz, nyaralni két éve nem voltak, mert minden pénzük festékre, ajtókra és csövekre megy el."
     en: "True, they haven't been on holiday for two years, because all their money goes on paint, doors and pipes."
+    paragraph: true
     tokens:
       - { t: "Igaz", g: "true", lemma: "igaz" }
       - { t: "nyaralni", g: "to go on holiday", lemma: "nyaral", parts: ["nyaral", "ni"] }
@@ -376,6 +388,7 @@ sentences:
   - id: s22
     hu: "De vajon tényleg a pénz dönti el, melyiküknek van igaza?"
     en: "But is it really money that decides which of them is right?"
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "vajon", g: "I wonder", lemma: "vajon" }
@@ -410,6 +423,7 @@ sentences:
   - id: s24
     hu: "– Az én dolgom nem az, hogy rábeszéljem őket a vásárlásra, hanem az, hogy kérdezzek – mondja."
     en: "\"My job isn't to talk them into buying, but to ask questions,\" she says."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "én", g: "my", lemma: "én" }
@@ -471,6 +485,7 @@ sentences:
   - id: s27
     hu: "Ugyanakkor a bérlőket is óvja az illúzióktól."
     en: "At the same time, she also warns tenants against fooling themselves."
+    paragraph: true
     tokens:
       - { t: "Ugyanakkor", g: "at the same time", lemma: "ugyanakkor" }
       - { t: "a", g: "the", lemma: "a" }
@@ -500,6 +515,7 @@ sentences:
   - id: s29
     hu: "– Aki évekig bérel, és közben semmit sem tesz félre, idős korában nagyon nehéz helyzetbe kerülhet."
     en: "\"Someone who rents for years and puts nothing aside in the meantime can end up in a very difficult situation in old age.\""
+    paragraph: true
     tokens:
       - { t: "Aki", g: "who", lemma: "aki" }
       - { t: "évekig", g: "for years", lemma: "év", parts: ["év", "ek", "ig"] }
@@ -519,6 +535,7 @@ sentences:
   - id: s30
     hu: "Judit szerint három kérdést érdemes feltennünk magunknak, mielőtt döntünk."
     en: "According to Judit, there are three questions worth asking ourselves before we decide."
+    paragraph: true
     tokens:
       - { t: "Judit", g: "Judit", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -586,6 +603,7 @@ sentences:
   - id: s35
     hu: "Réka sem zárja ki, hogy egyszer majd vásárol."
     en: "Even Réka doesn't rule out buying a flat one day."
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "sem", g: "not either", lemma: "sem" }
@@ -598,6 +616,7 @@ sentences:
   - id: s36
     hu: "– Ha találok egy helyet, ahonnan nem akarok elmenni, megveszem – mondja. – De nem azért, mert elmúltam harminc."
     en: "\"If I find a place that I don't want to leave, I'll buy it,\" she says. \"But not because I'm over thirty.\""
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "találok", g: "I find", lemma: "talál", parts: ["talál", "ok"] }
@@ -618,6 +637,7 @@ sentences:
   - id: s37
     hu: "Gergely pedig bevallja, hogy néha irigyli azokat, akiknek az egész élete elfér két bőröndben."
     en: "Gergely, for his part, admits that he sometimes envies those whose whole life fits into two suitcases."
+    paragraph: true
     tokens:
       - { t: "Gergely", g: "Gergely", name: true }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -636,6 +656,7 @@ sentences:
   - id: s38
     hu: "– Amikor hajnali kettőkor csöpög a csap, én is szívesen felhívnám a tulajdonost – sóhajt. – Csakhogy az én vagyok."
     en: "\"When the tap is dripping at two in the morning, I would gladly call the owner too,\" he sighs. \"Only that's me.\""
+    paragraph: true
     tokens:
       - { t: "Amikor", g: "when", lemma: "amikor" }
       - { t: "hajnali", g: "in the early morning", lemma: "hajnali" }
@@ -657,6 +678,7 @@ sentences:
   - id: s39
     hu: "Réka nagymamája közben módosította a kérdését. A legutóbbi ebéden már ezt kérdezte: „Mikor veszel végre négy egyforma széket?”"
     en: "Meanwhile Réka's grandmother has changed her question. At the last lunch she asked this instead: \"When are you finally going to buy four matching chairs?\""
+    paragraph: true
     tokens:
       - { t: "Réka", g: "Réka", name: true }
       - { t: "nagymamája", g: "her grandmother", lemma: "nagymama", parts: ["nagymamá", "ja"] }

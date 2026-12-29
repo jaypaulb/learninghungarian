@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 8
 examTopic: literature-music
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["doboz", "zeneszerző", "népdal", "idegen"]
@@ -41,6 +41,7 @@ sentences:
   - id: s2
     hu: "– Jó napot kívánok! Bartók Béla vagyok, Budapestről jöttem. Régi dalokat keresek."
     en: "\"Good afternoon! I'm Béla Bartók. I've come from Budapest. I'm looking for old songs.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
@@ -56,6 +57,7 @@ sentences:
   - id: s3
     hu: "– Dalokat keres? Miért, elveszítette őket? – nevettek az emberek."
     en: "\"You're looking for songs? Why, have you lost them?\" The people laughed."
+    paragraph: true
     tokens:
       - { t: "Dalokat", g: "songs (object)", lemma: "dal", parts: ["Dal", "ok", "at"] }
       - { t: "keres", g: "you look for (polite)", lemma: "keres" }
@@ -68,6 +70,7 @@ sentences:
   - id: s4
     hu: "– Még nem. De félek, hogy egyszer mindannyian elveszítjük őket."
     en: "\"Not yet. But I'm afraid that one day we'll all lose them.\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "yet", lemma: "még" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -98,6 +101,7 @@ sentences:
   - id: s6
     hu: "Egy kislány, Juli azonnal tudta, kihez kell menni."
     en: "A little girl, Juli, knew at once who to go to."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "kislány", g: "little girl", lemma: "kislány" }
@@ -110,6 +114,7 @@ sentences:
   - id: s7
     hu: "– A nagymamámhoz! Ő mindig énekel, még álmában is."
     en: "\"To my grandmother! She's always singing, even in her sleep.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagymamámhoz", g: "to my grandmother", lemma: "nagymama", parts: ["nagymamá", "m", "hoz"] }
@@ -122,6 +127,7 @@ sentences:
   - id: s8
     hu: "Az idegen felvette a dobozát, és Juli után ment. Az egész falu utánuk nézett."
     en: "The stranger picked up his box and followed Juli. The whole village watched them go."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "idegen", g: "stranger", lemma: "idegen" }
@@ -140,6 +146,7 @@ sentences:
   - id: s9
     hu: "A nagymama a konyhában állt, és levest főzött."
     en: "Grandmother was standing in the kitchen, making soup."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
@@ -152,6 +159,7 @@ sentences:
   - id: s10
     hu: "– Idegeneknek nem énekelek – mondta. – És éppen főzök."
     en: "\"I don't sing for strangers,\" she said. \"And I'm in the middle of cooking.\""
+    paragraph: true
     tokens:
       - { t: "Idegeneknek", g: "for strangers", lemma: "idegen", pos: "noun", parts: ["Idegen", "ek", "nek"] }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -163,6 +171,7 @@ sentences:
   - id: s11
     hu: "– Akkor énekelj a levesnek! – mondta Juli."
     en: "\"Then sing to the soup!\" said Juli."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "énekelj", g: "sing!", lemma: "énekel", parts: ["énekel", "j"] }
@@ -173,6 +182,7 @@ sentences:
   - id: s12
     hu: "A nagymama nevetett, és énekelni kezdett. Az idegen gyorsan írt a füzetébe."
     en: "Grandmother laughed and began to sing. The stranger wrote quickly in his notebook."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
@@ -202,6 +212,7 @@ sentences:
   - id: s14
     hu: "– Ez egy fonográf – mondta. – Kérem, énekeljen még egyszer, de most ennek a gépnek!"
     en: "\"This is a phonograph,\" he said. \"Please sing once more, but this time to this machine!\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -219,6 +230,7 @@ sentences:
   - id: s15
     hu: "A nagymama még egyszer elénekelte a dalt. Aztán a doboz is énekelni kezdett: pontosan úgy, mint ő!"
     en: "Grandmother sang the song once more. Then the box began to sing too: exactly like her!"
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nagymama", g: "grandmother", lemma: "nagymama" }
@@ -240,6 +252,7 @@ sentences:
   - id: s16
     hu: "– Jaj! Ki van abban a dobozban? – kérdezte. – És miért ilyen öreg a hangja?"
     en: "\"Oh! Who is in that box?\" she asked. \"And why does she sound so old?\""
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh", lemma: "jaj" }
       - { t: "Ki", g: "who", lemma: "ki" }
@@ -257,6 +270,7 @@ sentences:
   - id: s17
     hu: "– Ön van benne – mosolygott az idegen. – A gép meghallgatja önt, és aztán ő is elénekli a dalt."
     en: "\"You are,\" said the stranger with a smile. \"The machine listens to you, and then it sings the song too.\""
+    paragraph: true
     tokens:
       - { t: "Ön", g: "you (polite)", lemma: "ön" }
       - { t: "van", g: "is (are)", lemma: "van" }
@@ -278,6 +292,7 @@ sentences:
   - id: s18
     hu: "– És nem kér levest? – kérdezte a nagymama. – Szegény gép!"
     en: "\"And doesn't it want any soup?\" asked Grandmother. \"Poor machine!\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -291,6 +306,7 @@ sentences:
   - id: s19
     hu: "Juli annyira nevetett, hogy leesett a székről."
     en: "Juli laughed so much that she fell off the chair."
+    paragraph: true
     tokens:
       - { t: "Juli", g: "Juli", name: true }
       - { t: "annyira", g: "so much", lemma: "annyira" }
@@ -302,6 +318,7 @@ sentences:
   - id: s20
     hu: "Este az idegen sok dallal a füzetében és egy tányér levessel a hasában ment tovább."
     en: "In the evening the stranger went on his way with many songs in his notebook and a bowl of soup in his stomach."
+    paragraph: true
     tokens:
       - { t: "Este", g: "in the evening", lemma: "este" }
       - { t: "az", g: "the", lemma: "az" }
@@ -321,6 +338,7 @@ sentences:
   - id: s21
     hu: "Julit és a nagymamáját nem ismerjük: ezt a történetet mi találtuk ki."
     en: "We do not know Juli and her grandmother: we made this story up."
+    paragraph: true
     tokens:
       - { t: "Julit", g: "Juli (object)", name: true }
       - { t: "és", g: "and", lemma: "és" }
@@ -366,6 +384,7 @@ sentences:
   - id: s24
     hu: "Kodály 1905-ben kezdte a munkát, és az első hónapban több mint száz dalt írt le."
     en: "Kodály began the work in 1905, and in the first month he wrote down more than a hundred songs."
+    paragraph: true
     tokens:
       - { t: "Kodály", g: "Kodály", name: true }
       - { t: "1905-ben", g: "in 1905", lemma: "1905", checked: "a number in figures with its case ending" }
@@ -400,6 +419,7 @@ sentences:
   - id: s26
     hu: "Bartók 1940-ben Amerikába utazott, és öt évvel később New Yorkban halt meg."
     en: "In 1940 Bartók travelled to America, and five years later he died in New York."
+    paragraph: true
     tokens:
       - { t: "Bartók", g: "Bartók", name: true }
       - { t: "1940-ben", g: "in 1940", lemma: "1940", checked: "a number in figures with its case ending" }
@@ -431,6 +451,7 @@ sentences:
   - id: s28
     hu: "A régi dalok a két zeneszerző saját zenéjében is tovább élnek."
     en: "The old songs live on in the two composers' own music too."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "régi", g: "old", lemma: "régi" }

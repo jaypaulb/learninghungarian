@@ -4,7 +4,7 @@ titleEn: "In the steam"
 level: B1
 series: budapest
 position: 56
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["gőz", "gőzfürdő", "vicc", "kalap", "horkol"]
@@ -64,6 +64,7 @@ sentences:
   - id: s3
     hu: "– Jó estét! – mondja egy férfi valahol a gőzben. – Nehéz napja volt?"
     en: "\"Good evening!\" says a man somewhere in the steam. \"Have you had a hard day?\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -79,6 +80,7 @@ sentences:
   - id: s4
     hu: "– Nehéz hetem volt – mondja Emma. – Egy nagy terven dolgoztam. De a főnököm soha nem mondja, hogy jó."
     en: "\"I've had a hard week,\" says Emma. \"I've been working on a big plan. But my boss never says that it's good.\""
+    paragraph: true
     tokens:
       - { t: "Nehéz", g: "hard", lemma: "nehéz", pos: "adj" }
       - { t: "hetem", g: "my week", lemma: "hét", parts: ["het", "em"], pos: "noun" }
@@ -100,6 +102,7 @@ sentences:
   - id: s5
     hu: "– Rossz ember? – kérdezi a férfi. – Nem, nagyon jó ember! Csak a viccei rosszak."
     en: "\"Is he a bad person?\" asks the man. \"No, he's a very good person! It's only his jokes that are bad.\""
+    paragraph: true
     tokens:
       - { t: "Rossz", g: "bad", lemma: "rossz" }
       - { t: "ember", g: "person", lemma: "ember" }
@@ -117,6 +120,7 @@ sentences:
   - id: s6
     hu: "– Rosszak a viccei? – Minden hétfőn ugyanazt a viccet mondja el. És mindenki nevet, mert ő a főnök."
     en: "\"Are his jokes bad?\" \"Every Monday he tells the same joke. And everybody laughs, because he's the boss.\""
+    paragraph: true
     tokens:
       - { t: "Rosszak", g: "bad", lemma: "rossz", parts: ["Rossz", "ak"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -138,6 +142,7 @@ sentences:
   - id: s7
     hu: "Egy ideig csend van a gőzben. – És mit csinál még? – kérdezi a férfi halkan."
     en: "For a while there is silence in the steam. \"And what else does he do?\" asks the man quietly."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "ideig", g: "(for a) while", lemma: "idő" }
@@ -156,6 +161,7 @@ sentences:
   - id: s8
     hu: "– Ebéd után becsukja az ajtaját, és azt mondja, hogy gondolkodik. De az egész iroda hallja, hogy horkol."
     en: "\"After lunch he closes his door and says that he's thinking. But the whole office can hear him snoring.\""
+    paragraph: true
     tokens:
       - { t: "Ebéd", g: "lunch", lemma: "ebéd" }
       - { t: "után", g: "after", lemma: "után" }
@@ -177,6 +183,7 @@ sentences:
   - id: s9
     hu: "– Ez nagyon kellemetlen – mondja a férfi. – Tudja, én is főnök vagyok. De nekem soha senki nem mond ilyeneket."
     en: "\"That's very embarrassing,\" says the man. \"You know, I'm a boss, too. But nobody ever tells me things like that.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -199,6 +206,7 @@ sentences:
   - id: s10
     hu: "– Talán félnek öntől – mondja Emma. – Az én főnököm is olyan komoly! Pedig egyszer, amikor beteg voltam, ő hozott nekem levest."
     en: "\"Perhaps they're afraid of you,\" says Emma. \"My boss is so serious, too! And yet once, when I was ill, he was the one who brought me soup.\""
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "félnek", g: "they are afraid", lemma: "fél", parts: ["fél", "nek"], pos: "verb" }
@@ -223,6 +231,7 @@ sentences:
   - id: s11
     hu: "– Akkor szereti a munkáját? – Nagyon! Csak néha jó lenne hallani, hogy „köszönöm”."
     en: "\"Then do you like your job?\" \"Very much! Only it would be nice to hear 'thank you' sometimes.\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "szereti", g: "you like (formal)", lemma: "szeret", parts: ["szeret", "i"] }
@@ -239,6 +248,7 @@ sentences:
   - id: s12
     hu: "Emmának már túl melege van, ezért feláll. – Viszontlátásra! Jó volt önnel beszélgetni. – Önnel is – mondja a férfi."
     en: "Emma is too hot by now, so she stands up. \"Goodbye! It was good to talk to you.\" \"It was good to talk to you, too,\" says the man."
+    paragraph: true
     tokens:
       - { t: "Emmának", g: "to Emma", name: true }
       - { t: "már", g: "already", lemma: "már" }
@@ -260,6 +270,7 @@ sentences:
   - id: s13
     hu: "A folyosón Emma hirtelen megáll. A falon sok kabát lóg, és közöttük egy nagy, fekete kalap."
     en: "In the corridor Emma suddenly stops. There are a lot of coats hanging on the wall, and among them a big black hat."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "folyosón", g: "in the corridor", lemma: "folyosó", parts: ["folyosó", "n"] }
@@ -280,6 +291,7 @@ sentences:
   - id: s14
     hu: "– Kati néni – kérdezi halkan –, ugye sok embernek van ilyen kalapja? – Ilyen nagy? – Kati néni a kalapra néz. – Nem hiszem."
     en: "\"Auntie Kati,\" she asks quietly, \"a lot of people have a hat like this, don't they?\" \"This big?\" Auntie Kati looks at the hat. \"I don't think so.\""
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -303,6 +315,7 @@ sentences:
   - id: s15
     hu: "Emma egész éjjel nem alszik."
     en: "Emma does not sleep at all that night."
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "egész", g: "whole", lemma: "egész" }
@@ -312,6 +325,7 @@ sentences:
   - id: s16
     hu: "Másnap reggel Szabó úr a nagy fekete kalapja nélkül jön be az irodába. Így még soha senki nem látta."
     en: "The next morning Mr Szabó comes into the office without his big black hat. Nobody has ever seen him like this."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -335,6 +349,7 @@ sentences:
   - id: s17
     hu: "– Emma, megnéztem a tervét – mondja. – Nagyon jó munka. Köszönöm."
     en: "\"Emma, I've looked at your plan,\" he says. \"It's very good work. Thank you.\""
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "megnéztem", g: "I looked at", lemma: "megnéz", parts: ["megnéz", "t", "em"] }
@@ -348,6 +363,7 @@ sentences:
   - id: s18
     hu: "Emma arca olyan piros lesz, mint tegnap a gőzben. – Szívesen, Szabó úr."
     en: "Emma's face turns as red as it was yesterday in the steam. \"You're welcome, Mr Szabó.\""
+    paragraph: true
     tokens:
       - { t: "Emma", g: "Emma", name: true }
       - { t: "arca", g: "her face", lemma: "arc", parts: ["arc", "a"] }
@@ -364,6 +380,7 @@ sentences:
   - id: s19
     hu: "– És még valami – mondja a főnök mindenkinek. – Ebéd után mostantól nem gondolkodom, hanem alszom. Húsz percet. Önök is alhatnak."
     en: "\"And one more thing,\" the boss says to everybody. \"From now on I won't be thinking after lunch. I'll be sleeping. For twenty minutes. You may sleep, too.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "még", g: "(one) more", lemma: "még" }
@@ -387,6 +404,7 @@ sentences:
   - id: s20
     hu: "Az egész iroda tapsolni kezd. Szabó úr boldogan mosolyog."
     en: "The whole office begins to clap. Mr Szabó smiles happily."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egész", g: "whole", lemma: "egész" }
@@ -400,6 +418,7 @@ sentences:
   - id: s21
     hu: "– Van egy új viccem is! – mondja. – Egy nő ül a gőzfürdőben, és... – Ezt már ismerem! – mondja Emma gyorsan."
     en: "\"I have a new joke, too!\" he says. \"A woman is sitting in a steam bath, and...\" \"I know that one already!\" says Emma quickly."
+    paragraph: true
     tokens:
       - { t: "Van", g: "there is (I have)", lemma: "van" }
       - { t: "egy", g: "a", lemma: "egy" }

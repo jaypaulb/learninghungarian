@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: informal
 position: 8
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "halk", "kopog", "éjfél", "nyúl", "dobol", "aranyos", "fogalom" ]
@@ -33,6 +33,7 @@ sentences:
     hu: "Szia! Persze, gyere be! Baj van?"
     en: "Hi! Of course, come in! Is something wrong?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Szia", g: "hi", lemma: "szia" }
       - { t: "Persze", g: "of course", lemma: "persze" }
@@ -44,6 +45,7 @@ sentences:
     hu: "Csak azt szeretném kérni, hogy éjszaka legyél egy kicsit halkabb."
     en: "I'd just like to ask you to be a bit quieter at night."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "azt", g: "that (object)", lemma: "az", parts: ["az", "t"] }
@@ -59,6 +61,7 @@ sentences:
     hu: "Halkabb? Miért, mit hallasz?"
     en: "Quieter? Why, what do you hear?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Halkabb", g: "quieter", lemma: "halk", parts: ["Halk", "abb"] }
       - { t: "Miért", g: "why", lemma: "miért" }
@@ -68,6 +71,7 @@ sentences:
     hu: "Éjfél után mindig kopog valami. Tegnap éjjel kettőig nem tudtam elaludni."
     en: "After midnight there's always something knocking. I couldn't get to sleep until two last night."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Éjfél", g: "midnight", lemma: "éjfél" }
       - { t: "után", g: "after", lemma: "után" }
@@ -84,6 +88,7 @@ sentences:
     hu: "Nagyon sajnálom! De én tízkor már alszom."
     en: "I'm really sorry! But I'm asleep by ten."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Nagyon", g: "very", lemma: "nagyon" }
       - { t: "sajnálom", g: "I'm sorry", lemma: "sajnál", parts: ["sajnál", "om"] }
@@ -96,6 +101,7 @@ sentences:
     hu: "Tényleg? Akkor ki kopog?"
     en: "Really? Then who's knocking?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Tényleg", g: "really", lemma: "tényleg" }
       - { t: "Akkor", g: "then", lemma: "akkor" }
@@ -105,6 +111,7 @@ sentences:
     hu: "Fogalmam sincs. Milyen hang ez pontosan?"
     en: "I've no idea. What does it sound like exactly?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Fogalmam", g: "my idea", lemma: "fogalom" }
       - { t: "sincs", g: "there is not even", lemma: "sincs" }
@@ -116,6 +123,7 @@ sentences:
     hu: "Mintha valaki táncolna. Kopp, kopp, aztán csend."
     en: "As if somebody were dancing. Knock, knock, then silence."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Mintha", g: "as if", lemma: "mintha" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
@@ -128,6 +136,7 @@ sentences:
     hu: "Várj csak! Ezt a hangot ismerem. Gyere, megmutatom!"
     en: "Wait a moment! I know that sound. Come on, I'll show you!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Várj", g: "wait", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "csak", g: "just", lemma: "csak" }
@@ -141,6 +150,7 @@ sentences:
     hu: "Egy nyúl? Te nyulat tartasz a lakásban?"
     en: "A rabbit? You keep a rabbit in the flat?"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
@@ -153,6 +163,7 @@ sentences:
     hu: "Igen, ő Tódor. Amikor éhes, a lábával dobol."
     en: "Yes, this is Tódor. When he's hungry, he drums with his foot."
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "ő", g: "he", lemma: "ő" }
@@ -166,6 +177,7 @@ sentences:
     hu: "De aranyos! Akkor kérlek, késő este adj neki vacsorát!"
     en: "He's so sweet! Then please give him his dinner late in the evening!"
     speaker: a
+    paragraph: true
     tokens:
       - { t: "De", g: "how, so", lemma: "de" }
       - { t: "aranyos", g: "sweet, cute", lemma: "aranyos" }
@@ -180,6 +192,7 @@ sentences:
     hu: "Megígérem. És ha mégis kopog, te is kapsz egy répát!"
     en: "I promise. And if he still knocks, you'll get a carrot too!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Megígérem", g: "I promise it", lemma: "megígér", parts: ["Megígér", "em"] }
       - { t: "És", g: "and", lemma: "és" }
