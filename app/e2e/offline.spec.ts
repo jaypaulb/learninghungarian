@@ -585,14 +585,21 @@ test.describe('a site that changes', () => {
   let url: string;
   let slow: boolean;
   let down: boolean;
+  /** An address the site answers with an error, and how often it was asked for. */
+  let broken: { path: string; asked: number };
   let change: (path: string, body: string) => string;
   test.beforeEach(async ({ baseURL }) => {
     slow = down = false;
+    broken = { path: '', asked: 0 };
     change = (_, body) => body;
     app = new URL(baseURL!);
     proxy = createServer((req, res) => {
       if (down) return void res.destroy();
       if (slow) return; // never answers
+      if (req.url === broken.path) {
+        broken.asked++;
+        return void res.writeHead(500).end();
+      }
       const headers = { ...req.headers, host: app.host, 'accept-encoding': 'identity' };
       req.pipe(
         forward({ host: app.hostname, port: app.port, path: req.url, method: req.method, headers }, async (answer) => {
@@ -808,6 +815,22 @@ test.describe('a site that changes', () => {
 
   const ALPHABET = '/learn/a1-alphabet';
   const [GERMAN, ENGLISH] = ['Das ungarische Alphabet und seine Laute', 'The Hungarian alphabet & sounds'];
+  /** The title of a visitor's copy of a page. */
+  const titleOf = (page: Page, path: string) =>
+    page.evaluate(
+      (path) =>
+        new Promise((resolve) => {
+          const open = indexedDB.open('lh-offline', 1);
+          open.onsuccess = () => {
+            const asked = open.result.transaction('pages').objectStore('pages').get(['none', path]);
+            asked.onsuccess = () => {
+              open.result.close();
+              resolve(asked.result?.title);
+            };
+          };
+        }),
+      path
+    );
   /** What the worker says above a saved page in another language. */
   const savedIn = (page: Page) => page.locator('#saved-in');
   /** What a screen reader takes this text to be in. */
@@ -820,13 +843,14 @@ test.describe('a site that changes', () => {
     await save(page, url + ALPHABET, 'de');
     await page.goto(`${url}/offline`);
     await expect(saved).toContainText(GERMAN);
-    await expect(saved).not.toContainText('saved in');
+    await expect(saved).not.toContainText(/saved in|gespeichert/i); // the list itself is a page in English
     await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
 
-    // English from now on, and saving again does not work.
+    // English from now on. The site says what there is to save again, and then fails to send the lesson.
     await speak('en');
-    change = (path, body) => (path === '/api/offline' ? 'no' : body);
+    broken = { path: ALPHABET, asked: 0 };
     await page.goto(`${url}/offline`);
+    await expect.poll(() => broken.asked).toBeGreaterThan(0);
     await expect(saved).toContainText(GERMAN);
     await expect(saved).toContainText('saved in German');
     await expect(saved.getByRole('link').locator('span')).toHaveAttribute('lang', 'de');
@@ -838,6 +862,8 @@ test.describe('a site that changes', () => {
     await expect(savedIn(page)).toHaveAttribute('lang', 'en');
     await waitForHydration(page);
     await expect(savedIn(page)).toHaveCount(1);
+    await expect(box(page).getByRole('link', { name: 'Deine gespeicherten Seiten' })).toBeVisible();
+    await expect(box(page).getByRole('button')).toHaveText('✓ Offline gespeichert');
     await page.goto(`${url}/offline`);
     await expect(saved).toContainText('saved in German');
     await page.goto(`${url}/about`, { waitUntil: 'load' });
@@ -846,13 +872,22 @@ test.describe('a site that changes', () => {
     await expect(page.getByRole('listitem')).toContainText('Saved in German');
     expect(await langOf(page, GERMAN)).toBe('de');
 
-    // It works again: the same page is there in English, title and all.
+    // The connection comes back while the German copy is open: it is saved again in English, title and all, and the open page stays.
+    await page.goto(url + ALPHABET);
+    await waitForHydration(page);
+    await goOffline(context, page);
+    await expect(box(page).getByRole('button')).toHaveText('✓ Offline gespeichert');
     down = false;
-    change = (_, body) => body;
+    broken.path = '';
+    const again = page.waitForResponse(url + ALPHABET);
+    await context.setOffline(false); // the browser's own `online` event
+    await again;
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
+    await expect.poll(() => titleOf(page, ALPHABET)).toBe(ENGLISH);
+    down = true; // so that nothing below can save it again
     await page.goto(`${url}/offline`);
-    await expect(saved).toContainText(ENGLISH, { timeout: 40_000 });
+    await expect(saved).toContainText(ENGLISH);
     await expect(saved).not.toContainText(GERMAN);
-    down = true;
     await page.goto(url + ALPHABET);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(ENGLISH);
     await expect(savedIn(page)).toHaveCount(0);
@@ -894,6 +929,8 @@ test.describe('a site that changes', () => {
     await expect(savedIn(page)).toContainText('Machine-translated, not yet checked by a native speaker.');
     await expect(savedIn(page)).toHaveAttribute('lang', 'de');
     await waitForHydration(page);
+    await expect(box(page).getByRole('link', { name: 'Your saved pages' })).toBeVisible();
+    await expect(box(page).getByRole('button')).toHaveText('✓ Saved for offline');
     await shots(page, 'Z05', 'saved-in-english');
     await expectNoA11yViolations(page);
     down = false;

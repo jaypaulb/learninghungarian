@@ -31,7 +31,10 @@
   const owner = $derived($page.data.accountMarker ?? NOBODY);
   // In the other voice it is saved again. `f` keeps every address as it is stored, which is what a page with fixed voices plays.
   const asked = $derived<Voice>(oneVoice ? 'f' : $voice);
-  const done = $derived(saved?.voice === asked);
+  /** This page is that copy, shown by the worker, which says above it that it is in another language (fallback.ts). */
+  let isCopy = $state(false);
+  // One in another language is saved again by itself. Until there is a connection for that, it is what can be had.
+  const done = $derived(!!saved && saved.voice === asked && (inShownLang(saved) || $offline || isCopy));
   const size = $derived(bytes[asked] ? ` (${megabytes(bytes[asked])})` : '');
 
   onMount(async () => {
@@ -40,10 +43,13 @@
     await look();
     ready = true;
   });
-  const look = async () => void (saved = await savedPages(owner).then((all) => all.find((p) => p.path === path && inShownLang(p)), () => undefined));
-  // Saved in another language, it counts again once it has been replaced.
+  async function look() {
+    isCopy = !!document.getElementById('saved-in');
+    saved = await savedPages(owner).then((all) => all.find((p) => p.path === path), () => undefined);
+  }
+  // It may have been saved again in the language chosen now.
   $effect(() => {
-    if ($refreshed && untrack(() => ready && !saved)) void look();
+    if ($refreshed && untrack(() => ready && !(saved && inShownLang(saved)))) void look();
   });
 
   async function save() {
