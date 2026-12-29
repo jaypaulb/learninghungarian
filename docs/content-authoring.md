@@ -594,7 +594,8 @@ links:                   # optional, and each kind is optional
 They become the cards of “Keep going” after the last exercise, in this order. A kind without a link, or whose
 area is switched off, has no card. Each entry is the `id` in the target's file. The import refuses an unknown
 id, and in a published lesson one that is a draft or retired: before you take such a page down, remove the
-links to it. Links are not part of the hashed content, so changing them needs no `version` bump. The import
+links to it. Which links each lesson has, and why, is in [lesson-links.md](lesson-links.md): keep its row in step
+(a test compares them). Links are not part of the hashed content, so changing them needs no `version` bump. The import
 also refuses a drill of [sound pairs](#sound-pairs-which-of-two-words): it stays closed until native speakers
 have confirmed its clips.
 

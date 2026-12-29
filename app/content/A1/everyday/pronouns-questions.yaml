@@ -1,6 +1,6 @@
 id: a1-pronouns-questions
 title: "Personal pronouns & basic questions"
-version: 3
+version: 4
 position: 1
 status: reviewed
 provenance:
@@ -12,7 +12,7 @@ objectives:
   - Use the six personal pronouns (and know when to drop them)
   - Address people politely with ön (and recognise maga)
   - Ask ki, mi, hol, mikor, miért, hogyan questions
-skills: [reading, writing, listening]
+skills: [reading, writing, listening, speaking]
 minutes: 25
 prerequisites: [a1-verb-to-be]
 sources:
@@ -121,3 +121,14 @@ exercises:
       mode: meaning
       options: ["How are you?", "Where are you?", "Who are you?"]
       correctIndex: 0
+  - id: ex9
+    skills: [question-words]
+    type: speaking
+    payload:
+      promptText: "Miért tanulsz magyarul?"
+      expected: "Miért tanulsz magyarul?"
+      translation: "Why are you learning Hungarian?"
+links:
+  stories: [story-a-regi-kep, story-van-meg-hely, story-a-szemuveg]
+  grammar: [personal-pronouns, question-words]
+  drills: [drill-personal-pronouns, drill-question-words]
