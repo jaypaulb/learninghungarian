@@ -180,7 +180,7 @@
             {#if result}
               {@const message = FEEDBACK[result]}
               <p class="mt-3 text-sm font-semibold" data-testid="feedback">
-                {#if message.hu}<span lang="hu">{message.hu}</span> {/if}{message.en.replace(': try again', '')}
+                {#if message.hu}<span lang="hu">{message.hu}</span>{' '}{/if}{message.en.replace(': try again', '')}
               </p>
               <p class="mt-1 text-text"><span lang="hu" class="font-semibold">{current.payload.front}</span> = {current.payload.back}</p>
             {/if}

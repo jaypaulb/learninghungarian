@@ -8,6 +8,6 @@
 <span aria-live="polite" aria-atomic="true" class={spacing}>
   {#if result}
     {@const message = FEEDBACK[result]}
-    <span class="text-sm" data-testid={id}>{#if message.hu}<span lang="hu">{message.hu}</span> {/if}{message.en}</span>
+    <span class="text-sm" data-testid={id}>{#if message.hu}<span lang="hu">{message.hu}</span>{' '}{/if}{message.en}</span>
   {/if}
 </span>
