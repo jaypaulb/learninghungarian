@@ -1,4 +1,4 @@
-import { test, expect, waitForHydration } from './helpers/test';
+import { test, expect } from './helpers/test';
 import { shots } from './helpers/screens';
 
 test('a Hungarian heading is drawn in Inter from this site, with no request to anyone else', async ({ page, baseURL }) => {
@@ -31,29 +31,33 @@ test('a Hungarian heading is drawn in Inter from this site, with no request to a
   expect(urls.filter((url) => /^https?:/.test(url) && !url.startsWith(baseURL!))).toEqual([]);
 });
 
-test('nothing moves when Inter takes the place of the fallback font', async ({ page }) => {
-  await page.setViewportSize({ width: 412, height: 823 });
-  let release = () => {};
-  const held = new Promise<void>((done) => (release = done));
-  await page.route('**/*.woff2', async (route) => {
-    await held;
-    await route.continue();
-  });
-  await page.goto('/', { waitUntil: 'domcontentloaded' }); // the load event waits for the fonts
-  await waitForHydration(page);
-  const shift = () =>
-    page.evaluate(
-      () =>
-        new Promise<number>((done) => {
-          new PerformanceObserver((list) =>
-            done(list.getEntries().reduce((sum, e) => sum + (e as PerformanceEntry & { value: number }).value, 0))
-          ).observe({ type: 'layout-shift', buffered: true });
-          setTimeout(() => done(0), 500); // no shift, no entry
-        })
-    );
-  expect(await page.evaluate(() => document.fonts.check('16px Inter'))).toBe(false);
-  release();
-  await page.evaluate(() => document.fonts.ready);
-  await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBe(true);
-  expect(await shift()).toBeLessThan(0.05);
+test('until Inter has loaded, text is as wide as Inter, so that the page does not move', async ({ playwright, baseURL }) => {
+  // The whole browser: the headless shell of the other tests rounds the width of each letter.
+  const browser = await playwright.chromium.launch({ channel: 'chromium', args: ['--mute-audio', '--disable-audio-output'] });
+  try {
+    const page = await browser.newPage({ baseURL, deviceScaleFactor: 2 });
+    await page.goto('/about');
+    const ratios = await page.evaluate(async () => {
+      const [inter, ...rest] = getComputedStyle(document.documentElement).fontFamily.split(',');
+      // Only the scaled ones: a desktop's own font can be right by chance. Without them, serif fails the test.
+      const fallback = [...rest.filter((f) => f.includes('Inter')), 'serif'].join();
+      const line = document.createElement('span');
+      line.style.cssText = 'position:absolute;white-space:nowrap';
+      line.textContent = document.querySelector('main')!.textContent!.replace(/\s+/g, ' ').slice(0, 2000);
+      document.body.append(line);
+      const width = async (family: string, weight: number) => {
+        line.style.fontFamily = family;
+        line.style.fontWeight = String(weight);
+        await Promise.allSettled(family.split(',').map((f) => document.fonts.load(`${weight} 16px ${f}`)));
+        return line.getBoundingClientRect().width;
+      };
+      const found = [];
+      for (const weight of [400, 600, 700]) found.push((await width(fallback, weight)) / (await width(inter, weight)));
+      return found;
+    });
+    // Unscaled, Arial and Roboto are 2 to 8% off. Needs Arial or Roboto (fonts-roboto) on the machine.
+    for (const ratio of ratios) expect(Math.abs(ratio - 1), `fallback / Inter: ${ratios}`).toBeLessThan(0.03);
+  } finally {
+    await browser.close();
+  }
 });
