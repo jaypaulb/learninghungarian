@@ -1,0 +1,35 @@
+id: cultural-mock-2
+exam: cultural
+title: "Cultural knowledge mock exam 2"
+description: "This paper follows the official number of questions, topics, time and pass mark. The types of question are our own choice."
+version: 1
+status: reviewed
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+  moeVerdict: "pass-with-fixes"
+sources:
+  - docs/exams/cultural-knowledge-exam.md
+passRule:
+  - { id: pass, label: "At least 16 of 30 points", minPoints: 16 }
+sections:
+  - id: questions
+    kind: quiz
+    title: "Questions"
+    minutes: 60
+    points: 30
+    # Two of each topic, from content/cultural/. No question is in two mocks.
+    fromBank:
+      - symbols-12
+      - symbols-17
+      - history-12
+      - history-17
+      - literature-music-12
+      - literature-music-17
+      - institutions-12
+      - institutions-17
+      - rights-duties-12
+      - rights-duties-17
+      - everyday-life-12
+      - everyday-life-17

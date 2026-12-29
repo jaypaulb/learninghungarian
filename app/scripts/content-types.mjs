@@ -436,6 +436,21 @@ const course = {
 
 const examParts = (/** @type {any} */ section) => section.parts ?? [];
 
+/** A paper's sections that name questions of the cultural topics (`fromBank`), with those questions in them. */
+function fillFromBank(/** @type {string} */ contentDir, /** @type {string} */ file, /** @type {any} */ paper) {
+  if (!paper?.sections?.some?.((/** @type {any} */ s) => s.fromBank)) return paper;
+  const both = paper.sections.find((/** @type {any} */ s) => s.fromBank && s.parts);
+  if (both) throw new Error(`${file}: section ${both.id} has both fromBank and parts`);
+  const topics = cultural.discover(contentDir, { includeDrafts: true });
+  const find = (/** @type {string} */ id) => {
+    const topic = topics.find((/** @type {any} */ t) => t.questions.some((/** @type {any} */ q) => q.id === id));
+    if (!topic) throw new Error(`${file}: no question ${id} in content/cultural`);
+    if (topic.status === 'draft' && paper.status !== 'draft') throw new Error(`${file}: ${id} is from a draft topic`);
+    return topic.questions.find((/** @type {any} */ q) => q.id === id);
+  };
+  return { ...paper, sections: paper.sections.map((/** @type {any} */ s) => (s.fromBank ? { ...s, parts: [{ items: s.fromBank.map(find) }] } : s)) };
+}
+
 /** @type {ContentType} */
 const exams = {
   name: 'exams',
@@ -452,7 +467,7 @@ const exams = {
       for (const f of readdirSync(dirPath).sort()) {
         if (!f.endsWith('.yaml')) continue;
         const file = join(dirPath, f);
-        const parsed = examSchema.safeParse(loadYaml(file));
+        const parsed = examSchema.safeParse(fillFromBank(contentDir, file, loadYaml(file)));
         if (!parsed.success) {
           throw new Error(`${file}:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`);
         }
@@ -486,7 +501,7 @@ const exams = {
       );
       await client.query('DELETE FROM exam_sections WHERE exam_id=$1', [p.id]);
       for (let i = 0; i < p.sections.length; i++) {
-        const { id, kind, title, minutes, points, ...payload } = p.sections[i];
+        const { id, kind, title, minutes, points, fromBank: _, ...payload } = p.sections[i];
         if (kind === 'listening') {
           payload.parts = payload.parts.map((/** @type {{ audioText: string, dialogue?: true }} */ part) => ({
             ...part,
@@ -516,6 +531,7 @@ const exams = {
       c.en(p.title, 'title');
       c.en(p.description, 'description');
       for (const s of p.sections) {
+        if (s.fromBank) continue; // read with its topic
         examParts(s).forEach((/** @type {any} */ part, /** @type {number} */ n) => {
           // The questions are about the text: their English belongs to it.
           c.unit(() => {
@@ -547,7 +563,7 @@ const exams = {
 
   items(papers) {
     return papers.flatMap((/** @type {any} */ p) =>
-      p.sections.flatMap((/** @type {any} */ s) =>
+      p.sections.filter((/** @type {any} */ s) => !s.fromBank).flatMap((/** @type {any} */ s) =>
         examParts(s).flatMap((/** @type {any} */ part) =>
           part.items.map((/** @type {any} */ i) => ({ file: p.file, at: `${s.id}[${i.id}]`, type: i.type, payload: i.payload }))
         )
