@@ -13,7 +13,7 @@ describe('spokenAt', () => {
   });
 
   it('goes out in a pause, and after the last word', () => {
-    expect(spokenAt(TIMES, 1.1)).toBe(1);
+    expect(spokenAt(TIMES, 1.05)).toBe(1); // 0.25 s past its end, counting LEAD
     expect(spokenAt(TIMES, 1.3)).toBe(-1);
     expect(spokenAt(TIMES, 2.1)).toBe(2);
     expect(spokenAt(TIMES, 3)).toBe(-1);
