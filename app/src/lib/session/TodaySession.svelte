@@ -4,16 +4,19 @@
   import { onMount } from 'svelte';
   import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';
-  import { about, LENGTHS, readSession, startSession, stepHref, type Session, type Step } from './session';
+  import { about, LENGTHS, readSession, retitle, startSession, stepHref, type Session, type Step } from './session';
   import StepName from './StepName.svelte';
 
   let { userId, steps, minutes }: { userId: string; steps: Step[]; minutes: number } = $props();
 
   let left = $state.raw<Session | null>(null); // a session begun in this tab and not finished
   let busy = $state(false);
-  onMount(() => {
+  onMount(async () => {
     const kept = readSession(userId);
-    if (kept && !kept.summary) left = kept;
+    if (!kept || kept.summary) return;
+    left = kept;
+    const steps = await retitle(kept, $t.lang);
+    if (left) left = { ...kept, steps }; // unless a new one was asked for meanwhile
   });
 
   const plan = $derived(left?.steps ?? steps);

@@ -28,7 +28,7 @@
       const res = await fetch('/api/tutor/explain', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ exerciseId, answer: answer.slice(0, MAX_ANSWER), result })
+        body: JSON.stringify({ exerciseId, answer: answer.slice(0, MAX_ANSWER), result, lang: $t.lang })
       });
       const body = await res.json().catch(() => null);
       if (res.ok) ({ explanation: text, followUp } = body);

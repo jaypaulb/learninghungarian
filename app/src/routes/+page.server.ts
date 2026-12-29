@@ -5,7 +5,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { todayPace } from '$lib/server/exams/plan';
 import { lessonProgress, lessons } from '$lib/server/db/schema';
-import { courseTexts, translatorFor } from '$lib/server/i18n';
+import { courseTexts, pageLanguage, translatorFor } from '$lib/server/i18n';
 import { habitToday } from '$lib/server/habit/progress';
 import { getSetting, setSetting } from '$lib/server/settings';
 import { todayCards } from '$lib/server/today';
@@ -14,7 +14,8 @@ import { getPlacement } from '$lib/server/placement';
 import { LENGTHS } from '$lib/session/session';
 import { eq, and, sql } from 'drizzle-orm';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async (event) => {
+  const { locals } = event;
   if (!locals.user) return { today: null, latestRelease: null, pace: null, habit: null };
   const db = getDb();
 
@@ -27,13 +28,14 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const t = await translatorFor(locals.lang);
   const minutes = await getSetting(locals.user.id, 'sessionMinutes', 20);
-  const [cards, steps] = await Promise.all([todayCards(locals.user.id, t), composeSession(locals.user.id, minutes)]);
+  const [cards, steps] = await Promise.all([todayCards(locals.user.id, t), composeSession(locals.user.id, minutes, locals.lang)]);
   const habit = await habitToday(locals.user.id);
   const weak = habit.week?.suggestion;
   const suggestion = weak && { ...(await courseTexts(locals.lang))(`skills[${weak.id}].name`, weak.name), href: weak.href };
   // No lesson to go on with, for a placed learner: everything from that level on is finished.
   const doneFrom = cards.some((card) => card.id === 'lesson') ? undefined : (await getPlacement(locals.user.id))?.level;
   return {
+    ...(await pageLanguage(event)),
     pace: await todayPace(locals.user.id, t),
     latestRelease: whatsNew(changelog, today()),
     habit: { ...habit, week: habit.week && { ...habit.week, suggestion } },

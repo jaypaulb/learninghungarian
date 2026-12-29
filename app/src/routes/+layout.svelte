@@ -14,6 +14,8 @@
   import Offline from '$lib/offline/Offline.svelte';
   import { offline } from '$lib/offline/status';
   onMount(restoreVoice);
+  // The server writes it into the page, but a page opened from this one can be in another language: it was changed in another tab.
+  $effect(() => void (document.documentElement.lang = $t.lang));
   let { children, data } = $props();
   onMount(() => {
     startAnalytics();

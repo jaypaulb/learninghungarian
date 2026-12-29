@@ -5,7 +5,7 @@ import { check, languages, wanted } from '../../../scripts/i18n-check.mjs';
 import { around, english, translator } from '$lib/i18n';
 import { passwordError } from './auth/credentials';
 import { PASSWORD_MIN } from './auth/password';
-import { chosenLanguage, contentTexts, courseTexts, languageChoice, translatorFor } from './i18n';
+import { chosenLanguage, contentTexts, courseTexts, languageChoice, pageLanguage, titlesOf, translatorFor } from './i18n';
 
 vi.mock('$env/dynamic/public', () => ({ env: { PUBLIC_FEATURES: 'languages' } }));
 
@@ -83,6 +83,19 @@ describe('a translation of an exercise', () => {
     expect(notes('(1) ház')).toEqual(['(1) ház']);
   });
 
+  it('keeps the Hungarian in brackets of the lessons as it is', () => {
+    const fields = wanted();
+    const rows = (block: number) => fields.get('lessons/a1-greetings')!.find((f) => f.path === `blocks[${block}].rows`)!;
+    for (const [{ en, hu }, word] of [[rows(0), 'kívánok'], [rows(1), 'szépen']] as const) {
+      expect(JSON.stringify(en)).toContain(`(${word})`);
+      expect(mistakes(en, en, hu)).toEqual([]);
+      expect(mistakes(en, JSON.parse(JSON.stringify(en).replaceAll(`(${word})`, '(X)')), hu).join(), word).toContain('the Hungarian of');
+    }
+    // Review, exercise 7: what the answer is made with. Nothing in it to translate, and a translation of it is not used.
+    expect(fields.get('lessons/a1-review')!.map((f) => f.path).filter((p) => p.startsWith('exercises[ex7]'))).toEqual(['exercises[ex7].instruction', 'exercises[ex7].translation']);
+    expect(mistakes('(Anna, magyar)', '(Anna, Ungarin)', () => true)).toHaveLength(1);
+  });
+
   it('must keep gaps, choices and the Hungarian', () => {
     expect(mistakes('a ház___ (in the house)', 'a ház___ (im Haus)', () => true)).toEqual([]);
     expect(mistakes('a ház___ (in the house)', 'a haz___ (im Haus)', () => true)).toHaveLength(1);
@@ -126,6 +139,23 @@ describe('what a German page gets from the server', () => {
   it('has the names of skills in German, for the start page', async () => {
     expect((await courseTexts('de'))('skills[vowel-harmony].name', 'Vowel harmony')).toEqual({ text: 'Vokalharmonie', textLang: 'de' });
     expect((await courseTexts('en'))('skills[vowel-harmony].name', 'Vowel harmony')).toEqual({ text: 'Vowel harmony' });
+  });
+});
+
+describe('the language that goes with a page', () => {
+  it('is sent when the browser asks for data only, and to a reader of English without a text', async () => {
+    const page = (lang: string, isDataRequest: boolean) => pageLanguage({ locals: { lang }, isDataRequest } as never);
+    expect(await page('de', false)).toEqual({});
+    expect(await page('de', true)).toMatchObject({ lang: 'de', messages: { Learn: 'Lernen' } });
+    expect(await page('en', true)).toEqual({ lang: 'en', messages: undefined }); // in place of the layout's German
+  });
+
+  it('is the only one that lesson titles come in, beside English', async () => {
+    const lesson = { id: 'a1-numbers', title: 'Numbers 0–100' };
+    const course = (await courseTexts('de'))('lessons[a1-numbers].title', lesson.title);
+    expect(await titlesOf(lesson, 'en')).toEqual({ en: lesson.title });
+    expect(await titlesOf(lesson, 'de')).toEqual({ en: lesson.title, de: course.textLang ? course.text : null });
+    expect(await titlesOf({ id: 'a2-modal-verbs', title: 'x' }, 'de')).toEqual({ en: 'x', de: null });
   });
 });
 

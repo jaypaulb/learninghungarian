@@ -382,6 +382,7 @@ The interface and the explanations of lessons can be shown in the languages that
 - **Hungarian is never put through it**, and neither is what a learner typed.
 - **A page whose own text is translated is added to `TRANSLATED` in `app/src/lib/i18n.ts`.** Every page says at the top that a machine did the translation; the others add that they are not translated yet, and are marked as English for screen readers. The pages still in English are the ones not in that list.
 - **English readers download no translations.** The messages come with a page only for somebody who chose another language, and such a page is sent `private, no-store`.
+- **A page with translated texts from the server returns `...(await pageLanguage(event))` in its data.** The browser keeps the root layout's data as it was when the tab was opened, while the language can change in another tab. With this the page brings its controls and the label with it. A request that depends on what the learner sees sends `$t.lang` and checks it with `isLang`, as "Explain this" does.
 - After you change an English text, run `npm run i18n:check`: the translation of the old text no longer belongs to anything. Remove it, and leave the new one missing if you cannot write it: nothing fails, and the text is shown in English.
 
 ## Adding a Today card

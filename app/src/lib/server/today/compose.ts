@@ -47,11 +47,11 @@ async function lessonToDo(userId: string, speech: boolean) {
 }
 
 /**
- * What matters most for this learner now, in order, within `minutes`: reviews that are due, the next
+ * What matters most for this learner now, in order, within `minutes`, with titles in `lang`: reviews that are due, the next
  * part of the current lesson, a story, and a speaking exercise. What has nothing to offer is left out,
  * and its time goes to what follows.
  */
-export async function composeSession(userId: string, minutes = 20): Promise<Step[]> {
+export async function composeSession(userId: string, minutes = 20, lang = 'en'): Promise<Step[]> {
   let left = minutes * 60;
   const steps: Step[] = [];
   const add = (seconds: number, step: StepName & { href: string }) => {
@@ -77,7 +77,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
     if (numbers.length)
       add(reading + numbers.length * EXERCISE, {
         kind: 'lesson',
-        titles: await titlesOf(lesson),
+        titles: await titlesOf(lesson, lang),
         explanation: blocks > 0,
         exercises: { n: numbers.length, first: numbers[0], last: numbers.at(-1)! },
         href: `/learn/${lesson.id}?from=next`
@@ -101,7 +101,7 @@ export async function composeSession(userId: string, minutes = 20): Promise<Step
       .where(and(eq(exercises.type, 'speaking'), isNull(exercises.retiredAt), ne(lessons.status, 'draft'), eq(lessonProgress.status, 'completed')))
       .orderBy(sql`${exerciseProgress.lastAttemptAt} NULLS FIRST`, asc(exercises.id)) // the one said longest ago
       .limit(1);
-    if (phrase) add(EXERCISE, { kind: 'speaking', titles: await titlesOf({ id: phrase.lessonId, title: phrase.title }), href: `/learn/${phrase.lessonId}#${phrase.id}` });
+    if (phrase) add(EXERCISE, { kind: 'speaking', titles: await titlesOf({ id: phrase.lessonId, title: phrase.title }, lang), href: `/learn/${phrase.lessonId}#${phrase.id}` });
   }
   return steps;
 }

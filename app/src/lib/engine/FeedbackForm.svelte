@@ -6,12 +6,13 @@
   let {
     lessonId,
     context = '',
-    label = `🖋 ${$t('Suggest a correction or improvement')}`,
+    label,
     small = false
   }: {
     lessonId?: string;
     /** What the suggestion is about when it is not a lesson. */
     context?: string;
+    /** In English, for a page that is not translated. */
     label?: string;
     /** For a form inside something else, such as one of a list: no frame. */
     small?: boolean;
@@ -58,10 +59,10 @@
   if (e.key === 'Escape' && open && status !== 'sent' && status !== 'sending' && section.contains(document.activeElement)) show(false);
 }} />
 
-<section bind:this={section} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
+<section bind:this={section} lang={$t.own} class={small ? 'mt-2' : 'mt-8 rounded-xl border border-slate-200 p-4'}>
   {#if !open}
     <button onclick={() => show(true)} class="{small ? 'min-h-11' : ''} text-sm text-action hover:underline">
-      {label}
+      {#if label}<span lang={$t.own && 'en'}>{label}</span>{:else}🖋 {$t('Suggest a correction or improvement')}{/if}
     </button>
   {:else if status === 'sent'}
     <p class="text-sm text-success" tabindex="-1" data-testid="feedback-sent">

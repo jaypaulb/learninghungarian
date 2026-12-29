@@ -126,13 +126,13 @@ strings:
         - „tsch“ in „deutsch“
         - csók (Kuss)
       - - gy
-        - ein weiches „dj“, aber ein einziger Laut, nicht d und j nacheinander
+        - 'ein einziger Laut [ɟ]: Zungenmitte an den Gaumen, ungefähr wie ein weiches „dj“'
         - magyar (ungarisch)
       - - ly
         - „j“ in „ja“ (heute genau wie ungarisches j)
         - lyuk (Loch)
       - - ny
-        - „gn“ in „Champagner“, als ein einziger Laut
+        - 'ein einziger Laut [ɲ]: Zungenmitte an den Gaumen, ungefähr wie „gn“ in „Champagner“'
         - nyolc (acht)
       - - s
         - „sch“ in „Schiff“
@@ -141,7 +141,7 @@ strings:
         - „ß“ in „Fuß“
         - szia (hallo)
       - - ty
-        - ein weiches „tj“, aber ein einziger Laut, nicht t und j nacheinander
+        - 'ein einziger Laut [c]: Zungenmitte an den Gaumen, ungefähr wie ein weiches „tj“'
         - tyúk (Henne)
       - - zs
         - „J“ in „Journal“
@@ -180,7 +180,7 @@ strings:
     de: Das Wort „magyar“ enthält den weichen Konsonanten ___.
   exercises[ex4].back:
     en: eight (8) — pronounced 'nyolts'
-    de: acht (8) — ny ist ein einziger Laut, wie „gn“ in „Champagner“, und c klingt wie „z“
+    de: 'acht (8) — ny ist ein einziger Laut [ɲ], mit der Zungenmitte am Gaumen, ungefähr wie „gn“ in „Champagner“; c klingt wie „z“'
   exercises[ex5].prompt:
     en: What do the accent marks on Hungarian vowels indicate?
     de: Was zeigen die Akzente auf ungarischen Vokalen an?

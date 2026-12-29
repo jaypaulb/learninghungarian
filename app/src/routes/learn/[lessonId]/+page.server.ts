@@ -5,14 +5,15 @@ import { getDb } from '$lib/server/db';
 import { lessons, contentBlocks, exerciseProgress, exercises, modules } from '$lib/server/db/schema';
 import { and, eq, asc, isNull } from 'drizzle-orm';
 import { isSwitchedOff } from '$lib/features';
-import { contentTexts, courseTexts, lessonTitles } from '$lib/server/i18n';
+import { contentTexts, courseTexts, lessonTitles, pageLanguage } from '$lib/server/i18n';
 import { topicsForLesson } from '$lib/server/grammar/topics';
 import { keepGoing } from '$lib/server/lessons/keep-going';
 import { isVerified } from '$lib/server/reviews/status';
 import { recordingSize } from '$lib/server/recording-size';
 import { touchLesson } from '$lib/server/progress/record-attempt';
 
-export const load: PageServerLoad = async ({ params, locals }) => {
+export const load: PageServerLoad = async (event) => {
+  const { params, locals } = event;
   const db = getDb();
   const lesson = (await db.select().from(lessons).where(eq(lessons.id, params.lessonId)))[0];
   if (!lesson) throw error(404, 'Lesson not found');
@@ -62,6 +63,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const { title, titleLang } = titled(lesson);
 
   return {
+    ...(await pageLanguage(event)),
     // Whether the lesson has a translation, for TranslationNote.svelte. Each part says itself whether it is in it: `textLang`.
     translated: lang === 'en' || !!texts,
     answered: answered.map((a) => a.id),

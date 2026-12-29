@@ -2,10 +2,11 @@ import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
 import { modules, lessons, lessonProgress, assessments } from '$lib/server/db/schema';
 import { asc, eq } from 'drizzle-orm';
-import { courseTexts } from '$lib/server/i18n';
+import { courseTexts, pageLanguage } from '$lib/server/i18n';
 import { verifiedOwners } from '$lib/server/reviews/status';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async (event) => {
+  const { locals } = event;
   const db = getDb();
   const progress = locals.user
     ? await db
@@ -59,5 +60,5 @@ export const load: PageServerLoad = async ({ locals }) => {
       lessons: less.filter((l) => l.moduleId === m.id)
     });
   }
-  return { tiers };
+  return { ...(await pageLanguage(event)), tiers };
 };

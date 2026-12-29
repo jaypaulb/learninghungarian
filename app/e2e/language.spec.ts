@@ -207,6 +207,30 @@ test('the start page and the pages for signing in are in German', { tag: '@a11y'
   await expectNoA11yViolations(page);
 });
 
+test('a tab from before the language was changed shows a page and its controls in one language, and says so', async ({ page, context }) => {
+  await page.goto('/learn');
+  await waitForHydration(page);
+  const other = await context.newPage();
+  await other.goto('/learn');
+  await choose(other, 'Deutsch');
+
+  await page.evaluate(() => ((window as unknown as { same: boolean }).same = true));
+  await page.getByRole('main').getByRole('link', { name: 'Greetings' }).first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Begrüßungen und Höflichkeitsformeln');
+  await expect(note(page)).toContainText(MACHINE);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.getByRole('main').getByRole('button', { name: 'Drucken' })).toBeVisible();
+  await expect(page.getByRole('banner')).toContainText('Lernen');
+
+  await choose(other, 'English');
+  await page.getByRole('banner').getByRole('link', { name: 'Lernen' }).or(page.getByRole('navigation').getByRole('link', { name: 'Lernen' })).filter({ visible: true }).first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Curriculum');
+  await expect(note(page)).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('banner')).toContainText('Learn');
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true); // never loaded again
+});
+
 test('someone who reads English is sent no German', async ({ request }) => {
   const get = async (headers = {}) => (await request.get(LESSON, { headers })).text();
   expect(await get()).not.toContain('Kursübersicht');
@@ -241,7 +265,7 @@ test.describe('signed in', () => {
     await choose(page, 'Deutsch');
     await page.getByRole('link', { name: 'Starten' }).click();
     await expect(page.getByTestId('session-bar')).toContainText('Lektion: Das ungarische Alphabet und seine Laute, die Erklärung und Übungen 1 bis');
-    const session = await page.evaluate(() => sessionStorage.getItem('lh.session.2')!);
+    const session = await page.evaluate(() => sessionStorage.getItem('lh.session')!);
     await page.goto('/');
     await choose(page, 'English');
     await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
@@ -252,7 +276,7 @@ test.describe('signed in', () => {
     const { url, app } = await startApp({ PUBLIC_FEATURES: '' });
     try {
       await page.goto(url);
-      await page.evaluate((s) => sessionStorage.setItem('lh.session.2', s), session);
+      await page.evaluate((s) => sessionStorage.setItem('lh.session', s), session);
       await page.reload();
       await expect(page.getByRole('link', { name: 'Carry on' })).toBeVisible();
       await expect(page.getByTestId('step-lesson')).toContainText('Lesson: The Hungarian alphabet & sounds, the explanation and exercises 1 to');
@@ -267,7 +291,50 @@ test.describe('signed in', () => {
     await exercise(page, 1).getByRole('button', { name: 'wie deutsches „ß“' }).click();
     await exercise(page, 1).getByRole('button', { name: 'Erklär mir das' }).click();
     const panel = exercise(page, 1).getByTestId('explanation');
-    await expect(panel).toContainText('wie deutsches „ß“');
+    // The test's tutor gives back what it was asked, and the language it was to answer in.
+    await expect(panel).toContainText('Expected answer: wie deutsches „sch“');
+    await expect(panel).toContainText('any meanings in German.');
+    await expect(panel).toContainText('Explain in German');
+  });
+
+  test('an explanation is in the language of the exercise on the page, not in one chosen since in another tab', async ({ page, context }) => {
+    await page.goto(LESSON);
+    await choose(page, 'English');
+    await exercise(page, 1).getByRole('button', { name: "like English 's'" }).click();
+    const other = await context.newPage();
+    await other.goto('/learn');
+    await choose(other, 'Deutsch');
+    await exercise(page, 1).getByRole('button', { name: 'Explain this' }).click();
+    const panel = exercise(page, 1).getByTestId('explanation');
+    await expect(panel).toContainText("Expected answer: like English 'sh'");
+    await expect(panel).toContainText('Explain in English');
+  });
+
+  test('a session begun in English is sent no German, and has it once German is chosen', async ({ page }) => {
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-language-${crypto.randomUUID()}@example.com` });
+    const res = await page.goto('/');
+    expect(await res!.text()).not.toContain('Das ungarische Alphabet');
+    await waitForHydration(page);
+    await page.getByRole('link', { name: 'Start' }).click();
+    await expect(page.getByTestId('session-bar')).toContainText('Lesson: The Hungarian alphabet & sounds, the explanation');
+    await choose(page, 'Deutsch'); // on the step's page
+    await expect(page.getByTestId('session-bar')).toContainText('Lektion: Das ungarische Alphabet und seine Laute, die Erklärung');
+    await page.goto('/');
+    await expect(page.getByTestId('step-lesson')).toContainText('Lektion: Das ungarische Alphabet');
+  });
+
+  test('the feedback form of a page in English is marked as German', async ({ page }) => {
+    for (const path of ['/grammar/vowel-harmony', '/read/story-reader-test']) {
+      await page.goto(path);
+      await choose(page, 'Deutsch');
+      await waitForHydration(page);
+      const main = page.getByRole('main');
+      const open = main.getByRole('button', { name: 'Korrektur oder Verbesserung vorschlagen' });
+      expect(await langOf(open), path).toBe('de');
+      await open.click();
+      expect(await langOf(main.getByRole('button', { name: 'Senden', exact: true })), path).toBe('de');
+      await choose(page, 'English');
+    }
   });
 });
 

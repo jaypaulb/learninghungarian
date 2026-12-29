@@ -11,8 +11,8 @@
  */
 
 const letters = (/** @type {unknown} */ s) => typeof s === 'string' && /\p{L}/u.test(s);
-/** Brackets in Hungarian text that are Hungarian themselves: `Egyetértek (veled).` */
-const NOT_NOTES = ['(veled)', '(valakivel)', '(Kovács úr)'];
+/** Brackets in Hungarian text that are Hungarian themselves: words that can be left out, and what an answer is to be made with. */
+const NOT_NOTES = ['(veled)', '(valakivel)', '(Kovács úr)', '(kívánok)', '(szépen)', '(Anna, magyar)', '(Anna)', '(Paul)', '(busz)'];
 /**
  * Hungarian and the English notes in brackets in it, `ház (house)`, in turns: every second part is a note.
  * @param {string} s

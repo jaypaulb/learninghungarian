@@ -1,4 +1,4 @@
-import type { Cookies } from '@sveltejs/kit';
+import type { Cookies, RequestEvent } from '@sveltejs/kit';
 import { parse } from 'yaml';
 import { blockFields, exerciseFields, translated, usable, type Entries, type Entry, type Field } from '../../../scripts/i18n.mjs';
 import { SHOWN_LANG_COOKIE } from '$lib/account-marker';
@@ -46,6 +46,15 @@ function file(lang: string, name: string): Promise<any> | undefined {
 }
 
 export const messages = async (lang: string): Promise<Messages | undefined> => (await file(lang, 'interface'))?.strings;
+/**
+ * For the page data of every page that has texts in the learner's language: that language, and the interface in it.
+ * The layout has them too, but the browser keeps the layout's as they were when the tab was opened, and the
+ * language can have been changed in another tab since. Only when the browser asks for data: with a whole page
+ * the layout's are as new.
+ * shortcut: the whole interface goes with every such step, some 10 kB compressed and never for a reader of English; send it only when the language differs if that grows.
+ */
+export const pageLanguage = async ({ locals: { lang }, isDataRequest }: Pick<RequestEvent, 'locals' | 'isDataRequest'>) =>
+  isDataRequest ? { lang, messages: await messages(lang) } : {};
 export const translatorFor = async (lang: string): Promise<Translate> => (lang === 'en' ? english : translator(lang, await messages(lang)));
 
 type Raw = Record<string, { en: Entry['en'] } & Record<string, Entry['to']>>;
@@ -97,12 +106,9 @@ export async function lessonTitles(lang: string) {
   };
 }
 
-/** A lesson's title in every language there is one in: for what the browser keeps while the language can change. */
-export async function titlesOf(lesson: { id: string; title: string }): Promise<Record<string, string>> {
-  const titles: Record<string, string> = { en: lesson.title };
-  for (const lang of LANGUAGES ? LANGS.slice(1) : []) {
-    const { title, titleLang } = (await lessonTitles(lang))(lesson);
-    if (titleLang) titles[lang] = title;
-  }
-  return titles;
+/** A lesson's title in English and in `lang`, null if it has none: for what the browser keeps while the language can change. */
+export async function titlesOf(lesson: { id: string; title: string }, lang: string): Promise<Record<string, string | null>> {
+  if (lang === 'en') return { en: lesson.title };
+  const { title, titleLang } = (await lessonTitles(lang))(lesson);
+  return { en: lesson.title, [lang]: titleLang ? title : null };
 }

@@ -1,12 +1,13 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { aiAvailable } from '$lib/server/ai/provider';
-import { contentTexts } from '$lib/server/i18n';
+import { contentTexts, pageLanguage } from '$lib/server/i18n';
 import { getDb } from '$lib/server/db';
 import { assessments, exercises } from '$lib/server/db/schema';
 import { and, eq, asc, isNull } from 'drizzle-orm';
 
-export const load: PageServerLoad = async ({ params, locals }) => {
+export const load: PageServerLoad = async (event) => {
+  const { params, locals } = event;
   const db = getDb();
   const assessment = (
     await db.select().from(assessments).where(eq(assessments.id, params.assessmentId))
@@ -22,6 +23,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
   const texts = await contentTexts(locals.lang, 'assessments', assessment.id);
   const text = (field: string, en: string) => texts?.text(field, en) ?? { text: en };
   return {
+    ...(await pageLanguage(event)),
     // Whether it has a translation, for TranslationNote.svelte. Each part says itself whether it is in it: `textLang`.
     translated: locals.lang === 'en' || !!texts,
     assessment: {

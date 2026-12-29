@@ -9,7 +9,7 @@
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/stores';
   import { answersSent } from '$lib/engine/send-answer';
-  import { extend, readSession, report, saveSession, stepAt, stepHref, type Session } from './session';
+  import { extend, readSession, report, retitle, saveSession, stepAt, stepHref, type Session } from './session';
   import StepName from './StepName.svelte';
 
   let { userId }: { userId: string } = $props();
@@ -47,7 +47,7 @@
     if (session && index >= 0) send();
   }
 
-  function arrive() {
+  async function arrive() {
     const kept = readSession(userId);
     session = kept && !kept.summary && kept.id === $page.url.searchParams.get('session') ? kept : null;
     index = session ? stepAt(session, $page.url.pathname) : -1;
@@ -55,11 +55,13 @@
     session = { ...session, at: index, ended: false }; // back from a summary that could not be fetched
     note();
     send();
+    const steps = await retitle(session, $t.lang);
+    if (session) session = { ...session, steps };
   }
-  afterNavigate(arrive);
+  afterNavigate(() => void arrive());
   // The learner left the session by another link: what they did here is sent, and the time stops.
   onMount(() => {
-    if (index < 0) arrive(); // this is loaded late: the navigation that brought it may be over
+    if (index < 0) void arrive(); // this is loaded late: the navigation that brought it may be over
     return () => {
       if (index < 0 || !session) return;
       note();
