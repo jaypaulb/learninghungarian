@@ -193,7 +193,7 @@ describe('grammar-levels.yaml', () => {
   const { tags, setForms } = readGrammarLevels('content');
 
   it('has a line for every tag of the dictionary', () => {
-    expect(tags.dated).toEqual(tags.archaic);
+    expect(tags.dated).toMatchObject({ level: null, lesson: null });
     expect(Object.keys(tags).sort()).toEqual([...CANONICAL_TAGS, POSSESSIVE_WITH_CASE, POTENTIAL_PARTICIPLE].sort());
   });
 

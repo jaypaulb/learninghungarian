@@ -842,8 +842,6 @@ export const grammarLevelsSchema = z
   })
   .strict()
   .superRefine((g, ctx) => {
-    // Revision 10 distinguishes dated from archaic in lookup. Both share the course's out-of-date register.
-    if (!g.tags.dated && g.tags.archaic) g.tags.dated = g.tags.archaic;
     const known = [...CANONICAL_TAGS, ...COMBINATIONS];
     const missing = known.filter((t) => !(t in g.tags));
     const extra = Object.keys(g.tags).filter((t) => !known.includes(t));

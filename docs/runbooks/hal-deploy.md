@@ -741,7 +741,7 @@ Not loaded at container start either. The release that first ships them, or ship
 this once after the deploy and **after the dictionary import of section 10** (words the dictionary lacks
 are not linked):
 
-**Revision 10 release prerequisite.** Renew the grammar and story checks and rebuild the sentence
+**Revision 10 release prerequisite.** Rebuild the sentence
 corpus against `data-wiktionary-hu-2026-10-30` with importer 10 before release. See the
 [revision comparison](../word-engine/importer-revision-10-differences.md). After deploying the image,
 load that pinned dictionary, import the matching corpus and restart the app.
