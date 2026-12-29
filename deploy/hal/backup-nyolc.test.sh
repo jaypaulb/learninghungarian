@@ -10,8 +10,8 @@ touch "$work"/{daily,weekly}/nyolc-2025-01-{01..16}.dump "$work/daily/other.dump
 date() { if [[ $* == '-u +%F' ]]; then echo 2025-01-19; else command date "$@"; fi; }
 docker() {
   case "$*" in
-    'exec postgresql pg_dump -U nyolc -Fc -Z 6 nyolc') echo dump ;;
-    'exec -i postgresql pg_restore --list') grep -qx dump ;;
+    'exec postgresql pg_dump -U nyolc -Fc -Z 6 nyolc') echo "${DUMP:-dump}" ;;
+    'exec -i postgresql pg_restore --list') grep -q dump ;;
     *) return 1 ;;
   esac
 }
@@ -21,3 +21,7 @@ bash backup-nyolc.sh
 [[ $(find "$work/weekly" -name '*.dump' | wc -l) == 8 ]]
 [[ -f $work/daily/nyolc-2025-01-04.dump && -f $work/weekly/nyolc-2025-01-10.dump ]]
 grep -qx dump "$work/weekly/nyolc-2025-01-19.dump"
+# A second dump on the same date is refused, and the first one stays as it is.
+if DUMP=dump2 bash backup-nyolc.sh 2>"$work/refused"; then echo 'a second dump replaced the first' >&2; exit 1; fi
+grep -q 'nyolc-2025-01-19.dump exists already' "$work/refused"
+grep -qx dump "$work/daily/nyolc-2025-01-19.dump"

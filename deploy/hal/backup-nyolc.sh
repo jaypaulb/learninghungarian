@@ -13,7 +13,11 @@ docker exec -i postgresql pg_restore --list <"$work/$file" >/dev/null
 
 save() {
   local folder="${BACKUP_REMOTE%/}/$1" keep=$2 old
-  rclone copyto --immutable "$work/$file" "$folder/$file"
+  # `copyto --immutable` replaces a single file all the same (rclone 1.60 and 1.75), so look first.
+  rclone mkdir "$folder"
+  rclone lsf --files-only --max-depth 1 "$folder" >"$work/list"
+  if grep -Fxq "$file" "$work/list"; then echo "$1/$file exists already: not replaced" >&2; exit 1; fi
+  rclone copyto "$work/$file" "$folder/$file"
   # A crypt remote need not expose checksums. Read the stored bytes back before pruning.
   rclone cat "$folder/$file" | cmp "$work/$file" -
   rclone lsf --files-only --max-depth 1 "$folder" >"$work/list"
