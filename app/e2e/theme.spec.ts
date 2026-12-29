@@ -1,4 +1,4 @@
-import { test, expect } from './helpers/test';
+import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { shots } from './helpers/screens';
@@ -50,16 +50,24 @@ const pages = {
   feedback: '/admin/feedback',
   speaking: '/speak/a1-coffee',
   planner: '/exams/plan',
-  exam: '/exams/sample-how-it-works'
+  exam: '/exams/sample-how-it-works',
+  questions: '/exams/sample-how-it-works/run',
+  oral: '/exams/sample-speaking/run'
 };
 
 for (const [name, path] of Object.entries(pages)) {
   test(`theme on ${path}`, { tag: '@a11y' }, async ({ page }) => {
-    if (['assessment', 'review', 'tutor', 'account', 'speaking', 'planner', 'feedback'].includes(name)) {
+    const runningExam = path.endsWith('/run');
+    if (runningExam || ['assessment', 'review', 'tutor', 'account', 'speaking', 'planner', 'feedback'].includes(name)) {
       const user = name === 'feedback' ? ADMIN_EMAIL : `theme-${crypto.randomUUID()}@example.com`;
       await page.setExtraHTTPHeaders({ 'X-Forwarded-User': user });
     }
     await page.goto(path);
+    if (runningExam) {
+      await page.getByRole('button', { name: 'Start the exam' }).click();
+      await expect(page.getByTestId('clock')).toBeVisible();
+      await waitForHydration(page);
+    }
     await expect(page.locator('main h1')).toBeVisible();
     await page.emulateMedia({ colorScheme: 'dark' });
     await expectNoA11yViolations(page);
@@ -72,11 +80,15 @@ for (const [name, path] of Object.entries(pages)) {
       await expect(page.locator('[data-story-player]')).toBeVisible();
       await picture.scrollIntoViewIfNeeded();
     }
+    const centre = name === 'story' ? picture
+      : name === 'questions' ? page.getByLabel('Question 2: your answer')
+      : name === 'oral' ? page.getByLabel('Your reply in Hungarian')
+      : undefined;
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
       await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
       if (name === 'story') await expect(picture).toHaveCSS('filter', 'none');
-      await shots(page, 'Z09', name + '-' + colorScheme, name === 'story' ? picture : undefined);
+      await shots(page, 'Z09', name + '-' + colorScheme, centre);
     }
   });
 }

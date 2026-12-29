@@ -39,11 +39,17 @@ test('unknown decks are unavailable and signed-in downloads stay private', async
 
 for (const [name, path] of [['lesson', '/learn/a1-accusative'], ['grammar', '/grammar/inessive']]) {
   test(`${name} prints a worksheet and separate answer key`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await page.goto(path);
     const button = page.getByRole('button', { name: 'Print', exact: true });
     await expect(button).toBeVisible();
     await shots(page, 'X03', name);
-    await page.emulateMedia({ media: 'print' });
+    const heading = page.locator('main h1');
+    const ink = await heading.evaluate((el) => getComputedStyle(el).color);
+    await page.getByRole('combobox', { name: 'Theme' }).selectOption('dark');
+    await expect(heading).not.toHaveCSS('color', ink);
+    await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+    await expect(heading).toHaveCSS('color', ink);
     await expect(page.locator('nav').first()).toHaveCSS('display', 'none');
     await expect(page.locator('nav:visible, button:visible, input:visible, select:visible')).toHaveCount(0);
     const key = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Answer key' }) });

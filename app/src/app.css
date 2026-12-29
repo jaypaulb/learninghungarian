@@ -108,10 +108,13 @@
     --color-error-line: 181 86 91;
     --color-error-border: 242 118 123;
   }
-  :root[data-theme='dark'] {
-    @apply dark-palette;
+  /* Printed worksheets need dark ink even when the learner uses a dark screen. */
+  @media screen {
+    :root[data-theme='dark'] {
+      @apply dark-palette;
+    }
   }
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       @apply dark-palette;
     }
