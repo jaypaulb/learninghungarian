@@ -1,8 +1,30 @@
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
 
 const account = () => ({ 'X-Forwarded-User': `class-${crypto.randomUUID()}@example.com` });
+
+test('the classes switch controls navigation, routes and form actions', async ({ page, request }) => {
+  const headers = account();
+  const off = await startApp({ PUBLIC_FEATURES: 'read,exams,write,speak' });
+  try {
+    await page.setExtraHTTPHeaders(headers);
+    for (const path of ['/more', '/account']) {
+      await page.goto(off.url + path);
+      await expect(page.locator('a[href^="/classes"]')).toHaveCount(0);
+    }
+    expect((await request.get(off.url + '/classes', { headers })).status()).toBe(404);
+    expect((await request.post(off.url + '/classes?/create', { headers, form: { name: 'Evening' } })).status()).toBe(404);
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await nav.locator('summary').click();
+    await nav.getByRole('link', { name: 'Classes' }).click();
+    await expect(page.getByRole('heading', { name: 'Your classes' })).toBeVisible();
+  } finally {
+    off.app.kill();
+  }
+});
 
 test('preview, agree, see assigned work and leave without sharing a profile', async ({ page, request }) => {
   const teacher = account();
@@ -50,8 +72,15 @@ test('preview, agree, see assigned work and leave without sharing a profile', as
   await page.getByRole('button', { name: 'Join class' }).click();
   await expect(page.getByRole('button', { name: 'Leave class' })).toBeVisible();
   await expect(page.getByTestId('code')).toHaveCount(0);
-  await expect(page.locator('a[href="/learn/a1-alphabet"]')).toBeVisible();
-  await expect(page.locator('a[href^="/read/"]')).toBeVisible();
+  await waitForHydration(page);
+  for (const path of ['/learn/a1-alphabet', '/read/' + story!.slice('story:'.length)]) {
+    const link = page.locator(`main a[href="${path}"]`);
+    const title = await link.innerText();
+    await link.click();
+    await page.waitForURL('**' + path);
+    await expect(page.locator('main h1')).toContainText(title);
+    await page.goto('/classes');
+  }
   await request.post('/api/attempts', { headers: learner, data: { exerciseId: 'a1-alphabet-ex1', result: 'correct' } });
   await page.setExtraHTTPHeaders(teacher);
   await page.goto('/classes');

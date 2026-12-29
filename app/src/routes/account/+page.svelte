@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isSwitchedOff } from '$lib/features';
   import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
   import { enhance } from '$app/forms';
@@ -90,10 +91,12 @@
       <dd class="text-text">{new Date(data.user.createdAt).toLocaleDateString()}</dd>
     </div>
   </dl>
-  <div class="mt-3 flex flex-wrap gap-x-6 font-semibold text-action underline">
-    <a class="py-3" href="/classes#join">Join a class</a>
-    <a class="py-3" href="/classes#teach">Teach a class</a>
-  </div>
+  {#if !isSwitchedOff('/classes')}
+    <div class="mt-3 flex flex-wrap gap-x-6 font-semibold text-action underline">
+      <a class="py-3" href="/classes#join">Join a class</a>
+      <a class="py-3" href="/classes#teach">Teach a class</a>
+    </div>
+  {/if}
 
   <section class="mt-8 rounded-xl bg-card p-6 shadow-md" data-testid="review-cap">
     <h2 class="text-lg font-semibold text-text">Daily reviews</h2>

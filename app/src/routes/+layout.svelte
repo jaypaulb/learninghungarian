@@ -21,7 +21,7 @@
   const inSession = $derived($page.url.searchParams.has('session'));
   const overflowing = $derived(MENU.overflow.some((d) => isCurrent(d.href, path)));
   // On a phone the account and About are reached through More as well.
-  const underMore = $derived(overflowing || ['/more', '/account', '/classes', '/about', '/offline'].includes(path));
+  const underMore = $derived(overflowing || ['/more', '/account', '/about', '/offline'].includes(path));
 
   let more: HTMLDetailsElement | undefined = $state();
   const closeMore = () => more?.removeAttribute('open');
@@ -71,7 +71,7 @@
             {#each MENU.overflow as d}
               <li>
                 <a href={d.href} aria-current={isCurrent(d.href, path) ? 'page' : undefined} class="{topItem} flex min-h-11 items-center justify-between">
-                  {d.label} <span lang="hu" class="font-normal">{d.hu}</span>
+                  {d.label} {#if d.hu}<span lang="hu" class="font-normal">{d.hu}</span>{/if}
                 </a>
               </li>
             {/each}

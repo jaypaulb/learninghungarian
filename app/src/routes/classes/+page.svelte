@@ -1,8 +1,11 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { ACCOUNT_COOKIE } from '$lib/account-marker';
   import Meta from '$lib/seo/Meta.svelte';
   import type { PageProps } from './$types';
   let { data, form }: PageProps = $props();
+  let notice = $state<HTMLElement>();
+  onMount(() => notice?.focus());
   const panel = 'mt-5 rounded-xl bg-card p-5 shadow-md';
   const field = 'mt-1 block min-h-11 w-full rounded-md border border-text-muted bg-card px-3 text-base font-normal';
   const button = 'min-h-11 rounded-md bg-action px-4 py-2 text-sm font-semibold text-on-action hover:bg-action-hover';
@@ -14,7 +17,7 @@
   <ul class="mt-2 divide-y divide-line">
     {#each items as item}
       <li class="flex flex-wrap items-center justify-between gap-x-3 py-2">
-        <a class="py-1 font-semibold text-action underline" href={item.href}>{item.title}</a>
+        <a class="inline-flex min-h-11 items-center font-semibold text-action underline" href={item.href}>{item.title}</a>
         <span class="text-sm text-text-muted">Due {item.due}</span>
       </li>
     {:else}
@@ -48,7 +51,7 @@
 <main class="mx-auto max-w-3xl break-words px-4 py-8 text-text md:px-8">
   <h1 class="text-2xl font-bold text-action">Your classes</h1>
   <p class="mt-1 text-sm text-text-muted">For teachers and learners aged 16 and up.</p>
-  {#if form?.message}<p role="alert" class="mt-4 rounded-md bg-error-tint p-3 text-error">{form.message}</p>{/if}
+  {#if form?.message}<p bind:this={notice} tabindex="-1" role="alert" class="mt-4 rounded-md bg-error-tint p-3 text-error">{form.message}</p>{/if}
 
   {#each data.learning as group}
     <section class={panel}>
@@ -62,10 +65,10 @@
     </section>
   {/each}
 
-  <section id="join" class={panel}>
+  <section tabindex="-1" id="join" class={panel}>
     {#if form?.invite}
       {@const invite = form.invite}
-      <h2 class="text-lg font-semibold text-text-strong">Join {invite.group.name}?</h2>
+      <h2 bind:this={notice} tabindex="-1" class="text-lg font-semibold text-text-strong">Join {invite.group.name}?</h2>
       {@render work(invite.work)}
       <p class="mt-3">Your teacher will see only your nickname, completion and first-try accuracy for lessons and stories assigned to this class. This includes earlier results and work assigned later.</p>
       <p class="mt-2">Your email, answers, writing, conversations and other activity stay private. Leave at any time to end access.</p>
@@ -75,7 +78,7 @@
         <label class="block font-semibold">Class nickname<input class={field} name="nickname" required maxlength="60" /></label>
         <label class="flex min-h-11 items-center gap-3"><input type="checkbox" name="agree" value="yes" required /> I am 16 or older and agree to share these results.</label>
         <button class={button}>Join class</button>
-        <a class="ml-3 p-2 text-action underline" href="/classes">Cancel</a>
+        <a class="ml-3 inline-flex min-h-11 items-center p-2 text-action underline" href="/classes">Cancel</a>
       </form>
     {:else}
       <h2 class="text-lg font-semibold text-text-strong">Join a class</h2>
@@ -86,10 +89,10 @@
     {/if}
   </section>
 
-  <h2 id="teach" class="mt-8 text-xl font-bold text-action">Teach a class</h2>
+  <h2 tabindex="-1" id="teach" class="mt-8 text-xl font-bold text-action">Teach a class</h2>
   {#each data.teaching as group}
     {@const members = [...new Set(group.results.map((r) => r.nickname))]}
-    <section id="class-{group.id}" class={panel}>
+    <section tabindex="-1" id="class-{group.id}" class={panel}>
       <h3 class="text-lg font-semibold text-text-strong">{group.name}</h3>
       <p class="mt-1">Join code <code class="select-all break-all rounded bg-action-tint px-2 py-1" data-testid="code">{group.code}</code></p>
       <p class="mt-2 text-sm text-text-muted">Share only with your learners. Anyone with the code can join.</p>

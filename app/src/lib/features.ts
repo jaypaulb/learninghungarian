@@ -16,7 +16,8 @@ const AREAS = [
   { id: 'write', href: '/write', label: 'Write', hu: 'Írás', alwaysOn: false },
   { id: 'exams', href: '/exams', label: 'Exams', hu: 'Vizsgák', alwaysOn: false },
   { id: 'review', href: '/review', label: 'Review', hu: 'Ismétlés', alwaysOn: true },
-  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true }
+  { id: 'tutor', href: '/tutor', label: 'Tutor', hu: 'AI-tanár', alwaysOn: true },
+  { id: 'classes', href: '/classes', label: 'Classes', hu: '', alwaysOn: false }
 ] as const;
 
 export type AreaId = (typeof AREAS)[number]['id'];
