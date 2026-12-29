@@ -3,6 +3,9 @@
  * signed in to now. It names nobody and signs nobody in. See `AccountCheck.svelte`.
  */
 export const ACCOUNT_COOKIE = 'lh_account';
+export const SIGNED_OUT_COOKIE = 'lh_signed_out';
+/** Set when a sign-out has been noticed, until `offline/sweep.ts` has removed the saved pages too, which takes longer. */
+export const SWEEP_COOKIE = 'lh_sweep';
 /**
  * The same for the language of the explanations: what the site shows this browser now, wherever that was
  * chosen. Missing for English. A page saved for offline in another one says so.

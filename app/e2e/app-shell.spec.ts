@@ -65,6 +65,8 @@ test.describe('nothing switched on', () => {
     const response = await request.get(site.url + '/service-worker.js');
     expect(response.ok()).toBe(true);
     const code = await response.text();
+    // Leave room for more assets in the manifest, but catch the Svelte runtime coming back.
+    expect(Buffer.byteLength(code)).toBeLessThan(32_000);
     expect(() => new Script(code, { filename: 'service-worker.js' })).not.toThrow();
   });
 

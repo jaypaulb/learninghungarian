@@ -23,6 +23,8 @@ export default defineConfig({
     adapter: adapter(),
     preprocess: vitePreprocess(),
     version: { pollInterval: 0 },
+    // Let browsers start fetching styles and scripts before parsing the page, as in Kit 2.
+    output: { linkHeaderPreload: true },
     // Offline.svelte registers it after the page loads.
     serviceWorker: { register: false }
   }), {
@@ -63,6 +65,7 @@ export default defineConfig({
             // share, and the word list under a story and on an exam topic. The answer checker too: lessons and
             // the review page use it. The popover is left out: it loads at the first tap. The recorder too:
             // the speaking exercise reads its size limit, and the story reader loads the exercises.
+            // Bundle the play icon and grade buttons here too: Firefox can request both site icons twice with Link preloads.
             codeSplitting: {
               groups: [
                 // Kit sets the payload before dynamically importing the client runtime.
@@ -75,7 +78,7 @@ export default defineConfig({
                 { name: 'session', test: /src\/lib\/session\/(session\.ts|StepName\.svelte)$/ },
                 {
                   name: 'hungarian',
-                  test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence|entry)|engine\/components\/AudioButton|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/
+                  test: /src\/lib\/(word\/(HuText|WordList|KeyboardSwitch|keyboard|split|licence|entry)|read\/PlayIcon|engine\/components\/(AudioButton|GradeButtons)|engine\/validate|dictionary\/HeadwordAudio|speech\/record)/
                 }
               ]
             }

@@ -1,6 +1,6 @@
 // Answers given without an account, kept in this browser until the learner creates one or signs in.
 // The About page says what is stored here: change it together with this file.
-import { readCookie } from '#lib/account-marker.ts';
+import { readCookie, SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '#lib/account-marker.ts';
 import type { AnswerClass } from '#lib/engine/validate.ts';
 import type { SelfGrade } from '#lib/engine/scheduler.ts';
 import { guestFull } from '#lib/offline/status.ts';
@@ -10,10 +10,7 @@ export const GUEST_CAP = 2000;
 /** Answers per merge request: each request is one short transaction. */
 export const GUEST_BATCH = 100;
 export const EXERCISE_ID_MAX = 200;
-export const SIGNED_OUT_COOKIE = 'lh_signed_out';
 const OWNER_KEY = 'lh.guest.owner';
-/** Set when a sign-out has been noticed, until `offline/db.ts` has removed the saved pages too, which takes longer. */
-export const SWEEP_COOKIE = 'lh_sweep';
 
 export type GuestEvent = { exerciseId: string; result: AnswerClass; eventId: string; occurredAt: string; selfGraded?: SelfGrade };
 
