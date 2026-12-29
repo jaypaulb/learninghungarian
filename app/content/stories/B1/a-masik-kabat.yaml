@@ -4,7 +4,7 @@ titleEn: "The other coat"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["kabát", "zseb", "gyűrű", "híd", "hagyma", "kesztyű"]
@@ -265,8 +265,8 @@ sentences:
       - { t: "az", g: "the", lemma: "az" }
       - { t: "eső", g: "rain", lemma: "eső" }
   - id: s14
-    hu: "– Hova siet ilyen későn, fiatalember? – kérdezte egy néni a sarkon. – Egy esküvőre! – kiáltotta Bence. – Vagyis majdnem!"
-    en: "\"Where are you off to in such a hurry so late, young man?\" asked an old lady on the corner. \"To a wedding!\" cried Bence. \"Well, almost!\""
+    hu: "– Hova siet ilyen későn, fiatalember? – kérdezte egy néni a sarkon."
+    en: "\"Where are you off to in such a hurry so late, young man?\" asked an old lady on the corner."
     paragraph: true
     tokens:
       - { t: "Hova", g: "where to", lemma: "hova" }
@@ -279,6 +279,11 @@ sentences:
       - { t: "néni", g: "old lady", lemma: "néni" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "sarkon", g: "on the corner", lemma: "sarok", parts: ["sark", "on"] }
+  - id: s29
+    hu: "– Egy esküvőre! – kiáltotta Bence. – Vagyis majdnem!"
+    en: "\"To a wedding!\" cried Bence. \"Well, almost!\""
+    paragraph: true
+    tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "esküvőre", g: "to a wedding", lemma: "esküvő", parts: ["esküvő", "re"] }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
@@ -457,8 +462,8 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "nadrágod", g: "your trousers", lemma: "nadrág", parts: ["nadrág", "od"] }
   - id: s24
-    hu: "– De még nem kérdeztem semmit! – Nem baj – mondta Nóra. – Igen a válasz."
-    en: "\"But I haven't asked anything yet!\" \"That doesn't matter,\" said Nóra. \"The answer is yes.\""
+    hu: "– De még nem kérdeztem semmit!"
+    en: "\"But I haven't asked anything yet!\""
     paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
@@ -466,6 +471,11 @@ sentences:
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "kérdeztem", g: "I asked", lemma: "kérdez", parts: ["kérdez", "t", "em"] }
       - { t: "semmit", g: "nothing (object)", lemma: "semmi", parts: ["semmi", "t"] }
+  - id: s30
+    hu: "– Nem baj – mondta Nóra. – Igen a válasz."
+    en: "\"That doesn't matter,\" said Nóra. \"The answer is yes.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "baj", g: "problem", lemma: "baj" }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

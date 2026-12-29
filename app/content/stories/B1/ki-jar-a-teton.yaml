@@ -4,7 +4,7 @@ titleEn: "Who is walking on the roof?"
 level: B1
 series: single
 position: 0
-version: 2
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["tető", "domb", "kecske", "lépés", "ördög", "eladó", "szarv"]
@@ -233,8 +233,8 @@ sentences:
       - { t: "jó", g: "good", lemma: "jó" }
       - { t: "levegőt", g: "air (object)", lemma: "levegő", parts: ["levegő", "t"] }
   - id: s12
-    hu: "Délután megkérdezte a szomszédját, Feri bácsit. – Ki lakott régen ebben a házban? – Egy idős asszony, Juli néni. De ő már húsz éve meghalt."
-    en: "In the afternoon he asked his neighbour, old Feri. \"Who used to live in this house?\" \"An elderly woman, Auntie Juli. But she died twenty years ago.\""
+    hu: "Délután megkérdezte a szomszédját, Feri bácsit. – Ki lakott régen ebben a házban?"
+    en: "In the afternoon he asked his neighbour, old Feri. \"Who used to live in this house?\""
     paragraph: true
     tokens:
       - { t: "Délután", g: "in the afternoon", lemma: "délután" }
@@ -249,6 +249,11 @@ sentences:
       - { t: "ebben", g: "in this", lemma: "ez" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "házban", g: "in the house", lemma: "ház", parts: ["ház", "ban"] }
+  - id: s27
+    hu: "– Egy idős asszony, Juli néni. De ő már húsz éve meghalt."
+    en: "\"An elderly woman, Auntie Juli. But she died twenty years ago.\""
+    paragraph: true
+    tokens:
       - { t: "Egy", g: "an", lemma: "egy" }
       - { t: "idős", g: "elderly", lemma: "idős" }
       - { t: "asszony", g: "woman", lemma: "asszony" }
@@ -349,14 +354,19 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "fején", g: "on their head", lemma: "fej", parts: ["fej", "é", "n"] }
   - id: s18
-    hu: "– Az ördög! – kiáltotta András. Az ördög lenézett rá, és ennyit mondott: – Mee!"
-    en: "\"The devil!\" cried András. The devil looked down at him and said just this: \"Baa!\""
+    hu: "– Az ördög! – kiáltotta András."
+    en: "\"The devil!\" cried András."
     paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ördög", g: "devil", lemma: "ördög" }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
       - { t: "András", g: "András", name: true }
+  - id: s28
+    hu: "Az ördög lenézett rá, és ennyit mondott: – Mee!"
+    en: "The devil looked down at him and said just this: \"Baa!\""
+    paragraph: true
+    tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ördög", g: "devil", lemma: "ördög" }
       - { t: "lenézett", g: "looked down", lemma: "lenéz", parts: ["lenéz", "ett"] }
