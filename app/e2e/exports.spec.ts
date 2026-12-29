@@ -16,6 +16,7 @@ for (const path of ['/data', '/data/anki']) {
     await expectWithinBudget(page);
     const files = await page.locator('main a[download]').evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
     expect(files).toHaveLength(path === '/data' ? 4 : 9);
+    expect(new Set(files).size).toBe(files.length);
     for (const file of files) {
       const res = await request.get(file);
       expect(res.status()).toBe(200);
