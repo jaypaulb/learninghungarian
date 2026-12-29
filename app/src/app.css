@@ -58,16 +58,12 @@
     --color-success-soft: 236 253 245;
     --color-success-line: 110 231 183;
     --color-success-border: 16 185 129;
-    --color-success-mark: 5 150 105;
     --color-warning-soft: 255 251 235;
     --color-warning-line: 253 230 138;
     --color-warning-border: 252 211 77;
-    --color-warning-mark: 245 158 11;
-    --color-warning: 180 83 9;
     --color-warning-heading: 120 53 15;
     --color-error-line: 252 165 165;
     --color-error-border: 248 113 113;
-    --color-error-emphasis: 220 38 38;
     color-scheme: light;
   }
   .dark-palette {
@@ -105,16 +101,12 @@
     --color-success-soft: 19 53 45;
     --color-success-line: 49 148 111;
     --color-success-border: 52 190 139;
-    --color-success-mark: 94 232 173;
     --color-warning-soft: 55 40 22;
     --color-warning-line: 127 96 43;
     --color-warning-border: 195 147 55;
-    --color-warning-mark: 255 205 87;
-    --color-warning: 255 204 112;
     --color-warning-heading: 255 231 182;
     --color-error-line: 181 86 91;
     --color-error-border: 242 118 123;
-    --color-error-emphasis: 255 158 158;
   }
   :root[data-theme='dark'] {
     @apply dark-palette;
@@ -159,6 +151,15 @@
   @media (max-width: 767px) {
     html:has([data-story-player]) {
       scroll-padding-bottom: 8.5rem;
+    }
+  }
+  /* The 44px player controls can wrap above the phone menu. */
+  @media (max-width: 420px) {
+    html:has([data-story-player]) {
+      scroll-padding-bottom: 12rem;
+    }
+    html:has([data-story-player]) body {
+      padding-bottom: 8rem;
     }
   }
   /* And for the bar of a Today session. On a story with audio it stays at the end of the page: two bars

@@ -1,5 +1,6 @@
 import { test, expect } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { ADMIN_EMAIL } from './helpers/admin';
 import { shots } from './helpers/screens';
 
 test('device changes apply until a choice, which survives navigation and sign-in', async ({ page }) => {
@@ -38,13 +39,34 @@ const pages = {
   story: '/read/story-picture-test',
   login: '/login',
   offline: '/offline',
-  more: '/more'
+  more: '/more',
+  changelog: '/changelog',
+  culture: '/exams/cultural-knowledge/symbols',
+  error: '/learn/no-such-lesson',
+  assessment: '/assess/a1-assessment',
+  review: '/review',
+  tutor: '/tutor',
+  account: '/account',
+  feedback: '/admin/feedback',
+  speaking: '/speak/a1-coffee',
+  planner: '/exams/plan',
+  exam: '/exams/sample-how-it-works'
 };
 
 for (const [name, path] of Object.entries(pages)) {
   test(`theme on ${path}`, { tag: '@a11y' }, async ({ page }) => {
+    if (['assessment', 'review', 'tutor', 'account', 'speaking', 'planner', 'feedback'].includes(name)) {
+      const user = name === 'feedback' ? ADMIN_EMAIL : `theme-${crypto.randomUUID()}@example.com`;
+      await page.setExtraHTTPHeaders({ 'X-Forwarded-User': user });
+    }
     await page.goto(path);
     await expect(page.locator('main h1')).toBeVisible();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expectNoA11yViolations(page);
+    // Keep test account addresses out of the public screenshots.
+    if (name === 'account' || name === 'feedback') {
+      await page.addStyleTag({ content: 'main dl > div:first-child dd, [data-testid="feedback-row"] > div:first-child > span:first-child { visibility: hidden }' });
+    }
     const picture = page.locator('#s1 img');
     if (name === 'story') {
       await expect(page.locator('[data-story-player]')).toBeVisible();
@@ -55,7 +77,6 @@ for (const [name, path] of Object.entries(pages)) {
       await expect(page.locator('html')).toHaveCSS('color-scheme', colorScheme);
       if (name === 'story') await expect(picture).toHaveCSS('filter', 'none');
       await shots(page, 'Z09', name + '-' + colorScheme, name === 'story' ? picture : undefined);
-      if (colorScheme === 'dark') await expectNoA11yViolations(page);
     }
   });
 }
