@@ -1,0 +1,195 @@
+id: story-csak-egy-kicsit
+title: "Csak egy kicsit!"
+titleEn: "Just a little!"
+level: A1
+series: real-life
+register: formal
+position: 9
+version: 1
+status: reviewed
+minutes: 2
+newWords: [ "rövid", "szakáll", "tükör", "tessék", "rendben" ]
+newGrammar: [ "poss-1sg" ]
+sources: [ "Original dialogue written for Magyarul" ]
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-29"
+sentences:
+  - id: s1
+    hu: "Jó napot! Tessék, itt egy szabad szék."
+    en: "Good afternoon! There's a free chair right here."
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "szabad", g: "free", lemma: "szabad" }
+      - { t: "szék", g: "chair", lemma: "szék" }
+  - id: s2
+    hu: "Jó napot! Köszönöm."
+    en: "Good afternoon! Thank you."
+    speaker: b
+    tokens:
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "napot", g: "day (object)", lemma: "nap", parts: ["nap", "ot"] }
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+  - id: s3
+    hu: "Mit csinálunk ma?"
+    en: "What are we doing today?"
+    speaker: a
+    tokens:
+      - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
+      - { t: "csinálunk", g: "we do", lemma: "csinál", parts: ["csinál", "unk"] }
+      - { t: "ma", g: "today", lemma: "ma" }
+  - id: s4
+    hu: "Rövid hajat kérek. De nem túl rövidet!"
+    en: "I'd like short hair. But not too short!"
+    speaker: b
+    tokens:
+      - { t: "Rövid", g: "short", lemma: "rövid" }
+      - { t: "hajat", g: "hair (object)", lemma: "haj", parts: ["haj", "at"] }
+      - { t: "kérek", g: "I'd like", lemma: "kér", parts: ["kér", "ek"] }
+      - { t: "De", g: "but", lemma: "de" }
+      - { t: "nem", g: "not", lemma: "nem" }
+      - { t: "túl", g: "too", lemma: "túl" }
+      - { t: "rövidet", g: "short (object)", lemma: "rövid", parts: ["rövid", "et"] }
+  - id: s5
+    hu: "Jó, csak egy kicsit. És a szakáll?"
+    en: "All right, just a little. And the beard?"
+    speaker: a
+    tokens:
+      - { t: "Jó", g: "all right", lemma: "jó" }
+      - { t: "csak", g: "only", lemma: "csak" }
+      - { t: "egy", g: "a", lemma: "egy" }
+      - { t: "kicsit", g: "little (object)", lemma: "kicsi", parts: ["kicsi", "t"] }
+      - { t: "És", g: "and", lemma: "és" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szakáll", g: "beard", lemma: "szakáll" }
+  - id: s6
+    hu: "A szakáll jó így."
+    en: "The beard is fine like this."
+    speaker: b
+    tokens:
+      - { t: "A", g: "the", lemma: "a" }
+      - { t: "szakáll", g: "beard", lemma: "szakáll" }
+      - { t: "jó", g: "good", lemma: "jó" }
+      - { t: "így", g: "like this", lemma: "így" }
+  - id: s7
+    hu: "Rendben. Jó a víz? Nem hideg?"
+    en: "All right. Is the water OK? Not cold?"
+    speaker: a
+    tokens:
+      - { t: "Rendben", g: "all right", lemma: "rendben" }
+      - { t: "Jó", g: "good", lemma: "jó" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "víz", g: "water", lemma: "víz" }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "hideg", g: "cold", lemma: "hideg" }
+  - id: s8
+    hu: "Nem, nagyon jó."
+    en: "No, it's very good."
+    speaker: b
+    tokens:
+      - { t: "Nem", g: "no", lemma: "nem" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "jó", g: "good", lemma: "jó" }
+  - id: s9
+    hu: "Kész! Tessék, itt a tükör."
+    en: "Done! Here's the mirror."
+    speaker: a
+    tokens:
+      - { t: "Kész", g: "done", lemma: "kész" }
+      - { t: "Tessék", g: "here you are", lemma: "tessék" }
+      - { t: "itt", g: "here", lemma: "itt" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "tükör", g: "mirror", lemma: "tükör" }
+  - id: s10
+    hu: "Hm... Nem látok semmit. Hol van a szemüvegem?"
+    en: "Hm... I can't see anything. Where are my glasses?"
+    speaker: b
+    tokens:
+      - { t: "Hm", g: "hm", sound: true }
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "látok", g: "I see", lemma: "lát", parts: ["lát", "ok"] }
+      - { t: "semmit", g: "anything (object)", lemma: "semmi", parts: ["semmi", "t"] }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "szemüvegem", g: "my glasses", lemma: "szemüveg", parts: ["szemüveg", "em"] }
+  - id: s11
+    hu: "Itt van, tessék."
+    en: "Here they are."
+    speaker: a
+    tokens:
+      - { t: "Itt", g: "here", lemma: "itt" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "tessék", g: "here you are", lemma: "tessék" }
+  - id: s12
+    hu: "Köszönöm. Ó! Ez nagyon rövid!"
+    en: "Thank you. Oh! It's very short!"
+    speaker: b
+    tokens:
+      - { t: "Köszönöm", g: "I thank you", lemma: "köszön", parts: ["Köszön", "öm"] }
+      - { t: "Ó", g: "oh", lemma: "ó" }
+      - { t: "Ez", g: "this", lemma: "ez" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "rövid", g: "short", lemma: "rövid" }
+  - id: s13
+    hu: "Nem szép?"
+    en: "Isn't it nice?"
+    speaker: a
+    tokens:
+      - { t: "Nem", g: "not", lemma: "nem" }
+      - { t: "szép", g: "nice", lemma: "szép" }
+  - id: s14
+    hu: "De, nagyon szép! Hideg van ma. Hol van a sapkám?"
+    en: "Yes, it's very nice! It's cold today. Where's my hat?"
+    speaker: b
+    tokens:
+      - { t: "De", g: "yes, it is", lemma: "de" }
+      - { t: "nagyon", g: "very", lemma: "nagyon" }
+      - { t: "szép", g: "beautiful", lemma: "szép" }
+      - { t: "Hideg", g: "cold", lemma: "hideg" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "ma", g: "today", lemma: "ma" }
+      - { t: "Hol", g: "where", lemma: "hol" }
+      - { t: "van", g: "is", lemma: "van" }
+      - { t: "a", g: "the", lemma: "a" }
+      - { t: "sapkám", g: "my hat", lemma: "sapka", parts: ["sapká", "m"] }
+questions:
+  - id: q1
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What does the man want?"
+      options: [ "Short hair, but not too short", "Very short hair", "Long hair" ]
+      correctIndex: 0
+  - id: q2
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "What about the beard?"
+      options: [ "It must be short.", "It stays as it is.", "He has no beard." ]
+      correctIndex: 1
+  - id: q3
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he see nothing in the mirror?"
+      options: [ "It is dark.", "The mirror is small.", "He is not wearing his glasses." ]
+      correctIndex: 2
+  - id: q4
+    type: mcq
+    lang: { prompt: en, options: en }
+    payload:
+      prompt: "Why does he ask for his hat?"
+      options: [ "It is cold, and his hair is very short.", "He wants to cover his beard.", "The hat is new." ]
+      correctIndex: 0
+phrases:
+  - { n: 1, hu: "Rövid hajat kérek.", en: "I'd like short hair." }
+  - { n: 2, hu: "Csak egy kicsit.", en: "Just a little." }
+  - { n: 3, hu: "Jó így.", en: "It's fine like this." }
+  - { n: 4, hu: "Mit csinálunk ma?", en: "What are we doing today?" }

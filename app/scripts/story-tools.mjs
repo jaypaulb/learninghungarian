@@ -20,7 +20,7 @@ const CONTENT_DIR = process.env.CONTENT_DIR ?? 'content';
  * @param {{ slug: string, level: string, series: string, title: string, titleEn: string, position?: number }} story
  */
 export function newStory({ slug, level, series, title, titleEn, position = 0 }, contentDir = CONTENT_DIR) {
-  const shape = storySchema.innerType().shape;
+  const shape = storySchema.shape;
   const id = shape.id.parse(`story-${slug}`);
   if (!STORY_LEVELS.some((l) => l === level)) throw new Error(`--level must be one of ${STORY_LEVELS.join(', ')}`);
   if (!STORY_SERIES.some((s) => s === series)) throw new Error(`--series must be one of ${STORY_SERIES.join(', ')}`);

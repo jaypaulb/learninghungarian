@@ -1,0 +1,72 @@
+# A grammar guide page: docs/content-authoring.md, "Grammar guide pages".
+id: endings-that-look-alike
+title: "The castle’s, or they wait? Endings that look alike"
+summary: "Várnak can be they wait or the castle’s, and sírok can be I cry or graves. The words around it tell you which one it is."
+level: B2
+skill: wordplay
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Verbs”"
+  - "Kenesei, István, Vago, Robert & Fenyvesi, Anna: Hungarian (Routledge Descriptive Grammars)"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+lessons: [b2-humor-wordplay]
+related: [cases-at-a-glance, verb-endings-at-a-glance, plural-nouns]
+drill: drill-endings-that-look-alike
+# Sentences shown unquoted in the English below, for the native review queue.
+hungarianInEnglish:
+  - "A nyúl a répáért nyúl"
+blocks:
+  - type: prose
+    payload:
+      text: >-
+        Some endings have two jobs. On a noun, -nak and -nek mean to or for, or mark the owner; on
+        a verb they mean they. The ending -unk, -ünk is our on a noun and we on a verb. The plural
+        of a noun and the I form of a verb can look the same.
+  - type: prose
+    payload:
+      text: >-
+        So a word with two meanings, such as vár (castle, wait), can have two readings with its
+        ending as well: várnak, várunk. Várat is the castle as an object, or the verb keep
+        somebody waiting. Hungarians like to play with this: A nyúl a répáért nyúl (The rabbit
+        reaches for the carrot).
+  - type: prose
+    payload:
+      text: >-
+        To decide, look for a or az (the), a number or an adjective in front: after them the word
+        is usually a noun. Then ask what the sentence still needs. If it has no other verb, the
+        word is probably the verb.
+  - type: table
+    lang: [hu, en, hu, en]
+    payload:
+      headers: ["As a noun", "Meaning", "As a verb", "Meaning"]
+      handTyped: { why: "whole sentences, which forms cannot hold", reviewedBy: "codex (OpenAI)" }
+      audioColumns: [0, 2]
+      rows:
+        - ["A várnak nagy kapuja van.", "The castle has a big gate.", "A buszra várnak.", "They are waiting for the bus."]
+        - ["A mi várunk régi.", "Our castle is old.", "Mi itt várunk.", "We are waiting here."]
+        - ["Láttunk egy várat.", "We saw a castle.", "Péter megint várat minket.", "Péter is keeping us waiting again."]
+        - ["Itt régi sírok vannak.", "There are old graves here.", "Néha sírok.", "Sometimes I cry."]
+        - ["Nagy ez a terem.", "This hall is big.", "Itt sok alma terem.", "A lot of apples grow here."]
+  - type: example
+    payload:
+      hungarian: "A nyúl a répáért nyúl."
+      english: "The rabbit reaches for the carrot."
+  - type: example
+    payload:
+      hungarian: "A vár vár."
+      english: "The castle is waiting."
+  - type: example
+    payload:
+      hungarian: "Az ír ír."
+      english: "The Irish person is writing."
+  - type: callout
+    payload:
+      text: >-
+        The article can stand further away: a régi várnak a kapuja (the gate of the old castle).
+        Look at the whole group of words, not only at the word directly in front.

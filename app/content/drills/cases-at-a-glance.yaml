@@ -1,0 +1,133 @@
+id: drill-cases-at-a-glance
+title: "All the cases, mixed"
+skill: place-cases
+level: B1
+version: 1
+status: reviewed
+sources:
+  - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “The case system”"
+provenance:
+  authoredBy: "claude-opus-5-6"
+  validatedBy: "codex (OpenAI)"
+  validatedOn: "2026-12-28"
+  moeVerdict: "pass-with-fixes"
+frames:
+  - id: want-a-coffee
+    ask: choice
+    hu: "Kérek egy ___."
+    en: "I'd like a coffee."
+    options: ["kávét", "kávé", "kávéval"]
+    answer: "kávét"
+    why: "The object: -t."
+  - id: flowers-for-anna
+    ask: choice
+    hu: "Virágot veszek ___."
+    en: "I am buying flowers for Anna."
+    options: ["Annától", "Annának", "Annát"]
+    answer: "Annának"
+    why: "For somebody who gets something: -nak or -nek."
+  - id: by-bus
+    ask: choice
+    hu: "Reggel ___ megyek dolgozni."
+    en: "In the morning I go to work by bus."
+    options: ["busszal", "buszért", "buszt"]
+    answer: "busszal"
+    why: "What you travel by: -val or -vel."
+  - id: paid-for-coffee
+    ask: choice
+    hu: "Két eurót fizettem a ___."
+    en: "I paid two euros for the coffee."
+    options: ["kávénak", "kávéval", "kávéért"]
+    answer: "kávéért"
+    why: "In return for something: -ért."
+  - id: water-to-ice
+    ask: choice
+    hu: "A víz ___ vált."
+    en: "The water turned into ice."
+    options: ["jégként", "jéggé", "jégért"]
+    answer: "jéggé"
+    why: "Turning into: -vá or -vé, and the v becomes g here."
+  - id: as-far-as-station
+    ask: choice
+    hu: "A busz az ___ megy."
+    en: "The bus goes as far as the station."
+    options: ["állomáson", "állomásról", "állomásig"]
+    answer: "állomásig"
+    why: "As far as: -ig."
+  - id: as-a-cook
+    ask: choice
+    hu: "Péter ___ dolgozik."
+    en: "Péter works as a cook."
+    options: ["szakácsért", "szakácsként", "szakáccsal"]
+    answer: "szakácsként"
+    why: "As: -ként."
+  - id: speak-english
+    ask: choice
+    hu: "Beszélsz ___?"
+    en: "Do you speak English?"
+    options: ["angolul", "angolhoz", "angolért"]
+    answer: "angolul"
+    why: "A language you speak: -ul or -ül."
+  - id: milk-in-fridge
+    ask: choice
+    hu: "A tej a ___ van."
+    en: "The milk is in the fridge."
+    options: ["hűtőben", "hűtőbe", "hűtőből"]
+    answer: "hűtőben"
+    why: "Where, inside: -ban or -ben."
+  - id: milk-into-fridge
+    ask: choice
+    hu: "Beteszem a tejet a ___."
+    en: "I am putting the milk into the fridge."
+    options: ["hűtőből", "hűtőbe", "hűtőben"]
+    answer: "hűtőbe"
+    why: "Where to, inside: -ba or -be."
+  - id: money-out-of-bag
+    ask: choice
+    hu: "Kiveszem a pénzt a ___."
+    en: "I am taking the money out of the bag."
+    options: ["táskából", "táskáról", "táskától"]
+    answer: "táskából"
+    why: "Where from, inside: -ból or -ből."
+  - id: picture-on-wall
+    ask: choice
+    hu: "A kép a ___ van."
+    en: "The picture is on the wall."
+    options: ["falra", "falról", "falon"]
+    answer: "falon"
+    why: "Where, on a surface: -n, -on, -en or -ön."
+  - id: up-on-roof
+    ask: choice
+    hu: "Felmegyek a ___."
+    en: "I am going up onto the roof."
+    options: ["tetőre", "tetőn", "tetőről"]
+    answer: "tetőre"
+    why: "Where to, on a surface: -ra or -re."
+  - id: about-film
+    ask: choice
+    hu: "Erről a ___ sokat hallottam."
+    en: "I have heard a lot about this film."
+    options: ["filmről", "filmből", "filmtől"]
+    answer: "filmről"
+    why: "About: -ról or -ről."
+  - id: key-with-anna
+    ask: choice
+    hu: "A kulcs ___ van."
+    en: "The key is with Anna."
+    options: ["Annába", "Annánál", "Annához"]
+    answer: "Annánál"
+    why: "With a person, at their place: -nál or -nél."
+  - id: to-the-doctor
+    ask: choice
+    hu: "Holnap az ___ megyek."
+    en: "I am going to the doctor tomorrow."
+    options: ["orvosra", "orvoshoz", "orvosba"]
+    answer: "orvoshoz"
+    why: "Going to a person: -hoz, -hez or -höz."
+  - id: present-from-anna
+    ask: choice
+    hu: "Ezt az ajándékot ___ kaptam."
+    en: "I got this present from Anna."
+    options: ["Annáról", "Annától", "Annából"]
+    answer: "Annától"
+    why: "From a person: -tól or -től."
