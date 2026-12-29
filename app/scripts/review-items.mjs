@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { relative } from 'node:path';
 import { audioId, audioUrlFor, PAIR_VOICES } from './audio-lib.mjs';
 import { usualItem } from './dict/review-usual.mjs';
+import { clipUrl } from './clip-url.mjs';
 import { hasVoice } from './audio-manifest.mjs';
 
 const LEVEL = /(?:^|\/)([ABC][12])\//;
@@ -59,7 +60,7 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
       level: doc?.level ?? doc?.tier ?? LEVEL.exec(file)?.[1] ?? null,
       hu,
       en: s.en ?? null,
-      audio_url: voice ? audioUrlFor(hu, voice) : null,
+      audio_url: voice ? clipUrl(manifest, audio, voice) : null,
       content_hash: wordingHash(hu, s.en),
       on_page: !s.offPage
     };
@@ -77,7 +78,7 @@ export function reviewRows(type, docs, { contentDir, manifest }) {
         level: c.level,
         hu: c.text,
         en: c.en,
-        // The address is made from the text and cached for 30 days: without `v`, an older take could be heard in place of this file.
+        // The address is made from the text and cached for a year: without `v`, an older take could be heard in place of this file.
         audio_url: `${audioUrlFor(c.text, clip.voice)}?v=${clip.sha256.slice(0, 12)}`,
         content_hash: clip.sha256,
         on_page: true

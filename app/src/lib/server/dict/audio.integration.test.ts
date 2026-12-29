@@ -1,7 +1,7 @@
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { addClip } from '../../../../scripts/audio-manifest.mjs';
+import { addClip, loadManifest } from '../../../../scripts/audio-manifest.mjs';
 import { audioId } from '../../../../scripts/audio-lib.mjs';
 import { FIRST_EXAMPLES, link } from '../../../../scripts/dict/build-audio.mjs';
 import { coverage } from '../../../../scripts/dict/coverage.mjs';
@@ -57,7 +57,8 @@ describe.skipIf(!process.env.DATABASE_URL)('dictionary audio', () => {
     expect(first.map((r) => r.hu)).toEqual([(await examplesFor(word, 1))[0].hu]);
 
     const media = await wordMedia([word, other]);
-    expect(media[word].audio).toEqual({ src: `/audio/commons/${audioId('alma')}.mp3`, credit: { author: 'Jane', licence: 'CC0', sourceUrl: 's' } });
+    const take = loadManifest()[audioId('alma')].files.find((file) => file.voice === 'commons')!;
+    expect(media[word].audio).toEqual({ src: `/audio/commons/${audioId('alma')}.mp3?v=${take.sha256.slice(0, 12)}`, credit: { author: 'Jane', licence: 'CC0', sourceUrl: 's' } });
     expect(media[word].example).toMatchObject({ hu: example, audio: `/audio/n/${audioId(example)}.mp3` });
     expect(media[other]).toBeUndefined();
 

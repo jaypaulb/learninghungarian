@@ -1,6 +1,6 @@
 <script lang="ts">
   import Meta from '$lib/seo/Meta.svelte';
-  import { OFFLINE } from '$lib/features';
+  import { OFFLINE, OFFLINE_REVIEWS, isSwitchedOff } from '$lib/features';
   let { data } = $props();
 </script>
 
@@ -46,8 +46,9 @@
       <li>If you add a passkey: the name you gave it, its public key and identifier, how your browser reaches it, how often it has been used if the device counts that, and when it was added and last used. Your fingerprint, face or screen lock never leaves your device. While you add or use one, we keep a random number for five minutes, and clear it away the next time anyone uses a passkey.</li>
       <li>If you create recovery codes: a scrypt hash of each, and when it was used. We cannot show you the codes again. After you use one, a cookie lets you choose a new password for 15 minutes.</li>
       <li>Before you change passkeys or recovery codes we ask for your password or a passkey again. A cookie remembers that for 10 minutes. If you ask us for a new password, setting it signs you out everywhere and removes your passkeys and recovery codes, so that anyone else who had got in is locked out.</li>
+      {#if !isSwitchedOff('/classes')}<li>Classes are for ages 16 and up. We store the teacher, class name, private join code, assigned lessons and stories and due dates. The code is left out of downloads. We store your membership and the nickname you choose. Your teacher sees only that nickname, completion and first-try accuracy for work assigned to the class, including earlier results. Leaving removes your membership and ends access. Deleting your account removes your memberships and any classes you teach, including their assignments and member lists.</li>{/if}
       <li>Your progress: which lessons you opened, completed, and the result of each answer, in lessons, in practice drills, about stories, in a story’s dictation and in the topic quizzes for the cultural knowledge exam. For a dictation and a topic quiz the answer you gave is kept too, also what you typed. Individual answers are stored, with the time you gave them, so that review scheduling and progress can be worked out.</li>
-      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.</li>
+      <li>Your review schedule for each word, and every review of it: when, and how well you knew it, and whether a word you keep getting wrong has been set aside.{#if OFFLINE_REVIEWS} We keep the schedule before each review so we can put delayed answers in order.{/if}</li>
       <li>The words and phrases you have added to your review, the words you have marked as known, and, for a word you have met or looked up while reading, how many times and in which meaning.</li>
       <li>Not a text you paste to read. It is analysed by this site’s own language service on this site’s own server. It is not sent to any outside company or AI provider, not stored and not logged.</li>
       <li>Each story you open: whether you have finished it, how far you got, and when you first finished it.</li>
@@ -63,7 +64,23 @@
     </ul>
     <p>
       We do not sell data, show ads or track you across other sites. You can download everything we
-      hold except what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
+      hold except {#if !isSwitchedOff('/classes')}private class codes and {/if}what proves who you are when you sign in (your password’s hash, sessions, passkeys and recovery codes), or delete your account and all of it (except what a reviewer’s list entry above says stays), on your <a href="/account" class="text-teal-700 underline">account page</a>.
+    </p>
+  </section>
+
+  <section id="backups" class="mt-8 space-y-3 leading-relaxed">
+    <h2 class="text-lg font-semibold text-slate-800">Backups</h2>
+    <p>
+      Every night we copy the database, so that a fault does not lose your progress. That copy is encrypted before it goes to
+      a storage company, which cannot read it. We keep the last 14 nightly copies and eight weekly ones, and a copy we
+      remove stays in the storage company’s trash for about a month.
+    </p>
+    <p>
+      The server the site runs on is also backed up as a whole, with everything else on it: snapshots on the server, a
+      nightly copy on a second machine of the site’s owner, and nightly copies with the same storage company, some of them
+      not encrypted by us. A copy of the database is also made before each update of the site and kept the same way. These
+      routines keep data for months and have no removal date of their own for one account. So what you delete is gone from
+      the site at once, but can remain in a backup for a year or longer. We use copies only to repair the site.
     </p>
   </section>
 
@@ -100,7 +117,7 @@
     {#if OFFLINE}<p>
       Your browser keeps this site’s own scripts, fonts and icons. It keeps a lesson or a story only if you press “Save for
       offline”: the page as you saw it, which includes your email address if you were signed in, its recordings and pictures, and the
-      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>. Pages saved in one account are never
+      <a href="/offline" class="text-teal-700 underline">list of what you saved</a>.{#if OFFLINE_REVIEWS} Saving Review includes the cards and their schedules.{/if} Pages saved in one account are never
       shown to another, and are removed when another account signs in. What you save without an account becomes the
       account’s that signs in next.
     </p>{/if}
@@ -144,6 +161,11 @@
       {:else}
         Signed in, your recording is turned into text by a speech model running on this site’s own server.
         The recording is not kept; only the result is saved.
+      {/if} {#if data.pronunciation}When you say a word in the sound drills, that recording is not turned into text. It goes
+        only to a second speech model on this site’s own server, which listens to one sound and may give you a hint. The
+        recording of a speaking exercise goes there too, beside being turned into text. The second model keeps no
+        recording, and we do not save the hint. The one exception: if you press “Report this hint” and send the form, what
+        the hint said (the word, the sound, and which exercise it was) is saved with your report.
       {/if} In conversation practice, your lines, as you send them, and the lines before
       them are sent to the same AI provider to play the other person and to write your feedback (the same
       goes for your lines in the speaking part of a mock exam), so

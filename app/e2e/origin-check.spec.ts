@@ -182,6 +182,25 @@ async function word(path: string, more: Record<string, unknown> = {}) {
   return learner(path, { entryId, ...more });
 }
 
+async function classCase(action: 'assign' | 'preview' | 'join' | 'leave' | 'replaceCode' | 'removeMember'): Promise<Case> {
+  const teacher = await learner('/classes?/create', form({ name: 'Evening class' }), 303);
+  await own(teacher);
+  const { id } = (await exported(teacher.headers!)).classes[0];
+  const path = '/classes?/' + action;
+  if (action === 'assign')
+    return { ...teacher, path, body: form({ classId: id, item: 'lesson:a1-alphabet', due: '2030-01-15' }) };
+  const codes = () => sql('SELECT join_code AS code FROM classes WHERE id = $1', [id]);
+  if (action === 'replaceCode') return { ...teacher, path, body: form({ classId: id }), state: codes };
+  const [{ code }] = await codes();
+  const member = await learner(path, form({ code, classId: id, nickname: 'Sam', agree: 'yes' }), 303);
+  if (action === 'preview')
+    return { ...member, ok: 200, answers: async (res) => expect(await res.text()).toContain('Evening class') };
+  if (action === 'leave' || action === 'removeMember') await own({ ...member, path: '/classes?/join' });
+  if (action === 'removeMember')
+    return { ...teacher, path, body: form({ classId: id, nickname: 'Sam' }), state: member.state };
+  return member;
+}
+
 const EXAM = '/exams/sample-how-it-works/run';
 
 /** An exam that is being sat: in its first section, or with that one handed in and `begun` or not the next. */
@@ -238,6 +257,21 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
       body.append('audio', new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/webm' }), 'speech.webm');
       body.append('exerciseId', 'a1-alphabet-ex10');
       return learner('/api/speech', body);
+    }
+  ],
+  [
+    '/api/pronounce',
+    async () => {
+      const body = new FormData();
+      const recording = readFileSync(new URL('./fixtures/recording/silence.webm', import.meta.url));
+      body.append('audio', new Blob([new Uint8Array(recording)], { type: 'audio/webm' }), 'speech.webm');
+      body.append('word', 'bal');
+      body.append('other', 'bál');
+      return {
+        ...(await learner('/api/pronounce', body)),
+        state: nothing,
+        answers: async (res) => expect(await res.json()).toEqual({ other: true })
+      };
     }
   ],
   [
@@ -326,6 +360,13 @@ const CASES: [name: string, make: () => Promise<Case>][] = [
   ],
   ['/session', () => learner('/session', { segments: [[Date.now() - 60_000, Date.now()]] })],
   ['/?/minutes', () => learner('/?/minutes', form({ minutes: '10' }))],
+  ['/classes?/create', () => learner('/classes?/create', form({ name: 'Morning class' }), 303)],
+  ['/classes?/assign', () => classCase('assign')],
+  ['/classes?/preview', () => classCase('preview')],
+  ['/classes?/join', () => classCase('join')],
+  ['/classes?/replaceCode', () => classCase('replaceCode')],
+  ['/classes?/removeMember', () => classCase('removeMember')],
+  ['/classes?/leave', () => classCase('leave')],
   ['/account?/delete', () => learner('/account?/delete', form({}), 303)],
   ['/account?/goal', () => learner('/account?/goal', form({ minutes: '20' }), 200)],
   [

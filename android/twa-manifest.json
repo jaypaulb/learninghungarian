@@ -1,0 +1,27 @@
+{
+  "packageId": "cc.nyolc.magyarul",
+  "host": "magyarul.nyolc.cc",
+  "name": "Magyarul: learn Hungarian",
+  "launcherName": "Magyarul",
+  "display": "standalone",
+  "themeColor": "#0f766e",
+  "themeColorDark": "#0f766e",
+  "navigationColor": "#f5f5f4",
+  "navigationColorDark": "#000000",
+  "backgroundColor": "#f5f5f4",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://magyarul.nyolc.cc/icons/icon-512.png",
+  "maskableIconUrl": "https://magyarul.nyolc.cc/icons/maskable-512.png",
+  "webManifestUrl": "https://magyarul.nyolc.cc/manifest.webmanifest",
+  "fullScopeUrl": "https://magyarul.nyolc.cc/",
+  "signingKey": { "path": "upload-keystore.jks", "alias": "upload" },
+  "appVersion": "1",
+  "appVersionCode": 1,
+  "splashScreenFadeOutDuration": 300,
+  "shortcuts": [],
+  "fallbackType": "customtabs",
+  "fingerprints": [
+    { "name": "upload", "value": "A9:41:C4:D6:64:57:30:EE:CD:B3:FC:9C:1A:DF:7A:E5:B3:E7:AD:85:06:43:ED:AD:50:44:7F:99:BA:FA:DF:6B" }
+  ]
+}

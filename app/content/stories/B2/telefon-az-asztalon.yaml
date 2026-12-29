@@ -4,7 +4,7 @@ titleEn: "The phone on the table"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -67,6 +67,7 @@ sentences:
   - id: s4
     hu: "Az ötlet Horváth Klárától származik, aki tizenöt éve vezeti a kávézót."
     en: "The idea comes from Klára Horváth, who has been running the café for fifteen years."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "ötlet", g: "idea", lemma: "ötlet" }
@@ -98,6 +99,7 @@ sentences:
   - id: s6
     hu: "„Egy szombaton körülnéztem: huszonkét vendégem volt, és egyetlen hangot sem hallottam” – meséli."
     en: "\"One Saturday I looked round: I had twenty-two guests, and I couldn't hear a single sound,\" she says."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "szombaton", g: "on a Saturday", lemma: "szombat", parts: ["szombat", "on"] }
@@ -160,6 +162,7 @@ sentences:
   - id: s10
     hu: "Klára aznap este elővette a nagymamája régi kosarait, és hétfőn kitette őket az asztalokra."
     en: "That evening Klára got out her grandmother's old baskets, and on Monday she put them on the tables."
+    paragraph: true
     tokens:
       - { t: "Klára", g: "Klára", name: true }
       - { t: "aznap", g: "that day", lemma: "aznap" }
@@ -207,6 +210,7 @@ sentences:
   - id: s13
     hu: "„Az emberek elfelejtették, milyen az, amikor valaki rájuk figyel” – mondja Klára."
     en: "\"People have forgotten what it's like when somebody pays attention to them,\" says Klára."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "emberek", g: "people", lemma: "ember", parts: ["ember", "ek"] }
@@ -253,6 +257,7 @@ sentences:
   - id: s16
     hu: "Az egyik sarokban azonban ül valaki, akinek a telefonja sohasem kerül a kosárba."
     en: "In one corner, however, sits somebody whose phone never ends up in the basket."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egyik", g: "one", lemma: "egyik" }
@@ -315,6 +320,7 @@ sentences:
   - id: s20
     hu: "Néha persze a telefon rosszul érti a szavakat, és ezen az egész asztal jól szórakozik."
     en: "Sometimes, of course, the phone misunderstands the words, and the whole table has a good laugh at that."
+    paragraph: true
     tokens:
       - { t: "Néha", g: "sometimes", lemma: "néha" }
       - { t: "persze", g: "of course", lemma: "persze" }
@@ -354,6 +360,7 @@ sentences:
   - id: s22
     hu: "Eleinte minden héten meg kellett hallgatnia, hogy milyen udvariatlan."
     en: "At first he had to listen every week to how rude he was."
+    paragraph: true
     tokens:
       - { t: "Eleinte", g: "at first", lemma: "eleinte" }
       - { t: "minden", g: "every", lemma: "minden" }
@@ -408,6 +415,7 @@ sentences:
   - id: s26
     hu: "Tamás szerint nem a telefon a baj, hanem az, hogy túl gyorsan ítélünk."
     en: "In Tamás's view the trouble is not the phone but that we judge too quickly."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "szerint", g: "according to", lemma: "szerint" }
@@ -473,6 +481,7 @@ sentences:
   - id: s30
     hu: "Klárát először bántotta, hogy Tamás nem szereti a kosarait."
     en: "At first it hurt Klára that Tamás did not like her baskets."
+    paragraph: true
     tokens:
       - { t: "Klárát", g: "Klára (object)", name: true }
       - { t: "először", g: "first", lemma: "először" }
@@ -537,6 +546,7 @@ sentences:
   - id: s34
     hu: "Ma már minden kosár mellett egy kis tábla is áll."
     en: "Today there is also a little sign beside every basket."
+    paragraph: true
     tokens:
       - { t: "Ma", g: "today", lemma: "ma" }
       - { t: "már", g: "by now", lemma: "már" }
@@ -580,6 +590,7 @@ sentences:
   - id: s37
     hu: "De vajon ki dönti el, hogy éppen melyik igaz?"
     en: "But who decides which of the two is true at a given moment?"
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "vajon", g: "I wonder", lemma: "vajon" }
@@ -622,6 +633,7 @@ sentences:
   - id: s40
     hu: "Tamás pedig néha leteszi a telefont, és csak nézi az embereket."
     en: "And Tamás sometimes puts his phone down and just looks at people."
+    paragraph: true
     tokens:
       - { t: "Tamás", g: "Tamás", name: true }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -666,6 +678,7 @@ sentences:
   - id: s43
     hu: "Beszélgetésünk végén mindketten a mi telefonunkra néztek, amely végig az asztalon feküdt."
     en: "At the end of our conversation they both looked at our phone, which had been lying on the table the whole time."
+    paragraph: true
     tokens:
       - { t: "Beszélgetésünk", g: "of our conversation", lemma: "beszélgetés", parts: ["Beszélgetés", "ünk"] }
       - { t: "végén", g: "at its end", lemma: "vég", parts: ["vég", "é", "n"] }
@@ -694,6 +707,7 @@ sentences:
   - id: s45
     hu: "„Mindenki ezt mondja” – felelte Klára, és elvitte előlünk a süteményt."
     en: "\"That's what everybody says,\" answered Klára, and she took the cake away from in front of us."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }

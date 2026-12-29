@@ -12,8 +12,12 @@ const inDays = (days: number) => new Date(Date.now() + days * 864e5).toISOString
 test('every exam page says it is not legal advice, when it was checked, and links the official pages', async ({ page }) => {
   for (const slug of PAGES) {
     await page.goto(`/exams/about/${slug}`);
-    await expect(page.getByTestId('checked')).toHaveText('Last checked 28 December 2026. This page is a study aid, not legal advice.');
+    await expect(page.getByTestId('checked')).toHaveText('Last checked 29 December 2026. This page is a study aid, not legal advice.');
     await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
+    if (slug === 'cultural-knowledge' || slug === 'which-exam') {
+      await expect(page.getByRole('link', { name: 'Official page: the cultural knowledge exam (in Hungarian)' }).first())
+        .toHaveAttribute('href', 'https://oif.gov.hu/tajekoztatok-magyar-kulturalis-ismereti-vizsga');
+    }
     await expectNoA11yViolations(page);
   }
   await page.goto('/exams/about/ecl');

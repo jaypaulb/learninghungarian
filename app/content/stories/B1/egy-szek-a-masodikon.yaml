@@ -4,7 +4,7 @@ titleEn: "A chair on the second floor"
 level: B1
 series: budapest
 position: 51
-version: 2
+version: 4
 status: reviewed
 minutes: 6
 newWords: ["lakó", "gyűlés", "lift", "szavaz", "udvar"]
@@ -56,6 +56,7 @@ sentences:
   - id: s3
     hu: "Hatkor csak David ül az udvaron, egy listával a kezében. Negyed hétkor megérkezik Ádám."
     en: "At six only David is sitting in the courtyard, with a list in his hand. At a quarter past six Ádám arrives."
+    paragraph: true
     tokens:
       - { t: "Hatkor", g: "at six", lemma: "hat", parts: ["Hat", "kor"] }
       - { t: "csak", g: "only", lemma: "csak" }
@@ -72,13 +73,19 @@ sentences:
       - { t: "megérkezik", g: "arrives", lemma: "megérkezik", parts: ["megérkez", "ik"] }
       - { t: "Ádám", g: "Ádám", name: true }
   - id: s4
-    hu: "– Hol vannak a többiek? – Nincs baj, hatra hívtak minket. Tehát fél hétkor kezdünk."
-    en: "\"Where are the others?\" \"Don't worry, they asked us to come at six. So we'll start at half past six.\""
+    hu: "– Hol vannak a többiek?"
+    en: "\"Where are the others?\""
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "vannak", g: "they are", lemma: "van", parts: ["van", "nak"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "többiek", g: "others", lemma: "többi", parts: ["többi", "ek"] }
+  - id: s24
+    hu: "– Nincs baj, hatra hívtak minket. Tehát fél hétkor kezdünk."
+    en: "\"Don't worry, they asked us to come at six. So we'll start at half past six.\""
+    paragraph: true
+    tokens:
       - { t: "Nincs", g: "there is no", lemma: "nincs" }
       - { t: "baj", g: "trouble", lemma: "baj" }
       - { t: "hatra", g: "for six", lemma: "hat" }
@@ -91,6 +98,7 @@ sentences:
   - id: s5
     hu: "Fél hétkor tényleg ott van az egész ház. Péter áll fel először. – Kedves lakók! A liftről szeretnék beszélni."
     en: "At half past six the whole building really is there. Péter is the first to stand up. \"Dear residents! I'd like to talk about the lift.\""
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half", lemma: "fél" }
       - { t: "hétkor", g: "at seven (half past six)", lemma: "hét", parts: ["hét", "kor"] }
@@ -113,6 +121,7 @@ sentences:
   - id: s6
     hu: "– Én pedig a biciklikről! – mondja egy néni az elsőről. – Megint a lépcső előtt állnak!"
     en: "\"And I'd like to talk about the bicycles!\" says an old lady from the first floor. \"They're in front of the stairs again!\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "pedig", g: "and", lemma: "pedig" }
@@ -131,6 +140,7 @@ sentences:
   - id: s7
     hu: "– Ez nem ide tartozik – mondja Péter udvariasan."
     en: "\"That's beside the point,\" says Péter politely."
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -142,6 +152,7 @@ sentences:
   - id: s8
     hu: "– És ki eszi meg a virágaimat? – kérdezi László. Mindenki Kati néni macskájára néz."
     en: "\"And who is eating my flowers?\" asks László. Everybody looks at Auntie Kati's cat."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "ki", g: "who", lemma: "ki" }
@@ -159,6 +170,7 @@ sentences:
   - id: s9
     hu: "Egy óráig beszélnek a biciklikről, a virágokról és a kapuról, amely mindig nyitva van."
     en: "For an hour they talk about the bicycles, the flowers, and the gate, which is always open."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "óráig", g: "for an hour", lemma: "óra", parts: ["órá", "ig"] }
@@ -177,6 +189,7 @@ sentences:
   - id: s10
     hu: "Végül David felteszi a kezét. – Elnézést! És a lift?"
     en: "In the end David puts up his hand. \"Excuse me! And the lift?\""
+    paragraph: true
     tokens:
       - { t: "Végül", g: "in the end", lemma: "végül" }
       - { t: "David", g: "David", name: true }
@@ -190,6 +203,7 @@ sentences:
   - id: s11
     hu: "– Persze, a lift! – mondja Péter. – Szavazzunk! Ki van mellette?"
     en: "\"Of course, the lift!\" says Péter. \"Let's vote! Who is in favour?\""
+    paragraph: true
     tokens:
       - { t: "Persze", g: "of course", lemma: "persze" }
       - { t: "a", g: "the", lemma: "a" }
@@ -203,6 +217,7 @@ sentences:
   - id: s12
     hu: "Nyolc kéz megy fel. Kati néni keze nem."
     en: "Eight hands go up. Auntie Kati's hand does not."
+    paragraph: true
     tokens:
       - { t: "Nyolc", g: "eight", lemma: "nyolc" }
       - { t: "kéz", g: "hand", lemma: "kéz" }
@@ -215,6 +230,7 @@ sentences:
   - id: s13
     hu: "– Kati néni, maga is a harmadikon lakik! – csodálkozik Péter. – Nem nehéz a táskája?"
     en: "\"Auntie Kati, you live on the third floor too!\" says Péter in surprise. \"Isn't your bag heavy?\""
+    paragraph: true
     tokens:
       - { t: "Kati", g: "Kati", name: true }
       - { t: "néni", g: "Auntie (to an older woman)", lemma: "néni" }
@@ -232,6 +248,7 @@ sentences:
   - id: s14
     hu: "– De, nehéz – mondja Kati néni halkan. – Tudják, mi történik most? Aki a negyedikre megy, az én ajtóm előtt megy el."
     en: "\"Yes, it is,\" says Auntie Kati quietly. \"Do you know what happens now? Everybody going up to the fourth passes my door.\""
+    paragraph: true
     tokens:
       - { t: "De", g: "yes (it is)", lemma: "de" }
       - { t: "nehéz", g: "heavy", lemma: "nehéz" }
@@ -290,6 +307,7 @@ sentences:
   - id: s17
     hu: "Csend van az udvaron. Péter lassan leül. – Igaza van – mondja."
     en: "There is silence in the courtyard. Péter slowly sits down. \"You're right,\" he says."
+    paragraph: true
     tokens:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "van", g: "is", lemma: "van" }
@@ -304,6 +322,7 @@ sentences:
   - id: s18
     hu: "David a listájára néz. Tíz okot írt fel, hogy miért jó a lift, de erre nem gondolt."
     en: "David looks at his list. He wrote down ten reasons why a lift is good, but he did not think of this."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -325,6 +344,7 @@ sentences:
   - id: s19
     hu: "– A lift sokba kerül, és ma nem döntünk róla – mondja László. – De én hetvenkilenc éves vagyok. Nekem egy szék is elég a másodikon."
     en: "\"A lift is a lot of money, and we won't decide about it today,\" says László. \"But I'm seventy-nine. A chair on the second floor is enough for me.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "lift", g: "lift", lemma: "lift" }
@@ -352,6 +372,7 @@ sentences:
   - id: s20
     hu: "– Ki van a szék mellett? – kérdezi Péter. Minden kéz a levegőben van."
     en: "\"Who is in favour of the chair?\" asks Péter. Every hand is in the air."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "van", g: "is", lemma: "van" }
@@ -368,6 +389,7 @@ sentences:
   - id: s21
     hu: "– Akkor a gyűlésnek vége! – mondja Péter. Fél kilenc van, és minden lakó éhes."
     en: "\"Then the meeting is over!\" says Péter. It is half past eight, and every resident is hungry."
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "a", g: "the", lemma: "a" }
@@ -385,6 +407,7 @@ sentences:
   - id: s22
     hu: "Másnap egy kényelmes, piros szék áll a második emeleten. Délután David felfelé megy három táskával, és nagyon szeretne leülni."
     en: "The next day a comfortable red chair is standing on the second floor. In the afternoon David is going up with three bags, and he would very much like to sit down."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "egy", g: "a", lemma: "egy" }

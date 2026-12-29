@@ -12,7 +12,7 @@
 
 <Meta
   title="Curriculum · Magyarul"
-  description="Every lesson of the free Hungarian course, from the alphabet to B2, with a checkpoint for each level."
+  description="Every lesson of the free Hungarian course, with a checkpoint for each level from A1 to B2."
   path="/learn"
   jsonLd={{
     '@type': 'Course',
@@ -68,7 +68,7 @@
             {#each mod.lessons as lesson}
               <li class="flex items-center justify-between gap-3 py-3">
                 <span>
-                  <a href="/learn/{lesson.id}" class="text-teal-700 hover:underline">{lesson.title}</a>
+                  <a href="/learn/{lesson.id}" class="max-md:inline-flex max-md:min-h-11 max-md:items-center text-action hover:underline">{lesson.title}</a>
                   {#if lesson.progress === 'completed'}<span class="ml-1 text-success" title="completed">✓<span class="sr-only">completed</span></span>
                   {:else if lesson.progress === 'in_progress'}<span class="ml-1 text-warning-strong" title="in progress">…<span class="sr-only">in progress</span></span>{/if}
                 </span>

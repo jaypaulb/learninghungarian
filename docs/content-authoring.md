@@ -85,6 +85,7 @@ Never present our cultural exam's question types or points per question as the o
 - `sources`: by a short key, the `title` and `url` of each page or document the questions were checked in. For the official study guide add the page, `#page=12`.
 - `questions`: 20, with the ids `<topic>-01` to `<topic>-20`; learners' answers are kept by id, so a replacement asks about the same fact where it can. An item has the shape of a mock exam's (above) and also `sources`, the keys of its own sources, and `payload.translation`, the English of the question and its choices, shown at a tap. Questions 01 to 10 are only in the quiz; 11 to 20 are also in the mocks. In both halves the first five give 2 points and the other five 3.
 - The mocks are `content/exams/cultural/mock-<n>.yaml`. Their one section has `fromBank`, a list of question ids, in place of `parts`: two of each topic, 30 points, and no question in two mocks (`src/lib/server/content/cultural-mocks.test.ts`). A question of a mock is part of it: when one changes, raise the `version` of its topic and of that mock.
+- In an `explanation` (of a topic question or an exam item), put backticks around quoted Hungarian, inside any quotation marks: ``Vienna is '`Bécs`' in Hungarian.`` The page shows the text without them and a screen reader says that part in Hungarian. Mark words, phrases, titles of works, quoted lines and endings; not names of people and places, and not a title in another language. An unmatched backtick fails the content check.
 - Write our own questions from the facts. Never copy or closely rephrase the official samples or the study guide. Ask nothing that changes with an election, and open every source again before a fact changes. A question whose fact no source confirms is replaced.
 
 ## Writing tasks
@@ -225,6 +226,7 @@ frames:
 - `npm run audio:commons -- --bundle <name>` adds the Wikimedia Commons recording of a word where the dictionary links one, as the voice `commons`, with its author, licence and address. It needs `COMMONS_USER_AGENT`, a client name with a contact address: Wikimedia refuses a client without one.
 - **Only clips a native speaker has confirmed are ever played.** A word is used once three of its voices are confirmed (`MIN_VOICES` in `items.ts`), and a pair once both its words are. A round always has 20 questions: with few pairs open they come round again, in other voices, but only after every question has been asked. An answer still counts if a clip loses its confirmation while the learner is in the round. Until a drill has a pair, the hub and its page say “Being checked by native speakers”. See [Native review](#native-review).
 - In a `same` item the two clips are always of two different voices, so that the voice does not give the answer away.
+- **"Say it".** After an `ask: hear` question the learner can say the word, if the pronunciation service is on and judges the sound in which the pair differs (a setting of `services/pron`; for single words `e`/`é` and `s`/`sz` unless changed). It uses the pair's confirmed clips and needs nothing in the file. It is a hint: nothing is marked or stored.
 - The refs are `drill:<drill>:<frame>:<word>-<word>-<played word>` and `…-same` or `…-different`.
 
 ### Word order: tiles to arrange
@@ -491,6 +493,25 @@ blocks:
         pair of endings, -ba and -be, without the n.
 ```
 
+## Word times for read-along
+
+The story reader outlines the word being said, in the clips whose words have been timed. The others highlight their sentence only.
+
+```bash
+cd app
+npm run audio:timings -- --story <id> --dry-run       # or <id>:<sentence id>, or --all
+ELEVENLABS_API_KEY="$(pass show elevenlabs/claude-code-api-key | head -n 1)" npm run audio:timings -- --story <id>
+```
+
+- Times come from ElevenLabs forced alignment of the finished clip (billed by its length, about 21.7 credits a minute), so they fit the 300 ms of silence at its start. Run it after `audio:qa`, when the take is final.
+- They are kept in `app/audio-timings/<bundle>.json` and **committed to git**. `audio:push`, `audio:pull` and the manifest are unaffected.
+- Each entry names the checksum of the clip it was made from. A clip bought again loses its highlighting until it is timed again; `audio:verify` lists such entries.
+- The server sends a clip's times only when the checksum they were made from equals the one in `audio-manifest.json`, without reading any clip: the clips may live on another host (`PUBLIC_AUDIO_BASE_URL`). That a browser or saved page never plays an older take under the same name relies on every clip's address changing with its bytes (package X05).
+- A clip with times that make no sense (not finite, negative, starts not strictly rising, an end before its start or after the next start, not one start and end for each word) plays with its sentence highlighted only; the content import and `audio:verify` name such records, and running `audio:timings` again times the clip afresh.
+- A timing file that does not parse costs its own clips their highlighting and no story fails for it, but `audio:timings` stops on it: restore it from git (`audio:verify` names the file).
+- A clip whose words cannot be found in the alignment (mostly digits) is left without times.
+- The text-to-speech "with timestamps" endpoint is not used: on ten sentences it counted the pause before a word as part of it, up to 0.5 s early (issue 196).
+
 ## Citing sources
 
 Cite the book and, only where its published table of contents confirms it, a chapter by its title; `content:qa` refuses a section, page, chapter or unit number that is not listed, with where it was seen, in `app/content/verified-citations.txt`.
@@ -580,6 +601,24 @@ blocks: [...]            # teaching content, see below
 srsItems: [...]          # spaced-repetition atoms, see below
 exercises: [...]         # practice, see below
 ```
+
+### Links (what comes after the lesson)
+
+```yaml
+links:                   # optional, and each kind is optional
+  stories: [story-halat-kerek]
+  grammar: [accusative]
+  drills: [drill-accusative]
+  scenarios: [a1-coffee]
+```
+
+They become the cards of “Keep going” after the last exercise, in this order. A kind without a link, or whose
+area is switched off, has no card. Each entry is the `id` in the target's file. The import refuses an unknown
+id, and in a published lesson one that is a draft or retired: before you take such a page down, remove the
+links to it. Which links each lesson has, and why, is in [lesson-links.md](lesson-links.md): keep its row in step
+(a test compares them). Links are not part of the hashed content, so changing them needs no `version` bump. The import
+also refuses a drill of [sound pairs](#sound-pairs-which-of-two-words): it stays closed until native speakers
+have confirmed its clips.
 
 ### Blocks (teaching content, rendered in order)
 

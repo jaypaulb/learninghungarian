@@ -4,7 +4,7 @@ titleEn: "The little cockerel's diamond halfpenny"
 level: B1
 series: classics
 position: 2
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["kiskakas", "félkrajcár", "gyémánt", "császár", "szolga", "kút", "méh", "has"]
@@ -39,6 +39,7 @@ sentences:
   - id: s2
     hu: "Egy nap a kiskakas az út mellett keresett magának ebédet, és valami fényeset talált. Egy gyémánt félkrajcár volt!"
     en: "One day the little cockerel was looking for some lunch by the road, and he found something shiny. It was a diamond halfpenny!"
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "nap", g: "day", lemma: "nap" }
@@ -61,6 +62,7 @@ sentences:
   - id: s3
     hu: "– Kukurikú! – kiáltotta boldogan. – Ezt hazaviszem az öregasszonynak!"
     en: "\"Cock-a-doodle-doo!\" he cried happily. \"I'll take this home to the old woman!\""
+    paragraph: true
     tokens:
       - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
@@ -72,6 +74,7 @@ sentences:
   - id: s4
     hu: "Éppen arra járt a császár. Három szobája volt tele pénzzel, de neki ez sem volt elég."
     en: "The emperor was just passing that way. He had three rooms full of money, but even that was not enough for him."
+    paragraph: true
     tokens:
       - { t: "Éppen", g: "just", lemma: "éppen" }
       - { t: "arra", g: "that way", lemma: "az" }
@@ -90,8 +93,9 @@ sentences:
       - { t: "volt", g: "was", lemma: "van" }
       - { t: "elég", g: "enough", lemma: "elég" }
   - id: s5
-    hu: "– Add ide azt a félkrajcárt, kiskakas! – Nem adom! Te gazdag vagy, mi pedig szegények vagyunk."
-    en: "\"Give me that halfpenny, little cockerel!\" \"No, I won't! You're rich, and we're poor.\""
+    hu: "– Add ide azt a félkrajcárt, kiskakas!"
+    en: "\"Give me that halfpenny, little cockerel!\""
+    paragraph: true
     tokens:
       - { t: "Add", g: "give (it)", lemma: "ad", parts: ["Ad", "d"] }
       - { t: "ide", g: "here", lemma: "ide" }
@@ -99,6 +103,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "félkrajcárt", g: "halfpenny (object)", lemma: "félkrajcár", parts: ["félkrajcár", "t"], checked: "fél (half) and krajcár (kreuzer, an old coin), object" }
       - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
+  - id: s26
+    hu: "– Nem adom! Te gazdag vagy, mi pedig szegények vagyunk."
+    en: "\"No, I won't! You're rich, and we're poor.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "adom", g: "I give (it)", lemma: "ad", parts: ["ad", "om"] }
       - { t: "Te", g: "you", lemma: "te" }
@@ -111,6 +120,7 @@ sentences:
   - id: s6
     hu: "De a császár elvette tőle a félkrajcárt, és hazament vele a palotájába."
     en: "But the emperor took the halfpenny from him and went home with it to his palace."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
@@ -127,6 +137,7 @@ sentences:
   - id: s7
     hu: "A kiskakas is a palotához ment. Felrepült az ablakba, és nagyon hangosan kiabált: – Kukurikú! Császár, add vissza a gyémánt félkrajcáromat!"
     en: "The little cockerel went to the palace, too. He flew up to the window and shouted very loudly: \"Cock-a-doodle-doo! Emperor, give me back my diamond halfpenny!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
@@ -151,6 +162,7 @@ sentences:
   - id: s8
     hu: "A császár éppen ebédelt, és mérges lett. – Dobjátok a kútba! – mondta a szolgáinak."
     en: "The emperor was just having lunch, and he got angry. \"Throw him into the well!\" he told his servants."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "császár", g: "emperor", lemma: "császár" }
@@ -168,6 +180,7 @@ sentences:
   - id: s9
     hu: "A szolgák a kútba dobták a kiskakast, de ő nem félt. – Idd meg, hasam, a sok vizet! – mondta. És a hasa megitta a kút egész vizét."
     en: "The servants threw the little cockerel into the well, but he was not afraid. \"Drink up all the water, my tummy!\" he said. And his tummy drank all the water in the well."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szolgák", g: "servants", lemma: "szolga", parts: ["szolgá", "k"] }
@@ -198,6 +211,7 @@ sentences:
   - id: s10
     hu: "Nemsokára megint az ablakban ült. – Kukurikú! Császár, add vissza a gyémánt félkrajcáromat!"
     en: "Before long he was sitting in the window again. \"Cock-a-doodle-doo! Emperor, give me back my diamond halfpenny!\""
+    paragraph: true
     tokens:
       - { t: "Nemsokára", g: "soon", lemma: "nemsokára" }
       - { t: "megint", g: "again", lemma: "megint" }
@@ -214,6 +228,7 @@ sentences:
   - id: s11
     hu: "– Még mindig él? – csodálkozott a császár. – Akkor dobjátok a tűzbe!"
     en: "\"Is he still alive?\" asked the emperor in surprise. \"Then throw him into the fire!\""
+    paragraph: true
     tokens:
       - { t: "Még", g: "still", lemma: "még" }
       - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
@@ -228,6 +243,7 @@ sentences:
   - id: s12
     hu: "A szolgák a tűzbe dobták. – Add vissza, hasam, a vizet! – mondta a kiskakas. A víz mind kijött, és a tűz kialudt."
     en: "The servants threw him into the fire. \"Give back the water, my tummy!\" said the little cockerel. All the water came out, and the fire went out."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szolgák", g: "servants", lemma: "szolga", parts: ["szolgá", "k"] }
@@ -253,6 +269,7 @@ sentences:
   - id: s13
     hu: "A császár még a levest sem ette meg, és a kiskakas már megint az ablakban kiabált."
     en: "The emperor had not even finished his soup yet, and the little cockerel was already shouting in the window again."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "császár", g: "emperor", lemma: "császár" }
@@ -273,6 +290,7 @@ sentences:
   - id: s14
     hu: "– Tegyétek a méhek közé! – kiáltotta a császár. – Azok majd megcsípik!"
     en: "\"Put him among the bees!\" cried the emperor. \"They'll sting him!\""
+    paragraph: true
     tokens:
       - { t: "Tegyétek", g: "put him!", lemma: "tesz", parts: ["Te", "gy", "étek"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -287,6 +305,7 @@ sentences:
   - id: s15
     hu: "De a kiskakas kedvesen szólt a méhekhez: – Gyertek be a hasamba! Ott jó meleg van. A méhek mind bementek."
     en: "But the little cockerel spoke kindly to the bees: \"Come into my tummy! It's nice and warm there.\" The bees all went in."
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "a", g: "the", lemma: "a" }
@@ -308,14 +327,20 @@ sentences:
       - { t: "mind", g: "all", lemma: "mind" }
       - { t: "bementek", g: "they went in", lemma: "bemegy" }
   - id: s16
-    hu: "– Kukurikú! – hallotta megint a császár. – Elég! – kiáltotta. – Hozzátok ide! Én magam ülök rá, és akkor végre csend lesz."
-    en: "Once again the emperor heard \"Cock-a-doodle-doo!\" \"Enough!\" he cried. \"Bring him here! I'll sit on him myself, and then there'll be silence at last.\""
+    hu: "– Kukurikú! – hallotta megint a császár."
+    en: "Once again the emperor heard \"Cock-a-doodle-doo!\""
+    paragraph: true
     tokens:
       - { t: "Kukurikú", g: "cock-a-doodle-doo", sound: true }
       - { t: "hallotta", g: "heard (it)", lemma: "hall", parts: ["hall", "ott", "a"] }
       - { t: "megint", g: "again", lemma: "megint" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "császár", g: "emperor", lemma: "császár" }
+  - id: s27
+    hu: "– Elég! – kiáltotta. – Hozzátok ide! Én magam ülök rá, és akkor végre csend lesz."
+    en: "\"Enough!\" he cried. \"Bring him here! I'll sit on him myself, and then there'll be silence at last.\""
+    paragraph: true
+    tokens:
       - { t: "Elég", g: "enough", lemma: "elég" }
       - { t: "kiáltotta", g: "shouted", lemma: "kiált", parts: ["kiált", "ott", "a"] }
       - { t: "Hozzátok", g: "bring him!", lemma: "hoz", parts: ["Hoz", "z", "átok"], pos: "verb" }
@@ -332,6 +357,7 @@ sentences:
   - id: s17
     hu: "A székére tette a kiskakast, és ráült. Egy pillanatig tényleg csend volt."
     en: "He put the little cockerel on his chair and sat on him. For a moment there really was silence."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "székére", g: "onto his chair", lemma: "szék", parts: ["szék", "é", "re"] }
@@ -348,6 +374,7 @@ sentences:
   - id: s18
     hu: "Aztán valaki halkan megszólalt a császár alatt: – Most gyertek ki, méhek!"
     en: "Then somebody spoke quietly under the emperor: \"Now come out, bees!\""
+    paragraph: true
     tokens:
       - { t: "Aztán", g: "then", lemma: "aztán" }
       - { t: "valaki", g: "somebody", lemma: "valaki" }
@@ -363,6 +390,7 @@ sentences:
   - id: s19
     hu: "A méhek kijöttek, és a császár olyan nagyot ugrott, hogy a koronája a levesbe esett. – Jaj! Vigyétek a pénzhez, és keresse meg a félkrajcárját!"
     en: "The bees came out, and the emperor jumped so high that his crown fell into the soup. \"Ow! Take him to the money, and let him find his halfpenny!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "méhek", g: "bees", lemma: "méh", parts: ["méh", "ek"] }
@@ -391,6 +419,7 @@ sentences:
   - id: s20
     hu: "A három szobában rengeteg pénz volt. A kiskakas gondolkodott egy kicsit. – Edd meg, hasam, a sok pénzt! – mondta aztán."
     en: "There was a huge amount of money in the three rooms. The little cockerel thought for a moment. Then he said: \"Eat up all the money, my tummy!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "három", g: "three", lemma: "három" }
@@ -414,6 +443,7 @@ sentences:
   - id: s21
     hu: "A hasa olyan nagy lett, hogy alig fért ki a kapun. Lassan, nagyon lassan hazament."
     en: "His tummy got so big that he could hardly fit through the gate. Slowly, very slowly he went home."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "hasa", g: "his tummy", lemma: "has", parts: ["has", "a"] }
@@ -433,6 +463,7 @@ sentences:
   - id: s22
     hu: "– Hol voltál ilyen sokáig? – kérdezte az öregasszony. – És mit ettél, te kiskakas?"
     en: "\"Where have you been for so long?\" asked the old woman. \"And what have you been eating, little cockerel?\""
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "voltál", g: "you were", lemma: "van" }
@@ -449,6 +480,7 @@ sentences:
   - id: s23
     hu: "A kiskakas kinyitotta a száját, és az egész konyha tele lett pénzzel. Utoljára a gyémánt félkrajcár esett ki."
     en: "The little cockerel opened his mouth, and the whole kitchen filled up with money. The last thing to fall out was the diamond halfpenny."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kiskakas", g: "little cockerel", lemma: "kiskakas" }
@@ -471,6 +503,7 @@ sentences:
   - id: s24
     hu: "Az öregasszony soha többé nem volt szegény, és a szomszédainak is adott a pénzből."
     en: "The old woman was never poor again, and she gave some of the money to her neighbours, too."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "öregasszony", g: "old woman", lemma: "öregasszony" }

@@ -1,0 +1,33 @@
+[project]
+name = "nyolc-pron"
+version = "0.1.0"
+description = "Hints on single Hungarian sounds for Magyarul"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.169.1",
+    "numpy",
+    "torch",
+    "transformers",
+    "uvicorn>=0.58.0",
+]
+
+# Processor builds only: no CUDA packages.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

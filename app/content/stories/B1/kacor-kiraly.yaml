@@ -4,7 +4,7 @@ titleEn: "King Kacor"
 level: B1
 series: classics
 position: 4
-version: 1
+version: 3
 status: reviewed
 minutes: 7
 newWords: ["macska", "róka", "medve", "nyúl", "varjú", "király"]
@@ -44,6 +44,7 @@ sentences:
   - id: s2
     hu: "Az egerek már az asztalon táncoltak. Az asszony végül mérges lett. – Menj, és keress magadnak másik házat! – mondta."
     en: "The mice were already dancing on the table. In the end the woman got angry. \"Go and find yourself another house!\" she said."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "egerek", g: "mice", lemma: "egér", parts: ["eger", "ek"] }
@@ -66,6 +67,7 @@ sentences:
   - id: s3
     hu: "A macska elment az erdőbe. Leült egy fa alá, és nagyon sajnálta magát."
     en: "The cat went away into the forest. He sat down under a tree and felt very sorry for himself."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -83,6 +85,7 @@ sentences:
   - id: s4
     hu: "Arra járt egy róka. Még soha nem látott macskát, és egy kicsit félt tőle. – Ki vagy te? – kérdezte."
     en: "A fox came that way. He had never seen a cat before, and he was a little afraid of him. \"Who are you?\" he asked."
+    paragraph: true
     tokens:
       - { t: "Arra", g: "that way", lemma: "az" }
       - { t: "járt", g: "was passing", lemma: "jár", parts: ["jár", "t"] }
@@ -105,6 +108,7 @@ sentences:
   - id: s5
     hu: "A macska látta, hogy a róka fél. Felállt, és büszkén nézett rá. – Én Kacor király vagyok! Nem hallottál még rólam?"
     en: "The cat saw that the fox was afraid. He stood up and looked at him proudly. \"I'm King Kacor! Haven't you heard of me?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "macska", g: "cat", lemma: "macska" }
@@ -129,6 +133,7 @@ sentences:
   - id: s6
     hu: "– De, persze – mondta a róka gyorsan, pedig még soha nem hallott róla. – Vacsorázzon nálam, királyom!"
     en: "\"Yes, of course,\" said the fox quickly, although he had never heard of him. \"Have dinner at my house, my king!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "yes (contradicting no)", lemma: "de" }
       - { t: "persze", g: "of course", lemma: "persze" }
@@ -148,6 +153,7 @@ sentences:
   - id: s7
     hu: "A róka házában meleg volt, az asztalon pedig sült hús várta őket. Kacor király mindent megevett, aztán elaludt."
     en: "It was warm in the fox's house, and roast meat was waiting for them on the table. King Kacor ate everything up, then fell asleep."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "róka", g: "fox", lemma: "róka" }
@@ -170,6 +176,7 @@ sentences:
   - id: s8
     hu: "Másnap a róka az ajtó előtt találkozott a nyúllal. – Halkan! – mondta neki. – Kacor király alszik nálam. Mindenki fél tőle!"
     en: "The next day the fox met the rabbit in front of the door. \"Quiet!\" he said to him. \"King Kacor is sleeping at my house. Everybody is afraid of him!\""
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "a", g: "the", lemma: "a" }
@@ -191,8 +198,9 @@ sentences:
       - { t: "fél", g: "is afraid", lemma: "fél", pos: "verb" }
       - { t: "tőle", g: "of him (from him)", lemma: "tőle" }
   - id: s9
-    hu: "A nyúl a medvéhez futott, és mindent elmondott neki. – Én nem félek senkitől – mondta a medve. – Ki az a Kacor király? – Nem tudom – mondta a nyúl. – De mindenki fél tőle."
-    en: "The rabbit ran to the bear and told him everything. \"I'm not afraid of anybody,\" said the bear. \"Who is this King Kacor?\" \"I don't know,\" said the rabbit. \"But everybody is afraid of him.\""
+    hu: "A nyúl a medvéhez futott, és mindent elmondott neki. – Én nem félek senkitől – mondta a medve. – Ki az a Kacor király?"
+    en: "The rabbit ran to the bear and told him everything. \"I'm not afraid of anybody,\" said the bear. \"Who is this King Kacor?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
@@ -215,6 +223,11 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
       - { t: "király", g: "king", lemma: "király" }
+  - id: s22
+    hu: "– Nem tudom – mondta a nyúl. – De mindenki fél tőle."
+    en: "\"I don't know,\" said the rabbit. \"But everybody is afraid of him.\""
+    paragraph: true
+    tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "tudom", g: "I know", lemma: "tud", parts: ["tud", "om"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }
@@ -227,6 +240,7 @@ sentences:
   - id: s10
     hu: "A medve gondolkodott egy kicsit. – Akkor én is félek – mondta."
     en: "The bear thought for a moment. \"Then I'm afraid, too,\" he said."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "medve", g: "bear", lemma: "medve" }
@@ -241,6 +255,7 @@ sentences:
   - id: s11
     hu: "A varjú egy fáról hallgatta őket. – Hívjuk meg vacsorára! – mondta. – Akkor majd meglátjuk, milyen ez a király."
     en: "The crow was listening to them from a tree. \"Let's invite him to dinner!\" he said. \"Then we'll see what this king is like.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "varjú", g: "crow", lemma: "varjú" }
@@ -262,6 +277,7 @@ sentences:
   - id: s12
     hu: "A medve húst hozott, a nyúl káposztát, a varjú pedig elrepült a rókához. – Kacor király örömmel elmegy – mondta a róka. – De nagyon vigyázzatok! Amikor mérges, a háta olyan magas, mint egy hegy."
     en: "The bear brought meat, the rabbit brought cabbage, and the crow flew off to the fox. \"King Kacor will be glad to come,\" said the fox. \"But be very careful! When he is angry, his back is as high as a mountain.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "medve", g: "bear", lemma: "medve" }
@@ -298,6 +314,7 @@ sentences:
   - id: s13
     hu: "Az állatok ettől nagyon megijedtek. – Jön! Jön! – kiabálta este a varjú. A nyúl elbújt a káposzta mögé, a medve pedig felmászott egy fára."
     en: "This frightened the animals very much. \"He's coming! He's coming!\" shouted the crow in the evening. The rabbit hid behind the cabbage, and the bear climbed up a tree."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "állatok", g: "animals", lemma: "állat", parts: ["állat", "ok"] }
@@ -325,6 +342,7 @@ sentences:
   - id: s14
     hu: "Kacor király lassan jött a róka mellett. Meglátta a sok húst, és nagyon megörült: – Miau, miau!"
     en: "King Kacor walked slowly beside the fox. He saw all that meat and was very pleased: \"Miaow, miaow!\""
+    paragraph: true
     tokens:
       - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
       - { t: "király", g: "king", lemma: "király" }
@@ -343,14 +361,20 @@ sentences:
       - { t: "Miau", g: "miaow", sound: true }
       - { t: "miau", g: "miaow", sound: true }
   - id: s15
-    hu: "– Mit mond? – kérdezte a nyúl. – Azt mondja, hogy kevés – felelte halkan a medve. – És hogy utána minket is megesz!"
-    en: "\"What is he saying?\" asked the rabbit. \"He says that it isn't enough,\" answered the bear quietly. \"And that he'll eat us afterwards, too!\""
+    hu: "– Mit mond? – kérdezte a nyúl."
+    en: "\"What is he saying?\" asked the rabbit."
+    paragraph: true
     tokens:
       - { t: "Mit", g: "what (object)", lemma: "mi", parts: ["Mi", "t"] }
       - { t: "mond", g: "is he saying", lemma: "mond" }
       - { t: "kérdezte", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "e"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "nyúl", g: "rabbit", lemma: "nyúl" }
+  - id: s23
+    hu: "– Azt mondja, hogy kevés – felelte halkan a medve. – És hogy utána minket is megesz!"
+    en: "\"He says that it isn't enough,\" answered the bear quietly. \"And that he'll eat us afterwards, too!\""
+    paragraph: true
+    tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "mondja", g: "he says", lemma: "mond" }
       - { t: "hogy", g: "that", lemma: "hogy", pos: "conj" }
@@ -368,6 +392,7 @@ sentences:
   - id: s16
     hu: "A medve remegni kezdett a fán, és a fa is remegett vele. Aztán a medve leesett, pontosan a macska mellé."
     en: "The bear began to tremble in the tree, and the tree trembled with him. Then the bear fell down, right beside the cat."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "medve", g: "bear", lemma: "medve" }
@@ -410,6 +435,7 @@ sentences:
   - id: s18
     hu: "– Jaj, mérges! – kiáltotta a medve, és futni kezdett. A nyúl utána futott, a varjú pedig a nyúl fölött repült. Talán még ma is futnak."
     en: "\"Oh no, he's angry!\" cried the bear, and began to run. The rabbit ran after him, and the crow flew above the rabbit. Perhaps they are still running today."
+    paragraph: true
     tokens:
       - { t: "Jaj", g: "oh no", lemma: "jaj" }
       - { t: "mérges", g: "angry", lemma: "mérges" }
@@ -438,6 +464,7 @@ sentences:
   - id: s19
     hu: "Kacor király sem maradt ott. Felmászott a legmagasabb fára, és csak éjfélkor mert lejönni."
     en: "King Kacor did not stay there, either. He climbed up the tallest tree, and only at midnight did he dare to come down."
+    paragraph: true
     tokens:
       - { t: "Kacor", g: "Kacor", name: true, checked: "the name of the cat in the tale" }
       - { t: "király", g: "king", lemma: "király" }
@@ -456,6 +483,7 @@ sentences:
   - id: s20
     hu: "A róka a fa alatt várta. – Mindenki elfutott! – mondta. – Királyom, ön a legbátrabb a világon!"
     en: "The fox was waiting for him under the tree. \"Everybody has run away!\" he said. \"My king, you're the bravest in the world!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "róka", g: "fox", lemma: "róka" }
@@ -475,6 +503,7 @@ sentences:
   - id: s21
     hu: "– Tudom – mondta a macska. – És maradt még abból a húsból?"
     en: "\"I know,\" said the cat. \"And is there any of that meat left?\""
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

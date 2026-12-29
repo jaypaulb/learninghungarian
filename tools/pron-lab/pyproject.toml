@@ -1,0 +1,21 @@
+[project]
+name = "pron-lab"
+version = "0"
+description = "Can a computer judge a learner's Hungarian pronunciation? Research only, not part of the site."
+requires-python = "==3.12.*"
+dependencies = ["numpy", "pyarrow", "torch", "transformers"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# CPU builds only: the workstation's graphics card is not for this project.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false

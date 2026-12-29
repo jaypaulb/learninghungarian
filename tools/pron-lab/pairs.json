@@ -1,0 +1,22 @@
+{
+  "about": "Word pairs one sound apart. `drills` names the course's own sound pairs, read from app/content/drills; `buy` are extra pairs bought for the lab, because the drills hold few with ty.",
+  "drills": ["sounds-vowel-length", "sounds-gy-ty-ny", "sounds-s-sz-zs-cs"],
+  "buy": [
+    ["ponty", "pont"], ["pontyok", "pontok"], ["pontyot", "pontot"],
+    ["atyám", "anyám"], ["atyák", "anyák"], ["atyai", "anyai"],
+    ["bátya", "bánya"], ["bátyám", "bányám"], ["bátyák", "bányák"],
+    ["ágy", "ág"], ["légy", "lég"], ["hegy", "heg"], ["gyép", "gép"], ["hagy", "had"],
+    ["kény", "kén"], ["vény", "vén"], ["mény", "mén"],
+    ["sál", "szál"], ["sár", "szár"],
+    ["tüzet", "tűzet"], ["füzetek", "fűzetek"]
+  ],
+  "slips_about": "A word and a slip of it that is no Hungarian word, as a learner makes one. Only the slip is bought.",
+  "slips": [
+    ["lámpa", "lampa"], ["ház", "haz"], ["asztal", "asztál"], ["szép", "szep"], ["beszél", "beszel"], ["ember", "embér"],
+    ["víz", "viz"], ["híd", "hid"], ["piros", "píros"], ["ajtó", "ajto"], ["olló", "ollo"], ["bolt", "bólt"],
+    ["erdő", "erdö"], ["idő", "idö"], ["zöld", "zőld"], ["húsz", "husz"], ["gyúr", "gyur"], ["busz", "búsz"],
+    ["hűtő", "hütő"], ["gyűrű", "gyürű"], ["külön", "kűlön"], ["magyar", "magar"], ["gyerek", "gerek"], ["nagy", "nad"],
+    ["kutya", "kuta"], ["kártya", "kárta"], ["bástya", "básta"], ["lány", "lán"], ["kenyér", "kenér"], ["nyár", "nár"],
+    ["sajt", "szajt"], ["piros", "pirosz"], ["szép", "sép"], ["szia", "sia"]
+  ]
+}

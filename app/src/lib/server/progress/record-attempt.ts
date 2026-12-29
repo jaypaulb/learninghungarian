@@ -10,7 +10,7 @@ import {
 } from '$lib/server/db/schema';
 import { eq, and, sql, isNull } from 'drizzle-orm';
 import type { AnswerClass } from '$lib/engine/validate';
-import { isSwitchedOff } from '$lib/features';
+import { isSwitchedOff, OFFLINE_REVIEWS } from '$lib/features';
 import { PRACTISES, ratingFor, type SelfGrade } from '$lib/engine/scheduler';
 import { addToDay } from '$lib/server/habit/activity';
 import { updateSkills } from './skills';
@@ -178,6 +178,8 @@ export async function dueSrsItems(userId: string) {
   const db = getDb();
   const due = await db.execute(sql`
     SELECT s.user_id, s.srs_item_id, s.skill, s.modality, s.direction, i.payload, i.kind, i.entry_id
+      ${OFFLINE_REVIEWS ? sql`, s.ease, s.interval_days AS "intervalDays", s.reps, s.lapses, s.due_at AS "dueAt",
+        s.stability, s.difficulty, s.fsrs_state AS "fsrsState", s.last_review_at AS "lastReviewAt", s.scheduler` : sql``}
     FROM user_srs_state s JOIN srs_items i ON i.id = s.srs_item_id
     WHERE s.user_id = ${userId} AND s.due_at <= now() AND ${notSetAside(userId, sql`s.srs_item_id`)}
     ORDER BY s.due_at ASC, s.srs_item_id, s.modality, s.direction`);
