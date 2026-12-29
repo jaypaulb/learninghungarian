@@ -4,7 +4,7 @@ titleEn: "Game or competition?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -176,7 +176,7 @@ sentences:
       - { t: "ideig", g: "for time", lemma: "idő" }
       - { t: "játszik", g: "plays", lemma: "játszik", parts: ["játsz", "ik"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "gyengébbek", g: "weaker ones", lemma: "gyengébb", parts: ["gyengébb", "ek"] }
+      - { t: "gyengébbek", g: "weaker ones", lemma: "gyengébb", parts: ["gyengé", "bb", "ek"] }
       - { t: "is", g: "also", lemma: "is" }
   - id: s13
     hu: "Aki elesik, annak a másik csapat segít felállni."
@@ -300,7 +300,7 @@ sentences:
       - { t: "következő", g: "next", lemma: "következő" }
       - { t: "héten", g: "in ... week", lemma: "hét", parts: ["hét", "en"] }
       - { t: "nem", g: "not", lemma: "nem" }
-      - { t: "játszhat", g: "may play", lemma: "játszhat" }
+      - { t: "játszhat", g: "may play", lemma: "játszik", parts: ["játsz", "hat"] }
   - id: s22
     hu: "„Nem arra tanítom őket, hogy nyerjenek, hanem arra, hogyan viselkedjenek utána” – teszi hozzá."
     en: "\"I don't teach them to win, but how to behave afterwards,\" he adds."
@@ -352,7 +352,7 @@ sentences:
       - { t: "azért", g: "for that reason", lemma: "azért" }
       - { t: "hozta", g: "brought", lemma: "hoz", parts: ["hoz", "t", "a"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "fiát", g: "her son (object)", lemma: "fia" }
+      - { t: "fiát", g: "her son (object)", lemma: "fiú" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "kékekhez", g: "to the blues", lemma: "kék", parts: ["kék", "ek", "hez"] }
       - { t: "mert", g: "because", lemma: "mert" }
@@ -437,7 +437,7 @@ sentences:
       - { t: "percig", g: "for ... minutes", lemma: "perc", parts: ["perc", "ig"] }
       - { t: "kiabált", g: "shouted", lemma: "kiabál", parts: ["kiabál", "t"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "fiával", g: "at his son", lemma: "fia" }
+      - { t: "fiával", g: "at his son", lemma: "fiú" }
   - id: s31
     hu: "„A gyerek tíz perc alatt elfelejti, hogy veszített” – mondja."
     en: "\"A child forgets in ten minutes that they lost,\" says the doctor."

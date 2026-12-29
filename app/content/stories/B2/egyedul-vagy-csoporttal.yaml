@@ -4,7 +4,7 @@ titleEn: "Alone or with a group?"
 level: B2
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: []
@@ -429,7 +429,7 @@ sentences:
       - { t: "és", g: "and", lemma: "és" }
       - { t: "még", g: "still", lemma: "még" }
       - { t: "mindig", g: "(with még: still)", lemma: "mindig" }
-      - { t: "ugyanazon", g: "at the same thing", lemma: "ugyanazon" }
+      - { t: "ugyanazon", g: "at the same thing", lemma: "ugyanaz", parts: ["ugyanaz", "on"] }
       - { t: "nevetünk", g: "we laugh", lemma: "nevet", parts: ["nevet", "ünk"] }
   - id: s28
     hu: "Ha az ember egyedül utazik, a szabadságnak is megvan az ára."

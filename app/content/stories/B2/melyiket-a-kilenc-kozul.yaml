@@ -4,7 +4,7 @@ titleEn: "Which of the nine?"
 level: B2
 series: classics
 position: 11
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["cipész", "forint"]
@@ -204,7 +204,7 @@ sentences:
       - { t: "állította", g: "he placed", lemma: "állít", parts: ["állít", "ott", "a"] }
       - { t: "őket", g: "them", lemma: "ők", parts: ["ők", "et"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "legkisebbet", g: "youngest (object)", lemma: "legkisebb", parts: ["legkisebb", "et"] }
+      - { t: "legkisebbet", g: "youngest (object)", lemma: "legkisebb", parts: ["leg", "kis", "ebb", "et"] }
       - { t: "pedig", g: "and", lemma: "pedig" }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "térdére", g: "on his knee", lemma: "térd", parts: ["térd", "é", "re"] }
@@ -219,7 +219,7 @@ sentences:
       - { t: "aztán", g: "then", lemma: "aztán" }
       - { t: "bekapcsolódtak", g: "joined in", lemma: "bekapcsolódik", checked: "The usual verb for joining in, from bekapcsol (to switch on)" }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "nagyobbak", g: "bigger (older) ones", lemma: "nagyobb", parts: ["nagyobb", "ak"] }
+      - { t: "nagyobbak", g: "bigger (older) ones", lemma: "nagyobb", parts: ["nagy", "obb", "ak"] }
       - { t: "végül", g: "finally", lemma: "végül" }
       - { t: "már", g: "by then", lemma: "már" }
       - { t: "az", g: "the", lemma: "az" }
@@ -411,9 +411,9 @@ sentences:
     en: "He could not give up the eldest, for who would help him in the workshop?"
     tokens:
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "legnagyobbat", g: "eldest (object)", lemma: "legnagyobb", parts: ["legnagyobb", "at"] }
+      - { t: "legnagyobbat", g: "eldest (object)", lemma: "legnagyobb", parts: ["leg", "nagy", "obb", "at"] }
       - { t: "nem", g: "not", lemma: "nem" }
-      - { t: "adhatta", g: "he could give", lemma: "adhat" }
+      - { t: "adhatta", g: "he could give", lemma: "ad", parts: ["ad", "hat", "ta"] }
       - { t: "hiszen", g: "after all", lemma: "hiszen" }
       - { t: "ki", g: "who", lemma: "ki" }
       - { t: "segítene", g: "would help", lemma: "segít", parts: ["segít", "ene"] }
@@ -466,7 +466,7 @@ sentences:
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "két", g: "two", lemma: "két" }
-      - { t: "legkisebbről", g: "about the youngest", lemma: "legkisebb", parts: ["legkisebb", "ről"] }
+      - { t: "legkisebbről", g: "about the youngest", lemma: "legkisebb", parts: ["leg", "kis", "ebb", "ről"] }
       - { t: "pedig", g: "and", lemma: "pedig" }
       - { t: "szó", g: "word", lemma: "szó" }
       - { t: "sem", g: "not", lemma: "sem" }
@@ -534,7 +534,7 @@ sentences:
       - { t: "közülük", g: "of them", lemma: "közüle" }
       - { t: "egyet", g: "one (object)", lemma: "egy" }
       - { t: "sem", g: "not even", lemma: "sem" }
-      - { t: "adhatok", g: "I can give", lemma: "adhat" }
+      - { t: "adhatok", g: "I can give", lemma: "ad", parts: ["ad", "hat", "ok"] }
   - id: s33
     hu: "– Akkor legalább ne énekeljenek többé! – kérte az úr. – Itt van érte ezer forint."
     en: "\"Then at least don't sing any more!\" the gentleman asked. \"Here's a thousand forints in return.\""
@@ -612,13 +612,13 @@ sentences:
     en: "The older ones looked at the floor in silence, and the younger ones asked in a whisper who had died."
     tokens:
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "nagyobbak", g: "bigger (older) ones", lemma: "nagyobb", parts: ["nagyobb", "ak"] }
+      - { t: "nagyobbak", g: "bigger (older) ones", lemma: "nagyobb", parts: ["nagy", "obb", "ak"] }
       - { t: "csendben", g: "in silence", lemma: "csend", parts: ["csend", "ben"] }
       - { t: "nézték", g: "looked at", lemma: "néz", parts: ["néz", "t", "ék"] }
       - { t: "a", g: "the", lemma: "a" }
       - { t: "padlót", g: "floor (object)", lemma: "padló", parts: ["padló", "t"] }
       - { t: "a", g: "the", lemma: "a" }
-      - { t: "kisebbek", g: "smaller (younger) ones", lemma: "kisebb", parts: ["kisebb", "ek"] }
+      - { t: "kisebbek", g: "smaller (younger) ones", lemma: "kisebb", parts: ["kis", "ebb", "ek"] }
       - { t: "pedig", g: "and", lemma: "pedig" }
       - { t: "suttogva", g: "whispering", lemma: "suttog", parts: ["suttog", "va"] }
       - { t: "kérdezték", g: "asked", lemma: "kérdez", parts: ["kérdez", "t", "ék"] }

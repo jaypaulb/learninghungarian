@@ -4,7 +4,7 @@ titleEn: "The first day"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 8
 newWords: ["igazgató", "iroda", "cég", "portás", "megbeszélés"]
@@ -224,7 +224,7 @@ sentences:
       - { t: "Csend", g: "silence", lemma: "csend" }
       - { t: "lett", g: "became", lemma: "lesz" }
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
-      - { t: "még", g: "still", lemma: "még" }
+      - { t: "még", g: "before (with 'never')", lemma: "még" }
       - { t: "soha", g: "never", lemma: "soha" }
       - { t: "senki", g: "nobody", lemma: "senki" }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -514,7 +514,7 @@ sentences:
       - { t: "utána", g: "after that", lemma: "utána" }
       - { t: "Utána", g: "after that", lemma: "utána" }
       - { t: "végre", g: "at last", lemma: "végre" }
-      - { t: "vettünk", g: "we bought", lemma: "vesz", parts: ["vett", "ünk"] }
+      - { t: "vettünk", g: "we bought", lemma: "vesz", parts: ["ve", "tt", "ünk"] }
       - { t: "egy", g: "a", lemma: "egy" }
       - { t: "új", g: "new", lemma: "új" }
       - { t: "kávégépet", g: "coffee machine (object)", lemma: "kávégép", parts: ["kávégép", "et"], checked: "kávé (coffee) and gép (machine), one word" }
