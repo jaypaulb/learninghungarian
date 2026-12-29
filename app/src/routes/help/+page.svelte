@@ -484,7 +484,8 @@
     {#snippet byEar()}
       <p>
         <strong>Numbers, prices, clock times and dates by ear.</strong> Press “play”, then type what you heard
-        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30. For a date, pick one of
+        in digits: 1500, 1 500 and 1.500 are all right, and a time can be 7:30 or 19:30.
+        You can also write just the two numbers in words, like <span lang="hu">nyolc ötvenöt</span> (8:55). For a date, pick one of
         the four. Other questions go the other way: you see the digits and write the Hungarian words.
       </p>
     {/snippet}
@@ -550,8 +551,9 @@
   {#snippet culturalKnowledge()}
     <p>
       <a href="/exams/cultural-knowledge" class={link}>Study for the cultural knowledge exam</a> has the exam’s six topics.
-      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. You do not need an account to
-      read them. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
+      Each topic has a list of words with their meaning{#if read} and easy stories about it{/if}. Its practice quiz has 20 questions
+      in Hungarian: tap “In English” for a translation, and check each answer to read why, with its source. You do not need an
+      account for any of this. Signed in, “Add all to my review” puts a topic’s words in your review, or add them one by one. If your study
       plan is for this exam, the Today page leads you to the next topic.
     </p>
   {/snippet}

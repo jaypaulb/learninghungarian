@@ -342,6 +342,9 @@ above and recreate the site with `compose up -d --pull never nyolc`.
   access. Set `NYOLC_STT_PROVIDER` to `elevenlabs` and `NYOLC_STT_MONTHLY_SECONDS` to the approved
   positive number of seconds. These supply `STT_PROVIDER` and `STT_MONTHLY_SECONDS`. A Whisper URL
   can stay in place for rollback. Check the recording notice on `/help#lessons`.
+- Set `NYOLC_STT_DAILY_SECONDS_PER_LEARNER` (`STT_DAILY_SECONDS_PER_LEARNER`) to a positive
+  whole number to change the default of 600 seconds per learner per UTC day. The deployment
+  check rejects zero. Restarting the single server clears daily usage but preserves the monthly count.
 - To return to Whisper, check that the service in `whisper.yml` is running, set `NYOLC_STT_BASE_URL`
   (`STT_BASE_URL`) to its internal address and clear `NYOLC_STT_PROVIDER`. Leave the key in place
   if spoken replies need it. To switch back, select ElevenLabs again.

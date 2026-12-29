@@ -10,7 +10,7 @@
 
 <Meta
   title="Study for the cultural knowledge exam · Magyarul"
-  description="The six topics of the Hungarian cultural knowledge exam for residence cards: easy readers in Hungarian and the words you need."
+  description="The six topics of the Hungarian cultural knowledge exam for residence cards: easy readers in Hungarian, the words you need and a practice quiz each."
   path="/exams/cultural-knowledge"
 />
 
@@ -43,7 +43,8 @@
         <h3 class="font-semibold text-text-strong">{i + 1}. {topic.title.en} <span lang="hu" class="font-normal">· {topic.title.hu}</span></h3>
         {#if topic.readers.length}<Readers readers={topic.readers} />{/if}
         <p class="mt-2">
-          <a href="/exams/cultural-knowledge/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline">{topic.words} words<span class="sr-only">: {topic.title.en}</span></a>
+          <a href="/exams/cultural-knowledge/{topic.id}" class="inline-flex min-h-11 items-center font-semibold text-action underline">{topic.words} words<span class="sr-only">: {topic.title.en}</span></a> ·
+          <a href="/exams/cultural-knowledge/{topic.id}/quiz" class="inline-flex min-h-11 items-center font-semibold text-action underline">Practice quiz<span class="sr-only">: {topic.title.en}</span></a>
         </p>
       </li>
     {/each}

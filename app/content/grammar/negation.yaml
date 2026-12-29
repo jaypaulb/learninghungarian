@@ -4,7 +4,7 @@ title: "Not and no: nem, nincs, sincs"
 summary: "Nem goes right before the word it denies. There is no and is not here are nincs, or nincsenek with a plural noun."
 level: A2
 skill: negation
-version: 1
+version: 2
 status: reviewed
 sources:
   - "Rounds, Carol: Hungarian — An Essential Grammar (Routledge, 2nd ed.), chapter “Special constructions”"
@@ -24,6 +24,8 @@ hungarianInEnglish:
   - "Nem veszem meg"
   - "Nincs kávé"
   - "A kulcsok nincsenek itt"
+  - "Anna nincs itt"
+  - "Anna nem itt van, hanem otthon"
   - "Anna nem tanár"
   - "Nem látok semmit"
   - "Én sem értem"
@@ -41,9 +43,11 @@ blocks:
     payload:
       text: >-
         Van (there is, is somewhere) and nem become one word, nincs, and vannak becomes nincsenek:
-        Nincs kávé (There is no coffee), A kulcsok nincsenek itt (The keys are not here). The
-        other persons keep the verb: nem vagyok. Where van is left out, use nem alone: Anna nem
-        tanár (Anna is not a teacher).
+        Nincs kávé (There is no coffee), A kulcsok nincsenek itt (The keys are not here). This
+        denies that somebody or something is there. To correct only the place, keep van: Anna
+        nincs itt (Anna is not here), but Anna nem itt van, hanem otthon (Anna is not here but at
+        home). The other persons keep the verb: nem vagyok. Where van is left out, use nem alone:
+        Anna nem tanár (Anna is not a teacher).
   - type: prose
     payload:
       text: >-
