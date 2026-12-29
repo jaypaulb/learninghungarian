@@ -15,6 +15,9 @@
   {#if data.today}
     {@const { cards, steps, minutes, completed, total, doneFrom } = data.today}
     <h1 class="text-3xl font-bold tracking-tight text-action">Szia! Welcome back.</h1>
+    {#if data.pace}
+      <p class="mt-2 text-sm"><a href="/exams/plan" class="text-action underline" data-testid="pace">{data.pace}</a></p>
+    {/if}
     {#if data.habit}<HabitToday habit={data.habit} />{/if}
     {#if data.user && steps.length}<TodaySession userId={data.user.id} {steps} {minutes} />{/if}
     <section class="mt-6 rounded-xl bg-card p-6 shadow-md" aria-label={steps.length ? 'Or do one thing' : 'Next up'} data-testid="momentum">

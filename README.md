@@ -36,4 +36,7 @@ Content is complete from A1 to B2. Accounts are email and password, handled in t
 
 ## Licence
 
-See `LICENSE`. Outside sources are credited in [NOTICE.md](NOTICE.md); what may and must not be used is in [docs/licences.md](docs/licences.md).
+Jaypaul Barrow reserves all rights to the [original course content](CONTENT-LICENSE.md) and generated audio, both outside the software’s [MIT licence](LICENSE).
+Do not use the [ElevenLabs clips](docs/licences.md#elevenlabs-terms) to train a model.
+
+[Outside sources and their licences](NOTICE.md)

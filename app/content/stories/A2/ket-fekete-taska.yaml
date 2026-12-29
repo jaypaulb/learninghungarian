@@ -4,7 +4,7 @@ titleEn: "Two black bags"
 level: A2
 series: budapest
 position: 22
-version: 1
+version: 2
 status: reviewed
 minutes: 4
 newWords: []
@@ -80,7 +80,7 @@ sentences:
       - { t: "a", g: "the", lemma: "a" }
       - { t: "táskát", g: "bag (object)", lemma: "táska", parts: ["táská", "t"] }
       - { t: "A", g: "the", lemma: "a" }
-      - { t: "terv", g: "plan (set of intended actions)", lemma: "terv" }
+      - { t: "terv", g: "plan (a drawing of a building)", lemma: "terv" }
       - { t: "nem", g: "not", lemma: "nem" }
       - { t: "volt", g: "was", lemma: "van", parts: ["vol", "t"] }
       - { t: "ott", g: "there", lemma: "ott" }

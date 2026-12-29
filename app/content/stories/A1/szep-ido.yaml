@@ -4,7 +4,7 @@ titleEn: "Lovely weather"
 level: A1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: ["esernyő"]
@@ -121,7 +121,7 @@ sentences:
       - { t: "dolgozik", g: "you work (polite)", lemma: "dolgozik", parts: ["dolgoz", "ik"] }
   - id: s11
     hu: "– Igen. „Ma nagyon szép idő lesz!” Én vagyok az..."
-    en: "\"Yes. The weather will be really lovely today! That's me...\""
+    en: "\"Yes. ‘The weather will be really lovely today!’ That's me...\""
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Ma", g: "today", lemma: "ma" }

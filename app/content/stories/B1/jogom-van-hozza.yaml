@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 13
 examTopic: rights-duties
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["jog", "vélemény", "egyenlő", "kötelező", "vallás"]
@@ -219,7 +219,7 @@ sentences:
     hu: "– Békésen össze is jöhettek a barátaiddal, és együtt elmondhatjátok, mit gondoltok."
     en: "\"You can also get together peacefully with your friends, and say together what you think.\""
     tokens:
-      - { t: "Békésen", g: "peacefully", lemma: "Békés", parts: ["Békés", "en"] }
+      - { t: "Békésen", g: "peacefully", lemma: "békés", parts: ["Békés", "en"] }
       - { t: "össze", g: "together", lemma: "össze" }
       - { t: "is", g: "also", lemma: "is" }
       - { t: "jöhettek", g: "you can come (several people)", lemma: "jöhet" }
