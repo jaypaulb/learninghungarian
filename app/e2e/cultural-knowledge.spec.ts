@@ -1,0 +1,110 @@
+import { test, expect, waitForHydration } from './helpers/test';
+import { expectNoA11yViolations } from './helpers/a11y';
+import { startApp } from './helpers/app';
+import { expectWithinBudget } from './helpers/perf';
+import { shots } from './helpers/screens';
+
+const TOPIC = '/exams/cultural-knowledge/symbols';
+
+test('a visitor reads a topic: its readers, its words and the notice', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto(TOPIC);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Nemzeti jelképek és ünnepek');
+  await expect(page.locator('main a[href^="/read/"]')).toHaveCount(3);
+  const words = page.getByTestId('topic-words');
+  expect(await words.getByRole('listitem').count()).toBeGreaterThanOrEqual(30);
+  await expect(words.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByTestId('exam-notice')).toContainText('study aid, not legal advice');
+  await expectNoA11yViolations(page);
+  await expectWithinBudget(page);
+});
+
+test('the exam page: what it is, the notice, and the six topics with three readers each', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/exams');
+  await page.getByRole('link', { name: 'Study for the cultural knowledge exam' }).click();
+  await expect(page.getByTestId('checked')).toHaveText(
+    /^Last checked \d+ \w+ 20\d\d\. This page is a study aid, not legal advice\. Check the official page before you apply\.$/
+  );
+  await expect(page.locator('main')).toContainText('You need 16 of 30 points.');
+  await expect(page.locator('main a[rel="external"]').first()).toBeVisible();
+  const topics = page.locator('[data-topic]');
+  await expect(topics).toHaveCount(6);
+  for (const topic of await topics.all()) await expect(topic.locator('a[href^="/read/"]')).toHaveCount(3);
+  await expectNoA11yViolations(page);
+  await expectWithinBudget(page);
+  await shots(page, 'E03', 'track');
+  await topics.first().getByRole('link', { name: /words/ }).click();
+  await expect(page).toHaveURL(TOPIC);
+});
+
+test('Today leads a learner who plans for this exam to the next topic, and nobody else, while exams are on', async ({ page, context, request }) => {
+  const headers = { 'X-Forwarded-User': `e2e-cultural-plan-${crypto.randomUUID()}@example.com` };
+  await context.setExtraHTTPHeaders(headers);
+  const card = page.getByRole('link', { name: /Topic: / });
+  const plan = async (exam: string) => {
+    await page.goto('/exams/plan');
+    await page.getByLabel('Exam', { exact: true }).selectOption(exam);
+    await page.getByLabel('Any date').fill(new Date(Date.now() + 200 * 864e5).toISOString().slice(0, 10));
+    await page.getByRole('button', { name: 'Save the plan' }).click();
+    await expect(page.getByTestId('plan')).toBeVisible();
+    await page.goto('/');
+  };
+  await plan('ecl');
+  await expect(page.getByTestId('pace')).toBeVisible();
+  await expect(card).toHaveCount(0);
+  await plan('cultural');
+  await expect(page.getByText('Your cultural knowledge exam')).toBeVisible();
+  await shots(page, 'E03', 'today', card);
+  await card.click();
+  await expect(page).toHaveURL(TOPIC);
+
+  const { url, app } = await startApp({ PUBLIC_FEATURES: 'read' });
+  try {
+    for (const path of ['/exams/cultural-knowledge', TOPIC]) expect((await request.get(url + path)).status(), path).toBe(404);
+    expect((await request.post(`${url}${TOPIC}/review`, { headers: { ...headers, Origin: url }, data: {} })).status()).toBe(404);
+    expect(await (await request.get(`${url}/sitemap.xml`)).text()).not.toContain('cultural-knowledge');
+    await page.goto(url);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('a[href*="/exams"]')).toHaveCount(0);
+  } finally {
+    app.kill();
+  }
+});
+
+test('a word is looked up with the keyboard alone', { tag: '@a11y' }, async ({ page }) => {
+  await page.goto('/exams/cultural-knowledge/literature-music');
+  await waitForHydration(page);
+  const word = page.getByRole('button', { name: 'költő', exact: true });
+  await expect(word).toHaveCount(0);
+  await page.getByRole('switch', { name: 'Look up words with the keyboard' }).focus();
+  await page.keyboard.press('Space');
+  // The words come next, in the order of the list. This is the second.
+  for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
+  await expect(word).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('word-popover')).toContainText('poet');
+  await expectNoA11yViolations(page);
+  await page.keyboard.press('Escape');
+  await expect(word).toBeFocused();
+});
+
+test('an unknown topic is not found, and the sitemap lists the six', async ({ request }) => {
+  expect((await request.get('/exams/cultural-knowledge/sport')).status()).toBe(404);
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml.match(/\/exams\/cultural-knowledge\/[a-z-]+<\/loc>/g)).toHaveLength(6);
+});
+
+test('a learner adds one word, then all of them, to the review', { tag: '@a11y' }, async ({ page, context }) => {
+  await context.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-cultural-${crypto.randomUUID()}@example.com` });
+  await page.goto(TOPIC);
+  await shots(page, 'E03', 'topic');
+  const words = page.getByTestId('topic-words');
+  await words.getByRole('button', { name: /^Add to my review/ }).first().click();
+  await expect(words.getByRole('button', { name: /In your review ./ })).toHaveCount(1);
+  await words.getByRole('button', { name: 'Add all to my review' }).click();
+  await expect(words.getByRole('button', { name: 'All in your review' })).toBeVisible();
+  await expectNoA11yViolations(page);
+  await shots(page, 'E03', 'words-added', words);
+
+  await page.goto('/review');
+  await expect(page.getByRole('button', { name: /show|flip/i })).toBeVisible();
+});
