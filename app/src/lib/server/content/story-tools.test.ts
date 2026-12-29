@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -109,6 +111,18 @@ sentences:
 });
 
 describe('stories:review-prompt', () => {
+  it('keeps the original prompt byte for byte and includes earlier decisions only on request', () => {
+    const file = 'content/stories/A1/smoke-test.yaml';
+    const original = reviewPrompt(readStory(file));
+    expect(createHash('sha256').update(original).digest('hex')).toBe('9a52cef4b7ae6a33df6d2c40172c844ddc211ca94de824b4a930325168d2ff68');
+    const decisions = join(mkdtempSync(join(tmpdir(), 'story-review-')), 'decisions.txt');
+    const lines = 's1 gloss | rejected | matches the context\ns2 punctuation | accepted | typo';
+    writeFileSync(decisions, lines);
+    const prompt = execFileSync(process.execPath, ['scripts/story-tools.mjs', 'review-prompt', file, '--decisions', decisions], { encoding: 'utf8' });
+    expect(prompt).toContain('raise a rejected finding again only if you have a new reason');
+    expect(prompt).toContain(lines);
+  });
+
   it('holds every sentence, gloss and question, and asks for the findings format', () => {
     const story = readStory('content/stories/A1/smoke-test.yaml');
     const prompt = reviewPrompt(story);

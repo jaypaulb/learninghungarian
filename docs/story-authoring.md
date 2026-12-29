@@ -82,6 +82,8 @@ source scripts/dev-env.sh && docker compose -p "lh-nlp-$LH_SLUG" -f docker-compo
    cd -
    ```
 
+   For a later round, add `--decisions decisions.txt` after the story file. Use a UTF-8 text file with one line per finding in the form `finding | accepted or rejected | reason`. The prompt includes the file as written and asks the reviewer to reopen a rejected finding only for a new reason.
+
    Findings come as `sentence id | severity | problem | correction`. **Judge each one; never accept one blindly**, and never skip one silently: reviewers invent errors too. Where you are unsure, check the dictionary, or rewrite the sentence more simply. Keep a list of each finding and your decision for the pull request. If a reviewer is rate-limited, do not wait and do not pretend: run the other and go on with steps 10 to 12 (a draft needs its audio too, or it does not import), but **skip step 13**: the story stays `status: draft`, and the pull request says which story still lacks which review.
 
    > **Native-speaker review** (not built yet; issue #129 adds the review queue and reviewer role). It comes after the model reviews. Until then nothing is marked as confirmed by a person, and you never set `community_verified`.
