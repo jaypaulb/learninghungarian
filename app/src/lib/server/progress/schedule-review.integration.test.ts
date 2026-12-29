@@ -229,6 +229,8 @@ describe.skipIf(!process.env.DATABASE_URL)('scheduleReview', () => {
         const expected = before
           .filter((c) => !(c.srsItemId === item.mature && c.modality === 'audio'))
           .map((c) => ({ ...c, ...cleared }));
+        // The runbook stops the site first. Here other test files are still adding cards, so they wait.
+        await tx.execute(sql`LOCK TABLE user_srs_state IN SHARE ROW EXCLUSIVE MODE`);
         await tx.execute(sql.raw(statements));
         expect(await read()).toEqual(expected);
         await tx.execute(sql.raw(statements)); // again
