@@ -4,7 +4,7 @@ titleEn: "Nine hens"
 level: A1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: []
@@ -18,6 +18,7 @@ sentences:
   - id: s1
     hu: "Nagypapa a kertben áll. Tyúkokat számol."
     en: "Grandpa is standing in the garden. He is counting hens."
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
       - { t: "a", g: "the", lemma: "a" }
@@ -28,6 +29,7 @@ sentences:
   - id: s2
     hu: "– Hat, hét, nyolc, kilenc. Kilenc? De tíz tyúk van!"
     en: "\"Six, seven, eight, nine. Nine? But there are ten hens!\""
+    paragraph: true
     tokens:
       - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
       - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
@@ -41,6 +43,7 @@ sentences:
   - id: s3
     hu: "Nagypapa megint számol."
     en: "Grandpa counts again."
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
       - { t: "megint", g: "again", lemma: "megint" }
@@ -48,6 +51,7 @@ sentences:
   - id: s4
     hu: "– Hat, hét, nyolc, kilenc. Megint kilenc!"
     en: "\"Six, seven, eight, nine. Nine again!\""
+    paragraph: true
     tokens:
       - { t: "Hat", g: "six", lemma: "hat", pos: "num" }
       - { t: "hét", g: "seven", lemma: "hét", pos: "num" }
@@ -66,12 +70,14 @@ sentences:
   - id: s6
     hu: "Eszter segít."
     en: "Eszter helps."
+    paragraph: true
     tokens:
       - { t: "Eszter", g: "Eszter", name: true }
       - { t: "segít", g: "helps", lemma: "segít" }
   - id: s7
     hu: "– A fa alatt van?"
     en: "\"Is it under the tree?\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "fa", g: "tree", lemma: "fa" }
@@ -80,6 +86,7 @@ sentences:
   - id: s8
     hu: "– Nem, ott nincs."
     en: "\"No, it isn't there.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "ott", g: "there", lemma: "ott" }
@@ -87,6 +94,7 @@ sentences:
   - id: s9
     hu: "– Az autó alatt van?"
     en: "\"Is it under the car?\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "autó", g: "car", lemma: "autó" }
@@ -95,6 +103,7 @@ sentences:
   - id: s10
     hu: "– Nem, ott sincs."
     en: "\"No, it isn't there either.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "no", lemma: "nem" }
       - { t: "ott", g: "there", lemma: "ott" }
@@ -102,6 +111,7 @@ sentences:
   - id: s11
     hu: "Nagypapa szomorú. És most esik az eső!"
     en: "Grandpa is sad. And now it is raining!"
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
       - { t: "szomorú", g: "sad", lemma: "szomorú" }
@@ -113,6 +123,7 @@ sentences:
   - id: s12
     hu: "– Nagypapa, hol van a kalap?"
     en: "\"Grandpa, where is the hat?\""
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
       - { t: "hol", g: "where", lemma: "hol" }
@@ -122,6 +133,7 @@ sentences:
   - id: s13
     hu: "– A kalap a pad alatt van."
     en: "\"The hat is under the bench.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalap", g: "hat", lemma: "kalap" }
@@ -132,6 +144,7 @@ sentences:
   - id: s14
     hu: "– Itt van a kalap! És itt van a tyúk is!"
     en: "\"Here is the hat! And here is the hen too!\""
+    paragraph: true
     tokens:
       - { t: "Itt", g: "here", lemma: "itt" }
       - { t: "van", g: "is", lemma: "van" }
@@ -146,17 +159,20 @@ sentences:
   - id: s15
     hu: "– Hol?"
     en: "\"Where?\""
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
   - id: s16
     hu: "– A kalapban!"
     en: "\"In the hat!\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "kalapban", g: "hat + in", lemma: "kalap", parts: ["kalap", "ban"] }
   - id: s17
     hu: "A tyúk a kalapban ül. A tyúk alatt van egy tojás."
     en: "The hen is sitting in the hat. Under the hen there is an egg."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tyúk", g: "hen", lemma: "tyúk" }
@@ -172,6 +188,7 @@ sentences:
   - id: s18
     hu: "– Tíz tyúk és egy tojás!"
     en: "\"Ten hens and an egg!\""
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "tyúk", g: "hen", lemma: "tyúk" }
@@ -181,6 +198,7 @@ sentences:
   - id: s19
     hu: "Nagypapa most kalap nélkül áll az esőben. De nagyon boldog!"
     en: "Now Grandpa is standing in the rain without a hat. But he is very happy!"
+    paragraph: true
     tokens:
       - { t: "Nagypapa", g: "Grandpa", lemma: "nagypapa" }
       - { t: "most", g: "now", lemma: "most" }

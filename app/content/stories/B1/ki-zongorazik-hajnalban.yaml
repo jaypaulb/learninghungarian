@@ -4,7 +4,7 @@ titleEn: "Who plays the piano at dawn?"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["zongora", "zongorázik", "pályaudvar", "hajnal", "szellem", "dal"]
@@ -41,6 +41,7 @@ sentences:
   - id: s2
     hu: "Gyula éjszakánként vigyázott a pályaudvarra. Nyugodt munka volt. Szerette a csendet, a nagy üres termet és a régi órát a falon."
     en: "Gyula looked after the station at night. It was a peaceful job. He loved the silence, the big empty hall and the old clock on the wall."
+    paragraph: true
     tokens:
       - { t: "Gyula", g: "Gyula", name: true }
       - { t: "éjszakánként", g: "at night, every night", lemma: "éjszakánként", checked: "éjszaka (night) with the ending -nként (every)" }
@@ -85,6 +86,7 @@ sentences:
   - id: s4
     hu: "Egy novemberi hajnalon, fél ötkor, zenét hallott. Valaki nagyon szépen zongorázott."
     en: "One dawn in November, at half past four, he heard music. Somebody was playing the piano very beautifully."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "novemberi", g: "November (adjective)", lemma: "novemberi" }
@@ -121,6 +123,7 @@ sentences:
   - id: s6
     hu: "Másnap ugyanez történt, és a harmadik nap is. Mindig fél ötkor, mindig ugyanaz a dal, és soha senki a zongoránál."
     en: "The next day the same thing happened, and on the third day, too. Always at half past four, always the same song, and never anybody at the piano."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "ugyanez", g: "the same", lemma: "ugyanez" }
@@ -145,6 +148,7 @@ sentences:
   - id: s7
     hu: "– Ez egy szellem! – mondta a pénztáros. – Régen volt itt egy főnök, aki nagyon szerette a zenét."
     en: "\"It's a ghost!\" said the ticket clerk. \"Long ago there was a boss here who loved music very much.\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "egy", g: "a", lemma: "egy" }
@@ -165,6 +169,7 @@ sentences:
   - id: s8
     hu: "Gyula nem hitt a szellemekben. De attól a naptól két lámpát vitt magával."
     en: "Gyula did not believe in ghosts. But from that day on he took two lamps with him."
+    paragraph: true
     tokens:
       - { t: "Gyula", g: "Gyula", name: true }
       - { t: "nem", g: "not", lemma: "nem" }
@@ -182,6 +187,7 @@ sentences:
   - id: s9
     hu: "A negyedik éjszaka elbújt egy nagy szekrény mögé. Fél ötkor lépéseket hallott."
     en: "On the fourth night he hid behind a big cupboard. At half past four he heard footsteps."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "negyedik", g: "fourth", lemma: "negyedik" }
@@ -241,6 +247,7 @@ sentences:
   - id: s12
     hu: "A dal után a nő felállt. – Ne menjen el! – mondta Gyula a szekrény mögül. A nő nagyot kiáltott. Gyula is."
     en: "After the song the woman stood up. \"Don't go!\" said Gyula from behind the cupboard. The woman cried out loudly. So did Gyula."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "dal", g: "song", lemma: "dal" }
@@ -265,6 +272,7 @@ sentences:
   - id: s13
     hu: "– Kérem, ne mondja el senkinek! – mondta a nő. – Nagyon kell ez a munka."
     en: "\"Please don't tell anybody!\" said the woman. \"I really need this job.\""
+    paragraph: true
     tokens:
       - { t: "Kérem", g: "please", lemma: "kér", parts: ["Kér", "em"] }
       - { t: "ne", g: "don't", lemma: "ne" }
@@ -282,6 +290,7 @@ sentences:
   - id: s14
     hu: "– Hol tanult meg így játszani? – kérdezte Gyula. – Otthon zenetanár voltam. De itt még nem beszélek elég jól magyarul."
     en: "\"Where did you learn to play like that?\" asked Gyula. \"Back home I was a music teacher. But here I don't speak Hungarian well enough yet.\""
+    paragraph: true
     tokens:
       - { t: "Hol", g: "where", lemma: "hol" }
       - { t: "tanult", g: "did you learn", lemma: "tanul", parts: ["tanul", "t"] }
@@ -304,6 +313,7 @@ sentences:
   - id: s15
     hu: "– A zongora sem beszél magyarul – mondta Gyula –, és mégis mindent értettem."
     en: "\"The piano doesn't speak Hungarian, either,\" said Gyula, \"and still I understood everything.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "zongora", g: "piano", lemma: "zongora" }
@@ -319,6 +329,7 @@ sentences:
   - id: s16
     hu: "Olgának hívták. Gyula ezután minden hajnalban két kávét hozott, és Olga játszott neki. Ez volt a nap legszebb félórája."
     en: "Her name was Olga. After that Gyula brought two coffees every dawn, and Olga played for him. It was the most beautiful half hour of the day."
+    paragraph: true
     tokens:
       - { t: "Olgának", g: "Olga (her name)", name: true }
       - { t: "hívták", g: "they called (her name was)", lemma: "hív", parts: ["hív", "t", "ák"] }
@@ -342,6 +353,7 @@ sentences:
   - id: s17
     hu: "– Mi ez a dal? – kérdezte egyszer Gyula. – Az anyám énekelte nekem minden este – felelte Olga. – Amikor játszom, egy kicsit otthon vagyok."
     en: "\"What is this song?\" asked Gyula once. \"My mother used to sing it to me every evening,\" answered Olga. \"When I play, I feel a little bit at home.\""
+    paragraph: true
     tokens:
       - { t: "Mi", g: "what", lemma: "mi" }
       - { t: "ez", g: "this", lemma: "ez" }
@@ -367,6 +379,7 @@ sentences:
   - id: s18
     hu: "Egy hideg reggelen az első vonat sokat késett. Harminc mérges ember várt a teremben. Gyula Olgára nézett. – Most? – kérdezte Olga. – Most – mondta Gyula."
     en: "One cold morning the first train was very late. Thirty angry people were waiting in the hall. Gyula looked at Olga. \"Now?\" asked Olga. \"Now,\" said Gyula."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "hideg", g: "cold", lemma: "hideg" }
@@ -394,6 +407,7 @@ sentences:
   - id: s19
     hu: "Olga játszani kezdett. Az emberek lassan közelebb jöttek, és egy öreg pár táncolni kezdett."
     en: "Olga began to play. The people slowly came closer, and an old couple began to dance."
+    paragraph: true
     tokens:
       - { t: "Olga", g: "Olga", name: true }
       - { t: "játszani", g: "to play", lemma: "játszik", parts: ["játsz", "ani"] }
@@ -431,6 +445,7 @@ sentences:
   - id: s21
     hu: "Egy nő odament Olgához. – Zeneiskolám van a városban – mondta. – És éppen egy tanárt keresek."
     en: "A woman went up to Olga. \"I have a music school in the city,\" she said. \"And I happen to be looking for a teacher.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "nő", g: "woman", lemma: "nő" }
@@ -449,6 +464,7 @@ sentences:
   - id: s22
     hu: "Januárban Olga már gyerekeket tanított. Gyula megint egyedül volt az üres teremben, de a csendet már nem szerette annyira."
     en: "In January Olga was already teaching children. Gyula was alone in the empty hall again, but he no longer loved the silence so much."
+    paragraph: true
     tokens:
       - { t: "Januárban", g: "in January", lemma: "január", parts: ["Január", "ban"] }
       - { t: "Olga", g: "Olga", name: true }
@@ -472,6 +488,7 @@ sentences:
   - id: s23
     hu: "Egy hajnalon a pénztáros felhívta Olgát. – Megint itt van a szellem! Fél ötkor zongorázik, de most nagyon rosszul!"
     en: "One dawn the ticket clerk phoned Olga. \"The ghost is here again! It plays the piano at half past four, but now it plays very badly!\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "hajnalon", g: "dawn", lemma: "hajnal", parts: ["hajnal", "on"] }
@@ -494,6 +511,7 @@ sentences:
   - id: s24
     hu: "– Tudom – mondta Olga. – Ez a szellem minden kedden hozzám jár órára. Még csak a második dalt tanulja."
     en: "\"I know,\" said Olga. \"This ghost comes to me for lessons on Tuesdays. It's only learning its second song.\""
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "mondta", g: "said", lemma: "mond", parts: ["mond", "t", "a"] }

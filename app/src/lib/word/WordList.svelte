@@ -55,8 +55,8 @@
 {#snippet list(items: EndingItem[])}
   <ul class="divide-y divide-line">
     {#each items as item (item.hu)}
-      <li class="flex items-center justify-between gap-4 py-3">
-        <p class="min-w-0"><span lang="hu" class="text-lg text-text-strong">{#if tap}<HuText text={item.hu} />{:else}{item.hu}{/if}</span>{#if item.en}<span class="sr-only">: </span><span class="block text-sm text-text-muted">{item.en}</span>{/if}</p>
+      <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+        <p class="min-w-0 break-words"><span lang="hu" class="text-lg text-text-strong">{#if tap}<HuText text={item.hu} />{:else}{item.hu}{/if}</span>{#if item.en}<span class="sr-only">: </span><span class="block text-sm text-text-muted">{item.en}</span>{/if}</p>
         {#if accountId && item.cardId}
           {@const mine = has(item)}
           <button type="button" class={button} disabled={!ready} aria-disabled={mine || busy} onclick={() => mine || add(item.cardId!)}

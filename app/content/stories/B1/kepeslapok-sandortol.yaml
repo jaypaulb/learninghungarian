@@ -4,7 +4,7 @@ titleEn: "Postcards from Sándor"
 level: B1
 series: single
 position: 0
-version: 1
+version: 2
 status: reviewed
 minutes: 7
 newWords: ["képeslap", "postás", "bélyeg", "tenger", "delfin"]
@@ -44,6 +44,7 @@ sentences:
   - id: s2
     hu: "Egy hétfőn Tamás, a postás egy képeslapot hozott neki. Kék tenger volt rajta és egy fehér hajó."
     en: "One Monday Tamás, the postman, brought her a postcard. It showed a blue sea and a white ship."
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "hétfőn", g: "on (a) Monday", lemma: "hétfő", parts: ["hétfő", "n"] }
@@ -81,6 +82,7 @@ sentences:
   - id: s4
     hu: "– Ki az a Sándor? – kérdezte Vera néni. – Én egyetlen Sándort sem ismerek!"
     en: "\"Who is this Sándor?\" asked Auntie Vera. \"I don't know a single Sándor!\""
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "az", g: "that", lemma: "az" }
@@ -97,6 +99,7 @@ sentences:
   - id: s5
     hu: "– Talán egy régi barát – mondta a postás, és gyorsan felült a biciklijére."
     en: "\"Perhaps an old friend,\" said the postman, and quickly got on his bicycle."
+    paragraph: true
     tokens:
       - { t: "Talán", g: "perhaps", lemma: "talán" }
       - { t: "egy", g: "an", lemma: "egy" }
@@ -113,6 +116,7 @@ sentences:
   - id: s6
     hu: "Vera néni egész délután a képeslapot nézte. Régen ő is el akart menni a tengerhez, de soha nem volt rá ideje."
     en: "Auntie Vera looked at the postcard all afternoon. Long ago she had wanted to go to the sea, too, but she had never had time for it."
+    paragraph: true
     tokens:
       - { t: "Vera", g: "Vera", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -138,6 +142,7 @@ sentences:
   - id: s7
     hu: "Egy hónap múlva új képeslap jött, magas hegyekkel. „Kedves Vera! Itt már esik a hó. Elvesztettem a sapkámat, de találtam egy kutyát.”"
     en: "A month later a new postcard came, showing high mountains. \"Dear Vera, It is snowing here already. I have lost my hat, but I have found a dog.\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "a", lemma: "egy" }
       - { t: "hónap", g: "month", lemma: "hónap" }
@@ -189,6 +194,7 @@ sentences:
   - id: s9
     hu: "A szomszédok egyre gyakrabban jöttek át hozzá. – Na, merre jár most a mi Sándorunk? – kérdezték."
     en: "The neighbours came over to see her more and more often. \"Well, where is our Sándor now?\" they asked."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szomszédok", g: "neighbours", lemma: "szomszéd", parts: ["szomszéd", "ok"] }
@@ -208,6 +214,7 @@ sentences:
   - id: s10
     hu: "Vera néni kávét főzött nekik, és késő estig beszélgettek a tengerről, a hegyekről és a kutyáról."
     en: "Auntie Vera made coffee for them, and they talked until late in the evening about the sea, the mountains and the dog."
+    paragraph: true
     tokens:
       - { t: "Vera", g: "Vera", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -246,6 +253,7 @@ sentences:
   - id: s12
     hu: "Tavasszal már tizenkét képeslap volt a falon. Egy este Vera néni feltette a szemüvegét, és nagyon jól megnézte őket."
     en: "By spring there were twelve postcards on the wall. One evening Auntie Vera put on her glasses and looked at the postcards very carefully."
+    paragraph: true
     tokens:
       - { t: "Tavasszal", g: "in spring", lemma: "tavasz" }
       - { t: "már", g: "already", lemma: "már" }
@@ -306,6 +314,7 @@ sentences:
   - id: s15
     hu: "Kinyitotta a fiókot, és elővett egy régi papírt: „Kedves Vera néni! A csomag a kapu mögött van. Tamás, a postás”"
     en: "She opened the drawer and took out an old piece of paper: \"Dear Auntie Vera, The parcel is behind the gate. Tamás, the postman\""
+    paragraph: true
     tokens:
       - { t: "Kinyitotta", g: "she opened", lemma: "kinyit", parts: ["Kinyit", "ott", "a"] }
       - { t: "a", g: "the", lemma: "a" }
@@ -345,6 +354,7 @@ sentences:
   - id: s17
     hu: "Másnap reggel a kapuban várta. Tamás kezében megint egy képeslap volt."
     en: "The next morning she was waiting for him at the gate. There was a postcard in Tamás's hand again."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "reggel", g: "in the morning", lemma: "reggel" }
@@ -360,6 +370,7 @@ sentences:
   - id: s18
     hu: "– Jó reggelt, Sándor! – mondta Vera néni."
     en: "\"Good morning, Sándor!\" said Auntie Vera."
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "reggelt", g: "morning (object)", lemma: "reggel", parts: ["reggel", "t"] }
@@ -370,6 +381,7 @@ sentences:
   - id: s19
     hu: "A postás arca piros lett. – Ne haragudjon! – mondta végül. – A nagyapám gyűjtötte ezeket a képeslapokat. Több száz van otthon, de soha senki nem írt rájuk semmit."
     en: "The postman's face turned red. \"Please don't be angry!\" he said at last. \"My grandfather collected these postcards. There are several hundred at home, but nobody ever wrote anything on them.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "postás", g: "postman", lemma: "postás" }
@@ -421,6 +433,7 @@ sentences:
   - id: s21
     hu: "Vera néni sokáig nem szólt semmit. – És maga járt már a tengernél? – kérdezte aztán."
     en: "Auntie Vera said nothing for a long time. \"And have you ever been to the sea?\" she then asked."
+    paragraph: true
     tokens:
       - { t: "Vera", g: "Vera", name: true }
       - { t: "néni", g: "Auntie", lemma: "néni" }
@@ -439,6 +452,7 @@ sentences:
   - id: s22
     hu: "– Én? Soha – mondta Tamás. – Csak ezt a falut és a két szomszéd falut ismerem."
     en: "\"Me? Never,\" said Tamás. \"I only know this village and the two neighbouring villages.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "Soha", g: "never", lemma: "soha" }
@@ -457,6 +471,7 @@ sentences:
   - id: s23
     hu: "– Én sem jártam még ott – mondta Vera néni. – De van egy jó térképem."
     en: "\"I haven't been there yet, either,\" said Auntie Vera. \"But I have a good map.\""
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "sem", g: "not (either)", lemma: "sem" }
@@ -474,6 +489,7 @@ sentences:
   - id: s24
     hu: "Júniusban a falu egy hétig nem kapott levelet. Aztán minden házba egyszerre érkezett egy képeslap. Kék tenger volt rajta és egy fehér hajó."
     en: "In June the village got no letters for a week. Then a postcard came to every house at the same time. It showed a blue sea and a white ship."
+    paragraph: true
     tokens:
       - { t: "Júniusban", g: "in June", lemma: "június", parts: ["Június", "ban"] }
       - { t: "a", g: "the", lemma: "a" }

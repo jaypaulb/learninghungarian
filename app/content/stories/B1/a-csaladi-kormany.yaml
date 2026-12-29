@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 12
 examTopic: institutions
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["kormány", "miniszterelnök", "bíró", "országgyűlés", "mosogat"]
@@ -40,6 +40,7 @@ sentences:
   - id: s2
     hu: "– Ki mosogat ma? – kérdezi az anya. Senki sem néz rá."
     en: "\"Who's washing up today?\" asks Mother. Nobody looks at her."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "mosogat", g: "washes up", lemma: "mosogat" }
@@ -54,6 +55,7 @@ sentences:
   - id: s3
     hu: "– Nem én! – mondja Marci. – Mindig én mosogatok. Ez nem igazságos!"
     en: "\"Not me!\" says Marci. \"It's always me who washes up. That isn't fair!\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "én", g: "I", lemma: "én" }
@@ -68,6 +70,7 @@ sentences:
   - id: s4
     hu: "– Kellene nekünk egy kormány – mondja a nővére, Hanna. – Az majd dönt."
     en: "\"We could do with a government,\" says his older sister, Hanna. \"It'll decide.\""
+    paragraph: true
     tokens:
       - { t: "Kellene", g: "would be needed", lemma: "kell", parts: ["Kell", "ene"] }
       - { t: "nekünk", g: "for us", lemma: "neki" }
@@ -83,6 +86,7 @@ sentences:
   - id: s5
     hu: "– És én leszek a miniszterelnök! – mondja Marci."
     en: "\"And I'll be the prime minister!\" says Marci."
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "én", g: "I", lemma: "én" }
@@ -94,6 +98,7 @@ sentences:
   - id: s6
     hu: "– Várj! A miniszterelnököt az Országgyűlés választja. Először szavazni kell."
     en: "\"Wait! Parliament elects the prime minister. First there has to be a vote.\""
+    paragraph: true
     tokens:
       - { t: "Várj", g: "wait!", lemma: "vár", parts: ["Vár", "j"] }
       - { t: "A", g: "the", lemma: "a" }
@@ -107,6 +112,7 @@ sentences:
   - id: s7
     hu: "– Jó, akkor mi öten vagyunk az országgyűlés – mondja az apa. – A miniszterelnökre több mint a képviselők felének kell szavaznia."
     en: "\"All right, then the five of us are the parliament,\" says Father. \"A prime minister needs the votes of more than half of the members.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "all right", lemma: "jó" }
       - { t: "akkor", g: "then", lemma: "akkor" }
@@ -130,6 +136,7 @@ sentences:
   - id: s8
     hu: "– Ki szavaz Marcira?"
     en: "\"Who votes for Marci?\""
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "szavaz", g: "votes", lemma: "szavaz" }
@@ -137,6 +144,7 @@ sentences:
   - id: s9
     hu: "Csak Marci emeli fel a kezét. Mind a kettőt."
     en: "Only Marci puts his hand up. Both of them, in fact."
+    paragraph: true
     tokens:
       - { t: "Csak", g: "only", lemma: "csak" }
       - { t: "Marci", g: "Marci", name: true }
@@ -150,6 +158,7 @@ sentences:
   - id: s10
     hu: "– Egy ember, egy szavazat! – mondja a nagymama. – Ki szavaz Hannára?"
     en: "\"One person, one vote!\" says Grandmother. \"Who votes for Hanna?\""
+    paragraph: true
     tokens:
       - { t: "Egy", g: "one", lemma: "egy" }
       - { t: "ember", g: "person", lemma: "ember" }
@@ -164,6 +173,7 @@ sentences:
   - id: s11
     hu: "Négy kéz. Hanna feláll. – Köszönöm! Most minisztereket javaslok."
     en: "Four hands. Hanna stands up. \"Thank you! Now I'll propose some ministers.\""
+    paragraph: true
     tokens:
       - { t: "Négy", g: "four", lemma: "négy" }
       - { t: "kéz", g: "hand", lemma: "kéz" }
@@ -209,6 +219,7 @@ sentences:
   - id: s14
     hu: "– És én? – kérdezi Marci. – Én is lehetek miniszter?"
     en: "\"And me?\" asks Marci. \"Can I be a minister too?\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "én", g: "I", lemma: "én" }
@@ -221,6 +232,7 @@ sentences:
   - id: s15
     hu: "– Te vagy a miniszter, aki mosogat."
     en: "\"You're the minister who washes up.\""
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "vagy", g: "you are", lemma: "van", pos: "verb" }
@@ -231,6 +243,7 @@ sentences:
   - id: s16
     hu: "– Ilyen miniszter nincs! – kiabál Marci. – A kormány nem csinálhat azt, amit akar!"
     en: "\"There's no such minister!\" shouts Marci. \"The government can't just do what it wants!\""
+    paragraph: true
     tokens:
       - { t: "Ilyen", g: "such", lemma: "ilyen" }
       - { t: "miniszter", g: "minister", lemma: "miniszter" }
@@ -247,6 +260,7 @@ sentences:
   - id: s17
     hu: "– Ebben igaza van – mondja az apa. – A kormány az Országgyűlésnek felel. A törvény pedig a kormánynak is törvény."
     en: "\"He's right about that,\" says Father. \"The government answers to Parliament. And the law is the law for the government too.\""
+    paragraph: true
     tokens:
       - { t: "Ebben", g: "in this", lemma: "ez" }
       - { t: "igaza", g: "right (his truth)", lemma: "igaz", parts: ["igaz", "a"] }
@@ -269,6 +283,7 @@ sentences:
   - id: s18
     hu: "– Akkor hozzunk egy törvényt! – mondja Marci. – A miniszterelnök is mosogat!"
     en: "\"Then let's make a law!\" says Marci. \"The prime minister washes up too!\""
+    paragraph: true
     tokens:
       - { t: "Akkor", g: "then", lemma: "akkor" }
       - { t: "hozzunk", g: "let's bring (make)", lemma: "hoz", parts: ["hoz", "z", "unk"] }
@@ -283,6 +298,7 @@ sentences:
   - id: s19
     hu: "– Ki szavaz a törvény mellett? – kérdezi a nagymama."
     en: "\"Who votes in favour of the law?\" asks Grandmother."
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "szavaz", g: "votes", lemma: "szavaz" }
@@ -295,6 +311,7 @@ sentences:
   - id: s20
     hu: "Négy kéz. Csak Hanna keze nincs fent."
     en: "Four hands. Only Hanna's hand is not up."
+    paragraph: true
     tokens:
       - { t: "Négy", g: "four", lemma: "négy" }
       - { t: "kéz", g: "hand", lemma: "kéz" }
@@ -306,6 +323,7 @@ sentences:
   - id: s21
     hu: "– De én nem értek egyet! – mondja Hanna. – Nekem ma sok munkám van. Bírót kérek!"
     en: "\"But I don't agree!\" says Hanna. \"I have a lot of work today. I want a judge!\""
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "én", g: "I", lemma: "én" }
@@ -324,6 +342,7 @@ sentences:
   - id: s22
     hu: "– A bíró független – mondja az anya. – Senki sem mondhatja meg neki, mi legyen a döntés. Csak a törvényre figyel."
     en: "\"A judge is independent,\" says Mother. \"Nobody can tell a judge what the decision should be. A judge pays attention only to the law.\""
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "bíró", g: "judge", lemma: "bíró" }
@@ -347,6 +366,7 @@ sentences:
   - id: s23
     hu: "– Ki független ebben a családban?"
     en: "\"Who is independent in this family?\""
+    paragraph: true
     tokens:
       - { t: "Ki", g: "who", lemma: "ki" }
       - { t: "független", g: "independent", lemma: "független" }
@@ -356,6 +376,7 @@ sentences:
   - id: s24
     hu: "Mindenki a kutyára néz. Bodri az ajtó előtt alszik, és nem érdekli a politika."
     en: "Everybody looks at the dog. Bodri is asleep in front of the door, and politics does not interest him."
+    paragraph: true
     tokens:
       - { t: "Mindenki", g: "everybody", lemma: "mindenki" }
       - { t: "a", g: "the", lemma: "a" }
@@ -374,6 +395,7 @@ sentences:
   - id: s25
     hu: "– Bodri, kinek van igaza? – kérdezi Hanna."
     en: "\"Bodri, who is right?\" asks Hanna."
+    paragraph: true
     tokens:
       - { t: "Bodri", g: "Bodri", name: true }
       - { t: "kinek", g: "who (to whom)", lemma: "ki", parts: ["ki", "nek"] }
@@ -384,6 +406,7 @@ sentences:
   - id: s26
     hu: "Bodri feláll, és a piszkos tányérokhoz megy. Az egyiken még van egy kis hús. Bodri megeszi, aztán a többi tányért is tisztára nyalja."
     en: "Bodri gets up and goes to the dirty plates. On one of them there is still a little meat. Bodri eats it, and then licks the other plates clean too."
+    paragraph: true
     tokens:
       - { t: "Bodri", g: "Bodri", name: true }
       - { t: "feláll", g: "stands up", lemma: "feláll" }
@@ -411,6 +434,7 @@ sentences:
   - id: s27
     hu: "– Kész – mondja Marci boldogan. – A bíró már döntött: ma ő mosogat! És nem is kér érte pénzt."
     en: "\"Done,\" says Marci happily. \"The judge has decided: today it's the judge who washes up! And he isn't even asking for money for it.\""
+    paragraph: true
     tokens:
       - { t: "Kész", g: "done", lemma: "kész", pos: "adj" }
       - { t: "mondja", g: "says", lemma: "mond" }

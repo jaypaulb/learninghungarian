@@ -5,7 +5,7 @@ level: B1
 series: real-life
 register: formal
 position: 2
-version: 1
+version: 2
 status: reviewed
 minutes: 2
 newWords: [ "matematika", "rendszeres", "segítőkész", "viselkedik", "szakács", "tanulás", "olvasás", "eljön" ]
@@ -35,6 +35,7 @@ sentences:
     hu: "Jó estét! Persze, üljön le. Örülök, hogy eljött."
     en: "Good evening! Of course, please sit down. I'm glad you came."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -48,6 +49,7 @@ sentences:
     hu: "Hogy megy Daninak a tanulás?"
     en: "How is Dani getting on with his studies?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Hogy", g: "how", lemma: "hogy" }
       - { t: "megy", g: "is going", lemma: "megy" }
@@ -58,6 +60,7 @@ sentences:
     hu: "Matematikából nagyon ügyes. Az olvasás viszont nehezebben megy."
     en: "He's very good at maths. Reading, on the other hand, is harder for him."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Matematikából", g: "maths + in", lemma: "matematika", parts: ["Matematiká", "ból"] }
       - { t: "nagyon", g: "very", lemma: "nagyon" }
@@ -71,6 +74,7 @@ sentences:
     hu: "Ezt otthon is látom. Mit tehetnénk?"
     en: "I see that at home too. What could we do?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "otthon", g: "at home", lemma: "otthon" }
@@ -82,6 +86,7 @@ sentences:
     hu: "Olvassanak együtt minden este tíz percet. Ennyi elég, de legyen rendszeres."
     en: "Read together for ten minutes every evening. That's enough, but do it regularly."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Olvassanak", g: "read (polite, plural)", lemma: "olvas", parts: ["Olvas", "s", "anak"] }
       - { t: "együtt", g: "together", lemma: "együtt" }
@@ -98,6 +103,7 @@ sentences:
     hu: "Rendben. És hogyan viselkedik az órán?"
     en: "All right. And how does he behave in class?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Rendben", g: "all right", lemma: "rendben" }
       - { t: "És", g: "and", lemma: "és" }
@@ -109,6 +115,7 @@ sentences:
     hu: "Kedves és segítőkész, csak néha túl sokat beszél."
     en: "He's kind and helpful, but sometimes he talks too much."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Kedves", g: "kind", lemma: "kedves" }
       - { t: "és", g: "and", lemma: "és" }
@@ -122,6 +129,7 @@ sentences:
     hu: "Beszél? Otthon alig szól hozzám!"
     en: "Talks? At home he hardly speaks to me!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Beszél", g: "he speaks", lemma: "beszél" }
       - { t: "Otthon", g: "at home", lemma: "otthon" }
@@ -132,6 +140,7 @@ sentences:
     hu: "Igazán? Ha Dani mesél, mindig ön a fő téma."
     en: "Really? When Dani talks, you're always the main topic."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Igazán", g: "really", lemma: "igazán" }
       - { t: "Ha", g: "when, if", lemma: "ha" }
@@ -146,6 +155,7 @@ sentences:
     hu: "Én? Miért, mit mesél rólam?"
     en: "Me? Why, what does he say about me?"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "Én", g: "I", lemma: "én" }
       - { t: "Miért", g: "why", lemma: "miért" }
@@ -156,6 +166,7 @@ sentences:
     hu: "Azt, hogy ön a világ legjobb szakácsa."
     en: "That you're the best cook in the world."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
       - { t: "hogy", g: "that", lemma: "hogy" }
@@ -168,6 +179,7 @@ sentences:
     hu: "De hiszen én csak tojást tudok sütni!"
     en: "But I can only fry eggs!"
     speaker: b
+    paragraph: true
     tokens:
       - { t: "De", g: "but", lemma: "de" }
       - { t: "hiszen", g: "after all", lemma: "hiszen" }
@@ -180,6 +192,7 @@ sentences:
     hu: "Tudom. Azt is mondta, hogy szombatonként a nagymamánál esznek."
     en: "I know. He also said that you eat at his grandmother's on Saturdays."
     speaker: a
+    paragraph: true
     tokens:
       - { t: "Tudom", g: "I know", lemma: "tud", parts: ["Tud", "om"] }
       - { t: "Azt", g: "that (object)", lemma: "az", parts: ["Az", "t"] }
