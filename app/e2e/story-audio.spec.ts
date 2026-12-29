@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
 import { expectNoA11yViolations } from './helpers/a11y';
@@ -486,4 +486,94 @@ test('signed in: listening never moves the saved place back or finishes the stor
   const { stories, words } = await (await page.request.get('/account/export')).json();
   expect(stories).toEqual([expect.objectContaining({ status: 'finished', lastPosition: 9 })]);
   expect(words.find((w: { senseKey: string }) => w.senseKey === 'very').exposures).toBe(5);
+});
+
+test.describe('read-along: the word that is being said', () => {
+  // The committed times of the fixture's real clips (audio-timings/), as the server reads them.
+  const TIMINGS: Record<string, { ms: number[] }> = Object.assign(
+    {},
+    ...readdirSync(new URL('../audio-timings/', import.meta.url)).map((name) => JSON.parse(readFileSync(new URL(`../audio-timings/${name}`, import.meta.url), 'utf8')))
+  );
+  /** The middle of each word of a clip, in seconds. */
+  const middles = (url: string) => {
+    const { ms } = TIMINGS[url.replace(/^\/audio\/|\.mp3$/g, '')];
+    return ms.flatMap((start, i) => (i % 2 ? [] : [(start + ms[i + 1]) / 2000]));
+  };
+  const marked = (page: Page) => page.locator('[data-speaking]');
+  const seek = (page: Page, seconds: number) => page.locator('audio').evaluate((a, s) => void ((a as HTMLAudioElement).currentTime = s), seconds);
+  const words = (page: Page) => sentence(page, 1).locator('[data-word]');
+
+  test('is marked at its time, in either voice, and nothing moves', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(STORY);
+    await expect(marked(page)).toHaveCount(0);
+    for (const [voice, url] of [['Female', S1], ['Male', male(S1)]] as const) {
+      await bar(page).getByRole('button', { name: `${voice} voice`, exact: true }).click();
+      await play(page).click();
+      await hold(page);
+      await pause(page).click();
+      const times = middles(url);
+      expect(times).toHaveLength(await words(page).count());
+      for (const [i, time] of times.entries()) {
+        const where = () => words(page).nth(i).boundingBox();
+        const before = await where();
+        await seek(page, time);
+        await expect(words(page).nth(i).locator('[data-speaking]')).toHaveCount(1);
+        await expect(marked(page)).toHaveCount(1);
+        expect(await where()).toEqual(before);
+      }
+      expect(await marked(page).evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+      await seek(page, 0);
+      await expect(marked(page)).toHaveCount(0);
+    }
+  });
+
+  for (const speed of ['0.75×', '1×'])
+    test(`follows the clip while it plays at ${speed}`, async ({ page }) => {
+      await page.goto(STORY);
+      await bar(page).getByRole('button', { name: speed, exact: true }).click();
+      await page.evaluate(() => {
+        const seen: number[] = ((window as never as { marks: number[] }).marks = []);
+        const words = [...document.querySelectorAll('#s1 [data-word]')];
+        new MutationObserver((changes) => {
+          for (const { target } of changes)
+            if ((target as Element).hasAttribute('data-speaking')) seen.push(words.indexOf((target as Element).closest('[data-word]')!));
+        }).observe(document.querySelector('#s1')!, { subtree: true, attributeFilter: ['data-speaking'] });
+      });
+      await one(page, 1).click();
+      await expect.poll(() => element(page, (a) => a.ended)).toBe(true);
+      await expect(marked(page)).toHaveCount(0);
+      const seen = await page.evaluate(() => (window as never as { marks: number[] }).marks);
+      // A busy machine may miss a short word between two frames, but never the order.
+      expect(seen).toEqual([...new Set(seen)].sort((a, b) => a - b));
+      expect(seen.length).toBeGreaterThan(middles(S1).length / 2);
+    });
+
+  test('a clip without times highlights its sentence only', async ({ page }) => {
+    await page.goto(STORY);
+    await one(page, 3).click();
+    await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.6);
+    await expect(sentence(page, 3)).toHaveAttribute('aria-current', 'true');
+    await expect(marked(page)).toHaveCount(0);
+  });
+
+  test('in the plain text and in reading aloud', async ({ page }) => {
+    await page.goto(TAP);
+    await one(page, 1).click();
+    await hold(page);
+    await pause(page).click();
+    const url = await element(page, (a) => new URL(a.src).pathname);
+    await seek(page, middles(url)[1]);
+    await expect(marked(page)).toHaveCount(1);
+    await expect(sentence(page, 1).locator('[data-at]').nth(1)).toHaveAttribute('data-speaking');
+
+    await page.goto('/read/story-picture-test');
+    await page.getByRole('button', { name: 'Reading aloud' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Play this sentence' }).click();
+    await hold(page);
+    await dialog.getByRole('button', { name: 'Pause' }).click();
+    await seek(page, middles(await element(page, (a) => new URL(a.src).pathname))[1]);
+    await expect(dialog.locator('[data-speaking]')).toHaveCount(1);
+  });
 });

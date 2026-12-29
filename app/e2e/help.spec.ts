@@ -263,6 +263,14 @@ test('manual: reading a story', async ({ page }) => {
     const hidden = page.getByRole('button', { name: /tap to check/ });
     await expect(hidden.first()).toBeVisible();
     await picture(page, 'read', hidden.first(), 'R03');
+    // The second word of the first sentence, held where it is said.
+    await page.getByRole('button', { name: 'Play sentence 1', exact: true }).click();
+    await page.locator('audio').evaluate((a: HTMLAudioElement) => void (a.playbackRate = 0.07));
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.locator('audio').evaluate((a: HTMLAudioElement) => void (a.currentTime = 0.8));
+    await expect(page.locator('#s1 [data-speaking]')).toHaveCount(1);
+    await picture(page, 'read-along', page.locator('#s1'), 'Z10');
+    await expect(page.locator('#s1 [data-speaking]')).toHaveCount(1);
     await page.goto(`${url}/help`);
     await expect(page.getByRole('heading', { name: 'Reading a story' })).toBeVisible();
   } finally {

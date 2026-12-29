@@ -31,7 +31,7 @@
     ['session-end', 'The end of a session'],
     ['progress', 'Daily goal and progress'],
     ['review', 'Review'],
-    ...(read ? [['read', 'Reading a story'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
+    ...(read ? [['read', 'Reading a story'], ['read-along', 'Following the words'], ['dialogues', 'Real-life dialogues'], ['reading-aloud', 'Reading aloud to a child'], ['after-story', 'After a story'], ['dictation', 'Dictation'], ['shadowing', 'Shadowing']] : []),
     ...(paste ? [['paste', 'Reading your own text']] : []),
     ...(read ? [['review-queue', 'Checking the Hungarian']] : []),
     ...(practice ? [['practice', 'Practice'], ['drill', 'A practice round'], ['by-ear', 'Listening drills']] : []),
@@ -299,6 +299,15 @@
   {@render section('review', 'review', 'A review card, turned over, with four buttons: Didn’t know, Hard, Knew it and Easy.', review)}
 
   {#if read}
+    {#snippet readAlong()}
+      <p>
+        Press play on a story: the sentence you hear is highlighted, and the word being said has an outline round it, at
+        either speed. In the plain text and in “Reading aloud” too. Pause, and the outline stays where the voice stopped.
+      </p>
+      <p>
+        The words are timed story by story. Where a sentence has not been timed yet, only the sentence is highlighted.
+      </p>
+    {/snippet}
     {#snippet reading()}
       <p>
         Pick a story under <a href="/read" class={link}>Read</a>. With “English under words”, each word has its
@@ -324,6 +333,8 @@
       </p>
     {/snippet}
     {@render section('read', 'read', 'A story with English under each word. The English of one word is hidden behind a question mark, and a bar at the bottom plays the story.', reading)}
+
+    {@render section('read-along', 'read-along', 'A story paused in its first sentence: the sentence is highlighted and one word of it has an outline round it.', readAlong)}
 
     {#snippet dialogues()}
       <p>

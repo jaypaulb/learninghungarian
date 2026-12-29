@@ -13,13 +13,14 @@
     sentences: { sid: string; hu: string; en: string; blocks: Block[]; audioUrl: string | null; image: StoryPicture | null }[];
     at: number; // the sentence on the screen
     playing: boolean; // that sentence
+    word: number; // its token that is being said, or -1
     failure: string; // why the story could not be finished
     onshow: (index: number) => void;
     onplay: (index: number) => void;
     onclose: () => void;
     onfinish: () => void;
   };
-  let { title, sentences, at = $bindable(), playing, failure, onshow, onplay, onclose, onfinish }: Props = $props();
+  let { title, sentences, at = $bindable(), playing, word, failure, onshow, onplay, onclose, onfinish }: Props = $props();
 
   let dialog: HTMLDialogElement;
   let text = $state<HTMLElement>();
@@ -58,9 +59,9 @@
   <div bind:this={text} class="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-3" tabindex="0" role="region" aria-label="Sentence" data-testid="aloud">
     <div class="m-auto w-full max-w-3xl">
       <p class="flex flex-wrap justify-center gap-x-1 gap-y-3">
-        {#each sentence.blocks as block}
+        {#each sentence.blocks as block, n}
           <span class="flex flex-col items-center px-1.5"
-            ><span lang="hu" class="whitespace-nowrap text-3xl leading-snug text-text-strong md:text-5xl md:leading-snug">{block.before}{block.token.t}{block.after}</span
+            ><span lang="hu" data-speaking={word === n || undefined} class="whitespace-nowrap rounded text-3xl leading-snug text-text-strong data-[speaking]:outline data-[speaking]:outline-2 data-[speaking]:outline-action md:text-5xl md:leading-snug">{block.before}{block.token.t}{block.after}</span
             ><span class="sr-only">: </span><span class="text-base text-text-muted md:text-lg">{block.token.g}</span><span class="sr-only">; </span></span
           >
         {/each}

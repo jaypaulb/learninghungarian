@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { LEAD, spokenAt } from './timings';
+
+// three words: 0.3-0.5 s, 0.6-0.9 s, and after a pause 2.0-2.4 s
+const TIMES = [300, 500, 600, 900, 2000, 2400];
+
+describe('spokenAt', () => {
+  it('is the word that has started, a moment before the sound', () => {
+    expect(spokenAt(TIMES, 0)).toBe(-1);
+    expect(spokenAt(TIMES, 0.3 - LEAD)).toBe(0);
+    expect(spokenAt(TIMES, 0.601 - LEAD)).toBe(1); // within LEAD of the next one
+    expect(spokenAt(TIMES, 0.599 - LEAD)).toBe(0);
+  });
+
+  it('goes out in a pause, and after the last word', () => {
+    expect(spokenAt(TIMES, 1.1)).toBe(1);
+    expect(spokenAt(TIMES, 1.3)).toBe(-1);
+    expect(spokenAt(TIMES, 2.1)).toBe(2);
+    expect(spokenAt(TIMES, 3)).toBe(-1);
+  });
+
+  it('is none without times', () => {
+    expect(spokenAt(undefined, 1)).toBe(-1);
+  });
+});

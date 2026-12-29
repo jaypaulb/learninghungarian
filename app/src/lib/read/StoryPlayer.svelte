@@ -1,6 +1,7 @@
 <!--
   Plays a story, one clip for each sentence, in a bar fixed to the bottom of the page. The reader shows
-  what is in `audio`: which sentence is current, which clips failed and which have been heard.
+  what is in `audio`: which sentence is current, which of its words is being said (only for a clip whose
+  words have been timed), which clips failed and which have been heard.
 
   One <audio> element plays everything. Browsers let an element that a tap has started go on to its next
   clip by itself, but may refuse a new element.
@@ -11,10 +12,11 @@
   export type StoryAudio = {
     current: number; // the sentence that plays, or that Play starts from; -1 for none
     playing: boolean; // also during the pause between two sentences
+    word: number; // the token of the current sentence that is being said; -1 for none, also without word times
     failed: Record<number, true>;
     heard: Record<number, true>; // played to the end, or could not be played
   };
-  export const silent = (): StoryAudio => ({ current: -1, playing: false, failed: {}, heard: {} });
+  export const silent = (): StoryAudio => ({ current: -1, playing: false, word: -1, failed: {}, heard: {} });
 
   const PAUSE = 300; // ms between two sentences
   const SPEEDS = [0.75, 1];
@@ -25,10 +27,12 @@
   import { onDestroy } from 'svelte';
   import { env } from '$env/dynamic/public';
   import { savedHere } from '$lib/offline/status';
+  import type { Times } from '$lib/server/stories/timings';
+  import { spokenAt } from './timings';
   import PlayIcon from './PlayIcon.svelte';
 
   // oneVoice: each line plays in its speaker's voice, whichever the visitor chose
-  let { sentences, audio = $bindable(), ready, oneVoice = false }: { sentences: { sid: string; audioUrl: string | null }[]; audio: StoryAudio; ready: boolean; oneVoice?: boolean } = $props();
+  let { sentences, audio = $bindable(), ready, oneVoice = false }: { sentences: { sid: string; audioUrl: string | null; times?: Times }[]; audio: StoryAudio; ready: boolean; oneVoice?: boolean } = $props();
 
   let player: HTMLAudioElement;
   let speed = $state(1);
@@ -38,6 +42,8 @@
   let inBothVoices = true; // until the chosen voice turns out to lack this clip
   let timer: ReturnType<typeof setTimeout> | undefined;
   let upcoming: HTMLAudioElement | undefined; // only fetches the next clip
+  let times: number[] | undefined; // of the words in the loaded clip
+  let frame = 0;
 
   const next = $derived(sentences.findIndex((s, i) => i > audio.current && s.audioUrl));
   const previous = $derived(sentences.findLastIndex((s, i) => i < audio.current && s.audioUrl));
@@ -50,6 +56,7 @@
   function goTo(index: number) {
     clearTimeout(timer);
     audio.current = index;
+    audio.word = -1;
     loaded = -1;
     document.getElementById(sentences[index].sid)?.scrollIntoView({
       block: 'nearest',
@@ -72,10 +79,20 @@
 
   function load() {
     loaded = audio.current;
-    player.src = address(loaded);
+    const src = address(loaded);
+    times = sentences[loaded].times?.[src.match(/\/audio\/(\w+)\//)?.[1] as keyof Times];
+    audio.word = -1;
+    player.src = src;
     // A new clip starts at the default speed.
     player.defaultPlaybackRate = player.playbackRate = speed;
     play();
+  }
+
+  /** Marks the word at the player's place, at every frame while it plays: `timeupdate` comes too seldom. */
+  function follow() {
+    cancelAnimationFrame(frame);
+    audio.word = loaded === audio.current ? spokenAt(times, player.currentTime) : -1;
+    if (times && !player.paused) frame = requestAnimationFrame(follow);
   }
 
   // A clip that cannot be loaded is reported by the element's error event, and AbortError only means that another took its place.
@@ -110,6 +127,7 @@
 
   function done() {
     audio.heard[audio.current] = true;
+    audio.word = -1;
     if (through && next >= 0) {
       goTo(next);
       if (audio.playing) timer = setTimeout(() => start(audio.current), PAUSE);
@@ -141,6 +159,7 @@
   onDestroy(() => {
     stopListening();
     clearTimeout(timer);
+    if (frame) cancelAnimationFrame(frame); // this also runs on the server, which has no frames
   });
 
   const round = 'grid h-11 w-11 place-items-center rounded-full disabled:opacity-60 aria-disabled:cursor-default aria-disabled:opacity-40';
@@ -152,6 +171,8 @@
   crossorigin={$savedHere ? 'anonymous' : undefined}
   onplay={() => (loaded === audio.current ? (audio.playing = true) : resume())}
   onpause={() => player.paused && !player.ended && loaded === audio.current && (audio.playing = false)}
+  onplaying={follow}
+  ontimeupdate={follow}
   onended={done}
   onerror={fail}
 ></audio>

@@ -7,6 +7,7 @@ import { dictEntries, stories, storyLemmas, storySentences, userLemmaState, user
 import { knownEntryIds, recordExposures, type Met } from '$lib/server/words/state';
 import { countStory } from '$lib/server/habit/activity';
 import { clampOccurredAt } from '$lib/server/progress/attempt-log';
+import { loadTimings, withTimes, type Timings } from './timings';
 
 /**
  * The stories that are served. Drafts are among them only where they are imported, for development and
@@ -89,13 +90,16 @@ export const sentencesOf = (storyId: string) =>
     .where(and(eq(storySentences.storyId, storyId), live))
     .orderBy(asc(storySentences.position));
 
+let timings: Timings | undefined; // read at the first story that is opened
+
 /** A story as the reader shows it; undefined if there is none, or it is retired. */
 export async function getStory(id: string) {
   const [story] = await getDb().select().from(stories).where(and(eq(stories.id, id), live));
   if (!story) return;
   const { title, titleEn, level, series, status, minutes, contentVersion } = story;
   const [sentences, next] = await Promise.all([sentencesOf(id), nextInSeries(story)]);
-  return { id, title, titleEn, level, series, status, minutes, contentVersion, sentences, next };
+  timings ??= loadTimings();
+  return { id, title, titleEn, level, series, status, minutes, contentVersion, sentences: withTimes(sentences, timings), next };
 }
 
 /** The row of the token's dictionary word; `rows` come most frequent first. */

@@ -123,6 +123,19 @@ export function verifyManifest(/** @type {Manifest} */ manifest, dir = AUDIO_DIR
   return problems;
 }
 
+/** The clips in audio-timings/ whose times were made from another take than the manifest lists. */
+export function staleTimings(/** @type {Manifest} */ manifest, dir = 'audio-timings') {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((n) => n.endsWith('.json'))
+    .flatMap((name) => Object.entries(/** @type {Record<string, { sha256: string }>} */ (JSON.parse(readFileSync(join(dir, name), 'utf8')))))
+    .filter(([key, { sha256 }]) => {
+      const [voice, id] = key.split('/');
+      return !manifest[id]?.files.some((f) => f.voice === voice && f.sha256 === sha256);
+    })
+    .map(([key]) => key);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv[2] !== 'verify') throw new Error('usage: audio-manifest.mjs verify');
   const manifest = loadManifest();
@@ -133,5 +146,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   const clips = Object.values(manifest).reduce((n, e) => n + e.files.length, 0);
+  // Not a problem: the reader highlights the sentence alone for a clip that was bought again.
+  const stale = staleTimings(manifest);
+  if (stale.length) console.log(`${stale.length} word timings are of an older clip and not used (npm run audio:timings): ${stale.slice(0, 5).join(', ')}`);
   console.log(`Audio verify OK: ${Object.keys(manifest).length} texts, ${clips} clips.`);
 }

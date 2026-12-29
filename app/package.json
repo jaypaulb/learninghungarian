@@ -31,6 +31,7 @@
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:commons": "node scripts/commons-audio.mjs",
     "audio:qa": "node scripts/audio-qa.mjs",
+    "audio:timings": "node scripts/audio-timings.mjs",
     "audio:verify": "node scripts/audio-manifest.mjs verify",
     "audio:pack": "node scripts/asset-bundles.mjs pack audio",
     "audio:push": "node scripts/asset-bundles.mjs push audio",
