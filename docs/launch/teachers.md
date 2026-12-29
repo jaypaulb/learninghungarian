@@ -1,6 +1,6 @@
 # Message to Hungarian teachers and university departments
 
-**Draft only. Nothing has been sent.** Use it after release 6.
+**Draft only. Nothing has been sent.** Use it after release 7.
 
 ## Subject
 
@@ -10,7 +10,7 @@ A free Hungarian course with graded stories: would you look at it?
 
 Dear colleague,
 
-I have made a free website for learning Hungarian, from the first letters to B2: https://magyarul.nyolc.cc. It has no adverts.
+I have made a free website for learning Hungarian, from the first letters to B2, with the first lessons at C1: https://magyarul.nyolc.cc. It has no adverts.
 
 [Jaypaul: one sentence on who you are and why you are writing to this person]
 
@@ -18,7 +18,7 @@ Before you look, you should know how it was made. The material was drafted with 
 
 Three things may be useful to you:
 
-- Graded stories and dialogues (212 of them), with audio and a meaning for every word.
+- Graded stories and dialogues (222 of them), with audio that outlines each word as it is said, and a meaning for every word.
 - Printable lessons and grammar pages. The exercises print as a worksheet with the answer key on a separate page.
 - A correction form on lessons, stories and grammar pages. You need a free account to send one.
 
@@ -34,13 +34,14 @@ Jaypaul
 All dated 2026-12-29.
 
 - Free, no adverts: https://magyarul.nyolc.cc/about.
-- First letters to B2: https://magyarul.nyolc.cc/about, "from the alphabet to B2"; `select count(*) from lessons where status='reviewed'` = 58, the same number as lesson links on live `/learn`.
+- First letters to B2, first lessons at C1: https://magyarul.nyolc.cc/about; `select count(*) from lessons where status='reviewed'` = 62 (58 A1 to B2, 4 C1), the same number as lesson links on live `/learn` (2026-12-29).
 - AI-drafted, second model, label: https://magyarul.nyolc.cc/about, "How the lessons were made".
 - Dictionary-form check: `docs/content-authoring.md`, "Content checks".
 - No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
-- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 212, of which 30 with `series='real-life'`; the same number of story links on live `/read`.
+- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 222, of which 30 with `series='real-life'`; the same number of story links on live `/read` (2026-12-29).
 - Audio: https://magyarul.nyolc.cc/about, "The voices". Meaning under each word: `app/src/routes/help/+page.svelte`, "Reading a story".
-- Printable lessons and grammar pages with answer key, **live after release 6**: `app/src/lib/content/Worksheet.svelte`, `app/e2e/exports.spec.ts`.
+- The word being said is outlined: https://magyarul.nyolc.cc/help, "Following the words"; release 7 in `/changelog`.
+- Printable lessons and grammar pages with answer key: `app/src/lib/content/Worksheet.svelte`, `app/e2e/exports.spec.ts`.
 - Notice on printed sheets: `app/src/lib/content/notice.ts`.
 - Correction form on lessons, stories and grammar pages: `FeedbackForm` in `app/src/routes/{learn,read,grammar}`; sign-in needed: `app/src/routes/api/feedback/+server.ts`.
 - capacity: to add from the load test report when issue 182 closes.

@@ -36,8 +36,9 @@ Do not ask anyone to upvote it.
 
 - https://magyarul.nyolc.cc
 - I made it
-- Free, no adverts, Hungarian only, A1 to B2
-- 58 lessons, 212 stories and dialogues with audio
+- Free, no adverts, Hungarian only, A1 to B2, with the first lessons at C1
+- 62 lessons, 222 stories and dialogues with audio; the word being said is outlined
+- A citizenship exam track with mock exams of my own
 - Drafted with AI and checked by machine; not yet confirmed by any native speaker; labelled that way on the pages
 - AI conversation and writing feedback need an account and send your text to an AI company
 - [Jaypaul: who you think it is for, in your own words]
@@ -51,8 +52,11 @@ All dated 2026-12-29.
 - The course has an AI tutor and AI conversation: https://magyarul.nyolc.cc/about; release 4 in `/changelog`.
 - Built recently: the first release in https://magyarul.nyolc.cc/changelog is dated 28 December 2026. The repository's older site predates it.
 - Free, no adverts: https://magyarul.nyolc.cc/about.
-- Lessons: `select count(*) from lessons where status='reviewed'` = 58, the same number as lesson links on live `/learn`.
-- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 212, of which 30 with `series='real-life'`; the same number of story links on live `/read`.
+- Lessons: `select count(*) from lessons where status='reviewed'` = 62, the same number as lesson links on live `/learn` (2026-12-29). 58 are A1 to B2; 4 are C1 (module `c1-written-hungarian`, on how written Hungarian is built).
+- Stories and dialogues: `select count(*) from stories where status='reviewed' and retired_at is null` = 222, of which 30 with `series='real-life'`; the same number of story links on live `/read` (2026-12-29).
+- The word being said is outlined: https://magyarul.nyolc.cc/help, "Following the words"; release 7 in `/changelog`.
+- Citizenship exam track (nine topics with word lists and quizzes, ten easy stories, five mock exams, ten practice conversations for the oral part): https://magyarul.nyolc.cc/exams/citizenship; release 7 in `/changelog`.
+- Citizenship mock exams are our own, not official: https://magyarul.nyolc.cc/exams.
 - AI-drafted, machine-checked, labelled: https://magyarul.nyolc.cc/about; `docs/content-authoring.md`.
 - No native review: `grep -rl 'status: native_verified\|status: community_verified' app/content` finds no file, and the project owner's status of 2026-12-29 says no Hungarian speaker has reviewed anything. The live coverage page `/admin/reviews` needs an admin sign-in and was not opened.
 - What AI features send: https://magyarul.nyolc.cc/about.
