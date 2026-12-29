@@ -752,14 +752,14 @@ test.describe('a site that changes', () => {
     expect(await langOf(page, GERMAN)).toBe('de');
     await expect(page.getByRole('listitem')).not.toContainText('gespeichert');
     await expect(page.getByRole('main')).not.toContainText(/connection|saved/i);
-    await shots(page, 'Z05', 'not-saved');
-    await expectNoA11yViolations(page);
-    // The list follows a choice made in another tab.
+    // The list follows a choice made in another tab. The event is sent a moment later, as the page goes at once when it comes.
     for (const [lang, heading] of [['en', 'This needs a connection'], ['de', 'Dafür brauchst du eine Verbindung']]) {
       await context.addCookies([{ name: 'lh_lang', value: lang, url }]);
-      await page.evaluate(() => void window.dispatchEvent(new Event('focus')));
+      await page.evaluate(() => void setTimeout(() => window.dispatchEvent(new Event('focus'))));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     }
+    await shots(page, 'Z05', 'not-saved');
+    await expectNoA11yViolations(page);
     await page.getByRole('link', { name: GERMAN }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(GERMAN);
     await expect(savedIn(page)).toHaveCount(0);
