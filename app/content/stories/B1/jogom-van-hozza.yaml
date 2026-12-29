@@ -5,7 +5,7 @@ level: B1
 series: hungary
 position: 13
 examTopic: rights-duties
-version: 2
+version: 3
 status: reviewed
 minutes: 6
 newWords: ["jog", "vélemény", "egyenlő", "kötelező", "vallás"]
@@ -37,6 +37,7 @@ sentences:
   - id: s2
     hu: "– Nem eszem meg a levest – mondja otthon. – Szabadon elmondhatom a véleményemet, és az a véleményem, hogy ez a leves rossz."
     en: "\"I'm not going to eat the soup,\" he says at home. \"I can give my opinion freely, and my opinion is that this soup is bad.\""
+    paragraph: true
     tokens:
       - { t: "Nem", g: "not", lemma: "nem" }
       - { t: "eszem", g: "I eat", lemma: "eszik", parts: ["esz", "em"] }
@@ -61,6 +62,7 @@ sentences:
   - id: s3
     hu: "– Ez igaz – mondja az anyja. – A véleményedet elmondhatod. De ne bántsd meg vele a szakácsot!"
     en: "\"That's true,\" says his mother. \"You can give your opinion. But don't hurt the cook's feelings with it!\""
+    paragraph: true
     tokens:
       - { t: "Ez", g: "this", lemma: "ez" }
       - { t: "igaz", g: "true", lemma: "igaz" }
@@ -80,6 +82,7 @@ sentences:
   - id: s4
     hu: "A szakács az apja. Nagyon szomorú, és nézi a levest. Egész délután főzte."
     en: "The cook is his father. He is very sad, and he is looking at the soup. He cooked it all afternoon."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "szakács", g: "cook", lemma: "szakács" }
@@ -97,6 +100,7 @@ sentences:
   - id: s5
     hu: "– És holnap nem megyek iskolába – mondja Samu. – Szabad ember vagyok."
     en: "\"And I'm not going to school tomorrow,\" says Samu. \"I'm a free person.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "holnap", g: "tomorrow", lemma: "holnap" }
@@ -111,6 +115,7 @@ sentences:
   - id: s6
     hu: "– Jogod van tanulni – mondja az apja. – Az általános iskola ingyenes. És kötelező is!"
     en: "\"You have a right to learn,\" says his father. \"Primary school is free of charge. And compulsory too!\""
+    paragraph: true
     tokens:
       - { t: "Jogod", g: "your right", lemma: "jog", parts: ["Jog", "od"] }
       - { t: "van", g: "there is", lemma: "van" }
@@ -128,6 +133,7 @@ sentences:
   - id: s7
     hu: "– Ha jogom van tanulni, akkor miért kötelező? – kérdezi Samu."
     en: "\"If I have a right to learn, then why is it compulsory?\" asks Samu."
+    paragraph: true
     tokens:
       - { t: "Ha", g: "if", lemma: "ha" }
       - { t: "jogom", g: "my right", lemma: "jog", parts: ["jog", "om"] }
@@ -141,6 +147,7 @@ sentences:
   - id: s8
     hu: "– Látod, ezért kell iskolába járnod."
     en: "\"You see, that's why you have to go to school.\""
+    paragraph: true
     tokens:
       - { t: "Látod", g: "you see", lemma: "lát", parts: ["Lát", "od"] }
       - { t: "ezért", g: "that is why", lemma: "ezért" }
@@ -150,6 +157,7 @@ sentences:
   - id: s9
     hu: "Samu gondolkodik. – A lányoknak is annyi joguk van, mint nekem?"
     en: "Samu thinks. \"Do girls have just as many rights as me?\""
+    paragraph: true
     tokens:
       - { t: "Samu", g: "Samu", name: true }
       - { t: "gondolkodik", g: "thinks", lemma: "gondolkodik", parts: ["gondolkod", "ik"] }
@@ -164,6 +172,7 @@ sentences:
   - id: s10
     hu: "– Természetesen! – kiabál a nővére, Zita a másik szobából. – A nőknek és a férfiaknak egyenlő jogaik vannak!"
     en: "\"Of course!\" shouts his older sister, Zita, from the other room. \"Women and men have equal rights!\""
+    paragraph: true
     tokens:
       - { t: "Természetesen", g: "of course", lemma: "természetes", parts: ["Természetes", "en"] }
       - { t: "kiabál", g: "shouts", lemma: "kiabál" }
@@ -184,6 +193,7 @@ sentences:
   - id: s11
     hu: "– És a törvény előtt mindenki egyenlő – mondja az anyja. – A gazdag és a szegény is."
     en: "\"And everybody is equal before the law,\" says his mother. \"Rich and poor alike.\""
+    paragraph: true
     tokens:
       - { t: "És", g: "and", lemma: "és" }
       - { t: "a", g: "the", lemma: "a" }
@@ -233,6 +243,7 @@ sentences:
   - id: s14
     hu: "– Tényleg? – mondja Samu, és mosolyog. Aztán gyorsan eltűnik a szobájában. Telefonál valakinek."
     en: "\"Really?\" says Samu, and smiles. Then he quickly disappears into his room. He phones somebody."
+    paragraph: true
     tokens:
       - { t: "Tényleg", g: "really", lemma: "tényleg" }
       - { t: "mondja", g: "says", lemma: "mond" }
@@ -249,6 +260,7 @@ sentences:
   - id: s15
     hu: "Tíz perc múlva négy gyerek áll a konyhában: Samu, Zita és a két szomszéd fiú a harmadikról."
     en: "Ten minutes later four children are standing in the kitchen: Samu, Zita and the two neighbour boys from the third floor."
+    paragraph: true
     tokens:
       - { t: "Tíz", g: "ten", lemma: "tíz" }
       - { t: "perc", g: "minute", lemma: "perc" }
@@ -286,6 +298,7 @@ sentences:
   - id: s17
     hu: "– Békések vagyunk – mondja Samu. – De éhesek is."
     en: "\"We're peaceful,\" says Samu. \"But hungry too.\""
+    paragraph: true
     tokens:
       - { t: "Békések", g: "peaceful", lemma: "békés", parts: ["Békés", "ek"] }
       - { t: "vagyunk", g: "we are", lemma: "van" }
@@ -297,6 +310,7 @@ sentences:
   - id: s18
     hu: "Az anyja leül. – A gyerekeknek joguk van a védelemhez. A csokoládéról a törvény nem beszél."
     en: "His mother sits down. \"Children have a right to protection. The law says nothing about chocolate.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "anyja", g: "his mother", lemma: "anya" }
@@ -335,6 +349,7 @@ sentences:
   - id: s20
     hu: "– Te most pihenni akarsz? – kérdezi Samu."
     en: "\"Do you want to rest now?\" asks Samu."
+    paragraph: true
     tokens:
       - { t: "Te", g: "you", lemma: "te" }
       - { t: "most", g: "now", lemma: "most" }
@@ -345,6 +360,7 @@ sentences:
   - id: s21
     hu: "– Igen. Jogom van hozzá! Csak egy órát, csendben, egy könyvvel. Ez az én véleményem."
     en: "\"Yes. I have a right to it! Just for an hour, in silence, with a book. That's my opinion.\""
+    paragraph: true
     tokens:
       - { t: "Igen", g: "yes", lemma: "igen" }
       - { t: "Jogom", g: "my right", lemma: "jog", parts: ["Jog", "om"] }
@@ -363,6 +379,7 @@ sentences:
   - id: s22
     hu: "A gyerekek egymásra néznek. Aztán Samu ír valamit a papír másik oldalára."
     en: "The children look at each other. Then Samu writes something on the other side of the paper."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "gyerekek", g: "children", lemma: "gyerek", parts: ["gyerek", "ek"] }
@@ -379,6 +396,7 @@ sentences:
   - id: s23
     hu: "„Anyának joga van egy óra csendhez!” – olvassa Zita hangosan."
     en: "\"Mum has a right to an hour of silence!\" Zita reads aloud."
+    paragraph: true
     tokens:
       - { t: "Anyának", g: "Mum (has)", lemma: "anya", parts: ["Anyá", "nak"] }
       - { t: "joga", g: "her right", lemma: "jog", parts: ["jog", "a"] }
@@ -392,6 +410,7 @@ sentences:
   - id: s24
     hu: "Kimennek a konyhából, és nagyon csendben vannak."
     en: "They go out of the kitchen, and they are very quiet."
+    paragraph: true
     tokens:
       - { t: "Kimennek", g: "they go out", lemma: "kimegy" }
       - { t: "a", g: "the", lemma: "a" }
@@ -403,6 +422,7 @@ sentences:
   - id: s25
     hu: "Fél perc múlva Samu megint ott áll az ajtóban. – Anya! Nekünk is jogunk van egy kis leveshez?"
     en: "Half a minute later Samu is standing in the doorway again. \"Mum! Do we have a right to a little soup too?\""
+    paragraph: true
     tokens:
       - { t: "Fél", g: "half", lemma: "fél" }
       - { t: "perc", g: "minute", lemma: "perc" }

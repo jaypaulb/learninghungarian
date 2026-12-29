@@ -4,7 +4,7 @@ titleEn: "The little bee"
 level: B1
 series: budapest
 position: 61
-version: 1
+version: 2
 status: reviewed
 minutes: 6
 newWords: ["farsang", "jelmez", "méhecske", "szárny", "szülő"]
@@ -40,6 +40,7 @@ sentences:
   - id: s2
     hu: "– Miért éppen a méhecske? – kérdezi David. – Mert ez az egyetlen jelmez, ami jó rád."
     en: "\"Why the bee?\" asks David. \"Because it's the only costume that fits you.\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "éppen", g: "of all things (just)", lemma: "éppen" }
@@ -58,6 +59,7 @@ sentences:
   - id: s3
     hu: "Csütörtökön David üzenetet kap Emmától: „Hatkor az iskolában! Én az irodából jövök. Ne késs el!”"
     en: "On Thursday David gets a message from Emma: \"Six o'clock at the school! I'm coming from the office. Don't be late!\""
+    paragraph: true
     tokens:
       - { t: "Csütörtökön", g: "on Thursday", lemma: "csütörtök", parts: ["Csütörtök", "ön"] }
       - { t: "David", g: "David", name: true }
@@ -96,6 +98,7 @@ sentences:
   - id: s5
     hu: "Az utcán egy kisfiú megáll. – Anya, egy méh! – Nem lehet – mondja az anyja. – A méhek télen alszanak."
     en: "In the street a little boy stops. \"Mum, a bee!\" \"It can't be,\" says his mother. \"Bees sleep in winter.\""
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "utcán", g: "in the street", lemma: "utca", parts: ["utcá", "n"] }
@@ -117,6 +120,7 @@ sentences:
   - id: s6
     hu: "Az iskola nagyon csendes. David kinyitja az osztály ajtaját. – Zümm! – kiáltja vidáman."
     en: "The school is very quiet. David opens the door of the classroom. \"Buzz!\" he shouts cheerfully."
+    paragraph: true
     tokens:
       - { t: "Az", g: "the", lemma: "az" }
       - { t: "iskola", g: "school", lemma: "iskola" }
@@ -133,6 +137,7 @@ sentences:
   - id: s7
     hu: "Húsz szülő néz rá. Mindenki kabátban ül, és senki sem mosolyog."
     en: "Twenty parents look at him. Everybody is sitting there in a coat, and nobody is smiling."
+    paragraph: true
     tokens:
       - { t: "Húsz", g: "twenty", lemma: "húsz" }
       - { t: "szülő", g: "parents", lemma: "szülő" }
@@ -148,6 +153,7 @@ sentences:
   - id: s8
     hu: "– Jó estét! – mondja a tanárnő lassan. – A farsang holnap lesz. Ma csak beszélgetünk a gyerekekről. – Tudom – mondja David. – Csak próbálom a jelmezt."
     en: "\"Good evening,\" says the teacher slowly. \"The carnival is tomorrow. Today we're only talking about the children.\" \"I know,\" says David. \"I'm just trying on the costume.\""
+    paragraph: true
     tokens:
       - { t: "Jó", g: "good", lemma: "jó" }
       - { t: "estét", g: "evening (object)", lemma: "este", parts: ["esté", "t"] }
@@ -174,6 +180,7 @@ sentences:
   - id: s9
     hu: "Leül Emma mellé, de a szárnyai miatt alig fér el a kis széken. Emma kinéz az ablakon."
     en: "He sits down next to Emma, but because of his wings he hardly fits on the little chair. Emma looks out of the window."
+    paragraph: true
     tokens:
       - { t: "Leül", g: "he sits down", lemma: "leül" }
       - { t: "Emma", g: "Emma", name: true }
@@ -195,6 +202,7 @@ sentences:
   - id: s10
     hu: "– Ismeri ezt az urat? – kérdezi tőle egy anyuka. – Nem – mondja Emma."
     en: "\"Do you know this gentleman?\" a mum asks her. \"No,\" says Emma."
+    paragraph: true
     tokens:
       - { t: "Ismeri", g: "do you know (formal)", lemma: "ismer", parts: ["Ismer", "i"] }
       - { t: "ezt", g: "this (object)", lemma: "ez", parts: ["ez", "t"] }
@@ -210,6 +218,7 @@ sentences:
   - id: s11
     hu: "A tanárnő a matematikáról beszél, de senki sem figyel. Mindenki a méhecskét nézi."
     en: "The teacher is talking about maths, but nobody is paying attention. Everybody is looking at the bee."
+    paragraph: true
     tokens:
       - { t: "A", g: "the", lemma: "a" }
       - { t: "tanárnő", g: "teacher (woman)", lemma: "tanárnő" }
@@ -227,6 +236,7 @@ sentences:
   - id: s12
     hu: "– Van kérdés? – kérdezi végül a tanárnő. Csend lesz. Aztán David felemeli a kezét, és a szárnya is felemelkedik."
     en: "\"Are there any questions?\" the teacher asks at last. It goes quiet. Then David raises his hand, and his wing rises, too."
+    paragraph: true
     tokens:
       - { t: "Van", g: "are there", lemma: "van" }
       - { t: "kérdés", g: "question(s)", lemma: "kérdés" }
@@ -249,6 +259,7 @@ sentences:
   - id: s13
     hu: "– Miért kapnak a gyerekek ilyen sok házi feladatot? – kérdezi. – Lili este tízkor még tanul."
     en: "\"Why do the children get so much homework?\" he asks. \"At ten in the evening Lili is still studying.\""
+    paragraph: true
     tokens:
       - { t: "Miért", g: "why", lemma: "miért" }
       - { t: "kapnak", g: "get", lemma: "kap", parts: ["kap", "nak"] }
@@ -267,6 +278,7 @@ sentences:
   - id: s14
     hu: "– Ezt én is meg akartam kérdezni! – mondja egy apuka. – De nem mertem. – Én sem! – mondja egy másik."
     en: "\"I wanted to ask that, too!\" says a dad. \"But I didn't dare.\" \"Neither did I!\" says another one."
+    paragraph: true
     tokens:
       - { t: "Ezt", g: "this (object)", lemma: "ez", parts: ["Ez", "t"] }
       - { t: "én", g: "I", lemma: "én" }
@@ -288,6 +300,7 @@ sentences:
   - id: s15
     hu: "Most már mindenki egyszerre beszél, és egy óra múlva már nevetnek is. A tanárnő kevesebb házi feladatot ígér."
     en: "Now everybody is talking at once, and an hour later they are laughing, too. The teacher promises less homework."
+    paragraph: true
     tokens:
       - { t: "Most", g: "now", lemma: "most" }
       - { t: "már", g: "already", lemma: "már" }
@@ -310,6 +323,7 @@ sentences:
   - id: s16
     hu: "Másnap este David szép szürke öltönyben megy a farsangra. – Egyszer elég volt – mondja."
     en: "The next evening David goes to the carnival in a nice grey suit. \"Once was enough,\" he says."
+    paragraph: true
     tokens:
       - { t: "Másnap", g: "the next day", lemma: "másnap" }
       - { t: "este", g: "evening", lemma: "este" }
@@ -327,6 +341,7 @@ sentences:
   - id: s17
     hu: "Lili a kapuban várja. – Apa! Hol a jelmezed? – kérdezi szomorúan. – Nézd meg az udvart!"
     en: "Lili is waiting for him at the gate. \"Dad! Where's your costume?\" she asks sadly. \"Look at the yard!\""
+    paragraph: true
     tokens:
       - { t: "Lili", g: "Lili", name: true }
       - { t: "a", g: "the", lemma: "a" }
@@ -345,6 +360,7 @@ sentences:
   - id: s18
     hu: "David megnézi. Húsz szülő áll ott. Mindenki méhecske."
     en: "David looks. Twenty parents are standing there. Every one of them is a bee."
+    paragraph: true
     tokens:
       - { t: "David", g: "David", name: true }
       - { t: "megnézi", g: "looks at", lemma: "megnéz", parts: ["megnéz", "i"] }
