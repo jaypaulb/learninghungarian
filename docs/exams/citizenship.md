@@ -44,7 +44,7 @@ The chair of the examining board can also excuse a candidate from the written or
 | Result | `megfelelt` (passed) or `nem felelt meg` (did not pass). Both parts must be passed [Z2, Annex 7, point 15] [Z3] |
 | Place | Budapest Government Office, Váci út 174 [Z3] |
 
-**Unconfirmed**, because no official source says it: what the written part looks like (a test, short answers or an essay), whether its questions come from the published pairs, how many questions and points it has, its pass mark, how the oral pairs are given out, and how long an oral exam takes. The decree calls the written paper `írásbeli dolgozat` (written paper) and otherwise says only that each part is judged passed or not passed [Z2, Annex 7, points 15 and 17 and its form for the record]. Pages must say that the questions, points and pass mark of our mocks are our own.
+**Unconfirmed**, because none of the sources listed below says it: what the written part looks like (a test, short answers or an essay), whether its questions come from the published pairs, how many questions and points it has, its pass mark, how the oral pairs are given out, and how long an oral exam takes. The decree calls the written paper `írásbeli dolgozat` (written paper) and otherwise says only that each part is judged passed or not passed [Z2, Annex 7, points 15 and 17 and its form for the record]. Pages must say that the questions, points and pass mark of our mocks are our own.
 
 ### The nine topics and the 20 published pairs
 
@@ -66,7 +66,7 @@ Some published questions go beyond the decree's own words: elections and referen
 
 ## Fee, registration, resits
 
-- **Fee:** half of the monthly minimum wage [Z2, section 13(6)]. For 2026 that is 161,400 forints, paid only by the yellow postal slip that the office issues [Z3]. The office had not published a 2027 amount on 2026-12-29. The press reports a new minimum wage from January 2027, but the decree was not yet in the official collection of laws, so the amount is **unconfirmed**.
+- **Fee:** half of the monthly minimum wage [Z2, section 13(6)]. For 2026 that is 161,400 forints, paid only by the yellow postal slip that the office issues [Z3]. The office had not published a 2027 amount on 2026-12-29. It is **unconfirmed**.
 - **Resit:** a failed part can be repeated on another date for half the fee **per part**, 80,700 forints in 2026. Bring the record of the part you passed [Z3].
 - **Registration:** by form to the Budapest Government Office, naming the chosen date, with copies of the identity card, EEA registration card or residence permit and of the address card. Everything must **arrive** at least five working days before that date. Places go in order of arrival, at most 25 a day [Z3].
 - **On the day:** bring the payment slip, the identity or residence document and the address card. Documents are checked from 8:45 to 9:00 [Z3].

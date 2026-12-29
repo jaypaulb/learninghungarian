@@ -18,7 +18,7 @@ const NOT_JSON: Record<string, string[]> = {
   '/logout': FORM,
   '/api/speech': [MULTIPART],
   '/api/conversation/transcribe': [MULTIPART],
-  '/exams/[examId]/run/transcribe': [MULTIPART]
+  '/exams/[examId=paper]/run/transcribe': [MULTIPART]
 };
 /** The only files that can hold form actions. */
 const PAGES_WITH_SERVER = routeIds(import.meta.glob('./routes/**/+page.server.{js,ts}'));

@@ -41,8 +41,11 @@ test('the exam page: what it is, the notice, and the six topics with three reade
   await expect(page).toHaveURL(TOPIC);
 });
 
-test('the citizenship exam has no pages and no links while it has no topics', async ({ page, request }) => {
+test('the citizenship exam has no pages and no links while it has no topics', async ({ page, request, baseURL }) => {
   for (const path of ['', '/citizenship', '/citizenship/quiz']) expect((await request.get(`/exams/citizenship${path}`)).status(), path).toBe(404);
+  // Nor for a visitor: neither asks to sign in first, and the track's name is not taken for a paper's.
+  expect((await request.get('/exams/citizenship/results/x', { maxRedirects: 0 })).status()).toBe(404);
+  expect((await request.post('/exams/citizenship/europe/review', { headers: { Origin: baseURL! }, data: {} })).status()).toBe(404);
   await page.goto('/exams');
   await expect(page.getByRole('link', { name: 'Study for the cultural knowledge exam' })).toBeVisible();
   await expect(page.locator('a[href="/exams/citizenship"]')).toHaveCount(0);
