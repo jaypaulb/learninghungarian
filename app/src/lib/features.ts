@@ -16,6 +16,7 @@ const AREAS = [
   { id: 'speak', href: '/speak', label: /* i18n */ 'Speak', hu: 'Beszéd', alwaysOn: false },
   { id: 'write', href: '/write', label: /* i18n */ 'Write', hu: 'Írás', alwaysOn: false },
   { id: 'exams', href: '/exams', label: /* i18n */ 'Exams', hu: 'Vizsgák', alwaysOn: false },
+  { id: 'podcast', href: '/podcast', label: /* i18n */ 'Podcast', hu: '', alwaysOn: false, also: ['/podcast.xml'] },
   { id: 'review', href: '/review', label: /* i18n */ 'Review', hu: 'Ismétlés', alwaysOn: true },
   { id: 'tutor', href: '/tutor', label: /* i18n */ 'Tutor', hu: 'AI-tanár', alwaysOn: true }
 ] as const;

@@ -39,6 +39,7 @@
     "audio:pack": "node scripts/asset-bundles.mjs pack audio",
     "audio:push": "node scripts/asset-bundles.mjs push audio",
     "audio:pull": "node scripts/asset-bundles.mjs pull audio",
+    "podcast:build": "node scripts/build-podcast.ts",
     "assets:verify": "node scripts/asset-bundles.mjs verify",
     "assets:pack": "node scripts/asset-bundles.mjs pack",
     "assets:push": "node scripts/asset-bundles.mjs push",
