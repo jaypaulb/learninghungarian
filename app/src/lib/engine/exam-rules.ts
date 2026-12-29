@@ -270,7 +270,7 @@ export function publicSection(s: Section) {
   };
 }
 export type PublicTask = ReturnType<typeof publicSection>['tasks'][number];
-export type PublicItem = ReturnType<typeof publicSection>['parts'][number]['items'][number];
+export type PublicItem = Pick<Item, 'id' | 'type' | 'points'> & { payload: Pick<Item['payload'], 'prompt' | 'options' | 'left' | 'right'> };
 
 /** For the pages before the exam: the sections without their content. */
 export const outline = (paper: Paper) =>
