@@ -11,7 +11,6 @@ import { SIGNED_OUT_COOKIE, SWEEP_COOKIE } from '$lib/guest-progress';
 import { all, FILES, SHELL } from '$lib/offline/db';
 import { askPage, fallbackPage, SAVED_FOR } from '$lib/offline/fallback';
 import { part } from '$lib/offline/range';
-import { savedTake } from '$lib/offline/take';
 
 const worker = self as unknown as ServiceWorkerGlobalScope & {
   cookieStore?: { get(name: string): Promise<{ value: string } | null> };
@@ -90,7 +89,7 @@ const kept = async (request: Request) =>
 const savedFile = (request: Request) =>
   caches
     .open(FILES)
-    .then(async (files) => (await files.match(request.url)) ?? savedTake(files, new URL(request.url).pathname))
+    .then((files) => files.match(request.url))
     .catch(() => undefined);
 
 worker.addEventListener('fetch', (event) => {

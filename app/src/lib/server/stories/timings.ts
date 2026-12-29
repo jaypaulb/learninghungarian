@@ -3,11 +3,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validTimes } from '../../../../scripts/audio-timings-lib.mjs';
 
-/** The times of a clip's words, and which take of the clip they were made from: the start of its checksum. */
-export type ClipTimes = { take: string; ms: number[] };
-/** `f/<id>` → that clip's times. */
-export type Timings = Map<string, ClipTimes>;
-export type Times = Partial<Record<'f' | 'm' | 'n', ClipTimes>>;
+/** `f/<id>` → the times of that clip's words. */
+export type Timings = Map<string, number[]>;
+export type Times = Partial<Record<'f' | 'm' | 'n', number[]>>;
 
 /**
  * Only the times that were made from the clip the manifest lists now: a clip bought again has none until it is timed again.
@@ -28,7 +26,7 @@ export function loadTimings(dir = 'audio-timings', manifestPath = 'audio-manifes
     for (const [clip, entry] of Object.entries(file)) {
       const [voice, id] = clip.split('/');
       if (manifest[id]?.files.some((f) => f.voice === voice && f.sha256 === entry?.sha256) && validTimes(entry!.ms)) {
-        timings.set(clip, { take: (entry!.sha256 as string).slice(0, 16), ms: entry!.ms as number[] });
+        timings.set(clip, entry!.ms as number[]);
       }
     }
   }
@@ -40,8 +38,8 @@ export function withTimes<S extends { audioUrl: string | null; tokens: unknown[]
   return sentences.map((s) => {
     const id = s.audioUrl?.match(/([0-9a-f]{20})\.mp3$/)?.[1];
     const found = (['f', 'm', 'n'] as const).flatMap((voice) => {
-      const clip = timings.get(`${voice}/${id}`);
-      return clip && validTimes(clip.ms, s.tokens.length) ? [[voice, clip]] : [];
+      const ms = timings.get(`${voice}/${id}`);
+      return ms && validTimes(ms, s.tokens.length) ? [[voice, ms]] : [];
     });
     return found.length ? { ...s, times: Object.fromEntries(found) as Times } : s;
   });

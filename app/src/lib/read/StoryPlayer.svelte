@@ -43,22 +43,14 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
   let upcoming: HTMLAudioElement | undefined; // only fetches the next clip
   let times: number[] | undefined; // of the words in the loaded clip
-  let timed: string | undefined; // the clip's own path, while it is asked for by its take
-  const untimed = new Set<string>(); // clips whose timed take could not be had
   let frame = 0;
 
   const next = $derived(sentences.findIndex((s, i) => i > audio.current && s.audioUrl));
   const previous = $derived(sentences.findLastIndex((s, i) => i < audio.current && s.audioUrl));
 
-  // A timed clip is asked for by its take, from the site itself: see $lib/offline/take.
-  const clipOf = (index: number) => {
+  const address = (index: number) => {
     const stored = sentences[index].audioUrl!;
-    const path = inBothVoices ? forVoice(stored, chosen) : stored;
-    const [, voice, file] = path.match(/\/audio\/(\w+)\/(\w+\.mp3)$/) ?? [];
-    const found = untimed.has(path) ? undefined : sentences[index].times?.[voice as keyof Times];
-    return found
-      ? { src: `/audio/take/${found.take}/${voice}/${file}`, path, times: found.ms }
-      : { src: withBase(path, env.PUBLIC_AUDIO_BASE_URL), path, times: undefined };
+    return withBase(inBothVoices ? forVoice(stored, chosen) : stored, env.PUBLIC_AUDIO_BASE_URL);
   };
 
   function goTo(index: number) {
@@ -81,17 +73,16 @@
     if (through && next >= 0) {
       upcoming = new Audio();
       upcoming.crossOrigin = player.crossOrigin;
-      upcoming.src = clipOf(next).src;
+      upcoming.src = address(next);
     }
   }
 
   function load() {
     loaded = audio.current;
-    const clip = clipOf(loaded);
-    times = clip.times;
-    timed = times && clip.path;
+    const src = address(loaded);
+    times = sentences[loaded].times?.[src.match(/\/audio\/(\w+)\//)?.[1] as keyof Times];
     audio.word = -1;
-    player.src = clip.src;
+    player.src = src;
     // A new clip starts at the default speed.
     player.defaultPlaybackRate = player.playbackRate = speed;
     play();
@@ -149,11 +140,6 @@
   function fail() {
     // Paused while it was loading: Play asks for it again, and only then is it another voice's turn, or the next sentence's.
     if (!audio.playing || loaded !== audio.current) return;
-    // The timed take is not to be had: the clip as it is now, without marks.
-    if (timed) {
-      untimed.add(timed);
-      return load();
-    }
     // The stored address always exists; the other voice may not.
     if (inBothVoices && forVoice(sentences[loaded].audioUrl!, chosen) !== sentences[loaded].audioUrl) {
       inBothVoices = false;

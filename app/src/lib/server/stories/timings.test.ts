@@ -16,7 +16,12 @@ const sentence = { audioUrl: `/audio/f/${ID}.mp3`, tokens: [{ t: 'a', g: '' }, {
 
 describe('withTimes', () => {
   it('gives a sentence the times of the clips they were made from, and of no other', () => {
-    expect(withTimes([sentence], timings)[0].times).toEqual({ f: { take: '1', ms: [0, 100, 200, 300] } });
+    expect(withTimes([sentence], timings)[0].times).toEqual({ f: [0, 100, 200, 300] });
+  });
+
+  it('gives no times for a clip made again since it was timed, so its sentence alone is marked', () => {
+    // the fixture's times for `m` name an older clip than the manifest does
+    expect(withTimes([sentence], timings)[0].times).not.toHaveProperty('m');
   });
 
   it('leaves a sentence alone when its words are not those that were timed, or it has no clip', () => {
@@ -57,7 +62,7 @@ describe('times that make no sense', () => {
 
   it.each([['cut short', '{"f/'], ['null', 'null'], ['empty', '']])('passes over a file that is %s, and reads the others', (_, text) => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(read({ 'a.json': text, 'b.json': clipWith(good), 'c.json': text })).toEqual({ f: { take: '1', ms: good.ms } });
+    expect(read({ 'a.json': text, 'b.json': clipWith(good), 'c.json': text })).toEqual({ f: good.ms });
     error.mockRestore();
   });
 });
