@@ -8,8 +8,9 @@ import { actions } from '../../../routes/exams/plan/+page.server';
 import { POST } from '../../../routes/api/placement/+server';
 import { today } from '$lib/exams/plan';
 import { setSetting } from '$lib/server/settings';
+import * as placement from '$lib/server/placement';
 import { savePlacement } from '$lib/server/placement';
-import { getPlan, goalCounts } from './plan';
+import { getPlan, goalCounts, restartPlan } from './plan';
 
 const off = vi.hoisted(() => new Set<string>());
 vi.mock('$lib/features', async (original) => ({ ...(await original<typeof import('$lib/features')>()), isSwitchedOff: (path: string) => off.has(path) }));
@@ -96,5 +97,13 @@ describe('what the planner counts', () => {
     await savePlacement(userId, 'A1');
     await place('A1');
     expect(await getPlan(userId)).toMatchObject({ from: 'A1', done: { lessons: 1 } });
+
+    // A newer result (B1) arrived while an older restart was still counting: the older one, which read A1, must not write.
+    await place('B1');
+    const stale = vi.spyOn(placement, 'getPlacement').mockResolvedValueOnce({ level: 'A1', date: new Date().toISOString() });
+    await restartPlan(userId);
+    expect(stale).toHaveBeenCalledOnce();
+    stale.mockRestore();
+    expect(await getPlan(userId)).toMatchObject({ from: 'B1', done: { lessons: 0 } });
   });
 });
