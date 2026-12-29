@@ -259,7 +259,8 @@
     <p>
       Answers you give without a connection are kept on the device and sent when you are connected again. Review,
       looking up words and everything else that needs the site says “This needs a connection”. Signing out removes the saved pages and
-      any answers that have not been sent.
+      any answers that have not been sent.{#if read}{' '}On Wi-Fi without internet your browser may think it is online. Then “I have finished the story”
+      is not kept for later: the page tells you, and you can press it again once you are connected.{/if}
     </p>
     <p>
       You can also install Magyarul, so that it opens like an app: use “Install” or “Add to Home Screen” in your
