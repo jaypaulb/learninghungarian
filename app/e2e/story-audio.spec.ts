@@ -594,24 +594,21 @@ test.describe('read-along: the word that is being said', () => {
   test.describe('with a saved recording of another take', () => {
     test.use({ serviceWorkers: 'allow' });
 
-    test('the words are never marked over it', async ({ page }) => {
-      const { url, app } = await startApp({}); // its own, to be stopped
-      await page.goto(`${url}${STORY}`);
+    /** How long what the player gets for sentence 1 is. */
+    const heard = async (page: Page) => {
+      await page.reload();
+      await waitForHydration(page);
+      await one(page, 1).click();
+      await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.2);
+      return element(page, (a) => a.duration);
+    };
+    const save = async (page: Page) => {
       await page.getByRole('button', { name: 'Save for offline' }).click();
       await expect(page.getByRole('button', { name: '✓ Saved for offline' })).toBeVisible({ timeout: 40_000 });
-      const length = () => element(page, (a) => a.duration);
-      /** What the player gets for sentence 1: how long it is. */
-      const heard = async () => {
-        await page.reload();
-        await waitForHydration(page);
-        await one(page, 1).click();
-        await expect.poll(() => element(page, (a) => a.currentTime)).toBeGreaterThan(0.2);
-        return length();
-      };
-      const real = await heard(); // the saved take is the timed one
-      await expect(marked(page)).toHaveCount(1);
-      // What was saved before the recording was made again: the same address, other bytes.
-      await page.evaluate(
+    };
+    /** What was saved before the recording was made again: the same address, other bytes. */
+    const age = (page: Page) =>
+      page.evaluate(
         async ([path, bytes]) => {
           const files = await caches.open('lh-files');
           for (const key of await files.keys())
@@ -619,13 +616,31 @@ test.describe('read-along: the word that is being said', () => {
         },
         [S1, [...TWO]] as const
       );
-      expect(await heard()).toBeCloseTo(real, 1); // the site has the take that was timed
+
+    test('the take that was timed comes from the site, with its words marked', async ({ page }) => {
+      await page.goto(STORY);
+      await save(page);
+      const real = await heard(page); // the saved take is the timed one
       await expect(marked(page)).toHaveCount(1);
-      // Without it, the saved one is all there is: it plays, with no word marked.
-      app.kill();
-      await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');
-      expect(await heard()).toBeLessThan(1);
-      await expect(marked(page)).toHaveCount(0);
+      await age(page);
+      expect(await heard(page)).toBeCloseTo(real, 1);
+      await expect(marked(page)).toHaveCount(1);
+    });
+
+    test('without the site it plays as saved, with no word marked', async ({ page }) => {
+      const { url, app } = await startApp({}); // its own, to be stopped
+      try {
+        await page.goto(`${url}${STORY}`);
+        await save(page);
+        await age(page);
+        // The timed take was never played here, so the browser's own cache does not have it either.
+        app.kill();
+        await expect.poll(() => fetch(`${url}/health`).then(() => 'reached', () => 'gone')).toBe('gone');
+        expect(await heard(page)).toBeLessThan(1);
+        await expect(marked(page)).toHaveCount(0);
+      } finally {
+        app.kill();
+      }
     });
   });
 });

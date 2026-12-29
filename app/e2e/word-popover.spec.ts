@@ -520,6 +520,8 @@ test.describe('with an empty dictionary, as the live site has', () => {
 
   // Plain text is what a lesson page was before words could be tapped, so it is the measure.
   test('with the switch off, a lesson tabs and reads as plain text, but for the switch', { tag: '@a11y' }, async ({ page }) => {
+    // Its own learner: what an earlier test of this file answered shows here and not on the empty site.
+    await page.setExtraHTTPHeaders({ 'X-Forwarded-User': `e2e-plain-${crypto.randomUUID()}@example.com` });
     for (const lesson of ['a1-greetings', 'a1-pronouns-questions']) {
       await page.goto(`${site.url}/learn/${lesson}`);
       await saveReady(page);
