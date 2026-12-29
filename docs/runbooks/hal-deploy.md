@@ -184,7 +184,14 @@ first" and mark another word's forms only where the rows of revision 9 say so.
 
 ### Going back
 
-Migrations only add, so an older image runs on the newer database and nobody loses an answer. Set `STAMP` to
+Migrations only add, so an older image can usually run on the newer database and nobody loses an answer.
+
+**Not after a release that added grammar pages** (releases 3 and 4 did): the older image's content import
+refuses to start while the database holds a published grammar page it has no file for, so that an address once
+published never vanishes by mistake. The site then stays down. Go back with the database dump as well (the last
+part of this section); learners lose what they did after the switch.
+
+Set `STAMP` to
 the one from step 2, from before the switch, and look at what it holds:
 
 ```bash
@@ -213,7 +220,7 @@ another image came up.
 Features of the newer version stop, and their data stays for the next release: passkeys, for example, cannot be
 used until then, while passwords still can. Remove old `before-` images and backup folders once nobody needs them.
 
-Only if the database itself is damaged, put the dump back as well, after stopping the site and before starting
+If the database itself is damaged, or the older image refuses to start on it (above), put the dump back as well, after stopping the site and before starting
 it. Everything since the dump is then lost to learners, new accounts included. The damaged database is kept
 under a new name each time, so this can be repeated:
 
