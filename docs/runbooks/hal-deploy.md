@@ -770,3 +770,64 @@ waits, CPU, free memory and uplink use at each step. Stop on a failed check, tim
 alarm, sustained throttling, p95 above one second or falling throughput. Check whether a shared
 client IP triggered the limits. Confirm recovery after the run. Plan below the last clean step
 with room for normal traffic, and record the time, release, cache state and results privately.
+
+### Commands for an approved quiet hour
+
+Use a workstation outside the hosting network with the section 1 settings. In one terminal,
+watch Kuma and run the following. Read the CPU and memory figures, network byte deltas,
+database waits and the interface's transmit rate against the uplink limit. Ctrl-C ends the watch.
+
+```bash
+source ~/.config/magyarul-deploy.env
+while :; do
+  on 'uptime; free -h; docker stats --no-stream nyolc nyolc-static postgresql; cat /proc/net/dev'
+  admin_sql <<'SQL'
+SELECT state, wait_event_type, count(*) FROM pg_stat_activity
+WHERE datname = 'nyolc' GROUP BY state, wait_event_type;
+SQL
+  sleep 5
+done
+```
+
+In another terminal, use this **visitor GET probe only after approval**. It follows published
+links and checks the MP3 separately. It never writes answers. Alongside it, sign in normally
+with a dedicated test account and verify one exercise and due review save and survive reload.
+Record their response times separately. The local mixed workload's numbers are not directly
+comparable. Start with the first command below. Ctrl-C stops the probe immediately. A non-200
+aborts it. Check the end summary, host and alerts before choosing another step.
+
+```bash
+source ~/.config/magyarul-deploy.env
+launch_step() {
+  k6 run --no-usage-report --vus "$1" --duration 30s --graceful-stop 0s -e SITE="$SITE" - <<'JS'
+import http from 'k6/http';
+import exec from 'k6/execution';
+import { sleep } from 'k6';
+export const options = { maxRedirects: 0, thresholds: { http_req_duration: ['p(95)<1000'], http_req_failed: ['rate==0'] } };
+function get(path) {
+  const r = http.get(__ENV.SITE + path, { timeout: '5s' });
+  if (r.status !== 200) exec.test.abort(path + ' HTTP ' + r.status);
+  return r;
+}
+export default function () {
+  for (const path of ['/', '/learn', '/learn/a1-greetings', '/grammar/inessive', '/dictionary',
+                      '/exams', '/exams/cultural-knowledge/symbols/quiz']) {
+    get(path);
+    sleep(1);
+  }
+  const clip = get('/read/story-tessek').body.match(/\/audio\/[a-z0-9]+\/[a-f0-9]+\.mp3\?v=[a-f0-9-]+/);
+  if (!clip || get(clip[0]).headers['Content-Type'] !== 'audio/mpeg') exec.test.abort('Story audio failed');
+  sleep(1);
+}
+JS
+}
+launch_step 10
+```
+
+Choose just one next command after each clean step. Stop at the agreed ceiling.
+
+- `launch_step 25`
+- `launch_step 50`
+- `launch_step 100`
+- `launch_step 150`
+- `launch_step 200`
