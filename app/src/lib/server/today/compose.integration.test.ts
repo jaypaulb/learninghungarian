@@ -1,10 +1,12 @@
 import { randomUUID } from 'node:crypto';
+import { eq, inArray } from 'drizzle-orm';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getOrCreateUserByEmail } from '$lib/server/auth/user-repo';
 import { getDb } from '$lib/server/db';
 import { useOwnDatabase } from '$lib/server/db/own-database';
-import { attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
+import { assessments, attemptLog, contentBlocks, exercises, lessonProgress, lessons, modules, srsItems, stories, userSrsState, userStoryProgress } from '$lib/server/db/schema';
 import { recordAttempt, touchLesson } from '$lib/server/progress/record-attempt';
+import { levelEstimate } from '$lib/server/progress/skills';
 import { setSetting } from '$lib/server/settings';
 import { composeSession } from './compose';
 import { currentLesson } from './current-lesson';
@@ -139,6 +141,40 @@ describe.skipIf(!process.env.DATABASE_URL)('composeSession', { timeout: 30_000 }
     for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
     await answer('one', TEN);
     for (const minutes of [10, 20, 30]) expect(await total(minutes)).toBeLessThanOrEqual(minutes);
+  });
+
+  it('keeps a learner at B2, with a story, while C1 has lessons but no checkpoint', async () => {
+    const db = getDb();
+    const own = ['b2', 'c1-1', 'c1-2', 'c1-3', 'c1-4'];
+    const story = async () => (await composeSession(me)).find((s) => s.kind === 'story')?.href;
+    const complete = (ids: string[]) => db.insert(lessonProgress).values(ids.map((lessonId) => ({ userId: me, lessonId, status: 'completed' as const })));
+    try {
+      await db.insert(modules).values([{ id: 'b2', tier: 'B2', title: 'B2' }, { id: 'c1', tier: 'C1', title: 'C1' }]);
+      await db.insert(lessons).values(own.map((id, position) => ({ id, moduleId: id.slice(0, 2), position, title: id, status: 'reviewed' as const })));
+      await db.insert(assessments).values((['A1', 'B2'] as const).map((tier) => ({ id: tier, tier, title: tier })));
+      await db.insert(stories).values({
+        id: 'b2-story', title: 'T', titleEn: 'E', series: 'classics', level: 'B2', position: 4, minutes: 4,
+        status: 'reviewed', contentVersion: 1, newWords: [], phrases: [], provenance: {}
+      });
+
+      await setSetting(me, 'placement', { level: 'B2', date: new Date().toISOString() });
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+      await complete(['c1-1', 'c1-2']);
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+
+      me = (await getOrCreateUserByEmail(`compose-${randomUUID()}@example.com`)).id; // came here lesson by lesson
+      await complete(['one', 'two', 'three', 'b2', 'c1-1', 'c1-2']);
+      expect([await levelEstimate(me), await story()]).toEqual(['B2', '/read/b2-story']);
+
+      await db.insert(assessments).values({ id: 'C1', tier: 'C1', title: 'C1' });
+      expect(await levelEstimate(me)).toBe('C1');
+    } finally {
+      await db.delete(assessments);
+      await db.delete(stories).where(eq(stories.id, 'b2-story'));
+      await db.delete(lessonProgress).where(inArray(lessonProgress.lessonId, own));
+      await db.delete(lessons).where(inArray(lessons.id, own));
+      await db.delete(modules).where(inArray(modules.id, ['b2', 'c1']));
+    }
   });
 
   it('has nothing to offer when everything is done', async () => {
