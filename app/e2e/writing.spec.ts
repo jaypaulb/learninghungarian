@@ -4,6 +4,7 @@ import { copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { test, expect, waitForHydration } from './helpers/test';
+import { sameDay } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { startApp } from './helpers/app';
 import { shots } from './helpers/screens';
@@ -55,7 +56,7 @@ test('a text is written, sent and marked', async ({ page }) => {
   await expect(page.getByTestId('my-writing').getByRole('link')).toHaveCount(1);
 });
 
-test('the sixth text of a day is refused and stays on the page', async ({ page }) => {
+sameDay('the sixth text of a day is refused and stays on the page', async ({ page }) => {
   // Its own account: the limit counts everything an account sent today.
   const headers = { 'X-Forwarded-User': `e2e-writing-limit-${crypto.randomUUID()}@example.com` };
   await page.setExtraHTTPHeaders(headers);

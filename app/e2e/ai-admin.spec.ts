@@ -1,4 +1,5 @@
 import { test, expect } from './helpers/test';
+import { fixedDate } from './helpers/fixed-date';
 import { expectNoA11yViolations } from './helpers/a11y';
 import { ADMIN_EMAIL } from './helpers/admin';
 import { startApp } from './helpers/app';
@@ -35,6 +36,7 @@ test('with a cap of zero and a hosted route, the tutor shows the notice and answ
 test('the administrator sees the month’s cap, spending and calls', { tag: '@a11y' }, async ({ browser }) => {
   // The mock with made-up prices: nothing is paid for.
   const site = await startApp({
+    ...fixedDate,
     ADMIN_EMAILS: ADMIN_EMAIL,
     AI_ROUTES: JSON.stringify({
       tutor_chat: { provider: 'mock' },
