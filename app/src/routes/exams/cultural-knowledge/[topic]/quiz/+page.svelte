@@ -6,7 +6,9 @@
 
   let { data } = $props();
   const topic = $derived(data.topic);
-  let now = $state<string[]>([]); // answered right on this page
+  // The page stays when only the topic changes, or the account does in another tab. What was answered on it must not.
+  const sitting = $derived(`${topic.id} ${data.user?.id}`);
+  let now = $derived.by<string[]>(() => { void sitting; return []; }); // answered right in this sitting
   const right = $derived(new Set([...data.right, ...now]).size);
   // The mocks use the second half of every topic (docs/content-authoring.md, "Cultural knowledge topics").
   const FRESH = 10;
@@ -30,14 +32,14 @@
     {#if data.user}{right} of {data.questions.length} answered right so far.{:else}<a href="/login" class="font-semibold text-action underline">Sign in</a> to keep a count of what you got right.{/if}
   </p>
 
-  {#key topic.id}
+  {#key sitting}
     <div class="mt-6 space-y-4">
       {#each data.questions as question, i (question.id)}
         {#if i === FRESH}
           <h2 class="pt-4 text-lg font-semibold text-text-strong">Questions that are also in the mock exams</h2>
           <p class="text-sm text-text-muted">Leave these for later if you want the mock exams to be new to you.</p>
         {/if}
-        <QuizQuestion {question} number={i + 1} accountId={data.user?.id} onright={() => now.push(question.id)} />
+        <QuizQuestion {question} number={i + 1} accountId={data.user?.id} onright={() => (now = [...now, question.id])} />
       {/each}
     </div>
   {/key}
